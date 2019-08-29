@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+import { GENERAL_RULES } from '../../../common/constants';
+
+@Component({
+	selector: 'play-notice',
+	templateUrl: 'play-notice.pug',
+})
+export class PlayNotice {
+	readonly rules = GENERAL_RULES;
+}
