@@ -7,6 +7,7 @@ import { Strategy as TwitterStrategy } from 'passport-twitter';
 import { Strategy as FacebookStrategy } from '@passport-next/passport-facebook';
 import { Strategy as GithubStrategy } from 'passport-github2';
 import { Strategy as VKontakteStrategy } from 'passport-vkontakte';
+import { Strategy as DiscordStrategy } from 'passport-discord';
 import { Profile } from '../common/interfaces';
 import { config } from './config';
 import { IAccount } from './db';
@@ -78,6 +79,12 @@ const providerList: OAuthProviderInfo[] = [
 		color: '#4C75A3',
 		strategy: VKontakteStrategy,
 	},
+	{
+		id: 'discord',
+		name: 'Discord',
+		color: '#7289DA',
+		strategy: DiscordStrategy,
+	},
 ];
 
 providerList.forEach(p => p.auth = config.oauth[p.id]);
@@ -92,6 +99,8 @@ export function getProfileUrl(profile: OAuthProfile): string | undefined {
 		return `http://${profile.username}.tumblr.com/`;
 	} else if (profile.provider === 'facebook') {
 		return `http://www.facebook.com/${profile.id}`;
+	} else if (profile.provider === 'discord') {
+		return undefined;
 	} else {
 		return profile.profileUrl || profile._json.url;
 	}

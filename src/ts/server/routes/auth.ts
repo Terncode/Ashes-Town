@@ -239,7 +239,7 @@ export function authRoutes(
 
 	providers.filter(p => !!p.auth).forEach(({ id, strategy, auth, connectOnly, additionalOptions = {} }) => {
 		const callbackURL = `${host}auth/${id}/callback`;
-		const scope = ['email'];
+		const scope = id === 'discord' ? ['identify', 'email'] : ['email'];
 		const options = {
 			...additionalOptions,
 			...auth,
