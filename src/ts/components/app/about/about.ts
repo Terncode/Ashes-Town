@@ -7,24 +7,24 @@ import { SUPPORTER_REWARDS_LIST } from '../../../common/constants';
 import { contactEmail } from '../../../client/data';
 
 function toCredit(credit: Credit) {
-	return {
-		...credit,
-		background: `url(${getUrl('images/avatars.jpg')})`,
-		position: `${(credit.avatarIndex % 4) * -82}px ${Math.floor(credit.avatarIndex / 4) * -82}px`,
-	};
+  return {
+    ...credit,
+    background: `url(${getUrl('images/avatars.jpg')})`,
+    position: `${(credit.avatarIndex % 4) * -82}px ${Math.floor(credit.avatarIndex / 4) * -82}px`,
+  };
 }
 
 @Component({
-	selector: 'about',
-	templateUrl: 'about.pug',
-	styleUrls: ['about.scss'],
+  selector: 'about',
+  templateUrl: 'about.pug',
+  styleUrls: ['about.scss'],
 })
 export class About {
-	readonly title = document.title;
-	readonly emotes = emojis;
-	readonly credits = CREDITS.map(toCredit);
-	readonly contributors = CONTRIBUTORS;
-	readonly changelog = CHANGELOG;
-	readonly rewards = SUPPORTER_REWARDS_LIST;
-	readonly contactEmail = contactEmail;
+  readonly title = document.title;
+  readonly emotes = emojis;
+  readonly credits = CREDITS.map(toCredit);
+  readonly contributors = CONTRIBUTORS;
+  readonly changelog = CHANGELOG;
+  readonly rewards = SUPPORTER_REWARDS_LIST;
+  readonly contactEmail = contactEmail;
 }

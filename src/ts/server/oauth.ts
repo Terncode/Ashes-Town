@@ -14,70 +14,70 @@ import { IAccount } from './db';
 export type OAuthProfileName = string | { familyName: string; givenName: string; };
 
 export interface OAuthProfile {
-	id?: string;
-	name?: OAuthProfileName;
-	username?: string;
-	displayName?: string;
-	emails?: { value: string; }[];
-	provider: string;
-	gender?: string;
-	profileUrl?: string;
-	_raw: string;
-	_json: any;
+  id?: string;
+  name?: OAuthProfileName;
+  username?: string;
+  displayName?: string;
+  emails?: { value: string; }[];
+  provider: string;
+  gender?: string;
+  profileUrl?: string;
+  _raw: string;
+  _json: any;
 }
 
 export interface Strategy {
-	new(
-		options: any,
-		callback: (
-			req: Request,
-			accessToken: string,
-			refreshToken: string,
-			profile: OAuthProfile,
-			callback: (err: Error | null, user: IAccount | null) => void) => void): any;
+  new(
+    options: any,
+    callback: (
+      req: Request,
+      accessToken: string,
+      refreshToken: string,
+      profile: OAuthProfile,
+      callback: (err: Error | null, user: IAccount | null) => void) => void): any;
 }
 
 export interface OAuthProviderInfo {
-	id: string;
-	name: string;
-	color: string;
-	strategy: Strategy;
-	auth?: any;
-	connectOnly?: boolean;
-	additionalOptions?: any;
+  id: string;
+  name: string;
+  color: string;
+  strategy: Strategy;
+  auth?: any;
+  connectOnly?: boolean;
+  additionalOptions?: any;
 }
 
 const providerList: OAuthProviderInfo[] = [
-	{
-		id: 'google',
-		name: 'Google',
-		color: '#DC4A3D',
-		strategy: GoogleStrategy,
-	},
-	{
-		id: 'twitter',
-		name: 'Twitter',
-		color: '#55ACEE',
-		strategy: TwitterStrategy,
-	},
-	{
-		id: 'facebook',
-		name: 'Facebook',
-		color: '#3765A3',
-		strategy: FacebookStrategy,
-	},
-	{
-		id: 'github',
-		name: 'GitHub',
-		color: '#800080',
-		strategy: GithubStrategy,
-	},
-	{
-		id: 'vkontakte',
-		name: 'VKontakte',
-		color: '#4C75A3',
-		strategy: VKontakteStrategy,
-	},
+  {
+    id: 'google',
+    name: 'Google',
+    color: '#DC4A3D',
+    strategy: GoogleStrategy,
+  },
+  {
+    id: 'twitter',
+    name: 'Twitter',
+    color: '#55ACEE',
+    strategy: TwitterStrategy,
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    color: '#3765A3',
+    strategy: FacebookStrategy,
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    color: '#800080',
+    strategy: GithubStrategy,
+  },
+  {
+    id: 'vkontakte',
+    name: 'VKontakte',
+    color: '#4C75A3',
+    strategy: VKontakteStrategy,
+  },
 ];
 
 providerList.forEach(p => p.auth = config.oauth[p.id]);
@@ -86,52 +86,52 @@ providerList.filter(p => p.auth && p.auth.connectOnly).forEach(p => p.connectOnl
 export const providers = providerList.filter(p => !!p.auth);
 
 export function getProfileUrl(profile: OAuthProfile): string | undefined {
-	if (profile.provider === 'twitter') {
-		return `https://twitter.com/${profile.username}`;
-	} else if (profile.provider === 'tumblr') {
-		return `http://${profile.username}.tumblr.com/`;
-	} else if (profile.provider === 'facebook') {
-		return `http://www.facebook.com/${profile.id}`;
-	} else {
-		return profile.profileUrl || profile._json.url;
-	}
+  if (profile.provider === 'twitter') {
+    return `https://twitter.com/${profile.username}`;
+  } else if (profile.provider === 'tumblr') {
+    return `http://${profile.username}.tumblr.com/`;
+  } else if (profile.provider === 'facebook') {
+    return `http://www.facebook.com/${profile.id}`;
+  } else {
+    return profile.profileUrl || profile._json.url;
+  }
 }
 
 export function getProfileEmails(profile: OAuthProfile): string[] {
-	if (profile.emails && profile.emails.length) {
-		return profile.emails.map(e => e.value);
-	} else {
-		return [];
-	}
+  if (profile.emails && profile.emails.length) {
+    return profile.emails.map(e => e.value);
+  } else {
+    return [];
+  }
 }
 
 export function getProfileUsername(profile: OAuthProfile): string | undefined {
-	return profile.username || profile.displayName || getProfileNameInternal(profile.name);
+  return profile.username || profile.displayName || getProfileNameInternal(profile.name);
 }
 
 export function getProfileName(profile: OAuthProfile): string | undefined {
-	return profile.displayName || profile.username || getProfileNameInternal(profile.name);
+  return profile.displayName || profile.username || getProfileNameInternal(profile.name);
 }
 
 function getProfileNameInternal(name: OAuthProfileName | undefined): string | undefined {
-	if (!name || isString(name)) {
-		return name;
-	} else {
-		return `${name.givenName} ${name.familyName}`.trim();
-	}
+  if (!name || isString(name)) {
+    return name;
+  } else {
+    return `${name.givenName} ${name.familyName}`.trim();
+  }
 }
 
 export function getProfile(provider: string, profile: OAuthProfile): Profile {
-	const emails = getProfileEmails(profile).map(e => e.toLowerCase());
+  const emails = getProfileEmails(profile).map(e => e.toLowerCase());
 
-	return {
-		id: profile.id || profile.username || '',
-		provider: profile.provider || provider,
-		username: getProfileUsername(profile) || emails[0],
-		name: getProfileName(profile) || emails[0],
-		emails,
-		url: getProfileUrl(profile),
-		createdAt: profile._json && profile._json.created_at && new Date(profile._json.created_at),
-		suspended: profile._json && profile._json.suspended,
-	};
+  return {
+    id: profile.id || profile.username || '',
+    provider: profile.provider || provider,
+    username: getProfileUsername(profile) || emails[0],
+    name: getProfileName(profile) || emails[0],
+    emails,
+    url: getProfileUrl(profile),
+    createdAt: profile._json && profile._json.created_at && new Date(profile._json.created_at),
+    suspended: profile._json && profile._json.suspended,
+  };
 }
