@@ -7,6 +7,7 @@ import { Strategy as TwitterStrategy } from 'passport-twitter';
 import { Strategy as FacebookStrategy } from '@passport-next/passport-facebook';
 import { Strategy as GithubStrategy } from 'passport-github2';
 import { Strategy as VKontakteStrategy } from 'passport-vkontakte';
+import { Strategy as DiscordStrategy } from 'passport-discord';
 import { Profile } from '../common/interfaces';
 import { config } from './config';
 import { IAccount } from './db';
@@ -17,7 +18,9 @@ export interface OAuthProfile {
 	id?: string;
 	name?: OAuthProfileName;
 	username?: string;
+	discriminator?: string; // discord
 	displayName?: string;
+	email?: string; // discord
 	emails?: { value: string; }[];
 	provider: string;
 	gender?: string;
@@ -78,6 +81,12 @@ const providerList: OAuthProviderInfo[] = [
 		color: '#4C75A3',
 		strategy: VKontakteStrategy,
 	},
+	{
+		id: 'discord',
+		name: 'Discord',
+		color: '#7289DA',
+		strategy: DiscordStrategy,
+	},
 ];
 
 providerList.forEach(p => p.auth = config.oauth[p.id]);
@@ -92,13 +101,17 @@ export function getProfileUrl(profile: OAuthProfile): string | undefined {
 		return `http://${profile.username}.tumblr.com/`;
 	} else if (profile.provider === 'facebook') {
 		return `http://www.facebook.com/${profile.id}`;
+	} else if (profile.provider === 'discord') {
+		return undefined;
 	} else {
 		return profile.profileUrl || profile._json.url;
 	}
 }
 
 export function getProfileEmails(profile: OAuthProfile): string[] {
-	if (profile.emails && profile.emails.length) {
+	if (profile.provider === 'discord') {
+		return [profile.email as string];
+	} else if (profile.emails && profile.emails.length) {
 		return profile.emails.map(e => e.value);
 	} else {
 		return [];
@@ -106,10 +119,12 @@ export function getProfileEmails(profile: OAuthProfile): string[] {
 }
 
 export function getProfileUsername(profile: OAuthProfile): string | undefined {
+	if (profile.provider === 'discord') return `${profile.username}#${profile.discriminator}`;
 	return profile.username || profile.displayName || getProfileNameInternal(profile.name);
 }
 
 export function getProfileName(profile: OAuthProfile): string | undefined {
+	if (profile.provider === 'discord') return `${profile.username}#${profile.discriminator}`;
 	return profile.displayName || profile.username || getProfileNameInternal(profile.name);
 }
 
