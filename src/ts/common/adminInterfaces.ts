@@ -821,7 +821,6 @@ export interface IAdminServerActions {
 	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
 	getChatForAccounts(accountIds: string[], date: string): Promise<string>;
 	getRequestStats(): Promise<LoginStats>;
-	resetSupporter(accountId: string): Promise<void>;
 	// live
 	get(endPoint: 'events', id: string): Promise<any>;
 	getAll(endPoint: 'events', timestamp?: string): Promise<LiveResponse>;
