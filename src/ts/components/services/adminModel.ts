@@ -553,7 +553,7 @@ export class AdminModel {
 		const count = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
 		const inred = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
 		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
-		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Pony Town`;
+		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Your Town`;
 	}
 	private notify(title: string, body: string) {
 		if (this.notifications && notification.permission === 'granted') {

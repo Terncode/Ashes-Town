@@ -8,8 +8,7 @@ import { GameService } from '../services/gameService';
 import { Model, Friend } from '../services/model';
 import { version, host, contactEmail, twitterLink, copyrightName } from '../../client/data';
 import { PonyTownGame } from '../../client/game';
-import { faTwitter, faEnvelope, faCog, faHome, faGamepad, faInfoCircle, faHorseHead } from '../../client/icons';
-import { InstallService } from '../services/installService';
+import { faTwitter, faEnvelope, faCog, faHome, faInfoCircle, faHorseHead, faQuestionCircle } from '../../client/icons';
 import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces';
 import { registerServiceWorker, isBrowserOutdated, checkIframeKey } from '../../client/clientUtils';
 import { ErrorReporter } from '../services/errorReporter';
@@ -48,7 +47,7 @@ export class App implements OnInit, OnDestroy {
 	readonly twitterIcon = faTwitter;
 	readonly cogIcon = faCog;
 	readonly homeIcon = faHome;
-	readonly helpIcon = faGamepad;
+	readonly helpIcon = faQuestionCircle;
 	readonly aboutIcon = faInfoCircle;
 	readonly charactersIcon = faHorseHead;
 	readonly contactEmail = contactEmail;
@@ -65,12 +64,11 @@ export class App implements OnInit, OnDestroy {
 		private game: PonyTownGame,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
-		private installService: InstallService,
 		private errorReporter: ErrorReporter,
 	) {
 	}
 	get canInstall() {
-		return this.installService.canInstall;
+		return false;
 	}
 	get loading() {
 		return this.model.loading;
