@@ -498,10 +498,6 @@ export class AdminModel {
 			.then(() => this.updateState())
 			.catch(this.handleError);
 	}
-	resetSupporter(accountId: string) {
-		return this.server.resetSupporter(accountId)
-			.catch(this.handleError);
-	}
 	// other
 	getTimings(server: string) {
 		return this.server.getTimings(server)
