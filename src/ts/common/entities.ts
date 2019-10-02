@@ -2129,17 +2129,6 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 4, 70, 0,
 	mixColliderRounded(-4, -4, 10, 4, 4),
 	mixFlags(EntityFlags.StaticY));
 	
-//Stable Doors
-/**
-export const stableDoorOpen = registerMix(n('stable-door-open'),
-	mixDraw(sprites.door_stable_open, 0, 0),
-	mixInteract(-32, -48, 65, 46, 3),
-	mixOrder(10));
-*/
-export const elevatorClosed = registerMix(n('elevator-closed'),
-	mixDraw(sprites.elevator_closed, 0, 0),
-	mixOrder(11));
-	
 //stable decals
 
 export const stabletec = decal(n('stabletec'), sprites.stabletec, 0);
@@ -2157,12 +2146,20 @@ export const stableWallSingle = doodad(n('stable-wall-single'), sprites.stable_w
 export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
+
+export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_window_big, 96, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
 	
 export const stableDoorOpen = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 	
 export const stableDoorClosed = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.stable_elevator_closed, 48, 72, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 	
