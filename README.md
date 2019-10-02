@@ -17,10 +17,6 @@ To discuss licensing, contact `ponytownhelp@gmail.com`.
 * [ImageMagick](https://imagemagick.org/script/download.php#windows) (optional, required for generating preview gifs in animation tool)
 * [Git LFS](https://git-lfs.github.com/)
 
-## Before you clone
-
-**Ensure you have Git LFS installed before you clone the repo!** Git LFS is required to pull down the asset files the game uses, as storing them in normal Git would stuff up the tree pretty badly.
-
 ## Installation
 
 Once you have the project cloned, open your terminal of choice (Command Prompt, bash, etc), navigate to the directory you cloned the project in, and run:
@@ -335,35 +331,3 @@ Read more about it [here](https://stackoverflow.com/questions/1139762/ignore-fil
 2. Compile sprites (`gulp dev --sprites`)
 3. Add relevant code
 4. (In some cases) compile sprites again
-
-## Changelog
-
-### Pony.Town v0.54.0
-- Added a separate logo file for Visit Pony Town button
-- Fixed users not being able to close actions menu in some cases
-- Fixed torch flames having wrong outlines in some cases
-- Fixed lights sometimes popping up through ponies
-- Fixed lights being visible through pony eyeshadows
-- Fixed lights of held items flickering for some users
-- Updated credits
-
-### Pony.Town v0.53.2
-- Added changes from Pony.Town update v0.53.2 (https://pony.town/about)
-- Updated readme with further instructions on updating server and adding assets
-- Updated pony compression to handle up to 63 items per slot instead of 31
-- Added Visit PT button
-- Added disclaimer notice to Home and About
-- Updated licenses
-- Removed some unused assets
-- Updated Contributor list
-- Removed "Pony Town" from public pages
-
-### Pony.Town v0.53.1
-- Added option to import and export settings and actions on action bar
-- Added different colors of cushions for house customization
-- Fixed scroll wheel not working on Firefox
-- Fixed not being able to place items behind interactive items like boxes or barrels
-- Fixed issue with crystal light
-
-### Initial release - Pony.Town v0.53.0
-- Added custom servers
