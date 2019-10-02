@@ -37,6 +37,7 @@ export const enum MapType {
 	Island,
 	House,
 	Cave,
+	Stable,
 }
 
 export const enum MapFlags {
@@ -433,7 +434,9 @@ export const enum InteractAction {
 	None,
 	Toolbox,
 	GiveLantern,
+	GiveBottle,
 	GiveFruits,
+	GiveGuns,
 	GiveCookie1,
 	GiveCookie2,
 }
@@ -921,6 +924,7 @@ export const enum TileType {
 	Stone = 10,
 	Stone2 = 11,
 	ElevatedDirt = 12,
+	Grate = 13,
 
 	// special
 	WallH = 100,
@@ -929,7 +933,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt',
+	'stone', 'stone-2', 'grate', 'elevated-dirt',
 ];
 
 export const houseTiles = [
@@ -940,6 +944,7 @@ export const houseTiles = [
 	{ type: TileType.Ice, name: 'Ice' },
 	{ type: TileType.Stone, name: 'Stone' },
 	{ type: TileType.Stone2, name: 'Brick' },
+	{ type: TileType.Grate, name: 'Grate' },
 ];
 
 export function canWalk(tile: TileType): boolean {

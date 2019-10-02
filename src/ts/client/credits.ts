@@ -25,68 +25,26 @@ export const CREDITS: Credit[] = [
 	// 	links: ['https://twitter.com/your_twitter_handle'],
 	// },
 	{
-		name: 'Bytewave',
+		name: 'NightlyH',
 		title: 'Programmer / Moderator',
 		avatarIndex: 0,
-		links: ['https://twitter.com/BytewaveMLP', 'https://github.com/BytewaveMLP']
+		links: ['https://twitter.com/nightly_h']
 	},
 	{
-		name: 'Cloud Hop',
-		title: 'Programmer',
+		name: 'Nova',
+		title: 'Artist / Moderator',
 		avatarIndex: 1,
-		links: ['https://twitter.com/blackhole0173', 'https://github.com/blackhole12']
+		links: ['']
 	},
 	{
-		name: 'CyberPon3',
-		title: 'Programmer / Moderator',
+		name: 'Electron',
+		title: 'Artist',
 		avatarIndex: 2,
-		links: ['https://twitter.com/CyberPon3']
-	},
-	{
-		name: 'Keupoz',
-		title: 'Programmer',
-		avatarIndex: 3,
-		links: ['https://github.com/Keupoz']
-	},
-	{
-		name: 'NotMyWing',
-		title: 'Programmer / Moderator',
-		avatarIndex: 4,
-		links: ['https://twitter.com/NotMyWing', 'https://github.com/Neeve01']
-	},
-	{
-		name: 'Luney',
-		title: 'Programmer',
-		avatarIndex: 5,
-		links: ['https://twitter.com/luneythesnep', 'https://github.com/LunarMist']
-	},
-	{
-		name: 'Stubenhocker',
-		title: 'Programmer',
-		avatarIndex: 6,
-		links: ['https://github.com/Stubenhocker1399']
-	},
-	{
-		name: 'Terncode',
-		title: 'Programmer',
-		avatarIndex: 7,
-		links: ['https://twitter.com/terncode', 'https://github.com/Terncode']
-	},
-	{
-		name: 'ZizzyDizzyMC',
-		title: 'Server Host',
-		avatarIndex: 8,
-		links: ['https://twitter.com/ZizzyDizzyMC']
+		links: ['']
 	}
 ];
 
 export const CONTRIBUTORS: Contributors[] = [
-	{
-		group: 'Music Composers',
-		contributors: [
-			{ name: 'Wandering Artist', links: ['https://wanderingartist.bandcamp.com/', 'https://www.youtube.com/user/WanderingArtistMusic'] },
-		],
-	},
 	{
 		group: 'Programmers',
 		contributors: [

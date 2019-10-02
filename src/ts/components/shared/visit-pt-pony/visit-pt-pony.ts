@@ -21,7 +21,7 @@ const EXCITED: Expression = {
 	muzzle: Muzzle.SmileOpen,
 };
 
-const MENO = 'DBWIzP8imd08//D19fVazSjcwf1GhLNEiMxENSovLy/NsIdJQDnGqYBiSztWQTM6LychEnE/KRX///9WPeE1HbSpBUEIIASwgEIAAAAAbIAgCFMY34AHAAjwgCMRQCVLY38IDhAAwmFBz4fAIxjKM6SjGlaxjWtYgjGI';
+const MENO = 'EAX/6YoAAAD/1wDT/wAbAP9WqAEAAlJBCABVgCfgAYAGEAYAUgEhAAlG+WIhUsgAQA==';
 
 @Component({
 	selector: 'visit-pt-pony',

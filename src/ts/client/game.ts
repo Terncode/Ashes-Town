@@ -21,7 +21,7 @@ import {
 	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap
 } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW } from '../common/colors';
+import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import { getEntityTypeName, hammer, broom, createAnEntity, saw, placeableEntities, shovel } from '../common/entities';
@@ -1248,6 +1248,13 @@ export class PonyTownGame implements Game {
 			lightColor = getLightColor(this.lightData, this.time);
 			shadowColor = getShadowColor(this.lightData, this.time);
 		}
+		
+		if (this.map.type === MapType.Stable) {
+			lightColor = STABLE_LIGHT;
+			shadowColor = STABLE_SHADOW;
+		}
+		
+		
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

@@ -69,8 +69,8 @@ const manifest = cb => {
 		short_name: config.title,
 		start_url: '/',
 		scope: '/',
-		theme_color: '#5b6ee1',
-		background_color: '#5b6ee1',
+		theme_color: '#494949',
+		background_color: '#494949',
 		display: 'standalone',
 		icons: [
 			{

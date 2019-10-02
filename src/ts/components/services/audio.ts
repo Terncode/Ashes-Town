@@ -14,45 +14,65 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 	switch (map) {
 		case MapType.Island:
 			return [
-				'island',
-				'sunny-island',
+				'brotherhood',
+				'desert',
 			];
 		case MapType.House:
 			return [
-				'happy-house',
-				'sweet-home',
+				'atombombbaby',
+				'camels',
+				'civilization',
+				'crazygal',
+				'crazyhecallsme',
+				'easyliving',
+				'freedomorpower',
+				'goodrockintonight',
+				'government',
+				'grandmaplaysthenumbers',
+				'happytimes',
+				'itsalloverbutthecrying',
+				'maybe',
+				'onemoretomorrow',
+				'orangecoloredsky',
+				'rightbehindyoubaby',
+				'rocket69',
+				'thewanderer',
+				'theendoftheworld',
+				'vims',
+				'worldonfire',
 			];
 		case MapType.Cave:
 			return [
-				'cave-crystals',
-				'cave-secrets',
+				'cave-cochise',
+				'cave-maze',
+				'cave-ranger',
+				'cave-tunnel',
+			];
+		case MapType.Stable:
+			return [
+				'cave-cochise',
+				'cave-maze',
+				'cave-ranger',
+				'cave-tunnel',
 			];
 		default:
 			return [
 				//'largo',
 				//'musicbox',
 				//'unrest',
-				'bossanova',
-				'clop',
-				'fivefour',
-				'hypnosis',
-				'scherzo',
-				'trills',
-				'waltzalt',
+				'guardian',
+				'highpool',
+				'needles',
+				'quartz',
+				'shadows',
+				'temple',
+				'theme',
 				...(season === Season.Winter ? [
 					'trees-winter',
 					'reindeer-winter',
-				] : [
-						'trees',
-						'reindeer',
-					]),
-				'season',
-				'ambient',
-				'building',
-				'school',
-				'falling',
-				'tio',
-				'orchid',
+				] : []),
+				'wanderer',
+				'wastelands',
 				...(season === Season.Winter ? [
 					'xmas-air',
 					'xmas-horns',

@@ -261,7 +261,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock9(25.66, 18.13));
 	add(entities.waterRock4(25.97, 17.79));
 
-	add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
+	//add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
 
 	add(entities.bench1(37.78, 24.96));
 	add(entities.benchSeat(37.75, 28.29));
@@ -284,22 +284,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.torch(9.31, 17.83));
 	add(entities.torch(9.44, 21.67));
 	add(entities.torch(12.75, 18.29));
-
-	if (world.season === Season.Summer || world.season === Season.Spring) {
-		add(entities.flowerPatch1(21.16, 26.04));
-		add(entities.flowerPatch3(35.81, 34.75));
-		add(entities.flowerPatch3(23.09, 32.29));
-		add(entities.flowerPatch5(19.63, 33.04));
-		add(entities.flowerPatch5(37.38, 26.42));
-		add(entities.flowerPatch5(18.75, 26.38));
-		add(entities.flowerPatch5(35.38, 33.88));
-		add(entities.flowerPatch6(25.78, 31.04));
-		add(entities.flowerPatch6(33.00, 33.79));
-		add(entities.flowerPatch6(38.72, 26.00));
-		add(entities.flowerPatch3(11.34, 19.33));
-		add(entities.flowerPatch6(11.09, 17.79));
-		add(entities.flowerPatch7(8.63, 21.67));
-	}
 
 	if (world.season === Season.Autumn) {
 		add(entities.leafpileStickRed(31.00, 22.75));

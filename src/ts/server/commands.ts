@@ -3,7 +3,7 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Season, Holiday, Weather, toAnnouncementMessageType,
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { butterfly, bat, firefly, cloud, getEntityType, getEntityTypeName } from '../common/entities';
+import { bat, firefly, spritebot, cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap } from './serverInterfaces';
 import { World } from './world';
@@ -235,8 +235,8 @@ export function createCommands(world: World): Command[] {
 		command(['eggs'], '/eggs - show egg score', '', ({ }, client, _, type, target, settings) => {
 			sayToOthers(client, `collected ${getCounter(client, 'eggs')} 🥚`, toAnnouncementMessageType(type), target, settings);
 		}, true),
-		command(['clovers', 'clover'], '/clovers - show clover score', '', ({ }, client, _, type, target, settings) => {
-			sayToOthers(client, `collected ${getCounter(client, 'clovers')} 🍀`, toAnnouncementMessageType(type), target, settings);
+		command(['caps', 'cap'], '/caps - show cap score', '', ({ }, client, _, type, target, settings) => {
+			sayToOthers(client, `collected ${getCounter(client, 'caps')} 🍀`, toAnnouncementMessageType(type), target, settings);
 		}, true),
 		command(['toys'], '/toys - show number of collected toys', '', ({ }, client, _, type, target, settings) => {
 			const { collected, total } = getCollectedToysCount(client);
@@ -372,6 +372,10 @@ export function createCommands(world: World): Command[] {
 			const query = { account: client.account._id, name: { $regex: regex } };
 			await swapCharacter(client, world, query);
 		}),
+		command(['s1'], '', 'sup1', shouldNotBeCalled),
+		command(['s2'], '', 'sup2', shouldNotBeCalled),
+		command(['s3'], '', 'sup3', shouldNotBeCalled),
+		command(['ss'], '/ss - supporter text', 'sup1', shouldNotBeCalled),
 
 		// mod
 		adminModChat(['m'], '/m - mod text', 'mod', MessageType.Mod),
@@ -407,7 +411,7 @@ export function createCommands(world: World): Command[] {
 		// admin
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
 		command(['announce'], '/announce - global announcement', 'admin', ({ }, client, message, _, __, settings) => {
-			findEntities(client.map, e => e.type === butterfly.type || e.type === bat.type || e.type === firefly.type)
+			findEntities(client.map, e => e.type === spritebot.type || e.type === bat.type || e.type === firefly.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 		}),
 		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {

@@ -71,7 +71,7 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 			...a,
 			gifts: toInt(a.gifts) + toInt(b.gifts),
 			candies: toInt(a.candies) + toInt(b.candies),
-			clovers: toInt(a.clovers) + toInt(b.clovers),
+			caps: toInt(a.caps) + toInt(b.caps),
 			toys: toInt(a.toys) | toInt(b.toys),
 		};
 	} else {

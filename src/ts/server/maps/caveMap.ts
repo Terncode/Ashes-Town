@@ -21,6 +21,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
+	map.spawns.set('stable', rect(11, 4, 2, 2));
 
 	// for (let y = 0; y < map.height; y++) {
 	// 	for (let x = 0; x < map.width; x++) {
@@ -38,7 +39,7 @@ export function createCaveMap(world: World): ServerMap {
 	const caveDecals = [entities.caveDecal1, entities.caveDecal3, entities.caveDecal2];
 
 	function cracksS(x: number, y: number) {
-		const code = (Math.random() * 1000) % 64;
+		const code = (Math.random() * 1000) % 4;
 		const index1 = code & 0b11;
 		const index2 = (code >> 2) & 0b11;
 		const index3 = (code >> 4) & 0b11;
@@ -48,13 +49,13 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	function cracksSLeft(x: number, y: number) {
-		const code = (Math.random() * 1000) % 4;
+		const code = (Math.random() * 1000) % 2;
 		(code & 0b01) && add(entities.caveDecalL(x + 0.5, y - 1));
 		(code & 0b10) && add(entities.caveDecalL(x + 0.5, y));
 	}
 
 	function cracksSRight(x: number, y: number) {
-		const code = (Math.random() * 1000) % 4;
+		const code = (Math.random() * 1000) % 1;
 		(code & 0b01) && add(entities.caveDecalR(x + 0.5, y - 1));
 		(code & 0b10) && add(entities.caveDecalR(x + 0.5, y));
 	}
@@ -186,6 +187,9 @@ export function createCaveMap(world: World): ServerMap {
 			caveSW(x + i, y + i);
 		}
 	}
+	
+	//neon
+	add(entities.neon1(12, 0.05));
 
 	// large crypt
 	caveS1(6, 1);
@@ -499,6 +503,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(21, 27));
 
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+	add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, '', 'stable');
 
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));
@@ -543,7 +548,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lanternOn(30.28, 48.91));
 	add(entities.lanternOn(14.09, 8.63));
 	add(entities.lanternOn(9.41, 8.54));
-
+/**
 	add(entities.waterRock1(8.63, 27.92));
 	add(entities.waterRock3(8.75, 28.08));
 	add(entities.waterRock6(29.59, 8.79));
@@ -556,7 +561,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterRock11(49.63, 16.63));
 	add(entities.waterRock9(46.50, 11.46));
 	add(entities.waterRock4(46.38, 11.63));
-
+*/
 	add(entities.box(32.03, 49.13));
 
 	add(createBoxOfLanterns(30.97, 49.63)).interact = (_, client) => {
@@ -766,7 +771,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals8(17.28, 39.38));
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
-
+/**
 	add(entities.waterCrystal1(31.34, 7.13));
 	add(entities.waterCrystal2(31.03, 6.92));
 	add(entities.waterCrysta3(31.00, 7.29));
@@ -777,7 +782,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterCrysta3(41.75, 12.54));
 	add(entities.waterCrystal1(8.47, 27.46));
 	add(entities.waterCrysta3(10.47, 27.54));
-
+*/
 	add(entities.stalactite3(17.06, 20.79));
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));
@@ -893,7 +898,14 @@ export function createCaveMap(world: World): ServerMap {
 
 	if (wallController.toggleWall) {
 		// large crypt
-		for (let x = 7; x <= 15; x++) {
+		for (let x = 7; x <= 8; x++) {
+			wallController.toggleWall(x, 3, TileType.WallH);
+		}
+		
+		for (let x = 14.5; x <= 15; x++) {
+			wallController.toggleWall(x, 3, TileType.WallH);
+		}
+		for (let x = 15; x <= 15.5; x++) {
 			wallController.toggleWall(x, 3, TileType.WallH);
 		}
 
@@ -974,6 +986,10 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(33, 34, TileType.WallH);
 		wallController.toggleWall(33, 34, TileType.WallV);
 	}
+	
+	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
+	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
+	add(entities.triggerHouseDoor(13, 4)).trigger = (_, client) => goToMap(world, client, 'stable');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

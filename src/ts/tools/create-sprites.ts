@@ -1153,9 +1153,10 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'woodTiles', file: 'wood-tiles.png', space: 1, alts: [] },
 		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
 		{ name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, alts: [] },
+		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
-			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png', 'dirt-water-1-cave.png']
+			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png', 'dirt-water-1-cave.png', 'dirt-water-1-stable.png']
 		},
 		{ name: 'waterTiles2', file: 'dirt-water-2.png', space: 1, alts: [] },
 		{ name: 'waterTiles3', file: 'dirt-water-3.png', space: 1, alts: [] },
@@ -1164,6 +1165,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'grassTilesNew', file: 'grass.png', space: 1, alts: [] },
 		{ name: 'snowOnIceTiles', file: 'ice-snow.png', space: 1, alts: [] },
 		{ name: 'caveTiles', file: 'dirt-stone-cave.png', space: 1, alts: [] },
+		{ name: 'stableTiles', file: 'dirt-stone-stable.png', space: 1, alts: [] },
 	];
 
 	types.forEach(({ name, file, alts, space }) => {
@@ -1202,9 +1204,13 @@ function createTileSprites({ sprites, objects2 }: Result) {
 
 	const cave = openPng(path.join(sourcePath, 'tiles', 'cave-walls.png'));
 	const cavePalette = createPaletteFromList([cave]);
+	
+	const stable = openPng(path.join(sourcePath, 'tiles', 'stable-walls.png'));
+	const stablePalette = createPaletteFromList([stable]);
 
 	createCliffs('cliffs_grass', cliffs, [cliffsPalette, cliffsPaletteAutumn, cliffsPaletteWinter]);
 	createCliffs('cave_walls', cave, [cavePalette]);
+	createCliffs('stable_walls', stable, [stablePalette]);
 
 	function createCliffs(baseName: string, canvas: ExtCanvas, palettes: number[][]) {
 		function addCliffSprite(name: string, x: number, y: number, w = 1, h = 1) {

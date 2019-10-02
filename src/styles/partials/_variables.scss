@@ -80,6 +80,12 @@ $enable-print-styles: false;
 $spacer: 16px;
 
 // body
+body {
+	background: -moz-radial-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,1) 125%), url('/images/bg.png') repeat, #000;
+	background-size: auto, 256px;
+	background: -webkit-gradient(radial, center center, 340, center center, 800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))), url('/images/bg.png') repeat, #000;
+	background-size: auto, 256px;
+}
 $body-bg: #333;
 $body-color: #eee;
 

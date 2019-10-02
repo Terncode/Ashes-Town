@@ -51,8 +51,11 @@ export const FAR_COLOR = colorFromHSVA(0, 0, 0.8, 1);
 export const GRASS_COLOR = 0x90ee90ff;
 export const HEARTS_COLOR = 0xf15f9dff;
 
-export const CAVE_LIGHT = 0x090c21ff; // 0x253f76ff;
+export const CAVE_LIGHT = 0x090c21ff;
 export const CAVE_SHADOW = 0x00000055;
+
+export const STABLE_LIGHT = 0x253f76ff;
+export const STABLE_SHADOW = 0x00000055;
 
 export let ACTION_EXPRESSION_BG = '#e7aa4e';
 export const ACTION_EXPRESSION_EYE_COLOR = '#b17a00';
@@ -162,6 +165,8 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x9da6abff;
 		case TileType.Stone2:
 			return 0xa0a691ff;
+		case TileType.Grate:
+			return 0xa080808ff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

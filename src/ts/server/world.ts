@@ -43,6 +43,7 @@ import { updateTileIndices } from '../client/tileUtils';
 import { removeEntityFromRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
+import { createStableMap } from './maps/StableMap';
 import { updateMainMapSeason } from './maps/mainMap';
 
 interface MapSwitch {
@@ -925,6 +926,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			case 'island':
 				map = createIslandMap(world, true);
+				break;
+			case 'stable':
+				map = createStableMap(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);

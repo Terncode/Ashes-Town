@@ -1,2 +1,54 @@
-#### v0.0.1
-- Initial release
+#### v1.6.0
+- Placeholder
+
+#### v1.5.0
+- Added broken houses to main map
+- Added Overmare NPC to the Stable (currently no functionality)
+- Added Spritebot
+- Added triggers for out-of-bounds players to be teleported back to spawn
+- Added guns!
+- Added box of guns
+- Changed island house to new design
+- Changed sail to be worn out
+- Changed colors of clovers and bushes
+- /clovers has been replaced with /caps
+- Removed flowers
+- Removed Butterflies
+- Updated codebase to match PonyTown v0.54.0-alpha
+
+#### v1.4.1
+- Added PG-13 Russian server
+- 18+ Russian server will no longer show up for people under the age of 18.
+- Updated codebase to match PonyTown v0.53.2-alpha 
+
+#### v1.4.0
+- Added new Stable map! (WORK IN PROGRESS)
+- Changed cave back to normal
+- Changed cave entrance back to normal
+- Moved the stable door inside the cave
+- Changed the barrels to now glow
+- Changed pine tree colors to match theme
+- Changed water to be more gray
+- Fixed bugs that didn't get fixed in the last update
+- Fixed Discord not working for some users
+- Fixed gun/knife position, again!
+
+#### v1.3.1
+- Fixed cave rocks not having a transparent background
+- Fixed knife not being inside the pony's mouth
+- Fixed signs sometimes being transparent
+- Fixed water animations to match the color of the water itself
+- Changed color of "cave" water to green (testing for now)
+- Changed "cave" walls to match more of a vault/stable
+- Removed some "cave" objects to match vault/stable theme
+- Removed rails and mine-cart on main map
+
+#### v1.3.0
+- Updated Team Members section to include 2 new wonderful artists!
+- Updated the logo (again)
+- Added 1 new mane style
+- Added 1 new tail style
+- Added a new hat
+- Added another Pip-Buck model
+- New chat system! Thanks pixel.horse
+- Updated codebase to match PonyTown v0.53.1-alpha

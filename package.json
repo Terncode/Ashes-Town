@@ -1,6 +1,6 @@
 {
-  "name": "pony-town",
-  "version": "0.54.0",
+  "name": "phony-town",
+  "version": "1.6.0-alpha",
   "description": "A game of ponies building a town",
   "main": "pony-town.js",
   "scripts": {

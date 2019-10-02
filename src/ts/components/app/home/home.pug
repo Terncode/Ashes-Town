@@ -1,6 +1,6 @@
 div(*ngIf="!playing")
 	.text-center.heading
-		img.pixelart.home-logo(revSrc="images/logo-large.png" alt="pixel.horse")
+		img.pixelart.home-logo(revSrc="images/logo-large.png" alt="Phony Town")
 
 	.mx-auto.home-content
 		page-loader
@@ -18,6 +18,8 @@ div(*ngIf="!playing")
 				sign-in-box((signIn)="signIn($event)")
 
 			div(*ngIf="!!account")
+				.form-group
+					support-button
 				.form-group
 					discord-button
 					visit-pt-button

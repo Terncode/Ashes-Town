@@ -167,11 +167,11 @@ export function pickGift(client: IClient) {
 	holdItem(client.pony, entities.gift2.type);
 }
 
-export function pickClover(client: IClient) {
+export function pickCap(client: IClient) {
 	let count = 0;
-	updateAccountState(client.account, state => state.clovers = count = toInt(state.clovers) + 1);
+	updateAccountState(client.account, state => state.caps = count = toInt(state.caps) + 1);
 	saySystem(client, `${count} 🍀`);
-	holdItem(client.pony, entities.cloverPick.type);
+	holdItem(client.pony, entities.capPick.type);
 }
 
 export function pickEgg(client: IClient) {
@@ -223,7 +223,7 @@ export function checkNotCollecting(client: IClient) {
 	return !canPick;
 }
 
-export function positionClover(map: ServerMap) {
+export function positionCap(map: ServerMap) {
 	const patch = sample(findEntities(map, e => includes(patchTypes, e.type)));
 
 	if (patch && patch.bounds) {

@@ -540,6 +540,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async getDuplicateEntries(force: boolean) {
 		return await getDuplicateEntries(this.adminService.accounts.items, force);
 	}
+	@Method({ promise: true })
+	async resetSupporter(accountId: string) {
+		await Account.updateOne(
+			{ _id: accountId },
+			{ $unset: { supporter: 1, supporterTier: 1, supporterDeclinedSince: 1 } }).exec();
+	}
 	// other
 	@Method({ promise: true })
 	async getTimings(serverId: string) {

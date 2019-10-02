@@ -128,7 +128,7 @@ const commandActions = [
 	commandButtonAction('/roll', '🎲'),
 	commandButtonAction('/gifts', '🎁'),
 	commandButtonAction('/candies', '🍬'),
-	commandButtonAction('/clovers', '🍀'),
+	commandButtonAction('/caps', '🍀'),
 	commandButtonAction('/toys', '🎅'),
 	commandButtonAction('/eggs', '🥚'),
 ];
@@ -170,7 +170,7 @@ export function createDefaultButtonActions(): ButtonActionSlot[] {
 		{ action: expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Flat, Iris.Shocked, Iris.Shocked)) },
 		{ action: expressionButtonAction(createExpression(Eye.Neutral2, Eye.Neutral2, Muzzle.Flat, Iris.Right, Iris.Left)) },
 		{ action: getCommandAction('/roll') },
-		{ action: itemButtonAction(sprites.flower_2, 14) },
+		//{ action: itemButtonAction(sprites.flower_2, 14) },
 		{ action: itemButtonAction(sprites.apple_1, 5) },
 		{ action: itemButtonAction(sprites.pumpkin_default) },
 		{ action: itemButtonAction(sprites.tree_1, 2) },

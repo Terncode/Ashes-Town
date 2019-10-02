@@ -79,7 +79,8 @@ const enum TileTypeNumber {
 	SnowOnIce = 9,
 	Stone = 10,
 	Stone2 = 11,
-	Boat = 12,
+	Grate = 12,
+	Boat = 13,
 }
 
 const waterFrames: number[] = [
@@ -100,11 +101,12 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isCave = mapType === MapType.Cave;
+	const isStable = mapType === MapType.Stable;
 
-	const grassTiles = isCave ? sprites.caveTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassTiles = isCave ? sprites.caveTiles : isStable ?  sprites.stableTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
 	const grassPalette = grassTiles.palettes[isCave ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 3 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const waterPaletteIndex = isCave ? 3 : isStable ? 3 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
 
 	// indexes equal to TileTypeNumber values
@@ -161,6 +163,11 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 11
 			sprites: sprites.stone2Tiles.sprites,
 			palette: paletteManager.addArray(sprites.stone2Tiles.palettes[0]),
+		},
+		// grate
+		{ // 12
+			sprites: sprites.grateTiles.sprites,
+			palette: paletteManager.addArray(sprites.grateTiles.palettes[0]),
 		},
 	];
 }
@@ -371,6 +378,8 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Stone;
 		case TileType.Stone2:
 			return TileTypeNumber.Stone2;
+		case TileType.Grate:
+			return TileTypeNumber.Grate;
 		case TileType.Boat:
 			return TileTypeNumber.Boat;
 		case TileType.Grass:
@@ -550,6 +559,7 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_water_heightmap, TileTypeNumber.Water, -0.25, 0);
 	createTileHeightMaps(sprites.dirt_ice_heightmap, TileTypeNumber.Ice, -0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
+	createTileHeightMaps(sprites.dirt_stone_stable_height_map, TileTypeNumber.Grass, 0.2, 0);
 }
 
 const waterHeight = WATER_HEIGHT.map(toWorldZ);
@@ -578,7 +588,7 @@ export function getTileHeight(
 	if (
 		typeNumber === TileTypeNumber.Ice ||
 		typeNumber === TileTypeNumber.Water ||
-		(mapType === MapType.Cave && tileType === TileType.Grass)
+		(mapType === MapType.Cave || mapType === MapType.Stable && tileType === TileType.Grass)
 	) {
 		if (tileType !== TileType.WalkableWater && tileType !== TileType.WalkableIce) {
 			const heightMaps = tileHeightMaps.get(tileIndex);

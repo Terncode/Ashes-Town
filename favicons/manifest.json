@@ -1,10 +1,10 @@
 {
-	"name": "pixel.horse",
-	"short_name": "pixel.horse",
+	"name": "Phony Town",
+	"short_name": "Phony Town",
 	"start_url": "/",
 	"scope": "/",
-	"theme_color": "#5b6ee1",
-	"background_color": "#5b6ee1",
+	"theme_color": "#494949",
+	"background_color": "#494949",
 	"display": "standalone",
 	"icons": [
 		{

@@ -94,11 +94,11 @@ export const emojis: Emoji[] = [
 	['👑', 'crown'],
 	['💎', 'gem'],
 	['☘', 'shamrock', 'clover'],
-	['🍀', 'four_leaf_clover'],
+	['🍀', 'cap'],
 	['🍪', 'cookie'],
 
 	// animals
-	['🦋', 'butterfly'],
+	['🦋', 'spritebot'],
 	['🦇', 'bat'],
 	['🕷', 'spider'],
 	['👻', 'ghost'],

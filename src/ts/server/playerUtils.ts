@@ -326,6 +326,7 @@ export function playerCry(pony: ServerEntity, args = '') {
 }
 
 const fruitTypes = entities.fruits.map(f => f.type);
+const gunTypes = entities.guns.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -354,9 +355,22 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					}
 					break;
 				}
+				case InteractAction.GiveBottle: {
+					if (client.pony.options!.hold === entities.bottle.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.bottle.type);
+					}
+					break;
+				}
 				case InteractAction.GiveFruits: {
 					const index = fruitTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, fruitTypes[index % fruitTypes.length]);
+					break;
+				}
+				case InteractAction.GiveGuns: {
+					const index = gunTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, gunTypes[index % gunTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {

@@ -214,6 +214,9 @@ export const triggerBoat = registerMix(n('trigger-boat'),
 
 export const trigger3x1 = registerMix(n('trigger-3x1'),
 	mixTrigger(-48, 0, 96, 24, true));
+	
+export const triggerOops = registerMix(n('trigger-oops'),
+	mixTrigger(0, 0, 30, 100, true));
 
 // house
 
@@ -226,6 +229,19 @@ export const house = doodad(n('house'), sprites.house, 79, 186, 0,
 		collider(2, 0, 65, 3, true),
 	),
 	mixInteract(-35, -49, 32, 49, 3));
+	
+export const house_broken = doodad(n('house_broken'), sprites.house_broken, 55, 40, 0,
+	mixColliders(
+		collider(-55, 0, 15, 70, true),
+		collider(-20, 0, 40, 2, true),
+		collider(65, 0, 15, 70, true),
+	));
+	
+export const house_broken_front = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
+	mixColliders(
+		collider(-50, -2, 20, 3, true),
+		collider(15, -2, 45, 3, true),
+	));
 
 export const window1 = registerMix(n('window-1'),
 	mixDrawWindow(sprites.window_1, 21, 53, 0, 3, 0, 3, 1),
@@ -355,7 +371,7 @@ export const orange2 = collectable(n('orange-2'), sprites.orange_2, 0, orangePic
 
 export const pear = collectable(n('pear'), sprites.pear, 0, mixPickable(30, 48));
 
-export const banana = collectable(n('banana'), sprites.banana, 0, mixPickable(30, 44));
+export const banana = collectable(n('banana'), sprites.banana, 0, mixPickable(24, 44));
 
 const lemonPickable = mixPickable(31, 45);
 export const lemon = collectable(n('lemon'), sprites.lemon_1, 0, lemonPickable);
@@ -488,6 +504,41 @@ export const lanternOnWall = registerMix(n('lantern-on-wall'),
 export const lanternOnTable = registerMix(n('lantern-on-table'),
 	mixAnimation(sprites.lantern, 12, 4, 13 + 14, { lightSprite: lanternLightSprite }),
 	mixLight(0x916a32ff, 0, 0, 384, 288));
+	
+//neon lights
+
+const neonLight = WHITE;
+const mixNeonLight = mixLight(neonLight, 0, -50, 500, 300);
+
+export const neon1 = registerMix(n('neon-1'),
+	mixDraw(sprites.neon_1, 14, 3),
+	mixLightSprite(sprites.light_neon_1, WHITE, 13, 2),
+	mixNeonLight);
+	//mixColliderRounded(-7, -4, 16, 4, 1));
+
+export const neon2 = registerMix(n('neon-2'),
+	mixDraw(sprites.neon_2, 30, 13),
+	mixLightSprite(sprites.light_neon_2_3, WHITE, 29, 12),
+	mixNeonLight);
+	//mixColliderRounded(-7, -4, 16, 4, 1));
+
+export const neon3 = registerMix(n('neon-3'),
+	mixDraw(sprites.neon_3, -30, 13),
+	mixLightSprite(sprites.light_neon_2_3, WHITE, -31, 12),
+	mixNeonLight);
+	//mixColliderRounded(-7, -4, 16, 4, 1));
+	
+export const neon4 = registerMix(n('neon-4'),
+	mixDraw(sprites.neon_4, 26, 24),
+	mixLightSprite(sprites.light_neon_4, WHITE, 23, 21),
+	mixNeonLight);
+	//mixColliderRounded(-7, -4, 16, 4, 1));
+	
+export const neon5 = registerMix(n('neon-5'),
+	mixDraw(sprites.neon_5, -26, 24),
+	mixLightSprite(sprites.light_neon_5, WHITE, -27, 21),
+	mixNeonLight);
+	//mixColliderRounded(-7, -4, 16, 4, 1));
 
 export const candy = doodad(n('candy'), sprites.candy, 4, 2, 0,
 	mixInteract(-6, -6, 13, 13, 1.5));
@@ -657,11 +708,53 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 	base => base.interactRange = 20,
 	mixInteractAction(InteractAction.Toolbox),
 	mixFlags(EntityFlags.IgnoreTool));
+	
+//guns
 
-export const barrel = doodad(n('barrel'), sprites.barrel, 13, 27, 0,
-	mixColliderRounded(-12, -8, 24, 13, 5),
-	mixFlags(EntityFlags.Interactive),
-	base => base.interactRange = 3);
+export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(25, 42));
+export const magnum = collectable(n('44magnum'), sprites.gun_44magnum, 0, mixPickable(25, 41));
+export const ak = collectable(n('ak'), sprites.gun_ak, 0, mixPickable(25, 50));
+export const assultRifle = collectable(n('assult-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
+export const lilMac = collectable(n('lil-mac'), sprites.gun_lil_mac, 0, mixPickable(26, 42));
+export const redsAk = collectable(n('reds-ak'), sprites.gun_reds_ak, 0, mixPickable(19, 49));
+export const sheptat = collectable(n('sheptat'), sprites.gun_sheptat, 0, mixPickable(25, 41));
+export const thumper = collectable(n('thumper'), sprites.gun_thumper, 0, mixPickable(19, 49));
+export const shotgun = collectable(n('shotgun'), sprites.gun_shotgun, 0, mixPickable(17, 51));
+export const combatKnife = collectable(n('combat-knife'), sprites.combat_knife, 0, mixPickable(25, 42));
+
+export const boxGuns = doodad(n('box-guns'), sprites.box_guns, 16, 32, 0,
+	...boxParts,
+	mixInteractAction(InteractAction.GiveGuns));
+	
+export const guns = [
+	tenMm, magnum, ak, assultRifle, lilMac, redsAk, sheptat,
+	thumper, shotgun, combatKnife,
+];
+
+//weapons
+
+export const w1alienblaster = doodad(n('w1alienblaster'), sprites.weapons_agnarwest_alienblaster, 19, 5, 0,
+	mixPickable(20, 36));
+export const w1bottle = doodad(n('w1bottle'), sprites.weapons_agnarwest_bottle, 9, 2, 0,
+	mixPickable(28, 41));
+export const w1combatknifeblood = doodad(n('w1combatknifeblood'), sprites.weapons_agnarwest_combatknifeblood, 9, 2, 0,
+	mixPickable(27, 41));
+export const w1energyrifle = doodad(n('w1energyrifle'), sprites.weapons_agnarwest_energyrifle, 12, 4, 0,
+	mixPickable(21, 38));
+export const w1razor = doodad(n('w1razor'), sprites.weapons_agnarwest_razor, 10, 0, 0,
+	mixPickable(28, 40));
+	
+//barrel
+const barrelLight = 0xfcf803ff;
+const mixBarrelLight = mixLight(barrelLight, 0, 0, 130, 150);
+
+export const barrel = registerMix(n('barrel'),
+	mixDraw(sprites.barrel, 13, 27, 0),
+	mixLightSprite(sprites.light_barrel, 0xffff00ff, 13, 27),
+	mixBarrelLight,
+	mixColliderRounded(-12, -8, 24, 13, 5));
+	//mixFlags(EntityFlags.Interactive));
+	//base => base.interactRange = 3);
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0);
@@ -674,7 +767,11 @@ export const table1 = doodad(n('table-1'), sprites.table_1, 14, 34, 0, mixCollid
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 29, 0, mixColliderRect(-27, -21, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
 
-export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixFlags(EntityFlags.StaticY));
+//wall-map
+export const wallMap = registerMix(n('wall-map'),
+	mixDraw(sprites.wall_map, 20, 51, 0),
+	mixLightSprite(sprites.map_light, 0x00ff00ff, 20, 51),
+	mixFlags(EntityFlags.StaticY));
 
 export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, mixColliderRect(-15, -20, 30, 20));
 export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, mixColliderRect(-15, -20, 30, 20));
@@ -809,6 +906,11 @@ export const rock2B = doodad(n('rock-2b'), sprites.rock_2, 11, 11, 1,
 export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 	mixColliderRounded(-10, -4, 18, 5, 2, false),
 	rockMinimap);
+
+// other
+
+export const well = doodad(n('well'), sprites.well, 30, 67, 0,
+	mixColliderRect(-26, -20, 54, 30));
 
 // water rocks
 
@@ -1015,25 +1117,9 @@ export const raindrop = registerMix(n('raindrop'),
 
 export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
-// flowers
+// dead
 
-export const flower1 = decal(n('flower-1'), sprites.flower_1);
-export const flower2 = decal(n('flower-2'), sprites.flower_2);
-export const flower3 = decal(n('flower-3'), sprites.flower_3);
-
-export const flowerPatch1 = decal(n('flowers-1'), sprites.flower_patch1);
-export const flowerPatch2 = decal(n('flowers-2'), sprites.flower_patch2);
-export const flowerPatch3 = decal(n('flowers-3'), sprites.flower_patch3);
-export const flowerPatch4 = decal(n('flowers-4'), sprites.flower_patch4);
-export const flowerPatch5 = decal(n('flowers-5'), sprites.flower_patch5);
-export const flowerPatch6 = decal(n('flowers-6'), sprites.flower_patch6);
-export const flowerPatch7 = decal(n('flowers-7'), sprites.flower_patch7);
-
-export const flower3Pickable = decal(n('flower-3-pickable'), sprites.flower_3, 0,
-	mixInteract(-7, -3, 15, 15, 1.5));
-
-export const flowerPick = decal(n('flower-pick'), sprites.flower_pick, 0,
-	mixPickable(31, 39));
+export const deadPony = decal(n('dead-pony'), sprites.dead_pony);
 
 // clovers
 
@@ -1042,19 +1128,19 @@ export const clover2 = decal(n('clover-2'), sprites.clover_2);
 export const clover3 = decal(n('clover-3'), sprites.clover_3);
 export const clover4 = decal(n('clover-4'), sprites.clover_5);
 
-export const fourLeafClover = decal(n('four-leaf-clover'), sprites.clover_4, 0,
-	mixInteract(-7, -3, 15, 15, 1.5));
-
 export const cloverPatch3 = decal(n('clovers-3'), sprites.clover_patch3);
 export const cloverPatch4 = decal(n('clovers-4'), sprites.clover_patch4);
 export const cloverPatch5 = decal(n('clovers-5'), sprites.clover_patch5);
 export const cloverPatch6 = decal(n('clovers-6'), sprites.clover_patch6);
 export const cloverPatch7 = decal(n('clovers-7'), sprites.clover_patch7);
 
-export const cloverPick = doodad(n('clover-pick'), sprites.clover_mouth, 5, 0, 0,
+export const cap = decal(n('cap'), sprites.cap_cap, 0,
+	mixInteract(-7, -3, 15, 15, 1.5));
+
+export const capPick = doodad(n('cap-pick'), sprites.cap_mouth, 5, 0, 0,
 	mixPickable(29, 39));
 
-export const cloverPick2 = doodad(n('clover-pick-2'), sprites.clover_pick, 5, 0, 0,
+export const capPick2 = doodad(n('cap-pick-2'), sprites.cap_pick, 5, 0, 0,
 	mixPickable(31, 39));
 
 // autumn
@@ -1128,6 +1214,26 @@ export const giftPileInteractive = doodad(n('giftpile-5-interactive'), sprites.g
 	mixColliderRect(-19, -7, 42, 19),
 	mixFlags(EntityFlags.Interactive),
 	base => base.interactRange = 5);
+	
+//vending machine
+
+const vendingCollider = mixColliderRect(-18, -22, 32, 52);
+const vendingInteractive = mixInteract(-16, -32, 32, 36, 4);
+//const vendingInteractiveClose = mixInteract(-16, -32, 32, 36, 3);
+const vendingPickable = mixPickable(32, 72);
+const vendingParts = [vendingCollider, vendingInteractive, vendingPickable];
+
+export const vending = doodad(n('vending'), sprites.vending_2, 16, 32, 0,
+	...vendingParts);
+
+export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 16, 32, 0,
+	...vendingParts,
+	mixInteractAction(InteractAction.GiveBottle));
+	
+//bottle
+
+export const bottle = collectable(n('bottle'), sprites.bottle_1, 0, mixPickable(30, 50));
+export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 0, mixPickable(24, 44));
 
 // winter
 
@@ -1296,14 +1402,14 @@ export const boopSplashLeft = registerMix(n('boop-splash-left'),
 
 // critters
 
-export const butterfly = registerMix(n('butterfly'),
-	mixAnimation(sprites.butterfly, 8, 5, 50),
-	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
-
 export const firefly = registerMix(n('firefly'),
 	mixAnimation(sprites.firefly, 24, 4, 44),
 	mixLight(0x446a27ff, 0, 37, 128, 128), // 386a27, 83842a
 	mixLightSprite(sprites.firefly_light, WHITE, 2, 40),
+	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
+	
+export const spritebot = registerMix(n('spritebot'),
+	mixAnimation(sprites.spritebot, 50, 25, 100),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
 
 export const bat = registerMix(n('bat'),
@@ -1314,6 +1420,23 @@ export const spider = registerMix(n('spider'),
 	(base, options) => base.options = { height: 20, time: 0, ...options },
 	mixDrawSpider(sprites.spider, 2, 2),
 	mixFlags(EntityFlags.Critter));
+	
+// Overmare
+
+export const enum OvermareAnimation {
+	Stand = 0,
+	Blink = 1,
+}
+
+const overmareStand = [0];
+const overmareBlink = [0, 1, 2, 3, 4, 3, 2, 1, 0];
+
+export const overmare = registerMix(n('overmare'),
+	mixAnimation(sprites.overmare, 39, 30, 49, {
+		animations: [ overmareStand, overmareBlink]
+	}),
+	//mixFlags(EntityFlags.Interactive),
+	base => base.chatY = -5);
 
 // cat
 
@@ -1860,6 +1983,206 @@ export const caveFill = registerMix(n('cave-fill'),
 export const caveCover = registerMix(n('cave-cover'),
 	mixDraw(sprites.tile_none, 0, 24),
 	mixFlags(EntityFlags.StaticY));
+	
+// stable
+
+const stableTall = true;
+const stableCollider = mixColliderRect(-16, 0, 32, 24, stableTall);
+const stableColliderTop = mixColliderRect(-16, 0, 32, 24, stableTall);
+const stableColliderLeft = mixColliderRect(-18, 0, 24, 24, stableTall);
+const stableColliderRight = mixColliderRect(-16, 0, 34, 24, stableTall);
+const stableColliderTrimLeft = mixColliderRect(-16, 0, 0, 0, stableTall);
+const stableColliderTrimRight = mixColliderRect(16, 0, 0, 0, stableTall);
+
+const stableColor = 0x6a6f73ff;
+const stableExtra = mixMinimap(stableColor, rect(-1, 0, 1, 1));
+
+function stableOffset(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
+	return registerMix(name,
+		mixDrawSeasonal({
+			summer: { sprite, dx, dy, palette: 0 },
+			autumn: { palette: 1 },
+			winter: { palette: 2 },
+		}),
+		mixFlags(EntityFlags.StaticY),
+		...other);
+}
+
+function stable(name: string, sprite: PaletteRenderable, ...other: MixinEntity[]) {
+	return stableOffset(name, sprite, Math.floor((sprite.color!.w + sprite.color!.ox) / 2), sprite.color!.oy,
+		...other);
+}
+
+function stableDecal(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
+	return stableOffset(name, sprite, dx, dy, mixFlags(EntityFlags.Decal),
+		...other);
+}
+
+export const stableSW = stable(n('stable-sw'), sprites.stable_walls_sw,
+	mixColliders(
+		collider(-16, -3, 35, 24 * 2 + 7 + 25, stableTall),
+		...taperColliderNE(-16, 22 + 24 * 2 + 7, 32, 24, stableTall),
+	),
+	mixMinimap(stableColor, rect(-1, 0, 1, 4)));
+
+export const stableSE = stable(n('stable-se'), sprites.stable_walls_se,
+	mixColliders(
+		collider(-19, -3, 35, 24 * 2 + 7 + 25, stableTall),
+		...taperColliderNW(-16, 22 + 24 * 2 + 7, 32, 24, stableTall),
+	),
+	mixMinimap(stableColor, rect(-1, 0, 1, 4)));
+
+const stableSCollider = mixColliderRect(-16, -3, 32, 24 * 3 + 8, stableTall);
+
+export const stableS1 = stable(n('stable-s1'), sprites.stable_walls_s1,
+	stableSCollider,
+	mixMinimap(stableColor, rect(-1, 0, 1, 3)));
+
+export const stableS2 = stable(n('stable-s2'), sprites.stable_walls_s2,
+	stableSCollider,
+	mixMinimap(stableColor, rect(-1, 0, 1, 3)));
+
+export const stableS3 = stable(n('stable-s3'), sprites.stable_walls_s3,
+	stableSCollider,
+	mixMinimap(stableColor, rect(-1, 0, 1, 3)));
+
+export const stableSb = stable(n('stable-sb'), sprites.stable_walls_sb,
+	stableSCollider,
+	mixMinimap(stableColor, rect(-1, 0, 1, 3)));
+
+const stableNWColliders = mixColliders(...triangleColliderNW(0, 0, 21, 24, stableTall));
+const stableNEColliders = mixColliders(...triangleColliderNE(-22, 0, 21, 24, stableTall));
+
+const stableColliderTrimLeftBot = mixColliders(
+	collider(0, 0, 0, 0, stableTall),
+	...taperColliderNW(0, 0, 0, 0, stableTall),
+);
+
+const stableColliderTrimRightBot = mixColliders(
+	collider(0, 0, 0, 0, stableTall),
+	...taperColliderNE(0, 0, 0, 0, stableTall),
+);
+
+export const stableTopNW = stable(n('stable-top-nw'), sprites.stable_walls_top_nw, stableNWColliders, stableExtra);
+export const stableTopN = stable(n('stable-top-n'), sprites.stable_walls_top_n, stableColliderTop, stableExtra);
+export const stableTopNE = stable(n('stable-top-ne'), sprites.stable_walls_top_ne, stableNEColliders, stableExtra);
+export const stableTopW = stableOffset(n('stable-top-w'), sprites.stable_walls_top_w, 16, 0, stableColliderLeft, stableExtra);
+export const stableTopE = stable(n('stable-top-e'), sprites.stable_walls_top_e, stableColliderRight, stableExtra);
+export const stableTopSW = stable(n('stable-top-sw'), sprites.stable_walls_top_sw, stableCollider, stableExtra);
+export const stableTopSE = stable(n('stable-top-se'), sprites.stable_walls_top_se, stableCollider, stableExtra);
+
+export const stableTopS1 = stable(n('stable-top-s1'), sprites.stable_walls_top_s1, stableCollider, stableExtra);
+export const stableTopS2 = stable(n('stable-top-s2'), sprites.stable_walls_top_s2, stableCollider, stableExtra);
+export const stableTopS3 = stable(n('stable-top-s3'), sprites.stable_walls_top_s3, stableCollider, stableExtra);
+export const stableTopSb = stable(n('stable-top-sb'), sprites.stable_walls_top_sb, stableCollider, stableExtra);
+
+export const stableMidS1 = stable(n('stable-mid-s1'), sprites.stable_walls_mid_s1, stableCollider, stableExtra);
+export const stableMidS2 = stable(n('stable-mid-s2'), sprites.stable_walls_mid_s2, stableCollider, stableExtra);
+export const stableMidS3 = stable(n('stable-mid-s3'), sprites.stable_walls_mid_s3, stableCollider, stableExtra);
+export const stableMidSb = stable(n('stable-mid-sb'), sprites.stable_walls_mid_sb, stableCollider, stableExtra);
+
+export const stableMidSW1 = stable(n('stable-mid-sw1'), sprites.stable_walls_mid_sw1, stableCollider, stableExtra);
+export const stableMidSE1 = stable(n('stable-mid-se1'), sprites.stable_walls_mid_se1, stableCollider, stableExtra);
+export const stableMidSW2 = stable(n('stable-mid-sw2'), sprites.stable_walls_mid_sw2, stableCollider, stableExtra);
+export const stableMidSE2 = stable(n('stable-mid-se2'), sprites.stable_walls_mid_se2, stableCollider, stableExtra);
+
+export const stableBotS1 = stable(n('stable-bot-s1'), sprites.stable_walls_bot_s1, stableCollider, stableExtra);
+export const stableBotS2 = stable(n('stable-bot-s2'), sprites.stable_walls_bot_s2, stableCollider, stableExtra);
+export const stableBotS3 = stable(n('stable-bot-s3'), sprites.stable_walls_bot_s3, stableCollider, stableExtra);
+export const stableBotSb = stable(n('stable-bot-sb'), sprites.stable_walls_bot_sb, stableCollider, stableExtra);
+
+export const stableBotSW = stable(n('stable-bot-sw'), sprites.stable_walls_bot_sw, stableCollider, stableExtra);
+export const stableBotSE = stable(n('stable-bot-se'), sprites.stable_walls_bot_se, stableCollider, stableExtra);
+
+export const stableTopTrimLeft = stableDecal(
+	n('stable-top-trim-left'), sprites.stable_walls_top_trim_left, 16, 0, stableColliderTrimRight, mixOrder(1));
+export const stableMidTrimLeft = stableDecal(
+	n('stable-mid-trim-left'), sprites.stable_walls_mid_trim_left, 16, 0, stableColliderTrimRight, mixOrder(1));
+export const stableBotTrimLeft = stableDecal(
+	n('stable-bot-trim-left'), sprites.stable_walls_bot_trim_left, 16, 0, stableColliderTrimRightBot, mixOrder(1));
+
+export const stableTopTrimRight = stableDecal(
+	n('stable-top-trim-right'), sprites.stable_walls_top_trim_right, 16, 0, stableColliderTrimLeft);
+export const stableMidTrimRight = stableDecal(
+	n('stable-mid-trim-right'), sprites.stable_walls_mid_trim_right, 16, 0, stableColliderTrimLeft);
+export const stableBotTrimRight = stableDecal(
+	n('stable-bot-trim-right'), sprites.stable_walls_bot_trim_right, 16, 0, stableColliderTrimLeftBot);
+
+export const stableDecal1 = stableDecal(n('stable-decal-1'), sprites.stable_walls_decal_1, 14, 1, mixOrder(2));
+export const stableDecal2 = stableDecal(n('stable-decal-2'), sprites.stable_walls_decal_2, 14, 1, mixOrder(2));
+export const stableDecal3 = stableDecal(n('stable-decal-3'), sprites.stable_walls_decal_3, 16, -2, mixOrder(2));
+export const stableDecalL = stableDecal(n('stable-decal-l'), sprites.stable_walls_decal_l, 15, 1, mixOrder(2));
+export const stableDecalR = stableDecal(n('stable-decal-r'), sprites.stable_walls_decal_r, 16, 1, mixOrder(2));
+
+export const stableFill = registerMix(n('stable-fill'),
+	mixDraw(sprites.tile_none, 0, 0),
+	mixColliderRect(0, 0, 32, 24, true, true),
+	mixFlags(EntityFlags.StaticY));
+
+export const stableCover = registerMix(n('stable-cover'),
+	mixDraw(sprites.tile_none, 0, 24),
+	mixFlags(EntityFlags.StaticY));
+	
+//pipe
+
+export const pipe = doodad(n('pipe'), sprites.pipe, 4, 70, 0,
+	mixColliderRounded(-4, -4, 10, 4, 4),
+	mixFlags(EntityFlags.StaticY));
+	
+//Stable Doors
+/**
+export const stableDoorOpen = registerMix(n('stable-door-open'),
+	mixDraw(sprites.door_stable_open, 0, 0),
+	mixInteract(-32, -48, 65, 46, 3),
+	mixOrder(10));
+*/
+export const elevatorClosed = registerMix(n('elevator-closed'),
+	mixDraw(sprites.elevator_closed, 0, 0),
+	mixOrder(11));
+	
+//stable decals
+
+export const stabletec = decal(n('stabletec'), sprites.stabletec, 0);
+
+//stable stuff
+
+export const stableWall = doodad(n('stable-wall'), sprites.stable_wall, 48, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWallSingle = doodad(n('stable-wall-single'), sprites.stable_wall_single, 16, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableDoorOpen = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableDoorClosed = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWallBottom = doodad(n('stable-wall-bottom'), sprites.stable_wall_bottom, 0, 24, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 0, 24, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWallLeft = doodad(n('stable-wall-left'), sprites.stable_wall_left_angle, 16, 96, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+	
+export const stableWallRight = doodad(n('stable-wall-right'), sprites.stable_wall_right_angle, 16, 96, 0,
+	mixColliderRounded(0, 0, 0, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
+
 
 // stalactites
 
@@ -1985,6 +2308,13 @@ export const waterCrysta3 = registerMix(n('water-crystal-3'),
 	mixCrystalLight,
 	mixColliderRounded(-4, -4, 7, 5, 2, false),
 	mixFlags(EntityFlags.StaticY));
+	
+//stable
+
+export const stableEntrance = registerMix(n('stable-entrance'),
+	mixDraw(sprites.stable_entrance, 49, 0),
+	mixInteract(-32, -48, 65, 46, 3),
+	mixOrder(10));
 
 // mine
 
