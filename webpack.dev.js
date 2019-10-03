@@ -23,6 +23,7 @@ module.exports = merge(common, {
 		historyApiFallback: true,
 		publicPath: '/assets/scripts/',
 		stats: 'minimal',
+		disableHostCheck: true,
 	},
 	stats: 'minimal',
 	output: {

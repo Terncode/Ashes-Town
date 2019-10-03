@@ -129,7 +129,7 @@ character-preview {
 }
 
 .list-rules {
-	color: theme-color(danger) !important;
+	color: darken($primary, 10%) !important;
 	font-weight: 600;
 }
 

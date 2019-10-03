@@ -247,20 +247,20 @@ small.form-text {
 		margin-bottom: 1rem;
 		
 		.nav-link {
-			color: darken($body-color, 40%);
+			color: darken($body-color, 10%);
 			margin-right: 0.5rem;
 
 			&:hover {
-				background-color: rgba($body-bg, .5);
+				background-color: rgba($primary, .5);
 			}
 
 			&:focus {
-				box-shadow: 0 0 0 $btn-focus-width rgba($body-bg, .5);
+				box-shadow: 0 0 0 $btn-focus-width rgba($primary, .5);
 			}
 
 			&.active {
-				color: white;
-				background-color: $body-bg;
+				color: #00fa00;
+				background-color: darken($primary, 20%);
 			}
 		}
 	}

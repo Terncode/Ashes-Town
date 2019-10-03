@@ -1,17 +1,18 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-//import { random } from 'lodash';
+import { random } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-//import { OvermareAnimation } from '../../common/entities';
-//import { setEntityAnimation } from '../entityUtils';
+import { OvermareAnimation } from '../../common/entities';
+import { setEntityAnimation } from '../entityUtils';
 //import { holdItem } from '../playerUtils';
-//import { sayToAll } from '../chat';
+import { sayToAll } from '../chat';
+import * as ctrl from '../controllers';
 
 import {
 	createSignWithText
@@ -28,17 +29,17 @@ export function createStableMap(world: World): ServerMap {
 	deserializeMap(map, mapData);
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-/*
+
 //Overmare
 const addOvermare = (x: number, y: number) => {
 		const entity = add(entities.overmare(x, y));
-		let delay = 1;
+		let delay = 5;
 		let boopDelay = 5;
 
 		entity.boopY = -0.1;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'ðŸ˜ ', 'ðŸ˜ ', MessageType.Thinking, {}), 500);
+				setTimeout(() => sayToAll(entity, 'oco', 'oco', MessageType.Thinking, {}), 500);
 				boopDelay = random(5, 10, true);
 			}
 		};
@@ -48,50 +49,81 @@ const addOvermare = (x: number, y: number) => {
 			boopDelay -= delta;
 
 			if (delay < 0) {
-				sayToAll(entity, 'meow', 'meow', MessageType.System, {});
 				const rand = Math.random();
 
 				if (rand < 0.1) {
-					sayToAll(entity, 'meow', 'meow', MessageType.System, {});
+					sayToAll(entity, 'Hello there, welcome to stable 49!', 'hello', MessageType.System, {});
+					setEntityAnimation(entity, OvermareAnimation.Stand);
 					delay = random(2, 4, true);
-				} else if (rand < 0.5) {
-					sayToAll(entity, 'meow', 'meow', MessageType.System, {});
+				} else if (rand < 0.2) {
+					sayToAll(entity, 'We are still under construction, thanks for understanding!', 'construction', MessageType.System, {});
+					setEntityAnimation(entity, OvermareAnimation.Stand);
+					delay = random(2, 4, true);
+				} else {
 					setEntityAnimation(entity, OvermareAnimation.Blink);
 					delay = random(2, 4, true);
 				}
 			}
 		};
 	};
-	addOvermare(6.5, 27);
-*/
-	add(entities.stableWall (30.5, 28));
+	addOvermare(30.125, 31);
+
+	add(entities.stableWallBottom (29, 44));
+	add(entities.stableWallBottom (29, 45));
+	add(entities.stableWallBottom (29, 46));
+	add(entities.stableWallBottom (29, 47));
+	add(entities.stableWallBottom (29, 48));
+	add(entities.stableWallBottom (29, 49));
+	add(entities.stableWallBottom (29, 50));
+	add(entities.stableWallBottom (29, 51));
+	add(entities.stableWallBottom (29, 52));
+	add(entities.stableWallBottom (29, 53));
+	add(entities.stableWallBottom (29, 54));
+	add(entities.stableWallBottom (29, 55));
+	add(entities.stableWallBottom (29, 56));
+	add(entities.stableWallBottom (25.90625, 44));
+	add(entities.stableWallBottom (25.90625, 45));
+	add(entities.stableWallBottom (25.90625, 46));
+	add(entities.stableWallBottom (25.90625, 47));
+	add(entities.stableWallBottom (25.90625, 48));
+	add(entities.stableWallBottom (25.90625, 49));
+	add(entities.stableWallBottom (25.90625, 50));
+	add(entities.stableWallBottom (25.90625, 51));
+	add(entities.stableWallBottom (25.90625, 52));
+	add(entities.stableWallBottom (25.90625, 53));
+	add(entities.stableWallBottom (25.90625, 54));
+	add(entities.stableWallBottom (25.90625, 55));
+	add(entities.stableWallBottom (25.90625, 56));
+
+	add(entities.stableWallNoCover (30.5, 28));
 	add(entities.stableWallBottom (29, 30));
 	add(entities.stableWallBottom (29, 29));
 	add(entities.stableWallBottom (29, 31));
-	add(entities.stableWall (36.5, 28));
-	add(entities.stableWall (33.5, 28));
-	add(entities.stableWallLeft (38.5, 31));
+	add(entities.stableWallNoCover (36.5, 28));
+	add(entities.stableWallNoCover (33.5, 28));
+	add(entities.stableWallLeftNoCover (38.5, 31));
 	add(entities.stableWallBottom (38, 27));
 	add(entities.stableWallBottom (38, 26));
-	add(entities.stableWallSingle (39.5, 31));
+	add(entities.stableWallSingleNoCover (39.5, 31));
 	
-	add(entities.stableWallSingle (40.5, 31));
+	add(entities.stableWallSingleNoCover (40.5, 31));
 	add(entities.stableWallTop (41, 29));
 	add(entities.stableWallBottom (41, 30));
 	add(entities.stableWallBottom (41, 31));
-	add(entities.stableWallSingle (22.5, 34));
-	add(entities.stableWall (24.5, 34));
-	add(entities.stableWallSingle (26.5, 34));
-	add(entities.stableWallSingle (27.5, 34));
-	add(entities.stableWindow (31.5, 35));
+	add(entities.stableWallSingleNoCover (22.5, 34));
+	add(entities.stableWall (24.5, 43));
+	add(entities.stableWallNoCover (24.5, 34));
+	add(entities.stableWallSingleNoCover (26.5, 34));
+	add(entities.stableWallSingleNoCover (27.5, 34));
 	add(entities.stableWallBottom (29, 36));
 	add(entities.stableWallBottom (29, 39));
-	add(entities.stableWallSingle (29.5, 35));
+	add(entities.stableWallLeft (29.5, 35));
 	add(entities.stableWallBottom (29, 32));
-	add(entities.stableWallSingle (28.5, 34));
+	add(entities.stableWallSingleNoCover (28.5, 34));
 	add(entities.stableDoorOpen (37.5, 35));
-	add(entities.stableWindow (34.5, 35));
 	add(entities.stableWallSingle (39.5, 35));
+	
+	add(entities.stableWindowBig (33, 35));
 	
 	add(entities.stableWallBottom (41, 39));
 	add(entities.stableWallBottom (41, 38));
@@ -112,11 +144,11 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (15, 39));
 	add(entities.stableWallBottom (15, 38));
 	add(entities.stableWallBottom (15, 37));
-	add(entities.stableWallSingle (15.5, 36));
-	add(entities.stableWallRight (16.5, 36));
+	add(entities.stableWallSingleNoCover (15.5, 36));
+	add(entities.stableWallRightNoCover (16.5, 36));
 	add(entities.stableWallTop (16.90625, 32));
-	add(entities.stableWallSingle (17.5, 34));
-	add(entities.stableWallSingle (21.5, 34));
+	add(entities.stableWallSingleNoCover (17.5, 34));
+	add(entities.stableWallSingleNoCover (21.5, 34));
 	add(entities.stableWallBottom (29, 40));
 	add(entities.stableDoorOpen (27.5, 43));
 	
@@ -133,22 +165,52 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (41, 43));
 	add(entities.stableWallBottom (41, 44));
 	add(entities.stableWallBottom (41, 45));
+	
+	add(entities.neon1 (30.5, 28.125));
+	add(entities.neon1 (33.5, 28.125));
+	add(entities.neon1 (36.5, 28.125));
+	add(entities.neon1 (39.5, 31.125));
+	add(entities.neon1 (21.5, 34.125));
+	add(entities.neon1 (16, 36.125));
+	add(entities.neon1 (24.5, 34.125));
+	add(entities.neon1 (27.5, 34.125));
+	add(entities.neon1 (40, 35.125));
+	add(entities.neon2 (16.03125, 40.5833));
+	add(entities.neon2 (26.9375, 48));
+	add(entities.neon2 (26.9375, 53));
+	add(entities.neon2 (33.03125, 43.75));
+	add(entities.neon3 (27.90625, 48));
+	add(entities.neon3 (27.90625, 53));
+	add(entities.neon3 (39.90625, 41.75));
+	add(entities.xmasLight (36.3125, 33.5));
+	add(entities.xmasLight (38.75, 32.3333));
+	add(entities.xmasLight (28.75, 40.41666));
+	add(entities.xmasLight (26.3125, 41.5));
+	
 
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	//signs
-	//add(entities.stabletec(34.53, 37.33));
-	//add(entities.stabletec(32, 0.333));
-	//add(createSignWithText(11.65, 21.12, 'Coming Soon', '      Floor 2\n[under construction]', entities.sign));
+	add(entities.stabletec(24.5, 35.5));
+	add(entities.stabletec(33.5, 29.5));
+	add(createSignWithText(20.125, 34.125, 'Coming Soon', '      Floor 2\n[under construction]', entities.sign));
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 
 	//neon lights
 	
 	//door
-	add(entities.stableElevatorClosed(18, 31));
+	add(entities.stableElevatorClosed(19.5, 34));
 
 	//pipes
-	//add(entities.pipe(6.406, 3.291));
+	add(entities.pipe(17.4375, 34.125));
+	add(entities.pipe(40.4375, 31.125));
+	
+	//vending
+	add(entities.vendingSparkle(30.46875, 28.5));
+	
+	const ctrls = map.controllers;
+
+	ctrls.push(new ctrl.UpdateController(map));
 	
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

@@ -14,7 +14,7 @@
 	font-size: 24px;
 
 	> fa-icon, > .fa-icon {
-		color: white;
+		color: #00e000;
 		filter: drop-shadow(0 0 1px #000);
 	}
 
@@ -22,13 +22,13 @@
 		pointer-events: none;
 
 		> fa-icon, > .fa-icon {
-			color: #ddd;
+			color: #00fa00;
 		}
 	}
 
 	&:hover {
 		> fa-icon, > .fa-icon {
-			color: #ddd;
+			color: #00fa00;
 			filter: drop-shadow(0 0 2px #000);
 		}
 	}

@@ -1,7 +1,7 @@
 // bootstrap
 
-$primary: #ca7e4e;
-$secondary: #6c757d;
+$primary: #4eb626;
+$secondary: #6c7d6f;
 $default: #fafafa;
 $success: #5cb85c;
 $info: #3ab7da;
@@ -19,9 +19,9 @@ $forbidden: #a131e2;
 $safe: #5a8f5a;
 $unsafe: #d25757;
 
-$border-color: #555;
-$focus-color: #50a5ff;
-$headers-color: #ddbb74;
+$border-color: #005500;
+$focus-color: #50ff53;
+$headers-color: #74dd7d;
 $grass-color: #90ee90;
 
 $friends-color: #40bf19;
@@ -80,22 +80,15 @@ $enable-print-styles: false;
 $spacer: 16px;
 
 // body
-body {
-	background: -moz-radial-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,1) 125%), url('/images/bg.png') repeat, #000;
-	background-size: auto, 256px;
-	background: -webkit-gradient(radial, center center, 340, center center, 800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))), url('/images/bg.png') repeat, #000;
-	background-size: auto, 256px;
-}
-$body-bg: #333;
-$body-color: #eee;
-
+$body-bg: #000300;
+$body-color: lighten($primary, 10%);
 $inverse-bg: #eee;
 $inverse-color: #444;
 
-$dark-bg: darken($body-bg, 7%);
+$dark-bg: #212420;
 
 // links
-$link-color: #d88856;
+$link-color: #56d861;
 $link-hover-color: lighten($link-color, 15%);
 
 // fonts
@@ -104,8 +97,8 @@ $font-size: 14px;
 
 $headings-font-weight: 600;
 
-$text-muted: #9C9C9C;
-$text-smuted: #ccc;
+$text-muted: darken($primary, 3%);
+$text-smuted: darken($primary, 10%);
 
 $hr-border-color: $border-color;
 
@@ -150,7 +143,7 @@ $dropdown-link-disabled-color: #a6acb1;
 
 // forms
 $input-bg: #222;
-$input-color: #ddd;
+$input-color: #00ff00;
 $input-disabled-bg: lighten($input-bg, 5%);
 $input-disabled-color: darken($input-color, 35%);
 $input-border-color: $border-color;
@@ -163,7 +156,7 @@ $custom-control-indicator-checked-bg: $secondary;
 $custom-control-indicator-checked-disabled-bg: rgba($secondary, .5);
 $custom-control-label-disabled-color: $text-muted;
 $custom-control-indicator-active-bg: rgba($secondary, .6);
-$custom-control-indicator-checked-color: white;
+$custom-control-indicator-checked-color: primary;
 $custom-control-indicator-bg-size: 65% 65%;
 $custom-control-indicator-border-color: $border-color;
 

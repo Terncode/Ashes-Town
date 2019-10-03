@@ -21,15 +21,15 @@ b, strong, th {
 }
 
 ::-webkit-scrollbar-thumb {
-	background: lighten($body-bg, 7%);
+	background: lighten($primary, 10%);
 	border-radius: 3px;
 
 	&:hover {
-		background: lighten($body-bg, 12%);
+		background: lighten($primary, 10%);
 	}
 
 	&:active {
-		background: lighten($body-bg, 17%);
+		background: lighten($primary, 20%);
 	}
 }
 
