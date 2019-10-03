@@ -80,6 +80,10 @@ $enable-print-styles: false;
 $spacer: 16px;
 
 // body
+body {
+	background: -webkit-gradient(radial, center center, 240, center center, 1800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))), url('/images/bg.png') repeat, #000;
+	background-size: auto, 256px;
+}
 $body-bg: #000300;
 $body-color: lighten($primary, 10%);
 $inverse-bg: #eee;

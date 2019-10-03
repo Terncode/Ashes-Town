@@ -26,9 +26,15 @@ export const CREDITS: Credit[] = [
 	// },
 	{
 		name: 'NightlyH',
-		title: 'Programmer / Moderator',
+		title: 'Programmer / Moderator / Owner',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
+	},
+	{
+		name: '3aHo3a',
+		title: 'Artist / Moderator / Owner',
+		avatarIndex: 3,
+		links: ['']
 	},
 	{
 		name: 'Nova',
