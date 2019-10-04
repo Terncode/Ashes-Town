@@ -933,7 +933,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'grate', 'elevated-dirt',
+	'stone', 'stone-2', 'elevated-dirt', 'grate',
 ];
 
 export const houseTiles = [
