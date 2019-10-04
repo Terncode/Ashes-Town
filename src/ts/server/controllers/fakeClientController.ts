@@ -28,7 +28,7 @@ export class FakeClientsController implements Controller {
 		if (this.initialized)
 			return;
 
-		times(1, async i => {
+		times(1000, async i => {
 			try {
 				const name = `perf-${i}`;
 				const account = await Account.findOne({ name }).exec();

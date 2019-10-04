@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow,
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -31,12 +31,12 @@ import {
 import { roundPosition, roundPositionXMidPixel, roundPositionYMidPixel } from '../common/positionUtils';
 import { logger } from './logger';
 import { updateCamera, centerCameraOn } from '../common/camera';
-import { timingStart, timingEnd } from './timing';
+import { timingStart, timingEnd, timingUpdate } from './timing';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { getEntityTypeName } from '../common/entities';
 import { toFriendOnline, toFriendOffline, FriendsService } from './services/friends';
 // import { Pool, createPool } from './pool';
-import { isStaticCollision, getCollisionStats, fixCollision, updatePosition } from '../common/collision';
+import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
 import { HidingService } from './services/hiding';
 import { generateRegionCollider } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
@@ -45,6 +45,7 @@ import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
 import { updateMainMapSeason } from './maps/mainMap';
+import { updateWorldPerfStats } from './worldPerfStats';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -136,6 +137,13 @@ export class World {
 		for (const controller of map.controllers) {
 			if (controller.toggleWall) {
 				controller.toggleWall(x, y, type);
+			}
+		}
+	}
+	removeWalls(map: ServerMap) {
+		for (const controller of map.controllers) {
+			if (controller.removeWalls) {
+				controller.removeWalls();
 			}
 		}
 	}
@@ -281,7 +289,15 @@ export class World {
 		}
 	}
 	update(delta: number, now: number) {
+		const statsStart = counterNow();
+		let movingEntities = 0;
+		let regionsCount = 0;
+		let mapsCount = 0;
+		let controllersCount = 0;
+
 		const started = Date.now();
+
+		timingUpdate();
 
 		timingStart('world.update()');
 
@@ -292,22 +308,13 @@ export class World {
 		const nowSeconds = now / 1000;
 		const deltaSeconds = delta / 1000;
 
-		timingStart('update tiles');
+		timingStart('update tiles and colliders');
 		for (const map of this.maps) {
 			if (!map.dontUpdateTilesAndColliders) {
 				for (const region of map.regions) {
 					if (region.tilesDirty) {
 						updateTileIndices(region, map);
 					}
-				}
-			}
-		}
-		timingEnd();
-
-		timingStart('update colliders');
-		for (const map of this.maps) {
-			if (!map.dontUpdateTilesAndColliders) {
-				for (const region of map.regions) {
 					if (region.colliderDirty) {
 						generateRegionCollider(region, map);
 					}
@@ -318,7 +325,10 @@ export class World {
 
 		timingStart('update positions');
 		for (const map of this.maps) {
+			++mapsCount;
 			for (const region of map.regions) {
+				++regionsCount;
+
 				// TODO: update only moving entities, separate list of movingEntities
 				for (const entity of region.movables) {
 					// TODO: make sure timestamp is initialized if entity is moving
@@ -326,9 +336,8 @@ export class World {
 
 					if (delta > 0) {
 						if (entity.vx !== 0 || entity.vy !== 0) {
-							timingStart('updatePosition()');
+							++movingEntities;
 							updatePosition(entity, delta, map);
-							timingEnd();
 						}
 
 						entity.timestamp = nowSeconds;
@@ -354,6 +363,7 @@ export class World {
 
 		for (const map of this.maps) {
 			for (const controller of map.controllers) {
+				++controllersCount;
 				controller.update(deltaSeconds, nowSeconds);
 			}
 		}
@@ -371,15 +381,15 @@ export class World {
 		timingEnd();
 
 		timingStart('timeoutEntityExpression + inTheAirDelay');
-		for (const { pony } of this.clients) {
+		for (const client of this.clients) {
 			// timeout expressions
-			if (pony.exprTimeout && pony.exprTimeout < now) {
-				setEntityExpression(pony, undefined); // NOTE: creates updates
+			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
+				setEntityExpression(client.pony, undefined); // NOTE: creates updates
 			}
 
 			// count down in-the-air delay
-			if (pony.inTheAirDelay !== undefined && pony.inTheAirDelay > 0) {
-				pony.inTheAirDelay -= deltaSeconds;
+			if (client.pony.inTheAirDelay !== undefined && client.pony.inTheAirDelay > 0) {
+				client.pony.inTheAirDelay -= deltaSeconds;
 			}
 		}
 		timingEnd();
@@ -413,9 +423,7 @@ export class World {
 				totalSays += saysQueue.length;
 
 				setupTiming(client);
-				timingStart('client.update()');
 				client.update(unsubscribes, subscribes, updateBuffer, regionUpdates, saysQueue);
-				timingEnd();
 				clearTiming(client);
 
 				resetClientUpdates(client);
@@ -431,17 +439,16 @@ export class World {
 		}
 		timingEnd();
 
-		const { isCollidingCount, isCollidingObjectCount } = getCollisionStats();
-
-		timingStart(`adds [${clientsWithAdds}]\n` +
-			`updates [${clientsWithUpdates}]\n` +
-			`says [${totalSays} / ${clientsWithSays}]\n` +
-			`sockets [${this.socketStatsText()}]\n` +
-			`collisions [${isCollidingObjectCount} / ${isCollidingCount}]`);
+		timingStart(`cleanupOfflineClients`);
 		this.cleanupOfflineClients();
 		timingEnd();
 
 		timingEnd();
+
+		const { sent, received, sentPackets, receivedPackets } = this.socketStats.stats();
+		updateWorldPerfStats(statsStart, this.clients.length, movingEntities, regionsCount, mapsCount, this.joinQueue.length,
+			controllersCount, clientsWithAdds, clientsWithUpdates, clientsWithSays, totalSays,
+			sent, received, sentPackets, receivedPackets);
 	}
 	sparseUpdate(now: number) {
 		timingStart('world.sparseUpdate()');
@@ -540,11 +547,6 @@ export class World {
 		timingEnd();
 
 		timingEnd();
-	}
-	private socketStatsText() {
-		const { sent, received, sentPackets, receivedPackets } = this.socketStats.stats();
-		return `sent: ${(sent / 1024).toFixed(2)} kb (${sentPackets}), ` +
-			`recv: ${(received / 1024).toFixed(2)} kb (${receivedPackets})`;
 	}
 	updatesStats() {
 		timingStart('updatesStats()');
