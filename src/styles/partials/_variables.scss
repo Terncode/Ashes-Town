@@ -2,7 +2,7 @@
 
 $primary: #4eb626;
 $secondary: #6c7d6f;
-$default: #fafafa;
+$default: #373b37;
 $success: #5cb85c;
 $info: #3ab7da;
 $warning: #df871c;
@@ -140,10 +140,13 @@ $btn-padding-x-xs: 5px;
 $btn-padding-y-xs: 1px;
 $font-size-xs: 0.858rem;
 $line-height-xs: 17px;
-$btn-default-color: #333;
+$btn-default-color: lighten($primary, 10%);
 
 // dropdown
 $dropdown-link-disabled-color: #a6acb1;
+$dropdown-link-color: lighten($primary, 10%);
+$dropdown-link-hover-bg: lighten($default, 5%);
+$dropdown-bg: $default;
 
 // forms
 $input-bg: #222;
@@ -160,7 +163,7 @@ $custom-control-indicator-checked-bg: $secondary;
 $custom-control-indicator-checked-disabled-bg: rgba($secondary, .5);
 $custom-control-label-disabled-color: $text-muted;
 $custom-control-indicator-active-bg: rgba($secondary, .6);
-$custom-control-indicator-checked-color: primary;
+$custom-control-indicator-checked-color: $primary;
 $custom-control-indicator-bg-size: 65% 65%;
 $custom-control-indicator-border-color: $border-color;
 
