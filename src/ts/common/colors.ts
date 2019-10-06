@@ -51,7 +51,7 @@ export const FAR_COLOR = colorFromHSVA(0, 0, 0.8, 1);
 export const GRASS_COLOR = 0x90ee90ff;
 export const HEARTS_COLOR = 0xf15f9dff;
 
-export const CAVE_LIGHT = 0x090c21ff;
+export const CAVE_LIGHT = 0x090c21ff; // 0x253f76ff;
 export const CAVE_SHADOW = 0x00000055;
 
 export const STABLE_LIGHT = 0xaea394ff;

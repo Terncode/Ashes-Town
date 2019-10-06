@@ -546,7 +546,6 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			{ _id: accountId },
 			{ $unset: { supporter: 1, supporterTier: 1, supporterDeclinedSince: 1 } }).exec();
 	}
-	// other
 	@Method({ promise: true })
 	async getTimings(serverId: string) {
 		const server = getServer(serverId);

@@ -6,6 +6,7 @@ export interface AppConfig {
 	twitterLink?: string;
 	discordLink?: string;
 	contactEmail?: string;
+	contactDiscord?: string;
 	port: number;
 	adminPort?: number;
 	host: string;

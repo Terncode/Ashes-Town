@@ -498,13 +498,21 @@ export class AdminModel {
 			.then(() => this.updateState())
 			.catch(this.handleError);
 	}
+	// other
+	getTimings(server: string) {
+		return this.server.getTimings(server)
+			.catch(this.handleError);
+	}
 	resetSupporter(accountId: string) {
 		return this.server.resetSupporter(accountId)
 			.catch(this.handleError);
 	}
-	// other
-	getTimings(server: string) {
-		return this.server.getTimings(server)
+	setTimingEnabled(server: string, isEnabled: boolean) {
+		return this.server.setTimingEnabled(server, isEnabled)
+			.catch(this.handleError);
+	}
+	getWorldPerfStats(server: string) {
+		return this.server.getWorldPerfStats(server)
 			.catch(this.handleError);
 	}
 	teleportTo(accountId: string) {

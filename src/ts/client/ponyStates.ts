@@ -111,6 +111,7 @@ transition(flying, hovering, { exitAfter: 0, keepTime: true });
 
 transition(boopingSwimming, swimming);
 transition(swimming, boopingSwimming, { exitAfter: 0 });
+
 transition(booping, standing);
 transition(standing, booping, { exitAfter: 0 });
 transition(boopingSitting, sitting);
