@@ -18,3 +18,4 @@ node_modules/
 /assets/images/pony2a.png
 
 /config.json
+*.bak
