@@ -313,18 +313,6 @@ Tools are accessible at `<base_url>/tools/` (only available in dev mode or when 
 - `src/ts/server/start.ts:35` - adding custom map to the world
 - `src/ts/server/map/customMap.ts` - commented introduction to customizing maps
 
-## Repo quirks and notes
-
-### `sprites.ts`
-
-Due to an issue with the build system, an old copy of `src/ts/generated/sprites.ts` is shipped with this repository. In order to prevent Git from seeing changes to this file from local builds and warning you about them when changing branches or pulling new changes, you can use the following command:
-
-```bash
-git update-index --assume-unchanged src/ts/generated/sprites.ts
-```
-
-Read more about it [here](https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository).
-
 ### Adding assets
 
 1. Edit sprites (`assets-source` folder)
