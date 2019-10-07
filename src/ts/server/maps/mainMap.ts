@@ -1215,7 +1215,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		const donateX = 64, donateY = 79;
 		add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
-		add(entities.boxGifts(donateX + 0.1, donateY + 1.2)).interact = donateGift;
 
 		const xmasTreeY = 49.5, xmasTreeX = 40.25;
 		addXmasTree(33 + xmasTreeX, 24 + xmasTreeY);

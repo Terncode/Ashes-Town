@@ -46,19 +46,43 @@ export const CREDITS: Credit[] = [
 		name: 'Electron',
 		title: 'Artist',
 		avatarIndex: 2,
-		links: ['']
+		links: ['https://twitter.com/FR_Electron49']
+	},
+	{
+		name: 'Cooper',
+		title: 'Moderator',
+		avatarIndex: 4,
+		links: ['https://twitter.com/btw_incorrupted']
 	}
 ];
 
 export const CONTRIBUTORS: Contributors[] = [
 	{
-		group: 'Programmers',
+		group: 'Raider hairstyle (#34) ,tailstyle (#32) & Chest jacket (#6)',
+		contributors: [
+			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
+		],
+	},
+	{
+		group: 'Weapons - alien blaster, blood-nap, cola bottle, energy rifle, figaro',
+		contributors: [
+			{ name: 'Agnar West', links: ['https://twitter.com/AgnarWest'] },
+		],
+	},
+	{
+		group: 'Box with a password',
+		contributors: [
+			{ name: 'NightSong Dreams#3631 Discord ID — 529523914993434624' },
+		],
+	},
+	{
+		group: 'PT Programmers',
 		contributors: [
 			{ name: 'Industrialice' },
 		],
 	},
 	{
-		group: 'Artists',
+		group: 'PT Artists',
 		contributors: [
 			{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
 			{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },

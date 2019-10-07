@@ -223,7 +223,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -297,6 +297,30 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// temp front layer hat test
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 23) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
 		hatOffset = zeroPoint;
 	}
 
@@ -639,12 +663,20 @@ export function drawHead(
 	}
 
 	const skipTopAndFrontMane = info.headAccessory !== undefined && info.headAccessory.type === 20;
+	const skipTopAndFrontMane21 = info.headAccessory !== undefined && info.headAccessory.type === 21;
+	const skipTopAndFrontMane22 = info.headAccessory !== undefined && info.headAccessory.type === 22;
+	const skipTopAndFrontMane23 = info.headAccessory !== undefined && info.headAccessory.type === 23;
+	const skipTopAndFrontMane24 = info.headAccessory !== undefined && info.headAccessory.type === 24;
+	const skipTopAndFrontMane25 = info.headAccessory !== undefined && info.headAccessory.type === 25;
+	const skipTopAndFrontMane26 = info.headAccessory !== undefined && info.headAccessory.type === 26;
+	const skipTopAndFrontMane27 = info.headAccessory !== undefined && info.headAccessory.type === 27;
+	const skipTopAndFrontMane28 = info.headAccessory !== undefined && info.headAccessory.type === 28;
 
 	if (draw(options, NoDraw.FrontMane)) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane) {
+	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 
@@ -681,9 +713,10 @@ export function drawHead(
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
 	}
 
-	if (draw(options, NoDraw.FrontMane) && !skipTopAndFrontMane) {
+	if (draw(options, NoDraw.FrontMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28) {
 		drawSet(batch, sprites.frontManes, info.mane, x, y + maneOffsetY, WHITE);
 	}
+
 
 	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);

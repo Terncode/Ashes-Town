@@ -660,7 +660,7 @@ export const directionSignDownsRight = times(5, i => registerMix(n(`direction-si
 
 const boxCollider = mixColliderRect(-17, -22, 35, 22);
 const boxInteractive = mixInteract(-16, -32, 32, 36, 4);
-const boxInteractiveClose = mixInteract(-16, -32, 32, 36, 3);
+//const boxInteractiveClose = mixInteract(-16, -32, 32, 36, 3);
 const boxPickable = mixPickable(32, 72);
 const boxParts = [boxCollider, boxInteractive, boxPickable];
 
@@ -671,17 +671,9 @@ export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 3
 	...boxParts,
 	mixInteractAction(InteractAction.GiveLantern));
 
-export const boxBaskets = doodad(n('box-baskets'), sprites.box_baskets, 16, 32, 0,
-	...boxParts);
-
 export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveFruits));
-
-export const boxGifts = doodad(n('box-gifts'), sprites.box_gifts, 16, 32, 0,
-	boxCollider,
-	boxInteractiveClose,
-	boxPickable);
 
 const toolboxParts = [
 	mixColliderRect(-15, -10, 30, 10),
@@ -1103,7 +1095,7 @@ export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 // dead
 
-export const deadPony = decal(n('dead-pony'), sprites.dead_pony);
+export const deadPony = decal(n('dead-pony'), sprites.skeleton);
 
 // clovers
 

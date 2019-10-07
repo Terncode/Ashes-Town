@@ -1,5 +1,23 @@
 #### v1.6.0
-- Placeholder
+- Added 3aHo3a to the team!
+- Added Cooper to the team!
+- Added vending machine
+- Added more weapons
+- Added 2 new mane styles
+- Added 1 new tail style
+- Added 2 new chest accessories
+- Added 1 new back accessory
+- Added 8 new head accessories
+- Added Campfire
+- Added various house decor items
+- Changed some of the trees with better dead sprites
+- Changed the stable map to reflect an actual stable design
+- Changed the game UI to reflect a Pip-Buck / Terminal
+- Updated the Overmare NPC to have working animations / dialogue
+- Updated to the latest pixel.horse / Pony Town release
+- Fixed the boat water animation
+- Fixed various bugs related to the stable map
+
 
 #### v1.5.0
 - Added broken houses to main map
