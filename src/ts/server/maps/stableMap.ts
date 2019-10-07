@@ -9,7 +9,7 @@ import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation } from '../../common/entities';
-import { setEntityAnimation } from '../entityUtils';
+import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
@@ -165,6 +165,12 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (41, 43));
 	add(entities.stableWallBottom (41, 44));
 	add(entities.stableWallBottom (41, 45));
+
+	const boxOfGuns = add(entities.boxGuns(40, 40));
+		setEntityName(boxOfGuns, 'Box of guns!');
+
+	const boxOfMelee = add(entities.boxMelee(40, 37));
+		setEntityName(boxOfMelee, 'Box of melee weapons!');
 	
 	add(entities.neon1 (30.5, 28.125));
 	add(entities.neon1 (33.5, 28.125));

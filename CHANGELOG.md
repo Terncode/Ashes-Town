@@ -2,13 +2,14 @@
 - Added 3aHo3a to the team!
 - Added Cooper to the team!
 - Added vending machine
-- Added more weapons
+- Added 2 new energy weapons
+- Added 1 new 'explosive' weapon (does not explode yet)
+- Added 11 new melee weapons
 - Added 2 new mane styles
 - Added 1 new tail style
 - Added 2 new chest accessories
 - Added 1 new back accessory
 - Added 8 new head accessories
-- Added Campfire
 - Added various house decor items
 - Changed some of the trees with better dead sprites
 - Changed the stable map to reflect an actual stable design

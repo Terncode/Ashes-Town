@@ -3388,6 +3388,21 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.shotgun(55, 58)).interact = (_, { pony }) => holdItem(pony, entities.shotgun.type);
 		const boxOfGuns = add(entities.boxGuns(60, 56));
 		setEntityName(boxOfGuns, 'Box of guns!');
+
+		add(entities.baseballbat(70, 54)).interact = (_, { pony }) => holdItem(pony, entities.baseballbat.type);
+		add(entities.baton(71, 54)).interact = (_, { pony }) => holdItem(pony, entities.baton.type);
+		add(entities.wepBottle(72, 54)).interact = (_, { pony }) => holdItem(pony, entities.wepBottle.type);
+		add(entities.combatKnife(73, 54)).interact = (_, { pony }) => holdItem(pony, entities.combatKnife.type);
+		add(entities.combatKnifeBlood(74, 54)).interact = (_, { pony }) => holdItem(pony, entities.combatKnifeBlood.type);
+		add(entities.crowbar(75, 54)).interact = (_, { pony }) => holdItem(pony, entities.crowbar.type);
+		add(entities.katana(76, 54)).interact = (_, { pony }) => holdItem(pony, entities.katana.type);
+		add(entities.knife(77, 54)).interact = (_, { pony }) => holdItem(pony, entities.knife.type);
+		add(entities.knifeSpear(70, 55)).interact = (_, { pony }) => holdItem(pony, entities.knifeSpear.type);
+		add(entities.nukaSign(72, 55)).interact = (_, { pony }) => holdItem(pony, entities.nukaSign.type);
+		add(entities.razor(74, 55)).interact = (_, { pony }) => holdItem(pony, entities.razor.type);
+		add(entities.stopsign(75, 55)).interact = (_, { pony }) => holdItem(pony, entities.stopsign.type);
+		const boxOfMelee = add(entities.boxMelee(73, 53));
+		setEntityName(boxOfMelee, 'Box of melee weapons!');
 	}
 	
 	if(!DEVELOPMENT || DEVELOPMENT) {

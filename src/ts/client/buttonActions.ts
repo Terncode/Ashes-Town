@@ -122,6 +122,8 @@ const actionActions = [
 	actionButtonAction('switch-entity', 'Switch item to place'),
 	actionButtonAction('switch-entity-rev', 'Switch item to place (reverse)'),
 	actionButtonAction('switch-tile', 'Switch tile to place'),
+	//actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
+	//actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
