@@ -439,7 +439,7 @@ export const enum InteractAction {
 	GiveGuns,
 	GiveCookie1,
 	GiveCookie2,
-	GiveMelee
+	GiveMelee,
 }
 
 export interface EntityPart {

@@ -497,6 +497,7 @@ export const lanternOn = registerMix(n('lantern-on'),
 	lanternPickable,
 	lanternCollider);
 
+
 export const lanternOnWall = registerMix(n('lantern-on-wall'),
 	mixAnimation(sprites.lantern, 12, 4, 13 + 24, { lightSprite: lanternLightSprite }),
 	mixLight(0x916a32ff, 0, 0, 384, 288));
@@ -768,25 +769,61 @@ export const guns = [
 //Explosive weapons
 
 export const molotov = collectable(n('molotov'), sprites.wepexp_molotov, 0, mixPickable(28, 52));
+export const grenade = collectable(n('grenade'), sprites.wepexp_grenade, 0, mixPickable(26, 39));
+export const dynamite = collectable(n('dynamite'), sprites.wepexp_dynamite, 0, mixPickable(21, 39));
 
 //Melee Weapons
 
-export const baseballbat = collectable(n('baseballbat'), sprites.wepmel_baseballbat, 0, mixPickable(24, 44));
-export const baton = collectable(n('baton'), sprites.wepmel_baton, 0, mixPickable(25, 44));
-export const wepBottle = collectable(n('wep-bottle'), sprites.wepmel_bottle, 0, mixPickable(25, 43));
-export const combatKnife = collectable(n('combat-knife'), sprites.combat_knife, 0, mixPickable(25, 43));
-export const combatKnifeBlood = collectable(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 0, mixPickable(25, 43));
-export const crowbar = collectable(n('crowbar'), sprites.wepmel_crowbar, 0, mixPickable(25, 47));
-export const katana = collectable(n('katana'), sprites.wepmel_katana, 0, mixPickable(17, 42));
-export const knife = collectable(n('knife'), sprites.wepmel_knife, 0, mixPickable(23, 45));
-export const knifeSpear = collectable(n('knife-spear'), sprites.wepmel_knifespear, 0, mixPickable(5, 44));
-export const nukaSign = collectable(n('nukaSign'), sprites.wepmel_nukasign, 0, mixPickable(5, 57));
-export const razor = collectable(n('razor'), sprites.wepmel_razor, 0, mixPickable(25, 42));
-export const stopsign = collectable(n('stopsign'), sprites.wepmel_stopsign, 0, mixPickable(5, 52));
+
+export const baseballbat = doodad(n('baseballbat'), sprites.wepmel_baseballbat, 9, 2, 0,
+	mixPickable(23, 42));
+	export const baton = doodad(n('baton'), sprites.wepmel_baton, 9, 2, 0,
+	mixPickable(23, 42));
+	export const wepBottle = doodad(n('wep-bottle'), sprites.wepmel_bottle, 9, 2, 0,
+	mixPickable(28, 41));
+	export const combatKnife = doodad(n('combat-knife'), sprites.combat_knife, 9, 2, 0,
+	mixPickable(27, 41));
+	export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0,
+	mixPickable(27, 41));
+	export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0,
+	mixPickable(26, 41));
+	export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0,
+	mixPickable(21, 40));
+	export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0,
+	mixPickable(23, 42));
+	export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0,
+	mixPickable(25, 41));
+	export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
+	mixPickable(24, 41));
+	export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
+	mixPickable(27, 41));
+	export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
+	mixPickable(27, 41));
+	export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 10, 0, 0,
+	mixPickable(27, 41));
+	export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 10, 0, 0,
+	mixPickable(27, 41));
+		export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 10, 0, 0,
+	mixPickable(27, 41));
 
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveMelee));
+
+	//flare
+
+	const flareLight = 0xff0000ff;
+	const mixFlareLight = mixLight(flareLight, 0, 0, 130, 150);
+
+	export const flare1 = registerMix(n('flare1'),
+	mixLightSprite(sprites.light_barrel, 0xffff00ff, 0, 0),
+	mixFlareLight,
+	mixAnimation(sprites.flare1, 8, 0, 65),
+	mixPickable(0, 0));
+
+
+
+
 
 export const melee = [
 	{ type: molotov.type, text: 'Melee: Molotov', textMobile: undefined },
@@ -800,8 +837,11 @@ export const melee = [
 	{ type: knife.type, text: 'Melee: Knife', textMobile: undefined },
 	{ type: knifeSpear.type, text: 'Melee: KnifeSpear', textMobile: undefined },
 	{ type: nukaSign.type, text: 'Melee: NukaSign', textMobile: undefined },
-	{ type: razor.type, text: 'Melee: Razor', textMobile: undefined },
 	{ type: stopsign.type, text: 'Melee: Stop Sign', textMobile: undefined },
+	{ type: razor.type, text: 'Melee: Razor', textMobile: undefined },
+	{ type: machetev1.type, text: 'Melee: Machete v1', textMobile: undefined },
+	{ type: machetev2.type, text: 'Melee: Machete v2', textMobile: undefined },
+	{ type: fireaxe.type, text: 'Melee: Fireaxe', textMobile: undefined },
 ];
 	
 //barrel
@@ -2101,6 +2141,7 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 4, 70, 0,
 //stable decals
 
 export const stabletec = decalOffset(n('stabletec'), sprites.stabletec, 39,96,0);
+mixCover(-14, 0, 70, 31);
 
 //stable
 
@@ -2287,6 +2328,8 @@ export const crystalLantern = registerMix(n('crystal-lantern'),
 	mixLightSprite(sprites.light_crystal_lantern, WHITE, 4, 15),
 	mixLight(crystalLight, 0, 0, 192, 144),
 	mixPickable(31, 55));
+
+
 
 export const waterCrystal1 = registerMix(n('water-crystal-1'),
 	mixAnimation(sprites.water_crystal_1, waterCrystalFPS, 4, 12, {

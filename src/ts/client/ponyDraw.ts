@@ -14,7 +14,7 @@ import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, neckAccessories, waistAccessories,
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern, backLegSleeves,
-	NO_MANE_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront
+	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -48,6 +48,9 @@ const FAR_WING_OX = -4;
 const FAR_WING_OY = 0;
 
 const hasNoMane = checker(NO_MANE_HEAD_ACCESSORIES);
+//edit
+const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
+
 const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
@@ -294,6 +297,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const hatOffsetY = maneBehindOffsetY;
 	let hatOffset = at(HEAD_ACCESSORY_OFFSETS, info.mane ? info.mane.type : 0)!;
 	const noMane = !info.mane || hasNoMane(info.mane.type);
+	//edit
+	const noEars = !info.ears || hasNoEars(info.ears.type);
 
 	// temp front layer hat test
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
@@ -337,6 +342,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 
 		if (noMane) {
+			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
+		}
+//edit
+		if (noEars) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
 
