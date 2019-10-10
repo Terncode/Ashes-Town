@@ -927,6 +927,7 @@ export const enum TileType {
 	Stone2 = 11,
 	ElevatedDirt = 12,
 	Grate = 13,
+	Road = 14,
 
 	// special
 	WallH = 100,
@@ -935,7 +936,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road',
 ];
 
 export const houseTiles = [
@@ -947,6 +948,7 @@ export const houseTiles = [
 	{ type: TileType.Stone, name: 'Stone' },
 	{ type: TileType.Stone2, name: 'Brick' },
 	{ type: TileType.Grate, name: 'Grate' },
+	{ type: TileType.Road, name: 'Road' },
 ];
 
 export function canWalk(tile: TileType): boolean {
