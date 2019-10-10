@@ -309,19 +309,19 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 
 	if (draw(options, NoDraw.Behind)) {
