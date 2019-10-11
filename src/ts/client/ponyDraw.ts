@@ -302,10 +302,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// temp front layer hat test
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
 		hatOffset = zeroPoint;
