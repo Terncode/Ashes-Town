@@ -5,6 +5,6 @@ export * from './controllers/perfController';
 export * from './controllers/collectableController';
 export * from './controllers/wallController';
 export * from './controllers/fakeClientController';
-export * from './controllers/torchController';
+export * from './controllers/lightController';
 export * from './controllers/updateController';
 export * from './controllers/plantController';

@@ -4216,7 +4216,7 @@ export function createMainMap(world: World): ServerMap {
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.UpdateController(map));
-	ctrls.push(new ctrl.TorchController(world, map));
+	ctrls.push(new ctrl.LightController(world, map));
 	ctrls.push(new ctrl.CloudController(world, map, 5));
 	ctrls.push(new ctrl.CollectableController(world, map, apples, 8, pickEntity, checkNotCollecting));
 	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 3, pickEntity, checkNotCollecting));
