@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createBunny
 } from '../mapUtils';
 import {
-	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText, createAddLight,
+	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText, /*createAddLight,*/
 	boopLight, createBoxOfLanterns
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
@@ -130,7 +130,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(56.00, 89.70));
 		add(entities.deadPony(58.03, 112.92));
 		add(entities.deadPony(53.31, 99.88));
-		
+
 		add(entities.deadPony(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
 		add(entities.deadPony(58.69, 150.83));
@@ -218,7 +218,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cloverPatch3(126.94, 97.04));
 		add(entities.cloverPatch7(149.22, 81.13));
 		add(entities.cloverPatch6(157.34, 74.00));
-	
+
 
 	if (isAutumn) {
 		add(entities.leafpileStickRed(151.19, 98.60));
@@ -648,7 +648,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 //houses
-	
+
 	add(entities.house_broken(64.6, 54));
 	add(entities.house_broken_front(64.59375, 57));
 	add(entities.house_broken_front(78.28125, 57.2083));
@@ -3030,12 +3030,12 @@ export function createMainMap(world: World): ServerMap {
 
 	// lights
 
-	const addJacko = createAddLight(world, map, entities.jacko);
-	const addTorch = createAddLight(world, map, entities.torch);
+	//const addJacko = createAddLight(world, map, entities.jacko);
+	//const addTorch = createAddLight(world, map, entities.torch);
 
 	// jack-o-lanterns
 	// top left
-	addJacko(45, 48);
+	//addJacko(45, 48);
 
 	add(entities.lanternOn(66.75, 62));
 	add(entities.lanternOn(67.7, 62.8));
@@ -3044,324 +3044,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.boxLanterns(66.5, 63.3)).interact = giveLantern;
 
 	add(entities.treeStump1(70, 62.5));
-
-	// top left
-	addTorch(50.00, 54.00);
-	addTorch(46.50, 55.00);
-	// top
-	addTorch(76.00, 53.00);
-	addTorch(63.00, 50.00);
-	addTorch(65.90, 64.00);
-	addTorch(68.00, 47.00);
-	addTorch(71.00, 50.00);
-	addTorch(70.00, 57.00);
-	addTorch(68.30, 62.00);
-	addTorch(70.70, 61.50);
-	// top right
-	addTorch(92.00, 59.00);
-	addTorch(88.00, 53.00);
-	addTorch(94.00, 45.00);
-	addTorch(89.00, 45.00);
-	addTorch(92.00, 49.00);
-	// left
-	addTorch(44.00, 65.00);
-	addTorch(49.00, 69.00);
-	addTorch(55.00, 65.00);
-	// center
-	addTorch(70.00, 69.00);
-	// right
-	addTorch(84.00, 65.00);
-	addTorch(80.00, 68.00);
-	addTorch(86.00, 71.00);
-	addTorch(98.00, 66.50);
-	// bot left
-	addTorch(47.00, 80.50);
-	addTorch(43.00, 87.00);
-	addTorch(49.00, 94.00);
-	addTorch(57.00, 91.00);
-	addTorch(56.00, 82.00);
-	addTorch(49.00, 87.00);
-	addTorch(60.00, 88.00);
-	// bot
-	addTorch(72.00, 79.00);
-	addTorch(68.00, 81.00);
-	addTorch(69.00, 88.80);
-	// bot right
-	addTorch(87.00, 94.00);
-	addTorch(101.50, 94.00);
-	addTorch(94.50, 93.80);
-	addTorch(100.00, 100.00);
-	addTorch(99.00, 95.00);
-	// 80x80
-	addTorch(47.81, 106.50);
-	addTorch(52.00, 110.85);
-	addTorch(56.75, 116.96);
-	addTorch(52.03, 116.88);
-	addTorch(59.88, 100.50);
-	addTorch(63.81, 101.67);
-	addTorch(60.53, 104.63);
-	addTorch(62.00, 102.88);
-	addTorch(63.47, 106.33);
-	addTorch(66.97, 104.00);
-	addTorch(77.22, 116.17);
-	addTorch(73.13, 100.13);
-	addTorch(76.78, 100.42);
-	addTorch(85.53, 105.50);
-	addTorch(89.84, 106.33);
-	addTorch(86.78, 109.25);
-	addTorch(116.34, 110.83);
-	addTorch(112.00, 107.60);
-	addTorch(109.94, 111.46);
-	addTorch(113.78, 113.83);
-	addTorch(112.97, 110.83);
-	addTorch(96.09, 114.88);
-	addTorch(100.09, 50.75);
-	addTorch(112.59, 45.96);
-	addTorch(116.03, 47.92);
-	addTorch(116.94, 59.08);
-	addTorch(109.06, 64.29);
-	addTorch(111.94, 69.96);
-	addTorch(104.94, 71.21);
-	addTorch(102.91, 49.42);
-	addTorch(115.00, 79.79);
-	addTorch(116.63, 77.46);
-	addTorch(113.19, 78.17);
-	addTorch(64.36, 103.92);
-	// 15x15
-	addTorch(117.09, 140.33);
-	addTorch(120.13, 144.79);
-	addTorch(123.34, 140.13);
-	addTorch(126.31, 144.79);
-	addTorch(134.00, 143.75);
-	addTorch(133.88, 139.00);
-	addTorch(131.66, 135.79);
-	addTorch(126.03, 137.58);
-	addTorch(125.94, 133.08);
-	addTorch(130.06, 129.50);
-	addTorch(125.81, 128.67);
-	addTorch(125.88, 123.29);
-	addTorch(130.09, 123.08);
-	addTorch(126.19, 118.75);
-	addTorch(127.22, 114.00);
-	addTorch(132.54, 111.75);
-	addTorch(127.13, 109.50);
-	addTorch(130.72, 106.33);
-	addTorch(121.47, 106.10);
-	addTorch(123.69, 100.71);
-	addTorch(126.69, 101.96);
-	addTorch(119.28, 100.58);
-	addTorch(117.89, 104.67);
-	addTorch(138.34, 139.08);
-	addTorch(139.69, 144.17);
-	addTorch(142.78, 139.75);
-	addTorch(145.16, 143.96);
-	addTorch(148.34, 138.88);
-	addTorch(148.53, 143.79);
-	addTorch(142.50, 144.42);
-	addTorch(138.34, 147.29);
-	addTorch(140.72, 147.71);
-	addTorch(143.81, 148.00);
-	addTorch(142.91, 151.58);
-	addTorch(139.47, 151.08);
-	addTorch(136.34, 150.79);
-	addTorch(136.41, 144.88);
-	addTorch(140.72, 155.04);
-	addTorch(152.69, 152.17);
-	addTorch(155.78, 152.42);
-	addTorch(153.84, 155.54);
-	addTorch(150.88, 131.13);
-	addTorch(153.38, 130.83);
-	addTorch(113.78, 146.13);
-	addTorch(110.94, 141.38);
-	addTorch(107.06, 141.83);
-	addTorch(107.13, 145.71);
-	addTorch(100.63, 141.79);
-	addTorch(101.97, 146.08);
-	addTorch(96.44, 145.92);
-	addTorch(98.41, 141.71);
-	addTorch(92.63, 141.79);
-	addTorch(90.28, 145.83);
-	addTorch(88.22, 140.79);
-	addTorch(88.03, 138.17);
-	addTorch(83.50, 138.33);
-	addTorch(79.59, 136.88);
-	addTorch(75.69, 136.75);
-	addTorch(75.19, 132.13);
-	addTorch(75.22, 121.33);
-	addTorch(78.63, 111.50);
-	addTorch(81.69, 105.92);
-	addTorch(82.78, 100.71);
-	addTorch(69.84, 115.58);
-	addTorch(68.94, 119.21);
-	addTorch(69.03, 122.75);
-	addTorch(69.00, 126.42);
-	addTorch(69.25, 131.79);
-	addTorch(69.59, 136.83);
-	addTorch(86.09, 145.33);
-	addTorch(82.09, 145.00);
-	addTorch(78.16, 144.79);
-	addTorch(73.78, 144.96);
-	addTorch(74.41, 149.21);
-	addTorch(66.16, 142.13);
-	addTorch(69.09, 140.71);
-	addTorch(69.59, 144.63);
-	addTorch(71.13, 147.83);
-	addTorch(58.22, 149.33);
-	addTorch(61.09, 150.92);
-	addTorch(63.88, 140.50);
-	addTorch(59.91, 138.63);
-	addTorch(56.72, 136.50);
-	addTorch(124.56, 46.29);
-	addTorch(127.19, 48.63);
-	addTorch(123.91, 50.33);
-	addTorch(126.97, 52.75);
-	addTorch(131.50, 46.63);
-	addTorch(130.56, 50.42);
-	addTorch(134.09, 49.17);
-	addTorch(132.59, 53.79);
-	addTorch(126.63, 56.58);
-	addTorch(129.38, 54.63);
-	addTorch(151.78, 62.96);
-	addTorch(155.75, 63.33);
-	addTorch(149.00, 66.21);
-	addTorch(148.84, 70.75);
-	addTorch(153.31, 71.71);
-	addTorch(157.34, 68.79);
-	addTorch(157.75, 65.54);
-	addTorch(151.16, 69.21);
-	addTorch(75.31, 124.79);
-	addTorch(75.47, 128.88);
-	// cookie stands lights
-	addTorch(33.19 + 0.25, 26.29 + 9.5);
-	addTorch(65.78, 114.08);
-	addTorch(89.78, 132.17);
-	addTorch(124.78, 147.25);
-	addTorch(132.97, 150.29);
-	addTorch(144.13, 98.58);
-	addTorch(120.34, 48.38);
-	addTorch(144.62, 125.20);
-
-	// top left hill
-	addTorch(22.40, 45.12);
-	addTorch(18.19, 40.75);
-	addTorch(21.13, 35.96);
-	addTorch(20.91, 30.63);
-	addTorch(14.22, 30.54);
-	addTorch(27.78, 30.83);
-	addTorch(30.16, 34.46);
-	addTorch(18.13, 24.42);
-	addTorch(16.31, 17.83);
-	addTorch(17.69, 13.46);
-	addTorch(20.88, 10.00);
-	addTorch(14.22, 10.92);
-	addTorch(21.13, 16.75);
-	addTorch(14.09, 22.88);
-	addTorch(28.03, 12.96);
-	addTorch(31.19, 8.17);
-	addTorch(36.38, 10.83);
-	addTorch(44.56, 8.33);
-	addTorch(51.28, 11.88);
-	addTorch(60.13, 9.33);
-	addTorch(62.91, 11.88);
-	addTorch(71.00, 8.25);
-	addTorch(76.28, 12.54);
-	addTorch(82.66, 9.58);
-	// center
-	addTorch(53.09, 71.08);
-	addTorch(60.78, 70.88);
-	addTorch(67.19, 76.38);
-	addTorch(60.53, 76.63);
-	addTorch(52.38, 76.79);
-	addTorch(48.13, 75.29);
-	addTorch(58.97, 55.75);
-	addTorch(53.75, 51.00);
-	addTorch(58.81, 42.42);
-	addTorch(53.97, 40.00);
-	addTorch(59.59, 37.00);
-	addTorch(53.34, 30.46);
-	addTorch(58.09, 30.29);
-	addTorch(69.84, 38.92);
-	addTorch(68.09, 41.92);
-	addTorch(79.78, 39.79);
-	addTorch(78.19, 43.83);
-	addTorch(92.19, 39.00);
-	addTorch(99.25, 39.21);
-	addTorch(99.19, 45.21);
-	addTorch(103.19, 36.58);
-	addTorch(104.63, 41.71);
-	addTorch(100.00, 58.58);
-	addTorch(92.22, 30.46);
-	addTorch(96.06, 28.88);
-	addTorch(90.88, 24.08);
-	addTorch(95.34, 22.50);
-	addTorch(90.81, 17.21);
-	addTorch(95.88, 15.83);
-	addTorch(96.28, 10.33);
-	addTorch(91.25, 8.83);
-	addTorch(94.34, 2.38);
-	addTorch(97.16, 6.71);
-	addTorch(88.78, 4.54);
-	addTorch(50.69, 20.42);
-	addTorch(59.38, 20.29);
-	addTorch(50.28, 29.21);
-	addTorch(48.72, 32.92);
-	addTorch(42.66, 36.50);
-	addTorch(38.19, 31.17);
-	addTorch(37.53, 37.88);
-	// top right
-	addTorch(115.50, 36.17);
-	addTorch(113.94, 40.13);
-	addTorch(109.72, 35.71);
-	addTorch(123.44, 37.00);
-	addTorch(131.59, 39.75);
-	addTorch(138.38, 38.13);
-	addTorch(137.66, 43.00);
-	addTorch(144.16, 36.17);
-	addTorch(148.09, 36.71);
-	addTorch(146.03, 41.00);
-	addTorch(150.97, 41.00);
-	addTorch(155.88, 37.67);
-	addTorch(152.56, 34.83);
-	addTorch(127.00, 17.88);
-	addTorch(127.88, 25.21);
-	addTorch(131.88, 15.21);
-	addTorch(135.78, 21.92);
-	addTorch(132.41, 28.33);
-	addTorch(122.81, 32.38);
-	addTorch(127.66, 33.33);
-	addTorch(141.53, 13.67);
-	addTorch(145.75, 13.75);
-	addTorch(141.59, 17.25);
-	addTorch(145.69, 17.71);
-	addTorch(135.72, 9.29);
-	addTorch(131.59, 7.63);
-	addTorch(129.69, 11.71);
-	// harbor
-	addTorch(22.50, 75.92);
-	addTorch(20.34, 70.58);
-	addTorch(28.66, 70.29);
-	addTorch(36.72, 70.88);
-	addTorch(32.41, 77.00);
-	addTorch(15.03, 67.63);
-	addTorch(20.03, 63.00);
-	addTorch(15.59, 60.63);
-	addTorch(16.88, 53.79);
-	addTorch(21.75, 54.21);
-	addTorch(15.47, 76.13);
-	// south-west forest
-	addTorch(36.84, 84.25);
-	addTorch(30.28, 89.29);
-	addTorch(29.84, 96.92);
-	addTorch(23.34, 98.54);
-	addTorch(21.59, 105.33);
-	addTorch(15.28, 107.83);
-	addTorch(14.81, 115.33);
-	addTorch(9.41, 120.79);
-	addTorch(15.59, 125.63);
-	addTorch(14.16, 135.13);
-	addTorch(14.97, 94.67);
-	addTorch(17.16, 90.21);
-	addTorch(22.25, 92.71);
 
 	add(createSign(77.06, 60.16, 'Rose sign', give(entities.rose.type, `Here's your rose!`), entities.sign));
 
@@ -3374,9 +3056,9 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.orange(60.3, 61.2)).interact = (_, { pony }) => holdItem(pony, entities.orange.type);
 		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
 	}
-	
-	
-	if(DEVELOPMENT) {
+
+
+	if (DEVELOPMENT) {
 		add(entities.tenMm(51, 56)).interact = (_, { pony }) => holdItem(pony, entities.tenMm.type);
 		add(entities.magnum(52, 56)).interact = (_, { pony }) => holdItem(pony, entities.magnum.type);
 		add(entities.ak(53, 56)).interact = (_, { pony }) => holdItem(pony, entities.ak.type);
@@ -3404,8 +3086,8 @@ export function createMainMap(world: World): ServerMap {
 		const boxOfMelee = add(entities.boxMelee(73, 53));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
 	}
-	
-	if(!DEVELOPMENT || DEVELOPMENT) {
+
+	if (!DEVELOPMENT || DEVELOPMENT) {
 		const boxOfGuns2 = add(entities.boxGuns(15, 53.5));
 		setEntityName(boxOfGuns2, 'Box of guns!');
 	}
