@@ -3101,6 +3101,7 @@ export function createMainMap(world: World): ServerMap {
 		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
+		add(createSign(55.0, 25.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
 	}
 
 	// new added on Halloween

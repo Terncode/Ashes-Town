@@ -14,7 +14,7 @@ import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOf
 import { setEntityName, updateEntityOptions } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
 import { tileWidth, tileHeight } from '../../common/constants';
-import { TorchController, UpdateController } from '../controllers';
+import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 
@@ -287,9 +287,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock8(5.16, 23.13));
 	add(entities.waterRock10(6.06, 16.33));
 	add(entities.waterRock11(14.66, 20.75));
-	add(entities.torch(9.31, 17.83));
-	add(entities.torch(9.44, 21.67));
-	add(entities.torch(12.75, 18.29));
+	add(entities.campfire(10, 21));
 
 	if (world.season === Season.Autumn) {
 		add(entities.leafpileStickRed(31.00, 22.75));
@@ -350,7 +348,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		point(23.81, 29.71),
 	]));
 
-	map.controllers.push(new TorchController(world, map));
+	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {
