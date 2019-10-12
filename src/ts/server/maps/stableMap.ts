@@ -197,8 +197,8 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	//signs
-	add(entities.stabletec(24.5, 35.5));
-	add(entities.stabletec(33.5, 29.5));
+	add(entities.stabletec(24.5, 34.2));
+	add(entities.stabletec(33.5, 28.2));
 	add(createSignWithText(20.125, 34.125, 'Coming Soon', '      Floor 2\n[under construction]', entities.sign));
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 

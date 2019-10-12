@@ -218,6 +218,61 @@ export const trigger3x1 = registerMix(n('trigger-3x1'),
 export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
+//grave
+export const grave = registerMix(n('grave'),
+mixDraw(sprites.grave, 16, 35),
+mixColliders(
+	collider(-12, -4, 24, 8,  true),
+),)
+
+//barrels
+
+	//yellow barrel
+	export const barrel1 = registerMix(n('barrel1'),
+	mixDraw(sprites.barrel1, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel1a = registerMix(n('barrel1a'),
+	mixDraw(sprites.barrel1a, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel1b = registerMix(n('barrel1b'),
+	mixDraw(sprites.barrel1b, 16, 12, 0),
+	mixColliderRect(-19, -1, 39, 14));
+	//blue barrel
+	export const barrel2 = registerMix(n('barrel2'),
+	mixDraw(sprites.barrel2, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel2a = registerMix(n('barrel2a'),
+	mixDraw(sprites.barrel1a, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel2b = registerMix(n('barrel2b'),
+	mixDraw(sprites.barrel2b, 16, 12, 0),
+	mixColliderRect(-19, -1, 39, 14));
+	//red barrel
+	export const barrel3 = registerMix(n('barrel3'),
+	mixDraw(sprites.barrel3, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel3a = registerMix(n('barrel3a'),
+	mixDraw(sprites.barrel3a, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+	export const barrel3b = registerMix(n('barrel3b'),
+	mixDraw(sprites.barrel3b, 16, 12, 0),
+	mixColliderRect(-19, -1, 39, 14));
+	
+	//fence
+	export const fence = registerMix(n('fence'),
+	mixDraw(sprites.fence, 179, 67, 0));
+
+	//cafe
+
+	export const cafe = doodad(n('cafe'), sprites.cafe, 0, 0, 0,
+	);
+
+	export const cafemenu = doodad(n('cafemenu'), sprites.cafemenu, 17, 19, 0,
+	mixColliders(
+		collider(-19, 3, 38, 11, true),
+	)
+	);
+
 // house
 
 export const house = doodad(n('house'), sprites.house, 79, 186, 0,
@@ -481,6 +536,25 @@ export const jackoLantern = collectable(
 	mixLight(jackoLightColor, 0, 0, 192, 144),
 	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 9),
 	mixFlags(EntityFlags.OnOff));
+
+//campfire
+
+const campfirefireLightSprite: AnimatedRenderable1 = {
+	frames: sprites.campfirefire_light.frames,
+};
+
+	export const campfireOn = registerMix(n('campfire-on'),
+	mixAnimation(sprites.campfirefire, 11, 4, 30, { lightSprite: campfirefireLightSprite }),
+	mixLight(0xf9c957ff, 7, 0, 120, 120));
+
+	export const campfire = registerMix(n('campfire'),
+	mixDraw(sprites.campfire, 13, 7),
+	mixColliderRounded(-12, -1, 28, 13, 5));
+
+	export const campfiresticks = doodad(n('campfiresticks'), sprites.campfiresticks, 25, 29, 0,
+	mixColliderRounded(-25, -1, 58, 10, 5));
+
+	export const campfiresticksham = doodad(n('campfiresticksham'), sprites.campfiresticksham, 25, 33, 0);
 
 // lanterns
 
@@ -768,9 +842,12 @@ export const guns = [
 
 //Explosive weapons
 
-export const molotov = collectable(n('molotov'), sprites.wepexp_molotov, 0, mixPickable(28, 52));
-export const grenade = collectable(n('grenade'), sprites.wepexp_grenade, 0, mixPickable(26, 39));
-export const dynamite = collectable(n('dynamite'), sprites.wepexp_dynamite, 0, mixPickable(21, 39));
+export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
+	mixPickable(31, 42));
+	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
+	mixPickable(29, 43));
+	export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
+	mixPickable(30, 41));
 
 //Melee Weapons
 
@@ -799,12 +876,12 @@ export const baseballbat = doodad(n('baseballbat'), sprites.wepmel_baseballbat, 
 	mixPickable(27, 41));
 	export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
 	mixPickable(27, 41));
-	export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 10, 0, 0,
-	mixPickable(27, 41));
-	export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 10, 0, 0,
-	mixPickable(27, 41));
-		export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 10, 0, 0,
-	mixPickable(27, 41));
+	export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0,
+	mixPickable(23, 41));
+	export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0,
+	mixPickable(24, 41));
+		export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
+	mixPickable(30, 41));
 
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 32, 0,
 	...boxParts,
@@ -821,12 +898,7 @@ export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 32, 0,
 	mixAnimation(sprites.flare1, 8, 0, 65),
 	mixPickable(0, 0));
 
-
-
-
-
 export const melee = [
-	{ type: molotov.type, text: 'Melee: Molotov', textMobile: undefined },
 	{ type: baseballbat.type, text: 'Melee: Baseballbat', textMobile: undefined },
 	{ type: baton.type, text: 'Melee: Baton', textMobile: undefined },
 	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: undefined },
@@ -853,8 +925,7 @@ export const barrel = registerMix(n('barrel'),
 	mixLightSprite(sprites.light_barrel, 0xffff00ff, 13, 27),
 	mixBarrelLight,
 	mixColliderRounded(-12, -8, 24, 13, 5));
-	//mixFlags(EntityFlags.Interactive));
-	//base => base.interactRange = 3);
+
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0);
@@ -1040,6 +1111,10 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 
 export const well = doodad(n('well'), sprites.well, 30, 67, 0,
 	mixColliderRect(-26, -20, 54, 30));
+
+export const bomb = registerMix(n('bomb'),
+	mixDraw(sprites.bomb, 29, 80),
+	mixColliderRounded(-30, -3, 62, 14, 5));
 
 // water rocks
 
@@ -2140,8 +2215,7 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 4, 70, 0,
 	
 //stable decals
 
-export const stabletec = decalOffset(n('stabletec'), sprites.stabletec, 39,96,0);
-mixCover(-14, 0, 70, 31);
+export const stabletec = decalOffset(n('stabletec'), sprites.stabletec, 39,57);
 
 //stable
 
