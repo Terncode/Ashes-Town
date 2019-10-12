@@ -214,7 +214,7 @@ export const triggerBoat = registerMix(n('trigger-boat'),
 
 export const trigger3x1 = registerMix(n('trigger-3x1'),
 	mixTrigger(-48, 0, 96, 24, true));
-	
+
 export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
@@ -257,7 +257,7 @@ mixColliders(
 	export const barrel3b = registerMix(n('barrel3b'),
 	mixDraw(sprites.barrel3b, 16, 12, 0),
 	mixColliderRect(-19, -1, 39, 14));
-	
+
 	//fence
 	export const fence = registerMix(n('fence'),
 	mixDraw(sprites.fence, 179, 67, 0));
@@ -284,14 +284,14 @@ export const house = doodad(n('house'), sprites.house, 79, 186, 0,
 		collider(2, 0, 65, 3, true),
 	),
 	mixInteract(-35, -49, 32, 49, 3));
-	
+
 export const house_broken = doodad(n('house_broken'), sprites.house_broken, 55, 40, 0,
 	mixColliders(
 		collider(-55, 0, 15, 70, true),
 		collider(-20, 0, 40, 2, true),
 		collider(65, 0, 15, 70, true),
 	));
-	
+
 export const house_broken_front = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
 	mixColliders(
 		collider(-50, -2, 20, 3, true),
@@ -539,17 +539,46 @@ export const jackoLantern = collectable(
 
 //campfire
 
-const campfirefireLightSprite: AnimatedRenderable1 = {
-	frames: sprites.campfirefire_light.frames,
+const campfireCollider = mixColliderRounded(-2, -2, 4, 4, 1, false);
+const campfireDX = 15;
+const campfireDY = 29;
+const campfireSprites = sprites.campfirefire;
+const campfireAnimOff = [0];
+const campfireAnimOn = campfireSprites.frames.map((_, i) => i).slice(1);
+
+const campfireUnlitSprite: PaletteRenderable = {
+	color: campfireSprites.frames[0],
+	shadow: campfireSprites.shadow,
+	palettes: [campfireSprites.palette],
 };
 
-	export const campfireOn = registerMix(n('campfire-on'),
-	mixAnimation(sprites.campfirefire, 11, 4, 30, { lightSprite: campfirefireLightSprite }),
-	mixLight(0xf9c957ff, 7, 0, 120, 120));
+const campfireSpriteOn: AnimatedRenderable = {
+	frames: campfireSprites.frames.slice(1),
+	shadow: campfireSprites.shadow,
+	palette: campfireSprites.palette,
+};
 
-	export const campfire = registerMix(n('campfire'),
-	mixDraw(sprites.campfire, 13, 7),
-	mixColliderRounded(-12, -1, 28, 13, 5));
+const campfireLightSpriteOn: AnimatedRenderable1 = {
+	frames: sprites.campfirefire_light.frames.slice(1),
+};
+export const campfireOff = doodad(n('campfire-off'), campfireUnlitSprite, campfireDX, campfireDY, 0,
+	campfireCollider);
+
+export const campfireOn = registerMix(n('campfire-on'),
+	mixAnimation(campfireSpriteOn, 8, campfireDX, campfireDY, { lightSprite: campfireLightSpriteOn }),
+	campfireCollider,
+	mixLightSprite(sprites.light_barrel, 0xcacd00ff, campfireDX, campfireDY),
+	mixLight(0xd8b049ff, 0, 0, 250, 250)); // 0x924d23ff 0x917b32ff
+
+export const campfire = registerMix(n('campfire'),
+	mixAnimation(campfireSprites, 10, campfireDX, campfireDY, {
+		lightSprite: sprites.campfirefire_light,
+		animations: [campfireAnimOff, campfireAnimOn],
+	}),
+	campfireCollider,
+	mixLightSprite(sprites.light_barrel, 0xcacd00ff, campfireDX, campfireDY),
+	mixLight(0xd8b049ff, 0, 0, 250, 250),
+	mixFlags(EntityFlags.OnOff));
 
 	export const campfiresticks = doodad(n('campfiresticks'), sprites.campfiresticks, 25, 29, 0,
 	mixColliderRounded(-25, -1, 58, 10, 5));
@@ -620,7 +649,7 @@ export const window2 = registerMix(n('window2'),
 export const window3 = registerMix(n('window3'),
 	mixDrawWindow(sprites.housedecor_window2, 11, 53, 0, 3, 0, 3, 1),
 	mixOrder(1));
-	
+
 //neon lights
 
 const neonLight = WHITE;
@@ -804,7 +833,7 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 	base => base.interactRange = 20,
 	mixInteractAction(InteractAction.Toolbox),
 	mixFlags(EntityFlags.IgnoreTool));
-	
+
 //guns
 
 export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(25, 42));
@@ -915,7 +944,7 @@ export const melee = [
 	{ type: machetev2.type, text: 'Melee: Machete v2', textMobile: undefined },
 	{ type: fireaxe.type, text: 'Melee: Fireaxe', textMobile: undefined },
 ];
-	
+
 //barrel
 const barrelLight = 0xfcf803ff;
 const mixBarrelLight = mixLight(barrelLight, 0, 0, 130, 150);
@@ -1081,7 +1110,7 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 	export const skull = doodad(n('skull'), sprites.skull_1, 15, 25, 0,
 		mixColliderRounded(-16, -12, 32, 12, 3, false),
 		skullMinimap);
-	
+
 	export const skull2 = doodad(n('skull-2'), sprites.skull_2, 7, 13, 0,
 		mixColliderRounded(-16, -12, 32, 12, 3, false),
 		skullMinimap);
@@ -1418,7 +1447,7 @@ export const giftPileInteractive = doodad(n('giftpile-5-interactive'), sprites.g
 	mixColliderRect(-19, -7, 42, 19),
 	mixFlags(EntityFlags.Interactive),
 	base => base.interactRange = 5);
-	
+
 //vending machine
 
 const vendingCollider = mixColliderRect(-16, -63, 32, 63);
@@ -1433,7 +1462,7 @@ export const vending = doodad(n('vending'), sprites.vending_2, 14, 63, 0,
 export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14, 63, 0,
 	...vendingParts,
 	mixInteractAction(InteractAction.GiveBottle));
-	
+
 //bottle
 
 export const bottle = collectable(n('bottle'), sprites.bottle_1, 0, mixPickable(30, 50));
@@ -1626,7 +1655,7 @@ export const firefly = registerMix(n('firefly'),
 	mixLight(0x446a27ff, 0, 37, 128, 128), // 386a27, 83842a
 	mixLightSprite(sprites.firefly_light, WHITE, 2, 40),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
-	
+
 export const spritebot = registerMix(n('spritebot'),
 	mixAnimation(sprites.spritebot, 50, 25, 100),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
@@ -1639,7 +1668,7 @@ export const spider = registerMix(n('spider'),
 	(base, options) => base.options = { height: 20, time: 0, ...options },
 	mixDrawSpider(sprites.spider, 2, 2),
 	mixFlags(EntityFlags.Critter));
-	
+
 // Overmare
 
 export const enum OvermareAnimation {
@@ -2206,13 +2235,13 @@ export const caveFill = registerMix(n('cave-fill'),
 export const caveCover = registerMix(n('cave-cover'),
 	mixDraw(sprites.tile_none, 0, 24),
 	mixFlags(EntityFlags.StaticY));
-	
+
 //pipe
 
 export const pipe = doodad(n('pipe'), sprites.pipe, 4, 70, 0,
 	mixColliderRounded(-4, -4, 10, 4, 4),
 	mixFlags(EntityFlags.StaticY));
-	
+
 //stable decals
 
 export const stabletec = decalOffset(n('stabletec'), sprites.stabletec, 39,57);
@@ -2223,20 +2252,20 @@ export const stableWall = doodad(n('stable-wall'), sprites.stable_wall, 48, 72, 
 	mixCover(-48, -72, 96, 72),
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallNoCover = doodad(n('stable-wall-no-cover'), sprites.stable_wall, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallSingle = doodad(n('stable-wall-single'), sprites.stable_wall_single, 16, 72, 0,
 	mixCover(-16, -72, 32, 72),
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallSingleNoCover = doodad(n('stable-wall-single-no-cover'), sprites.stable_wall_single, 16, 72, 0,
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
 	mixColliderRounded(-24, 0, 48, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
@@ -2247,30 +2276,30 @@ export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_win
 		collider(0, 0, 96, 0, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableDoorOpen = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
 	mixColliders(
 		collider(-36, 0, 20, 0, true),
 		collider(28, 0, 15, 0, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableDoorClosed = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.stable_elevator_closed, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallBottom = doodad(n('stable-wall-bottom'), sprites.stable_wall_bottom, 0, 24, 0,
 	mixColliderRounded(0, -24, 0, 24, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 0, 24, 0,
 	mixColliderRounded(0, -24, 0, 24, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallLeft = doodad(n('stable-wall-left'), sprites.stable_wall_left_angle, 16, 96, 0,
 	mixCover(-16, -72, 32, 72),
 	mixColliders(
@@ -2278,14 +2307,14 @@ export const stableWallLeft = doodad(n('stable-wall-left'), sprites.stable_wall_
 		collider(-16, -96, 0, 96, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallLeftNoCover = doodad(n('stable-wall-left-no-cover'), sprites.stable_wall_left_angle, 16, 96, 0,
 	mixColliders(
 		collider(-16, 0, 32, 0, true),
 		collider(-16, -96, 0, 96, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallRight = doodad(n('stable-wall-right'), sprites.stable_wall_right_angle, 16, 96, 0,
 	mixCover(-16, -72, 32, 72),
 	mixColliders(
@@ -2293,14 +2322,13 @@ export const stableWallRight = doodad(n('stable-wall-right'), sprites.stable_wal
 		collider(16, -96, 0, 96, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const stableWallRightNoCover = doodad(n('stable-wall-right-no-cover'), sprites.stable_wall_right_angle, 16, 96, 0,
 	mixColliders(
 		collider(-16, 0, 32, 0, true),
 		collider(16, -96, 0, 96, true),
 	),
 	mixFlags(EntityFlags.StaticY));
-
 
 
 // stalactites
@@ -2404,7 +2432,6 @@ export const crystalLantern = registerMix(n('crystal-lantern'),
 	mixPickable(31, 55));
 
 
-
 export const waterCrystal1 = registerMix(n('water-crystal-1'),
 	mixAnimation(sprites.water_crystal_1, waterCrystalFPS, 4, 12, {
 		lightSprite: sprites.water_crystal_1_light,
@@ -2429,7 +2456,7 @@ export const waterCrysta3 = registerMix(n('water-crystal-3'),
 	mixCrystalLight,
 	mixColliderRounded(-4, -4, 7, 5, 2, false),
 	mixFlags(EntityFlags.StaticY));
-	
+
 //stable
 
 export const stableEntrance = registerMix(n('stable-entrance'),
