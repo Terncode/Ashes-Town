@@ -1,3 +1,22 @@
+#### v1.7.0
+- Added one additional pattern to jacket
+- Added grenade and a dynamite stick
+- Added fireaxe and two machetes
+- Added respirator and gasmask accessories
+- Added butt protection plate accessory
+- Added holstered pistol accessory
+- Added slave neck collar
+- Fixed water color on island
+- Fixed some of the held weapon positions
+- Fixed sleeves not being available for two chest pieces
+- Fixed helmet offset positions
+- Fixed pants pouch being positioned under back legs
+- Fixed one of the manes having no horn piece overlay
+- Fixed raider mane being placed in backmanes
+- Fixed Overmare having wrong shadow
+- Fixed Stable-tec logo being layered above players
+- Removed helmet from manes
+
 #### v1.6.0
 - Added 3aHo3a to the team!
 - Added Cooper to the team!
