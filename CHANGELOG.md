@@ -6,6 +6,8 @@
 - Added butt protection plate accessory
 - Added holstered pistol accessory
 - Added slave neck collar
+- Added editing grass/dirt tiles on the party island
+- Fixed kissing animation
 - Fixed water color on island
 - Fixed some of the held weapon positions
 - Fixed sleeves not being available for two chest pieces
