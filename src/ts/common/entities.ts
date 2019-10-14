@@ -611,11 +611,11 @@ export const lanternOnTable = registerMix(n('lantern-on-table'),
 
 //House decor
 export const blood = registerMix(n('blood'),
-	mixDraw(sprites.housedecor_blood, 27, 40),
+	mixDraw(sprites.housedecor_blood, 27, 0),
 	mixOrder(2));
 
 export const blood2 = registerMix(n('blood2'),
-	mixDraw(sprites.housedecor_blood2, 21, 20),
+	mixDraw(sprites.housedecor_blood2, 21, 0),
 	mixOrder(2));
 
 export const boards = registerMix(n('boards'),
@@ -631,15 +631,15 @@ export const door2 = doodad(n('door2'), sprites.housedecor_door2, 16, 49, 0,
 	mixFlags(EntityFlags.StaticY));
 
 export const kill = registerMix(n('kill'),
-	mixDraw(sprites.housedecor_kill, 14, 20),
+	mixDraw(sprites.housedecor_kill, 14, 0),
 	mixOrder(2));
 
 export const sos = registerMix(n('sos'),
-	mixDraw(sprites.housedecor_sos, 27, 35),
+	mixDraw(sprites.housedecor_sos, 27, 0),
 	mixOrder(2));
 
 export const tinyface = registerMix(n('tinyface'),
-	mixDraw(sprites.housedecor_tinyface, 12, 24),
+	mixDraw(sprites.housedecor_tinyface, 12, 0),
 	mixOrder(2));
 
 export const window2 = registerMix(n('window2'),
@@ -2808,6 +2808,8 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: cushion3.type, name: 'Cushion (green)' },
 	{ type: barrel.type, name: 'Barrel' },
 	{ type: box.type, name: 'Box' },
+	{ type: campfireOn.type, name: 'Campfire (lit)' },
+	{ type: campfireOff.type, name: 'Campfire (unlit)' },
 	{ type: boxLanterns.type, name: 'Box of lanterns' },
 	{ type: boxFruits.type, name: 'Box of fruits' },
 	{ type: cookieTable2.type, name: 'Cookie table' },
