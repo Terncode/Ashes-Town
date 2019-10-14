@@ -8,7 +8,7 @@ import {
 	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createBunny
 } from '../mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
-import { TileType, MapType, Season } from '../../common/interfaces';
+import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
 import { setEntityName, updateEntityOptions } from '../entityUtils';
@@ -33,6 +33,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(43.4, 20, 3.3, 2.5);
+	map.flags |= MapFlags.EdibleGrass;
 	map.spawns.set('house', rect(27, 24, 2, 2));
 
 	if (islandMapTemplate) {
