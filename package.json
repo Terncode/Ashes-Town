@@ -182,6 +182,7 @@
     "request-promise": "^4.2.4",
     "rollbar": "^2.12.2",
     "rxjs": "^6.5.2",
+    "saslprep": "^1.0.3",
     "sass-loader": "^7.3.1",
     "serve-favicon": "^2.5.0",
     "sinon": "^7.4.1",
