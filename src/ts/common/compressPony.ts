@@ -9,7 +9,7 @@ import { getColorCount } from '../client/spriteUtils';
 import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedFacialHair, mergedBackAccessories, mergedManes,
+	SLEEVED_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
@@ -83,7 +83,7 @@ function empty<T>(set: SpriteSet<T> | undefined): boolean {
 
 function omitMane(info: PonyInfoNumber) {
 	return empty(info.mane) && emptyOrUnlocked(info.backMane)
-		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair);
+		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair) && emptyOrUnlocked(info.masks);
 }
 
 function omitHead(info: PonyInfoNumber): boolean {
@@ -131,6 +131,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'waistAccessory', sets: sprites.waistAccessories[1]! },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
+	{ name: 'masks', sets: mergedMasks! },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
 	{
 		name: 'frontLegAccessoryRight',

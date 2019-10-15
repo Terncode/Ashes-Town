@@ -9,7 +9,7 @@ import { CM_SIZE } from './constants';
 import { parseColorFast, getR, getAlpha, colorFromRGBA, getG, getB, colorToHexRGB } from './color';
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
-	mergedManes, mergedBackManes, mergedFacialHair, mergedEarAccessories, mergedChestAccessories,
+	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
 	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories
 } from '../client/ponyUtils';
 
@@ -75,6 +75,7 @@ export function createBasePony(): PonyInfo {
 		backMane: spriteSet(0),
 		tail: spriteSet(0),
 		facialHair: spriteSet(0),
+		masks: spriteSet(0),
 
 		headAccessory: spriteSet(0, false, 'ee82ee'),
 		earAccessory: spriteSet(0, false, '808080'),
@@ -260,6 +261,7 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.backMane, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
 	syncLockedSpriteSet<T>(info.tail, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
 	syncLockedSpriteSet<T>(info.facialHair, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
+	syncLockedSpriteSet<T>(info.masks, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
 
 	syncLockedSpriteSet<T>(info.headAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.earAccessory, customOutlines, fillToOutline);
@@ -488,6 +490,7 @@ export function toPaletteGeneric<T>(
 		backMane: toSet(info.backMane, mergedBackManes),
 		tail: toSet(info.tail, sprites.tails[0]),
 		facialHair: toSet(info.facialHair, mergedFacialHair),
+		masks: toSet(info.masks, mergedMasks),
 
 		headAccessory: toSet(info.headAccessory, mergedHeadAccessories),
 		earAccessory: toSet(info.earAccessory, mergedEarAccessories),

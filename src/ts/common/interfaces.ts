@@ -1246,6 +1246,7 @@ export interface PonyInfoBase<T, SET> {
 	backMane: SET | undefined;
 	tail: SET | undefined;
 	facialHair: SET | undefined;
+	masks: SET | undefined;
 
 	headAccessory: SET | undefined;
 	earAccessory: SET | undefined;

@@ -574,6 +574,21 @@ export const sheets: (Sheet | Spacer)[] = [
 	},
 	{
 		...singleFrameSheet,
+		name: 'head - masks',
+		file: 'masks',
+		fieldName: 'masks',
+		single: true,
+		wrap: 8,
+		paletteOffsetY: 35,
+		layers: [
+			{ ...bodyLayer, options: { no: NoDraw.Nose } },
+			{ name: 'front', set: 'masksBehind' },
+			muzzleLayer,
+			{ name: 'front-2', set: 'masks' },
+		],
+	},
+	{
+		...singleFrameSheet,
 		name: 'head - ear accessory',
 		file: 'ear-accessory',
 		fieldName: 'earAccessory',

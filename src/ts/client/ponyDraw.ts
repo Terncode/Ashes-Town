@@ -485,6 +485,16 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), info.sleeveAccessory, frontX, frontY, WHITE);
 	}
 
+	// pip-boy fix
+
+	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+	}
+
+	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+	}
+
 	// chest accessory
 	if (isChestAccessoryInFront && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
@@ -622,6 +632,10 @@ export function drawHead(
 		drawSet(batch, sprites.facialHairBehind, info.facialHair, x, y, WHITE);
 	}
 
+	if (draw(options, NoDraw.Front)) {
+		drawSet(batch, sprites.masksBehind, info.masks, x, y, WHITE);
+	}
+
 	if (drawFaceExtra !== undefined) {
 		drawFaceExtra(batch);
 	}
@@ -669,6 +683,10 @@ export function drawHead(
 
 	if (draw(options, NoDraw.Front2)) {
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
+	}
+
+	if (draw(options, NoDraw.Front2)) {
+		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
 	const skipTopAndFrontMane = info.headAccessory !== undefined && info.headAccessory.type === 20;

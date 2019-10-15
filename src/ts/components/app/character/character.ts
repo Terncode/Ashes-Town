@@ -7,7 +7,7 @@ import {
 } from '../../../common/interfaces';
 import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
 import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedEarAccessories,
+	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
@@ -75,6 +75,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly wings = wings;
 	readonly ears = ears;
 	readonly facialHair = mergedFacialHair;
+	readonly masks = mergedMasks;
 	readonly headAccessories = mergedHeadAccessories;
 	readonly earAccessories = mergedEarAccessories;
 	readonly faceAccessories = mergedFaceAccessories;
