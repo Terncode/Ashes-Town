@@ -7,6 +7,8 @@
 - Added holstered pistol accessory
 - Added slave neck collar
 - Added editing grass/dirt tiles on the party island
+- Added masks as their own category
+- Fixed Pip-Buck not rendering above sleeves!
 - Fixed kissing animation
 - Fixed water color on island
 - Fixed some of the held weapon positions
