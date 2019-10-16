@@ -2,12 +2,14 @@
 - Added one additional pattern to jacket
 - Added grenade and a dynamite stick
 - Added fireaxe and two machetes
+- Added flare
 - Added respirator and gasmask accessories
 - Added butt protection plate accessory
 - Added holstered pistol accessory
 - Added slave neck collar
 - Added editing grass/dirt tiles on the party island
 - Added masks as their own category
+- Added gun / melee weapon switching buttons
 - Fixed Pip-Buck not rendering above sleeves!
 - Fixed kissing animation
 - Fixed water color on island
