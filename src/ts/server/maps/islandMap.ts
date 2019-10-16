@@ -46,11 +46,14 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
-	const boxOfGuns = add(entities.boxGuns(39, 37));
+	const boxOfGuns = add(entities.boxGuns(39, 35));
 	setEntityName(boxOfGuns, 'Box of guns!');
 
-	const boxOfMelee = add(entities.boxMelee(39, 35));
+	const boxOfMelee = add(entities.boxMelee(39, 36.5));
 	setEntityName(boxOfMelee, 'Box of melee weapons!');
+
+	const boxOfExplosives = add(entities.boxExplosives(39, 38));
+	setEntityName(boxOfExplosives, 'Box of explosives!');
 
 	add(entities.house(28, 23)).interact = (_, client) => goToMap(world, client, goto);
 	add(entities.triggerHouseDoor(27.40, 22.87)).trigger = (_, client) => goToMap(world, client, goto);

@@ -36,7 +36,11 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
+<<<<<<< Updated upstream
 import { grapePurple, grapeGreen, tools, guns, melee } from '../common/entities';
+=======
+import { grapePurple, grapeGreen, tools, guns, melee, explosives} from '../common/entities';
+>>>>>>> Stashed changes
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -340,6 +344,7 @@ export function playerCry(pony: ServerEntity, args = '') {
 const fruitTypes = entities.fruits.map(f => f.type);
 const gunTypes = entities.guns.map(f => f.type);
 const meleeTypes = entities.melee.map(f => f.type);
+const explosivesTypes = entities.explosives.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -389,6 +394,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveMelee: {
 					const index = meleeTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, meleeTypes[index % meleeTypes.length]);
+					break;
+				}
+				case InteractAction.GiveExplosives: {
+					const index = explosivesTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, explosivesTypes[index % explosivesTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
@@ -835,9 +845,12 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchGun:
 			switchGun(client, false);
 			break;
-		case Action.SwitchMelee:
-			switchMelee(client, false);
-			break;
+			case Action.SwitchMelee:
+				switchMelee(client, false);
+				break;
+				case Action.SwitchExplosives:
+					switchExplosives(client, false);
+					break;
 		case Action.SwitchToPlaceTool:
 			holdItem(client.pony, entities.hammer.type);
 			break;
@@ -899,6 +912,22 @@ export function switchMelee(client: IClient, reverse: boolean) {
 		holdItem(client.pony, wepMelee.type);
 		const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
 		saySystem(client, text);
+	}
+}
+
+export function switchExplosives(client: IClient, reverse: boolean) {
+	const hold = client.pony.options!.hold || 0;
+	const index = explosives.findIndex(t => t.type === hold);
+	const unholdIndex = reverse ? 0 : explosives.length - 1;
+
+	if (index === unholdIndex) {
+		unholdItem(client.pony);
+	} else {
+		const newIndex = reverse ? (index === -1 ? explosives.length - 1 : index - 1) : ((index + 1) % explosives.length);
+		const wepExplosives = explosives[newIndex];
+		holdItem(client.pony, wepExplosives.type);
+		//const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
+		//saySystem(client, text);
 	}
 }
 

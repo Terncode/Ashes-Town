@@ -2999,6 +2999,12 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
 	}
 
+	const boxOfGuns = add(entities.boxGuns(14, 53.75));
+	setEntityName(boxOfGuns, 'Box of guns!');
+	const boxOfMelee = add(entities.boxMelee(15.2, 53.75));
+	setEntityName(boxOfMelee, 'Box of melee weapons!');
+	const boxOfExplosives = add(entities.boxExplosives(16.4, 53.75));
+	setEntityName(boxOfExplosives, 'Box of explosives!');
 
 	if (DEVELOPMENT) {
 		add(entities.tenMm(51, 56)).interact = (_, { pony }) => holdItem(pony, entities.tenMm.type);
@@ -3010,9 +3016,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.sheptat(57, 56)).interact = (_, { pony }) => holdItem(pony, entities.sheptat.type);
 		add(entities.thumper(58, 56)).interact = (_, { pony }) => holdItem(pony, entities.thumper.type);
 		add(entities.shotgun(55, 58)).interact = (_, { pony }) => holdItem(pony, entities.shotgun.type);
-		const boxOfGuns = add(entities.boxGuns(60, 56));
-		setEntityName(boxOfGuns, 'Box of guns!');
-
+		const boxOfGuns2 = add(entities.boxGuns(60, 56));
+		setEntityName(boxOfGuns2, 'Box of guns!');
 		add(entities.baseballbat(70, 54)).interact = (_, { pony }) => holdItem(pony, entities.baseballbat.type);
 		add(entities.baton(71, 54)).interact = (_, { pony }) => holdItem(pony, entities.baton.type);
 		add(entities.wepBottle(72, 54)).interact = (_, { pony }) => holdItem(pony, entities.wepBottle.type);
@@ -3027,11 +3032,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.stopsign(75, 55)).interact = (_, { pony }) => holdItem(pony, entities.stopsign.type);
 		const boxOfMelee = add(entities.boxMelee(73, 53));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
-	}
-
-	if (!DEVELOPMENT || DEVELOPMENT) {
-		const boxOfGuns2 = add(entities.boxGuns(15, 53.5));
-		setEntityName(boxOfGuns2, 'Box of guns!');
+		const boxOfExplosives = add(entities.boxExplosives(73, 55));
+		setEntityName(boxOfExplosives, 'Box of explosives!');
 	}
 
 	if (BETA) {

@@ -538,8 +538,7 @@ export const jackoLantern = collectable(
 	mixFlags(EntityFlags.OnOff));
 
 //campfire
-
-const campfireCollider = mixColliderRounded(-2, -2, 4, 4, 1, false);
+const campfireCollider = mixColliderRounded(-16, -8, 28, 13, 5, false);
 const campfireDX = 15;
 const campfireDY = 29;
 const campfireSprites = sprites.campfirefire;
@@ -849,7 +848,7 @@ export const shotgun = collectable(n('shotgun'), sprites.gun_shotgun, 0, mixPick
 export const alienBlaster = collectable(n('alien-blaster'), sprites.weprang_alienblaster, 0, mixPickable(17, 44));
 export const enegryRifle = collectable(n('energy-rifle'), sprites.weprang_energyrifle, 0, mixPickable(18, 44));
 
-export const boxGuns = doodad(n('box-guns'), sprites.box_guns, 16, 32, 0,
+export const boxGuns = doodad(n('box-guns'), sprites.box_ranged2, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveGuns));
 
@@ -870,11 +869,28 @@ export const guns = [
 //Explosive weapons
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
+<<<<<<< Updated upstream
 	mixPickable(31, 42));
 export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
 	mixPickable(29, 43));
 export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
+=======
+	mixPickable(21, 42));
+	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
+	mixPickable(30, 43));
+	export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
+>>>>>>> Stashed changes
 	mixPickable(30, 41));
+
+	export const explosives = [
+		{ type: molotov.type, text: 'Explosive: Molotov', textMobile: undefined },
+		{ type: grenade.type, text: 'Explosive: Grenade', textMobile: undefined },
+		{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: undefined },
+	];
+
+	export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
+	...boxParts,
+	mixInteractAction(InteractAction.GiveExplosives));
 
 //Melee Weapons
 
@@ -911,7 +927,7 @@ export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
 	mixPickable(30, 41),
 	mixFlags(EntityFlags.Usable));
 
-export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 32, 0,
+export const boxMelee = doodad(n('box-melee'), sprites.box_melee2, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveMelee));
 
@@ -973,6 +989,12 @@ export const benchBackH2 = doodad(n('bench-back-h2'), sprites.bench_backh2, 6, 8
 export const table1 = doodad(n('table-1'), sprites.table_1, 14, 34, 0, mixColliderRect(-18, -22, 37, 23));
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 29, 0, mixColliderRect(-27, -21, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
+
+export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 34, 0, mixColliderRect(-18, -22, 37, 23));
+export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 29, 0, mixColliderRect(-27, -20, 56, 49));
+
+export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
+export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixFlags(EntityFlags.StaticY));
 
@@ -1676,6 +1698,19 @@ export const spider = registerMix(n('spider'),
 	mixDrawSpider(sprites.spider, 2, 2),
 	mixFlags(EntityFlags.Critter));
 
+//terminal
+
+	export const terminal = doodad(n('terminal'), sprites.terminal_terminal, 17, 19, 0);
+	export const terminal_on = doodad(n('terminal-on'), sprites.terminal_screenon, 17, 19, 0);
+	export const terminal_off = doodad(n('terminal-off'), sprites.terminal_screenoff, 17, 19, 0);
+
+	export const terminalTV = registerMix(n('terminalTV'),
+	mixAnimation(sprites.terminaltv, 8, 10, 65));
+	export const terminalBUTTONS = registerMix(n('terminalBUTTONS'),
+	mixAnimation(sprites.terminalbuttons, 8, 10, 65));
+	export const terminalSCAN = registerMix(n('terminalSCAN'),
+	mixAnimation(sprites.terminalscanlines, 8, 10, 65));
+
 // Overmare
 
 export const enum OvermareAnimation {
@@ -2311,7 +2346,7 @@ export const stableWallLeft = doodad(n('stable-wall-left'), sprites.stable_wall_
 	mixCover(-16, -72, 32, 72),
 	mixColliders(
 		collider(-16, 0, 32, 0, true),
-		collider(-16, -96, 0, 96, true),
+		collider(-16, -46, 0, 46, true),
 	),
 	mixFlags(EntityFlags.StaticY));
 
@@ -2592,8 +2627,8 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 });
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
-	stumpCollider: mixColliderRounded(-8, -2, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-8, -2, 16, 8, 2),
+	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
+	trunkCollider: mixColliderRounded(-18, -9, 36, 8, 6),
 	cover: rect(-30, -106, 64, 80),
 	variants: times(3, i =>
 		({
@@ -2675,9 +2710,9 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 });
 
 export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
-	stumpCollider: mixColliderRounded(-5, 4, 11, 6, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 4, 11, 6, 1),
-	crownCollider: mixColliderRounded(-23, -8, 46, 20, 6),
+	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
+	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
+	crownCollider: mixColliderRounded(-17, -4, 38, 18, 6),
 	cover: rect(-23, -68, 46, 70),
 	variants: [
 		{ stump: sprites.pine_4Stump0, crown: sprites.pine_4Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
@@ -2701,10 +2736,10 @@ const xmasCrown: ColorShadow = {
 };
 
 export const [pine] = createTree(n('pine'), 75, 180, 17, {
-	stumpCollider: mixColliderRounded(-16, -1, 32, 14, 4, stumpsTall),
-	trunkCollider: mixColliderRounded(-16, -1, 32, 14, 4),
-	crownCollider: mixColliderRounded(-38, -21, 76, 31, 7),
-	cover: rect(-55, -120, 110, 133),
+	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
+	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
+	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),
+	cover: rect(-20, -120, 40, 133),
 	variants: [
 		{ stump: sprites.pine_6Stump0, crown: sprites.pine_6Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
 		{ stump: sprites.pine_6Stump0, crown: xmasCrown, palette: 0 },
@@ -2822,6 +2857,13 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: cookieTable2.type, name: 'Cookie table' },
 	{ type: table1.type, name: 'Small table' },
 	{ type: table2.type, name: 'Large table' },
+	{ type: table1metal.type, name: 'Small metallic table' },
+	{ type: table2metal.type, name: 'Large metallic table' },
+	{ type: locker1metal.type, name: 'Metallic locker (1)' },
+	{ type: locker2metal.type, name: 'Metallic locker (2)' },
+	{ type: boxGuns.type, name: 'Box with guns' },
+	{ type: boxMelee.type, name: 'Box with melee' },
+	{ type: boxExplosives.type, name: 'Box with explosives' },
 	{ type: table3.type, name: 'Long table' },
 	{ type: lanternOn.type, name: 'Lantern' },
 	{ type: pumpkin.type, name: 'Pumpkin' },

@@ -116,9 +116,9 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallSingleNoCover (26.5, 34));
 	add(entities.stableWallSingleNoCover (27.5, 34));
 	add(entities.stableWallBottom (29, 36));
-	add(entities.stableWallBottom (29, 39));
 	add(entities.stableWallLeft (29.5, 35));
 	add(entities.stableWallBottom (29, 32));
+	add(entities.stableWallBottom (29, 33));
 	add(entities.stableWallSingleNoCover (28.5, 34));
 	add(entities.stableDoorOpen (37.5, 35));
 	add(entities.stableWallSingle (39.5, 35));
@@ -141,6 +141,8 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableWallSingle (16.5, 43));
 	add(entities.stableWallLeft (15.5, 43));
+	add(entities.stableWallBottom (15, 41));
+	add(entities.stableWallBottom (15, 40));
 	add(entities.stableWallBottom (15, 39));
 	add(entities.stableWallBottom (15, 38));
 	add(entities.stableWallBottom (15, 37));
@@ -150,11 +152,14 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallSingleNoCover (17.5, 34));
 	add(entities.stableWallSingleNoCover (21.5, 34));
 	add(entities.stableWallBottom (29, 40));
+	add(entities.stableWallBottom (29, 41));
+	add(entities.stableWallBottom (29, 42));
+	add(entities.stableWallBottom (29, 43));
+	add(entities.stableWallBottom (29, 44));
 	add(entities.stableDoorOpen (27.5, 43));
 	
 	add(entities.stableWall (34.5, 45));
 	add(entities.stableWallLeft (32.5, 45));
-	add(entities.stableWallBottom (32, 41));
 	add(entities.stableWall (37.5, 45));
 	add(entities.stableWallSingle (39.5, 45));
 	
@@ -166,11 +171,14 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (41, 44));
 	add(entities.stableWallBottom (41, 45));
 
-	const boxOfGuns = add(entities.boxGuns(40, 40));
+	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');
 
-	const boxOfMelee = add(entities.boxMelee(40, 37));
+		const boxOfMelee = add(entities.boxMelee(40, 38.5));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
+
+		const boxOfExplosives = add(entities.boxExplosives(40, 40));
+		setEntityName(boxOfExplosives, 'Box of explosives!');
 	
 	add(entities.neon1 (30.5, 28.125));
 	add(entities.neon1 (33.5, 28.125));

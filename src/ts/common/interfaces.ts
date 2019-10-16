@@ -440,6 +440,7 @@ export const enum InteractAction {
 	GiveCookie1,
 	GiveCookie2,
 	GiveMelee,
+	GiveExplosives,
 }
 
 export interface EntityPart {
@@ -1117,6 +1118,7 @@ export const enum Action {
 	Excite,
 	SwitchGun,
 	SwitchMelee,
+	SwitchExplosives,
 }
 
 export const enum InfoFlags {

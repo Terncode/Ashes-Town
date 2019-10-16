@@ -578,7 +578,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crate1A(18.84, 11.29));
 	add(entities.crate1A(7.69, 4.13));
 	add(entities.crate1A(8.72, 4.13));
-	add(entities.crate1A(10.00, 4.17));
 	add(entities.crate1A(8.06, 5.33));
 	add(entities.crate1BHigh(8.31, 4.17));
 	add(entities.crate1BHigh(18.25, 11.30));
@@ -989,7 +988,9 @@ export function createCaveMap(world: World): ServerMap {
 
 	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
-	add(entities.triggerHouseDoor(13, 4)).trigger = (_, client) => goToMap(world, client, 'stable');
+	add(entities.triggerHouseDoor(13, 3.5)).trigger = (_, client) => goToMap(world, client, 'stable');
+	add(entities.collider3x1(9, 2.25));
+	add(entities.collider3x1(11.5, 2.25));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
