@@ -12,6 +12,12 @@
 					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
 					b {{a.title}}
 
+		tab(title="House" [icon]="houseIcon")
+			.action-columns(*tabContent)
+				.d-flex.align-items-center.mb-2(*ngFor="let a of actions")
+					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
+					b {{a.title}}
+
 		tab(title="Expressions" [icon]="expressionsIcon")
 			div(*tabContent)
 				.d-flex.mb-3

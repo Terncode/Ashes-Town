@@ -11,7 +11,7 @@ import {
 } from '../../../common/interfaces';
 import { createExpression, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
-import { faLock, faApple, faLaughBeam, faComment, faCog, faCogs } from '../../../client/icons';
+import { faLock, faApple, faHome, faLaughBeam, faComment, faCog, faCogs } from '../../../client/icons';
 import { createEyeSprite } from '../../../client/spriteUtils';
 import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
@@ -29,6 +29,7 @@ function eyeSprite(e: PonyEye | undefined) {
 export class ActionsModal implements OnInit, OnDestroy {
 	readonly lockIcon = faLock;
 	readonly actionsIcon = faApple;
+	readonly houseIcon = faHome;
 	readonly expressionsIcon = faLaughBeam;
 	readonly chatIcon = faComment;
 	readonly optionsIcon = faCog;

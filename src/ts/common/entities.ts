@@ -856,26 +856,26 @@ export const boxGuns = doodad(n('box-guns'), sprites.box_guns, 16, 32, 0,
 	mixInteractAction(InteractAction.GiveGuns));
 
 export const guns = [
-	{ type: tenMm.type, text: 'Gun: 10mm', textMobile: undefined },
-	{ type: magnum.type, text: 'Gun: Magnum', textMobile: undefined },
-	{ type: ak.type, text: 'Gun: AK', textMobile: undefined },
-	{ type: assultRifle.type, text: 'Gun: Assult Rifle', textMobile: undefined },
-	{ type: lilMac.type, text: 'Gun: lil Mac', textMobile: undefined },
-	{ type: redsAk.type, text: 'Gun: Reds AK', textMobile: undefined },
-	{ type: sheptat.type, text: 'Gun: Sheptat', textMobile: undefined },
-	{ type: thumper.type, text: 'Gun: Thumper', textMobile: undefined },
-	{ type: shotgun.type, text: 'Gun: Shotgun', textMobile: undefined },
-	{ type: alienBlaster.type, text: 'Gun: Alien Blaster', textMobile: undefined },
-	{ type: enegryRifle.type, text: 'Gun: Energy Rifle', textMobile: undefined },
+	{ type: tenMm.type, text: 'Gun: 10mm', textMobile: '10mm' },
+	{ type: magnum.type, text: 'Gun: Magnum', textMobile: 'Magnum' },
+	{ type: ak.type, text: 'Gun: AK', textMobile: 'AK' },
+	{ type: assultRifle.type, text: 'Gun: Assult Rifle', textMobile: 'Assult Rifle' },
+	{ type: lilMac.type, text: 'Gun: lil Mac', textMobile: 'lil Mac' },
+	{ type: redsAk.type, text: 'Gun: Reds AK', textMobile: 'Reds AK' },
+	{ type: sheptat.type, text: 'Gun: Sheptat', textMobile: 'Sheptat' },
+	{ type: thumper.type, text: 'Gun: Thumper', textMobile: 'Thumper' },
+	{ type: shotgun.type, text: 'Gun: Shotgun', textMobile: 'Shotgun' },
+	{ type: alienBlaster.type, text: 'Gun: Alien Blaster', textMobile: 'Alien Blaster' },
+	{ type: enegryRifle.type, text: 'Gun: Energy Rifle', textMobile: 'Energy Rifle' },
 ];
 
 //Explosive weapons
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
 	mixPickable(31, 42));
-	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
+export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
 	mixPickable(29, 43));
-	export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
+export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
 	mixPickable(30, 41));
 
 //Melee Weapons
@@ -883,66 +883,75 @@ export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
 
 export const baseballbat = doodad(n('baseballbat'), sprites.wepmel_baseballbat, 9, 2, 0,
 	mixPickable(23, 42));
-	export const baton = doodad(n('baton'), sprites.wepmel_baton, 9, 2, 0,
+export const baton = doodad(n('baton'), sprites.wepmel_baton, 9, 2, 0,
 	mixPickable(23, 42));
-	export const wepBottle = doodad(n('wep-bottle'), sprites.wepmel_bottle, 9, 2, 0,
+export const wepBottle = doodad(n('wep-bottle'), sprites.wepmel_bottle, 9, 2, 0,
 	mixPickable(28, 41));
-	export const combatKnife = doodad(n('combat-knife'), sprites.combat_knife, 9, 2, 0,
+export const combatKnife = doodad(n('combat-knife'), sprites.combat_knife, 9, 2, 0,
 	mixPickable(27, 41));
-	export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0,
+export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0,
 	mixPickable(27, 41));
-	export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0,
+export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0,
 	mixPickable(26, 41));
-	export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0,
+export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0,
 	mixPickable(21, 40));
-	export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0,
+export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0,
 	mixPickable(23, 42));
-	export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0,
+export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0,
 	mixPickable(25, 41));
-	export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
+export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
 	mixPickable(24, 41));
-	export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
+export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
 	mixPickable(27, 41));
-	export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
+export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
 	mixPickable(27, 41));
-	export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0,
+export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0,
 	mixPickable(23, 41));
-	export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0,
+export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0,
 	mixPickable(24, 41));
-		export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
-	mixPickable(30, 41));
+export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
+	mixPickable(30, 41),
+	mixFlags(EntityFlags.Usable));
 
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveMelee));
 
 	//flare
+const flareLightSprite: AnimatedRenderable1 = {
+	frames: sprites.flare_light.frames,
+};
 
-	const flareLight = 0xff0000ff;
-	const mixFlareLight = mixLight(flareLight, 0, 0, 130, 150);
+const flarePickable = mixPickable(12, 40);
 
-	export const flare1 = registerMix(n('flare1'),
-	mixLightSprite(sprites.light_barrel, 0xffff00ff, 0, 0),
-	mixFlareLight,
-	mixAnimation(sprites.flare1, 8, 0, 65),
-	mixPickable(0, 0));
+export const flare1 = registerMix(n('flare1'),
+	mixAnimation(sprites.flare1, 12, 0, 0, { lightSprite: flareLightSprite }),
+	mixLight(0xff0000ff, -5, 0, 130, 150),
+	flarePickable);
+
+export const flare2 = registerMix(n('flare2'),
+	mixAnimation(sprites.flare2, 12, 0, 0, { lightSprite: flareLightSprite }),
+	mixLight(0xff0000ff, -5, 0, 130, 150),
+	flarePickable);
 
 export const melee = [
-	{ type: baseballbat.type, text: 'Melee: Baseballbat', textMobile: undefined },
-	{ type: baton.type, text: 'Melee: Baton', textMobile: undefined },
-	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: undefined },
-	{ type: combatKnife.type, text: 'Melee: Combat Knife', textMobile: undefined },
-	{ type: combatKnifeBlood.type, text: 'Melee: Combat Knife Blood', textMobile: undefined },
-	{ type: crowbar.type, text: 'Melee: Crowbar', textMobile: undefined },
-	{ type: katana.type, text: 'Melee: Katana', textMobile: undefined },
-	{ type: knife.type, text: 'Melee: Knife', textMobile: undefined },
-	{ type: knifeSpear.type, text: 'Melee: KnifeSpear', textMobile: undefined },
-	{ type: nukaSign.type, text: 'Melee: NukaSign', textMobile: undefined },
-	{ type: stopsign.type, text: 'Melee: Stop Sign', textMobile: undefined },
-	{ type: razor.type, text: 'Melee: Razor', textMobile: undefined },
-	{ type: machetev1.type, text: 'Melee: Machete v1', textMobile: undefined },
-	{ type: machetev2.type, text: 'Melee: Machete v2', textMobile: undefined },
-	{ type: fireaxe.type, text: 'Melee: Fireaxe', textMobile: undefined },
+	{ type: flare1.type, text: 'Melee: Flare v1', textMobile: 'Flare v1' },
+	{ type: flare2.type, text: 'Melee: Flare v2', textMobile: 'Flare v2' },
+	{ type: baseballbat.type, text: 'Melee: Baseballbat', textMobile: 'Baseballbat' },
+	{ type: baton.type, text: 'Melee: Baton', textMobile: ' Baton' },
+	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: 'Bottle' },
+	{ type: combatKnife.type, text: 'Melee: Combat Knife', textMobile: 'Combat Knife' },
+	{ type: combatKnifeBlood.type, text: 'Melee: Combat Knife Blood', textMobile: 'Combat Knife Blood' },
+	{ type: crowbar.type, text: 'Melee: Crowbar', textMobile: 'Crowbar' },
+	{ type: katana.type, text: 'Melee: Katana', textMobile: 'Katana' },
+	{ type: knife.type, text: 'Melee: Knife', textMobile: 'Knife' },
+	{ type: knifeSpear.type, text: 'Melee: KnifeSpear', textMobile: 'KnifeSpear' },
+	{ type: nukaSign.type, text: 'Melee: NukaSign', textMobile: 'NukaSign' },
+	{ type: stopsign.type, text: 'Melee: Stop Sign', textMobile: 'Stop Sign' },
+	{ type: razor.type, text: 'Melee: Razor', textMobile: 'Razor' },
+	{ type: machetev1.type, text: 'Melee: Machete v1', textMobile: 'Machete v1' },
+	{ type: machetev2.type, text: 'Melee: Machete v2', textMobile: 'Machete v2' },
+	{ type: fireaxe.type, text: 'Melee: Fireaxe', textMobile: 'Fireaxe' },
 ];
 
 //barrel

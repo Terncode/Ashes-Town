@@ -27,7 +27,7 @@ import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
-import { apple2, createAnEntity } from '../common/entities';
+import { apple2, createAnEntity, } from '../common/entities';
 import { fakePaletteManager } from '../common/mixins';
 import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
@@ -122,8 +122,8 @@ const actionActions = [
 	actionButtonAction('switch-entity', 'Switch item to place'),
 	actionButtonAction('switch-entity-rev', 'Switch item to place (reverse)'),
 	actionButtonAction('switch-tile', 'Switch tile to place'),
-	//actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
-	//actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
+	actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
+	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -553,6 +553,16 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'switch-tile': {
 								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
 								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								break;
+							}
+							case 'switch-melee': {
+								const palette = mockPaletteManager.addArray(sprites.wepmel_machetev1.palettes![0]);
+								batch.drawSprite(sprites.wepmel_machetev1.color, WHITE, palette, 2, 4);
+								break;
+							}
+							case 'switch-gun': {
+								const palette = mockPaletteManager.addArray(sprites.gun_10mm.palettes![0]);
+								batch.drawSprite(sprites.gun_10mm.color, WHITE, palette, 0, 4);
 								break;
 							}
 							default:

@@ -36,7 +36,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools, guns, melee} from '../common/entities';
+import { grapePurple, grapeGreen, tools, guns, melee } from '../common/entities';
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -881,8 +881,8 @@ export function switchGun(client: IClient, reverse: boolean) {
 		const newIndex = reverse ? (index === -1 ? guns.length - 1 : index - 1) : ((index + 1) % guns.length);
 		const gun = guns[newIndex];
 		holdItem(client.pony, gun.type);
-		//const text = (client.isMobile && gun.textMobile) ? gun.textMobile : gun.text;
-		//saySystem(client, text);
+		const text = (client.isMobile && gun.textMobile) ? gun.textMobile : gun.text;
+		saySystem(client, text);
 	}
 }
 
@@ -897,8 +897,8 @@ export function switchMelee(client: IClient, reverse: boolean) {
 		const newIndex = reverse ? (index === -1 ? melee.length - 1 : index - 1) : ((index + 1) % melee.length);
 		const wepMelee = melee[newIndex];
 		holdItem(client.pony, wepMelee.type);
-		//const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
-		//saySystem(client, text);
+		const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
+		saySystem(client, text);
 	}
 }
 
