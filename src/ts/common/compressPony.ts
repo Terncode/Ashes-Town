@@ -131,7 +131,6 @@ const setFields: SetDefinition[] = [
 	{ name: 'waistAccessory', sets: sprites.waistAccessories[1]! },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
-	{ name: 'masks', sets: mergedMasks! },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
 	{
 		name: 'frontLegAccessoryRight',
@@ -143,6 +142,7 @@ const setFields: SetDefinition[] = [
 		sets: sprites.backLegAccessories[1]!,
 		omit: info => !info.unlockBackLegAccessory || !!info.lockBackLegAccessory,
 	},
+	{ name: 'masks', sets: mergedMasks! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [

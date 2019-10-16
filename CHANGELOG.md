@@ -1,3 +1,8 @@
+#### v1.7.1
+- Fixed improper layering of face markings
+- Fixed actions benu not showing all icons
+- Removed testing House tab
+
 #### v1.7.0
 - Added weapon switching buttons (melee and guns)
 - Added one additional pattern to jacket
