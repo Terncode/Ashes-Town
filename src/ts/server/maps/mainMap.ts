@@ -2523,6 +2523,37 @@ export function createMainMap(world: World): ServerMap {
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 
+	//campfires
+	add(entities.campfire(34, 7));
+	add(entities.campfire(80, 17.125));
+	add(entities.campfire(127, 92));
+
+	add(entities.campfire(27.5, 108));
+	add(entities.campfiresticks(27.5, 107.75));
+	add(entities.campfiresticksham(27.9375, 107.8333333333333));
+
+	add(entities.campfire(24.5, 132));
+
+	add(entities.campfire(52.5, 139.5));
+	add(entities.campfiresticks(52.5, 139.125));
+	add(entities.campfiresticksham(52.90625, 139.20833333333334));
+	add(entities.benchSeat(52.5, 137));
+	add(entities.benchSeat(52.5, 140.5));
+
+	add(entities.campfire(67, 105));
+	add(entities.campfire(95, 113));
+	add(entities.campfire(84.5, 85));
+	add(entities.campfire(76, 52));
+	add(entities.campfire(39.75, 35));
+
+	add(entities.campfire(155, 145));
+	add(entities.campfiresticks(155, 144.5));
+	add(entities.campfiresticksham(155.4375, 144.58333333333334));
+
+	add(entities.campfireOff(159, 121));
+	add(entities.deadPony(158.5, 121));
+
+
 	//add(entities.mistletoe(43.00, 48.00));
 	//add(entities.mistletoe(78.00, 85.70));
 	add(entities.fence3(46.50, 53.00));

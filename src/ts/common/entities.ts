@@ -567,8 +567,7 @@ export const campfireOff = doodad(n('campfire-off'), campfireUnlitSprite, campfi
 export const campfireOn = registerMix(n('campfire-on'),
 	mixAnimation(campfireSpriteOn, 8, campfireDX, campfireDY, { lightSprite: campfireLightSpriteOn }),
 	campfireCollider,
-	mixLightSprite(sprites.light_barrel, 0xcacd00ff, campfireDX, campfireDY),
-	mixLight(0xd8b049ff, 0, 0, 250, 250)); // 0x924d23ff 0x917b32ff
+	mixLight(0xd8b049ff, 0, 0, 450, 450)); // 0x924d23ff 0x917b32ff
 
 export const campfire = registerMix(n('campfire'),
 	mixAnimation(campfireSprites, 10, campfireDX, campfireDY, {
@@ -576,8 +575,7 @@ export const campfire = registerMix(n('campfire'),
 		animations: [campfireAnimOff, campfireAnimOn],
 	}),
 	campfireCollider,
-	mixLightSprite(sprites.light_barrel, 0xcacd00ff, campfireDX, campfireDY),
-	mixLight(0xd8b049ff, 0, 0, 250, 250),
+	mixLight(0xd8b049ff, 0, 0, 450, 450),
 	mixFlags(EntityFlags.OnOff));
 
 	export const campfiresticks = doodad(n('campfiresticks'), sprites.campfiresticks, 25, 29, 0,
