@@ -1,16 +1,20 @@
 #### v1.7.0
+- Added weapon switching buttons (melee and guns)
 - Added one additional pattern to jacket
 - Added grenade and a dynamite stick
 - Added fireaxe and two machetes
-- Added road/signal flares (available in melee weapons box)
-- Added respirator and gasmask accessories
+- Added an extra accessory layer for masks
+- Added respirator, gasmask, hockey mask, welding mask and bandana for mask accessories
 - Added butt protection plate accessory
 - Added holstered pistol accessory
 - Added slave neck collar
 - Added editing grass/dirt tiles on the party island
-- Added masks as their own category
-- Added gun / melee weapon switching buttons
-- Fixed Pip-Buck not rendering above sleeves!
+- Added two metallic tables as house items
+- Added two metallic lockers as house items
+- Added crate with explosives
+- Added weapon boxes as house items
+- Changed texture of weapon boxes
+- Pipbucks now appear above the the sleeves
 - Fixed kissing animation
 - Fixed water color on island
 - Fixed some of the held weapon positions
@@ -21,6 +25,8 @@
 - Fixed raider mane being placed in backmanes
 - Fixed Overmare having wrong shadow
 - Fixed Stable-tec logo being layered above players
+- Fixed stable entrance collider
+- Fixed some of the stable walls
 - Removed helmet from manes
 
 #### v1.6.0
