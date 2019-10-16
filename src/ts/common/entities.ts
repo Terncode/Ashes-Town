@@ -869,17 +869,10 @@ export const guns = [
 //Explosive weapons
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
-<<<<<<< Updated upstream
-	mixPickable(31, 42));
-export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
-	mixPickable(29, 43));
-export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
-=======
 	mixPickable(21, 42));
 	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
 	mixPickable(30, 43));
 	export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
->>>>>>> Stashed changes
 	mixPickable(30, 41));
 
 	export const explosives = [

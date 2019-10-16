@@ -36,11 +36,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-<<<<<<< Updated upstream
-import { grapePurple, grapeGreen, tools, guns, melee } from '../common/entities';
-=======
 import { grapePurple, grapeGreen, tools, guns, melee, explosives} from '../common/entities';
->>>>>>> Stashed changes
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
