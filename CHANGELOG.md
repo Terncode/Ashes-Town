@@ -2,7 +2,7 @@
 - Added one additional pattern to jacket
 - Added grenade and a dynamite stick
 - Added fireaxe and two machetes
-- Added flare
+- Added road/signal flares (available in melee weapons box)
 - Added respirator and gasmask accessories
 - Added butt protection plate accessory
 - Added holstered pistol accessory
