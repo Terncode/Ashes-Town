@@ -76,6 +76,12 @@ export const CONTRIBUTORS: Contributors[] = [
 		],
 	},
 	{
+		group: 'Tables',
+		contributors: [
+			{ name: 'Hikikomori#1204' },
+		],
+	},
+	{
 		group: 'PT Programmers',
 		contributors: [
 			{ name: 'Industrialice' },
