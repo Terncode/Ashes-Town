@@ -14,7 +14,7 @@ import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, neckAccessories, waistAccessories,
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern, backLegSleeves,
-	NO_MANE_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront
+	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -48,6 +48,9 @@ const FAR_WING_OX = -4;
 const FAR_WING_OY = 0;
 
 const hasNoMane = checker(NO_MANE_HEAD_ACCESSORIES);
+//edit
+const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
+
 const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
@@ -294,13 +297,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const hatOffsetY = maneBehindOffsetY;
 	let hatOffset = at(HEAD_ACCESSORY_OFFSETS, info.mane ? info.mane.type : 0)!;
 	const noMane = !info.mane || hasNoMane(info.mane.type);
+	//edit
+	const noEars = !info.ears || hasNoEars(info.ears.type);
 
 	// temp front layer hat test
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
 		hatOffset = zeroPoint;
@@ -309,19 +314,19 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
-		hatOffset = zeroPoint;
+		hatOffset = point(0, 1);
 	}
 
 	if (draw(options, NoDraw.Behind)) {
@@ -337,6 +342,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 
 		if (noMane) {
+			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
+		}
+//edit
+		if (noEars) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
 
@@ -404,6 +413,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg front sleeve
 	if (draw(options, NoDraw.FarSleeves) && hasSleeves) {
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontFarLeg), info.sleeveAccessory, frontBehindX, frontBehindY, FAR_COLOR);
+	}
+
+	// pip-boy fix far leg
+	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
+	}
+
+	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// tail
@@ -474,6 +492,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// close legs front sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasSleeves) {
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), info.sleeveAccessory, frontX, frontY, WHITE);
+	}
+
+	// pip-boy fix close leg
+	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+	}
+
+	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
 	// chest accessory
@@ -613,6 +640,10 @@ export function drawHead(
 		drawSet(batch, sprites.facialHairBehind, info.facialHair, x, y, WHITE);
 	}
 
+	if (draw(options, NoDraw.Front)) {
+		drawSet(batch, sprites.masksBehind, info.masks, x, y, WHITE);
+	}
+
 	if (drawFaceExtra !== undefined) {
 		drawFaceExtra(batch);
 	}
@@ -660,6 +691,10 @@ export function drawHead(
 
 	if (draw(options, NoDraw.Front2)) {
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
+	}
+
+	if (draw(options, NoDraw.Front2)) {
+		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
 	const skipTopAndFrontMane = info.headAccessory !== undefined && info.headAccessory.type === 20;

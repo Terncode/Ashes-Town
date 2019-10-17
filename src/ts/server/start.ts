@@ -10,6 +10,7 @@ import { initializeTileHeightmaps } from '../client/tileUtils';
 import { normalSpriteSheet } from '../generated/sprites';
 import { pathTo } from './paths';
 import { createMainMap } from './maps/mainMap';
+import { createCopyMainMap } from './maps/copyMainMap';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createPaletteMap } from './maps/paletteMap';
@@ -56,6 +57,7 @@ export function start(world: World, server: ServerConfig) {
 
 	if (BETA) {
 		world.maps.push(createPaletteMap(world));
+		world.maps.push(createCopyMainMap(world));
 	}
 
 	if (DEVELOPMENT) {

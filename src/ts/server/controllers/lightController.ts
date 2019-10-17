@@ -6,7 +6,7 @@ import { updateLights } from '../controllerUtils';
 import { hasFlag } from '../../common/utils';
 import { EntityFlags } from '../../common/interfaces';
 
-export class TorchController implements Controller {
+export class LightController implements Controller {
 	private lights: ServerEntity[] = [];
 	constructor(private world: World, private map: ServerMap) {
 	}
@@ -22,11 +22,11 @@ export class TorchController implements Controller {
 		}
 	}
 	update() {
-		timingStart('TorchController.update()');
+		timingStart('LightController.update()');
 		timingEnd();
 	}
 	sparseUpdate() {
-		timingStart('TorchController.sparseUpdate()');
+		timingStart('LightController.sparseUpdate()');
 		updateLights(this.lights, isNight(this.world.time));
 		timingEnd();
 	}

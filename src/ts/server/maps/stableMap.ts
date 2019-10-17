@@ -105,7 +105,7 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (38, 27));
 	add(entities.stableWallBottom (38, 26));
 	add(entities.stableWallSingleNoCover (39.5, 31));
-	
+
 	add(entities.stableWallSingleNoCover (40.5, 31));
 	add(entities.stableWallTop (41, 29));
 	add(entities.stableWallBottom (41, 30));
@@ -116,15 +116,15 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallSingleNoCover (26.5, 34));
 	add(entities.stableWallSingleNoCover (27.5, 34));
 	add(entities.stableWallBottom (29, 36));
-	add(entities.stableWallBottom (29, 39));
 	add(entities.stableWallLeft (29.5, 35));
 	add(entities.stableWallBottom (29, 32));
+	add(entities.stableWallBottom (29, 33));
 	add(entities.stableWallSingleNoCover (28.5, 34));
 	add(entities.stableDoorOpen (37.5, 35));
 	add(entities.stableWallSingle (39.5, 35));
-	
+
 	add(entities.stableWindowBig (33, 35));
-	
+
 	add(entities.stableWallBottom (41, 39));
 	add(entities.stableWallBottom (41, 38));
 	add(entities.stableWallBottom (41, 37));
@@ -134,13 +134,15 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (41, 33));
 	add(entities.stableWallBottom (41, 32));
 	add(entities.stableWallSingle (40.5, 35));
-	
+
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableWall (21.5, 43));
 	add(entities.stableWall (18.5, 43));
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableWallSingle (16.5, 43));
 	add(entities.stableWallLeft (15.5, 43));
+	add(entities.stableWallBottom (15, 41));
+	add(entities.stableWallBottom (15, 40));
 	add(entities.stableWallBottom (15, 39));
 	add(entities.stableWallBottom (15, 38));
 	add(entities.stableWallBottom (15, 37));
@@ -150,14 +152,17 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallSingleNoCover (17.5, 34));
 	add(entities.stableWallSingleNoCover (21.5, 34));
 	add(entities.stableWallBottom (29, 40));
+	add(entities.stableWallBottom (29, 41));
+	add(entities.stableWallBottom (29, 42));
+	add(entities.stableWallBottom (29, 43));
+	add(entities.stableWallBottom (29, 44));
 	add(entities.stableDoorOpen (27.5, 43));
-	
+
 	add(entities.stableWall (34.5, 45));
 	add(entities.stableWallLeft (32.5, 45));
-	add(entities.stableWallBottom (32, 41));
 	add(entities.stableWall (37.5, 45));
 	add(entities.stableWallSingle (39.5, 45));
-	
+
 	add(entities.stableWallBottom (41, 41));
 	add(entities.stableWallBottom (41, 40));
 	add(entities.stableWallSingle (40.5, 45));
@@ -166,12 +171,15 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallBottom (41, 44));
 	add(entities.stableWallBottom (41, 45));
 
-	const boxOfGuns = add(entities.boxGuns(40, 40));
+	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');
 
-	const boxOfMelee = add(entities.boxMelee(40, 37));
+		const boxOfMelee = add(entities.boxMelee(40, 38.5));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
-	
+
+		const boxOfExplosives = add(entities.boxExplosives(40, 40));
+		setEntityName(boxOfExplosives, 'Box of explosives!');
+
 	add(entities.neon1 (30.5, 28.125));
 	add(entities.neon1 (33.5, 28.125));
 	add(entities.neon1 (36.5, 28.125));
@@ -192,32 +200,31 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.xmasLight (38.75, 32.3333));
 	add(entities.xmasLight (28.75, 40.41666));
 	add(entities.xmasLight (26.3125, 41.5));
-	
 
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	//signs
-	add(entities.stabletec(24.5, 35.5));
-	add(entities.stabletec(33.5, 29.5));
+	add(entities.stabletec(24.5, 34.083333333333336));
+	add(entities.stabletec(33.5, 28.083333333333332));
 	add(createSignWithText(20.125, 34.125, 'Coming Soon', '      Floor 2\n[under construction]', entities.sign));
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 
 	//neon lights
-	
+
 	//door
 	add(entities.stableElevatorClosed(19.5, 34));
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
 	add(entities.pipe(40.4375, 31.125));
-	
+
 	//vending
 	add(entities.vendingSparkle(30.46875, 28.5));
-	
+
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.UpdateController(map));
-	
+
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}

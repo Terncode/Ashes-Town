@@ -10,10 +10,11 @@ import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS 
 export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
-export const SLEEVED_ACCESSORIES = [2, 3, 4];
-export const SLEEVED_BACK_ACCESSORIES = [5, 6];
+export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6];
+export const SLEEVED_BACK_ACCESSORIES = [5, 6, 7];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
+export const NO_EARS_HEAD_ACCESSORIES = [0, 16, 17, 18, 19, 5, 6, 7];
 // export const FRONT_NECK_ACCESSORIES = [2, 10];
 
 export type Sprites = (Sprite | undefined)[];
@@ -151,6 +152,7 @@ sprites.headAccessories.pop();
 export const mergedManes = mergeSpriteSets(sprites.behindManes, sprites.topManes, sprites.frontManes)!;
 export const mergedBackManes = mergeSpriteSets(sprites.backBehindManes, sprites.backFrontManes)!;
 export const mergedFacialHair = mergeSpriteSets(sprites.facialHairBehind, sprites.facialHair)!;
+export const mergedMasks = mergeSpriteSets(sprites.masksBehind, sprites.masks)!;
 export const mergedEarAccessories = mergeSpriteSets(sprites.earAccessoriesBehind, sprites.earAccessories)!;
 export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehind, sprites.headAccessories)!;
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;

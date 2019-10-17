@@ -144,6 +144,7 @@ Add `config.json` file in root directory with following content. You can use `co
 {
   "title": "Pony Town",
   "discordLink": "https://discordapp.com/invite/<invite_code>", // optional
+  "contactDiscord": "your_contact_discord#0000", // optional
   "twitterLink": "https://twitter.com/<twitter_name>", // optional
   "contactEmail": "<your_contact_email>",
   "port": 8090,
@@ -160,6 +161,8 @@ Add `config.json` file in root directory with following content. You can use `co
   },
   "facebookAppId": "<facebook_id>", // optional facebook app link
   "assetsPath": "<path_to_graphics_assets>", // optional, for asset generation
+  "season": "spring", // optional, defaults to spring; season for all servers, seasons are "spring", "summer", "autumn" and "winter"
+  "holiday": "none", // optional, defaults to none; holiday for all servers, holidays are "none", "halloween", "christmas", "stpatricks" and "easter"
   "oauth": {
 		"google": {
 			"clientID": "<CLIENT_ID_HERE>",
@@ -175,6 +178,8 @@ Add `config.json` file in root directory with following content. You can use `co
       "local": "localhost:8090",
       "name": "Dev server",
       "desc": "Development server",
+      "season": "summer", // optional, defaults to summer, seasons are "spring", "summer", "autumn" and "winter"
+      "holiday": "none", // optional, defaults to none, holidays are "none", "halloween", "christmas", "stpatricks" and "easter"
       "flag": "test", // optional flag ("test", "star" or space separated list of country flags)
       "flags": { // optional feature flags
         "test": true, // test server
@@ -312,6 +317,18 @@ Tools are accessible at `<base_url>/tools/` (only available in dev mode or when 
 - `src/ts/common/entities.ts` - adding entities
 - `src/ts/server/start.ts:35` - adding custom map to the world
 - `src/ts/server/map/customMap.ts` - commented introduction to customizing maps
+
+## Repo quirks and notes
+
+### `sprites.ts`
+
+Due to an issue with the build system, an old copy of `src/ts/generated/sprites.ts` is shipped with this repository. In order to prevent Git from seeing changes to this file from local builds and warning you about them when changing branches or pulling new changes, you can use the following command:
+
+```bash
+git update-index --assume-unchanged src/ts/generated/sprites.ts
+```
+
+Read more about it [here](https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository).
 
 ### Adding assets
 

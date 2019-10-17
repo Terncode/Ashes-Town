@@ -9,7 +9,7 @@ import { getColorCount } from '../client/spriteUtils';
 import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedFacialHair, mergedBackAccessories, mergedManes,
+	SLEEVED_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
@@ -83,7 +83,7 @@ function empty<T>(set: SpriteSet<T> | undefined): boolean {
 
 function omitMane(info: PonyInfoNumber) {
 	return empty(info.mane) && emptyOrUnlocked(info.backMane)
-		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair);
+		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair) && emptyOrUnlocked(info.masks);
 }
 
 function omitHead(info: PonyInfoNumber): boolean {
@@ -142,6 +142,7 @@ const setFields: SetDefinition[] = [
 		sets: sprites.backLegAccessories[1]!,
 		omit: info => !info.unlockBackLegAccessory || !!info.lockBackLegAccessory,
 	},
+	{ name: 'masks', sets: mergedMasks! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [

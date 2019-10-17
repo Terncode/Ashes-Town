@@ -439,7 +439,8 @@ export const enum InteractAction {
 	GiveGuns,
 	GiveCookie1,
 	GiveCookie2,
-	GiveMelee
+	GiveMelee,
+	GiveExplosives,
 }
 
 export interface EntityPart {
@@ -927,6 +928,7 @@ export const enum TileType {
 	Stone2 = 11,
 	ElevatedDirt = 12,
 	Grate = 13,
+	Road = 14,
 
 	// special
 	WallH = 100,
@@ -935,7 +937,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road',
 ];
 
 export const houseTiles = [
@@ -947,6 +949,7 @@ export const houseTiles = [
 	{ type: TileType.Stone, name: 'Stone' },
 	{ type: TileType.Stone2, name: 'Brick' },
 	{ type: TileType.Grate, name: 'Grate' },
+	{ type: TileType.Road, name: 'Road' },
 ];
 
 export function canWalk(tile: TileType): boolean {
@@ -1058,6 +1061,13 @@ export interface ActionButtonAction {
 	sendAction: Action;
 }
 
+export interface HouseButtonAction {
+	type: 'house';
+	title: string;
+	action: string;
+	sendAction: Action;
+}
+
 export interface ItemButtonAction {
 	type: 'item';
 	icon: ColorExtra;
@@ -1071,7 +1081,7 @@ export interface EntityButtonAction {
 }
 
 export type ButtonAction = CommonButtonAction &
-	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | ItemButtonAction | EntityButtonAction);
+	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction);
 
 export interface ButtonActionSlot {
 	action: ButtonAction | undefined;
@@ -1115,6 +1125,7 @@ export const enum Action {
 	Excite,
 	SwitchGun,
 	SwitchMelee,
+	SwitchExplosives,
 }
 
 export const enum InfoFlags {
@@ -1244,6 +1255,7 @@ export interface PonyInfoBase<T, SET> {
 	backMane: SET | undefined;
 	tail: SET | undefined;
 	facialHair: SET | undefined;
+	masks: SET | undefined;
 
 	headAccessory: SET | undefined;
 	earAccessory: SET | undefined;

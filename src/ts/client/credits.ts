@@ -58,7 +58,7 @@ export const CREDITS: Credit[] = [
 
 export const CONTRIBUTORS: Contributors[] = [
 	{
-		group: 'Raider hairstyle (#34) ,tailstyle (#32) & Chest jacket (#6)',
+		group: 'Raider hairstyle 34,tailstyle 32 & Chest jacket 6',
 		contributors: [
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 		],
@@ -70,9 +70,15 @@ export const CONTRIBUTORS: Contributors[] = [
 		],
 	},
 	{
-		group: 'Box with a password',
+		group: 'Boxes',
 		contributors: [
-			{ name: 'NightSong Dreams#3631 Discord ID — 529523914993434624' },
+			{ name: 'NightSong Dreams#3631' },
+		],
+	},
+	{
+		group: 'Tables',
+		contributors: [
+			{ name: 'Hikikomori#1204' },
 		],
 	},
 	{

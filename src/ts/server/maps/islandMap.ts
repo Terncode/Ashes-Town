@@ -8,13 +8,13 @@ import {
 	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createBunny
 } from '../mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
-import { TileType, MapType, Season } from '../../common/interfaces';
+import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
 import { setEntityName, updateEntityOptions } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
 import { tileWidth, tileHeight } from '../../common/constants';
-import { TorchController, UpdateController } from '../controllers';
+import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 
@@ -33,6 +33,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(43.4, 20, 3.3, 2.5);
+	map.flags |= MapFlags.EdibleGrass;
 	map.spawns.set('house', rect(27, 24, 2, 2));
 
 	if (islandMapTemplate) {
@@ -44,6 +45,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const goto = instanced ? 'house' : 'public-house';
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
+
+	const boxOfGuns = add(entities.boxGuns(39, 35));
+	setEntityName(boxOfGuns, 'Box of guns!');
+
+	const boxOfMelee = add(entities.boxMelee(39, 36.5));
+	setEntityName(boxOfMelee, 'Box of melee weapons!');
+
+	const boxOfExplosives = add(entities.boxExplosives(39, 38));
+	setEntityName(boxOfExplosives, 'Box of explosives!');
 
 	add(entities.house(28, 23)).interact = (_, client) => goToMap(world, client, goto);
 	add(entities.triggerHouseDoor(27.40, 22.87)).trigger = (_, client) => goToMap(world, client, goto);
@@ -281,9 +291,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock8(5.16, 23.13));
 	add(entities.waterRock10(6.06, 16.33));
 	add(entities.waterRock11(14.66, 20.75));
-	add(entities.torch(9.31, 17.83));
-	add(entities.torch(9.44, 21.67));
-	add(entities.torch(12.75, 18.29));
+	add(entities.campfire(10, 21));
 
 	if (world.season === Season.Autumn) {
 		add(entities.leafpileStickRed(31.00, 22.75));
@@ -344,7 +352,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		point(23.81, 29.71),
 	]));
 
-	map.controllers.push(new TorchController(world, map));
+	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {

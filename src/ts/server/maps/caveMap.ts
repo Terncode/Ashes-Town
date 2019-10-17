@@ -6,7 +6,7 @@ import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { TorchController, FlyingCritterController } from '../controllers';
+import { LightController, FlyingCritterController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
 import { createBoxOfLanterns, give } from '../controllerUtils';
@@ -187,7 +187,7 @@ export function createCaveMap(world: World): ServerMap {
 			caveSW(x + i, y + i);
 		}
 	}
-	
+
 	//neon
 	add(entities.neon1(12, 0.05));
 
@@ -578,7 +578,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crate1A(18.84, 11.29));
 	add(entities.crate1A(7.69, 4.13));
 	add(entities.crate1A(8.72, 4.13));
-	add(entities.crate1A(10.00, 4.17));
 	add(entities.crate1A(8.06, 5.33));
 	add(entities.crate1BHigh(8.31, 4.17));
 	add(entities.crate1BHigh(18.25, 11.30));
@@ -877,7 +876,7 @@ export function createCaveMap(world: World): ServerMap {
 	placeMineCart(15, 46);
 	placeMineCart(28, 41);
 
-	map.controllers.push(new TorchController(world, map));
+	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new FlyingCritterController(world, map, entities.bat, 2, 10, () => true, true));
 
 	const wallController = new WallController(world, map, entities.stoneWalls);
@@ -901,7 +900,7 @@ export function createCaveMap(world: World): ServerMap {
 		for (let x = 7; x <= 8; x++) {
 			wallController.toggleWall(x, 3, TileType.WallH);
 		}
-		
+
 		for (let x = 14.5; x <= 15; x++) {
 			wallController.toggleWall(x, 3, TileType.WallH);
 		}
@@ -986,10 +985,12 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(33, 34, TileType.WallH);
 		wallController.toggleWall(33, 34, TileType.WallV);
 	}
-	
+
 	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
-	add(entities.triggerHouseDoor(13, 4)).trigger = (_, client) => goToMap(world, client, 'stable');
+	add(entities.triggerHouseDoor(13, 3.5)).trigger = (_, client) => goToMap(world, client, 'stable');
+	add(entities.collider3x1(9, 2.25));
+	add(entities.collider3x1(11.5, 2.25));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

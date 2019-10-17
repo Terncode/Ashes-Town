@@ -294,6 +294,11 @@ page-loader(*ngIf="!playing")
 					set-selection(
 						label="Facial hair" [base]="maneFill" [set]="info.facialHair" [sets]="facialHair" [darken]="darken"
 						(change)="changed()")
+					hr
+					set-selection(
+						label="Masks" [base]="maneFill" [set]="info.masks" [sets]="masks" [darken]="darken"
+						(change)="changed()")
+					hr
 
 			tab(title="other")
 				.character-tab(*tabContent)
