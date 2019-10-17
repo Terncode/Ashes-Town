@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
-	createButtionActionActions, expressionButtonAction, createButtonCommandActions,
+	createButtionActionActions, createButtionHouseActions, expressionButtonAction, createButtonCommandActions,
 	createDefaultButtonActions, actionExpressionDefaultPalette, entityButtonAction, serializeActions, deserializeActions
 } from '../../../client/buttonActions';
 import * as sprites from '../../../generated/sprites';
@@ -38,6 +38,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
 	actions = createButtionActionActions();
+	house = createButtionHouseActions();
 	commands = createButtonCommandActions();
 	emoteAction = expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Smile));
 	entityAction = entityButtonAction('apple');

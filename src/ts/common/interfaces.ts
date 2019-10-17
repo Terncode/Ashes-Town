@@ -1061,6 +1061,13 @@ export interface ActionButtonAction {
 	sendAction: Action;
 }
 
+export interface HouseButtonAction {
+	type: 'house';
+	title: string;
+	action: string;
+	sendAction: Action;
+}
+
 export interface ItemButtonAction {
 	type: 'item';
 	icon: ColorExtra;
@@ -1074,7 +1081,7 @@ export interface EntityButtonAction {
 }
 
 export type ButtonAction = CommonButtonAction &
-	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | ItemButtonAction | EntityButtonAction);
+	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction);
 
 export interface ButtonActionSlot {
 	action: ButtonAction | undefined;

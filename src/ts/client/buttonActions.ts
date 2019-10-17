@@ -118,13 +118,16 @@ const actionActions = [
 	actionButtonAction('drop', 'Drop item', Action.Drop),
 	actionButtonAction('drop-toy', 'Drop toy', Action.DropToy),
 	actionButtonAction('magic', 'Magic', Action.Magic),
+	actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
+	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
+	actionButtonAction('kiss', 'Kiss', Action.Kiss),
+];
+
+const houseActions = [
 	actionButtonAction('switch-tool', 'Switch tool', Action.SwitchTool),
 	actionButtonAction('switch-entity', 'Switch item to place'),
 	actionButtonAction('switch-entity-rev', 'Switch item to place (reverse)'),
 	actionButtonAction('switch-tile', 'Switch tile to place'),
-	actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
-	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
-	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
 const commandActions = [
@@ -144,12 +147,20 @@ function getActionAction(action: string) {
 	return actionActions.find(a => a.action === action);
 }
 
+function getHouseAction(action: string) {
+	return houseActions.find(a => a.action === action);
+}
+
 function getCommandAction(command: string) {
 	return commandActions.find(a => a.command === command);
 }
 
 export function createButtionActionActions() {
 	return [...actionActions, ...additionalActionsActions];
+}
+
+export function createButtionHouseActions() {
+	return [...houseActions];
 }
 
 export function createButtonCommandActions() {
@@ -257,6 +268,8 @@ function deserializeAction(data: any): ButtonActionSlot {
 	if (data) {
 		if ('act' in data || 'action' in data) {
 			return { action: getActionAction(data.act || data.action) };
+		} else if ('hse' in data || 'house' in data) {
+			return { action: getHouseAction(data.hse || data.house) };
 		} else if ('cmd' in data || 'command' in data) {
 			return { action: getCommandAction(data.cmd || data.command) };
 		} else if ('exp' in data || 'expression' in data) {

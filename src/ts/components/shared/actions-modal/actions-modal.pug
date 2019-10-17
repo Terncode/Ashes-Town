@@ -11,6 +11,11 @@
 				.d-flex.align-items-center.mb-2(*ngFor="let a of actions")
 					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
 					b {{a.title}}
+		tab(title="House" [icon]="homeIcon")
+			.action-columns(*tabContent)
+				.d-flex.align-items-center.mb-2(*ngFor="let a of house")
+					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
+					b {{a.title}}
 
 		tab(title="Expressions" [icon]="expressionsIcon")
 			div(*tabContent)
@@ -27,7 +32,7 @@
 						sprite-selection(
 							[(selected)]="eyeRight" [sprites]="eyesRight" [fill]="eyeColor"
 							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
-							[invisible]="tabIndex !== 1 || activeTab !== 'right-eye'"
+							[invisible]="tabIndex !== 2 || activeTab !== 'right-eye'"
 							(selectedChange)="changed(lockEyes)")
 
 					div([class.inactive-tab]="activeTab !== 'left-eye'")
@@ -36,26 +41,26 @@
 						sprite-selection(
 							[(selected)]="eyeLeft" [sprites]="eyesLeft" [fill]="eyeColor" [disabled]="lockEyes"
 							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
-							[invisible]="tabIndex !== 1 || activeTab !== 'left-eye'"
+							[invisible]="tabIndex !== 2 || activeTab !== 'left-eye'"
 							(selectedChange)="changed(lockEyes)")
 
 					div([class.inactive-tab]="activeTab !== 'mouth'")
 						sprite-selection#expression-selection(
 							[(selected)]="muzzle" [sprites]="muzzles" [fill]="noseFills"
 							[outline]="noseOutlines" [circle]="coatFill"
-							[invisible]="tabIndex !== 1 || activeTab !== 'mouth'"
+							[invisible]="tabIndex !== 2 || activeTab !== 'mouth'"
 							(selectedChange)="changed(lockEyes)")
 
 					div([class.inactive-tab]="activeTab !== 'extra'")
 						sprite-selection.mb-2(
 							[(selected)]="irisRight" [sprites]="irisesRight" [fill]="eyeColor"
-							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
+							[invisible]="tabIndex !== 2 || activeTab !== 'extra'"
 							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						custom-checkbox([(checked)]="lockIrises" (checkedChange)="changed(lockEyes)")
 							| Use the same as right one
 						sprite-selection.mt-2(
 							[(selected)]="irisLeft" [sprites]="irisesLeft" [fill]="eyeColor" [disabled]="lockIrises"
-							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
+							[invisible]="tabIndex !== 2 || activeTab !== 'extra'"
 							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						.d-flex.flex-wrap.mt-3
 							label.text-muted.mr-3 Other options
