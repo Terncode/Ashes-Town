@@ -607,13 +607,11 @@ export const lanternOnTable = registerMix(n('lantern-on-table'),
 	mixLight(0x916a32ff, 0, 0, 384, 288));
 
 //House decor
-export const blood = registerMix(n('blood'),
-	mixDraw(sprites.housedecor_blood, 27, 0),
-	mixOrder(2));
-
-export const blood2 = registerMix(n('blood2'),
-	mixDraw(sprites.housedecor_blood2, 21, 0),
-	mixOrder(2));
+export const blood = decalOffset(n('blood'), sprites.housedecor_blood, 27, 0);
+export const blood2 = decalOffset(n('blood2'), sprites.housedecor_blood2, 21, 0);
+export const kill = decalOffset(n('kill'), sprites.housedecor_kill, 14, 0);
+export const sos = decalOffset(n('sos'), sprites.housedecor_sos, 27, 0);
+export const tinyface = decalOffset(n('tinyface'), sprites.housedecor_tinyface, 12, 0);
 
 export const boards = registerMix(n('boards'),
 	mixDraw(sprites.housedecor_boards, 21, 58),
@@ -626,18 +624,6 @@ export const door1 = doodad(n('door1'), sprites.housedecor_door1, 16, 49, 0,
 export const door2 = doodad(n('door2'), sprites.housedecor_door2, 16, 49, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-
-export const kill = registerMix(n('kill'),
-	mixDraw(sprites.housedecor_kill, 14, 0),
-	mixOrder(2));
-
-export const sos = registerMix(n('sos'),
-	mixDraw(sprites.housedecor_sos, 27, 0),
-	mixOrder(2));
-
-export const tinyface = registerMix(n('tinyface'),
-	mixDraw(sprites.housedecor_tinyface, 12, 0),
-	mixOrder(2));
 
 export const window2 = registerMix(n('window2'),
 	mixDrawWindow(sprites.housedecor_window1, 11, 53, 0, 3, 0, 3, 1),
