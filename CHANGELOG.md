@@ -1,6 +1,14 @@
+#### v1.7.2
+- Added additional things that were forgotten to previous change logs.
+- Added House tab to actions menu
+- Fixed Pip-Buck not showing on the far front leg in some cases.
+- Fixed Stable-Tec logo being layered above players
+- Fixed patterns on chest accessories
+- Spelling is magic
+
 #### v1.7.1
 - Fixed improper layering of face markings
-- Fixed actions benu not showing all icons
+- Fixed actions menu not showing all icons
 - Removed testing House tab
 
 #### v1.7.0
@@ -18,7 +26,8 @@
 - Added two metallic lockers as house items
 - Added crate with explosives
 - Added weapon boxes as house items
-- Changed texture of weapon boxes
+- Added bag/medkit accessory
+- Changed sprites of weapon boxes
 - Pipbucks now appear above the the sleeves
 - Fixed kissing animation
 - Fixed water color on island
@@ -29,7 +38,6 @@
 - Fixed one of the manes having no horn piece overlay
 - Fixed raider mane being placed in backmanes
 - Fixed Overmare having wrong shadow
-- Fixed Stable-tec logo being layered above players
 - Fixed stable entrance collider
 - Fixed some of the stable walls
 - Removed helmet from manes
