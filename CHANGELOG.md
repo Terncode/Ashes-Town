@@ -4,6 +4,7 @@
 - Fixed Pip-Buck not showing on the far front leg in some cases.
 - Fixed Stable-Tec logo being layered above players
 - Fixed patterns on chest accessories
+- Fixed explosive crate not having a working shadow
 - Spelling is magic
 
 #### v1.7.1
