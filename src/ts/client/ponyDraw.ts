@@ -415,12 +415,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontFarLeg), info.sleeveAccessory, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
-	// pip-boy fix far leg
-	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+	// pip-buck fix far leg
+	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 2) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
-	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 3) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
@@ -494,7 +494,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), info.sleeveAccessory, frontX, frontY, WHITE);
 	}
 
-	// pip-boy fix close leg
+	// pip-buck fix close leg
 	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
