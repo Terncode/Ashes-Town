@@ -572,6 +572,12 @@ export function createCaveMap(world: World): ServerMap {
 		}
 	};
 
+//halloween
+add(entities.deadPony(13.6875, 3.33333333333333));
+add(entities.bloodwall4(11.75, 3.29166666666667));
+add(entities.bloodfloor2(11.5, 3.16666666666667));
+add(entities.bloodfloor3(12.53125, 3.25));
+
 	// top rooms
 	add(createBoxOfLanterns(9.34, 11.46));
 	add(entities.crate1A(17.78, 11.21));

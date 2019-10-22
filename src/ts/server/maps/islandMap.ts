@@ -1,6 +1,7 @@
 import * as fs from 'fs';
-import { sample } from 'lodash';
+import { sample, random } from 'lodash';
 import * as entities from '../../common/entities';
+import { animatedskeletonAnimation } from '../../common/entities';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
@@ -11,7 +12,7 @@ import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deseriali
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
-import { setEntityName, updateEntityOptions } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
 import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
@@ -45,6 +46,47 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const goto = instanced ? 'house' : 'public-house';
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
+
+	//animatedskeleton
+const addanimatedskeleton = (x: number, y: number) => {
+	const entity = add(entities.halo_animatedskeleton(x, y));
+	let delay = 5;
+	let lieDelay = 5;
+	let lying = false;
+
+
+	entity.serverUpdate = delta => {
+		delay -= delta;
+		lieDelay -= delta;
+
+		if (lieDelay < 0 && delay < 0) {
+			if (lying) {
+				lying = false;
+				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+				lieDelay = random(30, 60, true);
+				delay = random(2, 4, true);
+			} else {
+				lying = true;
+				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+				lieDelay = random(15, 30, true);
+			}
+		} else if (!lying && delay < 0) {
+			const rand = Math.random();
+
+			if (rand < 0.1) {
+				delay = random(2, 4, true);
+			} else if (rand < 0.5) {
+				setEntityAnimation(entity, animatedskeletonAnimation.Turn1);
+				delay = random(2, 4, true);
+			} else {
+				setEntityAnimation(entity, animatedskeletonAnimation.Turn2);
+				delay = random(2, 4, true);
+			}
+		}
+
+	}
+};
+addanimatedskeleton(30.125, 31);
 
 	const boxOfGuns = add(entities.boxGuns(39, 35));
 	setEntityName(boxOfGuns, 'Box of guns!');

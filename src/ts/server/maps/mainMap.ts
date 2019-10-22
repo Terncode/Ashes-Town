@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, SignIcon } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -2473,6 +2473,36 @@ export function createMainMap(world: World): ServerMap {
 
 	addEntities(entities.pine3(72.78, 64.13, 0));
 
+	// caveeyes
+
+	const addEyes = (x: number, y: number) => {
+		const entity = add(entities.halo_eyes(x, y));
+		let delay = 5;
+		let hideDelay = 5;
+		let hidden = false;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+			hideDelay -= delta;
+
+			if (hideDelay < 0 && delay < 0) {
+				if (hidden) {
+					hidden = false;
+					setEntityAnimation(entity, caveeyesAnimation.Open);
+					hideDelay = random(5, 20, true);
+					delay = random(2, 4, true);
+				} else {
+					hidden = true;
+					setEntityAnimation(entity, caveeyesAnimation.Jump);
+					hideDelay = random(15, 30, true);
+				}
+			}
+		};
+	};
+
+	addEyes(77.2, 25);
+
+
 	const addCat = (x: number, y: number) => {
 		const entity = add(entities.cat(x, y));
 		let delay = 5;
@@ -2523,6 +2553,42 @@ export function createMainMap(world: World): ServerMap {
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 
+	//cages
+	add(entities.cage3(91.79, 92.95));
+
+	add(entities.cage1(48.4, 135.9));
+	add(entities.cage1(47.4, 136.8));
+	add(entities.cage1(56, 135.7));
+	add(entities.cage2(54, 135));
+	add(entities.cage2(55.5, 142));
+	add(entities.cage2(47.8, 142.5));
+
+	//bomb
+
+	add(entities.bomb(93, 135.8));
+	add(entities.bomb(152.75, 38.9));
+
+	//skulls
+	add(entities.skull6(64.47, 137.5));
+	add(entities.skull5(51.18, 135.5));
+	add(entities.skull8(54.34, 145));
+	add(entities.skull3(43.5, 152.125));
+
+	//graves
+
+	add(entities.grave(85,5, 34.4));
+	add(entities.grave(1.375, 7));
+	add(entities.rose(1.1875, 7.2));
+	add(entities.grave(30, 155));
+	add(entities.grave(31.5, 155));
+	add(entities.grave(33, 155));
+	add(entities.grave(95.6, 82));
+	add(entities.deadPony(96.5625, 82.45));
+	add(entities.bloodwall3(96.625, 82.375));
+	add(entities.lilMac(96.375, 83));
+	add(entities.shells7(96.7, 83));
+	add(entities.grave(156.2, 47));
+
 	//campfires
 	add(entities.campfire(34, 7));
 	add(entities.campfire(80, 17.125));
@@ -2530,7 +2596,7 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.campfire(27.5, 108));
 	add(entities.campfiresticks(27.5, 107.75));
-	add(entities.campfiresticksham(27.9375, 107.8333333333333));
+	add(entities.campfiresticksham(27.9375, 107.84));
 
 	add(entities.campfire(24.5, 132));
 
@@ -2546,9 +2612,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.campfire(76, 52));
 	add(entities.campfire(39.75, 35));
 
-	add(entities.campfire(155, 145));
-	add(entities.campfiresticks(155, 144.5));
-	add(entities.campfiresticksham(155.4375, 144.58333333333334));
+	add(entities.campfire(155, 143));
+	add(entities.campfiresticks(154.95, 142.5));
+	add(entities.campfiresticksham(154.5, 142.6));
+
+	add(entities.campfire(143.375, 14.675));
+	add(entities.campfiresticks(143.34, 14.6));
+	add(entities.campfiresticksham(143.75, 14.7));
 
 	add(entities.campfireOff(159, 121));
 	add(entities.deadPony(158.5, 121));
@@ -2999,6 +3069,13 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
 	}
 
+	const boxOfGunsRaiders = add(entities.boxGuns(47.125, 141.2));
+	setEntityName(boxOfGunsRaiders, 'Box of guns!');
+	const boxOfMeleeRaiders = add(entities.boxMelee(47.9, 141.8));
+	setEntityName(boxOfMeleeRaiders, 'Box of melee weapons!');
+	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
+	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
+
 	const boxOfGuns = add(entities.boxGuns(14, 53.75));
 	setEntityName(boxOfGuns, 'Box of guns!');
 	const boxOfMelee = add(entities.boxMelee(15.2, 53.75));
@@ -3010,7 +3087,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tenMm(51, 56)).interact = (_, { pony }) => holdItem(pony, entities.tenMm.type);
 		add(entities.magnum(52, 56)).interact = (_, { pony }) => holdItem(pony, entities.magnum.type);
 		add(entities.ak(53, 56)).interact = (_, { pony }) => holdItem(pony, entities.ak.type);
-		add(entities.assultRifle(54, 56)).interact = (_, { pony }) => holdItem(pony, entities.assultRifle.type);
+		add(entities.assaultRifle(54, 56)).interact = (_, { pony }) => holdItem(pony, entities.assaultRifle.type);
 		add(entities.lilMac(55, 56)).interact = (_, { pony }) => holdItem(pony, entities.lilMac.type);
 		add(entities.redsAk(56, 56)).interact = (_, { pony }) => holdItem(pony, entities.redsAk.type);
 		add(entities.sheptat(57, 56)).interact = (_, { pony }) => holdItem(pony, entities.sheptat.type);
@@ -4156,7 +4233,7 @@ export function createMainMap(world: World): ServerMap {
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
-	const guns = [entities.tenMm, entities.magnum, entities.ak, entities.assultRifle, entities.lilMac, entities.redsAk, entities.sheptat, entities.thumper];
+	const guns = [entities.tenMm, entities.magnum, entities.ak, entities.assaultRifle, entities.lilMac, entities.redsAk, entities.sheptat, entities.thumper];
 
 	const ctrls = map.controllers;
 

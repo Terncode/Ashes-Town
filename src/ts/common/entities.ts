@@ -225,6 +225,17 @@ mixColliders(
 	collider(-12, -4, 24, 8,  true),
 ),)
 
+//cages
+export const cage1 = registerMix(n('cage1'),
+mixDraw(sprites.cage_1, 0, 34, 0),
+mixColliderRect(-4, 3, 48, 14));
+export const cage2 = registerMix(n('cage2'),
+mixDraw(sprites.cage_2, 0, 45, 0),
+mixColliderRounded(-5, 0, 40, 10, 5));
+export const cage3 = registerMix(n('cage3'),
+mixDraw(sprites.cage_3, 15, 71, 0),
+mixColliderRounded(-23, -14, 46, 14, 5));
+
 //barrels
 
 	//yellow barrel
@@ -524,15 +535,15 @@ const jackoLanternPickable = mixPickable(31, 52);
 const jackLanternCollider = mixColliderRect(-5, -5, 10, 10, false);
 
 export const jackoLanternOff = collectable(
-	n('jacko-lantern-off'), sprites.jacko_lantern_off, 0, jackoLanternPickable, jackLanternCollider);
+	n('halo-jacko-lantern-off'), sprites.halloween_skeleoff, 0, jackoLanternPickable, jackLanternCollider);
 
 export const jackoLanternOn = collectable(
-	n('jacko-lantern-on'), sprites.jacko_lantern_on, 0, jackoLanternPickable, jackLanternCollider,
+	n('halo-jacko-lantern-on'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
 	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 9));
 
 export const jackoLantern = collectable(
-	n('jacko-lantern'), sprites.jacko_lantern_on, 0, jackoLanternPickable, jackLanternCollider,
+	n('halo-jacko-lantern'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
 	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 9),
 	mixFlags(EntityFlags.OnOff));
@@ -822,7 +833,7 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(25, 42));
 export const magnum = collectable(n('44magnum'), sprites.gun_44magnum, 0, mixPickable(25, 41));
 export const ak = collectable(n('ak'), sprites.gun_ak, 0, mixPickable(25, 50));
-export const assultRifle = collectable(n('assault-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
+export const assaultRifle = collectable(n('assault-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
 export const lilMac = collectable(n('lil-mac'), sprites.gun_lil_mac, 0, mixPickable(26, 42));
 export const redsAk = collectable(n('reds-ak'), sprites.gun_reds_ak, 0, mixPickable(19, 49));
 export const sheptat = collectable(n('sheptat'), sprites.gun_sheptat, 0, mixPickable(25, 41));
@@ -842,7 +853,7 @@ export const guns = [
 	{ type: tenMm.type, text: 'Gun: 10mm', textMobile: '10mm' },
 	{ type: magnum.type, text: 'Gun: Magnum', textMobile: 'Magnum' },
 	{ type: ak.type, text: 'Gun: AK', textMobile: 'AK' },
-	{ type: assultRifle.type, text: 'Gun: Assault Rifle', textMobile: 'Assault Rifle' },
+	{ type: assaultRifle.type, text: 'Gun: Assault Rifle', textMobile: 'Assault Rifle' },
 	{ type: lilMac.type, text: 'Gun: lil Mac', textMobile: 'lil Mac' },
 	{ type: redsAk.type, text: 'Gun: Reds AK', textMobile: 'Reds AK' },
 	{ type: sheptat.type, text: 'Gun: Sheptat', textMobile: 'Sheptat' },
@@ -1116,33 +1127,36 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 	const skullMinimap = mixMinimap(0xfafafaff, rect(0, 0, 1, 1));
 
 	export const skull = doodad(n('skull'), sprites.skull_1, 15, 25, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false),
-		skullMinimap);
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull2 = doodad(n('skull-2'), sprites.skull_2, 7, 13, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false),
-		skullMinimap);
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull3 = doodad(n('skull-3'), sprites.skull_3, 7, 13, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false),
-		skullMinimap);
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull4 = doodad(n('skull-4'), sprites.skull_4, 7, 17, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false),
-		skullMinimap);
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull5 = doodad(n('skull-5'), sprites.skull_5, 7, 14, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false),
-		skullMinimap);
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull6 = doodad(n('skull-6'), sprites.skull_6, 7, 36, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false));
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull7 = doodad(n('skull-7'), sprites.skull_7, 10, 9, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false));
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 	export const skull8 = doodad(n('skull-8'), sprites.skull_8, 9, 11, 0,
-		mixColliderRounded(-16, -12, 32, 12, 3, false));
+	mixColliderRounded(-10, -8, 22, 8, 3, false),
+	skullMinimap);
 
 // other
 
@@ -1360,7 +1374,28 @@ export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 // dead
 
-export const deadPony = decal(n('dead-pony'), sprites.skeleton);
+export const deadPony = doodad(n('dead-pony'), sprites.skeleton, 10, 8, 0);
+
+//blood
+export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0);
+export const bloodwall2 = doodad(n('blood-wall-2'), sprites.bloodwall_2, 0, 43, 0);
+export const bloodwall3 = doodad(n('blood-wall-3'), sprites.bloodwall_3, 0, 18, 0);
+export const bloodwall4 = doodad(n('blood-wall-4'), sprites.bloodwall_4, 0, 12, 0);
+export const bloodwall5 = doodad(n('blood-wall-5'), sprites.bloodwall_5, 0, 30, 0);
+
+export const bloodfloor1 = doodad(n('blood-floor-1'), sprites.bloodfloor_1, 0, -1, 0);
+export const bloodfloor2 = doodad(n('blood-floor-2'), sprites.bloodfloor_2, 0, -1, 0);
+export const bloodfloor3 = doodad(n('blood-floor-3'), sprites.bloodfloor_3, 0, -1, 0);
+export const bloodfloor4 = doodad(n('blood-floor-4'), sprites.bloodfloor_4, 0, -1, 0);
+
+//shells
+export const shells1 = doodad(n('shells-1'), sprites.shells_1, 0, -1, 0);
+export const shells2 = doodad(n('shells-2'), sprites.shells_2, 0, -1, 0);
+export const shells3 = doodad(n('shells-3'), sprites.shells_3, 0, -1, 0);
+export const shells4 = doodad(n('shells-4'), sprites.shells_4, 0, -1, 0);
+export const shells5 = doodad(n('shells-5'), sprites.shells_5, 0, -1, 0);
+export const shells6 = doodad(n('shells-6'), sprites.shells_6, 0, -1, 0);
+export const shells7 = doodad(n('shells-7'), sprites.shells_7, 0, -1, 0);
 
 // clovers
 
@@ -1710,6 +1745,64 @@ export const overmare = registerMix(n('overmare'),
 		base.interactRange = 10,
 		base.chatY = -5;
 	});
+
+		//animated doorseye
+
+	
+export const enum doorseyeAnimation {
+	Closed = 0,
+	Open = 1,
+}
+
+const doorseyeClosed = [0];
+const doorseyeOpen = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+
+export const halo_doorseye = registerMix(n('halo-doorseye'),
+	mixAnimation(sprites.halo_dooreyes, 13, 22, 5, {
+		repeat: false,
+		animations: [ doorseyeClosed, doorseyeOpen ]
+	}
+	));
+
+			//animated caveeyes
+
+	
+export const enum caveeyesAnimation {
+	Open = 0,
+	Jump = 1,
+}
+
+const caveeyesOpen = [0, 1, 2, 3];
+const caveeyesJump = [3, 4, 5, 6, 7, 8, 0];
+
+export const halo_eyes = registerMix(n('halo-eyes'),
+	mixAnimation(sprites.halo_eyes, 13, 22, 5, {
+		repeat: false,
+		animations: [ caveeyesOpen, caveeyesJump ]
+	}
+	));
+
+	//animated skeleton
+
+	
+export const enum animatedskeletonAnimation {
+	Lie = 0,
+	Wake = 1,
+	Turn1 = 2,
+	Turn2 = 3,
+}
+
+const animatedskeletonLie = [0];
+const animatedskeletonWake = [0, 1, 2, 3, 4, 5];
+const animatedskeletonTurn1 = [6, 7, 8, 9];
+const animatedskeletonTurn2 = [9, 8, 7, 6];
+
+export const halo_animatedskeleton = registerMix(n('halo-animatedskeleton'),
+	mixAnimation(sprites.halo_skeleton, 13, 22, 5, {
+		repeat: false,
+		animations: [ animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn1, animatedskeletonTurn2 ]
+	}
+	));
 
 // cat
 
@@ -2291,6 +2384,10 @@ export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48
 	mixColliderRounded(-24, 0, 48, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
+export const halo_stableWindowBlood = doodad(n('halo-stable-window-blood'), sprites.halloween_window, 48, 72, 0,
+	mixColliderRect(-24, 0, 48, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
 export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_window_big, 96, 72, 0,
 	mixColliders(
 		collider(-96, 0, 96, 0, true),
@@ -2311,6 +2408,13 @@ export const stableDoorClosed = doodad(n('stable-door-closed'), sprites.stable_d
 
 export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.stable_elevator_closed, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
+export const halo_stableElevatorBroken = doodad(n('halo-stable-elevator-broken'), sprites.halloween_elevator_broken, 48, 72, 0,
+	mixColliderRounded(-48, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
+export const halo_stableElevatorBlood = doodad(n('halo-stable-elevator-bloodfloor'), sprites.halloween_elevator_bloodfloor, 0, -5, 0,
 	mixFlags(EntityFlags.StaticY));
 
 export const stableWallBottom = doodad(n('stable-wall-bottom'), sprites.stable_wall_bottom, 0, 24, 0,

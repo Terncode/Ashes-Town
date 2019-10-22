@@ -1383,7 +1383,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.tenMm(51, 56)).interact = (_, { pony }) => holdItem(pony, entities.tenMm.type);
 		add(entities.magnum(52, 56)).interact = (_, { pony }) => holdItem(pony, entities.magnum.type);
 		add(entities.ak(53, 56)).interact = (_, { pony }) => holdItem(pony, entities.ak.type);
-		add(entities.assultRifle(54, 56)).interact = (_, { pony }) => holdItem(pony, entities.assultRifle.type);
+		add(entities.assaultRifle(54, 56)).interact = (_, { pony }) => holdItem(pony, entities.assaultRifle.type);
 		add(entities.lilMac(55, 56)).interact = (_, { pony }) => holdItem(pony, entities.lilMac.type);
 		add(entities.redsAk(56, 56)).interact = (_, { pony }) => holdItem(pony, entities.redsAk.type);
 		add(entities.sheptat(57, 56)).interact = (_, { pony }) => holdItem(pony, entities.sheptat.type);
@@ -1678,7 +1678,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
-	const guns = [entities.tenMm, entities.magnum, entities.ak, entities.assultRifle, entities.lilMac, entities.redsAk, entities.sheptat, entities.thumper];
+	const guns = [entities.tenMm, entities.magnum, entities.ak, entities.assaultRifle, entities.lilMac, entities.redsAk, entities.sheptat, entities.thumper];
 
 	const ctrls = map.controllers;
 

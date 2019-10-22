@@ -8,7 +8,7 @@ import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { OvermareAnimation } from '../../common/entities';
+import { OvermareAnimation, doorseyeAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
@@ -68,6 +68,29 @@ const addOvermare = (x: number, y: number) => {
 	};
 	addOvermare(30.125, 31);
 
+	//doorseye
+const addDoorseye = (x: number, y: number) => {
+	const entity = add(entities.halo_doorseye(x, y));
+	let delay = 5;
+
+	entity.serverUpdate = delta => {
+		delay -= delta;
+
+		if (delay < 0) {
+			const rand = Math.random();
+
+			if (rand < 0.1) {
+				setEntityAnimation(entity, doorseyeAnimation.Closed);
+				delay = random(2, 4, true);
+			} else if (rand < 0.2) {
+				setEntityAnimation(entity, doorseyeAnimation.Open);
+				delay = random(2, 4, true);
+			}
+		}
+	};
+};
+addDoorseye(35.125, 31);
+
 	add(entities.stableWallBottom (29, 44));
 	add(entities.stableWallBottom (29, 45));
 	add(entities.stableWallBottom (29, 46));
@@ -110,9 +133,7 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallTop (41, 29));
 	add(entities.stableWallBottom (41, 30));
 	add(entities.stableWallBottom (41, 31));
-	add(entities.stableWallSingleNoCover (22.5, 34));
 	add(entities.stableWall (24.5, 43));
-	add(entities.stableWallNoCover (24.5, 34));
 	add(entities.stableWallSingleNoCover (26.5, 34));
 	add(entities.stableWallSingleNoCover (27.5, 34));
 	add(entities.stableWallBottom (29, 36));
@@ -150,7 +171,6 @@ const addOvermare = (x: number, y: number) => {
 	add(entities.stableWallRightNoCover (16.5, 36));
 	add(entities.stableWallTop (16.90625, 32));
 	add(entities.stableWallSingleNoCover (17.5, 34));
-	add(entities.stableWallSingleNoCover (21.5, 34));
 	add(entities.stableWallBottom (29, 40));
 	add(entities.stableWallBottom (29, 41));
 	add(entities.stableWallBottom (29, 42));
@@ -210,6 +230,30 @@ const addOvermare = (x: number, y: number) => {
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 
 	//neon lights
+	
+	//halloween
+	add(entities.halo_stableElevatorBroken(19.5, 34));
+	add(entities.halo_stableElevatorBlood (19.03125, 33.5833333333333));
+	add(entities.halo_stableWindowBlood (22.5, 34));
+	add(entities.stableWallSingleNoCover (24.5, 34));
+	add(entities.stableWallSingleNoCover (25.5, 34));
+	add(entities.skull2(28.375, 35.75));
+	add(entities.deadPony(35.4375, 35.25));
+	add(entities.bloodfloor1(35.25, 35));
+	add(entities.bloodwall2(29.3, 35.05));
+	add(entities.bloodfloor2(39.1875, 38));
+	add(entities.bloodfloor3(29.4375, 28.2083));
+	add(entities.deadPony(24.8125, 34.2));
+	add(entities.bloodwall3(24.90625, 34.0416666666667));
+	add(entities.bloodfloor3(23.6875, 33.875));
+	add(entities.bloodwall1(24.0625, 34.0416666666667));
+	add(entities.tenMm(24.375, 34.5));
+
+	add(entities.shells1(18.625, 38));
+	add(entities.shells4(30.4, 35));
+	add(entities.assaultRifle(32, 35.1));
+	add(entities.shells6(19.1875, 34));
+	add(entities.shells7(24.71875, 34.5833333333333));
 
 	//door
 	add(entities.stableElevatorClosed(19.5, 34));
