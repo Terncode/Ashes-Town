@@ -648,6 +648,7 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 	} else {
 		const bubbleEntity = isWhisperTo(type) ? game.player : entity;
+		const friend = game.model.friends && game.model.friends.find(f => f.entityId === entity.id);
 
 		if (bubbleEntity && !bubbleEntity.fake && game.map.entitiesById.has(bubbleEntity.id)) {
 			const total = getSaysTime(message);
@@ -655,14 +656,15 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 
 		if (isWhisper(type)) {
-			const friend = game.model.friends && game.model.friends.find(f => f.entityId === entity.id);
 			game.lastWhisperFrom = { entityId: entity.id, accountId: friend && friend.accountId };
 		}
 
 		if (shouldShowChatMessageInChatlog(game, entity, type)) {
-			const { id, name = '', crc } = entity;
-			game.messageQueue.push({ id, crc, name, message, type });
-		}
+            const { id, name = '', crc } = entity;
+        	const isFromSelf = entity === game.player;
+            game.messageQueue.push({ id, crc, name, message, type,
+            	isFromFriend: (!!friend && friend.online) || (isFromSelf && type !== MessageType.System) });
+        }
 	}
 }
 

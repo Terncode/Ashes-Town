@@ -9,6 +9,8 @@
 		.chat-log-tabs
 			a.link-plain.chat-log-tab(#localTab tabindex (click)="switchTab('local')")
 				| Local
+			a.link-plain.chat-log-tab(#friendsTab tabindex (click)="switchTab('friends')")
+				| Friends
 			a.link-plain.chat-log-tab(#partyTab tabindex (click)="switchTab('party')")
 				| Party
 			a.link-plain.chat-log-tab(#whisperTab tabindex (click)="switchTab('whisper')")

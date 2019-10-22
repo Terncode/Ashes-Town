@@ -835,7 +835,7 @@ export class PonyTownGame implements Game {
 
 		if (DEVELOPMENT) {
 			initLogger(message => this.onMessage.next({
-				id: 1, crc: 1, name: 'log', type: MessageType.System,
+				id: 1, crc: 1, name: 'log', type: MessageType.System, isFromFriend: false,
 				message: `[${((performance.now() | 0) % 10000)}] ${message}`
 			}));
 		}
@@ -1248,13 +1248,12 @@ export class PonyTownGame implements Game {
 			lightColor = getLightColor(this.lightData, this.time);
 			shadowColor = getShadowColor(this.lightData, this.time);
 		}
-		
+
 		if (this.map.type === MapType.Stable) {
 			lightColor = STABLE_LIGHT;
 			shadowColor = STABLE_SHADOW;
 		}
-		
-		
+
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

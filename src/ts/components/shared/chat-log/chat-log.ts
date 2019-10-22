@@ -55,10 +55,11 @@ export interface ChatLogMessage {
 	dom?: ChatLogLineDOM;
 }
 
-type Tab = 'local' | 'party' | 'whisper';
+type Tab = 'local' | 'friends' | 'party' | 'whisper';
 type ClickHandler = (entry: ChatLogMessage) => void;
 
 const GENERAL_CHAT_LIMIT = 100;
+const FRIEND_CHAT_LIMIT = 100;
 const PARTY_CHAT_LIMIT = 100;
 const WHISPER_CHAT_LIMIT = 100;
 const FORGET_INDEX_AFTER = 1000;
@@ -215,6 +216,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	@ViewChild('scroll', { static: true }) scroll!: ElementRef;
 	@ViewChild('lines', { static: true }) lines!: ElementRef;
 	@ViewChild('localTab', { static: true }) localTab!: ElementRef;
+	@ViewChild('friendsTab', { static: true }) friendsTab!: ElementRef;
 	@ViewChild('partyTab', { static: true }) partyTab!: ElementRef;
 	@ViewChild('whisperTab', { static: true }) whisperTab!: ElementRef;
 	@ViewChild('filterInput', { static: true }) filterInput!: ElementRef;
@@ -226,6 +228,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	innerWidth = 0;
 	// TODO: move to game ?
 	local: ChatLogMessage[] = [];
+	friends: ChatLogMessage[] = [];
 	party: ChatLogMessage[] = [];
 	whisper: ChatLogMessage[] = [];
 	filterColor = this.inactiveBg;
@@ -262,6 +265,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			// TODO: move to game ?
 			game.onPonyAddOrUpdate.subscribe(pony => {
 				addOrUpdatePony(pony, this.local);
+				addOrUpdatePony(pony, this.friends);
 				addOrUpdatePony(pony, this.party);
 				addOrUpdatePony(pony, this.whisper);
 			}),
@@ -338,7 +342,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 
 		if (DEVELOPMENT) {
 			sampleMessages.forEach(({ name, id, message, type }) =>
-				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat }));
+				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isFromFriend: false }));
 		}
 	}
 	ngOnDestroy() {
@@ -385,7 +389,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	}
 	get activeTab(): Tab {
 		const tab = this.settings.chatlogTab;
-		return (tab === 'local' || tab === 'party' || tab === 'whisper') ? tab : 'local';
+		return (tab === 'local' || tab === 'friends' || tab === 'party' || tab === 'whisper') ? tab : 'local';
 	}
 	get open() {
 		if (this.settings.chatlogClosed === undefined) {
@@ -586,6 +590,11 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			const colors = this.getCharacterColors(message.id);
 
 			this.addEntryToList(this.local, GENERAL_CHAT_LIMIT, open && tab === 'local', entry);
+
+			if (message.isFromFriend) {
+				this.addEntryToList(this.friends, FRIEND_CHAT_LIMIT, open && tab === 'friends', entry);
+			}
+
 			setNameColors(entry.dom, colors);
 
 			if (party || whisper) {
@@ -619,6 +628,10 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			if (tab !== 'party' && party) {
 				this.partyTab.nativeElement.classList.add('unread');
 				this.partyTab.nativeElement.style.backgroundColor = `rgba(184, 227, 255, ${this.opacity / 100})`;
+			}
+			if (tab !== 'friends') {
+				this.friendsTab.nativeElement.classList.add('unread');
+				this.friendsTab.nativeElement.style.backgroundColor = `rgba(125, 231, 178, ${this.opacity / 100})`;
 			}
 			this.filterChat();
 			this.messageCounter++;
@@ -665,6 +678,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	}
 	private updateTabs() {
 		this.setActiveTab(this.localTab.nativeElement, this.activeTab === 'local');
+		this.setActiveTab(this.friendsTab.nativeElement, this.activeTab === 'friends');
 		this.setActiveTab(this.partyTab.nativeElement, this.activeTab === 'party');
 		this.setActiveTab(this.whisperTab.nativeElement, this.activeTab === 'whisper');
 	}

@@ -1035,6 +1035,7 @@ export interface ChatMessage {
 	name: string;
 	message: string;
 	type: MessageType;
+	isFromFriend: boolean;
 }
 
 export interface CommonButtonAction {

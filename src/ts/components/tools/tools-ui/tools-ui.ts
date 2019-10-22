@@ -182,7 +182,8 @@ export class ToolsUI implements OnInit, OnDestroy {
 					crc: undefined,
 					name: randomString(random(1, 20)),
 					message: randomString(random(1, 40)),
-					type: MessageType.Chat
+					type: MessageType.Chat,
+					isFromFriend: false,
 				});
 			}, 50));
 		}
@@ -204,10 +205,10 @@ export class ToolsUI implements OnInit, OnDestroy {
 		this.settings.account.chatlogOpacity = value;
 	}
 	addMessage(chatlog: ChatLog, message: string) {
-		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Chat });
+		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Chat, isFromFriend: false });
 	}
 	addWhisper(chatlog: ChatLog, message: string) {
-		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Whisper });
+		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Whisper, isFromFriend: true });
 	}
 	angle = 45;
 	get angleInRad() {
