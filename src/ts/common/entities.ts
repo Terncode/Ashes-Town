@@ -822,7 +822,7 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(25, 42));
 export const magnum = collectable(n('44magnum'), sprites.gun_44magnum, 0, mixPickable(25, 41));
 export const ak = collectable(n('ak'), sprites.gun_ak, 0, mixPickable(25, 50));
-export const assultRifle = collectable(n('assult-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
+export const assultRifle = collectable(n('assault-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
 export const lilMac = collectable(n('lil-mac'), sprites.gun_lil_mac, 0, mixPickable(26, 42));
 export const redsAk = collectable(n('reds-ak'), sprites.gun_reds_ak, 0, mixPickable(19, 49));
 export const sheptat = collectable(n('sheptat'), sprites.gun_sheptat, 0, mixPickable(25, 41));
@@ -842,7 +842,7 @@ export const guns = [
 	{ type: tenMm.type, text: 'Gun: 10mm', textMobile: '10mm' },
 	{ type: magnum.type, text: 'Gun: Magnum', textMobile: 'Magnum' },
 	{ type: ak.type, text: 'Gun: AK', textMobile: 'AK' },
-	{ type: assultRifle.type, text: 'Gun: Assult Rifle', textMobile: 'Assult Rifle' },
+	{ type: assultRifle.type, text: 'Gun: Assault Rifle', textMobile: 'Assault Rifle' },
 	{ type: lilMac.type, text: 'Gun: lil Mac', textMobile: 'lil Mac' },
 	{ type: redsAk.type, text: 'Gun: Reds AK', textMobile: 'Reds AK' },
 	{ type: sheptat.type, text: 'Gun: Sheptat', textMobile: 'Sheptat' },
