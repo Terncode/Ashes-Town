@@ -70,7 +70,7 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 			...b,
 			...a,
 			gifts: toInt(a.gifts) + toInt(b.gifts),
-			candies: toInt(a.candies) + toInt(b.candies),
+			mintals: toInt(a.mintals) + toInt(b.mintals),
 			caps: toInt(a.caps) + toInt(b.caps),
 			toys: toInt(a.toys) | toInt(b.toys),
 		};

@@ -156,7 +156,7 @@ const eggBasketTypes = entities.eggBaskets.map(b => b.type);
 
 export function pickCandy(client: IClient) {
 	let count = 0;
-	updateAccountState(client.account, state => state.candies = count = toInt(state.candies) + 1);
+	updateAccountState(client.account, state => state.mintals = count = toInt(state.mintals) + 1);
 	saySystem(client, `${count} 🍬`);
 }
 
@@ -198,7 +198,7 @@ export function checkLantern(client: IClient) {
 	const canPick = options.hold === entities.jackoLanternOn.type || options.hold === entities.jackoLanternOff.type;
 
 	if (!canPick) {
-		saySystem(client, 'Get a lantern to collect candies');
+		saySystem(client, 'Get a lantern to collect Mint-Als');
 	}
 
 	return canPick;

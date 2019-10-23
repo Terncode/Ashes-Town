@@ -59,9 +59,9 @@ function donateGift(_: any, client: IClient) {
 }
 
 function donateCandy(_: any, client: IClient) {
-	if (client.account.state && client.account.state.candies) {
+	if (client.account.state && client.account.state.mintals) {
 		let count = 0;
-		updateAccountState(client.account, state => state.candies = count = Math.max(0, toInt(state.candies) - 1));
+		updateAccountState(client.account, state => state.mintals = count = Math.max(0, toInt(state.mintals) - 1));
 		saySystem(client, `${count} 🍬`);
 	}
 }
@@ -282,7 +282,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const addJackoLanternSpot = (x: number, y: number) => {
-		const giveLantern = give(entities.jackoLanternOn.type, 'Now go collect some candies!');
+		const giveLantern = give(entities.jackoLanternOn.type, 'Now go collect some Mint-Als!');
 
 		add(createSign(x, y, 'Jack-o-Lanterns', giveLantern, entities.signQuest));
 
@@ -300,7 +300,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isHalloween) {
 		const donateX = 64, donateY = 79;
-		add(createSign(donateX, donateY, 'Donate candies', donateCandy, entities.signDonate));
+		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
 		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
 
 		add(entities.jackoOn(132.69, 108.79));

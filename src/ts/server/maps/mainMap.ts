@@ -59,9 +59,9 @@ function donateGift(_: any, client: IClient) {
 }
 
 function donateCandy(_: any, client: IClient) {
-	if (client.account.state && client.account.state.candies) {
+	if (client.account.state && client.account.state.mintals) {
 		let count = 0;
-		updateAccountState(client.account, state => state.candies = count = Math.max(0, toInt(state.candies) - 1));
+		updateAccountState(client.account, state => state.mintals = count = Math.max(0, toInt(state.mintals) - 1));
 		saySystem(client, `${count} 🍬`);
 	}
 }
@@ -969,7 +969,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const addJackoLanternSpot = (x: number, y: number) => {
-		const giveLantern = give(entities.jackoLanternOn.type, 'Now go collect some candies!');
+		const giveLantern = give(entities.jackoLanternOn.type, 'Now go collect some Mint-Als!');
 
 		add(createSign(x, y, 'Jack-o-Lanterns', giveLantern, entities.signQuest));
 
@@ -987,7 +987,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isHalloween) {
 		const donateX = 64, donateY = 79;
-		add(createSign(donateX, donateY, 'Donate candies', donateCandy, entities.signDonate));
+		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
 		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
 
 		add(entities.jackoOn(132.69, 108.79));
@@ -1074,7 +1074,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.jackoLanternOn(45.84, 153.20));
 		add(entities.jackoLanternOn(46.15, 152.75));
-		add(entities.jackoLanternOn(53.00, 138.70));
 		add(entities.jackoLanternOn(48.56, 64.58));
 		add(entities.jackoLanternOn(48.93, 51.04));
 		add(entities.jackoLanternOn(72.53, 69.58));
@@ -1092,14 +1091,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOn(146.75, 100.83));
 		add(entities.jackoLanternOn(150.63, 105.58));
 
-		add(entities.jackoLanternOn(52.68, 139.04));
 		add(entities.jackoLanternOn(46.28, 106.41));
 		add(entities.jackoLanternOn(52.53, 88.62));
 		add(entities.jackoLanternOn(135.84, 67.91));
 
-		add(entities.jackoLanternOff(52.62, 88.12));
 		add(entities.jackoLanternOff(106.09, 150.04));
-		add(entities.jackoLanternOff(51.93, 138.58));
 
 		addJacko(71.90, 70.00);
 		addJacko(90.20, 66.40);
@@ -2719,25 +2715,15 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(78.00, 90.50, 0));
 
 	// trees - top
-	addTree(45.00, 45.00, 1);
 	addTree(42.00, 47.00, 2 + 4, false, isHalloween);
-	addTree(48.00, 50.00, 0 + 8, true, true);
-	addTree(82.00, 53.00, 1);
 
 	addEntities(entities.tree4(71.50, 47.00, 0));
 	addEntities(entities.tree5(70.00, 46.00, 1));
 	add(entities.trees2[2](68.50, 48.00));
 
 	// trees - bottom right
-	addTree(83.00, 87.00, 1);
 	addTree(85.00, 82.00, 0 + 8, isHalloween);
-	addTree(87.00, 90.00, 1 + 4);
-	addTree(92.00, 85.00, 2, true, true);
-	addTree(79.00, 85.00, 3 + 4);
 	addTree(81.00, 92.00, 0 + 8, isHalloween, isHalloween);
-	addTree(90.00, 79.00, 1 + 4);
-	addTree(94.00, 76.00, 2);
-	addTree(96.00, 87.00, 3 + 4);
 	addTree(93.00, 92.00, 0 + 8, isHalloween);
 	addTree(97.00, 82.00, 1 + 4, false, isHalloween);
 
@@ -2747,33 +2733,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.treeStump2(88.50, 64.50));
 
 	// trees - 80x80
-	addTree(102.71, 82.41, 0);
-	addTree(102.09, 89.41, 1 + 4);
-	addTree(108.71, 82.37, 2 + 8);
-	addTree(111.37, 86.58, 0);
-	addTree(116.65, 95.12, 1 + 8);
-	addTree(118.43, 98.41, 2);
-	addTree(104.59, 106.54, 0 + 4);
-	addTree(101.12, 110.79, 1 + 8);
 	addTree(107.28, 114.20, 2, isHalloween);
-	addTree(119.62, 114.91, 0);
-	addTree(96.53, 94.95, 1 + 4);
-	addTree(94.75, 102.37, 2 + 4);
 	addTree(81.81, 112.12, 0 + 8, isHalloween);
-	addTree(88.03, 115.83, 1);
-	addTree(111.84, 118.62, 2 + 4);
-	addTree(118.78, 47.50, 2 + 8);
-
 	// top right
-	addTree(135.00, 66.90, 1);
-	addTree(156.38, 75.17, 0);
 	addTree(149.38, 78.33, 1 + 4, isHalloween);
-	addTree(151.13, 81.33, 2);
-	addTree(156.88, 86.58, 0 + 4);
-	addTree(152.31, 88.83, 1 + 8, isHalloween, isHalloween);
-	addTree(155.50, 90.17, 2);
-	addTree(140.88, 83.92, 0);
-	addTree(147.56, 95.00, 1 + 8);
 
 	addEntities(entities.pine(141.13, 45.67, 0));
 	addEntities(entities.pine(138.31, 52.33, 0));
@@ -2810,30 +2773,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.treeStump1(157.41, 56.67));
 
 	// forest
-	addTree(122.69, 106.50, 0);
-	addTree(131.69, 105.58, 1);
 	addTree(130.94, 122.33, 2 + 4, isHalloween);
-	addTree(132.69, 118.08, 0 + 8);
-	addTree(124.38, 138.25, 1 + 8);
 	addTree(134.94, 137.42, 2, isHalloween, isHalloween);
-	addTree(131.94, 134.25, 0);
-	addTree(138.25, 130.92, 1 + 8);
-	addTree(121.69, 121.00, 2 + 4);
 	addTree(111.94, 126.83, 0 + 4, isHalloween);
-	addTree(115.06, 125.25, 1 + 8);
-	addTree(114.44, 129.58, 2);
-	addTree(120.69, 136.25, 0);
-	addTree(125.00, 98.92, 1 + 8);
-	addTree(128.56, 93.92, 2);
-	addTree(140.88, 111.33, 0);
-	addTree(137.94, 114.83, 1);
 	addTree(147.19, 113.58, 2, isHalloween);
-	addTree(143.94, 118.17, 0 + 4);
-	addTree(149.94, 122.92, 1 + 8);
 	addTree(148.13, 125.67, 2, isHalloween, isHalloween);
-	addTree(144.19, 136.08, 0);
-	addTree(152.13, 130.33, 1 + 4);
-	addTree(155.88, 107.25, 2 + 8);
 	addTree(132.31, 148.75, 0, isHalloween);
 	addEntities(entities.tree5(125.81, 109.00, 0));
 	addEntities(entities.tree5(119.31, 122.75, 1));

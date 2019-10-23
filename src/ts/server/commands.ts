@@ -210,8 +210,8 @@ export function createCommands(world: World): Command[] {
 		command(['gifts'], '/gifts - show gift score', '', ({ }, client, _, type, target, settings) => {
 			sayToOthers(client, `collected ${getCounter(client, 'gifts')} 🎁`, toAnnouncementMessageType(type), target, settings);
 		}, true),
-		command(['candies', 'candy'], '/candies - show candy score', '', ({ }, client, _, type, target, settings) => {
-			sayToOthers(client, `collected ${getCounter(client, 'candies')} 🍬`, toAnnouncementMessageType(type), target, settings);
+		command(['mintals', 'mintal'], '/mintals - show mint-als score', '', ({ }, client, _, type, target, settings) => {
+			sayToOthers(client, `collected ${getCounter(client, 'mintals')} 🍬`, toAnnouncementMessageType(type), target, settings);
 		}, true),
 		command(['eggs'], '/eggs - show egg score', '', ({ }, client, _, type, target, settings) => {
 			sayToOthers(client, `collected ${getCounter(client, 'eggs')} 🥚`, toAnnouncementMessageType(type), target, settings);

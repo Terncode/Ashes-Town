@@ -133,7 +133,7 @@ const houseActions = [
 const commandActions = [
 	commandButtonAction('/roll', '🎲'),
 	commandButtonAction('/gifts', '🎁'),
-	commandButtonAction('/candies', '🍬'),
+	commandButtonAction('/mint-als', '🍬'),
 	commandButtonAction('/caps', '🍀'),
 	commandButtonAction('/toys', '🎅'),
 	commandButtonAction('/eggs', '🥚'),
