@@ -59,27 +59,28 @@ const addanimatedskeleton = (x: number, y: number) => {
 		delay -= delta;
 		lieDelay -= delta;
 
-		if (lieDelay < 0 && delay < 0) {
-			if (lying) {
+		if (lieDelay < 0 && delay < 0.5) {
+			setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+			if (lying && lieDelay < 2) {
 				lying = false;
 				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-				lieDelay = random(30, 60, true);
+				lieDelay = random(30, 80, true);
 				delay = random(2, 4, true);
 			} else {
 				lying = true;
 				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
 				lieDelay = random(15, 30, true);
+				delay = random(2, 4, true);
 			}
-		} else if (!lying && delay < 0) {
+		} else if (lying = true && delay < 0) {
 			const rand = Math.random();
 
-			if (rand < 0.1) {
-				delay = random(2, 4, true);
-			} else if (rand < 0.5) {
-				setEntityAnimation(entity, animatedskeletonAnimation.Turn1);
-				delay = random(2, 4, true);
+			if (rand < 0.5) {
+				setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+				delay = random(5, 10, true);
 			} else {
-				setEntityAnimation(entity, animatedskeletonAnimation.Turn2);
+				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+				lieDelay = random(30, 80, true);
 				delay = random(2, 4, true);
 			}
 		}
@@ -238,7 +239,7 @@ addanimatedskeleton(30.125, 31);
 	addWoodenFence(23, 24, 1, true, false, true);
 
 	addEntities(entities.tree(22.41, 18.21, 0));
-	addEntities(entities.tree(30.44, 23.46, 1 + 4));
+	addEntities(entities.tree5(30.44, 23.46, 1));
 	addEntities(entities.tree5(34.53, 27.04, 0));
 	addEntities(entities.tree5(19.28, 21.75, 1));
 	add(entities.pumpkin(23.22, 20.58));

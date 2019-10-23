@@ -29,6 +29,7 @@ export function createStableMap(world: World): ServerMap {
 	deserializeMap(map, mapData);
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 //Overmare
 const addOvermare = (x: number, y: number) => {
@@ -68,28 +69,39 @@ const addOvermare = (x: number, y: number) => {
 	};
 	addOvermare(30.125, 31);
 
-	//doorseye
+//doorseye
 const addDoorseye = (x: number, y: number) => {
 	const entity = add(entities.halo_doorseye(x, y));
+	const collider = add(entities.collider2x1(36.625, 34.125));
 	let delay = 5;
+	let closedDelay = 5;
+	let closed = false;
 
 	entity.serverUpdate = delta => {
 		delay -= delta;
+		closedDelay -= delta;
 
-		if (delay < 0) {
-			const rand = Math.random();
-
-			if (rand < 0.1) {
-				setEntityAnimation(entity, doorseyeAnimation.Closed);
+		if (closedDelay < 0 && delay < 0) {
+			if (closed) {
+				closed = false;
+				remove(collider);
+				setEntityAnimation(entity, doorseyeAnimation.Opening);
+				closedDelay = random(30, 60, true);
 				delay = random(2, 4, true);
-			} else if (rand < 0.2) {
-				setEntityAnimation(entity, doorseyeAnimation.Open);
+			} else {
+				closed = true;
+				add(collider);
+				setEntityAnimation(entity, doorseyeAnimation.Closing);
+				closedDelay = random(15, 30, true);
 				delay = random(2, 4, true);
 			}
+		} else if (!closed && delay < 0) {
+			setEntityAnimation(entity, doorseyeAnimation.Open);
+			remove(collider);
 		}
-	};
+	}
 };
-addDoorseye(35.125, 31);
+addDoorseye(37.5, 35);
 
 	add(entities.stableWallBottom (29, 44));
 	add(entities.stableWallBottom (29, 45));
@@ -230,7 +242,7 @@ addDoorseye(35.125, 31);
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 
 	//neon lights
-	
+
 	//halloween
 	add(entities.halo_stableElevatorBroken(19.5, 34));
 	add(entities.halo_stableElevatorBlood (19.03125, 33.5833333333333));

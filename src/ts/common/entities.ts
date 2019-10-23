@@ -1748,25 +1748,29 @@ export const overmare = registerMix(n('overmare'),
 
 		//animated doorseye
 
-	
+
 export const enum doorseyeAnimation {
 	Closed = 0,
-	Open = 1,
+	Opening = 1,
+	Closing = 2,
+	Open = 3,
 }
 
 const doorseyeClosed = [0];
-const doorseyeOpen = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const doorseyeOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
+const doorseyeClosing = [24, 23, 22, 21, 20, 19, 18, 15, 12, 13, 14, 12, 11, 8, 5, 4, 3, 2, 1, 0];
+const doorseyeOpen = [25];
 
 export const halo_doorseye = registerMix(n('halo-doorseye'),
-	mixAnimation(sprites.halo_dooreyes, 13, 22, 5, {
+	mixAnimation(sprites.halo_dooreyes, 13, 48, 72, {
 		repeat: false,
-		animations: [ doorseyeClosed, doorseyeOpen ]
+		animations: [ doorseyeClosed, doorseyeOpening, doorseyeClosing, doorseyeOpen ]
 	}
 	));
 
 			//animated caveeyes
 
-	
+
 export const enum caveeyesAnimation {
 	Open = 0,
 	Jump = 1,
@@ -1784,23 +1788,21 @@ export const halo_eyes = registerMix(n('halo-eyes'),
 
 	//animated skeleton
 
-	
+
 export const enum animatedskeletonAnimation {
 	Lie = 0,
 	Wake = 1,
-	Turn1 = 2,
-	Turn2 = 3,
+	Turn = 2,
 }
 
-const animatedskeletonLie = [0];
-const animatedskeletonWake = [0, 1, 2, 3, 4, 5];
-const animatedskeletonTurn1 = [6, 7, 8, 9];
-const animatedskeletonTurn2 = [9, 8, 7, 6];
+const animatedskeletonLie = [4, 3, 2, 1, 0];
+const animatedskeletonWake = [0, 1, 2, 3, 4];
+const animatedskeletonTurn = [5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 6, 5 ];
 
 export const halo_animatedskeleton = registerMix(n('halo-animatedskeleton'),
 	mixAnimation(sprites.halo_skeleton, 13, 22, 5, {
 		repeat: false,
-		animations: [ animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn1, animatedskeletonTurn2 ]
+		animations: [ animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn ]
 	}
 	));
 
