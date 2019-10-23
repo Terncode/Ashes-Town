@@ -66,7 +66,7 @@ export const emojis: Emoji[] = [
 	['🥚', 'egg'],
 	['💮', 'flower', 'white_flower'],
 	['🌸', 'cherry_blossom'],
-	['🍬', 'candy'],
+	['🍬', 'mint-als'],
 	['🍡', 'candy_cane'],
 	['🍭', 'lollipop'],
 	['⭐', 'star'],
