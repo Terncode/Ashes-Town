@@ -1,3 +1,19 @@
+#### v1.8.0 - Halloween Edition
+- Added a little bit of spookiness
+- Added collecting Mint-Als
+- Added graves and cages to main map
+- Added three new patterns to welding mask
+- Added one new pattern to two helmets
+- Added balaclava mask
+- Added pilot hat
+- Added Friends tab to chatlog
+- Added small jack-o'-lantern, sign, basket, trees, pines, stumps, and clovers to house items
+- Reduced skulls collider area
+- Fixed Pip-Buck rendering issues (we promise this time!)
+- Fixed back manes not allowing some users to save their character
+- Fixed one of the helmet patterns working incorrectly
+- Fixed minor spelling mistakes
+
 #### v1.7.2
 - Added additional things that were forgotten to previous change logs.
 - Added House tab to actions menu
