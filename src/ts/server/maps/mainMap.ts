@@ -16,14 +16,14 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
+import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
 import { tileHeight, tileWidth } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-import { toWorldX } from '../../common/positionUtils';
+//import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
@@ -950,7 +950,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasLight(x + 35.00, y + 23.63));
 		add(entities.xmasLight(x + 34.56, y + 24.17));
 	}
-
+/*
 	function addGraveWithGhost(x: number, y: number, tombType: number) {
 		const tombs = [entities.tombstone1, entities.tombstone2];
 		const tomb = add(tombs[tombType](x, y));
@@ -987,7 +987,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		};
 	};
-
+*/
 	const createEyes = (x: number, y: number) => {
 		const entity = add(entities.eyes(x, y));
 		let delay = 5;
@@ -1046,7 +1046,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoOn(126.44, 133.71));
 		add(entities.jackoOn(126.88, 137.71));
 		add(entities.jackoOn(132.38, 136.88));
-
+/*
 		addGhost(149.53, 135.58, 1);
 		addGhost(144.38, 100.21, 1);
 		addGhost(149.84, 100.58, 1);
@@ -1059,7 +1059,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addGhost(102.28, 93.29, 1);
 		addGhost(66.59, 57.46, 1);
 		addGhost(72.19, 69.21, 1);
-
+*/
 		createEyes(155.52, 102.73);
 		createEyes(156.81, 104.02);
 		createEyes(155.66, 104.71);
@@ -1097,7 +1097,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOn(106.45, 150.31));
 		add(entities.jackoLanternOn(107.14, 149.79));
 		add(entities.jackoLanternOn(80.33, 93.19));
-
+/*
 		addGhost(45.34, 152.83, 0);
 		addGhost(45.75, 106.08, 0);
 		addGhost(59.78, 96.83, 0);
@@ -1105,7 +1105,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addGhost(83.62, 132.875, 0);
 		addGhost(115.96, 45.79, 0);
 		addGhost(149.75, 81.58, 0);
-		addGhost(52.40, 138.70, 1);
 		addGhost(52.12, 88.29, 1);
 		addGhost(49.06, 64.83, 1);
 		addGhost(48.43, 50.83, 1);
@@ -1117,7 +1116,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addGhost(132.43, 83.12, 1);
 		addGhost(135.46, 67.66, 1);
 		addGhost(131.53, 149.50, 1);
-
+*/
 		add(entities.jackoLanternOn(45.84, 153.20));
 		add(entities.jackoLanternOn(46.15, 152.75));
 		add(entities.jackoLanternOn(48.56, 64.58));

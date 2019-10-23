@@ -1,7 +1,7 @@
 #### v1.8.0 - Halloween Edition
 - Added a little bit of spookiness
 - Added collecting Mint-Als
-- Added graves and cages to main map
+- Added graves, cages and "bombs" to main map
 - Added three new patterns to welding mask
 - Added one new pattern to two helmets
 - Added balaclava mask

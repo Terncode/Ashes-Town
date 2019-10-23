@@ -422,11 +422,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// pip-buck fix far leg
-	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 2) {
+	if (draw(options, NoDraw.FrontFarLeg) || info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 2) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
-	if (draw(options, NoDraw.FrontFarLeg) && info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 3) {
+	if (draw(options, NoDraw.FrontFarLeg) || info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 3) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
@@ -501,11 +501,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// pip-buck fix close leg
-	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+	if (draw(options, NoDraw.FrontLeg) || info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
-	if (draw(options, NoDraw.FrontLeg) && info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+	if (draw(options, NoDraw.FrontLeg) || info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
@@ -712,12 +712,14 @@ export function drawHead(
 	const skipTopAndFrontMane26 = info.headAccessory !== undefined && info.headAccessory.type === 26;
 	const skipTopAndFrontMane27 = info.headAccessory !== undefined && info.headAccessory.type === 27;
 	const skipTopAndFrontMane28 = info.headAccessory !== undefined && info.headAccessory.type === 28;
+	const skipTopAndFrontMane29 = info.headAccessory !== undefined && info.headAccessory.type === 29;
+	const skipTopAndFrontMane30 = info.headAccessory !== undefined && info.headAccessory.type === 30;
 
-	if (draw(options, NoDraw.FrontMane)) {
+	if (draw(options, NoDraw.FrontMane) || !skipTopAndFrontMane30 ) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28) {
+	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 
