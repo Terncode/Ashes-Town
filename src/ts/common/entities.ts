@@ -1755,7 +1755,7 @@ export const enum doorseyeAnimation {
 }
 
 const doorseyeClosed = [0];
-const doorseyeOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0];
+const doorseyeOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 0];
 
 export const halo_doorseye = registerMix(n('halo-doorseye'),
 	mixAnimation(sprites.halo_dooreyes, 13, 48, 72, {
