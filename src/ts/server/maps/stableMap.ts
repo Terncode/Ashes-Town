@@ -29,7 +29,6 @@ export function createStableMap(world: World): ServerMap {
 	deserializeMap(map, mapData);
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 //Overmare
 const addOvermare = (x: number, y: number) => {
@@ -72,7 +71,6 @@ const addOvermare = (x: number, y: number) => {
 //doorseye
 const addDoorseye = (x: number, y: number) => {
 	const entity = add(entities.halo_doorseye(x, y));
-	const collider = add(entities.collider2x1(36.625, 34.125));
 	let delay = 5;
 	let closedDelay = 5;
 	let closed = false;
@@ -84,24 +82,14 @@ const addDoorseye = (x: number, y: number) => {
 		if (closedDelay < 0 && delay < 0) {
 			if (closed) {
 				closed = false;
-				remove(collider);
 				setEntityAnimation(entity, doorseyeAnimation.Opening);
 				closedDelay = random(30, 60, true);
 				delay = random(2, 4, true);
-			} else {
-				closed = true;
-				add(collider);
-				setEntityAnimation(entity, doorseyeAnimation.Closing);
-				closedDelay = random(15, 30, true);
-				delay = random(2, 4, true);
 			}
-		} else if (!closed && delay < 0) {
-			setEntityAnimation(entity, doorseyeAnimation.Open);
-			remove(collider);
 		}
 	}
 };
-addDoorseye(37.5, 35);
+addDoorseye(36.5, 28);
 
 	add(entities.stableWallBottom (29, 44));
 	add(entities.stableWallBottom (29, 45));
@@ -236,7 +224,7 @@ addDoorseye(37.5, 35);
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	//signs
-	add(entities.stabletec(24.5, 34.083333333333336));
+	add(entities.stabletec(25.5, 34.083333333333336));
 	add(entities.stabletec(33.5, 28.083333333333332));
 	add(createSignWithText(20.125, 34.125, 'Coming Soon', '      Floor 2\n[under construction]', entities.sign));
 	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));

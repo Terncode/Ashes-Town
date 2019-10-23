@@ -87,7 +87,7 @@ const addanimatedskeleton = (x: number, y: number) => {
 
 	}
 };
-addanimatedskeleton(30.125, 31);
+addanimatedskeleton(12.1875, 19.6);
 
 	const boxOfGuns = add(entities.boxGuns(39, 35));
 	setEntityName(boxOfGuns, 'Box of guns!');

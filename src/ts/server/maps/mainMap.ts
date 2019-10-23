@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -133,10 +133,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.deadPony(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
-		add(entities.deadPony(58.69, 150.83));
+		//replaced with animated skeleton add(entities.deadPony(58.69, 150.83));
 		add(entities.deadPony(123.78, 155.08));
 		add(entities.deadPony(146.72, 153.25));
-		add(entities.deadPony(143.81, 95.75));
+		//replaced with animated skeletonadd(entities.deadPony(143.81, 95.75));
 		add(entities.deadPony(126.75, 85.92));
 
 		add(entities.deadPony(8.53, 102.63));
@@ -144,7 +144,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(27.81, 122.46));
 		add(entities.deadPony(9.69, 150.92));
 		add(entities.deadPony(2.66, 117.96));
-		add(entities.deadPony(38.94, 62.25));
+		//replaced with animated skeleton add(entities.deadPony(38.94, 62.25));
 		add(entities.deadPony(26.25, 45.54));
 		add(entities.deadPony(23.47, 21.96));
 		add(entities.deadPony(30.69, 14.63));
@@ -152,13 +152,59 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(124.34, 43.25));
 		add(entities.deadPony(135.47, 27.33));
 		add(entities.deadPony(127.97, 4.67));
-		add(entities.deadPony(122.09, 28.42));
+		//replaced with animated skeleton add(entities.deadPony(122.09, 28.42));
 		add(entities.deadPony(48.47, 38.00));
 
 		// hill above orchard
 		add(entities.deadPony(80.25, 4.96));
 		add(entities.deadPony(77.38, 18.17));
-		add(entities.deadPony(64.22, 5.63));
+		//replaced with animated skeleton add(entities.deadPony(64.22, 5.63));
+
+		//animatedskeleton animated skeleton
+		const addanimatedskeleton = (x: number, y: number) => {
+			const entity = add(entities.halo_animatedskeleton(x, y));
+			let delay = 5;
+			let lieDelay = 5;
+			let lying = false;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+			lieDelay -= delta;
+	
+			if (lieDelay < 0 && delay < 0.5) {
+				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+				if (lying && lieDelay < 2) {
+					lying = false;
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+					lieDelay = random(30, 80, true);
+					delay = random(2, 4, true);
+				} else {
+					lying = true;
+					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+					lieDelay = random(15, 30, true);
+					delay = random(2, 4, true);
+				}
+			} else if (lying = true && delay < 0) {
+				const rand = Math.random();
+	
+				if (rand < 0.5) {
+					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+					delay = random(5, 10, true);
+				} else {
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+					lieDelay = random(30, 80, true);
+					delay = random(2, 4, true);
+				}
+			}
+	
+		}
+	};
+	addanimatedskeleton(64.22, 5.63);
+	addanimatedskeleton(38.94, 62.25);
+	addanimatedskeleton(58.69, 150.83);
+	addanimatedskeleton(143.81, 95.75);
+	addanimatedskeleton(122.09, 28.42);
+
 
 		add(entities.cloverPatch4(43.94, 116.83));
 		add(entities.cloverPatch4(51.00, 116.29));
@@ -2525,6 +2571,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 
 	addEyes(77.2, 25);
+	addEyes(76.375, 24.6);
 
 
 	const addCat = (x: number, y: number) => {
@@ -2600,7 +2647,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//graves
 
-	add(entities.grave(85,5, 34.4));
+	add(entities.grave(85.5, 34.4));
 	add(entities.grave(1.375, 7));
 	add(entities.rose(1.1875, 7.2));
 	add(entities.grave(30, 155));
@@ -2638,14 +2685,14 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.campfire(155, 143));
 	add(entities.campfiresticks(154.95, 142.5));
-	add(entities.campfiresticksham(154.5, 142.6));
+	add(entities.campfiresticksham(155.4, 142.6));
 
 	add(entities.campfire(143.375, 14.675));
 	add(entities.campfiresticks(143.34, 14.6));
 	add(entities.campfiresticksham(143.75, 14.7));
 
 	add(entities.campfireOff(159, 121));
-	add(entities.deadPony(158.5, 121));
+	add(entities.deadPony(158.7, 120.2));
 
 
 	//add(entities.mistletoe(43.00, 48.00));
@@ -3109,6 +3156,13 @@ export function createMainMap(world: World): ServerMap {
 	setEntityName(boxOfMeleeRaiders, 'Box of melee weapons!');
 	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
 	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
+
+	const boxOfGunsTopright = add(entities.boxGuns(123.25, 14.09));
+	setEntityName(boxOfGunsTopright, 'Box of guns!');
+	const boxOfMeleeTopright = add(entities.boxMelee(124.3125, 14.09));
+	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
+	const boxOfExplosivesTopright = add(entities.boxExplosives(122.1875, 14.09));
+	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
 
 	const boxOfGuns = add(entities.boxGuns(14, 53.75));
 	setEntityName(boxOfGuns, 'Box of guns!');

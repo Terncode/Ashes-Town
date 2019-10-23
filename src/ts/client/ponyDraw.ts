@@ -305,7 +305,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
 		hatOffset = zeroPoint;
@@ -326,6 +326,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = point(0, 1);
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
+		hatOffset = point(0, 1);
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 29) {
+		hatOffset = point(0, 1);
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
 		hatOffset = point(0, 1);
 	}
 
