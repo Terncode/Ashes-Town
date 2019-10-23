@@ -68,27 +68,31 @@ const addOvermare = (x: number, y: number) => {
 	};
 	addOvermare(30.125, 31);
 
+
 //doorseye
-const addDoorseye = (x: number, y: number) => {
-	const entity = add(entities.halo_doorseye(x, y));
-	let delay = 5;
-	let closedDelay = 5;
-	let closed = false;
+	const addDoorseye = (x: number, y: number) => {
+		const entity = add(entities.halo_doorseye(x, y));
+		let delay = 5;
 
-	entity.serverUpdate = delta => {
-		delay -= delta;
-		closedDelay -= delta;
+		entity.serverUpdate = delta => {
+			delay -= delta;
 
-		if (closedDelay < 0 && delay < 0) {
-			if (closed) {
-				closed = false;
-				setEntityAnimation(entity, doorseyeAnimation.Opening);
-				closedDelay = random(30, 60, true);
-				delay = random(2, 4, true);
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.1) {
+					setEntityAnimation(entity, doorseyeAnimation.Closed);
+					delay = random(2, 4, true);
+				} else if (rand < 0.2) {
+					setEntityAnimation(entity, doorseyeAnimation.Closed);
+					delay = random(2, 4, true);
+				} else {
+					setEntityAnimation(entity, doorseyeAnimation.Opening);
+					delay = random(2, 4, true);
+				}
 			}
-		}
-	}
-};
+		};
+	};
 addDoorseye(36.5, 28);
 
 	add(entities.stableWallBottom (29, 44));
@@ -233,7 +237,7 @@ addDoorseye(36.5, 28);
 
 	//halloween
 	add(entities.halo_stableElevatorBroken(19.5, 34));
-	add(entities.halo_stableElevatorBlood (19.03125, 33.5833333333333));
+	add(entities.halo_stableElevatorBlood (19.03125, 33.61));
 	add(entities.halo_stableWindowBlood (22.5, 34));
 	add(entities.stableWallSingleNoCover (24.5, 34));
 	add(entities.stableWallSingleNoCover (25.5, 34));
