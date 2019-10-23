@@ -256,7 +256,7 @@ addDoorseye(36.5, 28);
 	add(entities.shells7(24.71875, 34.5833333333333));
 
 	//door
-	add(entities.stableElevatorClosed(19.5, 34));
+	//add(entities.stableElevatorClosed(19.5, 34));
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
