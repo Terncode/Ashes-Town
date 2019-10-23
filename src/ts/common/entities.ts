@@ -540,12 +540,12 @@ export const jackoLanternOff = collectable(
 export const jackoLanternOn = collectable(
 	n('halo-jacko-lantern-on'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
-	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 12));
+	mixLightSprite(sprites.light_skeleon, 0xff7373ff, 6, 10));
 
 export const jackoLantern = collectable(
 	n('halo-jacko-lantern'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
-	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 12),
+	mixLightSprite(sprites.light_skeleon, 0xff7373ff, 6, 10),
 	mixFlags(EntityFlags.OnOff));
 
 //campfire
