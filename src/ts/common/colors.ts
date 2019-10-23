@@ -54,7 +54,7 @@ export const HEARTS_COLOR = 0xf15f9dff;
 export const CAVE_LIGHT = 0x090c21ff; // 0x253f76ff;
 export const CAVE_SHADOW = 0x00000055;
 
-export const STABLE_LIGHT = 0xaea394ff;
+export const STABLE_LIGHT = 0x685c5cff //0xaea394ff;
 export const STABLE_SHADOW = 0x00000055;
 
 export let ACTION_EXPRESSION_BG = '#e7aa4e';
