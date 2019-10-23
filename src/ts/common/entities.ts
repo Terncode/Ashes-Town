@@ -531,7 +531,7 @@ export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 // jacko lanterns
 
 const jackoLightColor = 0x80281eff;
-const jackoLanternPickable = mixPickable(31, 52);
+const jackoLanternPickable = mixPickable(31, 58);
 const jackLanternCollider = mixColliderRect(-5, -5, 10, 10, false);
 
 export const jackoLanternOff = collectable(
@@ -540,12 +540,12 @@ export const jackoLanternOff = collectable(
 export const jackoLanternOn = collectable(
 	n('halo-jacko-lantern-on'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
-	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 9));
+	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 12));
 
 export const jackoLantern = collectable(
 	n('halo-jacko-lantern'), sprites.halloween_skeleon, 0, jackoLanternPickable, jackLanternCollider,
 	mixLight(jackoLightColor, 0, 0, 192, 144),
-	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 9),
+	mixLightSprite(sprites.jacko_lantern_light, WHITE, 6, 12),
 	mixFlags(EntityFlags.OnOff));
 
 //campfire
@@ -2383,11 +2383,11 @@ export const stableWallSingleNoCover = doodad(n('stable-wall-single-no-cover'), 
 	mixFlags(EntityFlags.StaticY));
 
 export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
-	mixColliderRounded(-24, 0, 48, 0, 0, true),
+	mixColliderRounded(-24, 0, 72, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const halo_stableWindowBlood = doodad(n('halo-stable-window-blood'), sprites.halloween_window, 48, 72, 0,
-	mixColliderRect(-24, 0, 48, 0, true),
+	mixColliderRect(-36, 0, 72, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_window_big, 96, 72, 0,
