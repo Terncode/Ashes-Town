@@ -48,45 +48,43 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
 	//animatedskeleton
-const addanimatedskeleton = (x: number, y: number) => {
-	const entity = add(entities.halo_animatedskeleton(x, y));
-	let delay = 5;
-	let lieDelay = 5;
-	let lying = false;
+	const addanimatedskeleton = (x: number, y: number) => {
+		const entity = add(entities.halo_animatedskeleton(x, y));
+		let delay = 5;
+		let lieDelay = 300;
+		let lying = true;
 
 
-	entity.serverUpdate = delta => {
-		delay -= delta;
-		lieDelay -= delta;
+		entity.serverUpdate = delta => {
+			delay -= delta;
+			lieDelay -= delta;
 
-		if (lieDelay < 0 && delay < 0.5) {
-			setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-			if (lying && lieDelay < 2) {
-				lying = false;
-				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-				lieDelay = random(30, 80, true);
-				delay = random(2, 4, true);
-			} else {
-				lying = true;
-				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
-				lieDelay = random(15, 30, true);
-				delay = random(2, 4, true);
-			}
-		} else if (lying = true && delay < 0) {
-			const rand = Math.random();
+			if (lieDelay < 0 && delay < 0.5) {
+				if (lying) {
+					lying = false;
+					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+					lieDelay = random(15, 30, true);
+					delay = random(2, 4, true);
+				} else {
+					lying = true;
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+					lieDelay = random(300, 480, true);
+					delay = random(2, 4, true);
+				}
+			} else if (!lying && delay < 0.5) {
+				const rand = Math.random();
 
-			if (rand < 0.5) {
-				setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-				delay = random(5, 10, true);
-			} else {
-				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-				lieDelay = random(30, 80, true);
-				delay = random(2, 4, true);
+				if (rand < 0.5) {
+					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+					delay = random(2, 4, true);
+				} else {
+					lying = true;
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+					delay = random(2, 4, true);
+				}
 			}
 		}
-
-	}
-};
+	};
 addanimatedskeleton(12.1875, 19.6);
 
 	const boxOfGuns = add(entities.boxGuns(39, 35));

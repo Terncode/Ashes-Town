@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
+import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -160,43 +160,42 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(77.38, 18.17));
 		//replaced with animated skeleton add(entities.deadPony(64.22, 5.63));
 
-		//animatedskeleton animated skeleton
-		const addanimatedskeleton = (x: number, y: number) => {
-			const entity = add(entities.halo_animatedskeleton(x, y));
-			let delay = 5;
-			let lieDelay = 5;
-			let lying = false;
+	//animatedskeleton
+	const addanimatedskeleton = (x: number, y: number) => {
+		const entity = add(entities.halo_animatedskeleton(x, y));
+		let delay = 5;
+		let lieDelay = 300;
+		let lying = true;
+
 
 		entity.serverUpdate = delta => {
 			delay -= delta;
 			lieDelay -= delta;
-	
+
 			if (lieDelay < 0 && delay < 0.5) {
-				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-				if (lying && lieDelay < 2) {
+				if (lying) {
 					lying = false;
-					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-					lieDelay = random(30, 80, true);
-					delay = random(2, 4, true);
-				} else {
-					lying = true;
 					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
 					lieDelay = random(15, 30, true);
 					delay = random(2, 4, true);
+				} else {
+					lying = true;
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+					lieDelay = random(300, 480, true);
+					delay = random(2, 4, true);
 				}
-			} else if (lying = true && delay < 0) {
+			} else if (!lying && delay < 0.5) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-					delay = random(5, 10, true);
+					delay = random(2, 4, true);
 				} else {
+					lying = true;
 					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-					lieDelay = random(30, 80, true);
 					delay = random(2, 4, true);
 				}
 			}
-	
 		}
 	};
 	addanimatedskeleton(64.22, 5.63);
@@ -1244,6 +1243,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOff(66.60, 72.10));
 		add(entities.jackoLanternOff(67.20, 71.90));
 
+		addJackoLanternSpot(58.00, 32.00);
 		addJackoLanternSpot(101.00, 100.00);
 		addJackoLanternSpot(147.00, 135.00);
 		addJackoLanternSpot(190.00, 176.00);
