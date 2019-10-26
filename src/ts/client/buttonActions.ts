@@ -130,10 +130,20 @@ const houseActions = [
 	actionButtonAction('switch-tile', 'Switch tile to place'),
 ];
 
+const houseCommands = [
+	commandButtonAction('/savehouse', '🏠'),
+	commandButtonAction('/loadhouse', '🏘️'),
+	commandButtonAction('/resethouse', '🔄'),
+	commandButtonAction('/lockhouse', '🔒'),
+	commandButtonAction('/unlockhouse', '🔓'),
+	commandButtonAction('/removetoolbox', '❌'),
+	commandButtonAction('/restoretoolbox', '🧰'),
+];
+
 const commandActions = [
 	commandButtonAction('/roll', '🎲'),
 	commandButtonAction('/gifts', '🎁'),
-	commandButtonAction('/mint-als', '🍬'),
+	commandButtonAction('/mintals', '🍬'),
 	commandButtonAction('/caps', '🍀'),
 	commandButtonAction('/toys', '🎅'),
 	commandButtonAction('/eggs', '🥚'),
@@ -151,6 +161,10 @@ function getHouseAction(action: string) {
 	return houseActions.find(a => a.action === action);
 }
 
+function getHouseCommands(command: string) {
+	return houseCommands.find(a => a.command === command);
+}
+
 function getCommandAction(command: string) {
 	return commandActions.find(a => a.command === command);
 }
@@ -160,7 +174,7 @@ export function createButtionActionActions() {
 }
 
 export function createButtionHouseActions() {
-	return [...houseActions];
+	return [...houseActions, ...houseCommands];
 }
 
 export function createButtonCommandActions() {
@@ -267,11 +281,9 @@ function serializeAction({ action }: ButtonActionSlot): any {
 function deserializeAction(data: any): ButtonActionSlot {
 	if (data) {
 		if ('act' in data || 'action' in data) {
-			return { action: getActionAction(data.act || data.action) };
-		} else if ('hse' in data || 'house' in data) {
-			return { action: getHouseAction(data.hse || data.house) };
+			return { action: getActionAction(data.act || data.action) || getHouseAction(data.act || data.action)};
 		} else if ('cmd' in data || 'command' in data) {
-			return { action: getCommandAction(data.cmd || data.command) };
+			return { action: getCommandAction(data.cmd || data.command) || getHouseCommands(data.cmd || data.command) };
 		} else if ('exp' in data || 'expression' in data) {
 			const expression = decodeExpression(data.exp || data.expression | 0);
 			return { action: expressionButtonAction(expression) };
@@ -564,8 +576,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-tile': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
+								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'switch-melee': {
