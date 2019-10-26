@@ -72,7 +72,7 @@ const addOvermare = (x: number, y: number) => {
 	//doorseye
 	const addDoorseye = (x: number, y: number) => {
 		const entity = add(entities.halo_doorseye(x, y));
-		let delay = 5;
+		let delay = 30;
 
 		entity.serverUpdate = delta => {
 			delay -= delta;
@@ -82,10 +82,10 @@ const addOvermare = (x: number, y: number) => {
 
 				if (rand < 0.1) {
 					setEntityAnimation(entity, doorseyeAnimation.Closed);
-					delay = random(300, 480, true);
+					delay = random(30, 80, true);
 				} else {
 					setEntityAnimation(entity, doorseyeAnimation.Opening);
-					delay = random(2, 4, true);
+					delay = random(5, 10, true);
 				}
 			}
 		};
