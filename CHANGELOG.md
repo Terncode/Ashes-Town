@@ -1,3 +1,9 @@
+#### v1.8.1
+- Added back being able to import / export ponies
+- Added actions for house commands (<code>/savehouse</code>, <code>/loadhouse</code>, <code>/resethouse</code>, <code>/lockhouse</code>, <code>/unlockhouse</code>, <code>/removetoolbox</code>, <code>/restoretoolbox</code>)
+- Fixed House actions not staying in the actions bar when rejoining
+- Fixed sock layering issue
+
 #### v1.8.0 - Halloween Edition
 - Added a little bit of spookiness
 - Added collecting Mint-Als
