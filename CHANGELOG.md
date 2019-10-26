@@ -13,6 +13,7 @@
 - Fixed back manes not allowing some users to save their character
 - Fixed one of the helmet patterns working incorrectly
 - Fixed minor spelling mistakes
+- Removed being able to import / export ponies
 
 #### v1.7.2
 - Added additional things that were forgotten to previous change logs.
