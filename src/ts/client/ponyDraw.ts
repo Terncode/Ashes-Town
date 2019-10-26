@@ -12,7 +12,7 @@ import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './pony
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, neckAccessories, waistAccessories,
-	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
+	SLEEVED_ACCESSORIES, PIPBUCK_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern, backLegSleeves,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront
 } from './ponyUtils';
@@ -55,6 +55,7 @@ const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
 const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
+const pipBuckAccessory = partChecker(PIPBUCK_ACCESSORIES);
 
 const pointZero = point(0, 0);
 
@@ -389,6 +390,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const hasTailAccessory = behindBackAccessory(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
+	const hasPipBuck = pipBuckAccessory(info.frontLegAccessory);
+	const hasPipBuckRight = pipBuckAccessory(info.frontLegAccessoryRight);
 
 	const frontBehindX = behindX + frontLegOffset.x + frame.frontFarLegX;
 	const frontBehindY = behindY + frontLegOffset.y + frame.frontFarLegY;
@@ -422,11 +425,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// pip-buck fix far leg
-	if (draw(options, NoDraw.FrontFarLeg) || info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 2) {
+	if (draw(options, NoDraw.FrontFarLeg) && hasPipBuck) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
-	if (draw(options, NoDraw.FrontFarLeg) || info.frontLegAccessoryRight !== undefined && info.frontLegAccessoryRight.type === 3) {
+	if (draw(options, NoDraw.FrontFarLeg) && hasPipBuckRight) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
@@ -501,11 +504,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// pip-buck fix close leg
-	if (draw(options, NoDraw.FrontLeg) || info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 2) {
+	if (draw(options, NoDraw.FrontLeg) && hasPipBuck) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
-
-	if (draw(options, NoDraw.FrontLeg) || info.frontLegAccessory !== undefined && info.frontLegAccessory.type === 3) {
+	if (draw(options, NoDraw.FrontLeg) && hasPipBuckRight) {
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
