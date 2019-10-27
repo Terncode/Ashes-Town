@@ -2968,6 +2968,8 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: pine2.type, name: 'Small Pine' },
 	{ type: tree5Stump.type, name: 'Small Stump' },
 	{ type: treeStump1.type, name: 'Large Stump' },
+	{ type: cage1.type, name: 'Cage 1' },
+	{ type: cage2.type, name: 'Cage 2' },
 	{ type: picture1.type, name: 'Picture (1)' },
 	{ type: picture2.type, name: 'Picture (2)' },
 	{ type: window1.type, name: 'Window 1' },
