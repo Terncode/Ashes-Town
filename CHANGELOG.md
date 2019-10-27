@@ -1,5 +1,7 @@
 #### v1.8.1
 - Added actions for house commands (<code>/savehouse</code>, <code>/loadhouse</code>, <code>/resethouse</code>, <code>/lockhouse</code>, <code>/unlockhouse</code>, <code>/removetoolbox</code>, <code>/restoretoolbox</code>)
+- Added cages to house items
+- Added small sock
 - Fixed House actions not staying in the actions bar when rejoining
 - Fixed Mint-als action button not working
 - Fixed sock layering issue
