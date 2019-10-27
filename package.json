@@ -1,6 +1,6 @@
 {
-  "name": "phony-town",
-  "version": "1.8.1-alpha",
+  "name": "ashes-town",
+  "version": "1.9.0-alpha",
   "description": "A custom Pony Town server set in the world of Fallout: Equestria!",
   "main": "pony-town.js",
   "scripts": {
