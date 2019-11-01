@@ -16,6 +16,7 @@ import { createHouseMap } from './maps/houseMap';
 import { createPaletteMap } from './maps/paletteMap';
 import { createCaveMap } from './maps/caveMap';
 import { createStableMap } from './maps/stableMap';
+import { createStable2Map } from './maps/stable2Map';
 import { createCustomMap } from './maps/customMap';
 import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
@@ -34,6 +35,7 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createMainMap(world));
 	world.maps.push(createCaveMap(world));
 	world.maps.push(createStableMap(world));
+	world.maps.push(createStable2Map(world));
 
 	// custom map
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map

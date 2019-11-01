@@ -933,6 +933,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'stable':
 				map = createStableMap(world);
 				break;
+			case 'stable2':
+				map = createStableMap(world);
+				break;
 			case 'copyMainMap':
 				map = createCopyMainMap(world);
 				break;

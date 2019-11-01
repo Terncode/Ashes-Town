@@ -21,7 +21,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stable', rect(11, 4, 2, 2));
+	map.spawns.set('stableEntrance', rect(11, 4, 2, 2));
 
 	// for (let y = 0; y < map.height; y++) {
 	// 	for (let x = 0; x < map.width; x++) {
@@ -503,7 +503,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(21, 27));
 
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
-	add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, '', 'stable');
+	add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));

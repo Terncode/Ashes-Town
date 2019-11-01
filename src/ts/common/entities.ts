@@ -2379,7 +2379,7 @@ export const stableWallSingleNoCover = doodad(n('stable-wall-single-no-cover'), 
 	mixFlags(EntityFlags.StaticY));
 
 export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
-	mixColliderRounded(-24, 0, 72, 0, 0, true),
+	mixColliderRect(-36, 0, 72, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const halo_stableWindowBlood = doodad(n('halo-stable-window-blood'), sprites.halloween_window, 48, 72, 0,
@@ -2408,6 +2408,10 @@ export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
+export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stable_elevator_open, 48, 72, 0,
+	mixColliderRounded(-48, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
 export const halo_stableElevatorBroken = doodad(n('halo-stable-elevator-broken'), sprites.halloween_elevator_broken, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
@@ -2415,44 +2419,17 @@ export const halo_stableElevatorBroken = doodad(n('halo-stable-elevator-broken')
 export const halo_stableElevatorBlood = doodad(n('halo-stable-elevator-bloodfloor'), sprites.halloween_elevator_bloodfloor, 0, -5, 0,
 	mixFlags(EntityFlags.StaticY));
 
-export const stableWallBottom = doodad(n('stable-wall-bottom'), sprites.stable_wall_bottom, 0, 24, 0,
-	mixColliderRounded(0, -24, 0, 24, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 0, 24, 0,
-	mixColliderRounded(0, -24, 0, 24, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const stableWallLeft = doodad(n('stable-wall-left'), sprites.stable_wall_left_angle, 16, 96, 0,
-	mixCover(-16, -72, 32, 72),
-	mixColliders(
-		collider(-16, 0, 32, 0, true),
-		collider(-16, -46, 0, 46, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
-export const stableWallLeftNoCover = doodad(n('stable-wall-left-no-cover'), sprites.stable_wall_left_angle, 16, 96, 0,
-	mixColliders(
-		collider(-16, 0, 32, 0, true),
-		collider(-16, -96, 0, 96, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
-export const stableWallRight = doodad(n('stable-wall-right'), sprites.stable_wall_right_angle, 16, 96, 0,
-	mixCover(-16, -72, 32, 72),
-	mixColliders(
-		collider(-16, 0, 32, 0, true),
-		collider(16, -96, 0, 96, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
-export const stableWallRightNoCover = doodad(n('stable-wall-right-no-cover'), sprites.stable_wall_right_angle, 16, 96, 0,
-	mixColliders(
-		collider(-16, 0, 32, 0, true),
-		collider(16, -96, 0, 96, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
+export const stableWallSide = doodad(n('stable-wall-side'), sprites.stable_wall_side, 4, 73, 0, mixColliderRounded(-8, -73, 16, 73, 0, true));
+export const stableWallSideNoCollider = doodad(n('stable-wall-side-no-collider'), sprites.stable_wall_side, 4, 73, 0);
+export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.stable_wall_side_short, 4, 24, 0, mixColliderRounded(-8, -24, 16, 24, 0, true));
+export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 48, 80, 0);
+export const stableWallTopShort = doodad(n('stable-wall-top-short'), sprites.stable_wall_top_short, 16, 80, 0);
+export const stableWallTopLeft = doodad(n('stable-wall-top-left'), sprites.stable_wall_top_left, 4, 80, 0);
+export const stableWallTopRight = doodad(n('stable-wall-top-right'), sprites.stable_wall_top_right, 16, 80, 0);
+export const stableWallMiddleBottom = doodad(n('stable-wall-middle-bottom'), sprites.stable_wall_middle_bottom, 16, 96, 0, mixColliderRounded(-8, -96, 16, 24, 0, true));
+export const stableWallMiddleTop = doodad(n('stable-wall-middle-top'), sprites.stable_wall_middle_top, 16, 80, 0);
+export const stableWallMiddleSideRight = doodad(n('stable-wall-middle-side-right'), sprites.stable_wall_middle_side_right, 16, 88, 0);
+export const stableWallMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stable_wall_middle_side_left, 4, 88, 0);
 
 // stalactites
 
