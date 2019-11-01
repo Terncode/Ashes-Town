@@ -1714,16 +1714,12 @@ export const spider = registerMix(n('spider'),
 
 //terminal
 
-	export const terminal = doodad(n('terminal'), sprites.terminal_terminal, 17, 19, 0);
-	export const terminal_on = doodad(n('terminal-on'), sprites.terminal_screenon, 17, 19, 0);
-	export const terminal_off = doodad(n('terminal-off'), sprites.terminal_screenoff, 17, 19, 0);
+export const terminal = doodad(n('terminal'), sprites.terminal_1, 15, 68, 0);
+export const terminalOn = doodad(n('terminal-on'), sprites.terminal_on, 15, 68, 0);
+export const terminalOff = doodad(n('terminal-off'), sprites.terminal_off, 15, 68, 0);
 
-	export const terminalTV = registerMix(n('terminalTV'),
-	mixAnimation(sprites.terminaltv, 8, 10, 65));
-	export const terminalBUTTONS = registerMix(n('terminalBUTTONS'),
-	mixAnimation(sprites.terminalbuttons, 8, 10, 65));
-	export const terminalSCAN = registerMix(n('terminalSCAN'),
-	mixAnimation(sprites.terminalscanlines, 8, 10, 65));
+export const terminalTV = registerMix(n('terminalTV'),
+	mixAnimation(sprites.terminaltv, 3, 10, 65));
 
 // Overmare
 
@@ -1746,8 +1742,7 @@ export const overmare = registerMix(n('overmare'),
 		base.chatY = -5;
 	});
 
-		//animated doorseye
-
+//animated doorseye
 
 export const enum doorseyeAnimation {
 	Closed = 0,
@@ -1764,8 +1759,7 @@ export const halo_doorseye = registerMix(n('halo-doorseye'),
 	}
 	));
 
-			//animated caveeyes
-
+//animated caveeyes
 
 export const enum caveeyesAnimation {
 	Open = 0,
@@ -1782,8 +1776,7 @@ export const halo_eyes = registerMix(n('halo-eyes'),
 	}
 	));
 
-	//animated skeleton
-
+//animated skeleton
 
 export const enum animatedskeletonAnimation {
 	Lie = 0,
@@ -2430,6 +2423,36 @@ export const stableWallMiddleBottom = doodad(n('stable-wall-middle-bottom'), spr
 export const stableWallMiddleTop = doodad(n('stable-wall-middle-top'), sprites.stable_wall_middle_top, 16, 80, 0);
 export const stableWallMiddleSideRight = doodad(n('stable-wall-middle-side-right'), sprites.stable_wall_middle_side_right, 16, 88, 0);
 export const stableWallMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stable_wall_middle_side_left, 4, 88, 0);
+
+export const ventFanOn = registerMix(n('vent-fan-on'),
+mixAnimation(sprites.stable_vent_fan_on, 5, 12, 60),
+mixFlags(EntityFlags.StaticY));
+
+export const ventFanOff = doodad(n('vent-fan-off'), sprites.stable_vent_fan_off, 12, 60, 0,
+mixFlags(EntityFlags.StaticY));
+
+export const benchMetal = doodad(n('metal-bench'), sprites.bench_metal_1, 10, 5, 0,
+mixFlags(EntityFlags.StaticY));
+
+export const microwave = doodad(n('microwave'), sprites.microwave, 13, 40, 0,
+mixFlags(EntityFlags.StaticY));
+
+export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
+mixFlags(EntityFlags.StaticY));
+
+//beds
+
+export const bedLeft = doodad(n('bed-left'), sprites.bed_1, 38, 10, 0,
+	mixFlags(EntityFlags.StaticY));
+
+export const bedRight = doodad(n('bed-right'), sprites.bed_4, 38, 10, 0,
+	mixFlags(EntityFlags.StaticY));
+
+export const bedDown = doodad(n('bed-down'), sprites.bed_3, 18, 10, 0,
+	mixFlags(EntityFlags.StaticY));
+
+export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
+	mixFlags(EntityFlags.StaticY));
 
 // stalactites
 
