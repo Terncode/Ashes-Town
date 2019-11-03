@@ -7,6 +7,7 @@ export interface Credit {
 
 export interface Contributor {
 	name: string;
+	title?: string;
 	links?: string[];
 }
 
@@ -58,27 +59,30 @@ export const CREDITS: Credit[] = [
 
 export const CONTRIBUTORS: Contributors[] = [
 	{
-		group: 'Raider hairstyle 34,tailstyle 32 & Chest jacket 6',
+		group: 'Artists',
 		contributors: [
-			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
-		],
-	},
-	{
-		group: 'Weapons - alien blaster, blood-nap, cola bottle, energy rifle, figaro',
-		contributors: [
-			{ name: 'Agnar West', links: ['https://twitter.com/AgnarWest'] },
-		],
-	},
-	{
-		group: 'Boxes',
-		contributors: [
-			{ name: 'NightSong Dreams#3631' },
-		],
-	},
-	{
-		group: 'Tables',
-		contributors: [
-			{ name: 'Hikikomori#1204' },
+			{
+				name: 'Makeba',
+				title: 'Raider hairstyle 34 / tailstyle 32 / Chest jacket 6',
+				links: ['https://twitter.com/makebazebra']
+			},
+			{
+				name: 'Agnar West',
+				title: 'Alien blaster / blood-nap / cola bottle / energy rifle / figaro',
+				links: ['https://twitter.com/AgnarWest']
+			},
+			{
+				name: 'NightSong Dreams#3631',
+				title: 'Boxes'
+			},
+			{
+				name: 'Hikikomori#1204',
+				title: 'Tables'
+			},
+			{
+				name: 'Suri Moon#3207',
+				title: 'Oven / Pipes / Vent fans / TVs / Monitors'
+			},
 		],
 	},
 	{
