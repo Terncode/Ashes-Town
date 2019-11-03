@@ -2425,20 +2425,21 @@ export const stableWallMiddleSideRight = doodad(n('stable-wall-middle-side-right
 export const stableWallMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stable_wall_middle_side_left, 4, 88, 0);
 
 export const ventFanOn = registerMix(n('vent-fan-on'),
-mixAnimation(sprites.stable_vent_fan_on, 5, 12, 60),
-mixFlags(EntityFlags.StaticY));
+	mixAnimation(sprites.stable_vent_fan_on, 5, 12, 60),
+	mixFlags(EntityFlags.StaticY));
 
 export const ventFanOff = doodad(n('vent-fan-off'), sprites.stable_vent_fan_off, 12, 60, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const benchMetal = doodad(n('metal-bench'), sprites.bench_metal_1, 10, 5, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const microwave = doodad(n('microwave'), sprites.microwave, 13, 40, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
-mixFlags(EntityFlags.StaticY));
+	mixColliderRounded(-23, -20, 45, 20, 0, false),
+	mixFlags(EntityFlags.StaticY));
 
 //beds
 
@@ -2935,6 +2936,8 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: bedLeft.type, name: 'Bed (left)' },
 	{ type: bedUp.type, name: 'Bed (up)' },
 	{ type: bedRight.type, name: 'Bed (right)' },
+	{ type: oven.type, name: 'Oven' },
+	{ type: microwave.type, name: 'Microwave' },
 	{ type: campfireOn.type, name: 'Campfire (lit)' },
 	{ type: campfireOff.type, name: 'Campfire (unlit)' },
 	{ type: boxLanterns.type, name: 'Box of lanterns' },
