@@ -304,7 +304,7 @@ function updateMainMapSeason(holiday: Holiday) {
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
-	add(entities.triggerHouseDoor(19.5, 34.5)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
+	add(entities.triggerHouseDoor(19.5, 34.333333333333336)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
