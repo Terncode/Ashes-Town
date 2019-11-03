@@ -472,6 +472,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon3 (41.78125, 43));
 	add(entities.neon3 (50.78125, 43));
 
+	//signs
+	add(entities.stabletec (19, 10.125));
+	add(entities.stabletec (34, 22.125));
+
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
