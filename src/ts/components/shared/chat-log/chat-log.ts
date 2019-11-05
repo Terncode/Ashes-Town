@@ -285,6 +285,9 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 				updateEntityId(this.party, update.old, update.new);
 				updateEntityId(this.whisper, update.old, update.new);
 			}),
+			this.game.onSearch.subscribe(() => {
+				this.focus();
+			}),
 		);
 	}
 	get linesElement() {
