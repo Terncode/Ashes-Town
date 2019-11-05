@@ -2434,11 +2434,22 @@ export const ventFanOff = doodad(n('vent-fan-off'), sprites.stable_vent_fan_off,
 export const benchMetal = doodad(n('metal-bench'), sprites.bench_metal_1, 10, 5, 0,
 	mixFlags(EntityFlags.StaticY));
 
-export const microwave = doodad(n('microwave'), sprites.microwave, 13, 40, 0,
+export const microwave = doodad(n('microwave'), sprites.microwave, 13, 20, 0,
+	mixColliderRounded(-13, -10, 26, 10, 0, false),
+	mixFlags(EntityFlags.StaticY));
+
+export const microwaveTall = doodad(n('microwave-tall'), sprites.microwave, 13, 40, 0,
 	mixFlags(EntityFlags.StaticY));
 
 export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
 	mixColliderRounded(-23, -20, 45, 20, 0, false),
+	mixFlags(EntityFlags.StaticY));
+
+export const toasterOven = doodad(n('toaster-oven'), sprites.toaster_oven, 9, 21, 0,
+	mixColliderRounded(-9, -10, 18, 10, 0, false),
+	mixFlags(EntityFlags.StaticY));
+
+export const toasterOvenTall = doodad(n('toaster-oven-tall'), sprites.toaster_oven, 9, 41, 0,
 	mixFlags(EntityFlags.StaticY));
 
 //beds
@@ -2454,6 +2465,17 @@ export const bedDown = doodad(n('bed-down'), sprites.bed_3, 18, 10, 0,
 
 export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
 	mixFlags(EntityFlags.StaticY));
+
+//electronics
+
+export const tvBig = doodad(n('big-tv'), sprites.tv_1, 26, 38, 0, mixColliderRounded(-26, 0, 52, 0, 0, false));
+export const tvSmall = doodad(n('small-tv'), sprites.tv_2, 15, 32, 0, mixColliderRounded(-15, -15, 30, 18, 0, false));
+export const monitorForward = doodad(n('monitor-forward'), sprites.monitor_1, 10, 22, 0, mixColliderRounded(-10, 0, 20, 0, 0, false));
+export const monitorLeft = doodad(n('monitor-left'), sprites.monitor_2, 10, 22, 0, mixColliderRounded(-10, 0, 20, 0, 0, false));
+export const monitorBack = doodad(n('monitor-back'), sprites.monitor_3, 10, 22, 0, mixColliderRounded(-10, 0, 20, 0, 0, false));
+export const monitorRight = doodad(n('monitor-right'), sprites.monitor_4, 10, 22, 0, mixColliderRounded(-10, 0, 20, 0, 0, false));
+export const keyboardMouse = doodad(n('keyboard-mouse'), sprites.keyboard_mouse, 13, 0, 0);
+export const router = doodad(n('router'), sprites.router, 6, 14, 0, mixColliderRounded(-6, 0, 13, 0, 0, false));
 
 // stalactites
 
@@ -2937,6 +2959,7 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: bedUp.type, name: 'Bed (up)' },
 	{ type: bedRight.type, name: 'Bed (right)' },
 	{ type: oven.type, name: 'Oven' },
+	{ type: toasterOven.type, name: 'Toaster Oven' },
 	{ type: microwave.type, name: 'Microwave' },
 	{ type: campfireOn.type, name: 'Campfire (lit)' },
 	{ type: campfireOff.type, name: 'Campfire (unlit)' },
@@ -2949,6 +2972,14 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: table2metal.type, name: 'Large metallic table' },
 	{ type: locker1metal.type, name: 'Metallic locker (1)' },
 	{ type: locker2metal.type, name: 'Metallic locker (2)' },
+	{ type: tvBig.type, name: 'Big TV' },
+	{ type: tvSmall.type, name: 'Small TV' },
+	{ type: monitorForward.type, name: 'Monitor' },
+	{ type: monitorLeft.type, name: 'Monitor (left)' },
+	{ type: monitorBack.type, name: 'Monitor (back)' },
+	{ type: monitorRight.type, name: 'Monitor (right)' },
+	{ type: keyboardMouse.type, name: 'Keyboard and mouse' },
+	{ type: router.type, name: 'Router' },
 	{ type: boxGuns.type, name: 'Box with guns' },
 	{ type: boxMelee.type, name: 'Box with melee' },
 	{ type: boxExplosives.type, name: 'Box with explosives' },
@@ -2983,14 +3014,7 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: window2.type, name: 'Window 2 ' },
 	{ type: window3.type, name: 'Window 3' },
 	{ type: bookshelf.type, name: 'Bookshelf' },
-	{ type: blood.type, name: 'Blood 1 decal' },
-	{ type: blood2.type, name: 'Blood 2 decal' },
 	{ type: boards.type, name: 'Boards' },
-	{ type: door1.type, name: 'Door 1' },
-	{ type: door2.type, name: 'Door 2' },
-	{ type: kill.type, name: 'Kill decal' },
-	{ type: sos.type, name: 'SOS decal' },
-	{ type: tinyface.type, name: 'Tiny face decal' },
 	{ type: skull.type, name: 'Skull' },
 	{ type: skull2.type, name: 'Skull 2' },
 	{ type: skull4.type, name: 'Skull 3' },

@@ -348,8 +348,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal (7.5, 11.125));
 	add(entities.oven (4, 11));
 	add(entities.table1metal (5.25, 10.708333333333334));
-	add(entities.cookieTable2 (6.25, 10.5));
-	add(entities.microwave ( 5.28125, 10.875));
+	add(entities.table1metal (6.1875, 10.708333333333334));
+	add(entities.toasterOvenTall (6.1875, 11));
+	add(entities.cookieTable2 (3.625, 13.375));
+	add(entities.microwaveTall (5.28125, 10.916666666666666));
 	add(entities.benchMetal (10.5, 11.125));
 	add(entities.table2metal (9, 12));
 	add(entities.table2metal (15, 12));
