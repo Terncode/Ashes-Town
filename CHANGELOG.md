@@ -1,3 +1,12 @@
+#### v1.9.0 Ashes Town is born!
+- Rebrand electric boogaloo
+- Added floor 2 for the Stable
+- Added small back socks
+- Added a bed, microwave, and oven to house items
+- Edited the contributors list style
+- Edited the design of the Stable's first floor to match new designs of walls
+- Removed Halloween items / event
+
 #### v1.8.1
 - Added actions for house commands (<code>/savehouse</code>, <code>/loadhouse</code>, <code>/resethouse</code>, <code>/lockhouse</code>, <code>/unlockhouse</code>, <code>/removetoolbox</code>, <code>/restoretoolbox</code>)
 - Added cages to house items
