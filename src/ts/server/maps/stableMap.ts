@@ -15,10 +15,6 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
 
-import {
-	createSignWithText
-} from '../controllerUtils';
-
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable.json'), 'utf8'));
 
 export function createStableMap(world: World): ServerMap {
@@ -284,6 +280,10 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.xmasLight (28.75, 40.41666));
 	add(entities.xmasLight (26.3125, 41.5));
 
+	add(entities.cctv1 (39.28125, 35.083333333333336));
+	add(entities.cctv1 (28.59375, 43.416666666666664));
+	add(entities.cctv2 (15.34375, 36.041666666666664));
+
 	add(entities.locker1metal (28.375, 34.5));
 	add(entities.locker1metal (26.84375, 34.5));
 	add(entities.locker2metal (27.59375, 34.5));
@@ -297,7 +297,6 @@ function updateMainMapSeason(holiday: Holiday) {
 	//signs
 	add(entities.stabletec(24.5, 34.083333333333336));
 	add(entities.stabletec(33.5, 28.083333333333332));
-	add(createSignWithText(27.47, 48.83, 'NOT FINAL', '      Stable is\n[under construction]', entities.sign));
 
 	//neon lights
 

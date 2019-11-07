@@ -365,9 +365,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.vendingSparkle (25.25, 10.625));
 	add(entities.vendingSparkle (24.125, 10.625));
 	add(entities.terminal (5.5, 22.041666666666668));
-	add(entities.cage1 (26.375, 10.958333333333334));
-	add(entities.cage1 (27.65625, 10.291666666666666));
-	add(entities.cage1 (35.59375, 15.875));
+	add(entities.cage1 (27, 11));
+	add(entities.cage1top (27, 11.5));
+	add(entities.cage1 (28, 10.25));
+	add(entities.cage1top (28, 10.75));
+	add(entities.cage1 (35, 16));
+	add(entities.cage1top (35, 16.5));
 	add(entities.crate1A (37.71875, 11.791666666666666));
 	add(entities.crate1A (38.625, 11.416666666666666));
 	add(entities.crate1AHigh (37.9375, 11.916666666666666));
@@ -390,6 +393,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal (22.5, 16.125));
 	add(entities.orange (20.5625, 17.416666666666668));
 	add(entities.cage2 (27.625, 16.75));
+	add(entities.cage2top (27.625, 17));
 	add(entities.crate1A (51.1875, 17.25));
 	add(entities.crate1AHigh (50.96875, 17.333333333333332));
 	add(entities.crate1B (50.65625, 16.583333333333332));
@@ -424,6 +428,18 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bedUp (50.5, 41));
 	add(entities.table1metal (49.25, 43.5));
 	add(entities.jackoLanternOn (15.53125, 17.083333333333332));
+
+	//cctvs
+	add(entities.cctv1 (8.28125, 10.041666666666666));
+	add(entities.cctv1 (18.28125, 22.041666666666668));
+	add(entities.cctv1 (31.28125, 22.041666666666668));
+	add(entities.cctv1 (41.28125, 22.083333333333332));
+	add(entities.cctv1 (28.34375, 32.041666666666664));
+	add(entities.cctv1 (32.28125, 10.041666666666666));
+	add(entities.cctv2 (17.28125, 10.041666666666666));
+	add(entities.cctv2 (3.3125, 22.041666666666668));
+	add(entities.cctv2 (3.03125, 34));
+	add(entities.cctv2 (21.03125, 38.125));
 
 	//fans
 	add(entities.ventFanOn (4.5, 32.041666666666664));

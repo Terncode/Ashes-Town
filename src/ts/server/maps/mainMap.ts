@@ -3261,8 +3261,8 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.stool1(55, 120));
 		
-		add(entities.winebarrel1(57.5, 120));
-		add(entities.winebarrel2(60, 120));
+		//add(entities.winebarrel1(57.5, 120));
+		//add(entities.winebarrel2(60, 120));
 
 		add(entities.toaster(62, 120));
 

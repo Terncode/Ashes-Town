@@ -1031,6 +1031,8 @@ export function createCaveMap(world: World): ServerMap {
 		updateMainMapSeason(world, map, world.holiday);
 	}
 
+	add(entities.cctv1 (14.375, 3.2083333333333335));
+
 	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
 	add(entities.triggerHouseDoor(13, 3.5)).trigger = (_, client) => goToMap(world, client, 'stable');
