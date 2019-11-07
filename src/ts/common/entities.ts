@@ -227,12 +227,20 @@ mixColliders(
 
 //cages
 export const cage1 = registerMix(n('cage1'),
+mixColliders(
+	collider(-15, 6, 30, 1),
+	collider(-15, 17, 30, 0),
+),
 mixDraw(sprites.cage_1, 19, 0, 0));
 
 export const cage1top = registerMix(n('cage1top'),
 mixDraw(sprites.cage_1top, 19, 43, 0));
 
 export const cage2 = registerMix(n('cage2'),
+mixColliders(
+	collider(-6, 0, 12, 0),
+	collider(-6, 10, 12, 0),
+),
 mixDraw(sprites.cage_2, 15, 2, 0));
 
 
@@ -647,8 +655,8 @@ export const cctv2 = registerMix(n('cctv2'),
 
 	//flies
 
-export const flies1 = registerMix(n('flies1'),
-	mixAnimation(sprites.flies1, 0, 10, 13));
+//export const flies1 = registerMix(n('flies1'),
+	//mixAnimation(sprites.flies1, 0, 10, 13));
 
 
 
@@ -1053,8 +1061,8 @@ export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0
 
 export const stool1 = doodad(n('stool1'), sprites.stool, 14, -3, 0);
 
-export const winebarrel1 = doodad(n('winebarrel1'), sprites.winebarrel_1, 15, 28, 0, mixColliderRect(-15, -4, 30, 16));
-export const winebarrel2 = doodad(n('winebarrel2'), sprites.winebarrel_2, 25, 25, 0, mixColliderRect(-23, -6, 42, 12));
+//export const winebarrel1 = doodad(n('winebarrel1'), sprites.winebarrel_1, 15, 28, 0, mixColliderRect(-15, -4, 30, 16));
+//export const winebarrel2 = doodad(n('winebarrel2'), sprites.winebarrel_2, 25, 25, 0, mixColliderRect(-23, -6, 42, 12));
 
 export const toaster = doodad(n('toaster'), sprites.toaster, 10, 13, 0, mixColliderRect(-10, 0, 20, 8));
 
