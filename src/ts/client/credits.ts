@@ -59,6 +59,15 @@ export const CREDITS: Credit[] = [
 
 export const CONTRIBUTORS: Contributors[] = [
 	{
+		group: 'Programmers',
+		contributors: [
+			{ 
+				name: 'Stubenhocker',
+				title: 'Fixed held items being cropped'
+			},
+		],
+	},
+	{
 		group: 'Artists',
 		contributors: [
 			{
