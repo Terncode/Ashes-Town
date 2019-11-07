@@ -982,10 +982,12 @@ export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35
 	mixPickable(25, 41));
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
 	mixPickable(24, 41),
-	mixLight(0xff0000ff, 27, 4, 130, 150));
+	mixLightSprite(sprites.light_nukasign, 0xff401dff, 32, 13),
+	mixLight(0xef0000fa, 27, 4, 130, 150));
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
 	mixPickable(24, 41),
-	mixLight(0xa65b98ff, 27, 4, 130, 150));
+	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 32, 13),
+	mixLight(0xa65b98ff, 27, 4, 100, 120));
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
 	mixPickable(27, 41));
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
