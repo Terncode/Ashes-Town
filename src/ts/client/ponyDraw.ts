@@ -335,6 +335,14 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
 		hatOffset = zeroPoint;
 	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 31) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
+		hatOffset = zeroPoint;
+	}
+
+
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
@@ -712,12 +720,14 @@ export function drawHead(
 	const skipTopAndFrontMane28 = info.headAccessory !== undefined && info.headAccessory.type === 28;
 	const skipTopAndFrontMane29 = info.headAccessory !== undefined && info.headAccessory.type === 29;
 	const skipTopAndFrontMane30 = info.headAccessory !== undefined && info.headAccessory.type === 30;
+	const skipTopAndFrontMane31 = info.headAccessory !== undefined && info.headAccessory.type === 31;
+	const skipTopAndFrontMane32 = info.headAccessory !== undefined && info.headAccessory.type === 32;
 
 	if (draw(options, NoDraw.FrontMane) || !skipTopAndFrontMane30 ) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30) {
+	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 
