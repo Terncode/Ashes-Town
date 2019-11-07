@@ -1,3 +1,12 @@
+#### v1.9.1
+- Spelling is magic episode 3
+- Fixed Stable logo on floor 2 being above ponies
+- Fixed being able to fly over the oven
+- Fixed being able to go through the microwave and toaster oven
+- Fixed some placements of the CCTV cameras
+- Fixed some invisible walls to not be invisible
+- Fixed some cages allowing ponies to show in front of it while being inside.
+
 #### v1.9.0 Ashes Town is born!
 - Rebrand electric boogaloo
 - Added floor 2 to the Stable
@@ -19,7 +28,7 @@
 - Horns will now go through hats / helmets
 - Edited the contributors list style
 - Edited the design of the Stable's first floor to match new designs of walls
-- Fixed held items bring cropped/invisible when swimming
+- Fixed held items being cropped/invisible when swimming
 - Removed Halloween items / event
 
 #### v1.8.1

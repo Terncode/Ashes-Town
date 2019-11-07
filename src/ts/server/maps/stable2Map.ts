@@ -366,11 +366,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.vendingSparkle (24.125, 10.625));
 	add(entities.terminal (5.5, 22.041666666666668));
 	add(entities.cage1 (27, 11));
-	add(entities.cage1top (27, 11.5));
+	add(entities.cage1top (27, 11.416666666666666));
 	add(entities.cage1 (28, 10.25));
-	add(entities.cage1top (28, 10.75));
+	add(entities.cage1top (28, 10.666666666666666));
 	add(entities.cage1 (35, 16));
-	add(entities.cage1top (35, 16.5));
+	add(entities.cage1top (35, 16.416666666666668));
 	add(entities.crate1A (37.71875, 11.791666666666666));
 	add(entities.crate1A (38.625, 11.416666666666666));
 	add(entities.crate1AHigh (37.9375, 11.916666666666666));
@@ -439,7 +439,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cctv2 (17.28125, 10.041666666666666));
 	add(entities.cctv2 (3.3125, 22.041666666666668));
 	add(entities.cctv2 (3.03125, 34));
-	add(entities.cctv2 (21.03125, 38.125));
+	add(entities.cctv2 (21.03125, 37.75));
 
 	//fans
 	add(entities.ventFanOn (4.5, 32.041666666666664));
@@ -495,8 +495,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon3 (50.78125, 43));
 
 	//signs
-	add(entities.stabletec (19, 10.125));
-	add(entities.stabletec (34, 22.125));
+	add(entities.stabletec (19, 10.041666666666666));
+	add(entities.stabletec (34, 22.041666666666668));
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));

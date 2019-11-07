@@ -222,14 +222,13 @@ export const triggerOops = registerMix(n('trigger-oops'),
 export const grave = registerMix(n('grave'),
 mixDraw(sprites.grave, 16, 35),
 mixColliders(
-	collider(-12, -4, 24, 8,  true),
-),)
+	collider(-12, -4, 24, 8,  true)));
 
 //cages
 export const cage1 = registerMix(n('cage1'),
 mixColliders(
-	collider(-15, 6, 30, 1),
-	collider(-15, 17, 30, 0),
+	collider(-15, 6, 30, 0),
+	collider(-15, 15, 30, 1),
 ),
 mixDraw(sprites.cage_1, 19, 0, 0));
 
@@ -2549,10 +2548,11 @@ export const microwave = doodad(n('microwave'), sprites.microwave, 13, 20, 0,
 	mixFlags(EntityFlags.StaticY));
 
 export const microwaveTall = doodad(n('microwave-tall'), sprites.microwave, 13, 40, 0,
+	mixColliderRounded(-13, -18, 26, 20, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
-	mixColliderRounded(-23, -20, 45, 20, 0, false),
+	mixColliderRounded(-23, -20, 45, 20, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const toasterOven = doodad(n('toaster-oven'), sprites.toaster_oven, 9, 21, 0,
@@ -2560,6 +2560,7 @@ export const toasterOven = doodad(n('toaster-oven'), sprites.toaster_oven, 9, 21
 	mixFlags(EntityFlags.StaticY));
 
 export const toasterOvenTall = doodad(n('toaster-oven-tall'), sprites.toaster_oven, 9, 41, 0,
+	mixColliderRounded(-9, -16, 18, 15, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 //beds

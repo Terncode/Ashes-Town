@@ -173,7 +173,7 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.stableWallSingleNoCover (17.5, 34));
 	add(entities.stableWallSingleNoCover (21.5, 34));
 	add(entities.stableWallTop (22, 34));
-	add(entities.stableWallSingle (16.5, 36));
+	add(entities.stableWallSingleNoCover (16.5, 36));
 	add(entities.stableWallSide (17, 34.08));
 	add(entities.stableWallSide (17, 36.08));
 	add(entities.stableWallTopShort (16, 36));
@@ -281,7 +281,7 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.xmasLight (26.3125, 41.5));
 
 	add(entities.cctv1 (39.28125, 35.083333333333336));
-	add(entities.cctv1 (28.59375, 43.416666666666664));
+	add(entities.cctv2 (26, 43.041666666666664));
 	add(entities.cctv2 (15.34375, 36.041666666666664));
 
 	add(entities.locker1metal (28.375, 34.5));
