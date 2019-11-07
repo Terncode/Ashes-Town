@@ -633,16 +633,22 @@ export const campfire = registerMix(n('campfire'),
 	mixLight(0xd8b049ff, 0, 0, 450, 450),
 	mixFlags(EntityFlags.OnOff));
 
-	export const campfiresticks = doodad(n('campfiresticks'), sprites.campfiresticks, 25, 29, 0,
+export const campfiresticks = doodad(n('campfiresticks'), sprites.campfiresticks, 25, 29, 0,
 	mixColliderRounded(-25, -1, 58, 10, 5));
 
-	export const campfiresticksham = doodad(n('campfiresticksham'), sprites.campfiresticksham, 25, 33, 0);
+export const campfiresticksham = doodad(n('campfiresticksham'), sprites.campfiresticksham, 25, 33, 0);
 
-	// bloatsprite and nest
+// bloatsprite and nest
 
-	export const bloatnest = decalOffset(n('bloatnest'), sprites.bloatnest, 19, 57);
+const bloatNestLight = 0x133600ff;
+const mixBloatNestLight = mixLight(bloatNestLight, -5, 20, 100, 100);
 
-	export const bloatsprite = registerMix(n('bloatsprite'),
+export const bloatnest = registerMix(n('bloatnest'),
+	mixBloatNestLight,
+	mixDraw(sprites.bloatnest, 19, 57),
+	mixLightSprite(sprites.light_bloatnest, 0x061100ff, 15, 41));
+
+export const bloatsprite = registerMix(n('bloatsprite'),
 	mixAnimation(sprites.bloatsprite, 14, 10, 65),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable));
 
@@ -1084,7 +1090,7 @@ export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 
 export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 
-export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixFlags(EntityFlags.StaticY));
+export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
 export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, mixColliderRect(-15, -20, 30, 20));
 export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, mixColliderRect(-15, -20, 30, 20));
