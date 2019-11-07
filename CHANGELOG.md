@@ -1,7 +1,6 @@
 #### v1.9.0 Ashes Town is born!
 - Rebrand electric boogaloo
 - Added floor 2 to the Stable
-- Added CCTV stable decoration
 - Added raider mane and tail
 - Added shorts
 - Added spiked armor waist accessory
@@ -20,7 +19,7 @@
 - Horns will now go through hats / helmets
 - Edited the contributors list style
 - Edited the design of the Stable's first floor to match new designs of walls
-- Fixed held items bring cropped/invisible when swimming (thanks Stubenhocker!)
+- Fixed held items bring cropped/invisible when swimming
 - Removed Halloween items / event
 
 #### v1.8.1
