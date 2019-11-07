@@ -114,7 +114,7 @@ function updateMainMapSeason(holiday: Holiday) {
 		entity.boopY = -0.1;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'oco', 'oco', MessageType.Thinking, {}), 500);
+				setTimeout(() => sayToAll(entity, 'OcO', 'oco', MessageType.Thinking, {}), 500);
 				boopDelay = random(5, 10, true);
 			}
 		};
@@ -131,7 +131,7 @@ function updateMainMapSeason(holiday: Holiday) {
 					setEntityAnimation(entity, OvermareAnimation.Stand);
 					delay = random(2, 4, true);
 				} else if (rand < 0.2) {
-					sayToAll(entity, 'We are still under construction, thanks for understanding!', 'construction', MessageType.System, {});
+					sayToAll(entity, 'Hope you like the redesign! There is still more to come ^c^', 'construction', MessageType.System, {});
 					setEntityAnimation(entity, OvermareAnimation.Stand);
 					delay = random(2, 4, true);
 				} else {
