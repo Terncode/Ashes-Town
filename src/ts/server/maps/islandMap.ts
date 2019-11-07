@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { sample, random } from 'lodash';
+import { sample } from 'lodash';
 import * as entities from '../../common/entities';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
