@@ -1,10 +1,26 @@
 #### v1.9.0 Ashes Town is born!
 - Rebrand electric boogaloo
-- Added floor 2 for the Stable
+- Added floor 2 to the Stable
+- Added CCTV stable decoration
+- Added raider mane and tail
+- Added shorts
+- Added spiked armor waist accessory
 - Added small back socks
-- Added a bed, microwave, and oven to house items
+- Added skull mask
+- Added hoods
+- Added bandaged eyes
+- Added front hooves gloves
+- Added light to nuka cola signs
+- Added Sparkle Cola signs
+- Added a bed, microwave, oven, sleeping bags, jukebox, wooden cabinets, stool, CCTV, skeletons, and toaster to house items
+- Added bloatsprite nest to cave
+- Added additional skeletons to main map
+- Cages can now be enterable
+- Improved Sparkle Cola sprite
+- Horns will now go through hats / helmets
 - Edited the contributors list style
 - Edited the design of the Stable's first floor to match new designs of walls
+- Fixed held items bring cropped/invisible when swimming (thanks Stubenhocker!)
 - Removed Halloween items / event
 
 #### v1.8.1
