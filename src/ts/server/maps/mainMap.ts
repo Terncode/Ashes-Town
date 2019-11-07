@@ -133,10 +133,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.deadPony(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
-		//replaced with animated skeleton add(entities.deadPony(58.69, 150.83));
 		add(entities.deadPony(123.78, 155.08));
 		add(entities.deadPony(146.72, 153.25));
-		//replaced with animated skeletonadd(entities.deadPony(143.81, 95.75));
 		add(entities.deadPony(126.75, 85.92));
 
 		add(entities.deadPony(8.53, 102.63));
@@ -144,7 +142,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(27.81, 122.46));
 		add(entities.deadPony(9.69, 150.92));
 		add(entities.deadPony(2.66, 117.96));
-		//replaced with animated skeleton add(entities.deadPony(38.94, 62.25));
 		add(entities.deadPony(26.25, 45.54));
 		add(entities.deadPony(23.47, 21.96));
 		add(entities.deadPony(30.69, 14.63));
@@ -152,58 +149,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(124.34, 43.25));
 		add(entities.deadPony(135.47, 27.33));
 		add(entities.deadPony(127.97, 4.67));
-		//replaced with animated skeleton add(entities.deadPony(122.09, 28.42));
 		add(entities.deadPony(48.47, 38.00));
 
 		// hill above orchard
 		add(entities.deadPony(80.25, 4.96));
 		add(entities.deadPony(77.38, 18.17));
-		//replaced with animated skeleton add(entities.deadPony(64.22, 5.63));
-
-	//animatedskeleton
-	const addanimatedskeleton = (x: number, y: number) => {
-		const entity = add(entities.halo_animatedskeleton(x, y));
-		let delay = 5;
-		let lieDelay = 300;
-		let lying = true;
-
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-			lieDelay -= delta;
-
-			if (lieDelay < 0 && delay < 0.5) {
-				if (lying) {
-					lying = false;
-					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
-					lieDelay = random(15, 30, true);
-					delay = random(2, 4, true);
-				} else {
-					lying = true;
-					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-					lieDelay = random(300, 480, true);
-					delay = random(2, 4, true);
-				}
-			} else if (!lying && delay < 0.5) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-					delay = random(2, 4, true);
-				} else {
-					lying = true;
-					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-					delay = random(2, 4, true);
-				}
-			}
-		}
-	};
-	addanimatedskeleton(64.22, 5.63);
-	addanimatedskeleton(38.94, 62.25);
-	addanimatedskeleton(58.69, 150.83);
-	addanimatedskeleton(143.81, 95.75);
-	addanimatedskeleton(122.09, 28.42);
-
 
 		add(entities.cloverPatch4(43.94, 116.83));
 		add(entities.cloverPatch4(51.00, 116.29));
@@ -1030,10 +980,98 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOn(x - 0.9, 19.2 + y - 18.5));
 	};
 
-	if (isHalloween) {
+	if (isHalloween === false) {
+		add(entities.deadPony(58.69, 150.83));
+		add(entities.deadPony(143.81, 95.75));
+		add(entities.deadPony(38.94, 62.25));
+		add(entities.deadPony(38.94, 62.25));
+		add(entities.deadPony(122.09, 28.42));
+		add(entities.deadPony(64.22, 5.63));
+	} else {
 		const donateX = 64, donateY = 79;
 		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
 		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
+
+		addEntities(entities.tree4(155.18, 100.04, 1));
+		addEntities(entities.tree4(144.97, 96.25, 0));
+		addEntities(entities.tree(153.60, 99.54, 2));
+		addEntities(entities.pine(157.50, 96.79, 0));
+		add(entities.treeStump1(158.03, 110.12));
+		add(entities.treeStump1(158.75, 112.91));
+		add(entities.treeStump2(157.00, 111.50));
+
+		// caveeyes
+
+		const addEyes = (x: number, y: number) => {
+			const entity = add(entities.halo_eyes(x, y));
+			let delay = 5;
+			let hideDelay = 5;
+			let hidden = false;
+
+			entity.serverUpdate = delta => {
+				delay -= delta;
+				hideDelay -= delta;
+
+				if (hideDelay < 0 && delay < 0) {
+					if (hidden) {
+						hidden = false;
+						setEntityAnimation(entity, caveeyesAnimation.Open);
+						hideDelay = random(5, 20, true);
+						delay = random(2, 4, true);
+					} else {
+						hidden = true;
+						setEntityAnimation(entity, caveeyesAnimation.Jump);
+						hideDelay = random(15, 30, true);
+					}
+				}
+			};
+		};
+		addEyes(77.2, 25);
+		addEyes(76.375, 24.6);
+
+		//animatedskeleton
+		const addanimatedskeleton = (x: number, y: number) => {
+			const entity = add(entities.halo_animatedskeleton(x, y));
+			let delay = 5;
+			let lieDelay = 300;
+			let lying = true;
+
+
+			entity.serverUpdate = delta => {
+				delay -= delta;
+				lieDelay -= delta;
+
+				if (lieDelay < 0 && delay < 0.5) {
+					if (lying) {
+						lying = false;
+						setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+						lieDelay = random(15, 30, true);
+						delay = random(2, 4, true);
+					} else {
+						lying = true;
+						setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+						lieDelay = random(300, 480, true);
+						delay = random(2, 4, true);
+					}
+				} else if (!lying && delay < 0.5) {
+					const rand = Math.random();
+
+					if (rand < 0.5) {
+							setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+						delay = random(2, 4, true);
+					} else {
+						lying = true;
+						setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+						delay = random(2, 4, true);
+					}
+				}
+			}
+		};
+		addanimatedskeleton(64.22, 5.63);
+		addanimatedskeleton(38.94, 62.25);
+		addanimatedskeleton(58.69, 150.83);
+		addanimatedskeleton(143.81, 95.75);
+		addanimatedskeleton(122.09, 28.42);
 
 		add(entities.jackoOn(132.69, 108.79));
 		add(entities.jackoOn(131.31, 134.79));
@@ -2542,36 +2580,6 @@ export function createMainMap(world: World): ServerMap {
 
 	addEntities(entities.pine3(72.78, 64.13, 0));
 
-	// caveeyes
-
-	const addEyes = (x: number, y: number) => {
-		const entity = add(entities.halo_eyes(x, y));
-		let delay = 5;
-		let hideDelay = 5;
-		let hidden = false;
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-			hideDelay -= delta;
-
-			if (hideDelay < 0 && delay < 0) {
-				if (hidden) {
-					hidden = false;
-					setEntityAnimation(entity, caveeyesAnimation.Open);
-					hideDelay = random(5, 20, true);
-					delay = random(2, 4, true);
-				} else {
-					hidden = true;
-					setEntityAnimation(entity, caveeyesAnimation.Jump);
-					hideDelay = random(15, 30, true);
-				}
-			}
-		};
-	};
-
-	addEyes(77.2, 25);
-	addEyes(76.375, 24.6);
-
 
 	const addCat = (x: number, y: number) => {
 		const entity = add(entities.cat(x, y));
@@ -3211,15 +3219,6 @@ export function createMainMap(world: World): ServerMap {
 		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
 		add(createSign(55.0, 25.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
 	}
-
-	// new added on Halloween
-	addEntities(entities.tree4(155.18, 100.04, 1));
-	addEntities(entities.tree4(144.97, 96.25, 0));
-	addEntities(entities.tree(153.60, 99.54, 2));
-	addEntities(entities.pine(157.50, 96.79, 0));
-	add(entities.treeStump1(158.03, 110.12));
-	add(entities.treeStump1(158.75, 112.91));
-	add(entities.treeStump2(157.00, 111.50));
 
 	// center lakes
 	add(entities.waterRock1(77.66, 61.67));

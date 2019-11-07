@@ -4,13 +4,14 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
 import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
+import { hasFlag } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
@@ -35,6 +36,22 @@ export function createCaveMap(world: World): ServerMap {
 	// }
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	function removeSeasonalObjects(world: World, map: ServerMap) {
+		const remove: ServerEntity[] = [];
+	
+		for (const region of map.regions) {
+			for (const entity of region.entities) {
+				if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+					remove.push(entity);
+				}
+			}
+		}
+	
+		for (const entity of remove) {
+			world.removeEntity(entity, map);
+		}
+	}
 
 	const caveDecals = [entities.caveDecal1, entities.caveDecal3, entities.caveDecal2];
 
@@ -571,12 +588,27 @@ export function createCaveMap(world: World): ServerMap {
 			holdItem(client.pony, entities.lanternOn.type);
 		}
 	};
+	
+	function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+		const isHalloween = holiday === Holiday.Halloween;
+	
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
 
-	//halloween
-	add(entities.deadPony(13.6875, 3.33333333333333));
-	add(entities.bloodwall4(11.75, 3.29166666666667));
-	add(entities.bloodfloor2(11.5, 3.16666666666667));
-	add(entities.bloodfloor3(12.53125, 3.25));
+		if(isHalloween) {
+			add(entities.deadPony(13.6875, 3.33333333333333));
+			add(entities.bloodwall4(11.75, 3.29166666666667));
+			add(entities.bloodfloor2(11.5, 3.16666666666667));
+			add(entities.bloodfloor3(12.53125, 3.25));
+		}
+	}
+
+	function updateMainMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+		removeSeasonalObjects(world, map);
+		addSeasonalObjects(world, map, holiday);
+	}
 
 	// top rooms
 	add(createBoxOfLanterns(9.34, 11.46));
@@ -990,6 +1022,8 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(34, 34, TileType.WallH);
 		wallController.toggleWall(33, 34, TileType.WallH);
 		wallController.toggleWall(33, 34, TileType.WallV);
+
+		updateMainMapSeason(world, map, world.holiday);
 	}
 
 	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
