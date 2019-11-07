@@ -103,8 +103,8 @@ export const REGION_SIZE = 8; // in tiles
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
 export const REGION_BORDER = 1; // in tiles
-export const TILES_RESTORE_MIN_SEC = 1; // max: TILES_RESTORE_MAX_SEC - 1
-export const TILES_RESTORE_MAX_SEC = 10; // max: 255
+export const TILES_RESTORE_MIN_SEC = 8; // max: TILES_RESTORE_MAX_SEC - 1
+export const TILES_RESTORE_MAX_SEC = 15; // max: 255
 
 export const PONY_INFO_KEY = 0x76;
 

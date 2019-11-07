@@ -452,6 +452,11 @@ export function createCaveMap(world: World): ServerMap {
 	caveLeftWithTrim(29, 28, 4);
 	caveSWSection(29, 28, 2);
 	caveSSection(31, 29, 2);
+	//bloatnests
+	add(entities.bloatnest(6.0625, 45.625));
+	add(entities.bloatnest(46.625, 7.625));
+	add(entities.bloatnest(33.125, 2.625));
+
 	// small crypt
 
 	add(entities.caveFill(3, 9));

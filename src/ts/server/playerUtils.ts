@@ -370,10 +370,10 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					break;
 				}
 				case InteractAction.GiveBottle: {
-					if (client.pony.options!.hold === entities.bottle.type) {
+					if (client.pony.options!.hold === entities.sparklecola1.type) {
 						unholdItem(pony);
 					} else {
-						holdItem(pony, entities.bottle.type);
+						holdItem(pony, entities.sparklecola1.type);
 					}
 					break;
 				}

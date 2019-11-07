@@ -11,7 +11,7 @@ export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
 export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6];
-export const SLEEVED_BACK_ACCESSORIES = [5, 6, 7];
+export const SLEEVED_BACK_ACCESSORIES = [5, 6, 7, 8];
 export const PIPBUCK_ACCESSORIES = [2, 3];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
@@ -87,6 +87,9 @@ export function flipFaceAccessoryType(type: number) {
 
 	if (type === 9) return 10;
 	if (type === 10) return 9;
+
+	if (type === 15) return 16;
+	if (type === 16) return 15;
 
 	return type;
 }

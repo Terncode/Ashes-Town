@@ -65,6 +65,8 @@ export const EAR_ACCESSORY_OFFSETS = createPoints([
 	[0, 0],
 	[0, 0],
 	[0, 0], // 5
+	//[0, 0],
+	//[0, 0], // 7
 ]);
 
 export const EXTRA_ACCESSORY_OFFSETS = createPoints([
@@ -102,6 +104,8 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3],
 	[0, 3],
 	[0, 1],
+	[0, 1],
+	//[0, 1], // 35
 ]);
 
 export const HEAD_ACCESSORY_OFFSETS = createPoints([
@@ -139,4 +143,6 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -3],
 	[0, -5],
 	[0, -3],
+	[0, -3],
+	//[0, -3], // 35
 ]);

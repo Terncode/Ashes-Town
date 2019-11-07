@@ -227,7 +227,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -315,25 +315,25 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 29) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
-		hatOffset = point(0, 1);
+		hatOffset = zeroPoint;
 	}
 
 	if (draw(options, NoDraw.Behind)) {
@@ -549,7 +549,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	batch.multiplyTransform(headTransform);
 
 	if (swimming) {
-		batch.crop(0, headCropY, cropW, cropH);
+		//batch.crop(0, headCropY, cropW, cropH);
+		const increasedWidth = 70;
+		batch.crop(-increasedWidth / 2, headCropY, cropW + increasedWidth, cropH);
 	}
 
 	if (headTurned) {

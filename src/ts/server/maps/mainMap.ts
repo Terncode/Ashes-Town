@@ -131,10 +131,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(58.03, 112.92));
 		add(entities.deadPony(53.31, 99.88));
 
+		add(entities.deadPony(103.3, 150));
+		add(entities.bloodfloor4(104.5, 149.8));
+
 		add(entities.deadPony(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
+		add(entities.deadPony(58.69, 150.83));
 		add(entities.deadPony(123.78, 155.08));
 		add(entities.deadPony(146.72, 153.25));
+		add(entities.deadPony(143.81, 95.75));
 		add(entities.deadPony(126.75, 85.92));
 
 		add(entities.deadPony(8.53, 102.63));
@@ -142,6 +147,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(27.81, 122.46));
 		add(entities.deadPony(9.69, 150.92));
 		add(entities.deadPony(2.66, 117.96));
+		add(entities.deadPony(38.94, 62.25));
 		add(entities.deadPony(26.25, 45.54));
 		add(entities.deadPony(23.47, 21.96));
 		add(entities.deadPony(30.69, 14.63));
@@ -149,11 +155,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(124.34, 43.25));
 		add(entities.deadPony(135.47, 27.33));
 		add(entities.deadPony(127.97, 4.67));
+		add(entities.deadPony(122.09, 28.42));
 		add(entities.deadPony(48.47, 38.00));
 
 		// hill above orchard
 		add(entities.deadPony(80.25, 4.96));
 		add(entities.deadPony(77.38, 18.17));
+		add(entities.deadPony(64.22, 5.63));
 
 		add(entities.cloverPatch4(43.94, 116.83));
 		add(entities.cloverPatch4(51.00, 116.29));
@@ -1503,6 +1511,8 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('bottomleft', rect(17, 149, 3, 3));
 	map.spawns.set('bottomright', rect(154, 140, 3, 3));
 
+	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
+
 	// tiles
 
 	deserializeMap(map, mainMapData);
@@ -2631,15 +2641,33 @@ export function createMainMap(world: World): ServerMap {
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 
+	//boarded up house
+	add(entities.house(48.2, 6.2));
+	add(entities.boards2(47.5625, 6.25));
+	add(entities.collider2x1(46.5625, 5.42));
+
 	//cages
 	add(entities.cage3(91.79, 92.95));
 
+	add(entities.cage3(131.09375, 149.666666666667));
+
 	add(entities.cage1(48.4, 135.9));
+	add(entities.cage1top(48.4, 136.291666666667));
+
 	add(entities.cage1(47.4, 136.8));
+	add(entities.cage1top(47.4, 137.24));
+
 	add(entities.cage1(56, 135.7));
-	add(entities.cage2(54, 135));
+	add(entities.cage1top(56, 136.1));
+
+	add(entities.cage2(54, 134));
+	add(entities.cage2top(54, 134.25));
+
 	add(entities.cage2(55.5, 142));
+	add(entities.cage2top(55.5, 142.25));
+
 	add(entities.cage2(47.8, 142.5));
+	add(entities.cage2top(47.8, 142.75));
 
 	//bomb
 
@@ -2693,13 +2721,32 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.campfire(155, 143));
 	add(entities.campfiresticks(154.95, 142.5));
 	add(entities.campfiresticksham(155.4, 142.6));
+	add(entities.tenMm(158.6, 120.5));
+	add(entities.shells7(158.25, 120.5));
 
 	add(entities.campfire(143.375, 14.675));
 	add(entities.campfiresticks(143.34, 14.6));
 	add(entities.campfiresticksham(143.75, 14.7));
 
 	add(entities.campfireOff(159, 121));
-	add(entities.deadPony(158.7, 120.2));
+	add(entities.deadPony(159.1, 120.2));
+
+	//cruxi
+
+	add(entities.cruxi1(135.75, 66.625));
+	add(entities.cruxi1(113.8, 40.5));
+	add(entities.cruxi2(54.78125, 135.25)); //raidcamp
+	add(entities.cruxi2(93.625, 95.5));
+
+
+	add(entities.deadPony2(121.28125, 126));
+	add(entities.deadPony2(159.03125, 141.75));
+	add(entities.deadPony2(159.4375, 142.041666666667));
+	add(entities.deadPony2(158.53125, 143.041666666667));
+	add(entities.deadPony2(26.65625, 141.45));
+	add(entities.deadPony2(36.0625, 5.6));
+	add(entities.deadPony2(112, 13.8));
+	add(entities.deadPony2(154.5, 12.125));
 
 
 	//add(entities.mistletoe(43.00, 48.00));
@@ -3017,7 +3064,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock(115.44, 155.67));
 	add(entities.rock(115.38, 149.67));
 	add(entities.rock(113.69, 147.33));
-	add(entities.rock(105.63, 150.50));
+	//add(entities.rock(105.63, 150.50));
 	add(entities.rock(112.88, 157.25));
 	add(entities.rock(117.38, 152.83));
 	addEntities(entities.pine3(106.38, 148.58, 0));
@@ -3206,6 +3253,32 @@ export function createMainMap(world: World): ServerMap {
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
 		const boxOfExplosives = add(entities.boxExplosives(73, 55));
 		setEntityName(boxOfExplosives, 'Box of explosives!');
+	}
+
+	if (DEVELOPMENT) {
+		add(entities.bedroll(50, 120));
+		add(entities.bedrollopen(52.5, 120));
+
+		add(entities.stool1(55, 120));
+		
+		add(entities.winebarrel1(57.5, 120));
+		add(entities.winebarrel2(60, 120));
+
+		add(entities.toaster(62, 120));
+
+		add(entities.deadPony2(65, 120));
+
+		add(entities.cabinet1(67, 120));
+		add(entities.cabinet2(70, 120));
+		add(entities.cabinet3(73, 120));
+
+		add(entities.cruxi1(65, 115));
+		add(entities.cruxi2(67.5, 115));
+
+		add(entities.sandbags1(59, 116));
+
+		add(entities.jukeboxOn(62, 128));
+		add(entities.jukeboxOff(64, 128));
 	}
 
 	if (BETA) {
@@ -3437,7 +3510,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchBack(45.78, 37.33));
 	add(entities.bench1(93.59, 146.33));
 	add(entities.bench1(144.13, 138.75));
-	add(entities.bench1(146.66, 138.83));
+	add(entities.bench1(155, 140.58));
 	add(entities.bench1(133.22, 150.71));
 	add(entities.benchSeat(133.13, 153.71));
 	add(entities.benchBack(133.13, 154.63));
@@ -4008,12 +4081,12 @@ export function createMainMap(world: World): ServerMap {
 		point(38.81, 13.92),
 		point(41.16, 14.88),
 		point(43.09, 13.96),
-		point(46.19, 12.46),
-		point(45.22, 7.96),
-		point(46.31, 5.96),
-		point(45.34, 5.08),
-		point(47.00, 4.50),
-		point(47.41, 5.58),
+		//point(46.19, 12.46),
+		//point(45.22, 7.96),
+		//point(46.31, 5.96),
+		//point(45.34, 5.08),
+		//point(47.00, 4.50),
+		//point(47.41, 5.58),
 		point(55.22, 4.75),
 		point(56.09, 7.83),
 		point(57.91, 8.00),
@@ -4021,7 +4094,7 @@ export function createMainMap(world: World): ServerMap {
 		point(62.13, 6.50),
 		point(63.09, 7.38),
 		point(64.34, 6.42),
-		point(65.09, 6.96),
+		point(65.09, 6.96), 
 		point(67.06, 11.17),
 		point(65.78, 12.29),
 		point(67.66, 13.33),

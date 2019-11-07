@@ -227,11 +227,18 @@ mixColliders(
 
 //cages
 export const cage1 = registerMix(n('cage1'),
-mixDraw(sprites.cage_1, 0, 34, 0),
-mixColliderRect(-4, 3, 48, 14));
+mixDraw(sprites.cage_1, 19, 0, 0));
+
+export const cage1top = registerMix(n('cage1top'),
+mixDraw(sprites.cage_1top, 19, 43, 0));
+
 export const cage2 = registerMix(n('cage2'),
-mixDraw(sprites.cage_2, 0, 45, 0),
-mixColliderRounded(-5, 0, 40, 10, 5));
+mixDraw(sprites.cage_2, 15, 2, 0));
+
+
+export const cage2top = registerMix(n('cage2top'),
+mixDraw(sprites.cage_2top, 15, 49, 0));
+
 export const cage3 = registerMix(n('cage3'),
 mixDraw(sprites.cage_3, 15, 71, 0),
 mixColliderRounded(-23, -14, 46, 14, 5));
@@ -548,6 +555,36 @@ export const jackoLantern = collectable(
 	mixLightSprite(sprites.light_skeleon, 0xff7373ff, 6, 10),
 	mixFlags(EntityFlags.OnOff));
 
+
+//jukebox
+//campfire
+const jukeboxCollider = mixColliderRect(-18, -5, 38, 12);
+const jukeboxDX = 17;
+const jukeboxDY = 55;
+const jukeboxSprites = sprites.jukeboxanimated;
+
+
+const jukeboxUnlitSprite: PaletteRenderable = {
+	color: jukeboxSprites.frames[0],
+	shadow: jukeboxSprites.shadow,
+	palettes: [jukeboxSprites.palette],
+};
+
+const jukeboxSpriteOn: AnimatedRenderable = {
+	frames: jukeboxSprites.frames.slice(1),
+	shadow: jukeboxSprites.shadow,
+	palette: jukeboxSprites.palette,
+};
+
+export const jukeboxOff = doodad(n('jukebox-off'), jukeboxUnlitSprite, jukeboxDX, jukeboxDY, 0,
+	jukeboxCollider);
+
+export const jukeboxOn = registerMix(n('jukebox-on'),
+	mixAnimation(jukeboxSpriteOn, 8, jukeboxDX, jukeboxDY),
+	jukeboxCollider,
+	mixLight(0x26846466, 0, 25, 200, 255)); // 0x924d23ff 0x917b32ff
+
+
 //campfire
 const campfireCollider = mixColliderRounded(-16, -8, 28, 13, 5, false);
 const campfireDX = 15;
@@ -593,6 +630,28 @@ export const campfire = registerMix(n('campfire'),
 
 	export const campfiresticksham = doodad(n('campfiresticksham'), sprites.campfiresticksham, 25, 33, 0);
 
+	// bloatsprite and nest
+
+	export const bloatnest = decalOffset(n('bloatnest'), sprites.bloatnest, 19, 57);
+
+	export const bloatsprite = registerMix(n('bloatsprite'),
+	mixAnimation(sprites.bloatsprite, 14, 10, 65),
+	mixFlags(EntityFlags.Critter | EntityFlags.Movable));
+
+//cctv
+export const cctv1 = registerMix(n('cctv1'),
+	mixAnimation(sprites.cctv1, 1, 0, 60));
+
+export const cctv2 = registerMix(n('cctv2'),
+	mixAnimation(sprites.cctv2, 1, 0, 60));
+
+	//flies
+
+export const flies1 = registerMix(n('flies1'),
+	mixAnimation(sprites.flies1, 0, 10, 13));
+
+
+
 // lanterns
 
 const lanternLightSprite: AnimatedRenderable1 = {
@@ -627,6 +686,10 @@ export const tinyface = decalOffset(n('tinyface'), sprites.housedecor_tinyface, 
 export const boards = registerMix(n('boards'),
 	mixDraw(sprites.housedecor_boards, 21, 58),
 	mixOrder(2));
+
+	export const boards2 = registerMix(n('boards2'),
+	mixDraw(sprites.housedecor_boards, 21, 47));
+	
 
 export const door1 = doodad(n('door1'), sprites.housedecor_door1, 16, 49, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
@@ -904,7 +967,11 @@ export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0,
 export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0,
 	mixPickable(25, 41));
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
-	mixPickable(24, 41));
+	mixPickable(24, 41),
+	mixLight(0xff0000ff, 27, 4, 130, 150));
+export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
+	mixPickable(24, 41),
+	mixLight(0xa65b98ff, 27, 4, 130, 150));
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
 	mixPickable(27, 41));
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
@@ -949,8 +1016,9 @@ export const melee = [
 	{ type: crowbar.type, text: 'Melee: Crowbar', textMobile: 'Crowbar' },
 	{ type: katana.type, text: 'Melee: Katana', textMobile: 'Katana' },
 	{ type: knife.type, text: 'Melee: Knife', textMobile: 'Knife' },
-	{ type: knifeSpear.type, text: 'Melee: KnifeSpear', textMobile: 'KnifeSpear' },
-	{ type: nukaSign.type, text: 'Melee: NukaSign', textMobile: 'NukaSign' },
+	{ type: knifeSpear.type, text: 'Melee: Knife Spear', textMobile: 'Knife Spear' },
+	{ type: nukaSign.type, text: 'Melee: Nuka-Cola Sign', textMobile: 'Nuka Sign' },
+	{ type: sparkleSign.type, text: 'Melee: Sparkle-Cola Sign', textMobile: 'Sparkle Sign' },
 	{ type: stopsign.type, text: 'Melee: Stop Sign', textMobile: 'Stop Sign' },
 	{ type: razor.type, text: 'Melee: Razor', textMobile: 'Razor' },
 	{ type: machetev1.type, text: 'Melee: Machete v1', textMobile: 'Machete v1' },
@@ -979,6 +1047,28 @@ export const benchBackH2 = doodad(n('bench-back-h2'), sprites.bench_backh2, 6, 8
 export const table1 = doodad(n('table-1'), sprites.table_1, 14, 34, 0, mixColliderRect(-18, -22, 37, 23));
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 29, 0, mixColliderRect(-27, -21, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
+
+export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
+export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
+
+export const stool1 = doodad(n('stool1'), sprites.stool, 14, -3, 0);
+
+export const winebarrel1 = doodad(n('winebarrel1'), sprites.winebarrel_1, 15, 28, 0, mixColliderRect(-15, -4, 30, 16));
+export const winebarrel2 = doodad(n('winebarrel2'), sprites.winebarrel_2, 25, 25, 0, mixColliderRect(-23, -6, 42, 12));
+
+export const toaster = doodad(n('toaster'), sprites.toaster, 10, 13, 0, mixColliderRect(-10, 0, 20, 8));
+
+export const deadPony2 = doodad(n('deadPony2'), sprites.deadpony_2, 11, 8, 0, mixColliderRounded(-9, -3, 20, 6, 5));
+
+export const cabinet1 = doodad(n('cabinet1'), sprites.cabinet_1, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
+export const cabinet2 = doodad(n('cabinet2'), sprites.cabinet_2, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
+export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
+
+export const cruxi1 = doodad(n('cruxi1'), sprites.deadpony_3, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
+export const cruxi2 = doodad(n('cruxi2'), sprites.deadpony_4, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
+
+export const sandbags1 = doodad(n('sandbags1'), sprites.sandbags_1, 42, 25, 0, mixColliderRect(-41, -6, 88, 7));
+
 
 export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 34, 0, mixColliderRect(-18, -22, 37, 23));
 export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 29, 0, mixColliderRect(-27, -20, 56, 49));
@@ -1374,7 +1464,7 @@ export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 // dead
 
-export const deadPony = doodad(n('dead-pony'), sprites.skeleton, 10, 8, 0);
+export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 10, 8, 0);
 
 //blood
 export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0);
@@ -1508,8 +1598,12 @@ export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14
 
 //bottle
 
-export const bottle = collectable(n('bottle'), sprites.bottle_1, 0, mixPickable(30, 50));
-export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 0, mixPickable(24, 44));
+//export const bottle = collectable(n('bottle'), sprites.bottle_1, 0, mixPickable(30, 50));
+//export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 0, mixPickable(24, 44));
+
+//drinks
+
+export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 50));
 
 // winter
 
@@ -2966,12 +3060,16 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: boxLanterns.type, name: 'Box of lanterns' },
 	{ type: boxFruits.type, name: 'Box of fruits' },
 	{ type: cookieTable2.type, name: 'Cookie table' },
-	{ type: table1.type, name: 'Small table' },
-	{ type: table2.type, name: 'Large table' },
-	{ type: table1metal.type, name: 'Small metallic table' },
+	{ type: table1.type, name: 'Small wooden table' },
+	{ type: table2.type, name: 'Large wooden table' },
+	{ type: table1metal.type, name: 'Small table' },
 	{ type: table2metal.type, name: 'Large metallic table' },
 	{ type: locker1metal.type, name: 'Metallic locker (1)' },
 	{ type: locker2metal.type, name: 'Metallic locker (2)' },
+	{ type: cabinet1.type, name: 'Wooden cabinet (1)' },
+	{ type: cabinet2.type, name: 'Wooden cabinet (2)' },
+	{ type: cabinet3.type, name: 'Wooden cabinet (3)' },
+	{ type: stool1.type, name: 'Bar stool' },
 	{ type: tvBig.type, name: 'Big TV' },
 	{ type: tvSmall.type, name: 'Small TV' },
 	{ type: monitorForward.type, name: 'Monitor' },
@@ -3006,19 +3104,36 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: pine2.type, name: 'Small Pine' },
 	{ type: tree5Stump.type, name: 'Small Stump' },
 	{ type: treeStump1.type, name: 'Large Stump' },
-	{ type: cage1.type, name: 'Cage 1' },
-	{ type: cage2.type, name: 'Cage 2' },
+	{ type: cage1.type, name: 'Cage 1 (bottom)' },
+	{ type: cage1top.type, name: 'Cage 1 (top)' },
+	{ type: cage2.type, name: 'Cage 2 (bottom)' },
+	{ type: cage2top.type, name: 'Cage 2 (top)' },
 	{ type: picture1.type, name: 'Picture (1)' },
 	{ type: picture2.type, name: 'Picture (2)' },
-	{ type: window1.type, name: 'Window 1' },
-	{ type: window2.type, name: 'Window 2 ' },
-	{ type: window3.type, name: 'Window 3' },
+	{ type: window1.type, name: 'Window (1)' },
+	{ type: window2.type, name: 'Window (2)' },
+	{ type: window3.type, name: 'Window (3)' },
 	{ type: bookshelf.type, name: 'Bookshelf' },
 	{ type: boards.type, name: 'Boards' },
-	{ type: skull.type, name: 'Skull' },
-	{ type: skull2.type, name: 'Skull 2' },
-	{ type: skull4.type, name: 'Skull 3' },
+	{ type: door1.type, name: 'Door (1)' },
+	{ type: door2.type, name: 'Door (2)' },
+	{ type: kill.type, name: 'Kill decal' },
+	{ type: sos.type, name: 'SOS decal' },
+	{ type: tinyface.type, name: 'Tiny face decal' },
+	{ type: skull.type, name: 'Skull (1)' },
+	{ type: skull2.type, name: 'Skull (2)' },
+	{ type: skull4.type, name: 'Skull (3)' },
 	{ type: skull6.type, name: 'Skull on a stick' },
+	{ type: deadPony.type, name: 'Skeleton' },
+	{ type: deadPony2.type, name: 'Skeleton ribs' },
+	{ type: cruxi1.type, name: 'Cruxifiction' },
+	{ type: cctv1.type, name: 'CCTV (1)' },
+	{ type: cctv2.type, name: 'CCTV (2)' },
+	{ type: bedrollopen.type, name: 'Sleeping bag' },
+	{ type: bedroll.type, name: 'Sleeping bag (rolled)' },
+	{ type: jukeboxOff.type, name: 'Jukebox (off)' },
+	{ type: jukeboxOn.type, name: 'Jukebox (on)' },
+	{ type: toaster.type, name: 'Toaster' },
 ];
 
 export const fruits = [

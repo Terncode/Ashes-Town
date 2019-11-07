@@ -31,6 +31,7 @@ import { parseColorWithAlpha } from '../../../common/color';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
+//const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
 
 const horns = addLabels(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
@@ -77,6 +78,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly facialHair = mergedFacialHair;
 	readonly masks = mergedMasks;
 	readonly headAccessories = mergedHeadAccessories;
+	//readonly headAccessories = addTitles(mergedHeadAccessories, headAccessoriesTitles);
 	readonly earAccessories = mergedEarAccessories;
 	readonly faceAccessories = mergedFaceAccessories;
 	readonly neckAccessories = sprites.neckAccessories[1];
