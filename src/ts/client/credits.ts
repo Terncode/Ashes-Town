@@ -63,7 +63,7 @@ export const CONTRIBUTORS: Contributors[] = [
 		contributors: [
 			{
 				name: 'Makeba',
-				title: 'Raider hairstyle 34 / tailstyle 32 / Chest jacket 6',
+				title: 'Raider hairstyle 33 & 34 / tailstyle 30 & 31 / Chest jacket 6/ Sparkle Cola / Spiked armor accessory',
 				links: ['https://twitter.com/makebazebra']
 			},
 			{
