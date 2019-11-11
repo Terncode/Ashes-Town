@@ -10,7 +10,7 @@ import { parseColorFast, getR, getAlpha, colorFromRGBA, getG, getB, colorToHexRG
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES
 } from '../client/ponyUtils';
 
 const MAX_COLORS = 6;
@@ -21,6 +21,7 @@ const backHooves = sprites.backLegHooves[1] as ColorExtraSets;
 const frontLegAccessories = sprites.frontLegAccessories[1] as ColorExtraSets;
 const backLegAccessories = sprites.backLegAccessories[1] as ColorExtraSets;
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
+const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
@@ -92,6 +93,7 @@ export function createBasePony(): PonyInfo {
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34']),
 		chestAccessory: spriteSet(0, false, 'ee82ee'),
 		sleeveAccessory: spriteSet(0, true, 'ee82ee'),
+		backLegSleeves: spriteSet(0, true, 'ee82ee'),
 		extraAccessory: {
 			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700']),
 			lockFills: array(5, true),
@@ -286,8 +288,22 @@ function syncLockedBasePonyInfo<T>(
 		};
 	}
 
+	if (info.backAccessory && !info.backLegSleeves && includes(SLEEVED_BACK_ACCESSORIES, info.backAccessory.type)) {
+		info.backLegSleeves = {
+			type: 0,
+			pattern: 0,
+			fills: [],
+			outlines: [],
+			lockFills: array(MAX_COLORS, true),
+			lockOutlines: array(MAX_COLORS, true),
+		};
+	}
+
 	syncLockedSpriteSet<T>(
 		info.sleeveAccessory, customOutlines, fillToOutline, getBaseFill(info.chestAccessory), getBaseOutline(info.chestAccessory));
+
+	syncLockedSpriteSet<T>(
+		info.backLegSleeves, customOutlines, fillToOutline, getBaseFill(info.backAccessory), getBaseOutline(info.backAccessory));
 
 	syncLockedSpritesSet2<T>(info.extraAccessory, fillToOutline, [
 		info.coatFill,
@@ -514,6 +530,7 @@ export function toPaletteGeneric<T>(
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
+		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),
 		extraAccessory: toSet(info.extraAccessory, mergedExtraAccessories),
 
 		coatPalette: manager.addArray(toColorList([info.coatFill, info.coatOutline])),

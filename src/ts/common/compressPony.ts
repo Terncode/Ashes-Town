@@ -143,6 +143,7 @@ const setFields: SetDefinition[] = [
 		omit: info => !info.unlockBackLegAccessory || !!info.lockBackLegAccessory,
 	},
 	{ name: 'masks', sets: mergedMasks! },
+	{ name: 'backLegSleeves', sets: sprites.backLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [

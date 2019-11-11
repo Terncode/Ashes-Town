@@ -377,6 +377,9 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									label="Back accessories" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								set-selection(
+									*ngIf="hasBackSleeves(info.backAccessory.type)" label="Sleeves" [set]="info.backLegSleeves" [darken]="darken"
+									[sets]="backSleeveAccessories" (change)="changed()")
 
 						tab(title="waist")
 							.accessory-tab(*tabContent)

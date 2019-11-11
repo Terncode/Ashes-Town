@@ -11,7 +11,7 @@ export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
 export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6];
-export const SLEEVED_BACK_ACCESSORIES = [5, 6, 7, 8];
+export const SLEEVED_BACK_ACCESSORIES = [5];
 export const PIPBUCK_ACCESSORIES = [2, 3];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
@@ -161,8 +161,7 @@ export const mergedEarAccessories = mergeSpriteSets(sprites.earAccessoriesBehind
 export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehind, sprites.headAccessories)!;
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
-export const mergedBackAccessories = mergeSpriteSets(
-	backAccessories[1], [undefined, undefined, undefined, undefined, undefined, ...sprites.backLegSleeves[1]!])!;
+export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);
 

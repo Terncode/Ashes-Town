@@ -8,7 +8,7 @@ import {
 import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
-	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories
+	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -87,6 +87,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly backAccessories = mergedBackAccessories;
 	readonly chestAccessories = mergedChestAccessories;
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
+	readonly backSleeveAccessories = sprites.backLegSleeves[1];
 	readonly waistAccessories = sprites.waistAccessories[1];
 	readonly extraAccessories = mergedExtraAccessories;
 	readonly frontHooves = addTitles(frontHooves[1], frontHoofTitles);
@@ -258,6 +259,9 @@ export class Character implements OnInit, OnDestroy {
 	}
 	hasSleeves(type: number) {
 		return SLEEVED_ACCESSORIES.indexOf(type) !== -1;
+	}
+	hasBackSleeves(type: number) {
+		return SLEEVED_BACK_ACCESSORIES.indexOf(type) !== -1;
 	}
 	ngOnInit() {
 		if (this.model.account) {
