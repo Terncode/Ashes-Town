@@ -27,13 +27,13 @@ export const CREDITS: Credit[] = [
 	// },
 	{
 		name: 'NightlyH',
-		title: 'Programmer / Moderator / Owner',
+		title: 'Programmer / Owner',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
 		name: '3aHo3a',
-		title: 'Artist / Moderator / Owner',
+		title: 'Artist / Owner',
 		avatarIndex: 3,
 		links: ['']
 	},
@@ -48,6 +48,18 @@ export const CREDITS: Credit[] = [
 		title: 'Artist',
 		avatarIndex: 2,
 		links: ['https://twitter.com/FR_Electron49']
+	},
+	{
+		name: 'Makeba',
+		title: 'Artist',
+		avatarIndex: 5,
+		links: ['https://twitter.com/makebazebra']
+	},
+	{
+		name: 'Suri Moon',
+		title: 'Artist',
+		avatarIndex: 6,
+		links: ['https://twitter.com/SuriTheMoon']
 	},
 	{
 		name: 'Cooper',
@@ -71,11 +83,6 @@ export const CONTRIBUTORS: Contributors[] = [
 		group: 'Artists',
 		contributors: [
 			{
-				name: 'Makeba',
-				title: 'Raider hairstyle 33 & 34 / tailstyle 30 & 31 / Chest jacket 6/ Sparkle Cola / Spiked armor accessory',
-				links: ['https://twitter.com/makebazebra']
-			},
-			{
 				name: 'Agnar West',
 				title: 'Alien blaster / blood-nap / cola bottle / energy rifle / figaro',
 				links: ['https://twitter.com/AgnarWest']
@@ -87,10 +94,6 @@ export const CONTRIBUTORS: Contributors[] = [
 			{
 				name: 'Hikikomori#1204',
 				title: 'Tables'
-			},
-			{
-				name: 'Suri Moon#3207',
-				title: 'Oven / Pipes / Vent fans / TVs / Monitors'
 			},
 		],
 	},

@@ -1,4 +1,5 @@
 #### v1.9.2
+- Added Suri Moon and Makeba to the team!
 - Back leg sleeves now work like front leg sleeves
 - Updated the WIP road texture (still not finished)
 - Fixed some horns layering behind ears
