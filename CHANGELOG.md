@@ -1,3 +1,6 @@
+#### v1.9.3
+- Fixes for the previous fixes :D
+
 #### v1.9.2
 - Added Suri Moon and Makeba to the team!
 - Back leg sleeves now work like front leg sleeves
@@ -5,7 +8,7 @@
 - Fixed some horns layering behind ears
 - Fixed horns layering on top of some manes
 - Fixed terminal animation being over the pony
-- Fixed crates on floor 2 of the stab;e rendering over ponies heads
+- Fixed crates on floor 2 of the stable rendering over ponies heads
 - <code>/unstuck</code> no longer teleports players outside of the map on the second floor of the stable
 - Fixed some stable walls being see-through when they shouldn't be
 
