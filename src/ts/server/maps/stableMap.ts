@@ -151,7 +151,7 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.stableWallNoCover (36.5, 28));
 	add(entities.stableWallNoCover (33.5, 28));
 	add(entities.stableWallSingleNoCover (39.5, 31));
-	add(entities.stableWallSingle (38.5, 31));
+	add(entities.stableWallSingleNoCover (38.5, 31));
 	add(entities.stableWallSide (38, 31.041666666666668));
 	add(entities.stableWallSide (38, 28.041666666666668));
 	add(entities.stableWallTop (34, 28));
