@@ -1,3 +1,13 @@
+#### v1.9.2
+- Back leg sleeves now work like front leg sleeves
+- Updated the WIP road texture (still not finished)
+- Fixed some horns layering behind ears
+- Fixed horns layering on top of some manes
+- Fixed terminal animation being over the pony
+- Fixed crates on floor 2 of the stab;e rendering over ponies heads
+- <code>/unstuck</code> no longer teleports players outside of the map on the second floor of the stable
+- Fixed some stable walls being see-through when they shouldn't be
+
 #### v1.9.1
 - Spelling is magic episode 3
 - Fixed Stable logo on floor 2 being above ponies
