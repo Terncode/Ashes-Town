@@ -1823,12 +1823,9 @@ export const spider = registerMix(n('spider'),
 
 //terminal
 
-export const terminal = doodad(n('terminal'), sprites.terminal_1, 15, 68, 0);
+export const terminal = registerMix(n('terminal'), mixAnimation(sprites.terminal, 3, 10, 65));
 export const terminalOn = doodad(n('terminal-on'), sprites.terminal_on, 15, 68, 0);
 export const terminalOff = doodad(n('terminal-off'), sprites.terminal_off, 15, 68, 0);
-
-export const terminalTV = registerMix(n('terminalTV'),
-	mixAnimation(sprites.terminaltv, 3, 10, 65));
 
 // Overmare
 
@@ -2555,11 +2552,11 @@ export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
 	mixColliderRounded(-23, -20, 45, 20, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const toasterOven = doodad(n('toaster-oven'), sprites.toaster_oven, 9, 21, 0,
+export const terminalDoor = doodad(n('terminal-door'), sprites.terminal_door, 9, 21, 0,
 	mixColliderRounded(-9, -10, 18, 10, 0, false),
 	mixFlags(EntityFlags.StaticY));
 
-export const toasterOvenTall = doodad(n('toaster-oven-tall'), sprites.toaster_oven, 9, 41, 0,
+export const terminalDoorTall = doodad(n('terminal-door-tall'), sprites.terminal_door, 9, 41, 0,
 	mixColliderRounded(-9, -16, 18, 15, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
@@ -3070,7 +3067,7 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: bedUp.type, name: 'Bed (up)' },
 	{ type: bedRight.type, name: 'Bed (right)' },
 	{ type: oven.type, name: 'Oven' },
-	{ type: toasterOven.type, name: 'Toaster Oven' },
+	{ type: terminal.type, name: 'Terminal' },
 	{ type: microwave.type, name: 'Microwave' },
 	{ type: campfireOn.type, name: 'Campfire (lit)' },
 	{ type: campfireOff.type, name: 'Campfire (unlit)' },
