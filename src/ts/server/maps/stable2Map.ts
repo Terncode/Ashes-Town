@@ -14,7 +14,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 export function createStable2Map(world: World): ServerMap {
 	const map = createServerMap('stable2', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(27, 39, 1, 1);
+	map.spawnArea = rect(27, 52, 1, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
@@ -349,7 +349,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.oven (4, 11));
 	add(entities.table1metal (5.25, 10.708333333333334));
 	add(entities.table1metal (6.1875, 10.708333333333334));
-	add(entities.terminalDoorTall (6.1875, 11));
+	add(entities.toasterOvenTall (6.1875, 11));
 	add(entities.cookieTable2 (3.625, 13.375));
 	add(entities.microwaveTall (5.28125, 10.916666666666666));
 	add(entities.benchMetal (10.5, 11.125));
@@ -373,14 +373,15 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cage1top (35, 16.416666666666668));
 	add(entities.crate1A (37.71875, 11.791666666666666));
 	add(entities.crate1A (38.625, 11.416666666666666));
-	add(entities.crate1AHigh (37.9375, 11.833333333333334));
+	add(entities.crate1AHigh (37.9375, 11.916666666666666));
 	add(entities.crate1B (37.84375, 11.125));
 	add(entities.crate1BHigh (38.34375, 11.458333333333334));
 	add(entities.crate1A (47.78125, 11.166666666666666));
 	add(entities.crate1A (46.90625, 11.416666666666666));
-	add(entities.crate1AHigh (47.15625, 11.458333333333334));
+	add(entities.crate1AHigh (47.125, 11.5));
 	add(entities.crate1B (46.4375, 11));
 	add(entities.terminal (41.5, 10.041666666666666));
+	add(entities.terminalTV ( 41.40625, 10.458333333333334));
 	add(entities.benchMetal (7.5, 16.125));
 	add(entities.table2metal (9, 17));
 	add(entities.benchMetal (10.5, 16.125));
