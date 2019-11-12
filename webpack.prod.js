@@ -1,7 +1,7 @@
 const path = require('path');
 const webpack = require('webpack');
 const merge = require('webpack-merge');
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
 const WrapperPlugin = require('wrapper-webpack-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const { AngularCompilerPlugin } = require('@ngtools/webpack');
@@ -68,14 +68,13 @@ module.exports = (args = {}) =>
 			},
 			optimization: {
 				minimizer: [
-					new UglifyJSPlugin({
-						sourceMap: true,
-						uglifyOptions: {
-							ecma,
-							mangle: !args.debug,
-							output: { comments: false },
-							compress: ecma !== 5 ? { inline: 1 } : {},
-						},
+                new TerserPlugin({
+                    sourceMap: true,
+                    terserOptions: {
+                        ecma: 5,
+                        mangle: true,
+                        output: { comments: false }
+                    },
 					}),
 				],
 			},
