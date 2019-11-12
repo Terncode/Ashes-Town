@@ -596,7 +596,8 @@ export function getTileHeight(
 	if (
 		typeNumber === TileTypeNumber.Ice ||
 		typeNumber === TileTypeNumber.Water ||
-		(mapType === MapType.Cave || mapType === MapType.Stable && tileType === TileType.Grass)
+		(mapType === MapType.Cave && tileType === TileType.Grass) ||
+		(mapType === MapType.Stable && tileType === TileType.Grass)
 	) {
 		if (tileType !== TileType.WalkableWater && tileType !== TileType.WalkableIce) {
 			const heightMaps = tileHeightMaps.get(tileIndex);
