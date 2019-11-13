@@ -33,15 +33,15 @@ export function createStable2Map(world: World): ServerMap {
 		const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
 		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
 		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
-
+	
 		let boopDelay = 5;
 		let closeDelay = 3;
 		let lightDelay = 0;
 		let closed = true;
-
+	
 		add(trigger1).trigger = (_, client) => world.resetToSpawn(client);
 		add(trigger2).trigger = (_, client) => world.resetToSpawn(client);
-
+	
 		entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		entity.boop = () => {
@@ -56,12 +56,12 @@ export function createStable2Map(world: World): ServerMap {
 				boopDelay = 5;
 			}
 		};
-
+	
 		entity.serverUpdate = delta => {
 			closeDelay -= delta;
 			boopDelay -= delta;
 			lightDelay -= delta;
-
+	
 			if (!closed && closeDelay < 0) {
 				closed = true;
 				add(collider);
@@ -507,7 +507,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pipe (48.125, 10.125));
 	add(entities.pipe (29.34375, 32.041666666666664));
 	add(entities.pipe (3.4375, 32.041666666666664));
-	add(entities.pipe (25.875, 38.125));
+	add(entities.pipe (25.78125, 38.208333333333336));
 
 	//lights
 	add(entities.neon1 (15, 10.125));

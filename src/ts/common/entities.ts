@@ -2553,7 +2553,7 @@ export const halo_stableElevatorBroken = doodad(n('halo-stable-elevator-broken')
 export const halo_stableElevatorBlood = doodad(n('halo-stable-elevator-bloodfloor'), sprites.halloween_elevator_bloodfloor, 0, -5, 0,
 	mixFlags(EntityFlags.StaticY));
 
-export const stableWallSide = doodad(n('stable-wall-side'), sprites.stable_wall_side, 4, 73, 0, mixColliderRounded(-8, -73, 16, 73, 0, true));
+export const stableWallSide = doodad(n('stable-wall-side'), sprites.stable_wall_side, 4, 73, 0, mixColliderRounded(-8, -72, 16, 72, 0, true));
 export const stableWallSideNoCollider = doodad(n('stable-wall-side-no-collider'), sprites.stable_wall_side, 4, 73, 0);
 export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.stable_wall_side_short, 4, 24, 0, mixColliderRounded(-8, -24, 16, 24, 0, true));
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 48, 80, 0);
