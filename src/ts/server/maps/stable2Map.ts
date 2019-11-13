@@ -6,6 +6,8 @@ import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
+import { stableDoorAnimation } from '../../common/entities';
+import { setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 
@@ -21,6 +23,65 @@ export function createStable2Map(world: World): ServerMap {
 	map.spawns.set('stableFloor2', rect(27, 33, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+	//stable door
+	const addStableDoor = (x: number, y: number) => {
+		const entity = add(entities.stableDoor(x, y));
+		const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
+		const trigger1 = add(entities.triggerStableDoor(x-1, y-0.15));
+		const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
+		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
+		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+
+		let boopDelay = 5;
+		let closeDelay = 3;
+		let lightDelay = 0;
+		let closed = true;
+
+		add(trigger1).trigger = (_, client) => world.resetToSpawn(client);
+		add(trigger2).trigger = (_, client) => world.resetToSpawn(client);
+
+		entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
+		entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
+		entity.boop = () => {
+			if (closed && boopDelay < 0) {
+				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+				remove(collider);
+				add(light);
+				add(terminalOn);
+				lightDelay = 4;
+				closeDelay = 3;
+				closed = false;
+				boopDelay = 5;
+			}
+		};
+
+		entity.serverUpdate = delta => {
+			closeDelay -= delta;
+			boopDelay -= delta;
+			lightDelay -= delta;
+
+			if (!closed && closeDelay < 0) {
+				closed = true;
+				add(collider);
+				setEntityAnimation(entity, stableDoorAnimation.Closing);
+				closeDelay = 5;
+			}
+			if (lightDelay < 0) {
+				remove(light);
+				remove(terminalOn);
+			}
+		}
+	};
+	addStableDoor(16.5, 22);
+	addStableDoor(29.5, 22);
+	addStableDoor(39.5, 22);
+	addStableDoor(7.5, 38);
+	addStableDoor(16.5, 38);
+	addStableDoor(27.5, 38);
+	addStableDoor(38.5, 38);
+	addStableDoor(47.5, 38);
 
 	//walls
 	add(entities.stableWallNoCover (4.5, 10));
@@ -45,15 +106,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSingleNoCover (51.5, 10));
 	add(entities.stableWallNoCover (49.5, 10));
 	add(entities.stableWall (4.5, 22));
-	add(entities.stableDoorOpen (16.5, 22));
 	add(entities.stableWindowBig (22, 22));
 	add(entities.stableWallSingle (18.5, 22));
 	add(entities.stableWall (26.5, 22));
-	add(entities.stableDoorOpen (29.5, 22));
 	add(entities.stableWall (35.5, 22));
 	add(entities.stableWallSingle (37.5, 22));
 	add(entities.stableWall (32.5, 22));
-	add(entities.stableDoorOpen (39.5, 22));
 	add(entities.stableWall (44.5, 22));
 	add(entities.stableWall (47.5, 22));
 	add(entities.stableWallSingle (41.5, 22));
@@ -72,30 +130,25 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWall (50.5, 28));
 	add(entities.stableWallNoCover (7.5, 32));
 	add(entities.stableWallNoCover (4.5, 32));
-	add(entities.stableDoorOpen (7.5, 38));
 	add(entities.stableWall (4.5, 38));
 	add(entities.stableWallNoCover (15.5, 32));
 	add(entities.stableWindow (10.5, 38));
 	add(entities.stableWall (13.5, 38));
 	add(entities.stableWallNoCover (18.5, 32));
-	add(entities.stableDoorOpen (16.5, 38));
 	add(entities.stableWindow (19.5, 38));
 	add(entities.stableWall (22.5, 38));
 	add(entities.stableWallSingleNoCover (25.5, 32));
 	add(entities.stableWallSingleNoCover (29.5, 32));
 	add(entities.stableWallSingle (30.5, 38));
 	add(entities.stableWallSingle (24.5, 38));
-	add(entities.stableDoorOpen (27.5, 38));
 	add(entities.stableWallSingle (25.5, 38));
 	add(entities.stableWallSingle (29.5, 38));
 	add(entities.stableWallNoCover (36.5, 32));
 	add(entities.stableWallNoCover (39.5, 32));
-	add(entities.stableDoorOpen (38.5, 38));
 	add(entities.stableWindow (35.5, 38));
 	add(entities.stableWall (32.5, 38));
 	add(entities.stableWallNoCover (47.5, 32));
 	add(entities.stableWindow (44.5, 38));
-	add(entities.stableDoorOpen (47.5, 38));
 	add(entities.stableWall (41.5, 38));
 	add(entities.stableWallNoCover (50.5, 32));
 	add(entities.stableWall (50.5, 38));
@@ -348,8 +401,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal (7.5, 11.125));
 	add(entities.oven (4, 11));
 	add(entities.table1metal (5.25, 10.708333333333334));
-	add(entities.table1metal (6.1875, 10.708333333333334));
-	add(entities.terminalDoorTall (6.1875, 11));
 	add(entities.cookieTable2 (3.625, 13.375));
 	add(entities.microwaveTall (5.28125, 10.916666666666666));
 	add(entities.benchMetal (10.5, 11.125));

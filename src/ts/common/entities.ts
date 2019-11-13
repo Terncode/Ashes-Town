@@ -218,6 +218,9 @@ export const trigger3x1 = registerMix(n('trigger-3x1'),
 export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
+export const triggerStableDoor = registerMix(n('trigger-stable-door'),
+	mixTrigger(0, 0, 3, 5, false));
+
 //grave
 export const grave = registerMix(n('grave'),
 mixDraw(sprites.grave, 16, 35),
@@ -2492,14 +2495,46 @@ export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_win
 	),
 	mixFlags(EntityFlags.StaticY));
 
-export const stableDoorOpen = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
+const terminalDoorLight = 0x00ff00ff;
+const mixTerminalDoorLight = mixLight(terminalDoorLight, 0, 36, 50, 30);
+
+export const terminalDoorOn = registerMix(n('terminal-door-on'),
+	mixDraw(sprites.terminal_door_on, 9, 43, 0),
+	mixLightSprite(sprites.light_terminal_door, 0x00ff00ff, 9, 43),
+	mixTerminalDoorLight);
+
+//animated stable door
+export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0xff0000ff, 0, 0, 50, 50));
+
+export const enum stableDoorAnimation {
+	Closing = 0,
+	Opening = 1,
+}
+
+const stableDoorClosing = [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 0];
+const stableDoorOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+
+export const stableDoor = registerMix(n('stableDoor'),
+	mixColliders(
+		collider(-36, 0, 10, 0, true),
+		collider(33, 0, 10, 0, true),
+		collider(-26, 0, 0, 5, true),
+		collider(-44, -5, 0, 5, true),
+	),
+	mixAnimation(sprites.stable_door, 26, 48, 72, {
+		repeat: false,
+		animations: [ stableDoorClosing, stableDoorOpening ]
+	}
+	));
+
+export const stableDoorOpen2 = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
 	mixColliders(
 		collider(-36, 0, 20, 0, true),
 		collider(28, 0, 15, 0, true),
 	),
 	mixFlags(EntityFlags.StaticY));
 
-export const stableDoorClosed = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
+export const stableDoorClosed2 = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
@@ -2550,14 +2585,6 @@ export const microwaveTall = doodad(n('microwave-tall'), sprites.microwave, 13, 
 
 export const oven = doodad(n('oven'), sprites.oven, 23, 45, 0,
 	mixColliderRounded(-23, -20, 45, 20, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const terminalDoor = doodad(n('terminal-door'), sprites.terminal_door, 9, 21, 0,
-	mixColliderRounded(-9, -10, 18, 10, 0, false),
-	mixFlags(EntityFlags.StaticY));
-
-export const terminalDoorTall = doodad(n('terminal-door-tall'), sprites.terminal_door, 9, 41, 0,
-	mixColliderRounded(-9, -16, 18, 15, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 //beds
@@ -2781,6 +2808,7 @@ export const collider2x1 = registerMix(n('collider-2x1'), mixColliderRect(0, 0, 
 export const collider3x1 = registerMix(n('collider-3x1'), mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true));
 export const collider1x2 = registerMix(n('collider-1x2'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, false, true));
 export const collider1x3 = registerMix(n('collider-1x3'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, false, true));
+export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, 0, 2 * tileWidth, 7, false, true));
 
 // trees
 
@@ -2839,7 +2867,7 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 });
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
-	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
+	stumpCollider: mixColliderRounded(-12, -8, 16, 8, 2, stumpsTall),
 	trunkCollider: mixColliderRounded(-18, -9, 36, 8, 6),
 	cover: rect(-30, -106, 64, 80),
 	variants: times(3, i =>

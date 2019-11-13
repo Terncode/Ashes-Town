@@ -9,7 +9,7 @@ import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../comm
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { OvermareAnimation, doorseyeAnimation } from '../../common/entities';
+import { OvermareAnimation, doorseyeAnimation, stableDoorAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
@@ -27,6 +27,7 @@ export function createStableMap(world: World): ServerMap {
 	map.spawns.set('stableFloor1', rect(19, 35, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
@@ -104,6 +105,69 @@ function updateMainMapSeason(holiday: Holiday) {
 		controller.initialize(world.now / 1000);
 	}
 }
+
+//stable door
+const addStableDoor = (x: number, y: number) => {
+	const entity = add(entities.stableDoor(x, y));
+	const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
+	const trigger1 = add(entities.triggerStableDoor(x-1, y-0.15));
+	const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
+	const light = add(entities.stableDoorLight(x+1.25, y-2.5));
+	const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+
+	let boopDelay = 5;
+	let closeDelay = 3;
+	let lightDelay = 0;
+	let closed = true;
+
+	add(trigger1).trigger = (_, client) => world.resetToSpawn(client);
+	add(trigger2).trigger = (_, client) => world.resetToSpawn(client);
+
+	entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
+	entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
+	entity.boop = () => {
+		if (closed && boopDelay < 0) {
+			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+			remove(collider);
+			add(light);
+			add(terminalOn);
+			lightDelay = 4;
+			closeDelay = 3;
+			closed = false;
+			boopDelay = 5;
+		}
+	};
+
+	entity.trigger = () => {
+		if (closed) {
+			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+			remove(collider);
+			add(light);
+			add(terminalOn);
+			lightDelay = 4;
+			closeDelay = 3;
+			closed = false;
+		}
+	}
+
+	entity.serverUpdate = delta => {
+		closeDelay -= delta;
+		boopDelay -= delta;
+		lightDelay -= delta;
+
+		if (!closed && closeDelay < 0) {
+			closed = true;
+			add(collider);
+			setEntityAnimation(entity, stableDoorAnimation.Closing);
+			closeDelay = 5;
+		}
+		if (lightDelay < 0) {
+			remove(light);
+			remove(terminalOn);
+		}
+	}
+};
+addStableDoor(37.5, 35);
 
 //Overmare
 	const addOvermare = (x: number, y: number) => {
@@ -194,7 +258,6 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.stableWallTop (31, 35));
 	add(entities.stableWallMiddleSideLeft (29, 35));
 	add(entities.stableWallMiddleSideRight (29, 34));
-	add(entities.stableDoorOpen (37.5, 35));
 	add(entities.stableWallSingle (39.5, 35));
 	add(entities.stableWindowBig (33, 35));
 	add(entities.stableWallTop (34, 35));
@@ -220,7 +283,7 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.stableWall (24.5, 43));
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableWall (30.5, 43));
-	add(entities.stableDoorOpen (27.5, 43));
+	add(entities.stableDoorOpen2 (27.5, 43));
 	add(entities.stableWallSide (29, 43.08));
 	add(entities.stableWallTop (26, 43));
 	add(entities.stableWallTopShort (30, 43));
@@ -275,10 +338,6 @@ function updateMainMapSeason(holiday: Holiday) {
 	add(entities.neon3 (27.8125, 46));
 	add(entities.neon2 (33.0625, 43.625));
 	add(entities.neon3 (39.78125, 41.125));
-	add(entities.xmasLight (36.3125, 33.5));
-	add(entities.xmasLight (38.75, 32.3333));
-	add(entities.xmasLight (28.75, 40.41666));
-	add(entities.xmasLight (26.3125, 41.5));
 
 	add(entities.cctv1 (39.28125, 35.083333333333336));
 	add(entities.cctv2 (26, 43.041666666666664));
