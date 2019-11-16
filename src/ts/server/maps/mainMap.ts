@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createBunny
+	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createRadroach
 } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText, createAddLight,
@@ -3532,7 +3532,7 @@ export function createMainMap(world: World): ServerMap {
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(72.34, 56.79),
 		point(70.69, 56.08),
 		point(69.56, 55.67),
@@ -3594,7 +3594,7 @@ export function createMainMap(world: World): ServerMap {
 		point(72.19, 58.17),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(111.84, 63.92),
 		point(114.81, 64.79),
 		point(111.50, 67.54),
@@ -3665,7 +3665,7 @@ export function createMainMap(world: World): ServerMap {
 		point(112.84, 62.63),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(85.00, 88.54),
 		point(81.91, 89.75),
 		point(77.06, 88.46),
@@ -3772,7 +3772,7 @@ export function createMainMap(world: World): ServerMap {
 		point(86.28, 86.33),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(60.94, 119.21),
 		point(60.44, 116.92),
 		point(57.34, 117.92),
@@ -3821,7 +3821,7 @@ export function createMainMap(world: World): ServerMap {
 		point(55.59, 119.38),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(65.28, 127.13),
 		point(62.63, 129.54),
 		point(67.25, 130.13),
@@ -3864,7 +3864,7 @@ export function createMainMap(world: World): ServerMap {
 		point(59.56, 130.38),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(62.75, 128.29),
 		point(62.50, 130.54),
 		point(66.16, 128.46),
@@ -3885,7 +3885,7 @@ export function createMainMap(world: World): ServerMap {
 		point(67.41, 134.38),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(66.56, 130.17),
 		point(67.41, 128.33),
 		point(66.25, 127.21),
@@ -3919,7 +3919,7 @@ export function createMainMap(world: World): ServerMap {
 		point(63.63, 133.46),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(77.28, 149.21),
 		point(77.44, 150.83),
 		point(79.34, 151.38),
@@ -3933,7 +3933,7 @@ export function createMainMap(world: World): ServerMap {
 		point(81.41, 149.38),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(77.59, 149.08),
 		point(78.03, 152.38),
 		point(76.63, 152.13),
@@ -3950,7 +3950,7 @@ export function createMainMap(world: World): ServerMap {
 		point(86.34, 153.42),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(86.09, 148.13),
 		point(84.44, 149.13),
 		point(86.25, 152.13),
@@ -3971,7 +3971,7 @@ export function createMainMap(world: World): ServerMap {
 		point(82.97, 149.04),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(86.09, 148.13),
 		point(84.44, 149.13),
 		point(86.25, 152.13),
@@ -4034,7 +4034,7 @@ export function createMainMap(world: World): ServerMap {
 		point(10.34, 103.17),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(21.72, 63.50),
 		point(23.09, 65.46),
 		point(24.53, 63.54),
@@ -4063,7 +4063,7 @@ export function createMainMap(world: World): ServerMap {
 		point(25.78, 62.88),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(21.38, 28.04),
 		point(19.81, 26.08),
 		point(21.22, 23.75),
@@ -4204,7 +4204,7 @@ export function createMainMap(world: World): ServerMap {
 		point(24.13, 27.54),
 	]));
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(133.75, 6.38),
 		point(131.81, 5.29),
 		point(128.88, 5.42),

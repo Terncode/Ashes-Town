@@ -1055,7 +1055,7 @@ export const melee = [
 
 //barrel
 const barrelLight = 0xfcf803ff;
-const mixBarrelLight = mixLight(barrelLight, 0, 0, 130, 150);
+const mixBarrelLight = mixLight(barrelLight, 0, 0, 100, 120);
 
 export const barrel = registerMix(n('barrel'),
 	mixDraw(sprites.barrel, 13, 27, 0),
@@ -1962,6 +1962,26 @@ export const bunny = registerMix(n('bunny'),
 	}),
 	mixFlags(EntityFlags.Movable));
 
+// radroach
+
+export const enum RadroachAnimation {
+	Still = 0,
+	Walk = 1,
+	HeadIdle = 2,
+	WingsIdle = 3,
+}
+
+const radroachStill = [8];
+const radroachWalk = [8, 9, 10];
+const radroachHeadIdle = [0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0];
+const radroachWingsIdle = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, ...repeat(0, 0, 0, 1, 1, 1)];
+
+export const radroach = registerMix(n('radroach'),
+	mixAnimation(sprites.radroach, 14, 13, 11, {
+		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
+	}),
+	mixFlags(EntityFlags.Movable));
+
 // eyes
 
 const spritesEyes: AnimatedRenderable = {
@@ -2639,8 +2659,8 @@ export const stalactite3 = doodad(n('stalactite-3'), sprites.stalactite_3, 6, 51
 
 // crystals
 
-const crystalLight = 0xff3030ff;
-const mixCrystalLight = mixLight(crystalLight, 0, 5, 100, 100);
+const crystalLight = 0xff5a5aff;
+const mixCrystalLight = mixLight(crystalLight, 0, 5, 50, 50);
 const waterCrystalFPS = WATER_FPS;
 
 export const crystals1 = registerMix(n('crystals-1'),
@@ -2749,8 +2769,8 @@ export const waterCrysta3 = registerMix(n('water-crystal-3'),
 	mixColliderRounded(-4, -4, 7, 5, 2, false),
 	mixFlags(EntityFlags.StaticY));
 
-export const waterLight = registerMix(n('water-light'), mixLight(0x00ff00ff, 0, 0, 200, 200));
-export const waterLightSmall = registerMix(n('water-light-small'), mixLight(0x00ff00ff, 0, 0, 50, 50));
+export const waterLight = registerMix(n('water-light'), mixLight(0x00ee00ff, 0, 0, 200, 200));
+export const waterLightSmall = registerMix(n('water-light-small'), mixLight(0x00ee00ff, 0, 0, 50, 50));
 
 //stable
 

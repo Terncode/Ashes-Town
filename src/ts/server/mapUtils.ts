@@ -16,7 +16,7 @@ import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
-import { BunnyAnimation, bloatSpriteAnimation } from '../common/entities';
+import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation } from '../common/entities';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -325,6 +325,58 @@ export function createBloatSprite(waypoints: Point[]) {
 			if (entity.vx !== vx || entity.vy !== vy) {
 				updateEntityVelocity(entity, vx, vy, now);
 				setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	};
+
+	if (DEVELOPMENT && false) {
+		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
+	} else {
+		return [entity];
+	}
+}
+
+export function createRadroach(waypoints: Point[]) {
+	const { x, y } = waypoints[0];
+	const entity = entities.radroach(x, y) as ServerEntity;
+	const roachSpeed = 2;
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+
+	entity.serverUpdate = (_delta, now) => {
+		if (sleepUntil > now)
+			return;
+
+		const { x, y } = waypoints[waypoint];
+		const reachedX = Math.abs(entity.x - x) < 0.2;
+		const reachedY = Math.abs(entity.y - y) < 0.2;
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(entity, 0, 0, now);
+
+			if (rand < 0.1) {
+				setEntityAnimation(entity, RadroachAnimation.WingsIdle);
+				sleepUntil = now + 2;
+			} else if (rand < 0.3) {
+				setEntityAnimation(entity, RadroachAnimation.HeadIdle);
+				sleepUntil = now + 2;
+			} else if (rand < 0.6) {
+				setEntityAnimation(entity, RadroachAnimation.Still);
+				sleepUntil = now + 2;
+			} else {
+				waypoint = (waypoint + 1) % waypoints.length;
+				setEntityAnimation(entity, RadroachAnimation.Still);
+				sleepUntil = now + random(0.2, 2, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < entity.x ? -roachSpeed : roachSpeed);
+			const vy = reachedY ? 0 : (y < entity.y ? -roachSpeed : roachSpeed);
+
+			if (entity.vx !== vx || entity.vy !== vy) {
+				updateEntityVelocity(entity, vx, vy, now);
+				setEntityAnimation(entity, RadroachAnimation.Walk, vx === 0 ? undefined : vx > 0);
 			}
 		}
 	};

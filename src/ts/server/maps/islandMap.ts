@@ -5,7 +5,7 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createBunny
+	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createRadroach
 } from '../mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
@@ -311,7 +311,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.leaves1(10.44, 16.46));
 	}
 
-	addEntities(createBunny([
+	addEntities(createRadroach([
 		point(22.19, 27.25),
 		point(19.75, 26.13),
 		point(18.44, 29.04),
