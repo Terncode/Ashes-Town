@@ -701,6 +701,14 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lanternOn(30.28, 48.91));
 	add(entities.lanternOn(14.09, 8.63));
 	add(entities.lanternOn(9.41, 8.54));
+	add(entities.lanternOn(27.4375, 13.125));
+	add(entities.lanternOn(26.34375, 7.041));
+	add(entities.lanternOn(30.625, 3.291));
+	add(entities.lanternOn(36.6875, 6.333));
+	add(entities.lanternOn(43.53125, 10.166));
+	add(entities.lanternOn(53.34375, 13.5));
+	add(entities.lanternOn(47.40625, 22.708));
+	add(entities.lanternOn(39.34375, 17.08));
 /**
 	add(entities.waterRock1(8.63, 27.92));
 	add(entities.waterRock3(8.75, 28.08));
