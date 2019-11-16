@@ -138,18 +138,6 @@ const addStableDoor = (x: number, y: number) => {
 		}
 	};
 
-	entity.trigger = () => {
-		if (closed) {
-			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
-			remove(collider);
-			add(light);
-			add(terminalOn);
-			lightDelay = 4;
-			closeDelay = 3;
-			closed = false;
-		}
-	}
-
 	entity.serverUpdate = delta => {
 		closeDelay -= delta;
 		boopDelay -= delta;
@@ -164,6 +152,7 @@ const addStableDoor = (x: number, y: number) => {
 		if (lightDelay < 0) {
 			remove(light);
 			remove(terminalOn);
+			setEntityAnimation(entity, stableDoorAnimation.Closed);
 		}
 	}
 };
@@ -314,7 +303,9 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSide (26, 49));
 	add(entities.stableWallSide (26, 52));
 	add(entities.stableWallSide (26, 54));
+	add(entities.stableWallSide (26, 57));
 	add(entities.stableWallSide (29, 52));
+	add(entities.stableWallSide (29, 57));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');

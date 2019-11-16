@@ -2,16 +2,16 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { LightController, FlyingCritterController } from '../controllers';
+import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
 import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, point } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
@@ -36,6 +36,10 @@ export function createCaveMap(world: World): ServerMap {
 	// }
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	function addEntities(entities: ServerEntity[]) {
+		return entities.map(add);
+	}
 
 	function removeSeasonalObjects(world: World, map: ServerMap) {
 		const remove: ServerEntity[] = [];
@@ -457,6 +461,133 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.bloatnest(46.625, 7.625));
 	add(entities.bloatnest(33.125, 2.625));
 
+	//nest 1
+	addEntities(createBloatSprite([
+		point(5.125, 45),
+		point(7, 49),
+		point(7.8125, 47.5),
+		point(5.125, 50),
+		point(6.5, 46),
+		point(4.4375, 47),
+	]));
+
+	addEntities(createBloatSprite([
+		point(7.5, 48.5),
+		point(6.825, 44.5),
+		point(7.5, 45),
+		point(5.125, 50),
+		point(4.4375, 47),
+		point(7.8125, 47.5),
+	]));
+
+	addEntities(createBloatSprite([
+		point(4.4375, 47),
+		point(7, 49),
+		point(5.125, 50),
+		point(7.8125, 47.5),
+		point(5.125, 45),
+		point(6.5, 46),
+	]));
+
+	//nest 2
+	addEntities(createBloatSprite([
+		point(31.125, 5),
+		point(33, 4),
+		point(33.8125, 2.5),
+		point(31.125, 1),
+		point(32.5, 3),
+		point(30.4375, 5),
+	]));
+
+	addEntities(createBloatSprite([
+		point(35, 8),
+		point(30.4375, 5),
+		point(35.8125, 1.5),
+		point(34.125, 2),
+		point(32.5, 3),
+		point(31.125, 6),
+	]));
+
+	addEntities(createBloatSprite([
+		point(33.8125, 1.75),
+		point(31.125, 5),
+		point(30.4375, 3),
+		point(33, 4),
+		point(32.5, 1),
+		point(31.125, 2.5),
+	]));
+
+	//nest 3
+	addEntities(createBloatSprite([
+		point(46.125, 10),
+		point(48, 9),
+		point(46.125, 6.5),
+		point(47.5, 8),
+		point(45.4375, 11),
+		point(48.8125, 12),
+	]));
+
+	addEntities(createBloatSprite([
+		point(45.4375, 11),
+		point(47.5, 8),
+		point(46.125, 6.5),
+		point(48.8125, 12),
+		point(48, 9),
+		point(46.125, 10),
+	]));
+
+	addEntities(createBloatSprite([
+		point(46.125, 10),
+		point(46.125, 6.5),
+		point(48.8125, 12),
+		point(48, 9),
+		point(47.5, 8),
+		point(45.4375, 11),
+	]));
+
+	//water lights
+	add(entities.waterLight(30.65625, 6));
+	add(entities.waterLight(29.1875, 7.5));
+	add(entities.waterLight(32.875, 6.958333333333333));
+	add(entities.waterLight(31.1875, 9.708333333333334));
+	add(entities.waterLight(29.65625, 8.166666666666666));
+	add(entities.waterLight(32.625, 8.916666666666666));
+	add(entities.waterLightSmall(39.59375, 12.416666666666666));
+	add(entities.waterLightSmall(39.1875, 12.458333333333334));
+	add(entities.waterLightSmall(38.5625, 12.458333333333334));
+	add(entities.waterLightSmall(38.5, 11.875));
+	add(entities.waterLightSmall(38.34375, 11.625));
+	add(entities.waterLightSmall(37.8125, 11.5));
+	add(entities.waterLightSmall(37.40625, 11.083333333333334));
+	add(entities.waterLightSmall(37.3125, 10.708333333333334));
+	add(entities.waterLightSmall(36.90625, 10.5));
+	add(entities.waterLightSmall(36.5625, 10.333333333333334));
+	add(entities.waterLightSmall(36.46875, 9.958333333333334));
+	add(entities.waterLightSmall(36.375, 9.625));
+	add(entities.waterLightSmall(35.875, 9.458333333333334));
+	add(entities.waterLightSmall(35.46875, 9.416666666666666));
+	add(entities.waterLightSmall(35.03125, 9.375));
+	add(entities.waterLightSmall(34.6875, 9.458333333333334));
+	add(entities.waterLightSmall(34.125, 9.5));
+	add(entities.waterLightSmall(33.84375, 9.583333333333334));
+	add(entities.waterLight(46.9375, 11.041666666666666));
+	add(entities.waterLight(47.71875, 11.916666666666666));
+	add(entities.waterLight(45.96875,14.875));
+	add(entities.waterLight(45.375, 13.5));
+	add(entities.waterLight(44.90625, 11.958333333333334));
+	add(entities.waterLightSmall(43.90625, 12.541666666666666));
+	add(entities.waterLightSmall(43.28125, 12.583333333333334));
+	add(entities.waterLightSmall(42.71875, 12.541666666666666));
+	add(entities.waterLightSmall(42.25, 12.5));
+	add(entities.waterLightSmall(41.71875, 12.5));
+	add(entities.waterLightSmall(41.21875, 12.5));
+	add(entities.waterLightSmall(40.65625, 12.541666666666666));
+	add(entities.waterLightSmall(40.15625, 12.458333333333334));
+	add(entities.waterLight(48.75, 11.916666666666666));
+	add(entities.waterLight(9.9375, 27.833333333333332));
+	add(entities.waterLight(8, 27.083333333333332));
+
+
 	// small crypt
 
 	add(entities.caveFill(3, 9));
@@ -813,7 +944,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals8(17.28, 39.38));
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
-/**
+
 	add(entities.waterCrystal1(31.34, 7.13));
 	add(entities.waterCrystal2(31.03, 6.92));
 	add(entities.waterCrysta3(31.00, 7.29));
@@ -824,7 +955,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterCrysta3(41.75, 12.54));
 	add(entities.waterCrystal1(8.47, 27.46));
 	add(entities.waterCrysta3(10.47, 27.54));
-*/
+
 	add(entities.stalactite3(17.06, 20.79));
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));
@@ -921,6 +1052,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new FlyingCritterController(world, map, entities.bat, 2, 10, () => true, true));
+	map.controllers.push(new UpdateController(map));
 
 	const wallController = new WallController(world, map, entities.stoneWalls);
 	map.controllers.push(wallController);

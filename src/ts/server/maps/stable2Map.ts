@@ -71,6 +71,7 @@ export function createStable2Map(world: World): ServerMap {
 			if (lightDelay < 0) {
 				remove(light);
 				remove(terminalOn);
+				setEntityAnimation(entity, stableDoorAnimation.Closed);
 			}
 		}
 	};

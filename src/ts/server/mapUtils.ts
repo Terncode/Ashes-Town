@@ -16,7 +16,7 @@ import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
-import { BunnyAnimation } from '../common/entities';
+import { BunnyAnimation, bloatSpriteAnimation } from '../common/entities';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -282,6 +282,49 @@ export function createBunny(waypoints: Point[]) {
 			if (entity.vx !== vx || entity.vy !== vy) {
 				updateEntityVelocity(entity, vx, vy, now);
 				setEntityAnimation(entity, BunnyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	};
+
+	if (DEVELOPMENT && false) {
+		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
+	} else {
+		return [entity];
+	}
+}
+
+export function createBloatSprite(waypoints: Point[]) {
+	const { x, y } = waypoints[0];
+	const entity = entities.bloatSprite(x, y) as ServerEntity;
+	const spriteSpeed = 2;
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+
+	entity.serverUpdate = (_delta, now) => {
+		if (sleepUntil > now)
+			return;
+
+		const { x, y } = waypoints[waypoint];
+		const reachedX = Math.abs(entity.x - x) < 0.2;
+		const reachedY = Math.abs(entity.y - y) < 0.2;
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(entity, 0, 0, now);
+
+			if (rand < 1) {
+				waypoint = (waypoint + 1) % waypoints.length;
+				setEntityAnimation(entity, bloatSpriteAnimation.Flying);
+				sleepUntil = now + random(0.2, 2, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < entity.x ? -spriteSpeed : spriteSpeed);
+			const vy = reachedY ? 0 : (y < entity.y ? -spriteSpeed : spriteSpeed);
+
+			if (entity.vx !== vx || entity.vy !== vy) {
+				updateEntityVelocity(entity, vx, vy, now);
+				setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
 			}
 		}
 	};
