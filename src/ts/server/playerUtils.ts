@@ -36,7 +36,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools, guns, melee, explosives} from '../common/entities';
+import { grapePurple, grapeGreen, tools, guns, melee, explosives } from '../common/entities';
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -341,6 +341,7 @@ const fruitTypes = entities.fruits.map(f => f.type);
 const gunTypes = entities.guns.map(f => f.type);
 const meleeTypes = entities.melee.map(f => f.type);
 const explosivesTypes = entities.explosives.map(f => f.type);
+const tests1Types = entities.tests1.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -395,6 +396,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveExplosives: {
 					const index = explosivesTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, explosivesTypes[index % explosivesTypes.length]);
+					break;
+				}
+				case InteractAction.GiveTests1: {
+					const index = tests1Types.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, tests1Types[index % tests1Types.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
@@ -926,6 +932,8 @@ export function switchExplosives(client: IClient, reverse: boolean) {
 		//saySystem(client, text);
 	}
 }
+
+
 
 export function teleportTo(client: IClient, x: number, y: number) {
 	fixPosition(client.pony, client.map, x, y, true);

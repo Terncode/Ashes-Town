@@ -3256,29 +3256,36 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	if (DEVELOPMENT) {
-		add(entities.bedroll(50, 120));
-		add(entities.bedrollopen(52.5, 120));
-
-		add(entities.stool1(55, 120));
 		
 		//add(entities.winebarrel1(57.5, 120));
 		//add(entities.winebarrel2(60, 120));
 
-		add(entities.toaster(62, 120));
-
-		add(entities.deadPony2(65, 120));
-
-		add(entities.cabinet1(67, 120));
-		add(entities.cabinet2(70, 120));
-		add(entities.cabinet3(73, 120));
-
-		add(entities.cruxi1(65, 115));
-		add(entities.cruxi2(67.5, 115));
-
 		add(entities.sandbags1(59, 116));
 
-		add(entities.jukeboxOn(62, 128));
-		add(entities.jukeboxOff(64, 128));
+		add(entities.oven(68, 120));
+		add(entities.ovenside(67.8125, 121.083333333333));
+
+		add(entities.table1(61, 121));
+		add(entities.table2(63, 121));
+
+		add(entities.stablecafestand1(66, 131));
+		add(entities.stablecafestand2(67.59375, 126.958333333333));
+		add(entities.stablecafestand3(67, 131));
+
+		add(entities.intercom(68, 124));
+
+		const boxOfTests1 = add(entities.boxTests1(66, 125));
+		setEntityName(boxOfTests1, 'Box of tests!');
+
+		add(entities.polebase(70, 127));
+		add(entities.poleelecro(70, 127.05));
+
+		add(entities.polebase(72, 127));
+		add(entities.polemega(72, 127.05));
+		add(entities.polelamp(72, 127.05));
+
+		add(entities.polebroken(74, 127));
+	
 	}
 
 	if (BETA) {

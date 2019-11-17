@@ -331,7 +331,7 @@ addStableDoor(37.5, 35);
 	add(entities.neon3 (39.78125, 41.125));
 
 	add(entities.cctv1 (39.28125, 35.083333333333336));
-	add(entities.cctv2 (26, 43.041666666666664));
+	add(entities.cctv2 (26.1875, 43.1));
 	add(entities.cctv2 (15.34375, 36.041666666666664));
 
 	add(entities.locker1metal (28.375, 34.5));

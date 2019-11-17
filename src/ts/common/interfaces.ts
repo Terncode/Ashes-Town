@@ -437,6 +437,7 @@ export const enum InteractAction {
 	GiveBottle,
 	GiveFruits,
 	GiveGuns,
+	GiveTests1,
 	GiveCookie1,
 	GiveCookie2,
 	GiveMelee,

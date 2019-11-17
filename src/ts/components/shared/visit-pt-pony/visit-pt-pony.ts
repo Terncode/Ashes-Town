@@ -21,7 +21,7 @@ const EXCITED: Expression = {
 	muzzle: Muzzle.SmileOpen,
 };
 
-const MENO = 'EAX/6YoAAAD/1wDT/wAbAP9WqAEAAlJBCABVgCfgAYAGEAYAUgEhAAlG+WIhUsgAQA==';
+const OvermareVISITPT = 'FAv08/SEymvxs8+4kL9AVXWzwWqSk5LkKmPtqse2SpeMJ482QIRiBNQAn4ADAAaYuDRJ5UdESsMyiQQEBOAFCEKCs8Bo9wgAMwiZoIu6CLugCKA=';
 
 @Component({
 	selector: 'visit-pt-pony',
@@ -30,7 +30,7 @@ const MENO = 'EAX/6YoAAAD/1wDT/wAbAP9WqAEAAlJBCABVgCfgAYAGEAYAUgEhAAlG+WIhUsgAQA
 export class VisitPTPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;
 	@Input() scale = 3;
-	pony = decompressPonyString(MENO);
+	pony = decompressPonyString(OvermareVISITPT);
 	state = defaultPonyState();
 	private expression?: Expression;
 	private headAnimation?: HeadAnimation;
