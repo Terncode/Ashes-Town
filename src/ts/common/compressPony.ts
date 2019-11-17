@@ -9,7 +9,7 @@ import { getColorCount } from '../client/spriteUtils';
 import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
+	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
@@ -94,6 +94,10 @@ function omitSleeves(info: PonyInfoNumber) {
 	return !info.chestAccessory || !includes(SLEEVED_ACCESSORIES, toInt(info.chestAccessory.type));
 }
 
+function omitBackSleeves(info: PonyInfoNumber) {
+	return !info.backAccessory || !includes(SLEEVED_BACK_ACCESSORIES, toInt(info.backAccessory.type));
+}
+
 function omitFrontHooves(info: PonyInfoNumber) {
 	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
 }
@@ -143,7 +147,7 @@ const setFields: SetDefinition[] = [
 		omit: info => !info.unlockBackLegAccessory || !!info.lockBackLegAccessory,
 	},
 	{ name: 'masks', sets: mergedMasks! },
-	{ name: 'backLegSleeves', sets: sprites.backLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
+	{ name: 'backLegSleeves', sets: sprites.backLegSleeves[1]!, preserveOnZero: true, omit: omitBackSleeves },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
