@@ -12,6 +12,7 @@
 	padding-right: 5px;
 	max-width: calc(100vw - 50px);
 	display: flex;
+	flex-direction: row;
 
 	&.is-mobile {
 		overflow-x: scroll;
@@ -77,3 +78,33 @@ action-button, .action-settings {
 		margin-top: 15px;
 	}
 }
+
+.action-settings{ // Leaves gear always last position, never repositioned when dragging
+	order: 1;
+}
+
+.cdk-drag-placeholder { // Removes drawing from snap position
+	opacity: 0;
+}
+.cdk-drag-animating { // Raise and drop actions animation
+	transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+.cdk-drag-animating-excluded{ // Remove animation if item is deleted
+	opacity: 0;
+	transition: none;
+}
+.action-bar.cdk-drop-list-dragging action-button:not(.cdk-drag-placeholder){ // Animates all items when the action is moved over them
+	transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+action-button{ // Align the actions
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	cursor: move;
+	flex-grow: 1;
+	flex-basis: 0;
+}
+action-button.cdk-drag-preview{ // Fix Angular Material's "drag-drop" module doesn't drag the element on top of edit actions panel
+	z-index: calc(10000)!important; // I used calc because it was changing to 1 in the compilation, this fix
+} 

@@ -187,6 +187,7 @@ export class PonyTownGame implements Game {
 	lastWhisperFrom: { entityId: number; accountId?: string; } | undefined = undefined;
 	onPonyAddOrUpdate = new Subject<Pony>();
 	onActionsUpdate = new Subject<void>();
+
 	onPartyUpdate = new Subject<void>();
 	announcements = new Subject<string>();
 	onEntityIdUpdate = new Subject<{ old: number; new: number; }>();

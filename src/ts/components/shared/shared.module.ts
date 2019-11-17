@@ -63,6 +63,7 @@ import { Anchor } from './directives/anchor';
 import { BtnHighlight, BtnHighlightDanger } from './directives/btnHighlight';
 import { draggableComponents } from './directives/draggable';
 import { AgDrag } from './directives/agDrag';
+import {DragDropModule} from '@angular/cdk/drag-drop';
 import { AgAutoFocus } from './directives/agAutoFocus';
 import { LinkCurrent } from './directives/linkCurrent';
 import { LabelledBy } from './directives/labelledBy';
@@ -160,10 +161,11 @@ const declarations = [
 		ButtonsModule,
 		ModalModule.forRoot(),
 		FontAwesomeModule,
+		DragDropModule,
 		// ScrollingModule,
 	],
 	declarations: declarations,
-	exports: declarations,
+	exports: [declarations,DragDropModule,]
 })
 export class SharedModule {
 }

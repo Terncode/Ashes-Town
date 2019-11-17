@@ -7,21 +7,29 @@
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="false"
 		(activeIndexChange)="tabIndex = $event")
 		tab(title="Actions" [icon]="actionsIcon")
-			.action-columns(*tabContent)
-				.d-flex.align-items-center.mb-2(*ngFor="let a of actions")
-					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
-					b {{a.title}}
+			.action-columns(*tabContent
+				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
+				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
+			)
+				.d-flex.align-items-center.mb-2(*ngFor="let a of actions; let i = index")
+					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					b.description {{a.title}}
 		tab(title="House" [icon]="houseIcon")
-			.action-columns(*tabContent)
-				.d-flex.align-items-center.mb-2(*ngFor="let a of house")
-					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
-					b {{a.title}}
+			.action-columns(*tabContent
+				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
+				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
+			)
+				.d-flex.align-items-center.mb-2(*ngFor="let a of house; let i = index")
+					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					b.description {{a.title}}
 
 		tab(title="Expressions" [icon]="expressionsIcon")
-			div(*tabContent)
+			div(*tabContent
+				cdkDropList id="DDexpressionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
+				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
+			)
 				.d-flex.mb-3
-					action-button.mb-0.mr-sm-4(
-						[draggableItem]="emoteAction" [action]="emoteAction" [shadow]="false" (draggableDrop)="drop($event)")
+					action-button.mb-0.mr-sm-4(cdkDrag [cdkDragData]="emoteAction" [action]="emoteAction" [shadow]="false")
 					.sub-tabset.nav.nav-pills.mb-0
 						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") Right eye
 						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") Left eye
@@ -71,10 +79,13 @@
 							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") Hearts
 
 		tab(title="Chat" [icon]="chatIcon")
-			.action-columns(*tabContent)
+			.action-columns(*tabContent
+				cdkDropList id="DDchatList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="commands"
+				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
+			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of commands")
-					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
-					b {{a.title}}
+					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					b.description {{a.title}}
 
 		tab(title="Options" [icon]="optionsIcon")
 			div(*tabContent)
@@ -91,14 +102,18 @@
 				input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 
 		tab(*ngIf="dev" title="Dev" [icon]="devIcon")
-			div(*tabContent)
+			div(*tabContent
+				cdkDropList id="DDdevList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="entityActions"
+				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
+			)
 				.d-flex.mb-3
 					action-button.mb-0.mr-4(
-						[draggableItem]="entityAction" [action]="entityAction" [shadow]="false" (draggableDrop)="drop($event)")
+						cdkDrag [cdkDragData]="entityAction" [action]="entityAction" [shadow]="false" (draggableDrop)="drop($event)"
+					)
 					input.form-control(
 						placeholder="entity name" [(ngModel)]="entityName" (ngModelChange)="updateEntity()" style="max-width: 200px;")
 				.d-flex.flex-wrap(style="height: 250px; overflow-y: scroll")
-					action-button(*ngFor="let a of entityActions" [draggableItem]="a" [action]="a")
+					action-button(*ngFor="let a of entityActions" cdkDrag [cdkDragData]="a" [action]="a")
 
 .modal-footer.d-flex
 	.flex-grow-1

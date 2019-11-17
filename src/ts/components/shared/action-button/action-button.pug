@@ -3,4 +3,4 @@ button.action-button(
 	canvas(#canvas width="29" height="29")
 	.shortcut {{shortcut}}
 	.count(*ngIf="action && action.type === 'item'") {{action.count}}
-	.cover
+	.cover(cdkDragHandle)

@@ -16,6 +16,8 @@ import { createEyeSprite } from '../../../client/spriteUtils';
 import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { getEntityNames } from '../../services/model';
+import {CdkDragDrop} from '@angular/cdk/drag-drop';
+import { actionsCommon } from '../actions-dragdrop/actions-dragdrop';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -74,7 +76,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	private interval: any = 0;
 	private subscription?: Subscription;
 	private actionsToUndo: ButtonActionSlot[][] = [];
-	constructor(private game: PonyTownGame) {
+	constructor(private game: PonyTownGame, private transferActions: actionsCommon) {
 		this.updateEmoteAction();
 	}
 	ngOnInit() {
@@ -130,6 +132,18 @@ export class ActionsModal implements OnInit, OnDestroy {
 			this.changed(this.lockEyes);
 		}
 	}
+
+	// When drop the item
+	dropListDropped(event: CdkDragDrop<any[]>) {
+		if(event.container.id==="DDactionBarList"){ // If it was dropped in the actionBar
+			this.transferActions.actionsDropListDropped(event);  // change array order and add new object
+		}
+	}
+	// Not accepts new items
+	returnPredicate(){
+		return false; // Function needed to prevent objects from returning in the configuration list, used in "actions-modal.pug"
+	}
+
 	updateEmoteAction() {
 		const extra =
 			(this.blush ? ExpressionExtra.Blush : 0) |
