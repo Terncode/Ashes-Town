@@ -1,3 +1,33 @@
+#### v1.10.0
+- Added sorting actions by dragging and dropping
+- Added indicator for deleting actions by dropping
+- Added working stable doors that open and close
+- Added bloatsprites to the cave
+- Added new patters for some existing masks
+- Added 2 spiked collars
+- Added 2 surgical masks
+- Added headband accessory
+- Added stable intercoms
+- Added baseball bat, spiked baseball bat, wooden board, spiked wooden board, meat cleaver, golfclub, hatchet, hockeystick, pan, sledgehammer, wrench and ripper melee weapons
+- Added posters
+- Added Misc action
+- Added cigarettes, chemlight, bottles and heldable medkit to Misc action button/box
+- Added 5 food items, Sparkle-Cola bottle and posters to house items
+- Added stable cafeteria counter
+- Added glowing radiated water to the cave
+- Changed cave crystal colors to red
+- Separated whole oven object into separate oven, oven power table and two pans
+- Moved flares to misc items
+- Fixed empty action slots not collapsing into a single slot
+- Fixed tables sprite positioning (you can now put items on top of the tables!)
+- Fixed some tree tops being layered over players
+- Fixed minecarts not being elevated in the cave
+- Fixed small tree stump being layered over players
+- Fixed back leg sleeves not saving
+- Fixed some tree tops being layered over players
+- Fixed minecarts not being elevated in the cave
+- Reverted horns being layered over ears
+
 #### v1.9.3
 - Fixes for the previous fixes :D
 
