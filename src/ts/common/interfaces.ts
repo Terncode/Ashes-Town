@@ -1127,6 +1127,7 @@ export const enum Action {
 	Excite,
 	SwitchGun,
 	SwitchMelee,
+	SwitchMisc,
 	SwitchExplosives,
 }
 

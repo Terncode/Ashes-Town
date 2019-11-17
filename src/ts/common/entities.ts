@@ -964,9 +964,9 @@ export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
 	mixPickable(30, 41));
 
 export const explosives = [
-	{ type: molotov.type, text: 'Explosive: Molotov', textMobile: undefined },
-	{ type: grenade.type, text: 'Explosive: Grenade', textMobile: undefined },
-	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: undefined },
+	{ type: molotov.type, text: 'Explosive: Molotov', textMobile: 'Molotov' },
+	{ type: grenade.type, text: 'Explosive: Grenade', textMobile: 'Grenade' },
+	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: 'Dynamite' },
 ];
 
 export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
@@ -3418,17 +3418,17 @@ export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 32, 0,
 	mixInteractAction(InteractAction.GiveMisc));
 
 export const misc = [
-	{ type: cigar1.type, text: 'text', textMobile: 'text' },
-	{ type: cigar2.type, text: 'text', textMobile: 'text' },
-	{ type: cigar3.type, text: 'text', textMobile: 'text' },
-	{ type: chemlightBlue.type, text: 'text', textMobile: 'text' },
-	{ type: chemlightGreen.type, text: 'text', textMobile: 'text' },
-	{ type: chemlightRed.type, text: 'text', textMobile: 'text' },
-	{ type: chemlightYellow.type, text: 'text', textMobile: 'text' },
-	{ type: bottle1.type, text: 'text', textMobile: 'text' },
-	{ type: bottle2.type, text: 'text', textMobile: 'text' },
-	{ type: whiskey1.type, text: 'text', textMobile: 'text' },
-	{ type: heldMedkit.type, text: 'text', textMobile: 'text' },
+	{ type: cigar1.type, text: 'Misc: Cigar v1', textMobile: 'Cigar v1' },
+	{ type: cigar2.type, text: 'Misc: Cigar v2', textMobile: 'Cigar v2' },
+	{ type: cigar3.type, text: 'Misc: Cigar v3', textMobile: 'Cigar v3' },
+	{ type: chemlightBlue.type, text: 'Misc: Chem Light Blue', textMobile: 'Chem Light Blue' },
+	{ type: chemlightGreen.type, text: 'Misc: Chem Light Green', textMobile: 'Chem Light Green' },
+	{ type: chemlightRed.type, text: 'Misc: Chem Light Red', textMobile: 'Chem Light Red' },
+	{ type: chemlightYellow.type, text: 'Misc: Chem Light Yellow', textMobile: 'Chem Light Yellow' },
+	{ type: bottle1.type, text: 'Misc: Bottle v1', textMobile: 'Bottle v1' },
+	{ type: bottle2.type, text: 'Misc: Bottle v2', textMobile: 'Bottle v2' },
+	{ type: whiskey1.type, text: 'Misc: Whiskey', textMobile: 'Whiskey' },
+	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
 ];
 
 if (DEVELOPMENT) {

@@ -36,7 +36,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools, guns, melee, explosives } from '../common/entities';
+import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives } from '../common/entities';
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -847,12 +847,15 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchGun:
 			switchGun(client, false);
 			break;
-			case Action.SwitchMelee:
-				switchMelee(client, false);
-				break;
-				case Action.SwitchExplosives:
-					switchExplosives(client, false);
-					break;
+		case Action.SwitchMelee:
+			switchMelee(client, false);
+			break;
+		case Action.SwitchMisc:
+			switchMisc(client, false);
+			break;
+		case Action.SwitchExplosives:
+			switchExplosives(client, false);
+			break;
 		case Action.SwitchToPlaceTool:
 			holdItem(client.pony, entities.hammer.type);
 			break;
@@ -917,6 +920,22 @@ export function switchMelee(client: IClient, reverse: boolean) {
 	}
 }
 
+export function switchMisc(client: IClient, reverse: boolean) {
+	const hold = client.pony.options!.hold || 0;
+	const index = misc.findIndex(t => t.type === hold);
+	const unholdIndex = reverse ? 0 : misc.length - 1;
+
+	if (index === unholdIndex) {
+		unholdItem(client.pony);
+	} else {
+		const newIndex = reverse ? (index === -1 ? misc.length - 1 : index - 1) : ((index + 1) % misc.length);
+		const wepMisc = misc[newIndex];
+		holdItem(client.pony, wepMisc.type);
+		const text = (client.isMobile && wepMisc.textMobile) ? wepMisc.textMobile : wepMisc.text;
+		saySystem(client, text);
+	}
+}
+
 export function switchExplosives(client: IClient, reverse: boolean) {
 	const hold = client.pony.options!.hold || 0;
 	const index = explosives.findIndex(t => t.type === hold);
@@ -928,8 +947,8 @@ export function switchExplosives(client: IClient, reverse: boolean) {
 		const newIndex = reverse ? (index === -1 ? explosives.length - 1 : index - 1) : ((index + 1) % explosives.length);
 		const wepExplosives = explosives[newIndex];
 		holdItem(client.pony, wepExplosives.type);
-		//const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
-		//saySystem(client, text);
+		const text = (client.isMobile && wepExplosives.textMobile) ? wepExplosives.textMobile : wepExplosives.text;
+		saySystem(client, text);
 	}
 }
 
