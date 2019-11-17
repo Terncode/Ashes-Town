@@ -958,100 +958,135 @@ export const guns = [
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
 	mixPickable(21, 42));
-	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
+export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
 	mixPickable(30, 43));
-	export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
+export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
 	mixPickable(30, 41));
 
-	export const explosives = [
-		{ type: molotov.type, text: 'Explosive: Molotov', textMobile: undefined },
-		{ type: grenade.type, text: 'Explosive: Grenade', textMobile: undefined },
-		{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: undefined },
-	];
+export const explosives = [
+	{ type: molotov.type, text: 'Explosive: Molotov', textMobile: undefined },
+	{ type: grenade.type, text: 'Explosive: Grenade', textMobile: undefined },
+	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: undefined },
+];
 
-	export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
+export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveExplosives));
 
 //Melee Weapons
 
-
 export const baseballbat = doodad(n('baseballbat'), sprites.wepmel_baseballbat, 9, 2, 0,
 	mixPickable(23, 42));
+
 export const baton = doodad(n('baton'), sprites.wepmel_baton, 9, 2, 0,
 	mixPickable(23, 42));
+
 export const wepBottle = doodad(n('wep-bottle'), sprites.wepmel_bottle, 9, 2, 0,
 	mixPickable(28, 41));
+
 export const combatKnife = doodad(n('combat-knife'), sprites.combat_knife, 9, 2, 0,
 	mixPickable(27, 41));
+
 export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0,
 	mixPickable(27, 41));
+
 export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0,
 	mixPickable(26, 41));
+
 export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0,
 	mixPickable(21, 40));
+
 export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0,
 	mixPickable(23, 42));
+
 export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0,
 	mixPickable(25, 41));
+
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
 	mixPickable(24, 41),
 	mixLightSprite(sprites.light_nukasign, 0xff401dff, 32, 13),
 	mixLight(0xef0000fa, 27, 4, 130, 150));
+
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
 	mixPickable(24, 41),
 	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 32, 13),
 	mixLight(0xa65b98ff, 27, 4, 100, 120));
+
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0,
 	mixPickable(27, 41));
+
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0,
 	mixPickable(27, 41));
+
 export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0,
 	mixPickable(23, 41));
+
 export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0,
 	mixPickable(24, 41));
+
 export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
 	mixPickable(30, 41),
 	mixFlags(EntityFlags.Usable));
 
-	export const baseballbat1 = doodad(n('baseballbat1'), sprites.wepmel2_baseballbat1, 0, 0, 0,
+export const baseballbat1 = doodad(n('baseballbat1'), sprites.wepmel2_baseballbat1, 0, 0, 0,
 	mixPickable(14, 40));
-	export const baseballbat2 = doodad(n('baseballbat2'), sprites.wepmel2_baseballbat2, 0, 0, 0,
+
+export const baseballbat2 = doodad(n('baseballbat2'), sprites.wepmel2_baseballbat2, 0, 0, 0,
 	mixPickable(14, 38));
-	export const board1 = doodad(n('board1'), sprites.wepmel2_board1, 0, 0, 0,
+
+export const board1 = doodad(n('board1'), sprites.wepmel2_board1, 0, 0, 0,
 	mixPickable(12, 40));
-	export const board2 = doodad(n('board2'), sprites.wepmel2_board2, 0, 0, 0,
+
+export const board2 = doodad(n('board2'), sprites.wepmel2_board2, 0, 0, 0,
 	mixPickable(12, 38));
-	export const cleaver = doodad(n('cleaver'), sprites.wepmel2_cleaver, 0, 0, 0,
+
+export const cleaver = doodad(n('cleaver'), sprites.wepmel2_cleaver, 0, 0, 0,
 	mixPickable(18, 40));
-	export const golfclub = doodad(n('golfclub'), sprites.wepmel2_golfclub, 0, 0, 0,
+
+export const golfclub = doodad(n('golfclub'), sprites.wepmel2_golfclub, 0, 0, 0,
 	mixPickable(10, 38));
-	export const hatchet1 = doodad(n('hatchet1'), sprites.wepmel2_hatchet1, 0, 0, 0,
+
+export const hatchet1 = doodad(n('hatchet1'), sprites.wepmel2_hatchet1, 0, 0, 0,
 	mixPickable(19, 40));
-	export const hatchet2 = doodad(n('hatchet2'), sprites.wepmel2_hatchet2, 0, 0, 0,
+
+export const hatchet2 = doodad(n('hatchet2'), sprites.wepmel2_hatchet2, 0, 0, 0,
 	mixPickable(19, 40));
-	export const hockeystick = doodad(n('hockeystick'), sprites.wepmel2_hockeystick, 0, 0, 0,
+
+export const hockeystick = doodad(n('hockeystick'), sprites.wepmel2_hockeystick, 0, 0, 0,
 	mixPickable(9, 35));
-	export const pan = doodad(n('pan'), sprites.wepmel2_pan, 0, 0, 0,
+
+export const pan = doodad(n('pan'), sprites.wepmel2_pan, 0, 0, 0,
 	mixPickable(15, 39));
-	export const sledgehammer = doodad(n('sledgehammer'), sprites.wepmel2_sledgehammer, 0, 0, 0,
+
+export const pan1 = doodad(n('pan1'), sprites.pan1, 0, 27, 0,
+	mixFlags(EntityFlags.StaticY));
+
+export const pan2 = doodad(n('pan2'), sprites.pan2, 0, 27, 0,
+	mixPickable(18, 64),
+	mixFlags(EntityFlags.StaticY));
+
+export const sledgehammer = doodad(n('sledgehammer'), sprites.wepmel2_sledgehammer, 0, 0, 0,
 	mixPickable(14, 36));
-	export const wrench = doodad(n('wrench'), sprites.wepmel2_wrench, 0, 0, 0,
+
+export const wrench = doodad(n('wrench'), sprites.wepmel2_wrench, 0, 0, 0,
 	mixPickable(18, 40));
-	export const ripper = registerMix(n('ripper'),
+
+export const ripper = registerMix(n('ripper'),
 	mixAnimation(sprites.wepmel_ripper, 24, 0, 0),
 	mixPickable(9, 38));
 
-	export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0,
+export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0,
 	mixPickable(24, 41));
-	export const cigar2 = registerMix(n('cigar2'),
+
+export const cigar2 = registerMix(n('cigar2'),
 	mixAnimation(sprites.cigar2, 5, 0, 0),
 	mixPickable(24, 41),
 	mixLightSprite(sprites.light_pixel, 0x656565ff, 0, 0));
-	export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
+
+export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
 	mixPickable(25, 41));
 
-	export const heldMedkit = doodad(n('heldMedkit'), sprites.heldMedkit, 0, 0, 0,
+export const heldMedkit = doodad(n('heldMedkit'), sprites.heldMedkit, 0, 0, 0,
 	mixPickable(27, 41));
 
 //chemlight
@@ -1059,15 +1094,15 @@ export const chemlightBlue = doodad(n('chemlightBlue'), sprites.chemlight_blue, 
 	mixPickable(24, 41),
 	mixLight(0x0062fffa, -7, 0, 150, 150));
 
-	export const chemlightGreen = doodad(n('chemlightGreen'), sprites.chemlight_green, 0, 0, 0,
+export const chemlightGreen = doodad(n('chemlightGreen'), sprites.chemlight_green, 0, 0, 0,
 	mixPickable(24, 41),
 	mixLight(0x01f118fa, -7, 0, 150, 150));
 
-	export const chemlightRed = doodad(n('chemlightRed'), sprites.chemlight_red, 0, 0, 0,
+export const chemlightRed = doodad(n('chemlightRed'), sprites.chemlight_red, 0, 0, 0,
 	mixPickable(24, 41),
 	mixLight(0xff2e00fa, -7, 0, 150, 150));
 
-	export const chemlightYellow = doodad(n('chemlightYellow'), sprites.chemlight_yellow, 0, 0, 0,
+export const chemlightYellow = doodad(n('chemlightYellow'), sprites.chemlight_yellow, 0, 0, 0,
 	mixPickable(24, 41),
 	mixLight(0xffd700fa, -7, 0, 150, 150));
 
@@ -1096,7 +1131,9 @@ export const flare2 = registerMix(n('flare2'),
 export const melee = [
 	{ type: flare1.type, text: 'Melee: Flare v1', textMobile: 'Flare v1' },
 	{ type: flare2.type, text: 'Melee: Flare v2', textMobile: 'Flare v2' },
-	{ type: baseballbat.type, text: 'Melee: Baseballbat', textMobile: 'Baseballbat' },
+	{ type: baseballbat.type, text: 'Melee: Baseballbat V1', textMobile: 'Baseballbat V1' },
+	{ type: baseballbat1.type, text: 'Melee: Baseball Bat v2', textMobile: 'Baseball Bat v2' },
+	{ type: baseballbat2.type, text: 'Melee: Baseball Bat v3', textMobile: 'Baseball Bat v3' },
 	{ type: baton.type, text: 'Melee: Baton', textMobile: ' Baton' },
 	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: 'Bottle' },
 	{ type: combatKnife.type, text: 'Melee: Combat Knife', textMobile: 'Combat Knife' },
@@ -1112,6 +1149,18 @@ export const melee = [
 	{ type: machetev1.type, text: 'Melee: Machete v1', textMobile: 'Machete v1' },
 	{ type: machetev2.type, text: 'Melee: Machete v2', textMobile: 'Machete v2' },
 	{ type: fireaxe.type, text: 'Melee: Fireaxe', textMobile: 'Fireaxe' },
+	{ type: board1.type, text: 'Melee: Board v1', textMobile: 'Board v1' },
+	{ type: board2.type, text: 'Melee: Board v2', textMobile: 'Board v2' },
+	{ type: cleaver.type, text: 'Melee: Cleaver', textMobile: 'Cleaver' },
+	{ type: golfclub.type, text: 'Melee: Golf Club', textMobile: 'Golf Club' },
+	{ type: hatchet1.type, text: 'Melee: Hatchet v1', textMobile: 'Hatchet v1' },
+	{ type: hatchet2.type, text: 'Melee: Hatchet v2', textMobile: 'Hatchet v2' },
+	{ type: hockeystick.type, text: 'Melee: Hockey Stick', textMobile: 'Hockey Stick' },
+	{ type: pan.type, text: 'Melee: Pan v1', textMobile: 'Pan v1' },
+	{ type: pan2.type, text: 'Melee: Pan v2', textMobile: 'Pan v2' },
+	{ type: sledgehammer.type, text: 'Melee: Sledgehammer', textMobile: 'Sledgehammer' },
+	{ type: wrench.type, text: 'Melee: Wrench', textMobile: 'Wrench' },
+	{ type: ripper.type, text: 'Melee: Ripper', textMobile: 'Ripper' },
 ];
 
 //barrel
@@ -2714,13 +2763,6 @@ export const ovenside = doodad(n('ovenside'), sprites.ovenside, 28, 23, 0,
 	mixColliderRect(-30, -7, 18, 21, true),
 	mixFlags(EntityFlags.StaticY));
 
-	export const pan1 = doodad(n('pan1'), sprites.pan1, 0, 27, 0,
-	mixFlags(EntityFlags.StaticY));
-
-	export const pan2 = doodad(n('pan2'), sprites.pan2, 0, 27, 0,
-	mixPickable(18, 64),
-	mixFlags(EntityFlags.StaticY));
-
 	//intercom
 	export const intercom = doodad(n('intercom'), sprites.intercom, 6, 38, 0,
 	mixFlags(EntityFlags.Critter | EntityFlags.StaticY));
@@ -3371,40 +3413,23 @@ export const tools = [
 
 export const candies1Types = [candyCane1, candyCane2, cookie, cookiePony].map(e => e.type);
 export const candies2Types = [cookie, cookiePony].map(e => e.type);
-
-	//tests items =============================
-	export const boxTests1 = doodad(n('box-tests1'), sprites.box_password, 16, 32, 0,
+export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 32, 0,
 	...boxParts,
-	mixInteractAction(InteractAction.GiveTests1));
+	mixInteractAction(InteractAction.GiveMisc));
 
-	export const tests1 = [
-		{ type: baseballbat1.type, text: 'text', textMobile: 'text' },
-		{ type: baseballbat2.type, text: 'text', textMobile: 'text' },
-		{ type: board1.type, text: 'text', textMobile: 'text' },
-		{ type: board2.type, text: 'text', textMobile: 'text' },
-		{ type: cleaver.type, text: 'text', textMobile: 'text' },
-		{ type: golfclub.type, text: 'text', textMobile: 'text' },
-		{ type: hatchet1.type, text: 'text', textMobile: 'text' },
-		{ type: hatchet2.type, text: 'text', textMobile: 'text' },
-		{ type: hockeystick.type, text: 'text', textMobile: 'text' },
-		{ type: pan.type, text: 'text', textMobile: 'text' },
-		{ type: pan2.type, text: 'text', textMobile: 'text' },
-		{ type: sledgehammer.type, text: 'text', textMobile: 'text' },
-		{ type: wrench.type, text: 'text', textMobile: 'text' },
-		{ type: ripper.type, text: 'text', textMobile: 'text' },
-		{ type: cigar1.type, text: 'text', textMobile: 'text' },
-		{ type: cigar2.type, text: 'text', textMobile: 'text' },
-		{ type: cigar3.type, text: 'text', textMobile: 'text' },
-		{ type: chemlightBlue.type, text: 'text', textMobile: 'text' },
-		{ type: chemlightGreen.type, text: 'text', textMobile: 'text' },
-		{ type: chemlightRed.type, text: 'text', textMobile: 'text' },
-		{ type: chemlightYellow.type, text: 'text', textMobile: 'text' },
-		{ type: bottle1.type, text: 'text', textMobile: 'text' },
-		{ type: bottle2.type, text: 'text', textMobile: 'text' },
-		{ type: whiskey1.type, text: 'text', textMobile: 'text' },
-		{ type: heldMedkit.type, text: 'text', textMobile: 'text' },
-		//{ type: aaaaaaaaaaaaaaaaaaa.type, text: 'text', textMobile: 'text' },
-	];
+export const misc = [
+	{ type: cigar1.type, text: 'text', textMobile: 'text' },
+	{ type: cigar2.type, text: 'text', textMobile: 'text' },
+	{ type: cigar3.type, text: 'text', textMobile: 'text' },
+	{ type: chemlightBlue.type, text: 'text', textMobile: 'text' },
+	{ type: chemlightGreen.type, text: 'text', textMobile: 'text' },
+	{ type: chemlightRed.type, text: 'text', textMobile: 'text' },
+	{ type: chemlightYellow.type, text: 'text', textMobile: 'text' },
+	{ type: bottle1.type, text: 'text', textMobile: 'text' },
+	{ type: bottle2.type, text: 'text', textMobile: 'text' },
+	{ type: whiskey1.type, text: 'text', textMobile: 'text' },
+	{ type: heldMedkit.type, text: 'text', textMobile: 'text' },
+];
 
 if (DEVELOPMENT) {
 	if (pony.type !== PONY_TYPE) {

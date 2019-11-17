@@ -3274,8 +3274,8 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.intercom(68, 124));
 
-		const boxOfTests1 = add(entities.boxTests1(66, 125));
-		setEntityName(boxOfTests1, 'Box of tests!');
+		const boxOfMisc = add(entities.boxMisc(66, 125));
+		setEntityName(boxOfMisc, 'Box of misc!');
 
 		add(entities.polebase(70, 127));
 		add(entities.poleelecro(70, 127.05));

@@ -341,7 +341,7 @@ const fruitTypes = entities.fruits.map(f => f.type);
 const gunTypes = entities.guns.map(f => f.type);
 const meleeTypes = entities.melee.map(f => f.type);
 const explosivesTypes = entities.explosives.map(f => f.type);
-const tests1Types = entities.tests1.map(f => f.type);
+const miscTypes = entities.misc.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -398,9 +398,9 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, explosivesTypes[index % explosivesTypes.length]);
 					break;
 				}
-				case InteractAction.GiveTests1: {
-					const index = tests1Types.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, tests1Types[index % tests1Types.length]);
+				case InteractAction.GiveMisc: {
+					const index = miscTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, miscTypes[index % miscTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
