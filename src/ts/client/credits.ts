@@ -77,6 +77,11 @@ export const CONTRIBUTORS: Contributors[] = [
 				name: 'Stubenhocker',
 				title: 'Fixed held items being cropped'
 			},
+			{ 
+				name: 'Kaponyt',
+				title: 'Added sorting actions by dragging and dropping',
+				links: ['https://www.facebook.com/kaponyt', 'https://www.deviantart.com/kaponyt', 'https://www.youtube.com/channel/UCGi8DW6yq_nif4ellUcum1g']
+			},
 		],
 	},
 	{
