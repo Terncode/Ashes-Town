@@ -775,12 +775,12 @@ export function drawHead(
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
 	}
 
-	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars) {
-		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
-	}
-
 	if (draw(options, NoDraw.Front)) {
 		drawSet(batch, sprites.horns, info.horn, x, y, WHITE);
+	}
+
+	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars) {
+		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
 	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)) {
