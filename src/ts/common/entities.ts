@@ -1129,8 +1129,6 @@ export const flare2 = registerMix(n('flare2'),
 	flarePickable);
 
 export const melee = [
-	{ type: flare1.type, text: 'Melee: Flare v1', textMobile: 'Flare v1' },
-	{ type: flare2.type, text: 'Melee: Flare v2', textMobile: 'Flare v2' },
 	{ type: baseballbat.type, text: 'Melee: Baseballbat V1', textMobile: 'Baseballbat V1' },
 	{ type: baseballbat1.type, text: 'Melee: Baseball Bat v2', textMobile: 'Baseball Bat v2' },
 	{ type: baseballbat2.type, text: 'Melee: Baseball Bat v3', textMobile: 'Baseball Bat v3' },
@@ -3418,6 +3416,8 @@ export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 32, 0,
 	mixInteractAction(InteractAction.GiveMisc));
 
 export const misc = [
+	{ type: flare1.type, text: 'Melee: Flare v1', textMobile: 'Flare v1' },
+	{ type: flare2.type, text: 'Melee: Flare v2', textMobile: 'Flare v2' },
 	{ type: cigar1.type, text: 'Misc: Cigar v1', textMobile: 'Cigar v1' },
 	{ type: cigar2.type, text: 'Misc: Cigar v2', textMobile: 'Cigar v2' },
 	{ type: cigar3.type, text: 'Misc: Cigar v3', textMobile: 'Cigar v3' },
