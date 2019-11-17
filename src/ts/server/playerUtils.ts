@@ -904,7 +904,7 @@ export function switchGun(client: IClient, reverse: boolean) {
 export function switchMelee(client: IClient, reverse: boolean) {
 	const hold = client.pony.options!.hold || 0;
 	const index = melee.findIndex(t => t.type === hold);
-	const unholdIndex = reverse ? 0 : guns.length - 1;
+	const unholdIndex = reverse ? 0 : melee.length - 1;
 
 	if (index === unholdIndex) {
 		unholdItem(client.pony);
