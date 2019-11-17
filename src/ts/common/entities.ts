@@ -916,6 +916,9 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 	mixInteractAction(InteractAction.Toolbox),
 	mixFlags(EntityFlags.IgnoreTool));
 
+export const boxPassword = doodad(n('box-password'), sprites.box_password, 16, 32, 0,
+	...boxParts);
+
 //guns
 
 export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(25, 42));
@@ -1044,7 +1047,7 @@ export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
 	export const cigar2 = registerMix(n('cigar2'),
 	mixAnimation(sprites.cigar2, 5, 0, 0),
 	mixPickable(24, 41),
-	mixLightSprite(sprites.light_pixel, 0xffffff1a, 0, 0));
+	mixLightSprite(sprites.light_pixel, 0x656565ff, 0, 0));
 	export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
 	mixPickable(25, 41));
 
@@ -1158,7 +1161,7 @@ export const sandbags1 = doodad(n('sandbags1'), sprites.sandbags_1, 42, 25, 0, m
 export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 9, 0, mixColliderRect(-18, 4, 37, 23));
 export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 
-export const table1metalstableonly = doodad(n('table-1-metalstableonly'), sprites.table_1metal, 0, 25, 0);
+export const table1metalstableonly = doodad(n('table-1-metalstableonly'), sprites.table_1metal, 0, 25, 0, mixColliderRect(-4, -9, 37, 23));
 
 export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
@@ -1166,8 +1169,14 @@ export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 
 //utility poles
 export const polebase = doodad(n('polebase'), sprites.utility_base, 4, 142, 0, mixColliderRounded(-7, 0, 15, 10, 4));
 export const poleelecro = doodad(n('poleelecro'), sprites.utility_electro, 30, 142, 0);
-export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 125, 0);
-export const polelamp = doodad(n('polelamp'), sprites.utility_lamp, 7, 109, 0);
+export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 125, 0, mixFlags(EntityFlags.Critter));
+
+export const polelamp = registerMix(n('polelamp-on'),
+	mixDraw(sprites.utility_lamp, 7, 109, 0),
+	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 109),
+	mixLight(0xffffd2ff, 0, -30, 250, 250),
+	mixFlags(EntityFlags.OnOff));
+
 export const polebroken = doodad(n('polebroken'), sprites.utility_broken, 31, 107, 0, mixColliderRounded(-29, -2, 53, 7, 4));
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
@@ -2717,11 +2726,11 @@ export const ovenside = doodad(n('ovenside'), sprites.ovenside, 28, 23, 0,
 	mixFlags(EntityFlags.Critter | EntityFlags.StaticY));
 
 	//posters
-	export const poster_peace = doodad(n('poster-peace'), sprites.poster_peace, 0, 0, 0,
+	export const poster_peace = doodad(n('poster-peace'), sprites.poster_peace, 18, 67, 0,
 	mixFlags(EntityFlags.StaticY));
-	export const poster_hardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 0, 0, 0,
+	export const poster_hardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 14, 65, 0,
 	mixFlags(EntityFlags.StaticY));
-	export const poster_pinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 0, 0, 0,
+	export const poster_pinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 18, 67, 0,
 	mixFlags(EntityFlags.StaticY));
 
 
@@ -3275,6 +3284,7 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: boxGuns.type, name: 'Box with guns' },
 	{ type: boxMelee.type, name: 'Box with melee' },
 	{ type: boxExplosives.type, name: 'Box with explosives' },
+	{ type: boxPassword.type, name: 'Box with password' },
 	{ type: table3.type, name: 'Long table' },
 	{ type: lanternOn.type, name: 'Lantern' },
 	{ type: pumpkin.type, name: 'Pumpkin' },

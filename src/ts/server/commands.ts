@@ -3,7 +3,7 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType,
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { bat, firefly, spritebot, cloud, getEntityType, getEntityTypeName } from '../common/entities';
+import { intercom, polemega, spritebot, cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap } from './serverInterfaces';
 import { World } from './world';
@@ -397,7 +397,7 @@ export function createCommands(world: World): Command[] {
 		// admin
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
 		command(['announce'], '/announce - global announcement', 'admin', ({ }, client, message, _, __, settings) => {
-			findEntities(client.map, e => e.type === spritebot.type || e.type === bat.type || e.type === firefly.type)
+			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 		}),
 		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
