@@ -153,6 +153,7 @@ const addStableDoor = (x: number, y: number) => {
 			remove(light);
 			remove(terminalOn);
 			setEntityAnimation(entity, stableDoorAnimation.Closed);
+			lightDelay = 9999;
 		}
 	}
 };
