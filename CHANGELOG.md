@@ -1,15 +1,17 @@
 #### v1.10.0
-- Added sorting actions by dragging and dropping
+- Added sorting actions by dragging and dropping (thanks Kaponyt!)
 - Added indicator for deleting actions by dropping
 - Added working stable doors that open and close
 - Added bloatsprites to the cave
+- Added bloodwing (replaces bats)
+- Added radroached (replaces bunnies)
 - Added new patters for some existing masks
 - Added 2 spiked collars
 - Added 2 surgical masks
 - Added headband accessory
 - Added stable intercoms
 - Added baseball bat, spiked baseball bat, wooden board, spiked wooden board, meat cleaver, golfclub, hatchet, hockeystick, pan, sledgehammer, wrench and ripper melee weapons
-- Added posters
+- Added posters to maps
 - Added Misc action
 - Added cigarettes, chemlight, bottles and heldable medkit to Misc action button/box
 - Added 5 food items, Sparkle-Cola bottle and posters to house items
