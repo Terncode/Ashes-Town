@@ -583,13 +583,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cookie (15.59375, 12.125));
 
 	//posters
-	add(entities.poster_peace (9, 10.125));
-	add(entities.poster_peace (38, 32.125));
-	add(entities.poster_pinkie (31, 10.125));
-	add(entities.poster_pinkie (17, 32.125));
-	add(entities.poster_hardwork (14, 10.125));
-	add(entities.poster_hardwork (26, 22.125));
-	add(entities.poster_hardwork (50, 10.125));
+	add(entities.poster_peace (9, 10.041666666666664));
+	add(entities.poster_peace (38, 32.041666666666664));
+	add(entities.poster_pinkie (31, 10.041666666666664));
+	add(entities.poster_pinkie (17, 32.041666666666664));
+	add(entities.poster_hardwork (14, 10.041666666666664));
+	add(entities.poster_hardwork (26, 22.041666666666664));
+	add(entities.poster_hardwork (50, 10.041666666666664));
 
 	//signs
 	add(entities.stabletec (19, 10.041666666666666));

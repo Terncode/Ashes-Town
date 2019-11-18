@@ -3300,6 +3300,11 @@ export function createMainMap(world: World): ServerMap {
 		add(createSign(55.0, 25.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
 	}
 
+	//posters
+	add(entities.poster_peace(72, 27.25));
+	add(entities.poster_pinkie(98.5, 16.25));
+	add(entities.poster_pinkie(15, 53.25));
+
 	// center lakes
 	add(entities.waterRock1(77.66, 61.67));
 	add(entities.waterRock7(76.56, 65.58));

@@ -308,14 +308,19 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSide (29, 52));
 	add(entities.stableWallSide (29, 57));
 
+	add(entities.poster_hardwork (22, 34.041666666666664));
+
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');
 
-		const boxOfMelee = add(entities.boxMelee(40, 38.5));
+	const boxOfMelee = add(entities.boxMelee(40, 38.5));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
 
-		const boxOfExplosives = add(entities.boxExplosives(40, 40));
+	const boxOfExplosives = add(entities.boxExplosives(40, 40));
 		setEntityName(boxOfExplosives, 'Box of explosives!');
+	
+	const boxOfMisc = add(entities.boxMisc(40, 41.5));
+		setEntityName(boxOfMisc, 'Box of items!');
 
 	add(entities.neon1 (30.5, 28.125));
 	add(entities.neon1 (33.5, 28.125));
