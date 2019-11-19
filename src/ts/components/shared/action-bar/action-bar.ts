@@ -171,6 +171,9 @@ export class ActionBar {
 						return false; // remove
 					}
 				}
+				if( index >= ACTIONS_LIMIT ){ // Remove last items if actions number is larger than allowed
+                    return false; // remove
+                }
 				return true; // If not leave the action without deleting
 			});
 		} else {
