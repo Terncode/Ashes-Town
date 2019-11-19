@@ -306,17 +306,19 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 	if (loadOptions.loadEntities && data.entities) {
 		for (const { x, y, type, name, options } of data.entities) {
 			const typeNumber = getEntityType(type);
-			const entity = createAnEntity(typeNumber, 0, x, y, options, mockPaletteManager, world);
+			if (typeNumber !== 0) {
+				const entity = createAnEntity(typeNumber, 0, x, y, options, mockPaletteManager, world);
 
-			if (name) {
-				setEntityName(entity, name);
+				if (name) {
+					setEntityName(entity, name);
+				}
+	
+				if (loadOptions.loadEntitiesAsEditable) {
+					entity.state |= EntityState.Editable;
+				}
+	
+				world.addEntity(entity, map);
 			}
-
-			if (loadOptions.loadEntitiesAsEditable) {
-				entity.state |= EntityState.Editable;
-			}
-
-			world.addEntity(entity, map);
 		}
 	}
 
