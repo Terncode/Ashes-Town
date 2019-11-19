@@ -2766,11 +2766,17 @@ export const ovenside = doodad(n('ovenside'), sprites.ovenside, 28, 23, 0,
 	mixFlags(EntityFlags.Critter | EntityFlags.StaticY));
 
 	//posters
-	export const poster_peace = doodad(n('poster-peace'), sprites.poster_peace, 18, 67, 0,
+export const posterPeace = doodad(n('poster-peace'), sprites.poster_peace, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY));
-	export const poster_hardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 14, 65, 0,
+export const posterPeaceTall = doodad(n('poster-peace-tall'), sprites.poster_peace, 18, 67, 0,
 	mixFlags(EntityFlags.StaticY));
-	export const poster_pinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 18, 67, 0,
+export const posterHardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 14, 0, 0,
+	mixFlags(EntityFlags.StaticY));
+export const posterHardworkTall = doodad(n('poster-hardwork-tall'), sprites.poster_hardwork, 14, 65, 0,
+	mixFlags(EntityFlags.StaticY));
+export const posterPinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 18, 0, 0,
+	mixFlags(EntityFlags.StaticY));
+export const posterPinkieTall = doodad(n('poster-pinkie-Tall'), sprites.poster_pinkie, 18, 67, 0,
 	mixFlags(EntityFlags.StaticY));
 
 
@@ -3006,7 +3012,7 @@ export const collider2x1 = registerMix(n('collider-2x1'), mixColliderRect(0, 0, 
 export const collider3x1 = registerMix(n('collider-3x1'), mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true));
 export const collider1x2 = registerMix(n('collider-1x2'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, false, true));
 export const collider1x3 = registerMix(n('collider-1x3'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, false, true));
-export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, 0, 2 * tileWidth, 7, false, true));
+export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, 0, 2 * tileWidth, 7, true, true));
 
 // trees
 
@@ -3387,9 +3393,9 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: bottle1.type, name: 'Bottle (green)' },
 	{ type: bottle2.type, name: 'Bottle (brown)' },
 	{ type: whiskey1.type, name: 'Whiskey' },
-	{ type: poster_hardwork.type, name: 'Poster: Hardwork' },
-	{ type: poster_peace.type, name: 'Poster: Peace' },
-	{ type: poster_pinkie.type, name: 'Poster: Pinkie Pie' },
+	{ type: posterHardworkTall.type, name: 'Poster: Hardwork' },
+	{ type: posterPeaceTall.type, name: 'Poster: Peace' },
+	{ type: posterPinkieTall.type, name: 'Poster: Pinkie Pie' },
 //	{ type: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
 ];
 

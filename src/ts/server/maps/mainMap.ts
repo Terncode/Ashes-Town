@@ -3301,9 +3301,9 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	//posters
-	add(entities.poster_peace(72, 27.25));
-	add(entities.poster_pinkie(98.5, 16.25));
-	add(entities.poster_pinkie(15, 53.25));
+	add(entities.posterPeace(72, 24.25));
+	add(entities.posterPinkie(98.5, 13.25));
+	add(entities.posterPinkie(15, 50.25));
 
 	// center lakes
 	add(entities.waterRock1(77.66, 61.67));

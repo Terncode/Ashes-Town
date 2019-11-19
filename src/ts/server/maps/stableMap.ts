@@ -120,14 +120,13 @@ const addStableDoor = (x: number, y: number) => {
 	let lightDelay = 0;
 	let closed = true;
 
-	add(trigger1).trigger = (_, client) => world.resetToSpawn(client);
-	add(trigger2).trigger = (_, client) => world.resetToSpawn(client);
-
 	entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 	entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 	entity.boop = () => {
 		if (closed && boopDelay < 0) {
 			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+			remove(trigger1);
+			remove(trigger2);
 			remove(collider);
 			add(light);
 			add(terminalOn);
@@ -145,6 +144,8 @@ const addStableDoor = (x: number, y: number) => {
 
 		if (!closed && closeDelay < 0) {
 			closed = true;
+			add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
+			add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
 			add(collider);
 			setEntityAnimation(entity, stableDoorAnimation.Closing);
 			closeDelay = 5;
@@ -308,7 +309,7 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSide (29, 52));
 	add(entities.stableWallSide (29, 57));
 
-	add(entities.poster_hardwork (22, 34.041666666666664));
+	add(entities.posterHardworkTall (22, 34.041666666666664));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');

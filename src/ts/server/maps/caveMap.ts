@@ -953,7 +953,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
 
-	add(entities.poster_pinkie(32, 31.25));
+	add(entities.posterPinkie(32, 28.25));
 
 	//add(entities.waterCrystal1(31.34, 7.13));
 	add(entities.waterCrystal2(31.03, 6.92));

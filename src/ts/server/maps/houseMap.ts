@@ -68,11 +68,6 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	addEditable(entities.lanternOn(9.44, 4.67));
 	addEditable(entities.lanternOn(14.43, 8.54));
 
-	addEditable(entities.lanternOnWall(8.375, 12.70));
-	addEditable(entities.lanternOnWall(9.09, 12.08));
-	addEditable(entities.lanternOnWall(13.50, 13.33));
-	addEditable(entities.lanternOnWall(2.69, 5.71));
-
 	addEditable(entities.cushion1(3.94, 4.83));
 	addEditable(entities.cushion1(1.56, 4.63));
 	addEditable(entities.cushion1(6.91, 10.54));

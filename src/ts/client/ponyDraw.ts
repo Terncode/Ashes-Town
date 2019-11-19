@@ -620,12 +620,14 @@ export function drawHead(
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number,
 ) {
-	const extraOffset = at(EXTRA_ACCESSORY_OFFSETS, info.mane && info.mane.type) || pointZero;
+	let extraOffset = at(EXTRA_ACCESSORY_OFFSETS, info.mane && info.mane.type) || pointZero;
 	const extraX = x + extraOffset.x;
 	const extraY = y + extraOffset.y;
 	const toy = att(toys, options.toy);
 
-	if (toy !== undefined) {
+	if (toy !== undefined && info.headAccessory !== undefined && info.headAccessory.type === 20) {
+		drawSet(batch, sprites.extraAccessoriesBehind, toy, 0, 0, WHITE);
+	} else if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Behind)) {
 		drawSet(batch, sprites.extraAccessoriesBehind, info.extraAccessory, extraX, extraY, WHITE);

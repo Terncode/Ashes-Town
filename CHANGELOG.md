@@ -1,3 +1,12 @@
+#### v1.10.1
+- Added shadow to radroaches
+- Fixed some radroaches going through the fences
+- Fixed being able to get out of bounds when a door closes on you
+- Fixed flying players from going through the stable doors while they are closed
+- Fixed 2 tables in the stable being in the wrong position
+- Fixed posters on the main map allowing players to get behind it while flying
+- Fixed crystal lantern color to match other crystals
+
 #### v1.10.0
 - Added sorting actions by dragging and dropping (thanks Kaponyt!)
 - Added indicator for deleting actions by dropping
@@ -5,7 +14,7 @@
 - Added bloatsprites to the cave
 - Added bloodwing (replaces bats)
 - Added radroaches (replaces bunnies)
-- Added new patters for some existing masks
+- Added new patterns for some existing masks
 - Added 2 spiked collars
 - Added 2 surgical masks
 - Added headband accessory

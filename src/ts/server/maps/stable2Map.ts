@@ -434,7 +434,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal (11, 42));
 	add(entities.table1metal (14.625, 46.5));
 	add(entities.benchMetal (23.5, 41.125));
-	add(entities.table2metal (25, 42));
+	add(entities.table2metal (25, 41));
 	add(entities.benchMetal (26.5, 41.125));
 	add(entities.bedRight (41, 45));
 	add(entities.bedUp (50.5, 41));
@@ -583,12 +583,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cookie (15.59375, 12.125));
 
 	//posters
-	add(entities.poster_peace (9, 10.041666666666664));
-	add(entities.poster_peace (38, 32.041666666666664));
-	add(entities.poster_pinkie (31, 10.041666666666664));
-	add(entities.poster_pinkie (17, 32.041666666666664));
-	add(entities.poster_hardwork (14, 10.041666666666664));
-	add(entities.poster_hardwork (26, 22.041666666666664));
 	add(entities.poster_hardwork (50, 10.041666666666664));
 
 	//signs
