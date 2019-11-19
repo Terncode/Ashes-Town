@@ -1,6 +1,5 @@
 #### v1.10.1
 - Added shadow to radroaches
-- Fixed some radroaches going through the fences
 - Fixed being able to get out of bounds when a door closes on you
 - Fixed flying players from going through the stable doors while they are closed
 - Fixed 2 tables in the stable being in the wrong position
