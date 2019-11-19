@@ -5,6 +5,11 @@
 	p.text-muted For more details about the rules, see our #[a(routerLink="/help" fragment="rules") Help page].
 	hr
 
+	h5 Основные правила
+	ul.text-muted.list-rules
+		li(*ngFor="let r of ruRules") {{r}}
+	hr
+
 	h5 This is a Pony Town custom server
 	p.text-muted
 		| This game is very #[strong early in development]. There might be bugs and occasional downtimes.

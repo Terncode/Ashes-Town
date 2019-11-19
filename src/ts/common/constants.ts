@@ -181,9 +181,25 @@ export const PAST_SUPPORTER_REWARDS = [
 
 export const GENERAL_RULES = [
 	`Be kind to others`,
-	`Don't spam`,
+	`Don't spam the chat`,
 	`Don't create multiple accounts`,
 	`Don't modify the game with hacks or scripts`,
+	`Don't disrupt other people's RP's`,
+	`Under no circumstances are you allowed to claim territories or areas on the map`,
+	`Don't encourage others to violate these rules`,
 	`Don't encourage behaviour violating the rules`,
 	`Violation of the rules may result in temporary or permanent ban`,
 ];
+
+export const RU_GENERAL_RULES = [
+	`Будь добр к другим`,
+	`не спамить в чате`,
+	`Не создавайте несколько аккаунтов`,
+	`Не меняйте игру с помощью хаков или скриптов`,
+	`Не мешайте ролевой игре других людей.`,
+	`Ни при каких обстоятельствах вы не можете претендовать на территории на карте`,
+	`Не поощряйте других нарушать эти правила`,
+	`Не поощряйте нарушение правил`,
+	`Нарушение правил может привести к временному или постоянному бану`,
+];
+
