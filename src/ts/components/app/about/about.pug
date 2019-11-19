@@ -5,14 +5,14 @@ h1(focusTitle) About
 		p.lead A Pony Town custom server
 
 		p This game is a derivative work based on  #[a(href="https://pony.town") Pony Town]. The developers of Pony Town are not responsible for it in any way.
+		hr
 
 		h2 Contact
 		p For all inquiries please send an email to #[b {{contactEmail}}]
 			span(*ngIf="contactDiscord")
 				|  or message #[b {{contactDiscord}}] on Discord
 			| .
-		//- div
-			hr
+		hr
 
 
 		h2 Technology
@@ -24,7 +24,8 @@ h1(focusTitle) About
 			server with WebSockets for communication.
 			User interface is built using #[a(href="https://angular.io/") Angular]
 			framework and the game itself is using WebGL for rendering graphics.
-
+		hr
+		
 		div(*ngIf="credits.length")
 			h2 The Team
 
@@ -42,7 +43,8 @@ h1(focusTitle) About
 
 				//- small.text-muted
 					em avatars by #[a.text-muted(href="link") Name]
-
+		hr
+		
 		h2 Contributors
 
 		div(*ngFor="let g of contributors")
