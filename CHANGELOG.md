@@ -7,6 +7,7 @@
 - Fixed the stable doors still allowing players to get out of bounds in some cases
 - Fixed small sock <code>5</code> from being rendered under sleeves
 - Fixed action bar breaking after actions limit is reached
+- Fixed some houses loading incorrectly in some cases
 
 #### v1.10.1
 - Added shadow to radroaches
