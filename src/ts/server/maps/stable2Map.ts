@@ -39,14 +39,13 @@ export function createStable2Map(world: World): ServerMap {
 		let lightDelay = 0;
 		let closed = true;
 	
-		add(trigger1).trigger = (_, client) => world.resetToSpawn(client);
-		add(trigger2).trigger = (_, client) => world.resetToSpawn(client);
-	
 		entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		entity.boop = () => {
 			if (closed && boopDelay < 0) {
 				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+				remove(trigger1);
+				remove(trigger2);
 				remove(collider);
 				add(light);
 				add(terminalOn);
@@ -64,6 +63,8 @@ export function createStable2Map(world: World): ServerMap {
 	
 			if (!closed && closeDelay < 0) {
 				closed = true;
+				add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
+				add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
 				add(collider);
 				setEntityAnimation(entity, stableDoorAnimation.Closing);
 				closeDelay = 5;
@@ -432,7 +433,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bedLeft (5, 42));
 	add(entities.bedUp (13.5, 44));
 	add(entities.table1metal (11, 42));
-	add(entities.table1metal (14.625, 46.5));
+	add(entities.table1metal (14.625, 45.5));
 	add(entities.benchMetal (23.5, 41.125));
 	add(entities.table2metal (25, 41));
 	add(entities.benchMetal (26.5, 41.125));
@@ -583,7 +584,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cookie (15.59375, 12.125));
 
 	//posters
-	add(entities.poster_hardwork (50, 10.041666666666664));
+	add(entities.posterPeaceTall (9, 10.041666666666664));
+	add(entities.posterPeaceTall (38, 32.041666666666664));
+	add(entities.posterPinkieTall (31, 10.041666666666664));
+	add(entities.posterPinkieTall (17, 32.041666666666664));
+	add(entities.posterHardworkTall (14, 10.041666666666664));
+	add(entities.posterHardworkTall (26, 22.041666666666664));
+	add(entities.posterHardworkTall (50, 10.041666666666664));
 
 	//signs
 	add(entities.stabletec (19, 10.041666666666666));
