@@ -219,7 +219,10 @@ export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
 export const triggerStableDoor = registerMix(n('trigger-stable-door'),
-	mixTrigger(0, 0, 3, 5, false));
+	mixTrigger(0, 0, 3, 7, true));
+
+export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
+	mixTrigger(0, 0, 3, 12, true));
 
 //grave
 export const grave = registerMix(n('grave'),
