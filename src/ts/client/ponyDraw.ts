@@ -572,49 +572,58 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 23) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 23) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 3, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 2, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 2, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 2, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 2, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 8, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 8, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 8, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 8, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 29) {
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 29) {
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 31) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 4, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 31) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 4, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
-	}
-	else if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
-		drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	}
 
