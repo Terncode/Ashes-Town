@@ -2,7 +2,7 @@
 - Updated the rules, please read them!
 - Added some extra explanations for rules on the Help page
 - Added Russian rules to home/character page
-- Added slight tweaks to the about and help pages\
+- Added slight visual tweaks to the about and help pages
 - Fixed extra accessories not being placed correctly if the player has a hat on
 - Fixed the stable doors still allowing players to get out of bounds in some cases
 - Fixed small sock <code>5</code> from being rendered under sleeves
