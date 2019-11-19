@@ -187,7 +187,9 @@ export const GENERAL_RULES = [
     `Don't abuse bugs or glitches`,
     `Don't disrupt other people's RP's`,
     `Don't ERP in public`,
-    `Under no circumstances are you allowed to claim territories or areas on the map`,
+	`Under no circumstances are you allowed to claim territories or areas on the map`,
+	`Any faction that currently exists in FoE is open to anyone`,
+	`All factions are equal`,
     `Don't encourage others to violate these rules`,
     `Violation of the rules may result in temporary or permanent ban`,
 ];
@@ -200,7 +202,9 @@ export const RU_GENERAL_RULES = [
     `Не пользуйся багами или глюками`,
     `Не мешай другим людям ролить`,
     `Публичный ERP запрещён`,
-    `Ни при каких обстоятельствах не разрешено присваивать себе территории карты`,
+	`Ни при каких обстоятельствах не разрешено присваивать себе территории карты`,
+	`Любая фракция, существующая в ФоЕ, открыта для всех`,
+	`Все фракции равны`,
     `Не подталкивай остальных нарушать эти правила`,
     `Нарушения этих правил могут привести бану на время или навсегда `,
 ];
