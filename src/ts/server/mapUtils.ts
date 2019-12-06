@@ -16,7 +16,7 @@ import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
-import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation } from '../common/entities';
+import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, VaultkittyAnimation } from '../common/entities';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -386,9 +386,6 @@ export function createRadroach(waypoints: Point[]) {
 	} else {
 		return [entity];
 	}
-<<<<<<< Updated upstream
-}
-=======
 };
 
 
@@ -454,4 +451,3 @@ export function createVaultkitty(waypoints: Point[]) {
 	}
 };
 
->>>>>>> Stashed changes

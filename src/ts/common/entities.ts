@@ -2171,8 +2171,6 @@ export const radroach = registerMix(n('radroach'),
 	}),
 	mixFlags(EntityFlags.Movable));
 
-<<<<<<< Updated upstream
-=======
 	//vaultkitty
 
 	export const enum VaultkittyAnimation {
@@ -2193,7 +2191,6 @@ export const radroach = registerMix(n('radroach'),
 		}),
 		mixFlags(EntityFlags.Movable));
 
->>>>>>> Stashed changes
 // eyes
 
 const spritesEyes: AnimatedRenderable = {
@@ -2723,9 +2720,6 @@ export const stablecafestand1 = doodad(n('stable-cafestand1'), sprites.stable_ca
 mixColliders(
 	collider(-12, -5, 80, 30, true),
 	collider(34, -106, 34, 104, true),
-<<<<<<< Updated upstream
-));
-=======
 ),
 base => base.interactRange = 4,
 mixInteract(49, -69, 16, 88, 0),
@@ -2737,9 +2731,7 @@ export const stablecafestand2 = doodad(n('stable-cafestand2'), sprites.stable_ca
 	mixInteract(-1, -21, 16, 19, 0),
 	mixInteractAction(InteractAction.GiveEdibles),
 	base => base.interactRange = 4);
->>>>>>> Stashed changes
-
-export const stablecafestand2 = decalOffset(n('stable-cafestand2'), sprites.stable_cafestand2, 14, 26);
+	
 export const stablecafestand3 = doodad(n('stable-cafestand3'), sprites.stable_cafestand3, 0, 30, 0,
 mixColliderRect(-2, -5, 38, 30, true));
 
@@ -2964,8 +2956,6 @@ export const soup1 = doodad(n('soup1'), sprites.testing_food2, 9, 2, 0);
 export const pie1 = doodad(n('pie1'), sprites.food_pie1, 0, 10, 0);
 export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 11, 0);
 
-<<<<<<< Updated upstream
-=======
 export const mug1 = doodad(n('mug1'), sprites.testing_mug1, 2, 6, 0);
 export const tablefan1 = doodad(n('tablefan1'), sprites.testing_tablefan1, 5, 14, 0);
 export const teapot1 = doodad(n('teapot1'), sprites.testing_teapot1, 6, 10, 0);
@@ -3002,7 +2992,6 @@ export const edibles = [
 //lemon, lime, carrotHeld, mango, grapesGreen[0], grapesPurple[0], sparklecola1, whiskey1, bottle1, bottle2,
 ];
 
->>>>>>> Stashed changes
 //beds
 
 export const bedLeft = doodad(n('bed-left'), sprites.bed_1, 38, 10, 0,
@@ -3017,8 +3006,6 @@ export const bedDown = doodad(n('bed-down'), sprites.bed_3, 18, 10, 0,
 export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
 	mixFlags(EntityFlags.StaticY));
 
-<<<<<<< Updated upstream
-=======
 	//hospital stuff
 	export const hopitalbedRight = doodad(n('hospitalbed-right'), sprites.bed_hospital1, 38, 12, 0,
 	mixColliders(
@@ -3047,7 +3034,6 @@ export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
 	export const wallsweapons2 = doodad(n('wallweapons2'), sprites.stable_weapons2, 26, 66, 0,
 	mixFlags(EntityFlags.StaticY));
 
->>>>>>> Stashed changes
 //electronics
 
 export const tvBig = doodad(n('big-tv'), sprites.tv_1, 26, 38, 0, mixColliderRounded(-26, 0, 52, 0, 0, false));
@@ -3677,12 +3663,6 @@ export const misc = [
 	{ type: chemlightGreen.type, text: 'Misc: Chem Light Green', textMobile: 'Chem Light Green' },
 	{ type: chemlightRed.type, text: 'Misc: Chem Light Red', textMobile: 'Chem Light Red' },
 	{ type: chemlightYellow.type, text: 'Misc: Chem Light Yellow', textMobile: 'Chem Light Yellow' },
-<<<<<<< Updated upstream
-	{ type: bottle1.type, text: 'Misc: Bottle v1', textMobile: 'Bottle v1' },
-	{ type: bottle2.type, text: 'Misc: Bottle v2', textMobile: 'Bottle v2' },
-	{ type: whiskey1.type, text: 'Misc: Whiskey', textMobile: 'Whiskey' },
-	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
-=======
 	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
 ];
 
@@ -3697,7 +3677,6 @@ export const testsss = [
 	{ type: electro2.type, text: 'text', textMobile: '10mm' },
 	{ type: electroblade.type, text: 'text', textMobile: '10mm' },
 	{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
->>>>>>> Stashed changes
 ];
 
 if (DEVELOPMENT) {
