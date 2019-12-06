@@ -499,14 +499,14 @@ export function createStable2Map(world: World): ServerMap {
 	//add(entities.cccccccccccccccccccccc (aaaaaaaaa, bbbbbbbbbbbbb));
 
 	//hospital room
-	add(entities.hopitalbedRight (14.28125, 38.0833333333333));
-	add(entities.hopitalbedRight (14.28125, 40.2916666666667));
+	add(entities.hopitalbedRight (14.28125, 38.6666666666667));
+	add(entities.hopitalbedRight (14.28125, 41));
 	add(entities.hopitalbedLeft (19.75, 38.0833333333333));
 	add(entities.hopitalbedLeft (19.75, 40.2916666666667));
 	add(entities.hopitalbedLeft (19.75, 42.5416666666667));
-	add(entities.ivstand1 (13.40625, 39.8333333333333));
+	add(entities.ivstand1 (13.40625, 40.125));
 	add(entities.ivstand1 (20.15625, 42.4166666666667));
-	add(entities.ivstand2nocollider (13.9375, 38.0416666666667));
+	add(entities.ivstand2nocollider (13.9375, 38.4166666666667));
 	add(entities.posterHospitalxray (18.625, 38.0416666666667));
 	add(entities.stablemedicalsofa1 (11.75, 38.0416666666667));
 	add(entities.stablemedicalsofa2 (12.28125, 39.9166666666667));
@@ -628,12 +628,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.orange (20.5625, 17.25)).interact = give(entities.orange.type);
 
 	//posters
-	add(entities.posterPeaceTall (9, 10.041666666666664));
-	add(entities.posterPeaceTall (38, 32.041666666666664));
-	add(entities.posterPinkieTall (31, 10.041666666666664));
-	add(entities.posterPinkieTall (17, 32.041666666666664));
-	add(entities.posterHardworkTall (14, 10.041666666666664));
-	add(entities.posterHardworkTall (26, 22.041666666666664));
+	add(entities.posterPeaceTall (9, 10.0416666666667));
+	add(entities.posterPeaceTall (38, 32.0416666666667));
+	add(entities.posterPinkieTall (31, 10.0416666666667));
+	add(entities.posterPinkieTall (17, 32.0416666666667));
+	add(entities.posterHardworkTall (14, 10.0416666666667));
+	add(entities.posterHardworkTall (26, 22.0416666666667));
 	add(entities.posterSafeTall (44.0625, 10.0833333333333));
 	add(entities.posterTwilightTall (49, 32.0416666666667));
 	//add(entities.nameeeeeeeeee (aaaaaa, bbbbbb));

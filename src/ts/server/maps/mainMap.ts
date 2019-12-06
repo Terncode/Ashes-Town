@@ -128,41 +128,41 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	//ashesxmas
 		add(entities.deadPony(66.00, 61.00));
-		add(entities.deadPonyXmas(87.50, 63.50));
+		add(entities.deadPony(87.50, 63.50));
 		add(entities.deadPony(56.00, 89.70));
 		add(entities.deadPony(58.03, 112.92));
-		add(entities.deadPonyXmas(53.31, 99.88));
+		add(entities.deadPony(53.31, 99.88));
 
 		add(entities.deadPony(103.3, 150));
 		add(entities.bloodfloor4(104.5, 149.8));
 
-		add(entities.deadPonyXmas(62.44, 131.25));
+		add(entities.deadPony(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
 		add(entities.deadPony(58.69, 150.83));
-		add(entities.deadPonyXmas(123.78, 155.08));
+		add(entities.deadPony(123.78, 155.08));
 		add(entities.deadPony(146.72, 153.25));
 		add(entities.deadPony(143.81, 95.75));
-		add(entities.deadPonyXmas(126.75, 85.92));
+		add(entities.deadPony(126.75, 85.92));
 
 		add(entities.deadPony(8.53, 102.63));
 		add(entities.deadPony(31.50, 126.58));
 		add(entities.deadPony(27.81, 122.46));
-		add(entities.deadPonyXmas(9.69, 150.92));
+		add(entities.deadPony(9.69, 150.92));
 		add(entities.deadPony(2.66, 117.96));
 		add(entities.deadPony(38.94, 62.25));
 		add(entities.deadPony(26.25, 45.54));
 		add(entities.deadPony(23.47, 21.96));
-		add(entities.deadPonyXmas(30.69, 14.63));
+		add(entities.deadPony(30.69, 14.63));
 		add(entities.deadPony(100.94, 44.96));
 		add(entities.deadPony(124.34, 43.25));
-		add(entities.deadPonyXmas(135.47, 27.33));
+		add(entities.deadPony(135.47, 27.33));
 		add(entities.deadPony(127.97, 4.67));
 		add(entities.deadPony(122.09, 28.42));
-		add(entities.deadPonyXmas(48.47, 38.00));
+		add(entities.deadPony(48.47, 38.00));
 
 		// hill above orchard
 		add(entities.deadPony(80.25, 4.96));
-		add(entities.deadPonyXmas(77.38, 18.17));
+		add(entities.deadPony(77.38, 18.17));
 		add(entities.deadPony(64.22, 5.63));
 
 		add(entities.cloverPatch4(43.94, 116.83));
@@ -2736,8 +2736,8 @@ export function createMainMap(world: World): ServerMap {
 	//cruxi
 
 	//ashesxmas
-	add(entities.cruxi1Xmas(135.75, 66.625));
-	add(entities.cruxi1Xmas(113.8, 40.5));
+	add(entities.cruxi1(135.75, 66.625));
+	add(entities.cruxi1(113.8, 40.5));
 	add(entities.cruxi2(54.78125, 135.25)); //raidcamp
 	add(entities.cruxi2(93.625, 95.5));
 
