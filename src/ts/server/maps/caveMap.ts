@@ -586,6 +586,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterLight(48.75, 11.916666666666666));
 	add(entities.waterLight(9.9375, 27.833333333333332));
 	add(entities.waterLight(8, 27.083333333333332));
+	add(entities.waterLight(48.84375, 16.2916666666667));
+	add(entities.waterLight(49.875, 16.875));
+
 
 
 	// small crypt
