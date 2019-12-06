@@ -1347,7 +1347,7 @@ export function createSprites(log: boolean) {
 	const lights = createLights(result, path.join(sourcePath, 'lights'));
 
 	const ponySheet = createSpriteSheet('ponySheet', result.images.map(imageToSprite), log, 1024);
-	const ponySheet2 = createSpriteSheet('ponySheet2', result.sprites, log, 1024, 'black', true);
+	const ponySheet2 = createSpriteSheet('ponySheet2', result.sprites, log, 2048, 'black', true);
 
 	fixPixelRect(ponySheet.sprites, result.objects, 'pixelRect', 'pixel');
 	fixPixelRect(ponySheet2.sprites, result.objects2, 'pixelRect2', 'pixel2');
