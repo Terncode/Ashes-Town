@@ -472,14 +472,14 @@ export class Character implements OnInit, OnDestroy {
 	}
 	exportPony() {
 		const data = ponyToExport(this.pony) + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `${this.pony.name}.txt`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes_${this.pony.name}.txt`);
 	}
 	exportPonies() {
 		const data = this.ponies.map(ponyToExport).join('\r\n') + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ponies.txt');
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.txt');
 	}
 	async importPonies(file: File | undefined) {
-		if (file) {
+		if (file!.name.includes('ashes') && file !== undefined) {
 			const text = await readFileAsText(file);
 			const lines = text.split(/\r?\n/g);
 			let imported = 0;

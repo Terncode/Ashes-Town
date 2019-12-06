@@ -47,6 +47,11 @@ page-loader(*ngIf="!playing")
 								| Supporter options
 							.col-sm-8.text-muted.pt-2
 								custom-checkbox([(checked)]="pony.hideSupport") hide supporter tag
+
+						.row.form-group
+							label.col-sm-4.col-form-label.text-supporter Export options
+							.col-sm-8
+								button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
 						hr.my-2
 
 					.row.form-group
@@ -68,12 +73,12 @@ page-loader(*ngIf="!playing")
 						.col-sm-8
 							button.btn.btn-sm.btn-default((click)="addBlush()") Add blush
 
-					//.row.form-group
-						label.col-sm-4.col-form-label Export/Import options
+					.row.form-group
+						label.col-sm-4.col-form-label Import options
 						.col-sm-8
-							button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
-							button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
-							button.btn.btn-sm.btn-default.ml-1((click)="importFile.click()") Import ponies
+							//button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
+							//button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
+							button.btn.btn-sm.btn-default.ml-1((click)="importFile.click()") Import pony
 							input.d-none(#importFile type="file" (change)="importPonies(importFile.files[0])")
 
 					.row.form-group
