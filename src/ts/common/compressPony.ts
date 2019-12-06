@@ -148,6 +148,12 @@ const setFields: SetDefinition[] = [
 	},
 	{ name: 'masks', sets: mergedMasks! },
 	{ name: 'backLegSleeves', sets: sprites.backLegSleeves[1]!, preserveOnZero: true, omit: omitBackSleeves },
+	{ name: 'frontLegExtraAccessory', sets: sprites.frontLegExtraAccessories[1]! },
+	{
+		name: 'frontLegExtraAccessoryRight',
+		sets: sprites.frontLegExtraAccessories[1]!,
+		omit: info => !info.unlockFrontLegExtraAccessory,
+	},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -166,6 +172,7 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'freeOutlines' },
 	{ name: 'unlockFrontLegAccessory' },
 	{ name: 'unlockBackLegAccessory', omit: info => !!info.lockBackLegAccessory },
+	{ name: 'unlockFrontLegExtraAccessory' },
 	{ name: 'unlockEyelashColor' },
 	{ name: 'darkenLockedOutlines', omit: info => !info.freeOutlines },
 ];

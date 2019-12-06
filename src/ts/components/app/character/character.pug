@@ -362,6 +362,27 @@ page-loader(*ngIf="!playing")
 										label="Back leg accessory (right)"
 										[set]="info.backLegAccessoryRight" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
+						
+						tab(title="legs extra")
+							.accessory-tab(*tabContent)
+								.row.form-group
+									label.col-sm-4.col-form-label Use the same accessory
+									.col-sm-8.text-muted.pt-1
+										.mb-2
+											custom-checkbox([(checked)]="lockFrontLegExtraAccessory")
+												| for both front legs
+
+								set-selection(
+									[label]="info.lockFrontLegExtraAccessories ? 'Front leg extra accessory' : 'Front leg extra accessory (left)'"
+									[set]="info.frontLegExtraAccessory" [sets]="frontLegExtraAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockFrontLegExtraAccessory")
+									set-selection(
+										label="Front leg extra accessory (right)"
+										[set]="info.frontLegExtraAccessoryRight" [sets]="frontLegExtraAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")
+									hr
 
 						tab(title="chest")
 							.accessory-tab(*tabContent)

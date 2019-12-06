@@ -84,6 +84,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly neckAccessories = sprites.neckAccessories[1];
 	readonly frontLegAccessories = sprites.frontLegAccessories[1];
 	readonly backLegAccessories = sprites.backLegAccessories[1];
+	readonly frontLegExtraAccessories = sprites.frontLegExtraAccessories[1];
 	readonly backAccessories = mergedBackAccessories;
 	readonly chestAccessories = mergedChestAccessories;
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
@@ -247,6 +248,12 @@ export class Character implements OnInit, OnDestroy {
 	}
 	set lockBackLegAccessory(value) {
 		this.info.unlockBackLegAccessory = !value;
+	}
+	get lockFrontLegExtraAccessory() {
+		return !this.info.unlockFrontLegExtraAccessory;
+	}
+	set lockFrontLegExtraAccessory(value) {
+		this.info.unlockFrontLegExtraAccessory = !value;
 	}
 	get lockEyelashColor() {
 		return !this.info.unlockEyelashColor;

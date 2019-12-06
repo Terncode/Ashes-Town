@@ -20,6 +20,7 @@ const frontHooves = sprites.frontLegHooves[1] as ColorExtraSets;
 const backHooves = sprites.backLegHooves[1] as ColorExtraSets;
 const frontLegAccessories = sprites.frontLegAccessories[1] as ColorExtraSets;
 const backLegAccessories = sprites.backLegAccessories[1] as ColorExtraSets;
+const frontLegExtraAccessories = sprites.frontLegExtraAccessories[1] as ColorExtraSets;
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
 
@@ -84,11 +85,14 @@ export function createBasePony(): PonyInfo {
 		neckAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessory: spriteSet(0, false, 'ee82ee'),
 		backLegAccessory: spriteSet(0, false, 'ee82ee'),
+		frontLegExtraAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		backLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
+		frontLegExtraAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		lockBackLegAccessory: true,
 		unlockFrontLegAccessory: false,
 		unlockBackLegAccessory: false,
+		unlockFrontLegExtraAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34']),
 		chestAccessory: spriteSet(0, false, 'ee82ee'),
@@ -271,8 +275,10 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.neckAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.frontLegAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.backLegAccessory, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.frontLegExtraAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.frontLegAccessoryRight, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.backLegAccessoryRight, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.frontLegExtraAccessoryRight, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.backAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.waistAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.chestAccessory, customOutlines, fillToOutline);
@@ -517,15 +523,20 @@ export function toPaletteGeneric<T>(
 			info.frontLegAccessory, frontLegAccessories),
 		backLegAccessory: toSet(
 			info.lockBackLegAccessory ? info.frontLegAccessory : info.backLegAccessory, backLegAccessories),
+		frontLegExtraAccessory: toSet(
+			info.frontLegExtraAccessory, frontLegExtraAccessories),
 		frontLegAccessoryRight: toSet(
 			info.unlockFrontLegAccessory ? info.frontLegAccessoryRight : info.frontLegAccessory, frontLegAccessories),
 		backLegAccessoryRight: toSet(
 			info.lockBackLegAccessory ?
 				(info.unlockFrontLegAccessory ? info.frontLegAccessoryRight : info.frontLegAccessory) :
 				(info.unlockBackLegAccessory ? info.backLegAccessoryRight : info.backLegAccessory), backLegAccessories),
+		frontLegExtraAccessoryRight: toSet(
+			info.unlockFrontLegExtraAccessory ? info.frontLegExtraAccessoryRight : info.frontLegExtraAccessory, frontLegExtraAccessories),
 		lockBackLegAccessory: info.lockBackLegAccessory,
 		unlockFrontLegAccessory: info.unlockFrontLegAccessory,
 		unlockBackLegAccessory: info.unlockBackLegAccessory,
+		unlockFrontLegExtraAccessory: info.unlockFrontLegExtraAccessory,
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),

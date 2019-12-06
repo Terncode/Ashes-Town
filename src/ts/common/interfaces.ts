@@ -1266,11 +1266,14 @@ export interface PonyInfoBase<T, SET> {
 	neckAccessory: SET | undefined;
 	frontLegAccessory: SET | undefined;
 	backLegAccessory: SET | undefined;
+	frontLegExtraAccessory: SET | undefined;
 	frontLegAccessoryRight: SET | undefined;
 	backLegAccessoryRight: SET | undefined;
+	frontLegExtraAccessoryRight: SET | undefined;
 	lockBackLegAccessory: boolean | undefined;
 	unlockFrontLegAccessory: boolean | undefined;
 	unlockBackLegAccessory: boolean | undefined;
+	unlockFrontLegExtraAccessory: boolean | undefined;
 	backAccessory: SET | undefined;
 	waistAccessory: SET | undefined;
 	chestAccessory: SET | undefined;
