@@ -164,6 +164,7 @@ export const enum EntityFlags {
 	OnOff = 1024,
 	Bobbing = 2048,
 	IgnoreTool = 4096,
+	HasVariants = 8192,
 }
 
 export const enum EntityState {
@@ -197,6 +198,12 @@ export const enum EntityState {
 	AnimationMask = 0xf << 4,
 
 	// max 0xff
+}
+
+export const enum Variant {
+	Normal = 0,
+	Static = 1,
+	StaticIce = 2,
 }
 
 export const enum EntityPlayerState {
@@ -1761,6 +1768,7 @@ export interface DrawOptions {
 	engine: Engine;
 	season: Season;
 	useDepthBuffer: boolean;
+	variant: Variant;
 	error: (message: string) => void;
 }
 
@@ -1778,6 +1786,7 @@ export const defaultDrawOptions: DrawOptions = {
 	engine: Engine.Default,
 	season: Season.Summer,
 	useDepthBuffer: true,
+	variant: Variant.Normal,
 	error: () => { },
 };
 

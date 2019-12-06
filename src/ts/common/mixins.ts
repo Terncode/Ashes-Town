@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, MixinEntity,
-	Season,
+	Season, Variant,
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -268,11 +268,13 @@ export interface AnimatedMixinOptions {
 	lightSprite?: AnimatedRenderable1;
 	useGameTime?: boolean;
 	flipped?: boolean;
+	staticVariant?: PaletteRenderable;
+	staticIceVariant?: PaletteRenderable;
 }
 
 export function mixAnimation(
 	anim: AnimatedRenderable, fps: number, dx: number, dy: number,
-	{ color = WHITE, repeat = true, animations, lightSprite, useGameTime, flipped = false }: AnimatedMixinOptions = {}
+	{ color = WHITE, repeat = true, animations, lightSprite, useGameTime, flipped = false, staticVariant, staticIceVariant }: AnimatedMixinOptions = {}
 ): MixinEntity {
 	const bounds = getBoundsForFrames(anim.frames, -dx, -dy);
 	const lightSpriteBounds = lightSprite ? getBoundsForFrames(lightSprite.frames, -dx, -dy) : rect(0, 0, 0, 0);
@@ -333,8 +335,6 @@ export function mixAnimation(
 		};
 
 		base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
-			const frame = getFrame(options);
-			const frameSprite = anim.frames[frame];
 			const x = toScreenX(this.x);
 			const y = toScreenYWithZ(this.y, this.z);
 
@@ -346,8 +346,19 @@ export function mixAnimation(
 			}
 
 			batch.translate(-dx, -dy);
-			anim.shadow && batch.drawSprite(anim.shadow, options.shadowColor, defaultPalette, 0, 0);
-			frameSprite && batch.drawSprite(frameSprite, color, palette, 0, 0);
+			if (hasFlag(options.variant, Variant.Static) && staticVariant && staticVariant.color) {
+				staticVariant.shadow &&  batch.drawSprite(staticVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
+				batch.drawSprite(staticVariant.color, WHITE,  createPalette(att(staticVariant.palettes, 0)), 0, 0);
+			} else if (hasFlag(options.variant, Variant.StaticIce) && staticIceVariant && staticIceVariant.color
+						&& staticIceVariant.palettes) {
+				staticIceVariant.shadow &&  batch.drawSprite(staticIceVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
+				batch.drawSprite(staticIceVariant.color, WHITE,  createPalette(att(staticIceVariant.palettes, 0)), 0, 0);
+			} else {
+				const frame = getFrame(options);
+				const frameSprite = anim.frames[frame];
+				anim.shadow && batch.drawSprite(anim.shadow, options.shadowColor, defaultPalette, 0, 0);
+				frameSprite && batch.drawSprite(frameSprite, color, palette, 0, 0);
+			}
 			batch.restore();
 		};
 

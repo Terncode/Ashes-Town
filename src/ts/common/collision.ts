@@ -2,7 +2,7 @@ import { Entity, IMap, Region, EntityFlags } from './interfaces';
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { getRegionGlobal, isInWaterAt } from './worldMap';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
 import { isInTheAir, isFlying } from './entityUtils';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
@@ -85,7 +85,7 @@ function isColliding(x: number, y: number, mask: number, map: IMap<Region | unde
 export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
 	const ex = entity.x;
 	const ey = entity.y;
-	const speed = (!isFlying(entity) && isInWaterAt(map, ex, ey)) ? 0.5 : 1.0;
+	const speed = (!isFlying(entity) && isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT, false)) ? 0.5 : 1.0;
 	const destX = ex + entity.vx * speed * delta;
 	const destY = ey + entity.vy * speed * delta;
 

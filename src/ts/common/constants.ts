@@ -20,6 +20,7 @@ export const NEW_ACCOUNT_PONY_NAME = 'Pony';
 export const PONY_TYPE = 1;
 export const PONY_SPEED_TROT = 4; // tiles per sec
 export const PONY_SPEED_WALK = 2; // tiles per sec
+export const PONY_IN_WATER_HEIGHT = -0.25;
 
 export const SAYS_TIME_MIN = 5; // sec
 export const SAYS_TIME_MAX = 8; // sec

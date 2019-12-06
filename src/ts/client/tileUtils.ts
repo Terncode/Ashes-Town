@@ -5,7 +5,7 @@ import {
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation } from '../common/region';
 import { getRegionGlobal } from '../common/worldMap';
-import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT } from '../common/constants';
+import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT } from '../common/constants';
 import { clamp, toInt, at, invalidEnumReturn } from '../common/utils';
 import { isAreaVisible } from '../common/camera';
 import { WHITE } from '../common/colors';
@@ -564,7 +564,7 @@ export function initializeTileHeightmaps() {
 		}
 	}
 
-	createTileHeightMaps(sprites.dirt_water_heightmap, TileTypeNumber.Water, -0.25, 0);
+	createTileHeightMaps(sprites.dirt_water_heightmap, TileTypeNumber.Water, PONY_IN_WATER_HEIGHT, 0);
 	createTileHeightMaps(sprites.dirt_ice_heightmap, TileTypeNumber.Ice, -0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_stable_height_map, TileTypeNumber.Grass, 0.2, 0);
@@ -572,20 +572,28 @@ export function initializeTileHeightmaps() {
 
 const waterHeight = WATER_HEIGHT.map(toWorldZ);
 
-export function isInWater(tileIndex: number, x: number, y: number) {
+function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTypeNumber: number) {
 	const tileType = (tileIndex & 0xff00) >> 8;
 
-	if (tileType === TileTypeNumber.Water) {
+	if (tileType === tyleTypeNumber) {
 		const heightMaps = tileHeightMaps.get(tileIndex);
 
 		if (heightMaps !== undefined) {
 			const tx = clamp(toScreenX(x - Math.floor(x)), 0, tileWidth - 1) | 0;
 			const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
-			return heightMaps[tx + ty * tileWidth] === -0.25;
+			return heightMaps[tx + ty * tileWidth] <= depth;
 		}
 	}
 
 	return false;
+}
+
+export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
+	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water);
+}
+
+export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
+	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Ice);
 }
 
 export function getTileHeight(

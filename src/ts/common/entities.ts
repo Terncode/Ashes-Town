@@ -419,9 +419,10 @@ export function fullBoat(x: number, y: number, sail = true) {
 // pier
 
 export const pierLeg = registerMix(n('pier-leg'),
-	mixAnimation(sprites.pier_leg, WATER_FPS, 10, -14),
+	mixAnimation(sprites.pier_leg, WATER_FPS, 10, -14,
+		{ staticIceVariant: sprites.pier_leg_winter }),
 	mixOrder(-2),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 // planks
 
@@ -1466,59 +1467,70 @@ export const bomb = registerMix(n('bomb'),
 const waterRockFPS = WATER_FPS;
 
 export const waterRock1 = registerMix(n('water-rock-1'),
-	mixAnimation(sprites.water_rock_1, waterRockFPS, 10, 12),
+	mixAnimation(sprites.water_rock_1, waterRockFPS, 10, 12,
+		{ staticIceVariant: sprites.water_rock_winter_1 } ),
 	mixColliderRounded(-12, -6, 25, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock2 = registerMix(n('water-rock-2'),
-	mixAnimation(sprites.water_rock_2, waterRockFPS, 11, 8),
+	mixAnimation(sprites.water_rock_2, waterRockFPS, 11, 8,
+		{ staticIceVariant: sprites.water_rock_winter_2 } ),
 	mixColliderRounded(-12, -5, 22, 8, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock3 = registerMix(n('water-rock-3'),
-	mixAnimation(sprites.water_rock_3, waterRockFPS, 12, 9),
+	mixAnimation(sprites.water_rock_3, waterRockFPS, 12, 9,
+		{ staticIceVariant: sprites.water_rock_winter_3 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock4 = registerMix(n('water-rock-4'),
-	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, 12),
+	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, 12,
+		{ staticIceVariant: sprites.water_rock_winter_4 } ),
 	mixColliderRounded(-10, -4, 18, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock5 = registerMix(n('water-rock-5'),
-	mixAnimation(sprites.water_rock_5, waterRockFPS, 11, 11),
+	mixAnimation(sprites.water_rock_5, waterRockFPS, 11, 11,
+		{ staticIceVariant: sprites.water_rock_winter_5 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock6 = registerMix(n('water-rock-6'),
-	mixAnimation(sprites.water_rock_6, waterRockFPS, 13, 11),
+	mixAnimation(sprites.water_rock_6, waterRockFPS, 13, 11,
+		{ staticIceVariant: sprites.water_rock_winter_6 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock7 = registerMix(n('water-rock-7'),
-	mixAnimation(sprites.water_rock_7, waterRockFPS, 10, 10),
+	mixAnimation(sprites.water_rock_7, waterRockFPS, 10, 10,
+		{ staticIceVariant: sprites.water_rock_winter_7 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock8 = registerMix(n('water-rock-8'),
-	mixAnimation(sprites.water_rock_8, waterRockFPS, 11, 9),
+	mixAnimation(sprites.water_rock_8, waterRockFPS, 11, 9,
+		{ staticIceVariant: sprites.water_rock_winter_8 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock9 = registerMix(n('water-rock-9'),
-	mixAnimation(sprites.water_rock_9, waterRockFPS, 10, 15),
+	mixAnimation(sprites.water_rock_9, waterRockFPS, 10, 15,
+		{ staticIceVariant: sprites.water_rock_winter_9 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock10 = registerMix(n('water-rock-10'),
-	mixAnimation(sprites.water_rock_10, waterRockFPS, 10, 12),
+	mixAnimation(sprites.water_rock_10, waterRockFPS, 10, 12,
+		{ staticIceVariant: sprites.water_rock_winter_10 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 export const waterRock11 = registerMix(n('water-rock-11'),
-	mixAnimation(sprites.water_rock_11, waterRockFPS, 10, 13),
+	mixAnimation(sprites.water_rock_11, waterRockFPS, 10, 13,
+		{ staticIceVariant: sprites.water_rock_winter_11 } ),
 	mixColliderRounded(-12, -4, 22, 7, 2, false),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
 
 // stone wall (old)
 
@@ -1668,14 +1680,22 @@ export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 // dead
 
-export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 10, 8, 0);
-export const deadPony2 = doodad(n('deadPony2'), sprites.deadpony_2, 11, 8, 0, mixColliderRounded(-9, -3, 20, 6, 5));
-export const cruxi1 = doodad(n('cruxi1'), sprites.deadpony_3, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
-export const cruxi2 = doodad(n('cruxi2'), sprites.deadpony_4, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
+export const deadPony = registerMix(n('dead-pony'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.deadpony_1, dx: 10, dy: 8, palette: 0 },
+		winter: { sprite: sprites.deadpony_1xmas, dx: 10, dy: 8, palette: 0 },
+	}),
+	mixColliderRounded(-25, -6, 52, 8, 5));
 
-// dead ashesxmas
-export const deadPonyXmas = doodad(n('dead-pony-xmas'), sprites.deadpony_1xmas, 10, 8, 0);
-export const cruxi1Xmas = doodad(n('cruxi1-xmas'), sprites.deadpony_3xmas, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
+export const cruxi1 = registerMix(n('cruxi1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.deadpony_3, dx: 25, dy: 58, palette: 0 },
+		winter: { sprite: sprites.deadpony_3xmas, dx: 25, dy: 58, palette: 0 },
+	}),
+	mixColliderRounded(-25, -6, 52, 8, 5));
+
+export const deadPony2 = doodad(n('deadPony2'), sprites.deadpony_2, 11, 8, 0, mixColliderRounded(-9, -3, 20, 6, 5));
+export const cruxi2 = doodad(n('cruxi2'), sprites.deadpony_4, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
 
 //blood
 export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0);
@@ -3010,7 +3030,7 @@ export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
 	export const hopitalbedRight = doodad(n('hospitalbed-right'), sprites.bed_hospital1, 38, 12, 0,
 	mixColliders(
 		collider(-38, 0, 73, 2, true),
-		collider(-38, 13, 73, 20, true),
+		collider(-38, 18, 73, 15, true),
 		collider(-38, 0, 5, 15, true),
 	),
 	mixFlags(EntityFlags.StaticY));
@@ -3018,7 +3038,7 @@ export const bedUp = doodad(n('bed-up'), sprites.bed_2, 18, 10, 0,
 	export const hopitalbedLeft = doodad(n('hospitalbed-left'), sprites.bed_hospital2, 38, 12, 0,
 	mixColliders(
 		collider(-38, 0, 73, 2, true),
-		collider(-38, 13, 73, 20, true),
+		collider(-38, 18, 73, 15, true),
 		collider(30, 0, 5, 15, true),
 	),
 	mixFlags(EntityFlags.StaticY));
@@ -3487,7 +3507,8 @@ function createTree(
 		mixDrawSeasonal({
 			summer: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.palette || 0 },
 			autumn: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.paletteWinter || v.palette || 0 },
+			winter: { sprite: v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
+				palette: v.paletteWinter || v.palette || 0 },
 		}),
 		crownCollider, crownCover, crownFlags, crownMinimap));
 

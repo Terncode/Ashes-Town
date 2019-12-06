@@ -1,21 +1,24 @@
 import {
-	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState
+	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
+	Variant
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from '../common/constants';
-import { forEachRegion, getAnyBounds, getRegion, isInWaterAt } from '../common/worldMap';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from '../common/constants';
+import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt } from '../common/worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
+import { hasFlag } from '../common/utils';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
-function drawEntities(batch: PaletteSpriteBatch, entities: Entity[], camera: Camera, options: DrawOptions) {
+function drawEntities(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, options: DrawOptions) {
+	const entities = map.entitiesDrawable;
 	const drawHidden = options.drawHidden;
 	let entitiesDrawn = 0;
 	let depthStep = 1.0 / entities.length;
@@ -25,13 +28,29 @@ function drawEntities(batch: PaletteSpriteBatch, entities: Entity[], camera: Cam
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;
 			batch.depth = depth;
+			// TODO: Maybe scale this to sprite size/bounds?
+			const safeZone = -0.1;
 
 			if (entity.type === PONY_TYPE) {
 				batch.depth = -batch.depth;
 				drawPonyEntity(batch, entity as Pony, options);
 				entitiesDrawn++;
 			} else if (entity.draw !== undefined) {
-				entity.draw(batch, options);
+				if (options.season === Season.Winter &&
+					hasFlag(entity.flags, EntityFlags.HasVariants) &&
+					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
+					if (isOnIceAt(map, entity.x, entity.y, safeZone)) {
+						options.variant = Variant.StaticIce;
+						entity.draw(batch, options);
+						options.variant = Variant.Normal;
+					} else {
+						options.variant = Variant.Static;
+						entity.draw(batch, options);
+						options.variant = Variant.Normal;
+					}
+				} else {
+					entity.draw(batch, options);
+				}
 				entitiesDrawn++;
 			}
 		} else {
@@ -133,7 +152,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(batch, map.entitiesDrawable, camera, options);
+	const entitiesDrawn = drawEntities(batch, map, camera, options);
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 
@@ -236,7 +255,7 @@ function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Came
 
 				const tx = x;
 
-				while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5)) && x < w) {
+				while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT, false) && x < w) {
 					x++;
 				}
 

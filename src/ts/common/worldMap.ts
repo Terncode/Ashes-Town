@@ -11,11 +11,11 @@ import {
 import { weatherRain, splash } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInWater } from '../client/tileUtils';
+import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
-import { WATER_FPS, PONY_TYPE, REGION_SIZE } from './constants';
+import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT } from './constants';
 import { updatePosition, canCollideWith } from './collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../client/timing';
@@ -565,8 +565,17 @@ export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: nu
 	return getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
 }
 
-export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number) {
-	return getTile(map, x, y) === TileType.Water && isInWater(getTileIndex(map, x, y), x, y);
+export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
+							considerWalkableAsWater: boolean) {
+	const tile = getTile(map, x, y);
+	return (tile === TileType.Water || considerWalkableAsWater && tile === TileType.WalkableWater)
+				&& isInWater(getTileIndex(map, x, y), x, y, depth);
+}
+
+export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
+	// This could be improved to not return false for something that is sitting on the ice part of a snow-on-ice tile
+	const tile = getTile(map, x, y);
+	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndex(map, x, y), x, y, depth));
 }
 
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
@@ -594,7 +603,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			updatePonyEntity(pony, delta, gameTime, safe);
 
 			const wasSwimming = pony.swimming;
-			pony.swimming = !isPonyFlying(pony) && isInWaterAt(map, pony.x, pony.y);
+			pony.swimming = !isPonyFlying(pony) && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
 				if (isFlyingDown(pony.animator.state)) {

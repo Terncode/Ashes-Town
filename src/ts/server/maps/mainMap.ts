@@ -3518,7 +3518,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock8(92.75, 150.50));
 	add(entities.waterRock9(98.81, 150.96));
 	add(entities.waterRock10(98.41, 150.92));
-	add(entities.waterRock4(95.03, 149.00));
+	add(entities.waterRock4(95.03, 148.99));
 
 	// forest puddle
 	add(entities.waterRock5(140.44, 122.71));
