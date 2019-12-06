@@ -125,42 +125,44 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
 
+
+	//ashesxmas
 		add(entities.deadPony(66.00, 61.00));
-		add(entities.deadPony(87.50, 63.50));
+		add(entities.deadPonyXmas(87.50, 63.50));
 		add(entities.deadPony(56.00, 89.70));
 		add(entities.deadPony(58.03, 112.92));
-		add(entities.deadPony(53.31, 99.88));
+		add(entities.deadPonyXmas(53.31, 99.88));
 
 		add(entities.deadPony(103.3, 150));
 		add(entities.bloodfloor4(104.5, 149.8));
 
-		add(entities.deadPony(62.44, 131.25));
+		add(entities.deadPonyXmas(62.44, 131.25));
 		add(entities.deadPony(86.63, 146.58));
 		add(entities.deadPony(58.69, 150.83));
-		add(entities.deadPony(123.78, 155.08));
+		add(entities.deadPonyXmas(123.78, 155.08));
 		add(entities.deadPony(146.72, 153.25));
 		add(entities.deadPony(143.81, 95.75));
-		add(entities.deadPony(126.75, 85.92));
+		add(entities.deadPonyXmas(126.75, 85.92));
 
 		add(entities.deadPony(8.53, 102.63));
 		add(entities.deadPony(31.50, 126.58));
 		add(entities.deadPony(27.81, 122.46));
-		add(entities.deadPony(9.69, 150.92));
+		add(entities.deadPonyXmas(9.69, 150.92));
 		add(entities.deadPony(2.66, 117.96));
 		add(entities.deadPony(38.94, 62.25));
 		add(entities.deadPony(26.25, 45.54));
 		add(entities.deadPony(23.47, 21.96));
-		add(entities.deadPony(30.69, 14.63));
+		add(entities.deadPonyXmas(30.69, 14.63));
 		add(entities.deadPony(100.94, 44.96));
 		add(entities.deadPony(124.34, 43.25));
-		add(entities.deadPony(135.47, 27.33));
+		add(entities.deadPonyXmas(135.47, 27.33));
 		add(entities.deadPony(127.97, 4.67));
 		add(entities.deadPony(122.09, 28.42));
-		add(entities.deadPony(48.47, 38.00));
+		add(entities.deadPonyXmas(48.47, 38.00));
 
 		// hill above orchard
 		add(entities.deadPony(80.25, 4.96));
-		add(entities.deadPony(77.38, 18.17));
+		add(entities.deadPonyXmas(77.38, 18.17));
 		add(entities.deadPony(64.22, 5.63));
 
 		add(entities.cloverPatch4(43.94, 116.83));
@@ -2647,27 +2649,27 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider2x1(46.5625, 5.42));
 
 	//cages
-	add(entities.cage3(91.79, 92.95));
+	//add(entities.cage3(91.79, 92.95));
 
-	add(entities.cage3(131.09375, 149.666666666667));
+	//add(entities.cage3(131.09375, 149.666666666667));
 
-	add(entities.cage1(48.4, 135.9));
-	add(entities.cage1top(48.4, 136.291666666667));
+	//add(entities.cage1(48.4, 135.9));
+	//add(entities.cage1top(48.4, 136.291666666667));
 
-	add(entities.cage1(47.4, 136.8));
-	add(entities.cage1top(47.4, 137.24));
+	//add(entities.cage1(47.4, 136.8));
+	//add(entities.cage1top(47.4, 137.24));
 
-	add(entities.cage1(56, 135.7));
-	add(entities.cage1top(56, 136.1));
+	//add(entities.cage1(56, 135.7));
+	//add(entities.cage1top(56, 136.1));
 
-	add(entities.cage2(54, 134));
-	add(entities.cage2top(54, 134.25));
+	//add(entities.cage2(54, 134));
+	//add(entities.cage2top(54, 134.25));
 
-	add(entities.cage2(55.5, 142));
-	add(entities.cage2top(55.5, 142.25));
+	//add(entities.cage2(55.5, 142));
+	//add(entities.cage2top(55.5, 142.25));
 
-	add(entities.cage2(47.8, 142.5));
-	add(entities.cage2top(47.8, 142.75));
+	//add(entities.cage2(47.8, 142.5));
+	//add(entities.cage2top(47.8, 142.75));
 
 	//bomb
 
@@ -2733,8 +2735,9 @@ export function createMainMap(world: World): ServerMap {
 
 	//cruxi
 
-	add(entities.cruxi1(135.75, 66.625));
-	add(entities.cruxi1(113.8, 40.5));
+	//ashesxmas
+	add(entities.cruxi1Xmas(135.75, 66.625));
+	add(entities.cruxi1Xmas(113.8, 40.5));
 	add(entities.cruxi2(54.78125, 135.25)); //raidcamp
 	add(entities.cruxi2(93.625, 95.5));
 
@@ -3262,20 +3265,38 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.sandbags1(59, 116));
 
-		add(entities.oven(68, 120));
-		add(entities.ovenside(67.8125, 121.083333333333));
+		add(entities.posterSafe(59, 122));
+		add(entities.posterSafeTall(60, 122));
 
-		add(entities.table1(61, 121));
-		add(entities.table2(63, 121));
+		add(entities.soup1(62, 116));
+		add(entities.chickenplate1(62.5, 116));
 
-		add(entities.stablecafestand1(66, 131));
-		add(entities.stablecafestand2(67.59375, 126.958333333333));
-		add(entities.stablecafestand3(67, 131));
+		add(entities.cagebig1(55, 124));
+		add(entities.cagebig1top(54.43, 125.083333333333));
 
-		add(entities.intercom(68, 124));
+		add(entities.toilet1(51, 124));
 
-		const boxOfMisc = add(entities.boxMisc(66, 125));
-		setEntityName(boxOfMisc, 'Box of misc!');
+		const boxOfTests = add(entities.boxTests(66, 125));
+		setEntityName(boxOfTests, 'Box of misc!');
+
+		add(entities.stableWallSecurity(60, 107));
+		add(entities.stableWallSingleSecurity(63, 107));
+
+		add(entities.stableWallSecurity(67, 107));
+		add(entities.stableWallSecurity(70, 107));
+		add(entities.wallsweapons1(66.78125, 107.041666666667));
+		add(entities.wallsweapons2(69.75, 107.041666666667));
+
+		//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
+
+		add(entities.testobject1(47, 121));
+		add(entities.testobject2(48.5, 121));
+		add(entities.testobject3(50, 121));
+		add(entities.testobject4(51.5, 121));
+		add(entities.testobject5(53, 121));
+		add(entities.testobject6(54.5, 121));
+
+		add(entities.stool2(73, 128));
 
 		add(entities.polebase(70, 127));
 		add(entities.poleelecro(70, 127.05));

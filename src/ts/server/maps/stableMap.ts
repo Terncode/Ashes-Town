@@ -369,6 +369,19 @@ addStableDoor(37.5, 35);
 	//vending
 	add(entities.vendingSparkle(30.46875, 28.5));
 
+<<<<<<< Updated upstream
+=======
+	//vaultkitty
+	addEntities(createVaultkitty([
+		point(23, 36),
+		point(23, 38),
+		point(20, 37),
+		point(27, 35),
+		point(21, 39),
+		point(25, 38),
+	]));
+
+>>>>>>> Stashed changes
 	updateMainMapSeason(world.holiday);
 
 	const ctrls = map.controllers;

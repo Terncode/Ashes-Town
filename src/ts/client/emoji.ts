@@ -12,6 +12,9 @@ export interface Emoji {
 }
 
 export const emojis: Emoji[] = [
+
+	//testing text
+	['⬆️', 'arrowup'],
 	// faces
 	['🙂', 'face', 'tiny', 'tinyface', 'slight_smile'],
 	['😵', 'derp', 'dizzy_face'],

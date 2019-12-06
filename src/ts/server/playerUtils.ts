@@ -36,7 +36,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives } from '../common/entities';
+import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles } from '../common/entities';
 import { saySystem } from './chat';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -342,6 +342,8 @@ const gunTypes = entities.guns.map(f => f.type);
 const meleeTypes = entities.melee.map(f => f.type);
 const explosivesTypes = entities.explosives.map(f => f.type);
 const miscTypes = entities.misc.map(f => f.type);
+const ediblesTypes = entities.edibles.map(f => f.type);
+const testsssTypes = entities.testsss.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -403,6 +405,17 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, miscTypes[index % miscTypes.length]);
 					break;
 				}
+				case InteractAction.GiveEdibles: {
+					const index = ediblesTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, ediblesTypes[index % ediblesTypes.length]);
+					break;
+				}
+				case InteractAction.GiveTestsss: {
+					const index = testsssTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, testsssTypes[index % testsssTypes.length]);
+					break;
+				}
+
 				case InteractAction.GiveCookie1: {
 					const hold = client.pony.options!.hold;
 					let cookie = hold;
@@ -856,6 +869,9 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchExplosives:
 			switchExplosives(client, false);
 			break;
+			case Action.SwitchEdibles:
+				switchEdibles(client, false);
+				break;
 		case Action.SwitchToPlaceTool:
 			holdItem(client.pony, entities.hammer.type);
 			break;
@@ -948,6 +964,23 @@ export function switchExplosives(client: IClient, reverse: boolean) {
 		const wepExplosives = explosives[newIndex];
 		holdItem(client.pony, wepExplosives.type);
 		const text = (client.isMobile && wepExplosives.textMobile) ? wepExplosives.textMobile : wepExplosives.text;
+		saySystem(client, text);
+	}
+}
+
+
+export function switchEdibles(client: IClient, reverse: boolean) {
+	const hold = client.pony.options!.hold || 0;
+	const index = edibles.findIndex(t => t.type === hold);
+	const unholdIndex = reverse ? 0 : edibles.length - 1;
+
+	if (index === unholdIndex) {
+		unholdItem(client.pony);
+	} else {
+		const newIndex = reverse ? (index === -1 ? edibles.length - 1 : index - 1) : ((index + 1) % edibles.length);
+		const wepEdibles = edibles[newIndex];
+		holdItem(client.pony, wepEdibles.type);
+		const text = (client.isMobile && wepEdibles.textMobile) ? wepEdibles.textMobile : wepEdibles.text;
 		saySystem(client, text);
 	}
 }

@@ -386,4 +386,72 @@ export function createRadroach(waypoints: Point[]) {
 	} else {
 		return [entity];
 	}
+<<<<<<< Updated upstream
 }
+=======
+};
+
+
+//vaultkitty 
+export function createVaultkitty(waypoints: Point[]) {
+	const { x, y } = waypoints[0];
+	const entity = entities.vaultkitty(x, y) as ServerEntity;
+	const vaultkittySpeedWalk = 1;
+//	const vaultkittySpeedRun = 2;
+
+//fix kitty teleporting
+//fix kitty walking in one spot
+//fix idle looping too much
+//decerase chances for kitty to start walking and increase for it to start idle animation
+//add kitty running (which would be somewhat rare and only if its already walking (not sitting))
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+
+	entity.serverUpdate = (_delta, now) => {
+		if (sleepUntil > now)
+			return;
+
+		const { x, y } = waypoints[waypoint];
+		const reachedX = Math.abs(entity.x - x) < 0.2;
+		const reachedY = Math.abs(entity.y - y) < 0.2;
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(entity, 0, 0, now);
+
+			if (rand < 0.7) {
+				setEntityAnimation(entity, VaultkittyAnimation.Idle);
+				sleepUntil = now + 2;
+			} else if (rand < 0.2) {
+				setEntityAnimation(entity, VaultkittyAnimation.Walk);
+				sleepUntil = now + 2;
+//			} else if (rand < 0.6) {
+//				setEntityAnimation(entity, VaultkittyAnimation.Run);
+//				sleepUntil = now + 2;
+			} else if (rand < 0.6) {
+				setEntityAnimation(entity, VaultkittyAnimation.Still);
+				sleepUntil = now + 2;
+			} else {
+				waypoint = (waypoint + 1) % waypoints.length;
+				setEntityAnimation(entity, VaultkittyAnimation.Still);
+				sleepUntil = now + random(0.2, 2, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < entity.x ? -vaultkittySpeedWalk : vaultkittySpeedWalk);
+			const vy = reachedY ? 0 : (y < entity.y ? -vaultkittySpeedWalk : vaultkittySpeedWalk);
+
+			if (entity.vx !== vx || entity.vy !== vy) {
+				updateEntityVelocity(entity, vx, vy, now);
+				setEntityAnimation(entity, VaultkittyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	}
+	if (DEVELOPMENT && false) {
+		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
+	} else {
+		return [entity];
+	}
+};
+
+>>>>>>> Stashed changes

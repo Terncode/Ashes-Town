@@ -120,7 +120,8 @@ const actionActions = [
 	actionButtonAction('magic', 'Magic', Action.Magic),
 	actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
 	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
-	actionButtonAction('switch-misc', 'Switch misc items to hold', Action.SwitchMisc),
+	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
+	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -594,6 +595,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'switch-misc': {
 								const palette = mockPaletteManager.addArray(sprites.heldMedkit.palettes![0]);
 								batch.drawSprite(sprites.heldMedkit.color, WHITE, palette, 3, 3);
+								break;
+							}
+							case 'switch-edibles': {
+								const palette = mockPaletteManager.addArray(sprites.drinks_sparklecola1.palettes![0]);
+								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 3, 3);
 								break;
 							}
 							default:
