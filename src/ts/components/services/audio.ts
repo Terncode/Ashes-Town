@@ -16,6 +16,10 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 			return [
 				'brotherhood',
 				'desert',
+				...(season === Season.Winter ? [
+					'trees-winter',
+					'reindeer-winter',
+				] : []),
 			];
 		case MapType.House:
 			return [
@@ -50,10 +54,7 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 			];
 		case MapType.Stable:
 			return [
-				'cave-cochise',
-				'cave-maze',
-				'cave-ranger',
-				'cave-tunnel',
+				'stable-ambient',
 			];
 		default:
 			return [
@@ -67,16 +68,14 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 				'shadows',
 				'temple',
 				'theme',
-				...(season === Season.Winter ? [
-					'trees-winter',
-					'reindeer-winter',
-				] : []),
 				'wanderer',
 				'wastelands',
 				...(season === Season.Winter ? [
-					'xmas-air',
-					'xmas-horns',
-					'xmas-presents',
+					'xmas-countdown',
+					'xmas-reachingout',
+					'xmas-winterland',
+					'xmas-opportunity',
+					'xmas-treat',
 				] : []),
 				...(holiday === Holiday.Halloween ? [
 					'ghost',
