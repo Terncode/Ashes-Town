@@ -1,3 +1,18 @@
+#### v1.11.0 Winter edition
+- Baby it's cold outside
+- Added new xmas music for the season
+- Added medical bay to the stable
+- Added bandaged front legs
+- Added two new food items
+- Added edible item switching action button
+- Added pickable edibles to cafestand
+- Added new house decorations
+- Added legs extra tab to editor
+- Added motorcycle helmet, explorer hood, power armor helmet, pilot helmet and its goggled variant 
+- Moved Pip-bucks and the glove to the new legs extra tab
+- Made items on stable tables pickable
+- Fixed small water pool in cave not glowing
+
 #### v1.10.2
 - Updated the rules, please read them!
 - Added some extra explanations for rules on the Help page
