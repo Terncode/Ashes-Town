@@ -3316,6 +3316,7 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 			stump: sprites.tree_4Stump0,
 			trunk: sprites.tree_4Trunk0,
 			crown: sprites.tree_4Crown0_0,
+			crownWinter: sprites.tree_4Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
 			paletteWinter: 1,
@@ -3329,8 +3330,11 @@ export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
 	variants: times(3, i =>
 		({
 			stump: sprites.tree_5Stump0,
+			stumpWinter: sprites.tree_winter_5Stump0,
 			trunk: sprites.tree_5Trunk0,
+			trunkWinter: sprites.tree_winter_5Trunk0,
 			crown: sprites.tree_5Crown0_0,
+			crownWinter: sprites.tree_winter_5Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
 			paletteWinter: 1,
@@ -3346,7 +3350,9 @@ export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 3
 			stump: sprites.tree_6Stump0,
 			stumpWinter: sprites.tree_6StumpWinter0,
 			trunk: sprites.tree_6Trunk0,
+			trunkWinter: sprites.tree_6Trunk0,
 			crown: sprites.tree_6Crown0_0,
+			crownWinter: sprites.tree_6Crown0_0,
 			webX: 0, webY: 0, spiderHeight: 19,
 			palette: 0, paletteWinter: 1, paletteAutumn: treeAutumnPals[i],
 		},
@@ -3354,7 +3360,9 @@ export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 3
 			stump: sprites.tree_6Stump1,
 			stumpWinter: sprites.tree_6StumpWinter1,
 			trunk: sprites.tree_6Trunk1,
+			trunkWinter: sprites.tree_6Trunk1,
 			crown: sprites.tree_6Crown0_1,
+			crownWinter: sprites.tree_6Crown0_1,
 			webX: -2, webY: 0, spiderHeight: 19,
 			palette: 0, paletteWinter: 1, paletteAutumn: treeAutumnPals[i],
 		},
@@ -3362,7 +3370,9 @@ export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 3
 			stump: sprites.tree_6Stump0,
 			stumpWinter: sprites.tree_6StumpWinter0,
 			trunk: sprites.tree_6Trunk0,
+			trunkWinter: sprites.tree_6Trunk0,
 			crown: sprites.tree_6Crown1_0,
+			crownWinter: sprites.tree_6Crown1_0,
 			webX: 0, webY: -4, spiderHeight: 27,
 			palette: 0, paletteWinter: 1, paletteAutumn: treeAutumnPals[i],
 		},
@@ -3370,7 +3380,9 @@ export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 3
 			stump: sprites.tree_6Stump1,
 			stumpWinter: sprites.tree_6StumpWinter1,
 			trunk: sprites.tree_6Trunk1,
+			trunkWinter: sprites.tree_6Trunk1,
 			crown: sprites.tree_6Crown1_1,
+			crownWinter: sprites.tree_6Crown1_1,
 			webX: -2, webY: -4, spiderHeight: 27,
 			palette: 0, paletteWinter: 1, paletteAutumn: treeAutumnPals[i],
 		},
@@ -3401,7 +3413,13 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
 	cover: rect(-17, -41, 35, 40),
 	variants: [
-		{ stump: sprites.pine_3Stump0, crown: sprites.pine_3Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
+		{ 	
+			stump: sprites.pine_3Stump0,
+			stumpWinter: sprites.pine_3Stump0,
+			crown: sprites.pine_3Crown0_0,
+			crownWinter: sprites.pine_3Crown0_0,
+			palette: 0, paletteAutumn: 1, paletteWinter: 2 
+		},
 	]
 });
 
@@ -3411,7 +3429,13 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 	crownCollider: mixColliderRounded(-17, -4, 38, 18, 6),
 	cover: rect(-23, -68, 46, 70),
 	variants: [
-		{ stump: sprites.pine_4Stump0, crown: sprites.pine_4Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
+		{ 
+			stump: sprites.pine_4Stump0,
+			stumpWinter: sprites.pine_4Stump0,
+			crown: sprites.pine_4Crown0_0,
+			crownWinter: sprites.pine_4Crown0_0,
+			palette: 0, paletteAutumn: 1, paletteWinter: 2
+		},
 	]
 });
 
@@ -3421,7 +3445,13 @@ export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
 	crownCollider: mixColliderRounded(-29, -12, 60, 25, 6),
 	cover: rect(-38, -95, 80, 100),
 	variants: [
-		{ stump: sprites.pine_5Stump0, crown: sprites.pine_5Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
+		{ 
+			stump: sprites.pine_5Stump0,
+			stumpWinter: sprites.pine_5Stump0,
+			crown: sprites.pine_5Crown0_0,
+			crownWinter: sprites.pine_5Crown0_0,
+			palette: 0, paletteAutumn: 1, paletteWinter: 2
+		},
 	]
 });
 
@@ -3437,8 +3467,19 @@ export const [pine] = createTree(n('pine'), 75, 180, 17, {
 	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),
 	cover: rect(-20, -120, 40, 133),
 	variants: [
-		{ stump: sprites.pine_6Stump0, crown: sprites.pine_6Crown0_0, palette: 0, paletteAutumn: 1, paletteWinter: 2 },
-		{ stump: sprites.pine_6Stump0, crown: xmasCrown, palette: 0 },
+		{ 
+			stump: sprites.pine_6Stump0,
+			stumpWinter: sprites.pine_6Stump0,
+			crown: sprites.pine_6Crown0_0,
+			crownWinter: sprites.pine_6Crown0_0,
+			palette: 0, paletteAutumn: 1, paletteWinter: 2
+		},
+		{ 
+			stump: sprites.pine_6Stump0,
+			stumpWinter: sprites.pine_6Stump0,
+			crown: xmasCrown, palette: 0,
+			crownWinter: xmasCrown
+		},
 	]
 });
 
@@ -3448,7 +3489,9 @@ interface TreeVariant {
 	stump: PaletteRenderable;
 	stumpWinter?: PaletteRenderable;
 	trunk?: PaletteRenderable;
+	trunkWinter?: PaletteRenderable;
 	crown: PaletteRenderable;
+	crownWinter: PaletteRenderable;
 	webX?: number;
 	webY?: number;
 	spiderHeight?: number;
@@ -3498,7 +3541,7 @@ function createTree(
 		mixDrawSeasonal({
 			summer: { sprite: v.trunk, dx: offsetX, dy: offsetY, palette: v.palette || 0 },
 			autumn: { sprite: v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
+			winter: { sprite: v.trunkWinter || v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
 		}),
 		trunkCover,
 		mixOrder(2)));
@@ -3507,7 +3550,7 @@ function createTree(
 		mixDrawSeasonal({
 			summer: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.palette || 0 },
 			autumn: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
+			winter: { sprite: v.crownWinter || v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
 				palette: v.paletteWinter || v.palette || 0 },
 		}),
 		crownCollider, crownCover, crownFlags, crownMinimap));
