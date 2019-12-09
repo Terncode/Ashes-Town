@@ -307,9 +307,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				const { x, y, type } = param as { x: number; y: number; type: number; };
 
 				if (
-					isOutsideMap(x, y, this.map) ||
-					!entities.placeableEntities.some(x => x.type === type) ||
-					!hasFlag(this.map.flags, MapFlags.EditableEntities)
+					isOutsideMap(x, y, this.map)
 				) {
 					return saySystem(this.client, `Cannot place object`);
 				}

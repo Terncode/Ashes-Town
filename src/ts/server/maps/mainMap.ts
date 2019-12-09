@@ -21,7 +21,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils'
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth } from '../../common/constants';
+import { tileHeight, tileWidth, MAIN_ENTITY_LIMIT } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1492,7 +1492,8 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
+	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
 
 	// spawns
 
@@ -3220,13 +3221,6 @@ export function createMainMap(world: World): ServerMap {
 	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
 	const boxOfExplosivesTopright = add(entities.boxExplosives(122.1875, 14.09));
 	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
-
-	const boxOfGuns = add(entities.boxGuns(14, 53.75));
-	setEntityName(boxOfGuns, 'Box of guns!');
-	const boxOfMelee = add(entities.boxMelee(15.2, 53.75));
-	setEntityName(boxOfMelee, 'Box of melee weapons!');
-	const boxOfExplosives = add(entities.boxExplosives(16.4, 53.75));
-	setEntityName(boxOfExplosives, 'Box of explosives!');
 
 	if (DEVELOPMENT) {
 		add(entities.tenMm(51, 56)).interact = (_, { pony }) => holdItem(pony, entities.tenMm.type);

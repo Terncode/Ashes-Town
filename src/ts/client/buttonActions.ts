@@ -122,6 +122,7 @@ const actionActions = [
 	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
+	actionButtonAction('switch-campfire', 'Switch campfire to place'),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -335,6 +336,10 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'switch-tile':
 							game.send(server => server.action(Action.SwitchToTileTool));
 							game.changePlaceTile(false);
+							break;
+						case 'switch-campfire':
+							game.send(server => server.action(Action.SwitchCampfireTool));
+							game.changeCampfireEntity(false);
 							break;
 						default:
 							console.log('Action not supported: ', action.action);
@@ -600,6 +605,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'switch-edibles': {
 								const palette = mockPaletteManager.addArray(sprites.drinks_sparklecola1.palettes![0]);
 								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 3, 3);
+								break;
+							}
+							case 'switch-campfire': {
+								const palette = mockPaletteManager.addArray(sprites.campfire.palettes![0]);
+								batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
 								break;
 							}
 							default:

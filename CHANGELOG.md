@@ -1,6 +1,7 @@
 #### v1.11.0 Winter edition
 - Baby it's cold outside
 - Added new xmas music for the season
+- Added being able to add/remove your very own campfire to the island/main maps!
 - Added medical bay to the stable
 - Added bandaged front legs
 - Added two new food items

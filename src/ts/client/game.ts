@@ -24,7 +24,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import { getEntityTypeName, hammer, broom, createAnEntity, saw, placeableEntities, shovel } from '../common/entities';
+import { getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity, saw, placeableEntities, shovel, placeableMapEntities } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -94,6 +94,7 @@ const highlightColor = new Float32Array([2, 2, 2, 0.5]);
 const toggleWallsTool = saw;
 const removeEntitiesTool = broom;
 const placeEntitiesTool = hammer;
+const placeCampfireTool = hammerCampfire;
 const changeTileTool = shovel;
 
 const numpad = [
@@ -1000,17 +1001,32 @@ export class PonyTownGame implements Game {
 					}
 				}
 
+				if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+					if (player.hold === removeEntitiesTool.type) {
+						this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
+					} else if (player.hold === placeCampfireTool.type) {
+						if (!isOutsideMap(hover.x, hover.y, this.map)) {
+							const { type } = placeableMapEntities[this.placeEntity];
+							let { x, y } = hover;
+
+							this.highlightEntity = createAnEntity(type, 0, x, y, {}, this.paletteManager, this);
+						}
+					}
+				}
+
 				if (input.wasPressed(Key.MOUSE_BUTTON1) || input.wasPressed(Key.TOUCH_CLICK)) {
 					const pickedEntities = pickEntities(this.map, hover, shift, this.mod);
 					const pickedEntity = pickedEntities[(pickedEntities.indexOf(this.selected!) + 1) % pickedEntities.length];
 					const holdingRemoveTool = player.hold === removeEntitiesTool.type;
 					const holdingPlaceTool = player.hold === placeEntitiesTool.type;
+					const holdingCampfireTool = player.hold === placeCampfireTool.type;
 					const editableMap = hasFlag(this.map.flags, MapFlags.EditableEntities);
-					const holdingTool = holdingRemoveTool || holdingPlaceTool;
+					const editableCampfire = hasFlag(this.map.flags, MapFlags.EditableEntitiesFire);
+					const holdingTool = holdingRemoveTool || holdingPlaceTool || holdingCampfireTool;
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
-					} else if (pickedEntity && (!holdingTool || !editableMap || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) {
+					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) {
 						if (pickedEntity.type === PONY_TYPE) {
 							this.select(pickedEntity as Pony);
 						} else if (entityInRange(pickedEntity, player)) {
@@ -1033,10 +1049,13 @@ export class PonyTownGame implements Game {
 						server.changeTile(x, y, houseTiles[this.placeTile].type);
 					} else if (player.hold === toggleWallsTool.type && hasFlag(this.map.flags, MapFlags.EditableWalls)) {
 						toggleWall(this, hover);
-					} else if (holdingRemoveTool && this.highlightEntity && editableMap) {
+					} else if (holdingRemoveTool && this.highlightEntity && editableMap && editableCampfire) {
 						const id = this.highlightEntity.id;
 						this.send(server => server.actionParam(Action.RemoveEntity, id));
 					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
+						const { x, y, type } = this.highlightEntity;
+						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
+					} else if (holdingCampfireTool && this.highlightEntity && editableCampfire) {
 						const { x, y, type } = this.highlightEntity;
 						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
 					} else if (this.selected) {
@@ -1076,12 +1095,17 @@ export class PonyTownGame implements Game {
 						if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
 							const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;
 							this.send(server => server.action(action));
+						} else if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+							const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;
+							this.send(server => server.action(action));
 						}
 					} else {
 						if (this.player.hold === placeEntitiesTool.type) {
 							this.changePlaceEntity(input.wheelY < 0);
 						} else if (this.player.hold === changeTileTool.type) {
 							this.changePlaceTile(input.wheelY < 0);
+						} else if (this.player.hold === placeCampfireTool.type) {
+							this.changeCampfireEntity(input.wheelY < 0);
 						}
 					}
 				}
@@ -1773,6 +1797,17 @@ export class PonyTownGame implements Game {
 		}
 
 		const { name } = placeableEntities[this.placeEntity];
+		const total = getSaysTime(name);
+		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
+	}
+	changeCampfireEntity(reverse: boolean) {
+		if (reverse) {
+			this.placeEntity = this.placeEntity === 0 ? (placeableMapEntities.length - 1) : (this.placeEntity - 1);
+		} else {
+			this.placeEntity = (this.placeEntity + 1) % placeableMapEntities.length;
+		}
+
+		const { name } = placeableMapEntities[this.placeEntity];
 		const total = getSaysTime(name);
 		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
 	}
