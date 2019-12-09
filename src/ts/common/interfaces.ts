@@ -46,6 +46,7 @@ export const enum MapFlags {
 	EditableEntities = 2,
 	EditableTiles = 4,
 	EdibleGrass = 8,
+	EditableEntitiesFire = 16,
 }
 
 export const enum NotificationFlags {
@@ -1132,6 +1133,7 @@ export const enum Action {
 	SwitchTool,
 	SwitchToolRev,
 	SwitchToPlaceTool,
+	SwitchCampfireTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,
