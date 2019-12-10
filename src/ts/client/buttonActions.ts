@@ -311,7 +311,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 			case 'action':
 				if (action.sendAction) {
 					game.send(server => server.action(action.sendAction));
-				} else {
+				} else if (BETA) {
 					switch (action.action) {
 						case 'boop':
 							boopAction(game);
@@ -340,6 +340,35 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'switch-campfire':
 							game.send(server => server.action(Action.SwitchCampfireTool));
 							game.changeCampfireEntity(false);
+							break;
+						default:
+							console.log('Action not supported: ', action.action);
+					}
+				} else {
+					switch (action.action) {
+						case 'boop':
+							boopAction(game);
+							break;
+						case 'up':
+							upAction(game);
+							break;
+						case 'down':
+							downAction(game);
+							break;
+						case 'turn-head':
+							turnHeadAction(game);
+							break;
+						case 'switch-entity':
+							game.send(server => server.action(Action.SwitchToPlaceTool));
+							game.changePlaceEntity(false);
+							break;
+						case 'switch-entity-rev':
+							game.send(server => server.action(Action.SwitchToPlaceTool));
+							game.changePlaceEntity(true);
+							break;
+						case 'switch-tile':
+							game.send(server => server.action(Action.SwitchToTileTool));
+							game.changePlaceTile(false);
 							break;
 						default:
 							console.log('Action not supported: ', action.action);
