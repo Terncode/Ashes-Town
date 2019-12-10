@@ -1049,7 +1049,10 @@ export class PonyTownGame implements Game {
 						server.changeTile(x, y, houseTiles[this.placeTile].type);
 					} else if (player.hold === toggleWallsTool.type && hasFlag(this.map.flags, MapFlags.EditableWalls)) {
 						toggleWall(this, hover);
-					} else if (holdingRemoveTool && this.highlightEntity && editableMap && editableCampfire) {
+					} else if (holdingRemoveTool && this.highlightEntity && editableMap) {
+						const id = this.highlightEntity.id;
+						this.send(server => server.actionParam(Action.RemoveEntity, id));
+					} else if (holdingRemoveTool && this.highlightEntity && editableCampfire) {
 						const id = this.highlightEntity.id;
 						this.send(server => server.actionParam(Action.RemoveEntity, id));
 					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
