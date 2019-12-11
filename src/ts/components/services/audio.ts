@@ -14,8 +14,10 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 	switch (map) {
 		case MapType.Island:
 			return [
-				'brotherhood',
-				'desert',
+				...(season !== Season.Winter ? [
+					'brotherhood',
+					'desert',
+				] : []),
 				...(season === Season.Winter ? [
 					'trees-winter',
 					'reindeer-winter',
@@ -58,18 +60,16 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 			];
 		default:
 			return [
-				//'largo',
-				//'musicbox',
-				//'unrest',
-				'guardian',
-				'highpool',
-				'needles',
-				'quartz',
-				'shadows',
-				'temple',
 				'theme',
 				'wanderer',
 				'wastelands',
+				...(season !== Season.Winter ? [
+					'guardian',
+					'highpool',
+					'needles',
+					'quartz',
+					'shadows',
+				] : []),
 				...(season === Season.Winter ? [
 					'xmas-countdown',
 					'xmas-reachingout',
