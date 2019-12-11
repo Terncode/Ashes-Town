@@ -41,13 +41,11 @@ function drawEntities(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, 
 					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
 					if (isOnIceAt(map, entity.x, entity.y, safeZone)) {
 						options.variant = Variant.StaticIce;
-						entity.draw(batch, options);
-						options.variant = Variant.Normal;
 					} else {
 						options.variant = Variant.Static;
-						entity.draw(batch, options);
-						options.variant = Variant.Normal;
 					}
+					entity.draw(batch, options);
+					options.variant = Variant.Normal;
 				} else {
 					entity.draw(batch, options);
 				}

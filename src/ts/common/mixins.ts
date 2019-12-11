@@ -290,6 +290,8 @@ export function mixAnimation(
 		let time = repeat ? Math.random() * 5 : 0;
 		let animation = 0;
 		let lastFrame = 0;
+		let staticVariantPalette: Palette | undefined = undefined;
+		let staticIceVariantPalette: Palette | undefined = undefined;
 
 		const getFrame = (options: DrawOptions) => {
 			let frameNumber = Math.floor(time * fps);
@@ -313,6 +315,16 @@ export function mixAnimation(
 		base.palettes = [];
 		defaultPalette && base.palettes.push(defaultPalette);
 		palette && base.palettes.push(palette);
+
+		if (staticVariant) {
+			staticVariantPalette = createPalette(att(staticVariant.palettes, 0));
+			staticVariantPalette && base.palettes.push(staticVariantPalette);
+		}
+
+		if (staticIceVariant) {
+			staticIceVariantPalette = createPalette(att(staticIceVariant.palettes, 0));
+			staticIceVariantPalette && base.palettes.push(staticIceVariantPalette);
+		}
 
 		base.update = function (delta: number) {
 			time += delta;
@@ -347,12 +359,13 @@ export function mixAnimation(
 
 			batch.translate(-dx, -dy);
 			if (hasFlag(options.variant, Variant.Static) && staticVariant && staticVariant.color) {
-				staticVariant.shadow &&  batch.drawSprite(staticVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
-				batch.drawSprite(staticVariant.color, WHITE,  createPalette(att(staticVariant.palettes, 0)), 0, 0);
-			} else if (hasFlag(options.variant, Variant.StaticIce) && staticIceVariant && staticIceVariant.color
-						&& staticIceVariant.palettes) {
-				staticIceVariant.shadow &&  batch.drawSprite(staticIceVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
-				batch.drawSprite(staticIceVariant.color, WHITE,  createPalette(att(staticIceVariant.palettes, 0)), 0, 0);
+				staticVariant.shadow && batch.drawSprite(staticVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
+					batch.drawSprite(staticVariant.color, WHITE, staticVariantPalette, 0, 0);
+				} else if (hasFlag(options.variant, Variant.StaticIce) && staticIceVariant && staticIceVariant.color &&
+					staticIceVariant.palettes
+				) {
+					staticIceVariant.shadow && batch.drawSprite(staticIceVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
+					batch.drawSprite(staticIceVariant.color, WHITE, staticIceVariantPalette, 0, 0);
 			} else {
 				const frame = getFrame(options);
 				const frameSprite = anim.frames[frame];
