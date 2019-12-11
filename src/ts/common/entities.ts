@@ -325,7 +325,7 @@ mixColliders(
 export const house = registerMix(n('house'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.house, dx: 79, dy: 186, palette: 0 },
-		winter: { sprite: sprites.house_winter, dx: 79, dy: 186, palette: 0 },
+		winter: { sprite: sprites.house_winter, dx: 83, dy: 188, palette: 0 },
 	}),
 	mixColliders(
 		collider(-70, -92, 137, 90, true),
@@ -336,7 +336,11 @@ export const house = registerMix(n('house'),
 	),
 	mixInteract(-35, -49, 32, 49, 3));
 
-export const house_broken = doodad(n('house_broken'), sprites.house_broken, 55, 40, 0,
+export const house_broken = registerMix(n('house_broken'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.house_broken, dx: 55, dy: 40, palette: 0 },
+		winter: { sprite: sprites.house_broken_winter, dx: 55, dy: 40, palette: 0 },
+	}),
 	mixColliders(
 		collider(-55, 0, 15, 70, true),
 		collider(-20, 0, 40, 2, true),
@@ -344,6 +348,10 @@ export const house_broken = doodad(n('house_broken'), sprites.house_broken, 55, 
 	));
 
 export const house_broken_front = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
+	mixDrawSeasonal({
+		summer: { sprite: sprites.house_broken_front, dx: 55, dy: 40, palette: 0 },
+		winter: { sprite: sprites.house_broken_front_winter, dx: 55, dy: 40, palette: 0 },
+	}),
 	mixColliders(
 		collider(-50, -2, 20, 3, true),
 		collider(15, -2, 45, 3, true),
@@ -3405,13 +3413,13 @@ const pine2Options = { sprite: sprites.pine_2, dx: 10, dy: 35 };
 export const pine1 = registerMix(n('pine1'),
 	mixDrawSeasonal({
 		summer: { ...pine1Options, palette: 0 },
-		winter: { ...pine1Options, palette: 1 },
+		winter: { ...pine1Options, palette: 0 },
 	}));
 
 export const pine2 = registerMix(n('pine2'),
 	mixDrawSeasonal({
 		summer: { ...pine2Options, palette: 0 },
-		winter: { ...pine2Options, palette: 1 },
+		winter: { ...pine2Options, palette: 0 },
 	}),
 	mixColliderRounded(-3, -2, 6, 4, 1));
 
