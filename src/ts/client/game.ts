@@ -18,7 +18,7 @@ import {
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, getTile,
-	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap
+	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, isOnPlaceableGround
 } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW } from '../common/colors';
@@ -700,6 +700,7 @@ export class PonyTownGame implements Game {
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
 				this.input.onPressed(Key.F8, () => toggleWalls());
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
+				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
 			}
 
@@ -1005,7 +1006,7 @@ export class PonyTownGame implements Game {
 					if (player.hold === removeEntitiesTool.type) {
 						this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
 					} else if (player.hold === placeCampfireTool.type) {
-						if (!isOutsideMap(hover.x, hover.y, this.map)) {
+						if (!isOutsideMap(hover.x, hover.y, this.map) && !isOnPlaceableGround(hover.x, hover.y, this.map)) {
 							const { type } = placeableMapEntities[this.placeEntity];
 							let { x, y } = hover;
 

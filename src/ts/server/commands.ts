@@ -4,6 +4,7 @@ import {
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, spritebot, cloud, getEntityType, getEntityTypeName } from '../common/entities';
+import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap } from './serverInterfaces';
 import { World } from './world';
@@ -34,6 +35,7 @@ import { swapCharacter } from './characterUtils';
 import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
+import { removeCampfire } from './mapUtils';
 
 export interface CommandContext {
 	world: World;
@@ -147,6 +149,27 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 	}
 
 	return true;
+}
+
+function isMapForEditing(map: ServerMap, client: IClient) {
+	if (map.id === 'house') {
+		saySystem(client, 'Can only be done outside the house');
+		return false;
+	}
+	
+	return true;
+}
+
+function hasCampfire(map: ServerMap, type: number) {
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (entity.type === type) {
+				return entity;
+			}
+		}
+	}
+
+	return undefined;
 }
 
 let interval: any;
@@ -346,6 +369,21 @@ export function createCommands(world: World): Command[] {
 
 			saySystem(client, 'Toolbox restored');
 			client.reporter.systemLog(`Toolbox restored`);
+		}),
+		command(['removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
+			if (!isMapForEditing(client.map, client))
+				return;
+
+			if (hasCampfire(client.map, entities.campfireOn.type) || hasCampfire(client.map, entities.campfireOff.type)) {
+				removeCampfire(world, client.map);
+
+				saySystem(client, 'Campfire removed');
+				client.reporter.systemLog(`Campfire removed`);
+			} else {
+				saySystem(client, 'No campfire to remove');
+				client.reporter.systemLog(`No campfire to remove`);
+			}
+
 		}),
 
 		// supporters

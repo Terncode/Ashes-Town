@@ -148,6 +148,18 @@ export function createDirectionSign(x: number, y: number, config: SignConfig) {
 	return result;
 }
 
+function findEntityByType(map: ServerMap, type: number) {
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (entity.type === type) {
+				return entity;
+			}
+		}
+	}
+
+	return undefined;
+}
+
 const patchTypes = [
 	entities.cloverPatch3, entities.cloverPatch4, entities.cloverPatch5, entities.cloverPatch6, entities.cloverPatch7
 ].map(x => x.type);
@@ -235,6 +247,18 @@ export function positionCap(map: ServerMap) {
 		return position;
 	} else {
 		return randomPosition(map);
+	}
+}
+
+export function removeCampfire(world: World, map: ServerMap) {
+	const campfireOn = findEntityByType(map, entities.campfireOn.type);
+	const campfireOff = findEntityByType(map, entities.campfireOff.type);
+
+	if (campfireOn) {
+		world.removeEntity(campfireOn, map);
+	}
+	if (campfireOff) {
+		world.removeEntity(campfireOff, map);
 	}
 }
 

@@ -578,6 +578,11 @@ export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, d
 	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndex(map, x, y), x, y, depth));
 }
 
+export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {
+	const tile = getTile(map, x, y);
+	return (tile === TileType.Water)
+}
+
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
