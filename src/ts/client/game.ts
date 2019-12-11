@@ -1002,7 +1002,7 @@ export class PonyTownGame implements Game {
 					}
 				}
 
-				if (BETA && hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+				if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
 					if (player.hold === removeEntitiesTool.type) {
 						this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
 					} else if (player.hold === placeCampfireTool.type) {
@@ -1053,13 +1053,13 @@ export class PonyTownGame implements Game {
 					} else if (holdingRemoveTool && this.highlightEntity && editableMap) {
 						const id = this.highlightEntity.id;
 						this.send(server => server.actionParam(Action.RemoveEntity, id));
-					} else if (BETA && holdingRemoveTool && this.highlightEntity && editableCampfire) {
+					} else if (holdingRemoveTool && this.highlightEntity && editableCampfire) {
 						const id = this.highlightEntity.id;
 						this.send(server => server.actionParam(Action.RemoveEntity, id));
 					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
 						const { x, y, type } = this.highlightEntity;
 						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
-					} else if (BETA && holdingCampfireTool && this.highlightEntity && editableCampfire) {
+					} else if (holdingCampfireTool && this.highlightEntity && editableCampfire) {
 						const { x, y, type } = this.highlightEntity;
 						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
 					} else if (this.selected) {
