@@ -3441,8 +3441,8 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 
 export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
-	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
-	crownCollider: mixColliderRounded(-17, -4, 38, 18, 6),
+	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
+	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
 	cover: rect(-23, -68, 46, 70),
 	variants: [
 		{ 
@@ -3458,7 +3458,7 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
 	stumpCollider: mixColliderRounded(-8, -3, 18, 10, 4, stumpsTall),
 	trunkCollider: mixColliderRounded(-8, -3, 18, 10, 4),
-	crownCollider: mixColliderRounded(-29, -12, 60, 25, 6),
+	crownCollider: mixColliderRounded(-10, -10, 20, 20, 6),
 	cover: rect(-38, -95, 80, 100),
 	variants: [
 		{ 
