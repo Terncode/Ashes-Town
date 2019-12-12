@@ -105,7 +105,10 @@ export const CONTRIBUTORS: Contributors[] = [
 	{
 		group: 'PT Programmers',
 		contributors: [
-			{ name: 'Industrialice' },
+			{ 
+				name: 'Industrialice',
+				title: 'Let us have body patterns and continually provides us with fixes and updates <3'
+			},
 		],
 	},
 	{
