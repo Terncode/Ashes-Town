@@ -147,9 +147,11 @@ export const DISCORD_PONY = 'EAlyidplAf/U7f/r9//09vf///9//9QsLzOXp+E2QQJiBLQBPwA
 const SUPPORTER_REWARDS_COMMON = [
 	`In-game supporter tag`,
 	`Supporter chat color`,
+	`Access to pony exports`,
 ];
 
 const SUPPORTER_REWARDS_MORE = [
+	`Access to private Discord chats`,
 	`Early access to new and experimental features`,
 ];
 
