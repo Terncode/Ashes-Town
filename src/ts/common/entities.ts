@@ -537,6 +537,7 @@ export const mango = collectable(n('mango'), sprites.mango, 0, mixPickable(31, 4
 export const candyCane1 = collectable(n('candy-cane-1'), sprites.candy_cane_1, 0, mixPickable(31, 46)); // horizontal
 export const candyCane2 = collectable(n('candy-cane-2'), sprites.candy_cane_2, 0, mixPickable(31, 49)); // vertical
 export const cookie = collectable(n('cookie'), sprites.cookie, 0, mixPickable(31, 46));
+export const candy = collectable(n('candy'), sprites.candy, 0, mixPickable(30, 51));
 export const cookiePony = collectable(n('cookie-pony'), sprites.cookie_pony, 0, mixPickable(30, 45));
 
 export const cookieTable = doodad(n('cookie-table'), sprites.cookie_table_1, 13, 28, 0,
@@ -792,9 +793,6 @@ export const neon3 = registerMix(n('neon-3'),
 	mixLightSprite(sprites.light_neon_2_3, WHITE, -31, 77),
 	mixNeonLight);
 	//mixColliderRounded(-7, -4, 16, 4, 1));
-
-export const candy = doodad(n('candy'), sprites.candy, 4, 2, 0,
-	mixInteract(-6, -6, 13, 13, 1.5));
 
 const eggInteractive = mixInteract(-6, -6, 13, 13, 1.5);
 
