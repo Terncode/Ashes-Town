@@ -2199,7 +2199,7 @@ export const enum RadroachAnimation {
 const radroachStill = [8];
 const radroachWalk = [8, 9, 10];
 const radroachHeadIdle = [0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0];
-const radroachWingsIdle = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, ...repeat(0, 0, 0, 1, 1, 1)];
+const radroachWingsIdle = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, ...repeat(30, 0)];
 
 export const radroach = registerMix(n('radroach'),
 	mixAnimation(sprites.radroach, 14, 13, 11, {
@@ -2207,23 +2207,23 @@ export const radroach = registerMix(n('radroach'),
 	}),
 	mixFlags(EntityFlags.Movable));
 
-	//vaultkitty
+	//stablekitty
 
-	export const enum VaultkittyAnimation {
+	export const enum StableKittyAnimation {
 		Still = 0,
 		Idle = 1,
 		Walk = 2,
 		Run = 3,
 	}
 	
-	const vaultkittyStill = [0];
-	const vaultkittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0];
-	const vaultkittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
-	const vaultkittyRun = [8, 9, 10, 11];
+	const stableKittyStill = [0];
+	const stableKittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
+	const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
+	const stableKittyRun = [8, 9, 10, 11];
 	
-	export const vaultkitty = registerMix(n('vaultkitty'),
-		mixAnimation(sprites.vaultkitty, 14, 8, 15, {
-			animations: [vaultkittyStill, vaultkittyIdle, vaultkittyWalk, vaultkittyRun],
+	export const stableKitty = registerMix(n('stableKitty'),
+		mixAnimation(sprites.stablekitty, 14, 8, 15, {
+			animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
 		}),
 		mixFlags(EntityFlags.Movable));
 
