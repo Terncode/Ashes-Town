@@ -340,6 +340,24 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
 		hatOffset = zeroPoint;
 	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
+	hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 36) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 37) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 38) {
+		hatOffset = zeroPoint;
+	}
 
 
 
@@ -829,12 +847,18 @@ export function drawHead(
 	const skipTopAndFrontMane30 = info.headAccessory !== undefined && info.headAccessory.type === 30;
 	const skipTopAndFrontMane31 = info.headAccessory !== undefined && info.headAccessory.type === 31;
 	const skipTopAndFrontMane32 = info.headAccessory !== undefined && info.headAccessory.type === 32;
+	const skipTopAndFrontMane33 = info.headAccessory !== undefined && info.headAccessory.type === 33;
+	const skipTopAndFrontMane34 = info.headAccessory !== undefined && info.headAccessory.type === 34;
+	const skipTopAndFrontMane35 = info.headAccessory !== undefined && info.headAccessory.type === 35;
+	const skipTopAndFrontMane36 = info.headAccessory !== undefined && info.headAccessory.type === 36;
+	const skipTopAndFrontMane37 = info.headAccessory !== undefined && info.headAccessory.type === 37;
+	const skipTopAndFrontMane38 = info.headAccessory !== undefined && info.headAccessory.type === 38;
 
 	if (draw(options, NoDraw.FrontMane) || !skipTopAndFrontMane30 ) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32) {
+	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32 && !skipTopAndFrontMane33 && !skipTopAndFrontMane34 && !skipTopAndFrontMane35 && !skipTopAndFrontMane36 && !skipTopAndFrontMane37 && !skipTopAndFrontMane38) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 

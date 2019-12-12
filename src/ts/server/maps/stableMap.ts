@@ -9,7 +9,7 @@ import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../comm
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { OvermareAnimation, doorseyeAnimation, stableDoorAnimation } from '../../common/entities';
+import { OvermareAnimation, stableDoorAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
@@ -50,27 +50,27 @@ function addSeasonalObjects(holiday: Holiday) {
 
 	if (isHalloween) {
 		//doorseye
-		const addDoorseye = (x: number, y: number) => {
-			const entity = add(entities.halo_doorseye(x, y));
-			let delay = 30;
+	//	const addDoorseye = (x: number, y: number) => {
+	//		const entity = add(entities.halo_doorseye(x, y));
+	//		let delay = 30;
 
-			entity.serverUpdate = delta => {
-				delay -= delta;
+	//		entity.serverUpdate = delta => {
+		//		delay -= delta;
 
-				if (delay < 0) {
-					const rand = Math.random();
+		//		if (delay < 0) {
+		//			const rand = Math.random();
 
-					if (rand < 0.1) {
-						setEntityAnimation(entity, doorseyeAnimation.Closed);
-						delay = random(30, 80, true);
-					} else {
-						setEntityAnimation(entity, doorseyeAnimation.Opening);
-						delay = random(5, 10, true);
-					}
-				}
-			};
-		};
-		addDoorseye(36.5, 28);
+		//			if (rand < 0.1) {
+		//				setEntityAnimation(entity, doorseyeAnimation.Closed);
+			//			delay = random(30, 80, true);
+		//			} else {
+			//			setEntityAnimation(entity, doorseyeAnimation.Opening);
+		//				delay = random(5, 10, true);
+			//		}
+			//	}
+			//};
+		//};
+		//addDoorseye(36.5, 28);
 
 		add(entities.halo_stableElevatorBroken(19.5, 34));
 		add(entities.halo_stableElevatorBlood (19.03125, 33.61));
@@ -241,9 +241,9 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSingleNoCover (28.5, 34));
 	add(entities.stableWallTop (25, 34));
 	add(entities.stableWallSingle (29.5, 35));
-	add(entities.stableWallSide (29, 35.08));
+	add(entities.stableWallSide (29, 35.041666666666664));
+	add(entities.stableWallMiddleCenterBottom (28.875, 36.5));
 	add(entities.stableWallSide (29, 34.08));
-	add(entities.stableWallSideShort (29, 36));
 	add(entities.stableWallTopShort (27, 34));
 	add(entities.stableWallTopShort (28, 34));
 	add(entities.stableWallTop (31, 35));
@@ -276,11 +276,15 @@ addStableDoor(37.5, 35);
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableDoorOpen2 (27.5, 43));
 	add(entities.stableWallSide (29, 43.08));
-	add(entities.stableWallTop (26, 43));
 	add(entities.stableWallTopShort (30, 43));
 	add(entities.stableWallTopShort (31, 43));
+	add(entities.stableWallTopShort (31, 43));
+	add(entities.stableWallTopShort (25, 43));
+	add(entities.stableWallTopShort (27, 43));
 	add(entities.stableWallTopShort (28, 43));
-	add(entities.stableWallMiddleBottom (29, 43));
+	add(entities.stableWallMiddleTop (26, 43));
+	add(entities.stableWallTopCenter (28.5, 43.083333333333336));
+	add(entities.stableWallMiddleCenterTop (29.375, 42.583333333333336));
 	add(entities.stableWallSide (29, 46.08));
 	add(entities.stableWallSide (26, 46));
 	add(entities.stableWallSideNoCollider (26, 43.08));
@@ -288,8 +292,10 @@ addStableDoor(37.5, 35);
 	add(entities.stableWall (37.5, 45));
 	add(entities.stableWallSingle (39.5, 45));
 	add(entities.stableWallSingle (32.5, 45));
-	add(entities.stableWallSide (32, 43.08));
-	add(entities.stableWallSide (32, 45.08));
+	add(entities.stableWallSideNoCollider (32, 43.08));
+	add(entities.stableWallSideNoCollider (32, 45.08));
+	add(entities.stableWallSideShort (32, 44));
+	add(entities.stableWallSideShort (32, 45));
 	add(entities.stableWallTop (34, 45));
 	add(entities.stableWallTop (37, 45));
 	add(entities.stableWallTopShort (39, 45));

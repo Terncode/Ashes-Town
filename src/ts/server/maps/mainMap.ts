@@ -2686,18 +2686,26 @@ export function createMainMap(world: World): ServerMap {
 
 	//graves
 
-	add(entities.grave(85.5, 34.4));
-	add(entities.grave(1.375, 7));
+	//add(entities.grave(85.5, 34.4));
+	//add(entities.grave(1.375, 7));
 	add(entities.rose(1.1875, 7.2));
-	add(entities.grave(30, 155));
-	add(entities.grave(31.5, 155));
-	add(entities.grave(33, 155));
-	add(entities.grave(95.6, 82));
+	//add(entities.grave(30, 155));
+	//add(entities.grave(31.5, 155));
+	//add(entities.grave(33, 155));
+	//add(entities.grave(95.6, 82));
 	add(entities.deadPony(96.5625, 82.45));
 	add(entities.bloodwall3(96.625, 82.375));
 	add(entities.lilMac(96.375, 83));
 	add(entities.shells7(96.7, 83));
-	add(entities.grave(156.2, 47));
+	//add(entities.grave(156.2, 47));
+	
+	add(entities.gravesnow(85.5, 34.4));
+	add(entities.gravesnow(1.375, 7));
+	add(entities.gravesnow(30, 155));
+	add(entities.gravesnow(31.5, 155));
+	add(entities.gravesnow(33, 155));
+	add(entities.gravesnow(95.6, 82));
+	add(entities.gravesnow(156.2, 47));
 
 	//campfires
 	add(entities.campfire(34, 7));
@@ -2740,7 +2748,7 @@ export function createMainMap(world: World): ServerMap {
 	//ashesxmas
 	add(entities.cruxi1(135.75, 66.625));
 	add(entities.cruxi1(113.8, 40.5));
-	add(entities.cruxi2(54.78125, 135.25)); //raidcamp
+	add(entities.cruxi1(54.78125, 135.25)); //raidcamp, replaced cruxi2 with cruxi1 for xmas
 	add(entities.cruxi2(93.625, 95.5));
 
 
@@ -3301,6 +3309,17 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.polelamp(72, 127.05));
 
 		add(entities.polebroken(74, 127));
+
+		add(entities.snowpony1(76, 140));
+		add(entities.snowpony2(78, 140));
+		add(entities.snowpony3(80, 140));
+		add(entities.snowpony4(82, 140));
+		add(entities.snowpony5(84, 140));
+		add(entities.snowpony6(86, 140));
+		add(entities.snowpony7(88, 140));
+		add(entities.snowpony8(90, 140));
+		add(entities.snowpony9(92, 140));
+		
 	
 	}
 
