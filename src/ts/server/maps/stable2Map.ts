@@ -83,7 +83,6 @@ export function createStable2Map(world: World): ServerMap {
 			}
 		}
 	};
-	addStableDoor(16.5, 22);
 	addStableDoor(29.5, 22);
 	addStableDoor(39.5, 22);
 	addStableDoor(8.5, 38);
@@ -91,6 +90,12 @@ export function createStable2Map(world: World): ServerMap {
 	addStableDoor(38.5, 38);
 	addStableDoor(47.5, 38);
 	addStableDoor(43.5, 15);
+
+	const addStableDoorOpen = (x: number, y: number) => {
+		const entity = add(entities.stableDoor(x, y));
+		setEntityAnimation(entity, stableDoorAnimation.Open);
+	};
+	addStableDoorOpen(16.5, 22);
 
 	//walls
 	add(entities.stableWallSecurityNoCover (38.625, 10));

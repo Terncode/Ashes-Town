@@ -2848,11 +2848,13 @@ export const enum stableDoorAnimation {
 	Closing = 0,
 	Opening = 1,
 	Closed = 2,
+	Open = 3,
 }
 
 const stableDoorClosing = [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 0];
 const stableDoorOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 const stableDoorClosed = [0];
+const stableDoorOpen = [28];
 
 export const stableDoor = registerMix(n('stableDoor'),
 	//mixCover(-48, -72, 96, 72),
@@ -2864,7 +2866,7 @@ export const stableDoor = registerMix(n('stableDoor'),
 	),
 	mixAnimation(sprites.stable_door, 26, 48, 72, {
 		repeat: false,
-		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed ]
+		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed, stableDoorOpen ]
 	}
 	));
 
