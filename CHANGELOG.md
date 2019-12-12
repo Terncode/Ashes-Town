@@ -1,18 +1,29 @@
 #### v1.11.0 Winter edition
 - Baby it's cold outside
 - Added new xmas music for the season
-- Added being able to add/remove your very own campfire to the island/main maps!
+- Added new trees and fixed up old ones for the season
+- Added christmas decorations to the stable
+- Added body patterns!
+- Added Patreon
+- Added back imports and exports (exports is donator only)
+- Improved some of the stable walls
+- Added stable kitty :3
+- Added new posters
 - Added medical bay to the stable
-- Added bandaged front legs
-- Added two new food items
-- Added edible item switching action button
 - Added pickable edibles to cafestand
 - Added new house decorations
+- Added two new food items
+- Added edible item switching action button
+- Added motorcycle helmet, explorer hood, power armor helmet, pilot helmet and its goggled variant
+- Added kevlar vest chest accessory
+- Added metallic wings
+- Added bandaged front legs
 - Added legs extra tab to editor
-- Added motorcycle helmet, explorer hood, power armor helmet, pilot helmet and its goggled variant 
 - Moved Pip-bucks and the glove to the new legs extra tab
 - Made items on stable tables pickable
+- Updated the <code>help</code> tab to include how to open the stable doors
 - Fixed small water pool in cave not glowing
+- Fixed social tag not updating when swapping characters
 
 #### v1.10.2
 - Updated the rules, please read them!
