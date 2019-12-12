@@ -100,6 +100,14 @@ export const CONTRIBUTORS: Contributors[] = [
 				name: 'Hikikomori#1204',
 				title: 'Tables'
 			},
+			{
+				name: 'ClothierEdward',
+				title: 'Stable painting'
+			},
+			{
+				name: 'RiverSpirits',
+				title: 'Static prosthetic limbs'
+			},
 		],
 	},
 	{
