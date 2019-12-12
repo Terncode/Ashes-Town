@@ -165,6 +165,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(77.38, 18.17));
 		add(entities.deadPony(64.22, 5.63));
 
+		if (!isWinter) {
 		add(entities.cloverPatch4(43.94, 116.83));
 		add(entities.cloverPatch4(51.00, 116.29));
 		add(entities.cloverPatch4(60.47, 117.92));
@@ -223,7 +224,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cloverPatch3(126.94, 97.04));
 		add(entities.cloverPatch7(149.22, 81.13));
 		add(entities.cloverPatch6(157.34, 74.00));
-
+		}
 
 	if (isAutumn) {
 		add(entities.leafpileStickRed(151.19, 98.60));
