@@ -122,7 +122,7 @@ const actionActions = [
 	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
-	actionButtonAction('switch-campfire', 'Switch campfire to place'),
+	//actionButtonAction('switch-campfire', 'Switch campfire to place'),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -150,7 +150,7 @@ const commandActions = [
 	commandButtonAction('/caps', '🍀'),
 	commandButtonAction('/toys', '🎅'),
 	commandButtonAction('/eggs', '🥚'),
-	commandButtonAction('/removecampfire', '🔥'),
+	//commandButtonAction('/removecampfire', '🔥'),
 ];
 
 const additionalActionsActions = [
