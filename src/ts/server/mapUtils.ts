@@ -16,7 +16,7 @@ import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
-import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, VaultkittyAnimation } from '../common/entities';
+import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, StableKittyAnimation } from '../common/entities';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -413,16 +413,13 @@ export function createRadroach(waypoints: Point[]) {
 };
 
 
-//vaultkitty 
-export function createVaultkitty(waypoints: Point[]) {
+//stableKitty 
+export function createstableKitty(waypoints: Point[]) {
 	const { x, y } = waypoints[0];
-	const entity = entities.vaultkitty(x, y) as ServerEntity;
-	const vaultkittySpeedWalk = 1;
-//	const vaultkittySpeedRun = 2;
+	const entity = entities.stableKitty(x, y) as ServerEntity;
+	const stableKittySpeedWalk = 1;
+//	const stableKittySpeedRun = 2;
 
-//fix kitty teleporting
-//fix kitty walking in one spot
-//fix idle looping too much
 //decerase chances for kitty to start walking and increase for it to start idle animation
 //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
@@ -441,30 +438,24 @@ export function createVaultkitty(waypoints: Point[]) {
 			const rand = Math.random();
 			updateEntityVelocity(entity, 0, 0, now);
 
-			if (rand < 0.7) {
-				setEntityAnimation(entity, VaultkittyAnimation.Idle);
-				sleepUntil = now + 2;
-			} else if (rand < 0.2) {
-				setEntityAnimation(entity, VaultkittyAnimation.Walk);
-				sleepUntil = now + 2;
-//			} else if (rand < 0.6) {
-//				setEntityAnimation(entity, VaultkittyAnimation.Run);
-//				sleepUntil = now + 2;
+			if (rand < 0.3) {
+				setEntityAnimation(entity, StableKittyAnimation.Idle);
+				sleepUntil = now + 4;
 			} else if (rand < 0.6) {
-				setEntityAnimation(entity, VaultkittyAnimation.Still);
+				setEntityAnimation(entity, StableKittyAnimation.Still);
 				sleepUntil = now + 2;
 			} else {
 				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, VaultkittyAnimation.Still);
+				setEntityAnimation(entity, StableKittyAnimation.Still);
 				sleepUntil = now + random(0.2, 2, true);
 			}
 		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -vaultkittySpeedWalk : vaultkittySpeedWalk);
-			const vy = reachedY ? 0 : (y < entity.y ? -vaultkittySpeedWalk : vaultkittySpeedWalk);
+			const vx = reachedX ? 0 : (x < entity.x ? -stableKittySpeedWalk : stableKittySpeedWalk);
+			const vy = reachedY ? 0 : (y < entity.y ? -stableKittySpeedWalk : stableKittySpeedWalk);
 
 			if (entity.vx !== vx || entity.vy !== vy) {
 				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, VaultkittyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				setEntityAnimation(entity, StableKittyAnimation.Walk, vx === 0 ? undefined : vx > 0);
 			}
 		}
 	}

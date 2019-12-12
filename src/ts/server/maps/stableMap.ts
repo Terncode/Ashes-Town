@@ -3,10 +3,10 @@ import { pathTo } from '../paths';
 import { random } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createVaultkitty } from '../mapUtils';
+import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../common/interfaces';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation, doorseyeAnimation, stableDoorAnimation } from '../../common/entities';
@@ -28,10 +28,6 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
-
-function addEntities(entities: ServerEntity[]) {
-	return entities.map(add);
-}
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
@@ -372,16 +368,6 @@ addStableDoor(37.5, 35);
 
 	//vending
 	add(entities.vendingSparkle(30.46875, 28.5));
-
-	//vaultkitty
-	addEntities(createVaultkitty([
-		point(23, 36),
-		point(23, 38),
-		point(20, 37),
-		point(27, 35),
-		point(21, 39),
-		point(25, 38),
-	]));
 
 	updateMainMapSeason(world.holiday);
 

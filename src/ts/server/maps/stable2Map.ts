@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -11,11 +11,16 @@ import { give } from '../controllerUtils';
 import { setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
+import { point } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
 export function createStable2Map(world: World): ServerMap {
 	const map = createServerMap('stable2', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
+
+	function addEntities(entities: ServerEntity[]) {
+		return entities.map(add);
+	}
 
 	map.spawnArea = rect(27, 39, 1, 1);
 	map.tilesLocked = true;
@@ -643,6 +648,42 @@ export function createStable2Map(world: World): ServerMap {
 	//signs
 	add(entities.stabletec (19, 10.041666666666666));
 	add(entities.stabletec (34, 22.041666666666668));
+
+	//stableKitty
+	addEntities(createstableKitty([
+		point(4.75, 12),
+		point(4.75, 17),
+		point(7.375, 15.7),
+		point(8.5, 15),
+		point(12.59, 10.5),
+		point(23, 10.5),
+		point(24, 14.75),
+		point(18, 14.75),
+		point(16.5, 21),
+		point(16.5, 24),
+		point(32, 27),
+		point(21, 26),
+		point(12, 27),
+		point(9, 34),
+		point(11.5, 36.5),
+		point(18.25, 33),
+		point(31, 33),
+		point(34, 30),
+		point(34.5, 34),
+		point(42, 33),
+		point(44, 36.5),
+		point(51, 33),
+		point(44, 33),
+		point(42, 25),
+		point(39.5, 22.25),
+		point(33, 26),
+		point(25, 22.25),
+		point(16.5, 22.25),
+		point(16, 20),
+		point(4, 18.5),
+		point(4.5, 17),
+		point(4.75, 12),
+	]));
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
