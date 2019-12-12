@@ -605,7 +605,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'switch-edibles': {
 								const palette = mockPaletteManager.addArray(sprites.drinks_sparklecola1.palettes![0]);
-								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 3, 3);
+								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 4, 2);
 								break;
 							}
 							case 'switch-campfire': {
