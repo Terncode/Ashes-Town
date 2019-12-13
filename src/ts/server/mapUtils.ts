@@ -446,7 +446,7 @@ export function createstableKitty(waypoints: Point[]) {
 				sleepUntil = now + 2;
 			} else {
 				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, StableKittyAnimation.Still);
+				setEntityAnimation(entity, StableKittyAnimation.Idle);
 				sleepUntil = now + random(0.2, 2, true);
 			}
 		} else {
