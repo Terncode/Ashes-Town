@@ -57,6 +57,7 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 		case MapType.Stable:
 			return [
 				'stable-ambient',
+				'stable-ambient',
 			];
 		default:
 			return [
