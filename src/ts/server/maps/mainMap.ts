@@ -2651,27 +2651,27 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider2x1(46.5625, 5.42));
 
 	//cages
-	//add(entities.cage3(91.79, 92.95));
+	add(entities.cage3(91.79, 92.95));
 
-	//add(entities.cage3(131.09375, 149.666666666667));
+	add(entities.cage3(131.09375, 149.666666666667));
 
-	//add(entities.cage1(48.4, 135.9));
-	//add(entities.cage1top(48.4, 136.291666666667));
+	add(entities.cage1(48.4, 135.9));
+	add(entities.cage1top(48.4, 136.291666666667));
 
-	//add(entities.cage1(47.4, 136.8));
-	//add(entities.cage1top(47.4, 137.24));
+	add(entities.cage1(47.4, 136.8));
+	add(entities.cage1top(47.4, 137.24));
 
-	//add(entities.cage1(56, 135.7));
-	//add(entities.cage1top(56, 136.1));
+	add(entities.cage1(56, 135.7));
+	add(entities.cage1top(56, 136.1));
 
-	//add(entities.cage2(54, 134));
-	//add(entities.cage2top(54, 134.25));
+	add(entities.cage2new(54, 134));
+	add(entities.cage2newtop(54, 134.916666666667));
 
-	//add(entities.cage2(55.5, 142));
-	//add(entities.cage2top(55.5, 142.25));
+	add(entities.cage2new(55.5, 142));
+	add(entities.cage2newtop(55.5, 142.916666666667));
 
-	//add(entities.cage2(47.8, 142.5));
-	//add(entities.cage2top(47.8, 142.75));
+	add(entities.cage2new(47.8, 142));
+	add(entities.cage2newtop(47.8, 142.916666666667));
 
 	//bomb
 

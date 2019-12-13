@@ -451,6 +451,7 @@ export const enum InteractAction {
 	GiveMelee,
 	GiveExplosives,
 	GiveEdibles,
+	GiveMedical,
 	GiveTestsss,
 }
 
@@ -1141,6 +1142,7 @@ export const enum Action {
 	SwitchMisc,
 	SwitchExplosives,
 	SwitchEdibles,
+	SwitchMedical,
 }
 
 export const enum InfoFlags {

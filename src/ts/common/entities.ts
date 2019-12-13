@@ -542,7 +542,7 @@ export const candyCane1 = collectable(n('candy-cane-1'), sprites.candy_cane_1, 0
 export const candyCane2 = collectable(n('candy-cane-2'), sprites.candy_cane_2, 0, mixPickable(31, 49)); // vertical
 export const cookie = collectable(n('cookie'), sprites.cookie, 0, mixPickable(31, 46));
 export const candy = collectable(n('candy'), sprites.candy, 0, mixPickable(30, 51));
-export const candy1 = collectable(n('candy1'), sprites.candy1, 0, mixPickable(31, 42));
+export const candy1 = collectable(n('candy1'), sprites.candy1, 0, mixPickable(31, 45));
 export const cookiePony = collectable(n('cookie-pony'), sprites.cookie_pony, 0, mixPickable(30, 45));
 
 export const cookieTable = doodad(n('cookie-table'), sprites.cookie_table_1, 13, 28, 0,
@@ -1269,6 +1269,11 @@ export const cabinet1 = doodad(n('cabinet1'), sprites.cabinet_1, 25, 81, 0, mixC
 export const cabinet2 = doodad(n('cabinet2'), sprites.cabinet_2, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
 export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
 
+export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medical1, 26, 49, 0,
+	...boxParts,
+	mixColliderRect(-25, 0, 51, 12),
+	mixInteractAction(InteractAction.GiveMedical));
+
 export const medicalcabinet1 = doodad(n('medicalcabinet1'), sprites.cabinet_medical1, 26, 49, 0, mixColliderRect(-25, 0, 51, 12));
 
 export const cabinetoffice1tall = doodad(n('cabinetoffice1tall'), sprites.locker_cabinet1, 10, 44, 0, mixColliderRect(-9, 2, 19, 8));
@@ -1479,7 +1484,11 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 	mixColliderRounded(-10, -8, 22, 8, 3, false),
 	skullMinimap);
 
-	export const skull8 = doodad(n('skull-8'), sprites.skull_8, 9, 11, 0,
+	export const skull8 = registerMix(n('skull-8'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.skull_8, dx: 9, dy: 11, palette: 0 },
+		winter: { sprite: sprites.skull_8_winter, dx: 9, dy: 11, palette: 0 },
+	}),
 	mixColliderRounded(-10, -8, 22, 8, 3, false),
 	skullMinimap);
 
@@ -1489,7 +1498,10 @@ export const well = doodad(n('well'), sprites.well, 30, 67, 0,
 	mixColliderRect(-26, -20, 54, 30));
 
 export const bomb = registerMix(n('bomb'),
-	mixDraw(sprites.bomb, 29, 80),
+mixDrawSeasonal({
+	summer: { sprite: sprites.bomb, dx: 29, dy: 80, palette: 0 },
+	winter: { sprite: sprites.bomb_winter, dx: 29, dy: 80, palette: 0 },
+}),
 	mixColliderRounded(-30, -3, 62, 14, 5));
 
 // water rocks
@@ -1724,8 +1736,19 @@ export const cruxi1 = registerMix(n('cruxi1'),
 	}),
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
-export const deadPony2 = doodad(n('deadPony2'), sprites.deadpony_2, 11, 8, 0, mixColliderRounded(-9, -3, 20, 6, 5));
-export const cruxi2 = doodad(n('cruxi2'), sprites.deadpony_4, 25, 58, 0, mixColliderRounded(-25, -6, 52, 8, 5));
+export const deadPony2 = registerMix(n('dead-pony-2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.deadpony_2, dx: 11, dy: 8, palette: 0 },
+		winter: { sprite: sprites.deadpony_2_winter, dx: 11, dy: 8, palette: 0 },
+	}),
+	mixColliderRounded(-10, -2, 52, 8, 5));
+
+export const cruxi2 = registerMix(n('cruxi2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.deadpony_4, dx: 25, dy: 58, palette: 0 },
+		winter: { sprite: sprites.deadpony_4_winter, dx: 25, dy: 58, palette: 0 },
+	}),
+	mixColliderRounded(-25, -6, 52, 8, 5));
 
 //blood
 export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0);
@@ -3022,9 +3045,27 @@ export const posterWoodenboardTall = doodad(n('poster-woodenboard-Tall'), sprite
 	mixFlags(EntityFlags.StaticY),
 	mixCover(-18, -22, 48, 30));
 
+//medical items
+export const syringered = collectable(n('syringe-red'), sprites.syringe_red, 0, mixPickable(29, 43));
+export const syringeblue = collectable(n('syringe-blue'), sprites.syringe_blue, 0, mixPickable(29, 43));
+export const syringegreen = collectable(n('syringe-green'), sprites.syringe_green, 0, mixPickable(29, 43));
+export const syringeorange = collectable(n('syringe-orange'), sprites.syringe_orange, 0, mixPickable(29, 43));
 
-	
+export const potionred = collectable(n('potion-red'), sprites.potions_red, 0, mixPickable(29, 46));
+export const potiongreen = collectable(n('potion-green'), sprites.potions_green, 0, mixPickable(29, 46));
+export const potionpurple = collectable(n('potion-purple'), sprites.potions_purple, 0, mixPickable(29, 46));
+export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_magenta, 0, mixPickable(29, 46));
+export const potionorange = collectable(n('potion-orange'), sprites.potions_orange, 0, mixPickable(29, 46));
 
+export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 48));
+
+export const sink1 = doodad(n('sink1'), sprites.sink, 9, 17, 0, mixColliderRounded(-5, 0, 17, 16, 6));
+
+
+
+export const medicalCabinetItems = [
+	syringered, syringeorange, syringeblue, syringegreen, potionred, potionorange, potionmagenta, potionpurple, potiongreen, clipboardheld,
+];
 
 //food
 export const bowl1 = doodad(n('bowl1'), sprites.food_bowl1, 0, 18, 0);
@@ -3048,7 +3089,7 @@ export const tablefan1 = doodad(n('tablefan1'), sprites.testing_tablefan1, 5, 14
 export const tablefan1tall = doodad(n('tablefan1tall'), sprites.testing_tablefan1, 5, 34, 0);
 export const teapot1 = doodad(n('teapot1'), sprites.testing_teapot1, 6, 10, 0);
 export const teapot1tall = doodad(n('teapot1tall'), sprites.testing_teapot1, 6, 25, 0);
-export const flowerpot1 = doodad(n('flowerpot1'), sprites.testing_flowerpot1, 5, 39, 0);
+export const flowerpot1 = doodad(n('flowerpot1'), sprites.testing_flowerpot1, 5, 19, 0);
 export const flowerpot1tall = doodad(n('flowerpot1-tall'), sprites.testing_flowerpot1, 5, 75, 0);
 
 // misc dec
@@ -3684,7 +3725,8 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: cabinet1.type, name: 'Wooden cabinet (1)' },
 	{ type: cabinet2.type, name: 'Wooden cabinet (2)' },
 	{ type: cabinet3.type, name: 'Wooden cabinet (3)' },
-	{ type: stool1.type, name: 'Bar stool' },
+	{ type: stool1.type, name: 'Bar stool 1' },
+	{ type: stool2.type, name: 'Bar stool 2' },
 	{ type: tvBig.type, name: 'Big TV' },
 	{ type: tvSmall.type, name: 'Small TV' },
 	{ type: monitorForward.type, name: 'Monitor' },
@@ -3704,6 +3746,8 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: jackoOff.type, name: `Jack-o'-lantern (unlit)` },
 	{ type: jackoLanternOn.type, name: `Skull Lantern (lit)` },
 	{ type: jackoLanternOff.type, name: `Skull Lantern (unlit)` },
+	{ type: campfireOn.type, name: 'Campfire (lit)' },
+	{ type: campfireOff.type, name: 'Campfire (unlit)' },
 	{ type: crate1A.type, name: 'Large crate' },
 	{ type: crate3A.type, name: 'Small crate' },
 	{ type: crate2A.type, name: 'Lockbox' },
@@ -3770,20 +3814,21 @@ export const placeableEntities: { type: number; name: string; }[] = [
 	{ type: lemonade1.type, name: 'Lemonade' },
 	{ type: whiskey1.type, name: 'Whiskey' },
 	{ type: toilet1.type, name: 'Toilet' },
+	{ type: sink1.type, name: 'Sink' },
 	{ type: posterHardworkTall.type, name: 'Poster: Hardwork' },
 	{ type: posterPeaceTall.type, name: 'Poster: Peace' },
 	{ type: posterPinkieTall.type, name: 'Poster: Pinkie Pie' },
 	{ type: posterTwilightTall.type, name: 'Poster: Twilight' },
 	{ type: posterVictoryTall.type, name: 'Poster: Victory 1' },
 	{ type: posterVictory2Tall.type, name: 'Poster: Victory 2' },
-	{ type: posterSafe.type, name: 'Poster: Safe' },
+	{ type: posterSafeTall.type, name: 'Poster: Safe' },
 //	{ type: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
 ];
 
-export const placeableMapEntities: { type: number; name: string; }[] = [
-	{ type: campfireOn.type, name: 'Campfire (lit)' },
-	{ type: campfireOff.type, name: 'Campfire (unlit)' },
-];
+//export const placeableMapEntities: { type: number; name: string; }[] = [
+//	{ type: campfireOn.type, name: 'Campfire (lit)' },
+//	{ type: campfireOff.type, name: 'Campfire (unlit)' },
+//];
 
 export const fruits = [
 	apple, apple2, appleGreen, appleGreen2, orange, pear, banana,

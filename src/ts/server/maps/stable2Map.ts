@@ -515,6 +515,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.posterWoodenboardTallSecurity (42.9375, 15.041666666666666));
 	add(entities.cabinetoffice1tall (44.53125, 15.041666666666666));
 	add(entities.stableWallMiddleCenterBottom (44.875, 17.75));
+	add(entities.stableWallMiddleCenterBottom (12.875, 42.75));
 	add(entities.stableWallSide (45, 17.041666666666668));
 	add(entities.stableWallSide (52, 17.041666666666668));
 	add(entities.cctvscreen (46.0625, 10.041666666666666));
@@ -573,7 +574,7 @@ add(entities.tablefan1tall (41.46875, 15.166666666666666));
 	add(entities.stablemedicalstand1 (6, 39.25));
 	add(entities.stablemedicalstand2 (6.03125, 38.0416666666667));
 	add(entities.stablemedicalstand3 (3.125, 39.25));
-	add(entities.medicalcabinet1 (16.625, 38.125));
+	add(entities.medicalCabinet (16.625, 38.125));
 	//add(entities.cccccccccccccccccccccc (aaaaaaaaa, bbbbbbbbbbbbb));
 	//add(entities.cccccccccccccccccccccc (aaaaaaaaa, bbbbbbbbbbbbb));
 	//add(entities.cccccccccccccccccccccc (aaaaaaaaa, bbbbbbbbbbbbb));

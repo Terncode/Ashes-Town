@@ -343,6 +343,7 @@ const meleeTypes = entities.melee.map(f => f.type);
 const explosivesTypes = entities.explosives.map(f => f.type);
 const miscTypes = entities.misc.map(f => f.type);
 const ediblesTypes = entities.edibles.map(f => f.type);
+const medicalTypes = entities.medicalCabinetItems.map(f => f.type);
 const testsssTypes = entities.testsss.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
@@ -408,6 +409,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveEdibles: {
 					const index = ediblesTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, ediblesTypes[index % ediblesTypes.length]);
+					break;
+				}
+				case InteractAction.GiveMedical: {
+					const index = medicalTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, medicalTypes[index % medicalTypes.length]);
 					break;
 				}
 				case InteractAction.GiveTestsss: {

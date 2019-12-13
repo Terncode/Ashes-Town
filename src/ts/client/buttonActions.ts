@@ -338,10 +338,10 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							game.send(server => server.action(Action.SwitchToTileTool));
 							game.changePlaceTile(false);
 							break;
-						case 'switch-campfire':
-							game.send(server => server.action(Action.SwitchCampfireTool));
-							game.changeCampfireEntity(false);
-							break;
+						//case 'switch-campfire':
+						//	game.send(server => server.action(Action.SwitchCampfireTool));
+						//	game.changeCampfireEntity(false);
+						//	break;
 						default:
 							console.log('Action not supported: ', action.action);
 					}
@@ -608,11 +608,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 4, 2);
 								break;
 							}
-							case 'switch-campfire': {
-								const palette = mockPaletteManager.addArray(sprites.campfire.palettes![0]);
-								batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
-								break;
-							}
+							//case 'switch-campfire': {
+							//	const palette = mockPaletteManager.addArray(sprites.campfire.palettes![0]);
+							//	batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
+							//	break;
+							//}
 							default:
 								throw new Error(`Invalid action: ${action.action}`);
 						}
