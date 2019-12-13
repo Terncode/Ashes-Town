@@ -3057,9 +3057,9 @@ export const potionpurple = collectable(n('potion-purple'), sprites.potions_purp
 export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_magenta, 0, mixPickable(29, 46));
 export const potionorange = collectable(n('potion-orange'), sprites.potions_orange, 0, mixPickable(29, 46));
 
-export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 48));
+export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 49));
 
-export const sink1 = doodad(n('sink1'), sprites.sink, 9, 17, 0, mixColliderRounded(-5, 0, 17, 16, 6));
+export const sink1 = doodad(n('sink1'), sprites.sink, 14, 30, 0, mixColliderRounded(-5, 0, 17, 8, 6));
 
 
 
