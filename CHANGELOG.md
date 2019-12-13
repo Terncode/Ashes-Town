@@ -1,3 +1,9 @@
+#### v1.11.1
+- Fixed Patreon supporters not getting their rewards in game
+- Fixed sink in house items not being positioned properly
+- Fixed various issues with the stable kitty (we're on good terms now)
+- Patreon and Discord are now log-in only
+
 #### v1.11.0 A Nuclear Winter Wonderland!
 - Baby it's cold outside
 - Added new xmas music for the season
@@ -6,7 +12,6 @@
 - Added body patterns!
 - Added Patreon
 - Added back imports and exports (exports is Patreon-supporter only)
-- Improved some of the stable walls
 - Added stable kitty :3
 - Added new food items
 - Added new posters
@@ -15,7 +20,6 @@
 - Added pickable potions and syringes to medical bay cabinet
 - Added pickable edibles to cafestand
 - Added new house decorations
-- Added two new food items
 - Added edible item switching action button
 - Added neck fur accessory
 - Added power armor helmet, motorcycle helmet, explorer hood, goggled pilot hat, pilot helmet and its goggled variant 
@@ -24,7 +28,7 @@
 - Added prosthetic wings
 - Added bandaged front legs
 - Added legs extra tab to editor
-- Moved Pip-bucks and the glove to the new legs extra tab
+- Moved Pip-bucks to the new legs extra tab
 - Made items on stable tables pickable
 - Improved some of the stable walls
 - Updated the <code>help</code> tab to include how to open the stable doors
