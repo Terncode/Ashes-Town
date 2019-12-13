@@ -1,8 +1,8 @@
 #### v1.11.0 A Nuclear Winter Wonderland!
 - Baby it's cold outside
 - Added new xmas music for the season
-- Added new trees and fixed up old ones for the season
-- Added christmas decorations to the stable
+- Added new trees
+- Added christmas decorations
 - Added body patterns!
 - Added Patreon
 - Added back imports and exports (exports is Patreon-supporter only)
@@ -10,6 +10,7 @@
 - Added stable kitty :3
 - Added new food items
 - Added new posters
+- Added security room to the stable
 - Added medical bay to the stable
 - Added pickable potions and syringes to medical bay cabinet
 - Added pickable edibles to cafestand
