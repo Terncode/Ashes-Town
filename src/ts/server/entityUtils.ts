@@ -24,6 +24,7 @@ export function setEntityName(entity: ServerEntity, name: string) {
 	entity.name = name;
 	entity.nameBad = name !== filterName(name);
 	entity.encodedName = encodeString(name)!;
+	return entity;
 }
 
 export function getEntityName(entity: ServerEntity, client: IClient) {

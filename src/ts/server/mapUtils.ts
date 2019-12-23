@@ -17,6 +17,7 @@ import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, StableKittyAnimation } from '../common/entities';
+import { vec2 } from 'gl-matrix';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -263,206 +264,349 @@ export function removeCampfire(world: World, map: ServerMap) {
 }
 
 export function createBunny(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const entity = entities.bunny(x, y) as ServerEntity;
-	const bunnySpeed = 2;
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-
-	entity.serverUpdate = (_delta, now) => {
-		if (sleepUntil > now)
-			return;
-
-		const { x, y } = waypoints[waypoint];
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
-
-			if (rand < 0.1) {
-				setEntityAnimation(entity, BunnyAnimation.Clean);
-				sleepUntil = now + 2;
-			} else if (rand < 0.2) {
-				setEntityAnimation(entity, BunnyAnimation.Look);
-				sleepUntil = now + 2;
-			} else if (rand < 0.3) {
-				setEntityAnimation(entity, BunnyAnimation.Blink);
-				sleepUntil = now + 2;
-			} else if (rand < 0.6) {
-				setEntityAnimation(entity, BunnyAnimation.Sit);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, BunnyAnimation.Sit);
-				sleepUntil = now + random(0.2, 2, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -bunnySpeed : bunnySpeed);
-			const vy = reachedY ? 0 : (y < entity.y ? -bunnySpeed : bunnySpeed);
-
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, BunnyAnimation.Walk, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-
-	if (DEVELOPMENT && false) {
-		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
-	} else {
-		return [entity];
-	}
+    if (!waypoints.length) {
+        console.error('bunny empty waypoints');
+        return [entities.bunny(0, 0) as ServerEntity];
+    }
+ 
+    const createBunnyAt = function(waypoint: number) {
+        const { x, y } = waypoints[waypoint];
+ 
+        const entity = entities.bunny(x, y) as ServerEntity;
+        const bunnySpeed = 2;
+ 
+        let sleepUntil = 0;
+ 
+        entity.serverUpdate = (_delta, now) => {
+            if (sleepUntil > now)
+                return;
+ 
+            const { x, y } = waypoints[waypoint];
+            const reachedX = Math.abs(entity.x - x) < 0.2;
+            const reachedY = Math.abs(entity.y - y) < 0.2;
+ 
+            if (reachedX && reachedY) {
+                const rand = Math.random();
+                updateEntityVelocity(entity, 0, 0, now);
+ 
+                if (rand < 0.1) {
+                    setEntityAnimation(entity, BunnyAnimation.Clean);
+                    sleepUntil = now + 2;
+                } else if (rand < 0.2) {
+                    setEntityAnimation(entity, BunnyAnimation.Look);
+                    sleepUntil = now + 2;
+                } else if (rand < 0.3) {
+                    setEntityAnimation(entity, BunnyAnimation.Blink);
+                    sleepUntil = now + 2;
+                } else if (rand < 0.6) {
+                    setEntityAnimation(entity, BunnyAnimation.Sit);
+                    sleepUntil = now + 2;
+                } else {
+                    waypoint = (waypoint + 1) % waypoints.length;
+                    setEntityAnimation(entity, BunnyAnimation.Sit);
+                    sleepUntil = now + random(0.2, 2, true);
+                }
+            } else {
+                const vx = reachedX ? 0 : (x < entity.x ? -bunnySpeed : bunnySpeed);
+                const vy = reachedY ? 0 : (y < entity.y ? -bunnySpeed : bunnySpeed);
+ 
+                if (entity.vx !== vx || entity.vy !== vy) {
+                    updateEntityVelocity(entity, vx, vy, now);
+                    setEntityAnimation(entity, BunnyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+                }
+            }
+        };
+ 
+        return entity;
+    };
+ 
+    if (false && DEVELOPMENT && waypoints.length) {
+        const step = 0.15;
+        const routePoles: ServerEntity[] = [];
+        const vecTo = function(from: Point, to: Point): vec2 {
+            return vec2.fromValues(to.x - from.x, to.y - from.y);
+        };
+        const connectPoints = function(fromIndex: number, toIndex: number) {
+            const from = waypoints[fromIndex];
+            const to = waypoints[toIndex];
+            const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
+            routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
+            const vec = vecTo(from, to);
+            const normalized = vec2.create();
+            vec2.normalize(normalized, vec);
+            vec2.scale(normalized, normalized, step);
+            while (vec2.length(vec) > step * 1.5) {
+                vec2.subtract(vec, vec, normalized);
+                const interim = vec2.fromValues(from.x, from.y);
+                vec2.add(interim, interim, vec);
+                routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
+            }
+        };
+        const bunnies: ServerEntity[] = [];
+        for (let i = 0; i < waypoints.length - 1; ++i) {
+            connectPoints(i, i + 1);
+            bunnies.push(createBunnyAt(i));
+        }
+        connectPoints(waypoints.length - 1, 0);
+        return [...bunnies, ...routePoles];
+    } else {
+        return [createBunnyAt(0)];
+    }
 }
 
 export function createBloatSprite(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const entity = entities.bloatSprite(x, y) as ServerEntity;
-	const spriteSpeed = 2;
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-
-	entity.serverUpdate = (_delta, now) => {
-		if (sleepUntil > now)
-			return;
-
-		const { x, y } = waypoints[waypoint];
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
-
-			if (rand < 1) {
-				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, bloatSpriteAnimation.Flying);
-				sleepUntil = now + random(0.2, 2, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -spriteSpeed : spriteSpeed);
-			const vy = reachedY ? 0 : (y < entity.y ? -spriteSpeed : spriteSpeed);
-
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-
-	if (DEVELOPMENT && false) {
-		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
-	} else {
-		return [entity];
+	if (!waypoints.length) {
+        console.error('bunny empty waypoints');
+        return [entities.bunny(0, 0) as ServerEntity];
 	}
+
+	const createBloatSpriteAt = function(waypoint: number) {
+        const { x, y } = waypoints[waypoint];
+ 
+        const entity = entities.bloatSprite(x, y) as ServerEntity;
+		const spriteSpeed = 2;
+
+		let sleepUntil = 0;
+ 
+        entity.serverUpdate = (_delta, now) => {
+            if (sleepUntil > now)
+                return;
+ 
+            const { x, y } = waypoints[waypoint];
+            const reachedX = Math.abs(entity.x - x) < 0.2;
+            const reachedY = Math.abs(entity.y - y) < 0.2;
+ 
+            if (reachedX && reachedY) {
+                const rand = Math.random();
+                updateEntityVelocity(entity, 0, 0, now);
+
+				if (rand < 1) {
+					waypoint = (waypoint + 1) % waypoints.length;
+					setEntityAnimation(entity, bloatSpriteAnimation.Flying);
+					sleepUntil = now + random(0.2, 2, true);
+				}
+			} else {
+				const vx = reachedX ? 0 : (x < entity.x ? -spriteSpeed : spriteSpeed);
+				const vy = reachedY ? 0 : (y < entity.y ? -spriteSpeed : spriteSpeed);
+
+				if (entity.vx !== vx || entity.vy !== vy) {
+					updateEntityVelocity(entity, vx, vy, now);
+					setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
+				}
+			}
+		};
+ 
+        return entity;
+    };
+
+	if (false && DEVELOPMENT && waypoints.length) {
+        const step = 0.15;
+        const routePoles: ServerEntity[] = [];
+        const vecTo = function(from: Point, to: Point): vec2 {
+            return vec2.fromValues(to.x - from.x, to.y - from.y);
+        };
+        const connectPoints = function(fromIndex: number, toIndex: number) {
+            const from = waypoints[fromIndex];
+            const to = waypoints[toIndex];
+            const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
+            routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
+            const vec = vecTo(from, to);
+            const normalized = vec2.create();
+            vec2.normalize(normalized, vec);
+            vec2.scale(normalized, normalized, step);
+            while (vec2.length(vec) > step * 1.5) {
+                vec2.subtract(vec, vec, normalized);
+                const interim = vec2.fromValues(from.x, from.y);
+                vec2.add(interim, interim, vec);
+                routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
+            }
+        };
+        const bunnies: ServerEntity[] = [];
+        for (let i = 0; i < waypoints.length - 1; ++i) {
+            connectPoints(i, i + 1);
+            bunnies.push(createBloatSpriteAt(i));
+        }
+        connectPoints(waypoints.length - 1, 0);
+        return [...bunnies, ...routePoles];
+    } else {
+        return [createBloatSpriteAt(0)];
+    }
 }
 
 export function createRadroach(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const entity = entities.radroach(x, y) as ServerEntity;
-	const roachSpeed = 2;
+	if (!waypoints.length) {
+        console.error('bunny empty waypoints');
+        return [entities.bunny(0, 0) as ServerEntity];
+	}
 
-	let waypoint = 0;
-	let sleepUntil = 0;
+	const createRadroachAt = function(waypoint: number) {
+        const { x, y } = waypoints[waypoint];
+		const entity = entities.radroach(x, y) as ServerEntity;
+		const roachSpeed = 2;
 
-	entity.serverUpdate = (_delta, now) => {
-		if (sleepUntil > now)
-			return;
+		let sleepUntil = 0;
 
-		const { x, y } = waypoints[waypoint];
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
+		entity.serverUpdate = (_delta, now) => {
+			if (sleepUntil > now)
+				return;
 
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
+			const { x, y } = waypoints[waypoint];
+			const reachedX = Math.abs(entity.x - x) < 0.2;
+			const reachedY = Math.abs(entity.y - y) < 0.2;
 
-			if (rand < 0.1) {
-				setEntityAnimation(entity, RadroachAnimation.WingsIdle);
-				sleepUntil = now + 2;
-			} else if (rand < 0.3) {
-				setEntityAnimation(entity, RadroachAnimation.HeadIdle);
-				sleepUntil = now + 2;
-			} else if (rand < 0.6) {
-				setEntityAnimation(entity, RadroachAnimation.Still);
-				sleepUntil = now + 2;
+			if (reachedX && reachedY) {
+				const rand = Math.random();
+				updateEntityVelocity(entity, 0, 0, now);
+
+				if (rand < 0.1) {
+					setEntityAnimation(entity, RadroachAnimation.WingsIdle);
+					sleepUntil = now + 2;
+				} else if (rand < 0.3) {
+					setEntityAnimation(entity, RadroachAnimation.HeadIdle);
+					sleepUntil = now + 2;
+				} else if (rand < 0.6) {
+					setEntityAnimation(entity, RadroachAnimation.Still);
+					sleepUntil = now + 2;
+				} else {
+					waypoint = (waypoint + 1) % waypoints.length;
+					setEntityAnimation(entity, RadroachAnimation.Still);
+					sleepUntil = now + random(0.2, 2, true);
+				}
 			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, RadroachAnimation.Still);
-				sleepUntil = now + random(0.2, 2, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -roachSpeed : roachSpeed);
-			const vy = reachedY ? 0 : (y < entity.y ? -roachSpeed : roachSpeed);
+				const vx = reachedX ? 0 : (x < entity.x ? -roachSpeed : roachSpeed);
+				const vy = reachedY ? 0 : (y < entity.y ? -roachSpeed : roachSpeed);
 
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, RadroachAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				if (entity.vx !== vx || entity.vy !== vy) {
+					updateEntityVelocity(entity, vx, vy, now);
+					setEntityAnimation(entity, RadroachAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				}
 			}
-		}
+		};
+ 
+		return entity;
 	};
 
-	if (DEVELOPMENT && false) {
-		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
-	} else {
-		return [entity];
-	}
-};
+	if (false && DEVELOPMENT && waypoints.length) {
+        const step = 0.15;
+        const routePoles: ServerEntity[] = [];
+        const vecTo = function(from: Point, to: Point): vec2 {
+            return vec2.fromValues(to.x - from.x, to.y - from.y);
+        };
+        const connectPoints = function(fromIndex: number, toIndex: number) {
+            const from = waypoints[fromIndex];
+            const to = waypoints[toIndex];
+            const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
+            routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
+            const vec = vecTo(from, to);
+            const normalized = vec2.create();
+            vec2.normalize(normalized, vec);
+            vec2.scale(normalized, normalized, step);
+            while (vec2.length(vec) > step * 1.5) {
+                vec2.subtract(vec, vec, normalized);
+                const interim = vec2.fromValues(from.x, from.y);
+                vec2.add(interim, interim, vec);
+                routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
+            }
+        };
+        const bunnies: ServerEntity[] = [];
+        for (let i = 0; i < waypoints.length - 1; ++i) {
+            connectPoints(i, i + 1);
+            bunnies.push(createRadroachAt(i));
+        }
+        connectPoints(waypoints.length - 1, 0);
+        return [...bunnies, ...routePoles];
+    } else {
+        return [createRadroachAt(0)];
+    }
+}
 
 
 //stableKitty 
 export function createstableKitty(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const entity = entities.stableKitty(x, y) as ServerEntity;
-	const stableKittySpeedWalk = 1;
-//	const stableKittySpeedRun = 2;
+	if (!waypoints.length) {
+        console.error('bunny empty waypoints');
+        return [entities.bunny(0, 0) as ServerEntity];
+	}
+
+	const createstableKittyAt = function(waypoint: number) {
+        const { x, y } = waypoints[waypoint];
+		const entity = entities.stableKitty(x, y) as ServerEntity;
+		const stableKittySpeedWalk = 1;
+//		const stableKittySpeedRun = 2;
 
 //decerase chances for kitty to start walking and increase for it to start idle animation
 //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
-	let waypoint = 0;
-	let sleepUntil = 0;
+		let sleepUntil = 0;
 
-	entity.serverUpdate = (_delta, now) => {
-		if (sleepUntil > now)
-			return;
+		entity.serverUpdate = (_delta, now) => {
+			if (sleepUntil > now)
+				return;
 
-		const { x, y } = waypoints[waypoint];
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
+			const { x, y } = waypoints[waypoint];
+			const reachedX = Math.abs(entity.x - x) < 0.2;
+			const reachedY = Math.abs(entity.y - y) < 0.2;
 
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
+			if (reachedX && reachedY) {
+				const rand = Math.random();
+				updateEntityVelocity(entity, 0, 0, now);
 
-			if (rand < 0.3) {
-				setEntityAnimation(entity, StableKittyAnimation.Idle);
-				sleepUntil = now + 4;
-			} else if (rand < 0.6) {
-				setEntityAnimation(entity, StableKittyAnimation.Still);
-				sleepUntil = now + 2;
+				if (rand < 0.3) {
+					setEntityAnimation(entity, StableKittyAnimation.Idle);
+					sleepUntil = now + 4;
+				} else if (rand < 0.6) {
+					setEntityAnimation(entity, StableKittyAnimation.Still);
+					sleepUntil = now + 2;
+				} else {
+					waypoint = (waypoint + 1) % waypoints.length;
+					setEntityAnimation(entity, StableKittyAnimation.Idle);
+					sleepUntil = now + random(0.2, 2, true);
+				}
 			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				setEntityAnimation(entity, StableKittyAnimation.Idle);
-				sleepUntil = now + random(0.2, 2, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -stableKittySpeedWalk : stableKittySpeedWalk);
-			const vy = reachedY ? 0 : (y < entity.y ? -stableKittySpeedWalk : stableKittySpeedWalk);
+				const vx = reachedX ? 0 : (x < entity.x ? -stableKittySpeedWalk : stableKittySpeedWalk);
+				const vy = reachedY ? 0 : (y < entity.y ? -stableKittySpeedWalk : stableKittySpeedWalk);
 
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, StableKittyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				if (entity.vx !== vx || entity.vy !== vy) {
+					updateEntityVelocity(entity, vx, vy, now);
+					setEntityAnimation(entity, StableKittyAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				}
 			}
-		}
-	}
-	if (DEVELOPMENT && false) {
-		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
-	} else {
-		return [entity];
-	}
-};
+		};
+ 
+		return entity;
+	};
+
+	if (false && DEVELOPMENT && waypoints.length) {
+        const step = 0.15;
+        const routePoles: ServerEntity[] = [];
+        const vecTo = function(from: Point, to: Point): vec2 {
+            return vec2.fromValues(to.x - from.x, to.y - from.y);
+        };
+        const connectPoints = function(fromIndex: number, toIndex: number) {
+            const from = waypoints[fromIndex];
+            const to = waypoints[toIndex];
+            const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
+            routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
+            const vec = vecTo(from, to);
+            const normalized = vec2.create();
+            vec2.normalize(normalized, vec);
+            vec2.scale(normalized, normalized, step);
+            while (vec2.length(vec) > step * 1.5) {
+                vec2.subtract(vec, vec, normalized);
+                const interim = vec2.fromValues(from.x, from.y);
+                vec2.add(interim, interim, vec);
+                routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
+            }
+        };
+        const bunnies: ServerEntity[] = [];
+        for (let i = 0; i < waypoints.length - 1; ++i) {
+            connectPoints(i, i + 1);
+            bunnies.push(createstableKittyAt(i));
+        }
+        connectPoints(waypoints.length - 1, 0);
+        return [...bunnies, ...routePoles];
+    } else {
+        return [createstableKittyAt(0)];
+    }
+}
 
