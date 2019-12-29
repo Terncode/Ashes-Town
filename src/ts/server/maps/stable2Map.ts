@@ -546,14 +546,14 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cctvscreen (46.0625, 10.041666666666666));
 	add(entities.cctvscreenscan (46.15625, 10.083333333333334));
 		
-		add(entities.stableWallMiddleSideRight (52, 17));
-		add(entities.stableWallMiddleSideLeft (45, 17));
-		add(entities.stableWallTop (47, 17));
-		add(entities.stableWallTop (50, 17));
+	add(entities.stableWallMiddleSideRight (52, 17));
+	add(entities.stableWallMiddleSideLeft (45, 17));
+	add(entities.stableWallTop (47, 17));
+	add(entities.stableWallTop (50, 17));
 	
-		add(entities.stableWall (46.5, 17));
-		add(entities.stableWallSingle (51.5, 17));
-		add(entities.stableWallSingle (37.5, 15));
+	add(entities.stableWall (46.5, 17));
+	add(entities.stableWallSingle (51.5, 17));
+	add(entities.stableWallSingle (37.5, 15));
 	
 	add(entities.stablesecuritystand1 (41.78125, 16.666666666666668));
 	add(entities.stablesecuritystand2 (40.78125, 15.083333333333334));
@@ -564,20 +564,20 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.locker2metal (51.53125, 10.416666666666666));
 
 
-add(entities.locker1metalside (51.53125, 10.958333333333334));
-add(entities.locker1metalside (51.53125, 11.833333333333334));
-add(entities.locker1metalside (51.53125, 12.708333333333334));
-add(entities.locker1metalside (51.53125, 13.583333333333334));
-add(entities.locker1metalside (51.53125, 14.458333333333334));
-add(entities.locker1metalside (51.53125, 15.333333333333334));
+	add(entities.locker1metalside (51.53125, 10.958333333333334));
+	add(entities.locker1metalside (51.53125, 11.833333333333334));
+	add(entities.locker1metalside (51.53125, 12.708333333333334));
+	add(entities.locker1metalside (51.53125, 13.583333333333334));
+	add(entities.locker1metalside (51.53125, 14.458333333333334));
+	add(entities.locker1metalside (51.53125, 15.333333333333334));
 
-add(entities.locker1metalside (45.4375, 12.708333333333334));
-add(entities.locker1metalside (45.4375, 13.583333333333334));
-add(entities.locker1metalside (45.4375, 14.458333333333334));
-add(entities.locker1metalside (45.4375, 15.333333333333334));
+	add(entities.locker1metalside (45.4375, 12.708333333333334));
+	add(entities.locker1metalside (45.4375, 13.583333333333334));
+	add(entities.locker1metalside (45.4375, 14.458333333333334));
+	add(entities.locker1metalside (45.4375, 15.333333333333334));
 
-add(entities.muffin1tall (51.34375, 10.458333333333334));
-add(entities.tablefan1tall (41.46875, 15.166666666666666));
+	add(entities.muffin1tall (51.34375, 10.458333333333334));
+	add(entities.tablefan1tall (41.46875, 15.166666666666666));
 	
 	//add(entities.cccccccccccccccccccccc (aaaaaaaaa, bbbbbbbbbbbbb));
 
@@ -652,17 +652,17 @@ add(entities.tablefan1tall (41.46875, 15.166666666666666));
 	add(entities.cage2newtop (27.625, 15.6666666666667));
 
 	//lights
-	add(entities.neonOff (6, 10.125));
-	add(entities.neonOff (15, 10.125));
+	add(entities.neon1 (6, 10.125));
+	add(entities.neon1 (15, 10.125));
 	add(entities.neon1 (16.5, 38.125));
 	add(entities.neon1 (17, 32.041666666666664));
 	add(entities.neonOff (23, 10.125));
 	add(entities.neon1 (23.5, 38.125));
 	add(entities.neon1 (26, 22.125));
 	add(entities.neon1 (27.5, 32.041666666666664));
-	add(entities.neonOff (29, 10.125));
+	add(entities.neon1 (29, 10.125));
 	add(entities.neon1 (31.5, 38.125));
-	add(entities.neonOff (34, 10.125));
+	add(entities.neon1 (34, 10.125));
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
