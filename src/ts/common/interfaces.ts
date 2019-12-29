@@ -453,6 +453,7 @@ export const enum InteractAction {
 	GiveEdibles,
 	GiveMedical,
 	GiveTestsss,
+	GiveXmasweapons,
 }
 
 export interface EntityPart {

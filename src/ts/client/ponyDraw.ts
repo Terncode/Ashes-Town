@@ -358,6 +358,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.headAccessory !== undefined && info.headAccessory.type === 38) {
 		hatOffset = zeroPoint;
 	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 39) {
+		hatOffset = zeroPoint;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
+		hatOffset = zeroPoint;
+	}
 
 
 
@@ -640,8 +646,37 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
 		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 36) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 39) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
+		if (options.extra && draw(options, NoDraw.Behind)) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		}
+		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	}
-
 	batch.restore();
 
 	if (swimming) {
@@ -710,6 +745,38 @@ export function drawHead(
 	if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
 		extraX = 0;
 		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
+		extraX = 0;
+		extraY = 4;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
+		extraX = 0;
+		extraY = 4;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
+		extraX = 0;
+		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 36) {
+		extraX = 0;
+		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 37) {
+		extraX = 0;
+		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 38) {
+		extraX = 0;
+		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 39) {
+		extraX = 0;
+		extraY = 5;
+	}
+	if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
+		extraX = 0;
+		extraY = 2;
 	}
 
 	if (toy !== undefined) {
@@ -853,12 +920,14 @@ export function drawHead(
 	const skipTopAndFrontMane36 = info.headAccessory !== undefined && info.headAccessory.type === 36;
 	const skipTopAndFrontMane37 = info.headAccessory !== undefined && info.headAccessory.type === 37;
 	const skipTopAndFrontMane38 = info.headAccessory !== undefined && info.headAccessory.type === 38;
+	const skipTopAndFrontMane39 = info.headAccessory !== undefined && info.headAccessory.type === 39;
+	const skipTopAndFrontMane40 = info.headAccessory !== undefined && info.headAccessory.type === 40;
 
 	if (draw(options, NoDraw.FrontMane) || !skipTopAndFrontMane30 ) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32 && !skipTopAndFrontMane33 && !skipTopAndFrontMane34 && !skipTopAndFrontMane35 && !skipTopAndFrontMane36 && !skipTopAndFrontMane37 && !skipTopAndFrontMane38) {
+	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32 && !skipTopAndFrontMane33 && !skipTopAndFrontMane34 && !skipTopAndFrontMane35 && !skipTopAndFrontMane36 && !skipTopAndFrontMane37 && !skipTopAndFrontMane38 && !skipTopAndFrontMane39 && !skipTopAndFrontMane40) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 

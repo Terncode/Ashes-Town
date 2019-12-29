@@ -15,7 +15,7 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1new.json'), 'utf8'));
 
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
@@ -24,7 +24,7 @@ export function createStableMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor1', rect(19, 35, 1, 1));
+	map.spawns.set('stableFloor1', rect(19, 34.5, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
@@ -363,10 +363,14 @@ addStableDoor(37.5, 35);
 
 	//neon lights
 
+	//elevator
+	add(entities.elevatorFloor (19.5, 31.75));
+	add(entities.elevatorTop (19.5, 33.6666666666667));
+
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
-	add(entities.triggerHouseDoor(19.5, 34.333333333333336)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
+	add(entities.triggerHouseDoor(19.5, 32.25)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
@@ -374,6 +378,11 @@ addStableDoor(37.5, 35);
 
 	//vending
 	add(entities.vendingSparkle(30.46875, 28.5));
+
+	//xmas pile
+	const boxOfXmasWeapons = add(entities.boxXmasweapons(30, 32));
+		setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
+
 
 	updateMainMapSeason(world.holiday);
 

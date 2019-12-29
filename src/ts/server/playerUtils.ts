@@ -345,6 +345,7 @@ const miscTypes = entities.misc.map(f => f.type);
 const ediblesTypes = entities.edibles.map(f => f.type);
 const medicalTypes = entities.medicalCabinetItems.map(f => f.type);
 const testsssTypes = entities.testsss.map(f => f.type);
+const xmasweaponsTypes = entities.xmasweapons.map(f => f.type);
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -419,6 +420,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveTestsss: {
 					const index = testsssTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, testsssTypes[index % testsssTypes.length]);
+					break;
+				}
+				case InteractAction.GiveXmasweapons: {
+					const index = xmasweaponsTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, xmasweaponsTypes[index % xmasweaponsTypes.length]);
 					break;
 				}
 

@@ -432,7 +432,81 @@ export function createCommands(world: World): Command[] {
 			teleportTo(client, x, y);
 		}),
 
-		// admin
+		//down the slide, here we go, wohooooo!
+		
+		command(['give_baseballbat'], '', '', ({ }, client, _, __, ___) => {
+			holdItem(client.pony, entities.baseballbat.type); }),
+			command(['give_baton'], '', '', ({ }, client, _, __, ___) => {
+				holdItem(client.pony, entities.baton.type); }),
+				command(['give_bottle'], '', '', ({ }, client, _, __, ___) => {
+					holdItem(client.pony, entities.wepBottle.type); }),
+					command(['give_combatKnife'], '', '', ({ }, client, _, __, ___) => {
+						holdItem(client.pony, entities.combatKnife.type); }),
+						command(['give_combatknife2'], '', '', ({ }, client, _, __, ___) => {
+							holdItem(client.pony, entities.combatKnifeBlood.type); }),
+							command(['give_crowbar'], '', '', ({ }, client, _, __, ___) => {
+								holdItem(client.pony, entities.crowbar.type); }),
+								command(['give_katana'], '', '', ({ }, client, _, __, ___) => {
+									holdItem(client.pony, entities.katana.type); }),
+									command(['give_knife'], '', '', ({ }, client, _, __, ___) => {
+										holdItem(client.pony, entities.knife.type); }),
+										command(['give_knifespear'], '', '', ({ }, client, _, __, ___) => {
+											holdItem(client.pony, entities.knifeSpear.type); }),
+											command(['give_nukasign'], '', '', ({ }, client, _, __, ___) => {
+												holdItem(client.pony, entities.nukaSign.type); }),
+												command(['give_sparklesign'], '', '', ({ }, client, _, __, ___) => {
+													holdItem(client.pony, entities.sparkleSign.type); }),
+													command(['give_stopsign'], '', '', ({ }, client, _, __, ___) => {
+														holdItem(client.pony, entities.stopsign.type); }),
+														command(['give_razor'], '', '', ({ }, client, _, __, ___) => {
+															holdItem(client.pony, entities.razor.type); }),
+															command(['give_machete1'], '', '', ({ }, client, _, __, ___) => {
+																holdItem(client.pony, entities.machetev1.type); }),
+																command(['give_machete2'], '', '', ({ }, client, _, __, ___) => {
+																	holdItem(client.pony, entities.machetev2.type); }),
+																	command(['give_fireaxe'], '', '', ({ }, client, _, __, ___) => {
+																		holdItem(client.pony, entities.fireaxe.type); }),
+																		command(['give_baseballbat1'], '', '', ({ }, client, _, __, ___) => {
+																			holdItem(client.pony, entities.baseballbat1.type); }),
+																			command(['give_baseballbat2'], '', '', ({ }, client, _, __, ___) => {
+																				holdItem(client.pony, entities.baseballbat2.type); }),
+																				command(['give_board1'], '', '', ({ }, client, _, __, ___) => {
+																					holdItem(client.pony, entities.board1.type); }),
+																					command(['give_board2'], '', '', ({ }, client, _, __, ___) => {
+																						holdItem(client.pony, entities.board2.type); }),
+																						command(['give_cleaver'], '', '', ({ }, client, _, __, ___) => {
+																							holdItem(client.pony, entities.cleaver.type); }),
+																							command(['give_golfclub'], '', '', ({ }, client, _, __, ___) => {
+																								holdItem(client.pony, entities.golfclub.type); }),
+																								command(['give_hatchet1'], '', '', ({ }, client, _, __, ___) => {
+																									holdItem(client.pony, entities.hatchet1.type); }),
+																									command(['give_hatchet2'], '', '', ({ }, client, _, __, ___) => {
+																										holdItem(client.pony, entities.hatchet2.type); }),
+																										command(['give_hockeystick'], '', '', ({ }, client, _, __, ___) => {
+																											holdItem(client.pony, entities.hockeystick.type); }),
+																											command(['give_pan1'], '', '', ({ }, client, _, __, ___) => {
+																												holdItem(client.pony, entities.pan.type); }),
+																												command(['give_pan2'], '', '', ({ }, client, _, __, ___) => {
+																													holdItem(client.pony, entities.pan2.type); }),
+																													command(['give_sledgehammer'], '', '', ({ }, client, _, __, ___) => {
+																														holdItem(client.pony, entities.sledgehammer.type); }),
+																														command(['give_wrench'], '', '', ({ }, client, _, __, ___) => {
+																															holdItem(client.pony, entities.wrench.type); }),
+																															command(['give_ripper'], '', '', ({ }, client, _, __, ___) => {
+																																holdItem(client.pony, entities.ripper.type); }),
+																																command(['give_electro1'], '', '', ({ }, client, _, __, ___) => {
+																																	holdItem(client.pony, entities.electro1.type); }),
+																																	command(['give_electro2'], '', '', ({ }, client, _, __, ___) => {
+																																		holdItem(client.pony, entities.electro2.type); }),
+																																		command(['give_electroblade'], '', '', ({ }, client, _, __, ___) => {
+																																			holdItem(client.pony, entities.electroblade.type); }),
+																																			command(['give_protonaxe'], '', '', ({ }, client, _, __, ___) => {
+																																				holdItem(client.pony, entities.protonaxe.type); }),
+
+//																																																					whoa, that was fun!
+
+// admin
+
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
 		command(['announce'], '/announce - global announcement', 'admin', ({ }, client, message, _, __, settings) => {
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type)
