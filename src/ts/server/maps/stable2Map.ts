@@ -23,7 +23,7 @@ export function createStable2Map(world: World): ServerMap {
 		return entities.map(add);
 	}
 
-	map.spawnArea = rect(27, 39, 1, 1);
+	map.spawnArea = rect(25, 23, 5, 4);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
