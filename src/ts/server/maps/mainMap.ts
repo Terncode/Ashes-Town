@@ -2699,13 +2699,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(96.7, 83));
 	//add(entities.grave(156.2, 47));
 	
-	add(entities.gravesnow(85.5, 34.4));
-	add(entities.gravesnow(1.375, 7));
-	add(entities.gravesnow(30, 155));
-	add(entities.gravesnow(31.5, 155));
-	add(entities.gravesnow(33, 155));
-	add(entities.gravesnow(95.6, 82));
-	add(entities.gravesnow(156.2, 47));
+	add(entities.grave(85.5, 34.4));
+	add(entities.grave(1.375, 7));
+	add(entities.grave(30, 155));
+	add(entities.grave(31.5, 155));
+	add(entities.grave(33, 155));
+	add(entities.grave(95.6, 82));
+	add(entities.grave(156.2, 47));
 
 	//campfires
 	add(entities.campfire(34, 7));
