@@ -60,6 +60,9 @@ export function createDefaultPony(): PonyInfo {
 	pony.mane!.type = 2;
 	pony.backMane!.type = 1;
 	pony.tail!.type = 1;
+	pony.chestAccessory!.type = 2;
+	pony.frontLegExtraAccessory!.type = 2;
+	pony.unlockFrontLegExtraAccessory = true;
 	return pony;
 }
 
@@ -85,7 +88,7 @@ export function createBasePony(): PonyInfo {
 		neckAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessory: spriteSet(0, false, 'ee82ee'),
 		backLegAccessory: spriteSet(0, false, 'ee82ee'),
-		frontLegExtraAccessory: spriteSet(0, false, 'ee82ee'),
+		frontLegExtraAccessory: spriteSet(0, false, '04ff04'),
 		frontLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		backLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		frontLegExtraAccessoryRight: spriteSet(0, false, 'ee82ee'),
@@ -95,8 +98,12 @@ export function createBasePony(): PonyInfo {
 		unlockFrontLegExtraAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34']),
-		chestAccessory: spriteSet(0, false, 'ee82ee'),
-		sleeveAccessory: spriteSet(0, true, 'ee82ee'),
+		chestAccessory: {
+			...spriteSet(1, false, '365b7e'),
+			pattern: 1,
+			fills: ['365b7e', 'b7ac68', 'b7ac68'],
+		},
+		sleeveAccessory: spriteSet(0, true, '365b7e'),
 		backLegSleeves: spriteSet(0, true, 'ee82ee'),
 		extraAccessory: {
 			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700']),
