@@ -226,12 +226,11 @@ export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 
 //grave
 export const grave = registerMix(n('grave'),
-mixDraw(sprites.grave, 16, 35),
-mixColliders(
-	collider(-12, -4, 24, 8,  true)));
-	export const gravesnow = registerMix(n('gravesnow'),
-mixDraw(sprites.snow_grave, 16, 35),
-mixColliders(
+	mixDrawSeasonal({
+		summer: { sprite: sprites.grave, dx: 16, dy: 16, palette: 0 },
+		winter: { sprite: sprites.snow_grave, dx: 16, dy: 16, palette: 0 },
+	}),
+	mixColliders(
 	collider(-12, -4, 24, 8,  true)));
 
 //cages
