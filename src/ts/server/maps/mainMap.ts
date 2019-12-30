@@ -4464,7 +4464,7 @@ export function createMainMap(world: World): ServerMap {
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 2, pickCap, checkNotCollecting, 1, positionCap,
-		() => world.season === Season.Spring || world.season === Season.Summer));
+		() => world.season === Season.Spring || world.season === Season.Summer || world.season === Season.Autumn || world.season === Season.Winter));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),
