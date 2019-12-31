@@ -97,6 +97,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
+	const isNewYears = holiday === Holiday.NewYears;
 	const isEaster = holiday === Holiday.Easter;
 
 	function add(entity: ServerEntity) {
@@ -1300,7 +1301,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addJackoLanternSpot(165.00, 95.00);
 	}
 
-	if (isChristmas) {
+	if (isChristmas || isNewYears) {
 		addEntities(createToyStash(103.87, 86.12));
 
 		const donateX = 64, donateY = 79;

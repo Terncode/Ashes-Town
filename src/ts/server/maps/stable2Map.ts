@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Season, ServerFlags } from '../../common/interfaces';
+import { TileType, MapType, Season, ServerFlags, Holiday } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -48,8 +48,9 @@ export function createStable2Map(world: World): ServerMap {
 		}
 	}
 
-	function addSeasonalObjects(season: Season) {
+	function addSeasonalObjects(season: Season, holiday: Holiday) {
 		const isWinter = season === Season.Winter;
+		const isNewYears = holiday === Holiday.NewYears;
 	
 		if (isWinter) {
 			//left column
@@ -111,11 +112,15 @@ export function createStable2Map(world: World): ServerMap {
 			add(entities.neon1 (23, 10.125));
 			add(entities.neon3 (24.78125, 16));
 		}
+
+		if (isNewYears) {
+			add(entities.newYearBanner (16.5, 23));
+		}
 	};
 
-		function updateMainMapSeason(season: Season) {
+		function updateMainMapSeason(season: Season, holiday: Holiday) {
 			removeSeasonalObjects(world, map);
-			addSeasonalObjects(season);
+			addSeasonalObjects(season, holiday);
 		
 			for (const controller of map.controllers) {
 				controller.initialize(world.now / 1000);
@@ -875,7 +880,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	const ctrls = map.controllers;
 
-	updateMainMapSeason(world.season);
+	updateMainMapSeason(world.season, world.holiday);
 
 	ctrls.push(new ctrl.UpdateController(map));
 

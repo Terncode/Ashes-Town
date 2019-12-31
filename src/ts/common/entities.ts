@@ -1133,6 +1133,9 @@ export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_h
 	mixPickable(12, 35));
 export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,
 	mixPickable(-19, 30));
+
+export const newYearBanner = doodad(n('new-year-banner'), sprites.new_year_banner, 66.5, 90, 0);
+
 	
 
 

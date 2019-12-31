@@ -25,6 +25,7 @@ export const enum Holiday {
 	Halloween,
 	StPatricks,
 	Easter,
+	NewYears
 }
 
 export const enum Weather {
