@@ -401,6 +401,9 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 			case Action.HoldPoof:
 				doPonyAction(pony, DoAction.HoldPoof);
 				break;
+			case Action.ConfettiShoot:
+				doPonyAction(pony, DoAction.ConfettiShoot);
+				break;
 			case Action.Yawn:
 				if (!hasHeadAnimation(pony)) {
 					setHeadAnimation(pony, yawn);

@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 import { random } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators, pickConfetti } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
@@ -47,6 +47,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 
 function addSeasonalObjects(holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
+	const isNewYears = holiday === Holiday.NewYears;
 
 	if (isHalloween) {
 		//doorseye
@@ -95,6 +96,19 @@ function addSeasonalObjects(holiday: Holiday) {
 		add(entities.shells6(19.1875, 34));
 		add(entities.shells7(24.71875, 34.5833333333333));
 	};
+
+	if (isNewYears) {
+		add(entities.confetti1 (32.65625, 29.083333333333332));
+		add(entities.confetti1 (35.6875, 30.166666666666668));
+		add(entities.confetti1 (19.59375, 37.833333333333336));
+		add(entities.confetti2 (17, 38.125));
+		add(entities.confetti2 (18.875, 35.833333333333336));
+		add(entities.confetti1 (24.875, 35.541666666666664));
+		add(entities.confetti1 (27.0625, 37.791666666666664));
+		add(entities.confetti1 (35.375, 38.541666666666664));
+		add(entities.confetti1 (33.28125, 37.166666666666664));
+		add(entities.confetti1 (37.65625, 36.541666666666664));
+	}
 };
 
 function updateMainMapSeason(holiday: Holiday) {
@@ -380,13 +394,17 @@ addStableDoor(37.5, 35);
 	add(entities.vendingSparkle(30.46875, 28.5));
 
 	//xmas pile
-	const boxOfXmasWeapons = add(entities.boxXmasweapons(30.125, 35.5));
-	setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
+	const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
+		setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
 
 
 	updateMainMapSeason(world.holiday);
 
 	const ctrls = map.controllers;
+
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
+		() => world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.UpdateController(map));
 

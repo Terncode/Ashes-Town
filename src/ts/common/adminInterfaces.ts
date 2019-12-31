@@ -364,6 +364,7 @@ export const supporterFlags = [
 // NOTE: also update mergeStates (merge.ts)
 export interface AccountState {
 	gifts?: number;
+	confetti?: number;
 	mintals?: number;
 	caps?: number;
 	toys?: number;
@@ -432,6 +433,7 @@ export interface CharacterState {
 	y: number;
 	map?: string;
 	toy?: number;
+	confetti?: number;
 	flags?: CharacterStateFlags;
 	hold?: string;
 }

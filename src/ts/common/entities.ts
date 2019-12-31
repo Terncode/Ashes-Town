@@ -1103,7 +1103,7 @@ export const electroblade = doodad(n('electroblade'), sprites.testing_electrobla
 export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0, 0,
 	mixPickable(-27, 36));
 
-	//xmas
+//xmas
 export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0,
 	mixPickable(14, 40));
 export const xmascandystick1 = doodad(n('xmascandystick1'), sprites.wepmelxmas_candystick1, 0, 0, 0,
@@ -1122,7 +1122,6 @@ export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsig
 export const newYearBanner = doodad(n('new-year-banner'), sprites.new_year_banner, 66.5, 90, 0);
 
 //misc items
-
 export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0,
 	mixPickable(24, 41));
 
@@ -1811,7 +1810,7 @@ export const [leafpileBigstickYellow, leafpileBigstickOrange, leafpileBigstickRe
 // gifts
 
 const giftInteractive = mixInteract(-9, -15, 18, 20, 1.5);
-const giftPickable = mixPickable(32, 52);
+const giftPickable = mixPickable(32, 53);
 const giftOffsetX = 7;
 const giftOffsetY = 15;
 
@@ -1828,6 +1827,16 @@ export const gift2 = doodad(n('gift-2'), sprites.gift_2, giftOffsetX, giftOffset
 export const gift3 = doodad(n('gift-3'), sprites.gift_2, giftOffsetX, giftOffsetY, 1,
 	giftInteractive,
 	giftPickable);
+
+// confetti gun
+
+const confettiInteractive = mixInteract(-9, -15, 18, 20, 1.5);
+const confettiPickable = mixPickable(25, 41);
+
+export const confettiGun = doodad(n('confetti-gun-1'), sprites.gun_confetti, 3, 0, 0,
+	confettiInteractive,
+	confettiPickable,
+	mixFlags(EntityFlags.Usable));
 
 // gift piles
 
@@ -1849,6 +1858,18 @@ export const giftPileInteractive = doodad(n('giftpile-5-interactive'), sprites.g
 	mixColliderRect(-19, -7, 42, 19),
 	mixFlags(EntityFlags.Interactive),
 	base => base.interactRange = 5);
+
+// confetti
+
+export const confetti1 = doodad(n('confetti-1'), sprites.confetti_1, 31, 0, 0);
+export const confetti2 = doodad(n('confetti-2'), sprites.confetti_2, 31, 0, 0);
+export const confetti3 = doodad(n('confetti-3'), sprites.confetti_3, 14, 0, 0);
+export const confetti4 = doodad(n('confetti-4'), sprites.confetti_4, 33, 0, 0);
+export const confetti5 = doodad(n('confetti-5'), sprites.confetti_5, 17, 0, 0);
+export const confettiPile1 = doodad(n('confetti-pile-1'), sprites.confetti_pile_1, 16, 0, 0);
+export const confettiPile2 = doodad(n('confetti-pile-2'), sprites.confetti_pile_2, 13, 0, 0);
+export const confettiPile3 = doodad(n('confetti-pile-3'), sprites.confetti_pile_3, 15, 0, 0);
+export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.confetti_pile_4, 10, 0, 0);
 
 //vending machine
 
@@ -3122,12 +3143,6 @@ export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardh
 
 export const sink1 = doodad(n('sink1'), sprites.sink, 14, 30, 0, mixColliderRounded(-12, -4, 24, 8, 6));
 
-
-
-export const medicalCabinetItems = [
-	syringered, syringeorange, syringeblue, syringegreen, potionred, potionorange, potionmagenta, potionpurple, potiongreen, clipboardheld,
-];
-
 export const medicalCabinetItems = [
 	syringered, syringeorange, syringeblue, syringegreen, potionred, potionorange, potionmagenta, potionpurple, potiongreen, clipboardheld,
 ];
@@ -3962,7 +3977,7 @@ export const misc = [
 
 export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 32, 0,
 	...boxParts,
-	mixInteractAction(InteractAction.GiveTestsss));
+	mixInteractAction(InteractAction.GiveXmasweapons));
 
 export const testsss = [
 	{ type: electro1.type, text: 'text', textMobile: '10mm' },
@@ -3973,8 +3988,10 @@ export const testsss = [
 	{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
 ];
 
-export const boxXmasweapons = doodad(n('box-xmasweapons'), sprites.giftpile_2, 30, 27, 0, mixColliderRect(-28, -12, 57, 31),
-mixInteractAction(InteractAction.GiveXmasweapons));
+export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.giftpile_2, 30, 27, 0, 
+	mixColliderRect(-28, -12, 57, 31),
+	mixInteract(-16, -32, 32, 36, 4),
+	mixInteractAction(InteractAction.GiveXmasweapons));
 
 export const xmasweapons = [
 	{ type: baseballbatxmas.type, text: 'Baseball Bat', textMobile: 'Baseball bat' },

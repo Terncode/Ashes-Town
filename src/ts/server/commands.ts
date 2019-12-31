@@ -15,7 +15,7 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerSleep, playerBlush, playerLove, playerCry,
-	setEntityExpression, execAction, teleportTo, openGift
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday } from '../common/utils';
@@ -230,10 +230,16 @@ export function createCommands(world: World): Command[] {
 		command(['open'], '/open - open gift', '', ({ }, client) => {
 		 	openGift(client);
 		 }),
+		 command(['pop'], '/pop - pop confetti', '', ({ }, client) => {
+			shootConfetti(client);
+		}),
 
 		// counters
 		command(['gifts'], '/gifts - show gift score', '', ({ }, client, _, type, target, settings) => {
 			sayToOthers(client, `collected ${getCounter(client, 'gifts')} 🎁`, toAnnouncementMessageType(type), target, settings);
+		}, true),
+		command(['confetti'], '/confetti - show confetti score', '', ({ }, client, _, type, target, settings) => {
+			sayToOthers(client, `collected ${getCounter(client, 'confetti')} 🎉`, toAnnouncementMessageType(type), target, settings);
 		}, true),
 		command(['mintals', 'mintal'], '/mintals - show mint-als score', '', ({ }, client, _, type, target, settings) => {
 			sayToOthers(client, `collected ${getCounter(client, 'mintals')} 🍬`, toAnnouncementMessageType(type), target, settings);

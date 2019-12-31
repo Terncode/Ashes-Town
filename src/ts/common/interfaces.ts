@@ -587,6 +587,7 @@ export const enum DoAction {
 	Swing,
 	HoldPoof,
 	Kiss,
+	ConfettiShoot,
 }
 
 export interface Pony extends Entity {
@@ -625,6 +626,7 @@ export interface Pony extends Entity {
 	cryEffect: AnimationPlayer;
 	sneezeEffect: AnimationPlayer;
 	holdPoofEffect: AnimationPlayer;
+	confettiShootEffect: AnimationPlayer;
 	heartsEffect: AnimationPlayer;
 	magicEffect: AnimationPlayer;
 
@@ -1117,6 +1119,7 @@ export const enum Action {
 	Stand,
 	SwapCharacter,
 	HoldPoof,
+	ConfettiShoot,
 	Sleep,
 	Drop,
 	DropToy,
