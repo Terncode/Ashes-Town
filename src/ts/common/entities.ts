@@ -1104,34 +1104,34 @@ export const ripper = registerMix(n('ripper'),
 	mixAnimation(sprites.wepmel_ripper, 24, 0, 0),
 	mixPickable(9, 38));
 
-	export const electro1 = doodad(n('electro1'), sprites.testing_electro1, 0, 0, 0,
+export const electro1 = doodad(n('electro1'), sprites.testing_electro1, 0, 0, 0,
 	mixPickable(10, 39));
-	export const electro1a = doodad(n('electro1a'), sprites.testing_electro1a, 0, 0, 0,
+export const electro1a = doodad(n('electro1a'), sprites.testing_electro1a, 0, 0, 0,
 	mixPickable(10, 39));
-	export const electro1b = doodad(n('electro1b'), sprites.testing_electro1b, 0, 0, 0,
+export const electro1b = doodad(n('electro1b'), sprites.testing_electro1b, 0, 0, 0,
 	mixPickable(10, 39));
-	export const electro2 = doodad(n('electro2'), sprites.testing_electro2, 9, 2, 0,
+export const electro2 = doodad(n('electro2'), sprites.testing_electro2, 9, 2, 0,
 	mixPickable(2, 38));
-	export const electroblade = doodad(n('electroblade'), sprites.testing_electroblade, 0, 0, 0,
+export const electroblade = doodad(n('electroblade'), sprites.testing_electroblade, 0, 0, 0,
 	mixLight(0x76da5050, -10, 7, 70, 30),
 	mixPickable(10, 38));
-	export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0, 0,
+export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0, 0,
 	mixPickable(-27, 36));
 
 	//xmas
-	export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0,
+export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0,
 	mixPickable(14, 40));
-	export const xmascandystick1 = doodad(n('xmascandystick1'), sprites.wepmelxmas_candystick1, 0, 0, 0,
+export const xmascandystick1 = doodad(n('xmascandystick1'), sprites.wepmelxmas_candystick1, 0, 0, 0,
 	mixPickable(17,40 ));
-	export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_candystick2, 0, 0, 0,
+export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_candystick2, 0, 0, 0,
 	mixPickable(17, 40));
-	export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0,
+export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0,
 	mixPickable(10, 38));
-	export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0,
+export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0,
 	mixPickable(-10, 39));
-	export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0,
+export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0,
 	mixPickable(12, 35));
-	export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,
+export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,
 	mixPickable(-19, 30));
 	
 
