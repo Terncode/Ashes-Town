@@ -33,6 +33,7 @@ export const enum Weather {
 	Rain,
 }
 
+
 export const enum MapType {
 	None,
 	Island,

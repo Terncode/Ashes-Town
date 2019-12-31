@@ -575,6 +575,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bedRight (41, 45));
 	add(entities.bedUp (50.5, 41));
 	add(entities.table1metal (49.25, 43.5));
+	add(entities.table1metal (23.75, 14.25));
 
 	//terminals
 	add(entities.terminal (5.34375, 22.041666666666668));
@@ -753,9 +754,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (23.5, 38.125));
 	add(entities.neon1 (26, 22.125));
 	add(entities.neon1 (27.5, 32.041666666666664));
-	add(entities.neon1 (29, 10.125));
+	add(entities.neonOff (29, 10.125));
 	add(entities.neon1 (31.5, 38.125));
-	add(entities.neon1 (34, 10.125));
+	add(entities.neonOff (34, 10.125));
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
@@ -876,7 +877,7 @@ export function createStable2Map(world: World): ServerMap {
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
-	add(entities.triggerHouseDoor(27.5, 30.25)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 
 	const ctrls = map.controllers;
 

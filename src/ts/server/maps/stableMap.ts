@@ -15,7 +15,7 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1new.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1new2.json'), 'utf8'));
 
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
@@ -370,7 +370,7 @@ addStableDoor(37.5, 35);
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
-	add(entities.triggerHouseDoor(19.5, 32.25)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
+	add(entities.triggerHouseDoor(19.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
@@ -380,8 +380,8 @@ addStableDoor(37.5, 35);
 	add(entities.vendingSparkle(30.46875, 28.5));
 
 	//xmas pile
-	const boxOfXmasWeapons = add(entities.boxXmasweapons(30, 32));
-		setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
+	const boxOfXmasWeapons = add(entities.boxXmasweapons(30.125, 35.5));
+	setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
 
 
 	updateMainMapSeason(world.holiday);

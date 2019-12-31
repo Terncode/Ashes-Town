@@ -26,6 +26,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entit
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
+import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
@@ -4481,14 +4482,17 @@ export function createMainMap(world: World): ServerMap {
 		isActive: () => world.season !== Season.Winter,
 	}));
 
-	if (!DEVELOPMENT || DEVELOPMENT) {
+
+
+	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
+//	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
-	}
+	//}
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map, entities.woodenWalls));

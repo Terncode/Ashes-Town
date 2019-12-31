@@ -110,7 +110,7 @@ export const emojis: Emoji[] = [
 	['🧰', 'toolbox'],
 
 	// animals
-	['🦋', 'spritebot'],
+	['🦋', 'butterfly'],
 	['🦇', 'bat'],
 	['🕷', 'spider'],
 	['👻', 'ghost'],
