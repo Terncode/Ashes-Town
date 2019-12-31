@@ -2,9 +2,9 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createstableKitty } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, Season, ServerFlags, Holiday } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -12,7 +12,7 @@ import { holdItem } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
-import { point } from '../../common/utils';
+import { point, hasFlag } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2new.json'), 'utf8'));
 
@@ -31,6 +31,176 @@ export function createStable2Map(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+	function removeSeasonalObjects(world: World, map: ServerMap) {
+		const remove: ServerEntity[] = [];
+	
+		for (const region of map.regions) {
+			for (const entity of region.entities) {
+				if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+					remove.push(entity);
+				}
+			}
+		}
+	
+		for (const entity of remove) {
+			world.removeEntity(entity, map);
+		}
+	}
+
+	function addSeasonalObjects(season: Season, holiday: Holiday) {
+		const isWinter = season === Season.Winter;
+		const isNewYears = holiday === Holiday.NewYears;
+	
+		if (isWinter) {
+			//left column
+			add(entities.meshura2left (13.71875, 32.416666666666664));
+			add(entities.meshura1 (13.96875, 32.083333333333336));
+			add(entities.meshura1 (15, 32.083333333333336));
+			add(entities.meshura1 (16, 32.083333333333336));
+			add(entities.meshura1 (17, 32.083333333333336));
+			add(entities.meshura1 (18, 32.083333333333336));
+			add(entities.meshura1 (19, 32.083333333333336));
+			add(entities.meshura2right (20.03125, 32.416666666666664));
+	
+			//right column
+			add(entities.meshura2left (34.71875, 32.416666666666664));
+			add(entities.meshura1 (34.96875, 32.083333333333336));
+			add(entities.meshura1 (36, 32.083333333333336));
+			add(entities.meshura1 (37, 32.083333333333336));
+			add(entities.meshura1 (38, 32.083333333333336));
+			add(entities.meshura1 (39, 32.083333333333336));
+			add(entities.meshura1 (40, 32.083333333333336));
+			add(entities.meshura2right (41.03125, 32.416666666666664));
+		
+			//kitchen
+			add(entities.stableWallSide (3, 10.25));
+			add(entities.stableWallSide (26, 10.25));
+			add(entities.meshura1kitchen (3, 10.083333333333334));
+			add(entities.meshura1kitchen (4, 10.083333333333334));
+			add(entities.meshura1kitchen (5, 10.083333333333334));
+			add(entities.meshura1kitchen (6, 10.083333333333334));
+			add(entities.meshura1kitchen (7, 10.083333333333334));
+			add(entities.meshura1kitchen (8, 10.083333333333334));
+			add(entities.meshura1kitchen (9, 10.083333333333334));
+			add(entities.meshura1kitchen (10, 10.083333333333334));
+			add(entities.meshura1kitchen (11, 10.083333333333334));
+			add(entities.meshura1kitchen (12, 10.083333333333334));
+			add(entities.meshura1kitchen (13, 10.083333333333334));
+			add(entities.meshura1kitchen (14, 10.083333333333334));
+			add(entities.meshura1kitchen (15, 10.083333333333334));
+			add(entities.meshura1kitchen (16, 10.083333333333334));
+			add(entities.meshura1kitchen (17, 10.083333333333334));
+			add(entities.meshura1kitchen (18, 10.083333333333334));
+			add(entities.meshura1kitchen (19, 10.083333333333334));
+			add(entities.meshura1kitchen (20, 10.083333333333334));
+			add(entities.meshura1kitchen (21, 10.083333333333334));
+			add(entities.meshura1kitchen (22, 10.083333333333334));
+			add(entities.meshura1kitchen (23, 10.083333333333334));
+			add(entities.meshura1kitchen (24, 10.083333333333334));
+			add(entities.meshura1kitchen (25, 10.083333333333334));
+			add(entities.stablexmastree2 (24.5, 11.25));
+			add(entities.stablexmastreestump (24.5, 11.208333333333334));
+			//add(entities.nameeeeeeeeee (aaaaaa, bbbbbb));
+
+			add(entities.gingerbreadhouseTall (23.75, 14.5));
+			add(entities.table1metal (23.75, 14.25));
+
+			add(entities.neonOff (23, 10.125));
+			add(entities.neonOff3 (26.65625, 16));
+		} else {
+			add(entities.neon1 (23, 10.125));
+			add(entities.neon3 (24.78125, 16));
+		}
+
+		if (isNewYears) {
+			add(entities.newYearBanner (16.5, 23));
+
+			add(entities.confetti4 (5.28125, 15.666666666666666));
+			add(entities.confetti4 (5.15625, 12));
+			add(entities.confettiPile3 (5.46875, 11.75));
+			add(entities.confetti2 (10.84375, 13.666666666666666));
+			add(entities.confetti4 (11.28125, 14.125));
+			add(entities.confetti4 (14.46875, 13.916666666666666));
+			add(entities.confettiPile1 (8.34375, 10.5));
+			add(entities.confetti2 (18.0625, 12.708333333333334));
+			add(entities.confetti4 (20.4375, 14.875));
+			add(entities.confetti1 (30.71875, 15.125));
+			add(entities.confetti3 (30.75, 12.583333333333334));
+			add(entities.confettiPile3 (28.84375, 13.458333333333334));
+			add(entities.confetti4 (33.6875, 13.875));
+			add(entities.confetti4 (48.125, 11.958333333333334));
+			add(entities.confetti4 (4.75, 23.416666666666668));
+			add(entities.confettiPile3 (5.5, 17.166666666666668));
+			add(entities.confetti1 (9.5625, 23.375));
+			add(entities.confetti4 (9.28125, 18.208333333333332));
+			add(entities.confetti4 (14.8125, 18.5));
+			add(entities.confetti1 (16.21875, 22.333333333333332));
+			add(entities.confetti3 (30.4375, 16.583333333333332));
+			add(entities.confetti5 (27.46875, 17.5));
+			add(entities.confetti1 (36.03125, 23.208333333333332));
+			add(entities.confetti2 (32.625, 23.791666666666668));
+			add(entities.confetti3 (38.46875, 22.958333333333332));
+			add(entities.confettiPile2 (33.21875, 17.75));
+			add(entities.confettiPile2 (38.21875, 16.375));
+			add(entities.confetti1 (42.625, 23.125));
+			add(entities.confetti1 (47.71875, 17.916666666666668));
+			add(entities.confetti4 (47.375, 23));
+			add(entities.confettiPile3 (44.90625, 23.083333333333332));
+			add(entities.confetti2 (11.28125, 27.583333333333332));
+			add(entities.confetti3 (12.25, 24.583333333333332));
+			add(entities.confetti1 (23.78125, 24.458333333333332));
+			add(entities.confetti2 (22.46875, 27.5));
+			add(entities.confetti3 (21.875, 24.416666666666668));
+			add(entities.confetti1 (32.78125, 27.375));
+			add(entities.confetti2 (44.875, 28.083333333333332));
+			add(entities.confetti4 (43.96875, 25.541666666666668));
+			add(entities.confetti1 (7.53125, 33));
+			add(entities.confettiPile2 (6.6875, 32.333333333333336));
+			add(entities.confetti3 (12.65625, 32.833333333333336));
+			add(entities.confetti3 (11.1875, 33.791666666666664));
+			add(entities.confetti3 (10.90625, 32.791666666666664));
+			add(entities.confetti5 (8.28125, 39.458333333333336));
+			add(entities.confetti1 (21.40625, 33));
+			add(entities.confetti3 (23.40625, 33.333333333333336));
+			add(entities.confetti3 (22.8125, 39.416666666666664));
+			add(entities.confetti1 (28.125, 39.666666666666664));
+			add(entities.confettiPile1 (25.40625, 32.083333333333336));
+			add(entities.confetti2 (33.15625, 32.791666666666664));
+			add(entities.confetti3 (39.78125, 33.583333333333336));
+			add(entities.confetti1 (44.5625, 32.75));
+			add(entities.confetti4 (47.90625, 39.75));
+			add(entities.confetti4 (40.21875, 39.791666666666664));
+			add(entities.confetti4 (48.71875, 33.291666666666664));
+			add(entities.confettiPile3 (50.1875, 32.75));
+			add(entities.confetti1 (5.125, 42.625));
+			add(entities.confetti3 (7.4375, 40.75));
+			add(entities.confetti3 (4.5625, 41.875));
+			add(entities.confettiPile2 (4.40625, 40.375));
+			add(entities.confetti1 (9.96875, 40.958333333333336));
+			add(entities.confetti3 (17.1875, 41));
+			add(entities.confetti3 (16.28125, 40.166666666666664));
+			add(entities.confettiPile2 (21.65625, 41.208333333333336));
+			add(entities.confetti3 (31.53125, 40.25));
+			add(entities.confetti3 (30.21875, 41.541666666666664));
+			add(entities.confetti3 (30.5625, 42.791666666666664));
+			add(entities.confetti5 (30.65625, 40.583333333333336));
+			add(entities.confetti1 (38.84375, 40.583333333333336));
+			add(entities.confetti3 (35.59375, 42.166666666666664));
+			add(entities.confetti3 (32.34375, 42.125));
+			add(entities.confetti1 (46.71875, 40.666666666666664));
+			add(entities.confetti3 (45.0625, 41.5));
+		}
+	};
+
+		function updateMainMapSeason(season: Season, holiday: Holiday) {
+			removeSeasonalObjects(world, map);
+			addSeasonalObjects(season, holiday);
+		
+			for (const controller of map.controllers) {
+				controller.initialize(world.now / 1000);
+			}
+		}
 
 	//stable door
 	const addStableDoor = (x: number, y: number) => {
@@ -656,13 +826,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (15, 10.125));
 	add(entities.neon1 (16.5, 38.125));
 	add(entities.neon1 (17, 32.041666666666664));
-	add(entities.neonOff (23, 10.125));
 	add(entities.neon1 (23.5, 38.125));
 	add(entities.neon1 (26, 22.125));
 	add(entities.neon1 (27.5, 32.041666666666664));
-	add(entities.neon1 (29, 10.125));
+	add(entities.neonOff (29, 10.125));
 	add(entities.neon1 (31.5, 38.125));
-	add(entities.neon1 (34, 10.125));
+	add(entities.neonOff (34, 10.125));
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
@@ -674,6 +843,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (6, 32.041666666666664));
 	add(entities.neon1 (7, 22.125));
 	add(entities.neon1 (7.5, 38.125));
+	add(entities.neon1 (16.5, 22.125));
 	add(entities.neon2 (14.0625, 43));
 	add(entities.neon2 (35.0625, 43));
 	add(entities.neon2 (38.0625, 16));
@@ -682,7 +852,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon2 (44.0625, 43));
 	add(entities.neon3 (11.78125, 43));
 	add(entities.neon3 (19.78125, 43));
-	add(entities.neonOff3 (26.65625, 16));
 	add(entities.neon3 (41.78125, 43));
 	add(entities.neon3 (50.78125, 43));
 
@@ -714,7 +883,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.orange (20.6875, 17.25)).interact = give(entities.orange.type);
 	add(entities.croissant1Tall (6.5, 14.125));
 	add(entities.croissant1 (20.53125, 16.7083333333333));
-	add(entities.gingerbreadhouseTall (23.75, 14.5));
 
 	//posters
 	add(entities.posterPeaceTall (9, 10.0416666666667));
@@ -740,63 +908,6 @@ export function createStable2Map(world: World): ServerMap {
 		add(entities.trashbin1 (3.75, 32.125));
 		add(entities.trashbin1 (13.1875, 10.125));
 		add(entities.trashbin1 (33.8125, 10.125));
-		
-		//xmas decorations
-	//left column
-	add(entities.meshura2left (13.71875, 32.416666666666664));
-	add(entities.meshura1 (13.96875, 32.083333333333336));
-	add(entities.meshura1 (15, 32.083333333333336));
-	add(entities.meshura1 (16, 32.083333333333336));
-	add(entities.meshura1 (17, 32.083333333333336));
-	add(entities.meshura1 (18, 32.083333333333336));
-	add(entities.meshura1 (19, 32.083333333333336));
-	add(entities.meshura2right (20.03125, 32.416666666666664));
-	//middle column
-	//add(entities.meshura2left (24.71875, 32.416666666666664));
-	//add(entities.meshura1 (24.96875, 32.083333333333336));
-	//add(entities.meshura1 (26, 32.083333333333336));
-	//add(entities.meshura1 (27, 32.083333333333336));
-	//add(entities.meshura1 (28, 32.083333333333336));
-	//add(entities.meshura1 (29, 32.083333333333336));
-	//add(entities.meshura2right (30.03125, 32.416666666666664));
-	//right column
-	add(entities.meshura2left (34.71875, 32.416666666666664));
-	add(entities.meshura1 (34.96875, 32.083333333333336));
-	add(entities.meshura1 (36, 32.083333333333336));
-	add(entities.meshura1 (37, 32.083333333333336));
-	add(entities.meshura1 (38, 32.083333333333336));
-	add(entities.meshura1 (39, 32.083333333333336));
-	add(entities.meshura1 (40, 32.083333333333336));
-	add(entities.meshura2right (41.03125, 32.416666666666664));
-	//kitchen
-	add(entities.stableWallSide (3, 10.25));
-	add(entities.stableWallSide (26, 10.25));
-	add(entities.meshura1kitchen (3, 10.083333333333334));
-	add(entities.meshura1kitchen (4, 10.083333333333334));
-	add(entities.meshura1kitchen (5, 10.083333333333334));
-	add(entities.meshura1kitchen (6, 10.083333333333334));
-	add(entities.meshura1kitchen (7, 10.083333333333334));
-	add(entities.meshura1kitchen (8, 10.083333333333334));
-	add(entities.meshura1kitchen (9, 10.083333333333334));
-	add(entities.meshura1kitchen (10, 10.083333333333334));
-	add(entities.meshura1kitchen (11, 10.083333333333334));
-	add(entities.meshura1kitchen (12, 10.083333333333334));
-	add(entities.meshura1kitchen (13, 10.083333333333334));
-	add(entities.meshura1kitchen (14, 10.083333333333334));
-	add(entities.meshura1kitchen (15, 10.083333333333334));
-	add(entities.meshura1kitchen (16, 10.083333333333334));
-	add(entities.meshura1kitchen (17, 10.083333333333334));
-	add(entities.meshura1kitchen (18, 10.083333333333334));
-	add(entities.meshura1kitchen (19, 10.083333333333334));
-	add(entities.meshura1kitchen (20, 10.083333333333334));
-	add(entities.meshura1kitchen (21, 10.083333333333334));
-	add(entities.meshura1kitchen (22, 10.083333333333334));
-	add(entities.meshura1kitchen (23, 10.083333333333334));
-	add(entities.meshura1kitchen (24, 10.083333333333334));
-	add(entities.meshura1kitchen (25, 10.083333333333334));
-	add(entities.stablexmastree2 (24.5, 11.25));
-	add(entities.stablexmastreestump (24.5, 11.208333333333334));
-	//add(entities.nameeeeeeeeee (aaaaaa, bbbbbb));
 
 	//stableKitty
 	addEntities(createstableKitty([
@@ -841,9 +952,15 @@ export function createStable2Map(world: World): ServerMap {
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
-	add(entities.triggerHouseDoor(27.5, 30.25)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 
 	const ctrls = map.controllers;
+
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.confettiGun], 20, pickConfetti, undefined, undefined, undefined,
+		() => world.holiday === Holiday.NewYears));
+
+	updateMainMapSeason(world.season, world.holiday);
 
 	ctrls.push(new ctrl.UpdateController(map));
 

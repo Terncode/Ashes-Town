@@ -463,6 +463,10 @@ export function useHeldItem(client: IClient) {
 	if (isGift(hold)) {
 		openGift(client);
 	}
+
+	if (isConfettiGun(hold)) {
+		shootConfetti(client);
+	}
 }
 
 export function canPerformAction(client: IClient, now?: number) {
@@ -778,6 +782,48 @@ export function openGift(client: IClient) {
 
 export function isGift(type: number | undefined) {
 	return type !== undefined && includes(giftTypes, type);
+}
+
+// confetti guna
+
+const confettiGun = [entities.confettiGun.type];
+
+export function getCollectedConfettiCount(client: IClient) {
+	const stateConfetti = toInt((client.account.state || {}).confetti);
+	let collected = 0;
+
+	for (let i = 0, bit = 1; i < collected; i++ , bit <<= 1) {
+		if (stateConfetti & bit) {
+			collected++;
+		}
+	}
+
+	return { collected };
+}
+
+export function shootConfetti(client: IClient) {
+	const options = client.pony.options || {};
+
+	if (isConfettiGun(options.hold)) {
+
+		sendAction(client.pony, Action.ConfettiShoot);
+		unholdItem(client.pony);
+		setTimeout(() => 200);
+	}
+
+	if (client.account.state && client.account.state.confetti !== undefined && client.account.state.confetti > 1) {
+		holdItem(client.pony, entities.confettiGun.type);
+	}
+
+	if (client.account.state && client.account.state.confetti) {
+		let count = 0;
+		updateAccountState(client.account, state => state.confetti = count = Math.max(0, toInt(state.confetti) - 1));
+		saySystem(client, `${count} 🎉`);
+	}
+}
+
+export function isConfettiGun(type: number | undefined) {
+	return type !== undefined && includes(confettiGun, type);
 }
 
 export function isHiddenBy(a: IClient, b: IClient) {

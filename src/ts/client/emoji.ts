@@ -89,6 +89,7 @@ export const emojis: Emoji[] = [
 	['🎲', 'die', 'dice', 'game_die'],
 	['✨', 'sparkles'],
 	['🎁', 'gift', 'present'],
+	['🎉', 'confetti', 'popper'],
 	['🔥', 'fire'],
 	['🎵', 'musical_note'],
 	['🎶', 'notes'],
@@ -110,7 +111,7 @@ export const emojis: Emoji[] = [
 	['🧰', 'toolbox'],
 
 	// animals
-	['🦋', 'spritebot'],
+	['🦋', 'butterfly'],
 	['🦇', 'bat'],
 	['🕷', 'spider'],
 	['👻', 'ghost'],

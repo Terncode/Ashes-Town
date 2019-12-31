@@ -26,6 +26,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entit
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
+import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
@@ -97,6 +98,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
+	const isNewYears = holiday === Holiday.NewYears;
 	const isEaster = holiday === Holiday.Easter;
 
 	function add(entity: ServerEntity) {
@@ -1300,19 +1302,19 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addJackoLanternSpot(165.00, 95.00);
 	}
 
-	if (isChristmas) {
+	if (isChristmas || isNewYears) {
 		addEntities(createToyStash(103.87, 86.12));
 
-		const donateX = 64, donateY = 79;
+		const donateX = 58, donateY = 26.5;
 		add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
 		//add(entities.boxGifts(donateX + 0.1, donateY + 1.2)).interact = donateGift;
 
 		const xmasTreeY = 49.5, xmasTreeX = 40.25;
-		addXmasTree(33 + xmasTreeX, 24 + xmasTreeY);
-		add(entities.giftPilePine(33 + xmasTreeX, 24.5 + xmasTreeY));
-		add(entities.giftPile6(31.13 + xmasTreeX, 25.13 + xmasTreeY));
-		add(entities.giftPile1(34.75 + xmasTreeX, 25.71 + xmasTreeY));
-		add(createCookieTable(32.7 + xmasTreeX, 26.5 + xmasTreeY));
+		addXmasTree(14.75 + xmasTreeX, -25.5 + xmasTreeY);
+		add(entities.giftPilePine(14.75 + xmasTreeX, 25));
+		add(entities.giftPile6(12.88 + xmasTreeX, 25));
+		add(entities.giftPile1(16.5 + xmasTreeX, 25));
+		add(createCookieTable(55, 26.25));
 
 		add(entities.mistletoe(86.40, 83.00));
 		add(entities.mistletoe(92.00, 93.00));
@@ -2699,13 +2701,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(96.7, 83));
 	//add(entities.grave(156.2, 47));
 	
-	add(entities.gravesnow(85.5, 34.4));
-	add(entities.gravesnow(1.375, 7));
-	add(entities.gravesnow(30, 155));
-	add(entities.gravesnow(31.5, 155));
-	add(entities.gravesnow(33, 155));
-	add(entities.gravesnow(95.6, 82));
-	add(entities.gravesnow(156.2, 47));
+	add(entities.grave(85.5, 34.4));
+	add(entities.grave(1.375, 7));
+	add(entities.grave(30, 155));
+	add(entities.grave(31.5, 155));
+	add(entities.grave(33, 155));
+	add(entities.grave(95.6, 82));
+	add(entities.grave(156.2, 47));
 
 	//campfires
 	add(entities.campfire(34, 7));
@@ -3332,7 +3334,7 @@ export function createMainMap(world: World): ServerMap {
 		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
-		add(createSign(55.0, 25.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
+		add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
 	}
 
 	//posters
@@ -4464,7 +4466,7 @@ export function createMainMap(world: World): ServerMap {
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 2, pickCap, checkNotCollecting, 1, positionCap,
-		() => world.season === Season.Spring || world.season === Season.Summer));
+		() => world.season === Season.Spring || world.season === Season.Summer || world.season === Season.Autumn || world.season === Season.Winter));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),
@@ -4480,14 +4482,17 @@ export function createMainMap(world: World): ServerMap {
 		isActive: () => world.season !== Season.Winter,
 	}));
 
-	if (!DEVELOPMENT || DEVELOPMENT) {
+
+
+	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
+//	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
-	}
+	//}
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map, entities.woodenWalls));

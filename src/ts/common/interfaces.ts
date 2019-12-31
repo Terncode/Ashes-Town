@@ -25,12 +25,14 @@ export const enum Holiday {
 	Halloween,
 	StPatricks,
 	Easter,
+	NewYears
 }
 
 export const enum Weather {
 	None,
 	Rain,
 }
+
 
 export const enum MapType {
 	None,
@@ -585,6 +587,7 @@ export const enum DoAction {
 	Swing,
 	HoldPoof,
 	Kiss,
+	ConfettiShoot,
 }
 
 export interface Pony extends Entity {
@@ -623,6 +626,7 @@ export interface Pony extends Entity {
 	cryEffect: AnimationPlayer;
 	sneezeEffect: AnimationPlayer;
 	holdPoofEffect: AnimationPlayer;
+	confettiShootEffect: AnimationPlayer;
 	heartsEffect: AnimationPlayer;
 	magicEffect: AnimationPlayer;
 
@@ -1115,6 +1119,7 @@ export const enum Action {
 	Stand,
 	SwapCharacter,
 	HoldPoof,
+	ConfettiShoot,
 	Sleep,
 	Drop,
 	DropToy,

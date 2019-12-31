@@ -31,7 +31,7 @@ import {
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
 import {
-	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation
+	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation
 } from '../client/spriteAnimations';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList } from './worldMap';
@@ -101,6 +101,7 @@ export function createPony(
 		cryEffect: createAnimationPlayer(defaultPalette),
 		sneezeEffect: createAnimationPlayer(defaultPalette),
 		holdPoofEffect: createAnimationPlayer(defaultPalette),
+		confettiShootEffect: createAnimationPlayer(defaultPalette),
 		heartsEffect: createAnimationPlayer(defaultPalette),
 		magicEffect: createAnimationPlayer(paletteManager.addArray(sprites.magic2.palette)),
 		animator: createAnimator<BodyAnimation>(),
@@ -308,7 +309,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
 			isAnimationPlaying(pony.holdPoofEffect) || isAnimationPlaying(pony.heartsEffect) ||
-			isAnimationPlaying(pony.magicEffect)
+			isAnimationPlaying(pony.magicEffect) || isAnimationPlaying(pony.confettiShootEffect)
 		) {
 			const { x, y } = getPonyHeadPosition(pony.ponyState, 0, 0);
 			const right = isFacingRight(pony);
@@ -317,6 +318,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			drawAnimation(batch, pony.zzzEffect, 0, 0, WHITE, flip);
 			drawAnimation(batch, pony.sneezeEffect, 0, 0, WHITE, flip);
 			drawAnimation(batch, pony.holdPoofEffect, 0, 0, WHITE, flip);
+			drawAnimation(batch, pony.confettiShootEffect, 0, 0, WHITE, flip);
 			drawAnimation(batch, pony.heartsEffect, 0, 0, HEARTS_COLOR, flip);
 
 			if (pony.magicEffect.currentAnimation !== undefined) {
@@ -337,6 +339,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			pony.cryEffect.dirty = false;
 			pony.sneezeEffect.dirty = false;
 			pony.holdPoofEffect.dirty = false;
+			pony.confettiShootEffect.dirty = false;
 			pony.heartsEffect.dirty = false;
 			pony.magicEffect.dirty = false;
 			Object.assign(pony.lastState, ponyState);
@@ -453,6 +456,9 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			case DoAction.HoldPoof:
 				playAnimation(pony.holdPoofEffect, holdPoofAnimation);
 				break;
+			case DoAction.ConfettiShoot:
+				playAnimation(pony.confettiShootEffect, confettiShootAnimation);
+				break;
 			case DoAction.Kiss:
 				setAnimatorState(pony.animator, toKissState(animationState) || animationState);
 				break;
@@ -504,6 +510,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateAnimation(pony.cryEffect, delta);
 	updateAnimation(pony.sneezeEffect, delta);
 	updateAnimation(pony.holdPoofEffect, delta);
+	updateAnimation(pony.confettiShootEffect, delta);
 	updateAnimation(pony.heartsEffect, delta);
 	updateAnimation(pony.magicEffect, delta);
 
@@ -546,7 +553,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			toScreenX(pony.x) !== pony.lastX || toScreenYWithZ(pony.y, pony.z) !== pony.lastY ||
 			pony.lastRight !== right ||
 			pony.zzzEffect.dirty || pony.cryEffect.dirty || pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty ||
-			pony.heartsEffect.dirty || pony.magicEffect.dirty ||
+			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			!isStateEqual(pony.lastState, state)

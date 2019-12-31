@@ -21,6 +21,9 @@ export const sneezeAnimation = createSpriteAnimation(sprites.emote_sneeze, 8, 0,
 sprites.hold_poof.frames.push(sprites.emptySprite);
 export const holdPoofAnimation = createSpriteAnimation(sprites.hold_poof, 12, 0, 4, 0, false);
 
+sprites.confetti_shoot.frames.push(sprites.emptySprite);
+export const confettiShootAnimation = createSpriteAnimation(sprites.confetti_shoot, 12, 0, 6, 0, false);
+
 export const magicAnimation = createSpriteAnimation(sprites.magic2, 8, 2, 6, 0, true);
 
 function createSpriteAnimation(

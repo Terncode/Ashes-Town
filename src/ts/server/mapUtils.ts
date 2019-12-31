@@ -180,6 +180,13 @@ export function pickGift(client: IClient) {
 	holdItem(client.pony, entities.gift2.type);
 }
 
+export function pickConfetti(client: IClient) {
+	let count = 0;
+	updateAccountState(client.account, state => state.confetti = count = toInt(state.confetti) + 1);
+	saySystem(client, `${count} 🎉`);
+	holdItem(client.pony, entities.confettiGun.type);
+}
+
 export function pickCap(client: IClient) {
 	let count = 0;
 	updateAccountState(client.account, state => state.caps = count = toInt(state.caps) + 1);

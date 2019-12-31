@@ -1,3 +1,6 @@
+#### v1.12.0 - Happy New Year!
+- TODO
+
 #### v1.11.1
 - Fixed Patreon supporters not getting their rewards in game
 - Fixed sink in house items not being positioned properly

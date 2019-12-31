@@ -30,9 +30,13 @@ const holdPoofColors = [
 	0x9876ffff, 0x76a6ffff, 0x0097ffff, 0x00ff9bff, 0x76ed5cff, 0x28dc00ff, 0x76ed5cff,
 ];
 
+const confettiShootColors = [
+	0xd32734ff, 0x28c641ff, 0xe6da29ff, 0x2d93ddff,
+];
+
 export const defaultPalette = [
 	TRANSPARENT, WHITE, BLACK, MOUTH_COLOR, TONGUE_COLOR, LIGHT_SHADE_COLOR, TEAR_COLOR, DARK_GRAY,
-	...holdPoofColors,
+	...holdPoofColors, ...confettiShootColors,
 ];
 
 export function cartesian<A, B>(a: A[], b: B[]): [A, B][];
