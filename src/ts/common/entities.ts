@@ -2283,30 +2283,47 @@ export const radroach = registerMix(n('radroach'),
 	}),
 	mixFlags(EntityFlags.Movable));
 
-	//stablekitty
+//stablekitty
+export const enum StableKittyAnimation {
+	Still = 0,
+	Idle = 1,
+	Walk = 2,
+	Run = 3,
+}
+	
+const stableKittyStill = [0];
+const stableKittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
+const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
+const stableKittyRun = [8, 9, 10, 11];
+	
+export const stableKitty = registerMix(n('stableKitty'),
+	mixAnimation(sprites.stablekitty, 14, 8, 15, {
+		animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
+	}),
+	mixFlags(EntityFlags.Movable));
 
-	export const enum StableKittyAnimation {
-		Still = 0,
-		Idle = 1,
-		Walk = 2,
-		Run = 3,
-	}
+//stablekittyxmas
+export const enum StableKittyXmasAnimation {
+	Still = 0,
+	Idle = 1,
+	Walk = 2,
+	Run = 3,
+}
 	
-	const stableKittyStill = [0];
-	const stableKittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
-	const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
-	const stableKittyRun = [8, 9, 10, 11];
+const stableKittyXmasStill = [0];
+const stableKittyXmasIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
+const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 	
-	export const stableKitty = registerMix(n('stableKitty'),
-		mixAnimation(sprites.stablekitty, 14, 8, 15, {
-			animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
-		}),
-		mixFlags(EntityFlags.Movable));
+export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
+	mixAnimation(sprites.stablekittyxmas, 14, 8, 15, {
+		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
+	}),
+	mixFlags(EntityFlags.Movable));
 		
-				export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stable_stablekittydoor1, 16, 25, 0,
-		mixFlags(EntityFlags.StaticY));
-		export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, -1, 0,
-		mixFlags(EntityFlags.StaticY));
+export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stable_stablekittydoor1, 16, 25, 0,
+	mixFlags(EntityFlags.StaticY));
+export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, -1, 0,
+	mixFlags(EntityFlags.StaticY));
 
 // eyes
 
