@@ -778,6 +778,18 @@ export function openGift(client: IClient) {
 			});
 		}
 	}
+
+	if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
+		holdItem(client.pony, entities.gift2.type);
+	}
+
+	if (client.account.state && client.account.state.gifts) {
+		let count = 0;
+		const { collected, total } = getCollectedToysCount(client);
+		
+		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
+		saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
+	}
 }
 
 export function isGift(type: number | undefined) {
