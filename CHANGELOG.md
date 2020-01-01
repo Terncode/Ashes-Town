@@ -27,7 +27,7 @@
 - Added new Enclave helmet
 - Added 2 new back leg accessories
 - Added additional patterns to a couple of existing items
-- Added <code>/give_*itemname*</code> command
+- Added <code>/give *itemname*</code> command (list of available items is located on the Help page)
 - Added <code>/confetti</code> and <code>/pop</code> commands
 - Added a few xmas weapons (available in the gift pile in Stable1)
 - Added house fridge and house doors
