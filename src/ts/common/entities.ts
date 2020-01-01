@@ -3539,7 +3539,7 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
 	stumpCollider: mixColliderRounded(-12, -8, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-18, -9, 36, 8, 6),
+	trunkCollider: mixColliderRounded(-21, -9, 38, 10, 6),
 	cover: rect(-30, -106, 64, 80),
 	variants: times(3, i =>
 		({
