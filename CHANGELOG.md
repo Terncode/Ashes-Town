@@ -1,5 +1,6 @@
 #### v1.12.0 - Happy New Year!
 - Main spawn is now set in the stable!
+- The default pony now includes proper stable garments
 - Added Stable doors for kitty
 - Added ability to get baton from the batons stand in the Stable security room
 - Added working confetti gun
@@ -13,6 +14,7 @@
 - Added 2 new back leg accessories
 - Added additional patterns to a couple of existing items
 - Added <code>/give_*itemname*</code> command
+- Added <code>/confetti</code> and <code>/pop</code> commands
 - Added a few xmas weapons (available in the gift pile in Stable1)
 - Added house fridge and house doors
 - Updated the help page
@@ -23,6 +25,7 @@
 - Improved some of the existing sprites
 - Fixed minor accessory bugs
 - Fixed horns not being visible when using some of the head accessories
+- Fixed stable ambient audio not looping properly
 - Fixed caps not spawning during winter season
 - Fixed tree 4 collider
 
