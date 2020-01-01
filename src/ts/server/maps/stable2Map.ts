@@ -183,6 +183,8 @@ export function createStable2Map(world: World): ServerMap {
 			]));
 			add(entities.neon1 (23, 10.125));
 			add(entities.neon3 (24.78125, 16));
+			add(entities.neon1 (29, 10.125));
+			add(entities.neon1 (34, 10.125));
 		}
 
 		if (isNewYears) {
@@ -901,9 +903,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (23.5, 38.125));
 	add(entities.neon1 (26, 22.125));
 	add(entities.neon1 (27.5, 32.041666666666664));
-	add(entities.neonOff (29, 10.125));
 	add(entities.neon1 (31.5, 38.125));
-	add(entities.neonOff (34, 10.125));
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
@@ -977,6 +977,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stabletec (34, 22.041666666666668));
 
 	//trash bin
+	add(entities.trashbin1 (3.75, 32.125));
+	add(entities.trashbin1 (13.1875, 10.125));
+	add(entities.trashbin1 (33.8125, 10.125));
 
 	//elevator
 	add(entities.elevatorFloor (27.5, 29.75));
