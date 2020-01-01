@@ -1,5 +1,30 @@
 #### v1.12.0 - Happy New Year!
-- TODO
+- Main spawn is now set in the stable!
+- Added Stable doors for kitty
+- Added ability to get baton from the batons stand in the Stable security room
+- Added working confetti gun
+- Added confetti emoji
+- Added scattered confetti around the stable
+- Added "Happy New Year" banner
+- Added 2 new ear accessories
+- Added new gas mask
+- Added a hard hat (construction helmet)
+- Added new Enclave helmet
+- Added 2 new back leg accessories
+- Added additional patterns to a couple of existing items
+- Added <code>/give_*itemname*</code> command
+- Added a few xmas weapons (available in the gift pile in Stable1)
+- Added house fridge and house doors
+- Updated the help page
+- Improved Stable doors layering
+- Improved Stable elevator
+- Improved some of the existing sprites
+- Improved some Stable stuff
+- Improved some of the existing sprites
+- Fixed minor accessory bugs
+- Fixed horns not being visible when using some of the head accessories
+- Fixed caps not spawning during winter season
+- Fixed tree 4 collider
 
 #### v1.11.1
 - Fixed Patreon supporters not getting their rewards in game
