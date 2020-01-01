@@ -405,7 +405,7 @@ addStableDoor(37.5, 35);
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 5, pickConfetti, undefined, undefined, undefined,
+		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.UpdateController(map));

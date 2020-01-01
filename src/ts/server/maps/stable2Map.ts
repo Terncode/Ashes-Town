@@ -990,7 +990,7 @@ export function createStable2Map(world: World): ServerMap {
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 20, pickConfetti, undefined, undefined, undefined,
+		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
 	updateMainMapSeason(world.season, world.holiday);
