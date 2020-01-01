@@ -329,6 +329,8 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSide (29, 52));
 	add(entities.stableWallSide (29, 57));
 
+	add(entities.stableDoorBottom (37.5, 34.5));
+
 	add(entities.posterHardworkTall (22, 34.041666666666664));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
@@ -403,7 +405,7 @@ addStableDoor(37.5, 35);
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
+		world, map, [entities.confettiGun], 5, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.UpdateController(map));
