@@ -14,7 +14,7 @@ import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, neckAccessories, waistAccessories,
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
-	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront,
+	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -55,6 +55,7 @@ const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
 const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
+const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
 
 const pointZero = point(0, 0);
 
@@ -421,6 +422,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const hasTailAccessory = behindBackAccessory(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
+	const hasLegAccessoryInFront = legAccessoryInFront(info.frontLegAccessory);
+	const hasLegAccessoryInFrontRight = legAccessoryInFront(info.frontLegAccessoryRight);
 
 	const frontBehindX = behindX + frontLegOffset.x + frame.frontFarLegX;
 	const frontBehindY = behindY + frontLegOffset.y + frame.frontFarLegY;
@@ -451,6 +454,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg front sleeve
 	if (draw(options, NoDraw.FarSleeves) && hasSleeves) {
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontFarLeg), info.sleeveAccessory, frontBehindX, frontBehindY, FAR_COLOR);
+	}
+
+	// far leg accessory in front
+	if (draw(options, NoDraw.FrontFarLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg front extra
@@ -526,6 +534,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// close legs front sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasSleeves) {
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), info.sleeveAccessory, frontX, frontY, WHITE);
+	}
+
+	// leg accessory in front
+	if (draw(options, NoDraw.FrontLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
 	// close legs front extra
