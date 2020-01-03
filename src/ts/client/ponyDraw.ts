@@ -663,7 +663,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
 		if (options.extra && draw(options, NoDraw.Behind)) {
-			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 6, WHITE);
 		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
@@ -688,7 +688,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
 		if (options.extra && draw(options, NoDraw.Behind)) {
-			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 9, WHITE);
 		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	}
