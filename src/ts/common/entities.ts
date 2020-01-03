@@ -2283,30 +2283,47 @@ export const radroach = registerMix(n('radroach'),
 	}),
 	mixFlags(EntityFlags.Movable));
 
-	//stablekitty
+//stablekitty
+export const enum StableKittyAnimation {
+	Still = 0,
+	Idle = 1,
+	Walk = 2,
+	Run = 3,
+}
+	
+const stableKittyStill = [0];
+const stableKittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
+const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
+const stableKittyRun = [8, 9, 10, 11];
+	
+export const stableKitty = registerMix(n('stableKitty'),
+	mixAnimation(sprites.stablekitty, 14, 8, 15, {
+		animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
+	}),
+	mixFlags(EntityFlags.Movable));
 
-	export const enum StableKittyAnimation {
-		Still = 0,
-		Idle = 1,
-		Walk = 2,
-		Run = 3,
-	}
+//stablekittyxmas
+export const enum StableKittyXmasAnimation {
+	Still = 0,
+	Idle = 1,
+	Walk = 2,
+	Run = 3,
+}
 	
-	const stableKittyStill = [0];
-	const stableKittyIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
-	const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
-	const stableKittyRun = [8, 9, 10, 11];
+const stableKittyXmasStill = [0];
+const stableKittyXmasIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
+const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 	
-	export const stableKitty = registerMix(n('stableKitty'),
-		mixAnimation(sprites.stablekitty, 14, 8, 15, {
-			animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
-		}),
-		mixFlags(EntityFlags.Movable));
+export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
+	mixAnimation(sprites.stablekittyxmas, 14, 8, 15, {
+		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
+	}),
+	mixFlags(EntityFlags.Movable));
 		
-				export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stable_stablekittydoor1, 16, 25, 0,
-		mixFlags(EntityFlags.StaticY));
-		export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, -1, 0,
-		mixFlags(EntityFlags.StaticY));
+export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stable_stablekittydoor1, 16, 25, 0,
+	mixFlags(EntityFlags.StaticY));
+export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, -1, 0,
+	mixFlags(EntityFlags.StaticY));
 
 // eyes
 
@@ -3163,7 +3180,7 @@ export const muffin1tall = doodad(n('muffin1-tall'), sprites.food_muffin1, 3, 64
 export const lemonade1 = doodad(n('lemonade1'), sprites.food_lemonade1, 2, 7, 0);
 export const salad1 = doodad(n('salad1'), sprites.food_salad1, 10, 1, 0);
 
-export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza, 0, mixPickable(28, 40));
+export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza, 0, mixPickable(28, 48));
 export const pizzaHeld1 = collectable(n('pizzaHeld1'), sprites.food3_pizza1, 0, mixPickable(29, 46));
 export const pizzaHeld2 = collectable(n('pizzaHeld2'), sprites.food3_pizza2, 0, mixPickable(29, 46));
 export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.food3_pizza3, 0, mixPickable(29, 46));
@@ -3539,7 +3556,7 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
 	stumpCollider: mixColliderRounded(-12, -8, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-18, -9, 36, 8, 6),
+	trunkCollider: mixColliderRounded(-21, -9, 38, 10, 6),
 	cover: rect(-30, -106, 64, 80),
 	variants: times(3, i =>
 		({

@@ -1,5 +1,47 @@
+#### v1.12.1
+- Added gift collecting to main map
+- Added <code>/open</code> and <code>/pop</code> to the actions menu
+- Updated the team section of the about page
+- Stable kitty now has proper winter clothing!
+- Adjusted the spawn rate of confetti guns
+- Moved small glove from <code>legs extra</code> to <code>legs</code> tab
+- Fixed layering issues with the small glove
+- Fixed some neon lights in the stable being in the wrong position
+- Fixed tree clipping issues
+- Fixed misplaced mistletoe on main map
+- Fixed some presents spawning in campfires ¯\_(ツ)_/¯
+- Fixed pizza not being held correctly
+
 #### v1.12.0 - Happy New Year!
-- TODO
+- Main spawn is now set in the stable!
+- The default pony now includes proper stable garments
+- Added Stable doors for kitty
+- Added ability to get baton from the batons stand in the Stable security room
+- Added working confetti gun
+- Added confetti emoji
+- Added scattered confetti around the stable
+- Added "Happy New Year" banner
+- Added 2 new ear accessories
+- Added new gas mask
+- Added a hard hat (construction helmet)
+- Added new Enclave helmet
+- Added 2 new back leg accessories
+- Added additional patterns to a couple of existing items
+- Added <code>/give *itemname*</code> command (list of available items is located on the Help page)
+- Added <code>/confetti</code> and <code>/pop</code> commands
+- Added a few xmas weapons (available in the gift pile in Stable1)
+- Added house fridge and house doors
+- Updated the help page
+- Improved Stable doors layering
+- Improved Stable elevator
+- Improved some of the existing sprites
+- Improved some Stable stuff
+- Improved some of the existing sprites
+- Fixed minor accessory bugs
+- Fixed horns not being visible when using some of the head accessories
+- Fixed stable ambient audio not looping properly
+- Fixed caps not spawning during winter season
+- Fixed tree 4 collider
 
 #### v1.11.1
 - Fixed Patreon supporters not getting their rewards in game
@@ -135,147 +177,3 @@
 - Edited the design of the Stable's first floor to match new designs of walls
 - Fixed held items being cropped/invisible when swimming
 - Removed Halloween items / event
-
-#### v1.8.1
-- Added actions for house commands (<code>/savehouse</code>, <code>/loadhouse</code>, <code>/resethouse</code>, <code>/lockhouse</code>, <code>/unlockhouse</code>, <code>/removetoolbox</code>, <code>/restoretoolbox</code>)
-- Added cages to house items
-- Added small sock
-- Fixed House actions not staying in the actions bar when rejoining
-- Fixed Mint-als action button not working
-- Fixed sock layering issue
-
-#### v1.8.0 - Halloween Edition
-- Added a little bit of spookiness
-- Added collecting Mint-Als
-- Added graves, cages and "bombs" to main map
-- Added three new patterns to welding mask
-- Added one new pattern to two helmets
-- Added balaclava mask
-- Added pilot hat
-- Added Friends tab to chatlog
-- Added small jack-o'-lantern, sign, basket, trees, pines, stumps, and clovers to house items
-- Reduced skulls collider area
-- Fixed Pip-Buck rendering issues (we promise this time!)
-- Fixed back manes not allowing some users to save their character
-- Fixed one of the helmet patterns working incorrectly
-- Fixed minor spelling mistakes
-- Removed being able to import / export ponies
-
-#### v1.7.2
-- Added additional things that were forgotten to previous change logs.
-- Added House tab to actions menu
-- Fixed Pip-Buck not showing on the far front leg in some cases.
-- Fixed Stable-Tec logo being layered above players
-- Fixed patterns on chest accessories
-- Fixed explosive crate not having a working shadow
-- Spelling is magic
-
-#### v1.7.1
-- Fixed improper layering of face markings
-- Fixed actions menu not showing all icons
-- Removed testing House tab
-
-#### v1.7.0
-- Added weapon switching buttons (melee and guns)
-- Added one additional pattern to jacket
-- Added grenade and a dynamite stick
-- Added fireaxe and two machetes
-- Added an extra accessory layer for masks
-- Added respirator, gasmask, hockey mask, welding mask and bandana for mask accessories
-- Added butt protection plate accessory
-- Added holstered pistol accessory
-- Added slave neck collar
-- Added editing grass/dirt tiles on the party island
-- Added two metallic tables as house items
-- Added two metallic lockers as house items
-- Added crate with explosives
-- Added weapon boxes as house items
-- Added bag/medkit accessory
-- Changed sprites of weapon boxes
-- Pipbucks now appear above the the sleeves
-- Fixed kissing animation
-- Fixed water color on island
-- Fixed some of the held weapon positions
-- Fixed sleeves not being available for two chest pieces
-- Fixed helmet offset positions
-- Fixed pants pouch being positioned under back legs
-- Fixed one of the manes having no horn piece overlay
-- Fixed raider mane being placed in backmanes
-- Fixed Overmare having wrong shadow
-- Fixed stable entrance collider
-- Fixed some of the stable walls
-- Removed helmet from manes
-
-#### v1.6.0
-- Added 3aHo3a to the team!
-- Added Cooper to the team!
-- Added vending machine
-- Added 2 new energy weapons
-- Added 1 new 'explosive' weapon (does not explode yet)
-- Added 11 new melee weapons
-- Added 2 new mane styles
-- Added 1 new tail style
-- Added 2 new chest accessories
-- Added 1 new back accessory
-- Added 8 new head accessories
-- Added various house decor items
-- Changed some of the trees with better dead sprites
-- Changed the stable map to reflect an actual stable design
-- Changed the game UI to reflect a Pip-Buck / Terminal
-- Updated the Overmare NPC to have working animations / dialogue
-- Updated to the latest pixel.horse / Pony Town release
-- Fixed the boat water animation
-- Fixed various bugs related to the stable map
-
-
-#### v1.5.0
-- Added broken houses to main map
-- Added Overmare NPC to the Stable (currently no functionality)
-- Added Spritebot
-- Added triggers for out-of-bounds players to be teleported back to spawn
-- Added guns!
-- Added box of guns
-- Changed island house to new design
-- Changed sail to be worn out
-- Changed colors of clovers and bushes
-- /clovers has been replaced with /caps
-- Removed flowers
-- Removed Butterflies
-- Updated codebase to match PonyTown v0.54.0-alpha
-
-#### v1.4.1
-- Added PG-13 Russian server
-- 18+ Russian server will no longer show up for people under the age of 18.
-- Updated codebase to match PonyTown v0.53.2-alpha 
-
-#### v1.4.0
-- Added new Stable map! (WORK IN PROGRESS)
-- Changed cave back to normal
-- Changed cave entrance back to normal
-- Moved the stable door inside the cave
-- Changed the barrels to now glow
-- Changed pine tree colors to match theme
-- Changed water to be more gray
-- Fixed bugs that didn't get fixed in the last update
-- Fixed Discord not working for some users
-- Fixed gun/knife position, again!
-
-#### v1.3.1
-- Fixed cave rocks not having a transparent background
-- Fixed knife not being inside the pony's mouth
-- Fixed signs sometimes being transparent
-- Fixed water animations to match the color of the water itself
-- Changed color of "cave" water to green (testing for now)
-- Changed "cave" walls to match more of a vault/stable
-- Removed some "cave" objects to match vault/stable theme
-- Removed rails and mine-cart on main map
-
-#### v1.3.0
-- Updated Team Members section to include 2 new wonderful artists!
-- Updated the logo (again)
-- Added 1 new mane style
-- Added 1 new tail style
-- Added a new hat
-- Added another Pip-Buck model
-- New chat system! Thanks pixel.horse
-- Updated codebase to match PonyTown v0.53.1-alpha

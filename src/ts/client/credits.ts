@@ -38,12 +38,6 @@ export const CREDITS: Credit[] = [
 		links: ['']
 	},
 	{
-		name: 'Nova',
-		title: 'Artist / Moderator',
-		avatarIndex: 1,
-		links: ['']
-	},
-	{
 		name: 'Electron',
 		title: 'Artist',
 		avatarIndex: 2,
@@ -66,6 +60,12 @@ export const CREDITS: Credit[] = [
 		title: 'Moderator',
 		avatarIndex: 4,
 		links: ['https://twitter.com/btw_incorrupted']
+	},
+	{
+		name: 'Fox',
+		title: 'Moderator',
+		avatarIndex: 1,
+		links: []
 	}
 ];
 
@@ -107,6 +107,10 @@ export const CONTRIBUTORS: Contributors[] = [
 			{
 				name: 'RiverSpirits',
 				title: 'Static prosthetic limbs'
+			},
+			{
+				name: 'Nova',
+				title: 'Made the guns',
 			},
 		],
 	},

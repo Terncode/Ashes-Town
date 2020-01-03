@@ -151,6 +151,8 @@ const commandActions = [
 	commandButtonAction('/caps', '🍀'),
 	commandButtonAction('/toys', '🎅'),
 	commandButtonAction('/eggs', '🥚'),
+	commandButtonAction('/open', '👐'),
+	commandButtonAction('/pop', '🎊'),
 	//commandButtonAction('/removecampfire', '🔥'),
 ];
 

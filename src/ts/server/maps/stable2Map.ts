@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Season, ServerFlags, Holiday } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -53,6 +53,41 @@ export function createStable2Map(world: World): ServerMap {
 		const isNewYears = holiday === Holiday.NewYears;
 	
 		if (isWinter) {
+			//stableKittyxmas
+			addEntities(createstableKittyXmas([
+				point(4.75, 12),
+				point(4.75, 17),
+				point(7.375, 15.7),
+				point(8.5, 15),
+				point(12.59, 10.5),
+				point(22.75, 10.5),
+				point(23, 14.75),
+				point(18, 14.75),
+				point(16.5, 21),
+				point(16.5, 24),
+				point(32, 27),
+				point(21, 26),
+				point(12, 27),
+				point(10, 34),
+				point(11.5, 36.5),
+				point(18.25, 33),
+				point(31, 33),
+				point(34, 30),
+				point(34.5, 34),
+				point(42, 33),
+				point(44, 36.5),
+				point(51, 33),
+				point(44, 33),
+				point(42, 25),
+				point(39.5, 22.25),
+				point(33, 26),
+				point(25, 22.25),
+				point(16.5, 22.25),
+				point(16, 20),
+				point(4, 18.5),
+				point(4.5, 17),
+				point(4.75, 12),
+			]));
 			//left column
 			add(entities.meshura2left (13.71875, 32.416666666666664));
 			add(entities.meshura1 (13.96875, 32.083333333333336));
@@ -107,10 +142,49 @@ export function createStable2Map(world: World): ServerMap {
 			add(entities.table1metal (23.75, 14.25));
 
 			add(entities.neonOff (23, 10.125));
-			add(entities.neonOff3 (26.65625, 16));
+			add(entities.neonOff3 (25.1875, 16));
+			add(entities.neonOff (29, 10.125));
+			add(entities.neonOff (34, 10.125));
 		} else {
+			//stableKitty
+			addEntities(createstableKitty([
+				point(4.75, 12),
+				point(4.75, 17),
+				point(7.375, 15.7),
+				point(8.5, 15),
+				point(12.59, 10.5),
+				point(22.75, 10.5),
+				point(23, 14.75),
+				point(18, 14.75),
+				point(16.5, 21),
+				point(16.5, 24),
+				point(32, 27),
+				point(21, 26),
+				point(12, 27),
+				point(10, 34),
+				point(11.5, 36.5),
+				point(18.25, 33),
+				point(31, 33),
+				point(34, 30),
+				point(34.5, 34),
+				point(42, 33),
+				point(44, 36.5),
+				point(51, 33),
+				point(44, 33),
+				point(42, 25),
+				point(39.5, 22.25),
+				point(33, 26),
+				point(25, 22.25),
+				point(16.5, 22.25),
+				point(16, 20),
+				point(4, 18.5),
+				point(4.5, 17),
+				point(4.75, 12),
+			]));
 			add(entities.neon1 (23, 10.125));
 			add(entities.neon3 (24.78125, 16));
+			add(entities.neon1 (29, 10.125));
+			add(entities.neon1 (34, 10.125));
 		}
 
 		if (isNewYears) {
@@ -829,9 +903,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (23.5, 38.125));
 	add(entities.neon1 (26, 22.125));
 	add(entities.neon1 (27.5, 32.041666666666664));
-	add(entities.neonOff (29, 10.125));
 	add(entities.neon1 (31.5, 38.125));
-	add(entities.neonOff (34, 10.125));
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
@@ -905,45 +977,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stabletec (34, 22.041666666666668));
 
 	//trash bin
-		add(entities.trashbin1 (3.75, 32.125));
-		add(entities.trashbin1 (13.1875, 10.125));
-		add(entities.trashbin1 (33.8125, 10.125));
-
-	//stableKitty
-	addEntities(createstableKitty([
-		point(4.75, 12),
-		point(4.75, 17),
-		point(7.375, 15.7),
-		point(8.5, 15),
-		point(12.59, 10.5),
-		point(22.75, 10.5),
-		point(23, 14.75),
-		point(18, 14.75),
-		point(16.5, 21),
-		point(16.5, 24),
-		point(32, 27),
-		point(21, 26),
-		point(12, 27),
-		point(10, 34),
-		point(11.5, 36.5),
-		point(18.25, 33),
-		point(31, 33),
-		point(34, 30),
-		point(34.5, 34),
-		point(42, 33),
-		point(44, 36.5),
-		point(51, 33),
-		point(44, 33),
-		point(42, 25),
-		point(39.5, 22.25),
-		point(33, 26),
-		point(25, 22.25),
-		point(16.5, 22.25),
-		point(16, 20),
-		point(4, 18.5),
-		point(4.5, 17),
-		point(4.75, 12),
-	]));
+	add(entities.trashbin1 (3.75, 32.125));
+	add(entities.trashbin1 (13.1875, 10.125));
+	add(entities.trashbin1 (33.8125, 10.125));
 
 	//elevator
 	add(entities.elevatorFloor (27.5, 29.75));
@@ -957,7 +993,7 @@ export function createStable2Map(world: World): ServerMap {
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 20, pickConfetti, undefined, undefined, undefined,
+		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
 	updateMainMapSeason(world.season, world.holiday);

@@ -1316,20 +1316,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPile1(16.5 + xmasTreeX, 25));
 		add(createCookieTable(55, 26.25));
 
-		add(entities.mistletoe(86.40, 83.00));
-		add(entities.mistletoe(92.00, 93.00));
+		//add(entities.mistletoe(86.40, 83.00));
+		//add(entities.mistletoe(92.00, 93.00));
 		add(entities.giftPile4(43.50, 53.50));
 		add(entities.giftPileTree(81.10, 92.50));
-		add(entities.giftPile1(76.00, 90.00));
-		add(entities.giftPile3(79.00, 53.00));
 		add(entities.giftPile6(85.00, 54.50));
 
 		add(entities.giftPileTree(97.28, 64.38));
 		add(entities.giftPilePine(63.03, 98.38));
-		add(entities.giftPile5(65.25, 98.83));
 		add(entities.giftPile6(61.03, 99.29));
-		add(entities.giftPile1(65.09, 112.96));
-		add(entities.giftPile3(63.06, 113.67));
 		add(entities.giftPile4(64.59, 114.71));
 		add(entities.giftPile2(57.50, 146.04));
 		add(entities.giftPile6(58.25, 147.67));
@@ -1337,9 +1332,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPile5(134.03, 149.33));
 		add(entities.giftPile2(147.47, 126.58));
 		add(entities.giftPileTree(137.84, 115.21));
-		add(entities.giftPile5(134.06, 121.79));
-		add(entities.giftPilePine(147.59, 101.86));
-		add(entities.giftPile1(143.16, 98.99));
 		add(entities.giftPile4(134.41, 67.58));
 		add(entities.giftPilePine(154.81, 55.63));
 		add(entities.giftPile1(144.13, 45.54));
@@ -1347,18 +1339,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPileTree(118.78, 48.25));
 
 		add(entities.giftPile1(51.31, 31.33));
-		add(entities.giftPile2(58.66, 31.75));
-		add(entities.giftPile4(72.28, 37.50));
-		add(entities.giftPile6(91.06, 38.13));
-		add(entities.giftPile3(100.00, 38.17));
-		add(entities.giftPileTree(143.56, 14.21));
 		add(entities.giftPile1(126.03, 12.08));
 		add(entities.giftPileInteractive(148.91, 34.50));
 		add(entities.giftPile6(96.97, 11.79));
-		add(entities.giftPile2(77.22, 6.46));
-		add(entities.giftPileTree(62.66, 6.13));
-		add(entities.giftPile3(20.78, 6.71));
-		add(entities.giftPile1(8.41, 15.75));
 		add(entities.giftPile6(15.13, 32.08));
 		add(entities.giftPileInteractive(14.22, 33.04));
 		add(entities.giftPileTree(25.66, 59.29));
@@ -1367,8 +1350,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPileInteractive(9.34, 96.17));
 		add(entities.giftPile3(24.25, 144.25));
 		add(entities.giftPile6(14.88, 155.13));
-		add(entities.giftPile1(33.19, 133.13));
-		add(entities.giftPile6(41.56, 122.17));
 
 		add(entities.holly(121.00, 145.17));
 		add(entities.holly(122.03, 145.17));
@@ -1416,14 +1397,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.holly(49.31, 53.13));
 
 		add(entities.giftPile3(120.69, 145.46));
-		add(entities.mistletoe(130.81, 149.46));
-		add(entities.mistletoe(125.56, 139.38));
-		add(entities.mistletoe(140.09, 131.50));
-		add(entities.mistletoe(154.81, 107.88));
+		add(entities.mistletoe(133.875, 149.46));
 		add(entities.mistletoe(132.06, 123.25));
 		add(entities.mistletoe(148.16, 114.54));
-		add(entities.giftPile6(137.34, 131.17));
-		add(entities.giftPile3(47.94, 142.42));
 		add(entities.giftPile2(76.00, 147.75));
 
 		add(createCookieTable(29.43, 70.20));
@@ -4454,7 +4430,7 @@ export function createMainMap(world: World): ServerMap {
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Christmas));
+		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.candy], 60, pickCandy, checkLantern, undefined, undefined,
