@@ -16,6 +16,7 @@ export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const LEG_ACCESSORY_IN_FRONT = [5];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
 export const NO_EARS_HEAD_ACCESSORIES = [0, 16, 17, 18, 19, 5, 6, 7];
+export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
 // export const FRONT_NECK_ACCESSORIES = [2, 10];
 
 export type Sprites = (Sprite | undefined)[];
