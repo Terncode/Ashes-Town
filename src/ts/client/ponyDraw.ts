@@ -15,6 +15,7 @@ import {
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
+	HAT_ACCESSORY,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -56,6 +57,7 @@ const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
 const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
 const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
+const hatAccessory = partChecker(HAT_ACCESSORY);
 
 const pointZero = point(0, 0);
 
@@ -227,7 +229,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -665,8 +667,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
-		if (options.extra && draw(options, NoDraw.Behind)) {
-			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 5, WHITE);
+		if (options.extra) {
+			drawSet(batch, sprites.extraAccessories, info.extraAccessory, 0, 6, WHITE);
 		}
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
@@ -706,6 +708,7 @@ export function drawHead(
 	let extraX = x + extraOffset.x;
 	let extraY = y + extraOffset.y;
 	const toy = att(toys, options.toy);
+	const hasHatAccessory = hatAccessory(info.headAccessory);
 
 	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
 		extraX = 0;
@@ -761,11 +764,11 @@ export function drawHead(
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
 		extraX = 0;
-		extraY = 4;
+		extraY = 6;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
 		extraX = 0;
-		extraY = 4;
+		extraY = 6;
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
 		extraX = 0;
@@ -789,7 +792,11 @@ export function drawHead(
 	}
 	if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
 		extraX = 0;
-		extraY = 2;
+		extraY = 9;
+	}
+
+	if (options.extra && draw(options, NoDraw.Front) && hasHatAccessory) {
+		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
 	}
 
 	if (toy !== undefined) {
