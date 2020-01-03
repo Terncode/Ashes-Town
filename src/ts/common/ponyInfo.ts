@@ -101,7 +101,7 @@ export function createBasePony(): PonyInfo {
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
 			pattern: 1,
-			fills: ['365b7e', 'b7ac68', 'b7ac68'],
+			fills: ['365b7e', 'b7ac68', 'b7ac68', 'da70d6', 'dc143c', '7fffd4', 'ffff00'],
 		},
 		sleeveAccessory: spriteSet(0, true, '365b7e'),
 		backLegSleeves: spriteSet(0, true, 'ee82ee'),
