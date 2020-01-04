@@ -1,3 +1,16 @@
+#### v1.12.2
+- New Years event is now over
+- Added new mane and tail
+- Added new patterns for some head accessories
+- Removed all 18+ servers and merged them with the PG-13 (there are now only servers based on language)
+- Fixed some presents spawning on top of plants
+- Fixed extra head accessories (aka toys) not being positioned properly on the new hats
+- Fixed extra head accessories not being layered properly with hats
+- Fixed chest accessories not having more than 3 colors
+- Fixed some head accessories patterns not working correctly
+- Fixed Bloat Sprite light not being centered
+- Optimized game performance
+
 #### v1.12.1
 - Added gift collecting to main map
 - Added <code>/open</code> and <code>/pop</code> to the actions menu
