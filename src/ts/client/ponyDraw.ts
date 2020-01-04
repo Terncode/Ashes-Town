@@ -921,33 +921,11 @@ export function drawHead(
 		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
-	const skipTopAndFrontMane = info.headAccessory !== undefined && info.headAccessory.type === 20;
-	const skipTopAndFrontMane21 = info.headAccessory !== undefined && info.headAccessory.type === 21;
-	const skipTopAndFrontMane22 = info.headAccessory !== undefined && info.headAccessory.type === 22;
-	const skipTopAndFrontMane23 = info.headAccessory !== undefined && info.headAccessory.type === 23;
-	const skipTopAndFrontMane24 = info.headAccessory !== undefined && info.headAccessory.type === 24;
-	const skipTopAndFrontMane25 = info.headAccessory !== undefined && info.headAccessory.type === 25;
-	const skipTopAndFrontMane26 = info.headAccessory !== undefined && info.headAccessory.type === 26;
-	const skipTopAndFrontMane27 = info.headAccessory !== undefined && info.headAccessory.type === 27;
-	const skipTopAndFrontMane28 = info.headAccessory !== undefined && info.headAccessory.type === 28;
-	const skipTopAndFrontMane29 = info.headAccessory !== undefined && info.headAccessory.type === 29;
-	const skipTopAndFrontMane30 = info.headAccessory !== undefined && info.headAccessory.type === 30;
-	const skipTopAndFrontMane31 = info.headAccessory !== undefined && info.headAccessory.type === 31;
-	const skipTopAndFrontMane32 = info.headAccessory !== undefined && info.headAccessory.type === 32;
-	const skipTopAndFrontMane33 = info.headAccessory !== undefined && info.headAccessory.type === 33;
-	const skipTopAndFrontMane34 = info.headAccessory !== undefined && info.headAccessory.type === 34;
-	const skipTopAndFrontMane35 = info.headAccessory !== undefined && info.headAccessory.type === 35;
-	const skipTopAndFrontMane36 = info.headAccessory !== undefined && info.headAccessory.type === 36;
-	const skipTopAndFrontMane37 = info.headAccessory !== undefined && info.headAccessory.type === 37;
-	const skipTopAndFrontMane38 = info.headAccessory !== undefined && info.headAccessory.type === 38;
-	const skipTopAndFrontMane39 = info.headAccessory !== undefined && info.headAccessory.type === 39;
-	const skipTopAndFrontMane40 = info.headAccessory !== undefined && info.headAccessory.type === 40;
-
-	if (draw(options, NoDraw.FrontMane) || !skipTopAndFrontMane30 ) {
+	if (draw(options, NoDraw.FrontMane)) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (draw(options, NoDraw.TopMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28 && !skipTopAndFrontMane29 && !skipTopAndFrontMane30 && !skipTopAndFrontMane31 && !skipTopAndFrontMane32 && !skipTopAndFrontMane33 && !skipTopAndFrontMane34 && !skipTopAndFrontMane35 && !skipTopAndFrontMane36 && !skipTopAndFrontMane37 && !skipTopAndFrontMane38 && !skipTopAndFrontMane39 && !skipTopAndFrontMane40) {
+	if (draw(options, NoDraw.TopMane) && !hasHatAccessory) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
 	}
 
@@ -984,7 +962,7 @@ export function drawHead(
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
 	}
 
-	if (draw(options, NoDraw.FrontMane) && !skipTopAndFrontMane && !skipTopAndFrontMane21 && !skipTopAndFrontMane22 && !skipTopAndFrontMane23 && !skipTopAndFrontMane24 && !skipTopAndFrontMane25 && !skipTopAndFrontMane26 && !skipTopAndFrontMane27 && !skipTopAndFrontMane28) {
+	if (draw(options, NoDraw.FrontMane) && !hasHatAccessory) {
 		drawSet(batch, sprites.frontManes, info.mane, x, y + maneOffsetY, WHITE);
 	}
 
