@@ -1336,7 +1336,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPilePine(154.81, 55.63));
 		add(entities.giftPile1(144.13, 45.54));
 		add(entities.giftPile3(132.66, 47.25));
-		add(entities.giftPileTree(118.78, 48.25));
 
 		add(entities.giftPile1(51.31, 31.33));
 		add(entities.giftPile1(126.03, 12.08));
