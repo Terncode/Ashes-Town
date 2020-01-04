@@ -2,7 +2,7 @@
 - New Years event is now over
 - Added new mane and tail
 - Added new patterns for some head accessories
-- Added alerts fopr EN and RU servers about suggested age to play
+- Added alerts for EN and RU servers about suggested age to play
 - Removed all 18+ servers and merged them with the PG-13 (there are now only servers based on language)
 - Fixed some presents spawning on top of plants
 - Fixed extra head accessories (aka toys) not being positioned properly on the new hats
