@@ -2121,11 +2121,11 @@ export const enum bloatSpriteAnimation {
 const bloatSpriteFlying = [0, 1, 2, 3, 4, 5];
 
 export const bloatSprite = registerMix(n('bloat-sprite'),
-	mixAnimation(sprites.bloatsprite, 14, 10, 65, {
+	mixAnimation(sprites.bloatsprite, 14, 19, 65, {
 		animations: [bloatSpriteFlying],
 		lightSprite: sprites.bloatsprite_light,
 	}),
-	mixLight(0xffc11440, 0, 0, 128, 128),
+	mixLight(0xffc11440, 0, 50, 50, 50),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
 
 
