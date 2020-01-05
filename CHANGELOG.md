@@ -1,3 +1,7 @@
+#### v1.12.3
+- Fixed memory leak causing server crashes (huge thanks to Industrialice)
+- Adjusted the new mane style
+
 #### v1.12.2
 - New Years event is now over
 - Added new mane and tail
