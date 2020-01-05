@@ -112,6 +112,11 @@ export const CONTRIBUTORS: Contributors[] = [
 				name: 'Nova',
 				title: 'Made the guns',
 			},
+			{
+				name: 'Lina Restr',
+				title: 'Updated the Velvet Remedy style mane',
+				links: ['https://vk.com/tigovnuk']
+			},
 		],
 	},
 	{
