@@ -22,7 +22,6 @@ import { saySystem } from './chat';
 import { isPonyFlying } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { createStable2Map } from './maps/stable2Map';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -58,7 +57,7 @@ export async function updateCharacterState(characterId: string, serverId: string
 export function getAndFixCharacterState(
 	server: ServerConfig, character: ICharacter, world: World, states: CounterService<CharacterState>
 ): CharacterState {
-	const map = createStable2Map(world);
+	const map = world.getStableMap();
 	const savedState = last(states.get(character._id.toString()).items) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
