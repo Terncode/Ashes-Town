@@ -1,3 +1,6 @@
+#### v1.12.4
+- Added Spanish/Portuguese speaking server
+
 #### v1.12.3
 - Fixed memory leak causing server crashes (huge thanks to Industrialice)
 - Adjusted the new mane style
