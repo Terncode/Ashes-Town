@@ -282,6 +282,18 @@ export function sortServersForRussian(a: ServerInfo, b: ServerInfo) {
 	return a.id.localeCompare(b.id);
 }
 
+export function sortServersForSpanish(a: ServerInfo, b: ServerInfo) {
+	if (a.flag === 'es' && a.flag !== b.flag) {
+		return -1;
+	}
+
+	if (b.flag === 'es' && a.flag !== b.flag) {
+		return 1;
+	}
+
+	return a.id.localeCompare(b.id);
+}
+
 export function readFileAsText(file: File) {
 	return new Promise<string>((resolve, reject) => {
 		const reader = new FileReader();
