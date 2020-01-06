@@ -222,6 +222,11 @@ export class World {
 	getMainMap() {
 		return this.maps[0];
 	}
+
+	getStableMap() {
+		return this.maps.find(v => v.id === 'stable2')!;
+	}
+	
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
 		if (client.map === map) {
 			DEVELOPMENT && logger.error(`Switching to the same map`);
