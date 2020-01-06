@@ -23,13 +23,13 @@ const accountDuplicates = new Map<string, DuplicatesInfo>();
 
 const predefinedAlerts = [
 	{
-		name: 'erp:flagged',
-		message: `Your account has been flagged for inappropriate behavior on a PG rated server. `
+		name: 'erp:swearing',
+		message: `Your account has been flagged for inappropriate language. `
 			+ `Continuing that behavior may result in a permanent ban.`
 	},
 	{
 		name: 'erp:timeout',
-		message: `Your account has been timed out for inappropriate language and behavior on a PG rated server. `
+		message: `Your account has been timed out for inappropriate language and behavior. `
 			+ `Continuing that behavior may result in a permanent ban.`
 	},
 	{
@@ -39,7 +39,7 @@ const predefinedAlerts = [
 	},
 	{
 		name: 'under',
-		message: `Your account has been reported for being underage, please do NOT play on an 18+ server. `
+		message: `Your account has been reported for being underage, this game is recommended for those over the age of 16. `
 			+ `Continuing that may result in a permanent ban.`
 	},
 ];
