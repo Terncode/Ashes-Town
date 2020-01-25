@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Season, ServerFlags, Holiday } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -48,11 +48,11 @@ export function createStable2Map(world: World): ServerMap {
 		}
 	}
 
-	function addSeasonalObjects(season: Season, holiday: Holiday) {
-		const isWinter = season === Season.Winter;
+	function addSeasonalObjects(holiday: Holiday) {
 		const isNewYears = holiday === Holiday.NewYears;
+		const isChristmas = holiday === Holiday.Christmas;
 	
-		if (isWinter) {
+		if (isChristmas) {
 			//stableKittyxmas
 			addEntities(createstableKittyXmas([
 				point(4.75, 12),
@@ -267,9 +267,9 @@ export function createStable2Map(world: World): ServerMap {
 		}
 	};
 
-		function updateMainMapSeason(season: Season, holiday: Holiday) {
+		function updateMainMapSeason(holiday: Holiday) {
 			removeSeasonalObjects(world, map);
-			addSeasonalObjects(season, holiday);
+			addSeasonalObjects(holiday);
 		
 			for (const controller of map.controllers) {
 				controller.initialize(world.now / 1000);
@@ -327,7 +327,7 @@ export function createStable2Map(world: World): ServerMap {
 				lightDelay = 9999;
 			}
 		}
-	};
+	}
 	addStableDoor(29.5, 22);
 	addStableDoor(39.5, 22);
 	addStableDoor(8.5, 38);
@@ -336,6 +336,14 @@ export function createStable2Map(world: World): ServerMap {
 	addStableDoor(47.5, 38);
 	addStableDoor(39.5, 15);
 	addStableDoor(49.5, 17);
+
+	//extra triggers
+	const addExtraTrigger = (x: number, y: number) => {
+		const trigger = add(entities.triggerStableDoorTall(x, y));
+		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
+	}
+	addExtraTrigger(9.4375, 37.85);
+	addExtraTrigger(40.4375, 14.85);
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
@@ -996,7 +1004,7 @@ export function createStable2Map(world: World): ServerMap {
 		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
-	updateMainMapSeason(world.season, world.holiday);
+	updateMainMapSeason(world.holiday);
 
 	ctrls.push(new ctrl.UpdateController(map));
 
