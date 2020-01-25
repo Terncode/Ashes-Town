@@ -631,9 +631,6 @@ export class PonyTownGame implements Game {
 					this.debug.showPalette = !this.debug.showPalette;
 					this.saveDebug();
 				});
-				this.input.onPressed(Key.F8, () => {
-					this.settings.browser.showColliders = !this.settings.browser.showColliders;
-				});
 
 				let loseContext: WEBGL_lose_context | null = null;
 
@@ -700,6 +697,10 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
 				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
+			} else {
+				this.input.onPressed(Key.F8, () => {
+					this.settings.browser.showColliders = !this.settings.browser.showColliders;
+				});
 			}
 
 			window.addEventListener('resize', () => {

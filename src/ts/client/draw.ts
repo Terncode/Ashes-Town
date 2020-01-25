@@ -174,7 +174,7 @@ export function drawMap(
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
 	}
 
-	if (BETA && options.showColliderMap) {
+	if (options.showColliderMap) {
 		drawDebugCollider(batch, map, camera);
 		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
 		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
