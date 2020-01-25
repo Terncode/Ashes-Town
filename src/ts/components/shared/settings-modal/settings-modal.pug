@@ -56,6 +56,11 @@
 						[(checked)]="browser.showFps"
 						help="Show FPS counter")
 						| Show FPS
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.showColliders"
+						help="Show map/object colliders")
+						| Show colliders
 
 		tab(title="Chat" [icon]="chatIcon")
 			div(*tabContent)

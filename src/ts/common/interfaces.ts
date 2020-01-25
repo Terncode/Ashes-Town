@@ -712,6 +712,7 @@ export interface BrowserSettings {
 	disableGamepad?: boolean;
 	disableFKeys?: boolean;
 	showStats?: boolean;
+	showColliders?: boolean;
 	showFps?: boolean;
 	powerSaving?: boolean;
 	scale?: number;
