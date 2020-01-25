@@ -6,6 +6,7 @@
 - Fixed <code>/give cola</code> command not actually giving you cola
 - Fixed the site background not being tiled correctly in some cases
 - Removed test weapons from the <code>/give</code> command
+- Removed "Fallout" branding from the logos to avoid copyright
 - Optimized game performance
 
 #### v1.12.4
