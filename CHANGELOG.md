@@ -1,3 +1,17 @@
+#### v1.12.5
+- Christmas event is over
+- Added the ability to show object/map colliders by pressing <kbd>F8</kbd> or enabling it in settings
+- Fixed the <code>Items List</code> on the <code>Help</code> page not displaying properly
+- Fixed being able to get behind the couch and inside the security table in the stable
+- Fixed <code>/give cola</code> command not actually giving you cola
+- Fixed the site background not being tiled correctly in some cases
+- Removed test weapons from the <code>/give</code> command
+- Removed "Fallout" branding from the logos to avoid copyright
+- Optimized game performance
+
+#### v1.12.4
+- Added Spanish/Portuguese speaking server
+
 #### v1.12.3
 - Fixed memory leak causing server crashes (huge thanks to Industrialice)
 - Adjusted the new mane style

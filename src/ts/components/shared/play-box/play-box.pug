@@ -64,12 +64,17 @@
 .form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'EN'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you take no issue with seeing adult topics.
-	| This game is reccommended for those who are 16 years of age or older
+	| This game is recommended for those who are 16 years of age or older
 
 .form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'RU'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых.
 	| Эта игра рекомендуется для тех, кто старше 16 лет
+
+.form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'ES'")
+	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
+	| Al jugar en este servidor, confirma que no tiene problemas para ver temas para adultos.
+	| Este juego se recomienda para jugadores mayores de 16 años o más.
 
 .form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'test'")
 	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")

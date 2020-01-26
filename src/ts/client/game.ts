@@ -598,23 +598,20 @@ export class PonyTownGame implements Game {
 				addDebugShortcut(2, 'show water bounds', () => {
 					this.drawOptions.showHeightmap = !this.drawOptions.showHeightmap;
 				});
-				addDebugShortcut(3, 'show collision map', () => {
-					this.drawOptions.showColliderMap = !this.drawOptions.showColliderMap;
-				});
-				addDebugShortcut(4, 'show helpers', () => {
+				addDebugShortcut(3, 'show helpers', () => {
 					this.debug.showHelpers = !this.debug.showHelpers;
 					this.saveDebug();
 				});
-				addDebugShortcut(5, 'show tile indices', () => {
+				addDebugShortcut(4, 'show tile indices', () => {
 					this.drawOptions.tileIndices = !this.drawOptions.tileIndices;
 				});
-				addDebugShortcut(6, 'show tile grid', () => {
+				addDebugShortcut(5, 'show tile grid', () => {
 					this.drawOptions.tileGrid = !this.drawOptions.tileGrid;
 				});
-				addDebugShortcut(7, 'grayscale', () => {
+				addDebugShortcut(6, 'grayscale', () => {
 					document.documentElement.style.filter = document.documentElement.style.filter ? '' : 'grayscale(100%)';
 				});
-				addDebugShortcut(8, 'show regions', () => {
+				addDebugShortcut(7, 'show regions', () => {
 					this.debug.showRegions = !this.debug.showRegions;
 					this.saveDebug();
 				});
@@ -622,7 +619,7 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT) {
 				let showingRange = false;
-				addDebugShortcut(9, 'show chatlog range', () => {
+				addDebugShortcut(8, 'show chatlog range', () => {
 					showingRange = !showingRange;
 					updateRangeIndicator(showingRange ? this.settings.account.chatlogRange : undefined, this);
 				});
@@ -633,8 +630,6 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.F7, () => {
 					this.debug.showPalette = !this.debug.showPalette;
 					this.saveDebug();
-				});
-				this.input.onPressed(Key.F8, () => {
 				});
 
 				let loseContext: WEBGL_lose_context | null = null;
@@ -702,6 +697,12 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
 				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
+			} 
+			
+			if (DEVELOPMENT || !DEVELOPMENT) {
+				this.input.onPressed(Key.F8, () => {
+					this.settings.browser.showColliders = !this.settings.browser.showColliders;
+				});
 			}
 
 			window.addEventListener('resize', () => {
@@ -1338,6 +1339,12 @@ export class PonyTownGame implements Game {
 
 		if (this.settings.browser.brightNight) {
 			lerpColor(light, white, 0.3);
+		}
+
+		if (this.settings.browser.showColliders) {
+			this.drawOptions.showColliderMap = true;
+		} else {
+			this.drawOptions.showColliderMap = false;
 		}
 
 		// you'd draw directly onto the screen only when there's no framebuffer

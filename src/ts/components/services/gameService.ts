@@ -11,7 +11,7 @@ import { PonyTownGame } from '../../client/game';
 import { Model } from './model';
 import { ErrorReporter } from './errorReporter';
 import { meetsRequirement } from '../../common/accountUtils';
-import { isLanguage, isFocused, sortServersForRussian } from '../../client/clientUtils';
+import { isLanguage, isFocused, sortServersForRussian, sortServersForSpanish } from '../../client/clientUtils';
 import { StorageService } from './storageService';
 
 export interface ClientSocketService extends SocketService<ClientActions, IServerActions> { }
@@ -276,6 +276,10 @@ export class GameService {
 
 		if (isLanguage('ru')) {
 			this.servers.sort(sortServersForRussian);
+		}
+
+		if (isLanguage('es')) {
+			this.servers.sort(sortServersForSpanish);
 		}
 
 		if (!this.server && account.settings.defaultServer) {
