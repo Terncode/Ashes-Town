@@ -1706,21 +1706,19 @@ export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 // dead
 
-export const deadPony = registerMix(n('dead-pony'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.deadpony_1, dx: 10, dy: 8, palette: 0 },
-		winter: { sprite: sprites.deadpony_1xmas, dx: 10, dy: 15, palette: 0 },
-	}),
+export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 0, 10, 8,
 	mixColliderRounded(-10, -2, 52, 8, 5));
 
-export const cruxi1 = registerMix(n('cruxi1'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.deadpony_3, dx: 25, dy: 58, palette: 0 },
-		winter: { sprite: sprites.deadpony_3xmas, dx: 25, dy: 58, palette: 0 },
-	}),
+export const deadPonyXmas = doodad(n('dead-pony-xmas'), sprites.deadpony_1xmas, 0, 10, 15,
+	mixColliderRounded(-10, -2, 52, 8, 5));
+
+export const cruxi1 = doodad(n('cruxi1'), sprites.deadpony_3, 0, 25, 58,
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
-export const deadPony2 = registerMix(n('dead-pony-2'),
+export const cruxi1Xmas = doodad(n('cruxi1-xmas'), sprites.deadpony_3xmas, 0, 25, 58,
+	mixColliderRounded(-25, -6, 52, 8, 5));
+
+export const deadPony2 = doodad(n('dead-pony-2'), sprites.deadpony_2, 0, 11, 8,
 	mixDrawSeasonal({
 		summer: { sprite: sprites.deadpony_2, dx: 11, dy: 8, palette: 0 },
 		winter: { sprite: sprites.deadpony_2_winter, dx: 11, dy: 8, palette: 0 },
@@ -2151,7 +2149,7 @@ const overmareBlink = [0, 1, 2, 3, 4, 3, 2, 1, 0];
 
 //ashesxmas
 export const overmare = registerMix(n('overmare'),
-	mixAnimation(sprites.overmarexmas, 39, 30, 51, {
+	mixAnimation(sprites.overmare, 39, 30, 51, {
 		repeat: false,
 		animations: [ overmareStand, overmareBlink]
 	}),
