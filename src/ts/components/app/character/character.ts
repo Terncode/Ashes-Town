@@ -40,7 +40,7 @@ const horns = addLabels(sprites.horns, [
 ]);
 
 const wings = addLabels(sprites.wings[0]!, [
-	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings'
+	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings'
 ]);
 
 const ears = addLabels(sprites.ears, [
@@ -49,7 +49,7 @@ const ears = addLabels(sprites.ears, [
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose']);
 
-const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }];
+const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }, fly];
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
