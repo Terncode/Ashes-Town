@@ -412,6 +412,13 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									label="Waist accessories" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								set-selection(
+									*ngIf="hasGun(info.waistAccessory.type)" label="Guns" [set]="info.waistGunAccessory" [darken]="darken"
+									[sets]="waistGunAccessories" (change)="changed()")
+								.form-group.d-flex.justify-content-center.pt-2
+									em.text-muted.ml-2
+										| Note: Setting the colors of the guns here does not
+										| affect the in game sprite!
 
 						tab(title="other")
 							.accessory-tab(*tabContent)

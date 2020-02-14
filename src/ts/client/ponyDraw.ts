@@ -15,7 +15,7 @@ import {
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
-	HAT_ACCESSORY,
+	HAT_ACCESSORY, waistBehind, BATTLE_SADDLE,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -55,6 +55,7 @@ const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
 const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
+const gunAccessory = partChecker(BATTLE_SADDLE);
 const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
 const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
 const hatAccessory = partChecker(HAT_ACCESSORY);
@@ -219,6 +220,26 @@ export function initializeToys(paletteManager: PaletteManager) {
 	if (DEVELOPMENT && toys.length > 33) {
 		console.error('too many toys', toys.length);
 	}
+}
+
+let guns: (PaletteSpriteSet | undefined)[] = [];
+
+export function initializeGuns(paletteManager: PaletteManager) {
+	function set(type: number, pattern: number, colors: number[]): PaletteSpriteSet {
+		const palette = [
+			TRANSPARENT,
+			...flatten(colors.map(color => [color, darkenForOutline(fillToOutlineColor(color))]))
+		];
+
+		return { type, pattern, palette: paletteManager.add(palette) };
+	}
+
+	guns = [
+		// assult rifle
+		set(0, 0, [0x915d00ff, 0x443834ff]),
+		set(1, 0, [0x664a32ff, 0x4e4e4eff, 0xaaaaaaff, 0x88001bff]),
+
+	];
 }
 
 const zeroPoint = point(0, 0);
@@ -520,6 +541,16 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// waist accessory
 	const waistFrame = frame.wing > 2 ? 16 : body;
 	const waistOffset = at(offsets.waistAccessoryOffsets, waistFrame)!;
+	const hasGun = gunAccessory(info.waistAccessory);
+	const gun = att(guns, info.waistGunAccessory !== undefined && info.waistGunAccessory.type);
+	drawSet(batch, waistBehind[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+	if (gun !== undefined && hasGun) {
+		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
+	} else if (hasGun) {
+		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
+	}
+
 	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
 	// wings

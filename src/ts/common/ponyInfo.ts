@@ -10,7 +10,7 @@ import { parseColorFast, getR, getAlpha, colorFromRGBA, getG, getB, colorToHexRG
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
 } from '../client/ponyUtils';
 
 const MAX_COLORS = 6;
@@ -23,6 +23,7 @@ const backLegAccessories = sprites.backLegAccessories[1] as ColorExtraSets;
 const frontLegExtraAccessories = sprites.frontLegExtraAccessories[1] as ColorExtraSets;
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
+const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
@@ -98,6 +99,10 @@ export function createBasePony(): PonyInfo {
 		unlockFrontLegExtraAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34']),
+		waistGunAccessory: {
+			...spriteSet(0, true, '915d00', ['443834', '4f4f4f', '000000', 'c37850', '8a3d34', 'ffff00', '0000ff']),
+			lockFills: array(6, true)
+		},
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
 			pattern: 1,
@@ -303,6 +308,17 @@ function syncLockedBasePonyInfo<T>(
 
 	if (info.backAccessory && !info.backLegSleeves && includes(SLEEVED_BACK_ACCESSORIES, info.backAccessory.type)) {
 		info.backLegSleeves = {
+			type: 0,
+			pattern: 0,
+			fills: [],
+			outlines: [],
+			lockFills: array(MAX_COLORS, true),
+			lockOutlines: array(MAX_COLORS, true),
+		};
+	}
+
+	if (info.waistAccessory && !info.waistGunAccessory && includes(BATTLE_SADDLE, info.waistAccessory.type)) {
+		info.waistGunAccessory = {
 			type: 0,
 			pattern: 0,
 			fills: [],
@@ -546,6 +562,7 @@ export function toPaletteGeneric<T>(
 		unlockFrontLegExtraAccessory: info.unlockFrontLegExtraAccessory,
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
+		waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories),
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
 		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),
