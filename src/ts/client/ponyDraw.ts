@@ -236,8 +236,10 @@ export function initializeGuns(paletteManager: PaletteManager) {
 
 	guns = [
 		// assult rifle
-		set(0, 0, [0x915d00ff, 0x443834ff]),
-		set(1, 0, [0x664a32ff, 0x4e4e4eff, 0xaaaaaaff, 0x88001bff]),
+		set(0, 0, [0x915d00ff, 0x443834ff]), //assult rifle
+		set(1, 0, [0x664a32ff, 0x4e4e4eff, 0xaaaaaaff, 0x88001bff]), //machiene gune
+		set(2, 0, [0x553e34ff, 0x9d8989ff, 0x0d0d0dff]), //
+		set(3, 0, [0x693a35ff, 0x636262ff, 0x95856fff]), //
 
 	];
 }
