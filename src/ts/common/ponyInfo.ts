@@ -99,10 +99,8 @@ export function createBasePony(): PonyInfo {
 		unlockFrontLegExtraAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34']),
-		waistGunAccessory: {
-			...spriteSet(0, true, '915d00', ['443834', '4f4f4f', '000000', 'c37850', '8a3d34', 'ffff00', '0000ff']),
-			lockFills: array(6, true)
-		},
+		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '000000', 'c37850', '8a3d34', 'ffff00', '0000ff']),
+
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
 			pattern: 1,
