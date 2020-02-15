@@ -8,7 +8,7 @@ import {
 import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
-	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES
+	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -40,7 +40,7 @@ const horns = addLabels(sprites.horns, [
 ]);
 
 const wings = addLabels(sprites.wings[0]!, [
-	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings'
+	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings'
 ]);
 
 const ears = addLabels(sprites.ears, [
@@ -49,7 +49,7 @@ const ears = addLabels(sprites.ears, [
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose']);
 
-const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }];
+const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }, fly];
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -90,6 +90,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
 	readonly backSleeveAccessories = sprites.backLegSleeves[1];
 	readonly waistAccessories = sprites.waistAccessories[1];
+	readonly waistGunAccessories = sprites.waistGunAccessories[1];
 	readonly extraAccessories = mergedExtraAccessories;
 	readonly frontHooves = addTitles(frontHooves[1], frontHoofTitles);
 	readonly backHooves = addTitles(sprites.backLegHooves[1], backHoofTitles);
@@ -269,6 +270,9 @@ export class Character implements OnInit, OnDestroy {
 	}
 	hasBackSleeves(type: number) {
 		return SLEEVED_BACK_ACCESSORIES.indexOf(type) !== -1;
+	}
+	hasGun(type: number) {
+		return BATTLE_SADDLE.indexOf(type) !== -1;
 	}
 	ngOnInit() {
 		if (this.model.account) {

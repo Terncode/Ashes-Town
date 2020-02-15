@@ -1,3 +1,8 @@
+#### v1.13.0
+- Added the Battle Saddle!
+- Added 7 guns to the battle saddle
+- Christmas music now only plays during the christmas holiday
+
 #### v1.12.5
 - Christmas event is over
 - Added the ability to show object/map colliders by pressing <kbd>F8</kbd> or enabling it in settings
