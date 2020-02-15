@@ -240,6 +240,9 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(1, 0, [0x664a32ff, 0x4e4e4eff, 0xaaaaaaff, 0x88001bff]), //machiene gune
 		set(2, 0, [0x553e34ff, 0x9d8989ff, 0x0d0d0dff]), //
 		set(3, 0, [0x693a35ff, 0x636262ff, 0x95856fff]), //
+		set(4, 0, [0x2e2e2eff, 0x404040ff]), //
+		set(5, 0, [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //
+		set(6, 0, [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //
 
 	];
 }
