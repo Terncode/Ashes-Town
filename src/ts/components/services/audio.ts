@@ -64,14 +64,14 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 				'theme',
 				'wanderer',
 				'wastelands',
-				...(season !== Season.Winter ? [
+				...(holiday !== Holiday.Christmas ? [
 					'guardian',
 					'highpool',
 					'needles',
 					'quartz',
 					'shadows',
 				] : []),
-				...(season === Season.Winter ? [
+				...(holiday === Holiday.Christmas ? [
 					'xmas-countdown',
 					'xmas-reachingout',
 					'xmas-winterland',
