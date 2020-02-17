@@ -1,7 +1,11 @@
 #### v1.13.0
-- Added the Battle Saddle!
-- Added 7 guns to the battle saddle
+- Added <code>arsenal</code> tab
+- Added 1 new battle saddle to the <code>arsenal</code> tab
+- Added 7 guns for the battle saddle
 - Christmas music now only plays during the christmas holiday
+- Merged the <code>legs extra</code> tab with the <code>legs</code> tab
+- Moved the toys to the <code>head</code> tab
+- Optimized game preformance
 
 #### v1.12.5
 - Christmas event is over
