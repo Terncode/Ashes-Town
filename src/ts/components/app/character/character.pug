@@ -321,6 +321,14 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									label="Face accessories" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								hr
+								.form-group.d-flex.justify-content-center.pt-2
+									custom-checkbox([(checked)]="previewExtra") show preview
+									em.text-muted.ml-2
+										| (you have to enable these accessories in-game)
+								set-selection(
+									label="Extra accessories" [set]="info.extraAccessory" [sets]="extraAccessories"
+									[darken]="darken" (change)="changed()")
 
 						tab(title="neck")
 							.accessory-tab(*tabContent)
@@ -342,6 +350,9 @@ page-loader(*ngIf="!playing")
 										.mb-2
 											custom-checkbox([(checked)]="lockBackLegAccessory" [disabled]="info.lockBackLegAccessory")
 												| for both back legs
+										.mb-2
+											custom-checkbox([(checked)]="lockFrontLegExtraAccessory")
+												| for both front legs extra
 
 								set-selection(
 									[label]="info.lockFrontLegAccessories ? 'Front leg accessory' : 'Front leg accessory (left)'"
@@ -354,6 +365,16 @@ page-loader(*ngIf="!playing")
 										[set]="info.frontLegAccessoryRight" [sets]="frontLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 									hr
+								set-selection(
+									[label]="info.lockFrontLegExtraAccessories ? 'Front leg extra accessory' : 'Front leg extra accessory (left)'"
+									[set]="info.frontLegExtraAccessory" [sets]="frontLegExtraAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockFrontLegExtraAccessory")
+									set-selection(
+										label="Front leg extra accessory (right)"
+										[set]="info.frontLegExtraAccessoryRight" [sets]="frontLegExtraAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")
 								//- .form-group.d-flex.justify-content-center
 									custom-checkbox([(checked)]="info.lockBackLegAccessory") use the same accessory for back legs
 								div(*ngIf="!info.lockBackLegAccessory")
@@ -367,27 +388,6 @@ page-loader(*ngIf="!playing")
 										label="Back leg accessory (right)"
 										[set]="info.backLegAccessoryRight" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
-						
-						tab(title="legs extra")
-							.accessory-tab(*tabContent)
-								.row.form-group
-									label.col-sm-4.col-form-label Use the same accessory
-									.col-sm-8.text-muted.pt-1
-										.mb-2
-											custom-checkbox([(checked)]="lockFrontLegExtraAccessory")
-												| for both front legs
-
-								set-selection(
-									[label]="info.lockFrontLegExtraAccessories ? 'Front leg extra accessory' : 'Front leg extra accessory (left)'"
-									[set]="info.frontLegExtraAccessory" [sets]="frontLegExtraAccessories" [darken]="darken"
-									[nonLockable]="true" (change)="changed()")
-								hr
-								div(*ngIf="info.unlockFrontLegExtraAccessory")
-									set-selection(
-										label="Front leg extra accessory (right)"
-										[set]="info.frontLegExtraAccessoryRight" [sets]="frontLegExtraAccessories" [darken]="darken"
-										[nonLockable]="true" (change)="changed()")
-									hr
 
 						tab(title="chest")
 							.accessory-tab(*tabContent)
@@ -425,13 +425,3 @@ page-loader(*ngIf="!playing")
 									em.text-muted.ml-2
 										| Note: Setting the colors of the guns here does not
 										| affect the in game sprite!
-
-						tab(title="other")
-							.accessory-tab(*tabContent)
-								.form-group.d-flex.justify-content-center.pt-2
-									custom-checkbox([(checked)]="previewExtra") show preview
-									em.text-muted.ml-2
-										| (you have to enable these accessories in-game)
-								set-selection(
-									label="Extra accessories" [set]="info.extraAccessory" [sets]="extraAccessories"
-									[darken]="darken" (change)="changed()")
