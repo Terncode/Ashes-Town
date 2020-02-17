@@ -90,6 +90,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
 	readonly backSleeveAccessories = sprites.backLegSleeves[1];
 	readonly waistAccessories = sprites.waistAccessories[1];
+	readonly waistBattleAccessories = sprites.waistBattleAccessories[1];
 	readonly waistGunAccessories = sprites.waistGunAccessories[1];
 	readonly extraAccessories = mergedExtraAccessories;
 	readonly frontHooves = addTitles(frontHooves[1], frontHoofTitles);

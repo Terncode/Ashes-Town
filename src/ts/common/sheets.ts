@@ -472,8 +472,24 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'waistAccessory',
 		layers: [
 			bodyLayer,
-			{ name: 'behind', set: 'waistAccessoriesBehind' },
 			{ name: 'front', set: 'waistAccessories' },
+			{
+				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
+					pony.wings = x === 16 ? specialSet(1) : ignoreSet();
+				},
+			},
+		],
+		importOffsets: offsets.waistAccessoryOffsets,
+	},
+	{
+		...waistSheet,
+		name: 'body - waist battle accessory',
+		file: 'body-waist-battle-accessory',
+		fieldName: 'waistBattleAccessory',
+		layers: [
+			bodyLayer,
+			{ name: 'behind', set: 'waistBattleAccessoriesBehind' },
+			{ name: 'front', set: 'waistBattleAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
 					pony.wings = x === 16 ? specialSet(1) : ignoreSet();
@@ -778,8 +794,23 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsets: offsets.waistAccessoryOffsets,
 		layers: [
 			bodyLayer,
-			{ name: 'behind', set: 'waistAccessoriesBehind' },
 			{ name: 'front', set: 'waistAccessories' },
+			{
+				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
+					pony.wings = x === 16 ? specialSet(1) : ignoreSet();
+				},
+			},
+		],
+	},
+	{
+		...waistSheet,
+		name: 'offset - waist  battle accessory',
+		fieldName: 'waistBattleAccessory',
+		offsets: offsets.waistAccessoryOffsets,
+		layers: [
+			bodyLayer,
+			{ name: 'behind', set: 'waistBattleAccessoriesBehind' },
+			{ name: 'front', set: 'waistBattleAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
 					pony.wings = x === 16 ? specialSet(1) : ignoreSet();

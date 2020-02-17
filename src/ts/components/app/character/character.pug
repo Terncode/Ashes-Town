@@ -412,10 +412,16 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									label="Waist accessories" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+						
+						tab(title="arsenal")
+							.accessory-tab(*tabContent)
 								set-selection(
-									*ngIf="hasGun(info.waistAccessory.type)" label="Guns" [set]="info.waistGunAccessory" [darken]="darken"
+									label="Battle saddles" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								set-selection(
+									*ngIf="hasGun(info.waistBattleAccessory.type)" label="Guns" [set]="info.waistGunAccessory" [darken]="darken"
 									[sets]="waistGunAccessories" (change)="changed()")
-								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistAccessory.type)")
+								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistBattleAccessory.type)")
 									em.text-muted.ml-2
 										| Note: Setting the colors of the guns here does not
 										| affect the in game sprite!

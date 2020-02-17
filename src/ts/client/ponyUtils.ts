@@ -14,7 +14,7 @@ export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7];
 export const SLEEVED_BACK_ACCESSORIES = [5];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const LEG_ACCESSORY_IN_FRONT = [5];
-export const BATTLE_SADDLE = [8];
+export const BATTLE_SADDLE = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
 export const NO_EARS_HEAD_ACCESSORIES = [0, 16, 17, 18, 19, 5, 6, 7];
 export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
@@ -45,8 +45,9 @@ export const chestBehind = createCompleteSets(sprites.chestAccessoriesBehind, bo
 export const backAccessories = createCompleteSets(sprites.backAccessories, bodyFrames);
 export const neckAccessories = createCompleteSets(sprites.neckAccessories, bodyFrames);
 export const waistAccessories = createCompleteSets(sprites.waistAccessories, bodyFrames + 1);
+export const waistBattleAccessories = createCompleteSets(sprites.waistBattleAccessories, bodyFrames + 1);
+export const waistBattleAccessoriesBehind = createCompleteSets(sprites.waistBattleAccessoriesBehind, bodyFrames + 1);
 export const waistGunAccessories = createCompleteSets(sprites.waistGunAccessories, bodyFrames + 1);
-export const waistBehind = createCompleteSets(sprites.waistAccessoriesBehind, bodyFrames + 1);
 
 function frameType(sets: Sets, frame: number, type: number) {
 	const set = sets[frame];
@@ -166,7 +167,7 @@ export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehi
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
 export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1])!;
-export const mergedWaistAccessories = mergeSpriteSets(sprites.waistAccessoriesBehind[1], sprites.waistAccessories[1])!;
+export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);
 

@@ -15,7 +15,7 @@ import {
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
-	HAT_ACCESSORY, waistBehind, BATTLE_SADDLE,
+	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -546,9 +546,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// waist accessory
 	const waistFrame = frame.wing > 2 ? 16 : body;
 	const waistOffset = at(offsets.waistAccessoryOffsets, waistFrame)!;
-	const hasGun = gunAccessory(info.waistAccessory);
+	const hasGun = gunAccessory(info.waistBattleAccessory);
 	const gun = att(guns, info.waistGunAccessory !== undefined && info.waistGunAccessory.type);
-	drawSet(batch, waistBehind[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
 	if (gun !== undefined && hasGun) {
 		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
@@ -556,7 +558,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
 	}
 
-	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
 	// wings
 	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);

@@ -10,11 +10,11 @@ import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistAccessories
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
-export const VERSION = 5; // previous: 3
+export const VERSION = 7;
 
 const VERSION_BITS = 6; // max 63
 const COLORS_LENGTH_BITS = 10; // max 1024
@@ -99,7 +99,7 @@ function omitBackSleeves(info: PonyInfoNumber) {
 }
 
 function omitGuns(info: PonyInfoNumber) {
-	return !info.waistAccessory || !includes(BATTLE_SADDLE, toInt(info.waistAccessory.type));
+	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
 }
 
 function omitFrontHooves(info: PonyInfoNumber) {
@@ -136,7 +136,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'frontLegAccessory', sets: sprites.frontLegAccessories[1]! },
 	{ name: 'backLegAccessory', sets: sprites.backLegAccessories[1]!, omit: info => !!info.lockBackLegAccessory },
 	{ name: 'backAccessory', sets: mergedBackAccessories! },
-	{ name: 'waistAccessory', sets: mergedWaistAccessories! },
+	{ name: 'waistAccessory', sets: sprites.waistAccessories[1]! },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
@@ -159,6 +159,7 @@ const setFields: SetDefinition[] = [
 		omit: info => !info.unlockFrontLegExtraAccessory,
 	},
 	{ name: 'waistGunAccessory', sets: sprites.waistGunAccessories[1]!, preserveOnZero: true, omit: omitGuns },
+	{ name: 'waistBattleAccessory', sets: mergedWaistBattleAccessories! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
