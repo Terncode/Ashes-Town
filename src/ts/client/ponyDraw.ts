@@ -243,6 +243,13 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(4, 0, [0x2e2e2eff, 0x404040ff]), //
 		set(5, 0, [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //
 		set(6, 0, [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //
+		set(7, 0, [0x212f21ff, 0x2f2f2fff, 0x101010ff]), //
+		set(8, 0, [0x7e7e66ff, 0x565d5bff]), //
+		set(9, 0, [0x8f5950ff, 0x4f4746ff, 0x191919ff, 0xb53622ff]), //
+		set(10, 0, [0xc66b35ff, 0x777473ff, 0x6c5450ff, 0xa13228ff]), //
+		set(11, 0, [0x5d5341ff, 0x444544ff, 0x131313ff]), //
+		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff]), //
+		set(13, 0, [0x432011ff, 0x595959ff, 0x0f0f0fff]), //
 
 	];
 }
