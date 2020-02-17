@@ -1741,11 +1741,17 @@ skullMinimap);
 export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 0, 10, 8,
 	mixColliderRounded(-10, -2, 52, 8, 5));
 
+export const deadPonyXmas = doodad(n('dead-pony-xmas'), sprites.deadpony_1xmas, 0, 10, 8,
+	mixColliderRounded(-10, -2, 52, 8, 5));
+
 export const cruxi1 = registerMix(n('cruxi1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.deadpony_3, dx: 25, dy: 58, palette: 0 },
 		winter: { sprite: sprites.deadpony_3xmas, dx: 25, dy: 58, palette: 0 },
 }),
+	mixColliderRounded(-25, -6, 52, 8, 5));
+
+export const cruxi1Xmas = doodad(n('cruxi1-xmas'), sprites.deadpony_3xmas, 0, 25, 58,
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
 export const deadPony2 = doodad(n('dead-pony-2'), sprites.deadpony_2, 0, 11, 8,

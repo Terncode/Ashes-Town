@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Season, ServerFlags, Holiday, MessageType } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -397,12 +397,12 @@ export function createStable2Map(world: World): ServerMap {
 	addNOACCESS(26.3125, 10.042);
 
 	//extra triggers
-	const addExtraTrigger = (x: number, y: number) => {
+/*	const addExtraTrigger = (x: number, y: number) => {
 		const trigger = add(entities.triggerStableDoorTall(x, y));
 		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
 	}
-	//addExtraTrigger(9.4375, 37.85);
-	//addExtraTrigger(40.4375, 14.85);
+	addExtraTrigger(9.4375, 37.85);
+	addExtraTrigger(40.4375, 14.85); */
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
