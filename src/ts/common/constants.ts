@@ -190,7 +190,7 @@ export const GENERAL_RULES = [
     `Don't modify the game with any kind of scripts`,
     `Don't abuse bugs or glitches`,
     `Don't disrupt other people's RP's`,
-    `Don't ERP in public`,
+    `No public chat ERP is allowed`,
 	`Under no circumstances are you allowed to claim territories or areas on the map`,
 	`Any faction that currently exists in FoE is open to anyone`,
 	`All factions are equal`,

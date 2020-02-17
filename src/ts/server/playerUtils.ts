@@ -344,6 +344,7 @@ const explosivesTypes = entities.explosives.map(f => f.type);
 const miscTypes = entities.misc.map(f => f.type);
 const ediblesTypes = entities.edibles.map(f => f.type);
 const medicalTypes = entities.medicalCabinetItems.map(f => f.type);
+const pizzaTypes = entities.pizzaItems.map(f => f.type);
 const testsssTypes = entities.testsss.map(f => f.type);
 const xmasweaponsTypes = entities.xmasweapons.map(f => f.type);
 
@@ -371,6 +372,14 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 						unholdItem(pony);
 					} else {
 						holdItem(pony, entities.lanternOn.type);
+					}
+					break;
+				}
+				case InteractAction.GiveSpoiledPizza: {
+					if (client.pony.options!.hold === entities.pizzaHeld3.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.pizzaHeld3.type);
 					}
 					break;
 				}
@@ -415,6 +424,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveMedical: {
 					const index = medicalTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, medicalTypes[index % medicalTypes.length]);
+					break;
+				}
+				case InteractAction.GivePizza: {
+					const index = pizzaTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, pizzaTypes[index % pizzaTypes.length]);
 					break;
 				}
 				case InteractAction.GiveTestsss: {

@@ -444,6 +444,7 @@ export const enum InteractAction {
 	None,
 	Toolbox,
 	GiveLantern,
+	GiveSpoiledPizza,
 	GiveBottle,
 	GiveFruits,
 	GiveGuns,
@@ -453,6 +454,7 @@ export const enum InteractAction {
 	GiveMelee,
 	GiveExplosives,
 	GiveEdibles,
+	GivePizza,
 	GiveMedical,
 	GiveTestsss,
 	GiveXmasweapons,
@@ -947,6 +949,7 @@ export const enum TileType {
 	ElevatedDirt = 12,
 	Grate = 13,
 	Road = 14,
+	Concrete = 15,
 
 	// special
 	WallH = 100,
@@ -955,7 +958,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete',
 ];
 
 export const houseTiles = [
@@ -968,6 +971,7 @@ export const houseTiles = [
 	{ type: TileType.Stone2, name: 'Brick' },
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
+	{ type: TileType.Concrete, name: 'Concrete' },
 ];
 
 export function canWalk(tile: TileType): boolean {

@@ -1072,6 +1072,10 @@ function createWalls(result: Result, rootPath: string) {
 	createWall(result, 'wall_stone', openPsd(path.join(rootPath, 'stone.psd')), {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
+
+	createWall(result, 'wall_saloon', openPsd(path.join(rootPath, 'saloon.psd')), {
+		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
+	});
 }
 
 function createWall(result: Result, name: string, psd: Psd, config: WallConfig) {
@@ -1155,6 +1159,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, alts: [] },
 		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
 		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: [] },
+		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
 			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png', 'dirt-water-1-cave.png', 'dirt-water-1-stable.png']

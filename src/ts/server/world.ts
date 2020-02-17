@@ -45,6 +45,7 @@ import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
 import { createCopyMainMap } from './maps/copyMainMap';
+import { createSaloonMap } from './maps/SaloonMap';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 
@@ -944,6 +945,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'copyMainMap':
 				map = createCopyMainMap(world);
 				break;
+				case 'saloonSpawn':
+					map = createSaloonMap(world);
+					break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
 		}

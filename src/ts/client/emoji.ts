@@ -13,8 +13,6 @@ export interface Emoji {
 
 export const emojis: Emoji[] = [
 
-	//testing text
-	['⬆️', 'arrowup'],
 	// faces
 	['🙂', 'face', 'tiny', 'tinyface', 'slight_smile'],
 	['😵', 'derp', 'dizzy_face'],
@@ -111,6 +109,25 @@ export const emojis: Emoji[] = [
 	['🔓', 'unlock'],
 	['❌', 'cancel'],
 	['🧰', 'toolbox'],
+
+	//new
+	
+	['🌒', 'moon1'],
+	['🌓', 'moon2'],
+	['🌔', 'moon3'],
+	['🌖', 'moon4'],
+	['🌗', 'moon5'],
+	['🌘', 'moon6'],
+	['🌕', 'fullmoon', 'full_moon'],
+	['🌑', 'newmoon', 'new_moon'],
+	['🌍', 'planet1', 'planet'],
+	['🌎', 'planet2'],
+	['🌏', 'planet3'],
+	['🌙', 'cresent', 'cresent_moon', 'crescentmoon'],
+	['☄️', 'comet', 'fallingstar', 'falling_star', 'cometa'],
+	['🥐', 'croissant'],
+	
+	
 
 	// animals
 	['🦋', 'butterfly'],

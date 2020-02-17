@@ -56,7 +56,8 @@ export interface LightData {
 
 export function createLightData(season: Season): LightData {
 	const lightDay = WHITE;
-	const lightNight = season === Season.Winter ? 0x253f76ff : 0x2b3374ff;
+	//const lightNight = season === Season.Winter ? 0x253f76ff : 0x2b3374ff;
+	const lightNight = season === Season.Winter ? 0x1a2e5aff : 0x1e2458ff;
 
 	const sunrise1 = 0x853d7dff;
 	const sunrise2 = 0xc96161ff;

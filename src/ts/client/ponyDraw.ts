@@ -657,6 +657,21 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
 		extraX = 0;
 		extraY = 8;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 41) {
+		extraX = 0;
+		extraY = 2;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 42) {
+		extraX = 0;
+		extraY = 6;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 43) {
+		extraX = 0;
+		extraY = 6;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 44) {
+		extraX = -2;
+		extraY = 4;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 45) {
+		extraX = -1;
+		extraY = 3;
 	}
 	
 	if (toy !== undefined) {

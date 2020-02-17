@@ -13,7 +13,7 @@ import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cavenew2.json'), 'utf8'));
 
 export function createCaveMap(world: World): ServerMap {
 	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
@@ -22,7 +22,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableEntrance', rect(11, 4, 2, 2));
+	map.spawns.set('stableEntrance', rect(9, 8, 4, 2));
 
 	// for (let y = 0; y < map.height; y++) {
 	// 	for (let x = 0; x < map.width; x++) {
@@ -210,15 +210,21 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	//neon
-	add(entities.neon1(12, 0.05));
+	add(entities.neon1(11.25, 4));
 
 	// large crypt
-	caveS1(6, 1);
-	caveRightWithTrim(5, 3, 4);
-	caveSESection(4, 4, 2);
-	caveRightWithTrimNoEdge(3, 8, 6);
-	caveNE(4, 9);
-	caveNE(5, 10);
+	//caveS1(6, 1);
+	//caveRightWithTrim(5, 3, 4);
+	caveSESection(6, 7, 2);
+	caveRightWithTrimNoEdge(5, 10, 5);
+	caveRightWithTrimNoEdge(7, 2, 2);
+	caveSE(8, 4);
+
+	caveLeftWithTrimNoEdge(16, 10, 10);
+	caveRightWithTrim(7, 6, 4);
+	caveSW(15, 4);
+	//caveNE(4, 9);
+	//caveNE(5, 10);
 	caveNE(6, 11);
 	caveN(7, 12);
 	caveNE(8, 12);
@@ -661,57 +667,56 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
 	add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
+	add(entities.lanternOn(15.5, 7.375));
+	add(entities.lanternOn(8.75, 6.125));
+	add(entities.lanternOn(8.53125, 12.375));
+
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));
 	add(entities.lanternOn(18.41, 12.00));
 	add(entities.lanternOn(21.41, 12.13));
 	add(entities.lanternOn(18.47, 14.21));
 	add(entities.lanternOn(21.44, 14.33));
-	add(entities.lanternOn(10.41, 11.54));
-	add(entities.lanternOn(12.66, 11.50));
-	add(entities.lanternOn(13.94, 4.67));
-	add(entities.lanternOn(9.44, 4.67));
-	add(entities.lanternOn(27.44, 31.54));
+
+	//add(entities.lanternOn(27.44, 31.54));
 	add(entities.lanternOn(21.97, 26.50));
-	add(entities.lanternOn(19.31, 21.79));
+	//add(entities.lanternOn(19.31, 21.79));
 	add(entities.lanternOn(15.53, 24.17));
 	add(entities.lanternOn(9.28, 25.63));
-	add(entities.lanternOn(29.34, 17.29));
+	//add(entities.lanternOn(29.34, 17.29));
 	add(entities.lanternOn(15.81, 40.42));
-	add(entities.lanternOn(11.28, 43.50));
+	//add(entities.lanternOn(11.28, 43.50));
 	add(entities.lanternOn(14.66, 48.75));
-	add(entities.lanternOn(18.44, 48.33));
+	//add(entities.lanternOn(18.44, 48.33));
 	add(entities.lanternOn(16.18, 45.04));
-	add(entities.lanternOn(39.53, 41.91));
+	//add(entities.lanternOn(39.53, 41.91));
 	add(entities.lanternOn(41.37, 37.41));
 	add(entities.lanternOn(45.84, 34.13));
-	add(entities.lanternOn(50.50, 38.17));
+	//add(entities.lanternOn(50.50, 38.17));
 	add(entities.lanternOn(44.78, 41.12));
 	add(entities.lanternOn(37.46, 27.12));
 	add(entities.lanternOn(26.22, 51.79));
 	add(entities.lanternOn(28.75, 51.75));
-	add(entities.lanternOn(23.34, 42.08));
+	//add(entities.lanternOn(23.34, 42.08));
 	add(entities.lanternOn(23.88, 45.33));
 	add(entities.lanternOn(33.66, 40.20));
 	add(entities.lanternOn(34.44, 45.17));
 	add(entities.lanternOn(28.81, 44.25));
 	add(entities.lanternOn(25.31, 20.50));
-	add(entities.lanternOn(28.63, 28.38));
+	//add(entities.lanternOn(28.63, 28.38));
 	add(entities.lanternOn(29.28, 36.92));
 	add(entities.lanternOn(32.38, 31.38));
 	add(entities.lanternOn(33.22, 22.83));
 	add(entities.lanternOn(31.84, 49.83));
 	add(entities.lanternOn(30.28, 48.91));
-	add(entities.lanternOn(14.09, 8.63));
-	add(entities.lanternOn(9.41, 8.54));
 	add(entities.lanternOn(27.4375, 13.125));
-	add(entities.lanternOn(26.34375, 7.041));
-	add(entities.lanternOn(30.625, 3.291));
-	add(entities.lanternOn(36.6875, 6.333));
+	//add(entities.lanternOn(26.34375, 7.041));
+	//add(entities.lanternOn(30.625, 3.291));
+	//add(entities.lanternOn(36.6875, 6.333));
 	add(entities.lanternOn(43.53125, 10.166));
-	add(entities.lanternOn(53.34375, 13.5));
-	add(entities.lanternOn(47.40625, 22.708));
-	add(entities.lanternOn(39.34375, 17.08));
+	//add(entities.lanternOn(53.34375, 13.5));
+	//add(entities.lanternOn(47.40625, 22.708));
+	//add(entities.lanternOn(39.34375, 17.08));
 /**
 	add(entities.waterRock1(8.63, 27.92));
 	add(entities.waterRock3(8.75, 28.08));
@@ -758,19 +763,19 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	// top rooms
-	add(createBoxOfLanterns(9.34, 11.46));
+	add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.crate1A(17.78, 11.21));
 	add(entities.crate1A(18.84, 11.29));
-	add(entities.crate1A(7.69, 4.13));
-	add(entities.crate1A(8.72, 4.13));
-	add(entities.crate1A(8.06, 5.33));
-	add(entities.crate1BHigh(8.31, 4.17));
+	//add(entities.crate1A(7.69, 4.13));
+	//add(entities.crate1A(8.72, 4.13));
+	//add(entities.crate1A(8.06, 5.33));
+	//add(entities.crate1BHigh(8.31, 4.17));
 	add(entities.crate1BHigh(18.25, 11.30));
-	add(entities.barrel(15.31, 3.79));
-	add(entities.barrel(14.66, 4.54));
-	add(entities.barrel(15.28, 5.08));
-	add(entities.barrel(14.50, 3.75));
-	add(entities.barrel(15.34, 6.08));
+	//add(entities.barrel(15.31, 3.79));
+	//add(entities.barrel(14.66, 4.54));
+	//add(entities.barrel(15.28, 5.08));
+	//add(entities.barrel(14.50, 3.75));
+	//add(entities.barrel(15.34, 6.08));
 	add(entities.barrel(19.78, 10.75));
 	add(entities.barrel(20.56, 11.25));
 
@@ -944,11 +949,11 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals8(7.31, 22.54));
 	//add(entities.crystals4(8.44, 23.17));
 	add(entities.crystals6(7.31, 29.83));
-	add(entities.crystals1(5.44, 25.38));
+	//add(entities.crystals1(5.44, 25.38));
 	//add(entities.crystals3(5.31, 6.50));
-	add(entities.crystals7(6.41, 10.42));
+	//add(entities.crystals7(7.375, 10.875));
 
-	add(entities.crystals5(49.56, 31.46));
+	//add(entities.crystals5(49.56, 31.46));
 	add(entities.crystals8(50.63, 33.33));
 	add(entities.crystals1(47.19, 30.21));
 	add(entities.crystals9(46.06, 32.21));
@@ -969,6 +974,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterCrystal1(8.47, 27.46));
 	add(entities.waterCrysta3(10.47, 27.54));
 
+	add(entities.stalactite3(7, 9));
+	add(entities.stalactite2(7.4375, 8.75));
+	
 	add(entities.stalactite3(17.06, 20.79));
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));
@@ -1018,9 +1026,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite1(47.41, 17.71));
 	add(entities.stalactite2(47.06, 17.71));
 	add(entities.stalactite1(28.66, 19.67));
-	add(entities.stalactite3(4.34, 6.33));
-	add(entities.stalactite2(4.56, 7.00));
-	add(entities.stalactite1(5.56, 10.29));
+	//add(entities.stalactite3(4.34, 6.33));
+	//add(entities.stalactite2(4.56, 7.00));
+	//add(entities.stalactite1(5.56, 10.29));
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
@@ -1085,20 +1093,19 @@ export function createCaveMap(world: World): ServerMap {
 
 	if (wallController.toggleWall) {
 		// large crypt
-		for (let x = 7; x <= 8; x++) {
-			wallController.toggleWall(x, 3, TileType.WallH);
-		}
+		//for (let x = 7; x <= 8; x++) {
+		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//}
+		//for (let x = 14.5; x <= 15; x++) {
+		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//}
+		//for (let x = 15; x <= 15.5; x++) {
+		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//}
 
-		for (let x = 14.5; x <= 15; x++) {
-			wallController.toggleWall(x, 3, TileType.WallH);
-		}
-		for (let x = 15; x <= 15.5; x++) {
-			wallController.toggleWall(x, 3, TileType.WallH);
-		}
-
-		for (let y = 3; y <= 10; y++) {
-			wallController.toggleWall(16, y, TileType.WallV);
-		}
+		//for (let y = 3; y <= 10; y++) {
+		//	wallController.toggleWall(16, y, TileType.WallV);
+		//}
 
 		for (let x = 13; x <= 15; x++) {
 			wallController.toggleWall(x, 11, TileType.WallH);
@@ -1176,13 +1183,46 @@ export function createCaveMap(world: World): ServerMap {
 		updateMainMapSeason(world, map, world.holiday);
 	}
 
-	add(entities.cctv1 (14.375, 3.2083333333333335));
+	//add(entities.cctv1 (14.375, 3.2083333333333335));
 
-	const stableEntrance = add(entities.stableEntrance(10.5, -0.5));
+	//shrooms
+	add(entities.cavemushrooms1 (6.46875, 9.75));
+	add(entities.cavemushrooms3 (11.21875, 23.375));
+	add(entities.cavemushrooms1 (5, 28.125));
+	add(entities.cavemushrooms2 (9.5, 22));
+	add(entities.cavemushrooms2 (19.6875, 22.25));
+	add(entities.cavemushrooms2 (34.71875, 12.584));
+	add(entities.cavemushrooms3 (33.65625, 3.5));
+	add(entities.cavemushrooms2 (27.3125, 5.375));
+	add(entities.cavemushrooms1 (45.6875, 18.125));
+	add(entities.cavemushrooms3 (50.5625, 14.55));
+	add(entities.cavemushrooms2 (40.875, 16.5));
+	add(entities.cavemushrooms3 (39.6875, 15.25));
+	add(entities.cavemushrooms3 (28.625, 29.25));
+	add(entities.cavemushrooms2 (11.875, 42.75));
+	add(entities.cavemushrooms3 (11.5, 44.5));
+	add(entities.cavemushrooms1 (7.65625, 48));
+	add(entities.cavemushrooms3 (20.0625, 48.75));
+	add(entities.cavemushrooms1 (26.3125, 48));
+	add(entities.cavemushrooms3 (46.40625, 41.67));
+	add(entities.cavemushrooms1 (46.15625, 31));
+	add(entities.cavemushrooms2 (52.0625, 37));
+	add(entities.cavemushrooms3 (53.21875, 38.5));
+	add(entities.cavemushrooms2 (38.84375, 39.375));
+	add(entities.lanternOn (49.5, 37.625));
+
+	add(entities.deadPony (14.0625, 6.625));
+	add(entities.skull1 (44.6875, 48));
+	add(entities.skeleton1horn (49.5, 41.75));
+	add(entities.skeleton1 (46.9375, 8.125));
+	add(entities.erPanel (15, 7));
+
+
+	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
-	add(entities.triggerHouseDoor(13, 3.5)).trigger = (_, client) => goToMap(world, client, 'stable');
-	add(entities.collider3x1(9, 2.25));
-	add(entities.collider3x1(11.5, 2.25));
+	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable');
+	add(entities.collider3x1nofly(8.5, 5.75));
+	add(entities.collider3x1nofly(11.28125, 5.875));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
