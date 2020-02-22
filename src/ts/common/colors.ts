@@ -57,6 +57,12 @@ export const CAVE_SHADOW = 0x00000055;
 export const STABLE_LIGHT = 0x685c5cff //0xaea394ff;
 export const STABLE_SHADOW = 0x00000055;
 
+export const SALOON_LIGHT = 0xccccccff //0xaea394ff;
+export const SALOON_SHADOW = 0x00000055;
+
+export const SEWERS_LIGHT = 0xa9a9a9ff //0xaea394ff;
+export const SEWERS_SHADOW = 0x00000033;
+
 export let ACTION_EXPRESSION_BG = '#e7aa4e';
 export const ACTION_EXPRESSION_EYE_COLOR = '#b17a00';
 export const ACTION_ACTION_BG = '#dc9d82';
@@ -169,8 +175,10 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x080808ff;
 		case TileType.Road:
 			return 0x111111ff;
-			case TileType.Concrete:
-				return 0x4d5351ff;
+		case TileType.Concrete:
+			return 0x4d5351ff;
+		case TileType.SewerWater:
+			return 0x35492fff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

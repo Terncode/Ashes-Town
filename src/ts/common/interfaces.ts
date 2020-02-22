@@ -40,6 +40,8 @@ export const enum MapType {
 	House,
 	Cave,
 	Stable,
+	Sewers,
+	Saloon,
 }
 
 export const enum MapFlags {
@@ -950,6 +952,7 @@ export const enum TileType {
 	Grate = 13,
 	Road = 14,
 	Concrete = 15,
+	SewerWater = 16,
 
 	// special
 	WallH = 100,
@@ -958,7 +961,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water',
 ];
 
 export const houseTiles = [
@@ -972,6 +975,7 @@ export const houseTiles = [
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
 	{ type: TileType.Concrete, name: 'Concrete' },
+	{ type: TileType.SewerWater, name: 'Sewer Water' },
 ];
 
 export function canWalk(tile: TileType): boolean {
