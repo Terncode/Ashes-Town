@@ -48,6 +48,7 @@ import { createCopyMainMap } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
+import { createSewersMap } from './maps/sewersMap';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -945,9 +946,12 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'copyMainMap':
 				map = createCopyMainMap(world);
 				break;
-				case 'saloonSpawn':
-					map = createSaloonMap(world);
-					break;
+			case 'saloonSpawn':
+				map = createSaloonMap(world);
+				break;
+			case 'sewers':
+				map = createSewersMap(world);
+				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
 		}

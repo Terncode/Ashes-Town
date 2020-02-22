@@ -59,6 +59,16 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 				'stable-ambient',
 				'stable-ambient',
 			];
+		case MapType.Sewers:
+			return [
+				'sewers-ambiance',
+				'sewers-ambiance',
+			];
+		case MapType.Saloon:
+			return [
+				'saloon-bitters',
+				'saloon-honkytonkin',
+			];
 		default:
 			return [
 				'theme',
@@ -204,8 +214,11 @@ export class Audio {
 	playRandomTrack() {
 		while (!this.switchToTrack(sample(this.tracks)!))
 			;
-
-		this.loops = random(4, 7);
+		if (MapType.House || MapType.Saloon) {
+			this.loops = 0;
+		} else {
+			this.loops = random(1, 3);
+		}
 	}
 	private playTrack(track: Track): Instance {
 		this.prepareTrack(track);

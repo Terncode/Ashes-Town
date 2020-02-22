@@ -81,8 +81,9 @@ const enum TileTypeNumber {
 	Stone2 = 11,
 	Grate = 12,
 	Road = 13,
-	Boat = 15,
 	Concrete = 14,
+	SewerWater = 15,
+	Boat = 16,
 }
 
 const waterFrames: number[] = [
@@ -104,11 +105,14 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isAutumn = season === Season.Autumn;
 	const isCave = mapType === MapType.Cave;
 	const isStable = mapType === MapType.Stable;
+	const isSewers = mapType === MapType.Sewers;
 
-	const grassTiles = isCave ? sprites.caveTiles : isStable ?  sprites.stableTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassTiles = isCave ? sprites.caveTiles : isStable ? sprites.stableTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const roadTiles = isWinter ? sprites.roadTiles : sprites.roadTiles;
+	const roadPalette = roadTiles.palettes[isWinter ? 1 : 0];
 	const grassPalette = grassTiles.palettes[isCave ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 3 : isStable ? 3 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const waterPaletteIndex = isCave ? 3 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
 
 	// indexes equal to TileTypeNumber values
@@ -174,12 +178,17 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		// road
 		{ // 13
 			sprites: sprites.roadTiles.sprites,
-			palette: paletteManager.addArray(sprites.roadTiles.palettes[0]),
+			palette: paletteManager.addArray(roadPalette),
 		},
 		// concrete
-		{ // 15
+		{ // 14
 			sprites: sprites.concreteTiles.sprites,
 			palette: paletteManager.addArray(sprites.concreteTiles.palettes[0]),
+		},
+		// sewer water
+		{ // 15
+			sprites: sprites.sewerWater.sprites,
+			palette: paletteManager.addArray(sprites.sewerWater.palettes[0]),
 		},
 	];
 }
@@ -394,8 +403,10 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Grate;
 		case TileType.Road:
 			return TileTypeNumber.Road;
-			case TileType.Concrete:
-				return TileTypeNumber.Concrete;
+		case TileType.Concrete:
+			return TileTypeNumber.Concrete;
+		case TileType.SewerWater:
+			return TileTypeNumber.SewerWater;
 		case TileType.Boat:
 			return TileTypeNumber.Boat;
 		case TileType.Grass:
@@ -576,6 +587,7 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_ice_heightmap, TileTypeNumber.Ice, -0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_stable_height_map, TileTypeNumber.Grass, 0.2, 0);
+	createTileHeightMaps(sprites.dirt_stone_sewers_height_map, TileTypeNumber.Grass, 0.2, 0);
 }
 
 const waterHeight = WATER_HEIGHT.map(toWorldZ);
@@ -613,7 +625,8 @@ export function getTileHeight(
 		typeNumber === TileTypeNumber.Ice ||
 		typeNumber === TileTypeNumber.Water ||
 		(mapType === MapType.Cave && tileType === TileType.Grass) ||
-		(mapType === MapType.Stable && tileType === TileType.Grass)
+		(mapType === MapType.Stable && tileType === TileType.Grass) ||
+		(mapType === MapType.Sewers && tileType === TileType.Grass)
 	) {
 		if (tileType !== TileType.WalkableWater && tileType !== TileType.WalkableIce) {
 			const heightMaps = tileHeightMaps.get(tileIndex);

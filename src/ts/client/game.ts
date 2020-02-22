@@ -21,7 +21,7 @@ import {
 	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, /*isOnPlaceableGround*/
 } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW } from '../common/colors';
+import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import { getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity, saw, placeableEntities, shovel, /*placeableMapEntities*/ } from '../common/entities';
@@ -1285,16 +1285,19 @@ export class PonyTownGame implements Game {
 		if (this.map.type === MapType.Cave) {
 			lightColor = CAVE_LIGHT;
 			shadowColor = CAVE_SHADOW;
+		} else if (this.map.type === MapType.Stable) {
+			lightColor = STABLE_LIGHT;
+			shadowColor = STABLE_SHADOW;
+		} else if (this.map.type === MapType.Saloon) {
+			lightColor = SALOON_LIGHT;
+			shadowColor = SALOON_SHADOW;
+		} else if (this.map.type === MapType.Sewers) {
+			lightColor = SEWERS_LIGHT;
+			shadowColor = SEWERS_SHADOW;
 		} else {
 			lightColor = getLightColor(this.lightData, this.time);
 			shadowColor = getShadowColor(this.lightData, this.time);
 		}
-
-		if (this.map.type === MapType.Stable) {
-			lightColor = STABLE_LIGHT;
-			shadowColor = STABLE_SHADOW;
-		}
-
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

@@ -21,6 +21,7 @@ import { createSaloonMap } from './maps/saloonMap';
 import { createCustomMap } from './maps/customMap';
 import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
+import { createSewersMap } from './maps/sewersMap';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -38,6 +39,7 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createStableMap(world));
 	world.maps.push(createStable2Map(world));
 	world.maps.push(createSaloonMap(world));
+	world.maps.push(createSewersMap(world));
 
 	// custom map
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
