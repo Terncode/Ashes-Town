@@ -329,7 +329,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 }
 
-export function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
 
