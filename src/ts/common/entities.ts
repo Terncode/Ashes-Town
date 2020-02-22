@@ -219,10 +219,13 @@ export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
 export const triggerStableDoor = registerMix(n('trigger-stable-door'),
-	mixTrigger(0, 0, 3, 7, true));
+	mixTrigger(0, 0, 3, 7, false));
 
 export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 	mixTrigger(0, 0, 3, 12, true));
+
+export const triggerManhole = registerMix(n('trigger-manhole'),
+	mixTrigger(-18, -8, 36, 16, false));
 
 //grave
 export const grave = registerMix(n('grave'),
@@ -1326,6 +1329,7 @@ export const testobject5 = doodad(n('testobject5'), sprites.testing_roundedtesti
 export const testobject6 = doodad(n('testobject6'), sprites.testing_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 7));
 
 //utility poles
+export const utilitypole = doodad(n('utilitypole'), sprites.utility_1, 31, 223, 0, mixColliderRounded(-7, -5, 15, 10, 4));
 export const polebase = doodad(n('polebase'), sprites.utility_base, 4, 142, 0, mixColliderRounded(-7, 0, 15, 10, 4));
 export const poleelecro = doodad(n('poleelecro'), sprites.utility_electro, 30, 142, 0);
 export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 125, 0, mixFlags(EntityFlags.Critter));
@@ -1336,7 +1340,25 @@ export const polelamp = registerMix(n('polelamp-on'),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
 	mixFlags(EntityFlags.OnOff));
 
-export const polebroken = doodad(n('polebroken'), sprites.utility_broken, 31, 107, 0, mixColliderRounded(-29, -2, 53, 7, 4));
+export const polebroken = doodad(n('polebroken'), sprites.utility_broken, 31, 114, 0, mixColliderRounded(-29, -2, 53, 7, 4));
+
+export const utilitywire1 = doodad(n('utilitywire1'), sprites.wires_utility1, 215, 215, 0);
+export const utilitywire2 = doodad(n('utilitywire2'), sprites.wires_utility2, 215, 215, 0);
+export const utilitywire3 = doodad(n('utilitywire3'), sprites.wires_utility3, 69, 180, 0);
+export const utilitywire4 = doodad(n('utilitywire4'), sprites.wires_utility4, 11, 180, 0);
+export const utilitywiredown = doodad(n('utilitywiredown'), sprites.wires_utility_down, 1, 300, 0);
+export const utilitywiredownfix = doodad(n('utilitywiredownfix'), sprites.wires_utility_down, 1, 0, 0);
+
+const wireSprite1 = sprites.wires_utility1_shadow.shadow;
+const wireSprite2 = sprites.wires_utility2_shadow.shadow;
+
+export const utilitywireshadow1 = registerMix(n('utilitywireshadow1'),
+	mixDrawShadow(sprites.wires_utility1_shadow, Math.floor(wireSprite1.w / 2), wireSprite1.h, CLOUD_SHADOW_COLOR),
+	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
+
+export const utilitywireshadow2 = registerMix(n('utilitywireshadow2'),
+	mixDrawShadow(sprites.wires_utility2_shadow, Math.floor(wireSprite2.w / 2), wireSprite2.h, CLOUD_SHADOW_COLOR),
+	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
@@ -1738,23 +1760,19 @@ skullMinimap);
 
 // dead
 
-export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 0, 10, 8,
+export const deadPony = doodad(n('dead-pony'), sprites.deadpony_1, 10, 8, 0,
 	mixColliderRounded(-10, -2, 52, 8, 5));
 
-export const deadPonyXmas = doodad(n('dead-pony-xmas'), sprites.deadpony_1xmas, 0, 10, 8,
+export const deadPonyXmas = doodad(n('dead-pony-xmas'), sprites.deadpony_1xmas, 10, 8, 0,
 	mixColliderRounded(-10, -2, 52, 8, 5));
 
-export const cruxi1 = registerMix(n('cruxi1'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.deadpony_3, dx: 25, dy: 58, palette: 0 },
-		winter: { sprite: sprites.deadpony_3xmas, dx: 25, dy: 58, palette: 0 },
-}),
+export const cruxi1 = doodad(n('cruxi1'), sprites.deadpony_3, 25, 58, 0, 
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
-export const cruxi1Xmas = doodad(n('cruxi1-xmas'), sprites.deadpony_3xmas, 0, 25, 58,
+export const cruxi1Xmas = doodad(n('cruxi1-xmas'), sprites.deadpony_3xmas, 25, 58, 0,
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
-export const deadPony2 = doodad(n('dead-pony-2'), sprites.deadpony_2, 0, 11, 8,
+export const deadPony2 = doodad(n('dead-pony-2'), sprites.deadpony_2, 11, 8, 0,
 	mixDrawSeasonal({
 		summer: { sprite: sprites.deadpony_2, dx: 11, dy: 8, palette: 0 },
 		winter: { sprite: sprites.deadpony_2_winter, dx: 11, dy: 8, palette: 0 },
@@ -3407,32 +3425,43 @@ export const mmInbox2 = doodad(n('mmInbox2'), sprites.mainmapHouses_inbox2, 6, 3
 
 //sewers
 
-export const sewersWall1 = doodad(n('sewersWall1'), sprites.sewers_wall1, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
-	export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 72, 0,
+export const sewersWall1 = doodad(n('sewersWall1'), sprites.sewers_wall1, 48, 66, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
-	export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 48, 72, 0,
+export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	//sewers tops
-	export const sewersCorner1 = doodad(n('sewersCorner1'), sprites.sewers_corner1, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCorner2 = doodad(n('sewersCorner2'), sprites.sewers_corner2, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCorner3 = doodad(n('sewersCorner3'), sprites.sewers_corner3, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCorner4 = doodad(n('sewersCorner4'), sprites.sewers_corner4, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 48, 72, 0,
+	mixColliderRounded(-48, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
 
-	export const sewersCornerT1 = doodad(n('sewersCornerT1'), sprites.sewers_cornerT1, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCornerT2 = doodad(n('sewersCornerT2'), sprites.sewers_cornerT2, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCornerT3 = doodad(n('sewersCornerT3'), sprites.sewers_cornerT3, 38, 10, 0,mixFlags(EntityFlags.StaticY));
-	export const sewersCornerT4 = doodad(n('sewersCornerT4'), sprites.sewers_cornerT4, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 48, 72, 0,
+	mixColliderRounded(-48, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
 
-	export const sewersCornerTcenter = doodad(n('sewersCornerTcenter'), sprites.sewers_cornerTcenter, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersFloorBottom = doodad(n('sewersFloorBottom'), sprites.sewers_drenagefloor, 15, 73, 0,
+	mixColliderRounded(-15, 0, 30, 0, 0, true),
+	mixFlags(EntityFlags.StaticY));
+
+export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladder, 13, 54, 0,
+	mixFlags(EntityFlags.StaticY));
+
+//sewers tops
+
+export const sewersCorner1 = doodad(n('sewersCorner1'), sprites.sewers_corner1, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCorner2 = doodad(n('sewersCorner2'), sprites.sewers_corner2, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCorner3 = doodad(n('sewersCorner3'), sprites.sewers_corner3, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCorner4 = doodad(n('sewersCorner4'), sprites.sewers_corner4, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+
+export const sewersCornerT1 = doodad(n('sewersCornerT1'), sprites.sewers_cornerT1, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCornerT2 = doodad(n('sewersCornerT2'), sprites.sewers_cornerT2, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCornerT3 = doodad(n('sewersCornerT3'), sprites.sewers_cornerT3, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCornerT4 = doodad(n('sewersCornerT4'), sprites.sewers_cornerT4, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+export const sewersCornerTcenter = doodad(n('sewersCornerTcenter'), sprites.sewers_cornerTcenter, 38, 10, 0,mixFlags(EntityFlags.StaticY));
+
+export const manhole = doodad(n('manhole'), sprites.manhole, 20, 3, 0, mixFlags(EntityFlags.StaticY));
 
 //beds
 

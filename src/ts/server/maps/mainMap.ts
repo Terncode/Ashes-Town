@@ -1540,6 +1540,13 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('saloon', rect(37.5, 71, 2.75, 1));
 	map.spawns.set('guardpost', rect(94, 5, 1, 1));
 
+	map.spawns.set('manhole1', rect(51.25, 32, 2, 2));
+	map.spawns.set('manhole-top', rect(66.5, 6, 2, 2));
+	map.spawns.set('manhole-boat', rect(10, 93, 2, 2));
+	map.spawns.set('manhole-bottomleft', rect(30, 139, 2, 2));
+	map.spawns.set('manhole-bottomright', rect(119.5, 128, 2, 2));
+	map.spawns.set('manhole-topleft', rect(126.5, 47, 2, 2));
+
 	// tiles
 
 	deserializeMap(map, mainMapData);
@@ -2667,6 +2674,28 @@ export function createMainMap(world: World): ServerMap {
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 
+	//manholes for sewers
+	const tmX = 0.094;
+	const tmY = 0.292;
+
+	add(entities.manhole(52.25, 31));
+	add(entities.triggerManhole(52.25 + tmX, 31 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
+
+	add(entities.manhole(67.5, 5));
+	add(entities.triggerManhole(67.5  + tmX, 5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+
+	add(entities.manhole(11, 92));
+	add(entities.triggerManhole(11 + tmX, 92 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
+
+	add(entities.manhole(31, 138));
+	add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+
+	add(entities.manhole(120.5, 127));
+	add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+
+	add(entities.manhole(127.5, 46));
+	add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+
 	//boarded up house
 	add(entities.house(48.2, 6.2));
 	add(entities.boards2(47.5625, 6.25));
@@ -2766,6 +2795,62 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.campfireOff(159, 121));
 	add(entities.deadPony(159.1, 120.2));
 
+	//utility poles and wires
+	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
+		add(entities.utilitywiredown(x, y));
+		if (addFix) {
+			add(entities.utilitywiredownfix(x, y));
+		}
+	};
+
+	const utilityPoleWire1 = (x: number, y: number) => {
+		const wX = 7.5;
+		const wY = 0.25;
+
+		add(entities.utilitywire1(x + wX, y + wY));
+		add(entities.utilitywireshadow1(x + wX, y + wY + 0.442));
+	};
+
+	const utilityPoleWire2 = (x: number, y: number) => {
+		const wX = 7.5;
+		const wY = 0.25;
+
+		add(entities.utilitywire2(x + wX, y + wY));
+		add(entities.utilitywireshadow2(x + wX, y + wY + 0.342));
+	};
+
+	add(entities.polebroken(37, 45));
+	add(entities.utilitywire4(50.844, 44.458));
+	add(entities.utilitypole(52, 45));
+	utilityPoleWire1(52, 45);
+	add(entities.utilitypole(67, 45));
+	utilityPoleWire1(67, 45);
+	add(entities.utilitypole(82, 45));
+	utilityPoleWire2(82, 45);
+	add(entities.utilitywire3(84.90625, 44.75));
+	add(entities.utilitywire4(95.875, 44.75));
+	add(entities.utilitypole(97, 45));
+	utilityPoleWire1(97, 45);
+	add(entities.utilitypole(112, 45));
+	utilityPoleWire1(112, 45);
+	add(entities.utilitypole(127, 45));
+	add(entities.utilitywire3(129.9375, 44.75));
+	add(entities.polebroken(142, 45));
+	add(entities.utilitywire4(155.875, 44.75));
+	add(entities.utilitypole(157, 45));
+
+	add(entities.utilitypole(127, 15));
+	add(entities.utilitywire3(129.4375, 14.4166666666667));
+	add(entities.utilitypole(127, 30));
+	utilityPoleWireDown(126.219, 41.375, false);
+	utilityPoleWireDown(126.219, 33.875, false);
+	utilityPoleWireDown(126.219, 26.375, true);
+	utilityPoleWireDown(126.219, 18.875, true);
+	utilityPoleWireDown(127.78125, 41.375, false);
+	utilityPoleWireDown(127.78125, 33.875, false);
+	utilityPoleWireDown(127.78125, 26.375, true);
+	utilityPoleWireDown(127.78125, 18.875, true);
+
 	//saloon
 	add(entities.buildingSaloon(31.375, 69.5));
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
@@ -2804,9 +2889,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider1x2nofly(80.875, 0));
 
 	//cruxi
-	add(entities.cruxi1(135.75, 66.625));
-	add(entities.cruxi1(113.8, 40.5));
-	add(entities.cruxi1(54.78125, 135.25)); //raidcamp, replaced cruxi2 with cruxi1 for xmas
 	add(entities.cruxi2(93.625, 95.5));
 	add(entities.deadPony2(121.28125, 126));
 	add(entities.deadPony2(159.03125, 141.75));
