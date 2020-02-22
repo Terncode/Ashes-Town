@@ -40,7 +40,7 @@ export const MAP_SWITCH_DELAY = 1 * SECOND;
 export const MAP_SWITCHES_PER_UPDATE = 1;
 export const JOINS_PER_UPDATE = 1;
 
-export const LIGHT_VOLUME_SCALE = 0.81;
+export const LIGHT_VOLUME_SCALE = 0.895;
 
 export const DEFAULT_CHATLOG_OPACITY = 35;
 export const MAX_CHATLOG_RANGE = 13;
