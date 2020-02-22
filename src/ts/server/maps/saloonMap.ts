@@ -2,20 +2,17 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti } from '../mapUtils';
+import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType, Holiday } from '../../common/interfaces';
+import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
-//import { holdItem } from '../playerUtils';
-import * as ctrl from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBigger.json'), 'utf8'));
 
 export function createSaloonMap(world: World): ServerMap {
-	const map = createServerMap('saloonSpawn', MapType.None, 3, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('saloonSpawn', MapType.Saloon, 3, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(24, 53, 4, 2);
 	map.tilesLocked = true;
@@ -27,10 +24,6 @@ export function createSaloonMap(world: World): ServerMap {
 
 
 add(entities.terminalOn (29.5, 43.09));
-//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-
-
-add(entities.triggerHouseDoor(19.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 const topWall = 3;
 
@@ -90,22 +83,6 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.drinksshelf (4.40625, 3.4));
 
 	add(entities.trigger3x1(13, 15.375)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
-
-	//xmas pile
-	const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
-		setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
-
-	const ctrls = map.controllers;
-
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
-		() => world.holiday === Holiday.NewYears));
-
-	ctrls.push(new ctrl.UpdateController(map));
-
-	if (DEVELOPMENT) {
-		addSpawnPointIndicators(world, map);
-	}
 
 	return map;
 }
