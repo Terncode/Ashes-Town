@@ -397,12 +397,12 @@ export function createStable2Map(world: World): ServerMap {
 	addNOACCESS(26.3125, 10.042);
 
 	//extra triggers
-/*	const addExtraTrigger = (x: number, y: number) => {
+	const addExtraTrigger = (x: number, y: number) => {
 		const trigger = add(entities.triggerStableDoorTall(x, y));
 		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
 	}
 	addExtraTrigger(9.4375, 37.85);
-	addExtraTrigger(40.4375, 14.85); */
+	addExtraTrigger(40.4375, 15.85);
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
