@@ -600,6 +600,7 @@ export class PonyTownGame implements Game {
 				});
 				addDebugShortcut(3, 'show helpers', () => {
 					this.debug.showHelpers = !this.debug.showHelpers;
+				});	
 					this.saveDebug();
 				});
 				addDebugShortcut(4, 'show tile indices', () => {
