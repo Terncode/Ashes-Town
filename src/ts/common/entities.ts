@@ -1474,7 +1474,7 @@ export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
 
 export const rock = doodad(n('rock'), sprites.rock_1, 15, 20, 0,
-	mixColliderRounded(-16, -12, 32, 12, 3, false),
+	mixColliderRounded(-10, -12, 20, 12, 3, false),
 	rockMinimap);
 
 export const rock2 = doodad(n('rock-2'), sprites.rock_2, 11, 11, 0,
@@ -1777,7 +1777,7 @@ export const deadPony2 = doodad(n('dead-pony-2'), sprites.deadpony_2, 11, 8, 0,
 		summer: { sprite: sprites.deadpony_2, dx: 11, dy: 8, palette: 0 },
 		winter: { sprite: sprites.deadpony_2_winter, dx: 11, dy: 8, palette: 0 },
 	}),
-	mixColliderRounded(-10, -2, 30, 8, 5));
+	mixColliderRounded(-10, -2, 22, 8, 5));
 
 export const cruxi2 = registerMix(n('cruxi2'),
 	mixDrawSeasonal({
@@ -3906,9 +3906,8 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 });
 
 export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
-	stumpCollider: mixColliderRounded(-8, -3, 18, 10, 4, stumpsTall),
-	trunkCollider: mixColliderRounded(-8, -3, 18, 10, 4),
-	crownCollider: mixColliderRounded(-10, -10, 20, 20, 6),
+	stumpCollider: mixColliderRounded(-9, -5, 18, 10, 4, stumpsTall),
+	trunkCollider: mixColliderRounded(-9, -5, 20, 10, 4),
 	cover: rect(-38, -95, 80, 100),
 	variants: [
 		{ 
