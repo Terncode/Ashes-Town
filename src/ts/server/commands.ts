@@ -438,8 +438,7 @@ export function createCommands(world: World): Command[] {
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
-		}),
-
+		}), 
 //command(['afk'], 'AFK', '', ({ }, client, message) => {
 //	playerSleep(client.pony, message), holdItem(client.pony, getEntityType('apple'));
 //}),
@@ -472,6 +471,7 @@ switch(message) {
 	case 'mre': saySystem(client, 'MRE'); holdItem(client.pony, getEntityType('mre1')); break;
 	case 'condensedmilk': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
 	case 'sgushenka': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
+	case 'chicken': saySystem(client, 'Chicken'); holdItem(client.pony, getEntityType('chicken1held')); break;
 	case 'pizza2': saySystem(client, 'Pizza (2)'); holdItem(client.pony, getEntityType('pizzaHeld1')); break;
 	case 'pizza3': saySystem(client, 'Pizza (3)'); holdItem(client.pony, getEntityType('pizzaHeld2')); break;
 	case 'pizzaspoiled': saySystem(client, 'Pizza (spoiled)'); holdItem(client.pony, getEntityType('pizzaHeld3')); break;

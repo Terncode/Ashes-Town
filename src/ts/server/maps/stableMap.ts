@@ -20,7 +20,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1derp2.j
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(24, 53, 4, 2);
+	map.spawnArea = rect(24.75, 53, 2.15, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);

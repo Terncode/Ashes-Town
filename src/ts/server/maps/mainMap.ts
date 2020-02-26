@@ -2802,7 +2802,7 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.utilitywiredownfix(x, y));
 		}
 	};
-
+  
 	const utilityPoleWire1 = (x: number, y: number) => {
 		const wX = 7.5;
 		const wY = 0.25;

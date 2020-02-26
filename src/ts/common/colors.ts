@@ -179,6 +179,8 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x4d5351ff;
 		case TileType.SewerWater:
 			return 0x35492fff;
+    case TileType.SaloonWood:
+					return 0x9c624eff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

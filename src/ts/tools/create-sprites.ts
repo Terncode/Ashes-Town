@@ -34,8 +34,8 @@ import { colorToCSS } from '../common/color';
 import { bitWriter } from '../common/bitUtils';
 
 // face markings
-const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19]; // regular (right facing)
-const head1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19]; // clipped (left facing, displayed in char creator)
+const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30]; // regular (right facing)
+const head1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19, 21, 20, 23, 25, 27, 29, 30]; // clipped (left facing, displayed in char creator)
 
 const MAX_PALETTE_SIZE = 128;
 const { assetsPath } = require('../../../config.json');
@@ -1160,6 +1160,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
 		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-winter.png'] },
 		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
+    { name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
 			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png', 'dirt-water-1-cave.png', 'dirt-water-1-stable.png']

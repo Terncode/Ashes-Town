@@ -83,7 +83,8 @@ const enum TileTypeNumber {
 	Road = 13,
 	Concrete = 14,
 	SewerWater = 15,
-	Boat = 16,
+  SaloonWood = 16,
+	Boat = 17, 
 }
 
 const waterFrames: number[] = [
@@ -189,6 +190,11 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 15
 			sprites: sprites.sewerWater.sprites,
 			palette: paletteManager.addArray(sprites.sewerWater.palettes[0]),
+		},
+		//saloon wood
+		{ // 16
+			sprites: sprites.saloonWoodTiles.sprites,
+			palette: paletteManager.addArray(sprites.saloonWoodTiles.palettes[0]),
 		},
 	];
 }
@@ -407,6 +413,8 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Concrete;
 		case TileType.SewerWater:
 			return TileTypeNumber.SewerWater;
+    case TileType.SaloonWood:
+				return TileTypeNumber.SaloonWood;
 		case TileType.Boat:
 			return TileTypeNumber.Boat;
 		case TileType.Grass:

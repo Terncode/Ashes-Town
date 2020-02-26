@@ -147,17 +147,15 @@ export function createStable2Map(world: World): ServerMap {
 			addEntities(createstableKitty([
 				point(4.75, 14.5),
 				point(12.5, 14.125),
-				point(23, 14.75),
+				point(22, 14.75),
 				point(18.5, 14.75),
 				point(16.5, 21),
 				point(16.5, 24),
 
-				point(27, 24),
-				point(27.5, 12),
-				point(29, 12),
-				point(34, 15.375),
-				point(27.5, 21.75),
-				point(27, 24),
+				point(26.5, 24),
+				point(27.5, 17),
+		
+				point(29, 24),
 
 				point(32, 27),
 				point(21, 26),
@@ -172,7 +170,6 @@ export function createStable2Map(world: World): ServerMap {
 				point(31.5, 42),
 				point(29.25, 37.5),
 
-
 				point(34, 30),
 				point(34.5, 34),
 				point(42, 33),
@@ -181,9 +178,15 @@ export function createStable2Map(world: World): ServerMap {
 				point(44, 33),
 				point(42, 25),
 				point(39.5, 22.25),
-				point(33, 26),
+
+				point(34.40625, 22.25),
+				point(35, 13.25),
+				point(32, 15.25),
+				point(34.5, 21.75),
+
+				point(34, 26),
 				point(25, 22.25),
-				point(16.5, 22.25),
+				point(16.5, 22.5),
 				point(16, 20),
 				point(9, 18.5),
 				point(8.5, 14),
@@ -403,7 +406,7 @@ export function createStable2Map(world: World): ServerMap {
 	}
 	addExtraTrigger(9.4375, 37.85);
 	addExtraTrigger(40.4375, 15.85);
-
+  
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
 	//	setEntityAnimation(entity, stableDoorAnimation.Open);
@@ -1038,14 +1041,15 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablemedicalstand3 (3.125, 39.25));
 	add(entities.medicalCabinet (16.625, 38.125));
 	add(entities.cabinetglass1 (16.625, 38.17));
+	add(entities.radio1tall (6.3125, 38.125));
 	
 	
 	//extinguishers
-	add(entities.extinguisher1wallmount (7.46875, 22.05));
-	add(entities.extinguisher1wallmount (44.53125, 10.05));
-	add(entities.extinguisher1wallmount (13.46875, 10.05));
-	add(entities.extinguisher1wallmount (6.46875, 10.09));
-	add(entities.extinguisher1wallmount (35.53125, 32.05));
+	add(entities.extinguisher1wallmount (7.46875, 22.05)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount (44.53125, 10.05)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount (12.46875, 10.05)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount (6.46875, 10.09)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount (35.53125, 32.05)).interact = give(entities.extinguisher1held.type);
 
 	
 	//intercoms
@@ -1054,10 +1058,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.intercom (22.5, 10.042));
 	add(entities.intercom (40.5, 38.042));
 	add(entities.intercom (49.5, 38.042));
-	add(entities.intercom (15.4375, 38.042));
 
 	//cctvs
-	add(entities.cctv2 (7.1, 10.084));
+	add(entities.cctv2 (7.125, 10.084));
 	add(entities.cctvMoving (14.21875, 22.042));
 	add(entities.cctvMoving (34.21875, 22.042));
 	add(entities.cctv1 (41.28125, 22.084));
@@ -1144,7 +1147,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pie1 (21.25, 12));
 	add(entities.salad1 (22.46875, 11.1));
 	add(entities.banana (11.5, 16.625)).interact = give(entities.banana.type);
-	add(entities.chickenplate1 (22.40625, 16.17));
+	add(entities.chickenplate1 (22.40625, 16.17)).interact = give(entities.chicken1held.type);
 	add(entities.mug1 (22.625, 11.67)).interact = give(entities.mug1.type);
 	add(entities.cookies1 (16.5, 11.25)).interact = give(entities.cookie.type);
 	add(entities.sparklecola1 (5.34375, 16.25)).interact = give(entities.sparklecola1.type);
