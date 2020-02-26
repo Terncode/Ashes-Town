@@ -7,6 +7,25 @@
 - Moved the toys to the <code>head</code> tab
 - Optimized game preformance
 
+#### *** SINCE LAST BETA UPDATE ***
+- Added double click to look around
+- Added new hile all text option
+- Updated the controls section
+- Added 7 more guns to the battle saddle
+- Added 7 new face patterns
+- Added a Saloon with it's own tiles
+- Added utility polls, wires, generators, wire fences, security booth and abandonded shack (WIP) to the main map
+- Added Saloon music
+- Rewokred the first and second floor of the stable
+- Fixed a bunch of collider issues with the dead pony sprites
+- Fixed pine tree colliders
+- Fixed music not looping as often as it should
+
+#### *** KNOWN ISSUES ***
+- New face patterns don't save
+- Saloon objects need to be finished. The Saloon itself is still a HEAVY WIP
+- Colliders for new objects needs to be fixed
+
 #### v1.12.5
 - Christmas event is over
 - Added the ability to show object/map colliders by pressing <kbd>F8</kbd> or enabling it in settings

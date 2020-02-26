@@ -2673,28 +2673,30 @@ export function createMainMap(world: World): ServerMap {
 
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
-
+	
 	//manholes for sewers
-	const tmX = 0.094;
-	const tmY = 0.292;
+	if (DEVELOPMENT) {
+		const tmX = 0.094;
+		const tmY = 0.292;
 
-	add(entities.manhole(52.25, 31));
-	add(entities.triggerManhole(52.25 + tmX, 31 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
+		add(entities.manhole(52.25, 31));
+		add(entities.triggerManhole(52.25 + tmX, 31 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
 
-	add(entities.manhole(67.5, 5));
-	add(entities.triggerManhole(67.5  + tmX, 5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+		add(entities.manhole(67.5, 5));
+		add(entities.triggerManhole(67.5  + tmX, 5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
 
-	add(entities.manhole(11, 92));
-	add(entities.triggerManhole(11 + tmX, 92 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
+		add(entities.manhole(11, 92));
+		add(entities.triggerManhole(11 + tmX, 92 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
 
-	add(entities.manhole(31, 138));
-	add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+		add(entities.manhole(31, 138));
+		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 
-	add(entities.manhole(120.5, 127));
-	add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+		add(entities.manhole(120.5, 127));
+		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
-	add(entities.manhole(127.5, 46));
-	add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+		add(entities.manhole(127.5, 46));
+		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+	}
 
 	//boarded up house
 	add(entities.house(48.2, 6.2));
@@ -2823,6 +2825,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.utilitywire4(50.844, 44.458));
 	add(entities.utilitypole(52, 45));
 	utilityPoleWire1(52, 45);
+	add(entities.powergenerator1(50.5, 45));
 	add(entities.utilitypole(67, 45));
 	utilityPoleWire1(67, 45);
 	add(entities.utilitypole(82, 45));
@@ -2866,6 +2869,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(40.875, 67));
 	add(entities.collider1x3nofly(30.875, 65));
 	add(entities.collider1x3nofly(30.875, 67));
+
+	add(entities.powergenerator1(26.5, 68.125));
+	add(entities.utilitypole(28, 68));
+	add(entities.utilitywire4(26.84375, 67.0416666666667));
+	add(entities.utilitywire3(30.90625, 67.5416666666667));
+
+	add(entities.polebase(42, 71));
+	add(entities.polemega(42, 71.5));
+	add(entities.polelamp(42, 71.0416666666667));
 
 	//guardpost
 	add(entities.guardpost1(98.21875, 4.75));

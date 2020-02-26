@@ -9,10 +9,10 @@ import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonRedwood.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
 export function createSaloonMap(world: World): ServerMap {
-	const map = createServerMap('saloonSpawn', MapType.None, 3, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('saloonSpawn', MapType.Saloon, 3, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(24, 53, 4, 2);
 	map.tilesLocked = true;
