@@ -962,9 +962,9 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchToTileTool:
 			holdItem(client.pony, entities.shovel.type);
 			break;
-		case Action.SwitchCampfireTool:
-			holdItem(client.pony, entities.hammerCampfire.type);
-			break;
+		//case Action.SwitchCampfireTool:
+		//	holdItem(client.pony, entities.hammerCampfire.type);
+		//	break;
 		default:
 			if (isExpressionAction(action)) {
 				expressionAction(client, action);

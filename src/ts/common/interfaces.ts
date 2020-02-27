@@ -1151,7 +1151,7 @@ export const enum Action {
 	SwitchTool,
 	SwitchToolRev,
 	SwitchToPlaceTool,
-	SwitchCampfireTool,
+	//SwitchCampfireTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,
