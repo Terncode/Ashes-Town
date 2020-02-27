@@ -3434,11 +3434,9 @@ export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersFloorBottom = doodad(n('sewersFloorBottom'), sprites.sewers_drenagefloor, 15, 73, 0,
@@ -4333,9 +4331,13 @@ export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0,
 	mixColliderRect(-18, -7, 36, 27, true),
 	mixFlags(EntityFlags.StaticY));
+
+	export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba00ff, 0, 0, 100, 200));
 	
-	export const buildingSaloon = doodad(n('buildingSaloon'), sprites.building_saloon_outside, 0, 165, 0,
-	mixFlags(EntityFlags.StaticY));
+	export const buildingSaloon = registerMix(n('buildingSaloon'),
+		mixDraw(sprites.building_saloon_outside, 0, 165),
+		mixLightSprite(sprites.light_saloon_building, WHITE, -49, 56),
+		mixFlags(EntityFlags.StaticY));
 
 	export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
 		mixColliders(
@@ -4396,49 +4398,39 @@ export const particlesRadiation2back = registerMix(n('particlesRadiation2back'),
 	animations: [particlesRadiationFrames2back],
 	}));
 
-	export const teapot1held = collectable(n('teapot1held'), sprites.food_teapot1held, 0, mixPickable(28, 51));
-	export const saloonsofa1 = doodad(n('saloonsofa1'), sprites.saloon_sofa1, 18, 28, 0);
-	//mixColliderRect(-25, -5, 85, 10, false));
-	export const saloonsofa2 = doodad(n('saloonsofa2'), sprites.saloon_sofa2, 18, 39, 0);
-	export const saloonsofa3 = doodad(n('saloonsofa3'), sprites.saloon_sofa3, 18, 45, 0);
-	//mixColliderRect(-25, -5, 69, 10, false));
+export const teapot1held = collectable(n('teapot1held'), sprites.food_teapot1held, 0, mixPickable(28, 51));
+export const saloonsofa1 = doodad(n('saloonsofa1'), sprites.saloon_sofa1, 18, 28, 0, mixColliderRect(-25, -5, 85, 10, false));
+export const saloonsofa2 = doodad(n('saloonsofa2'), sprites.saloon_sofa2, 18, 39, 0, mixColliderRect(-25, -15, 85, 15, false));
+export const saloonsofa3 = doodad(n('saloonsofa3'), sprites.saloon_sofa3, 18, 45, 0, mixColliderRect(-25, -15, 85, 28, false));
+export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.testing5_sofaleft, 0, 3, 0);
+export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.testing5_sofaright, 0, 3, 0);
+export const saloonsofaback = doodad(n('saloonsofaback'), sprites.testing5_sofaback, 3, 90, 0, mixColliderRect(-5, -62, 11, 64, false));
+export const testingGreenblade1 = collectable(n('testingGreenblade1'), sprites.testing4_greenblade1, 0, mixPickable(21, 43));
+export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.testing4_greenblade2, 0, mixPickable(21, 43));
+export const powergenerator1 = doodad(n('powergenerator1'), sprites.testing4_powergenerator, 15, 29, 0, mixColliderRect(-17, -15, 36, 22));
+export const extinguisher1held = collectable(n('extinguisher1held'), sprites.extinguisherheld, 0, mixPickable(29, 46));
+export const newtable1 = doodad(n('newtable1'), sprites.testing3_table, 23, 33, 0, mixColliderRounded(-26, -12, 52, 26, 4));
+export const newtable2 = doodad(n('newtable2'), sprites.testing3_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 62, 68));
 
-
-	export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.testing5_sofaleft, 0, 9, 0);
-	export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.testing5_sofaright, 0, 9, 0);
-	export const saloonsofaback = doodad(n('saloonsofaback'), sprites.testing5_sofaback, 3, 100, 0,
-	mixColliderRect(-5, -72, 11, 84, false));
-
-
-	export const testingGreenblade1 = collectable(n('testingGreenblade1'), sprites.testing4_greenblade1, 0, mixPickable(21, 43));
-	export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.testing4_greenblade2, 0, mixPickable(21, 43));
-
-	export const powergenerator1 = doodad(n('powergenerator1'), sprites.testing4_powergenerator, 15, 29, 0, mixColliderRect(-17, -15, 36, 22));
-
-	export const extinguisher1held = collectable(n('extinguisher1held'), sprites.extinguisherheld, 0, mixPickable(29, 46));
-
-	export const newtable1 = doodad(n('newtable1'), sprites.testing3_table, 23, 33, 0, mixColliderRounded(-26, -12, 52, 26, 4));
-	export const newtable2 = doodad(n('newtable2'), sprites.testing3_tablesquare, 28, 20, 0, mixColliderRect(-30, -20 , 62, 68));
-
-	export const barrelNew1 = registerMix(n('barrelNew1'),
+export const barrelNew1 = registerMix(n('barrelNew1'),
 	mixDraw(sprites.testing6_barrel1, 13, 27, 0),
 	mixColliderRounded(-12, -1, 24, 13, 5));
 
-	export const barrelNew2 = registerMix(n('barrelNew2'),
+export const barrelNew2 = registerMix(n('barrelNew2'),
 	mixDraw(sprites.testing6_barrel2, 13, 27, 0),
 	mixColliderRounded(-12, -1, 24, 13, 5));
 
-	export const barrelNew3 = registerMix(n('barrelNew3'),
+export const barrelNew3 = registerMix(n('barrelNew3'),
 	mixDraw(sprites.testing6_barrel3, 13, 27, 0),
 	mixColliderRounded(-12, -1, 24, 13, 5));
 
-	export const testsss = [
-		{ type: electro1.type, text: 'text', textMobile: '10mm' },
-		{ type: electro1a.type, text: 'text', textMobile: '10mm' },
-		{ type: electro1b.type, text: 'text', textMobile: '10mm' },
-		{ type: electro2.type, text: 'text', textMobile: '10mm' },
-		{ type: electroblade.type, text: 'text', textMobile: '10mm' },
-		{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
-		{ type: testingGreenblade1.type, text: 'text', textMobile: '10mm' },
-		{ type: testingGreenblade2.type, text: 'text', textMobile: '10mm' },
-	];
+export const testsss = [
+	{ type: electro1.type, text: 'text', textMobile: '10mm' },
+	{ type: electro1a.type, text: 'text', textMobile: '10mm' },
+	{ type: electro1b.type, text: 'text', textMobile: '10mm' },
+	{ type: electro2.type, text: 'text', textMobile: '10mm' },
+	{ type: electroblade.type, text: 'text', textMobile: '10mm' },
+	{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
+	{ type: testingGreenblade1.type, text: 'text', textMobile: '10mm' },
+	{ type: testingGreenblade2.type, text: 'text', textMobile: '10mm' },
+];
