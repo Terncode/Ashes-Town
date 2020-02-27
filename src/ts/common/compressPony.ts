@@ -584,7 +584,7 @@ export function readPony(read: ReadBits): Precompressed {
 	}
 
 	const typeBits = version < 5 ? 5 : SET_TYPE_BITS;
-	const patternBits = version < 6 ? 4 : SET_PATTERN_BITS;
+	const patternBits = version < 7 ? 4 : SET_PATTERN_BITS;
 	const colors = readFields(read, COLORS_LENGTH_BITS, readColorValue);
 	const colorBits = Math.max(numberToBitCount(colors.length), 1);
 	const readColor = readBits(colorBits);
