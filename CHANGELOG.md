@@ -8,7 +8,7 @@
 - Added <kbd>Numpad</kbd> hotkeys for looking in directions
 - Added holding <kbd>Shift</kbd> to disable looking with numpad
 - Added setting to disable double click to look (also can use <kbd>F9</kbd>)
-- Added new hile all text option
+- Added new hide all text option
 - Added the Saloon with it's own music
 - Added utility polls, wires, generators, wire fences, security booth and abandonded shack (WIP) to the main map
 - Rewokred the first and second floor of the stable
