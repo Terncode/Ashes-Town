@@ -1,30 +1,39 @@
 #### v1.13.0
 - Added <code>arsenal</code> tab
 - Added 1 new battle saddle to the <code>arsenal</code> tab
-- Added 7 guns for the battle saddle
+- Added 14 guns for the battle saddle
+- Added 7 new face patterns
+- Added looking by double clicking
+- Added down-left and down-right eye directions
+- Added <kbd>Numpad</kbd> hotkeys for looking in directions
+- Added holding <kbd>Shift</kbd> to disable looking with numpad
+- Added setting to disable double click to look (also can use <kbd>F9</kbd>)
+- Added new hile all text option
+- Added the Saloon with it's own music
+- Added utility polls, wires, generators, wire fences, security booth and abandonded shack (WIP) to the main map
+- Rewokred the first and second floor of the stable
+- Updated the controls section
 - Christmas music now only plays during the christmas holiday
 - Merged the <code>legs extra</code> tab with the <code>legs</code> tab
 - Moved the toys to the <code>head</code> tab
-- Optimized game preformance
-
-#### *** SINCE LAST BETA UPDATE ***
-- Added double click to look around
-- Added new hile all text option
-- Updated the controls section
-- Added 7 more guns to the battle saddle
-- Added 7 new face patterns
-- Added a Saloon with it's own tiles
-- Added utility polls, wires, generators, wire fences, security booth and abandonded shack (WIP) to the main map
-- Added Saloon music
-- Rewokred the first and second floor of the stable
 - Fixed a bunch of collider issues with the dead pony sprites
 - Fixed pine tree colliders
 - Fixed music not looping as often as it should
+- Optimized game preformance
+
+#### *** SINCE LAST BETA UPDATE ***
+- Added the Sewers (look for the manholes to enter OcO)
+- Updated the Saloon a bit, still needs a lot of work
+- Adjusted the light in the stable to be a tad bit brighter
+- The Saloon has a bit of a new look on the outside
+- Adjusted the Saloon light a tad
+- Fixed Saloon colliders and random dev items being 
+- Removed the useless Campfire tool until we have a working solution
 
 #### *** KNOWN ISSUES ***
-- New face patterns don't save
-- Saloon objects need to be finished. The Saloon itself is still a HEAVY WIP
+- The Saloon/Sewers are still a HEAVY WIP
 - Colliders for new objects needs to be fixed
+- You can walk through some walls in the sewers
 
 #### v1.12.5
 - Christmas event is over
