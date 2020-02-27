@@ -48,28 +48,25 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 
 	wallController.lockOuterWalls = true;
 
-	if (DEVELOPMENT) {
-		addSpawnPointIndicators(world, map);
-	}
+	const saloonSofa = (x: number, y: number, facingLeft = true) => {
+		add(entities.saloonsofaback  (x, y));
 
-	add(entities.newtable2 (10.875, 4.875));
-
-	add(entities.newtable1 (5, 9));
-	add(entities.newtable1 (5, 13));
-	add(entities.newtable1 (9, 9));
-	add(entities.newtable1 (9, 13));
-
-
-	add(entities.saloongun (20, 3.25));
-	//add(entities.saloonsofa1 (22, 5));
-	add(entities.saloonsofaback  (11, 5.792));
-	add(entities.saloonsofaback  (15.125, 5.792));
-	add(entities.saloonsofaback  (15.34375, 5.792));
-	add(entities.saloonsofaback  (19.46875, 5.792));
-	add(entities.saloonsofa5  (10.90625, 3.17));
-	add(entities.saloonsofa5  (10.90625, 3.17));
-	add(entities.saloonsofa4  (14.09375, 3.17));
-	add(entities.saloonsofa4  (18.4375, 3.17));
+		if (facingLeft) {
+			add(entities.saloonsofa5(x - 0.09, y - 2.458));
+		} else {
+			add(entities.saloonsofa4(x - 1.031, y - 2.458));
+		};
+	};
+	saloonSofa(11, 5.625, true);
+	saloonSofa(15.125, 5.625, false);
+	saloonSofa(15.34375, 5.625, true);
+	saloonSofa(19.46875, 5.625, false);
+	saloonSofa(0.3125, 15.875, true);
+	saloonSofa(4.4375, 15.875, false);
+	saloonSofa(4.65625, 15.875, true);
+	saloonSofa(8.78125, 15.875, false);
+	saloonSofa(9, 15.875), true;
+	saloonSofa(13.125, 15.875, false);
 
 	add(entities.saloonsofa2  (22.09375, 5.792));
 	add(entities.saloonsofa3  (22.09375, 8.875));
@@ -78,46 +75,31 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloonsofa2  (22.09375, 12.042));
 	add(entities.saloonsofa3  (22.09375, 15.125));
 
-	add(entities.saloonsofaback  (0.3125, 15.875));
-	add(entities.saloonsofaback  (4.4375, 15.875));
-	add(entities.saloonsofaback  (4.65625, 15.875));
-	add(entities.saloonsofaback  (8.78125, 15.875));
-	add(entities.saloonsofaback  (9, 15.875));
-	add(entities.saloonsofaback  (13.125, 15.875));
+	add(entities.saloongun (20, 3.25));
 
-	add(entities.saloonsofa5  (0.21875, 13.25));
-	add(entities.saloonsofa4  (3.40625, 13.25));
-	add(entities.saloonsofa5  (4.5625, 13.25));
-	add(entities.saloonsofa4  (7.75, 13.25));
-	add(entities.saloonsofa5  (8.90625, 13.25));
-	add(entities.saloonsofa4  (12.09375, 13.25));
-
-	add(entities.newtable2  (13.0625, 3.17));
-	add(entities.newtable2  (17.40625, 3.17));
-	add(entities.newtable2  (2.375, 13.3));
-	add(entities.newtable2  (6.71875, 13.3));
-	add(entities.newtable2  (11.0625, 13.3));
+	add(entities.newtable2  (13.0625, 3.167));
+	add(entities.newtable2  (17.40625, 3.167));
+	add(entities.newtable2  (2.375, 13.5));
+	add(entities.newtable2  (6.71875, 13.5));
+	add(entities.newtable2  (11.0625, 13.5));
 	
 	add(entities.stool2 (2.5, 5.75));
 	add(entities.stool2 (3.5, 5.75));
 	add(entities.stool2 (4.5, 5.75));
 	add(entities.stool2 (5.5, 5.75));
 	add(entities.stool2 (6.5, 5.75));
-	add(entities.jukeboxOn (15, 3.5));
-
-	add(entities.table2 (2.5, 9));
-	add(entities.table2 (2.5, 12));
+	add(entities.jukeboxOn (9, 3.5));
 
 	add(entities.saloonstand1 (3.59375, 5.17));
 	add(entities.saloonstand2 (6.46875, 3.21));
 	add(entities.salooncabinet1 (2.09375, 3.59));
 	add(entities.cabinetglass2 (2.09375, 3.625));
 
-	add(entities.collider3x1nofly (1.1875, 4));
-	add(entities.collider3x1nofly (3, 4));
-	add(entities.collider3x1nofly (4.5625, 4));
-	add(entities.collider1x3nofly (6.03125, 2));
-	add(entities.collider1x3nofly (6.5625, 2));
+	add(entities.collider3x1nofly (1.5, 5));
+	add(entities.collider3x1nofly (4.5, 5));
+	add(entities.collider1x3nofly (6, 2));
+	add(entities.collider1x3nofly (6.75, 2));
+	add(entities.collider1x1nofly (6.75, 5));
 
 	add(entities.drinksshelf (1.8125, 3.4));
 	add(entities.drinksshelf (4.40625, 3.4));

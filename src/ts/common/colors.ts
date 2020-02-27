@@ -57,8 +57,8 @@ export const CAVE_SHADOW = 0x00000055;
 export const STABLE_LIGHT = 0x685c5cff //0xaea394ff;
 export const STABLE_SHADOW = 0x00000055;
 
-export const SALOON_LIGHT = 0xccccccff //0xaea394ff;
-export const SALOON_SHADOW = 0x00000055;
+export const SALOON_LIGHT = 0xdad5b3ff //0xccccccff;
+export const SALOON_SHADOW = 0x00000033;
 
 export const SEWERS_LIGHT = 0xa9a9a9ff //0xaea394ff;
 export const SEWERS_SHADOW = 0x00000033;
