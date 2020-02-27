@@ -1545,7 +1545,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-boat', rect(10, 93, 2, 2));
 	map.spawns.set('manhole-bottomleft', rect(30, 139, 2, 2));
 	map.spawns.set('manhole-bottomright', rect(119.5, 128, 2, 2));
-	map.spawns.set('manhole-topleft', rect(126.5, 47, 2, 2));
+	map.spawns.set('manhole-topright', rect(126.5, 47, 2, 2));
 
 	// tiles
 
@@ -2675,7 +2675,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	
 	//manholes for sewers
-	if (DEVELOPMENT) {
+	//if (BETA) {
 		const tmX = 0.094;
 		const tmY = 0.292;
 
@@ -2695,8 +2695,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
 		add(entities.manhole(127.5, 46));
-		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
-	}
+		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+	//}
 
 	//boarded up house
 	add(entities.house(48.2, 6.2));
@@ -2869,6 +2869,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(40.875, 67));
 	add(entities.collider1x3nofly(30.875, 65));
 	add(entities.collider1x3nofly(30.875, 67));
+	add(entities.saloonLights(33.28, 68.708));
+	add(entities.saloonLights(34.81, 68.708));
+	add(entities.saloonLights(36.56, 68.708));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
