@@ -1522,6 +1522,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
+	map.spawns.set('house', rect(131, 16, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -2854,23 +2855,49 @@ export function createMainMap(world: World): ServerMap {
 	utilityPoleWireDown(127.78125, 18.875, true);
 
 	//saloon
-	add(entities.buildingSaloon(31.375, 69.5));
+	const saloon = (x: number, y: number) => {
+		add(entities.buildingSaloon(x, y));
+		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 5.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 6.5, y - 4.5));
+		add(entities.collider3x1nofly(x - 0.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 2.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 5.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 6.5, y - 0.5));
+		add(entities.collider1x3nofly(x + 7.5, y - 4.5));
+		add(entities.collider1x3nofly(x + 7.5, y - 2.5));
+		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
+		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
+		add(entities.saloonLights(x + 1.905, y - 0.792));
+		add(entities.saloonLights(x + 1.435, y - 0.792));
+		add(entities.saloonLights(x + 5.185, y - 0.792));
+
+		lockTile(map, x, y);
+		lockTile(map, x + 1, y);
+		lockTile(map, x + 2, y);
+		lockTile(map, x + 3, y);
+		lockTile(map, x + 4, y);
+		lockTile(map, x + 5, y);
+		lockTile(map, x + 6, y);
+		lockTile(map, x + 7, y);
+		lockTile(map, x + 8, y);
+		lockTile(map, x + 9, y);
+		lockTile(map, x + 10, y);
+		lockTile(map, x, y + 1);
+		lockTile(map, x + 1, y + 1);
+		lockTile(map, x + 2, y + 1);
+		lockTile(map, x + 3, y + 1);
+		lockTile(map, x + 4, y + 1);
+		lockTile(map, x + 5, y + 1);
+		lockTile(map, x + 6, y + 1);
+		lockTile(map, x + 7, y + 1);
+		lockTile(map, x + 8, y + 1);
+		lockTile(map, x + 9, y + 1);
+		lockTile(map, x + 10, y + 1);
+	}
+	saloon(31.375, 69.5);
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
-	add(entities.collider3x1nofly(30.875, 65));
-	add(entities.collider3x1nofly(33.875, 65));
-	add(entities.collider3x1nofly(36.875, 65));
-	add(entities.collider3x1nofly(37.875, 65));
-	add(entities.collider3x1nofly(30.875, 69));
-	add(entities.collider3x1nofly(33.875, 69));
-	add(entities.collider3x1nofly(36.875, 69));
-	add(entities.collider3x1nofly(37.875, 69));
-	add(entities.collider1x3nofly(40.875, 65));
-	add(entities.collider1x3nofly(40.875, 67));
-	add(entities.collider1x3nofly(30.875, 65));
-	add(entities.collider1x3nofly(30.875, 67));
-	add(entities.saloonLights(33.28, 68.708));
-	add(entities.saloonLights(34.81, 68.708));
-	add(entities.saloonLights(36.56, 68.708));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
@@ -3469,32 +3496,49 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.polebroken(74, 127));
 
-		add(entities.mmWallLeft(128.0625, 15));
-		add(entities.mmWallMiddle2(133.09375, 15));
-		add(entities.mmWallRight(134.5, 15));
-		add(entities.mmWallMiddle1(129.4375, 15));
-		add(entities.mmWallDoorway(130.84375, 15));
-
-		add(entities.mmPillar1(128.65625, 15.125));
-		add(entities.mmPillar2(133, 15.125));
-		add(entities.mmPillar3(134.46875, 15.125));
-
-		add(entities.mmRoofRight(133.78125, 15.542));
-		add(entities.mmRoofLeft(127.938, 15.542));
-		add(entities.mmRoofMiddle(131.78125, 15.542));
-		add(entities.mmRoofMiddle(129.15625, 15.542));
-		add(entities.mmTruba(128.40625, 16));
-		add(entities.mmDoor(131.34375, 15.042));
-		add(entities.mmWindow(129.15625, 15.042));
-		add(entities.mmWindowBroken(129.25, 15.084));
-		add(entities.mmVines(132.34375, 15.042));
-		add(entities.mmBanner(133.125, 15.584));
-		add(entities.mmRoofhole(129.71875, 15.8));
-
 		add(entities.mmInbox1(128, 18));
-		add(entities.mmInbox2(130, 18));
-	
 	}
+
+	const addHouseTeleport = (x: number, y: number) => {
+		add(entities.mmWallLeft(x, y));
+		add(entities.mmWallMiddle2(x + 5.03125, y));
+		add(entities.mmWallRight(x + 6.4375, y));
+		add(entities.mmWallMiddle1(x + 1.375, y));
+		add(entities.mmWallDoorway(x + 2.78125, y));
+		add(entities.mmPillar1(x + 0.59375, y + 0.125));
+		add(entities.mmPillar2(x + 4.9375, y + 0.125));
+		add(entities.mmPillar3(x + 6.40625, y + 0.125));
+		add(entities.mmRoofRight(x + 5.71875, y + 0.542));
+		add(entities.mmRoofLeft(x - 0.1245, y + 0.542));
+		add(entities.mmRoofMiddle(x + 3.71875, y + 0.542));
+		add(entities.mmRoofMiddle(x + 1.09375, y + 0.542));
+		add(entities.mmTruba(x + 0.34375, y + 1));
+		add(entities.mmDoor(x + 3.28125, y + 0.042));
+		add(entities.mmWindow(x + 1.09375, y + 0.042));
+		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
+		add(entities.mmVines(x + 4.28125, y + 0.042));
+		add(entities.mmBanner(x + 5.0625, y + 0.584));
+		add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+
+		lockTile(map, x, y);
+		lockTile(map, x + 1, y);
+		lockTile(map, x + 2, y);
+		lockTile(map, x + 3, y);
+		lockTile(map, x + 4, y);
+		lockTile(map, x + 5, y);
+		lockTile(map, x + 6, y);
+		lockTile(map, x, y - 1);
+		lockTile(map, x + 1, y - 1);
+		lockTile(map, x + 2, y - 1);
+		lockTile(map, x + 3, y - 1);
+		lockTile(map, x + 4, y - 1);
+		lockTile(map, x + 5, y - 1);
+		lockTile(map, x + 6, y - 1);
+	};
+	addHouseTeleport(128.0625, 15);
+	add(entities.triggerHouseDoor(131.75, 15.125)).trigger = (_, client) => goToMap(world, client, 'house');
+
+	add(entities.mmInbox2(130, 18));
 
 	if (BETA) {
 		const objects = [
