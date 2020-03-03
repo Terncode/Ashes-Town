@@ -21,7 +21,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils'
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth, MAIN_ENTITY_LIMIT } from '../../common/constants';
+import { tileHeight, tileWidth } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1514,8 +1514,7 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
-	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
+	map.flags |= MapFlags.EdibleGrass;
 
 	// spawns
 
