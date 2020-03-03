@@ -702,7 +702,7 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.KEY_N, () => this.audio.playRandomTrack());
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
-				this.input.onPressed(Key.F8, () => toggleWalls());
+				this.input.onPressed(Key.F10, () => toggleWalls());
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
 				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
