@@ -490,6 +490,14 @@ export class PonyTownGame implements Game {
 				}
 			});
 
+			this.input.onPressed(Key.F8, () => {
+				if (!this.settings.browser.disableFKeys) {
+					this.settings.browser.showColliders = !this.settings.browser.showColliders;
+					this.settings.saveBrowserSettings(this.settings.browser);
+					this.showSystemMessage((this.settings.browser.showColliders ? 'Enabled' : 'Disabled') + ' showing colliders');
+				}
+			});
+
 			[
 				Key.KEY_1, Key.KEY_2, Key.KEY_3, Key.KEY_4, Key.KEY_5, Key.KEY_6,
 				Key.KEY_7, Key.KEY_8, Key.KEY_9, Key.KEY_0, Key.DASH, Key.EQUALS,
@@ -700,12 +708,6 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
 			} 
 			
-			if (DEVELOPMENT || !DEVELOPMENT) {
-				this.input.onPressed(Key.F8, () => {
-					this.settings.browser.showColliders = !this.settings.browser.showColliders;
-				});
-			}
-
 			window.addEventListener('resize', () => {
 				this.resized = true;
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
