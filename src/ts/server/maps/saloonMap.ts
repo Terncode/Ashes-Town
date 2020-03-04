@@ -54,7 +54,7 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(createSignWithText(18, 9, 'meem', '      Decide which stool to use\nPut round tables?\nFill empty space in the middle\nAdd wall horns\nFix vertical sofa backs\nDraw horizontal tables\nPossibly re-do cabinet (and medical cabinet?)\nFix player being able to get rendered behind shelves and cabinet', entities.sign));
 
 	const saloonSofa = (x: number, y: number, facingLeft = true) => {
-		add(entities.saloonsofaback  (x, y));
+		add(entities.saloonsofaback(x, y));
 
 		if (facingLeft) {
 			add(entities.saloonsofa5(x - 0.09, y - 2.458));
@@ -73,43 +73,46 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	saloonSofa(9, 15.875), true;
 	saloonSofa(13.125, 15.875, false);
 
-	add(entities.saloonsofa2  (22.09375, 5.792));
-	add(entities.saloonsofa3  (22.09375, 8.875));
-	add(entities.saloonsofa2  (22.09375, 8.92));
-	add(entities.saloonsofa3  (22.09375, 12));
-	add(entities.saloonsofa2  (22.09375, 12.042));
-	add(entities.saloonsofa3  (22.09375, 15.125));
+	add(entities.saloonsofa2(22.09375, 5.792));
+	add(entities.saloonsofa3(22.09375, 8.875));
+	add(entities.saloonsofa2(22.09375, 8.92));
+	add(entities.saloonsofa3(22.09375, 12));
+	add(entities.saloonsofa2(22.09375, 12.042));
+	add(entities.saloonsofa3(22.09375, 15.125));
 
-	add(entities.lanternOnWall (9, 3.25));
+	add(entities.lanternOnWall(9, 3.25));
 
-	add(entities.saloonstool1 (10, 9));
-	add(entities.saloonstool2 (11, 9));
-	add(entities.saloonstool3 (12, 9));
-	add(entities.saloonstool4 (13, 9));
+	add(entities.saloonstool1(10, 9));
+	add(entities.saloonstool2(11, 9));
+	add(entities.saloonstool3(12, 9));
+	add(entities.saloonstool4(13, 9));
 
-	add(entities.saloongun (20, 3.25));
+	add(entities.saloongun(20, 3.25));
 
-	add(entities.newtable2  (13.0625, 3.167));
-	add(entities.newtable2  (17.40625, 3.167));
-	add(entities.newtable2  (2.375, 13.5));
-	add(entities.newtable2  (6.71875, 13.5));
-	add(entities.newtable2  (11.0625, 13.5));
+	add(entities.newtable2(13.0625, 3.167));
+	add(entities.newtable2(17.40625, 3.167));
+	add(entities.newtable2(2.375, 13.3));
+	add(entities.newtable2(6.71875, 13.3));
+	add(entities.newtable2(11.0625, 13.3));
 	
-	add(entities.jukeboxOn (9, 3.5));
+	add(entities.jukeboxOn(23, 3.75));
 
-	add(entities.saloonstand1 (3.59375, 5.17));
-	add(entities.saloonstand2 (6.46875, 3.21));
-	add(entities.salooncabinet1 (2.09375, 3.59));
-	add(entities.cabinetglass2 (2.09375, 3.625));
+	add(entities.saloonstand1(4.71875, 5.75));
+	add(entities.saloonstand2(8.75, 3.17));
+	add(entities.salooncabinet1(2.09375, 3.59));
+	add(entities.cabinetglass2(2.09375, 3.625));
 
-	add(entities.collider3x1nofly (1.5, 5));
-	add(entities.collider3x1nofly (4.5, 5));
-	add(entities.collider1x3nofly (6, 2));
-	add(entities.collider1x3nofly (6.75, 2));
-	add(entities.collider1x1nofly (6.75, 5));
+	add(entities.collider3x1nofly(1.75, 4.5));
+	add(entities.collider3x1nofly(4.5625, 4.5));
+	add(entities.collider3x1nofly(7.1875, 4.5));
+	add(entities.collider3x1nofly(1.75, 5));
+	add(entities.collider3x1nofly(4.5625, 5));
+	add(entities.collider3x1nofly(7.1875, 5));
+	add(entities.collider1x3nofly(8.3125, 2));
+	add(entities.collider1x3nofly(9.1875, 2));
 
-	add(entities.drinksshelf (1.8125, 3.4));
-	add(entities.drinksshelf (4.40625, 3.4));
+	add(entities.drinksshelf(1.8125, 3.4));
+	add(entities.drinksshelf(4.40625, 3.4));
 
 	add(entities.trigger3x1(18, 15.375)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
 
