@@ -35,7 +35,7 @@ export const CREDITS: Credit[] = [
 		name: '3aHo3a',
 		title: 'Artist / Owner',
 		avatarIndex: 3,
-		links: ['']
+		links: ['https://twitter.com/imnuclearimwild']
 	},
 	{
 		name: 'Electron',
@@ -46,20 +46,14 @@ export const CREDITS: Credit[] = [
 	{
 		name: 'Makeba',
 		title: 'Artist',
-		avatarIndex: 5,
+		avatarIndex: 4,
 		links: ['https://twitter.com/makebazebra']
 	},
 	{
 		name: 'Suri Moon',
 		title: 'Artist',
-		avatarIndex: 6,
+		avatarIndex: 5,
 		links: ['https://twitter.com/SuriTheMoon']
-	},
-	{
-		name: 'Cooper',
-		title: 'Moderator',
-		avatarIndex: 4,
-		links: ['https://twitter.com/btw_incorrupted']
 	},
 	{
 		name: 'Fox',

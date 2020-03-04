@@ -907,11 +907,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.terminalButtons (30.93755, 38.09));
 
 	//crates
-	add(entities.crate1A (36.25, 11.791666666666666));
-	add(entities.crate1A (35.625, 11.416666666666666));
-	add(entities.crate1AHigh (35.2, 11.833333333333334));
-	add(entities.crate1B (35, 11.125));
-	add(entities.crate1BHigh (35.5, 11.458333333333334));
+	add(entities.crate1A (36.1875, 12.042));
+	add(entities.crate1AHigh (35.875, 12.125));
+	add(entities.crate1B (36.34375, 10.92));
+	add(entities.crate1B (35.25,11.084));
+
+	add(entities.collider1x1nofly (34.40625, 10.709));
+	add(entities.collider2x1nofly (34.875, 11.209));
 	//add(entities.crate1A (47.78125, 11.166666666666666));
 	//add(entities.crate1A (46.90625, 11.416666666666666));
 	//add(entities.crate1AHigh (47.15625, 11.458333333333334));
@@ -1114,7 +1116,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon1 (37, 22.125));
 	add(entities.neon1 (38, 32.041666666666664));
 	add(entities.neon1 (38.5, 38.125));
-	add(entities.neon1 (41, 10.125));
+
+	add(entities.neon2 (38.0625, 11.042));
+	add(entities.neon3 (42.8125, 11.042));
+
 	add(entities.neon1 (44, 22.125));
 	add(entities.neon1 (47.5, 38.125));
 	add(entities.neon1 (49, 32.041666666666664));

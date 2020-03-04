@@ -209,10 +209,10 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.largeLeafedBush3(19.72, 24.04));
 	add(entities.largeLeafedBush3(23.03, 38.67));
 	add(entities.largeLeafedBush4(23.72, 38.04));
-	add(entities.barrel(39.53, 18.96));
-	add(entities.barrel(38.78, 18.38));
-	add(entities.barrel(38.47, 19.21));
-	add(entities.barrel(24.63, 23.50));
+	add(entities.barrel1red(39.53, 18.96));
+	add(entities.barrel1khaki(38.78, 18.38));
+	add(entities.barrel1blue(38.47, 19.21));
+	add(entities.barrel(20.5, 19.5));
 	add(entities.treeStump1(20.25, 36.46));
 	add(entities.lanternOn(20.75, 37.00));
 	add(entities.lanternOn(36.06, 34.25));

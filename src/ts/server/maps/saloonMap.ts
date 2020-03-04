@@ -7,6 +7,7 @@ import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
+import {createSignWithText} from '../controllerUtils';
 import * as entities from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
@@ -48,6 +49,10 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 
 	wallController.lockOuterWalls = true;
 
+	add(entities.newtable1 (9, 10));
+
+	add(createSignWithText(18, 9, 'meem', '      Decide which stool to use\nPut round tables?\nFill empty space in the middle\nAdd wall horns\nFix vertical sofa backs\nDraw horizontal tables\nPossibly re-do cabinet (and medical cabinet?)\nFix player being able to get rendered behind shelves and cabinet', entities.sign));
+
 	const saloonSofa = (x: number, y: number, facingLeft = true) => {
 		add(entities.saloonsofaback  (x, y));
 
@@ -75,6 +80,13 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloonsofa2  (22.09375, 12.042));
 	add(entities.saloonsofa3  (22.09375, 15.125));
 
+	add(entities.lanternOnWall (9, 3.25));
+
+	add(entities.saloonstool1 (10, 9));
+	add(entities.saloonstool2 (11, 9));
+	add(entities.saloonstool3 (12, 9));
+	add(entities.saloonstool4 (13, 9));
+
 	add(entities.saloongun (20, 3.25));
 
 	add(entities.newtable2  (13.0625, 3.167));
@@ -83,11 +95,6 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.newtable2  (6.71875, 13.5));
 	add(entities.newtable2  (11.0625, 13.5));
 	
-	add(entities.stool2 (2.5, 5.75));
-	add(entities.stool2 (3.5, 5.75));
-	add(entities.stool2 (4.5, 5.75));
-	add(entities.stool2 (5.5, 5.75));
-	add(entities.stool2 (6.5, 5.75));
 	add(entities.jukeboxOn (9, 3.5));
 
 	add(entities.saloonstand1 (3.59375, 5.17));

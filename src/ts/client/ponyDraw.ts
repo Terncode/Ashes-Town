@@ -251,6 +251,9 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(11, 0, [0x5d5341ff, 0x444544ff, 0x131313ff]), //
 		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff]), //
 		set(13, 0, [0x432011ff, 0x595959ff, 0x0f0f0fff]), //
+		set(14, 0, [0x4e4e4eff, 0xaa5500ff, 0xaeaeaeff]), // kakasnikov
+		set(15, 0, [0x4e4e4eff, 0xaa5500ff]), // genrenad lananca
+		set(16, 0, [0x4d4d4dff, 0x2b2b2bff, 0x716563ff, 0xa19796ff, 0x136bffff]), // oilien lobster
 
 	];
 }
@@ -263,7 +266,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;

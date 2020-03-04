@@ -1212,8 +1212,8 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lanternOn (49.5, 37.625));
 
 	add(entities.deadPony (14.0625, 6.625));
-	add(entities.skull1 (44.6875, 48));
-	add(entities.skeleton1horn (49.5, 41.75));
+	add(entities.skull1 (44.6875, 40));
+	add(entities.skeleton2 (49.5, 41.75));
 	add(entities.skeleton1 (46.9375, 8.125));
 	add(entities.erPanel (15, 7));
 

@@ -1271,7 +1271,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
-	const guns = [entities.tenMm, entities.magnum, entities.ak, entities.assaultRifle, entities.lilMac, entities.redsAk, entities.sheptat, entities.thumper];
+	const guns = [entities.tenMm, entities.magnum, entities.lilMac, entities.sheptat];
 
 	const ctrls = map.controllers;
 

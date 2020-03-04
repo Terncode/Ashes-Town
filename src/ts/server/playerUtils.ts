@@ -441,6 +441,14 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, xmasweaponsTypes[index % xmasweaponsTypes.length]);
 					break;
 				}
+				case InteractAction.GiveBaton: {
+					if (client.pony.options!.hold === entities.baton.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.baton.type);
+					}
+					break;
+				}
 
 				case InteractAction.GiveCookie1: {
 					const hold = client.pony.options!.hold;

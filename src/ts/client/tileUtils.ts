@@ -83,7 +83,7 @@ const enum TileTypeNumber {
 	Road = 13,
 	Concrete = 14,
 	SewerWater = 15,
-  SaloonWood = 16,
+	SaloonWood = 16,
 	Boat = 17, 
 }
 
