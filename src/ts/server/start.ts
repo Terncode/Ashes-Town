@@ -22,6 +22,7 @@ import { createCustomMap } from './maps/customMap';
 import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
 import { createSewersMap } from './maps/sewersMap';
+import { createHouse2Map } from './maps/house2Map';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -35,6 +36,7 @@ export function start(world: World, server: ServerConfig) {
 	initializeTileHeightmaps();
 
 	world.maps.push(createMainMap(world));
+	world.maps.push(createHouse2Map(world, true));
 	world.maps.push(createCaveMap(world));
 	world.maps.push(createStableMap(world));
 	world.maps.push(createStable2Map(world));

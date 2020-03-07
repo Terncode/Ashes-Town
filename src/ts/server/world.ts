@@ -49,6 +49,7 @@ import { createSaloonMap } from './maps/SaloonMap';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
+import { createHouse2Map } from './maps/house2Map';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -933,6 +934,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 		switch (id) {
 			case 'house':
 				map = createHouseMap(world, true);
+				break;
+			case 'house2':
+				map = createHouse2Map(world, true);
 				break;
 			case 'island':
 				map = createIslandMap(world, true);
