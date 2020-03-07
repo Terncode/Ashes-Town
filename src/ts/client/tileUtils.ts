@@ -413,8 +413,10 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Concrete;
 		case TileType.SewerWater:
 			return TileTypeNumber.SewerWater;
-    case TileType.SaloonWood:
+    	case TileType.SaloonWood:
 				return TileTypeNumber.SaloonWood;
+		case TileType.ElevatedSaloonWood:
+			return TileTypeNumber.SaloonWood;
 		case TileType.Boat:
 			return TileTypeNumber.Boat;
 		case TileType.Grass:
@@ -441,6 +443,8 @@ function normalizeTile(type: TileType, base: TileType) {
 			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
+		case TileType.ElevatedSaloonWood:
+			return TileType.SaloonWood;
 		default:
 			return type;
 	}
@@ -455,6 +459,8 @@ function normalizeTileBase(type: TileType) {
 			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
+		case TileType.ElevatedSaloonWood:
+			return TileType.SaloonWood;
 		default:
 			return type;
 	}
@@ -649,6 +655,8 @@ export function getTileHeight(
 		return -0.2;
 	} else if (tileType === TileType.ElevatedDirt) {
 		return 0.5;
+	} else if (tileType === TileType.ElevatedSaloonWood) {
+		return 0.75;
 	} else if (typeNumber === TileTypeNumber.Boat) {
 		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
 		return waterHeight[frame % waterHeight.length];
