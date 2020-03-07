@@ -13,7 +13,7 @@ import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cavenew2.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
 export function createCaveMap(world: World): ServerMap {
 	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);

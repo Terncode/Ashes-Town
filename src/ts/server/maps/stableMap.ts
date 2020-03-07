@@ -15,7 +15,7 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1derp2.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
