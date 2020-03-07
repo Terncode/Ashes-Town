@@ -1335,6 +1335,7 @@ export const utilitywiredownfix = doodad(n('utilitywiredownfix'), sprites.wires_
 
 const wireSprite1 = sprites.wires_utility1_shadow.shadow;
 const wireSprite2 = sprites.wires_utility2_shadow.shadow;
+const wireSprite3 = sprites.wires_utility_down_shadow.shadow;
 
 export const utilitywireshadow1 = registerMix(n('utilitywireshadow1'),
 	mixDrawShadow(sprites.wires_utility1_shadow, Math.floor(wireSprite1.w / 2), wireSprite1.h, CLOUD_SHADOW_COLOR),
@@ -1342,6 +1343,10 @@ export const utilitywireshadow1 = registerMix(n('utilitywireshadow1'),
 
 export const utilitywireshadow2 = registerMix(n('utilitywireshadow2'),
 	mixDrawShadow(sprites.wires_utility2_shadow, Math.floor(wireSprite2.w / 2), wireSprite2.h, CLOUD_SHADOW_COLOR),
+	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
+
+export const utilitywireshadow3 = registerMix(n('utilitywireshadow3'),
+	mixDrawShadow(sprites.wires_utility_down_shadow, Math.floor(wireSprite3.w / 2), wireSprite3.h, CLOUD_SHADOW_COLOR),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
@@ -4420,10 +4425,10 @@ export const saloonsofa3 = doodad(n('saloonsofa3'), sprites.saloon_sofa3, 18, 45
 export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.testing5_sofaleft, 0, 3, 0);
 export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.testing5_sofaright, 0, 3, 0);
 export const saloonsofaback = doodad(n('saloonsofaback'), sprites.testing5_sofaback, 3, 90, 0, mixColliderRect(-5, -62, 11, 64, false));
-export const saloonstool1 = doodad(n('saloonstool1'), sprites.testing6_saloonstool1, 0, 9, 0);
-export const saloonstool2 = doodad(n('saloonstool2'), sprites.testing6_saloonstool2, 0, 9, 0);
-export const saloonstool3 = doodad(n('saloonstool3'), sprites.testing6_saloonstool3, 0, 9, 0);
-export const saloonstool4 = doodad(n('saloonstool4'), sprites.testing6_saloonstool4, 0, 9, 0);
+export const saloonstool1 = doodad(n('saloonstool1'), sprites.testing6_saloonstool1, 12, 10, 0);
+export const saloonstool2 = doodad(n('saloonstool2'), sprites.testing6_saloonstool2, 12, 10, 0);
+export const saloonstool3 = doodad(n('saloonstool3'), sprites.testing6_saloonstool3, 12, 10, 0);
+export const saloonstool4 = doodad(n('saloonstool4'), sprites.testing6_saloonstool4, 12, 10, 0);
 export const testingGreenblade1 = collectable(n('testingGreenblade1'), sprites.testing4_greenblade1, 0, mixPickable(21, 43));
 export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.testing4_greenblade2, 0, mixPickable(21, 43));
 export const powergenerator1 = doodad(n('powergenerator1'), sprites.powergenerator, 15, 29, 0, mixColliderRect(-17, -15, 36, 22));
