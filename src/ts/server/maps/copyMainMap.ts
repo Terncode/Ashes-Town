@@ -28,7 +28,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
-const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copyMain.json'), 'utf8'));
+const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'loss2.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {

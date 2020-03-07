@@ -14,7 +14,7 @@ import {
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
-export const VERSION = 7;
+export const VERSION = 6;
 
 const VERSION_BITS = 6; // max 63
 const COLORS_LENGTH_BITS = 10; // max 1024
@@ -26,7 +26,7 @@ const CM_LENGTH_BITS = 5; // max 31
 const NUMBERS_BITS = 6; // max 63
 
 const SET_TYPE_BITS = 6; // max 63
-const SET_PATTERN_BITS = 5; // max 15
+const SET_PATTERN_BITS = 4; // max 15
 const SET_COLORS_BITS = 3; // max 7
 
 interface FieldDefinition<T> {
@@ -499,13 +499,13 @@ export function postdecompressPony<T>(data: Precompressed, parseColor: (color: n
 // set
 
 export function writeSet(
-	write: WriteBits, typeBits: number, patternBits: number, colorBits: number, customOutlines: boolean, set: PrecompressedSet | undefined
+	write: WriteBits, typeBits: number, colorBits: number, customOutlines: boolean, set: PrecompressedSet | undefined
 ) {
 	write(set ? 1 : 0, 1);
 
 	if (set) {
 		write(set.type, typeBits);
-		write(set.pattern, patternBits);
+		write(set.pattern, SET_PATTERN_BITS);
 		write(set.colors - 1, SET_COLORS_BITS);
 		write(set.fillLocks, set.colors);
 		set.fills.forEach(c => write(c, colorBits));
@@ -518,13 +518,13 @@ export function writeSet(
 }
 
 export function readSet(
-	read: ReadBits, typeBits: number, patternBits: number, colorBits: number, customOutlines: boolean
+	read: ReadBits, typeBits: number, colorBits: number, customOutlines: boolean
 ): PrecompressedSet | undefined {
 	const has = read(1);
 
 	if (has) {
 		const type = read(typeBits);
-		const pattern = read(patternBits);
+		const pattern = read(SET_PATTERN_BITS);
 		const colors = read(SET_COLORS_BITS) + 1;
 		const fillLocks = read(colors);
 		const fills = readTimes(read, colors - countBits(fillLocks), colorBits);
@@ -560,14 +560,13 @@ export function writePony(write: WriteBits, data: Precompressed) {
 	const colorBits = Math.max(numberToBitCount(data.colors.length), 1);
 	const customOutlines = !!data.booleanFields[0];
 	const typeBits = data.version < 5 ? 5 : SET_TYPE_BITS;
-	const patternBits = data.version < 6 ? 4 : SET_PATTERN_BITS;
 	write(data.version, VERSION_BITS);
 	writeFields(write, COLORS_LENGTH_BITS, data.colors, x => write(x >> 8, 24));
 	writeFields(write, BOOLEAN_FIELDS_LENGTH_BITS, data.booleanFields, x => write(x ? 1 : 0, 1));
 	writeFields(write, NUMBER_FIELDS_LENGTH_BITS, data.numberFields, x => write(x, NUMBERS_BITS));
 	writeFields(write, COLOR_FIELDS_LENGTH_BITS, data.colorFields, x => write(x, colorBits));
 	writeFields(write, data.version < 4 ? 5 : SET_FIELDS_LENGTH_BITS, data.setFields,
-		x => writeSet(write, typeBits, patternBits, colorBits, customOutlines, x));
+		x => writeSet(write, typeBits, colorBits, customOutlines, x));
 	writeFields(write, CM_LENGTH_BITS, data.cm, x => write(x, colorBits));
 }
 
@@ -584,7 +583,6 @@ export function readPony(read: ReadBits): Precompressed {
 	}
 
 	const typeBits = version < 5 ? 5 : SET_TYPE_BITS;
-	const patternBits = version < 7 ? 4 : SET_PATTERN_BITS;
 	const colors = readFields(read, COLORS_LENGTH_BITS, readColorValue);
 	const colorBits = Math.max(numberToBitCount(colors.length), 1);
 	const readColor = readBits(colorBits);
@@ -593,7 +591,7 @@ export function readPony(read: ReadBits): Precompressed {
 	const numberFields = readFields(read, NUMBER_FIELDS_LENGTH_BITS, readNumber);
 	const colorFields = readFields(read, COLOR_FIELDS_LENGTH_BITS, readColor);
 	const setFields = readFields(read, version < 4 ? 5 : SET_FIELDS_LENGTH_BITS,
-		read => readSet(read, typeBits, patternBits, colorBits, customOutlines));
+		read => readSet(read, typeBits, colorBits, customOutlines));
 	const cm = readFields(read, CM_LENGTH_BITS, readColor);
 	return { version, colors, booleanFields, numberFields, colorFields, setFields, cm };
 }

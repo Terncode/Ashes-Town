@@ -15,7 +15,7 @@ import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 import { sayToAll } from '../chat';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2kitchen2.json'), 'utf8'));
 
 export function createStable2Map(world: World): ServerMap {
 	const map = createServerMap('stable2', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
