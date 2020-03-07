@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createRadroach
 } from '../mapUtils';
 import {
-	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText, createAddLight,
+	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	boopLight, createBoxOfLanterns
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'maintilefix1.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -2837,10 +2837,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.utilitywire3(129.4375, 14.4166666666667));
 	add(entities.utilitypole(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
+	add(entities.utilitywireshadow3(126.1875, 44.6666666666667));
 	utilityPoleWireDown(126.219, 33.875, false);
 	utilityPoleWireDown(126.219, 26.375, true);
 	utilityPoleWireDown(126.219, 18.875, true);
 	utilityPoleWireDown(127.78125, 41.375, false);
+	add(entities.utilitywireshadow3(127.75, 44.6666666666667));
 	utilityPoleWireDown(127.78125, 33.875, false);
 	utilityPoleWireDown(127.78125, 26.375, true);
 	utilityPoleWireDown(127.78125, 18.875, true);
@@ -3369,15 +3371,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bloodfloor2(159, 142.375));
 	add(entities.bloodfloor3(152.8125, 140.417));
 	add(entities.skeleton1(153.53125, 140.5));
+
 	// lights
-
-	const addJacko = createAddLight(world, map, entities.jacko);
-	//const addTorch = createAddLight(world, map, entities.torch);
-
-	// jack-o-lanterns
-	// top left
-	addJacko(45, 48);
-
 	add(entities.lanternOn(66.75, 62));
 	add(entities.lanternOn(67.7, 62.8));
 	add(entities.lanternOn(69.5, 62.2));
@@ -3539,7 +3534,7 @@ export function createMainMap(world: World): ServerMap {
 		lockTile(map, x + 6, y - 1);
 	};
 	addHouseTeleport(128.0625, 15);
-	add(entities.triggerHouseDoor(131.75, 15.125)).trigger = (_, client) => goToMap(world, client, 'house');
+	add(entities.triggerHouseDoor(131.75, 15.125)).trigger = (_, client) => goToMap(world, client, 'house2');
 
 	add(entities.mmInbox2(130, 18));
 
