@@ -111,39 +111,6 @@ export const CONTRIBUTORS: Contributors[] = [
 				title: 'Updated the Velvet Remedy style mane',
 				links: ['https://vk.com/tigovnuk']
 			},
-			{
-				name: 'Shizumi Miller',
-				title: 'Two pizza slices',
-			},
-			{
-				name: 'Лама',
-				title: 'Facemarkings #16, #17, #18, #19',
-				links: ['https://vk.com/wellnicewell']
-			},
-			{
-				name: 'KannaKiller',
-				title: 'Hairstyle #37, tail #35',
-				links: ['https://vk.com/ava_crystal', 'https://www.deviantart.com/kannakiller', 'https://twitter.com/killer_kanna']
-			},
-			{
-				name: 'Buzzo Buttfart',
-				title: 'Jacket (chest item #10)',
-				links: ['https://vk.com/bl00dforsex']
-			},
-			{
-				name: 'Kriss Sandie',
-				title: 'Spoiled pizza slices and box',
-			},
-			{
-				name: 'phoneyogurt#3070',
-				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
-				links: ['https://www.instagram.com/phoneyogurt/']
-			},
-			{
-				name: 'ЗеЛеНыЙ',
-				title: '12 weapons for the battlesaddle',
-				links: ['https://vk.com/3elehbly']
-			},
 		],
 	},
 	{

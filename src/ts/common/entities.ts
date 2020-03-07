@@ -724,9 +724,7 @@ export const lanternOnTable = registerMix(n('lantern-on-table'),
 
 //House decor
 export const blood = decalOffset(n('blood'), sprites.housedecor_blood, 27, 0);
-export const blood1a = decalOffset(n('blood-1a'), sprites.housedecor_blood, 23, 20);
 export const blood2 = decalOffset(n('blood2'), sprites.housedecor_blood2, 21, 0);
-export const blood2a = decalOffset(n('blood2a'), sprites.housedecor_blood2, 23, 17);
 export const kill = decalOffset(n('kill'), sprites.housedecor_kill, 14, 0);
 export const sos = decalOffset(n('sos'), sprites.housedecor_sos, 27, 0);
 export const tinyface = decalOffset(n('tinyface'), sprites.housedecor_tinyface, 12, 0);
@@ -1207,7 +1205,7 @@ const mixBarrelLight = mixLight(barrelLight, 0, 16, 70, 100);
 export const barrelLightLeak1 = registerMix(n('barrelLightLeak1'), mixLight(0x06ff0020, 0, 0, 50, 30));
 
 export const barrel = registerMix(n('barrel'),
-	mixDraw(sprites.barrel_rad1, 13, 38, 0),
+	mixDraw(sprites.barrel_1, 13, 38, 5),
 	mixLightSprite(sprites.light_barrel, 0xffff00ff, 13, 38), mixBarrelLight, barrelCollider);
 
 	export const barrel2redleak1 = registerMix(n('barrel2redleak'),
@@ -3327,11 +3325,6 @@ mixFlags(EntityFlags.Interactive),
 mixInteract(-15, -11, 31, 16, 3),
 mixInteractAction(InteractAction.GiveSpoiledPizza));
 
-export const pizzalyingspoiled = registerMix(n('pizzalyingspoiled'), mixAnimation(sprites.spoiledpizza, 12, -5, 10),
-mixFlags(EntityFlags.Interactive),
-mixInteract(4, 4, 24, 12, 3),
-mixInteractAction(InteractAction.GiveSpoiledPizza));
-
 export const pizzaItems = [
 	pizzaHeld1, pizzaHeld2,
 ];
@@ -3404,9 +3397,9 @@ export const mmWallMiddle2 = registerMix(n('mmWallMiddle2'), mixDraw(sprites.mai
 export const mmWallMiddle3 = registerMix(n('mmWallMiddle3'), mixDraw(sprites.mainmapHouses_wallmiddle3, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
 export const mmWallMiddle4 = registerMix(n('mmWallMiddle4'), mixDraw(sprites.mainmapHouses_wallmiddle4, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
 
-export const mmRoofLeft = registerMix(n('mmRoofLeft'), mixDraw(sprites.mainmapHouses_roofleft, 0, 171, 0));
-export const mmRoofRight = registerMix(n('mmRoofRight'), mixDraw(sprites.mainmapHouses_roofright, 0, 171, 0));
-export const mmRoofMiddle = registerMix(n('mmRoofMiddle'), mixDraw(sprites.mainmapHouses_roofmiddle, 0, 171, 0));
+export const mmRoofLeft = registerMix(n('mmRoofLeft'), mixDraw(sprites.mainmapHouses_roofleft, 0, 145, 0));
+export const mmRoofRight = registerMix(n('mmRoofRight'), mixDraw(sprites.mainmapHouses_roofright, 0, 145, 0));
+export const mmRoofMiddle = registerMix(n('mmRoofMiddle'), mixDraw(sprites.mainmapHouses_roofmiddle, 0, 145, 0));
 
 export const mmTruba = registerMix(n('mmTruba'), mixDraw(sprites.mainmapHouses_truba, 0, 139, 0));
 export const mmWindow = registerMix(n('mmWindow'), mixDraw(sprites.mainmapHouses_windownormal, 0, 50, 0));
@@ -3442,11 +3435,9 @@ export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 48, 72, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersFloorBottom = doodad(n('sewersFloorBottom'), sprites.sewers_drenagefloor, 15, 73, 0,
@@ -4239,9 +4230,9 @@ export const tools = [
 	{ type: hammer.type,
 		text: 'Hammer: place furniture\nuse [mouse wheel] to switch item',
 		textMobile: 'Hammer: place furniture\nuse [Switch item to place] action to switch item' },
-	{ type: hammerCampfire.type,
-		text: 'Campfire: Use [mouse wheel] to switch between on and off',
-		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
+//	{ type: hammerCampfire.type,
+//		text: 'Campfire: Use [mouse wheel] to switch between on and off',
+//		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
 	{ type: shovel.type,
 		text: 'Shovel: change floor\nuse [mouse wheel] to switch floor type',
 		textMobile: 'Shovel: change floor\nuse [Switch tile to place] action to switch floor type' },
@@ -4360,9 +4351,13 @@ export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0,
 	mixColliderRect(-18, -7, 36, 27, true),
 	mixFlags(EntityFlags.StaticY));
+
+	export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba00ff, 0, 0, 100, 200));
 	
-	export const buildingSaloon = doodad(n('buildingSaloon'), sprites.building_saloon_outside, 0, 165, 0,
-	mixFlags(EntityFlags.StaticY));
+	export const buildingSaloon = registerMix(n('buildingSaloon'),
+		mixDraw(sprites.building_saloon_outside, 0, 165),
+		mixLightSprite(sprites.light_saloon_building, WHITE, -49, 56),
+		mixFlags(EntityFlags.StaticY));
 
 	export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
 		mixColliders(
@@ -4383,14 +4378,14 @@ export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	export const mmPillar2 = doodad(n('mmPillar2'), sprites.mainmapHouses_pillar2, 4, 52, 0, mmPillarCollider);
 	export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4, 52, 0, mmPillarCollider);
 
-export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-31, -8, 51, 24));
+export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.saloon_cabinet, 26, 49, 0, mixColliderRect(-25, -8, 51, 12));
 export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand1, 90, 60, 0);
 export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
 
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 65, 0);
 
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.cabinet_glass1, 18,	30, 0);
-export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.cabinet_glass2, 20, 59, 0);
+export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.cabinet_glass2, 20, 36, 0);
 
 const particlesRadiationFrames1 = [0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 export const particlesRadiation1 = registerMix(n('particlesRadiation1'),
@@ -4439,11 +4434,21 @@ export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.t
 export const powergenerator1 = doodad(n('powergenerator1'), sprites.powergenerator, 15, 29, 0, mixColliderRect(-17, -15, 36, 22));
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.extinguisherheld, 0, mixPickable(29, 46));
 export const newtable1 = doodad(n('newtable1'), sprites.testing3_table, 23, 33, 0, mixColliderRounded(-26, -12, 52, 26, 4));
-export const newtable2 = doodad(n('newtable2'), sprites.testing3_tablesquare, 28, 20, 0, mixColliderRect(-30, -20 , 62, 68));
-export const newtable3 = doodad(n('newtable3'), sprites.testing3_tablesquare2, 39, 15, 0, mixColliderRect(-46, 3, 79, 42));
-export const newtable3b = doodad(n('newtable3b'), sprites.testing3_tablesquare2b, 39, 15, 0, mixColliderRect(-46, 0, 79, 38));
+export const newtable2 = doodad(n('newtable2'), sprites.testing3_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 62, 68));
 export const tenttop = doodad(n('tenttop'), sprites.tent_top, 78, 95, 0, mixColliderRect(-65, -4, 150, 10));
 export const tentbottom = doodad(n('tentbottom'), sprites.tent_bottom, 8, 45, 0, mixColliderRect(-19, -2, 150, 10));
+
+export const barrelNew1 = registerMix(n('barrelNew1'),
+	mixDraw(sprites.testing6_barrel1, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+
+export const barrelNew2 = registerMix(n('barrelNew2'),
+	mixDraw(sprites.testing6_barrel2, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
+
+export const barrelNew3 = registerMix(n('barrelNew3'),
+	mixDraw(sprites.testing6_barrel3, 13, 27, 0),
+	mixColliderRounded(-12, -1, 24, 13, 5));
 
 export const testsss = [
 	{ type: electro1.type, text: 'text', textMobile: '10mm' },

@@ -24,7 +24,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import { getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity, saw, placeableEntities, shovel, /*placeableMapEntities*/ } from '../common/entities';
+import { getEntityTypeName, hammer, /*hammerCampfire,*/ broom, createAnEntity, saw, placeableEntities, shovel, /*placeableMapEntities*/ } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -94,7 +94,7 @@ const highlightColor = new Float32Array([2, 2, 2, 0.5]);
 const toggleWallsTool = saw;
 const removeEntitiesTool = broom;
 const placeEntitiesTool = hammer;
-const placeCampfireTool = hammerCampfire;
+//const placeCampfireTool = hammerCampfire;
 const changeTileTool = shovel;
 
 const numpad = [
@@ -490,6 +490,14 @@ export class PonyTownGame implements Game {
 				}
 			});
 
+			this.input.onPressed(Key.F8, () => {
+				if (!this.settings.browser.disableFKeys) {
+					this.settings.browser.showColliders = !this.settings.browser.showColliders;
+					this.settings.saveBrowserSettings(this.settings.browser);
+					this.showSystemMessage((this.settings.browser.showColliders ? 'Enabled' : 'Disabled') + ' showing colliders');
+				}
+			});
+
 			[
 				Key.KEY_1, Key.KEY_2, Key.KEY_3, Key.KEY_4, Key.KEY_5, Key.KEY_6,
 				Key.KEY_7, Key.KEY_8, Key.KEY_9, Key.KEY_0, Key.DASH, Key.EQUALS,
@@ -633,7 +641,7 @@ export class PonyTownGame implements Game {
 					this.saveDebug();
 				});
 
-				let loseContext: WEBGL_lose_context | null = null;
+			/*	let loseContext: WEBGL_lose_context | null = null;
 
 				this.input.onPressed(Key.F9, () => {
 					if (loseContext) {
@@ -643,7 +651,7 @@ export class PonyTownGame implements Game {
 						loseContext = this.webgl!.gl.getExtension('WEBGL_lose_context')!;
 						loseContext.loseContext();
 					}
-				});
+					}); */
 				this.input.onPressed(Key.F10, () => {
 					this.settings.browser.brightNight = !this.settings.browser.brightNight;
 				});
@@ -694,18 +702,12 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.KEY_N, () => this.audio.playRandomTrack());
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
-				this.input.onPressed(Key.F8, () => toggleWalls());
+				this.input.onPressed(Key.F10, () => toggleWalls());
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
 				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
 			} 
 			
-			if (DEVELOPMENT || !DEVELOPMENT) {
-				this.input.onPressed(Key.F8, () => {
-					this.settings.browser.showColliders = !this.settings.browser.showColliders;
-				});
-			}
-
 			window.addEventListener('resize', () => {
 				this.resized = true;
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
@@ -1023,10 +1025,10 @@ export class PonyTownGame implements Game {
 					const pickedEntity = pickedEntities[(pickedEntities.indexOf(this.selected!) + 1) % pickedEntities.length];
 					const holdingRemoveTool = player.hold === removeEntitiesTool.type;
 					const holdingPlaceTool = player.hold === placeEntitiesTool.type;
-					const holdingCampfireTool = player.hold === placeCampfireTool.type;
+					//const holdingCampfireTool = player.hold === placeCampfireTool.type;
 					const editableMap = hasFlag(this.map.flags, MapFlags.EditableEntities);
 					const editableCampfire = hasFlag(this.map.flags, MapFlags.EditableEntitiesFire);
-					const holdingTool = holdingRemoveTool || holdingPlaceTool || holdingCampfireTool;
+					const holdingTool = holdingRemoveTool || holdingPlaceTool /*|| holdingCampfireTool*/;
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
@@ -1062,9 +1064,9 @@ export class PonyTownGame implements Game {
 					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
 						const { x, y, type } = this.highlightEntity;
 						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
-					} else if (holdingCampfireTool && this.highlightEntity && editableCampfire) {
-						const { x, y, type } = this.highlightEntity;
-						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
+					//} else if (holdingCampfireTool && this.highlightEntity && editableCampfire) {
+					//	const { x, y, type } = this.highlightEntity;
+					//	this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
 					} else if (this.selected) {
 						this.select(undefined);
 					} else if (hasFlag(this.map.flags, MapFlags.EdibleGrass)) {

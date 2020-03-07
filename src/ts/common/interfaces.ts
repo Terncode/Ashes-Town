@@ -956,7 +956,6 @@ export const enum TileType {
 	SewerWater = 16,
 	SaloonWood = 17,
 	ElevatedSaloonWood = 18,
-  Grass2 = 19,
 
 	// special
 	WallH = 100,
@@ -965,7 +964,7 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'saloon-wood', 'elevated-saloon-wood', 'grass2',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'saloon-wood', 'elevated-saloon-wood',
 ];
 
 export const houseTiles = [
@@ -1154,7 +1153,7 @@ export const enum Action {
 	SwitchTool,
 	SwitchToolRev,
 	SwitchToPlaceTool,
-	SwitchCampfireTool,
+	//SwitchCampfireTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,
