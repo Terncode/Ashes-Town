@@ -135,7 +135,9 @@ function shouldNotBeCalled() {
 }
 
 function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boolean, onlyLeader: boolean) {
-	if (map.id !== 'house') {
+	if (map.id === 'house' || map.id === 'house2') {
+		null;
+	} else {
 		saySystem(client, 'Can only be done inside the house');
 		return false;
 	}
@@ -154,7 +156,9 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 }
 
 function isMapForEditing(map: ServerMap, client: IClient) {
-	if (map.id === 'house') {
+	if (map.id === 'house' || map.id === 'house2') {
+		null;
+	} else {
 		saySystem(client, 'Can only be done outside the house');
 		return false;
 	}
