@@ -21,7 +21,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils'
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth } from '../../common/constants';
+import { tileHeight, tileWidth, MAIN_ENTITY_LIMIT } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1504,7 +1504,8 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
+	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
 
 	// spawns
 
@@ -1512,7 +1513,6 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
-	map.spawns.set('house', rect(131, 16, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -1537,7 +1537,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-boat', rect(10, 93, 2, 2));
 	map.spawns.set('manhole-bottomleft', rect(30, 139, 2, 2));
 	map.spawns.set('manhole-bottomright', rect(119.5, 128, 2, 2));
-	map.spawns.set('manhole-topright', rect(126.5, 47, 2, 2));
+	map.spawns.set('manhole-topleft', rect(126.5, 47, 2, 2));
 
 	// tiles
 
@@ -2666,7 +2666,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	
 	//manholes for sewers
-	//if (BETA) {
+	if (DEVELOPMENT) {
 		const tmX = 0.094;
 		const tmY = 0.292;
 
@@ -2686,11 +2686,13 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
 		add(entities.manhole(127.5, 46));
-		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
-	//}
+		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+	}
 
 	//boarded up house
 	add(entities.house(48.2, 6.2));
+	add(entities.blood1a(47.59375, 6.209));
+	add(entities.blood2a(49.09375, 6.209));
 	add(entities.boards2(47.5625, 6.25));
 	add(entities.collider2x1(46.5625, 5.42));
 	add(entities.stableWallSingle(47.6, 6.125));
@@ -2733,7 +2735,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//add(entities.grave(85.5, 34.4));
 	//add(entities.grave(1.375, 7));
-	add(entities.rose(1.21875, 8));
+	add(entities.rose(1.21875, 7.25));
 	//add(entities.grave(30, 155));
 	//add(entities.grave(31.5, 155));
 	//add(entities.grave(33, 155));
@@ -2848,49 +2850,20 @@ export function createMainMap(world: World): ServerMap {
 	utilityPoleWireDown(127.78125, 18.875, true);
 
 	//saloon
-	const saloon = (x: number, y: number) => {
-		add(entities.buildingSaloon(x, y));
-		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 5.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 6.5, y - 4.5));
-		add(entities.collider3x1nofly(x - 0.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 2.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 5.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 6.5, y - 0.5));
-		add(entities.collider1x3nofly(x + 7.5, y - 4.5));
-		add(entities.collider1x3nofly(x + 7.5, y - 2.5));
-		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
-		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
-		add(entities.saloonLights(x + 1.905, y - 0.792));
-		add(entities.saloonLights(x + 1.435, y - 0.792));
-		add(entities.saloonLights(x + 5.185, y - 0.792));
-
-		lockTile(map, x, y);
-		lockTile(map, x + 1, y);
-		lockTile(map, x + 2, y);
-		lockTile(map, x + 3, y);
-		lockTile(map, x + 4, y);
-		lockTile(map, x + 5, y);
-		lockTile(map, x + 6, y);
-		lockTile(map, x + 7, y);
-		lockTile(map, x + 8, y);
-		lockTile(map, x + 9, y);
-		lockTile(map, x + 10, y);
-		lockTile(map, x, y + 1);
-		lockTile(map, x + 1, y + 1);
-		lockTile(map, x + 2, y + 1);
-		lockTile(map, x + 3, y + 1);
-		lockTile(map, x + 4, y + 1);
-		lockTile(map, x + 5, y + 1);
-		lockTile(map, x + 6, y + 1);
-		lockTile(map, x + 7, y + 1);
-		lockTile(map, x + 8, y + 1);
-		lockTile(map, x + 9, y + 1);
-		lockTile(map, x + 10, y + 1);
-	}
-	saloon(31.375, 69.5);
+	add(entities.buildingSaloon(31.375, 69.5));
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
+	add(entities.collider3x1nofly(30.875, 65));
+	add(entities.collider3x1nofly(33.875, 65));
+	add(entities.collider3x1nofly(36.875, 65));
+	add(entities.collider3x1nofly(37.875, 65));
+	add(entities.collider3x1nofly(30.875, 69));
+	add(entities.collider3x1nofly(33.875, 69));
+	add(entities.collider3x1nofly(36.875, 69));
+	add(entities.collider3x1nofly(37.875, 69));
+	add(entities.collider1x3nofly(40.875, 65));
+	add(entities.collider1x3nofly(40.875, 67));
+	add(entities.collider1x3nofly(30.875, 65));
+	add(entities.collider1x3nofly(30.875, 67));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
@@ -2921,6 +2894,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider3x1nofly(105.375, 1.625));
 	add(entities.collider1x2nofly(107.375, 0));
 	add(entities.collider1x2nofly(80.875, 0));
+	add(entities.pizzalyingspoiled(102.125,8.292));
 
 	//cruxi
 	add(entities.cruxi2(93.625, 95.5));
@@ -2945,8 +2919,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fence1(48.00, 75.00));
 
 	// pine trees
-	add(entities.pine1(48.50, 65.50));
-	add(entities.pine2(51.00, 65.00));
+	//add(entities.pine1(48.50, 65.50));
+	//add(entities.pine2(51.00, 65.00));
 
 	addEntities(entities.pine3(52.00, 63.00, 0));
 	addEntities(entities.pine4(53.00, 67.00, 0));
@@ -3100,7 +3074,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOn(49.25, 142.08));
 	add(entities.lanternOn(54.97, 142.96));
 	add(entities.lanternOn(45.53, 146.04));
-	add(entities.flare1(122.96875, 139.5));
+	add(entities.flare1(128.8125, 140.84));
 
 	// graveyard
 	addStoneWall(142, 98, 2, false, true); // left (1)
@@ -3293,7 +3267,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine3(47.78, 104.75, 0));
 	addEntities(entities.pine3(58.78, 110.04, 0));
 
-	add(entities.pine2(57.50, 109.00));
+	//add(entities.pine2(57.50, 109.00));
 	add(entities.fence3(86.43, 100.58));
 	add(entities.fence3(93.96, 100.50));
 
@@ -3494,9 +3468,6 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.polebroken(74, 127));
 
-		add(entities.mmInbox1(128, 18));
-	}
-
 	const addHouseTeleport = (x: number, y: number) => {
 		add(entities.mmWallLeft(x, y));
 		add(entities.mmWallMiddle2(x + 5.03125, y));
@@ -3515,8 +3486,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.mmWindow(x + 1.09375, y + 0.042));
 		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
 		add(entities.mmVines(x + 4.28125, y + 0.042));
-		add(entities.mmBanner(x + 5.0625, y + 0.584));
-		add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+		//add(entities.mmBanner(x + 5.0625, y + 0.584));
+		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
 
 		lockTile(map, x, y);
 		lockTile(map, x + 1, y);
@@ -3536,7 +3507,7 @@ export function createMainMap(world: World): ServerMap {
 	addHouseTeleport(128.0625, 15);
 	add(entities.triggerHouseDoor(131.75, 15.125)).trigger = (_, client) => goToMap(world, client, 'house2');
 
-	add(entities.mmInbox2(130, 18));
+	add(entities.mmInbox2(133.3125, 16.0417));
 
 	if (BETA) {
 		const objects = [
@@ -4302,8 +4273,8 @@ export function createMainMap(world: World): ServerMap {
 		point(24.53, 63.54),
 		point(25.59, 65.13),
 		point(25.28, 66.71),
-		point(27.69, 67.92),
-		point(30.22, 67.58),
+		//point(27.69, 67.92),
+		//point(30.22, 67.58),
 		//point(32.94, 67.79),
 		//point(36.38, 68.92),
 		//point(37.16, 67.83),
@@ -4473,7 +4444,7 @@ export function createMainMap(world: World): ServerMap {
 		point(128.69, 7.00),
 		point(131.72, 8.96),
 		point(133.38, 8.13),
-		point(133.09, 10.63),
+		//point(133.09, 10.63),
 		point(129.16, 9.33),
 		point(128.84, 8.25),
 		point(125.84, 9.96),
@@ -4495,7 +4466,7 @@ export function createMainMap(world: World): ServerMap {
 		point(122.09, 30.50),
 		point(121.28, 32.08),
 		point(123.25, 29.92),
-		point(126.31, 29.46),
+		point(129.31, 29.46),
 		point(128.69, 33.00),
 		point(131.22, 32.67),
 		point(132.50, 31.25),
@@ -4511,9 +4482,9 @@ export function createMainMap(world: World): ServerMap {
 		point(138.69, 19.29),
 		point(137.34, 17.00),
 		point(137.31, 14.21),
-		point(134.41, 13.25),
-		point(131.91, 11.83),
-		point(132.34, 9.88),
+		//point(134.41, 13.25),
+		//point(131.91, 11.83),
+		//point(132.34, 9.88),
 	]));
 
 	if (true) {
