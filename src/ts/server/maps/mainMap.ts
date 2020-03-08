@@ -2666,7 +2666,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	
 	//manholes for sewers
-	if (BETA) {
+	if (DEVELOPMENT) {
 		const tmX = 0.094;
 		const tmY = 0.292;
 
