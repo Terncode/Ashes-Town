@@ -4330,7 +4330,7 @@ export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprite
 	mixInteract(-9, -42, 19, 28, 3));
 
 const cavemushroomLight = 0x85cd85ff;
-const mixCavemushroomLight = mixLight(cavemushroomLight, 0, 5, 100, 100);
+const mixCavemushroomLight = mixLight(cavemushroomLight, 0, 5, 150, 200);
 
 export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	sprites.cavemushrooms_1, 8, 18, 0,
