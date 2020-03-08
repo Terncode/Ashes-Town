@@ -85,22 +85,14 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloonstool4(7.5, 5.75));
 	add(entities.saloonstool4(8.5, 5.75));
 
-	add(entities.newtable1(6.75, 12));
-	//add(entities.saloonstool3(5.5, 11.5));
-	//add(entities.saloonstool3(6.75, 12.625));
-	//add(entities.saloonstool3(7.96875, 11.5));
-	//add(entities.saloonstool3(6.75, 10.25));
-	add(entities.newtable1(19, 8.5));
-	//add(entities.saloonstool3(18.75, 7.5));
-	//add(entities.saloonstool3(20, 8.625));
-	//add(entities.saloonstool3(21.21875, 7.5));
-	//add(entities.saloonstool3(20, 6.25));
-	add(entities.newtable1(21, 13));
+	add(entities.newtable1(6.75, 11));
+	add(entities.newtable1(19, 8));
+	add(entities.newtable1(21, 12.125));
 	add(entities.saloonstool3(19.75, 12.5));
 	add(entities.saloonstool3(21, 13.625));
 	add(entities.saloonstool3(22.21875, 12.5));
 	add(entities.saloonstool3(21, 11.25));
-	add(entities.newtable1(13.5, 9.5));
+	add(entities.newtable1(13.5, 8.625));
 	add(entities.saloonstool3(12.25, 9));
 	add(entities.saloonstool3(13.5, 10.125));
 	add(entities.saloonstool3(14.78125, 9));
@@ -132,6 +124,40 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 
 	add(entities.drinksshelf(1.8125, 3.4));
 	add(entities.drinksshelf(4.40625, 3.4));
+
+	add(entities.sparklecola1(6.25, 11.375));
+	add(entities.sparklecola1(11.8125, 15.125));
+	add(entities.sparklecola1(13.9375, 8.75));
+	add(entities.sparklecola1(18.75, 4.5));
+	add(entities.bottle1(3.125, 15));
+	add(entities.bottle1(6.9375, 11.625));
+	add(entities.bottle1(13.5625, 9.375));
+	add(entities.bottle1(12.40625, 4.75));
+	add(entities.bottle1(18.5625, 8.125));
+	add(entities.bottle1(21.5, 12.375));
+	add(entities.bottle2(10.40625, 13.875));
+	add(entities.bottle2(12.4375, 3.375));
+	add(entities.bottle2(20.125, 4.625));
+	add(entities.bottle2(20.53125, 12.4583333333333));
+	add(entities.whiskey1(1.6875, 14.375));
+	add(entities.whiskey1(3.0625, 13.625));
+	add(entities.whiskey1(13.8125, 3.625));
+	add(entities.whiskey1(12.96875, 8.875));
+	add(entities.whiskey1(20.15625, 3.5));
+	add(entities.whiskey1(19.375, 8.625));
+	add(entities.whiskey1(21, 12.875));
+	add(entities.vodka1(11.8125, 14.0416666666667));
+	add(entities.vodka1(18.71875, 8.70833333333333));
+
+	add(entities.sparkleCola1Tall(2.25, 6.125));
+	add(entities.sparkleCola1Tall(9.4375, 4.5));
+	add(entities.whiskey1Tall(4.5, 6));
+	add(entities.vodkaTall(8.5625, 6));
+	add(entities.vodkaTall(8.46875, 5.875));
+	add(entities.vodkaTall(8.3125, 6.04166666666667));
+	add(entities.bottle1Tall(4.78125, 6.08333333333333));
+	add(entities.bottle2Tall(6.46875, 6.08333333333333));
+	add(entities.bottle2Tall(9.4375, 3.75));
 
 	add(entities.trigger3x1(18, 15.375)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
 
