@@ -466,7 +466,7 @@ switch(message) {
 	case 'cola': saySystem(client, 'Cola'); holdItem(client.pony, getEntityType('sparklecola1')); break;
 	case 'beer': saySystem(client, 'Beer'); holdItem(client.pony, getEntityType('bottle1')); break;
 	case 'beer2': saySystem(client, 'Beer (2)'); holdItem(client.pony, getEntityType('bottle2')); break;
-	case 'mintals': saySystem(client, 'Mint-als'); holdItem(client.pony, getEntityType('candy')); break;
+	case 'mintals': saySystem(client, 'Mint-als'); holdItem(client.pony, getEntityType('candy1')); break;
 	case 'candycane': saySystem(client, 'Candycane'); holdItem(client.pony, getEntityType('candy-cane-1')); break;
 	case 'candycane2': saySystem(client, 'Candycane (2)'); holdItem(client.pony, getEntityType('candy-cane-2')); break;
 	case 'pizza': saySystem(client, 'Pizza'); holdItem(client.pony, getEntityType('pizzaHeld0')); break;
