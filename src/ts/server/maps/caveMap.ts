@@ -678,59 +678,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lanternOn(18.47, 14.21));
 	add(entities.lanternOn(21.44, 14.33));
 
-	//add(entities.lanternOn(27.44, 31.54));
-	add(entities.lanternOn(21.97, 26.50));
-	//add(entities.lanternOn(19.31, 21.79));
-	add(entities.lanternOn(15.53, 24.17));
-	add(entities.lanternOn(9.28, 25.63));
-	//add(entities.lanternOn(29.34, 17.29));
-	add(entities.lanternOn(15.81, 40.42));
-	//add(entities.lanternOn(11.28, 43.50));
-	add(entities.lanternOn(14.66, 48.75));
-	//add(entities.lanternOn(18.44, 48.33));
-	add(entities.lanternOn(16.18, 45.04));
-	//add(entities.lanternOn(39.53, 41.91));
-	add(entities.lanternOn(41.37, 37.41));
-	add(entities.lanternOn(45.84, 34.13));
-	//add(entities.lanternOn(50.50, 38.17));
-	add(entities.lanternOn(44.78, 41.12));
-	add(entities.lanternOn(37.46, 27.12));
-	add(entities.lanternOn(26.22, 51.79));
-	add(entities.lanternOn(28.75, 51.75));
-	//add(entities.lanternOn(23.34, 42.08));
-	add(entities.lanternOn(23.88, 45.33));
-	add(entities.lanternOn(33.66, 40.20));
-	add(entities.lanternOn(34.44, 45.17));
-	add(entities.lanternOn(28.81, 44.25));
-	add(entities.lanternOn(25.31, 20.50));
-	//add(entities.lanternOn(28.63, 28.38));
-	add(entities.lanternOn(29.28, 36.92));
-	add(entities.lanternOn(32.38, 31.38));
-	add(entities.lanternOn(33.22, 22.83));
-	add(entities.lanternOn(31.84, 49.83));
-	add(entities.lanternOn(30.28, 48.91));
-	add(entities.lanternOn(27.4375, 13.125));
-	//add(entities.lanternOn(26.34375, 7.041));
-	//add(entities.lanternOn(30.625, 3.291));
-	//add(entities.lanternOn(36.6875, 6.333));
-	add(entities.lanternOn(43.53125, 10.166));
-	//add(entities.lanternOn(53.34375, 13.5));
-	//add(entities.lanternOn(47.40625, 22.708));
-	//add(entities.lanternOn(39.34375, 17.08));
-/**
-	add(entities.waterRock1(8.63, 27.92));
-	add(entities.waterRock3(8.75, 28.08));
-	add(entities.waterRock6(29.59, 8.79));
-	add(entities.waterRock8(29.66, 9.00));
-	add(entities.waterRock5(31.81, 6.83));
-	add(entities.waterRock4(31.41, 6.58));
-	add(entities.waterRock1(32.34, 9.79));
-	add(entities.waterRock1(46.56, 13.50));
-	add(entities.waterRock10(46.25, 13.71));
-	add(entities.waterRock11(49.63, 16.63));
-	add(entities.waterRock9(46.50, 11.46));
-	add(entities.waterRock4(46.38, 11.63));
-*/
 	add(entities.box(32.03, 49.13));
 
 	add(createBoxOfLanterns(30.97, 49.63)).interact = (_, client) => {
@@ -766,16 +713,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.crate1A(17.78, 11.21));
 	add(entities.crate1A(18.84, 11.29));
-	//add(entities.crate1A(7.69, 4.13));
-	//add(entities.crate1A(8.72, 4.13));
-	//add(entities.crate1A(8.06, 5.33));
-	//add(entities.crate1BHigh(8.31, 4.17));
 	add(entities.crate1BHigh(18.25, 11.30));
-	//add(entities.barrel(15.31, 3.79));
-	//add(entities.barrel(14.66, 4.54));
-	//add(entities.barrel(15.28, 5.08));
-	//add(entities.barrel(14.50, 3.75));
-	//add(entities.barrel(15.34, 6.08));
 	add(entities.barrel(19.78, 10.75));
 	add(entities.barrel(20.56, 11.25));
 
@@ -911,67 +849,15 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveCover(32.88, 35.17));
 
 	add(entities.crystals1(48.50, 10.42));
-	//add(entities.crystals1(42.59, 17.17));
-	//add(entities.crystals2(47.44, 14.42));
-	add(entities.crystals3(52.06, 16.25));
-	add(entities.crystals4(48.69, 18.96));
-	//add(entities.crystals5(45.56, 10.21));
-	//add(entities.crystals6(51.53, 11.58));
-	//add(entities.crystals7(45.53, 16.50));
-	add(entities.crystals9(51.56, 18.71));
-	add(entities.crystals10(45.59, 20.67));
-	//add(entities.crystals10(43.59, 13.33));
-	//add(entities.crystals3(40.63, 13.46));
-	add(entities.crystals9(38.80, 10.04));
-	//add(entities.crystals8(37.34, 13.58));
-	//add(entities.crystals8(49.91, 15.21));
-	add(entities.crystals1(33.41, 10.46));
-	//add(entities.crystals1(32.66, 4.33));
-	//add(entities.crystals2(34.38, 8.71));
-	//add(entities.crystals3(33.44, 14.67));
-	add(entities.crystals3(27.47, 6.38));
-	//add(entities.crystals4(28.63, 5.79));
-	//add(entities.crystals5(28.69, 9.46));
-	//add(entities.crystals5(37.38, 9.79));
-	add(entities.crystals6(28.22, 10.96));
-	//add(entities.crystals7(31.56, 11.75));
-	//add(entities.crystals8(34.81, 6.21));
-	//add(entities.crystals9(26.22, 8.04));
-	add(entities.crystals10(36.91, 8.21));
-	//add(entities.crystals2(28.68, 14.54));
-	add(entities.crystals8(28.63, 18.79));
 	add(entities.crystals7(26.34, 23.71));
-	add(entities.crystals6(23.22, 23.29));
-	add(entities.crystals5(16.43, 22.29));
-	//add(entities.crystals3(8.59, 30.33));
-	//add(entities.crystals5(6.59, 27.58));
-	add(entities.crystals2(11.625, 28.42));
-	add(entities.crystals8(7.31, 22.54));
-	//add(entities.crystals4(8.44, 23.17));
 	add(entities.crystals6(7.31, 29.83));
-	//add(entities.crystals1(5.44, 25.38));
-	//add(entities.crystals3(5.31, 6.50));
-	//add(entities.crystals7(7.375, 10.875));
-
-	//add(entities.crystals5(49.56, 31.46));
-	add(entities.crystals8(50.63, 33.33));
-	add(entities.crystals1(47.19, 30.21));
-	add(entities.crystals9(46.06, 32.21));
-	add(entities.crystals8(17.28, 39.38));
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
 
 	add(entities.posterPinkie(32, 28.25));
 
-	//add(entities.waterCrystal1(31.34, 7.13));
-	add(entities.waterCrystal2(31.03, 6.92));
 	add(entities.waterCrysta3(31.00, 7.29));
-	//add(entities.waterCrysta3(32.34, 10.00));
-	//add(entities.waterCrystal2(46.06, 13.29));
-	add(entities.waterCrysta3(49.44, 16.29));
 	add(entities.waterCrysta3(46.72, 11.67));
-	//add(entities.waterCrysta3(41.75, 12.54));
-	add(entities.waterCrystal1(8.47, 27.46));
 	add(entities.waterCrysta3(10.47, 27.54));
 
 	add(entities.stalactite3(7, 9));
@@ -1026,9 +912,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite1(47.41, 17.71));
 	add(entities.stalactite2(47.06, 17.71));
 	add(entities.stalactite1(28.66, 19.67));
-	//add(entities.stalactite3(4.34, 6.33));
-	//add(entities.stalactite2(4.56, 7.00));
-	//add(entities.stalactite1(5.56, 10.29));
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
