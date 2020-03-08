@@ -60,6 +60,12 @@ export const CREDITS: Credit[] = [
 		title: 'Moderator',
 		avatarIndex: 1,
 		links: []
+	},
+	{
+		name: 'Sunberry',
+		title: 'Moderator',
+		avatarIndex: 6,
+		links: []
 	}
 ];
 
@@ -69,11 +75,11 @@ export const CONTRIBUTORS: Contributors[] = [
 		contributors: [
 			{ 
 				name: 'Stubenhocker',
-				title: 'Fixed held items being cropped'
+				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
 			},
 			{ 
 				name: 'Kaponyt',
-				title: 'Added sorting actions by dragging and dropping',
+				title: 'Added sorting actions by dragging and dropping, helped with tap-to-look',
 				links: ['https://www.facebook.com/kaponyt', 'https://www.deviantart.com/kaponyt', 'https://www.youtube.com/channel/UCGi8DW6yq_nif4ellUcum1g']
 			},
 		],
