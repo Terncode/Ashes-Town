@@ -106,7 +106,7 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloonstool3(14.78125, 9));
 	add(entities.saloonstool3(13.5, 7.75));
 
-	add(entities.saloongun(20, 3.25));
+	add(entities.saloongun(20, 3.209));
 
 	add(entities.newtable2(13.0625, 3.167));
 	add(entities.newtable2(19.40625, 3.167));

@@ -4389,7 +4389,7 @@ export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-31, -8, 55, 24));
 export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand1, 90, 60, 0);
 export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
-export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 65, 0);
+export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.cabinet_glass1, 18,	30, 0);
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.cabinet_glass2, 20, 59, 0);
 
