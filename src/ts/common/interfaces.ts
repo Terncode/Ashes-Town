@@ -965,13 +965,13 @@ export const enum TileType {
 
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
-	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'saloon-wood', 'elevated-saloon-wood', 'grass2',
+	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
 ];
 
 export const houseTiles = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Wood, name: 'Wood' },
-	{ type: TileType.SaloonWood, name: 'Saloon wood' },
+	{ type: TileType.SaloonWood, name: 'Rustic wood' },
 	{ type: TileType.Grass, name: 'Grass' },
 	{ type: TileType.Water, name: 'Water' },
 	{ type: TileType.Ice, name: 'Ice' },
