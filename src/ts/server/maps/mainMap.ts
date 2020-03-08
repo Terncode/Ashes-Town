@@ -2837,7 +2837,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.utilitypole(157, 45));
 
 	add(entities.utilitypole(127, 15));
-	add(entities.utilitywire3(129.4375, 14.4166666666667));
+	add(entities.utilitywire3(129.5, 14.2083333333333));
 	add(entities.utilitypole(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
 	add(entities.utilitywireshadow3(126.1875, 44.6666666666667));
@@ -2861,8 +2861,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.collider3x1nofly(x + 2.5, y - 0.5));
 		add(entities.collider3x1nofly(x + 5.5, y - 0.5));
 		add(entities.collider3x1nofly(x + 6.5, y - 0.5));
-		add(entities.collider1x3nofly(x + 7.5, y - 4.5));
-		add(entities.collider1x3nofly(x + 7.5, y - 2.5));
+		add(entities.collider1x3nofly(x + 9.4, y - 4.5));
+		add(entities.collider1x3nofly(x + 9.4, y - 2.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
 		add(entities.saloonLights(x + 1.905, y - 0.792));
@@ -3519,7 +3519,10 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
 		add(entities.mmVines(x + 4.28125, y + 0.042));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
-		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+		add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+
+		add(entities.collider1x3nofly(x + 0.9375, y - 2.1666666666667));
+		add(entities.collider1x3nofly(x + 3.9375, y - 2.1666666666667));
 
 		lockTile(map, x, y);
 		lockTile(map, x + 1, y);
