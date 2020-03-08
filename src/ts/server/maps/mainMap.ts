@@ -2666,7 +2666,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	
 	//manholes for sewers
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const tmX = 0.094;
 		const tmY = 0.292;
 
@@ -2683,7 +2683,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 
 		add(entities.manhole(120.5, 127));
-		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 
 		add(entities.manhole(127.5, 46));
 		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
@@ -2722,6 +2722,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//bomb
 
+	add(entities.bomb(54.875, 25.125));
 	add(entities.bomb(93, 135.8));
 	add(entities.bomb(152.75, 38.9));
 
@@ -2865,7 +2866,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
 		add(entities.saloonLights(x + 1.905, y - 0.792));
-		add(entities.saloonLights(x + 1.435, y - 0.792));
+		add(entities.saloonLights(x + 3.407, y - 0.792));
 		add(entities.saloonLights(x + 5.185, y - 0.792));
 
 		lockTile(map, x, y);
@@ -2893,10 +2894,6 @@ export function createMainMap(world: World): ServerMap {
 	}
 	saloon(31.375, 69.5);
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
-
-	add(entities.saloonLights(33.313, 68.708));
-	add(entities.saloonLights(34.81, 68.708));
-	add(entities.saloonLights(36.56, 68.708));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
@@ -2931,6 +2928,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//cruxi
 	add(entities.cruxi2(93.625, 95.5));
+	add(entities.deadPony2(57, 26));
 	add(entities.deadPony2(121.28125, 126));
 	add(entities.deadPony2(159.03125, 141.75));
 	add(entities.deadPony2(159.4375, 142.041666666667));
