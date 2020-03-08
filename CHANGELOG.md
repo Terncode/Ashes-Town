@@ -1,4 +1,5 @@
 #### v1.13.0
+- It's spring time!
 - Added <code>arsenal</code> tab
 - Added 1 new battle saddle to the <code>arsenal</code> tab
 - Added 14 guns for the battle saddle
@@ -10,8 +11,12 @@
 - Added setting to disable double click to look (also can use <kbd>F9</kbd>)
 - Added new hide all text option
 - Added the Saloon with it's own music
-- Added utility polls, wires, generators, wire fences, security booth and abandonded shack (WIP) to the main map
+- Added utility polls, wires, generators, wire fences, and security booth to the main map
+- Added an entrance to your house to the upper right section of the main map
+- Reworked the cave a bit
 - Rewokred the first and second floor of the stable
+- Adjusted lightning for all maps
+- Updated the about page
 - Updated the controls section
 - Christmas music now only plays during the christmas holiday
 - Merged the <code>legs extra</code> tab with the <code>legs</code> tab
@@ -20,20 +25,6 @@
 - Fixed pine tree colliders
 - Fixed music not looping as often as it should
 - Optimized game preformance
-
-#### *** SINCE LAST BETA UPDATE ***
-- Added the Sewers (look for the manholes to enter OcO)
-- Updated the Saloon a bit, still needs a lot of work
-- Adjusted the light in the stable to be a tad bit brighter
-- The Saloon has a bit of a new look on the outside
-- Adjusted the Saloon light a tad
-- Fixed Saloon colliders and random dev items being 
-- Removed the useless Campfire tool until we have a working solution
-
-#### *** KNOWN ISSUES ***
-- The Saloon/Sewers are still a HEAVY WIP
-- Colliders for new objects needs to be fixed
-- You can walk through some walls in the sewers
 
 #### v1.12.5
 - Christmas event is over
