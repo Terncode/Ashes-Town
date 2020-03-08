@@ -4239,9 +4239,9 @@ export const tools = [
 	{ type: hammer.type,
 		text: 'Hammer: place furniture\nuse [mouse wheel] to switch item',
 		textMobile: 'Hammer: place furniture\nuse [Switch item to place] action to switch item' },
-	{ type: hammerCampfire.type,
-		text: 'Campfire: Use [mouse wheel] to switch between on and off',
-		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
+//	{ type: hammerCampfire.type,
+//		text: 'Campfire: Use [mouse wheel] to switch between on and off',
+//		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
 	{ type: shovel.type,
 		text: 'Shovel: change floor\nuse [mouse wheel] to switch floor type',
 		textMobile: 'Shovel: change floor\nuse [Switch tile to place] action to switch floor type' },
@@ -4337,58 +4337,59 @@ export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	mixLightSprite(sprites.light_cavemushrooms1, 0x85cd85ff, 8, 18),
 	mixCavemushroomLight);
 
-	export const cavemushrooms2 = doodad(n('cavemushrooms2'),
+export const cavemushrooms2 = doodad(n('cavemushrooms2'),
 	sprites.cavemushrooms_2, 8, 18, 0,
 	mixLightSprite(sprites.light_cavemushrooms2, 0x85cd85ff, 8, 18),
 	mixCavemushroomLight);
 
-	export const cavemushrooms3 = doodad(n('cavemushrooms3'),
+export const cavemushrooms3 = doodad(n('cavemushrooms3'),
 	sprites.cavemushrooms_3, 8, 18, 0,
 	mixLightSprite(sprites.light_cavemushrooms3, 0x85cd85ff, 8, 18),
 	mixCavemushroomLight);
 
 	const electroboxCollider = mixColliderRect(-17, -22, 35, 22);
 
-	export const electrobox1 = doodad(n('electrobox1'), sprites.testing5_electrobox1, 11, 57, 0, electroboxCollider);
-	export const electrobox2 = doodad(n('electrobox2'), sprites.testing5_electrobox2, 11, 57, 0, electroboxCollider);
-	export const electrobox3 = doodad(n('electrobox3'), sprites.testing5_electrobox3, 11, 57, 0, electroboxCollider);
-	export const electrobox4 = doodad(n('electrobox4'), sprites.testing5_electrobox4, 11, 57, 0, electroboxCollider);
+export const electrobox1 = doodad(n('electrobox1'), sprites.testing5_electrobox1, 11, 57, 0, electroboxCollider);
+export const electrobox2 = doodad(n('electrobox2'), sprites.testing5_electrobox2, 11, 57, 0, electroboxCollider);
+export const electrobox3 = doodad(n('electrobox3'), sprites.testing5_electrobox3, 11, 57, 0, electroboxCollider);
+export const electrobox4 = doodad(n('electrobox4'), sprites.testing5_electrobox4, 11, 57, 0, electroboxCollider);
 
-	export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.kitchenstuff_cabinet1, 16, 25, 0,
+export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.kitchenstuff_cabinet1, 16, 25, 0,
 	mixColliderRect(-18, -7, 36, 27, true),
 	mixFlags(EntityFlags.StaticY));
-	export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0,
+
+export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0,
 	mixColliderRect(-18, -7, 36, 27, true),
 	mixFlags(EntityFlags.StaticY));
 	
-	export const buildingSaloon = doodad(n('buildingSaloon'), sprites.building_saloon_outside, 0, 165, 0,
+export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba00ff, 0, 0, 100, 200));
+	
+export const buildingSaloon = registerMix(n('buildingSaloon'),
+	mixDraw(sprites.building_saloon_outside, 0, 165),
+	mixLightSprite(sprites.light_saloon_building, WHITE, -49, 56),
 	mixFlags(EntityFlags.StaticY));
 
-	export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
-		mixColliders(
-			collider(-42, -3, 90, 10, true),
-			collider(-42, -51, 90, 10, true),
-			collider(-42, -42, 22, 40, true),
-		));
+export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
+	mixColliders(
+		collider(-42, -3, 90, 10, true),
+		collider(-42, -51, 90, 10, true),
+		collider(-42, -42, 22, 40, true),
+	));
 
-	export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
-	export const guardpost3= doodad(n('guardpost3'), sprites.guardpost_guardpost3, 23, 55, 0);
+export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
+export const guardpost3= doodad(n('guardpost3'), sprites.guardpost_guardpost3, 23, 55, 0);
+export const guardpostBlock= doodad(n('guardpostBlock'), sprites.guardpost_guardpostblock, 2, 33, 0);
+export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 71, 0);
 
-	export const guardpostBlock= doodad(n('guardpostBlock'), sprites.guardpost_guardpostblock, 2, 33, 0);
+const mmPillarCollider = mixColliderRect(-10, -3, 21, 13);
 
-	export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 71, 0);
-
-	const mmPillarCollider = mixColliderRect(-10, -3, 21, 13);
-	export const mmPillar1 = doodad(n('mmPillar1'), sprites.mainmapHouses_pillar1, 4, 52, 0, mmPillarCollider);
-	export const mmPillar2 = doodad(n('mmPillar2'), sprites.mainmapHouses_pillar2, 4, 52, 0, mmPillarCollider);
-	export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4, 52, 0, mmPillarCollider);
-
-export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-31, -8, 51, 24));
+export const mmPillar1 = doodad(n('mmPillar1'), sprites.mainmapHouses_pillar1, 4, 52, 0, mmPillarCollider);
+export const mmPillar2 = doodad(n('mmPillar2'), sprites.mainmapHouses_pillar2, 4, 52, 0, mmPillarCollider);
+export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4, 52, 0, mmPillarCollider);
+export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-31, -8, 55, 24));
 export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand1, 90, 60, 0);
 export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
-
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 65, 0);
-
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.cabinet_glass1, 18,	30, 0);
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.cabinet_glass2, 20, 59, 0);
 

@@ -114,12 +114,12 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	//add(entities.newtable2(6.71875, 13.3));
 	add(entities.newtable2(11.0625, 13.3));
 	
-	add(entities.jukeboxOn(23, 3.75));
+	add(entities.jukeboxOn(22.75, 3.75));
 
 	add(entities.saloonstand1(4.71875, 5.75));
 	add(entities.saloonstand2(8.75, 3.17));
-	add(entities.salooncabinet1 (22.875, 3.67));
-	add(entities.cabinetglass2 (22.875, 3.709));
+	add(entities.salooncabinet1 (7.25, 3.67));
+	add(entities.cabinetglass2 (7.25, 3.709));
 
 	add(entities.collider3x1nofly(1.3125, 4.5));
 	add(entities.collider3x1nofly(4.25, 4.5));

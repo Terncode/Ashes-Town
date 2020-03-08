@@ -411,10 +411,10 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Stone;
 		case TileType.Stone2:
 			return TileTypeNumber.Stone2;
-			case TileType.Grate:
-				return TileTypeNumber.Grate;
-				case TileType.Grass2:
-					return TileTypeNumber.Grass2;
+		case TileType.Grate:
+			return TileTypeNumber.Grate;
+		case TileType.Grass2:
+			return TileTypeNumber.Grass2;
 		case TileType.Road:
 			return TileTypeNumber.Road;
 		case TileType.Concrete:

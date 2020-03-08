@@ -956,7 +956,7 @@ export const enum TileType {
 	SewerWater = 16,
 	SaloonWood = 17,
 	ElevatedSaloonWood = 18,
-  Grass2 = 19,
+  	Grass2 = 19,
 
 	// special
 	WallH = 100,
@@ -1154,7 +1154,7 @@ export const enum Action {
 	SwitchTool,
 	SwitchToolRev,
 	SwitchToPlaceTool,
-	SwitchCampfireTool,
+	//SwitchCampfireTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,

@@ -21,7 +21,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils'
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth, MAIN_ENTITY_LIMIT } from '../../common/constants';
+import { tileHeight, tileWidth } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1504,8 +1504,7 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
-	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
+	map.flags |= MapFlags.EdibleGrass;
 
 	// spawns
 
@@ -1513,6 +1512,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
+	map.spawns.set('house', rect(131, 16, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -1537,7 +1537,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-boat', rect(10, 93, 2, 2));
 	map.spawns.set('manhole-bottomleft', rect(30, 139, 2, 2));
 	map.spawns.set('manhole-bottomright', rect(119.5, 128, 2, 2));
-	map.spawns.set('manhole-topleft', rect(126.5, 47, 2, 2));
+	map.spawns.set('manhole-topright', rect(126.5, 47, 2, 2));
 
 	// tiles
 
@@ -2850,20 +2850,53 @@ export function createMainMap(world: World): ServerMap {
 	utilityPoleWireDown(127.78125, 18.875, true);
 
 	//saloon
-	add(entities.buildingSaloon(31.375, 69.5));
+	const saloon = (x: number, y: number) => {
+		add(entities.buildingSaloon(x, y));
+		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 5.5, y - 4.5));
+		add(entities.collider3x1nofly(x + 6.5, y - 4.5));
+		add(entities.collider3x1nofly(x - 0.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 2.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 5.5, y - 0.5));
+		add(entities.collider3x1nofly(x + 6.5, y - 0.5));
+		add(entities.collider1x3nofly(x + 7.5, y - 4.5));
+		add(entities.collider1x3nofly(x + 7.5, y - 2.5));
+		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
+		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
+		add(entities.saloonLights(x + 1.905, y - 0.792));
+		add(entities.saloonLights(x + 1.435, y - 0.792));
+		add(entities.saloonLights(x + 5.185, y - 0.792));
+
+		lockTile(map, x, y);
+		lockTile(map, x + 1, y);
+		lockTile(map, x + 2, y);
+		lockTile(map, x + 3, y);
+		lockTile(map, x + 4, y);
+		lockTile(map, x + 5, y);
+		lockTile(map, x + 6, y);
+		lockTile(map, x + 7, y);
+		lockTile(map, x + 8, y);
+		lockTile(map, x + 9, y);
+		lockTile(map, x + 10, y);
+		lockTile(map, x, y + 1);
+		lockTile(map, x + 1, y + 1);
+		lockTile(map, x + 2, y + 1);
+		lockTile(map, x + 3, y + 1);
+		lockTile(map, x + 4, y + 1);
+		lockTile(map, x + 5, y + 1);
+		lockTile(map, x + 6, y + 1);
+		lockTile(map, x + 7, y + 1);
+		lockTile(map, x + 8, y + 1);
+		lockTile(map, x + 9, y + 1);
+		lockTile(map, x + 10, y + 1);
+	}
+	saloon(31.375, 69.5);
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
-	add(entities.collider3x1nofly(30.875, 65));
-	add(entities.collider3x1nofly(33.875, 65));
-	add(entities.collider3x1nofly(36.875, 65));
-	add(entities.collider3x1nofly(37.875, 65));
-	add(entities.collider3x1nofly(30.875, 69));
-	add(entities.collider3x1nofly(33.875, 69));
-	add(entities.collider3x1nofly(36.875, 69));
-	add(entities.collider3x1nofly(37.875, 69));
-	add(entities.collider1x3nofly(40.875, 65));
-	add(entities.collider1x3nofly(40.875, 67));
-	add(entities.collider1x3nofly(30.875, 65));
-	add(entities.collider1x3nofly(30.875, 67));
+
+	add(entities.saloonLights(33.313, 68.708));
+	add(entities.saloonLights(34.81, 68.708));
+	add(entities.saloonLights(36.56, 68.708));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
