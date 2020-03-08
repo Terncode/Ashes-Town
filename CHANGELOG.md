@@ -3,28 +3,56 @@
 - Added <code>arsenal</code> tab
 - Added 1 new battle saddle to the <code>arsenal</code> tab
 - Added 14 guns for the battle saddle
+- Added scarred body pattern
 - Added 7 new face patterns
+- Added 6 new backpacks
+- Added 2 new pairs of boots
+- Added 3 new helmets
+- Added 2 new skull hats
+- Added 2 deathclaw horns
+- Added extra colors to power armor helmets and pilot hat
+- Added extra palettes for some of the manes, tails, neck and head accessories
+- Added labcoat chest accessory
+- Added ability to hold mug, teapot, fire extinguishers and chicken
+- Added original PonyTown items to "/give" command
+- Added more items to "/give" command (check it out in the Help section!)
 - Added looking by double clicking
 - Added down-left and down-right eye directions
 - Added <kbd>Numpad</kbd> hotkeys for looking in directions
 - Added holding <kbd>Shift</kbd> to disable looking with numpad
 - Added setting to disable double click to look (also can use <kbd>F9</kbd>)
 - Added new hide all text option
-- Added the Saloon with it's own music
-- Added utility polls, wires, generators, wire fences, and security booth to the main map
+- Added the Saloon with it's own music (by the harbor)
+- Added pizza boxes and pizza slices
+- Added ability to get food items from fridges
+- Added utility poles, wires, generators, wire fences, new skeletons, and security booth and other minor changes to the main map
+- Added rustic wood to house tiles
+- Added mug, 2 vertical keyboards, small radio, 2 nightstands, animated small and medium fans, 2 clean fridges, 2 metallic benches, power, generator, 2 skeletons, extra skulls, different colored barrels, 2 weapons holders, vodka bottle, condensed milk, MRE edibles, 2 pizza boxes to house items
 - Added an entrance to your house to the upper right section of the main map
-- Reworked the cave a bit
-- Rewokred the first and second floor of the stable
+- Added cave mushrooms
+- Made Overmare blink a little more frequent
+- Slightly increased medical cabinet interactive zone and decreased its interactive range
+- Increased size of the sofa in the medbay
+- Improved kitty's waypoints so it now goes through small doors
+- Redesigned Stable entrance
+- Improved overall stable design a tad
+- Added animated CCTV cameras
 - Adjusted lightning for all maps
+- Improved some sprites
+- Added new emojis
 - Updated the about page
 - Updated the controls section
-- Christmas music now only plays during the christmas holiday
 - Merged the <code>legs extra</code> tab with the <code>legs</code> tab
 - Moved the toys to the <code>head</code> tab
-- Fixed a bunch of collider issues with the dead pony sprites
-- Fixed pine tree colliders
+- Fixed colliders and sprite positioning of some items
 - Fixed music not looping as often as it should
-- Optimized game preformance
+- Fixed some missing accessory patterns
+- Fixed and improved previously added mane
+- Fixed colliders and sprite positioning of some items
+- Made nights darker
+- Reverted rocks being replaced with skulls
+- Removed huge heldable ranged weapons
+- Optimized game performance
 
 #### v1.12.5
 - Christmas event is over
