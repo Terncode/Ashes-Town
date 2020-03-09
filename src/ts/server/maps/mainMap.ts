@@ -2691,9 +2691,9 @@ export function createMainMap(world: World): ServerMap {
 
 	//boarded up house
 	add(entities.house(48.2, 6.2));
-	add(entities.blood1a(47.59375, 6.209));
+	add(entities.blood1a(47.59375, 6.17));
 	add(entities.blood2a(49.09375, 6.209));
-	add(entities.boards2(47.5625, 6.25));
+	add(entities.boards2(47.5625, 6.2085));
 	add(entities.collider2x1(46.5625, 5.42));
 	add(entities.stableWallSingle(47.6, 6.125));
 
