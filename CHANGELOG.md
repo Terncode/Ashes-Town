@@ -6,7 +6,7 @@
 - Updated the about page to include social links for some contributors
 - GitHub is now login only
 - Cave light is now a tad bit lighter
-- Fixed cave mushromm light
+- Fixed cave mushroom light
 - Fixed the muzzle clipping through the welding mask
 - Fixed hat position when using the new manes
 - Fixed one back mane clipping through the ear
