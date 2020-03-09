@@ -3,6 +3,7 @@
 - Added light sprites to the CCTV cameras
 - Updated the previous changelog entry to actually include everything we added!
 - Updated the about page to include social links for some contributors
+- GitHub is now login only
 - Cave light is now a tad bit lighter
 - Fixed cave mushromm light
 - Fixed the muzzle clipping through the welding mask
