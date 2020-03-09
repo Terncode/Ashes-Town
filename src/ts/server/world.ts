@@ -936,7 +936,7 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				map = createHouseMap(world, true);
 				break;
 			case 'house2':
-				map = createHouse2Map(world, true);
+				map = createHouse2Map(world);
 				break;
 			case 'island':
 				map = createIslandMap(world, true);

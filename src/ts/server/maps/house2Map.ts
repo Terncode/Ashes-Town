@@ -15,8 +15,8 @@ export let defaultHouseSave: MapData | undefined = undefined;
 const toolboxX = 2.125;
 const toolboxY = 15.41;
 
-export function createHouse2Map(world: World, instanced: boolean, _template = false): ServerMap {
-	const map = createServerMap('house2', MapType.House, 2, 2, TileType.Wood, instanced ? MapUsage.Party : MapUsage.Public);
+export function createHouse2Map(world: World, _template = false): ServerMap {
+	const map = createServerMap('house2', MapType.House, 2, 2, TileType.Wood, MapUsage.Party);
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {
@@ -29,7 +29,7 @@ export function createHouse2Map(world: World, instanced: boolean, _template = fa
 	setTile(map, 4, map.height - 1, TileType.Stone);
 	setTile(map, 5, map.height - 1, TileType.Stone);
 
-	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
+	map.usage = MapUsage.Party;
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles | MapFlags.EditableEntitiesFire;
