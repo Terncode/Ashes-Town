@@ -1,8 +1,23 @@
+#### v1.13.1
+- Updated the previous changelog entry to actually include everything we added!
+- Cave light is now a tad bit lighter
+- Fixed the muzzle clipping through the welding mask
+- Fixed hat position when using the new manes
+- Fixed one back mane clipping through the ear
+- Fixed audio problems in the saloon
+- Fixed being able to clip into the saloon booths via flying
+- Fixed being able to clip into the drink rack in the saloon
+- Fixed colliders on the new house teleport building
+- Fixed the house loaded from the new teleport not being party only
+- Fixed some main map items not being in the right position
+- Removed sewer water floor tile from the house tiles list
+- Optimized server performance
+
 #### v1.13.0
 - It's spring time!
 - Added <code>arsenal</code> tab
 - Added 1 new battle saddle to the <code>arsenal</code> tab
-- Added 14 guns for the battle saddle
+- Added 17 guns for the battle saddle
 - Added scarred body pattern
 - Added 7 new face patterns
 - Added 6 new backpacks
@@ -10,9 +25,11 @@
 - Added 3 new helmets
 - Added 2 new skull hats
 - Added 2 deathclaw horns
+- Added 2 glasses accessories
 - Added extra colors to power armor helmets and pilot hat
 - Added extra palettes for some of the manes, tails, neck and head accessories
 - Added labcoat chest accessory
+- Ears are now hidden when using some head accessories
 - Added ability to hold mug, teapot, fire extinguishers and chicken
 - Added original PonyTown items to "/give" command
 - Added more items to "/give" command (check it out in the Help section!)
@@ -22,12 +39,13 @@
 - Added holding <kbd>Shift</kbd> to disable looking with numpad
 - Added setting to disable double click to look (also can use <kbd>F9</kbd>)
 - Added new hide all text option
-- Added the Saloon with it's own music (by the harbor)
+- Added the Saloon (by the harbor)
+- Added Saloon music
 - Added pizza boxes and pizza slices
 - Added ability to get food items from fridges
 - Added utility poles, wires, generators, wire fences, new skeletons, and security booth and other minor changes to the main map
 - Added rustic wood to house tiles
-- Added mug, 2 vertical keyboards, small radio, 2 nightstands, animated small and medium fans, 2 clean fridges, 2 metallic benches, power, generator, 2 skeletons, extra skulls, different colored barrels, 2 weapons holders, vodka bottle, condensed milk, MRE edibles, 2 pizza boxes to house items
+- Added mug, 2 vertical keyboards, small radio, 2 nightstands, animated small and medium fans, 2 clean fridges, 2 metallic benches, power generator, 2 skeletons, extra skulls, different colored barrels, 2 weapons holders, vodka bottle, condensed milk, MRE edibles, 2 pizza boxes to house items
 - Added an entrance to your house to the upper right section of the main map
 - Added cave mushrooms
 - Made Overmare blink a little more frequent
@@ -44,6 +62,7 @@
 - Updated the controls section
 - Merged the <code>legs extra</code> tab with the <code>legs</code> tab
 - Moved the toys to the <code>head</code> tab
+- Held items now use a neutral expression
 - Fixed colliders and sprite positioning of some items
 - Fixed music not looping as often as it should
 - Fixed some missing accessory patterns

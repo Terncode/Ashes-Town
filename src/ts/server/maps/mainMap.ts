@@ -1431,7 +1431,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(127.97, 4.67));
 		add(entities.deadPony(48.47, 38.00));
 
-		add(entities.cruxi1(135.75, 64.625));
+		add(entities.cruxi1(135.75, 67.5));
 		add(entities.cruxi1(113.375, 38.25));
 		add(entities.cruxi1(54.78125, 133.25));
 		add(entities.cruxi2(93.625, 95.5));
@@ -3521,8 +3521,8 @@ export function createMainMap(world: World): ServerMap {
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		add(entities.mmRoofhole(x + 1.65625, y + 0.8));
 
-		add(entities.collider1x3nofly(x + 0.9375, y - 2.1666666666667));
-		add(entities.collider1x3nofly(x + 3.9375, y - 2.1666666666667));
+		add(entities.collider3x1nofly(x + 0.9375, y - 2.1666666666667));
+		add(entities.collider3x1nofly(x + 3.9375, y - 2.1666666666667));
 
 		lockTile(map, x, y);
 		lockTile(map, x + 1, y);

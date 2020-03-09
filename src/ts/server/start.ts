@@ -36,7 +36,6 @@ export function start(world: World, server: ServerConfig) {
 	initializeTileHeightmaps();
 
 	world.maps.push(createMainMap(world));
-	world.maps.push(createHouse2Map(world, true));
 	world.maps.push(createCaveMap(world));
 	world.maps.push(createStableMap(world));
 	world.maps.push(createStable2Map(world));
@@ -61,6 +60,10 @@ export function start(world: World, server: ServerConfig) {
 		const house = createHouseMap(world, false);
 		house.id = 'public-house';
 		world.maps.push(house);
+
+		const house2 = createHouse2Map(world, false);
+		house.id = 'public-house2';
+		world.maps.push(house2);
 	}
 
 	if (BETA) {

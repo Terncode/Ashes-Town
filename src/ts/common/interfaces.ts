@@ -970,6 +970,7 @@ export const tileTypeNames = [
 
 export const houseTiles = [
 	{ type: TileType.Dirt, name: 'Dirt' },
+	{ type: TileType.Grass2, name: 'Darker dirt' },
 	{ type: TileType.Wood, name: 'Wood' },
 	{ type: TileType.SaloonWood, name: 'Rustic wood' },
 	{ type: TileType.Grass, name: 'Grass' },
@@ -980,7 +981,7 @@ export const houseTiles = [
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
 	{ type: TileType.Concrete, name: 'Concrete' },
-	{ type: TileType.SewerWater, name: 'Sewer Water' },
+	//{ type: TileType.SewerWater, name: 'Sewer Water' },
 ];
 
 export function canWalk(tile: TileType): boolean {

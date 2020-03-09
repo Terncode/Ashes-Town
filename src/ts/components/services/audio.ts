@@ -214,7 +214,7 @@ export class Audio {
 	playRandomTrack() {
 		while (!this.switchToTrack(sample(this.tracks)!))
 			;
-		if (MapType.House || MapType.Saloon) {
+		if (MapType.House) {
 			this.loops = 0;
 		} else {
 			this.loops = random(1, 3);

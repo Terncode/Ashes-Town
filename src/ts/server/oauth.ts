@@ -74,6 +74,7 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'GitHub',
 		color: '#800080',
 		strategy: GithubStrategy,
+		connectOnly: true,
 	},
 	{
 		id: 'vkontakte',

@@ -29,7 +29,7 @@ export function createHouse2Map(world: World, instanced: boolean, _template = fa
 	setTile(map, 4, map.height - 1, TileType.Stone);
 	setTile(map, 5, map.height - 1, TileType.Stone);
 
-	map.usage = MapUsage.Party;
+	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles | MapFlags.EditableEntitiesFire;
