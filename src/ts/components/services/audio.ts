@@ -215,7 +215,7 @@ export class Audio {
 		while (!this.switchToTrack(sample(this.tracks)!))
 			;
 
-			this.loops = random(1, 3);
+		this.loops = random(1, 3);
 	}
 	private playTrack(track: Track): Instance {
 		this.prepareTrack(track);
