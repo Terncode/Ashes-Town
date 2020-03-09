@@ -120,6 +120,7 @@ export const CONTRIBUTORS: Contributors[] = [
 			{
 				name: 'Shizumi Miller',
 				title: 'Two pizza slices',
+				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
 			},
 			{
 				name: 'Лама',

@@ -1432,7 +1432,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(48.47, 38.00));
 
 		add(entities.cruxi1(135.75, 67.5));
-		add(entities.cruxi1(113.375, 38.25));
+		add(entities.cruxi1(113.375, 40));
 		add(entities.cruxi1(54.78125, 133.25));
 		add(entities.cruxi2(93.625, 95.5));
 

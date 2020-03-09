@@ -1017,7 +1017,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.locker1metalside(45.4375, 15.333333333333334));
 
 	add(entities.muffin1tall(51.34375, 10.458333333333334));
-	add(entities.tablefan1tall(41.46875, 15.166666666666666));
+	add(entities.tablefan1tall(41.46875, 18));
 	
 	//add(entities.cccccccccccccccccccccc(aaaaaaaaa, bbbbbbbbbbbbb));
 

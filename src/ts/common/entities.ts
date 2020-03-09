@@ -669,10 +669,10 @@ export const campfiresticksham = doodad(n('campfiresticksham'), sprites.campfire
 
 //cctv
 export const cctv1 = registerMix(n('cctv1'),
-	mixAnimation(sprites.cctv1, 1, 0, 60));
+	mixAnimation(sprites.cctv1, 1, 0, 60, { lightSprite: sprites.cctv1_light }));
 
 export const cctv2 = registerMix(n('cctv2'),
-	mixAnimation(sprites.cctv2, 1, 0, 60));
+	mixAnimation(sprites.cctv2, 1, 0, 60 { lightSprite: sprites.cctv2_light }));
 	
 export const cctvscreen = registerMix(n('cctvscreen'),
 	mixAnimation(sprites.cctvscreen, 1, 22, 63	),
@@ -686,7 +686,8 @@ const cctvMovingFrames = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 
 
 export const cctvMoving = registerMix(n('cctvMoving'),
 	mixAnimation(sprites.cctvmoving, 10, 0, 60, {
-	animations: [cctvMovingFrames],
+		animations: [cctvMovingFrames],
+		lightSprite: sprites.cctv_light,
 	}),
 	mixFlags(EntityFlags.Movable));
 	
@@ -4365,7 +4366,7 @@ export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprite
 	mixInteract(-9, -42, 19, 28, 3));
 
 const cavemushroomLight = 0x85cd85ff;
-const mixCavemushroomLight = mixLight(cavemushroomLight, 0, 5, 150, 200);
+const mixCavemushroomLight = mixLight(cavemushroomLight, 0, 5, 100, 125);
 
 export const cavemushrooms1 = doodad(n('cavemushrooms1'),
 	sprites.cavemushrooms_1, 8, 18, 0,

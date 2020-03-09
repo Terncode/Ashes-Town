@@ -1,9 +1,14 @@
 #### v1.13.1
+- Added darker dirt to house tiles
+- Added light sprites to the CCTV cameras
 - Updated the previous changelog entry to actually include everything we added!
+- Updated the about page to include social links for some contributors
 - Cave light is now a tad bit lighter
+- Fixed cave mushromm light
 - Fixed the muzzle clipping through the welding mask
 - Fixed hat position when using the new manes
 - Fixed one back mane clipping through the ear
+- Fixed prosthetic wings preview animation not working in the editor
 - Fixed audio problems in the saloon
 - Fixed being able to clip into the saloon booths via flying
 - Fixed being able to clip into the drink rack in the saloon
@@ -70,7 +75,7 @@
 - Fixed colliders and sprite positioning of some items
 - Made nights darker
 - Reverted rocks being replaced with skulls
-- Removed huge heldable ranged weapons
+- Removed huge holdable ranged weapons
 - Optimized game performance
 
 #### v1.12.5
