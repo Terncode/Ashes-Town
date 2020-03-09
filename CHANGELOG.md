@@ -1,6 +1,7 @@
 #### v1.13.1
 - Added darker dirt to house tiles
 - Added light sprites to the CCTV cameras
+- Improved the logo a bit
 - Updated the previous changelog entry to actually include everything we added!
 - Updated the about page to include social links for some contributors
 - GitHub is now login only
