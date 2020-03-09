@@ -672,7 +672,7 @@ export const cctv1 = registerMix(n('cctv1'),
 	mixAnimation(sprites.cctv1, 1, 0, 60, { lightSprite: sprites.cctv1_light }));
 
 export const cctv2 = registerMix(n('cctv2'),
-	mixAnimation(sprites.cctv2, 1, 0, 60 { lightSprite: sprites.cctv2_light }));
+	mixAnimation(sprites.cctv2, 1, 0, 60, { lightSprite: sprites.cctv2_light }));
 	
 export const cctvscreen = registerMix(n('cctvscreen'),
 	mixAnimation(sprites.cctvscreen, 1, 22, 63	),
