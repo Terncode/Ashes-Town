@@ -126,6 +126,7 @@ const addStableDoor = (x: number, y: number) => {
 	const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
 	const trigger1 = add(entities.triggerStableDoorTall(x-1, y-0.15));
 	const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
+	const trigger3 = add(entities.triggerStableDoor(x-2.15, y-0.15));
 	const light = add(entities.stableDoorLight(x+1.25, y-2.5));
 	const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
 
@@ -139,8 +140,8 @@ const addStableDoor = (x: number, y: number) => {
 	entity.boop = () => {
 		if (closed && boopDelay < 0) {
 			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
-			remove(trigger1);
-			remove(trigger2);
+	//		remove(trigger1);
+	//		remove(trigger2);
 			remove(collider);
 			add(light);
 			add(terminalOn);
@@ -160,6 +161,7 @@ const addStableDoor = (x: number, y: number) => {
 			closed = true;
 			add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
 			add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
+			add(trigger3).trigger = (_, client) => world.kick(client, 'unstuck');
 			add(collider);
 			setEntityAnimation(entity, stableDoorAnimation.Closing);
 			closeDelay = 5;
@@ -484,8 +486,8 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.vendingSparkle(30.46875, 28.5));
 
 	//xmas pile
-	const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
-		setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
+	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
+		//setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
 
 
 		add(entities.extinguisher1wallmount (16.4375, 36.05));

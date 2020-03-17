@@ -481,7 +481,9 @@ switch(message) {
 	case 'pizzaspoiled': saySystem(client, 'Pizza (spoiled)'); holdItem(client.pony, getEntityType('pizzaHeld3')); break;
 	case 'carrot': saySystem(client, 'Carrot'); holdItem(client.pony, getEntityType('carrot-held')); break;
 	case 'grape': saySystem(client, 'Grape (green)'); holdItem(client.pony, getEntityType('grape-green')); break;
+	case 'grapebranch': saySystem(client, 'Grape branch (green)'); holdItem(client.pony, getEntityType('grapes-green-1')); break;
 	case 'grape2': saySystem(client, 'Grape (purple)'); holdItem(client.pony, getEntityType('grape-purple')); break;
+	case 'grapebranch2': saySystem(client, 'Grape branch (purple)'); holdItem(client.pony, getEntityType('grapes-purple-1')); break;
 	case 'cookie': saySystem(client, 'Cookie (1)'); holdItem(client.pony, getEntityType('cookie')); break;
 	case 'cookie2': saySystem(client, 'Cookie (2)'); holdItem(client.pony, getEntityType('cookie-pony')); break;
   //melee weapons
@@ -556,9 +558,9 @@ switch(message) {
   case 'syringegreen': saySystem(client, 'Syringe (Green)'); holdItem(client.pony, getEntityType('syringe-green')); break;
   case 'syringeorange': saySystem(client, 'Syringe (Orange)'); holdItem(client.pony, getEntityType('syringe-orange')); break;
   //original
-  case 'lantern': saySystem(client, 'Lantern'); holdItem(client.pony, getEntityType('lanternOn')); break;
-  case 'crystal': saySystem(client, 'Crystal'); holdItem(client.pony, getEntityType('crystalHeld')); break;
-  case 'crystallantern': saySystem(client, 'Crystal Lantern'); holdItem(client.pony, getEntityType('crystalLantern')); break;
+  case 'lantern': saySystem(client, 'Lantern'); holdItem(client.pony, getEntityType('lantern-on')); break;
+  case 'crystal': saySystem(client, 'Crystal'); holdItem(client.pony, getEntityType('crystal-held')); break;
+  case 'crystallantern': saySystem(client, 'Crystal Lantern'); holdItem(client.pony, getEntityType('crystal-lantern')); break;
   case 'pickaxe': saySystem(client, 'Pickaxe'); holdItem(client.pony, getEntityType('pickaxe')); break;
   case 'rose': saySystem(client, 'Rose'); holdItem(client.pony, getEntityType('rose')); break;
   case 'letter': saySystem(client, 'Letter'); holdItem(client.pony, getEntityType('letter')); break;

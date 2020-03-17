@@ -56,6 +56,12 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/SuriTheMoon']
 	},
 	{
+	name: '3eLEHblN',
+	title: 'Artist',
+	avatarIndex: 7	,
+	links: ['https://vk.com/3elehbly']
+	},
+	{
 		name: 'Fox',
 		title: 'Moderator',
 		avatarIndex: 1,
@@ -134,22 +140,18 @@ export const CONTRIBUTORS: Contributors[] = [
 			},
 			{
 				name: 'Buzzo Buttfart',
-				title: 'Jacket (chest item #10)',
+				title: 'Jacket (chest item #10), unexploded bomb',
 				links: ['https://vk.com/bl00dforsex']
 			},
 			{
 				name: 'Kriss Sandie',
-				title: 'Spoiled pizza slices and box',
+				title: 'Spoiled pizza slices and pizza box, cave entrance',
+				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
 			},
 			{
 				name: 'phoneyogurt#3070',
 				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
 				links: ['https://www.instagram.com/phoneyogurt/']
-			},
-			{
-				name: 'ЗеЛеНыЙ',
-				title: '12 weapons for the battlesaddle',
-				links: ['https://vk.com/3elehbly']
 			},
 		],
 	},

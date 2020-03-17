@@ -254,6 +254,8 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(14, 0, [0x4e4e4eff, 0xaa5500ff, 0xaeaeaeff]), // kakasnikov
 		set(15, 0, [0x4e4e4eff, 0xaa5500ff]), // genrenad lananca
 		set(16, 0, [0x4d4d4dff, 0x2b2b2bff, 0x716563ff, 0xa19796ff, 0x136bffff]), // oilien lobster
+		set(17, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew
+		set(18, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew2
 
 	];
 }

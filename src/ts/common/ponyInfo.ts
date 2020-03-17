@@ -13,8 +13,7 @@ import {
 	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
 } from '../client/ponyUtils';
 
-const MAX_COLORS = 6;
-const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4'];
+const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
 
 const frontHooves = sprites.frontLegHooves[1] as ColorExtraSets;
 const backHooves = sprites.backLegHooves[1] as ColorExtraSets;
@@ -98,9 +97,9 @@ export function createBasePony(): PonyInfo {
 		unlockBackLegAccessory: false,
 		unlockFrontLegExtraAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
-		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34', '42486f', '0000ff']),
-		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34', 'ffff00', '0000ff']),
-		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '000000', 'c37850', '8a3d34', 'ffff00', '0000ff']),
+		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '8a3d34', '42486f', '8a3d34']),
+		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
+		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
 
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
@@ -110,7 +109,7 @@ export function createBasePony(): PonyInfo {
 		sleeveAccessory: spriteSet(0, true, '365b7e'),
 		backLegSleeves: spriteSet(0, true, 'ee82ee'),
 		extraAccessory: {
-			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700']),
+			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700', 'ffff00', '8a3d34']),
 			lockFills: array(5, true),
 		},
 
