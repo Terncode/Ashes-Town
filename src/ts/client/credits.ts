@@ -16,6 +16,17 @@ export interface Contributors {
 	contributors: Contributor[];
 }
 
+export interface OGContributor {
+	name: string;
+	title?: string;
+	links?: string[];
+}
+
+export interface OGContributors {
+	group: string;
+	OGcontributors: OGContributor[];
+}
+
 // The Team
 export const CREDITS: Credit[] = [
 	// example:
@@ -33,7 +44,7 @@ export const CREDITS: Credit[] = [
 	},
 	{
 		name: '3aHo3a',
-		title: 'Artist / Owner',
+		title: 'Artist / Programmer / Owner',
 		avatarIndex: 3,
 		links: ['https://twitter.com/imnuclearimwild']
 	},
@@ -50,10 +61,10 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/makebazebra']
 	},
 	{
-		name: 'Suri Moon',
-		title: 'Artist',
-		avatarIndex: 5,
-		links: ['https://twitter.com/SuriTheMoon']
+	name: '3eLEHblN',
+	title: 'Artist',
+	avatarIndex: 6	,
+	links: ['https://vk.com/3elehbly']
 	},
 	{
 		name: 'Fox',
@@ -64,15 +75,15 @@ export const CREDITS: Credit[] = [
 	{
 		name: 'Sunberry',
 		title: 'Moderator',
-		avatarIndex: 6,
+		avatarIndex: 5,
 		links: []
 	}
 ];
 
-export const CONTRIBUTORS: Contributors[] = [
+export const OGCONTRIBUTORS: OGContributors[] = [
 	{
 		group: 'Programmers',
-		contributors: [
+		OGcontributors: [
 			{ 
 				name: 'Stubenhocker',
 				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
@@ -85,78 +96,9 @@ export const CONTRIBUTORS: Contributors[] = [
 		],
 	},
 	{
-		group: 'Artists',
-		contributors: [
-			{
-				name: 'Agnar West',
-				title: 'Alien blaster / blood-nap / cola bottle / energy rifle / figaro',
-				links: ['https://twitter.com/AgnarWest']
-			},
-			{
-				name: 'NightSong Dreams#3631',
-				title: 'Boxes'
-			},
-			{
-				name: 'Hikikomori#1204',
-				title: 'Tables'
-			},
-			{
-				name: 'ClothierEdward',
-				title: 'Stable painting'
-			},
-			{
-				name: 'RiverSpirits',
-				title: 'Static prosthetic limbs'
-			},
-			{
-				name: 'Nova',
-				title: 'Made the guns',
-			},
-			{
-				name: 'Lina Restr',
-				title: 'Updated the Velvet Remedy style mane',
-				links: ['https://vk.com/tigovnuk']
-			},
-			{
-				name: 'Shizumi Miller',
-				title: 'Two pizza slices',
-				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
-			},
-			{
-				name: 'Лама',
-				title: 'Facemarkings #16, #17, #18, #19',
-				links: ['https://vk.com/wellnicewell']
-			},
-			{
-				name: 'KannaKiller',
-				title: 'Hairstyle #37, tail #35',
-				links: ['https://vk.com/ava_crystal', 'https://www.deviantart.com/kannakiller', 'https://twitter.com/killer_kanna']
-			},
-			{
-				name: 'Buzzo Buttfart',
-				title: 'Jacket (chest item #10)',
-				links: ['https://vk.com/bl00dforsex']
-			},
-			{
-				name: 'Kriss Sandie',
-				title: 'Spoiled pizza slices and box',
-			},
-			{
-				name: 'phoneyogurt#3070',
-				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
-				links: ['https://www.instagram.com/phoneyogurt/']
-			},
-			{
-				name: 'ЗеЛеНыЙ',
-				title: '12 weapons for the battlesaddle',
-				links: ['https://vk.com/3elehbly']
-			},
-		],
-	},
-	{
 		group: 'PT Programmers',
-		contributors: [
-			{ 
+		OGcontributors: [
+			{
 				name: 'Industrialice',
 				title: 'Let us have body patterns and continually provides us with fixes and updates <3'
 			},
@@ -164,7 +106,7 @@ export const CONTRIBUTORS: Contributors[] = [
 	},
 	{
 		group: 'PT Artists',
-		contributors: [
+		OGcontributors: [
 			{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
 			{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },
 			{ name: 'Goodly', links: ['https://www.deviantart.com/goodlyay'] },
@@ -198,6 +140,103 @@ export const CONTRIBUTORS: Contributors[] = [
 			{ name: 'Deeraw', links: ['https://www.deviantart.com/deerdraw', 'https://twitter.com/TheOnlyDeeraw'] },
 			{ name: 'Aviivix' },
 			{ name: 'SnowFl8keAnge1' },
+		],
+	},
+];
+
+
+
+
+
+export const CONTRIBUTORS: Contributors[] = [
+	{
+		group: 'Artists',
+		contributors: [
+			{
+				name: 'Agnar West',
+				title: 'Alien blaster / blood-nap / cola bottle / energy rifle / figaro',
+				links: ['https://twitter.com/AgnarWest']
+			},
+			{
+				name: 'NightSong Dreams#3631',
+				title: 'Boxes'
+			},
+			{
+				name: 'Hikikomori#1204',
+				title: 'Tables'
+			},
+			{
+				name: 'ClothierEdward',
+				title: 'Stable painting'
+			},
+			{
+				name: 'RiverSpirits',
+				title: 'Static prosthetic limbs'
+			},
+			{
+				name: 'Nova',
+				title: 'Past team member. Made the mouth held guns',
+			},
+			{
+				name: 'Lina Restr',
+				title: 'Updated the Velvet Remedy style mane, mane #38, back mane #33, tail #36',
+				links: ['https://vk.com/tigovnuk']
+			},
+			{
+				name: 'Shizumi Miller',
+				title: 'Two pizza slices',
+				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
+			},
+			{
+				name: 'Лама',
+				title: 'Facemarkings #16, #17, #18, #19',
+				links: ['https://vk.com/wellnicewell']
+			},
+			{
+				name: 'KannaKiller',
+				title: 'Hairstyle #37, tail #35',
+				links: ['https://vk.com/ava_crystal', 'https://www.deviantart.com/kannakiller', 'https://twitter.com/killer_kanna']
+			},
+			{
+				name: 'Buzzo Buttfart',
+				title: 'Jacket (chest item #10), unexploded bomb',
+				links: ['https://vk.com/bl00dforsex']
+			},
+			{
+				name: 'Kriss Sandie',
+				title: 'Spoiled pizza slices and pizza box, cave entrance',
+				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
+			},
+			{
+				name: 'phoneyogurt#3070',
+				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
+				links: ['https://www.instagram.com/phoneyogurt/']
+			},
+			{
+				name: 'Suri Moon',
+				title: 'Past team member',
+				links: ['https://twitter.com/SuriTheMoon/']
+			},
+			{ 
+				name: 'Марк Евсеев',
+				title: 'Idea and sprites for bottles being placed on holdable bowls',
+				links: ['https://vk.com/evseevmarksh']
+			},
+			{
+				name: 'Media Smile',
+				title: 'Improved bench sprites',
+				links: ['https://vk.com/medich666']
+			},
+		],
+	},
+	{
+		group: 'Programmers',
+		contributors: [
+			{
+				name: 'aaaaaaaaaa',
+				title: 'aaaaaaaaaaaaaaaa',
+				links: ['https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']
+			},
 		],
 	},
 ];

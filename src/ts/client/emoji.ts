@@ -126,6 +126,12 @@ export const emojis: Emoji[] = [
 	['🌙', 'cresent', 'cresent_moon', 'crescentmoon'],
 	['☄️', 'comet', 'fallingstar', 'falling_star', 'cometa'],
 	['🥐', 'croissant'],
+	['👀', 'eyes'],
+	['⚙', 'stable'],
+	['🔪', 'knife'],
+	['🔫', 'gun', 'hoofgun', 'pistol', 'weapon'],
+	['💣', 'bomb', 'tnt', 'dynamite'],
+	
 	
 	
 

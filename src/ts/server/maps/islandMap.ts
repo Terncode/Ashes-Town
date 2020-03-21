@@ -7,7 +7,7 @@ import { World, goToMap } from '../world';
 import {
 	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createRadroach
 } from '../mapUtils';
-import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
+import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap, lockTile } from '../serverMap';
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
@@ -18,7 +18,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 
-const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
+const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'islandv2.json'), 'utf8'));
 
 let islandMapTemplate: ServerMap | undefined;
 
@@ -43,7 +43,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		deserializeMap(map, islandMapData);
 	}
 
-	const goto = instanced ? 'house' : 'public-house';
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
@@ -56,8 +55,57 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const boxOfExplosives = add(entities.boxExplosives(39, 38));
 	setEntityName(boxOfExplosives, 'Box of explosives!');
 
-	add(entities.house(28, 23)).interact = (_, client) => goToMap(world, client, goto);
-	add(entities.triggerHouseDoor(27.40, 22.87)).trigger = (_, client) => goToMap(world, client, goto);
+	const addHouseTeleport = (x: number, y: number) => {
+		add(entities.mmWallLeft(x, y));
+		add(entities.mmWallMiddle2(x + 5.03125, y));
+		add(entities.mmWallRight(x + 6.4375, y));
+		add(entities.mmWallMiddle1(x + 1.375, y));
+		add(entities.mmWallDoorway(x + 2.78125, y));
+		add(entities.mmPillar1(x + 0.59375, y + 0.125));
+		add(entities.mmPillar2(x + 5.125, y + 0.125));
+		add(entities.mmPillar3(x + 6.40625, y + 0.125));
+		add(entities.mmRoofRight(x + 5.71875, y + 0.542));
+		add(entities.mmRoofLeft(x - 0.1245, y + 0.542));
+		add(entities.mmRoofMiddle(x + 3.71875, y + 0.542));
+		add(entities.mmRoofMiddle(x + 1.09375, y + 0.542));
+		add(entities.mmTruba(x + 0.34375, y + 1));
+		//add(entities.mmDoor(x + 3.28125, y + 0.042));
+		add(entities.mmWindow(x + 1.09375, y + 0.042));
+		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
+		add(entities.mmVines1(x + 5.65625, y + 0.042));
+		add(entities.mmVines2Tall(x + 0.78125, y + 0.209));
+		add(entities.lanternOn(130.46875, 15.25));
+		//add(entities.mmBanner(x + 5.0625, y + 0.584));
+		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+
+		add(entities.collider3x3nofly(26, 20));
+		add(entities.collider3x3nofly(28.75, 20));
+
+		add(entities.collider1x1nofly(25.5, 19));
+		add(entities.collider3x1nofly(26.5, 19));
+		add(entities.collider3x1nofly(29.5, 19));
+		add(entities.collider1x3nofly(24.90625, 19));
+		add(entities.collider1x3nofly(31.5, 19));
+
+		lockTile(map, x, y);
+		lockTile(map, x + 1, y);
+		lockTile(map, x + 2, y);
+		lockTile(map, x + 3, y);
+		lockTile(map, x + 4, y);
+		lockTile(map, x + 5, y);
+		lockTile(map, x + 6, y);
+		lockTile(map, x, y - 1);
+		lockTile(map, x + 1, y - 1);
+		lockTile(map, x + 2, y - 1);
+		lockTile(map, x + 3, y - 1);
+		lockTile(map, x + 4, y - 1);
+		lockTile(map, x + 5, y - 1);
+		lockTile(map, x + 6, y - 1);
+	};
+	addHouseTeleport(25.25, 23);
+	add(entities.triggerHouseDoor(29, 23.125)).trigger = (_, client) => goToMap(world, client, 'house');
+
+	add(entities.mmInbox2(133.3125, 16.0417));
 
 	add(createBoxOfLanterns(25.5, 25.5));
 
@@ -86,7 +134,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addTorch(28.16, 31.79);
 	addTorch(29.13, 38.17);
 	addTorch(30.84, 29.42);
-	addTorch(29.69, 25.00);
+	addTorch(30.5625, 24.459);
 	addTorch(20.00, 27.88);
 	addTorch(22.63, 30.54);
 	addTorch(19.22, 32.08);
@@ -112,6 +160,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(47.00, 18.96));
 	add(entities.triggerBoat(45.5, 24.8)).interact = (_, client) => goToMap(world, client, '', 'harbor');
 	add(createSignWithText(43, 23.5, 'Return to land', `Hop on the boat to return to the mainland`));
+
+	add(entities.plankhole1(44.90625, 19.667));
+	add(entities.plankhole4(44.875, 22.667));
+	add(entities.plankhole3(41.25, 19.167));
+	add(entities.plankhole3(42.46875, 20.7084));
+
+	add(entities.collider05wide(44.65625, 19.917));
+	add(entities.collider05wide(45.21875, 19.917));
+	add(entities.collider05wide(45.8125, 19.917));
 
 	for (let y = 0; y < 10; y++) {
 		const minX = y < 5 ? 0 : 1;
@@ -197,7 +254,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addWoodenFence(23, 24, 1, true, false, true);
 
 	addEntities(entities.tree(22.41, 18.21, 0));
-	addEntities(entities.tree5(30.44, 23.46, 1));
 	addEntities(entities.tree5(34.53, 27.04, 0));
 	addEntities(entities.tree5(19.28, 21.75, 1));
 	add(entities.pumpkin(23.22, 20.58));
@@ -268,9 +324,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock4(24.50, 35.92));
 	add(entities.waterRock3(33.44, 38.21));
 	add(entities.waterRock4(33.16, 37.92));
-	add(entities.waterRock1(25.50, 17.79));
-	add(entities.waterRock9(25.66, 18.13));
-	add(entities.waterRock4(25.97, 17.79));
 
 	//add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
 

@@ -291,7 +291,8 @@ export function createStable2Map(world: World): ServerMap {
 		const entity = add(entities.stableDoor(x, y));
 		const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
 		const trigger1 = add(entities.triggerStableDoorTall(x-1, y-0.15));
-		const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
+		const trigger2 = add(entities.triggerStableDoor(x+1.15, y-0.15));
+		const trigger3 = add(entities.triggerStableDoor(x-2.15, y-0.15));
 		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
 		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
 	
@@ -305,8 +306,8 @@ export function createStable2Map(world: World): ServerMap {
 		entity.boop = () => {
 			if (closed && boopDelay < 0) {
 				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
-				remove(trigger1);
-				remove(trigger2);
+	//			remove(trigger1);
+	//			remove(trigger2);
 				remove(collider);
 				add(light);
 				add(terminalOn);
@@ -326,6 +327,7 @@ export function createStable2Map(world: World): ServerMap {
 				closed = true;
 				add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
 				add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
+				add(trigger3).trigger = (_, client) => world.kick(client, 'unstuck');
 				add(collider);
 				setEntityAnimation(entity, stableDoorAnimation.Closing);
 				closeDelay = 5;
@@ -404,8 +406,8 @@ export function createStable2Map(world: World): ServerMap {
 		const trigger = add(entities.triggerStableDoorTall(x, y));
 		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
 	}
-	addExtraTrigger(9.4375, 37.85);
-	addExtraTrigger(40.4375, 15.85);
+	addExtraTrigger(9.53125, 37.85);
+	addExtraTrigger(40.53125, 15.85);
   
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
@@ -1195,6 +1197,7 @@ export function createStable2Map(world: World): ServerMap {
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+	//trigger = (_, client) => world.kick(client, 'unstuck');
 	
 
 	const ctrls = map.controllers;
