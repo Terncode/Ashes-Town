@@ -3857,7 +3857,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.statuelunapieces3(98, 119.625));
 	add(entities.statuelunapieces3(97.53125, 121.209));
 	add(entities.statuelunapieces3(94.5, 119.75));
-	add(entities.campfire(97.5625, 121.75));
+	add(entities.campfire(102, 121));
 
 	addEntities(entities.pine(91.21875, 126.084, 0));
 	addEntities(entities.tree5(97.125, 126.542, 0));
