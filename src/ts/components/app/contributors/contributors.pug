@@ -1,14 +1,12 @@
 h1(focusTitle) Contributors
 
-.row.text-large
+p.lead A list of people who have helped to improve the game with their amazing contributions!
+hr
 
-	
-		.col-lg-7
-		p A list of people who have helped to improve the game with their amazing contributions!
-		hr
-		
-		.col-mg-7
-		div(*ngFor="let g of contributors")
+.row.text-large
+	.col-lg-7
+
+		div(*ngFor="let g of artists")
 			h3 {{g.group}}
 			p(*ngFor="let c of g.contributors")
 				strong {{c.name}}
@@ -17,7 +15,30 @@ h1(focusTitle) Contributors
 					site-links([links]="c.links")
 				br
 				b.text-muted {{c.title}}
-			hr
+
+	.col-lg-5
+	
+		div(*ngFor="let g of programmers")
+			h3 {{g.group}}
+			p(*ngFor="let c of g.contributors")
+				strong {{c.name}}
+				span(*ngIf="c.links")
+					|  - 
+					site-links([links]="c.links")
+				br
+				b.text-muted {{c.title}}
+hr
+
+.row.text-large
+	.col-lg-7
+		h2 Collaborations
+
+		p.
+			We are currently in collaboration with another custom server called #[a(href="https://mysticalmeadows.co.uk/") Mystical Meadows]! Please go check them out!
+			They have contributed so far:
+		ul
+			li
+				| The ability to sprint by pressing #[kbd-key(title="space key") space]
 		
 
 .text-center.text-muted

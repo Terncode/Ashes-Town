@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { CONTRIBUTORS } from '../../../client/credits';
+import { ARTISTS } from '../../../client/credits';
+import { PROGRAMMERS } from '../../../client/credits';
 
 @Component({
 	selector: 'contributors',
@@ -8,5 +9,6 @@ import { CONTRIBUTORS } from '../../../client/credits';
 })
 export class Contributors {
 	readonly title = document.title;
-	readonly contributors = CONTRIBUTORS;
+	readonly artists = ARTISTS;
+	readonly programmers = PROGRAMMERS;
 }

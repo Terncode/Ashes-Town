@@ -148,7 +148,7 @@ export const OGCONTRIBUTORS: OGContributors[] = [
 
 
 
-export const CONTRIBUTORS: Contributors[] = [
+export const ARTISTS: Contributors[] = [
 	{
 		group: 'Artists',
 		contributors: [
@@ -229,13 +229,15 @@ export const CONTRIBUTORS: Contributors[] = [
 			},
 		],
 	},
+];
+
+export const PROGRAMMERS: Contributors[] = [
 	{
 		group: 'Programmers',
 		contributors: [
 			{
-				name: 'aaaaaaaaaa',
-				title: 'aaaaaaaaaaaaaaaa',
-				links: ['https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']
+				name: 'Ori / MM Lead',
+				title: 'Added the ability to sprint',
 			},
 		],
 	},
