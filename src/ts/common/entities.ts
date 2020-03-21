@@ -1287,21 +1287,24 @@ export const toilet1 = doodad(n('toilet1'), sprites.toilet, 9, 17, 0, mixCollide
 
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
-mixFlags(EntityFlags.Interactive),
-mixInteract(-14, -41, 29, 45, 2),
-mixInteractAction(InteractAction.GiveEdibles));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-14, -41, 29, 45, 2),
+	mixInteractAction(InteractAction.GiveEdibles));
+
 export const fridge1clean = doodad(n('fridge1clean'), sprites.fridge_mediumclean, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
-mixFlags(EntityFlags.Interactive),
-mixInteract(-14, -41, 29, 45, 2),
-mixInteractAction(InteractAction.GiveEdibles));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-14, -41, 29, 45, 2),
+	mixInteractAction(InteractAction.GiveEdibles));
+
 export const fridge2 = doodad(n('fridge2'), sprites.fridge_hugeold, 15, 58, 0, mixColliderRect(-18, -8, 42, 14),
-mixFlags(EntityFlags.Interactive),
-mixInteract(-14, -47, 34, 51, 2),
-mixInteractAction(InteractAction.GiveEdibles));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-14, -47, 34, 51, 2),
+	mixInteractAction(InteractAction.GiveEdibles));
+
 export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 15, 58, 0, mixColliderRect(-18, -8, 42, 14),
-mixFlags(EntityFlags.Interactive),
-mixInteract(-14, -47, 34, 51, 2),
-mixInteractAction(InteractAction.GiveEdibles));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-14, -47, 34, 51, 2),
+	mixInteractAction(InteractAction.GiveEdibles));
 
 export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 0, 64, 0);
 export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 0, 64, 0);
@@ -1309,9 +1312,10 @@ export const housedoor3 = doodad(n('housedoor3'), sprites.housedoor_3, 0, 64, 0)
 export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 0, 64, 0);
 
 export const testobject1 = doodad(n('testobject1'), sprites.testlands_roundedtesting, 0, 0, 0, 
-mixFlags(EntityFlags.Interactive),
-mixInteract(0, 0, 10, 10, 2),
-mixColliderRounded(0, 0, 9, 9, 1));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(0, 0, 10, 10, 2),
+	mixColliderRounded(0, 0, 9, 9, 1));
+	
 export const testobject2 = doodad(n('testobject2'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 2));
 export const testobject3 = doodad(n('testobject3'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 3));
 export const testobject4 = doodad(n('testobject4'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 5));
@@ -4019,7 +4023,7 @@ const xmasCrown: ColorShadow = {
 	palettes: sprites.christmastree.palettes,
 };
 
-export const [pine] = createTree(n('pine'), 75, 180, 17, {
+export const [pine] = createTree(n('pine'), 75, 212, 17, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
 	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),

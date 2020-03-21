@@ -125,29 +125,29 @@ const addInteract = (x: number, y: number) => {
 		}
 	}
 	bottle1.interact = (_, client) => {
-			remove(bottle1);
-			holdItem(client.pony, entities.bottle1.type);
-			add(drink);
-	}
-	bottle2.interact = (_, client) => {
-		remove(bottle2);
+		remove(bottle1);
 		holdItem(client.pony, entities.bottle1.type);
 		add(drink);
 	}
+	bottle2.interact = (_, client) => {
+		remove(bottle2);
+		holdItem(client.pony, entities.bottle2.type);
+		add(drink);
+	}
 	whiskey1.interact = (_, client) => {
-	remove(whiskey1);
-	holdItem(client.pony, entities.whiskey1.type);
-	add(drink);
+		remove(whiskey1);
+		holdItem(client.pony, entities.whiskey1.type);
+		add(drink);
 	}
 	vodka1.interact = (_, client) => {
-	remove(vodka1);
-	holdItem(client.pony, entities.vodka1.type);
-	add(drink);
+		remove(vodka1);
+		holdItem(client.pony, entities.vodka1.type);
+		add(drink);
 	}
 	sparklecola1.interact = (_, client) => {
-	remove(sparklecola1);
-	holdItem(client.pony, entities.sparklecola1.type);
-	add(drink);
+		remove(sparklecola1);
+		holdItem(client.pony, entities.sparklecola1.type);
+		add(drink);
 	}
 }
 addInteract(12.625, 3.25);
