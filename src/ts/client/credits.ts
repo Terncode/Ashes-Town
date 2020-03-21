@@ -82,20 +82,6 @@ export const CREDITS: Credit[] = [
 
 export const OGCONTRIBUTORS: OGContributors[] = [
 	{
-		group: 'Programmers',
-		OGcontributors: [
-			{ 
-				name: 'Stubenhocker',
-				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
-			},
-			{ 
-				name: 'Kaponyt',
-				title: 'Added sorting actions by dragging and dropping, helped with tap-to-look',
-				links: ['https://www.facebook.com/kaponyt', 'https://www.deviantart.com/kaponyt', 'https://www.youtube.com/channel/UCGi8DW6yq_nif4ellUcum1g']
-			},
-		],
-	},
-	{
 		group: 'PT Programmers',
 		OGcontributors: [
 			{
@@ -235,6 +221,23 @@ export const PROGRAMMERS: Contributors[] = [
 	{
 		group: 'Programmers',
 		contributors: [
+			{
+				name: 'CyberPon3',
+				links: ['https://twitter.com/CyberPon3']
+			},
+			{
+				name: 'Stubenhocker',
+				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
+			},
+			{
+				name: 'Kaponyt',
+				title: 'Added sorting actions by dragging and dropping, helped with tap-to-look',
+				links: ['https://www.facebook.com/kaponyt', 'https://www.deviantart.com/kaponyt', 'https://www.youtube.com/channel/UCGi8DW6yq_nif4ellUcum1g']
+			},
+			{
+				name: 'Thorn Rose',
+				links: ['https://github.com/Thorn-Rose']
+			},
 			{
 				name: 'Ori / MM Lead',
 				title: 'Added the ability to sprint',
