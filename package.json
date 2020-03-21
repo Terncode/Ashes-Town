@@ -105,7 +105,7 @@
     "@types/uws": "^0.13.2",
     "@types/webgl2": "0.0.5",
     "@types/yargs": "^13.0.2",
-    "ag-psd": "^6.2.0",
+    "ag-psd": "^6.3.0",
     "ag-sockets": "^4.7.0",
     "angular2-template-loader": "^0.6.2",
     "base64-js": "^1.3.1",
