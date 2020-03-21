@@ -128,10 +128,13 @@ function integerPixelRatio() {
 	return Math.max(1, Math.floor(pixelRatio()));
 }
 
-function getMovementFlag(x: number, y: number, walkKey: boolean) {
-	const len = lengthOfXY(x, y);
-	const walk = len < 0.5 || walkKey;
-	return (x || y) ? (walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
+function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean) {
+    const len = lengthOfXY(x, y);
+    const walk = len < 0.5 || walkKey;
+    const sprint = sprintKey;
+    return (x || y) ? (sprint ? EntityState.PonySprinting 
+        : walk ? EntityState.PonyWalking
+        : EntityState.PonyTrotting) : EntityState.None;
 }
 
 export const actionButtons: { dirty: boolean; draw(): void; }[] = [];
@@ -926,16 +929,18 @@ export class PonyTownGame implements Game {
 				this.highlightEntity = undefined;
 			}
 
-			const shift = input.isPressed(Key.SHIFT);
-			const x = this.fullyLoaded ? input.axisX : 0;
-			const y = this.fullyLoaded ? input.axisY : 0;
-			const dir = vectorToDir(x, y);
-			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
-			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
-			const flags = getMovementFlag(x, y, walk);
-			const speed = flagsToSpeed(flags);
-			const vx = vec.x * speed;
-			const vy = vec.y * speed;
+			const space = input.isPressed(Key.SPACE);
+            const shift = input.isPressed(Key.SHIFT);
+            const x = this.fullyLoaded ? input.axisX : 0;
+            const y = this.fullyLoaded ? input.axisY : 0;
+            const dir = vectorToDir(x, y);
+            const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };    
+            const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
+            const sprint = space;
+            const flags = getMovementFlag(x, y, walk, sprint);
+            const speed = flagsToSpeed(flags);
+            const vx = vec.x * speed;
+            const vy = vec.y * speed;
 
 			if (BETA) {
 				input.disableArrows = false;

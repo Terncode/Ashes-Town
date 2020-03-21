@@ -1,5 +1,5 @@
 import { EntityState, Point, Rect, Entity } from './interfaces';
-import { PONY_SPEED_TROT, PONY_SPEED_WALK, tileWidth, tileHeight } from './constants';
+import { PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_SPEED_SPRINT, tileWidth, tileHeight } from './constants';
 import { clamp, hasFlag } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { rect } from './rect';
@@ -32,15 +32,17 @@ const PI2 = Math.PI * 2;
 const DIRS_ANGLE = DIRS.length / PI2;
 
 export function flagsToSpeed(flags: EntityState): number {
-	const state = flags & EntityState.PonyStateMask;
+    const state = flags & EntityState.PonyStateMask;
 
-	if (state === EntityState.PonyTrotting) {
-		return PONY_SPEED_TROT;
-	} else if (state === EntityState.PonyWalking) {
-		return PONY_SPEED_WALK;
-	} else {
-		return 0;
-	}
+    if (state === EntityState.PonyTrotting) {
+        return PONY_SPEED_TROT;
+    } else if (state === EntityState.PonyWalking) {
+        return PONY_SPEED_WALK;
+    } else if (state === EntityState.PonySprinting){
+        return PONY_SPEED_SPRINT;
+    } else {
+        return 0;
+    }
 }
 
 export function dirToVector(dir: number): Point {

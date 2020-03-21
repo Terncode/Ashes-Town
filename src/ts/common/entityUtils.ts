@@ -206,6 +206,10 @@ export function isPonyTrotting(entity: Entity) {
 	return getPonyState(entity.state) === EntityState.PonyTrotting;
 }
 
+export function isPonySprinting(entity: Entity) {
+    return getPonyState(entity.state) === EntityState.PonySprinting;
+}
+
 export function isPonySitting(entity: Entity) {
 	return getPonyState(entity.state) === EntityState.PonySitting;
 }
