@@ -1,3 +1,40 @@
+#### v1.13.2
+- Added 1 new mane
+- Added 1 new back mane
+- Added ability to get drinks on bowls from the shelf and the cabinet and place them on the tables in Saloon
+- Added ability to pick drinks on the saloon stand
+- Added grapebranch and grapebranch2 to give command
+- Added eyes, stabledoor, knife, gun, and dynamite emojis
+- Added tree branches that randomly spawn on main map
+- Added ability to get meat on tree branches
+- Added ability to cook raw meat using campfires
+- Added park location to main map
+- Added abandoned boats rental shack
+- Added statue of Equestrian General to the park
+- Added two zebra assault rifles
+- Added the ability to sprint by pressing <kbd>space</kbd>
+- Improved some of the sprites
+- Improved the Saloon and Main map
+- Improved Stable doors
+- Improved Harbor
+- Fixed jumpy battlesaddles and guns animations
+- Fixed one of the manes looking incorrectly when head was turned
+- Fixed croissant emoji not working
+- Fixed cave mushrooms clipping on players
+- Fixed give lantern, crystal and crystallantern not working
+- Fixed one of the front leg accessories having an unsued color
+- Fixed stablekitty head turning animation occasionally being jumpy
+- Fixed players spawning inside buildings in some occasions
+- Updated island house
+- Updated contributors and staff list
+- Updated water rock waves colors, reverted one water rock being replaced with a skull
+- Updated pier leg, boat wake, splash, boop splash water colors
+- Updated the big pine tree
+- Updated unable to load game message
+- Removed ears clipping on two helmets, improved ears clipping on two helmets
+- Removed xmas weapons box from Stable1
+- Removed unused colors for one of the back legs accessory
+
 #### v1.13.1
 - Added darker dirt to house tiles
 - Added light sprites to the CCTV cameras
