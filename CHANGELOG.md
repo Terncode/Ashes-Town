@@ -25,6 +25,8 @@
 - Fixed one of the front leg accessories having an unsued color
 - Fixed stablekitty head turning animation occasionally being jumpy
 - Fixed players spawning inside buildings in some occasions
+- Updated the day/night cycle to make nights last longer
+- Updated the sunset/sunrise colors
 - Updated island house
 - Updated contributors and staff list
 - Updated water rock waves colors, reverted one water rock being replaced with a skull
