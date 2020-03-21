@@ -179,7 +179,7 @@ export const CONTRIBUTORS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Updated the Velvet Remedy style mane',
+				title: 'Updated the Velvet Remedy style mane, mane #38, back mane #33, tail #36',
 				links: ['https://vk.com/tigovnuk']
 			},
 			{
