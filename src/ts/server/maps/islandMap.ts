@@ -62,7 +62,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.mmWallMiddle1(x + 1.375, y));
 		add(entities.mmWallDoorway(x + 2.78125, y));
 		add(entities.mmPillar1(x + 0.59375, y + 0.125));
-		add(entities.mmPillar2(x + 5.125, y + 0.200));
+		add(entities.mmPillar2(x + 5.125, y + 0.125));
 		add(entities.mmPillar3(x + 6.40625, y + 0.125));
 		add(entities.mmRoofRight(x + 5.71875, y + 0.542));
 		add(entities.mmRoofLeft(x - 0.1245, y + 0.542));
@@ -77,6 +77,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.lanternOn(130.46875, 15.25));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+
+		add(entities.collider3x3nofly(26, 20));
+		add(entities.collider3x3nofly(28.75, 20));
 
 		add(entities.collider1x1nofly(25.5, 19));
 		add(entities.collider3x1nofly(26.5, 19));
@@ -157,6 +160,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(47.00, 18.96));
 	add(entities.triggerBoat(45.5, 24.8)).interact = (_, client) => goToMap(world, client, '', 'harbor');
 	add(createSignWithText(43, 23.5, 'Return to land', `Hop on the boat to return to the mainland`));
+
+	add(entities.plankhole1(44.90625, 19.667));
+	add(entities.plankhole4(44.875, 22.667));
+	add(entities.plankhole3(41.25, 19.167));
+	add(entities.plankhole3(42.46875, 20.7084));
+
+	add(entities.collider05wide(44.65625, 19.917));
+	add(entities.collider05wide(45.21875, 19.917));
+	add(entities.collider05wide(45.8125, 19.917));
 
 	for (let y = 0; y < 10; y++) {
 		const minX = y < 5 ? 0 : 1;

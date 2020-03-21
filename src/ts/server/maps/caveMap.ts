@@ -1107,6 +1107,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.collider3x1nofly(8.5, 5.75));
 	add(entities.collider3x1nofly(11.28125, 5.875));
 
+	add(entities.collider3x3nofly(9.65625, 1.5));
+	add(entities.collider3x3nofly(3.5, 9.1875));
+	add(entities.collider3x3nofly(12.65625, 3.5));
+
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}

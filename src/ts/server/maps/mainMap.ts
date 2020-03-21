@@ -1942,6 +1942,17 @@ export function createMainMap(world: World): ServerMap {
 	const pierX = 0;
 	const pierY = 8 / tileHeight;
 
+	add(entities.collider05wide(6.625, 74.209));
+	add(entities.collider05wide(7.625, 74.209));
+	add(entities.collider05wide(7.875, 74.209));
+
+	add(entities.plankhole1(6.96875, 74));
+	add(entities.plankhole2(6.96875, 74.459));
+	add(entities.plankhole3(10.75, 72));
+	add(entities.plankhole3(4.625, 74.5));
+	add(entities.plankhole4(8.125, 71.9583));
+	add(entities.plankhole4(11.8125, 71.4583));
+
 	add(createSignWithText(pierX + 8.5, pierY + 71.1, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
@@ -2297,6 +2308,9 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(104, 36, 5);
 	addWoodenFence(105, 41, 3);
 
+	add(entities.plankhole4(110.8125, 37.084));
+	add(entities.plankhole3(111.34375, 38.084));
+
 	// north-east fields
 	addWoodenFence(116, 13, 9);
 	addWoodenFence(116, 13, 11, false, true, true);
@@ -2387,7 +2401,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(124.56, 11.67, 1));
 	addEntities(entities.tree5(121.00, 7.25, 2));
 	addEntities(entities.tree4(114.47, 21.38, 0));
-	addEntities(entities.tree4(136.50, 5.79, 1));
+	addEntities(entities.pine5(127.46875, 4.5, 0));
 	addEntities(entities.tree4(138.53, 4.04, 2));
 	addEntities(entities.tree4(140.72, 9.58, 0));
 	addEntities(entities.tree4(138.22, 25.13, 1));
@@ -2757,20 +2771,19 @@ export function createMainMap(world: World): ServerMap {
 		entity.boop = (client) => {
 			if (client.pony.options!.hold === entities.stick1empty.type) {
 				holdItem(client.pony, entities.stick1meat1.type);
-			} else if	(client.pony.options!.hold === entities.stick1meat2.type) {
-				holdItem(client.pony, entities.stick1meat1.type);
+			} else if	(client.pony.options!.hold === entities.stick2empty.type) {
+				holdItem(client.pony, entities.stick2meat1.type);
 			}
 
 			entity.interact = (_, client) => {
 				if (client.pony.options!.hold === entities.stick1empty.type) {
 					holdItem(client.pony, entities.stick1meat1.type);
-				} else if	(client.pony.options!.hold === entities.stick1meat2.type) {
-					holdItem(client.pony, entities.stick1meat1.type);
+				} else if	(client.pony.options!.hold === entities.stick2empty.type) {
+					holdItem(client.pony, entities.stick2meat1.type);
 				}
 	}
 }
 	};
-addHam(30,108);
 	const addCampfire = (x: number, y: number) => {
 		add(entities.campfire(x, y)).interact = (_, client) => {
 			if (client.pony.options!.hold === entities.stick1meat1.type) {
@@ -2790,34 +2803,28 @@ const addCampfireHam = (x: number, y: number) => {
 };
 
 
-	add(entities.campfire(34, 7));
-	add(entities.campfire(80, 17.125));
-	add(entities.campfire(127, 92));
+	addCampfire(34, 7);
+	addCampfire(80, 17.125);
+	addCampfire(127, 92);
 
 	addCampfireHam(27.5, 108);
 
 	add(entities.campfire(24.5, 132));
 
-	add(entities.campfire(52.5, 139.5));
-	add(entities.campfiresticks(52.5, 139.125));
-	add(entities.campfiresticksham(52.90625, 139.20833333333334));
+	addCampfireHam(52.5, 139.5);
 	add(entities.benchSeat(52.5, 137));
 	add(entities.benchSeat(52.5, 140.5));
 
-	add(entities.campfire(67, 105));
-	add(entities.campfire(84.5, 85));
-	add(entities.campfire(76, 52));
-	add(entities.campfire(39.75, 35));
+	addCampfire(67, 105);
+	addCampfire(84.5, 85);
+	addCampfire(76, 52);
+	addCampfire(39.75, 35);
 
-	add(entities.campfire(155, 143));
-	add(entities.campfiresticks(154.95, 142.5));
-	add(entities.campfiresticksham(155.4, 142.6));
+	addCampfireHam(155, 143);
 	add(entities.tenMm(158.6, 120.5));
 	add(entities.shells7(158.25, 120.5));
 
-	add(entities.campfire(143.375, 14.675));
-	add(entities.campfiresticks(143.34, 14.6));
-	add(entities.campfiresticksham(143.75, 14.7));
+	addCampfireHam(143.375, 14.675);
 
 	add(entities.campfireOff(159, 121));
 	add(entities.deadPony(159.1, 120.2));
@@ -2925,6 +2932,9 @@ const addCampfireHam = (x: number, y: number) => {
 	}
 	saloon(31.375, 69.5);
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
+	add(entities.collider3x3nofly(32.25, 66));
+	add(entities.collider3x3nofly(36, 66));
+	add(entities.collider3x3nofly(38, 66));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
@@ -3427,11 +3437,6 @@ const addCampfireHam = (x: number, y: number) => {
 		//add(entities.winebarrel1(57.5, 120));
 		//add(entities.winebarrel2(60, 120));
 
-		add(entities.statueluna(90, 20));
-		add(entities.statuelunapieces1(90, 20));
-		add(entities.statuelunapieces2(90, 20));
-		add(entities.statuelunapieces3(90, 20));
-		add(entities.statuelunapieces3(90, 20));
 
 
 		const boxOfTests = add(entities.boxTests(66, 125));
@@ -3507,6 +3512,9 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.mmVines2Tall(x + 0.78125, y + 0.209));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
+
+		add(entities.collider3x3nofly(129, 12));
+		add(entities.collider3x3nofly(131, 12));
 
 		add(entities.collider1x1nofly(128, 11));
 		add(entities.collider3x1nofly(129, 11));
@@ -3818,6 +3826,9 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider1x3nofly(7.5, 53));
 	add(entities.collider1x3nofly(13, 53));
 	add(entities.collider1x1nofly(13, 55.25));
+	add(entities.collider3x3nofly(8, 54));
+	add(entities.collider3x3nofly(8, 55));
+	add(entities.collider3x3nofly(10, 55));
 
 	//park
 	add(entities.largeLeafedBush1(85.59375, 115.459));

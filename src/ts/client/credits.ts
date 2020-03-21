@@ -16,6 +16,17 @@ export interface Contributors {
 	contributors: Contributor[];
 }
 
+export interface OGContributor {
+	name: string;
+	title?: string;
+	links?: string[];
+}
+
+export interface OGContributors {
+	group: string;
+	OGcontributors: OGContributor[];
+}
+
 // The Team
 export const CREDITS: Credit[] = [
 	// example:
@@ -33,7 +44,7 @@ export const CREDITS: Credit[] = [
 	},
 	{
 		name: '3aHo3a',
-		title: 'Artist / Owner',
+		title: 'Artist / Programmer / Owner',
 		avatarIndex: 3,
 		links: ['https://twitter.com/imnuclearimwild']
 	},
@@ -50,15 +61,9 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/makebazebra']
 	},
 	{
-		name: 'Suri Moon',
-		title: 'Artist',
-		avatarIndex: 5,
-		links: ['https://twitter.com/SuriTheMoon']
-	},
-	{
 	name: '3eLEHblN',
 	title: 'Artist',
-	avatarIndex: 7	,
+	avatarIndex: 6	,
 	links: ['https://vk.com/3elehbly']
 	},
 	{
@@ -70,15 +75,15 @@ export const CREDITS: Credit[] = [
 	{
 		name: 'Sunberry',
 		title: 'Moderator',
-		avatarIndex: 6,
+		avatarIndex: 5,
 		links: []
 	}
 ];
 
-export const CONTRIBUTORS: Contributors[] = [
+export const OGCONTRIBUTORS: OGContributors[] = [
 	{
 		group: 'Programmers',
-		contributors: [
+		OGcontributors: [
 			{ 
 				name: 'Stubenhocker',
 				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
@@ -90,6 +95,60 @@ export const CONTRIBUTORS: Contributors[] = [
 			},
 		],
 	},
+	{
+		group: 'PT Programmers',
+		OGcontributors: [
+			{
+				name: 'Industrialice',
+				title: 'Let us have body patterns and continually provides us with fixes and updates <3'
+			},
+		],
+	},
+	{
+		group: 'PT Artists',
+		OGcontributors: [
+			{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
+			{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },
+			{ name: 'Goodly', links: ['https://www.deviantart.com/goodlyay'] },
+			{ name: 'TioRafaJP', links: ['https://www.deviantart.com/tiorafajp', 'https://www.youtube.com/user/RafaelJP2'] },
+			{ name: 'ShareMyShipment', links: ['https://www.deviantart.com/sharemyshipment'] },
+			{ name: 'Velenor' },
+			{ name: 'Meno', links: ['https://twitter.com/menojar', 'https://www.deviantart.com/menojar'] },
+			{ name: 'OtakuAP', links: ['https://www.deviantart.com/otakuap'] },
+			{ name: 'Disastral' },
+			{ name: 'CyberPon3', links: ['https://twitter.com/CyberPon3'] },
+			{ name: 'Paulpeoples', links: ['https://www.deviantart.com/paulpeopless'] },
+			{ name: 'Velvet-Frost', links: ['https://www.deviantart.com/velvet-frost'] },
+			{ name: 'Jet7Wave', links: ['https://www.deviantart.com/jetwave'] },
+			{ name: 'Lalieri', links: ['https://lalieri.tumblr.com/'] },
+			{ name: 'Ruef-bae', links: ['https://www.deviantart.com/ruef-bae'] },
+			{ name: 'Alchemist3rd' },
+			{ name: 'Firecracker' },
+			{ name: 'ZippySqrl', links: ['https://www.deviantart.com/zippysqrl'] },
+			{ name: 'Karnel333' },
+			{ name: 'Wellfugzee' },
+			{ name: 'ScribblesHeart', links: ['https://www.deviantart.com/scribblesdesu'] },
+			{ name: 'dsp2003', links: ['https://dsp2003.tumblr.com/', 'http://www.deviantart.com/dsp2003'] },
+			{ name: 'MysticBlare', links: ['https://twitter.com/MysticBlare'] },
+			{ name: 'Towmacow Waffles', links: ['https://www.deviantart.com/towmacowwaffles'] },
+			{ name: 'OrchidPony', links: ['https://www.deviantart.com/orchidpony'] },
+			{ name: 'Cherry Cerise', links: ['https://www.deviantart.com/cherryceriseart'] },
+			{ name: 'RADIOstations', links: ['https://twitter.com/stagbeeble'] },
+			{ name: 'Ultimate Fluff' },
+			{ name: 'SC', links: ['https://0somecunt0.tumblr.com/tagged/sfw'] },
+			{ name: 'SailorDolpin', links: ['https://vk.com/id324582699'] },
+			{ name: 'Deeraw', links: ['https://www.deviantart.com/deerdraw', 'https://twitter.com/TheOnlyDeeraw'] },
+			{ name: 'Aviivix' },
+			{ name: 'SnowFl8keAnge1' },
+		],
+	},
+];
+
+
+
+
+
+export const CONTRIBUTORS: Contributors[] = [
 	{
 		group: 'Artists',
 		contributors: [
@@ -116,7 +175,7 @@ export const CONTRIBUTORS: Contributors[] = [
 			},
 			{
 				name: 'Nova',
-				title: 'Made the guns',
+				title: 'Past team member. Made the mouth held guns',
 			},
 			{
 				name: 'Lina Restr',
@@ -153,53 +212,31 @@ export const CONTRIBUTORS: Contributors[] = [
 				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
 				links: ['https://www.instagram.com/phoneyogurt/']
 			},
-		],
-	},
-	{
-		group: 'PT Programmers',
-		contributors: [
+			{
+				name: 'Suri Moon',
+				title: 'Past team member',
+				links: ['https://twitter.com/SuriTheMoon/']
+			},
 			{ 
-				name: 'Industrialice',
-				title: 'Let us have body patterns and continually provides us with fixes and updates <3'
+				name: 'Марк Евсеев',
+				title: 'Idea and sprites for bottles being placed on holdable bowls',
+				links: ['https://vk.com/evseevmarksh']
+			},
+			{
+				name: 'Media Smile',
+				title: 'Improved bench sprites',
+				links: ['https://vk.com/medich666']
 			},
 		],
 	},
 	{
-		group: 'PT Artists',
+		group: 'Programmers',
 		contributors: [
-			{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
-			{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },
-			{ name: 'Goodly', links: ['https://www.deviantart.com/goodlyay'] },
-			{ name: 'TioRafaJP', links: ['https://www.deviantart.com/tiorafajp', 'https://www.youtube.com/user/RafaelJP2'] },
-			{ name: 'ShareMyShipment', links: ['https://www.deviantart.com/sharemyshipment'] },
-			{ name: 'Velenor' },
-			{ name: 'Meno', links: ['https://twitter.com/menojar', 'https://www.deviantart.com/menojar'] },
-			{ name: 'OtakuAP', links: ['https://www.deviantart.com/otakuap'] },
-			{ name: 'Disastral' },
-			{ name: 'CyberPon3', links: ['https://twitter.com/CyberPon3'] },
-			{ name: 'Paulpeoples', links: ['https://www.deviantart.com/paulpeopless'] },
-			{ name: 'Velvet-Frost', links: ['https://www.deviantart.com/velvet-frost'] },
-			{ name: 'Jet7Wave', links: ['https://www.deviantart.com/jetwave'] },
-			{ name: 'Lalieri', links: ['https://lalieri.tumblr.com/'] },
-			{ name: 'Ruef-bae', links: ['https://www.deviantart.com/ruef-bae'] },
-			{ name: 'Alchemist3rd' },
-			{ name: 'Firecracker' },
-			{ name: 'ZippySqrl', links: ['https://www.deviantart.com/zippysqrl'] },
-			{ name: 'Karnel333' },
-			{ name: 'Wellfugzee' },
-			{ name: 'ScribblesHeart', links: ['https://www.deviantart.com/scribblesdesu'] },
-			{ name: 'dsp2003', links: ['https://dsp2003.tumblr.com/', 'http://www.deviantart.com/dsp2003'] },
-			{ name: 'MysticBlare', links: ['https://twitter.com/MysticBlare'] },
-			{ name: 'Towmacow Waffles', links: ['https://www.deviantart.com/towmacowwaffles'] },
-			{ name: 'OrchidPony', links: ['https://www.deviantart.com/orchidpony'] },
-			{ name: 'Cherry Cerise', links: ['https://www.deviantart.com/cherryceriseart'] },
-			{ name: 'RADIOstations', links: ['https://twitter.com/stagbeeble'] },
-			{ name: 'Ultimate Fluff' },
-			{ name: 'SC', links: ['https://0somecunt0.tumblr.com/tagged/sfw'] },
-			{ name: 'SailorDolpin', links: ['https://vk.com/id324582699'] },
-			{ name: 'Deeraw', links: ['https://www.deviantart.com/deerdraw', 'https://twitter.com/TheOnlyDeeraw'] },
-			{ name: 'Aviivix' },
-			{ name: 'SnowFl8keAnge1' },
+			{
+				name: 'aaaaaaaaaa',
+				title: 'aaaaaaaaaaaaaaaa',
+				links: ['https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']
+			},
 		],
 	},
 ];

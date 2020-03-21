@@ -125,7 +125,139 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
 
+	//stable door
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
+
+const addInteract = (x: number, y: number) => {
+
+	const drink = add(entities.salooninteractible(x, y));
+	const bottle1 = add(entities.bottle1(x, y));
+	const bottle2 = add(entities.bottle2(x, y));
+	const whiskey1 = add(entities.whiskey1(x, y));
+	const vodka1 = add(entities.vodka1(x, y));
+	const sparklecola1 = add(entities.sparklecola1(x, y));
+	remove(bottle1);
+	remove(bottle2);
+	remove(whiskey1);
+	remove(vodka1);
+	remove(sparklecola1);
+
+	drink.interact = (_, client) => {
+		if (client.pony.options!.hold === entities.whiskey1.type) {
+			add(bottle1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlbottle1.type) {
+			add(bottle1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+			add(bottle2);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+			add(whiskey1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+			add(vodka1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+			add(sparklecola1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		}
+	}
+	bottle1.interact = (_, client) => {
+			remove(bottle1);
+			holdItem(client.pony, entities.bottle1.type);
+			add(drink);
+	}
+	bottle2.interact = (_, client) => {
+		remove(bottle2);
+		holdItem(client.pony, entities.bottle1.type);
+		add(drink);
+	}
+	whiskey1.interact = (_, client) => {
+	remove(whiskey1);
+	holdItem(client.pony, entities.whiskey1.type);
+	add(drink);
+	}
+	vodka1.interact = (_, client) => {
+	remove(vodka1);
+	holdItem(client.pony, entities.vodka1.type);
+	add(drink);
+	}
+	sparklecola1.interact = (_, client) => {
+	remove(sparklecola1);
+	holdItem(client.pony, entities.sparklecola1.type);
+	add(drink);
+	}
+}
+addInteract(52.5, 23.25);
+addInteract(52.5, 24.5);
+
+add(entities.salooncabinet1 (50, 23.67));
+add(entities.cabinetglass2 (50, 23.709));
+add(entities.saloontablesquare(53, 23));
+
+
+function CHEATER(_: any, client: IClient) {
+	if (client.account.state && client.account.state.caps) {
+		let count = 0;
+		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) + 1));
+		saySystem(client, `${count}\n${count}\n${count}`);
+	}
+}
+
+const addCHEATER = (x: number, y: number) => {
+	add(createSign(x, y, 'MONEY MONEY MONEY MONEY MONEY', CHEATER, entities.signDonate));
+}
+addCHEATER(45, 27);
+
+function donateCaps(_: any, client: IClient) {
+	if (client.account.state && client.account.state.caps) {
+		let count = 0;
+		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) - 1));
+		saySystem(client, `Bought EGG for 1 cap\n🍀 Caps left: ${count}`);
+		holdItem(client.pony, entities.egg.type);
+	}
+}
+
+
+
+
+//Overmare
+const addNPC = (x: number, y: number) => {
+	const entity = add(entities.shopkeeper(x, y));
+	let delay = 5;
+	entity.interact = donateCaps;
+
+	entity.serverUpdate = delta => {
+		delay -= delta;
+
+		if (delay < 0) {
+			const rand = Math.random();
+
+			if (rand < 0.1) {
+				sayToAll(entity, 'Khajit has wares, if you have coin.', 'coin', MessageType.System, {});
+				delay = random(2, 4, true);
+			} else if (rand < 0.2) {
+				sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'money', MessageType.System, {});
+				delay = random(2, 4, true);
+			} else {
+				delay = random(1, 3, true);
+			}
+		}
+	};
+};
+addNPC(39.84375, 25.25);
+add(entities.bench1 (39.75, 26));
+add(entities.egg (39.25, 26.5));
+add(entities.egg (39.75, 26.25));
+add(entities.egg (40.25, 26.35));
 
 	if (isAutumn) {
 

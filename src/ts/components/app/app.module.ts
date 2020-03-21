@@ -14,6 +14,7 @@ import { App } from './app';
 import { Home } from './home/home';
 import { Help } from './help/help';
 import { About } from './about/about';
+import { Contributors } from './contributors/contributors';
 import { Account } from './account/account';
 import { Character } from './character/character';
 import { EditorBox } from './editor-box/editor-box';
@@ -28,6 +29,7 @@ export const routes: Routes = [
 	{ path: 'help', component: Help },
 	{ path: 'about', component: About },
 	{ path: 'account', component: Account, canActivate: [AuthGuard] },
+	{ path: 'contributors', component: Contributors},
 	{ path: 'character', component: Character, canActivate: [AuthGuard] },
 	{ path: '**', redirectTo: '/', pathMatch: 'full' },
 ];
@@ -51,6 +53,7 @@ export const routes: Routes = [
 		Home,
 		Help,
 		About,
+		Contributors,
 		Account,
 		Character,
 		EditorBox,

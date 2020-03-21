@@ -1,0 +1,24 @@
+h1(focusTitle) Contributors
+
+.row.text-large
+
+	
+		.col-lg-7
+		p A list of people who have helped to improve the game with their amazing contributions!
+		hr
+		
+		.col-mg-7
+		div(*ngFor="let g of contributors")
+			h3 {{g.group}}
+			p(*ngFor="let c of g.contributors")
+				strong {{c.name}}
+				span(*ngIf="c.links")
+					|  - 
+					site-links([links]="c.links")
+				br
+				b.text-muted {{c.title}}
+			hr
+		
+
+.text-center.text-muted
+	.tinyface

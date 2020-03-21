@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
+import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
@@ -8,7 +9,8 @@ import { WallController } from '../controllers';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { give } from '../controllerUtils';
+import { give, createSign } from '../controllerUtils';
+import { holdItem } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
@@ -76,6 +78,129 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloonsofa2(22.09375, 12.042));
 	add(entities.saloonsofa3(22.09375, 15.125)); */
 
+	//aaaaaaaaaaaaaaaa
+
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+
+const addInteract = (x: number, y: number) => {
+
+	const drink = add(entities.salooninteractible(x, y));
+	const bottle1 = add(entities.bottle1(x, y));
+	const bottle2 = add(entities.bottle2(x, y));
+	const whiskey1 = add(entities.whiskey1(x, y));
+	const vodka1 = add(entities.vodka1(x, y));
+	const sparklecola1 = add(entities.sparklecola1(x, y));
+	remove(bottle1);
+	remove(bottle2);
+	remove(whiskey1);
+	remove(vodka1);
+	remove(sparklecola1);
+
+	drink.interact = (_, client) => {
+		if (client.pony.options!.hold === entities.whiskey1.type) {
+			add(bottle1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlbottle1.type) {
+			add(bottle1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+			add(bottle2);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+			add(whiskey1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+			add(vodka1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+			add(sparklecola1);
+			remove(drink);
+			holdItem(client.pony, entities.bowlempty.type);
+		}
+	}
+	bottle1.interact = (_, client) => {
+			remove(bottle1);
+			holdItem(client.pony, entities.bottle1.type);
+			add(drink);
+	}
+	bottle2.interact = (_, client) => {
+		remove(bottle2);
+		holdItem(client.pony, entities.bottle1.type);
+		add(drink);
+	}
+	whiskey1.interact = (_, client) => {
+	remove(whiskey1);
+	holdItem(client.pony, entities.whiskey1.type);
+	add(drink);
+	}
+	vodka1.interact = (_, client) => {
+	remove(vodka1);
+	holdItem(client.pony, entities.vodka1.type);
+	add(drink);
+	}
+	sparklecola1.interact = (_, client) => {
+	remove(sparklecola1);
+	holdItem(client.pony, entities.sparklecola1.type);
+	add(drink);
+	}
+}
+addInteract(12.625, 3.25);
+addInteract(12.625, 4);
+addInteract(12.625, 4.75);
+addInteract(13.5625, 3.25);
+addInteract(13.5625, 4);
+addInteract(13.5625, 4.75);
+
+addInteract(21.125, 3.25);
+addInteract(21.125, 4);
+addInteract(21.125, 4.75);
+addInteract(22.0625, 3.25);
+addInteract(22.0625, 4);
+addInteract(22.0625, 4.75);
+
+addInteract(1.9375, 13.458);
+addInteract(1.9375, 14.167);
+addInteract(1.9375, 14.875);
+addInteract(2.875, 13.458);
+addInteract(2.875, 14.167);
+addInteract(2.875, 14.875);
+
+addInteract(10.625, 13.458);
+addInteract(10.625, 14.167);
+addInteract(10.625, 14.875);
+addInteract(11.5625, 13.458);
+addInteract(11.5625, 14.167);
+addInteract(11.5625, 14.875);
+
+
+addInteract(13.5, 8.625);
+addInteract(13.0625, 9.04166666666667);
+addInteract(13.96875, 9.04166666666667);
+addInteract(13.5, 9.375);
+
+addInteract(21, 12.125);
+addInteract(20.5625, 12.5416666666667);
+addInteract(21.46875, 12.5416666666667);
+addInteract(21, 12.875);
+
+addInteract(19, 8);
+addInteract(18.5625, 8.41666666666667);
+addInteract(19.46875, 8.41666666666667);
+addInteract(19, 8.75);
+
+addInteract(6.75, 11);
+addInteract(6.3125, 11.4166666666667);
+addInteract(7.21875, 11.4166666666667);
+addInteract(6.75, 11.75);
+
+//aaaaaaaaaaaaaaaaa
+
 	add(entities.lanternOnWall(9, 3.25));
 
 	add(entities.saloonstool2(2.5, 5.75));
@@ -89,14 +214,14 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.saloontablerounded(6.75, 11));
 	add(entities.saloontablerounded(19, 8));
 	add(entities.saloontablerounded(21, 12.125));
-	add(entities.saloonstool1(19.75, 12.5));
+	add(entities.saloonstool1(19.65625, 12.5));
 	add(entities.saloonstool1(21, 13.625));
-	add(entities.saloonstool1(22.21875, 12.5));
+	add(entities.saloonstool1(22.3125, 12.5));
 	add(entities.saloonstool1(21, 11.25));
 	add(entities.saloontablerounded(13.5, 8.625));
-	add(entities.saloonstool1(12.25, 9));
+	add(entities.saloonstool1(12.15625, 9));
 	add(entities.saloonstool1(13.5, 10.125));
-	add(entities.saloonstool1(14.78125, 9));
+	add(entities.saloonstool1(14.8125, 9));
 	add(entities.saloonstool1(13.5, 7.75));
 
 	add(entities.saloongun(13.15625, 3.209));
@@ -140,6 +265,19 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.whiskey1Tall(5.125, 3.292));
 	add(entities.bottle2Tall(2.59375, 3.25));
 
+	const alcohol = [
+		entities.bowlbottle1, entities.bowlbottle2, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlsparklecola1,
+	].map(e => e.type);
+
+	add(createSign(0.8125, 0.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
+	add(createSign(3.8125, 0.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider2x1interactable));
+	add(createSign(0.8125, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
+	add(createSign(3.8125, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider2x1interactable));
+	//add(entities.collider3x1nofly(0.8125, 0.125)).interact = give(client.pony, sample(alcohol);
+	//add(entities.collider2x1nofly(3.8125, 6.125)).interact = giveAlcohol;
+	//add(entities.collider3x1nofly(0.8125, 1.125)).interact = giveAlcohol;
+	//add(entities.collider2x1nofly(3.8125, 1.125)).interact = giveAlcohol;
+
 	add(entities.bottle2Tall2(1.375, 3.25));
 	add(entities.bottle1Tall2(1.6875, 3.25));
 	add(entities.whiskey1Tall2(2.15625, 3.292));
@@ -148,30 +286,6 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	add(entities.whiskey1Tall2(4.28125, 3.292));
 	add(entities.vodkaTall2(4.53125, 3.25));
 	add(entities.sparkleCola1Tall2(5.09375, 3.25));
-
-	add(entities.sparklecola1(6.25, 11.375)).interact = give(entities.sparklecola1.type);
-	add(entities.sparklecola1(11.8125, 15.125)).interact = give(entities.sparklecola1.type);
-	add(entities.sparklecola1(13.9375, 8.75)).interact = give(entities.sparklecola1.type);
-	add(entities.sparklecola1(21.75, 4.5)).interact = give(entities.sparklecola1.type);
-	add(entities.bottle1(3.125, 15)).interact = give(entities.bottle1.type);
-	add(entities.bottle1(6.9375, 11.625)).interact = give(entities.bottle1.type);
-	add(entities.bottle1(13.5625, 9.375)).interact = give(entities.bottle1.type);
-	add(entities.bottle1(12.40625, 4.75)).interact = give(entities.bottle1.type);
-	add(entities.bottle1(18.5625, 8.125)).interact = give(entities.bottle1.type);
-	add(entities.bottle1(21.5, 12.375)).interact = give(entities.bottle1.type);
-	add(entities.bottle2(10.40625, 13.875)).interact = give(entities.bottle2.type);
-	add(entities.bottle2(12.4375, 3.375)).interact = give(entities.bottle2.type);
-	add(entities.bottle2(22.125, 4.625)).interact = give(entities.bottle2.type);;
-	add(entities.bottle2(20.53125, 12.4583333333333)).interact = give(entities.bottle2.type);
-	add(entities.whiskey1(1.6875, 14.375)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(3.0625, 13.625)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(13.8125, 3.625)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(12.96875, 8.875)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(22.15625, 3.5)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(19.375, 8.625)).interact = give(entities.whiskey1.type);
-	add(entities.whiskey1(21, 12.875)).interact = give(entities.whiskey1.type);
-	add(entities.vodka1(11.8125, 14.0416666666667)).interact = give(entities.vodka1.type);
-	add(entities.vodka1(18.71875, 8.70833333333333)).interact = give(entities.vodka1.type);
 
 	add(entities.sparkleCola1Tall(2.25, 6.125)).interact = give(entities.sparklecola1.type);
 	add(entities.sparkleCola1Tall(9.4375, 4.5)).interact = give(entities.sparklecola1.type);

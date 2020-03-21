@@ -45,11 +45,11 @@ h1(focusTitle) About
 					em avatars by #[a.text-muted(href="link") Name]
 		hr
 		
-		h2 Contributors
+		h2 Original PonyTown Contributors
 
-		div(*ngFor="let g of contributors")
+		div(*ngFor="let g of OGcontributors")
 			h3 {{g.group}}
-			p(*ngFor="let c of g.contributors")
+			p(*ngFor="let c of g.OGcontributors")
 				strong {{c.name}}
 				span(*ngIf="c.links")
 					|  - 
