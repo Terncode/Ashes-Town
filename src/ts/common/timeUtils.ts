@@ -3,8 +3,8 @@ import { WHITE, SHADOW_COLOR, BLACK } from './colors';
 import { MINUTE } from './constants';
 import { Season } from './interfaces';
 
-const DAY_START = 4.75; // 04:45
-const DAY_END = 20.25; // 20:15
+const DAY_START = 5.75; // 05:45
+const DAY_END = 18.25; // 18:15
 const SUN_EASE = 1.5; // 01:30
 const SUN_HALF = SUN_EASE / 2;
 const SUN_GAP = SUN_EASE / 4;
@@ -55,11 +55,11 @@ export interface LightData {
 }
 
 export function createLightData(season: Season): LightData {
-	const lightDay = WHITE;
+	const lightDay = 0xfff5edff;
 	//const lightNight = season === Season.Winter ? 0x253f76ff : 0x2b3374ff;
 	const lightNight = season === Season.Winter ? 0x1a2e5aff : 0x1e2458ff;
 
-	const sunrise1 = 0x853d7dff;
+	const sunrise1 = 0x853d67ff;
 	const sunrise2 = 0xc96161ff;
 	const sunrise3 = 0xeeb7a0ff;
 
