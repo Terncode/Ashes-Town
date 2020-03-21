@@ -1988,8 +1988,8 @@ export const bowlvodka1 = collectable(n('bowlvodka1'), sprites.drinks_bowl_vodka
 export const bowlempty = collectable(n('bowlempty'), sprites.drinks_bowl, 0, mixPickable(23, 45));
 
 export const salooninteractible = doodad(n('salooninteractible'), sprites.drinks_saloon_empty, 0, 0, 0, 
-mixFlags(EntityFlags.Interactive),
-mixInteract(-9, -15, 18, 16, 2));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-9, -15, 18, 16, 3));
 
 export const sparkleCola1Tall = doodad(n('sparkleCola1Tall'), sprites.drinks_sparklecola1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 15, 2));
 export const whiskey1Tall = doodad(n('whiskey1Tall'), sprites.drinks_whiskey1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 13, 2));

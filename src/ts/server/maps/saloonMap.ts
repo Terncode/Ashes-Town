@@ -150,32 +150,32 @@ const addInteract = (x: number, y: number) => {
 		add(drink);
 	}
 }
-addInteract(12.625, 3.25);
+addInteract(12.725, 3.25);
 addInteract(12.625, 4);
-addInteract(12.625, 4.75);
+addInteract(12.525, 4.75);
 addInteract(13.5625, 3.25);
-addInteract(13.5625, 4);
-addInteract(13.5625, 4.75);
+addInteract(13.4625, 4);
+addInteract(13.5125, 4.75);
 
-addInteract(21.125, 3.25);
-addInteract(21.125, 4);
+addInteract(21.175, 3.25);
+addInteract(21.225, 4);
 addInteract(21.125, 4.75);
 addInteract(22.0625, 3.25);
 addInteract(22.0625, 4);
 addInteract(22.0625, 4.75);
 
 addInteract(1.9375, 13.458);
-addInteract(1.9375, 14.167);
-addInteract(1.9375, 14.875);
+addInteract(1.8375, 14.167);
+addInteract(1.91, 14.875);
 addInteract(2.875, 13.458);
-addInteract(2.875, 14.167);
-addInteract(2.875, 14.875);
+addInteract(2.975, 14.167);
+addInteract(2.82, 14.875);
 
 addInteract(10.625, 13.458);
-addInteract(10.625, 14.167);
-addInteract(10.625, 14.875);
-addInteract(11.5625, 13.458);
-addInteract(11.5625, 14.167);
+addInteract(10.725, 14.167);
+addInteract(10.575, 14.875);
+addInteract(11.6625, 13.458);
+addInteract(11.5225, 14.167);
 addInteract(11.5625, 14.875);
 
 
