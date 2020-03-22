@@ -1,6 +1,7 @@
 #### v1.13.2
 - Added 1 new mane
 - Added 1 new back mane
+- Added 1 new tail
 - Added ability to get drinks on bowls from the shelf and the cabinet and place them on the tables in Saloon
 - Added ability to pick drinks on the saloon stand
 - Added grapebranch and grapebranch2 to give command
