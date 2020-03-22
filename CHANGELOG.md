@@ -1,3 +1,10 @@
+#### v1.13.3
+- Added the ability for mobile users to sprint
+- Updated the help page
+- Fixed the colliders on the abandoned boats rental shack
+- Fixed one tree's shadow clipping over the cliff
+- Fixed some layering issues with the new house
+
 #### v1.13.2
 - Added 1 new mane
 - Added 1 new back mane
