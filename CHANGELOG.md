@@ -34,6 +34,7 @@
 - Updated pier leg, boat wake, splash, boop splash water colors
 - Updated the big pine tree
 - Updated unable to load game message
+- Updated link colors on the main site
 - Removed ears clipping on two helmets, improved ears clipping on two helmets
 - Removed xmas weapons box from Stable1
 - Removed unused colors for one of the back legs accessory
