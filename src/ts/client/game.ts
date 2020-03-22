@@ -130,11 +130,17 @@ function integerPixelRatio() {
 
 function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean) {
     const len = lengthOfXY(x, y);
-    const walk = len < 0.5 || walkKey;
-    const sprint = sprintKey;
-    return (x || y) ? (sprint ? EntityState.PonySprinting 
-        : walk ? EntityState.PonyWalking
-        : EntityState.PonyTrotting) : EntityState.None;
+    const walk = len < 0.4 || walkKey;
+
+	if (isMobile) {
+		const sprint = len > 0.9;
+
+		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
+	} else {
+		const sprint = sprintKey;
+
+		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
+	}
 }
 
 export const actionButtons: { dirty: boolean; draw(): void; }[] = [];
