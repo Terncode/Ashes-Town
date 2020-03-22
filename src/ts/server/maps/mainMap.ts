@@ -2077,7 +2077,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush1(32.53, 24.25));
 	add(entities.largeLeafedBush2(33.47, 24.54));
 	add(entities.largeLeafedBush1(25.19, 19.13));
-	add(entities.largeLeafedBush1(15.5, 49));
+	add(entities.largeLeafedBush1(15, 48));
 	add(entities.largeLeafedBush2(11.09, 11.71));
 	add(entities.largeLeafedBush1(11.81, 12.63));
 	add(entities.largeLeafedBush2(23.72, 7.42));
@@ -2333,7 +2333,7 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(16, 76, 3);
 
 	// north hills
-	addEntities(entities.tree(15.06, 48.38, 0));
+	addEntities(entities.tree(15.44, 47.38, 0));
 	addEntities(entities.tree(12.25, 44.21, 1 + 8));
 	addEntities(entities.tree5(29.50, 41.29, 2));
 	addEntities(entities.tree5(24.88, 37.67, 0));
@@ -3509,7 +3509,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.mmWindow(x + 1.09375, y + 0.042));
 		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
 		add(entities.mmVines1(x + 5.65625, y + 0.042));
-		add(entities.mmVines2Tall(x + 0.78125, y + 0.209));
+		add(entities.mmVines2Tall(x + 0.78125, y + 0.13));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
 
@@ -3826,9 +3826,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider1x3nofly(7.5, 53));
 	add(entities.collider1x3nofly(13, 53));
 	add(entities.collider1x1nofly(13, 55.25));
-	add(entities.collider3x3nofly(8, 54));
-	add(entities.collider3x3nofly(8, 55));
-	add(entities.collider3x3nofly(10, 55));
 
 	//park
 	add(entities.largeLeafedBush1(85.59375, 115.459));
