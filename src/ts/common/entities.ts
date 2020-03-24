@@ -4452,7 +4452,7 @@ export const saloonsofaback = doodad(n('saloonsofaback'), sprites.testing5_sofab
 export const saloonstool1 = doodad(n('saloonstool1'), sprites.saloon_stool1, 12, 10, 0, mixFlags(EntityFlags.StaticY));
 export const saloonstool2 = doodad(n('saloonstool2'), sprites.saloon_stool2, 12, 10, 0, mixFlags(EntityFlags.StaticY));
 export const saloontablerounded = doodad(n('saloontablerounded'), sprites.saloon_tableround, 23, 10, 0, mixColliderRounded(-21, 5, 42, 28, 5, false), mixFlags(EntityFlags.StaticY));
-export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 62, 68, false), mixFlags(EntityFlags.StaticY));
+export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 62, 68, true), mixFlags(EntityFlags.StaticY));
 export const saloonpiano = doodad(n('saloonpiano'), sprites.saloon_piano, 28, 65, 0, mixColliderRect(-34, -20, 72, 21, true), mixFlags(EntityFlags.StaticY));
 
 //statues
