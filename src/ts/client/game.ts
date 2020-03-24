@@ -129,10 +129,11 @@ function integerPixelRatio() {
 }
 
 function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean) {
+	const input = new InputManager();
     const len = lengthOfXY(x, y);
     const walk = len < 0.4 || walkKey;
 
-	if (isMobile) {
+	if (input.usingTouch || input.isPressed(Key.TOUCH)) {
 		const sprint = len > 0.9;
 
 		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
