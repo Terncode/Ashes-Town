@@ -2931,7 +2931,7 @@ const addCampfireHam = (x: number, y: number) => {
 		lockTile(map, x + 10, y + 1);
 	}
 	saloon(31.375, 69.5);
-	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloonSpawn', 'saloonMain');
+	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 	add(entities.collider3x3nofly(32.25, 66));
 	add(entities.collider3x3nofly(36, 66));
 	add(entities.collider3x3nofly(38, 66));

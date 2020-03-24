@@ -950,7 +950,7 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'copyMainMap':
 				map = createCopyMainMap(world);
 				break;
-			case 'saloonSpawn':
+			case 'saloon':
 				map = createSaloonMap(world);
 				break;
 			case 'sewers':
