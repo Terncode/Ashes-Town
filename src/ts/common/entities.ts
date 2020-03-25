@@ -1505,7 +1505,9 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 export const well = doodad(n('well'), sprites.well, 30, 67, 0,
 	mixColliderRect(-26, -20, 54, 30));
 
-	export const bomb1 = doodad(n('bomb1'), sprites.bomb, 28, 76, 0, mixFlags(EntityFlags.StaticY));
+export const bomb1 = doodad(n('bomb1'), sprites.bomb, 28, 76, 0,
+	mixColliderRounded(-24, -18, 48, 25, 2, true),
+	mixFlags(EntityFlags.StaticY));
 
 // water rocks
 
@@ -4456,32 +4458,32 @@ export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_t
 export const saloonpiano = doodad(n('saloonpiano'), sprites.saloon_piano, 28, 65, 0, mixColliderRect(-34, -20, 72, 21, true), mixFlags(EntityFlags.StaticY));
 
 //statues
-export const statueluna = doodad(n('statueluna'), sprites.statueluna_statueluna, 36, 110, 0, mixColliderRect(-27, -19, 58, 32, false), mixFlags(EntityFlags.StaticY));
+export const statueluna = doodad(n('statueluna'), sprites.statueluna_statueluna, 36, 110, 0, mixColliderRect(-27, -19, 58, 32, true), mixFlags(EntityFlags.StaticY));
 export const statuelunapieces1 = doodad(n('statuelunapieces1'), sprites.statueluna_pieces1, 0, -1, 0);
 export const statuelunapieces2 = doodad(n('statuelunapieces2'), sprites.statueluna_pieces2, 0, -1, 0);
 export const statuelunapieces3 = doodad(n('statuelunapieces3'), sprites.statueluna_pieces3, 0, -1, 0);
 
 //boats rental
 export const buildingDock = doodad(n('buildingDock'), sprites.building_dock, 73, 64, 0);
-	export const buildingDockPlank1 = doodad(n('buildingDockPlank1'), sprites.building_dock_plank1, 0, 130, 0);
-	export const buildingDockPlank2 = doodad(n('buildingDockPlank2'), sprites.building_dock_plank2, 0, 130, 0);
-	export const buildingDockPlank3 = doodad(n('buildingDockPlank3'), sprites.building_dock_plank3, 0, 130, 0);
-	export const buildingDockPlank4 = doodad(n('buildingDockPlank4'), sprites.building_dock_plank4, 0, 130, 0);
+export const buildingDockPlank1 = doodad(n('buildingDockPlank1'), sprites.building_dock_plank1, 0, 130, 0);
+export const buildingDockPlank2 = doodad(n('buildingDockPlank2'), sprites.building_dock_plank2, 0, 130, 0);
+export const buildingDockPlank3 = doodad(n('buildingDockPlank3'), sprites.building_dock_plank3, 0, 130, 0);
+export const buildingDockPlank4 = doodad(n('buildingDockPlank4'), sprites.building_dock_plank4, 0, 130, 0);
 
 //testing lands
 export const bed1Left = doodad(n('bed1Left'), sprites.testing4_bed1, 38, 10, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const bed2Left = doodad(n('bed2Left'), sprites.testing4_bed2, 38, 10, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const bed1aLeft = doodad(n('bed1aLeft'), sprites.testing4_bed1a, 38, 10, 0,
-mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY));
 
 export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 38, 10, 0, mixFlags(EntityFlags.StaticY));
 export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, 38, 10, 0, mixFlags(EntityFlags.StaticY));
 
-	const electroboxCollider = mixColliderRect(-17, -22, 35, 22);
+const electroboxCollider = mixColliderRect(-17, -22, 35, 22);
 
 export const electrobox1 = doodad(n('electrobox1'), sprites.testing5_electrobox1, 11, 57, 0, electroboxCollider);
 export const electrobox2 = doodad(n('electrobox2'), sprites.testing5_electrobox2, 11, 57, 0, electroboxCollider);

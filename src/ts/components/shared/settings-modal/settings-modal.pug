@@ -26,6 +26,11 @@
 						[(checked)]="browser.walkByDefault"
 						help="Uses walking speed by default and run when pressing shift key")
 						| Prefer walking to running
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.isDesktop"
+						help="Enable this if you're on a desktop/laptop and are stuck sprinting")
+						| Fix for constant sprinting
 
 		tab(title="Graphics" [icon]="graphicsIcon")
 			div(*tabContent)

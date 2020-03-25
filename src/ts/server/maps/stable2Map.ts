@@ -290,7 +290,7 @@ export function createStable2Map(world: World): ServerMap {
 	const addStableDoor = (x: number, y: number) => {
 		const entity = add(entities.stableDoor(x, y));
 		const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
-		const trigger1 = add(entities.triggerStableDoorTall(x-1, y-0.15));
+		const trigger1 = add(entities.triggerStableDoorTall(x-1.0625, y-0.18));
 		const trigger2 = add(entities.triggerStableDoor(x+1.15, y-0.15));
 		const trigger3 = add(entities.triggerStableDoor(x-2.15, y-0.15));
 		const light = add(entities.stableDoorLight(x+1.25, y-2.5));

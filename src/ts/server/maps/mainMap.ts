@@ -3821,7 +3821,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.collider3x1nofly(7.5, 53));
 	add(entities.collider3x1nofly(10.5, 53));
-	add(entities.collider3x1nofly(7.5, 55.25));
+	add(entities.collider3x3nofly(7.8125, 53.166666666666664));
 	add(entities.collider3x1nofly(10.5, 55.25));
 	add(entities.collider1x3nofly(7.5, 53));
 	add(entities.collider1x3nofly(13, 53));

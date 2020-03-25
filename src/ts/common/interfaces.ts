@@ -724,6 +724,7 @@ export interface BrowserSettings {
 	powerSaving?: boolean;
 	scale?: number;
 	walkByDefault?: boolean;
+	isDesktop?: boolean;
 	brightNight?: boolean;
 	timestamp?: '24' | '12';
 }

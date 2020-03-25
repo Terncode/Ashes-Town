@@ -1104,8 +1104,8 @@ export function createCaveMap(world: World): ServerMap {
 	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
 	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable');
-	add(entities.collider3x1nofly(8.5, 5.75));
-	add(entities.collider3x1nofly(11.28125, 5.875));
+	add(entities.collider3x3nofly(8.5, 3.5));
+	add(entities.collider3x3nofly(11.28125, 3.625));
 
 	add(entities.collider3x3nofly(9.65625, 1.5));
 	add(entities.collider3x3nofly(3.5, 9.1875));

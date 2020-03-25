@@ -1,3 +1,11 @@
+#### v1.13.4
+- Added a fix in settings for players on a desktop/laptop who are experiencing constant sprinting
+- Fixed being able to walk/fly through big bombs
+- Fixed being able to fly though the statue in the park
+- Fixed spawning on top of the cracks on the island dock
+- Fixed being able to glitch through the wall in the saloon
+- Fixed one of the stable doors kicking you when you are not on a trigger
+
 #### v1.13.3
 - Added the ability for mobile users to sprint
 - Updated the help page

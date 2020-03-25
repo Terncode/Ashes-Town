@@ -32,7 +32,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
-	map.spawnArea = rect(43.4, 20, 3.3, 2.5);
+	map.spawnArea = rect(43.4, 21, 3.3, 2.5);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(27, 24, 2, 2));
 	map.editableEntityLimit = MAIN_ENTITY_LIMIT;

@@ -128,12 +128,11 @@ function integerPixelRatio() {
 	return Math.max(1, Math.floor(pixelRatio()));
 }
 
-function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean) {
-	const input = new InputManager();
+function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean, isDesktop: boolean) {
     const len = lengthOfXY(x, y);
     const walk = len < 0.4 || walkKey;
 
-	if (input.usingTouch || input.isPressed(Key.TOUCH)) {
+	if (isMobile && !isDesktop) {
 		const sprint = len > 0.9;
 
 		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
@@ -943,8 +942,9 @@ export class PonyTownGame implements Game {
             const dir = vectorToDir(x, y);
             const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };    
             const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
-            const sprint = space;
-            const flags = getMovementFlag(x, y, walk, sprint);
+			const sprint = space;
+			const desktop = this.settings.browser.isDesktop === true;
+            const flags = getMovementFlag(x, y, walk, sprint, desktop);
             const speed = flagsToSpeed(flags);
             const vx = vec.x * speed;
             const vy = vec.y * speed;
