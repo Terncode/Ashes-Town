@@ -1,6 +1,3 @@
-#### v2.0.0
-- Added some stuff? OcO
-
 #### v1.13.4
 - Added a fix in settings for players on a desktop/laptop who are experiencing constant sprinting
 - Fixed being able to walk/fly through big bombs
