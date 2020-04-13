@@ -953,6 +953,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'saloon':
 				map = createSaloonMap(world);
 				break;
+			case 'saloonSpawn':
+				map = createSaloonMap(world);
+				break;
 			case 'sewers':
 				map = createSewersMap(world);
 				break;
