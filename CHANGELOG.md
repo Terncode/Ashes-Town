@@ -3,6 +3,7 @@
 - Updated the Saloon design
 - Added Sewer spawns back to the main map
 - Added a general error for the give command if it could not find the object
+- Fixed the saloon spawn sometimes not allowing you to join the game
 - Removed the grape vines from the give command
 
 #### v1.13.4
