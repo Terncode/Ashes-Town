@@ -1,3 +1,10 @@
+#### v1.14.0 Pre-release 1.0
+- Added a few new things to the main map
+- Updated the Saloon design
+- Added Sewer spawns back to the main map
+- Added a general error for the give command if it could not find the object
+- Removed the grape vines from the give command
+
 #### v1.13.4
 - Added a fix in settings for players on a desktop/laptop who are experiencing constant sprinting
 - Fixed being able to walk/fly through big bombs
