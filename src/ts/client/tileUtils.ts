@@ -86,6 +86,10 @@ const enum TileTypeNumber {
 	SaloonWood = 16,
 	Grass2 = 17,
 	Boat = 18, 
+	TiledFloor = 19,
+	TiledFloorRed = 20,
+	TiledFloorBlue = 21,
+	TiledFloorBlack = 22,
 }
 
 const waterFrames: number[] = [
@@ -201,6 +205,26 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 17
 			sprites: sprites.grass2Tiles.sprites,
 			palette: paletteManager.addArray(sprites.grass2Tiles.palettes[0]),
+		},
+		{ // boat 18
+			sprites: sprites.waterTiles2.sprites,
+			palette: paletteManager.addArray(waterPalette),
+		},
+		{ // tiledfloor 19
+			sprites: sprites.tiledfloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[0]),
+		},
+		{ // tiledfloor red 20
+			sprites: sprites.tiledfloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[1]),
+		},
+		{ // tiledfloor blue 21
+			sprites: sprites.tiledfloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[2]),
+		},
+		{ // tiledfloor black 22
+			sprites: sprites.tiledfloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[3]),
 		},
 	];
 }
@@ -413,6 +437,14 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Stone2;
 		case TileType.Grate:
 			return TileTypeNumber.Grate;
+		case TileType.TiledFloor:
+			return TileTypeNumber.TiledFloor;
+		case TileType.TiledFloorRed:
+			return TileTypeNumber.TiledFloorRed;
+		case TileType.TiledFloorBlue:
+			return TileTypeNumber.TiledFloorBlue;
+		case TileType.TiledFloorBlack:
+			return TileTypeNumber.TiledFloorBlack;
 		case TileType.Grass2:
 			return TileTypeNumber.Grass2;
 		case TileType.Road:

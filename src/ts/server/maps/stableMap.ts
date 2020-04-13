@@ -398,22 +398,22 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.stableWallTopShort (25, 43));
 	add(entities.stableWallTop (27, 43));
 
-	add(entities.stableWall (34.5, 45));
-	add(entities.stableWall (37.5, 45));
-	add(entities.stableWallSingle (39.5, 45));
+	add(entities.stableWallHalf (35.5, 45));
+	add(entities.stableWallHalf (37.5, 45));
 	add(entities.stableWallSingle (32.5, 45));
+	add(entities.stableWallHalfLeft (33.5, 45));
 	add(entities.stableWallSideShort (32, 44));
 
-	add(entities.stableWallTop (34, 45));
-	add(entities.stableWallTop (37, 45));
-	add(entities.stableWallTopShort (39, 45));
 	add(entities.stableWallMiddleSideLeft (32, 45));
 	add(entities.stableWallTopRight (32, 43));
+	add(entities.stableWallHalfRight (39.5, 45));
 	add(entities.stableWallSingle (40.5, 45));
 	add(entities.stableWallSide (41, 45.041666666666664));
 	add(entities.stableWallSide (41, 42.041666666666664));
-	add(entities.stableWallTopShort (40, 45));
 	add(entities.stableWallMiddleSideRight (41, 45));
+
+	add(entities.stableWallTopShortRight (32.5, 45));
+	add(entities.stableWallTopShortLeft (40, 45));
 
 	add(entities.stableDoorBottom (37.5, 34.5));
 

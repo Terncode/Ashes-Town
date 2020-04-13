@@ -36,6 +36,13 @@ export function createSign(x: number, y: number, name: string, interact: Interac
 	return entity;
 }
 
+export function createLadder(x: number, y: number, name: string, interact: Interact, create = entities.ladderInteractible) {
+	const entity = create(x, y) as ServerEntity;
+	setEntityName(entity, name);
+	entity.interact = interact;
+	return entity;
+}
+
 export function createSignWithText(x: number, y: number, name: string, text: string, create = entities.sign) {
 	return createSign(x, y, name, (entity, client) => sayTo(client, entity, text, MessageType.System), create);
 }

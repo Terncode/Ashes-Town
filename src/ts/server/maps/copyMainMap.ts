@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createBunny
 } from '../mapUtils';
 import {
-	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText, /*createAddLight,*/
+	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, createBoxOfLanterns
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
@@ -227,9 +227,103 @@ function donateCaps(_: any, client: IClient) {
 }
 
 
+add(entities.roadblock1 (50, 38));
+add(entities.poolcue (52, 38)).interact = give(entities.poolcueheld.type);
+add(entities.dartswall1 (54, 38));
+add(entities.pooltable (50, 42));
 
 
+map.spawns.set('testteleport2', rect(80, 80, 3, 3));
+
+add(entities.triggerLadder(60, 60)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'testteleport');
+add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap', 'testteleport2'), entities.signDebug));
+
+add(entities.benchtableTable (60, 42));
+add(entities.benchtableBench (60, 46));
+
+const tower = (x: number, y: number) => {
+add(entities.tower (x, y));
+add(entities.tower2roof (x - 0.02, y - 3.44));
+add(entities.tower3floor (x - 0.08, y - 6.03));
+add(entities.tower4overlay (x + 0.16, y - 3.45));
+add(entities.collider3x1nofly (x - 1.9375, y - 6.5));
+add(entities.collider1x3nofly (x - 1.9375, y - 6.5));
+add(entities.collider1x3nofly (x + 1.0625, y - 6.5));
+add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
+add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
+add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
+};
+add(entities.towerladder (65.15625, 36.125));
+//add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
+//add(createLadder(65.15625, 31.75, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
+add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
+
+map.spawns.set('tower1up', rect(65.625, 30.625, 1, 1));
+map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));
+tower(66, 36);
+
+
+
+add(entities.metalsheetA(66.09375, 36.125));
+add(entities.metalsheet1(66.125, 36.125));
+add(entities.metalsheet1(66.40625, 36.125));
+add(entities.metalsheet1(66.6875, 36.125));
+add(entities.metalsheet1(66.96875, 36.125));
+add(entities.metalsheet1(67.25, 36.125));
+add(entities.metalsheet1(67.53125, 36.125));
+add(entities.metalsheetB(67.8125, 36.125));
+add(entities.collider1x1nofly(67.4375, 35.2916666666667));
+
+
+add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
+add(entities.ladderInteractible(65.15625, 32.205)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down');
+
+
+
+add(entities.woodenfencediagonal1 (56, 20));
+add(entities.woodenfencediagonal2 (59, 20));
+
+if (world.featureFlags.test) {
+	add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
+	add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
+	//add(entities.flower3Pickable(60, 60)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
+	add(entities.apple(61, 61)).interact = (_, { pony }) => holdItem(pony, entities.apple.type);
+	add(entities.appleGreen2(61.3, 61.4)).interact = (_, { pony }) => holdItem(pony, entities.appleGreen2.type);
+	add(entities.orange(60.3, 61.2)).interact = (_, { pony }) => holdItem(pony, entities.orange.type);
+	add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
+}
+
+if (DEVELOPMENT) {
+		
+	//add(entities.winebarrel1(57.5, 120));
+	//add(entities.winebarrel2(60, 120));
+
+	const boxOfTests = add(entities.boxTests(66, 125));
+	setEntityName(boxOfTests, 'Box of misc!');
+
+	add(entities.particlesRadiation2(64, 133));
+	add(entities.particlesRadiation2test(64.5, 133));
+
+	add(entities.bed1Left(60, 115));
+	add(entities.bed1aLeft(64, 115));
+	add(entities.bed2Left(68, 115));
+
+	add(entities.tenttop(70, 146));
+	add(entities.tentbottom(67.8125, 143.917));
+
+	//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
+
+	add(entities.testobject1(72, 33));
+	add(entities.testobject2(73.5, 33));
+	add(entities.testobject3(75, 33));
+	add(entities.testobject4(76.5, 33));
+	add(entities.testobject5(78, 33));
+	add(entities.testobject6(79.5, 33));
+}
+
+add(entities.caveSW (61, 17));
 //Overmare
+
 const addNPC = (x: number, y: number) => {
 	const entity = add(entities.shopkeeper(x, y));
 	let delay = 5;

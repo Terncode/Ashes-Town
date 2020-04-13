@@ -959,7 +959,11 @@ export const enum TileType {
 	SewerWater = 16,
 	SaloonWood = 17,
 	ElevatedSaloonWood = 18,
-  	Grass2 = 19,
+	Grass2 = 19,
+	TiledFloor = 20,
+	TiledFloorRed = 21,
+	TiledFloorBlue = 22,
+	TiledFloorBlack = 23,
 
 	// special
 	WallH = 100,
@@ -969,6 +973,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack',
 ];
 
 export const houseTiles = [

@@ -32,7 +32,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
-	map.spawnArea = rect(43.4, 21, 3.3, 2.5);
+	map.spawnArea = rect(43.4, 20.5, 3.3, 2);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(27, 24, 2, 2));
 	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
@@ -162,7 +162,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(createSignWithText(43, 23.5, 'Return to land', `Hop on the boat to return to the mainland`));
 
 	add(entities.plankhole1(44.90625, 19.667));
-	add(entities.plankhole4(44.875, 22.667));
+	add(entities.plankhole4(44.90625, 22.667));
 	add(entities.plankhole3(41.25, 19.167));
 	add(entities.plankhole3(42.46875, 20.7084));
 

@@ -481,9 +481,9 @@ switch(message) {
 	case 'pizzaspoiled': saySystem(client, 'Pizza (spoiled)'); holdItem(client.pony, getEntityType('pizzaHeld3')); break;
 	case 'carrot': saySystem(client, 'Carrot'); holdItem(client.pony, getEntityType('carrot-held')); break;
 	case 'grape': saySystem(client, 'Grape (green)'); holdItem(client.pony, getEntityType('grape-green')); break;
-	case 'grapebranch': saySystem(client, 'Grape branch (green)'); holdItem(client.pony, getEntityType('grapes-green-1')); break;
+	//case 'grapebranch': saySystem(client, 'Grape branch (green)'); holdItem(client.pony, getEntityType('grapes-green-1')); break;
 	case 'grape2': saySystem(client, 'Grape (purple)'); holdItem(client.pony, getEntityType('grape-purple')); break;
-	case 'grapebranch2': saySystem(client, 'Grape branch (purple)'); holdItem(client.pony, getEntityType('grapes-purple-1')); break;
+	//case 'grapebranch2': saySystem(client, 'Grape branch (purple)'); holdItem(client.pony, getEntityType('grapes-purple-1')); break;
 	case 'cookie': saySystem(client, 'Cookie (1)'); holdItem(client.pony, getEntityType('cookie')); break;
 	case 'cookie2': saySystem(client, 'Cookie (2)'); holdItem(client.pony, getEntityType('cookie-pony')); break;
   //melee weapons
@@ -517,6 +517,7 @@ switch(message) {
   case 'sledgehammer': saySystem(client, 'Sledgehammer'); holdItem(client.pony, getEntityType('sledgehammer')); break;
   case 'ripper': saySystem(client, 'Ripper'); holdItem(client.pony, getEntityType('ripper')); break;
   case 'wrench': saySystem(client, 'Wrench'); holdItem(client.pony, getEntityType('wrench')); break;
+  case 'poolcue': saySystem(client, 'Pool cue'); holdItem(client.pony, getEntityType('poolcueheld')); break;
   //ranged weapons
 	case 'tenmm': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('10mm')); break;
 	case 'lilmac': saySystem(client, 'Little Macintosh'); holdItem(client.pony, getEntityType('lil-mac')); break;

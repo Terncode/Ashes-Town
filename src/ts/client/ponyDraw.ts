@@ -256,6 +256,10 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(16, 0, [0x4d4d4dff, 0x2b2b2bff, 0x716563ff, 0xa19796ff, 0x136bffff]), // oilien lobster
 		set(17, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew
 		set(18, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew2
+		set(19, 0, [0x7b6150ff, 0x5f5b50ff, 0x443e3cff, 0x5f5b50ff, 0xa79c98ff]), // rifle
+		set(20, 0, [0x56381eff, 0x40423fff, 0x92948fff]), // ass sault caribean
+		set(21, 0, [0x53301fff, 0xc2c0bfff, 0x3c3e3aff, 0x191619ff]), // shotty
+		set(22, 0, [0x9e492aff, 0x353128ff, 0xd9d4d0ff, 0x6c6d6fff]), // burgergun
 
 	];
 }
