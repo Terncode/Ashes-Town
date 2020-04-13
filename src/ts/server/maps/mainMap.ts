@@ -1912,6 +1912,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.metalsheet1 (136.78125, 69));
 		add(entities.metalsheetB (137.0625, 69));
 
+	const id = '';
+
 	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => goToMap(world, client, id, 'tower1up');
 	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => goToMap(world, client, id, 'tower1down');
 	map.spawns.set('tower1up', rect(44.5625, 16.709, 1, 1));
@@ -2740,7 +2742,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	
 	//manholes for sewers
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const tmX = 0.094;
 		const tmY = 0.292;
 
