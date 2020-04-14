@@ -162,7 +162,8 @@ export class PonyTownGame implements Game {
 	editingActions = false;
 	placeInQueue = 0;
 	time = performance.now();
-	lightData = createLightData(Season.Summer);
+	map = createWorldMap();
+	lightData = createLightData(Season.Summer, this.map.state.weather);
 	season = Season.Summer;
 	holiday = Holiday.None;
 	worldFlags = WorldStateFlags.None;
@@ -212,7 +213,6 @@ export class PonyTownGame implements Game {
 	selected: Pony | undefined = undefined;
 	party: PartyInfo | undefined = undefined;
 	notifications: Notification[] = [];
-	map = createWorldMap();
 	camera = createCamera();
 	paletteManager = new PaletteManager();
 	tileSets?: TileSets;
@@ -1225,7 +1225,7 @@ export class PonyTownGame implements Game {
 		this.season = state.season;
 		this.holiday = state.holiday;
 		this.worldFlags = state.flags;
-		this.lightData = createLightData(this.season);
+		this.lightData = createLightData(this.season, this.map.state.weather);
 		initFeatureFlags(state.featureFlags);
 
 		const baseTime = state.time - performance.now();

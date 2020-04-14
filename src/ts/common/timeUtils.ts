@@ -1,7 +1,7 @@
 import { lerpColors, withAlphaFloat } from './color';
 import { WHITE, SHADOW_COLOR, BLACK } from './colors';
 import { MINUTE } from './constants';
-import { Season } from './interfaces';
+import { Season, Weather } from './interfaces';
 
 const DAY_START = 5.75; // 05:45
 const DAY_END = 18.25; // 18:15
@@ -54,24 +54,25 @@ export interface LightData {
 	lightStops: number[];
 }
 
-export function createLightData(season: Season): LightData {
-	const lightDay = 0xfff5edff;
-	//const lightNight = season === Season.Winter ? 0x253f76ff : 0x2b3374ff;
-	const lightNight = season === Season.Winter ? 0x1a2e5aff : 0x1e2458ff;
+export function createLightData(season: Season, weather: Weather): LightData {
 
-	const sunrise1 = 0x853d67ff;
-	const sunrise2 = 0xc96161ff;
-	const sunrise3 = 0xeeb7a0ff;
+	const lightDay = lightDayColor(weather);
+
+	//const lightNight = season === Season.Winter ? 0x253f76ff : 0x2b3374ff;
+	const lightNight = nightLightColor(season, weather);
+
+	const sunrise1 = sunrise1Color(weather);
+	const sunrise2 = sunrise2Color(weather);
+	const sunrise3 = sunrise3Color(weather);
 
 	const sunset1 = sunrise3;
 	const sunset2 = sunrise2;
 	const sunset3 = sunrise1;
 
-	const shadowAlphaMultiplier = season === Season.Winter ? 0.7 : 1;
-	const shadowDay = withAlphaFloat(BLACK, 0.3 * shadowAlphaMultiplier);
-	const shadowNight = withAlphaFloat(BLACK, 0.2 * shadowAlphaMultiplier);
-	const shadowSunset = withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
-	const shadowSunrise = withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
+	const shadowDay = shadowDayColor(season, weather);
+	const shadowNight = shadowNightColor(season, weather);
+	const shadowSunset = shadowSunsetColor(season, weather);
+	const shadowSunrise = shadowSunriseColor(season, weather);
 
 	const lightPoints = [
 		// night
@@ -95,11 +96,83 @@ export function createLightData(season: Season): LightData {
 		{ time: 24, light: lightNight, shadow: shadowNight },
 	];
 
-	const lightColors = lightPoints.map(l => l.light);
+	const lightColors = lightPoints.map( l => l.light);
 	const shadowColors = lightPoints.map(l => l.shadow);
 	const lightStops = lightPoints.map(l => l.time);
 
 	return { lightColors, shadowColors, lightStops };
+}
+
+function lightDayColor(weather: Weather) {
+	switch (weather) {
+		case Weather.Rain:
+			return 0xccc4beff;
+	}
+	return 0xfff5edff;
+}
+function nightLightColor(season: Season, weather: Weather) {
+	switch (weather) {
+		case Weather.Rain:
+			return season === Season.Winter ? 0x122140ff : 0x161a40ff;
+	}
+	return season === Season.Winter ? 0x1a2e5aff : 0x1e2458ff;
+}
+function sunrise1Color(weather: Weather) {
+	switch (weather) {
+		case Weather.Rain:
+			return 0x6b3153ff;
+	}
+	return 0x853d67ff;
+}
+function sunrise2Color(weather: Weather) {
+	switch (weather) {
+		case Weather.Rain:
+			return 0xb05454ff;
+	}
+	return 0xc96161ff;
+}
+function sunrise3Color(weather: Weather) {
+	switch (weather) {
+		case Weather.Rain:
+			return 0xd4a38eff;
+	}
+	return 0xeeb7a0ff;
+}
+function shadowDayColor(season: Season, weather: Weather) {
+	const shadowAlphaMultiplier = season === Season.Winter ? 0.7 : 1;
+
+	switch (weather) {
+		case Weather.Rain:
+			return withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
+	}
+
+	return withAlphaFloat(BLACK, 0.3 * shadowAlphaMultiplier);
+}
+function shadowNightColor(season: Season, weather: Weather) {
+	const shadowAlphaMultiplier = season === Season.Winter ? 0.7 : 1;
+
+	switch (weather) {
+		case Weather.Rain:
+			return withAlphaFloat(BLACK, 0.15 * shadowAlphaMultiplier);
+	}
+	return withAlphaFloat(BLACK, 0.2 * shadowAlphaMultiplier);
+}
+function shadowSunsetColor(season: Season, weather: Weather) {
+	const shadowAlphaMultiplier = season === Season.Winter ? 0.7 : 1;
+
+	switch (weather) {
+		case Weather.Rain:
+			return withAlphaFloat(BLACK, 0.20 * shadowAlphaMultiplier);
+	}
+	return withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
+}
+function shadowSunriseColor(season: Season, weather: Weather) {
+	const shadowAlphaMultiplier = season === Season.Winter ? 0.7 : 1;
+	switch (weather) {
+		case Weather.Rain:
+			return withAlphaFloat(BLACK, 0.20 * shadowAlphaMultiplier);
+	}
+	return withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
 }
 
 export function getLightColor(data: LightData, time: number): number {

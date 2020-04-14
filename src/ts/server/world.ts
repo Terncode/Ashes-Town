@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather,
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -50,6 +50,7 @@ import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
+import { CloudController } from './controllers/cloudController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -128,6 +129,37 @@ export class World {
 
 		this.baseTime = newBaseTime;
 		this.updateWorldState();
+	}
+	setWeather(weather: Weather){
+		const maps = this.maps.filter(m => {
+			switch (m.id) {
+				case '':
+				case 'public-island':
+				case 'secondmap':
+				case 'palette':
+					return true;
+			}
+			return false;
+		});
+		maps.filter(map => {
+			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
+			cloudControllers.forEach(cloudController => {
+				switch (weather) {
+					case Weather.Rain:
+						cloudController.setClouds(0);
+						break;
+						default:
+					cloudController.setClouds(5);
+					break;
+			}
+		});
+		Object.assign(map.state, { weather });
+		map.regions.forEach(region => {
+			region.clients.forEach(client => {
+				client.mapUpdate(map.state);
+				});
+			});
+		});
 	}
 	setTile(map: ServerMap, x: number, y: number, type: TileType) {
 		if (!BETA && map.tilesLocked)

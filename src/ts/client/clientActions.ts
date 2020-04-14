@@ -20,6 +20,7 @@ import {
 	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
 } from './handlers';
 import { nameToHTML } from './emoji';
+import { createLightData } from '../common/timeUtils';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -71,12 +72,14 @@ export class ClientActions implements SocketClient {
 		this.game.map = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
+		this.game.lightData = createLightData(this.game.season, this.game.map.state.weather);
 		updateMapState(this.game.map, defaultMapState, this.game.map.state);
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
 		const prevState = this.game.map.state;
 		this.game.map.state = state;
+		this.game.lightData = createLightData(this.game.season, this.game.map.state.weather);
 		updateMapState(this.game.map, prevState, this.game.map.state);
 	}
 	@Method({ binary: [] })

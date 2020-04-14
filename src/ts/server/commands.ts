@@ -25,7 +25,7 @@ import { pathTo } from './paths';
 import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
-	findEntities, updateMapState, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
+	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
 } from './serverMap';
 import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
@@ -162,7 +162,7 @@ function isMapForEditing(map: ServerMap, client: IClient) {
 		saySystem(client, 'Can only be done outside the house');
 		return false;
 	}
-	
+
 	return true;
 }
 
@@ -442,7 +442,7 @@ export function createCommands(world: World): Command[] {
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
-		}), 
+		}),
 //command(['afk'], 'AFK', '', ({ }, client, message) => {
 //	playerSleep(client.pony, message), holdItem(client.pony, getEntityType('apple'));
 //}),
@@ -612,13 +612,13 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
 			}
 		}),
-		BETA && command(['weather'], '/weather <none|rain>', 'admin', ({ }, client, message) => {
+		BETA && command(['weather'], '/weather <none|rain>', 'admin', ({ }, _, message) => {
 			const weather = parseWeather(message);
 
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
 			} else {
-				updateMapState(client.map, { weather });
+				world.setWeather(weather);
 			}
 		}),
 

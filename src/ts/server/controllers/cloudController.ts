@@ -20,9 +20,7 @@ export class CloudController implements Controller {
 		if (this.initialized)
 			return;
 
-		for (let i = 0; i < this.cloudCount; i++) {
-			this.addCloud(false, this.world.now / 1000);
-		}
+		this.randomClouds();
 
 		this.initialized = true;
 	}
@@ -41,6 +39,24 @@ export class CloudController implements Controller {
 			this.addCloud(true, now);
 		}
 		timingEnd();
+	}
+	setClouds(numberOfClouds: number) {
+		if (numberOfClouds < 0) numberOfClouds = 0;
+		this.cloudCount = numberOfClouds;
+		if (this.clouds.length > numberOfClouds) {
+			while (this.clouds.length > numberOfClouds) {
+				const cloud = this.clouds.pop();
+				if (cloud) this.world.removeEntity(cloud, this.map);
+			}
+		} else if (this.clouds.length < numberOfClouds) {
+			this.randomClouds();
+		}
+	}
+
+	private randomClouds() {
+		for (let i = 0; i < this.cloudCount; i++) {
+			this.addCloud(false, this.world.now / 1000);
+		}
 	}
 	private addCloud(end: boolean, timestamp: number) {
 		const x = end ? this.map.width + spriteWidth : this.map.width * Math.random();
