@@ -766,11 +766,12 @@ function addRainEffect(map: WorldMap, region: Region) {
 	const RAIN_HEIGHT = Math.floor(512 / tileHeight);
 	const maxRegions = map.height / REGION_SIZE;
 	const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
+	const rand = Math.random();
 	for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT ) {
 		if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
 			const x = region.x * REGION_SIZE;
 			for (let i = 0; i < REGION_SIZE; i++) {
-			const entity = rain(x + i, map.height - rainY);
+			const entity = rain(x + i + rand, map.height - rainY + rand);
 			addEntity(map, entity);
 			}
 		}
