@@ -17,7 +17,7 @@ import {
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
-import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
+import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mainv2.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -1581,7 +1581,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.cliffTopNE(x + 0.5, y));
 		lockTiles(map, x - 1, y - 1, 3, 3);
 	}
-
+/*
 	const cliffDecals = [entities.cliffDecal1, entities.cliffDecal3, entities.cliffDecal2];
 
 	function cracksS(x: number, y: number) {
@@ -1589,61 +1589,61 @@ export function createMainMap(world: World): ServerMap {
 		const index1 = code & 0b11;
 		const index2 = (code >> 2) & 0b11;
 		const index3 = (code >> 4) & 0b11;
-		index1 && index1 !== 3 && add(cliffDecals[index1 - 1](x + 0.5, y - 1)); // no decal 2 here
+		index1 && index1 !== 3 && add(cliffDecals[index1 - 1](x + 0.5, y)); // no decal 2 here
 		index2 && add(cliffDecals[index2 - 1](x + 0.5, y));
 		index3 && add(cliffDecals[index3 - 1](x + 0.5, y + 1));
 	}
 
 	function cracksSLeft(x: number, y: number) {
 		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalL(x + 0.5, y - 1));
-		(code & 0b10) && add(entities.cliffDecalL(x + 0.5, y));
+		(code & 0b01) && add(entities.cliffDecalL(x + 0.5, y + 2));
+		(code & 0b10) && add(entities.cliffDecalL(x + 0.5, y + 3));
 	}
 
 	function cracksSRight(x: number, y: number) {
 		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalR(x + 0.5, y - 1));
-		(code & 0b10) && add(entities.cliffDecalR(x + 0.5, y));
+		(code & 0b01) && add(entities.cliffDecalR(x + 0.5, y + 2));
+		(code & 0b10) && add(entities.cliffDecalR(x + 0.5, y + 3));
 	}
-
+*/
 	function cliffSW(x: number, y: number) {
-		add(entities.cliffSW(x + 0.5, y - 2));
+		add(entities.cliffSW(x + 0.5, y + 1));
 		lockTiles(map, x - 1, y - 4, 3, 7);
-		cracksSLeft(x, y);
+		//cracksSLeft(x, y);
 	}
 
 	function cliffSE(x: number, y: number) {
-		add(entities.cliffSE(x + 0.5, y - 2));
+		add(entities.cliffSE(x + 0.5, y + 1));
 		lockTiles(map, x - 1, y - 3, 3, 6);
-		cracksSRight(x, y);
+		//cracksSRight(x, y);
 	}
 
 	function cliffS(x: number, y: number) {
-		add(entities.cliffS2(x + 0.5, y - 1));
+		add(entities.cliffS2(x + 0.5, y + 2));
 		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
+		//cracksS(x, y);
 	}
 
 	function cliffSStart(x: number, y: number) {
-		add(entities.cliffS1(x + 0.5, y - 1));
+		add(entities.cliffS1(x + 0.5, y + 2));
 		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
+		//cracksS(x, y);
 	}
 
 	function cliffSEnd(x: number, y: number) {
-		add(entities.cliffS3(x + 0.5, y - 1));
+		add(entities.cliffS3(x + 0.5, y + 2));
 		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
+		//cracksS(x, y);
 	}
 
 	function cliffS1(x: number, y: number) {
-		add(entities.cliffSb(x + 0.5, y - 1));
+		add(entities.cliffSb(x + 0.5, y + 2));
 		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
+		//cracksS(x, y);
 	}
 
 	function cliffS1Entrance(x: number, y: number) {
-		add(entities.cliffSbEntrance(x + 0.5, y - 1));
+		add(entities.cliffSbEntrance(x + 0.5, y + 2));
 		lockTiles(map, x, y - 2, 1, 5);
 	}
 
@@ -1912,25 +1912,17 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.metalsheet1 (136.78125, 69));
 		add(entities.metalsheetB (137.0625, 69));
 
-	const id = '';
+	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => teleportTo(client, 45.25, 17.5);
+	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => teleportTo(client, 45.25, 22.375);
 
-	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => goToMap(world, client, id, 'tower1up');
-	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => goToMap(world, client, id, 'tower1down');
-	map.spawns.set('tower1up', rect(44.5625, 16.709, 1, 1));
-	map.spawns.set('tower1down', rect(45.0625, 22.375, 1, 1));
+	add(entities.ladderInteractible(81.6875, 21.584)).trigger = (_, client) => teleportTo(client, 82.25, 17.5);
+	add(entities.ladderInteractible(81.6875, 18.334)).trigger = (_, client) => teleportTo(client, 82.25, 22.5);
 
-	add(entities.ladderInteractible(81.6875, 18.334)).trigger = (_, client) => goToMap(world, client, id, 'tower2up');
-	add(entities.ladderInteractible(81.6875, 21.584)).trigger = (_, client) => goToMap(world, client, id, 'tower2down');
-	map.spawns.set('tower2up', rect(82.0625, 16.75, 1, 1));
-	map.spawns.set('tower2down', rect(81.78125, 22.5, 1, 1));
-
-	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => goToMap(world, client, id, 'tower3up');
-	add(entities.ladderInteractible(134.6875, 68.209)).trigger = (_, client) => goToMap(world, client, id, 'tower3down');
-	map.spawns.set('tower3up', rect(135.1875, 63.459, 1, 1));
-	map.spawns.set('tower3down', rect(134.03125, 69, 1, 1));
+	add(entities.ladderInteractible(134.6875, 68.209)).trigger = (_, client) => teleportTo(client, 135.25, 64.5);
+	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => teleportTo(client, 135.25, 69);
 
 	// orchard / mine entrance
-	const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
+	const mineEntrance = add(entities.mineEntrance(76.5, 26.08));
 	// const mineClosed = add(entities.mineClosed(76.5, 23.08));
 	// setEntityName(mineClosed, 'Mine Closed');
 
@@ -3553,9 +3545,9 @@ const addCampfireHam = (x: number, y: number) => {
 	}
 
 	//posters
-	add(entities.posterPeace(72, 24.25));
-	add(entities.posterPinkie(98.5, 13.25));
-	add(entities.posterPinkie(16, 50.25));
+	add(entities.posterPeaceTall(72, 27.125));
+	add(entities.posterPinkieTall(98.5, 16.125));
+	add(entities.posterPinkieTall(16, 53.125));
 
 	// center lakes
 	add(entities.waterRock1(77.66, 61.67));
@@ -3765,7 +3757,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.bench1(101.91, 8.25));
 	add(entities.bench1(142.13, 11.54));
 	add(entities.bench1(144.84, 11.58));
-	add(entities.bench1(61.375, 16));
+	add(entities.bench1(61.375, 16.125));
 	add(entities.benchSeat(142.00, 15.88));
 	add(entities.benchSeat(144.78, 15.83));
 	add(entities.benchBack(142.00, 16.7917));
