@@ -2667,7 +2667,7 @@ export const largeLeafedBush4 = registerMix(n('large-leafed-bush-4'),
 // cliffs
 
 const cliffTall = false;
-const cliffCollider = mixColliderRect(-16, -70, 32, 24, cliffTall);
+const cliffCollider = mixColliderRect(-16, 0, 32, 24, cliffTall);
 const cliffColliderTop = mixColliderRect(-16, 0, 32, 8, cliffTall);
 const cliffColliderLeft = mixColliderRect(-18, 0, 6, 24, cliffTall);
 const cliffColliderRight = mixColliderRect(12, 0, 6, 24, cliffTall);
@@ -2689,44 +2689,33 @@ function cliffOffset(name: string, sprite: PaletteRenderable, dx: number, dy: nu
 }
 
 function cliff(name: string, sprite: PaletteRenderable, ...other: MixinEntity[]) {
-	return cliffOffset(name, sprite, Math.floor((sprite.color!.w + sprite.color!.ox) / 2), sprite.color!.oy + 70,
-		mixFlags(EntityFlags.StaticY),
-		...other);
-}
-
-function cliffNoOffset(name: string, sprite: PaletteRenderable, ...other: MixinEntity[]) {
 	return cliffOffset(name, sprite, Math.floor((sprite.color!.w + sprite.color!.ox) / 2), sprite.color!.oy,
 		mixFlags(EntityFlags.StaticY),
 		...other);
 }
-/*
+
 function cliffDecal(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
-	return cliffOffset(name, sprite, dx, dy + 70, mixFlags(EntityFlags.Decal),
-		...other);
-}
-*/
-function cliffDecalNoOffset(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
 	return cliffOffset(name, sprite, dx, dy, mixFlags(EntityFlags.Decal),
 		...other);
 }
 
 export const cliffSW = cliff(n('cliff-sw'), sprites.cliffs_grass_sw,
 	mixColliders(
-		...taperColliderSW(-16, -3 - 70, 32, 25, cliffTall),
-		collider(-16, 22 - 70, 35, 24 * 2 + 7, cliffTall),
-		...taperColliderNE(-16, 22 + 24 * 2 + 7 - 70, 32, 24, cliffTall),
+		...taperColliderSW(-16, -3, 32, 25, cliffTall),
+		collider(-16, 22, 35, 24 * 2 + 7, cliffTall),
+		...taperColliderNE(-16, 22 + 24 * 2 + 7, 32, 24, cliffTall),
 	),
 	mixMinimap(cliffColor, rect(-1, 0, 1, 4)));
 
 export const cliffSE = cliff(n('cliff-se'), sprites.cliffs_grass_se,
 	mixColliders(
-		...taperColliderSE(-16, -3 - 70, 32, 25, cliffTall),
-		collider(-19, 22 - 70, 35, 24 * 2 + 7, cliffTall),
-		...taperColliderNW(-16, 22 + 24 * 2 + 7 - 70, 32, 24, cliffTall),
+		...taperColliderSE(-16, -3, 32, 25, cliffTall),
+		collider(-19, 22, 35, 24 * 2 + 7, cliffTall),
+		...taperColliderNW(-16, 22 + 24 * 2 + 7, 32, 24, cliffTall),
 	),
 	mixMinimap(cliffColor, rect(-1, 0, 1, 4)));
 
-const cliffSCollider = mixColliderRect(-16, -3 - 70, 32, 24 * 3 + 8, cliffTall);
+const cliffSCollider = mixColliderRect(-16, -3, 32, 24 * 3 + 8, cliffTall);
 
 export const cliffS1 = cliff(n('cliff-s1'), sprites.cliffs_grass_s1,
 	cliffSCollider,
@@ -2745,7 +2734,7 @@ export const cliffSb = cliff(n('cliff-sb'), sprites.cliffs_grass_sb,
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
 export const cliffSbEntrance = cliff(n('cliff-sb-entrance'), sprites.cliffs_grass_sb,
-	mixColliderRect(-16, -3 - 70, 32, 24 * 3, cliffTall),
+	mixColliderRect(-16, -3, 32, 24 * 3, cliffTall),
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
 const cliffNWColliders = mixColliders(...skewColliderNW(0, 0, 21, 24, cliffTall));
@@ -2761,11 +2750,11 @@ const cliffColliderTrimRightBot = mixColliders(
 	...taperColliderNE(0, 17, 16, 11, cliffTall),
 );
 
-export const cliffTopNW = cliffNoOffset(n('cliff-top-nw'), sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
-export const cliffTopN = cliffNoOffset(n('cliff-top-n'), sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
-export const cliffTopNE = cliffNoOffset(n('cliff-top-ne'), sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
+export const cliffTopNW = cliff(n('cliff-top-nw'), sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
+export const cliffTopN = cliff(n('cliff-top-n'), sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
+export const cliffTopNE = cliff(n('cliff-top-ne'), sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
 export const cliffTopW = cliffOffset(n('cliff-top-w'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
-export const cliffTopE = cliffNoOffset(n('cliff-top-e'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
+export const cliffTopE = cliff(n('cliff-top-e'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
 export const cliffTopSW = cliff(n('cliff-top-sw'), sprites.cliffs_grass_top_sw, cliffCollider, cliffExtra);
 export const cliffTopSE = cliff(n('cliff-top-se'), sprites.cliffs_grass_top_se, cliffCollider, cliffExtra);
 
@@ -2792,26 +2781,26 @@ export const cliffBotSb = cliff(n('cliff-bot-sb'), sprites.cliffs_grass_bot_sb, 
 export const cliffBotSW = cliff(n('cliff-bot-sw'), sprites.cliffs_grass_bot_sw, cliffCollider, cliffExtra);
 export const cliffBotSE = cliff(n('cliff-bot-se'), sprites.cliffs_grass_bot_se, cliffCollider, cliffExtra);
 
-export const cliffTopTrimLeft = cliffDecalNoOffset(
+export const cliffTopTrimLeft = cliffDecal(
 	n('cliff-top-trim-left'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
-export const cliffMidTrimLeft = cliffDecalNoOffset(
+export const cliffMidTrimLeft = cliffDecal(
 	n('cliff-mid-trim-left'), sprites.cliffs_grass_mid_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
-export const cliffBotTrimLeft = cliffDecalNoOffset(
+export const cliffBotTrimLeft = cliffDecal(
 	n('cliff-bot-trim-left'), sprites.cliffs_grass_bot_trim_left, 16, 0, cliffColliderTrimRightBot, mixOrder(1));
 
-export const cliffTopTrimRight = cliffDecalNoOffset(
+export const cliffTopTrimRight = cliffDecal(
 	n('cliff-top-trim-right'), sprites.cliffs_grass_top_trim_right, 16, 0, cliffColliderTrimLeft);
-export const cliffMidTrimRight = cliffDecalNoOffset(
+export const cliffMidTrimRight = cliffDecal(
 	n('cliff-mid-trim-right'), sprites.cliffs_grass_mid_trim_right, 16, 0, cliffColliderTrimLeft);
-export const cliffBotTrimRight = cliffDecalNoOffset(
+export const cliffBotTrimRight = cliffDecal(
 	n('cliff-bot-trim-right'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
-/*
+
 export const cliffDecal1 = cliffDecal(n('cliff-decal-1'), sprites.cliffs_grass_decal_1, 14, 1, mixOrder(2));
 export const cliffDecal2 = cliffDecal(n('cliff-decal-2'), sprites.cliffs_grass_decal_2, 14, 1, mixOrder(2));
 export const cliffDecal3 = cliffDecal(n('cliff-decal-3'), sprites.cliffs_grass_decal_3, 16, -2, mixOrder(2));
 export const cliffDecalL = cliffDecal(n('cliff-decal-l'), sprites.cliffs_grass_decal_l, 15, 1, mixOrder(2));
 export const cliffDecalR = cliffDecal(n('cliff-decal-r'), sprites.cliffs_grass_decal_r, 16, 1, mixOrder(2));
-*/
+
 // cave
 
 const caveTall = true;
@@ -3802,8 +3791,8 @@ export const stableEntrance = registerMix(n('stable-entrance'),
 //	mixInteract(-32, -48, 65, 46, 3),
 //	mixOrder(10));
 
-export const mineEntrance = registerMix(n('mine-entrance'),
-	mixDraw(sprites.mine_entranceNEW, 49, 70),
+	export const mineEntrance = registerMix(n('mine-entrance'),
+	mixDraw(sprites.mine_entranceNEW, 49, 0),
 	mixInteract(-32, 48, 65, 46, 3),
 	mixOrder(10));
 

@@ -659,7 +659,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.cliffTopNE(x + 0.5, y));
 		lockTiles(map, x - 1, y - 1, 3, 3);
 	}
-/*
+
 	const cliffDecals = [entities.cliffDecal1, entities.cliffDecal3, entities.cliffDecal2];
 
 	function cracksS(x: number, y: number) {
@@ -667,61 +667,61 @@ export function createCopyMainMap(world: World): ServerMap {
 		const index1 = code & 0b11;
 		const index2 = (code >> 2) & 0b11;
 		const index3 = (code >> 4) & 0b11;
-		index1 && index1 !== 3 && add(cliffDecals[index1 - 1](x + 0.5, y)); // no decal 2 here
+		index1 && index1 !== 3 && add(cliffDecals[index1 - 1](x + 0.5, y - 1)); // no decal 2 here
 		index2 && add(cliffDecals[index2 - 1](x + 0.5, y));
 		index3 && add(cliffDecals[index3 - 1](x + 0.5, y + 1));
 	}
 
 	function cracksSLeft(x: number, y: number) {
 		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalL(x + 0.5, y + 2));
-		(code & 0b10) && add(entities.cliffDecalL(x + 0.5, y + 3));
+		(code & 0b01) && add(entities.cliffDecalL(x + 0.5, y - 1));
+		(code & 0b10) && add(entities.cliffDecalL(x + 0.5, y));
 	}
 
 	function cracksSRight(x: number, y: number) {
 		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalR(x + 0.5, y + 2));
-		(code & 0b10) && add(entities.cliffDecalR(x + 0.5, y + 3));
+		(code & 0b01) && add(entities.cliffDecalR(x + 0.5, y - 1));
+		(code & 0b10) && add(entities.cliffDecalR(x + 0.5, y));
 	}
-*/
+
 	function cliffSW(x: number, y: number) {
-		add(entities.cliffSW(x + 0.5, y + 1));
+		add(entities.cliffSW(x + 0.5, y - 2));
 		lockTiles(map, x - 1, y - 4, 3, 7);
-		//cracksSLeft(x, y);
+		cracksSLeft(x, y);
 	}
 
 	function cliffSE(x: number, y: number) {
-		add(entities.cliffSE(x + 0.5, y + 1));
+		add(entities.cliffSE(x + 0.5, y - 2));
 		lockTiles(map, x - 1, y - 3, 3, 6);
-		//cracksSRight(x, y);
+		cracksSRight(x, y);
 	}
 
 	function cliffS(x: number, y: number) {
-		add(entities.cliffS2(x + 0.5, y + 2));
+		add(entities.cliffS2(x + 0.5, y - 1));
 		lockTiles(map, x, y - 2, 1, 5);
-		//cracksS(x, y);
+		cracksS(x, y);
 	}
 
 	function cliffSStart(x: number, y: number) {
-		add(entities.cliffS1(x + 0.5, y + 2));
+		add(entities.cliffS1(x + 0.5, y - 1));
 		lockTiles(map, x, y - 2, 1, 5);
-		//cracksS(x, y);
+		cracksS(x, y);
 	}
 
 	function cliffSEnd(x: number, y: number) {
-		add(entities.cliffS3(x + 0.5, y + 2));
+		add(entities.cliffS3(x + 0.5, y - 1));
 		lockTiles(map, x, y - 2, 1, 5);
-		//cracksS(x, y);
+		cracksS(x, y);
 	}
 
 	function cliffS1(x: number, y: number) {
-		add(entities.cliffSb(x + 0.5, y + 2));
+		add(entities.cliffSb(x + 0.5, y - 1));
 		lockTiles(map, x, y - 2, 1, 5);
-		//cracksS(x, y);
+		cracksS(x, y);
 	}
 
 	function cliffS1Entrance(x: number, y: number) {
-		add(entities.cliffSbEntrance(x + 0.5, y + 2));
+		add(entities.cliffSbEntrance(x + 0.5, y - 1));
 		lockTiles(map, x, y - 2, 1, 5);
 	}
 
