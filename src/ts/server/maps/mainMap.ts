@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mainv2.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
