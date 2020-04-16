@@ -1,0 +1,228 @@
+import { PonyTownGame } from '../client/game';
+import { WorldMap, Weather, Region, CreateEntityMethod, MapState, Entity, GraphicsQuality } from './interfaces';
+import { tileHeight, tileWidth, REGION_SIZE } from './constants';
+import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity} from './worldMap';
+import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance } from './entities';
+import { clamp } from './utils';
+import { LightData } from './timeUtils';
+import { colorToHSVA, colorFromHSVA } from './color';
+import { random, sample } from '../lodash';
+import { sampleSize } from 'lodash';
+
+export class WeatherHandler {
+	private readonly MAX_RAINDROPS = 25;
+	private readonly TRANSITION_TIME = 0.0009;
+	private weather: Weather;
+	private raindropSprites = new Map<Region, Entity[]>();
+	private rainSprites = new Set<Region>();
+	private lightCopy: LightData;
+	private rainTransition = 0;
+	constructor(private game: PonyTownGame) {
+		this.weather = game.map.state.weather;
+		this.lightCopy = this.setLightData(game.lightData);
+	}
+
+	tick(delta: number) {
+		this.handleRain(delta);
+		if (this.rainTransition === 0) {
+			this.game.lightData = this.lightCopy;
+		}
+	}
+
+	updateMapState(newState: MapState, instant = false) {
+		if (this.weather === newState.weather) return;
+		this.weather = newState.weather;
+		if (instant) {
+			switch (this.weather) {
+				case Weather.Rain:
+					this.rainTransition = 100;
+
+					break;
+				default:
+					this.rainTransition = 0;
+					this.clearRainSprites();
+				break;
+			}
+		}
+	}
+
+	clearRainSprites() {
+		this.raindropSprites.clear();
+		this.rainSprites.clear();
+	}
+
+	removeWeatherEffectFromRegion(region: Region) {
+		this.rainSprites.delete(region);
+		this.raindropSprites.delete(region);
+	}
+
+	setLightData(lightData: LightData) {
+		const lightColor = {
+			lightColors: [...lightData.lightColors],
+			shadowColors: [...lightData.shadowColors],
+			lightStops: [...lightData.lightStops],
+		};
+		this.lightCopy = lightColor;
+		return this.lightCopy;
+	}
+
+	private addRainEffects() {
+		forEachRegion(this.game.map, region => {
+			this.addRainEffectToRegion(this.game.map, region);
+		});
+	}
+
+	private darkenLightData(darken: number) {
+		const lightColors = this.lightCopy.lightColors.map(c => {
+			const HSVA =  colorToHSVA(c);
+			HSVA.v = HSVA.v - HSVA.v * darken;
+			return colorFromHSVA(HSVA.h, HSVA.s, HSVA.v, HSVA.a);
+		});
+
+		const shadowColors = this.lightCopy.shadowColors.map(c => {
+			const HSVA =  colorToHSVA(c);
+			HSVA.a = HSVA.a + HSVA.a * darken;
+			return colorFromHSVA(HSVA.h, HSVA.s, HSVA.v, HSVA.a);
+		});
+
+		const lightData = {
+			lightColors,
+			lightStops: this.lightCopy.lightStops,
+			shadowColors,
+		};
+		return lightData;
+	}
+
+	private addRainEffectToRegion(map: WorldMap, region: Region) {
+		if (this.rainSprites.has(region)) return;
+		const RAIN_HEIGHT = Math.floor(512 / tileHeight);
+		const maxRegions = map.height / REGION_SIZE;
+		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
+		const rand = Math.random();
+		for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT ) {
+			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
+				const x = region.x * REGION_SIZE;
+				for (let i = 0; i < REGION_SIZE; i++) {
+				const entity = rain(x + i + rand, map.height - rainY + rand);
+				addEntity(map, entity);
+				}
+			}
+		}
+		this.rainSprites.add(region);
+	}
+
+	private removeRain(map: WorldMap) {
+		const effects = map.entities.filter(e => e.id === 0 && e.type === rain.type);
+		for (const entity of effects) {
+			removeEntityDirectly(map, entity);
+		}
+		this.rainSprites.clear();
+	}
+
+	private findEntityByCords(world: WorldMap, x: number, y: number, ignoreEntities: CreateEntityMethod['type'][]) {
+		return world.entities.find(entity => {
+			if (!ignoreEntities.includes(entity.type)) return false;
+			const bound = getAnyBounds(entity);
+			if (!bound) return false;
+			const offset = 0.1;
+			const cx = entity.x + (bound.x / tileWidth) - offset;
+			if (cx > x) return false;
+			const cy = entity.y + (bound.y / tileHeight) - offset;
+			if (cy > y) return false;
+			const wx = cx + (bound.w / tileWidth) + offset;
+			if ( wx < x) return false;
+			const hy = cy + (bound.h / tileHeight) + offset;
+			if ( hy < y) return false;
+			return true;
+		});
+	}
+
+	private handleRain(delta: number) {
+		const multiplayer = delta * this.TRANSITION_TIME;
+		if (this.weather === Weather.None) {
+			this.rainTransition -= multiplayer;
+		} else {
+			this.rainTransition += multiplayer;
+		}
+
+		this.rainTransition = clamp(this.rainTransition, 0, 100);
+
+		if (this.rainTransition > 1) {
+			this.game.lightData = this.darkenLightData(this.rainTransition * 0.004);
+		}
+
+		if (this.rainTransition > 50) {
+			this.addRainEffects();
+
+		} else if (this.rainTransition < 50) {
+			this.removeRain(this.game.map);
+		}
+
+		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
+			this.addRainDropEffects();
+		} else {
+			this.removeRaindropEffects();
+		}
+	}
+
+	addRainDropEffects() {
+		const regions = sampleSize(this.game.map.regions.filter(r => r) as Region[], 2);
+		regions.forEach(region => {
+			const droplets = this.raindropSprites.get(region) || [];
+
+			if (droplets.length < this.MAX_RAINDROPS) {
+				const shouldNotSpawnOnEntities = [
+					cliffS1.type,
+					cliffS2.type,
+					cliffS3.type,
+					cliffSE.type,
+					cliffSW.type,
+					cliffSb.type,
+					cliffSbEntrance.type,
+					raindrop.type,
+					tower4overlay.type,
+					bench1.type,
+				];
+				const {xMin, xMax, yMin, yMax} = this.getRegionBounds(region);
+				const x = random(xMax, xMin, true);
+				const y = random(yMax, yMin, true);
+				if (!this.findEntityByCords(this.game.map, x, y, shouldNotSpawnOnEntities)) {
+					const entity = raindrop(x, y);
+					droplets.push(entity);
+					this.raindropSprites.set(region, droplets);
+					addEntity(this.game.map, entity);
+				}
+			}
+		});
+	}
+
+	removeRandomRaindropEffects() {
+		const region = sample(this.game.map.regions.filter(r => r) as Region[]);
+		if (!region) return;
+		const droplets = this.raindropSprites.get(region);
+		if (droplets && droplets.length) {
+			const entity = droplets.shift()!;
+			removeEntity(this.game.map, entity);
+			this.raindropSprites.set(region, droplets);
+		}
+
+	}
+
+	removeRaindropEffects() {
+		forEachRegion(this.game.map, region => {
+			const droplets = this.raindropSprites.get(region) || [];
+			if (droplets.length) {
+				const entity = droplets.shift()!;
+				removeEntity(this.game.map, entity);
+			}
+		});
+	}
+
+	private getRegionBounds(region: Region) {
+		const xMin = region.x * REGION_SIZE;
+		const xMax = xMin + REGION_SIZE;
+		const yMin = region.y * REGION_SIZE;
+		const yMax = yMin + REGION_SIZE;
+		return {xMin, xMax, yMin, yMax};
+	}
+}
