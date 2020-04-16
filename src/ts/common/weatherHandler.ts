@@ -6,8 +6,7 @@ import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliff
 import { clamp } from './utils';
 import { LightData } from './timeUtils';
 import { colorToHSVA, colorFromHSVA } from './color';
-import { random, sample } from '../lodash';
-import { sampleSize } from 'lodash';
+import { random, sample, sampleSize } from '../lodash';
 
 export class WeatherHandler {
 	private readonly MAX_RAINDROPS = 25;
@@ -166,7 +165,7 @@ export class WeatherHandler {
 	}
 
 	addRainDropEffects() {
-		const regions = sampleSize(this.game.map.regions.filter(r => r) as Region[], 2);
+		const regions = sampleSize(this.game.map.regions.filter(r => r), 2) as Region[];
 		regions.forEach(region => {
 			const droplets = this.raindropSprites.get(region) || [];
 

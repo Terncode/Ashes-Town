@@ -612,7 +612,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
 			}
 		}),
-		BETA && command(['weather'], '/weather <none|rain>', 'admin', ({ }, _, message) => {
+		command(['weather'], '/weather <none|rain>', 'admin', ({ }, _, message) => {
 			const weather = parseWeather(message);
 
 			if (weather === undefined) {
