@@ -29,7 +29,7 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite } from './ponyAnimations';
 import {
 	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
-	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList, addWeatherEffectToRegion,
+	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList
 } from '../common/worldMap';
 import { isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
@@ -696,7 +696,6 @@ export function subscribeRegion(game: PonyTownGame, data: Uint8Array) {
 	for (const update of updates) {
 		handleAddEntity(game, region, update, initial);
 	}
-	addWeatherEffectToRegion(game.map, region);
 }
 
 export function filterEntityName({ settings, worldFlags }: PonyTownGame, name: string | undefined, nameBad: boolean) {

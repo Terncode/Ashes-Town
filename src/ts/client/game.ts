@@ -72,6 +72,7 @@ import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { isOutsideMap } from '../common/collision';
+import { WeatherHandler } from '../common/weatherHandler';
 
 interface Minimap {
 	width: number;
@@ -163,7 +164,7 @@ export class PonyTownGame implements Game {
 	placeInQueue = 0;
 	time = performance.now();
 	map = createWorldMap();
-	lightData = createLightData(Season.Summer, this.map.state.weather);
+	lightData = createLightData(Season.Summer);
 	season = Season.Summer;
 	holiday = Holiday.None;
 	worldFlags = WorldStateFlags.None;
@@ -228,6 +229,7 @@ export class PonyTownGame implements Game {
 	webgl?: WebGL;
 	actionsChanged = true;
 	debug: DebugFlags = {};
+	weatherHandler = new WeatherHandler(this);
 	whisperTo: Entity | FakeEntity | undefined = undefined;
 	findEntityFromChatLog: (id: number) => FakeEntity | undefined = () => undefined;
 	findEntityFromChatLogByName: (name: string) => FakeEntity | undefined = () => undefined;
@@ -617,7 +619,7 @@ export class PonyTownGame implements Game {
 				});
 				addDebugShortcut(3, 'show helpers', () => {
 					this.debug.showHelpers = !this.debug.showHelpers;
-				});	
+				});
 					this.saveDebug();
 				});
 				addDebugShortcut(4, 'show tile indices', () => {
@@ -940,7 +942,7 @@ export class PonyTownGame implements Game {
             const x = this.fullyLoaded ? input.axisX : 0;
             const y = this.fullyLoaded ? input.axisY : 0;
             const dir = vectorToDir(x, y);
-            const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };    
+            const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
             const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
 			const sprint = space;
 			const desktop = this.settings.browser.isDesktop === true;
@@ -1225,7 +1227,8 @@ export class PonyTownGame implements Game {
 		this.season = state.season;
 		this.holiday = state.holiday;
 		this.worldFlags = state.flags;
-		this.lightData = createLightData(this.season, this.map.state.weather);
+		this.lightData = createLightData(this.season);
+		this.weatherHandler.setLightData(this.lightData);
 		initFeatureFlags(state.featureFlags);
 
 		const baseTime = state.time - performance.now();
@@ -1284,6 +1287,8 @@ export class PonyTownGame implements Game {
 			this.frames = 0;
 			this.lastFps = now;
 		}
+
+		this.weatherHandler.tick(now - this.lastFps);
 
 		this.lastDraw = now;
 

@@ -1,6 +1,6 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
-	MapType, EntityFlags, WorldMap, Weather, EntityState, canWalk, MapFlags,
+	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
 } from './interfaces';
 import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast } from './utils';
 import { isBoundsVisible, } from './camera';
@@ -8,20 +8,20 @@ import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
 	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider
 } from './region';
-import { splash, rain, raindrop } from './entities';
+import { splash } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
-import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT, tileHeight } from './constants';
+import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT } from './constants';
 import { updatePosition, canCollideWith } from './collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../client/timing';
 import { playEffect } from '../client/handlers';
 import { isFlyingDown } from '../client/ponyStates';
-import { random } from '../lodash';
+import { WeatherHandler } from './weatherHandler';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -126,7 +126,7 @@ export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: bool
 	return map.entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
 }
 
-export function removeRegions(map: WorldMap, coords: number[]) {
+export function removeRegions(map: WorldMap, coords: number[],weatherHandler:WeatherHandler) {
 	if (coords.length === 0)
 		return;
 
@@ -144,6 +144,7 @@ export function removeRegions(map: WorldMap, coords: number[]) {
 				releaseEntity(entity);
 				map.entitiesById.delete(entity.id);
 			}
+			weatherHandler.removeWeatherEffectFromRegion(region);
 		}
 
 		map.regions[index] = undefined;
@@ -722,71 +723,5 @@ export function switchEntityRegion(map: WorldMap, entity: Entity, x: number, y: 
 		addEntityToRegion(region, entity, map);
 	} else {
 		releaseAndRemoveEntityFromMap(map, entity);
-	}
-}
-
-export function updateMapState(map: WorldMap, prevState: MapState, newState: MapState) {
-	if (prevState.weather !== newState.weather) {
-		switch (newState.weather) {
-			case Weather.None:
-				removeWeatherEffects(map);
-				break;
-			case Weather.Rain:
-				addRainEffects(map);
-				break;
-		}
-	}
-}
-
-function removeWeatherEffects(map: WorldMap) {
-	const effects = map.entities.filter(e => e.id === 0 && (e.type === rain.type || e.type === raindrop.type) );
-
-	for (const entity of effects) {
-		removeEntityDirectly(map, entity);
-	}
-}
-
-function addRainEffects(map: WorldMap) {
-	forEachRegion(map, region => {
-		addWeatherEffectToRegion(map, region);
-	});
-}
-
-
-export function addWeatherEffectToRegion(map: WorldMap, region: Region) {
-	switch (map.state.weather) {
-		case Weather.Rain:
-			return addRainEffect(map, region);
-		default:
-			return removeWeatherEffects(map);
-	}
-}
-
-function addRainEffect(map: WorldMap, region: Region) {
-	const RAIN_HEIGHT = Math.floor(512 / tileHeight);
-	const maxRegions = map.height / REGION_SIZE;
-	const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
-	const rand = Math.random();
-	for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT ) {
-		if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
-			const x = region.x * REGION_SIZE;
-			for (let i = 0; i < REGION_SIZE; i++) {
-			const entity = rain(x + i + rand, map.height - rainY + rand);
-			addEntity(map, entity);
-			}
-		}
-	}
-
-	const xMin = region.x * REGION_SIZE;
-	const xMax = xMin + REGION_SIZE;
-
-	const yMin = region.y * REGION_SIZE;
-	const yMax = yMin + REGION_SIZE;
-
-	for (let i = 0; i < 100; i++) {
-		const x = random(xMax, xMin, true);
-		const y = random(yMax, yMin, true);
-		const entity = raindrop(x, y);
-		addEntity(map, entity);
 	}
 }

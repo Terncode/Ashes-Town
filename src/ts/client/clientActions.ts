@@ -2,11 +2,11 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, defaultMapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
 } from '../common/interfaces';
 import { hasFlag, findById } from '../common/utils';
 import { isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, updateMapState } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
@@ -72,15 +72,14 @@ export class ClientActions implements SocketClient {
 		this.game.map = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
-		this.game.lightData = createLightData(this.game.season, this.game.map.state.weather);
-		updateMapState(this.game.map, defaultMapState, this.game.map.state);
+		this.game.lightData = createLightData(this.game.season);
+		this.game.weatherHandler.updateMapState(this.game.map.state, true);
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		const prevState = this.game.map.state;
 		this.game.map.state = state;
-		this.game.lightData = createLightData(this.game.season, this.game.map.state.weather);
-		updateMapState(this.game.map, prevState, this.game.map.state);
+		this.game.lightData = createLightData(this.game.season);
+		this.game.weatherHandler.updateMapState(this.game.map.state);
 	}
 	@Method({ binary: [] })
 	mapSwitching() {
@@ -127,7 +126,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(unsubscribes: number[], subscribes: Uint8Array[], updates: Uint8Array | null, regions: Uint8Array[], says: SayData[]) {
-		removeRegions(this.game.map, unsubscribes);
+		removeRegions(this.game.map, unsubscribes, this.game.weatherHandler);
 
 		for (const subscribe of subscribes) {
 			subscribeRegion(this.game, subscribe);
