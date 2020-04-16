@@ -132,7 +132,7 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 		camera.h = map.height * tileHeight;
 
 		const tileSets = createTileSets(mockPaletteManager, info.season, map.type);
-		const lightData = createLightData(info.season, map.state.weather);
+		const lightData = createLightData(info.season);
 
 		const drawOptions: DrawOptions = {
 			...defaultDrawOptions,
