@@ -17,7 +17,7 @@ import {
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
-import { holdItem, isGift, unholdItem, getNextToyOrExtra } from '../playerUtils';
+import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
@@ -1912,22 +1912,14 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.metalsheet1 (136.78125, 69));
 		add(entities.metalsheetB (137.0625, 69));
 
-	const id = '';
+	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => teleportTo(client, 45.25, 17.5);
+	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => teleportTo(client, 45.25, 22.375);
 
-	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => goToMap(world, client, id, 'tower1up');
-	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => goToMap(world, client, id, 'tower1down');
-	map.spawns.set('tower1up', rect(44.5625, 16.709, 1, 1));
-	map.spawns.set('tower1down', rect(45.0625, 22.375, 1, 1));
+	add(entities.ladderInteractible(81.6875, 21.584)).trigger = (_, client) => teleportTo(client, 82.25, 17.5);
+	add(entities.ladderInteractible(81.6875, 18.334)).trigger = (_, client) => teleportTo(client, 82.25, 22.5);
 
-	add(entities.ladderInteractible(81.6875, 18.334)).trigger = (_, client) => goToMap(world, client, id, 'tower2up');
-	add(entities.ladderInteractible(81.6875, 21.584)).trigger = (_, client) => goToMap(world, client, id, 'tower2down');
-	map.spawns.set('tower2up', rect(82.0625, 16.75, 1, 1));
-	map.spawns.set('tower2down', rect(81.78125, 22.5, 1, 1));
-
-	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => goToMap(world, client, id, 'tower3up');
-	add(entities.ladderInteractible(134.6875, 68.209)).trigger = (_, client) => goToMap(world, client, id, 'tower3down');
-	map.spawns.set('tower3up', rect(135.1875, 63.459, 1, 1));
-	map.spawns.set('tower3down', rect(134.03125, 69, 1, 1));
+	add(entities.ladderInteractible(134.6875, 68.209)).trigger = (_, client) => teleportTo(client, 135.25, 64.5);
+	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => teleportTo(client, 135.25, 69);
 
 	// orchard / mine entrance
 	const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
