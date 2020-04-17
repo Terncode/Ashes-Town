@@ -162,6 +162,11 @@ export class WeatherHandler {
 			this.removeRain(this.game.map);
 		}
 
+		if (this. rainTransition > 30 && this.rainTransition < 31) {
+			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
+			this.game.audio.playRandomTrack();
+		}
+
 		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
 			this.addRaindropSprites();
 		} else {

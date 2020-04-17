@@ -300,7 +300,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.scale = this.getScale();
-		this.audio.initTracks(this.season, this.holiday, this.map.type);
+		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.setVolume(this.volume);
 		this.debug = storage.getJSON('debug', {});
 		this.drawOptions.error = message => errorReporter.reportError(message);
@@ -710,7 +710,10 @@ export class PonyTownGame implements Game {
 					state.flags = setFlag(state.flags, PonyStateFlags.CurlTail, !hasFlag(state.flags, PonyStateFlags.CurlTail));
 				});
 				// this.input.onReleased(Key.KEY_N, () => this.engine = (this.engine + 1) % Engine.Total);
-				this.input.onPressed(Key.KEY_N, () => this.audio.playRandomTrack());
+				this.input.onPressed(Key.KEY_N, () => {
+					this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
+					this.audio.playRandomTrack();
+				});
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
 				this.input.onPressed(Key.F11, () => toggleWalls());
@@ -745,6 +748,8 @@ export class PonyTownGame implements Game {
 	joined() {
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
+		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
+		this.audio.playOrSwitchToRandomTrack();
 	}
 	togglePixelRatio() {
 		pixelRatioEnabled = !pixelRatioEnabled;
@@ -1254,7 +1259,7 @@ export class PonyTownGame implements Game {
 	}
 	setupMap() {
 		this.bg = colorToFloatArray(getTileColor(this.map.defaultTile, this.season));
-		this.audio.initTracks(this.season, this.holiday, this.map.type);
+		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.playOrSwitchToRandomTrack();
 		this.updateTileSets();
 	}

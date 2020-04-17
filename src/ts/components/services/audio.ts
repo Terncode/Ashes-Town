@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Howl } from 'howler';
 import { random, sample } from 'lodash';
-import { Season, Holiday, MapType } from '../../common/interfaces';
+import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
 
 interface Track {
@@ -10,7 +10,7 @@ interface Track {
 	howl?: Howl;
 }
 
-function getTracks(season: Season, holiday: Holiday, map: MapType) {
+function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
 	switch (map) {
 		case MapType.Island:
 			return [
@@ -66,31 +66,43 @@ function getTracks(season: Season, holiday: Holiday, map: MapType) {
 			];
 		case MapType.Saloon:
 			return [
-				'saloon-bitters',
-				'saloon-honkytonkin',
+				...(weather === Weather.Rain ? [
+					'muffled-rain',
+					'muffled-rain',
+				] : []),
+				...(weather === Weather.None ? [
+					'saloon-bitters',
+					'saloon-honkytonkin',
+				] : []),
 			];
 		default:
 			return [
-				'theme',
-				'wanderer',
-				'wastelands',
-				...(holiday !== Holiday.Christmas ? [
-					'guardian',
-					'highpool',
-					'needles',
-					'quartz',
-					'shadows',
+				...(weather !== Weather.Rain ? [
+					'theme',
+					'wanderer',
+					'wastelands',
+					...(holiday == Holiday.None ? [
+						'guardian',
+						'highpool',
+						'needles',
+						'quartz',
+						'shadows',
+					] : []),
+					...(holiday === Holiday.Christmas ? [
+						'xmas-countdown',
+						'xmas-reachingout',
+						'xmas-winterland',
+						'xmas-opportunity',
+						'xmas-treat',
+					] : []),
+					...(holiday === Holiday.Halloween ? [
+						'ghost',
+						'pumpkin',
+					] : []),
 				] : []),
-				...(holiday === Holiday.Christmas ? [
-					'xmas-countdown',
-					'xmas-reachingout',
-					'xmas-winterland',
-					'xmas-opportunity',
-					'xmas-treat',
-				] : []),
-				...(holiday === Holiday.Halloween ? [
-					'ghost',
-					'pumpkin',
+				...(weather === Weather.Rain ? [
+					'rain',
+					'rain',
 				] : []),
 			];
 	}
@@ -137,8 +149,8 @@ export class Audio {
 	get trackName() {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
-	initTracks(season: Season, holiday: Holiday, map: MapType) {
-		const tracks = getTracks(season, holiday, map);
+	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+		const tracks = getTracks(season, holiday, map, weather);
 
 		// Make new tracks more frequent
 		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
