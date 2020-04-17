@@ -134,6 +134,7 @@ export class World {
 		const maps = this.maps.filter(m => {
 			switch (m.id) {
 				case '':
+				case 'island':
 				case 'public-island':
 				case 'secondmap':
 				case 'palette':
