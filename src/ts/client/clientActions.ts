@@ -73,13 +73,13 @@ export class ClientActions implements SocketClient {
 		this.game.player = undefined;
 		this.game.setupMap();
 		this.game.lightData = createLightData(this.game.season);
-		this.game.weatherHandler.updateMapState(this.game.map.state, true);
+		this.game.weatherHandler.updateWeather(true);
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
 		this.game.map.state = state;
 		this.game.lightData = createLightData(this.game.season);
-		this.game.weatherHandler.updateMapState(this.game.map.state);
+		this.game.weatherHandler.updateWeather();
 	}
 	@Method({ binary: [] })
 	mapSwitching() {

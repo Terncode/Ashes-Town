@@ -1,5 +1,5 @@
 import { PonyTownGame } from '../client/game';
-import { WorldMap, Weather, Region, CreateEntityMethod, MapState, Entity, GraphicsQuality } from './interfaces';
+import { WorldMap, Weather, Region, CreateEntityMethod, Entity, GraphicsQuality, MapType } from './interfaces';
 import { tileHeight, tileWidth, REGION_SIZE } from './constants';
 import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity } from './worldMap';
 import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance } from './entities';
@@ -17,6 +17,7 @@ export class WeatherHandler {
 	private readonly MAX_RAINDROPS = 25;
 	private readonly TRANSITION_TIME = 0.04;
 	private readonly rainDropFrameRate = 4;
+	private indoor = false;
 	private weather: Weather;
 	private raindropSprites = new Map<Region, Raindrop[]>();
 	private rainSprites = new Set<Region>();
@@ -25,6 +26,7 @@ export class WeatherHandler {
 	constructor(private game: PonyTownGame) {
 		this.weather = game.map.state.weather;
 		this.lightCopy = this.setLightData(game.lightData);
+		this.indoor = this.isIndoor(game.map.type);
 	}
 
 	tick(delta: number) {
@@ -34,20 +36,37 @@ export class WeatherHandler {
 		}
 	}
 
-	updateMapState(newState: MapState, instant = false) {
-		if (this.weather === newState.weather) return;
-		this.weather = newState.weather;
-		if (instant) {
-			switch (this.weather) {
-				case Weather.Rain:
-					this.rainTransition = 100;
-					break;
-				default:
-					this.rainTransition = 0;
-					this.clearRainSprites();
-				break;
-			}
+	updateWeather(instant = false) {
+		const indoor = this.isIndoor(this.mapType);
+		if (this.weather === this.mapWeather && this.indoor === indoor) return;
+		const updateProps = () => {
+			this.weather = this.mapWeather;
+			this.indoor = indoor;
+		};
+		if (indoor) {
+			updateProps();
+			this.removeAllWeatherEffects();
+			return;
 		}
+		updateProps();
+		if (instant || this.indoor !== indoor) {
+			if (!indoor) {
+				switch (this.weather) {
+					case Weather.Rain:
+						this.rainTransition = 100;
+					break;
+					default:
+						this.removeAllWeatherEffects();
+					break;
+				}
+				updateProps();
+				return;
+			}
+			updateProps();
+			this.removeAllWeatherEffects();
+			return;
+		}
+		updateProps();
 	}
 	removeWeatherEffectFromRegion(region: Region) {
 		this.rainSprites.delete(region);
@@ -62,6 +81,24 @@ export class WeatherHandler {
 		};
 		this.lightCopy = lightColor;
 		return this.lightCopy;
+	}
+
+	private removeAllWeatherEffects(){
+		this.rainTransition = 0;
+		this.clearRainSprites();
+	}
+
+	private isIndoor(mapType: MapType) {
+		switch (mapType) {
+			case MapType.Cave:
+			case MapType.House:
+			case MapType.Saloon:
+			case MapType.Sewers:
+			case MapType.Stable:
+				return true;
+			default:
+				return false;
+		}
 	}
 
 	private clearRainSprites() {
@@ -141,6 +178,7 @@ export class WeatherHandler {
 	}
 
 	private handleRain(delta: number) {
+		if (this.indoor) return;
 		const multiplayer = delta * this.TRANSITION_TIME;
 		if (this.weather === Weather.None) {
 			this.rainTransition -= multiplayer;
@@ -236,5 +274,12 @@ export class WeatherHandler {
 		const yMin = region.y * REGION_SIZE;
 		const yMax = yMin + REGION_SIZE;
 		return {xMin, xMax, yMin, yMax};
+	}
+
+	private get mapWeather() {
+		return this.game.map.state.weather;
+	}
+	private get mapType() {
+		return this.game.map.type;
 	}
 }

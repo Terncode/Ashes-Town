@@ -131,18 +131,7 @@ export class World {
 		this.updateWorldState();
 	}
 	setWeather(weather: Weather){
-		const maps = this.maps.filter(m => {
-			switch (m.id) {
-				case '':
-				case 'island':
-				case 'public-island':
-				case 'secondmap':
-				case 'palette':
-					return true;
-			}
-			return false;
-		});
-		maps.filter(map => {
+		this.maps.filter(map => {
 			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
 			cloudControllers.forEach(cloudController => {
 				switch (weather) {
