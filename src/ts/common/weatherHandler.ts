@@ -39,6 +39,8 @@ export class WeatherHandler {
 	updateWeather(instant = false) {
 		const indoor = this.isIndoor(this.mapType);
 		if (this.weather === this.mapWeather && this.indoor === indoor) return;
+		this.updateTracks();
+
 		const updateProps = () => {
 			this.weather = this.mapWeather;
 			this.indoor = indoor;
@@ -201,16 +203,16 @@ export class WeatherHandler {
 			this.removeRain(this.game.map);
 		}
 
-		if (this. rainTransition > 30 && this.rainTransition < 31) {
-			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
-			this.game.audio.playRandomTrack();
-		}
-
 		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
 			this.addRaindropSprites();
 		} else {
 			this.removeRaindropSprites();
 		}
+	}
+
+	private updateTracks() {
+		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
+		this.game.audio.playRandomTrack();
 	}
 
 	private addRaindropSprites() {
