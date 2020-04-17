@@ -54,6 +54,7 @@ export const forOwn = require('lodash/forOwn');
 export const escapeRegExp: (string?: string) => string = require('lodash/escapeRegExp');
 export const escape: (string?: string) => string = require('lodash/escape');
 export const sample = require('lodash/sample');
+export const sampleSize = require('lodash/sampleSize');
 export const findLastIndex:
 	<T>(array: List<T> | null | undefined, predicate?: ListIterateeCustom<T, boolean>, fromIndex?: number) => number =
 	require('lodash/findLastIndex');
