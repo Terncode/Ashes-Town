@@ -1,18 +1,24 @@
 import { PonyTownGame } from '../client/game';
 import { WorldMap, Weather, Region, CreateEntityMethod, MapState, Entity, GraphicsQuality } from './interfaces';
 import { tileHeight, tileWidth, REGION_SIZE } from './constants';
-import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity} from './worldMap';
+import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity } from './worldMap';
 import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance } from './entities';
 import { clamp } from './utils';
 import { LightData } from './timeUtils';
 import { colorToHSVA, colorFromHSVA } from './color';
-import { random, sample, sampleSize } from '../lodash';
+import { random, sampleSize } from '../lodash';
+
+type Raindrop = {
+	entity: Entity;
+	lifetime: number;
+};
 
 export class WeatherHandler {
 	private readonly MAX_RAINDROPS = 25;
-	private readonly TRANSITION_TIME = 0.0009;
+	private readonly TRANSITION_TIME = 0.04;
+	private readonly rainDropFrameRate = 4;
 	private weather: Weather;
-	private raindropSprites = new Map<Region, Entity[]>();
+	private raindropSprites = new Map<Region, Raindrop[]>();
 	private rainSprites = new Set<Region>();
 	private lightCopy: LightData;
 	private rainTransition = 0;
@@ -35,7 +41,6 @@ export class WeatherHandler {
 			switch (this.weather) {
 				case Weather.Rain:
 					this.rainTransition = 100;
-
 					break;
 				default:
 					this.rainTransition = 0;
@@ -44,12 +49,6 @@ export class WeatherHandler {
 			}
 		}
 	}
-
-	clearRainSprites() {
-		this.raindropSprites.clear();
-		this.rainSprites.clear();
-	}
-
 	removeWeatherEffectFromRegion(region: Region) {
 		this.rainSprites.delete(region);
 		this.raindropSprites.delete(region);
@@ -63,6 +62,11 @@ export class WeatherHandler {
 		};
 		this.lightCopy = lightColor;
 		return this.lightCopy;
+	}
+
+	private clearRainSprites() {
+		this.raindropSprites.clear();
+		this.rainSprites.clear();
 	}
 
 	private addRainEffects() {
@@ -97,13 +101,12 @@ export class WeatherHandler {
 		const RAIN_HEIGHT = Math.floor(512 / tileHeight);
 		const maxRegions = map.height / REGION_SIZE;
 		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
-		const rand = Math.random();
 		for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT ) {
 			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
 				const x = region.x * REGION_SIZE;
 				for (let i = 0; i < REGION_SIZE; i++) {
-				const entity = rain(x + i + rand, map.height - rainY + rand);
-				addEntity(map, entity);
+					const entity = rain(x + i , map.height - rainY);
+					addEntity(map, entity);
 				}
 			}
 		}
@@ -152,20 +155,23 @@ export class WeatherHandler {
 
 		if (this.rainTransition > 50) {
 			this.addRainEffects();
-
-		} else if (this.rainTransition < 50) {
+			if (this.game.settings.browser.graphicsQuality === GraphicsQuality.High) {
+				this.removeExpiredRaindropsFromEachRegion(delta *  .019);
+			}
+		} else if (this.rainTransition < 50  ) {
 			this.removeRain(this.game.map);
 		}
 
 		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
-			this.addRainDropEffects();
+			this.addRaindropSprites();
 		} else {
-			this.removeRaindropEffects();
+			this.removeRaindropSprites();
 		}
 	}
 
-	addRainDropEffects() {
-		const regions = sampleSize(this.game.map.regions.filter(r => r), 2) as Region[];
+	private addRaindropSprites() {
+		const size = this.game.settings.browser.graphicsQuality === GraphicsQuality.High ? 20 : 2;
+		const regions = sampleSize(this.game.map.regions.filter(r => r), size) as Region[];
 		regions.forEach(region => {
 			const droplets = this.raindropSprites.get(region) || [];
 
@@ -186,8 +192,8 @@ export class WeatherHandler {
 				const x = random(xMax, xMin, true);
 				const y = random(yMax, yMin, true);
 				if (!this.findEntityByCords(this.game.map, x, y, shouldNotSpawnOnEntities)) {
-					const entity = raindrop(x, y);
-					droplets.push(entity);
+					const entity = raindrop(x, y) ;
+					droplets.push({entity, lifetime: 0});
 					this.raindropSprites.set(region, droplets);
 					addEntity(this.game.map, entity);
 				}
@@ -195,24 +201,25 @@ export class WeatherHandler {
 		});
 	}
 
-	removeRandomRaindropEffects() {
-		const region = sample(this.game.map.regions.filter(r => r) as Region[]);
-		if (!region) return;
-		const droplets = this.raindropSprites.get(region);
-		if (droplets && droplets.length) {
-			const entity = droplets.shift()!;
-			removeEntity(this.game.map, entity);
-			this.raindropSprites.set(region, droplets);
-		}
-
+	private removeExpiredRaindropsFromEachRegion(addTime: number) {
+		this.raindropSprites.forEach(drops => {
+			drops.forEach(drop => {
+				drop.lifetime += addTime;
+				if (drop.lifetime > this.rainDropFrameRate) {
+					const indexOf = drops.indexOf(drop);
+					const entityToRemove = drops.splice(indexOf, 1);
+					removeEntity(this.game.map, entityToRemove[0].entity);
+				}
+			});
+		});
 	}
 
-	removeRaindropEffects() {
+	private removeRaindropSprites() {
 		forEachRegion(this.game.map, region => {
 			const droplets = this.raindropSprites.get(region) || [];
 			if (droplets.length) {
-				const entity = droplets.shift()!;
-				removeEntity(this.game.map, entity);
+				const drop = droplets.shift()!;
+				removeEntity(this.game.map, drop.entity);
 			}
 		});
 	}

@@ -1288,7 +1288,7 @@ export class PonyTownGame implements Game {
 			this.lastFps = now;
 		}
 
-		this.weatherHandler.tick(now - this.lastFps);
+		this.weatherHandler.tick(now - this.lastDraw);
 
 		this.lastDraw = now;
 
