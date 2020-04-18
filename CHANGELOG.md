@@ -1,3 +1,8 @@
+#### v1.14.0 Pre-release 1.1
+- Added rain!
+- Added rain effects to the main map and saloon
+- Added ability to get inside the lookout towers
+
 #### v1.14.0 Pre-release 1.0
 - Added a few new things to the main map
 - Updated the Saloon design
