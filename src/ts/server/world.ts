@@ -130,8 +130,8 @@ export class World {
 		this.baseTime = newBaseTime;
 		this.updateWorldState();
 	}
-	setWeather(weather: Weather){
-		this.maps.filter(map => {
+	setWeather(weather: Weather) {
+		this.maps.forEach(map => {
 			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
 			cloudControllers.forEach(cloudController => {
 				switch (weather) {
@@ -983,14 +983,26 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
+			}
+
+			if (map.usage === MapUsage.Party) {
+				const existingPartyMap = world.maps.find(m => m.instance === instance);
+				if (existingPartyMap) {
+					map.state.weather = existingPartyMap.state.weather;
+				} else {
+					map.state.weather = world.getMainMap().state.weather;
+				}
+			} else {
+				map.state.weather = world.getMainMap().state.weather;
+			}
+
+			// map = pool.create();
+			map.instance = instance;
+			map.lastUsed = Date.now();
+			map.controllers.forEach(c => c.initialize(world.now / 1000));
+			world.maps.push(map);
 		}
 
-		// map = pool.create();
-		map.instance = instance;
-		map.lastUsed = Date.now();
-		map.controllers.forEach(c => c.initialize(world.now / 1000));
-		world.maps.push(map);
-	}
 
 	return map;
 }

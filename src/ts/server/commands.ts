@@ -6,7 +6,7 @@ import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
-import { IClient, ServerMap } from './serverInterfaces';
+import { IClient, ServerMap, MapUsage } from './serverInterfaces';
 import { World } from './world';
 import { NotificationService } from './services/notification';
 import { UserError, isUserError } from './userError';
@@ -612,15 +612,46 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
 			}
 		}),
-		command(['weather'], '/weather <none|rain>', 'admin', ({ }, _, message) => {
+		command(['globalweather'], '/weather <none|rain> - set global weather', 'admin', ({ }, _, message) => {
 			const weather = parseWeather(message);
-
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
 			} else {
 				world.setWeather(weather);
 			}
 		}),
+
+		command(['weather'], '/weather <none|rain> - set party weather', '', ({ }, client, message) => {
+			if (!client.isMod && client.supporterLevel < 2) {
+				saySystem(client, 'invalid command');
+				return;
+			}
+			const weather = parseWeather(message);
+			if (!client.party) {
+				throw new UserError('You need to be in party');
+			}
+			if (!client.isMod && client.party.leader !== client) {
+				throw new UserError('Only party leader can do this');
+			}
+			if (client.map.usage !== MapUsage.Party) {
+				throw new UserError('Can only be used on party maps');
+			}
+
+			if (weather === undefined) {
+				throw new UserError('invalid weather');
+			} else {
+
+				const partyId = client.party.id;
+				const partyMaps = world.maps.filter(m => m.instance === partyId);
+				for (const partyMap of partyMaps) {
+					partyMap.state.weather = weather;
+					for (const partyClients of client.party.clients) {
+						if (partyClients.map === partyMap) partyClients.mapUpdate(partyMap.state);
+					}
+				}
+			}
+		}, true),
+
 
 		// superadmin
 		command(['update'], '/update - prepare server for update', 'superadmin', ({ world, liveSettings }) => {
