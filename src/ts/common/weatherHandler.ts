@@ -2,7 +2,7 @@ import { PonyTownGame } from '../client/game';
 import { WorldMap, Weather, Region, CreateEntityMethod, Entity, GraphicsQuality, MapType } from './interfaces';
 import { tileHeight, tileWidth, REGION_SIZE } from './constants';
 import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity } from './worldMap';
-import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance } from './entities';
+import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance, RAIN_HEIGHT } from './entities';
 import { clamp } from './utils';
 import { LightData } from './timeUtils';
 import { colorToHSVA, colorFromHSVA } from './color';
@@ -17,6 +17,7 @@ export class WeatherHandler {
 	private readonly MAX_RAINDROPS = 25;
 	private readonly TRANSITION_TIME = 0.04;
 	private readonly rainDropFrameRate = 4;
+	private readonly regionSafeOffset = 0.05;
 	private indoor = false;
 	private weather: Weather;
 	private raindropSprites = new Map<Region, Raindrop[]>();
@@ -85,7 +86,7 @@ export class WeatherHandler {
 		return this.lightCopy;
 	}
 
-	private removeAllWeatherEffects(){
+	private removeAllWeatherEffects() {
 		this.rainTransition = 0;
 		this.clearRainSprites();
 	}
@@ -137,15 +138,17 @@ export class WeatherHandler {
 
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
-		const RAIN_HEIGHT = Math.floor(512 / tileHeight);
+		const {xMin, xMax, yMin, yMax} = this.getRegionBounds(region);
+		const RAIN_HEIGHT_CALCULATED = Math.floor(RAIN_HEIGHT / tileHeight);
 		const maxRegions = map.height / REGION_SIZE;
 		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
 		const rand = Math.random() * 0.9;
-		for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT ) {
+		for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT_CALCULATED ) {
 			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
-				const x = region.x * REGION_SIZE;
 				for (let i = 0; i < REGION_SIZE; i++) {
-					const entity = rain(x + i + rand, map.height - rainY + rand);
+					const x = clamp(xMin + i + rand, xMin + this.regionSafeOffset, xMax - this.regionSafeOffset);
+					const y = clamp(map.height - rainY + rand, yMin + this.regionSafeOffset, yMax - this.regionSafeOffset);
+					const entity = rain(x, y);
 					addEntity(map, entity);
 				}
 			}
@@ -235,8 +238,8 @@ export class WeatherHandler {
 					bench1.type,
 				];
 				const {xMin, xMax, yMin, yMax} = this.getRegionBounds(region);
-				const x = random(xMax, xMin, true);
-				const y = random(yMax, yMin, true);
+				const x = random(xMax - this.regionSafeOffset, xMin + this.regionSafeOffset, true);
+				const y = random(yMax - this.regionSafeOffset, yMin + this.regionSafeOffset, true);
 				if (!this.findEntityByCords(this.game.map, x, y, shouldNotSpawnOnEntities)) {
 					const entity = raindrop(x, y) ;
 					droplets.push({entity, lifetime: 0});
