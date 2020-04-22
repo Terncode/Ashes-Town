@@ -80,7 +80,7 @@ const addInteract = (x: number, y: number) => {
 	const cola1 = add(entities.sparklecola1(x, y));
 	const lemonade2 = add(entities.lemonade2(x, y));
 	const drinkpink1 = add(entities.drinkpink1(x, y));
-	const beer1 = add(entities.beer1(x, y));
+	const drapis1 = add(entities.drapis1(x, y));
 	remove(bottle1);
 	remove(bottle2);
 	remove(whiskey1);
@@ -88,7 +88,7 @@ const addInteract = (x: number, y: number) => {
 	remove(cola1);
 	remove(lemonade2);
 	remove(drinkpink1);
-	remove(beer1);
+	remove(drapis1);
 
 	drink.interact = (_, client) => {
 		if (client.pony.options!.hold === entities.bowlbottle1.type) {
@@ -119,8 +119,8 @@ const addInteract = (x: number, y: number) => {
 			add(lemonade2);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlbeer1.type) {
-			add(beer1);
+		}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
+			add(drapis1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
 		}
@@ -155,9 +155,9 @@ const addInteract = (x: number, y: number) => {
 		holdItem(client.pony, entities.drinkpink1.type);
 		add(drink);
 	}
-	beer1.interact = (_, client) => {
-		remove(beer1);
-		holdItem(client.pony, entities.beer1.type);
+	drapis1.interact = (_, client) => {
+		remove(drapis1);
+		holdItem(client.pony, entities.drapis1.type);
 		add(drink);
 	}
 	lemonade2.interact = (_, client) => {
@@ -177,7 +177,7 @@ const addInteractTall = (x: number, y: number) => {
 	const cola1 = add(entities.sparkleCola1Tall(x, y));
 	const lemonade2 = add(entities.lemonade2Tall(x, y));
 	const drinkpink1 = add(entities.drinkpink1Tall(x, y));
-	const beer1 = add(entities.beer1Tall(x, y));
+	const drapis1 = add(entities.drapis1Tall(x, y));
 	remove(bottle1);
 	remove(bottle2);
 	remove(whiskey1);
@@ -185,7 +185,7 @@ const addInteractTall = (x: number, y: number) => {
 	remove(cola1);
 	remove(lemonade2);
 	remove(drinkpink1);
-	remove(beer1);
+	remove(drapis1);
 
 	drink.interact = (_, client) => {
 		if (client.pony.options!.hold === entities.bowlbottle1.type) {
@@ -216,8 +216,8 @@ const addInteractTall = (x: number, y: number) => {
 			add(lemonade2);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlbeer1.type) {
-			add(beer1);
+		}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
+			add(drapis1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
 		}
@@ -252,9 +252,9 @@ const addInteractTall = (x: number, y: number) => {
 		holdItem(client.pony, entities.drinkpink1.type);
 		add(drink);
 	}
-	beer1.interact = (_, client) => {
-		remove(beer1);
-		holdItem(client.pony, entities.beer1.type);
+	drapis1.interact = (_, client) => {
+		remove(drapis1);
+		holdItem(client.pony, entities.drapis1.type);
 		add(drink);
 	}
 	lemonade2.interact = (_, client) => {
@@ -380,7 +380,7 @@ saloonRounded(11.375, 15.5);
 	add(entities.bottle2Tall(2.59375, 3.25));
 
 	const alcohol = [
-		entities.bowlbottle1, entities.bowlbottle2, entities.bowlbeer1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1,
+		entities.bowlbottle1, entities.bowlbottle2, entities.bowldrapis1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1,
 	].map(e => e.type);
 
 	add(createSign(0.8125, 0.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));

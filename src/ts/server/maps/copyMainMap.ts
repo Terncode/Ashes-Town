@@ -279,9 +279,97 @@ add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToM
 add(entities.ladderInteractible(65.15625, 32.205)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down');
 
 
+const tent1greenlong = (x: number, y: number) => {
+	add(entities.tent1top1(x, y));
+	add(entities.tent1back1(x, y - 2.25));
+	add(entities.tent1topcut1(x, y + 0.042));
+	}
+
+const tent1bluelong = (x: number, y: number) => {
+add(entities.tent1top2(x, y));
+add(entities.tent1back2(x, y - 2.25));
+add(entities.tent1topcut2(x, y + 0.042));
+}
+
+const tent1brownlong = (x: number, y: number) => {
+	add(entities.tent1top3(x, y));
+	add(entities.tent1back3(x, y - 2.25));
+	add(entities.tent1topcut3(x, y + 0.042));
+}
+
+const tent1greenshort = (x: number, y: number) => {
+	add(entities.tent1top1(x, y));
+	add(entities.tent1back1(x, y - 2.25));
+	add(entities.tent1topcut1a(x, y + 0.042));
+	}
+
+const tent1blueshort = (x: number, y: number) => {
+add(entities.tent1top2(x, y));
+add(entities.tent1back2(x, y - 2.25));
+add(entities.tent1topcut2a(x, y + 0.042));
+}
+
+const tent1brownshort = (x: number, y: number) => {
+	add(entities.tent1top3(x, y));
+	add(entities.tent1back3(x, y - 2.25));
+	add(entities.tent1topcut3a(x, y + 0.042));
+	}
+
+tent1greenlong(99, 55);
+tent1bluelong(104, 55);
+tent1brownlong(109, 55);
+tent1greenshort(99, 61);
+tent1blueshort(104, 61);
+tent1brownshort(109, 61);
+
+
+const tent2green = (x:number, y:number) => {
+add(entities.tent2top1(x, y));
+add(entities.tent2back1(x, y - 3.5));
+add(entities.tent2bottom(x - 0.125, y - 3.625));
+}
+
+const tent2blue = (x:number, y:number) => {
+	add(entities.tent2top2(x, y));
+	add(entities.tent2back2(x, y - 3.5));
+	add(entities.tent2bottom(x - 0.125, y - 3.625));
+	}
+
+	const tent2brown = (x:number, y:number) => {
+		add(entities.tent2top3(x, y));
+		add(entities.tent2back3(x, y - 3.5));
+		add(entities.tent2bottom(x - 0.125, y - 3.625));
+		}
+
+tent2green(99, 68);
+tent2blue(104, 68);
+tent2brown(109, 68);
 
 add(entities.woodenfencediagonal1 (56, 20));
 add(entities.woodenfencediagonal2 (59, 20));
+
+add(entities.mrebox (93, 58)).interact = give(entities.mre1.type);
+add(entities.mreboxshadow (93, 58));
+
+
+add(entities.mrebox (94.5, 58)).interact = give(entities.mre1.type);
+add(entities.mreboxTall (94.5, 58.042)).interact = give(entities.mre1.type);
+add(entities.mreboxshadow (94.5, 58));
+
+add(entities.mrebox (96, 58)).interact = give(entities.mre1.type);
+add(entities.mreboxshadow (96, 58));
+add(entities.mreboxTall (96, 58.042)).interact = give(entities.mre1.type);
+add(entities.mreboxTall2 (96, 58.084)).interact = give(entities.mre1.type);
+
+add(entities.ammobox1556white (96.125, 61));
+add(entities.ammobox1556whiteTall2 (96.125, 61));
+add(entities.ammobox1greenTall2 (96.125, 61));;
+add(entities.ammobox1greenTall (96.125, 61));
+add(entities.ammobox1green (93.25, 61));
+add(entities.ammobox1brown (94.6875, 61));
+add(entities.ammobox1green (96.125, 61))
+
+
 
 if (world.featureFlags.test) {
 	add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
@@ -1061,9 +1149,9 @@ export function createCopyMainMap(world: World): ServerMap {
 	addTree(42.00, 47.00, 2 + 4, false, isHalloween);
 	addTree(48.00, 50.00, 0 + 8, true, true);
 
-	addEntities(entities.tree4(71.50, 47.00, 0));
-	addEntities(entities.tree5(70.00, 46.00, 1));
-	add(entities.trees2[2](68.50, 48.00));
+	addEntities(entities.tree4(71.50, 147.00, 0));
+	addEntities(entities.tree5(70.00, 146.00, 1));
+	add(entities.trees2[2](68.50, 148.00));
 
 	// trees - bottom right
 	addTree(83.00, 87.00, 1);

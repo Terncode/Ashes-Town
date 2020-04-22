@@ -49,6 +49,12 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/imnuclearimwild']
 	},
 	{
+		name: 'Terncode',
+		title: 'Programmer',
+		avatarIndex: 7,
+		links: ['https://twitter.com/terncode']
+	},
+	{
 		name: 'Electron',
 		title: 'Artist',
 		avatarIndex: 2,
@@ -212,6 +218,15 @@ export const ARTISTS: Contributors[] = [
 				name: 'Media Smile',
 				title: 'Improved bench sprites',
 				links: ['https://vk.com/medich666']
+			},
+			{
+				name: 'Alouis',
+				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Yellow Drapis"',
+				links: ['https://twitter.com/alouisvin ']
+			},
+			{
+				name: 'Spunky Paintjob',
+				title: 'Saloon pool table, pool cue, darts target',
 			},
 		],
 	},
