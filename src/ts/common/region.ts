@@ -151,7 +151,7 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 				}
 
 				for (const c of entity.colliders!) {
-					const value = (c.tall ? 3 : 1) | 0;
+					const value = (c.blockFlying ? 4 : c.tall ? 3 : 1) | 0;
 					const baseX0 = (entityX + c.x) | 0;
 					const baseY0 = (entityY + c.y) | 0;
 					const baseX1 = (baseX0 + c.w) | 0;

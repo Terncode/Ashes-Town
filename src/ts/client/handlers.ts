@@ -218,7 +218,7 @@ function createPonyEntity(
 
 		if (game.playerInfo) {
 			pony.crc = game.playerCRC;
-			updatePonyInfo(pony, game.playerInfo, game.applyChanges);
+			updatePonyInfo(pony, game.playerInfo, game.map, game.applyChanges);
 		}
 	}
 
@@ -345,7 +345,7 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info: string | Uint8Array, crc: number) {
 	const update = (pony: Pony) => {
 		pony.crc = crc;
-		updatePonyInfo(pony, info, game.applyChanges);
+		updatePonyInfo(pony, info, game.map, game.applyChanges);
 		game.onPonyAddOrUpdate.next(pony);
 	};
 

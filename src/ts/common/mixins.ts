@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, MixinEntity,
-	Season, Variant, 
+	Season, Variant,
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -925,5 +925,15 @@ export function mixDrawSpider(
 				batch.drawSprite(spriteColor, WHITE, palette, x, y);
 			}
 		};
+	};
+}
+
+export function modifyCollidersToNoneFlyable(): MixinEntity {
+	return base => {
+		if (!base.colliders) return;
+		for (const collider of base.colliders) {
+			collider.blockFlying = true;
+			collider.tall = false;
+		}
 	};
 }

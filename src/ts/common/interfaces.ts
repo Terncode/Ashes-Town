@@ -441,6 +441,7 @@ export interface Collider {
 	h: number;
 	tall: boolean;
 	exact: boolean;
+	blockFlying?: boolean;
 }
 
 export const enum InteractAction {

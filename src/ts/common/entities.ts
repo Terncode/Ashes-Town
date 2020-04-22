@@ -12,8 +12,7 @@ import {
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixInteract,
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
-	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt
-} from './mixins';
+	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable } from './mixins';
 import { times, repeat, flatten, hasFlag } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
@@ -224,7 +223,7 @@ export const triggerOops = registerMix(n('trigger-oops'),
 //export const triggerStableDoor = registerMix(n('trigger-stable-door'),
 	//mixTrigger(0, -1, 3, 1, true));
 
-	export const triggerStableDoor = registerMix(n('trigger-stable-door'), mixTrigger(0, 0, 1 * tileWidth, 7, true));
+export const triggerStableDoor = registerMix(n('trigger-stable-door'), mixTrigger(0, 0, 1 * tileWidth, 7, true));
 
 export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 	mixTrigger(-3, 0, 6, 12, true));
@@ -240,52 +239,55 @@ export const grave = registerMix(n('grave'),
 	}),
 	mixColliders(
 	collider(-12, -4, 24, 8,  true)));
-	export const gravesnow = registerMix(n('gravesnow'),
-mixDraw(sprites.snow_grave, 16, 35),
-mixColliders(
+export const gravesnow = registerMix(n('gravesnow'),
+	mixDraw(sprites.snow_grave, 16, 35),
+	mixColliders(
 	collider(-12, -4, 24, 8,  true)));
 
 //cages
 export const cage1 = registerMix(n('cage1'),
-mixColliders(
-	collider(-15, 6, 30, 0),
-	collider(-15, 15, 30, 1),
-),
-mixDraw(sprites.cage_1, 19, 0, 0));
+	mixColliders(
+		collider(-15, 6, 30, 0),
+		collider(-15, 15, 30, 1),
+	),
+	mixDraw(sprites.cage_1, 19, 0, 0));
 
 export const cage1top = registerMix(n('cage1top'),
-mixDraw(sprites.cage_1top, 19, 43, 0));
+	mixDraw(sprites.cage_1top, 19, 43, 0));
 
 export const cage2 = registerMix(n('cage2'),
-mixColliders(
-	collider(-6, 0, 12, 0),
-	collider(-6, 10, 12, 0),
-),
-mixDraw(sprites.cage_2, 15, 2, 0));
+	mixColliders(
+		collider(-6, 0, 12, 0),
+		collider(-6, 10, 12, 0),
+	),
+
+	mixDraw(sprites.cage_2, 15, 2, 0));
+
 export const cage2top = registerMix(n('cage2top'),
-mixDraw(sprites.cage_2top, 15, 49, 0));
+	mixDraw(sprites.cage_2top, 15, 49, 0));
 
 export const cage2new = doodad(n('cage2-new'), sprites.cage_2new, 15, 1, 0,
-mixColliders(
-	collider(-14, 0, 29, 8),
-	collider(-14, 18, 29, 8),
-));
+	mixColliders(
+		collider(-14, 0, 29, 8),
+		collider(-14, 18, 29, 8),
+	));
 
 export const cage2newtop = doodad(n('cage2-newtop'), sprites.cage_2newtop, 15, 55, 0);
 
 
 export const cage3 = registerMix(n('cage3'),
-mixDraw(sprites.cage_3, 15, 71, 0),
-mixColliderRounded(-23, -14, 46, 14, 5));
+	mixDraw(sprites.cage_3, 15, 71, 0),
+	mixColliderRounded(-23, -14, 46, 14, 5),
+	modifyCollidersToNoneFlyable());
 
 export const cagebig1 = registerMix(n('cagebig1'),
-mixDraw(sprites.cage_cagebig, 19, 0, 0));
+	mixDraw(sprites.cage_cagebig, 19, 0, 0));
 
 export const cagebig1top = registerMix(n('cagebig1top'),
-mixDraw(sprites.cage_cagebigtop, 0, 90, 0),
-mixColliders(
-	collider(0, 1, 64, 3),
-));
+	mixDraw(sprites.cage_cagebigtop, 0, 90, 0),
+	mixColliders(
+		collider(0, 1, 64, 3),
+	));
 
 export const stablecagenew1 = registerMix(n('stablecagenew1'), mixDraw(sprites.cagenew, 48, 66	, 0), mixColliderRect(-42, -4, 54, 4));
 
@@ -678,7 +680,7 @@ export const cctv1 = registerMix(n('cctv1'),
 
 export const cctv2 = registerMix(n('cctv2'),
 	mixAnimation(sprites.cctv2, 1, 0, 60, { lightSprite: sprites.cctv2_light }));
-	
+
 export const cctvscreen = registerMix(n('cctvscreen'),
 	mixAnimation(sprites.cctvscreen, 1, 22, 63	),
 	mixFlags(EntityFlags.StaticY));
@@ -686,7 +688,7 @@ export const cctvscreenscan = registerMix(n('cctvscreenscan'),
 	mixAnimation(sprites.cctvscreenscanlines, 4, 22, 58	),
 	mixFlags(EntityFlags.StaticY));
 
-	//cctv moving	
+	//cctv moving
 const cctvMovingFrames = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8,7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8,7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8,7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8,7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 6, 5, 4, 3, 2]
 
 export const cctvMoving = registerMix(n('cctvMoving'),
@@ -695,7 +697,7 @@ export const cctvMoving = registerMix(n('cctvMoving'),
 		lightSprite: sprites.cctv_light,
 	}),
 	mixFlags(EntityFlags.Movable));
-	
+
 
 	//flies
 
@@ -743,7 +745,7 @@ export const boards = registerMix(n('boards'),
 
 	export const boards2 = registerMix(n('boards2'),
 	mixDraw(sprites.housedecor_boards, 21, 47));
-	
+
 
 export const door1 = doodad(n('door1'), sprites.housedecor_door1, 16, 49, 0,
 	mixColliderRounded(0, 0, 0, 0, 0, true),
@@ -1229,7 +1231,7 @@ export const barrel = registerMix(n('barrel'),
 	export const barrel1blue = registerMix(n('barrel1blue'), 	mixDraw(sprites.barrel_1, 13, 38, 2), barrelCollider);
 	export const barrel1khaki = registerMix(n('barrel1khaki'), 	mixDraw(sprites.barrel_1, 13, 38, 3), barrelCollider);
 	export const barrel1yellow = registerMix(n('barrel1yellow'), 	mixDraw(sprites.barrel_1, 13, 38, 4), barrelCollider);
-	
+
 
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
@@ -1314,11 +1316,11 @@ export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 0, 64, 0)
 export const housedoor3 = doodad(n('housedoor3'), sprites.housedoor_3, 0, 64, 0);
 export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 0, 64, 0);
 
-export const testobject1 = doodad(n('testobject1'), sprites.testlands_roundedtesting, 0, 0, 0, 
+export const testobject1 = doodad(n('testobject1'), sprites.testlands_roundedtesting, 0, 0, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(0, 0, 10, 10, 2),
 	mixColliderRounded(0, 0, 9, 9, 1));
-	
+
 export const testobject2 = doodad(n('testobject2'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 2));
 export const testobject3 = doodad(n('testobject3'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 3));
 export const testobject4 = doodad(n('testobject4'), sprites.testlands_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 5));
@@ -1480,8 +1482,7 @@ export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
 
 export const rock = doodad(n('rock'), sprites.rock_1, 15, 20, 0,
-	mixColliderRounded(-16, -12, 32, 12, 3, false),
-	rockMinimap);
+	mixColliderRounded(-16, -12, 32, 12, 3, false));
 
 export const rock2 = doodad(n('rock-2'), sprites.rock_2, 11, 11, 0,
 	mixColliderRounded(-10, -4, 17, 5, 2, false),
@@ -1998,11 +1999,11 @@ export const bowlpink1 = collectable(n('bowlpink1'), sprites.drinks_bowl_pink1, 
 export const bowldrapis1 = collectable(n('bowldrapis1'), sprites.drinks_bowl_beer1, 0, mixPickable(23, 45));
 export const bowllemonade2 = collectable(n('bowllemonade2'), sprites.drinks_bowl_lemonade2, 0, mixPickable(23, 45));
 
-export const salooninteractible = doodad(n('salooninteractible'), sprites.drinks_saloon_empty, 0, 0, 0, 
+export const salooninteractible = doodad(n('salooninteractible'), sprites.drinks_saloon_empty, 0, 0, 0,
 mixFlags(EntityFlags.Interactive),
 mixInteract(-9, -15, 18, 16, 3));
 
-export const salooninteractibleTall = doodad(n('salooninteractibleTall'), sprites.drinks_saloon_empty, 0, 0, 0, 
+export const salooninteractibleTall = doodad(n('salooninteractibleTall'), sprites.drinks_saloon_empty, 0, 0, 0,
 mixFlags(EntityFlags.Interactive),
 mixInteract(-9, -50, 18, 16, 3));
 
@@ -2408,12 +2409,12 @@ export const enum StableKittyAnimation {
 	Walk = 2,
 	Run = 3,
 }
-	
+
 const stableKittyStill = [0];
 const stableKittyIdle = [0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
 const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 const stableKittyRun = [8, 9, 10, 11];
-	
+
 export const stableKitty = registerMix(n('stableKitty'),
 	mixAnimation(sprites.stablekitty, 14, 8, 15, {
 		animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
@@ -2427,17 +2428,17 @@ export const enum StableKittyXmasAnimation {
 	Walk = 2,
 	Run = 3,
 }
-	
+
 const stableKittyXmasStill = [0];
 const stableKittyXmasIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat(40, 0)];
 const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
-	
+
 export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
 	mixAnimation(sprites.stablekittyxmas, 14, 8, 15, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
-		
+
 export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stable_stablekittydoor1, 16, 25, 0,
 	mixFlags(EntityFlags.StaticY));
 export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, -1, 0,
@@ -2976,7 +2977,7 @@ export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.stable_xmast
 //	mixLight(0xef0, 0, 0, 150, 150)
 
 export const stablexmastreestump = doodad(n('stablexmastreestump'), sprites.stable_xmastreestump, 10, 5, 0);
-//	
+//
 export const smallxmaspine1 = doodad(n('smallxmaspine1'), sprites.smallxmaspines_1, 10, 42, 0,
   mixColliderRounded(-10, 0, 20, 5, 4));
 //export const smallxmaspine = doodad(n('smallxmaspine'), sprites.smallxmaspines_, 10, 5, 0,
@@ -3051,7 +3052,7 @@ export const stableWall = doodad(n('stable-wall'), sprites.stable_wall, 48, 72, 
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	
+
 		export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stable_wall_arc, 48, 72, 0,
 	mixColliders(
 		collider(-48, 0, 8, 0, true),
@@ -3262,16 +3263,16 @@ export const benchMetal = doodad(n('metal-bench'), sprites.bench_metal_1, 10, 5,
 	export const benchMetal2 = doodad(n('benchMetal2'), sprites.bench_metal_2, 34, 9, 0,
 	mixFlags(EntityFlags.StaticY));
 
-export const radio1 = doodad(n('radio1'), sprites.radio1, 8, 14, 0, 
+export const radio1 = doodad(n('radio1'), sprites.radio1, 8, 14, 0,
 	mixColliderRect(-10, 2, 19, 4),
 	mixFlags(EntityFlags.StaticY));
 	export const radio1tall = doodad(n('radio1tall'), sprites.radio1, 8, 34, 0,
 	mixFlags(EntityFlags.Critter));
 
-export const nightstand1 = doodad(n('nightstand1'), sprites.nightstand1, 11, 22, 0, 
+export const nightstand1 = doodad(n('nightstand1'), sprites.nightstand1, 11, 22, 0,
 	mixColliderRect(-14, -4, 29, 11),
 	mixFlags(EntityFlags.StaticY));
-	export const nightstand2 = doodad(n('nightstand2'), sprites.nightstand2, 19, 18, 0, 
+	export const nightstand2 = doodad(n('nightstand2'), sprites.nightstand2, 19, 18, 0,
 	mixColliderRect(-22, -2, 43, 8),
 	mixFlags(EntityFlags.StaticY));
 
@@ -4016,12 +4017,12 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
 	cover: rect(-17, -41, 35, 40),
 	variants: [
-		{ 	
+		{
 			stump: sprites.pine_3Stump0,
 			stumpWinter: sprites.pine_winter_3Stump0,
 			crown: sprites.pine_3Crown0_0,
 			crownWinter: sprites.pine_winter_3Crown0_0,
-			palette: 0, paletteWinter: 1 
+			palette: 0, paletteWinter: 1
 		},
 	]
 });
@@ -4032,12 +4033,12 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
 	cover: rect(-23, -68, 46, 70),
 	variants: [
-		{ 
+		{
 			stump: sprites.pine_4Stump0,
 			stumpWinter: sprites.pine_winter_4Stump0,
 			crown: sprites.pine_4Crown0_0,
 			crownWinter: sprites.pine_winter_4Crown0_0,
-			palette: 0, paletteWinter: 1 
+			palette: 0, paletteWinter: 1
 		},
 	]
 });
@@ -4047,12 +4048,12 @@ export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
 	trunkCollider: mixColliderRounded(-9, -5, 20, 10, 4),
 	cover: rect(-38, -95, 80, 100),
 	variants: [
-		{ 
+		{
 			stump: sprites.pine_5Stump0,
 			stumpWinter: sprites.pine_winter_5Stump0,
 			crown: sprites.pine_5Crown0_0,
 			crownWinter: sprites.pine_winter_5Crown0_0,
-			palette: 0, paletteWinter: 1 
+			palette: 0, paletteWinter: 1
 		},
 	]
 });
@@ -4069,14 +4070,14 @@ export const [pine] = createTree(n('pine'), 75, 212, 17, {
 	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),
 	cover: rect(-20, -120, 40, 133),
 	variants: [
-		{ 
+		{
 			stump: sprites.pine_6Stump0,
 			stumpWinter: sprites.pine_winter_6Stump0,
 			crown: sprites.pine_6Crown0_0,
 			crownWinter: sprites.pine_winter_6Crown0_0,
 			palette: 0, paletteAutumn: 1, paletteWinter: 2
 		},
-		{ 
+		{
 			stump: sprites.pine_6Stump0,
 			stumpWinter: sprites.pine_winter_6Stump0,
 			crown: xmasCrown, palette: 0,
@@ -4400,7 +4401,7 @@ export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 32, 0,
 
 
 
-export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.giftpile_2, 30, 27, 0, 
+export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.giftpile_2, 30, 27, 0,
 	mixColliderRect(-28, -12, 57, 31),
 	mixInteract(-16, -32, 32, 36, 4),
 	mixInteractAction(InteractAction.GiveXmasweapons));
@@ -4576,8 +4577,8 @@ export const particlesRadiation2back = registerMix(n('particlesRadiation2back'),
 	mixAnimation(sprites.particles_radiation2, 6, 0, 25, {
 	animations: [particlesRadiationFrames2back],
 	}));
-	
-	
+
+
 
 export const saloonsofa1 = doodad(n('saloonsofa1'), sprites.saloon_sofa1, 18, 28, 0, mixColliderRect(-25, -5, 85, 10, true), mixFlags(EntityFlags.StaticY));
 export const saloonsofa2 = doodad(n('saloonsofa2'), sprites.saloon_sofa2, 18, 39, 0, mixColliderRect(-25, -15, 85, 15, true), mixFlags(EntityFlags.StaticY));
@@ -4586,7 +4587,7 @@ export const saloonsofa3 = doodad(n('saloonsofa3'), sprites.saloon_sofa3, 18, 45
 export const testingGreenblade1 = collectable(n('testingGreenblade1'), sprites.testing4_greenblade1, 0, mixPickable(21, 43));
 export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.testing4_greenblade2, 0, mixPickable(21, 43));
 export const tenttop = doodad(n('tenttop'), sprites.tent_top, 78, 95, 0, mixColliderRect(-65, -4, 150, 10));
-export const tentbottom = doodad(n('tentbottom'), sprites.tent_bottom, 8, 45, 0, mixColliderRect(-19, -2, 150, 10));
+export const tentbottom = doodad(n('tentbottom'), sprites.tent_bottom, 8, 45, 0, mixColliderRect(-19, -2, 150, 10), modifyCollidersToNoneFlyable());
 
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
@@ -4603,22 +4604,23 @@ export const testsss = [
 	{ type: testingGreenblade2.type, text: 'text', textMobile: '10mm' },
 ];
 
-export const shopkeeper = doodad(n('shopkeeper'), sprites.testlands_shopper, 14, 36, 0, 
-mixFlags(EntityFlags.Interactive),
-mixInteract(-13, -35, 30, 34, 2),
-mixColliderRect(-18, -5, 39, 10));
+export const shopkeeper = doodad(n('shopkeeper'), sprites.testlands_shopper, 14, 36, 0,
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-13, -35, 30, 34, 2),
+	mixColliderRect(-18, -5, 39, 10));
 
 export const egg = collectable(n('egg'), sprites.egg_1, 0, mixPickable(30, 49));
 
-export const roadblock1 = doodad(n('roadblock1'), sprites.roadblock1, 24, 18, 0, 
-mixColliderRect(-29, -8, 60, 14));
+export const roadblock1 = doodad(n('roadblock1'), sprites.roadblock1, 24, 18, 0,
+	mixColliderRect(-29, -8, 60, 14));
 
 export const poolcueheld = collectable(n('poolcueheld'), sprites.saloon_poolcueheld, 0, mixPickable(15, 43),
-mixFlags(EntityFlags.Interactive),
-mixInteract(0, -2, 54, 7, 2));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(0, -2, 54, 7, 2));
+
 export const poolcue = doodad(n('poolcue'), sprites.saloon_poolcue, 16, 51, 0,
-mixFlags(EntityFlags.Interactive),
-mixInteract(-15, -50, 15, 49, 2));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-15, -50, 15, 49, 2));
 
 export const dartswall1 = doodad(n('dartswall1'), sprites.saloon_darts1, 32, 60, 0);
 
@@ -4641,9 +4643,9 @@ export const towerladder = doodad(n('towerladder'), sprites.testing3_ladder, 0, 
 export const towerbarber = doodad(n('towerbarber'), sprites.testing4_barber, 0, 119, 0);
 
 export const ladderInteractible = registerMix(n('ladderInteractible'),
-mixFlags(EntityFlags.Interactive),
-mixInteract(0, 0, 27, 20, 1),
-mixTrigger(0, 0, 27, 20, false));
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(0, 0, 27, 20, 1),
+	mixTrigger(0, 0, 27, 20, false));
 
 export const metalsheet1 = doodad(n('metalsheet1'), sprites.metalsheet_normal, 0, 61, 0);
 export const metalsheet2 = doodad(n('metalsheet2'), sprites.metalsheet_wave, 0, 61, 0);
@@ -4679,27 +4681,37 @@ const tent1collider = mixColliders(
 	collider(-3, -3, 7, 7,  true),
 	collider(-46, -61, 90, 7,  true));
 const tent1stuff = [tent1cover, tent1collider];
+
 export const tent1top1 = doodad(n('tent1top1'), sprites.testing6_tenttop, 59, 139, 1,
-...tent1stuff);
+	...tent1stuff);
+
 export const tent1top2 = doodad(n('tent1top2'), sprites.testing6_tenttop, 59, 139, 2,
-...tent1stuff);
+	...tent1stuff);
+
 export const tent1top3 = doodad(n('tent1top3'), sprites.testing6_tenttop, 59, 139, 3,
-...tent1stuff);
+	...tent1stuff);
+
 export const tent1topcut1 = doodad(n('tent1topcut1'), sprites.testing6_topcut1, 59, 74, 1,
-tent1cover2,
-mixColliderRect(-54, -3, 42, 7));
+	tent1cover2,
+	mixColliderRect(-54, -3, 42, 7));
+
 export const tent1topcut2 = doodad(n('tent1topcut2'), sprites.testing6_topcut1, 59, 74, 2,
-tent1cover2,
-mixColliderRect(-54, -3, 42, 7));
+	tent1cover2,
+	mixColliderRect(-54, -3, 42, 7));
+
 export const tent1topcut3 = doodad(n('tent1topcut3'), sprites.testing6_topcut1, 59, 74, 3,
-tent1cover2,
-mixColliderRect(-54, -3, 42, 7));
+	tent1cover2,
+	mixColliderRect(-54, -3, 42, 7));
+
 export const tent1topcut1a = doodad(n('tent1topcut1a'), sprites.testing6_topcut2, 57, 74, 1,
-tent1cover2);
+	tent1cover2);
+
 export const tent1topcut2a = doodad(n('tent1topcut2a'), sprites.testing6_topcut2, 57, 74, 2,
-tent1cover2);
+	tent1cover2);
+
 export const tent1topcut3a = doodad(n('tent1topcut3a'), sprites.testing6_topcut2, 57, 74, 3,
-tent1cover2);
+	tent1cover2);
+
 export const tent1back1 = doodad(n('tent1back1'), sprites.testing6_tentback, 58, 85, 1);
 export const tent1back2 = doodad(n('tent1back2'), sprites.testing6_tentback, 58, 85, 2);
 export const tent1back3 = doodad(n('tent1back3'), sprites.testing6_tentback, 58, 85, 3);
@@ -4714,15 +4726,18 @@ const tent2cover = mixCover(-56, -80, 114, 78);
 const tent2stuff = [tent2collider, tent2cover];
 
 export const tent2top1 = doodad(n('tent2top1'), sprites.testing7_tenttop, 64, 152, 1,
-...tent2stuff);
+	...tent2stuff);
+
 export const tent2top2 = doodad(n('tent2top2'), sprites.testing7_tenttop, 64, 152, 2,
-...tent2stuff);
+	...tent2stuff);
+
 export const tent2top3 = doodad(n('tent2top3'), sprites.testing7_tenttop, 64, 152, 3,
-...tent2stuff);
+	...tent2stuff);
+
 export const tent2back1 = doodad(n('tent2back1'), sprites.testing7_tentback, 62, 68, 1);
 export const tent2back2 = doodad(n('tent2back2'), sprites.testing7_tentback, 62, 68, 2);
 export const tent2back3 = doodad(n('tent2back3'), sprites.testing7_tentback, 62, 68, 3);
-export const tent2bottom = doodad(n('tent2bottom'), sprites.testing7_tentbottom, 58, -1, 0);
+export const tent2bottom = doodad(n('tent2bottom'), sprites.testing7_tentbottom, 58, -1, 0, mixColliderRect(-58, 0, 127, 88), modifyCollidersToNoneFlyable());
 
 export const mrebox = doodad(n('mrebox'), sprites.testing7_mrebox,  12, 36, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-18, -18, 43, 17), mixInteract(-11, -35, 30, 33, 2));
 export const mreboxshadow = doodad(n('mreboxshadow'), sprites.testing7_mreboxshadow,  12, 1, 0);

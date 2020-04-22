@@ -727,7 +727,7 @@ function getUpDrawFunc(game: PonyTownGame) {
 			return 'sit';
 		} else if (isPonySitting(player)) {
 			return 'stand';
-		} else if (isPonyStanding(player) && canPonyFly(player)) {
+		} else if (isPonyStanding(player) && canPonyFly(player, game.map)) {
 			return 'fly';
 		}
 	}

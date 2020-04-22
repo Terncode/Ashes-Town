@@ -124,7 +124,7 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 }
 
 export function flyAction(player: Pony, game: PonyTownGame) {
-	if (canPonyFlyUp(player) && game.send(server => server.action(Action.Fly))) {
+	if (canPonyFlyUp(player, game.map) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;
 		game.stateOverride = EntityState.PonyFlying;

@@ -10,7 +10,7 @@ import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList } from './worldMap';
 import { PONY_TYPE } from './constants';
-import { isStaticCollision } from './collision';
+import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 
 export function releaseEntity(entity: Entity) {
 	if (isPony(entity)) {
@@ -79,6 +79,10 @@ export function isMoving(entity: Entity) {
 
 export function isDrawable(entity: Entity) {
 	return entity.type === PONY_TYPE || entity.draw !== undefined;
+}
+
+export function canFly<T>(entity: Entity, map: IMap<T>) {
+	return !isStaticCollisionForFlying(entity, map);
 }
 
 export function canLand<T>(entity: Entity, map: IMap<T>) {

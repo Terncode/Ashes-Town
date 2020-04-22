@@ -1,9 +1,10 @@
-import { Entity, IMap, Region, EntityFlags } from './interfaces';
+import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces';
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { getRegionGlobal, isInWaterAt } from './worldMap';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
 import { isInTheAir, isFlying } from './entityUtils';
+import { isPony } from './pony';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
 	return x < 0 || y < 0 || x >= map.width || y >= map.height;
@@ -22,6 +23,13 @@ export function isStaticCollision<T>(entity: Entity, map: IMap<T>, forceOnGround
 	return isPonyColliding(entity.x, entity.y, map as any, flying);
 }
 
+export function isStaticCollisionForFlying<T>(entity: Entity, map: IMap<T>) {
+	if (DEVELOPMENT && entity.type !== PONY_TYPE) {
+		console.error(`isStaticCollision: non-pony entity`);
+	}
+
+	return isPonyColliding(entity.x, entity.y, map as any, true);
+}
 export function fixCollision<T>(entity: Entity, map: IMap<T>) {
 	if (DEVELOPMENT && entity.type !== PONY_TYPE) {
 		console.error(`fixCollision: non-pony entity`);
@@ -59,8 +67,8 @@ function isPonyColliding<T extends Region | undefined>(x: number, y: number, map
 	const rx = clamp(Math.floor((x - region.x * REGION_SIZE) * tileWidth), 0, REGION_WIDTH);
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
 	const pixel = region.collider[rx + ry * REGION_WIDTH];
+	if (pixel === 4 && flying) return true;
 	const mask = flying ? 2 : 1;
-
 	return (pixel & mask) !== 0;
 }
 
@@ -68,18 +76,27 @@ function isColliding(x: number, y: number, mask: number, map: IMap<Region | unde
 	if (x < 0 || x >= (map.width * tileWidth) || y < 0 || y >= (map.height * tileHeight)) {
 		return true;
 	} else {
-		const regionX = (x / REGION_WIDTH) | 0;
-		const regionY = (y / REGION_HEIGHT) | 0;
-		const region = map.regions[regionX + regionY * map.regionsX];
+		const { region, insideX, insideY } = getRegionBounds(x, y, map);
 
 		if (region === undefined) {
 			return true;
 		} else {
-			const insideX = (x % REGION_WIDTH) | 0;
-			const insideY = (y % REGION_HEIGHT) | 0;
+			if (region.collider[insideX + insideY * REGION_WIDTH] === 4) {
+				return mask === 2;
+			}
 			return (region.collider[insideX + insideY * REGION_WIDTH] & mask) !== 0;
 		}
 	}
+}
+
+function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
+	const regionX = (x / REGION_WIDTH) | 0;
+	const regionY = (y / REGION_HEIGHT) | 0;
+	const insideX = (x % REGION_WIDTH) | 0;
+	const insideY = (y % REGION_HEIGHT) | 0;
+
+	const region = map.regions[regionX + regionY * map.regionsX];
+	return  {regionX, regionY, region, insideX, insideY };
 }
 
 export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
@@ -124,6 +141,14 @@ export function updatePosition(entity: Entity, delta: number, map: IMap<Region |
 	let actualY = y | 0;
 
 	if (isColliding(actualX, actualY, mask, map)) {
+		const {region, insideX, insideY} = getRegionBounds(actualX, actualY, map);
+		if (region && region.collider[insideX + insideY * REGION_WIDTH] === 4 && flying) {
+			if (isPony(entity)) {
+				const pony = entity as Pony;
+				pony.state = EntityState.PonyStanding;
+			}
+			return;
+		}
 		if (!isOutsideMap(destX, destY, map)) {
 			entity.x = destX;
 			entity.y = destY;

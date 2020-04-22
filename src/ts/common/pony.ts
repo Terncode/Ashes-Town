@@ -1,4 +1,4 @@
-import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly } from '../client/ponyUtils';
+import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly} from '../client/ponyUtils';
 import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from '../client/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
@@ -18,7 +18,7 @@ import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity
+	isFacingRight, releaseEntity, canFly as canFly2
 } from './entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -146,8 +146,8 @@ export function releasePony(pony: Pony) {
 	releasePalettePonyInfo(pony);
 }
 
-export function canPonyFly(pony: Pony) {
-	return !!pony.palettePonyInfo && canFly(pony.palettePonyInfo);
+export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
+	return !!pony.palettePonyInfo && canFly(pony.palettePonyInfo) && canFly2(pony, map);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
@@ -162,8 +162,8 @@ export function canPonyStand<T>(pony: Pony, map: IMap<T>) {
 	return !isPonyStanding(pony) && (isIdleAnimation(pony.ponyState.animation) || isSittingUp(pony.animator.state)) &&
 		isPonyLandedOrCanLand(pony, map);
 }
-export function canPonyFlyUp(pony: Pony) {
-	return !isPonyFlying(pony) && canPonyFly(pony) && !isFlyingUpOrDown(pony.animator.state);
+export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
+	return !isPonyFlying(pony) && canPonyFly(pony, map) && !isFlyingUpOrDown(pony.animator.state);
 }
 
 export function getPonyChatHeight(pony: Pony) {
@@ -182,7 +182,7 @@ export function getPonyChatHeight(pony: Pony) {
 	}
 }
 
-export function updatePonyInfo(pony: Pony, info: string | Uint8Array, apply: () => void) {
+export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
 
 	if (pony.palettePonyInfo !== undefined) {
@@ -190,7 +190,7 @@ export function updatePonyInfo(pony: Pony, info: string | Uint8Array, apply: () 
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
 
-		if (isPonyFlying(pony) && !canPonyFly(pony)) {
+		if (isPonyFlying(pony) && !canPonyFly(pony, map)) {
 			DEVELOPMENT && console.warn('Force land');
 			pony.state = setFlag(pony.state, EntityState.PonyFlying, false);
 			resetAnimatorState(pony.animator);
@@ -426,7 +426,7 @@ export function flagsToState(state: EntityState, moving: boolean, isSwimming: bo
             case EntityState.PonyStanding: return standing;
             case EntityState.PonyWalking: return trotting;
             case EntityState.PonyTrotting: return trotting;
-            case EntityState.PonySprinting: return trotting;            
+            case EntityState.PonySprinting: return trotting;
             case EntityState.PonySitting: return sitting;
             case EntityState.PonyLying: return lying;
             case EntityState.PonyFlying: return hovering;
