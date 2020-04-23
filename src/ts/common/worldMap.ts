@@ -23,6 +23,7 @@ import { playEffect } from '../client/handlers';
 import { isFlyingDown } from '../client/ponyStates';
 import { WeatherHandler } from './weatherHandler';
 
+
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
 	flags: MapFlags.None,
@@ -126,7 +127,7 @@ export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: bool
 	return map.entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
 }
 
-export function removeRegions(map: WorldMap, coords: number[],weatherHandler:WeatherHandler) {
+export function removeRegions(map: WorldMap, coords: number[], weatherHandler: WeatherHandler) {
 	if (coords.length === 0)
 		return;
 
@@ -582,7 +583,7 @@ export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, d
 
 export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {
 	const tile = getTile(map, x, y);
-	return (tile === TileType.Water)
+	return (tile === TileType.Water);
 }
 
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {

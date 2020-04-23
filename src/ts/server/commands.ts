@@ -89,11 +89,10 @@ function parseWeather(value: string): Weather | undefined {
 	switch (value.toLowerCase()) {
 		case 'none': return Weather.None;
 		case 'rain': return Weather.Rain;
+		case 'radstorm': return Weather.RadStorm;
 		default: return undefined;
 	}
 }
-
-
 
 function getSpawnTarget(map: ServerMap, message: string) {
 	if (message === 'spawn') {
@@ -574,7 +573,7 @@ switch(message) {
 	case 'rose': saySystem(client, 'Rose'); holdItem(client.pony, getEntityType('rose')); break;
 	case 'letter': saySystem(client, 'Letter'); holdItem(client.pony, getEntityType('letter')); break;
 	case 'rope': saySystem(client, 'Rope'); holdItem(client.pony, getEntityType('rope')); break;
-	
+
   	default: throw new UserError('invalid parameter');
   }
 }),
@@ -621,7 +620,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
 			}
 		}),
-		command(['globalweather'], '/globalweather <none|rain> - set global weather', 'admin', ({ }, _, message) => {
+		command(['globalweather'], '/globalweather <none|rain|radstorm> - set global weather', 'admin', ({ }, _, message) => {
 			const weather = parseWeather(message);
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
@@ -630,7 +629,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 			}
 		}),
 
-		command(['weather'], '/weather <none|rain> - set party weather', '', ({ }, client, message) => {
+		command(['weather'], '/weather <none|rain|radstorm> - set party weather', '', ({ }, client, message) => {
 			if (!client.isMod && client.supporterLevel < 2) {
 				saySystem(client, 'invalid command');
 				return;

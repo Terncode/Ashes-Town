@@ -136,6 +136,7 @@ export class World {
 			cloudControllers.forEach(cloudController => {
 				switch (weather) {
 					case Weather.Rain:
+					case Weather.RadStorm:
 						cloudController.setClouds(0);
 						break;
 						default:

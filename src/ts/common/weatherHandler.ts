@@ -5,7 +5,7 @@ import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEnt
 import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance, RAIN_HEIGHT } from './entities';
 import { clamp } from './utils';
 import { LightData } from './timeUtils';
-import { colorToHSVA, colorFromHSVA } from './color';
+import { colorToHSVA, colorFromHSVA, colorToRGBA, colorFromRGBA } from './color';
 import { random, sampleSize } from '../lodash';
 
 type Raindrop = {
@@ -24,6 +24,8 @@ export class WeatherHandler {
 	private rainSprites = new Set<Region>();
 	private lightCopy: LightData;
 	private rainTransition = 0;
+	private radStormsTransition = 0;
+
 	constructor(private game: PonyTownGame) {
 		this.weather = game.map.state.weather;
 		this.lightCopy = this.setLightData(game.lightData);
@@ -32,7 +34,8 @@ export class WeatherHandler {
 
 	tick(delta: number) {
 		this.handleRain(delta);
-		if (this.rainTransition === 0) {
+		this.handleRadStorms(delta);
+		if (!this.isWeatherInProgress) {
 			this.game.lightData = this.lightCopy;
 		}
 	}
@@ -51,12 +54,16 @@ export class WeatherHandler {
 			this.removeAllWeatherEffects();
 			return;
 		}
-		updateProps();
 		if (instant || this.indoor !== indoor) {
 			if (!indoor) {
 				switch (this.weather) {
 					case Weather.Rain:
 						this.rainTransition = 100;
+						break;
+					case Weather.RadStorm:
+						this.radStormsTransition = 100;
+						break;
+					case Weather.RadStorm:
 					break;
 					default:
 						this.removeAllWeatherEffects();
@@ -86,9 +93,62 @@ export class WeatherHandler {
 		return this.lightCopy;
 	}
 
+	private handleRain(delta: number) {
+		if (this.indoor) return;
+		const multiplayer = delta * this.TRANSITION_TIME;
+		if (this.weather === Weather.Rain && this.canDoTransition(Weather.Rain)) {
+			this.rainTransition += multiplayer;
+		} else if (this.rainTransition === 0) {
+			if (this.raindropSprites.size ) {
+				this.removeRaindropSprites();
+				this.removeRaindrops();
+			}
+			return;
+		} else {
+			this.rainTransition -= multiplayer;
+		}
+
+		this.rainTransition = clamp(this.rainTransition, 0, 100);
+
+		if (this.rainTransition > 1) {
+			this.game.lightData = this.darkenLightData(this.rainTransition * 0.003);
+		}
+
+		if (this.rainTransition > 50) {
+			this.addRainEffects();
+			if (this.game.settings.browser.graphicsQuality === GraphicsQuality.High) {
+				this.removeExpiredRaindropsFromEachRegion(delta *  .019);
+			}
+		} else if (this.rainTransition < 50  ) {
+			this.removeRain();
+		}
+
+		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
+			this.addRaindropSprites();
+		} else {
+			this.removeRaindropSprites();
+		}
+	}
+
+	private handleRadStorms(delta: number) {
+		if (this.indoor) return;
+		const multiplayer = delta * this.TRANSITION_TIME;
+		if (this.weather === Weather.RadStorm && this.canDoTransition(Weather.RadStorm)) {
+			this.radStormsTransition += multiplayer;
+		} else if (this.radStormsTransition === 0) {
+			return;
+		} else {
+			this.radStormsTransition -= multiplayer;
+		}
+		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
+		this.game.lightData = this.greenifyLightData(this.radStormsTransition * 0.004);
+	}
+
 	private removeAllWeatherEffects() {
+		this.radStormsTransition = 0;
 		this.rainTransition = 0;
 		this.clearRainSprites();
+		this.removeRaindrops();
 	}
 
 	private isIndoor(mapType: MapType) {
@@ -115,26 +175,49 @@ export class WeatherHandler {
 		});
 	}
 
-	private darkenLightData(darken: number) {
-		const lightColors = this.lightCopy.lightColors.map(c => {
+	private darkenLightData(darken: number, lightData?: LightData) {
+		const lt = lightData ? lightData : this.lightCopy;
+
+		const lightColors = lt.lightColors.map(c => {
 			const HSVA =  colorToHSVA(c);
 			HSVA.v = HSVA.v - HSVA.v * darken;
 			return colorFromHSVA(HSVA.h, HSVA.s, HSVA.v, HSVA.a);
 		});
 
-		const shadowColors = this.lightCopy.shadowColors.map(c => {
+		const shadowColors = lt.shadowColors.map(c => {
 			const HSVA =  colorToHSVA(c);
 			HSVA.a = HSVA.a + HSVA.a * darken;
 			return colorFromHSVA(HSVA.h, HSVA.s, HSVA.v, HSVA.a);
 		});
 
-		const lightData = {
+		const lightDataNew = {
 			lightColors,
 			lightStops: this.lightCopy.lightStops,
 			shadowColors,
 		};
-		return lightData;
+		return lightDataNew;
 	}
+
+	private greenifyLightData(multiplayer: number, lightData?: LightData) {
+
+		const lt = lightData ? lightData : this.lightCopy;
+		const lightColors = lt.lightColors.map(c => {
+			const RGB =  colorToRGBA(c);
+			RGB.r = clamp(RGB.r - RGB.r * multiplayer, 0, 255);
+			RGB.g = clamp(RGB.g + RGB.g * multiplayer, 0, 255);
+			RGB.b = clamp(RGB.b - RGB.b * multiplayer, 0, 255);
+			return colorFromRGBA(RGB.r, RGB.g, RGB.b, RGB.a);
+		});
+
+		const lightDataNew = {
+			lightColors,
+			lightStops: this.lightCopy.lightStops,
+			shadowColors: this.lightCopy.shadowColors,
+		};
+
+		return lightDataNew;
+	}
+
 
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
@@ -156,13 +239,22 @@ export class WeatherHandler {
 		this.rainSprites.add(region);
 	}
 
-	private removeRain(map: WorldMap) {
-		const effects = map.entities.filter(e => e.id === 0 && e.type === rain.type);
+	private removeRain() {
+		const effects = this.game.map.entities.filter(e => e.id === 0 && e.type === rain.type);
 		for (const entity of effects) {
-			removeEntityDirectly(map, entity);
+			removeEntityDirectly(this.game.map, entity);
 		}
 		this.rainSprites.clear();
 	}
+
+	private removeRaindrops() {
+		const effects = this.game.map.entities.filter(e => e.id === 0 && e.type === raindrop.type );
+		for (const entity of effects) {
+			removeEntityDirectly(this.game.map, entity);
+		}
+		this.raindropSprites.clear();
+	}
+
 
 	private findEntityByCords(world: WorldMap, x: number, y: number, ignoreEntities: CreateEntityMethod['type'][]) {
 		return world.entities.find(entity => {
@@ -180,37 +272,6 @@ export class WeatherHandler {
 			if ( hy < y) return false;
 			return true;
 		});
-	}
-
-	private handleRain(delta: number) {
-		if (this.indoor) return;
-		const multiplayer = delta * this.TRANSITION_TIME;
-		if (this.weather === Weather.None) {
-			this.rainTransition -= multiplayer;
-		} else {
-			this.rainTransition += multiplayer;
-		}
-
-		this.rainTransition = clamp(this.rainTransition, 0, 100);
-
-		if (this.rainTransition > 1) {
-			this.game.lightData = this.darkenLightData(this.rainTransition * 0.004);
-		}
-
-		if (this.rainTransition > 50) {
-			this.addRainEffects();
-			if (this.game.settings.browser.graphicsQuality === GraphicsQuality.High) {
-				this.removeExpiredRaindropsFromEachRegion(delta *  .019);
-			}
-		} else if (this.rainTransition < 50  ) {
-			this.removeRain(this.game.map);
-		}
-
-		if (this.game.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.rainTransition > 25) {
-			this.addRaindropSprites();
-		} else {
-			this.removeRaindropSprites();
-		}
 	}
 
 	private updateTracks() {
@@ -269,6 +330,7 @@ export class WeatherHandler {
 			if (droplets.length) {
 				const drop = droplets.shift()!;
 				removeEntity(this.game.map, drop.entity);
+				if (!droplets.length) this.raindropSprites.delete(region);
 			}
 		});
 	}
@@ -279,6 +341,26 @@ export class WeatherHandler {
 		const yMin = region.y * REGION_SIZE;
 		const yMax = yMin + REGION_SIZE;
 		return {xMin, xMax, yMin, yMax};
+	}
+
+	private canDoTransition(weather: Weather): boolean {
+		switch (weather) {
+			case Weather.RadStorm:
+				if (this.rainTransition !== 0) return false;
+				return true;
+			case Weather.Rain:
+				if (this.radStormsTransition !== 0) return false;
+				return true;
+			default:
+				return false;
+		}
+	}
+
+	private get isWeatherInProgress(): boolean {
+		if(this.weather !== Weather.None) return true;
+		if (this.rainTransition !== 0) return true;
+		if (this.radStormsTransition !== 0) return true;
+		return false;
 	}
 
 	private get mapWeather() {

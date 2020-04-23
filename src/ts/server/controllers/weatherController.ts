@@ -41,6 +41,8 @@ export class WeatherController implements Controller {
 		if (indexOf !== -1) {
 			weathers.splice(indexOf, 1);
 		}
-		return sample(weathers);
+		let newWeather = sample(weathers);
+		if (newWeather === Weather.Rain) newWeather = random(0, 3, false) === 0 ? Weather.RadStorm : Weather.Rain;
+		return newWeather;
 	}
 }

@@ -31,6 +31,7 @@ export const enum Holiday {
 export const enum Weather {
 	None,
 	Rain,
+	RadStorm,
 }
 
 
@@ -194,7 +195,7 @@ export const enum EntityState {
 	PonyStanding = 0 << 4,
 	PonyWalking = 1 << 4,
 	PonyTrotting = 2 << 4,
-	PonySprinting = 6 << 4,  
+	PonySprinting = 6 << 4,
 	PonySitting = 3 << 4,
 	PonyLying = 4 << 4,
 	PonyFlying = 5 << 4,
