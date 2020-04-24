@@ -72,7 +72,7 @@ import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { isOutsideMap } from '../common/collision';
-import { WeatherHandler } from '../common/weatherHandler';
+import { WeatherHandler } from './weather/weatherHandler';
 
 interface Minimap {
 	width: number;
@@ -130,8 +130,8 @@ function integerPixelRatio() {
 }
 
 function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean, isDesktop: boolean) {
-    const len = lengthOfXY(x, y);
-    const walk = len < 0.4 || walkKey;
+	const len = lengthOfXY(x, y);
+	const walk = len < 0.4 || walkKey;
 
 	if (isMobile && !isDesktop) {
 		const sprint = len > 0.9;
@@ -943,18 +943,18 @@ export class PonyTownGame implements Game {
 			}
 
 			const space = input.isPressed(Key.SPACE);
-            const shift = input.isPressed(Key.SHIFT);
-            const x = this.fullyLoaded ? input.axisX : 0;
-            const y = this.fullyLoaded ? input.axisY : 0;
-            const dir = vectorToDir(x, y);
-            const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
-            const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
+			const shift = input.isPressed(Key.SHIFT);
+			const x = this.fullyLoaded ? input.axisX : 0;
+			const y = this.fullyLoaded ? input.axisY : 0;
+			const dir = vectorToDir(x, y);
+			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
+			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
 			const sprint = space;
 			const desktop = this.settings.browser.isDesktop === true;
-            const flags = getMovementFlag(x, y, walk, sprint, desktop);
-            const speed = flagsToSpeed(flags);
-            const vx = vec.x * speed;
-            const vy = vec.y * speed;
+			const flags = getMovementFlag(x, y, walk, sprint, desktop);
+			const speed = flagsToSpeed(flags);
+			const vx = vec.x * speed;
+			const vy = vec.y * speed;
 
 			if (BETA) {
 				input.disableArrows = false;
@@ -1233,7 +1233,7 @@ export class PonyTownGame implements Game {
 		this.holiday = state.holiday;
 		this.worldFlags = state.flags;
 		this.lightData = createLightData(this.season);
-		this.weatherHandler.setLightData(this.lightData);
+		this.weatherHandler.updateLight(this.lightData);
 		initFeatureFlags(state.featureFlags);
 
 		const baseTime = state.time - performance.now();

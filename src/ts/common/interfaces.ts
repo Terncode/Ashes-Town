@@ -1946,3 +1946,9 @@ if (typeof window !== 'undefined') {
 	const nodeLoadTime = getNanoSeconds() - process.uptime() * 1e9;
 	counterNow = () => (getNanoSeconds() - nodeLoadTime) / 1e6;
 }
+export interface WeatherHandler {
+	update(delta: number, canDoTransition: boolean): void;
+	remove?(): void;
+	create?(): void;
+	transition?: number;
+}

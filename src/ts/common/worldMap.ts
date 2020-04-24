@@ -1,6 +1,6 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
-	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
+	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags, CreateEntityMethod,
 } from './interfaces';
 import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast } from './utils';
 import { isBoundsVisible, } from './camera';
@@ -15,13 +15,13 @@ import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
-import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT } from './constants';
+import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT, tileWidth, tileHeight } from './constants';
 import { updatePosition, canCollideWith } from './collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../client/timing';
 import { playEffect } from '../client/handlers';
 import { isFlyingDown } from '../client/ponyStates';
-import { WeatherHandler } from './weatherHandler';
+import { WeatherHandler } from '../client/weather/weatherHandler';
 
 
 const defaultMapInfo: MapInfo = {
@@ -725,4 +725,30 @@ export function switchEntityRegion(map: WorldMap, entity: Entity, x: number, y: 
 	} else {
 		releaseAndRemoveEntityFromMap(map, entity);
 	}
+}
+
+export function findEntityByCords(world: WorldMap, x: number, y: number, ignoreEntities: CreateEntityMethod['type'][]) {
+	return world.entities.find(entity => {
+		if (!ignoreEntities.includes(entity.type)) return false;
+		const bound = getAnyBounds(entity);
+		if (!bound) return false;
+		const offset = 0.1;
+		const cx = entity.x + (bound.x / tileWidth) - offset;
+		if (cx > x) return false;
+		const cy = entity.y + (bound.y / tileHeight) - offset;
+		if (cy > y) return false;
+		const wx = cx + (bound.w / tileWidth) + offset;
+		if ( wx < x) return false;
+		const hy = cy + (bound.h / tileHeight) + offset;
+		if ( hy < y) return false;
+		return true;
+	});
+}
+
+export function getRegionBounds(region: Region) {
+	const xMin = region.x * REGION_SIZE;
+	const xMax = xMin + REGION_SIZE;
+	const yMin = region.y * REGION_SIZE;
+	const yMax = yMin + REGION_SIZE;
+	return {xMin, xMax, yMin, yMax};
 }
