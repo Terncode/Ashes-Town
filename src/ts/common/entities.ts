@@ -1729,6 +1729,9 @@ export const raindrop = registerMix(n('raindrop'),
 
 export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
+export const fog = doodad(n('fog'), sprites.fog, 100, 300, 0,
+	mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.Movable));
+
 //skull
 
 const skullMinimap = mixMinimap(0xfafafaff, rect(0, 0, 1, 1));
