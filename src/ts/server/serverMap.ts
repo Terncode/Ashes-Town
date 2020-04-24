@@ -19,6 +19,7 @@ import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName } from './entityUtils';
 import { WallController } from './controllers/wallController';
+import { isPony } from '../common/pony';
 
 export interface EntityData {
 	type: string;
@@ -292,7 +293,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 
 		for (const region of map.regions) {
 			for (const entity of region.entities) {
-				if (hasFlag(entity.state, EntityState.Editable)) {
+				if (!isPony(entity) && hasFlag(entity.state, EntityState.Editable)) {
 					entitiesToRemove.push(entity);
 				}
 			}
@@ -312,11 +313,11 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 				if (name) {
 					setEntityName(entity, name);
 				}
-	
+
 				if (loadOptions.loadEntitiesAsEditable) {
 					entity.state |= EntityState.Editable;
 				}
-	
+
 				world.addEntity(entity, map);
 			}
 		}
