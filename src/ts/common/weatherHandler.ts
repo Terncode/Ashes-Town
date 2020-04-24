@@ -1,6 +1,6 @@
 import { PonyTownGame } from '../client/game';
 import { WorldMap, Weather, Region, CreateEntityMethod, Entity, GraphicsQuality, MapType } from './interfaces';
-import { tileHeight, tileWidth, REGION_SIZE } from './constants';
+import { tileHeight, tileWidth, REGION_SIZE, SECOND } from './constants';
 import { getAnyBounds, addEntity, forEachRegion, removeEntityDirectly, removeEntity } from './worldMap';
 import { raindrop, rain, cliffS3, cliffS2, cliffS1, bench1, tower4overlay, cliffSE, cliffSW, cliffSb, cliffSbEntrance, RAIN_HEIGHT } from './entities';
 import { clamp } from './utils';
@@ -25,6 +25,9 @@ export class WeatherHandler {
 	private lightCopy: LightData;
 	private rainTransition = 0;
 	private radStormsTransition = 0;
+	private totalFlashed = 0;
+	private flash = 0;
+	private randomFlash: number|undefined;
 
 	constructor(private game: PonyTownGame) {
 		this.weather = game.map.state.weather;
@@ -35,6 +38,7 @@ export class WeatherHandler {
 	tick(delta: number) {
 		this.handleRain(delta);
 		this.handleRadStorms(delta);
+		this.handleFlash(delta);
 		if (!this.isWeatherInProgress) {
 			this.game.lightData = this.lightCopy;
 		}
@@ -140,13 +144,35 @@ export class WeatherHandler {
 		} else {
 			this.radStormsTransition -= multiplayer;
 		}
+		if (!this.randomFlash) {
+			this.randomFlash = Date.now() + random(SECOND * 25, SECOND * 60);
+			this.totalFlashed = random(1, 3);
+		} else if (this.randomFlash < Date.now() && !this.flash && this.totalFlashed) {
+			this.flash = this.totalFlashed % 2 === 0 ? random(7, 15) : 0 ;
+			this.totalFlashed--;
+			if (!this.totalFlashed) {
+				this.randomFlash = undefined;
+			}
+		}
+
 		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
 		this.game.lightData = this.greenifyLightData(this.radStormsTransition * 0.004);
+	}
+
+	private handleFlash(delta: number) {
+		if (this.indoor) return;
+		if (this.flash === 0) return;
+		const multiplayer = delta * 0.05;
+		this.flash -= multiplayer;
+		if (this.flash < 0) this.flash = 0;
+		this.game.lightData = this.lightenLightData(1, this.game.lightData);
 	}
 
 	private removeAllWeatherEffects() {
 		this.radStormsTransition = 0;
 		this.rainTransition = 0;
+		this.flash = 0;
+		this.randomFlash = undefined;
 		this.clearRainSprites();
 		this.removeRaindrops();
 	}
@@ -194,6 +220,24 @@ export class WeatherHandler {
 			lightColors,
 			lightStops: this.lightCopy.lightStops,
 			shadowColors,
+		};
+		return lightDataNew;
+	}
+
+	private lightenLightData(lighten: number, lightData?: LightData) {
+		const lt = lightData ? lightData : this.lightCopy;
+
+		const lightColors = lt.lightColors.map(c => {
+			const HSVA =  colorToHSVA(c);
+			HSVA.v = HSVA.v + HSVA.v * lighten;
+			HSVA.s = HSVA.s - HSVA.s * lighten;
+			return colorFromHSVA(HSVA.h, HSVA.s, HSVA.v, HSVA.a);
+		});
+
+		const lightDataNew = {
+			lightColors,
+			lightStops: this.lightCopy.lightStops,
+			shadowColors: this.lightCopy.shadowColors,
 		};
 		return lightDataNew;
 	}
