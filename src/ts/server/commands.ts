@@ -635,11 +635,11 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				return;
 			}
 			const weather = parseWeather(message);
-			if (!client.party) {
-				throw new UserError('You need to be in a party');
-			}
-			if (!client.isMod && client.party.leader !== client) {
-				throw new UserError('Only the party leader can do this');
+
+			if (client.party) {
+				if (!client.isMod && client.party.leader !== client) {
+					throw new UserError('Only the party leader can do this');
+				}
 			}
 			if (client.map.usage !== MapUsage.Party) {
 				throw new UserError('Can only be used on the party island');
@@ -648,14 +648,21 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
 			} else {
-
-				const partyId = client.party.id;
-				const partyMaps = world.maps.filter(m => m.instance === partyId);
-				for (const partyMap of partyMaps) {
-					partyMap.state.weather = weather;
-					for (const partyClients of client.party.clients) {
-						if (partyClients.map === partyMap) partyClients.mapUpdate(partyMap.state);
+				if (client.party) {
+					const partyId = client.party.id;
+					const partyMaps = world.maps.filter(m => m.instance === partyId);
+					for (const partyMap of partyMaps) {
+						partyMap.state.weather = weather;
+						for (const partyClients of client.party.clients) {
+							if (partyClients.map === partyMap) partyClients.mapUpdate(partyMap.state);
+						}
 					}
+				} else {
+					const clientPartyMaps = world.maps.filter(m => m.instance === client.accountId);
+					for (const clientPartyMap of clientPartyMaps) {
+						clientPartyMap.state.weather = weather;
+					}
+					client.mapUpdate(client.map.state);
 				}
 			}
 		}, true),
