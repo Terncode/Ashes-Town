@@ -2992,9 +2992,9 @@ const addCampfireHam = (x: number, y: number) => {
 	}
 	saloon(31.375, 69.5);
 	add(entities.triggerHouseDoor(38.9, 70)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
-	add(entities.collider3x3nofly(32.25, 66));
-	add(entities.collider3x3nofly(36, 66));
-	add(entities.collider3x3nofly(38, 66));
+	add(entities.collider3x3nofly(31.875, 66));
+	add(entities.collider3x3nofly(34.875, 66));
+	add(entities.collider3x3nofly(37.875, 66));
 
 	add(entities.powergenerator1(26.5, 68.125));
 	add(entities.utilitypole(28, 68));
@@ -3503,8 +3503,8 @@ const addCampfireHam = (x: number, y: number) => {
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
 
-		add(entities.collider3x3nofly(129, 12));
-		add(entities.collider3x3nofly(131, 12));
+		add(entities.collider3x3nofly(128.71875, 12));
+		add(entities.collider3x3nofly(131.3125, 12));
 
 		add(entities.collider1x1nofly(128, 11));
 		add(entities.collider3x1nofly(129, 11));
@@ -3811,7 +3811,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.collider3x1nofly(7.5, 53));
 	add(entities.collider3x1nofly(10.5, 53));
-	add(entities.collider3x3nofly(7.8125, 53.166666666666664));
+	add(entities.collider3x3nofly(7.5, 53.292));
 	add(entities.collider3x1nofly(10.5, 55.25));
 	add(entities.collider1x3nofly(7.5, 53));
 	add(entities.collider1x3nofly(13, 53));

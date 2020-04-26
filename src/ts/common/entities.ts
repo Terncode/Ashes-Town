@@ -3876,7 +3876,7 @@ export const collider2x1nofly = registerMix(n('collider-2x1nofly'), mixColliderR
 export const collider1x2nofly = registerMix(n('collider-1x2nofly'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, true, true));
 export const collider3x1interactable = registerMix(n('collider-3x1interactable'), mixInteract(0, 0, 3 * tileWidth, 1 * tileHeight));
 export const collider2x1interactable = registerMix(n('collider-2x1interactable'), mixInteract(0, 0, 2 * tileWidth, 1 * tileHeight));
-export const collider3x3nofly = registerMix(n('collider-3x3nofly'), mixColliderRect(0, 0, 3 * tileWidth, 3 * tileHeight, false, false));
+export const collider3x3nofly = registerMix(n('collider-3x3nofly'), mixColliderRect(0, 0, 3 * tileWidth, 3 * tileHeight, true, true));
 
 // trees
 

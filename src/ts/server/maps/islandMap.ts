@@ -78,7 +78,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
 
-		add(entities.collider3x3nofly(26, 20));
+		add(entities.collider3x3nofly(25.90625, 20));
 		add(entities.collider3x3nofly(28.75, 20));
 
 		add(entities.collider1x1nofly(25.5, 19));
