@@ -81,12 +81,13 @@ export class RadStormHandler implements WeatherHandler  {
 		for (let fogY = 0; fogY < map.height; fogY += fogHightCalculated ) {
 			const y = map.height - fogY;
 			if (invertedY <= fogY && invertedY + REGION_SIZE >= fogY && yMin <= y && yMax >= y ) {
-					for (let fogX = map.width; fogX > 0; fogX -= fogWidthCalculated ) {
+					for (let fogX = map.width + fogWidthCalculated; fogX > 0; fogX -= fogWidthCalculated ) {
 					const x = map.height - fogX;
 					if (xMin <= x && xMax >= x) {
 							const entity = fog(x, y);
 							addEntity(map, entity);
 							entity.y += 12; // manually fix position because of graphicalGlitchFix
+							entity.x += 1.5;
 					}
 				}
 			}
