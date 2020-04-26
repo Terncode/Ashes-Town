@@ -49,7 +49,7 @@ export class RainHandler implements WeatherHandler {
 			if (this.game.settings.browser.graphicsQuality === GraphicsQuality.High) {
 				this.removeExpiredRaindropsFromEachRegion(delta *  .019);
 			}
-		} else if (this.rainTransition < 50  ) {
+		} else if (this.rainTransition < 50 ) {
 			this.removeRain();
 		}
 
@@ -150,11 +150,11 @@ export class RainHandler implements WeatherHandler {
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
 		const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
-		const RAIN_HEIGHT_CALCULATED = Math.floor(RAIN_HEIGHT / tileHeight);
+		const rainHightCalculated = Math.floor(RAIN_HEIGHT / tileHeight);
 		const maxRegions = map.height / REGION_SIZE;
 		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
 		const rand = Math.random() * 0.9;
-		for (let rainY = 0; rainY < map.height; rainY += RAIN_HEIGHT_CALCULATED ) {
+		for (let rainY = 0; rainY < map.height; rainY += rainHightCalculated ) {
 			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
 				for (let i = 0; i < REGION_SIZE; i++) {
 					const x = clamp(xMin + i + rand, xMin + this.REGION_SAFE_OFFSET, xMax - this.REGION_SAFE_OFFSET);

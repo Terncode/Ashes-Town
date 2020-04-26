@@ -277,8 +277,7 @@ export const cage2newtop = doodad(n('cage2-newtop'), sprites.cage_2newtop, 15, 5
 
 export const cage3 = registerMix(n('cage3'),
 	mixDraw(sprites.cage_3, 15, 71, 0),
-	mixColliderRounded(-23, -14, 46, 14, 5),
-	modifyCollidersToNoneFlyable());
+	mixColliderRounded(-23, -14, 46, 14, 5));
 
 export const cagebig1 = registerMix(n('cagebig1'),
 	mixDraw(sprites.cage_cagebig, 19, 0, 0));
@@ -1729,8 +1728,14 @@ export const raindrop = registerMix(n('raindrop'),
 
 export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
-export const fog = doodad(n('fog'), sprites.fog, 100, 300, 0,
-	mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.Movable));
+const fogColor = 0x9bc798b5;
+//export const FOG_HEIGHT = 150;
+export const FOG_WIDTH = 50;
+export const fog = registerMix(n('fog'),
+	mixAnimation(sprites.fog, 4, FOG_WIDTH, 350, {
+		color: fogColor,
+		repeat: false,
+	}), mixFlags(EntityFlags.StaticY));
 
 //skull
 

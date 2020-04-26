@@ -38,40 +38,37 @@ export class WeatherHandler {
 		}
 	}
 
-	updateWeather() {
+	updateWeather(instant = false) {
 		const indoor = this.isIndoor(this.mapType);
-		if (this.weather === this.mapWeather && this.indoor === indoor) return;
-		this.updateTracks();
+		if (!instant && this.weather === this.mapWeather && this.indoor === indoor) return;
 
 		const updateProps = () => {
 			this.weather = this.mapWeather;
 			this.indoor = indoor;
+			this.updateTracks();
 		};
 		if (indoor) {
 			updateProps();
 			this.removeAllWeatherEffects();
 			return;
 		}
-		if (this.indoor !== indoor) {
+		if (instant || this.indoor !== indoor) {
+			this.removeAllWeatherEffects();
 			if (!indoor) {
-				switch (this.weather) {
+				switch (this.mapWeather) {
 					case Weather.Rain:
 						this.rainHandler.create();
 						break;
 						case Weather.RadStorm:
 						this.radStormHandler.create();
 						break;
-					case Weather.RadStorm:
-					break;
 					default:
-						this.removeAllWeatherEffects();
 					break;
 				}
 				updateProps();
 				return;
 			}
 			updateProps();
-			this.removeAllWeatherEffects();
 			return;
 		}
 		updateProps();

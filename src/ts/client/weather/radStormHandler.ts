@@ -1,19 +1,22 @@
 import { LightHandler } from './lightController';
 import { PonyTownGame } from '../game';
 import { clamp, random } from '../../lodash';
-import { WeatherHandler } from '../../common/interfaces';
+import { WeatherHandler, WorldMap, Region } from '../../common/interfaces';
 import { FlashHandler } from './flashHandler';
-import { SECOND } from '../../common/constants';
+import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
+import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBounds } from '../../common/worldMap';
+import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 
 export class RadStormHandler implements WeatherHandler  {
-	private readonly TRANSITION_TIME = 0.005;
+	private readonly TRANSITION_TIME = 0.05;
 	private radStormsTransition = 0;
 	private randomFlash: number | undefined;
+	private fogSprites = new Set<Region>();
 
 	constructor(private game: PonyTownGame, private lightHandler: LightHandler, private flashHandler: FlashHandler) {}
 
 	update(delta: number, canDoTransition: boolean) {
-		this.flashHandler;
+		if (this.randomFlash) this.randomFlash -= delta;
 		const multiplayer = delta * this.TRANSITION_TIME;
 		if (canDoTransition) {
 			this.radStormsTransition += multiplayer;
@@ -23,10 +26,17 @@ export class RadStormHandler implements WeatherHandler  {
 			this.radStormsTransition -= multiplayer;
 		}
 		if (!this.randomFlash) {
-			this.randomFlash = Date.now() + random(SECOND * 25, SECOND * 60 );
-		} else if (this.randomFlash < Date.now()) {
+			this.randomFlash = random(20000, 50000);
+		} else if (this.randomFlash < 0) {
 			this.flashHandler.flash(random(1, 2));
 			this.randomFlash = undefined;
+		}
+
+		if (this.radStormsTransition > 50) {
+			this.addFogEffects();
+
+		} else if (this.radStormsTransition < 50  ) {
+			this.removeFog();
 		}
 
 		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
@@ -40,6 +50,48 @@ export class RadStormHandler implements WeatherHandler  {
 
 	remove() {
 		this.radStormsTransition = 0;
+		this.removeFog();
+	}
+
+	private addFogEffects() {
+		forEachRegion(this.game.map, region => {
+			this.addFogEffectToRegion(this.game.map, region);
+		});
+	}
+
+	private removeFog() {
+		const effects = this.game.map.entities.filter(e => e.id === 0 && e.type === fog.type);
+		for (const entity of effects) {
+			removeEntityDirectly(this.game.map, entity);
+		}
+		this.fogSprites.clear();
+	}
+
+	private addFogEffectToRegion(map: WorldMap, region: Region) {
+		if (this.fogSprites.has(region)) return;
+		const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
+
+		// Fixes weird graphical glitch and aligns sprits alignment
+		const graphicalGlitchFix = 99.99;
+
+		const fogHightCalculated = /*FOG_HEIGHT*/ graphicalGlitchFix / tileHeight;
+		const fogWidthCalculated = /*FOG_WIDTH*/ 100 / tileWidth;
+		const maxRegions = map.height / REGION_SIZE;
+		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
+		for (let fogY = 0; fogY < map.height; fogY += fogHightCalculated ) {
+			const y = map.height - fogY;
+			if (invertedY <= fogY && invertedY + REGION_SIZE >= fogY && yMin <= y && yMax >= y ) {
+					for (let fogX = map.width; fogX > 0; fogX -= fogWidthCalculated ) {
+					const x = map.height - fogX;
+					if (xMin <= x && xMax >= x) {
+							const entity = fog(x, y);
+							addEntity(map, entity);
+							entity.y += 12; // manually fix position because of graphicalGlitchFix
+					}
+				}
+			}
+		}
+		this.fogSprites.add(region);
 	}
 
 	get transition() {

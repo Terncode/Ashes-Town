@@ -14,13 +14,23 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 	switch (map) {
 		case MapType.Island:
 			return [
-				...(season !== Season.Winter ? [
-					'brotherhood',
-					'desert',
+				...(weather === Weather.RadStorm ? [
+					'radstorm',
+					'radstorm',
 				] : []),
-				...(season === Season.Winter ? [
-					'trees-winter',
-					'reindeer-winter',
+				...(weather === Weather.Rain ? [
+					'rain',
+					'rain',
+				] : []),
+				...(weather === Weather.None ? [
+					...(season !== Season.Winter ? [
+						'brotherhood',
+						'desert',
+					] : []),
+					...(season === Season.Winter ? [
+						'trees-winter',
+						'reindeer-winter',
+					] : []),
 				] : []),
 			];
 		case MapType.House:
@@ -70,14 +80,14 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 					'muffled-rain',
 					'muffled-rain',
 				] : []),
-				...(weather === Weather.None ? [
+				...(weather !== Weather.Rain ? [
 					'saloon-bitters',
 					'saloon-honkytonkin',
 				] : []),
 			];
 		default:
 			return [
-				...(weather !== Weather.Rain ? [
+				...(weather === Weather.None ? [
 					'theme',
 					'wanderer',
 					'wastelands',
@@ -103,6 +113,10 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 				...(weather === Weather.Rain ? [
 					'rain',
 					'rain',
+				] : []),
+				...(weather === Weather.RadStorm ? [
+					'radstorm',
+					'radstorm',
 				] : []),
 			];
 	}

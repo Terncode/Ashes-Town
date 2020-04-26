@@ -147,7 +147,7 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 	}
 
 	if (onlyLeader && client.party && client.party.leader !== client) {
-		saySystem(client, 'Only party leader can do this');
+		saySystem(client, 'Only the party leader can do this');
 		return false;
 	}
 
@@ -609,7 +609,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				resetTiles(client.map, region);
 			}
 		}),
-		BETA && command(['season'], '/season <season> [<holiday>]', 'admin', ({ world }, _client, message) => {
+		command(['season'], '/season <season> [<holiday>]', 'admin', ({ world }, _client, message) => {
 			const [s = '', h = ''] = message.split(' ');
 			const season = parseSeason(s);
 			const holiday = parseHoliday(h);
