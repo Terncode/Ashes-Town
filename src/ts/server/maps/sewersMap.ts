@@ -12,7 +12,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'),
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 18;
-	const map = createServerMap('custom', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
+	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
 
 	// initialize tiles
 	map.tilesLocked = true;
