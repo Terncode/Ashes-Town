@@ -13,7 +13,7 @@ h1(focusTitle) Account settings
 				input#account-name.form-control(
 					type="text" name="name" [(ngModel)]="data.name" required [maxlength]="nameMaxLength")
 				small.form-text.text-warning This name will be visible to other players
-			.form-group(*ngIf="!this.model.isUnder13")
+			.form-group(*ngIf="!model.isUnder13")
 				label(for="birthdate")
 					| Date of birth
 					fa-icon.ml-1.text-danger(*ngIf="showAccountAlert" [icon]="alertIcon" title="Missing field value")
