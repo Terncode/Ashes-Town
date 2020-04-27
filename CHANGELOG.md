@@ -1,3 +1,16 @@
+#### v1.14.0 Pre-release 1.2
+- Added radstorms!
+- Added new fog / lightning effect for radstorms
+- Added new audio for radstorms on the main map
+- Added the ability for supporters to change their own island's weather!
+- Added 3 new drinks to the bar
+- Added new age restrictions - More info on this later
+- Updated the server info regarding the recommended age
+- Updated the team page to include all of our wonderful new staff!
+- Updated the contributors list
+- Fixed being able to fly through the stable door
+- Fixed being able to fly behind the boat shack
+
 #### v1.14.0 Pre-release 1.1
 - Added rain!
 - Added rain effects to the main map and saloon
