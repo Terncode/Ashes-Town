@@ -67,10 +67,16 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/makebazebra']
 	},
 	{
-	name: '3eLEHblN',
-	title: 'Artist',
-	avatarIndex: 6	,
-	links: ['https://vk.com/3elehbly']
+		name: '3eLEHblN',
+		title: 'Artist',
+		avatarIndex: 6	,
+		links: ['https://vk.com/3elehbly']
+	},
+	{
+		name: 'Qualityboo',
+		title: 'Public Relations / Moderator',
+		avatarIndex: 8,
+		links: []
 	},
 	{
 		name: 'Fox',
@@ -82,6 +88,36 @@ export const CREDITS: Credit[] = [
 		name: 'Sunberry',
 		title: 'Moderator',
 		avatarIndex: 5,
+		links: []
+	},
+	{
+		name: 'Buisness Dealer',
+		title: 'Moderator',
+		avatarIndex: 12,
+		links: []
+	},
+	{
+		name: 'Phoneyogurt',
+		title: 'Moderator',
+		avatarIndex: 10,
+		links: []
+	},
+	{
+		name: 'Bubble',
+		title: 'Moderator',
+		avatarIndex: 11,
+		links: []
+	},
+	{
+		name: 'That Peaceful Person',
+		title: 'Moderator',
+		avatarIndex: 9,
+		links: []
+	},
+	{
+		name: 'Bite me',
+		title: 'Moderator',
+		avatarIndex: 13,
 		links: []
 	}
 ];
