@@ -56,6 +56,7 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'Google',
 		color: '#DC4A3D',
 		strategy: GoogleStrategy,
+		connectOnly: true,
 	},
 	{
 		id: 'twitter',
@@ -87,7 +88,6 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'Discord',
 		color: '#7289DA',
 		strategy: DiscordStrategy,
-		connectOnly: true,
 	},
 ];
 

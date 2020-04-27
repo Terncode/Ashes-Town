@@ -9,7 +9,11 @@ import { StatsTracker } from '../stats';
 import { MIN_ADULT_AGE } from '../../common/constants';
 
 function isServerSafe(server: InternalGameServerState) {
-	return server.state.alert !== '18+';
+	return server.state.alert !== 'EN' && server.state.alert !== 'ES' && server.state.alert !== 'RU';
+}
+
+function isUnderage(server: InternalGameServerState) {
+	return server.state.alert !== 'underage';
 }
 
 function toServerState(server: InternalGameServerState): ServerInfo {
@@ -49,6 +53,7 @@ function getGameStatus(
 		update: live.updating ? true : undefined,
 		servers: servers
 			.filter(s => isServerSafe(s) || adult)
+			.filter(s => isUnderage(s) || !adult)
 			.map(short ? toServerStateShort : toServerState),
 	};
 }

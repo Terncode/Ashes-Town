@@ -121,6 +121,11 @@ export class PlayBox implements OnInit {
 	get accountAlert() {
 		return this.model.accountAlert;
 	}
+	get canShowPlayButton() {
+		if (this.model.missingBirthdate) return false;
+		if (this.model.isUnder13) return false;
+		return true;
+	}
 	ngOnInit() {
 		loadAndInitSpriteSheets()
 			.then(loaded => this.failedToLoadImages = !loaded);

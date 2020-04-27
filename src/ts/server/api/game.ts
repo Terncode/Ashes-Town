@@ -8,6 +8,7 @@ import { meetsRequirement } from '../../common/accountUtils';
 import { supporterLevel } from '../../common/adminUtils';
 import { isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
+import * as moment from 'moment';
 
 export interface Config {
 	version: string;
@@ -51,6 +52,16 @@ export const createJoinGame =
 
 				if (isServerOffline(server))
 					throw new UserError('Server is offline');
+
+				if (!account.birthdate) {
+					throw new UserError('Birth date is not set');
+				}
+
+				if (account.birthyear && account.birthyear <= 13) {
+					throw new UserError('Your age is under 14');
+				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 13) {
+					throw new UserError('Your age is under 14');
+				}
 
 				if (server.state.settings.blockJoining)
 					throw new UserError('Cannot join to the server');

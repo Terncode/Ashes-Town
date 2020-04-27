@@ -29,49 +29,50 @@
 		.mt-2.text-right
 			button.btn.btn-default.px-4((click)="saveBirthdate()") Save
 		p.mb-0.mt-2
-			| Please fill-in your #[b date of birth] in order to not lose access to the game in future updates.
+			| Please fill-in your #[b date of birth] to be able to play.
 
-.form-group.dropdown(dropdown)
-	.btn-group.d-flex
-		button.btn.btn-lg.btn-success.text-ellipsis.flex-grow-1(
-			#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining")
-			div(*ngIf="joining")
-				fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-				| Cancel
-			div(*ngIf="!joining && server")
-				| #[strong {{label || 'Play'}}] on #[span {{server.name}}]
-			.text-faded(*ngIf="!joining && !server")
-				| select server to play
-		button.btn.btn-lg.btn-success.flex-grow-0.dropdown-toggle(
-			dropdownToggle aria-label="select server" [disabled]="joining" style="position: relative")
+.form-group(*ngIf="!model.missingBirthdate")
+	.form-group.dropdown(dropdown)
+		.btn-group.d-flex
+			button.btn.btn-lg.btn-success.text-ellipsis.flex-grow-1(
+				#playButton *ngIf="canShowPlayButton" (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining")
+				div(*ngIf="joining")
+					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+					| Cancel
+				div(*ngIf="!joining && server")
+					| #[strong {{label || 'Play'}}] on #[span {{server.name}}]
+				.text-faded(*ngIf="!joining && !server")
+					| select server to play
+			button.btn.btn-lg.btn-success.flex-grow-0.dropdown-toggle(
+				*ngIf="canShowPlayButton" dropdownToggle aria-label="select server" [disabled]="joining" style="position: relative")
 
-	.dropdown-menu.w-100(*dropdownMenu style="overflow: hidden")
-		button.dropdown-item(*ngFor="let s of servers" (click)="server = s; playButton.focus()")
-			div
-				.float-right(style="position: relative;")
-					.text-unsafe(*ngIf="s.offline") #[span.sr-only server] offline
-					.text-muted(*ngIf="!s.offline") online #[span.sr-only players] ({{s.online}})
-				.flag.mr-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
-				fa-icon.text-muted.mr-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
-				strong {{s.name}}
-			.text-muted.text-wrap {{s.desc}}
+		.dropdown-menu.w-100(*dropdownMenu style="overflow: hidden")
+			button.dropdown-item(*ngFor="let s of servers" (click)="server = s; playButton.focus()")
+				div
+					.float-right(style="position: relative;")
+						.text-unsafe(*ngIf="s.offline") #[span.sr-only server] offline
+						.text-muted(*ngIf="!s.offline") online #[span.sr-only players] ({{s.online}})
+					.flag.mr-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
+					fa-icon.text-muted.mr-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
+					strong {{s.name}}
+				.text-muted.text-wrap {{s.desc}}
 
 .form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === '18+'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you are over 18 years old and you take no issue
 	| with seeing adult topics.
 
-.form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'EN'")
+.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'EN'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you take no issue with seeing adult topics.
 	| This game is recommended for those who are 16 years of age or older
 
-.form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'RU'")
+.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'RU'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых.
 	| Эта игра рекомендуется для тех, кто старше 16 лет
 
-.form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === 'ES'")
+.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'ES'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Al jugar en este servidor, confirma que no tiene problemas para ver temas para adultos.
 	| Este juego se recomienda para jugadores mayores de 16 años o más.
@@ -81,7 +82,13 @@
 	| Supporter test server: Here you can try experimental and unfinished features that we're working on.
 	| Keep in mind everything is subject to change.
 
-.form-group(*ngIf="server?.offline")
+.form-group.text-left.text-info.server-alert(*ngIf="model.isUnder13")
+	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
+	| Your age has been set to 13 and under and legally we cannot let you play until you are at least 14.
+	| Please research COPPA laws and talk to your parents if you have questions. If this was done by
+	| mistake, please contact a staff member.
+
+.form-group(*ngIf="server?.offline && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")
 		| Selected server is offline, try again later
 

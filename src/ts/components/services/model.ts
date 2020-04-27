@@ -9,7 +9,7 @@ import {
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate } from '../../common/utils';
 import { isMod, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -24,6 +24,7 @@ import { StorageService } from './storageService';
 import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../common/compressPony';
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
 import { canUseTag } from '../../common/tags';
+import * as moment from 'moment';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -268,6 +269,28 @@ export class Model {
 	get missingBirthdate() {
 		return !!this.account && !this.account.birthdate;
 	}
+	get age() {
+		if (!!this.account) {
+			if (this.account.birthyear) {
+				const year = new Date().getFullYear();
+				return year - this.account.birthyear;
+			}
+			if (!!this.account.birthdate) {
+				const { day, month, year } = parseISODate(this.account.birthdate);
+				const date = createValidBirthDate(day, month, year);
+				if (!date) return undefined;
+				return moment().diff(date, 'years');
+			}
+		}
+		return undefined;
+	}
+	get isUnder13() {
+		if (this.missingBirthdate) return false;
+		if (!this.age) return false;
+		if (this.age >= 13) return false;
+		return true;
+	}
+
 	computeFriendsCRC() {
 		return this.friends ? computeFriendsCRC(this.friends.map(f => f.accountId)) : 0;
 	}
