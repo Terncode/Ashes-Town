@@ -84,6 +84,9 @@ export class Account implements OnInit, OnDestroy {
 	get showAccountAlert() {
 		return this.model.missingBirthdate;
 	}
+	get isUnder13() {
+		return this.model.isUnder13;
+	}
 	icon(id: string) {
 		return getProviderIcon(id);
 	}
