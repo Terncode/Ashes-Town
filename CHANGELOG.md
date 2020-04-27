@@ -1,3 +1,6 @@
+#### v1.14.0 Pre-release 1.3
+- Possibly fixed the issue with not being able to see anyone while in the sewers?
+
 #### v1.14.0 Pre-release 1.2
 - Added radstorms!
 - Added new fog / lightning effect for radstorms
