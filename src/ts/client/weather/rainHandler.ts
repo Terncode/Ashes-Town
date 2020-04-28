@@ -153,7 +153,7 @@ export class RainHandler implements WeatherHandler {
 		const rainHightCalculated = Math.floor(RAIN_HEIGHT / tileHeight);
 		const maxRegions = map.height / REGION_SIZE;
 		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
-		const rand = Math.random() * 0.9;
+		const rand = Math.random();
 		for (let rainY = 0; rainY < map.height; rainY += rainHightCalculated ) {
 			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY ) {
 				for (let i = 0; i < REGION_SIZE; i++) {
