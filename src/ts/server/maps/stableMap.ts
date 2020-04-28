@@ -120,6 +120,9 @@ function updateMainMapSeason(holiday: Holiday) {
 	}
 }
 
+add(entities.stableWallTopShortRight (32.125, 45));
+add(entities.stableWallTopShortLeft (40.5, 45));
+
 //stable door
 const addStableDoor = (x: number, y: number) => {
 	const entity = add(entities.stableDoor(x, y));
@@ -178,11 +181,14 @@ addStableDoor(37.5, 35);
 
 //Overmare
 	const addOvermare = (x: number, y: number) => {
-		const entity = add(entities.overmare(x, y));
+		const entity = add(entities.npcOvermare(x, y));
+		const entityBlink = add(entities.npcOvermareBlink(x, y));
+		add(entities.npcShadow(x, y));
+
 		let delay = 5;
 		let boopDelay = 5;
 
-		entity.boopY = -0.1;
+		entity.boopX = 0.25;
 		entity.boop = () => {
 			if (boopDelay < 0) {
 				setTimeout(() => sayToAll(entity, 'OcO', 'oco', MessageType.Thinking, {}), 500);
@@ -199,14 +205,14 @@ addStableDoor(37.5, 35);
 
 				if (rand < 0.1) {
 					sayToAll(entity, 'Hello there, welcome to Stable 49!', 'hello', MessageType.System, {});
-					setEntityAnimation(entity, OvermareAnimation.Stand);
+					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(2, 4, true);
 				} else if (rand < 0.2) {
 					sayToAll(entity, 'Hope you like the redesign! There is still more to come ^c^', 'construction', MessageType.System, {});
-					setEntityAnimation(entity, OvermareAnimation.Stand);
+					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(2, 4, true);
 				} else {
-					setEntityAnimation(entity, OvermareAnimation.Blink);
+					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
 					delay = random(1, 3, true);
 				}
 			}
@@ -398,22 +404,20 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.stableWallTopShort (25, 43));
 	add(entities.stableWallTop (27, 43));
 
-	add(entities.stableWallHalf (35.5, 45));
+	add(entities.stableWallHalf (34.5, 45));
 	add(entities.stableWallHalf (37.5, 45));
-	add(entities.stableWallSingle (32.5, 45));
-	add(entities.stableWallHalfLeft (33.5, 45));
+	add(entities.stableWallHalf (38.5, 45));
+	add(entities.stableWallHalfLeft (32.5, 45));
 	add(entities.stableWallSideShort (32, 44));
 
 	add(entities.stableWallMiddleSideLeft (32, 45));
 	add(entities.stableWallTopRight (32, 43));
-	add(entities.stableWallHalfRight (39.5, 45));
-	add(entities.stableWallSingle (40.5, 45));
+	add(entities.stableWallHalfRight (40.5, 45));
 	add(entities.stableWallSide (41, 45.041666666666664));
 	add(entities.stableWallSide (41, 42.041666666666664));
 	add(entities.stableWallMiddleSideRight (41, 45));
 
-	add(entities.stableWallTopShortRight (32.5, 45));
-	add(entities.stableWallTopShortLeft (40, 45));
+
 
 	add(entities.stableDoorBottom (37.5, 34.5));
 

@@ -991,6 +991,10 @@ export const houseTiles = [
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
 	{ type: TileType.Concrete, name: 'Concrete' },
+	{ type: TileType.TiledFloorRed, name: 'Red tiles' },
+	{ type: TileType.TiledFloorBlue, name: 'Blue tiles' },
+	{ type: TileType.TiledFloor, name: 'White tiles' },
+	{ type: TileType.TiledFloorBlack, name: 'Black tiles' },
 	//{ type: TileType.SewerWater, name: 'Sewer Water' },
 ];
 

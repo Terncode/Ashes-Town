@@ -846,6 +846,36 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 	};
 }
 
+export function mixDrawShadowless(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0): MixinEntity {
+	const bounds = getRenderableBounds(sprite, dx, dy);
+
+	return base => {
+		base.bounds = bounds;
+
+		if (!SERVER || TESTS) {
+			const defaultPalette = createPalette(sprites.defaultPalette);
+			const palette = createPalette(att(sprite.palettes, paletteIndex));
+			base.palettes = [];
+			defaultPalette && base.palettes.push(defaultPalette);
+			palette && base.palettes.push(palette);
+
+			base.draw = function (batch: PaletteSpriteBatch) {
+				const x = toScreenX(this.x + (this.ox || 0)) - dx;
+				const y = toScreenYWithZ(this.y + (this.oy || 0), this.z + (this.oz || 0)) - dy;
+				const opacity = 1 - 0.6 * (this.coverLifting || 0);
+
+				batch.globalAlpha = opacity;
+
+				if (sprite.color !== undefined) {
+					batch.drawSprite(sprite.color, WHITE, palette, x, y);
+				}
+
+				batch.globalAlpha = 1;
+			};
+		}
+	};
+}
+
 export function mixBobbing(bobsFps: number, bobs: number[]): MixinEntity {
 	return base => {
 		base.flags |= EntityFlags.Bobbing;

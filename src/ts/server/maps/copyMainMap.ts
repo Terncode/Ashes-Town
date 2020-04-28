@@ -208,7 +208,7 @@ function CHEATER(_: any, client: IClient) {
 	if (client.account.state && client.account.state.caps) {
 		let count = 0;
 		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) + 1));
-		saySystem(client, `${count}\n${count}\n${count}`);
+		saySystem(client, `${count}\n🍀`);
 	}
 }
 
@@ -221,8 +221,8 @@ function donateCaps(_: any, client: IClient) {
 	if (client.account.state && client.account.state.caps) {
 		let count = 0;
 		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) - 1));
-		saySystem(client, `Bought EGG for 1 cap\n🍀 Caps left: ${count}`);
-		holdItem(client.pony, entities.egg.type);
+		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count}`);
+		holdItem(client.pony, entities.confettiGun.type);
 	}
 }
 
@@ -234,6 +234,44 @@ add(entities.pooltable (50, 42));
 
 
 map.spawns.set('testteleport2', rect(80, 80, 3, 3));
+
+const addNPCRobot = (x: number, y: number) => {
+	const entity = add(entities.npcRobot(x, y));
+	add(entities.npcRobotVisor(x, y));
+	add(entities.npcRobotGreen(x, y));
+	add(entities.npcRobotRed(x, y));
+	add(entities.npcShadow(x, y));
+	let delay = 5;
+	let boopDelay = 5;
+
+	entity.boopX = -0.3;
+	entity.boop = () => {
+		if (boopDelay < 0) {
+			setTimeout(() => sayToAll(entity, 'Just what do you think you are doing, Dave?', 'dave', MessageType.Supporter1, {}), 500);
+			boopDelay = random(5, 10, true);
+		}
+	};
+
+	entity.serverUpdate = delta => {
+		delay -= delta;
+		boopDelay -= delta;
+
+		if (delay < 0) {
+			const rand = Math.random();
+
+			if (rand < 0.1) {
+				sayToAll(entity, 'Move along, please.', 'HELLO', MessageType.System, {});
+				delay = random(2, 4, true);
+			} else if (rand < 0.2) {
+				sayToAll(entity, 'Protect and serve.', 'GREETING', MessageType.System, {});
+				delay = random(2, 4, true);
+			} else {
+				delay = random(1, 3, true);
+			}
+		}
+	};
+};
+addNPCRobot(52, 30);
 
 add(entities.triggerLadder(60, 60)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'testteleport');
 add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap', 'testteleport2'), entities.signDebug));
@@ -349,17 +387,14 @@ add(entities.woodenfencediagonal1 (56, 20));
 add(entities.woodenfencediagonal2 (59, 20));
 
 add(entities.mrebox (93, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxshadow (93, 58));
 
 
 add(entities.mrebox (94.5, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxTall (94.5, 58.042)).interact = give(entities.mre1.type);
-add(entities.mreboxshadow (94.5, 58));
+add(entities.mreboxTall (94.5, 58)).interact = give(entities.mre1.type);
 
 add(entities.mrebox (96, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxshadow (96, 58));
-add(entities.mreboxTall (96, 58.042)).interact = give(entities.mre1.type);
-add(entities.mreboxTall2 (96, 58.084)).interact = give(entities.mre1.type);
+add(entities.mreboxTall (96, 58)).interact = give(entities.mre1.type);
+add(entities.mreboxTall2 (96, 58)).interact = give(entities.mre1.type);
 
 add(entities.ammobox1556white (96.125, 61));
 add(entities.ammobox1556whiteTall2 (96.125, 61));
@@ -368,6 +403,8 @@ add(entities.ammobox1greenTall (96.125, 61));
 add(entities.ammobox1green (93.25, 61));
 add(entities.ammobox1brown (94.6875, 61));
 add(entities.ammobox1green (96.125, 61))
+
+add(entities.barrelburied2 (96.125, 67))
 
 
 
@@ -412,8 +449,8 @@ if (DEVELOPMENT) {
 add(entities.caveSW (61, 17));
 //Overmare
 
-const addNPC = (x: number, y: number) => {
-	const entity = add(entities.shopkeeper(x, y));
+const addNPCTrader = (x: number, y: number) => {
+	const entity = add(entities.npcShopkeeper(x, y));
 	let delay = 5;
 	entity.interact = donateCaps;
 
@@ -435,11 +472,8 @@ const addNPC = (x: number, y: number) => {
 		}
 	};
 };
-addNPC(39.84375, 25.25);
+addNPCTrader(39.84375, 25.25);
 add(entities.bench1 (39.75, 26));
-add(entities.egg (39.25, 26.5));
-add(entities.egg (39.75, 26.25));
-add(entities.egg (40.25, 26.35));
 
 	if (isAutumn) {
 
@@ -1007,6 +1041,14 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.tree5Stump(78.53, 30.04));
 
+
+	add(entities.barrel(64, 41));
+	add(entities.barrelTall(64, 41));
+	add(entities.barrel1blue(65.25, 41));
+	add(entities.barrel1khakiTall(65.25, 41));
+	add(entities.barrelburied1(66.5, 41));
+	add(entities.barrelburied2(67.75, 41));
+
 	// bridge
 	add(plank()(110.7, 36.60));
 	add(shortPlank()(112.56, 36.60));
@@ -1156,11 +1198,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	// trees - bottom right
 	addTree(83.00, 87.00, 1);
 
-	// tree stumps - right
-	add(entities.treeStump2(91.50, 68.50));
-	add(entities.treeStump1(92.50, 66.50));
-	add(entities.treeStump2(88.50, 64.50));
-
 	// trees - 80x80
 	addTree(102.71, 82.41, 0);
 	addTree(107.28, 114.20, 2, isHalloween);
@@ -1293,7 +1330,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.waterRock11(110.59, 39.75));
 
 	// river+lake
-	add(entities.waterRock1(107.75, 45.83));
+
 	add(entities.waterRock1(105.63, 50.92));
 	add(entities.waterRock4(143.91, 50.42));
 	add(entities.waterRock5(137.81, 59.13));
@@ -1419,13 +1456,13 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mmWindowBroken(124.40625, 171.83333333333334));
 
 	//military base
-	add(entities.fencebarbered1(17.15625, 50.875));
-	add(entities.fencebarbered1(27.96875, 50.875));
-	add(entities.fencebarbered1(38.78125, 50.875));
-	add(entities.fencebarbered1(1.46875, 64.67));
-	add(entities.fencebarbered1(12.4375, 82.5));
-	add(entities.fencebarbered1(29.59375, 82.5));
-	add(entities.fencebarbered1(40.40625, 82.5));
+	add(entities.fencemetalleft(17.15625, 50.875));
+	add(entities.fencemetalleft(27.96875, 50.875));
+	add(entities.fencemetalleft(38.78125, 50.875));
+	add(entities.fencemetalleft(1.46875, 64.67));
+	add(entities.fencemetalleft(12.4375, 82.5));
+	add(entities.fencemetalleft(29.59375, 82.5));
+	add(entities.fencemetalleft(40.40625, 82.5));
 
 	//woodpikes testing
 	//add(entities.aaaaaaaaaaaa(bbbbbbbbbb, ccccccccccc));

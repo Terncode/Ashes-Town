@@ -338,6 +338,7 @@ export function playerCry(pony: ServerEntity, args = '') {
 }
 
 const fruitTypes = entities.fruits.map(f => f.type);
+const vendingTypes = entities.vendingItems.map(f => f.type);
 const gunTypes = entities.guns.map(f => f.type);
 const meleeTypes = entities.melee.map(f => f.type);
 const explosivesTypes = entities.explosives.map(f => f.type);
@@ -385,11 +386,8 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					break;
 				}
 				case InteractAction.GiveBottle: {
-					if (client.pony.options!.hold === entities.sparklecola1.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.sparklecola1.type);
-					}
+					const index = vendingTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, vendingTypes[index % vendingTypes.length]);
 					break;
 				}
 				case InteractAction.GiveFruits: {

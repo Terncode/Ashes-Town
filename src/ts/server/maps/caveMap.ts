@@ -804,8 +804,8 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.sandPileMedium(6.19, 46.92));
 	add(entities.sandPileTiny(5.03, 47.25));
-	add(entities.rockB(5.13, 46.46));
-	add(entities.rockB(7.31, 47.33));
+	add(entities.skull1left(5.13, 46.46));
+	add(entities.skull2(7.31, 47.33));
 	add(entities.rock2B(5.00, 47.13));
 	add(entities.rock3B(5.72, 46.54));
 	add(entities.rock3B(7.91, 47.04));
@@ -819,7 +819,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.rock2B(22.91, 22.29));
 	add(entities.rock3B(35.63, 4.17));
 	add(entities.rock2B(44.66, 9.29));
-	add(entities.rockB(7.47, 21.33));
+	add(entities.skull3(7.47, 21.33));
 	add(entities.rock2B(7.81, 21.71));
 
 	add(entities.caveCover(13.125, 11.625));
@@ -854,6 +854,21 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
 
+	//water barrels
+	add(entities.barrelWakeCave(49.5625, 16.875));
+	add(entities.barrelWakeCave(47.75, 12.5));
+	add(entities.barrelWakeCave(29.5625, 7.625));
+	add(entities.barrelWakeCave(30.125, 6.625));
+	add(entities.barrelWakeCave(32.25, 9.375));
+	add(entities.barrelWakeCave(8.21875, 27));
+	add(entities.barrel(49.5625, 16.875));
+	add(entities.barrel(47.75, 12.5));
+	add(entities.barrel(29.5625, 7.625));
+	add(entities.barrel(30.125, 6.625));
+	add(entities.barrel(32.25, 9.375));
+	add(entities.barrel(8.21875, 27));
+
+
 	add(entities.posterPinkie(32, 28.25));
 
 	add(entities.waterCrysta3(31.00, 7.29));
@@ -886,7 +901,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite1(12.63, 38.42));
 	add(entities.stalactite3(47.25, 29.46));
 	add(entities.stalactite2(44.34, 31.33));
-	add(entities.stalactite1(47.69, 29.58));
+	add(entities.stalactite1(47.69, 29.25));
 	add(entities.stalactite1(51.75, 33.50));
 	add(entities.stalactite2(26.31, 18.21));
 	add(entities.stalactite3(28.22, 4.33));
@@ -1095,7 +1110,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lanternOn (49.5, 37.625));
 
 	add(entities.deadPony (14.0625, 6.625));
-	add(entities.skull1 (44.6875, 41));
+	add(entities.skull1 (44.6875, 41.125));
 	add(entities.skeleton2 (49.5, 41.75));
 	add(entities.skeleton1 (46.9375, 8.125));
 	add(entities.erPanel (15, 7));
