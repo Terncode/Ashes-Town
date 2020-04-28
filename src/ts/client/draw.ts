@@ -14,6 +14,7 @@ import { drawTiles, drawTilesNew, drawTilesDebugInfo } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';
+import { fog, rain } from '../common/entities';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -34,6 +35,10 @@ function drawEntities(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, 
 			if (entity.type === PONY_TYPE) {
 				batch.depth = -batch.depth;
 				drawPonyEntity(batch, entity as Pony, options);
+				entitiesDrawn++;
+			} else if (entity.draw !== undefined && (entity.type === fog.type || entity.type === rain.type)) {
+				batch.depth = -batch.depth;
+				entity.draw(batch, options);
 				entitiesDrawn++;
 			} else if (entity.draw !== undefined) {
 				if (options.season === Season.Winter &&
