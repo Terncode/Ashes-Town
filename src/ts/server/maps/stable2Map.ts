@@ -295,6 +295,7 @@ export function createStable2Map(world: World): ServerMap {
 		const trigger3 = add(entities.triggerStableDoor(x-2.15, y-0.15));
 		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
 		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+		const terminalOff = add(entities.terminalDoorOff(x-1.1875, y+.041666666666668));
 	
 		let boopDelay = 5;
 		let closeDelay = 3;
@@ -306,11 +307,10 @@ export function createStable2Map(world: World): ServerMap {
 		entity.boop = () => {
 			if (closed && boopDelay < 0) {
 				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
-	//			remove(trigger1);
-	//			remove(trigger2);
 				remove(collider);
 				add(light);
 				add(terminalOn);
+				remove(terminalOff);
 				lightDelay = 4;
 				closeDelay = 3;
 				closed = false;
@@ -335,6 +335,10 @@ export function createStable2Map(world: World): ServerMap {
 			if (lightDelay < 0) {
 				remove(light);
 				remove(terminalOn);
+				remove(trigger1);
+				remove(trigger2);
+				remove(trigger3);
+				add(terminalOff);
 				setEntityAnimation(entity, stableDoorAnimation.Closed);
 				lightDelay = 9999;
 			}

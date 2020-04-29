@@ -35,10 +35,12 @@ export function createStable2Map(world: World): ServerMap {
 	const addStableDoor = (x: number, y: number) => {
 		const entity = add(entities.stableDoor(x, y));
 		const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
-		const trigger1 = add(entities.triggerStableDoorTall(x-1, y-0.15));
-		const trigger2 = add(entities.triggerStableDoor(x+1, y-0.15));
+		const trigger1 = add(entities.triggerStableDoorTall(x-1.0625, y-0.18));
+		const trigger2 = add(entities.triggerStableDoor(x+1.15, y-0.15));
+		const trigger3 = add(entities.triggerStableDoor(x-2.15, y-0.15));
 		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
 		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+		const terminalOff = add(entities.terminalDoorOff(x-1.1875, y+.041666666666668));
 	
 		let boopDelay = 5;
 		let closeDelay = 3;
@@ -50,11 +52,10 @@ export function createStable2Map(world: World): ServerMap {
 		entity.boop = () => {
 			if (closed && boopDelay < 0) {
 				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
-	//			remove(trigger1);
-	//			remove(trigger2);
 				remove(collider);
 				add(light);
 				add(terminalOn);
+				remove(terminalOff);
 				lightDelay = 4;
 				closeDelay = 3;
 				closed = false;
@@ -71,6 +72,7 @@ export function createStable2Map(world: World): ServerMap {
 				closed = true;
 				add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
 				add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
+				add(trigger3).trigger = (_, client) => world.kick(client, 'unstuck');
 				add(collider);
 				setEntityAnimation(entity, stableDoorAnimation.Closing);
 				closeDelay = 5;
@@ -78,6 +80,10 @@ export function createStable2Map(world: World): ServerMap {
 			if (lightDelay < 0) {
 				remove(light);
 				remove(terminalOn);
+				remove(trigger1);
+				remove(trigger2);
+				remove(trigger3);
+				add(terminalOff);
 				setEntityAnimation(entity, stableDoorAnimation.Closed);
 				lightDelay = 9999;
 			}
