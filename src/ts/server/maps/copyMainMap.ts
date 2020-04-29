@@ -205,10 +205,10 @@ add(entities.saloontablesquare(53, 23));
 
 
 function CHEATER(_: any, client: IClient) {
-	if (client.account.state && client.account.state.caps) {
+	if (client.account.state) {
 		let count = 0;
 		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) + 1));
-		saySystem(client, `${count}\n🍀`);
+		saySystem(client, `${count} 🍀`);
 	}
 }
 
@@ -219,10 +219,14 @@ addCHEATER(45, 27);
 
 function donateCaps(_: any, client: IClient) {
 	if (client.account.state && client.account.state.caps) {
-		let count = 0;
-		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) - 1));
-		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count}`);
+		let count1 = 0;
+		let count2 = 0;
+		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
+		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
+		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
 		holdItem(client.pony, entities.confettiGun.type);
+	} else {
+		saySystem(client, `I dont have enough caps for this...`);
 	}
 }
 
