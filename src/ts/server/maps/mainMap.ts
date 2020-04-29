@@ -1926,9 +1926,10 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
 		add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
 		add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
-		};
-		tower(82.5, 22.125);
-		add(entities.towerladder  (81.6875, 22.25));
+	};
+	tower(82.5, 22.125);
+	add(entities.towerladder (81.6875, 22.25));
+	add(entities.towerbarber (43.5625, 21.917));
 
 	add(entities.ammobox1556white (83.6875, 22.75));
 	add(entities.ammobox1556whiteTall (83.6875, 22.75));
@@ -1936,27 +1937,28 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox1brown (83.6875, 22.75));
 
 
-		tower(45, 22);
-		add(entities.towerladder  (45.15625, 22.125));
-		add(entities.metalsheetA (43.375, 22.125));
-		add(entities.metalsheet1 (43.40625, 22.125));
-		add(entities.metalsheet1 (43.6875, 22.125));
-		add(entities.metalsheet1 (43.96875, 22.125));
-		add(entities.metalsheet1 (44.25, 22.125));
-		add(entities.metalsheet1 (44.53125, 22.125));
-		add(entities.metalsheet1 (44.8125, 22.125));
-		add(entities.metalsheetB (45.09375, 22.125));
+	tower(45, 22);
+	add(entities.towerladder  (45.15625, 22.125));
+	add(entities.metalsheetA (43.375, 22.125));
+	add(entities.metalsheet1 (43.40625, 22.125));
+	add(entities.metalsheet1 (43.6875, 22.125));
+	add(entities.metalsheet1 (43.96875, 22.125));
+	add(entities.metalsheet1 (44.25, 22.125));
+	add(entities.metalsheet1 (44.53125, 22.125));
+	add(entities.metalsheet1 (44.8125, 22.125));
+	add(entities.metalsheetB (45.09375, 22.125));
 
 
-		tower(135.625, 68.75);
-		add(entities.towerladder (134.6875, 68.875));
-		add(entities.metalsheetA (135.625, 68.875));
-		add(entities.metalsheet1 (135.65625, 68.875));
-		add(entities.metalsheet1 (135.9375, 68.875));
-		add(entities.metalsheet1 (136.21875, 68.875));
-		add(entities.metalsheet1 (136.5, 68.875));
-		add(entities.metalsheet1 (136.78125, 68.875));
-		add(entities.metalsheetB (137.0625, 68.875));
+	tower(135.625, 68.75);
+	add(entities.towerladder (134.6875, 68.875));
+	add(entities.towerbarber (134.25, 68.792));
+	add(entities.metalsheetA (135.625, 68.875));
+	add(entities.metalsheet1 (135.65625, 68.875));
+	add(entities.metalsheet1 (135.9375, 68.875));
+	add(entities.metalsheet1 (136.21875, 68.875));
+	add(entities.metalsheet1 (136.5, 68.875));
+	add(entities.metalsheet1 (136.78125, 68.875));
+	add(entities.metalsheetB (137.0625, 68.875));
 		
 
 	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => teleportTo(client, 45.25, 17.5);
