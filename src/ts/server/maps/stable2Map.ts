@@ -742,7 +742,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSide(3, 47.041666666666664));
 
 	add(entities.stableWallMiddleSideLeft(3, 47));
-	add(entities.stableWallSide(13, 40.041666666666664));
+	//add(entities.stableWallSide(13, 40.041666666666664));
 	add(entities.stableWallSide(13, 41.041666666666664));
 	add(entities.stableWallSide(13, 42.7));
 	add(entities.stableWallSide(21, 41.041666666666664));
