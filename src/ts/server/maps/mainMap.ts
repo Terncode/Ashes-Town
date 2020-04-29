@@ -75,6 +75,19 @@ function donateEgg(_: any, client: IClient) {
 	}
 }
 
+function donateCaps(_: any, client: IClient) {
+	if (client.account.state && client.account.state.caps) {
+		let count1 = 0;
+		let count2 = 0;
+		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
+		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
+		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
+		holdItem(client.pony, entities.confettiGun.type);
+	} else {
+		saySystem(client, `I dont have enough caps for this...`);
+	}
+}
+
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
@@ -1874,6 +1887,32 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1yellow(99.34, 24.13));
 	add(entities.barrel(99.41, 25.21));
 	add(entities.barrel1red(98.31, 24.88));
+
+	//NPCs
+	const addNPCTrader = (x: number, y: number) => {
+		const entity = add(entities.npcShopkeeper(x, y));
+		let delay = 5;
+		entity.interact = donateCaps;
+	
+		entity.serverUpdate = delta => {
+			delay -= delta;
+	
+			if (delay < 0) {
+				const rand = Math.random();
+	
+				if (rand < 0.1) {
+					sayToAll(entity, 'Khajit has wares, if you have coin.', 'coin', MessageType.System, {});
+					delay = random(2, 4, true);
+				} else if (rand < 0.2) {
+					sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'money', MessageType.System, {});
+					delay = random(2, 4, true);
+				} else {
+					delay = random(1, 3, true);
+				}
+			}
+		};
+	};
+	addNPCTrader(46.875, 30.75);
 
 	//towers
 	const tower = (x: number, y: number) => {
