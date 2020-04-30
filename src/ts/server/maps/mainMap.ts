@@ -1938,6 +1938,17 @@ export function createMainMap(world: World): ServerMap {
 		const entity = add(entities.npcShopkeeper(x, y));
 		let delay = 5;
 		entity.interact = donateCaps;
+
+		let boopDelay = 5;
+
+		entity.boopX = 0.25;
+		entity.boopY = -0.25;
+		entity.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(entity, 'Excuse you?', 'boop', MessageType.Thinking, {}), 500);
+				boopDelay = 5;
+			}
+		};
 	
 		entity.serverUpdate = delta => {
 			delay -= delta;
@@ -1945,19 +1956,19 @@ export function createMainMap(world: World): ServerMap {
 			if (delay < 0) {
 				const rand = Math.random();
 	
-				if (rand < 0.1) {
-					sayToAll(entity, 'Khajit has wares, if you have coin.', 'coin', MessageType.System, {});
-					delay = random(2, 4, true);
-				} else if (rand < 0.2) {
-					sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'money', MessageType.System, {});
-					delay = random(2, 4, true);
+				if (rand < 0.5) {
+					sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
+					delay = 12;
 				} else {
-					delay = random(1, 3, true);
+					sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
+					delay = 12;
 				}
 			}
 		};
 	};
-	addNPCTrader(46.875, 30.75);
+	if (BETA) {
+		addNPCTrader(46.875, 30.75);
+	};
 
 	//towers
 	const tower = (x: number, y: number) => {
