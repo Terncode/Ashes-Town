@@ -38,7 +38,7 @@ import { getPixelRatio } from './canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent } from '../common/color';
 import { nom } from './ponyAnimations';
 import { InputManager } from './input/inputManager';
-import { roundPositionX, roundPositionY, toScreenX, toScreenY } from '../common/positionUtils';
+import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ } from '../common/positionUtils';
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
@@ -1515,7 +1515,8 @@ export class PonyTownGame implements Game {
 		gl.useProgram(paletteShader.program);
 		gl.uniformMatrix4fv(paletteShader.uniforms.transform, false, this.fboMatrix);
 		gl.uniform4fv(paletteShader.uniforms.lighting, white);
-		gl.uniform1f(paletteShader.uniforms.pixelSize, this.paletteManager.pixelSize);
+		gl.uniform3f(paletteShader.uniforms.pixelSize_scale,
+			this.paletteManager.pixelSize, 1.0, 1.0);
 		gl.uniform1f(paletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
 		bindTexture(gl, 0, paletteSpriteSheet.texture);
 		bindTexture(gl, 1, this.paletteManager.texture);
@@ -1725,11 +1726,21 @@ export class PonyTownGame implements Game {
 
 		TIMING && timeStart('drawMap');
 		if (this.tileSets && this.player) {
+			const playerScreenX = toScreenX(this.player.x);
+			const playerScreenY = toScreenYWithZ(this.player.y - 0.85, this.player.z);
+			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
+			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
+			const actualScale = this.scale * integerPixelRatio();
+
 			gl.useProgram(mapPaletteShader.program);
 			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
 			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
-			gl.uniform1f(mapPaletteShader.uniforms.pixelSize, this.paletteManager.pixelSize);
+			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
+				this.paletteManager.pixelSize,
+				this.camera.w / this.camera.h / actualScale,
+				1.0 / actualScale);
 			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
+			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
 			bindTexture(gl, 0, paletteSpriteSheet.texture);
 			bindTexture(gl, 1, this.paletteManager.texture);
 			paletteBatch.begin();

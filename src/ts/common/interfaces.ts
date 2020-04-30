@@ -171,6 +171,7 @@ export const enum EntityFlags {
 	Bobbing = 2048,
 	IgnoreTool = 4096,
 	HasVariants = 8192,
+	SeeThrough = 16384,
 }
 
 export const enum EntityState {

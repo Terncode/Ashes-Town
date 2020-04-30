@@ -18,10 +18,11 @@ import { fog, rain } from '../common/entities';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
-function drawEntities(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, options: DrawOptions) {
+function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
 	const entities = map.entitiesDrawable;
 	const drawHidden = options.drawHidden;
 	let entitiesDrawn = 0;
+	let playerDrawn = false;
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
@@ -35,12 +36,18 @@ function drawEntities(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, 
 			if (entity.type === PONY_TYPE) {
 				batch.depth = -batch.depth;
 				drawPonyEntity(batch, entity as Pony, options);
+				if (entity === player) {
+					playerDrawn = true;
+				}
 				entitiesDrawn++;
 			} else if (entity.draw !== undefined && (entity.type === fog.type || entity.type === rain.type)) {
 				batch.depth = -batch.depth;
 				entity.draw(batch, options);
 				entitiesDrawn++;
 			} else if (entity.draw !== undefined) {
+				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
+					batch.depth += 1.0;
+				}
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&
 					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
@@ -155,7 +162,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(batch, map, camera, options);
+	const entitiesDrawn = drawEntities(batch, player, map, camera, options);
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 

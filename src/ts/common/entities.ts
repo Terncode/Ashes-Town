@@ -304,9 +304,9 @@ export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.me
 export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
 
 export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44, 0,
-	mixCover(0, -35, 105, 36),
+	mixCover(0, -35, 0, 0),
 	mixColliderRounded(0, -2, 105, 10, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 //cafe
 
@@ -3064,7 +3064,8 @@ export const meshura2left= doodad(n('meshura2left'), sprites.xmasdec2left, 0, 16
 export const meshura2right = doodad(n('meshura2right'), sprites.xmasdec2right, 0, 168, 0);
 export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.stable_xmastree2, 41, 95, 0,
 	mixColliderRounded(-43, -7, 85, 28, 6),
-	mixCover(-23, -68, 46, 70),
+	mixCover(-23, -68, 0, 0),
+	mixFlags(EntityFlags.SeeThrough),
 	mixLightSprite(sprites.stablexmastree, WHITE, 41, 95));
 //	mixLights(
 //	lights(0x446a27ff, 0, 0, 128, 128),
@@ -3142,91 +3143,95 @@ export const stablesecuritystand3 = doodad(n('stable-securitystand3'), sprites.s
 //
 
 export const stableWall = doodad(n('stable-wall'), sprites.stable_wall, 48, 72, 0,
-	mixCover(-48, -72, 96, 72),
+	mixCover(-48, -72, 0, 0),
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallHalf = doodad(n('stable-wall-half'), sprites.stable_wall_half, 48, 18, 0,
+export const stableWallHalf = doodad(n('stable-wall-half'), sprites.stable_wall_half, 48, 18, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallHalfLeft = doodad(n('stable-wall-half-left'), sprites.stable_wall_half_left, 16, 72, 0,
+export const stableWallHalfLeft = doodad(n('stable-wall-half-left'), sprites.stable_wall_half_left, 16, 72, 0,
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallHalfRight = doodad(n('stable-wall-half-right'), sprites.stable_wall_half_right, 16, 72, 0,
+export const stableWallHalfRight = doodad(n('stable-wall-half-right'), sprites.stable_wall_half_right, 16, 72, 0,
 	mixColliderRounded(-12, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 
-		export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stable_wall_arc, 48, 72, 0,
+export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stable_wall_arc, 48, 72, 0,
+	mixCover(-48, -72, 0, 0),
 	mixColliders(
 		collider(-48, 0, 8, 0, true),
 		collider(38, 0, 8, 0, true)),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallArcKitchen = doodad(n('stable-wall-arc-kitchen'), sprites.stable_wall_arc_kitchen, 48, 72, 0,
+export const stableWallArcKitchen = doodad(n('stable-wall-arc-kitchen'), sprites.stable_wall_arc_kitchen, 48, 72, 0,
+	mixCover(-48, -72, 0, 0),
 	mixColliders(
 		collider(-48, 0, 8, 0, true),
 		collider(6, 0, 8, 0, true)),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallArcKitchenDoors = doodad(n('stable-wall-arc-kitchen-doors'), sprites.stable_wall_arc_kitchen_doors, 39, 20, 0);
+export const stableWallArcKitchenDoors = doodad(n('stable-wall-arc-kitchen-doors'), sprites.stable_wall_arc_kitchen_doors, 39, 20, 0);
 
-
-	export const stableWallKitty = doodad(n('stable-wall-cat'), sprites.stable_stablekittywall1, 16, 72, 0,
-	mixCover(-16, -72, 32, 72),
+export const stableWallKitty = doodad(n('stable-wall-cat'), sprites.stable_stablekittywall1, 16, 72, 0,
+	mixCover(-16, -72, 0, 0),
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableWallNoCover = doodad(n('stable-wall-no-cover'), sprites.stable_wall, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const stableWallSingle = doodad(n('stable-wall-single'), sprites.stable_wallsingle, 16, 72, 0,
-	mixCover(-16, -72, 32, 72),
+	mixCover(-16, -72, 0, 0),
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableWallSingleNoCover = doodad(n('stable-wall-single-no-cover'), sprites.stable_wallsingle, 16, 72, 0,
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.stable_window_kitchen, 48, 72, 0,
-	mixCover(-48, -72, 96, 72),
+export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.stable_window_kitchen, 48, 72, 0,
+	mixCover(-48, -72, 0, 0),
 	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
+export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
+	mixCover(-48, -72, 0, 0),
 	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const halo_stableWindowBlood = doodad(n('halo-stable-window-blood'), sprites.halloween_window, 48, 72, 0,
+	mixCover(-48, -72, 0, 0),
 	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_window_big, 96, 72, 0,
+	mixCover(-96, -72, 0, 0),
 	mixColliders(
 		collider(-96, 0, 96, 0, true),
 		collider(0, 0, 96, 0, true),
 	),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallSecurity = doodad(n('stable-wall-security'), sprites.stable_wall, 48, 72, 1,
-	mixCover(-48, -72, 96, 72),
+export const stableWallSecurity = doodad(n('stable-wall-security'), sprites.stable_wall, 48, 72, 1,
+	mixCover(-48, -72, 0, 0),
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallSecurityNoCover = doodad(n('stable-wall-security-no-cover'), sprites.stable_wall, 48, 72, 1,
+export const stableWallSecurityNoCover = doodad(n('stable-wall-security-no-cover'), sprites.stable_wall, 48, 72, 1,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallSingleSecurity = doodad(n('stable-wall-security-single-security'), sprites.stable_wallsingle, 16, 72, 1,
-	mixCover(-16, -72, 32, 72),
+export const stableWallSingleSecurity = doodad(n('stable-wall-security-single-security'), sprites.stable_wallsingle, 16, 72, 1,
+	mixCover(-16, -72, 0, 0),
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableWallSingleSecurityNoCover = doodad(n('stable-wall-security-single-no-cover'), sprites.stable_wallsingle, 16, 72, 1,
+export const stableWallSingleSecurityNoCover = doodad(n('stable-wall-security-single-no-cover'), sprites.stable_wallsingle, 16, 72, 1,
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
@@ -3240,34 +3245,39 @@ export const terminalDoorOn = registerMix(n('terminal-door-on'),
 	mixLightSprite(sprites.light_terminal_door, 0x00ff00ff, 9, 43),
 	mixTerminalDoorLight);
 
-	export const terminalDoorDenied = registerMix(n('terminal-door-denied'),
+export const terminalDoorDenied = registerMix(n('terminal-door-denied'),
 	mixDraw(sprites.terminal_door_denied, 9, 44, 0),
 	mixLightSprite(sprites.light_terminal_door, 0xff1200ff, 9, 42),
 	mixTerminalDoorLightDenied);
 
-	export const terminalDoorOff = registerMix(n('terminal-door-off'),
+export const terminalDoorOff = registerMix(n('terminal-door-off'),
 	mixDraw(sprites.terminal_door_off, 9, 43, 0));
 
 //entranceroom entrance room vault
 export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entranceroom_middle, 0, 22),
 	mixColliderRect(0, -23, 16, 25, true, true));
-	export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 53),
+
+export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 53),
 	mixColliderRect(-12, -54, 28, 56, true, true));
-	export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 53),
+	
+export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 53),
 	mixColliderRect(-11, -54, 28, 56, true, true));
-	export const erTop = registerMix(n('erTop'), mixDraw(sprites.entranceroom_top, 0, 21, 0));
-	export const erDerp1 = registerMix(n('erDerp1'), mixDraw(sprites.entranceroom_derp, 0, 25, 0));
-	export const erDerp2 = registerMix(n('erDerp2'), mixDraw(sprites.entranceroom_derp2, 0, 25, 0));
-	export const erStairs = registerMix(n('erStairs'), mixDraw(sprites.entranceroom_stairs, 0, -1, 0));
-	export const erTopTop = registerMix(n('erTopTop'), mixDraw(sprites.entranceroom_toptop, 0, 24, 0),
+
+export const erTop = registerMix(n('erTop'), mixDraw(sprites.entranceroom_top, 0, 21, 0));
+export const erDerp1 = registerMix(n('erDerp1'), mixDraw(sprites.entranceroom_derp, 0, 25, 0));
+export const erDerp2 = registerMix(n('erDerp2'), mixDraw(sprites.entranceroom_derp2, 0, 25, 0));
+export const erStairs = registerMix(n('erStairs'), mixDraw(sprites.entranceroom_stairs, 0, -1, 0));
+export const erTopTop = registerMix(n('erTopTop'), mixDraw(sprites.entranceroom_toptop, 0, 24, 0),
 	mixColliderRect(-12, -9, 28, 11, true, true));
-	export const erPanel = registerMix(n('erPanel'), mixDraw(sprites.entranceroom_table, 12, 28, 0),
+
+export const erPanel = registerMix(n('erPanel'), mixDraw(sprites.entranceroom_table, 12, 28, 0),
 	mixColliderRounded(-18, 2, 38, 8, 5, true));
 
 //stable door entrance vaultdoor
 export const vaultdoorInside = doodad(n('vaultdoorinside'), sprites.vaultdoor_inside, 48, 101, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
+	
 export const vaultdoorOutside = doodad(n('vaultdooroutside'), sprites.vaultdoor_outside, 16, 113, 0);
 
 //animated stable door
@@ -3296,8 +3306,8 @@ export const stableDoor = registerMix(n('stableDoor'),
 	mixAnimation(sprites.stable_door, 26, 48, 72, {
 		repeat: false,
 		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed, stableDoorOpen ]
-	}
-	));
+	}),
+	mixFlags(EntityFlags.SeeThrough));
 
 export const stableDoorOpen2 = doodad(n('stable-door-open'), sprites.stable_door_open, 48, 72, 0,
 	//mixCover(-48, -72, 96, 72),
@@ -3305,14 +3315,14 @@ export const stableDoorOpen2 = doodad(n('stable-door-open'), sprites.stable_door
 		collider(-36, 0, 20, 0, true),
 		collider(28, 0, 15, 0, true),
 	),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableDoorClosed2 = doodad(n('stable-door-closed'), sprites.stable_door_closed, 48, 72, 0,
-	mixCover(-48, -72, 96, 72),
+	mixCover(-48, -72, 0, 0),
 	mixColliderRounded(0, 0, 0, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-	export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 17, -1, 0);
+export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 17, -1, 0);
 
 export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.stable_elevator_closed, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
@@ -3453,12 +3463,12 @@ export const posterWoodenboard = doodad(n('poster-woodenboard'), sprites.poster_
 	mixFlags(EntityFlags.StaticY));
 
 export const posterWoodenboardTall = doodad(n('poster-woodenboard-Tall'), sprites.poster_woodenboard, 18, 55, 0,
-	mixFlags(EntityFlags.StaticY),
-	mixCover(-18, -44, 46, 44));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
+	mixCover(-18, -44, 0, 0));
 
 export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-Security'), sprites.poster_woodenboard, 18, 47, 0,
-	mixFlags(EntityFlags.StaticY),
-	mixCover(-22, -57, 53, 54));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
+	mixCover(-22, -57, 0, 0));
 
 //medical items
 export const syringered = collectable(n('syringe-red'), sprites.syringe_red, 0, mixPickable(29, 43));
@@ -3562,8 +3572,8 @@ export const flowerpot1tall = doodad(n('flowerpot1-tall'), sprites.flowerpot1, 5
 export const trashbin1 = doodad(n('trashbin1'), sprites.misc2_trashbin1, 7, 14, 0, mixColliderRounded(-8, 0, 17, 7, 3, false));
 
 export const mane6shelf = doodad(n('mane6shelf'), sprites.mane6shelf, 26, 71, 0,
-mixCover(-25, -57, 70, 54),
-	mixFlags(EntityFlags.StaticY));
+	mixCover(-25, -57, 0, 0),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const edibles = [
 	{ type: apple.type, text: 'Apple (red)', textMobile: 'Apple (red)' },
@@ -3981,7 +3991,8 @@ const stumpsTall = false;
 const treeAutumnPals = [2, 3, 4];
 
 export const web = doodad(n('web'), sprites.web, -6, 39, 0,
-	mixCover(-50, -135, 110, 120));
+	mixFlags(EntityFlags.SeeThrough),
+	mixCover(-50, -135, 0, 0));
 
 export const xmasLights = registerMix(n('xmas-lights'), mixLightSprite(sprites.light6, WHITE, 75, 180));
 export const xmasLight = registerMix(n('xmas-light'), mixLight(0x926923ff, 0, 0, 50, 50));
@@ -4019,7 +4030,7 @@ export const tree3 = trees3[0];
 export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 	stumpCollider: mixColliderRounded(-5, 2, 12, 8, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, 2, 12, 8, 1),
-	cover: rect(-20, -77, 42, 60),
+	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
 			stump: sprites.tree_4Stump0,
@@ -4037,7 +4048,7 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
 	stumpCollider: mixColliderRounded(-12, -8, 16, 8, 2, stumpsTall),
 	trunkCollider: mixColliderRounded(-21, -9, 38, 10, 6),
-	cover: rect(-30, -106, 64, 80),
+	cover: rect(-30, -106, 0, 0),
 	variants: times(3, i =>
 		({
 			stump: sprites.tree_5Stump0,
@@ -4055,7 +4066,7 @@ export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
 export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 30, {
 	stumpCollider: mixColliderRounded(-16, -1, 32, 12, 4, stumpsTall),
 	trunkCollider: mixColliderRounded(-16, -1, 32, 12, 4),
-	cover: rect(-50, -135, 110, 120),
+	cover: rect(-50, -135, 0, 0),
 	variants: flatten(times(3, i => [
 		{
 			stump: sprites.tree_6Stump0,
@@ -4120,7 +4131,7 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 	stumpCollider: mixColliderRounded(-5, -1, 12, 6, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, -1, 12, 6, 1),
 	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
-	cover: rect(-17, -41, 35, 40),
+	cover: rect(-17, -41, 0, 0),
 	variants: [
 		{
 			stump: sprites.pine_3Stump0,
@@ -4136,7 +4147,7 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
 	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
-	cover: rect(-23, -68, 46, 70),
+	cover: rect(-23, -68, 0, 0),
 	variants: [
 		{
 			stump: sprites.pine_4Stump0,
@@ -4151,7 +4162,7 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
 	stumpCollider: mixColliderRounded(-9, -5, 18, 10, 4, stumpsTall),
 	trunkCollider: mixColliderRounded(-9, -5, 20, 10, 4),
-	cover: rect(-38, -95, 80, 100),
+	cover: rect(-38, -95, 0, 0),
 	variants: [
 		{
 			stump: sprites.pine_5Stump0,
@@ -4173,7 +4184,7 @@ export const [pine] = createTree(n('pine'), 75, 212, 17, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
 	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),
-	cover: rect(-20, -120, 40, 133),
+	cover: rect(-20, -120, 0, 0),
 	variants: [
 		{
 			stump: sprites.pine_6Stump0,
@@ -4252,6 +4263,7 @@ function createTree(
 			winter: { sprite: v.trunkWinter || v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
 		}),
 		trunkCover,
+		mixFlags(EntityFlags.SeeThrough),
 		mixOrder(2)));
 
 	const crowns = variants.map((v, i) => v.crown && registerMix(n(`${name}-crown-${i}`),
@@ -4261,6 +4273,7 @@ function createTree(
 			winter: { sprite: v.crownWinter || v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
 				palette: v.paletteWinter || v.palette || 0 },
 		}),
+		mixFlags(EntityFlags.SeeThrough),
 		crownCollider, crownCover, crownFlags, crownMinimap));
 
 	const trees = variants.map((v, i) => ({
