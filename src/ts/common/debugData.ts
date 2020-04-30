@@ -1,6 +1,6 @@
 import { MessageType } from './interfaces';
 
-export const sampleMessages: { name: string; message: string; id?: number; type?: MessageType; }[] = [];
+export const sampleMessages: { name: string; message: string; id?: number; type?: MessageType; isPersonal?: boolean; }[] = [];
 
 if (DEVELOPMENT) {
 	sampleMessages.push(
@@ -44,6 +44,7 @@ if (DEVELOPMENT) {
 		{ name: 'WWWWWWWWWWWWWWWWWWWW', message: 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW' },
 		{ name: 'WWWWWWWWWWWWWWWWWWWW', message: 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW' },
 		{ name: 'tord ⚧☿♁⚨⚩⚦⚢⚣⚤', message: 'quien saque menos ⚧☿♁⚨⚩⚦⚢⚣⚤' },
+		{ name: 'Personal', message: 'personal message', type: MessageType.Chat, id: 0, isPersonal: true },
 		{ name: 'more symbols', message: '♈♉♊♋♌♍♎♏♐♑♒♓⛎♈♉♊♋♌♍♎♏♐♑♒♓⛎♈♉♊♋♌♍♎♏♐♑♒♓⛎' },
 	);
 }

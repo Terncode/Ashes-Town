@@ -344,8 +344,8 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		});
 
 		if (DEVELOPMENT) {
-			sampleMessages.forEach(({ name, id, message, type }) =>
-				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isFromFriend: false }));
+			sampleMessages.forEach(({ name, id, message, type, isPersonal = false }) =>
+				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isFromFriend: false }));
 		}
 	}
 	ngOnDestroy() {
@@ -587,6 +587,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			const entry = this.createEntry(message);
 			const party = isPartyMessage(message.type);
 			const whisper = isWhisper(message.type) || isWhisperTo(message.type);
+			const isMe = this.game.playerName === message.name;
 			const open = this.open;
 			const scrolledToEnd = open ? this.scrolledToEnd : false;
 			const tab = this.activeTab;
@@ -624,15 +625,15 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 				this.scrollToEnd();
 			}
 
-			if (tab !== 'whisper' && isWhisper(message.type)) {
+			if (tab !== 'whisper' && isWhisper(message.type) && !isMe) {
 				this.whisperTab.nativeElement.classList.add('unread');
 				this.whisperTab.nativeElement.style.backgroundColor = `rgba(225, 161, 223, ${this.opacity / 100})`;
 			}
-			if (tab !== 'party' && party) {
+			if (tab !== 'party' && party && !isMe) {
 				this.partyTab.nativeElement.classList.add('unread');
 				this.partyTab.nativeElement.style.backgroundColor = `rgba(184, 227, 255, ${this.opacity / 100})`;
 			}
-			if (tab !== 'friends') {
+			if (tab !== 'friends' && message.isPersonal && !isMe && !isWhisperTo(message.type)) {
 				this.friendsTab.nativeElement.classList.add('unread');
 				this.friendsTab.nativeElement.style.backgroundColor = `rgba(125, 231, 178, ${this.opacity / 100})`;
 			}

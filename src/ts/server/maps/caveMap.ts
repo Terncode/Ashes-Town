@@ -12,6 +12,9 @@ import { WallController } from '../controllers/wallController';
 import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
+import { setEntityAnimation } from '../entityUtils';
+import { ParticleRadiationAnimation } from '../../common/entities';
+import { random } from 'lodash';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
@@ -709,13 +712,48 @@ export function createCaveMap(world: World): ServerMap {
 		addSeasonalObjects(world, map, holiday);
 	}
 
+	const addRadiationParticle = (x: number, y: number) => {
+		const entity = add(entities.particlesRadiation(x, y));
+	
+		let delay = 5;
+	
+		entity.serverUpdate = delta => {
+			delay -= delta;
+	
+			if (delay < 0) {
+				const rand = Math.random();
+	
+				if (rand < 0.5) {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
+					delay = random(1, 3, true);
+				} else {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2back);
+					delay = random(1, 3, true);
+				}
+			}
+		};
+	};
+
+	const addRadiationParticles = (x: number, y: number) => {
+		const rand = Math.random() * 0.2;
+
+		addRadiationParticle(x, y + rand * 0.5);
+		addRadiationParticle(x + 0.094 + rand, y + 0.625 + rand);
+		addRadiationParticle(x + 0.2813 + rand, y + 0.875 + rand);
+		addRadiationParticle(x + 0.6563 + rand, y + 0.75 + rand);
+		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
+		addRadiationParticle(x + 0.938 + rand, y + rand);
+	};
+
 	// top rooms
 	add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.crate1A(17.78, 11.21));
 	add(entities.crate1A(18.84, 11.29));
 	add(entities.crate1BHigh(18.25, 11.30));
 	add(entities.barrel(19.78, 10.75));
+	addRadiationParticles(19.78 - 0.5, 10.75 - 0.46);
 	add(entities.barrel(20.56, 11.25));
+	addRadiationParticles(20.56 - 0.5, 11.25 - 0.46);
 
 	function railsH(x: number, y: number, length: number) {
 		for (let i = 0; i < length; i++) {
@@ -862,11 +900,17 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.barrelWakeCave(32.25, 9.375));
 	add(entities.barrelWakeCave(8.21875, 27));
 	add(entities.barrel(49.5625, 16.875));
+	addRadiationParticles(49.5625 - 0.5, 16.875 - 0.46);
 	add(entities.barrel(47.75, 12.5));
+	addRadiationParticles(47.75 - 0.5, 12.5 - 0.46);
 	add(entities.barrel(29.5625, 7.625));
+	addRadiationParticles(29.5625 - 0.5, 7.625 - 0.46);
 	add(entities.barrel(30.125, 6.625));
+	addRadiationParticles(30.125 - 0.5, 6.625 - 0.46);
 	add(entities.barrel(32.25, 9.375));
+	addRadiationParticles(32.25 - 0.5, 9.375 - 0.46);
 	add(entities.barrel(8.21875, 27));
+	addRadiationParticles(8.21875 - 0.5, 27 - 0.46);
 
 
 	add(entities.posterPinkie(32, 28.25));
@@ -937,12 +981,19 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.table3(37.03, 23.71));
 	add(entities.lanternOnTable(37.25, 23.75));
 	add(entities.barrel(31.69, 24.71));
+	addRadiationParticles(31.69 - 0.5, 24.71 - 0.46);
 	add(entities.barrel(32.03, 25.50));
+	addRadiationParticles(32.03 - 0.5, 25.50 - 0.46);
 	add(entities.barrel(31.63, 26.17));
+	addRadiationParticles(31.63 - 0.5, 26.17 - 0.46);
 	add(entities.barrel(38.34, 25.75));
+	addRadiationParticles(38.34 - 0.5, 25.75 - 0.46);
 	add(entities.barrel(38.41, 27.04));
+	addRadiationParticles(38.4 - 0.5, 27.04 - 0.46);
 	add(entities.barrel(37.78, 26.38));
+	addRadiationParticles(37.78 - 0.5, 26.38 - 0.46);
 	add(entities.barrel(31.94, 26.96));
+	addRadiationParticles(31.94 - 0.5, 26.96 - 0.46);
 	add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
 	add(entities.box(38.22, 29.96));
 	add(entities.ropeRack(34.31, 22.20)).interact = give(entities.rope.type);

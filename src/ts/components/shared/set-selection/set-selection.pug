@@ -32,16 +32,17 @@ div(*ngIf="onlyPatterns")
 				[(selected)]="set.pattern" [sprites]="sets[set.type]" [fill]="exampleFills" [outline]="exampleOutlines"
 				(selectedChange)="onChange()" aria-label="Select color pattern" [darken]="darken")
 
-div(*ngFor="let c of exampleFills; let i = index")
-	fill-outline(
-		*ngIf="patternColors > i"
-		label="Color {{i + 1}}"
-		[base]="i === 0 ? base : set.fills[0]"
-		[nonLockable]="i === 0 && nonLockable"
-		[outlineHidden]="isOutlineHidden"
-		[indicatorColor]="showColorPatterns ? c : ''"
-		[(fill)]="set.fills[i]"
-		[(locked)]="set.lockFills[i]"
-		[(outline)]="set.outlines[i]"
-		[(outlineLocked)]="set.lockOutlines[i]"
-		(change)="onChange()")
+div(*ngIf="showColorPickers")
+	div(*ngFor="let c of exampleFills; let i = index")
+		fill-outline(
+			*ngIf="patternColors > i"
+			label="Color {{i + 1}}"
+			[base]="i === 0 ? base : set.fills[0]"
+			[nonLockable]="i === 0 && nonLockable"
+			[outlineHidden]="isOutlineHidden"
+			[indicatorColor]="showColorPatterns ? c : ''"
+			[(fill)]="set.fills[i]"
+			[(locked)]="set.lockFills[i]"
+			[(outline)]="set.outlines[i]"
+			[(outlineLocked)]="set.lockOutlines[i]"
+			(change)="onChange()")

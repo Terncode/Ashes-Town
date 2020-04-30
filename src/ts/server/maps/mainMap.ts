@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation } from '../../common/entities';
+import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation, ParticleRadiationAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -1471,6 +1471,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		// donation spot
 		add(createSign(62.00, 78.00, 'Donate eggs', donateEgg, entities.signDonate));
 		add(entities.barrel(62.15, 78.87)).interact = donateEgg;
+		//addRadiationParticles(62.15 - 0.5, 78.87 - 0.46);
 	}
 }
 
@@ -1861,6 +1862,39 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined2 (154, 154.5));
 	add(entities.benchtableBenchRuined (154, 151.75));
 
+	const addRadiationParticle = (x: number, y: number) => {
+		const entity = add(entities.particlesRadiation(x, y));
+	
+		let delay = 5;
+	
+		entity.serverUpdate = delta => {
+			delay -= delta;
+	
+			if (delay < 0) {
+				const rand = Math.random();
+	
+				if (rand < 0.5) {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
+					delay = random(1, 3, true);
+				} else {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2back);
+					delay = random(1, 3, true);
+				}
+			}
+		};
+	};
+
+	const addRadiationParticles = (x: number, y: number) => {
+		const rand = Math.random() * 0.2;
+
+		addRadiationParticle(x, y + rand * 0.5);
+		addRadiationParticle(x + 0.094 + rand, y + 0.625 + rand);
+		addRadiationParticle(x + 0.2813 + rand, y + 0.875 + rand);
+		addRadiationParticle(x + 0.6563 + rand, y + 0.75 + rand);
+		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
+		addRadiationParticle(x + 0.938 + rand, y + rand);
+	};
+
 	// barrel storage
 	addWoodenFence(100, 24, 6);
 	addWoodenFence(100, 24, 2, false, true, false);
@@ -1870,22 +1904,33 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1red(104.56, 24.70));
 	add(entities.barrel1khaki(105.34, 25.08));
 	add(entities.barrel2redleak1(104.90, 25.70));
+	addRadiationParticles(104.90 - 0.5, 25.70 - 0.46);
 	add(entities.barrelLightLeak1(104.53125, 25.625));
 	add(entities.barrel2redleak1(100.72, 31.25));
+	addRadiationParticles(100.72 - 0.5, 31.25 - 0.46);
 	add(entities.barrelLightLeak1(100.375, 31.17));
+	addRadiationParticles(100.375 - 0.5, 31.17 - 0.46);
 	add(entities.barrel1khaki(100.84, 24.50));
 	add(entities.barrel(101.75, 24.50));
+	addRadiationParticles(101.75 - 0.5, 24.50 - 0.46);
 	add(entities.barrel(101.44, 31.54));
+	addRadiationParticles(101.44 - 0.5, 31.54 - 0.46);
 	add(entities.barrel(101.75, 30.75));
+	addRadiationParticles(101.75 - 0.5, 30.75 - 0.46);
 	add(entities.barrel1blue(105.25, 29.79));
 	add(entities.barrel(105.50, 30.71));
+	addRadiationParticles(105.50 - 0.5, 30.71 - 0.46);
 	add(entities.barrel(105.25, 31.67));
+	addRadiationParticles(105.25 - 0.5, 31.67 - 0.46);
 	add(entities.barrel1yellow(103.91, 31.04));
 	add(entities.barrel1red(106.94, 24.08));
 	add(entities.barrel(107.75, 24.88));
+	addRadiationParticles(107.75 - 0.5, 24.88 - 0.46);
 	add(entities.barrel(105.59, 32.83));
+	addRadiationParticles(105.59 - 0.5, 32.83 - 0.46);
 	add(entities.barrel1yellow(99.34, 24.13));
 	add(entities.barrel(99.41, 25.21));
+	addRadiationParticles(99.41 - 0.5, 25.21 - 0.46);
 	add(entities.barrel1red(98.31, 24.88));
 
 	//NPCs
@@ -2066,6 +2111,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerBoat(7.5, 70.084)).trigger = (_, client) => goToMap(world, client, 'island');
 
 	add(entities.barrel(8.3125, 70.209));
+	addRadiationParticles(8.3125 - 0.5, 70.209 - 0.46);
 	addEntities(entities.fullBoat(7, 69.66));
 	add(entities.pierLeg(pierX + 10, pierY + 72.6));
 	add(entities.pierLeg(pierX + 11.9, pierY + 72.6));
@@ -2131,14 +2177,21 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOn(pierX + 4.69, pierY + 74.96));
 
 	add(entities.barrel(pierX + 13.75, pierY + 73.71));
+	addRadiationParticles(pierX + 13.75 - 0.5, pierY + 73.71 - 0.46);
 	add(entities.barrel(pierX + 13.56, pierY + 74.46));
+	addRadiationParticles(pierX + 13.56 - 0.5, pierY + 74.46 - 0.46);
 	add(entities.barrel(pierX + 14.34, pierY + 74.17));
+	addRadiationParticles(pierX + 14.34 - 0.5, pierY + 74.17 - 0.46);
 	//add(entities.barrel(pierX + 16.56, pierY + 76.62));
 	add(entities.barrel(pierX + 5.41, pierY + 71.21));
+	addRadiationParticles(pierX + 5.41 - 0.5, pierY + 71.21 - 0.46);
 	//add(entities.barrel(pierX + 13.96, pierY + 67.67));
 	add(entities.barrel2redleak1(16.53125, 76.92));
+	addRadiationParticles(16.53125 - 0.5, 76.92 - 0.46);
 	add(entities.barrelLightLeak1(16.1875, 76.875));
+	addRadiationParticles(16.1875 - 0.5, 76.875 - 0.46);
 	add(entities.barrel(pierX + 14.75, pierY + 67.96));
+	addRadiationParticles(pierX + 14.75 - 0.5, pierY + 67.96 - 0.46);
 
 	// plants
 	add(entities.largeLeafedBush1(13.59, 64.79));
@@ -2401,8 +2454,11 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(6, 40, 3);
 	add(entities.barrel1yellow(11.34, 33.08));
 	add(entities.barrel2redleak1(10.31, 33.46));
+	addRadiationParticles(10.31 - 0.5, 33.46 - 0.46);
 	add(entities.barrelLightLeak1(9.96875, 33.417));
+	addRadiationParticles(9.96875 - 0.5, 33.417 - 0.46);
 	add(entities.barrel(11.22, 33.96));
+	addRadiationParticles(11.22 - 0.5, 33.96 - 0.46);
 	add(entities.barrel1blue(6.63, 39.08));
 	add(entities.barrel1khaki(7.75, 39.21));
 
@@ -3227,45 +3283,67 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider2x4nofly (19, 156));
 
 	add(entities.barrel (2.125, 156.5));
+	addRadiationParticles(2.125 - 0.5, 156.5 - 0.46);
 	add(entities.barrel (2.9375, 156.625));
+	addRadiationParticles(2.9375 - 0.5, 156.625 - 0.46);
 	add(entities.barrel2redleak1 (2.375, 157.25));
+	addRadiationParticles(2.375 - 0.5, 157.25 - 0.46);
 	add(entities.barrel (6.40625, 153.15));
+	addRadiationParticles(6.40625 - 0.5, 153.15 - 0.46);
 	add(entities.barrel (11.9375, 155.75));
+	addRadiationParticles(11.9375 - 0.5, 155.75 - 0.46);
 	add(entities.barrel1red (12.84375, 154.875));
 	add(entities.barrel2redleak1 (16.25, 156.5));
+	addRadiationParticles(16.25 - 0.5, 156.5 - 0.46);
 	add(entities.barrel (18.3125, 155));
+	addRadiationParticles(18.3125 - 0.5, 155 - 0.46);
 	add(entities.barrel (18.6875, 159));
+	addRadiationParticles(18.6875 - 0.5, 159 - 0.46);
 	add(entities.barrel1yellow (19.1875, 150));
 	add(entities.barrelburied1 (4.75, 155.5));
+	addRadiationParticles(4.75 - 0.5, 155.5 - 0.46);
 	add(entities.barrelburied1 (7.46875, 157.5));
+	addRadiationParticles(7.46875 - 0.5, 157.5 - 0.46);
 	add(entities.barrelburied1 (12.15625, 153.625));
+	addRadiationParticles(12.15625 - 0.5, 153.625 - 0.46);
 	add(entities.barrelburied1 (0.53125, 153.792));
+	addRadiationParticles(0.53125 - 0.5, 153.792 - 0.46);
 	add(entities.barrel1red (5.75, 158.75));
 	add(entities.barrel1blue (5.125, 149.25));
 	add(entities.barrel1khaki (1, 150.25));
 	add(entities.barrel1yellow (0.6875, 158.25));
 
 	add(entities.barrelTall (2.40625, 156.625));
+	addRadiationParticles(2.40625 - 0.5, 156.625 - 0.46);
 	add(entities.barrel (9.5, 159.25));
+	addRadiationParticles(9.5 - 0.5, 159.25 - 0.46);
 	add(entities.barrel1redTall (9.71875, 159.25));
 	add(entities.barrel1khaki (10.3125, 159));	
 	add(entities.barrelTall (16.4375, 156.541666666667));
+	addRadiationParticles(16.4375 - 0.5, 156.541666666667 - 0.46);
 	add(entities.barrelburied2 (15.84375, 152.25));
+	addRadiationParticles(15.84375 - 0.5, 152.25 - 0.46);
 	add(entities.barrelburied2red (18, 157.375));
 	add(entities.barrelburied2red (6.65625, 156.041666666667));
 	add(entities.barrelburied2blue (13.75, 156));
 
 	add(entities.barrel1yellow (12.875, 149.5));
 	add(entities.barrel (13.625, 149.875));
+	addRadiationParticles(13.625 - 0.5, 49.875 - 0.46);
 	add(entities.barrel (13.8125, 149));
+	addRadiationParticles(13.8125 - 0.5, 149 - 0.46);
 	add(entities.barrel (14.65625, 149.25));
+	addRadiationParticles(14.65625 - 0.5, 149.25 - 0.46);
 	add(entities.barrelTall (13.25, 149.875));
 	add(entities.barrel1redTall (14.03125, 149.25));
 
 	add(entities.barrelburied2 (18.5625, 150));
+	addRadiationParticles(18.5625 - 0.5, 150 - 0.46);
 
 	add(entities.barrelLightLeak1 (15.9375, 156.417));
+	addRadiationParticles(15.9375 - 0.5, 156.417 - 0.46);
 	add(entities.barrelLightLeak1 (2.15625, 157.17));
+	addRadiationParticles(2.15625 - 0.5, 157.17 - 0.46);
 
 	add(entities.skull4 (15.8125, 152.791666666667));
 	add(entities.deadPony2 (11.375, 155.125));

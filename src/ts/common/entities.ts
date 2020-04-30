@@ -291,33 +291,33 @@ export const cagebig1top = registerMix(n('cagebig1top'),
 export const stablecagenew1 = registerMix(n('stablecagenew1'), mixDraw(sprites.misc2_cagenew, 48, 66	, 0), mixColliderRect(-42, -4, 54, 4));
 
 	//fence
-	export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, 4, 110, 0);
-	export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 4, 110, 0);
-	export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 4, 110, 0);
-	export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 4, 110, 0);
-	export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 4, 110, 0);
-	export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 4, 110, 0);
-	export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0);
-	export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -2, 110, 0);
-	export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -1, 110, 0);
-	export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 66, 0);
-	export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
+export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, 4, 110, 0);
+export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 4, 110, 0);
+export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 4, 110, 0);
+export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 4, 110, 0);
+export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 4, 110, 0);
+export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 4, 110, 0);
+export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0);
+export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -2, 110, 0);
+export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -1, 110, 0);
+export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 66, 0);
+export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
 
-	export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44, 0,
+export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44, 0,
 	mixCover(0, -35, 105, 36),
 	mixColliderRounded(0, -2, 105, 10, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	//cafe
+//cafe
 
-	//export const cafe = doodad(n('cafe'), sprites.cafe, 0, 0, 0,
-	//);
+//export const cafe = doodad(n('cafe'), sprites.cafe, 0, 0, 0,
+//);
 
-	//export const cafemenu = doodad(n('cafemenu'), sprites.cafemenu, 17, 19, 0,
-	//mixColliders(
-	//	collider(-19, 3, 38, 11, true),
-	//)
-	//);
+//export const cafemenu = doodad(n('cafemenu'), sprites.cafemenu, 17, 19, 0,
+//mixColliders(
+//	collider(-19, 3, 38, 11, true),
+//)
+//);
 
 // house
 
@@ -4799,37 +4799,32 @@ export const electrobox2 = doodad(n('electrobox2'), sprites.testing5_electrobox2
 export const electrobox3 = doodad(n('electrobox3'), sprites.testing5_electrobox3, 11, 57, 0, electroboxCollider);
 export const electrobox4 = doodad(n('electrobox4'), sprites.testing5_electrobox4, 11, 57, 0, electroboxCollider);
 
+export const enum ParticleRadiationAnimation {
+	particlesRadiationFrames2 = 0,
+	particlesRadiationFrames2back = 1,
+};
 
+const particlesRadiationFrames1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0];
+const particlesRadiationFrames1back = [0, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
+const particlesRadiationFrames2 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+const particlesRadiationFrames2back = [0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
 
-const particlesRadiationFrames1 = [0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+export const particlesRadiation = registerMix(n('particlesRadiation'),
+	mixAnimation(sprites.particles_radiation2, 6, 0, 25, {
+		repeat: false,
+		animations: [particlesRadiationFrames2, particlesRadiationFrames2back],
+		lightSprite: sprites.radiation2_light,
+	}));
+
 export const particlesRadiation1 = registerMix(n('particlesRadiation1'),
 	mixAnimation(sprites.particles_radiation1, 6, 0, 25, {
-	animations: [particlesRadiationFrames1],
+	animations: [particlesRadiationFrames1, particlesRadiationFrames1back],
 	}));
 
-const particlesRadiationFrames2 = [0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 export const particlesRadiation2 = registerMix(n('particlesRadiation2'),
 	mixAnimation(sprites.particles_radiation2, 6, 0, 25, {
-	animations: [particlesRadiationFrames2],
+	animations: [particlesRadiationFrames2, particlesRadiationFrames2back],
 	lightSprite: sprites.radiation2_light,
-	}));
-
-export const particlesRadiation2test = registerMix(n('particlesRadiation2test'),
-	mixAnimation(sprites.particles_radiation2, 6, 0, 25, {
-	animations: [particlesRadiationFrames2],
-	lightSprite: sprites.radiation2test_light,
-	}));
-
-	const particlesRadiationFrames1back = [0, 0, 0, 0, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-export const particlesRadiation1back = registerMix(n('particlesRadiation1back'),
-	mixAnimation(sprites.particles_radiation1, 6, 0, 25, {
-	animations: [particlesRadiationFrames1back],
-	}));
-
-const particlesRadiationFrames2back = [0, 0, 0, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-export const particlesRadiation2back = registerMix(n('particlesRadiation2back'),
-	mixAnimation(sprites.particles_radiation2, 6, 0, 25, {
-	animations: [particlesRadiationFrames2back],
 	}));
 
 

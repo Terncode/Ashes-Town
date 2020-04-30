@@ -420,8 +420,7 @@ page-loader(*ngIf="!playing")
 									[nonLockable]="true" (change)="changed()")
 								set-selection(
 									*ngIf="hasGun(info.waistBattleAccessory.type)" label="Guns" [set]="info.waistGunAccessory" [darken]="darken"
+									[showColorPickers]="false"
 									[sets]="waistGunAccessories" (change)="changed()")
 								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistBattleAccessory.type)")
 									em.text-muted.ml-2
-										| Note: Setting the colors of the guns here does not
-										| affect the in-game sprite!

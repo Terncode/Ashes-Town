@@ -431,7 +431,6 @@ if (DEVELOPMENT) {
 	setEntityName(boxOfTests, 'Box of misc!');
 
 	add(entities.particlesRadiation2(64, 133));
-	add(entities.particlesRadiation2test(64.5, 133));
 
 	add(entities.bed1Left(60, 115));
 	add(entities.bed1aLeft(64, 115));

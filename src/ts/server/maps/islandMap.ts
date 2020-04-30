@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { sample } from 'lodash';
+import { sample, random } from 'lodash';
 import * as entities from '../../common/entities';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
@@ -11,12 +11,13 @@ import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deseriali
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
-import { setEntityName, updateEntityOptions } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
 import { tileWidth, tileHeight, MAIN_ENTITY_LIMIT } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
+import { ParticleRadiationAnimation } from '../../common/entities';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'islandv2.json'), 'utf8'));
 
@@ -142,6 +143,39 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addTorch(15.94, 26.42);
 	addTorch(15.88, 29.75);
 
+	const addRadiationParticle = (x: number, y: number) => {
+		const entity = add(entities.particlesRadiation(x, y));
+	
+		let delay = 5;
+	
+		entity.serverUpdate = delta => {
+			delay -= delta;
+	
+			if (delay < 0) {
+				const rand = Math.random();
+	
+				if (rand < 0.5) {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
+					delay = random(1, 3, true);
+				} else {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2back);
+					delay = random(1, 3, true);
+				}
+			}
+		};
+	};
+
+	const addRadiationParticles = (x: number, y: number) => {
+		const rand = Math.random() * 0.2;
+
+		addRadiationParticle(x, y + rand * 0.5);
+		addRadiationParticle(x + 0.094 + rand, y + 0.625 + rand);
+		addRadiationParticle(x + 0.2813 + rand, y + 0.875 + rand);
+		addRadiationParticle(x + 0.6563 + rand, y + 0.75 + rand);
+		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
+		addRadiationParticle(x + 0.938 + rand, y + rand);
+	};
+
 	// pier
 
 	const px = 1 / tileWidth;
@@ -155,6 +189,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.pierLeg(44.84, 22.58));
 	add(entities.pierLeg(46.65, 22.58));
 	add(entities.barrel(46.83, 23.35));
+	addRadiationParticles(46.83 - 0.5, 23.35 - 0.46);
 	add(entities.lanternOn(46.19, 23.38));
 	add(entities.lanternOn(42.63, 21.42));
 	add(entities.lanternOn(47.00, 18.96));
@@ -269,6 +304,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.barrel1khaki(38.78, 18.38));
 	add(entities.barrel1blue(38.47, 19.21));
 	add(entities.barrel(20.5, 19.5));
+	addRadiationParticles(20.5 - 0.5, 19.5 - 0.46);
 	add(entities.treeStump1(20.25, 36.46));
 	add(entities.lanternOn(20.75, 37.00));
 	add(entities.lanternOn(36.06, 34.25));

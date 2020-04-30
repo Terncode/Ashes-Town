@@ -63,7 +63,8 @@
 }
 
 .pony-box-rect {
-	background: white;
+	background-color: $default;
+	color: white;
 	position: absolute;
 	top: 15px;
 	left: 50px;
@@ -104,10 +105,16 @@
 }
 
 .remove-confirmation {
-	background: white;
+	background: $default;
 	position: absolute;
 	left: 0;
 	top: 0;
 	right: 0;
 	height: 100%;
+}
+
+.dropdown-item {
+	&:hover,&:focus,&:active{
+		color: white;
+	}
 }
