@@ -1,31 +1,43 @@
-#### v1.14.0 Pre-release 1.3
-- Possibly fixed the issue with not being able to see anyone while in the sewers?
-
-#### v1.14.0 Pre-release 1.2
-- Added radstorms!
-- Added new fog / lightning effect for radstorms
-- Added new audio for radstorms on the main map
-- Added the ability for supporters to change their own island's weather!
-- Added 3 new drinks to the bar
-- Added new age restrictions - More info on this later
-- Updated the server info regarding the recommended age
-- Updated the team page to include all of our wonderful new staff!
-- Updated the contributors list
-- Fixed being able to fly through the stable door
-- Fixed being able to fly behind the boat shack
-
-#### v1.14.0 Pre-release 1.1
-- Added rain!
-- Added rain effects to the main map and saloon
-- Added ability to get inside the lookout towers
-
-#### v1.14.0 Pre-release 1.0
-- Added a few new things to the main map
-- Updated the Saloon design
-- Added Sewer spawns back to the main map
-- Added a general error for the give command if it could not find the object
-- Fixed the saloon spawn sometimes not allowing you to join the game
-- Removed the grape vines from the give command
+#### v1.40.0 - A Storm's a Brewin'
+- Added weather!
+- Added 2 new types of weather <code>rain</code> and <code>radstorm</code>
+- Added ability for Tier 2 supporters and higher to change weather on their own private islands! Use <code>/weather [typeofweatherhere]</code> (without the brackets)
+- Added tables and benches to main map
+- Added four new guns to the battle saddle
+- Added pool cues
+- Added pool cues to /give command
+- Added 3 new drinks
+- Added new drinks to /give command and vending machines
+- Added roadblocks and metal hedgehogs to guard post location
+- Added stone fence around Equestrian General in the park location
+- Added half-walls for the Stable
+- Added watch towers
+- Added triangle tents, square tents, picnic tables, MRE boxes, ammo boxes to main map
+- Added new colliders that disable flying while inside tents
+- Added toxic waste dump location to main map
+- Added holstered revolvers waist accessories
+- Added holsters with straps waist accessories
+- Added extra colors for the jacket chest accessory
+- Added four tiled floors to house floors
+- Added new palette to labcoat
+- Added radiation particles to barrels
+- Improved some of the sprites
+- Improved being able to see through objects while behind them
+- Improved color of the warning messages under the play button
+- Improved some of the colors of the in-game UI
+- Improved cave
+- Improved Stable
+- Improved main map
+- Improved Saloon
+- Increased Saloon size
+- Increased interactive range of saloon cabinets
+- Removed grapebranch and grapebranch2 from /give command
+- Fixed positions of held pistols
+- Fixed some of the map objects being mispositioned   
+- Fixed Saloon entrance always being unlit
+- Fixed one of the backpacks missing animations
+- Fixed one of the pine trees missing roots
+- Fixed one of the roaches having incorrect waypoints
 
 #### v1.13.4
 - Added a fix in settings for players on a desktop/laptop who are experiencing constant sprinting
