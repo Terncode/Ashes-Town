@@ -190,35 +190,39 @@ addStableDoor(37.5, 35);
 		add(entities.npcShadow(x, y));
 
 		let delay = 5;
+		let blinkDelay = 5;
 		let boopDelay = 5;
 
 		entity.boopX = 0.25;
 		entity.boop = () => {
 			if (boopDelay < 0) {
 				setTimeout(() => sayToAll(entity, 'OcO', 'oco', MessageType.Thinking, {}), 500);
-				boopDelay = random(5, 10, true);
+				boopDelay = 5;
 			}
 		};
 
 		entity.serverUpdate = delta => {
 			delay -= delta;
 			boopDelay -= delta;
+			blinkDelay -= delta;
 
 			if (delay < 0) {
 				const rand = Math.random();
 
-				if (rand < 0.1) {
+				if (rand < 0.5) {
 					sayToAll(entity, 'Hello there, welcome to Stable 49!', 'hello', MessageType.System, {});
 					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-					delay = random(2, 4, true);
-				} else if (rand < 0.2) {
-					sayToAll(entity, 'Hope you like the redesign! There is still more to come ^c^', 'construction', MessageType.System, {});
-					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-					delay = random(2, 4, true);
+					delay = random(12, 16, true);
 				} else {
-					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
-					delay = random(1, 3, true);
+					sayToAll(entity, 'Floor 3 will be coming soon!', 'construction', MessageType.System, {});
+					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
+					delay = random(12, 16, true);
 				}
+			}
+
+			if (blinkDelay < 0) {
+				setEntityAnimation(entityBlink, OvermareAnimation.Blink);
+				blinkDelay = random(4, 6, true);
 			}
 		};
 	};
