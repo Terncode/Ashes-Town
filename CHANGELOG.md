@@ -35,6 +35,7 @@
 - Updated the team page to include all of our wonderful new staff!
 - Updated the contributors list
 - Removed grapebranch and grapebranch2 from /give command
+- Removed color picker for battle saddle weapons
 - Fixed positions of held pistols
 - Fixed some of the map objects being mispositioned   
 - Fixed Saloon entrance always being unlit
