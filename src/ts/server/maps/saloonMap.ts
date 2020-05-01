@@ -17,7 +17,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon3.json')
 export function createSaloonMap(world: World): ServerMap {
 	const map = createServerMap('saloon', MapType.Saloon, 3, 3, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(24, 53, 4, 2);
+	map.spawnArea = rect(16, 22, 3, 1);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
