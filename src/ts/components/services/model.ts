@@ -287,7 +287,7 @@ export class Model {
 	get isUnder13() {
 		if (this.missingBirthdate) return false;
 		if (!this.age) return false;
-		if (this.age >= 13) return false;
+		if (this.age > 13) return false;
 		return true;
 	}
 
