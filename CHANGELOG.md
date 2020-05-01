@@ -1,6 +1,6 @@
 #### v1.40.0 - A Storm's a Brewin'
 - Added weather!
-- Added 2 new types of weather <code>rain</code> : <code>radstorm</code>
+- Added 2 new types of weather: <code>rain</code> and <code>radstorm</code>
 - Added new audio tracks for rain and radstorms
 - Added ability for Tier 2 supporters and higher to change weather on their own private islands! Use <code>/weather [typeofweatherhere]</code> (without the brackets)
 - Added four new guns to the battle saddle
