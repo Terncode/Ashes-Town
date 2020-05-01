@@ -1,22 +1,23 @@
 #### v1.40.0 - A Storm's a Brewin'
 - Added weather!
-- Added 2 new types of weather <code>rain</code> and <code>radstorm</code>
+- Added 2 new types of weather <code>rain</code> : <code>radstorm</code>
+- Added new audio tracks for rain and radstorms
 - Added ability for Tier 2 supporters and higher to change weather on their own private islands! Use <code>/weather [typeofweatherhere]</code> (without the brackets)
-- Added tables and benches to main map
 - Added four new guns to the battle saddle
 - Added pool cues
 - Added pool cues to /give command
+- Added a general error for the give command if it could not find the object
 - Added 3 new drinks
 - Added new drinks to /give command and vending machines
 - Added roadblocks and metal hedgehogs to guard post location
 - Added stone fence around Equestrian General in the park location
 - Added half-walls for the Stable
-- Added watch towers
+- Added watch towers to main map
 - Added triangle tents, square tents, picnic tables, MRE boxes, ammo boxes to main map
 - Added new colliders that disable flying while inside tents
 - Added toxic waste dump location to main map
 - Added holstered revolvers waist accessories
-- Added holsters with straps waist accessories
+- Added a holster with straps waist accessory
 - Added extra colors for the jacket chest accessory
 - Added four tiled floors to house floors
 - Added new palette to labcoat
@@ -31,6 +32,8 @@
 - Improved Saloon
 - Increased Saloon size
 - Increased interactive range of saloon cabinets
+- Updated the team page to include all of our wonderful new staff!
+- Updated the contributors list
 - Removed grapebranch and grapebranch2 from /give command
 - Fixed positions of held pistols
 - Fixed some of the map objects being mispositioned   
@@ -38,6 +41,9 @@
 - Fixed one of the backpacks missing animations
 - Fixed one of the pine trees missing roots
 - Fixed one of the roaches having incorrect waypoints
+- Fixed the saloon spawn sometimes not allowing you to join the game
+- Fixed being able to fly through the stable door
+- Fixed being able to fly behind the boat shack
 
 #### v1.13.4
 - Added a fix in settings for players on a desktop/laptop who are experiencing constant sprinting
