@@ -620,7 +620,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
 			}
 		}),
-		command(['globalweather'], '/globalweather <none|rain|radstorm> - set global weather', 'admin', ({ }, _, message) => {
+		command(['globalweather'], '/globalweather <none | rain | radstorm> - set global weather', 'admin', ({ }, _, message) => {
 			const weather = parseWeather(message);
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
@@ -629,7 +629,7 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 			}
 		}),
 
-		command(['weather'], '/weather <none|rain|radstorm> - set party weather', '', ({ }, client, message) => {
+		command(['weather'], '/weather <none | rain | radstorm> - set island weather', '', ({ }, client, message) => {
 			if (!client.isMod && client.supporterLevel < 2) {
 				saySystem(client, 'invalid command');
 				return;
