@@ -35,7 +35,7 @@
 	.form-group.dropdown(dropdown)
 		.btn-group.d-flex
 			button.btn.btn-lg.btn-success.text-ellipsis.flex-grow-1(
-				#playButton *ngIf="canShowPlayButton" (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining")
+				#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining" [hidden]="!canShowPlayButton")
 				div(*ngIf="joining")
 					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
 					| Cancel
@@ -57,27 +57,27 @@
 					strong {{s.name}}
 				.text-muted.text-wrap {{s.desc}}
 
-.form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === '18+'")
+.form-group.text-left.text-muted.server-alert(*ngIf="!model.isUnder13 && server?.alert === '18+'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you are over 18 years old and you take no issue
 	| with seeing adult topics.
 
-.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'EN'")
+.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'EN'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you take no issue with seeing adult topics.
 	| This game is recommended for those who are 16 years of age or older
 
-.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'RU'")
+.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'RU'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых.
 	| Эта игра рекомендуется для тех, кто старше 16 лет
 
-.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'ES'")
+.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 &&server?.alert === 'ES'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Al jugar en este servidor, confirma que no tiene problemas para ver temas para adultos.
 	| Este juego se recomienda para jugadores mayores de 16 años o más.
 
-.form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'test'")
+.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'test'")
 	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
 	| Supporter test server: Here you can try experimental and unfinished features that we're working on.
 	| Keep in mind everything is subject to change.
@@ -88,7 +88,7 @@
 	| Please research COPPA laws and talk to your parents if you have questions. If this was done by
 	| mistake, please contact a staff member.
 
-.form-group(*ngIf="server?.offline && server?.alert !== 'underage'")
+.form-group(*ngIf="!model.isUnder13 && server?.offline && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")
 		| Selected server is offline, try again later
 
