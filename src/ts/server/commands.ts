@@ -36,6 +36,7 @@ import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 import { removeCampfire } from './mapUtils';
+import { WeatherController } from './controllers/weatherController';
 
 export interface CommandContext {
 	world: World;
@@ -626,6 +627,8 @@ command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, messag
 				throw new UserError('invalid weather');
 			} else {
 				world.setWeather(weather);
+				const weatherControler = world.controllers.find( c => c instanceof WeatherController) as WeatherController;
+				if (weatherControler) weatherControler.resetTimers();
 			}
 		}),
 
