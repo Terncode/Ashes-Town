@@ -41,7 +41,7 @@ export class RadStormHandler implements WeatherHandler  {
 
 		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
 		const darkenLights = this.lightHandler.darkenLightData(this.radStormsTransition * 0.003);
-		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * 0.004, darkenLights);
+		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * 0.0025, darkenLights);
 	}
 
 	create() {
