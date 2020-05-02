@@ -3322,7 +3322,8 @@ export const stableDoorClosed2 = doodad(n('stable-door-closed'), sprites.stable_
 	mixColliderRounded(0, 0, 0, 0, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 17, -1, 0);
+export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 17, -1, 0,
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableElevatorClosed = doodad(n('stable-elevator-closed'), sprites.stable_elevator_closed, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
