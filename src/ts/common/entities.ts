@@ -4621,8 +4621,8 @@ export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.saloon_sofaright, 0,
 export const saloonsofaback = doodad(n('saloonsofaback'), sprites.saloon_sofaback, 3, 90, 0, mixColliderRect(-5, -62, 11, 64, true), mixFlags(EntityFlags.StaticY));
 export const saloonstool1 = doodad(n('saloonstool1'), sprites.saloon_stool1, 12, 10, 0, mixFlags(EntityFlags.StaticY));
 export const saloonstool2 = doodad(n('saloonstool2'), sprites.saloon_stool2, 12, 10, 0, mixFlags(EntityFlags.StaticY));
-export const saloontablerounded = doodad(n('saloontablerounded'), sprites.saloon_tableround, 23, 14, 0, mixColliderRounded(-26, 4, 52, 28, 5, false), mixFlags(EntityFlags.StaticY));
-export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 61, 68, false), mixFlags(EntityFlags.StaticY));
+export const saloontablerounded = doodad(n('saloontablerounded'), sprites.saloon_tableround, 23, 8, 0, mixColliderRounded(-26, 4, 52, 28, 5, false), mixFlags(EntityFlags.StaticY));
+export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 61, 68, true), mixFlags(EntityFlags.StaticY));
 export const saloonpiano = doodad(n('saloonpiano'), sprites.saloon_piano, 25, 65, 0, mixColliderRect(-34, -20, 72, 21, true), mixFlags(EntityFlags.StaticY));
 //yellow green black amber magenta purple red blue
 export const poolballx1ared = doodad(n('poolballx1ared'), sprites.pooltable_ball1a, 0, 25, 7);

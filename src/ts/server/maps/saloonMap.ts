@@ -294,14 +294,14 @@ saloonSofa(9, 13.25);
 saloonSofa(19.5, 16.5);
 
 const saloonRounded = (x: number, y: number) => {
-	add(entities.saloontablerounded(x, y - 0.16666666667));
+	add(entities.saloontablerounded(x, y - 0.25));
 	add(entities.saloonstool1(x - 1.4375, y + 0.125)); //left
 	add(entities.saloonstool1(x + 1.4375, y + 0.125)); //right
 	add(entities.saloonstool1(x, y - 1.125)); //top
 	add(entities.saloonstool1(x, y + 1.375)); //bottom
 	addInteract(x - 0.5, y + 0.125); //left
 	addInteract(x + 0.5, y + 0.125); //right
-	addInteract(x, y - 0.125); //top
+	addInteract(x, y - 0.2083); //top
 	addInteract(x, y + 0.5); //bottom
 };
 saloonRounded(21.34375, 9);
