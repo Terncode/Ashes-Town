@@ -1985,7 +1985,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	tower(82.5, 22.125);
 	add(entities.towerladder (81.6875, 22.25));
-	add(entities.towerbarber (43.5625, 20.5));
+	add(entities.towerbarber (43.625, 20.542));
 
 	add(entities.ammobox1556white (83.6875, 22.75));
 	add(entities.ammobox1556whiteTall (83.6875, 22.75));
