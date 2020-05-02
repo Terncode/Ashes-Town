@@ -1,6 +1,10 @@
 #### v1.14.1
+- Added the <kbd>R</kbd> key to usable keys for sprinting
 - Adjusted the amount of green there is during a radstorm
 - Adjusted the position of barbed wire on the watch towers
+- Adjusted the sites background
+- Updated the controls section of the help page
+- Updated the contact information on the help page
 - Lowered the volume of the saloon tracks a bit
 - Fixed the stable door auto-kicking triggers being removed
 - Fixed play button not showing servers in some cases
