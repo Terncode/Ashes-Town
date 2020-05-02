@@ -116,7 +116,7 @@ function createBadWords(fast: boolean) {
 		'fa[*]{2,}ots?',
 		'f[a4][g69]{2,}[o0][t7]s',
 		'(?<!ojos |son )negr[o0]s', // nigger
-		'negr0s',
+	//	'negr0s',
 		'(?:black|stfu) negros?',
 		'negros? (?:be|die|are|is|everywhere)',
 		'negr[.]os',
@@ -143,10 +143,10 @@ function createBadWords(fast: boolean) {
 		'n[i1]bbers?',
 		'n[i1][g69]{2,}([e3]r|a)s?',
 		'n [i1|] b b a',
-		'7igga',
-		'niqqas?',
+	//	'7igga',
+	//	'niqqas?',
 		'ni9{2,}ers?',
-		'nig a',
+	//	'nig a',
 		'nya?-?ggers?',
 		'knee+gur+',
 		'n0*i0*g0*g0*a',
@@ -205,7 +205,6 @@ function createBadWords(fast: boolean) {
 		...(fast ? [] : [
 			'бл[*]{2,}ь', // whore
 			'б[л*]я(?:.ь|[яа]*)', // whore
-			'(?:е|лэ)?б+[лl]+[я*]+(?:ч|т+ь+э?|т+б*|дина|ди|дь|дя)?', // fuck / whore
 			`б(?:л${sep2}|${sep2}я+|${sep2}{2})ть`, // whore
 			'бл[эая]ть', // whore
 			'б[*]+[ья]+', // whore
