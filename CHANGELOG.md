@@ -1,3 +1,20 @@
+#### v1.14.1
+- Adjusted the amount of green there is during a radstorm
+- Adjusted the position of barbed wire on the watch towers
+- Lowered the volume of the saloon tracks a bit
+- Fixed the stable door auto-kicking triggers being removed
+- Fixed play button not showing servers in some cases
+- Fixed some players getting kicked with a focus error message
+- Fixed the <code>/unstuck</code> command not working in the saloon
+- Fixed the color of the portrait box not being set correctly
+- Fixed the bottom portion of the stable doors not being see through
+- Fixed the clean fridge house item giving you the dirty fridge sprite instead
+- Fixed the position of bottle placements on the round saloon tables
+- Fixed one of the saloon window sprites being slightly off center
+- Fixed getting a green bottle despite picking up a brown bottle
+- Fixed the waypoints of one of the radroaches
+- Optimized server performance
+
 #### v1.40.0 - A Storm's a Brewin'
 - Added weather!
 - Added 2 new types of weather: <code>rain</code> and <code>radstorm</code>
