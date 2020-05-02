@@ -1471,7 +1471,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		// donation spot
 		add(createSign(62.00, 78.00, 'Donate eggs', donateEgg, entities.signDonate));
 		add(entities.barrel(62.15, 78.87)).interact = donateEgg;
-		//addRadiationParticles(62.15 - 0.5, 78.87 - 0.46);
+		//addRadiationParticles(x - 0.5, y - 0.46);
 	}
 }
 
@@ -1985,7 +1985,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	tower(82.5, 22.125);
 	add(entities.towerladder (81.6875, 22.25));
-	add(entities.towerbarber (43.5625, 21.917));
+	add(entities.towerbarber (43.5625, 20.5));
 
 	add(entities.ammobox1556white (83.6875, 22.75));
 	add(entities.ammobox1556whiteTall (83.6875, 22.75));
@@ -2007,7 +2007,7 @@ export function createMainMap(world: World): ServerMap {
 
 	tower(135.625, 68.75);
 	add(entities.towerladder (134.6875, 68.875));
-	add(entities.towerbarber (134.25, 68.792));
+	add(entities.towerbarber (134.25, 67.5));
 	add(entities.metalsheetA (135.625, 68.875));
 	add(entities.metalsheet1 (135.65625, 68.875));
 	add(entities.metalsheet1 (135.9375, 68.875));
@@ -3171,7 +3171,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.collider1x3nofly(x + 9.4, y - 2.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
-		add(entities.saloonLights(x + 1.905, y - 0.792));
+		add(entities.saloonLights(x + 2.0313, y - 0.792));
 		add(entities.saloonLights(x + 3.407, y - 0.792));
 		add(entities.saloonLights(x + 5.185, y - 0.792));
 
@@ -3340,7 +3340,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.barrel1yellow (12.875, 149.5));
 	add(entities.barrel (13.625, 149.875));
-	addRadiationParticles(13.625 - 0.5, 49.875 - 0.46);
+	addRadiationParticles(13.625 - 0.5, 149.875 - 0.46);
 	add(entities.barrel (13.8125, 149));
 	addRadiationParticles(13.8125 - 0.5, 149 - 0.46);
 	add(entities.barrel (14.65625, 149.25));
@@ -4809,9 +4809,9 @@ const addCampfireHam = (x: number, y: number) => {
 		point(82.47, 21.67),
 		point(82.50, 20.08),
 		point(81.47, 19.25),
-		point(81.00, 17.58),
+		point(82.00, 17.58),
 		point(82.47, 16.08),
-		point(80.63, 15.42),
+		point(80.63, 12.42),
 		point(78.59, 15.88),
 		point(78.50, 14.38),
 		point(79.78, 13.00),
