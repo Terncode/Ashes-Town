@@ -942,7 +942,7 @@ export class PonyTownGame implements Game {
 				this.highlightEntity = undefined;
 			}
 
-			const space = input.isPressed(Key.SPACE);
+			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
 			const x = this.fullyLoaded ? input.axisX : 0;
 			const y = this.fullyLoaded ? input.axisY : 0;
