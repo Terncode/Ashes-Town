@@ -60,7 +60,7 @@ export const createJoinGame =
 				const underage = 'Your age is under 13';
 				if (account.birthyear && account.birthyear <= 12) {
 					throw new UserError(underage);
-				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 13) {
+				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 12) {
 					throw new UserError(underage);
 				}
 
