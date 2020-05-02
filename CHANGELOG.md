@@ -14,7 +14,7 @@
 - Fixed the bottom portion of the stable doors not being see through
 - Fixed the clean fridge house item giving you the dirty fridge sprite instead
 - Fixed the position of bottle placements on the round saloon tables
-- Fixed one of the saloon window sprites being slightly off center
+- Fixed one of the saloon window lights being slightly off center
 - Fixed getting a green bottle despite picking up a brown bottle
 - Fixed the waypoints of one of the radroaches
 - Optimized server performance
