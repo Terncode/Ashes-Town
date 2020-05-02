@@ -111,7 +111,7 @@ export const TILES_RESTORE_MAX_SEC = 15; // max: 255
 
 export const PONY_INFO_KEY = 0x76;
 
-export const MIN_ADULT_AGE = 14;
+export const MIN_ADULT_AGE = 13;
 export const REQUEST_DATE_OF_BIRTH = true;
 
 export const TIMEOUTS = [
