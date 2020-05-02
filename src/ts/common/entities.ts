@@ -1810,9 +1810,9 @@ export const fence3 = registerMix(n('fence-3'),
 // rain
 
 const rainColor = 0xffffff77; // 48
-export const RAIN_HEIGHT = 512;
+export const RAIN_HEIGHT = 350;
 export const rain = registerMix(n('rain'),
-	mixAnimation(sprites.rain, 12, 16, 512, { color: rainColor }));
+	mixAnimation(sprites.rain, 12, 16, 350, { color: rainColor }));
 
 export const raindrop = registerMix(n('raindrop'),
 	mixAnimation(sprites.raindrop, 12, 4, 0, { color: rainColor }));
