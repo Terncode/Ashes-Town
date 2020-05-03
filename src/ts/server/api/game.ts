@@ -57,10 +57,11 @@ export const createJoinGame =
 					throw new UserError('Birth date is not set');
 				}
 
-				if (account.birthyear && account.birthyear <= 13) {
-					throw new UserError('Your age is under 14');
-				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 13) {
-					throw new UserError('Your age is under 14');
+				const underage = 'Your age is under 13';
+				if (account.birthyear && account.birthyear <= 12) {
+					throw new UserError(underage);
+				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 12) {
+					throw new UserError(underage);
 				}
 
 				if (server.state.settings.blockJoining)
