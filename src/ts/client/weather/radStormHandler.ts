@@ -1,7 +1,7 @@
 import { LightHandler } from './lightController';
 import { PonyTownGame } from '../game';
 import { clamp, random } from '../../lodash';
-import { WeatherHandler, WorldMap, Region } from '../../common/interfaces';
+import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/interfaces';
 import { FlashHandler } from './flashHandler';
 import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBounds } from '../../common/worldMap';
@@ -32,10 +32,10 @@ export class RadStormHandler implements WeatherHandler  {
 			this.randomFlash = undefined;
 		}
 
-		if (this.radStormsTransition > 50) {
+		if (this.radStormsTransition > 50 && this.weatherDetails !== WeatherDetails.None) {
 			this.addFogEffects();
 
-		} else if (this.radStormsTransition < 50  ) {
+		} else if (this.radStormsTransition < 50 || this.weatherDetails === WeatherDetails.None ) {
 			this.removeFog();
 		}
 
@@ -43,7 +43,6 @@ export class RadStormHandler implements WeatherHandler  {
 		const darkenLights = this.lightHandler.darkenLightData(this.radStormsTransition * 0.003);
 		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * 0.0025, darkenLights);
 	}
-
 	create() {
 		this.radStormsTransition = 100;
 	}
@@ -52,13 +51,14 @@ export class RadStormHandler implements WeatherHandler  {
 		this.radStormsTransition = 0;
 		this.removeFog();
 	}
-
+	get transition() {
+		return this.radStormsTransition;
+	}
 	private addFogEffects() {
 		forEachRegion(this.game.map, region => {
 			this.addFogEffectToRegion(this.game.map, region);
 		});
 	}
-
 	private removeFog() {
 		const effects = this.game.map.entities.filter(e => e.id === 0 && e.type === fog.type);
 		for (const entity of effects) {
@@ -66,16 +66,16 @@ export class RadStormHandler implements WeatherHandler  {
 		}
 		this.fogSprites.clear();
 	}
-
 	private addFogEffectToRegion(map: WorldMap, region: Region) {
 		if (this.fogSprites.has(region)) return;
 		const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
 
-		// Fixes weird graphical glitch and aligns sprits alignment
+		// Fixes weird graphical glitch and aligns sprits
 		const graphicalGlitchFix = 99.99;
+		const FOG_WIDTH = 100;
 
 		const fogHightCalculated = /*FOG_HEIGHT*/ graphicalGlitchFix / tileHeight;
-		const fogWidthCalculated = /*FOG_WIDTH*/ 100 / tileWidth;
+		const fogWidthCalculated = FOG_WIDTH / tileWidth;
 		const maxRegions = map.height / REGION_SIZE;
 		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
 		for (let fogY = 0; fogY < map.height; fogY += fogHightCalculated ) {
@@ -94,8 +94,7 @@ export class RadStormHandler implements WeatherHandler  {
 		}
 		this.fogSprites.add(region);
 	}
-
-	get transition() {
-		return this.radStormsTransition;
+	private get weatherDetails() {
+		return this.game.settings.browser.weatherDetails;
 	}
 }

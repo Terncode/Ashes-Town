@@ -3,13 +3,11 @@ import { LightHandler } from './lightController';
 import { random } from '../../lodash';
 
 export class FlashHandler {
-	//private flasing = false;
 	private transition = 0;
 	private waitTime = 5;
 	private counter = 0;
 
 	constructor(private game: PonyTownGame, private lightHandler: LightHandler) {}
-
 	update(delta: number) {
 		if (!this.transition && !this.counter) return;
 		const multiplayer = delta * 0.05;
@@ -29,16 +27,12 @@ export class FlashHandler {
 
 		this.game.lightData = this.lightHandler.lightenLightData(0.5, this.game.lightData);
 	}
-
 	flash(times = 1) {
 		this.counter = times;
 		this.randomTransition();
 	}
-
-
 	private randomTransition() {
 		this.transition = random(4, 8);
 		this.waitTime = random(4, 8);
 	}
-
 }

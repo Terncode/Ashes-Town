@@ -26,7 +26,6 @@ export class WeatherHandler {
 		this.weather = game.map.state.weather;
 		this.indoor = this.isIndoor(game.map.type);
 	}
-
 	tick(delta: number) {
 		if (!this.indoor) {
 			this.rainHandler.update(delta, this.canDoTransition(Weather.Rain));
@@ -37,7 +36,6 @@ export class WeatherHandler {
 			this.lightHandler.restoreDefault();
 		}
 	}
-
 	updateWeather(instant = false) {
 		const indoor = this.isIndoor(this.mapType);
 		if (!instant && this.weather === this.mapWeather && this.indoor === indoor) return;
@@ -73,21 +71,17 @@ export class WeatherHandler {
 		}
 		updateProps();
 	}
-
 	removeWeatherEffectFromRegion(region: Region) {
 		this.rainHandler.removeEffectFromRegion(region);
 
 	}
-
 	updateLight(lightData: LightData) {
 		this.lightHandler.setLightData(lightData);
 	}
-
 	private removeAllWeatherEffects() {
 		this.rainHandler.remove();
 		this.radStormHandler.remove();
 	}
-
 	private isIndoor(mapType: MapType) {
 		switch (mapType) {
 			case MapType.Cave:
@@ -100,12 +94,10 @@ export class WeatherHandler {
 				return false;
 		}
 	}
-
 	private updateTracks() {
 		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
 		this.game.audio.playRandomTrack();
 	}
-
 	private canDoTransition(weather: Weather): boolean {
 		if (this.weather !== weather) return false;
 		switch (weather) {
@@ -119,14 +111,12 @@ export class WeatherHandler {
 				return false;
 		}
 	}
-
 	private get isWeatherInProgress(): boolean {
 		if (this.weather !== Weather.None) return true;
 		if (this.rainHandler.transition !== 0) return true;
 		if (this.radStormHandler.transition !== 0) return true;
 		return false;
 	}
-
 	private get mapWeather() {
 		return this.game.map.state.weather;
 	}
