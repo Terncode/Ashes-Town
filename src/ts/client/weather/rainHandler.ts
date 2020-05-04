@@ -82,8 +82,6 @@ export class RainHandler implements WeatherHandler {
 			this.currentWeatherDetails = this.game.settings.browser.weatherDetails;
 			this.removeRaindrops();
 		}
-		let a = '.';
-		a.repeat(a.length)
 	}
 	private addRaindropSprites() {
 		if (this.weatherDetails === WeatherDetails.None) return;
