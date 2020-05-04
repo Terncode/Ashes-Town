@@ -7,7 +7,6 @@ import { Weather } from '../../common/interfaces';
 export class WeatherController implements Controller {
 	private readonly MIN_TIME_SPAWN = 300; // 5 minutes
 	private readonly MAX_TIME_SPAWN = 1800; // 30 minutes
-
 	private nextWeatherChange = random(this.MIN_TIME_SPAWN, this.MAX_TIME_SPAWN);
 	private currentTime = 0;
 	private initialized = false;
@@ -21,20 +20,17 @@ export class WeatherController implements Controller {
 
 		this.initialized = true;
 	}
-
 	update(delta: number, _: number) {
 		timingStart('WeatherController.update()');
 
 		this.currentTime += delta;
 		if (this.currentTime > this.nextWeatherChange) {
-			this.currentTime = 0;
 			const weather = this.getNewWeather()!;
 			this.world.setWeather(weather);
 			this.resetTimers();
 		}
 		timingEnd();
 	}
-
 	getNewWeather() {
 		const currentWeather = this.map.state.weather;
 		const weathers = [...this.weathers];
@@ -48,12 +44,11 @@ export class WeatherController implements Controller {
 		}
 		return newWeather;
 	}
-
 	resetTimers() {
+		this.currentTime = 0;
 		const currentWeather = this.map.state.weather;
 		const MIN_TIME_SPAWN_RADSTORM = 300; // 5 minutes
 		const MAX_TIME_SPAWN_RADSTORM = 1200; // 20 minutes
-
 		switch (currentWeather) {
 			case Weather.RadStorm:
 				this.radstormCoolDown = 2;
