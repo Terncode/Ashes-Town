@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, TileType, Action, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distanceXY
@@ -298,6 +298,11 @@ export class PonyTownGame implements Game {
 			settings.browser.graphicsQuality = GraphicsQuality.High;
 			settings.saveBrowserSettings();
 		}
+		if (settings.browser.weatherDetails === undefined) {
+			settings.browser.weatherDetails = WeatherDetails.Medium;
+			settings.saveBrowserSettings();
+		}
+
 
 		this.scale = this.getScale();
 		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);

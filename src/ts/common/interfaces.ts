@@ -711,9 +711,17 @@ export const enum GraphicsQuality {
 	High
 }
 
+export const enum WeatherDetails {
+	None,
+	Minimal,
+	Medium,
+	High
+}
+
 export interface BrowserSettings {
 	lowGraphicsMode?: boolean;
 	graphicsQuality?: GraphicsQuality;
+	weatherDetails?: WeatherDetails;
 	chatlogClosed?: boolean;
 	chatlogTab?: string;
 	chatlogWidth?: number;

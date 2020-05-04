@@ -1,6 +1,6 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality } from '../../../common/interfaces';
+import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -21,6 +21,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;
 	readonly maxGraphicsQuality: number;
 	readonly maxGraphicsQualityValue: GraphicsQuality;
+	readonly maxWeatherDetails = WeatherDetails.High;
 	readonly gameIcon = faSlidersH;
 	readonly chatIcon = faComment;
 	readonly filtersIcon = faCommentSlash;
@@ -82,6 +83,18 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 		else {
 			return 'High';
+		}
+	}
+	get weatherDetailsText() {
+		switch (this.browser.weatherDetails) {
+			case WeatherDetails.High:
+				return 'High';
+			case WeatherDetails.Medium:
+				return 'Medium';
+			case WeatherDetails.Minimal:
+				return 'Minimal';
+			default:
+				return 'None';
 		}
 	}
 	ngOnInit() {
@@ -160,6 +173,10 @@ export class SettingsModal implements OnInit, OnDestroy {
 
 		if (this.browser.graphicsQuality === undefined) {
 			this.browser.graphicsQuality = this.maxGraphicsQualityValue;
+		}
+
+		if (this.browser.weatherDetails === undefined) {
+			this.browser.weatherDetails = WeatherDetails.Medium;
 		}
 	}
 	export() {
