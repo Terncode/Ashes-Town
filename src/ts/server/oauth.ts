@@ -82,6 +82,9 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'VKontakte',
 		color: '#4C75A3',
 		strategy: VKontakteStrategy,
+		additionalOptions: {
+			apiVersion: '5.21',
+       }
 	},
 	{
 		id: 'discord',
