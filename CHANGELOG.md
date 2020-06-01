@@ -1,3 +1,9 @@
+#### v1.14.2
+- Added weather details slider in settings
+- Fixed some weather issues
+- Fixed VKontakte login not working
+- Optimized server performance
+
 #### v1.14.1
 - Added the <kbd>R</kbd> key to usable keys for sprinting
 - Adjusted the amount of green there is during a radstorm
