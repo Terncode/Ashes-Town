@@ -99,6 +99,7 @@ CLASSES[MessageType.Whisper] = 'chat-line-whisper';
 CLASSES[MessageType.WhisperTo] = 'chat-line-whisper';
 CLASSES[MessageType.WhisperAnnouncement] = 'chat-line-whisper-announcement';
 CLASSES[MessageType.WhisperToAnnouncement] = 'chat-line-whisper-announcement';
+CLASSES[MessageType.OutOfCharacter] = 'chat-line-out-of-character';
 
 export function createChatLogLineDOM(clickLabel: ClickHandler, clickName: ClickHandler): ChatLogLineDOM {
 	const line: ChatLogLineDOM = {} as any;

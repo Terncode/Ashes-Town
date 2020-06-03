@@ -74,6 +74,8 @@ function getMessageType(client: IClient, type: ChatType) {
 			return MessageType.Dismiss;
 		case ChatType.Whisper:
 			return MessageType.Whisper;
+		case ChatType.OutOfCharacter:
+			return MessageType.OutOfCharacter;
 		default:
 			return invalidEnumReturn(type, MessageType.Chat);
 	}

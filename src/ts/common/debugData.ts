@@ -46,5 +46,6 @@ if (DEVELOPMENT) {
 		{ name: 'tord ⚧☿♁⚨⚩⚦⚢⚣⚤', message: 'quien saque menos ⚧☿♁⚨⚩⚦⚢⚣⚤' },
 		{ name: 'Personal', message: 'personal message', type: MessageType.Chat, id: 0, isPersonal: true },
 		{ name: 'more symbols', message: '♈♉♊♋♌♍♎♏♐♑♒♓⛎♈♉♊♋♌♍♎♏♐♑♒♓⛎♈♉♊♋♌♍♎♏♐♑♒♓⛎' },
+		{ name: 'OOC', message: 'This is out of character message', type: MessageType.OutOfCharacter },
 	);
 }

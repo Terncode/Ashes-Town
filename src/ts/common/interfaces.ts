@@ -249,6 +249,7 @@ export const enum MessageType {
 	WhisperTo = 14,
 	WhisperAnnouncement = 15,
 	WhisperToAnnouncement = 16,
+	OutOfCharacter = 17,
 }
 
 export function toMessageType(type: MessageType) {
@@ -312,6 +313,10 @@ export function isNonIgnorableMessage(type: MessageType) {
 		type === MessageType.Announcement;
 }
 
+export function isOutOfCharacterMessage(type: MessageType) {
+	return type === MessageType.OutOfCharacter;
+}
+
 export const enum ChatType {
 	Say = 0,
 	Party = 1,
@@ -323,6 +328,7 @@ export const enum ChatType {
 	Supporter3 = 7,
 	Dismiss = 8,
 	Whisper = 9,
+	OutOfCharacter = 10,
 }
 
 export function isPartyChat(type: ChatType | undefined) {

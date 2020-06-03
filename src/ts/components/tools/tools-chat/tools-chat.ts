@@ -5,7 +5,7 @@ import {
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import {
 	GRASS_COLOR, getMessageColor, OUTLINE_COLOR, MOD_COLOR, ADMIN_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR,
-	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR
+	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR
 } from '../../../common/colors';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { MessageType, FontPalettes, Palette } from '../../../common/interfaces';
@@ -73,6 +73,7 @@ export class ToolsChat implements AfterViewInit {
 		{ label: 'Supporter message 2', color: WHITE, palette: p => p.supporter2 },
 		{ label: 'Supporter message 3', color: WHITE, palette: p => p.supporter3 },
 		{ label: 'Whisper message', color: WHISPER_COLOR },
+		{ label: 'OOC message', color: OUT_OF_CHARACTER_COLOR },
 		// { label: 'Supporter message 2', color: 0xffd45aff },
 	];
 	names = [

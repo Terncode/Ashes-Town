@@ -408,6 +408,7 @@ export function createCommands(world: World): Command[] {
 			const query = { account: client.account._id, name: { $regex: regex } };
 			await swapCharacter(client, world, query);
 		}),
+		command(['ooc'], '', '', shouldNotBeCalled),
 		command(['s1'], '', 'sup1', shouldNotBeCalled),
 		command(['s2'], '', 'sup2', shouldNotBeCalled),
 		command(['s3'], '', 'sup3', shouldNotBeCalled),
@@ -824,6 +825,7 @@ chatTypes.set('ss', ChatType.Supporter);
 chatTypes.set('s1', ChatType.Supporter1);
 chatTypes.set('s2', ChatType.Supporter2);
 chatTypes.set('s3', ChatType.Supporter3);
+chatTypes.set('ooc', ChatType.OutOfCharacter);
 chatTypes.set('r', ChatType.Whisper);
 chatTypes.set('reply', ChatType.Whisper);
 chatTypes.set('w', ChatType.Whisper);

@@ -34,6 +34,7 @@ export const OUTLINE_COLOR = withAlphaFloat(BLACK, 0.4);
 export const SUPPORTER_COLOR = 0xf86754ff;
 export const WHISPER_COLOR = 0xffa1dfff;
 export const FRIENDS_COLOR = 0x71ff7fff;
+export const OUT_OF_CHARACTER_COLOR = 0x00ff00ff;
 
 export const SUPPORTER1_COLOR = SUPPORTER_COLOR;
 export const SUPPORTER2_COLOR = 0xffa32bff;
@@ -102,6 +103,8 @@ export function getMessageColor(type: MessageType): number {
 		case MessageType.WhisperToAnnouncement:
 			return ANNOUNCEMENT_COLOR;
 		case MessageType.Dismiss: return TRANSPARENT;
+		case MessageType.OutOfCharacter:
+			return OUT_OF_CHARACTER_COLOR;
 		default:
 			return invalidEnumReturn(type, WHITE);
 	}

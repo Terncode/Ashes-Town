@@ -385,6 +385,7 @@ function isValidChatType(type: ChatType, game: PonyTownGame) {
 		case ChatType.Say:
 		case ChatType.Think:
 		case ChatType.Whisper:
+		case ChatType.OutOfCharacter:
 			return true;
 		case ChatType.Party:
 		case ChatType.PartyThink:
