@@ -72,6 +72,7 @@ LABELS[MessageType.Mod] = 'mod';
 LABELS[MessageType.Party] = 'party';
 LABELS[MessageType.PartyThinking] = 'party';
 LABELS[MessageType.PartyAnnouncement] = 'party';
+LABELS[MessageType.OutOfCharacter] = 'ooc';
 
 const PREFIXES: (string | undefined)[] = [];
 PREFIXES[MessageType.WhisperTo] = 'To ';
