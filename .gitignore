@@ -21,3 +21,4 @@ node_modules/
 *.bak
 *.bat
 src/ts/server/oauth.ts
+*.sh
