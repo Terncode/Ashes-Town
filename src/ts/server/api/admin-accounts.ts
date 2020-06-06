@@ -50,6 +50,11 @@ export function updateAccountCounter(accountId: string, counter: keyof AccountCo
 	return updateAccountAndNotify(accountId, { [`counters.${counter}`]: value });
 }
 
+export async function updateCounter(accountId: string, name: string, value: number) {
+	await updateAccount(accountId, { [`state.${name}`]: value });
+	await accountChanged(accountId);
+}
+
 let logSwearing: () => void = noop;
 let logSpamming: () => void = noop;
 

@@ -901,6 +901,7 @@ export interface IAdminServerActions {
 	updateAccount(accountId: string, update: AccountUpdate, message?: string): Promise<void>;
 	timeoutAccount(accountId: string, timeout: number): Promise<void>;
 	updateAccountCounter(accountId: string, name: keyof AccountCounters, value: number): Promise<void>;
+	updateCounter(accountId: string, name: string, value: number): Promise<void>;
 	removeAllOrigins(accountId: string): Promise<void>;
 	removeOriginsForAccount(accountId: string, ips: string[]): Promise<void>;
 	removeOriginsForAccounts(origins: AccountOrigins[]): Promise<void>;

@@ -19,7 +19,7 @@ import {
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,
 	addIgnores, setAccountState, findAccounts, getAccountsByEmails, getAccountsByOrigin,
-	removeAccount, setAccountAlert
+	removeAccount, setAccountAlert, updateCounter
 } from './api/admin-accounts';
 import {
 	getAdminState, getChat, kickFromAllServers, notifyUpdate, clearSessions, actionForAllServers, updateOrigin,
@@ -420,6 +420,10 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async updateAccountCounter(accountId: string, name: keyof AccountCounters, value: number) {
 		await updateAccountCounter(accountId, name, value);
+	}
+	@Method({ promise: true })
+	async updateCounter(accountId: string, name: string, value: number) {
+		await updateCounter(accountId, name, value);
 	}
 	@Method({ promise: true })
 	async mergeAccounts(accountId: string, withId: string) {

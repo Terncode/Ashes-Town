@@ -11,9 +11,9 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle,
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem, cloneDeep } from '../../../common/utils';
 import { Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 
@@ -46,6 +46,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly spinnerIcon = faSpinner;
 	readonly dataIcon = faDatabase;
 	readonly copyIcon = faCopy;
+	readonly plusIcon = faPlus;
+	readonly minusIcon = faMinus;
 	readonly roles = ROLES;
 	ages = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 	account?: Account;
@@ -545,6 +547,24 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			if (email && /@/.test(email)) {
 				this.model.addEmail(this.account._id, email);
 			}
+		}
+	}
+	decrementCounter(counter: { key: string; value: number; }) {
+		if (this.account) {
+			if (counter.value > 0) {
+				const clonedCounter = cloneDeep(counter);
+				clonedCounter.value--;
+				this.model.setCounter(this.account._id, clonedCounter.key, clonedCounter.value)
+					.then(() => this.refresh());
+			}
+		}
+	}
+	incrementCounter(counter: { key: string; value: number; }) {
+		if (this.account) {
+			const clonedCounter = cloneDeep(counter);
+			clonedCounter.value++;
+			this.model.setCounter(this.account._id, clonedCounter.key, clonedCounter.value)
+				.then(() => this.refresh());
 		}
 	}
 	private update() {
