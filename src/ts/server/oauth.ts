@@ -83,7 +83,7 @@ const providerList: OAuthProviderInfo[] = [
 		color: '#4C75A3',
 		strategy: VKontakteStrategy,
 		additionalOptions: {
-			apiVersion: '5.21',
+			apiVersion: '5.107',
        }
 	},
 	{
