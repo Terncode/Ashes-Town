@@ -5,8 +5,8 @@ import { random, sample } from 'lodash';
 import { Weather } from '../../common/interfaces';
 
 export class WeatherController implements Controller {
-	private readonly MIN_TIME_SPAWN = 300; // 5 minutes
-	private readonly MAX_TIME_SPAWN = 1800; // 30 minutes
+	private readonly MIN_TIME_SPAWN = 3600; // 1 hour
+	private readonly MAX_TIME_SPAWN = 5400; // 2 hours
 	private nextWeatherChange = random(this.MIN_TIME_SPAWN, this.MAX_TIME_SPAWN);
 	private currentTime = 0;
 	private initialized = false;
@@ -47,12 +47,17 @@ export class WeatherController implements Controller {
 	resetTimers() {
 		this.currentTime = 0;
 		const currentWeather = this.map.state.weather;
-		const MIN_TIME_SPAWN_RADSTORM = 300; // 5 minutes
-		const MAX_TIME_SPAWN_RADSTORM = 1200; // 20 minutes
 		switch (currentWeather) {
 			case Weather.RadStorm:
+				const MIN_TIME_SPAWN_RADSTORM = 300; // 5 minutes
+				const MAX_TIME_SPAWN_RADSTORM = 1200; // 20 minutes
 				this.radstormCoolDown = 2;
 				this.nextWeatherChange = random(MIN_TIME_SPAWN_RADSTORM, MAX_TIME_SPAWN_RADSTORM);
+				break;
+			case Weather.Rain:
+				const MIN_TIME_SPAWN_RAIN = 300; // 5 minutes
+				const MAX_TIME_SPAWN_RAIN = 1800; // 30 minutes
+				this.nextWeatherChange = random(MIN_TIME_SPAWN_RAIN, MAX_TIME_SPAWN_RAIN);
 				break;
 			default:
 				this.nextWeatherChange = random(this.MIN_TIME_SPAWN, this.MAX_TIME_SPAWN);
