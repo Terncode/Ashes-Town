@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, TileType, Action, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distanceXY
@@ -194,6 +194,7 @@ export class PonyTownGame implements Game {
 	onJoined = new Subject<void>();
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
+	onTradeInterface = new Subject<TradeItemsData>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
 	lastWhisperFrom: { entityId: number; accountId?: string; } | undefined = undefined;
@@ -758,6 +759,9 @@ export class PonyTownGame implements Game {
 	}
 	togglePixelRatio() {
 		pixelRatioEnabled = !pixelRatioEnabled;
+	}
+	releaseKeys() {
+		this.input.clear();
 	}
 	private escape() {
 		if (this.socket && !this.onCancel()) {

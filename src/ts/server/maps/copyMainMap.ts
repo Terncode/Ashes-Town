@@ -27,6 +27,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
+import { TRADE_ITEMS } from '../trade';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copyMain.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -217,19 +218,30 @@ const addCHEATER = (x: number, y: number) => {
 }
 addCHEATER(45, 27);
 
-function donateCaps(_: any, client: IClient) {
-	if (client.account.state && client.account.state.caps) {
-		let count1 = 0;
-		let count2 = 0;
-		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
-		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
-		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
-		holdItem(client.pony, entities.confettiGun.type);
-	} else {
-		saySystem(client, `I dont have enough caps for this...`);
-	}
-}
+// function donateCaps(_: any, client: IClient) {
+// 	if (client.account.state && client.account.state.caps) {
+// 		let count1 = 0;
+// 		let count2 = 0;
+// 		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
+// 		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
+// 		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
+// 		holdItem(client.pony, entities.confettiGun.type);
+// 	} else {
+// 		saySystem(client, `I dont have enough caps for this...`);
+// 	}
+// }
 
+
+function tradeInteract(_: any, client: IClient) {
+	const caps = client.account.state ? client.account.state.caps || 0 : 0;
+
+	const clientConfettiCount = client.account.state ? client.account.state.confetti || 0 : 0;
+	client.openTradeInterface([
+		{ ...TRADE_ITEMS.confettiGun, have: clientConfettiCount },
+		TRADE_ITEMS.otherItem,
+		TRADE_ITEMS.otherItem2,
+	], caps, 'Here is what I have for sale today!');
+}
 
 add(entities.roadblock1 (50, 38));
 add(entities.poolcue (52, 38)).interact = give(entities.poolcueheld.type);
@@ -455,7 +467,7 @@ add(entities.caveSW (61, 17));
 const addNPCTrader = (x: number, y: number) => {
 	const entity = add(entities.npcShopkeeper(x, y));
 	let delay = 5;
-	entity.interact = donateCaps;
+	entity.interact = tradeInteract;
 
 	entity.serverUpdate = delta => {
 		delay -= delta;

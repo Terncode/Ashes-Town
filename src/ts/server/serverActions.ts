@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, houseTiles
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, houseTiles, TradeItem
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, TILE_CHANGE_RANGE, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE } from '../common/constants';
@@ -37,6 +37,7 @@ import { swapCharacter } from './characterUtils';
 import { isOutsideMap } from '../common/collision';
 import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { trade } from './trade';
 
 interface AddedEntity {
 	name: string;
@@ -373,6 +374,11 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'b', info: OFFLINE_PONY, name: 'Fuzzy', active: true },
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
+	}
+	@Method({ promise: true, binary: [Bin.Str] })
+	async tradeItem(itemId: string): Promise<{ tradeItem?: TradeItem, caps: number }> {
+		validateString('itemName', itemId);
+		return trade(itemId, this.client);
 	}
 	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
 	expression(expression: number) {

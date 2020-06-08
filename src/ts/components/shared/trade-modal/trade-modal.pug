@@ -1,0 +1,13 @@
+.modal-body
+	div.m-2
+		h5.modal-title.d-inline(labelledBy=".modal")
+			| {{tradeMessage}}
+		h4.modal-title.float-right(#caps)
+	div.list-group(#tradeItems)
+
+	.alert.alert-danger.mt-3.mb-0(*ngIf="error")
+		| {{error}}
+
+.modal-footer.justify-content-end
+	button.btn.btn-outline-secondary((click)="close.emit()")
+		| Close

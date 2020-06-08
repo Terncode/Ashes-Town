@@ -28,6 +28,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
+import { TRADE_ITEMS } from '../trade';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main6.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -75,17 +76,15 @@ function donateEgg(_: any, client: IClient) {
 	}
 }
 
-function donateCaps(_: any, client: IClient) {
-	if (client.account.state && client.account.state.caps) {
-		let count1 = 0;
-		let count2 = 0;
-		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
-		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
-		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
-		holdItem(client.pony, entities.confettiGun.type);
-	} else {
-		saySystem(client, `I dont have enough caps for this...`);
-	}
+function tradeInteract(_: any, client: IClient) {
+	const caps = client.account.state ? client.account.state.caps || 0 : 0;
+
+	const clientConfettiCount = client.account.state ? client.account.state.confetti || 0 : 0;
+	client.openTradeInterface([
+		{ ...TRADE_ITEMS.confettiGun, have: clientConfettiCount },
+		TRADE_ITEMS.otherItem,
+		TRADE_ITEMS.otherItem2,
+	], caps, 'Here is what I have for sale today!');
 }
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -1937,7 +1936,7 @@ export function createMainMap(world: World): ServerMap {
 	const addNPCTrader = (x: number, y: number) => {
 		const entity = add(entities.npcShopkeeper(x, y));
 		let delay = 5;
-		entity.interact = donateCaps;
+		entity.interact = tradeInteract;
 
 		let boopDelay = 5;
 

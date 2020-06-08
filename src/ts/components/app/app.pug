@@ -5,6 +5,7 @@
 	editor-box#editor(*hasFeature="'editor'; also playing && isMod")
 	party-list#party-list
 	settings-box#settings-box
+	trade-box#trade-box
 	swap-box#swap-box
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
 	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)")

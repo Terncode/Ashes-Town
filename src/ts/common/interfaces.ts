@@ -807,6 +807,19 @@ export interface FriendStatusData {
 	nameBad?: boolean;
 }
 
+export interface TradeItemsData {
+	tradeItems: TradeItem[];
+	message?: string;
+	caps: number;
+}
+export interface TradeItem {
+	id: string;
+	name: string;
+	price: number;
+	amount: number;
+	have?: number;
+}
+
 export interface AccountData extends AccountDataExtra {
 	id: string;
 	name: string;
@@ -1278,6 +1291,7 @@ export interface IServerActions {
 	changeTile(x: number, y: number, type: TileType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
+	tradeItem(itemId: string): Promise<{ tradeItem?: TradeItem, caps: number }>;
 }
 
 // Pony

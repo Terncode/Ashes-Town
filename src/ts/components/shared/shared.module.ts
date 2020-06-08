@@ -63,7 +63,7 @@ import { Anchor } from './directives/anchor';
 import { BtnHighlight, BtnHighlightDanger } from './directives/btnHighlight';
 import { draggableComponents } from './directives/draggable';
 import { AgDrag } from './directives/agDrag';
-import {DragDropModule} from '@angular/cdk/drag-drop';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AgAutoFocus } from './directives/agAutoFocus';
 import { LinkCurrent } from './directives/linkCurrent';
 import { LabelledBy } from './directives/labelledBy';
@@ -78,6 +78,8 @@ import { SaveActiveTab } from './directives/saveActiveTab';
 import { SiteNamePipe } from './pipes/siteName';
 import { VisitPTButton } from './visit-pt-button/visit-pt-button';
 import { VisitPTPony } from './visit-pt-pony/visit-pt-pony';
+import { TradeModal } from './trade-modal/trade-modal';
+import { TradeBox } from './trade-box/trade-box';
 
 const declarations = [
 	ActionBar,
@@ -110,6 +112,8 @@ const declarations = [
 	CustomCheckbox,
 	DatePicker,
 	SignInBox,
+	TradeBox,
+	TradeModal,
 	PonyBox,
 	ModBox,
 	PartyBox,
@@ -165,7 +169,7 @@ const declarations = [
 		// ScrollingModule,
 	],
 	declarations: declarations,
-	exports: [declarations,DragDropModule,]
+	exports: [declarations, DragDropModule,]
 })
 export class SharedModule {
 }

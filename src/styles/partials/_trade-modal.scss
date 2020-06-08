@@ -1,0 +1,34 @@
+@import './variables';
+
+.trade-modal {
+    .pixelart {
+        margin: 0 2px 5px 5px;
+    }
+}
+
+.can-trade {
+    cursor: pointer;
+    background-color: #215c20;
+
+    .text-muted-t {
+        color: text-muted
+    }
+}
+
+.cannot-trade {
+    cursor: not-allowed;
+    color: darken($text-muted, 15%);
+    background-color: #2e2e2e;
+
+    b {
+        text-decoration: line-through;
+    }
+
+    .pixelart {
+        filter: grayscale(50%);
+    }
+
+    .text-muted-t {
+        color: darken($text-muted, 15%);
+    }
+}
