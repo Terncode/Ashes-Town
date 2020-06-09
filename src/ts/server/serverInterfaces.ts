@@ -223,6 +223,9 @@ export interface IClient extends ClientActions, ClientExtensions {
 	rateLimitMessage?: string;
 	rateLimitCount?: number;
 
+	// map data
+	placedEntities : ServerEntity[];
+
 	// debug
 	positions: { frame: number; x: number; y: number; moved: boolean; }[];
 }

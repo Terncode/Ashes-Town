@@ -32,7 +32,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	map.usage = MapUsage.Party;
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
-	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles | MapFlags.EditableEntitiesFire;
+	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
 	map.editableEntityLimit = HOUSE_ENTITY_LIMIT;
 	map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
 

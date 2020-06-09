@@ -104,6 +104,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.connectedTime = Date.now();
 		this.client.lastPacket = Date.now();
 		this.client.loading = true;
+		this.client.placedEntities = [];
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
@@ -120,7 +121,12 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.logDisconnect) {
 			logger.warn(`disconnected (${leaveReason}) account: ${this.client.account.name} [${this.client.accountId}]`);
 		}
-
+		if (this.client.placedEntities) {
+			for (const placedEntity of this.client.placedEntities) {
+				this.world.removeEntityFromSomeMap(placedEntity);
+			}
+		}
+		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
 		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) (${formatDuration(duration)})`);
@@ -280,6 +286,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			case Action.RemoveEntity: {
 				validateNumber(param, 'param');
 				this.updateLastAction();
+
 				const entity = this.world.getEntityById(param | 0);
 
 				if (
@@ -302,7 +309,6 @@ export class ServerActions implements IServerActions, SocketServer {
 				) {
 					return;
 				}
-
 				this.updateLastAction();
 
 				const { x, y, type } = param as { x: number; y: number; type: number; };
@@ -337,6 +343,42 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.world.addEntity(entity, this.map);
 				break;
 			}
+			case Action.PlaceFireEntity: {
+				if (
+					!param || typeof param !== 'object' || typeof param.x !== 'number' || typeof param.y !== 'number' ||
+					typeof param.type !== 'number'
+				) {
+					return;
+				}
+
+				if (!hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) return;
+				this.updateLastAction();
+				const { x, y, type } = param as { x: number; y: number; type: number; };
+				const placementRange = 11;
+				if (this.pony.x + placementRange < x
+					|| this.pony.x - placementRange > x
+					|| this.pony.y + placementRange < y
+					|| this.pony.y - placementRange > y) return;
+
+
+				if (!(type !== entities.campfireOn.type || type !== entities.campfireOff.type)) return;
+
+				const existingEntity = this.client.placedEntities.find(e => e.type === entities.campfireOn.type || e.type === entities.campfireOff.type);
+				if (existingEntity) {
+					this.world.removeEntityFromSomeMap(existingEntity);
+					const indexOf = this.client.placedEntities.indexOf(existingEntity);
+					this.client.placedEntities.splice(indexOf, 1);
+				}
+
+
+				const entity = createAnEntity(type, 0, x, y, {}, mockPaletteManager, this.world);
+				entity.state |= EntityState.Editable;
+				this.world.addEntity(entity, this.map);
+				this.client.placedEntities.push(entity);
+
+				break;
+			}
+
 			default:
 				throw new Error(`Invalid Action (${action})`);
 		}

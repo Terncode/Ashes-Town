@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -35,7 +35,7 @@ import { swapCharacter } from './characterUtils';
 import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
-import { removeCampfire } from './mapUtils';
+// import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
 
 export interface CommandContext {
@@ -155,28 +155,28 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 	return true;
 }
 
-function isMapForEditing(map: ServerMap, client: IClient) {
-	if (map.id === 'house' || map.id === 'house2') {
-		null;
-	} else {
-		saySystem(client, 'Can only be done outside the house');
-		return false;
-	}
+// function isMapForEditing(map: ServerMap, client: IClient) {
+// 	if (map.id === 'house' || map.id === 'house2') {
+// 		null;
+// 	} else {
+// 		saySystem(client, 'Can only be done outside the house');
+// 		return false;
+// 	}
 
-	return true;
-}
+// 	return true;
+// }
 
-function hasCampfire(map: ServerMap, type: number) {
-	for (const region of map.regions) {
-		for (const entity of region.entities) {
-			if (entity.type === type) {
-				return entity;
-			}
-		}
-	}
+// function hasCampfire(map: ServerMap, type: number) {
+// 	for (const region of map.regions) {
+// 		for (const entity of region.entities) {
+// 			if (entity.type === type) {
+// 				return entity;
+// 			}
+// 		}
+// 	}
 
-	return undefined;
-}
+// 	return undefined;
+// }
 
 let interval: any;
 
@@ -383,18 +383,18 @@ export function createCommands(world: World): Command[] {
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
 		command(['removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
-			if (!isMapForEditing(client.map, client))
-				return;
-
-			if (hasCampfire(client.map, entities.campfireOn.type) || hasCampfire(client.map, entities.campfireOff.type)) {
-				removeCampfire(world, client.map);
-
-				saySystem(client, 'Campfire removed');
-				client.reporter.systemLog(`Campfire removed`);
-			} else {
+			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
+			if (!campfires.length) {
 				saySystem(client, 'No campfire to remove');
 				client.reporter.systemLog(`No campfire to remove`);
+				return;
 			}
+			for (const campfire of campfires) {
+				world.removeEntityFromSomeMap(campfire);
+				removeItem(client.placedEntities, campfire);
+			}
+			saySystem(client, 'Campfire removed');
+			client.reporter.systemLog(`Campfire removed`);
 
 		}),
 

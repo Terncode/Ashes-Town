@@ -1654,7 +1654,7 @@ export const stoneWallFull = doodad(n('stone-wall-full'), sprites.stone_wall_ful
 // stone wall
 
 const stoneWallMinimapColor = 0x9b9977ff;
-const stoneWallMinimapColorGray = 0x7f8886ff;  
+const stoneWallMinimapColorGray = 0x7f8886ff;
 
 export const stoneWallPole1 = registerMix(n('stone-wall-pole-1'),
 	mixDrawSeasonal({
@@ -3259,7 +3259,7 @@ export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entra
 
 export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 53),
 	mixColliderRect(-12, -54, 28, 56, true, true));
-	
+
 export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 53),
 	mixColliderRect(-11, -54, 28, 56, true, true));
 
@@ -3277,7 +3277,7 @@ export const erPanel = registerMix(n('erPanel'), mixDraw(sprites.entranceroom_ta
 export const vaultdoorInside = doodad(n('vaultdoorinside'), sprites.vaultdoor_inside, 48, 101, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
-	
+
 export const vaultdoorOutside = doodad(n('vaultdooroutside'), sprites.vaultdoor_outside, 16, 113, 0);
 
 //animated stable door
@@ -4471,10 +4471,10 @@ export const placeableEntities: { type: number; name: string; }[] = [
 //	{ type: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
 ];
 
-//export const placeableMapEntities: { type: number; name: string; }[] = [
-//	{ type: campfireOn.type, name: 'Campfire (lit)' },
-//	{ type: campfireOff.type, name: 'Campfire (unlit)' },
-//];
+export const placeableMapEntities: { type: number; name: string; }[] = [
+	{ type: campfireOn.type, name: 'Campfire (lit)' },
+	{ type: campfireOff.type, name: 'Campfire (unlit)' },
+];
 
 export const fruits = [
 	apple, apple2, appleGreen, appleGreen2, orange, pear, banana,
@@ -4491,9 +4491,9 @@ export const tools = [
 	{ type: hammer.type,
 		text: 'Hammer: place furniture\nuse [mouse wheel] to switch item',
 		textMobile: 'Hammer: place furniture\nuse [Switch item to place] action to switch item' },
-//	{ type: hammerCampfire.type,
-//		text: 'Campfire: Use [mouse wheel] to switch between on and off',
-//		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
+	{ type: hammerCampfire.type,
+		text: 'Campfire: Use [mouse wheel] to switch between on and off',
+		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
 	{ type: shovel.type,
 		text: 'Shovel: change floor\nuse [mouse wheel] to switch floor type',
 		textMobile: 'Shovel: change floor\nuse [Switch tile to place] action to switch floor type' },

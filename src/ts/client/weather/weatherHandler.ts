@@ -6,6 +6,14 @@ import { RainHandler } from './rainHandler';
 import { RadStormHandler } from './radStormHandler';
 import { FlashHandler } from './flashHandler';
 import { LightData } from '../../common/timeUtils';
+import * as entities from '../../common/entities';
+
+export const WEATHER_ENTITIES = [
+	entities.rain.type,
+	entities.raindrop.type,
+	entities.fog.type,
+	entities.cloud.type,
+];
 
 export class WeatherHandler {
 

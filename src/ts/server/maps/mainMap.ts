@@ -177,7 +177,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cloverPatch5(67.27, 48.31));
 		add(entities.cloverPatch5(74.25, 45.19));
 		add(entities.cloverPatch6(69.94, 47.40));
-	
+
 		add(entities.clover1(71.25, 70.00));
 		add(entities.cloverPatch4(55.38, 148.38));
 		add(entities.cloverPatch4(42.91, 141.83));
@@ -843,7 +843,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(29.34, 102.83));
 		addSnowPile(entities.snowPileMedium(25.66, 89.00));
 		addSnowPile(entities.snowPileSmall(26.91, 89.88));
-	
+
 		addSnowPile(entities.snowPileSmall(21.13, 76.46));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
 		addSnowPile(entities.snowPileMedium(25.94, 27.25));
@@ -1445,7 +1445,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cruxi2(93.625, 95.5));
 
 		// hill above orchard
-	
+
 		add(entities.deadPony(77.38, 18.17));
 		add(entities.deadPony(42, 5.63));
 	}
@@ -1513,7 +1513,7 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 
 	// spawns
 
@@ -1863,15 +1863,15 @@ export function createMainMap(world: World): ServerMap {
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
-	
+
 		let delay = 5;
-	
+
 		entity.serverUpdate = delta => {
 			delay -= delta;
-	
+
 			if (delay < 0) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
 					delay = random(1, 3, true);
@@ -1948,13 +1948,13 @@ export function createMainMap(world: World): ServerMap {
 				boopDelay = 5;
 			}
 		};
-	
+
 		entity.serverUpdate = delta => {
 			delay -= delta;
-	
+
 			if (delay < 0) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
 					delay = 12;
@@ -2014,7 +2014,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.metalsheet1 (136.5, 68.875));
 	add(entities.metalsheet1 (136.78125, 68.875));
 	add(entities.metalsheetB (137.0625, 68.875));
-		
+
 
 	add(entities.ladderInteractible(45.15625, 21.459)).trigger = (_, client) => teleportTo(client, 45.25, 17.5);
 	add(entities.ladderInteractible(45.15625, 18.209)).trigger = (_, client) => teleportTo(client, 45.25, 22.375);
@@ -2559,31 +2559,31 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tent1back1(x, y - 2.25));
 		add(entities.tent1topcut1(x, y + 0.042));
 		}
-	
+
 //	const tent1bluelong = (x: number, y: number) => {
 //	add(entities.tent1top2(x, y));
 //	add(entities.tent1back2(x, y - 2.25));
 //	add(entities.tent1topcut2(x, y + 0.042));
 //	}
-	
+
 //	const tent1brownlong = (x: number, y: number) => {
 //		add(entities.tent1top3(x, y));
 //		add(entities.tent1back3(x, y - 2.25));
 //		add(entities.tent1topcut3(x, y + 0.042));
 //	}
-	
+
 	const tent1greenshort = (x: number, y: number) => {
 		add(entities.tent1top1(x, y));
 		add(entities.tent1back1(x, y - 2.25));
 		add(entities.tent1topcut1a(x, y + 0.042));
 		}
-	
+
 	const tent1blueshort = (x: number, y: number) => {
 	add(entities.tent1top2(x, y));
 	add(entities.tent1back2(x, y - 2.25));
 	add(entities.tent1topcut2a(x, y + 0.042));
 	}
-	
+
 	const tent1brownshort = (x: number, y: number) => {
 		add(entities.tent1top3(x, y));
 		add(entities.tent1back3(x, y - 2.25));
@@ -2595,26 +2595,26 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.tent2back1(x, y - 3.5));
 			add(entities.tent2bottom(x - 0.125, y - 3.625));
 			}
-			
+
 			const tent2blue = (x:number, y:number) => {
 				add(entities.tent2top2(x, y));
 				add(entities.tent2back2(x, y - 3.5));
 				add(entities.tent2bottom(x - 0.125, y - 3.625));
 				}
-			
+
 				const tent2brown = (x:number, y:number) => {
 					add(entities.tent2top3(x, y));
 					add(entities.tent2back3(x, y - 3.5));
 					add(entities.tent2bottom(x - 0.125, y - 3.625));
 					}
-			
+
 
 			tent2blue(135.25, 55);
 			tent2green(131, 92.125);
 			tent2brown(124.1875, 88);
 			tent2blue(114.65625, 140.25);
 			tent2brown(17.625, 6);
-	
+
 		tent1brownshort(142.125, 28);
 		tent1greenshort(145.96875, 28);
 		tent1greenlong(149.9375, 28);
@@ -2634,7 +2634,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.ammobox1556yellow (142.625, 26.375));
 		add(entities.ammobox1556yellowTall2  (142.625, 26.375));
 		add(entities.ammobox1556whiteTall (142.96875, 27.125));
-		
+
 	tent1blueshort(65.5, 6.75);
 	tent1greenlong(70, 5.5);
 	add(entities.metalsheetA (69.5625, 5.75));
@@ -2707,7 +2707,7 @@ add(entities.mreboxTall2 (146.78125, 26.5)).interact = give(entities.mre1.type);
 	addEntities(entities.tree5(39.72, 82.25, 0));
 	addEntities(entities.pine(37.78, 58.79, 0));
 
-	
+
 
 	// south-west forest
 	addEntities(entities.pine(28.22, 132.04, 0));
@@ -2938,7 +2938,7 @@ add(entities.mreboxTall2 (146.78125, 26.5)).interact = give(entities.mre1.type);
 
 
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
-	
+
 	//manholes for sewers
 	if (BETA) {
 		const tmX = 0.094;
@@ -3020,7 +3020,7 @@ add(entities.mreboxTall2 (146.78125, 26.5)).interact = give(entities.mre1.type);
 	add(entities.lilMac(96.375, 83));
 	add(entities.shells7(96.7, 83));
 	//add(entities.grave(156.2, 47));
-	
+
 	add(entities.grave(85.5, 34.4));
 	add(entities.grave(1.375, 7));
 	add(entities.grave(30, 155));
@@ -3102,7 +3102,7 @@ const addCampfireHam = (x: number, y: number) => {
 			add(entities.utilitywiredownfix(x, y));
 		}
 	};
-  
+
 	const utilityPoleWire1 = (x: number, y: number) => {
 		const wX = 7.5;
 		const wY = 0.25;
@@ -3152,7 +3152,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.utilitywireshadow3(127.75, 44.6666666666667));
 	utilityPoleWireDown(127.78125, 33.875, false);
 	utilityPoleWireDown(127.78125, 26.375, true);
-	utilityPoleWireDown(127.78125, 18.875, true); 
+	utilityPoleWireDown(127.78125, 18.875, true);
 
 	//saloon
 	const saloon = (x: number, y: number) => {
@@ -3230,7 +3230,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.fencemetalcenter3(100, 2.25));
 	add(entities.fencemetalcenter1(102.5, 2.25));
 	add(entities.fencemetalcenter2(105, 2.25));
-	add(entities.fencemetalright(107.4375, 2.25));	
+	add(entities.fencemetalright(107.4375, 2.25));
 
 	add(entities.collider3x1nofly(80.875, 1.625));
 	add(entities.collider3x1nofly(83.875, 1.625));
@@ -3328,7 +3328,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.barrel (9.5, 159.25));
 	addRadiationParticles(9.5 - 0.5, 159.25 - 0.46);
 	add(entities.barrel1redTall (9.71875, 159.25));
-	add(entities.barrel1khaki (10.3125, 159));	
+	add(entities.barrel1khaki (10.3125, 159));
 	add(entities.barrelTall (16.4375, 156.541666666667));
 	addRadiationParticles(16.4375 - 0.5, 156.541666666667 - 0.46);
 	add(entities.barrelburied2 (15.84375, 152.25));
@@ -3650,7 +3650,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.pumpkin(86.56, 134.00));
 		add(entities.pumpkin(87.70, 134.50));
 		add(entities.pumpkin(88.31, 135.67));
-	
+
 	}
 
 	add(entities.treeStump1(92.56, 131.42));
@@ -3788,7 +3788,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.ammobox1brown(50.9375, 134.125));
 	add(entities.ammobox1556yellow(50.5, 133.5));
 	add(entities.ammobox1556yellowTall(50.5, 133.5));
-	
+
 
 	const boxOfGunsRaiders = add(entities.boxGuns(47.125, 141.2));
 	setEntityName(boxOfGunsRaiders, 'Box of guns!');
@@ -4109,7 +4109,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeatH(129.34, 151.25));
 	add(entities.benchBackH(128.85, 153.96));
 	add(entities.benchBackH2(137.16, 153.96));
-	
+
 	//dock
 	add(entities.buildingDockPlank1(8, 56));
 	add(entities.buildingDockPlank1(8.28125, 56));
@@ -4162,7 +4162,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.benchSeatH(106, 119));
 	add(entities.benchBackH2(106.53125, 121.625));
-	
+
 	add(entities.statueluna(96.9375, 120.5));
 	add(entities.statuelunapieces1(95.40625, 119.75));
 	add(entities.statuelunapieces2(98, 120.25));
@@ -4216,7 +4216,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	addWoodenFence(79, 109, 9, false);
 
-	
+
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
 
@@ -4788,7 +4788,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(62.13, 6.50),
 		point(63.09, 7.38),
 		point(64.34, 6.42),
-		point(65.09, 6.96), 
+		point(65.09, 6.96),
 		point(67.06, 11.17),
 		point(65.78, 12.29),
 		point(67.66, 13.33),

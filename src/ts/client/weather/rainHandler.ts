@@ -110,7 +110,7 @@ export class RainHandler implements WeatherHandler {
 				const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
 				const x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
 				const y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-				if (!findEntityByCords(this.game.map, x, y, shouldNotSpawnOnEntities)) {
+				if (!findEntityByCords(this.game.map, x, y, 0.1, shouldNotSpawnOnEntities)) {
 					const entity = raindrop(x, y) ;
 					droplets.push({entity, lifetime: 0});
 					this.raindropSprites.set(region, droplets);
