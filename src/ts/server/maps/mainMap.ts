@@ -28,7 +28,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS } from '../trade';
+import { TRADE_ITEMS, getStateCounter } from '../trade';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main6.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -77,14 +77,10 @@ function donateEgg(_: any, client: IClient) {
 }
 
 function tradeInteract(_: any, client: IClient) {
-	const caps = client.account.state ? client.account.state.caps || 0 : 0;
-
-	const clientConfettiCount = client.account.state ? client.account.state.confetti || 0 : 0;
 	client.openTradeInterface([
-		{ ...TRADE_ITEMS.confettiGun, have: clientConfettiCount },
-		TRADE_ITEMS.otherItem,
-		TRADE_ITEMS.otherItem2,
-	], caps, 'Here is what I have for sale today!');
+		{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
+		{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+	], getStateCounter(client.account, 'caps'), 'Here is what I have for sale today!');
 }
 
 function removeSeasonalObjects(world: World, map: ServerMap) {

@@ -27,7 +27,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS } from '../trade';
+import { TRADE_ITEMS, getStateCounter } from '../trade';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copyMain.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -233,14 +233,10 @@ addCHEATER(45, 27);
 
 
 function tradeInteract(_: any, client: IClient) {
-	const caps = client.account.state ? client.account.state.caps || 0 : 0;
-
-	const clientConfettiCount = client.account.state ? client.account.state.confetti || 0 : 0;
 	client.openTradeInterface([
-		{ ...TRADE_ITEMS.confettiGun, have: clientConfettiCount },
-		TRADE_ITEMS.otherItem,
-		TRADE_ITEMS.otherItem2,
-	], caps, 'Here is what I have for sale today!');
+		{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
+		{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+	], getStateCounter(client.account, 'caps'), 'Here is what I have for sale today!');
 }
 
 add(entities.roadblock1 (50, 38));
