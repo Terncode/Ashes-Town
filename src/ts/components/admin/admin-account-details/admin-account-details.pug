@@ -50,9 +50,9 @@ div(*ngIf="account")
 				div(*ngFor="let counter of counters")
 					span.text-muted {{counter.key}}:
 					span.ml-1 {{counter.value}}
-					button.btn.btn-xs.btn-default.ml-1( (click)="decrementCounter(counter)")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="decrementCounter(counter)")
 						fa-icon([icon]="minusIcon")
-					button.btn.btn-xs.btn-default.ml-1( (click)="incrementCounter(counter)")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="incrementCounter(counter)")
 						fa-icon([icon]="plusIcon")
 
 			.d-flex.justify-content-between.align-items-start
