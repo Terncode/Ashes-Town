@@ -144,3 +144,30 @@ export function createStoneWallFenceMaker(world: World, map: ServerMap) {
 			entities.stoneWallBeamV1,
 		]);
 }
+
+export function createWallMaker(
+	world: World, map: ServerMap, size: number, wallsH: CreateEntityMethod[], wallsV: CreateEntityMethod[],
+) {
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	return (x: number, y: number, length: number, horizontal = true) => {
+		const dx = horizontal ? size : 0;
+		const dy = horizontal ? 0 : size;
+
+		for (let i = 0; i < length; i++) {
+			if (horizontal) {
+				add(sample(wallsH)!(x + dx * i, y));
+			} else {
+				add(sample(wallsV)!(x, y + dy * i));
+			}
+		}
+	};
+}
+
+export function createSewersSideWallsMaker(world: World, map: ServerMap) {
+	return createWallMaker(world, map, 0.75, [
+		entities.sewersSideTop,
+	], [
+		entities.sewersSide,
+	]);
+}

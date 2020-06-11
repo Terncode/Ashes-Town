@@ -7,7 +7,9 @@ import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators } from '../mapUtils';
+import { createSewersSideWallsMaker } from '../controllerUtils';
 
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 18;
@@ -34,6 +36,7 @@ export function createSewersMap(world: World): ServerMap {
 	}
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const addSewerWall = createSewersSideWallsMaker(world, map);
 
 	//lights
 	add(entities.neon1(49, 27.5));
@@ -46,8 +49,11 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.triggerManhole(47.5, 27)).trigger = (_, client) => goToMap(world, client, '', 'manhole1');
 	
 	add(entities.sewersWall1(61.5, 4));
-	add(entities.sewersWall1(58.875, 4));
-	add(entities.sewersWall1(64.125, 4));
+	add(entities.sewersWallCornerLeft(61.5, 4));
+	add(entities.sewersWallCornerRight(64.125, 4));
+
+	addSewerWall(60.1, 4.25, 31, false);
+	addSewerWall(62.97, 4.25, 31, false);
 
 	//Spawn top
 	add(entities.sewersLadder(61.5, 4.042));
@@ -55,7 +61,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	const w1 = 26.5;
 	const w2 = 2.625;
-	add(entities.sewersWallCornerLeft(26.5, 27.25));
+	add(entities.sewersWallCornerLeft(26.5, 27));
 	add(entities.sewersWall2(w1, 27));
 	add(entities.sewersWall1(w1 + w2, 27));
 	add(entities.sewersWall2(w1 + w2*2, 27));
@@ -69,8 +75,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(w1 + w2*10, 27));
 	add(entities.sewersWall2(w1 + w2*11, 27));
 	add(entities.sewersWall1(w1 + w2*12, 27));
-	add(entities.sewersWall1(58.4375, 27));
-	add(entities.sewersWallCornerRight(61.0625, 27));
+	add(entities.sewersWall1(58.6, 27));
+	add(entities.sewersWallCornerRight(61.25, 27));
 
 	add(entities.sewersWallArc(52, 27));
 	add(entities.graffitiA1(56, 27));
@@ -81,10 +87,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.shells7(42.625, 27.75));
 	add(entities.graffitiA6(40.5, 27));
 
-
-
-	add(entities.sewersWallCornerLeft(64.5, 27));
-	add(entities.sewersWall1(64.5, 27));
+	add(entities.sewersWallCornerLeft(64.375, 27));
+	add(entities.sewersWall1(64.375, 27));
 
 	add(entities.sewerPipe3 (63.5, 27));
 	add(entities.sewerPipe2 (63.5, 27));
@@ -100,6 +104,11 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerDrenagefloor3(54.09375, 29.875));
 	add(entities.sewerDrenagefloorRight(55.09375, 29.875));
 	add(entities.sewerDrenagefloor(55, 30.84));
+
+	addSewerWall(25.1, 27.25, 50, false);
+	add(entities.sewersCorner4(28, 32.5));
+	addSewerWall(27.91, 33, 40, false);
+	addSewerWall(28.469, 32.5, 20);
 
 	//Spawn boat
 	add(entities.sewersLadder(10, 83));
@@ -125,7 +134,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(109, 114));
 	add(entities.sewersWall2(106.375, 114));
 	add(entities.sewersWall1(111.625, 114));
-	add(entities.sewersWallCornerRight(114.25, 114.25));
+	add(entities.sewersWallCornerRight(114.25, 114));
 
 	//Spawn topright
 	add(entities.sewersLadder(114.5, 41));
@@ -133,7 +142,7 @@ export function createSewersMap(world: World): ServerMap {
 	
 	add(entities.sewersWall2(114.5, 41));
 	add(entities.sewersWall1(111.875, 41));
-	add(entities.sewersWallCornerRight(117.1526, 41.25));
+	add(entities.sewersWallCornerRight(117.1526, 41));
 
 	return map;
 }
