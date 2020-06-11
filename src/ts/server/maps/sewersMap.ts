@@ -8,7 +8,6 @@ import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators } from '../mapUtils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewertest2.json'), 'utf8'));
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 18;
