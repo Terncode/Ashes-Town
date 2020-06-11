@@ -1,3 +1,28 @@
+#### v1.15.0-prerelease 2
+- Added NPC shop UI
+- Added OOC (out of character) command <code>/ooc</code>
+- Added ability to mismatch ears and wings
+- Added placeable campfires
+- Updated the sewers and fixed some bugs
+- Adjusted the light level in the sewers
+- Adjusted weather times (now between 1-2 hours instead of 5-30 minutes)
+- Fixed some manhole spawns for the sewers not teleporting you to the right location
+- Fixed character tags not updating in some cases
+- Fixed music sometimes playing for a split second when changing areas
+
+#### v1.15.0-prerelease 1
+- Added 3 battlesaddle weapons
+- Added pony, unicorn, zebra, bat pony and changeling wing emoji
+- Added 1 new mane and back mane
+- Improved site background
+- Improved the Stable map
+- Improved the main map
+- Improved the sewers (still a heavy WIP)
+- Improved light emitted by rad barrels
+- Adjusted Saloon sofas width
+- Adjusted positions of some of the battle saddle weapons
+- Adjusted positions and colliders of square cages
+
 #### v1.14.2
 - Added weather details slider in settings
 - Fixed some weather issues
