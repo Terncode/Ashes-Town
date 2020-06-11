@@ -131,7 +131,15 @@ export const emojis: Emoji[] = [
 	['🔪', 'knife'],
 	['🔫', 'gun', 'hoofgun', 'pistol', 'weapon'],
 	['💣', 'bomb', 'tnt', 'dynamite'],
-	
+
+	//characters
+	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],
+	['🐴', 'pony', 'earth', 'earthpony'],
+	['🦓', 'zebra', 'stripe', 'stripes'],
+	['🧛', 'batpony', 'fangs'],
+	['🐦', 'griffon', 'gryphon'],
+	['🦗', 'changeling', 'bug'],
+	['🐔', 'wing', 'wings', 'pegasus'],
 	
 	
 

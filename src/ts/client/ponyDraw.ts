@@ -260,6 +260,10 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(20, 0, [0x56381eff, 0x40423fff, 0x92948fff]), // ass sault caribean
 		set(21, 0, [0x53301fff, 0xc2c0bfff, 0x3c3e3aff, 0x191619ff]), // shotty
 		set(22, 0, [0x9e492aff, 0x353128ff, 0xd9d4d0ff, 0x6c6d6fff]), // burgergun
+		set(23, 0, [0xc2c6c3ff, 0x4c4c54ff, 0x3c3c3aff, 0x383c3fff, 0x404145ff, 0x5b5c5eff]), //weird scope
+		set(24, 0, [0x424242ff, 0x212121ff, 0x616161ff]), //gauss
+		set(25, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x626456ff]), //greeny rifle
+		set(26, 0, [0x323d39ff, 0x8b6f30ff, 0x868221ff, 0x595651ff, 0x772823ff]), //imma firin my lazor
 
 	];
 }

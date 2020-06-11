@@ -8,7 +8,7 @@ import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators } from '../mapUtils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewertest2.json'), 'utf8'));
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 18;
@@ -36,6 +36,12 @@ export function createSewersMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	//lights
+	add(entities.neon1(49, 27.5));
+	add(entities.neon1(54, 27.5));
+	add(entities.neon1(59, 27.5));
+	add(entities.neon1(64.25, 27.5));
+
 	//Spawn upper
 	add(entities.sewersLadder(47.5, 27));
 	add(entities.triggerManhole(47.5, 27)).trigger = (_, client) => goToMap(world, client, '', 'manhole1');
@@ -48,9 +54,53 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersLadder(61.5, 4.042));
 	add(entities.triggerManhole(61.5, 4)).trigger = (_, client) => goToMap(world, client, '', 'manhole-top');
 
-	add(entities.sewersWall1(47.5, 27));
-	add(entities.sewersWall2(44.875, 27));
-	add(entities.sewersWall2(50.125, 27));
+	const w1 = 26.5;
+	const w2 = 2.625;
+	add(entities.sewersWallCornerLeft(26.5, 27.25));
+	add(entities.sewersWall2(w1, 27));
+	add(entities.sewersWall1(w1 + w2, 27));
+	add(entities.sewersWall2(w1 + w2*2, 27));
+	add(entities.sewersWall2(w1 + w2*3, 27));
+	add(entities.sewersWall2(w1 + w2*4, 27));
+	add(entities.sewersWall1(w1 + w2*5, 27));
+	add(entities.sewersWall1(w1 + w2*6, 27));
+	add(entities.sewersWall2(w1 + w2*7, 27));
+	add(entities.sewersWall1(w1 + w2*8, 27));
+	add(entities.sewersWall2(w1 + w2*9, 27));
+	add(entities.sewersWall2(w1 + w2*10, 27));
+	add(entities.sewersWall2(w1 + w2*11, 27));
+	add(entities.sewersWall1(w1 + w2*12, 27));
+	add(entities.sewersWall1(58.4375, 27));
+	add(entities.sewersWallCornerRight(61.0625, 27));
+
+	add(entities.sewersWallArc(52, 27));
+	add(entities.graffitiA1(56, 27));
+
+	add(entities.skeleton1(42, 27.25));
+	add(entities.bloodwall3(42.1875, 27));
+	add(entities.tenMm(41.9375, 27.625));
+	add(entities.shells7(42.625, 27.75));
+	add(entities.graffitiA6(40.5, 27));
+
+
+
+	add(entities.sewersWallCornerLeft(64.5, 27));
+	add(entities.sewersWall1(64.5, 27));
+
+	add(entities.sewerPipe3 (63.5, 27));
+	add(entities.sewerPipe2 (63.5, 27));
+	add(entities.sewerPipe1a(63.5, 28));
+	add(entities.sewerPipe2 (63.5, 28.25));
+	add(entities.sewerPipe1b (63.5, 29.25));
+	add(entities.sewerPipe1water (63.5, 29.25));
+
+	add(entities.sewerDrenagefloor(51.375, 30.84));
+	add(entities.sewerDrenagefloorLeft(51.375, 29.875));
+	add(entities.sewerDrenagefloor1(52.28125, 29.875));
+	add(entities.sewerDrenagefloor2(53.1875, 29.875));
+	add(entities.sewerDrenagefloor3(54.09375, 29.875));
+	add(entities.sewerDrenagefloorRight(55.09375, 29.875));
+	add(entities.sewerDrenagefloor(55, 30.84));
 
 	//Spawn boat
 	add(entities.sewersLadder(10, 83));

@@ -7,7 +7,7 @@ import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags 
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
+	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift, checkLantern,
 	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createRadroach
 } from '../mapUtils';
 import {
@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, SignIcon, caveeyesAnimation, ParticleRadiationAnimation } from '../../common/entities';
+import { getEntityTypeName,/* GhostAnimation,*/ CatAnimation, animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -1538,6 +1538,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('saloon', rect(37.5, 71, 2.75, 1));
 	map.spawns.set('guardpost', rect(94, 5, 1, 1));
 	map.spawns.set('boats', rect(13, 58, 1, 1));
+	map.spawns.set('tents', rect(119, 95, 2, 1));
 
 	map.spawns.set('manhole1', rect(51.25, 32, 2, 2));
 	map.spawns.set('manhole-top', rect(66.5, 10.5, 2, 2));
@@ -1839,21 +1840,22 @@ export function createMainMap(world: World): ServerMap {
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
 
-	add(entities.benchtableTableRuined (33, 13.75));
+	add(entities.benchtableTableRuined (33, 15));
 	add(entities.benchtableBenchRuined2 (33, 15.5));
 	add(entities.benchtableBenchRuined (33, 12.75));
 
-	add(entities.benchtableTableRuined (88, 62.75));
+	add(entities.benchtableTableRuined (88, 64));
 	add(entities.benchtableBenchRuined (88, 64.5));
 	add(entities.benchtableBenchRuined2 (88, 61.75));
 
-	add(entities.benchtableTableRuined (124, 91.75));
+	add(entities.benchtableTableRuined (124, 93));
 	add(entities.benchtableBenchRuined (124, 93.5));
 	add(entities.benchtableBenchRuined2 (124, 90.75));
-	add(entities.pizzabox2(124.25, 91.875));
 	add(entities.skull2(125.375, 93.875));
+	add(entities.sparkleCola1Tall (123.03125, 93.375)).interact = give(entities.sparklecola1.type);
+	add(entities.bowl2Tall (123.21875, 93));
 
-	add(entities.benchtableTableRuined (154, 152.75));
+	add(entities.benchtableTableRuined (154, 154));
 	add(entities.benchtableBenchRuined2 (154, 154.5));
 	add(entities.benchtableBenchRuined (154, 151.75));
 
@@ -1963,6 +1965,12 @@ export function createMainMap(world: World): ServerMap {
 	};
 	if (BETA) {
 		addNPCTrader(46.875, 30.75);
+		add(entities.chemlightYellow (52.125, 30));
+		add(entities.chemlightRed (51, 32.25));
+		add(entities.chemlightBlue (53.25, 31));
+		add(entities.chemlightYellow (53.6875, 19));
+		add(entities.chemlightRed (56, 19.75));
+		add(entities.chemlightBlue (54.59375, 20.625));
 	};
 
 	//towers
@@ -2606,11 +2614,34 @@ export function createMainMap(world: World): ServerMap {
 
 
 			tent2blue(135.25, 55);
+			add(entities.bedrollopen (134.625, 52.125));
+			add(entities.benchtableTaburet  (136.5625, 55.75));
+			add(entities.whiskey1 (136.75, 56.84)).interact = give(entities.whiskey1.type);
 			tent2green(131, 92.125);
+			add(entities.bedrollopen (130.34375, 89.5));
+			add(entities.bedroll (132.28125, 90.125));
+			add(entities.bottle1 (129.65625, 89.5)).interact = give(entities.bottle1.type);
+			add(entities.bottle2 (130, 89.25)).interact = give(entities.bottle2.type);
+			add(entities.bottle2 (129.875, 91.25)).interact = give(entities.bottle2.type);
 			tent2brown(124.1875, 88);
+			add(entities.bedrollopen (123.5625, 84.875));
+			add(entities.bedrollopen (123.5625, 86.375));
+			add(entities.ammobox2 (125.65625, 85.625));
+			add(entities.ammobox3 (125.375, 85.25));
 			tent2blue(114.65625, 140.25);
+			add(entities.bedrollopen (114, 137.5));
+			add(entities.bedroll (115.875, 138.125));
 			tent2brown(17.625, 6);
-
+			add(entities.benchSeat (17.0625, 3.625));
+			add(entities.benchSeat (17.0625, 4.375));
+			add(entities.ammobox1brown (18.71875, 3.5));
+			add(entities.ammobox1556white (18.71875, 3.5));
+			add(entities.ammobox2 (17.3125, 3.375));
+			add(entities.ammobox2 (19.15625, 3.75));
+			add(entities.ammobox3 (17.625, 3.125));
+			add(entities.assaultRifle (18.8125, 3.625));
+			add(entities.sheptat (16.125, 3.25));
+	
 		tent1brownshort(142.125, 28);
 		tent1greenshort(145.96875, 28);
 		tent1greenlong(149.9375, 28);
@@ -2646,7 +2677,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider3x1nofly(69.25, 5));
 
 	add(entities.cage1(66.28125, 4.5));
-	add(entities.cage1top(66.28125, 4.959));
+	add(entities.cage1top(66.28125, 5.125));
 	add(entities.skull1left(69.125, 3.75));
 	add(entities.skeleton1(69.4375, 5));
 	add(entities.cage1top(70.90625, 4.5));
@@ -2973,13 +3004,13 @@ add(entities.mreboxTall2 (146.78125, 26.5)).interact = give(entities.mre1.type);
 	add(entities.cage3(131.09375, 149.666666666667));
 
 	add(entities.cage1(48.4, 135.9));
-	add(entities.cage1top(48.4, 136.291666666667));
+	add(entities.cage1top(48.4, 136.5));
 
 	add(entities.cage1(47.4, 136.8));
-	add(entities.cage1top(47.4, 137.24));
+	add(entities.cage1top(47.4, 137.417));
 
 	add(entities.cage1(56, 135.7));
-	add(entities.cage1top(56, 136.1));
+	add(entities.cage1top(56, 136.292));
 
 	add(entities.cage2new(54, 134));
 	add(entities.cage2newtop(54, 134.916666666667));
@@ -3150,9 +3181,23 @@ const addCampfireHam = (x: number, y: number) => {
 	utilityPoleWireDown(127.78125, 26.375, true);
 	utilityPoleWireDown(127.78125, 18.875, true);
 
+
+
+	add(entities.saloonLogoLightRed(33.25, 64.125));
+	add(entities.saloonLogoLightRed(37.34375, 63.25));
+	add(entities.saloonLogoLightBlue(32.40625, 63.875));
+	add(entities.saloonLogoLightBlue(35.8125, 64.125));
+	add(entities.saloonLogoLightBlue(36, 65.5));
+	add(entities.saloonLogoLightGreen(34.25, 64.292));
+	add(entities.saloonLogoLightGreen(31.875, 64.09));
+	add(entities.saloonLogoLightGreen(37.21875, 65.667));
+	add(entities.saloonLogoLightYellow(35.125, 64.25));
+	add(entities.saloonLogoLightYellow(36.8125, 63.959));
+	
 	//saloon
 	const saloon = (x: number, y: number) => {
 		add(entities.buildingSaloon(x, y));
+		add(entities.buildingSaloonShadow(x + 7.03125, y + 0.34));
 		add(entities.saloonLightsDoor(x + 7.625, y - 0.5));
 		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
 		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
@@ -3475,7 +3520,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.treeStump1(125.5, 48.25));
 	add(entities.treeStump2(132, 52));
 	add(entities.treeStump1(133.5, 46));
-	add(entities.lanternOn(136.09, 67.29));
+	//add(entities.lanternOn(136.09, 67.29));
 	add(entities.rock(151.16, 63.21));
 	add(entities.rock(148.66, 79.38));
 	add(entities.treeStump1(154.72, 54.83));
@@ -3864,6 +3909,29 @@ const addCampfireHam = (x: number, y: number) => {
 		add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
 	}
 
+
+	function fence1a(x: number, y: number) {
+		add(entities.woodenfence1(x, y));
+		add(entities.woodenfencegap(x + 0.21875, y));
+		add(entities.woodenfence2(x + 0.25, y));
+		add(entities.woodenfencegap(x + 0.46875, y));
+		add(entities.woodenfence3(x +0.5, y));
+		add(entities.woodenfencegap(x + 0.71875, y));
+		add(entities.woodenfencebroken1(x + 0.75, y));
+		add(entities.woodenfencegap(x + 0.96875, y));
+		add(entities.woodenfence4(x + 1, y));
+	}
+	if (BETA) {
+		fence1a(153.9375, 136.625);
+
+		add(entities.mm2base(147, 137));
+		add(entities.mm2homefront(148, 137.459));
+		add(entities.mm2window(151.5, 137));
+		add(entities.mm2broke3(153.09375, 137));
+		add(entities.mm2broke1(150.90625, 137));
+		add(entities.triggerHouseDoor(148.71875, 137.542)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior1');
+	}
+
 	//posters
 	add(entities.posterPeace(72, 24.25));
 	add(entities.posterPinkie(98.5, 13.25));
@@ -4220,65 +4288,20 @@ const addCampfireHam = (x: number, y: number) => {
 	addTree(102.3125, 102, 3);
 
 	addEntities(createRadroach([
-		point(72.34, 56.79),
-		point(70.69, 56.08),
-		point(69.56, 55.67),
-		point(68.03, 57.67),
-		point(70.28, 57.96),
-		point(71.28, 58.79),
-		point(70.00, 59.54),
-		point(68.72, 58.67),
-		point(67.22, 59.96),
-		point(65.38, 61.17),
-		point(65.31, 62.50),
-		point(64.25, 64.25),
-		point(65.69, 66.00),
-		point(68.47, 69.50),
-		point(69.59, 69.79),
-		point(69.56, 68.21),
-		point(71.06, 68.79),
-		point(72.94, 64.67),
-		point(74.31, 63.13),
-		point(74.41, 60.79),
-		point(75.50, 60.13),
-		point(76.03, 57.75),
-		point(78.19, 54.42),
-		point(77.47, 52.75),
-		point(78.38, 50.46),
-		point(79.03, 51.67),
-		point(80.50, 50.96),
-		point(81.69, 50.42),
-		point(82.75, 51.54),
-		point(83.75, 51.96),
-		point(83.75, 52.96),
-		point(86.13, 54.25),
-		point(87.28, 54.04),
-		point(87.59, 55.13),
-		point(86.31, 55.50),
-		point(84.22, 56.38),
-		point(82.06, 56.25),
-		point(81.47, 54.71),
-		point(80.84, 54.71),
-		point(81.41, 56.13),
-		point(82.19, 59.58),
-		point(84.03, 62.25),
-		point(86.44, 63.92),
-		point(88.00, 63.21),
-		point(87.16, 64.29),
-		point(85.78, 65.13),
-		point(82.50, 65.42),
-		point(81.47, 66.38),
-		point(80.25, 66.58),
-		point(79.47, 68.04),
-		point(77.84, 68.04),
-		point(75.91, 67.92),
-		point(75.16, 66.58),
-		point(74.72, 64.96),
-		point(73.16, 63.54),
-		point(71.97, 62.25),
-		point(72.56, 60.79),
-		point(71.16, 59.83),
-		point(72.19, 58.17),
+		point(70.453125, 49.9375),
+		point(69, 49.3125),
+		point(75, 48),
+		point(74.5, 45.5),
+		point(83.5, 46.5),
+		point(88.5, 48.3125),
+		point(91.75, 49.25),
+		point(90.5, 53.3125),
+		point(86, 57.1875),
+		point(82, 55.5),
+		point(77.5, 55.3125),
+		point(72.5, 56.75),
+		point(69, 55.25),
+		point(75.25, 54),
 	]));
 
 	addEntities(createRadroach([
@@ -4290,12 +4313,11 @@ const addCampfireHam = (x: number, y: number) => {
 		point(105.78, 79.75),
 		point(111.13, 80.96),
 		point(117.09, 80.29),
-		point(120.88, 87.38),
-		point(124.22, 91.50),
-		point(128.81, 88.71),
-		point(125.81, 85.21),
-		point(131.44, 91.17),
-		point(129.19, 95.38),
+		point(116.5, 92.25),
+		point(120, 97),
+		point(127.5, 99),
+		point(124.5, 103.5),
+		point(137, 104.5),
 		point(132.38, 96.21),
 		point(137.06, 96.50),
 		point(142.28, 95.75),
@@ -4318,12 +4340,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(148.66, 45.25),
 		point(143.31, 46.46),
 		point(140.75, 49.58),
-		point(141.78, 54.04),
-		point(140.94, 56.08),
-		point(139.19, 57.33),
-		point(137.41, 55.13),
-		point(134.91, 55.88),
-		point(131.03, 52.08),
+		point(132.75, 49.75),
 		point(128.63, 48.67),
 		point(124.88, 49.25),
 		point(124.56, 44.46),
@@ -4353,7 +4370,7 @@ const addCampfireHam = (x: number, y: number) => {
 	]));
 
 	addEntities(createRadroach([
-		point(85.00, 88.54),
+		//point(85.00, 88.54),
 		point(81.91, 89.75),
 		point(77.06, 88.46),
 		point(75.75, 90.58),
@@ -4392,8 +4409,8 @@ const addCampfireHam = (x: number, y: number) => {
 		point(119.25, 127.21),
 		point(117.72, 129.13),
 		point(114.41, 133.63),
-		point(115.28, 134.75),
-		point(115.03, 137.63),
+		point(111.5, 136),
+		point(111.5, 143.5),
 		point(117.81, 145.83),
 		point(122.03, 148.08),
 		point(120.56, 151.42),
@@ -4434,13 +4451,10 @@ const addCampfireHam = (x: number, y: number) => {
 		point(144.03, 89.58),
 		point(141.38, 87.79),
 		point(138.75, 90.54),
-		point(134.84, 89.50),
-		point(131.41, 88.00),
-		point(131.38, 90.63),
-		point(128.03, 88.46),
-		point(125.25, 88.08),
-		point(125.50, 84.13),
-		point(122.72, 84.42),
+		point(129.5, 86.5),
+		point(128.25, 83.5),
+		point(122.5, 82.5),
+		point(120.25, 82.5),
 		point(119.22, 87.17),
 		point(113.50, 83.25),
 		point(110.56, 80.33),
@@ -4943,142 +4957,6 @@ const addCampfireHam = (x: number, y: number) => {
 		//point(131.91, 11.83),
 		//point(132.34, 9.88),
 	]));
-
-	if (true) {
-		const toLake = { icon: SignIcon.Lake, name: 'Lake' };
-		const toHarbor = { icon: SignIcon.Boat, name: 'Harbor' };
-		const toSpawn = { icon: SignIcon.Spawn, name: 'Spawn' };
-		const toTownCenter = { icon: SignIcon.TownCenter, name: 'Town Center' };
-		const toPineForest = { icon: SignIcon.PineForest, name: 'Pine Forest' };
-		const toPartyIsland = { icon: SignIcon.Boat, name: 'Party Island' };
-		const toGiftPile = { icon: SignIcon.GiftPile, name: 'Gift Pile' };
-		const toMountains = { icon: SignIcon.Mountains, name: 'Mountains' };
-		const toForest = { icon: SignIcon.Forest, name: 'Forest' };
-		const toPumpkinFarm = { icon: SignIcon.Pumpkins, name: 'Pumpkin Farm' };
-		const toFlowerField = { icon: SignIcon.Fields, name: 'Flower Field' };
-		const toBarrelStorage = { icon: SignIcon.Barrels, name: 'Barrel Storage' };
-		const toMines = { icon: SignIcon.Mines, name: 'Mines' };
-		const toBridge = { icon: SignIcon.Bridge, name: 'Bridge' };
-		const toCarrots = { icon: SignIcon.Carrots, name: 'Carrot farm' };
-
-		addEntities(createDirectionSign(77, 72, {
-			w: [toSpawn, toGiftPile, toHarbor, toPineForest, undefined],
-			e: [toLake, toCarrots, toMines, toBarrelStorage],
-			s: [toForest, toPumpkinFarm],
-		}));
-
-		addEntities(createDirectionSign(54.33, 70.58, {
-			r: 1,
-			n: [toSpawn, toMines],
-			w: [toPineForest, toHarbor, toMountains],
-			e: [toTownCenter, toLake],
-		}));
-
-		addEntities(createDirectionSign(36.00, 75.98, {
-			w: [toHarbor, toMountains],
-			e: [toSpawn, toTownCenter, toMines, toLake],
-			s: [toPineForest],
-		}));
-
-		addEntities(createDirectionSign(19.34, 71.00, {
-			n: [toMountains],
-			w: [undefined, toPartyIsland],
-			e: [toSpawn, toTownCenter, toPineForest],
-		}));
-
-		addEntities(createDirectionSign(24.86, 9.98, {
-			r: 1,
-			e: [toBridge, toMines, toLake],
-			s: [toHarbor, toPineForest],
-		}));
-
-		addEntities(createDirectionSign(58.66, 54.88, {
-			w: [toGiftPile],
-		}));
-
-		addEntities(createDirectionSign(54.38, 39.29, {
-			r: 1,
-			n: [toSpawn],
-			e: [toMines, toBridge, toLake],
-			s: [toTownCenter, toHarbor],
-		}));
-
-		addEntities(createDirectionSign(99.00, 40.15, {
-			n: [toMountains, toBarrelStorage],
-			w: [toSpawn, toMines, toHarbor],
-			e: [toBridge, toCarrots],
-			s: [toLake, toTownCenter, toForest],
-		}));
-
-		addEntities(createDirectionSign(132, 40, {
-			r: 1,
-			w: [toTownCenter, toSpawn, toMines],
-			n: [toCarrots],
-		}));
-
-		addEntities(createDirectionSign(103.75, 70.10, {
-			r: 1,
-			n: [toBridge, toMountains, toCarrots],
-			w: [toTownCenter, toHarbor],
-			e: [toLake, toForest],
-		}));
-
-		addEntities(createDirectionSign(128.16, 102.13, {
-			w: [toSpawn, toTownCenter, toHarbor],
-			e: [toLake],
-			s: [toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(129.53, 140.75, {
-			w: [toPumpkinFarm, toPineForest, toHarbor],
-			e: [toFlowerField],
-			n: [toForest, toLake, toTownCenter],
-		}));
-
-		addEntities(createDirectionSign(70.98, 135.85, {
-			r: 1,
-			n: [toSpawn, toTownCenter, toHarbor, toMines],
-			w: [undefined, toPineForest],
-			e: [toForest, undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(54.91, 7.92, {
-			w: [toHarbor, toPineForest],
-			e: [toBridge, toMines, toLake],
-		}));
-
-		addEntities(createDirectionSign(90.17, 5.35, {
-			w: [toHarbor, toPineForest],
-			s: [toBridge, toMines, toLake],
-		}));
-
-		addEntities(createDirectionSign(78.41, 96.46, {
-			w: [toTownCenter, toHarbor],
-			e: [toForest, toLake],
-			s: [toPumpkinFarm, toPineForest],
-		}));
-
-		addEntities(createDirectionSign(95.84, 25.33, {
-			e: [toBarrelStorage],
-		}));
-
-		addEntities(createDirectionSign(77.15, 39.20, {
-			n: [toMines],
-			w: [undefined, toSpawn],
-			e: [toBridge, toCarrots, toLake],
-		}));
-
-		addEntities(createDirectionSign(106.80, 95.46, {
-			r: 1,
-			w: [toTownCenter, toPumpkinFarm, toHarbor],
-			n: [toLake, toMines, toCarrots],
-			e: [undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(17.67, 138.90, {
-			n: [toHarbor, toMountains, toTownCenter],
-		}));
-	}
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

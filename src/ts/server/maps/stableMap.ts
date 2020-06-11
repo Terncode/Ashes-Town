@@ -235,8 +235,8 @@ add(entities.terminalOn (29.5, 43.09));
 add(entities.terminalScan (29.59375, 43.125));
 add(entities.terminalButtons (29.625, 43.125));
 
+add(entities.vendingSparkle (22.46875, 43.5));
 add(entities.vendingSparkle (23.46875, 43.5));
-add(entities.vendingSparkle (24.46875, 43.5));
 add(entities.benchMetal (21.5, 43.5));
 add(entities.benchMetal (21.5, 46.5));
 add(entities.benchMetal (31.5, 43.5));
@@ -422,7 +422,11 @@ add(entities.stableWallMiddleTop (21, 43));
 
 	add(entities.stableDoorBottom (37.5, 34.5));
 
+	add(entities.posterSafeTall (24.96875, 43));
+	add(entities.posterholderSafe (24.96875, 43));
+
 	add(entities.posterHardworkTall (22, 34.041666666666664));
+	add(entities.posterholderwork (22, 34.041666666666664));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');
@@ -457,8 +461,8 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.locker1metal (26.84375, 34.5));
 	add(entities.locker2metal (27.59375, 34.5));
 
-	add(entities.benchMetal2 (24.46875, 34.042));
-	add(entities.benchMetal2 (33.46875, 28.042));
+	add(entities.benchMetal2 (24.46875, 34));
+	add(entities.benchMetal2 (33.46875, 28));
 
 	add(entities.ventFanOn (39.5, 31.042));
 
@@ -480,6 +484,7 @@ add(entities.stableWallMiddleTop (21, 43));
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
+	add(entities.elevatorlamp(19.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 	add(entities.triggerHouseDoor(19.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
@@ -495,8 +500,10 @@ add(entities.stableWallMiddleTop (21, 43));
 		//setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
 
 
-		add(entities.extinguisher1wallmount (16.4375, 36.05));
-		add(entities.extinguisher1wallmount (29.53125, 28.05));
+		add(entities.extinguisher1wallmount (16.4375, 36));
+		add(entities.extinguisher1wallmount (29.53125, 28));
+		add(entities.extinguisher1wallmountGlass (16.4375, 36));
+		add(entities.extinguisher1wallmountGlass (29.53125, 28));
 
 
 	updateMainMapSeason(world.holiday);

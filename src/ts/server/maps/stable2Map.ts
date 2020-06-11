@@ -167,7 +167,11 @@ export function createStable2Map(world: World): ServerMap {
 				point(28, 34),
 				point(29.75, 38.5),
 				point(25, 40.25),
-				point(31.5, 42),
+				point(27.5, 40.5),
+				point(28, 47),
+				point(33, 44.25),
+				point(32.75, 40),
+				point(29.75, 39),
 				point(29.25, 37.5),
 
 				point(34, 30),
@@ -766,16 +770,16 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableDoorBottom(47.5, 37.5));
 
 	//corridor benches
-	add(entities.benchMetal2(48.9375, 32.042));
-	add(entities.benchMetal2(5.9375, 32.042));
-	add(entities.benchMetal2(43.9375, 22.042));
-	add(entities.benchMetal2(48.9375, 22.042));
+	add(entities.benchMetal2(48.9375, 32));
+	add(entities.benchMetal2(5.9375, 32));
+	add(entities.benchMetal2(43.9375, 22));
+	add(entities.benchMetal2(48.9375, 22));
 
 	//things
 	add(entities.stablecafestand1(6.3125, 12.42));
 	add(entities.stablecafestand2(11.125, 10.042));
 	add(entities.stablecafestand3(3.125, 12.25));
-	add(entities.cafestandglass1(6.3125, 12.459));
+	add(entities.cafestandglass1(6.3125, 12.42));
 	add(entities.cafestandglass2(11.125, 10.084));
 	add(entities.radio1tall(6.3125, 12.46));
 
@@ -796,7 +800,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mug1tall(13.65625, 9.8)).interact = give(entities.mug1.type);
 	add(entities.teapot1tall(13.65625, 9.09)).interact = give(entities.teapot1held.type);
 
-	add(entities.radio1tall(9.0625, 4.375));
+	add(entities.radio1tall(8.75, 4.25));
 	add(entities.stableWallSide(3, 4));
 	add(entities.stableWallSide(3, 7));
 	add(entities.stableWallSide(15, 4));
@@ -820,12 +824,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWall(11.5, 10));
 	add(entities.stableWall(14.5, 10));
 
-	add(entities.fridge2clean(3.625, 4.375));
-	add(entities.fridge2clean(4.8125, 4.375));
-	add(entities.fridge2clean(6	, 4.375));
-	add(entities.table1metalstableonly(6.71875, 4.25));
-	add(entities.table1metalstableonly(7.625, 4.25));
-	add(entities.table1metalstableonly(8.53125, 4.25));
+	add(entities.stellar1metal(3.875, 4.542));
+	add(entities.fridge2clean(5.15625, 4.375));
+	add(entities.fridge2clean(6.375, 4.375));
+	add(entities.fridge2clean(7.59375, 4.375));
+	add(entities.table1metalstableonly(8.4375, 4.25));
 	add(entities.microwaveTall(14.375, 4.5));
 	add(entities.oven(10.40625, 4.09));
 	add(entities.oven(11.40625, 4.09));
@@ -837,14 +840,15 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.kitchencabinet1(13.40625, 4.09));
 	add(entities.kitchencabinet2(14.375, 4.09));
+	add(entities.knifeTall(13.40625, 4.125)).interact = give(entities.knife.type);
 
 	add(entities.table1metal(11.65625, 8.75));
 	add(entities.table1metal(12.5625, 8.75));
 	add(entities.table1metal(13.46875, 8.75));
 	add(entities.table1metal(14.375, 8.75));
 
-	add(entities.teapot1tall(7.375, 4.3)).interact = give(entities.teapot1held.type);
-	add(entities.mug1tall(7, 4.5)).interact = give(entities.mug1.type);
+	add(entities.teapot1tall(9.03125, 4.375)).interact = give(entities.teapot1held.type);
+	add(entities.mug1tall(8.6875, 4.5)).interact = give(entities.mug1.type);
 
 	add(entities.neon1(5, 4.125));
 	add(entities.neon1(9, 4.125));
@@ -877,14 +881,19 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal(23, 41.125));
 	add(entities.table2metal(24.5, 41));
 	add(entities.benchMetal(26, 41.125));
+	add(entities.benchMetal2(24.5, 40.25));
+	add(entities.benchMetal2(24.5, 43.625));
 
 	add(entities.benchMetal(29, 41.125));
 	add(entities.table2metal(30.5, 41));
 	add(entities.benchMetal(32, 41.125));
+	add(entities.benchMetal2(30.5, 43.625));
+	add(entities.retrotvsquare(30.5, 41.125));
+	add(entities.retrotvsquarenoise(30.5, 41.125));
 
 	//living quarters
 	//left room
-	add(entities.benchMetal2(35.40625, 38.042));
+	add(entities.benchMetal2(35.40625, 38));
 	add(entities.bedLeft(35.34375, 39.5));
 	add(entities.bedLeft(35.34375, 41.5));
 	add(entities.bedLeft(35.34375, 43.5));
@@ -894,7 +903,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bedRight(41.6875, 43.5));
 	add(entities.bedRight(41.6875, 45.5));
 //right room
-	add(entities.benchMetal2(44.40625, 38.042));
+	add(entities.benchMetal2(44.40625, 38));
 	add(entities.bedLeft(44.34375, 39.5));
 	add(entities.bedLeft(44.34375, 41.5));
 	add(entities.bedLeft(44.34375, 43.5));
@@ -958,9 +967,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablecagenew1(40.97, 12));
 	add(entities.stablecagenew1(43.3125, 12));
 
-	add(entities.stableWallMiddleCenterBottomNoCollider(39.21875, 12));
-	add(entities.stableWallMiddleCenterBottomNoCollider(41.5625, 12));
-	add(entities.stableWallMiddleCenterBottomNoCollider(43.90625, 12));
+	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(39.21875, 12));
+	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(41.5625, 12));
+	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(43.90625, 12));
 
 	add(entities.stableWallMiddleTop(39.34375, 10));
 	add(entities.stableWallMiddleTop(41.6875, 10));
@@ -972,6 +981,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSideNoCollider(39.34375, 10.59));
 	add(entities.stableWallSideNoCollider(41.6875, 10.59));
 	add(entities.stableWallSideNoCollider(44.03125, 10.59));
+	add(entities.stableWallSideNoCollider(39.34375, 11));
+	add(entities.stableWallSideNoCollider(39.34375, 11.625));
+	add(entities.stableWallSideNoCollider(41.6875, 11));
+	add(entities.stableWallSideNoCollider(41.6875, 11.625));
+	add(entities.stableWallSideNoCollider(44.03125, 11));
+	add(entities.stableWallSideNoCollider(44.03125, 11.625));
 	
 
 	add(entities.wallsweapons2(48.40625, 10.083333333333334)).interact = give(entities.baton.type);
@@ -1061,11 +1076,16 @@ export function createStable2Map(world: World): ServerMap {
 	
 	
 	//extinguishers
-	add(entities.extinguisher1wallmount(7.46875, 22.05)).interact = give(entities.extinguisher1held.type);
-	add(entities.extinguisher1wallmount(44.53125, 10.05)).interact = give(entities.extinguisher1held.type);
-	add(entities.extinguisher1wallmount(12.46875, 10.05)).interact = give(entities.extinguisher1held.type);
-	add(entities.extinguisher1wallmount(6.46875, 10.09)).interact = give(entities.extinguisher1held.type);
-	add(entities.extinguisher1wallmount(35.53125, 32.05)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(7.46875, 22)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(37.5625, 16)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(12.46875, 10)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(6.46875, 10)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(35.53125, 32)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmountGlass(7.46875, 22));
+	add(entities.extinguisher1wallmountGlass(37.5625, 16));
+	add(entities.extinguisher1wallmountGlass(12.46875, 10));
+	add(entities.extinguisher1wallmountGlass(6.46875, 10));
+	add(entities.extinguisher1wallmountGlass(35.53125, 32));
 
 	
 	//intercoms
@@ -1109,36 +1129,38 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pipe(3.4375, 32.041666666666664));
 	add(entities.pipe(25.78125, 38.208333333333336));
 
+	add(entities.stellar1metal(31.0625, 10.625));
+	add(entities.ducttapeTall1 (30.59375, 10.625)).interact = give(entities.ducttape.type);
+	add(entities.blowtorchTall (31.375, 10.75)).interact = give(entities.blowtorch.type);
+	add(entities.bucketwater (32.5625, 10.5));
+	add(entities.broomstanding (32.28125, 10.125));
 	//cages
-	add(entities.cage1(31, 11));
-	add(entities.cage1top(31, 11.416666666666666));
-	add(entities.cage1(32, 10.25));
-	add(entities.cage1top(32, 10.666666666666666));
+	add(entities.cage1(34.4375, 11.25));
+	add(entities.cage1top(34.4375, 11.875));
 	add(entities.cage1(36, 16));
-	add(entities.cage1top(36, 16.416666666666668));
+	add(entities.cage1top(36, 16.625));
 	add(entities.cage2new(30.75, 14.75));
 	add(entities.cage2newtop(30.75, 15.6666666666667));
 
 	//lights
 	add(entities.neon1(6, 10.125));
-	add(entities.neon1(15, 10.125));
+	//add(entities.neon1(15, 10.125));
 	add(entities.neon1(16.5, 38.125));
 	add(entities.neon1(17, 32.041666666666664));
 	add(entities.neon1(23.5, 38.125));
-	add(entities.neon1(27.5, 32.041666666666664));
 	add(entities.neon1(31.5, 38.125));
 	add(entities.neon1(37, 22.125));
-	add(entities.neon1(38, 32.041666666666664));
+	//add(entities.neon1(38, 32.041666666666664));
 	add(entities.neon1(38.5, 38.125));
 
 	add(entities.neon2(38.0625, 11.042));
 	add(entities.neon3(42.8125, 11.042));
 
-	add(entities.neon1(44, 22.125));
+	//add(entities.neon1(44, 22.125));
 	add(entities.neon1(47.5, 38.125));
-	add(entities.neon1(49, 32.041666666666664));
+	//add(entities.neon1(49, 32.041666666666664));
 	add(entities.neon1(48.5625, 10.125));
-	add(entities.neon1(6, 32.041666666666664));
+	//add(entities.neon1(6, 32.041666666666664));
 	add(entities.neon1(7, 22.125));
 	add(entities.neon1(7.5, 38.125));
 	add(entities.neon1(16.5, 22.125));
@@ -1148,7 +1170,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neon2(4.0625, 16));
 	add(entities.neon2(4.0625, 43));
 	add(entities.neon2(44.0625, 43));
-	add(entities.neon3(11.78125, 43));
+	add(entities.neon3(11.78125, 42));
 	add(entities.neon3(19.78125, 43));
 	add(entities.neon3(41.78125, 43));
 	add(entities.neon3(50.78125, 43));
@@ -1185,13 +1207,28 @@ export function createStable2Map(world: World): ServerMap {
 
 	//posters
 	add(entities.posterPeaceTall(38, 32.042));
+	add(entities.posterholder(38, 32.042));
+
 	add(entities.posterVictoryTall(32.78125, 10.042));
+
+
 	add(entities.posterPinkieTall(6, 32.042));
+	add(entities.posterholder(6, 32.042));
+
 	add(entities.posterHardworkTall(18.5, 22.042));
+	add(entities.posterholderwork(18.5, 22.042));
+
 	add(entities.posterHardworkTall(15, 10.042));
+	add(entities.posterholderwork(15, 10.042));
+
 	add(entities.posterVictory2Tall(46.90625, 17.084));
+
+
 	add(entities.posterTwilightTall(49, 32.042));
-	add(entities.posterSafeTall(44, 22.042));
+	add(entities.posterholder(49, 32.042));
+
+	add(entities.posterSafeTall(44, 22));
+	add(entities.posterholderSafe(44, 22));
 
 	//signs
 	add(entities.stabletec(19.5, 10.041666666666666));
@@ -1199,9 +1236,9 @@ export function createStable2Map(world: World): ServerMap {
 
 
 	//trash bin
-	add(entities.trashbin1(3.75, 32.125));
-	add(entities.trashbin1(24.59375, 10.125));
-	add(entities.trashbin1(33.8125, 10.125));
+	add(entities.trashbin3b(3.78125, 32.5));
+	add(entities.trashbin3b(51.40625, 32.5));
+	add(entities.trashbin3b(24.53125, 10.375));
 
 	//elevator
 	add(entities.elevatorFloor(27.5, 29.75));
@@ -1209,6 +1246,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
+	add(entities.elevatorlamp(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//trigger = (_, client) => world.kick(client, 'unstuck');

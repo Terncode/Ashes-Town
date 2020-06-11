@@ -46,6 +46,7 @@ import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
 import { createCopyMainMap } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
+import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
@@ -982,6 +983,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'sewers':
 				map = createSewersMap(world);
 				break;
+				case 'mischouseinterior1':
+					map = createHouseInterior1(world);
+					break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
 			}
