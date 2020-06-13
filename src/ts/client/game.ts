@@ -28,7 +28,8 @@ import {
 	getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity,
 	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
 	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
-	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire
+	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
+	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4
 } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
@@ -1884,10 +1885,22 @@ export class PonyTownGame implements Game {
 				case utilitywire2.type:
 				case utilitywire3.type:
 				case utilitywire4.type:
+				case utilitywiredown.type:
+				case utilitywiredownfix.type:
 				case utilitywireshadow1.type:
 				case utilitywireshadow2.type:
 				case utilitywireshadow3.type:
 				case spritebot.type:
+				case clover1.type:
+				case clover2.type:
+				case clover3.type:
+				case clover4.type:
+				case cloverPatch3.type:
+				case cloverPatch4.type:
+				case cloverPatch5.type:
+				case cloverPatch6.type:
+				case cloverPatch7.type:
+					
 					return false;
 			}
 			return !WEATHER_ENTITIES.includes(e.type);
