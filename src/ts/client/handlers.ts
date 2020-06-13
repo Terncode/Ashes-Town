@@ -91,7 +91,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 	const filteredName = filterEntityName(game, name, filterName);
 	const entity = findEntityByIdInGame(game, id);
-
 	if (entity) {
 		const isPlayer = id === game.playerId;
 
@@ -734,7 +733,10 @@ function createEntityOrPony(
 		if (name) {
 			entity.name = name;
 		}
-
+		if (options.ownership) {
+			if (!entity.options) entity.options = {};
+			entity.options.ownership = options.ownership;
+		}
 		return entity;
 	}
 }
@@ -744,9 +746,6 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 
 	if (isPony(entity) && 'hold' in options) {
 		updatePonyHold(entity, game);
-	}
-	if (isPony(entity) && entity.tag && !options.tag) {
-		entity.tag = options.tag;
 	}
 }
 

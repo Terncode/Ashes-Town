@@ -6,7 +6,7 @@ import {
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, TILE_CHANGE_RANGE, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC } from '../common/utils';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings } from './serverInterfaces';
@@ -293,6 +293,13 @@ export class ServerActions implements IServerActions, SocketServer {
 					entity && hasFlag(entity.state, EntityState.Editable) && this.pony.options!.hold === entities.broom.type &&
 					this.map.regions.some(r => includes(r.entities, entity))
 				) {
+					if (entity.options && entity.options.ownership) {
+						if (entity.options.ownership === this.account.id) {
+							removeItem(this.client.placedEntities, entity);
+							this.world.removeEntity(entity, this.map);
+						}
+						return;
+					}
 					if (this.isHouseLocked()) {
 						saySystem(this.client, `House is locked`);
 					} else {
@@ -373,6 +380,8 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				const entity = createAnEntity(type, 0, x, y, {}, mockPaletteManager, this.world);
 				entity.state |= EntityState.Editable;
+				if (!entity.options) entity.options = {};
+				entity.options.ownership = this.client.accountId;
 				this.world.addEntity(entity, this.map);
 				this.client.placedEntities.push(entity);
 

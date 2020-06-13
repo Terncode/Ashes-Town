@@ -206,6 +206,10 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	updatePony(client.pony, client.account, client.character);
 	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));
 	const options = client.pony.options as PonyOptions;
+	if (!options.tag) {
+		options.tag = undefined;
+	}
+
 	options.expr = encodeExpression(undefined);
 	client.pony.state &= ~EntityState.Magic;
 	pushUpdateEntity({

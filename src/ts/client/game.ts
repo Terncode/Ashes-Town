@@ -18,13 +18,18 @@ import {
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, getTile,
-	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, isOnPlaceableGround, findEntitiesByCords, findEntityByCords
+	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, isOnPlaceableGround, findEntitiesByCords
 } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import { getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity, saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff } from '../common/entities';
+import {
+	getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity,
+	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
+	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
+	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire
+} from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -1020,10 +1025,16 @@ export class PonyTownGame implements Game {
 				if (BETA && this.editor.draggingEntities) {
 					editorDragEntities(this, hover, input.isPressed(Key.MOUSE_BUTTON2));
 				}
-				if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
+				if (editableEntities || editableEntitiesFire) {
 					if (player.hold === removeEntitiesTool.type) {
-						this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
-					} else if (player.hold === placeEntitiesTool.type) {
+						if (editableEntities) {
+							this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
+						} else {
+							this.highlightEntity = pickEntities(this.map, hover, true, false).find(e => {
+								return this.model && this.model.account && e.options && e.options.ownership !== this.model.account.id;
+							});
+							}
+					} else if (player.hold === placeEntitiesTool.type && !editableEntitiesFire) {
 						if (!isOutsideMap(hover.x, hover.y, this.map)) {
 							const { type } = placeableEntities[this.placeEntity];
 							let { x, y } = hover;
@@ -1052,14 +1063,15 @@ export class PonyTownGame implements Game {
 				}
 
 				if (input.wasPressed(Key.MOUSE_BUTTON1) || input.wasPressed(Key.TOUCH_CLICK)) {
-					const pickedEntities = pickEntities(this.map, hover, shift, this.mod);
+					const pickedEntities = pickEntities(this.map, hover, shift, this.mod)
+						.filter(e => !(e.type === campfireOn.type || e.type === campfireOff.type));
 					const pickedEntity = pickedEntities[(pickedEntities.indexOf(this.selected!) + 1) % pickedEntities.length];
 					const holdingRemoveTool = player.hold === removeEntitiesTool.type;
 					const holdingPlaceTool = player.hold === placeEntitiesTool.type;
 					const holdingCampfireTool = player.hold === placeCampfireTool.type;
 					const editableMap = hasFlag(this.map.flags, MapFlags.EditableEntities);
 					const editableCampfire = hasFlag(this.map.flags, MapFlags.EditableEntitiesFire);
-					const holdingTool = holdingRemoveTool || holdingPlaceTool /*|| holdingCampfireTool*/;
+					const holdingTool = holdingRemoveTool || holdingPlaceTool || holdingCampfireTool;
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
@@ -1086,10 +1098,7 @@ export class PonyTownGame implements Game {
 						server.changeTile(x, y, houseTiles[this.placeTile].type);
 					} else if (player.hold === toggleWallsTool.type && hasFlag(this.map.flags, MapFlags.EditableWalls)) {
 						toggleWall(this, hover);
-					} else if (holdingRemoveTool && this.highlightEntity && editableMap) {
-						const id = this.highlightEntity.id;
-						this.send(server => server.actionParam(Action.RemoveEntity, id));
-					} else if (holdingRemoveTool && this.highlightEntity && editableCampfire) {
+					} else if (holdingRemoveTool && this.highlightEntity && (editableMap || editableCampfire)) {
 						const id = this.highlightEntity.id;
 						this.send(server => server.actionParam(Action.RemoveEntity, id));
 					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
@@ -1097,7 +1106,6 @@ export class PonyTownGame implements Game {
 						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
 					} else if (holdingCampfireTool && this.highlightEntity && (editableCampfire || editableMap)) {
 						const { x, y, type } = this.highlightEntity;
-
 						if (editableCampfire && this.canPlaceFireEntity(x, y)) {
 							this.send(server => server.actionParam(Action.PlaceFireEntity, { x, y, type }));
 						} else if (editableMap) {
@@ -1862,14 +1870,36 @@ export class PonyTownGame implements Game {
 	private canPlaceFireEntity(x: number, y: number) {
 		const placementRange = 10;
 		if (!this.player) return false;
+		if (!this.model.account) return false;
+		const accountId = this.model.account.id;
 		if (this.player.x + placementRange < x || this.player.x - placementRange > x || this.player.y + placementRange < y || this.player.y - placementRange > y) return false;
 
+		const distanceBetweenEntities = 0.5;
+		const foundEntities = findEntitiesByCords(this.map, x, y, distanceBetweenEntities).filter(e => {
+			if (e.options && e.options.ownership && this.model.account && e.options.ownership === this.model.account.id) return false;
 
-		const distanceBetweenEntities = 0.7;
-		const foundEntities = findEntitiesByCords(this.map, x, y, distanceBetweenEntities).filter(e => !WEATHER_ENTITIES.includes(e.type));
-		const distanceBetweenFires = 5;
-		const foundCampFire = findEntityByCords(this.map, x, y, distanceBetweenFires, [campfireOn.type, campfireOff.type]);
-		return !(foundEntities.length || foundCampFire);
+			switch (e.type) {
+				case utilitypole.type:
+				case utilitywire1.type:
+				case utilitywire2.type:
+				case utilitywire3.type:
+				case utilitywire4.type:
+				case utilitywireshadow1.type:
+				case utilitywireshadow2.type:
+				case utilitywireshadow3.type:
+				case spritebot.type:
+					return false;
+			}
+			return !WEATHER_ENTITIES.includes(e.type);
+		});
+
+		const distanceBetweenFires = 3;
+		const foundCampFires = findEntitiesByCords(this.map, x, y, distanceBetweenFires, [campfire.type, campfireOn.type, campfireOff.type])
+			.find(e => {
+				if (!e.options) return true;
+				return e.options && e.options.ownership !== accountId;
+			});
+		return !(foundEntities.length || foundCampFires);
 	}
 
 	private announce(announcement: string) {
@@ -1892,6 +1922,7 @@ export class PonyTownGame implements Game {
 		} else {
 			this.placeEntity = (this.placeEntity + 1) % placeableMapEntities.length;
 		}
+		if (!placeableMapEntities[this.placeEntity]) return;
 		const { name } = placeableMapEntities[this.placeEntity];
 		const total = getSaysTime(name);
 //		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
