@@ -659,7 +659,7 @@ const campfireLightSpriteOn: AnimatedRenderable1 = {
 	frames: sprites.campfirefire_light.frames.slice(1),
 };
 export const campfireOff = doodad(n('campfire-off'), campfireUnlitSprite, campfireDX, campfireDY, 0,
-	campfireCollider);
+	campfireCollider, campfireinteract);
 
 export const campfireOn = registerMix(n('campfire-on'),
 	mixAnimation(campfireSpriteOn, 8, campfireDX, campfireDY, { lightSprite: campfireLightSpriteOn }),
@@ -5019,7 +5019,7 @@ export const npcShadow = registerMix(n('npcShadow'),
 
 
 
-	
+
 
 	export const mm2base = doodad(n('mm2base'), sprites.mainmapHouses2_base, 0, 159, 0);
 	export const mm2base2 = doodad(n('mm2base2'), sprites.mainmapHouses2_base, 0, 159, 1);

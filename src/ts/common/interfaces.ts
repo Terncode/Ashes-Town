@@ -1866,6 +1866,10 @@ export interface PonyEntityOptions {
 	extra?: boolean;
 }
 
+export interface OwnableEntity {
+	ownership?: string;
+}
+
 export interface SpiderEntityOptions {
 	height: number;
 	time: number;
@@ -1888,7 +1892,7 @@ export interface EntityDescriptor {
 }
 
 export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & EntityOptions;
+export type EntityOrPonyOptions = Partial<PonyOptions> & EntityOptions & OwnableEntity;
 
 export interface EntityWorldState {
 	season: Season;
