@@ -3,6 +3,7 @@ import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { TradeItemsData } from '../../../common/interfaces';
+import { SECOND } from '../../../common/constants';
 
 @Component({
 	selector: 'trade-box',
@@ -10,6 +11,7 @@ import { TradeItemsData } from '../../../common/interfaces';
 })
 export class TradeBox implements OnInit, OnDestroy {
 	modalRef?: BsModalRef;
+	private lastOpened = 0;
 	@ViewChild('tradeModal', { static: true }) tradeModal!: TemplateRef<any>;
 	private subscription?: Subscription;
 	constructor(
@@ -19,7 +21,11 @@ export class TradeBox implements OnInit, OnDestroy {
 	}
 	ngOnInit() {
 		this.subscription = this.game.onTradeInterface.subscribe(tradeItemsData => {
-			this.openModal(tradeItemsData);
+			const now = Date.now();
+			if (this.lastOpened + SECOND * 5 < now) {
+				this.openModal(tradeItemsData);
+				this.lastOpened = now;
+			}
 		});
 	}
 	ngOnDestroy() {
