@@ -1521,109 +1521,109 @@ export function createCopyMainMap(world: World): ServerMap {
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
 	const cargo = (x: number, y: number, red = true, door:number, tall = false, backdoor:number) => {
-		if (red == true && tall == false) {
+		if (red && !tall) {
 		add(entities.cargotopA(x, y));
 		add(entities.cargobottomA(x, y - 3.041));
 		}
-		if (red == false && tall == false) {
+		if (!red && !tall) {
 			add(entities.cargotopB(x, y));
 			add(entities.cargobottomB(x, y - 3.041));
 		}
-		if (red == true && tall == true) {
+		if (red && tall) {
 			add(entities.cargotopATall(x, y));
 			add(entities.cargobottomATall(x, y));
 			}
-		if (red == false && tall == true) {
+		if (!red && tall) {
 				add(entities.cargotopBTall(x, y));
 				add(entities.cargobottomBTall(x, y));
 			}
 			//door 1 = no door, door 2 = closed doors, door 3 = open doors
-		if (door == 1 && red && tall == false) {
+		if (door === 1 && red && !tall) {
 			add(entities.cargonodoorleftA(x, y));
 			add(entities.cargonodoorrightA(x, y));
 		}
-		if (door == 1 && red == false && tall == false) {
+		if (door === 1 && !red && !tall) {
 			add(entities.cargonodoorleftB(x, y));
 			add(entities.cargonodoorrightB(x, y));
 		}
-		if (door == 2 && red && tall == false) {
+		if (door === 2 && red && !tall) {
 			add(entities.cargodoorleftA(x, y));
 			add(entities.cargodoorrightA(x, y));
 		}
-		if (door == 2 && red == false && tall == false) {
+		if (door === 2 && !red && !tall) {
 			add(entities.cargodoorleftB(x, y));
 			add(entities.cargodoorrightB(x, y));
 		}
-		if (door == 3 && red && tall == false) {
+		if (door === 3 && red && !tall) {
 			add(entities.cargodoor2leftA(x, y));
 			add(entities.cargodoor2rightA(x, y));
 		}
-		if (door == 3 && red == false && tall == false) {
+		if (door === 3 && !red && !tall) {
 			add(entities.cargodoor2leftB(x, y));
 			add(entities.cargodoor2rightB(x, y));
 		}
-		if (door == 1 && red && tall == true) {
+		if (door === 1 && red && tall) {
 			add(entities.cargonodoorleftATall(x, y));
 			add(entities.cargonodoorrightATall(x, y));
 		}
-		if (door == 1 && red == false && tall == true) {
+		if (door === 1 && !red && tall) {
 			add(entities.cargonodoorleftBTall(x, y));
 			add(entities.cargonodoorrightBTall(x, y));
 		}
-		if (door == 2 && red && tall == true) {
+		if (door === 2 && red && tall) {
 			add(entities.cargodoorleftATall(x, y));
 			add(entities.cargodoorrightATall(x, y));
 		}
-		if (door == 2 && red == false && tall == true) {
+		if (door === 2 && !red && tall) {
 			add(entities.cargodoorleftBTall(x, y));
 			add(entities.cargodoorrightBTall(x, y));
 		}
-		if (door == 3 && red && tall == true) {
+		if (door === 3 && red && tall) {
 			add(entities.cargodoor2leftATall(x, y));
 			add(entities.cargodoor2rightATall(x, y));
 		}
-		if (door == 3 && red == false && tall == true) {
+		if (door === 3 && !red  && tall ) {
 			add(entities.cargodoor2leftBTall(x, y));
 			add(entities.cargodoor2rightBTall(x, y));
 		}
 
-		if (red && tall == false && backdoor == 2) {
+		if (red && !tall && backdoor === 2) {
 			add(entities.cargodoorleftA(x, y - 3.125));
 			add(entities.cargodoorrightA(x, y - 3.125));
 		}
-		if ( red == false && tall == false && backdoor == 2) {
+		if ( !red && !tall && backdoor === 2) {
 			add(entities.cargodoorleftB(x, y - 3.125));
 			add(entities.cargodoorrightB(x, y - 3.125));
 		}
-		if (red && tall == false && backdoor == 3) {
+		if (red && !tall && backdoor === 3) {
 			add(entities.cargodoor2leftA(x, y - 3.125));
 			add(entities.cargodoor2rightA(x, y - 3.125));
 		}
-		if (red == false && tall == false && backdoor == 3) {
+		if (!red && !tall && backdoor === 3) {
 			add(entities.cargodoor2leftB(x, y - 3.125));
 			add(entities.cargodoor2rightB(x, y - 3.125));
 		}
-		if (red && tall == true && backdoor == 1) {
+		if (red && tall && backdoor === 1) {
 			add(entities.cargonodoorleftA(x, y));
 			add(entities.cargonodoorrightA(x, y));
 		}
-		if (red == false && tall == true && backdoor == 1) {
+		if (!red && tall && backdoor === 1) {
 			add(entities.cargonodoorleftB(x, y));
 			add(entities.cargonodoorrightB(x, y));
 		}
-		if (red && tall == true && backdoor == 2) {
+		if (red && tall && backdoor === 2) {
 			add(entities.cargodoorleftATall(x, y - 3.125));
 			add(entities.cargodoorrightATall(x, y - 3.125));
 		}
-		if (red == false && tall == true && backdoor == 2) {
+		if (!red && tall && backdoor === 2) {
 			add(entities.cargodoorleftBTall(x, y - 3.125));
 			add(entities.cargodoorrightBTall(x, y - 3.125));
 		}
-		if (red && tall == true && backdoor == 3) {
+		if (red && tall && backdoor === 3) {
 			add(entities.cargodoor2leftATall(x, y - 3.125));
 			add(entities.cargodoor2rightATall(x, y - 3.125));
 		}
-		if (red == false && tall == true && backdoor == 3) {
+		if (!red && tall && backdoor === 3) {
 			add(entities.cargodoor2leftBTall(x, y - 3.125));
 			add(entities.cargodoor2rightBTall(x, y - 3.125));
 		}
@@ -1636,25 +1636,25 @@ export function createCopyMainMap(world: World): ServerMap {
 	cargo(73, 72, true, 3, true, 0);
 
 	const cargoH = (x: number, y: number, red = true, tall = false) => {
-		if (red == true && tall == false) {
+		if (red && !tall) {
 			add(entities.cargomidleftA (x, y));
 			add(entities.cargomidmidA  (x + 1.28125, y));
 			add(entities.cargomidmidA  (x + 2.53125, y));
 			add(entities.cargomidrightA  (x + 3.78125, y));
 		}
-		if (red == false && tall == false) {
+		if (!red && !tall) {
 			add(entities.cargomidleftB (x, y));
 			add(entities.cargomidmidB  (x + 1.28125, y));
 			add(entities.cargomidmidB  (x + 1.28125*2, y));
 			add(entities.cargomidrightB  (x + 3.78125, y));
 		}
-		if (red == true && tall == true) {
+		if (red && tall ) {
 			add(entities.cargomidleftATall (x, y));
 			add(entities.cargomidmidATall  (x + 1.28125, y));
 			add(entities.cargomidmidATall  (x + 1.28125*2, y));
 			add(entities.cargomidrightATall  (x + 3.78125, y));
 			}
-		if (red == false && tall == true) {
+		if (!red && tall) {
 			add(entities.cargomidleftBTall (x, y));
 			add(entities.cargomidmidBTall  (x + 1.28125, y));
 			add(entities.cargomidmidBTall  (x + 1.28125*2, y));
@@ -1935,7 +1935,7 @@ stablewalltest2(34, 86, 10);
 	add(entities.woodenpalette3(45, 142));
 	add(entities.lamptest(50, 142));
 	add(entities.brick(51, 142));
-	
+
 
 	const f1 = 140;
 	const f2 = 2.5;
