@@ -85,7 +85,7 @@ const enum TileTypeNumber {
 	SewerWater = 15,
 	SaloonWood = 16,
 	Grass2 = 17,
-	Boat = 18, 
+	Boat = 18,
 	TiledFloor = 19,
 	TiledFloorRed = 20,
 	TiledFloorBlue = 21,
@@ -453,7 +453,7 @@ function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Concrete;
 		case TileType.SewerWater:
 			return TileTypeNumber.SewerWater;
-    	case TileType.SaloonWood:
+		case TileType.SaloonWood:
 				return TileTypeNumber.SaloonWood;
 		case TileType.ElevatedSaloonWood:
 			return TileTypeNumber.SaloonWood;

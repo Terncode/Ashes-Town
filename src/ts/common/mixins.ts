@@ -722,11 +722,11 @@ export function mixLight(color: number, dx: number, dy: number, w: number, h: nu
 }
 
 export interface Light {
-    color: number;
-    dx: number;
-    dy: number;
-    w: number;
-    h: number;
+	color: number;
+	dx: number;
+	dy: number;
+	w: number;
+	h: number;
 }
 
 export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: number): MixinEntity {
@@ -751,50 +751,50 @@ export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: nu
 }
 
 //function getLightsBounds(lights: Light[], scale: number) {
-//    const bounds = rect(0, 0, 0, 0);
+//	const bounds = rect(0, 0, 0, 0);
 //
-//    for (const light of lights) {
-//        addRect(bounds,
-//            rect(-(light.dx + light.w * scale * 0.5),
-//                -(light.dy + light.h * scale * 0.5),
-//                light.w * scale,
-//                light.h * scale));
-//    }
+//	for (const light of lights) {
+//		addRect(bounds,
+//			rect(-(light.dx + light.w * scale * 0.5),
+//				-(light.dy + light.h * scale * 0.5),
+//				light.w * scale,
+//				light.h * scale));
+//	}
 //
-//    return bounds;
+//	return bounds;
 //}
 //
 //export function mixLights(...list: Light[]): MixinEntity {
-//    return base => {
-//        if (TOOLS) {
-//            base.__lights = list;
-//        }
-//        if (!SERVER || TESTS) {
-//            base.lightOn = true;
-//            //base.lightColor = color;
-//            base.lightScale = 1;
-//            base.lightTarget = 1;
-//            base.lightScaleAdjust = 1;
-//            base.lightBounds = getLightsBounds(list, LIGHT_VOLUME_SCALE * 2);
-//            base.drawLight = function (batch: SpriteBatch) {
-//                if (!this.lightOn)
-//                    return;
+//	return base => {
+//		if (TOOLS) {
+//			base.__lights = list;
+//		}
+//		if (!SERVER || TESTS) {
+//			base.lightOn = true;
+//			//base.lightColor = color;
+//			base.lightScale = 1;
+//			base.lightTarget = 1;
+//			base.lightScaleAdjust = 1;
+//			base.lightBounds = getLightsBounds(list, LIGHT_VOLUME_SCALE * 2);
+//			base.drawLight = function (batch: SpriteBatch) {
+//				if (!this.lightOn)
+//					return;
 //
-//                const scale = LIGHT_VOLUME_SCALE * base.lightScale! * base.lightScaleAdjust!;
-//                const screenX = (this.x * tileWidth) | 0;
-//                const screenY = (this.y * tileHeight - this.z * tileElevation) | 0;
-//                base.lightBounds = getLightsBounds(list, scale);
+//				const scale = LIGHT_VOLUME_SCALE * base.lightScale! * base.lightScaleAdjust!;
+//				const screenX = (this.x * tileWidth) | 0;
+//				const screenY = (this.y * tileHeight - this.z * tileElevation) | 0;
+//				base.lightBounds = getLightsBounds(list, scale);
 //
-//                for (const light of list) {
-//                    const width = light.w * scale;
-//                    const height = light.h * scale;
-//                    const color = light.color;
+//				for (const light of list) {
+//					const width = light.w * scale;
+//					const height = light.h * scale;
+//					const color = light.color;
 //
-//                    batch.drawImage(color, -1, -1, 2, 2, screenX - (light.dx + width * 0.5), screenY - (light.dy + height * 0.5), width, height);
-//               }
-//            };
-//        }
-//    };
+//					batch.drawImage(color, -1, -1, 2, 2, screenX - (light.dx + width * 0.5), screenY - (light.dy + height * 0.5), width, height);
+//			   }
+//			};
+//		}
+//	};
 //}
 
 export function mixDrawRain(): MixinEntity {

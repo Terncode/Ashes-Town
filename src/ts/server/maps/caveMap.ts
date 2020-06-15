@@ -46,7 +46,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	function removeSeasonalObjects(world: World, map: ServerMap) {
 		const remove: ServerEntity[] = [];
-	
+
 		for (const region of map.regions) {
 			for (const entity of region.entities) {
 				if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
@@ -54,7 +54,7 @@ export function createCaveMap(world: World): ServerMap {
 				}
 			}
 		}
-	
+
 		for (const entity of remove) {
 			world.removeEntity(entity, map);
 		}
@@ -581,7 +581,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterLightSmall(33.84375, 9.583333333333334));
 	add(entities.waterLight(46.9375, 11.041666666666666));
 	add(entities.waterLight(47.71875, 11.916666666666666));
-	add(entities.waterLight(45.96875,14.875));
+	add(entities.waterLight(45.96875, 14.875));
 	add(entities.waterLight(45.375, 13.5));
 	add(entities.waterLight(44.90625, 11.958333333333334));
 	add(entities.waterLightSmall(43.90625, 12.541666666666666));
@@ -597,7 +597,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterLight(8, 27.083333333333332));
 	add(entities.waterLight(48.84375, 16.2916666666667));
 	add(entities.waterLight(49.875, 16.875));
-
 
 
 	// small crypt
@@ -690,16 +689,16 @@ export function createCaveMap(world: World): ServerMap {
 			holdItem(client.pony, entities.lanternOn.type);
 		}
 	};
-	
+
 	function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		const isHalloween = holiday === Holiday.Halloween;
-	
+
 		function add(entity: ServerEntity) {
 			entity.serverFlags! |= ServerFlags.Seasonal;
 			return world.addEntity(entity, map);
 		}
 
-		if(isHalloween) {
+		if (isHalloween) {
 			add(entities.deadPony(13.6875, 3.33333333333333));
 			add(entities.bloodwall4(11.75, 3.29166666666667));
 			add(entities.bloodfloor2(11.5, 3.16666666666667));
@@ -714,15 +713,15 @@ export function createCaveMap(world: World): ServerMap {
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
-	
+
 		let delay = 5;
-	
+
 		entity.serverUpdate = delta => {
 			delay -= delta;
-	
+
 			if (delay < 0) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
 					delay = random(1, 3, true);
@@ -921,7 +920,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.stalactite3(7, 9));
 	add(entities.stalactite2(7.4375, 8.75));
-	
+
 	add(entities.stalactite3(17.06, 20.79));
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));

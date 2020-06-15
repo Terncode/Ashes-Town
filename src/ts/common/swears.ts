@@ -187,7 +187,7 @@ function createBadWords(fast: boolean) {
 
 	const badWordsForeign = [
 		// romanian
-	
+
 		// polish
 		'huj ?pizda', // dick cunt
 		`pi[z*]d[${ą}${ă}${ę}y]`, // cunt (also romanian)

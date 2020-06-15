@@ -173,9 +173,6 @@ export const OGCONTRIBUTORS: OGContributors[] = [
 ];
 
 
-
-
-
 export const ARTISTS: Contributors[] = [
 	{
 		group: 'Artists',

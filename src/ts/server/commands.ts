@@ -232,9 +232,9 @@ export function createCommands(world: World): Command[] {
 			execAction(client, Action.DropToy, settings);
 		}),
 		command(['open'], '/open - open gift', '', ({ }, client) => {
-		 	openGift(client);
-		 }),
-		 command(['pop'], '/pop - pop confetti', '', ({ }, client) => {
+			openGift(client);
+		}),
+		command(['pop'], '/pop - pop confetti', '', ({ }, client) => {
 			shootConfetti(client);
 		}),
 
@@ -451,7 +451,7 @@ export function createCommands(world: World): Command[] {
 //command(['afk'], '', '', ({ }, { pony }, message) => playerAFK(pony, message)),
 
 command(['give'], '/give <name> - hold item', '', ({ }, client, message) => {
-switch(message) {
+switch (message) {
 	//food
 	case 'apple': saySystem(client, 'Apple'); holdItem(client.pony, getEntityType('apple')); break;
 	case 'apple2': saySystem(client, 'Green apple'); holdItem(client.pony, getEntityType('apple-green')); break;
@@ -491,7 +491,7 @@ switch(message) {
 	case 'cookie': saySystem(client, 'Cookie (1)'); holdItem(client.pony, getEntityType('cookie')); break;
 	case 'cookie2': saySystem(client, 'Cookie (2)'); holdItem(client.pony, getEntityType('cookie-pony')); break;
 
-  	//melee weapons
+	//melee weapons
 	case 'baseballbat3': saySystem(client, 'Baseball Bat (old)'); holdItem(client.pony, getEntityType('baseballbat')); break;
 	case 'baseballbat2': saySystem(client, 'Baseball Bat (2)'); holdItem(client.pony, getEntityType('baseballbat1')); break;
 	case 'baseballbat1': saySystem(client, 'Baseball Bat'); holdItem(client.pony, getEntityType('baseballbat2')); break;
@@ -576,14 +576,14 @@ switch(message) {
 	case 'letter': saySystem(client, 'Letter'); holdItem(client.pony, getEntityType('letter')); break;
 	case 'rope': saySystem(client, 'Rope'); holdItem(client.pony, getEntityType('rope')); break;
 
-  	default: throw new UserError('invalid parameter');
-  }
+	default: throw new UserError('invalid parameter');
+	}
 }),
 
 command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, message) => {
-	switch(message) {
-		case 'banhammer':saySystem(client, 'Banhammer'); holdItem(client.pony, getEntityType('banhammer')); break;
-		case 'nvg':saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
+	switch (message) {
+		case 'banhammer': saySystem(client, 'Banhammer'); holdItem(client.pony, getEntityType('banhammer')); break;
+		case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
 		default: throw new UserError('invalid parameter');
 	}
 }),

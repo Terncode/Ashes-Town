@@ -1,4 +1,4 @@
-import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly} from '../client/ponyUtils';
+import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly } from '../client/ponyUtils';
 import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from '../client/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
@@ -411,29 +411,29 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 }
 
 export function flagsToState(state: EntityState, moving: boolean, isSwimming: boolean): AnimatorState<BodyAnimation> {
-    const ponyState = state & EntityState.PonyStateMask;
+	const ponyState = state & EntityState.PonyStateMask;
 
-    if (isSwimming) {
-        return swimming;
-    } else if (moving) {
-        if (ponyState === EntityState.PonyFlying) {
-            return flying;
-        } else {
-            return trotting;
-        }
-    } else {
-        switch (ponyState) {
-            case EntityState.PonyStanding: return standing;
-            case EntityState.PonyWalking: return trotting;
-            case EntityState.PonyTrotting: return trotting;
-            case EntityState.PonySprinting: return trotting;
-            case EntityState.PonySitting: return sitting;
-            case EntityState.PonyLying: return lying;
-            case EntityState.PonyFlying: return hovering;
-            default:
-                throw new Error(`Invalid pony state (${ponyState})`);
-        }
-    }
+	if (isSwimming) {
+		return swimming;
+	} else if (moving) {
+		if (ponyState === EntityState.PonyFlying) {
+			return flying;
+		} else {
+			return trotting;
+		}
+	} else {
+		switch (ponyState) {
+			case EntityState.PonyStanding: return standing;
+			case EntityState.PonyWalking: return trotting;
+			case EntityState.PonyTrotting: return trotting;
+			case EntityState.PonySprinting: return trotting;
+			case EntityState.PonySitting: return sitting;
+			case EntityState.PonyLying: return lying;
+			case EntityState.PonyFlying: return hovering;
+			default:
+				throw new Error(`Invalid pony state (${ponyState})`);
+		}
+	}
 }
 
 export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean) {

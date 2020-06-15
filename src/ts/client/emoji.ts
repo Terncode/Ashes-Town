@@ -111,7 +111,6 @@ export const emojis: Emoji[] = [
 	['🧰', 'toolbox'],
 
 	//new
-	
 	['🌒', 'moon1'],
 	['🌓', 'moon2'],
 	['🌔', 'moon3'],
@@ -140,8 +139,6 @@ export const emojis: Emoji[] = [
 	['🐦', 'griffon', 'gryphon'],
 	['🦗', 'changeling', 'bug'],
 	['🐔', 'wing', 'wings', 'pegasus'],
-	
-	
 
 	// animals
 	['🦋', 'butterfly'],

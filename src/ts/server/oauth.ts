@@ -84,7 +84,7 @@ const providerList: OAuthProviderInfo[] = [
 		strategy: VKontakteStrategy,
 		additionalOptions: {
 			apiVersion: '5.107',
-       }
+		}
 	},
 	{
 		id: 'discord',

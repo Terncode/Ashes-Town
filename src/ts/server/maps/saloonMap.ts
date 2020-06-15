@@ -70,8 +70,6 @@ const wallController = new WallController(world, map, entities.saloonWalls);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 
-
-
 const addInteract = (x: number, y: number) => {
 
 	const drink = add(entities.salooninteractible(x, y));
@@ -178,58 +176,58 @@ const addInteract = (x: number, y: number) => {
 			remove(drink);
 			unholdItem(client.pony);
 		}
-		
-	}
+	};
+
 	bottle1.interact = (_, client) => {
 			remove(bottle1);
 			holdItem(client.pony, entities.bottle1.type);
 			add(drink);
-	}
+	};
 	bottle2.interact = (_, client) => {
 		remove(bottle2);
 		holdItem(client.pony, entities.bottle2.type);
 		add(drink);
-	}
+	};
 	whiskey1.interact = (_, client) => {
 	remove(whiskey1);
 	holdItem(client.pony, entities.whiskey1.type);
 	add(drink);
-	}
+	};
 	vodka1.interact = (_, client) => {
 	remove(vodka1);
 	holdItem(client.pony, entities.vodka1.type);
 	add(drink);
-	}
+	};
 	cola1.interact = (_, client) => {
 	remove(cola1);
 	holdItem(client.pony, entities.sparklecola1.type);
 	add(drink);
-	}
+	};
 	drinkpink1.interact = (_, client) => {
 		remove(drinkpink1);
 		holdItem(client.pony, entities.drinkpink1.type);
 		add(drink);
-	}
+	};
 	drapis1.interact = (_, client) => {
 		remove(drapis1);
 		holdItem(client.pony, entities.drapis1.type);
 		add(drink);
-	}
+	};
 	lemonade2.interact = (_, client) => {
 		remove(lemonade2);
 		holdItem(client.pony, entities.lemonade2.type);
 		add(drink);
-	}
+	};
 	mug1.interact = (_, client) => {
 		remove(mug1);
 		holdItem(client.pony, entities.mug1.type);
 		add(drink);
-	}
+	};
 	lemonade1.interact = (_, client) => {
 		remove(lemonade1);
 		holdItem(client.pony, entities.lemonade1held.type);
 		add(drink);
-	}
+	};
 };
 
 const addInteractTall = (x: number, y: number) => {
@@ -338,57 +336,57 @@ const addInteractTall = (x: number, y: number) => {
 			remove(drink);
 			unholdItem(client.pony);
 		}
-	}
+	};
 	bottle1.interact = (_, client) => {
 		remove(bottle1);
 		holdItem(client.pony, entities.bottle1.type);
 		add(drink);
-	}
+	};
 	bottle2.interact = (_, client) => {
 		remove(bottle2);
 		holdItem(client.pony, entities.bottle2.type);
 		add(drink);
-	}
+	};
 	whiskey1.interact = (_, client) => {
 		remove(whiskey1);
 		holdItem(client.pony, entities.whiskey1.type);
 		add(drink);
-	}
+	};
 	vodka1.interact = (_, client) => {
 		remove(vodka1);
 		holdItem(client.pony, entities.vodka1.type);
 		add(drink);
-	}
+	};
 	cola1.interact = (_, client) => {
 	remove(cola1);
 	holdItem(client.pony, entities.sparklecola1.type);
 	add(drink);
-	}
+	};
 	drinkpink1.interact = (_, client) => {
 		remove(drinkpink1);
 		holdItem(client.pony, entities.drinkpink1.type);
 		add(drink);
-	}
+	};
 	drapis1.interact = (_, client) => {
 		remove(drapis1);
 		holdItem(client.pony, entities.drapis1.type);
 		add(drink);
-	}
+	};
 	lemonade2.interact = (_, client) => {
 		remove(lemonade2);
 		holdItem(client.pony, entities.lemonade2.type);
 		add(drink);
-	}
+	};
 	mug1.interact = (_, client) => {
 		remove(mug1);
 		holdItem(client.pony, entities.mug1.type);
 		add(drink);
-	}
+	};
 	lemonade1.interact = (_, client) => {
 		remove(lemonade1);
 		holdItem(client.pony, entities.lemonade1held.type);
 		add(drink);
-	}
+	};
 };
 addInteractTall(2.5, 5.875);
 addInteractTall(3.5, 5.95833333333333);
@@ -477,7 +475,7 @@ add(entities.mug1tall (9.1875, 3.625)).interact = give(entities.mug1.type);
 	add(entities.poolballx3apurple  (12, 20.375));
 	add(entities.poolballx1bamber  (12.71875, 20.125));
 	add(entities.poolballx2bpink  (12.8125, 21.75));
-	
+
 	//add(entities.jukeboxOn(22.75, 3.75));
 
 	add(entities.saloonstand1(4.71875, 5.75));

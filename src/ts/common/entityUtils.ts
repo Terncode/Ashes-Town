@@ -212,7 +212,7 @@ export function isPonyTrotting(entity: Entity) {
 }
 
 export function isPonySprinting(entity: Entity) {
-    return getPonyState(entity.state) === EntityState.PonySprinting;
+	return getPonyState(entity.state) === EntityState.PonySprinting;
 }
 
 export function isPonySitting(entity: Entity) {

@@ -95,7 +95,7 @@ function addSeasonalObjects(holiday: Holiday) {
 		add(entities.assaultRifle(32, 35.1));
 		add(entities.shells6(19.1875, 34));
 		add(entities.shells7(24.71875, 34.5833333333333));
-	};
+	}
 
 	if (isNewYears) {
 		add(entities.confetti1 (32.65625, 29.083333333333332));
@@ -109,7 +109,7 @@ function addSeasonalObjects(holiday: Holiday) {
 		add(entities.confetti1 (33.28125, 37.166666666666664));
 		add(entities.confetti1 (37.65625, 36.541666666666664));
 	}
-};
+}
 
 function updateMainMapSeason(holiday: Holiday) {
 	removeSeasonalObjects(world, map);
@@ -126,14 +126,14 @@ add(entities.stableWallTopShortLeft (40.5, 45));
 //stable door
 const addStableDoor = (x: number, y: number) => {
 	const entity = add(entities.stableDoor(x, y));
-	const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
-	const light = add(entities.stableDoorLight(x+1.25, y-2.5));
-	const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
+	const light = add(entities.stableDoorLight(x + 1.25, y - 2.5));
+	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
 
-	add(entities.triggerStableDoorTall(x-1.0625, y-0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x+1.15, y-0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x-2.15, y-0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.terminalDoorOff(x-1.1875, y+.041666666666668));
+	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
+	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
+	add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
+	add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
 
 	let boopDelay = 5;
 	let closeDelay = 3;
@@ -172,7 +172,7 @@ const addStableDoor = (x: number, y: number) => {
 			setEntityAnimation(entity, stableDoorAnimation.Closed);
 			lightDelay = 9999;
 		}
-	}
+	};
 };
 addStableDoor(37.5, 35);
 
@@ -225,7 +225,7 @@ addStableDoor(37.5, 35);
 	const addStableDoorOpen = (x: number, y: number) => {
 		const entity = add(entities.stableDoor(x, y));
 	setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Open), 9999);
-				
+
 			};
 	addStableDoorOpen(27.5, 43);
 
@@ -419,7 +419,6 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.stableWallMiddleSideRight (41, 45));
 
 
-
 	add(entities.stableDoorBottom (37.5, 34.5));
 
 	add(entities.posterSafeTall (24.96875, 43));
@@ -436,7 +435,7 @@ add(entities.stableWallMiddleTop (21, 43));
 
 	const boxOfExplosives = add(entities.boxExplosives(40, 40));
 		setEntityName(boxOfExplosives, 'Box of explosives!');
-	
+
 	const boxOfMisc = add(entities.boxMisc(40, 41.5));
 		setEntityName(boxOfMisc, 'Box of items!');
 

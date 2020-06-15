@@ -1900,7 +1900,6 @@ export class PonyTownGame implements Game {
 				case cloverPatch5.type:
 				case cloverPatch6.type:
 				case cloverPatch7.type:
-					
 					return false;
 			}
 			return !WEATHER_ENTITIES.includes(e.type);

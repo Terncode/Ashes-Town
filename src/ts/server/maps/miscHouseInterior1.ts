@@ -91,8 +91,6 @@ const wallController = new WallController(world, map, entities.interiorWalls);
 	wallController.lockOuterWalls = true;
 
 
-
-
 	add(entities.trigger3x1(13, 14)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior1exit');
 
 	if (DEVELOPMENT) {

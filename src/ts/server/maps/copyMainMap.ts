@@ -170,33 +170,33 @@ const addInteract = (x: number, y: number) => {
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
 		}
-	}
+	};
 	bottle1.interact = (_, client) => {
 			remove(bottle1);
 			holdItem(client.pony, entities.bottle1.type);
 			add(drink);
-	}
+	};
 	bottle2.interact = (_, client) => {
 		remove(bottle2);
 		holdItem(client.pony, entities.bottle1.type);
 		add(drink);
-	}
+	};
 	whiskey1.interact = (_, client) => {
 	remove(whiskey1);
 	holdItem(client.pony, entities.whiskey1.type);
 	add(drink);
-	}
+	};
 	vodka1.interact = (_, client) => {
 	remove(vodka1);
 	holdItem(client.pony, entities.vodka1.type);
 	add(drink);
-	}
+	};
 	sparklecola1.interact = (_, client) => {
 	remove(sparklecola1);
 	holdItem(client.pony, entities.sparklecola1.type);
 	add(drink);
-	}
-}
+	};
+};
 addInteract(52.5, 23.25);
 addInteract(52.5, 24.5);
 
@@ -215,7 +215,7 @@ function CHEATER(_: any, client: IClient) {
 
 const addCHEATER = (x: number, y: number) => {
 	add(createSign(x, y, 'MONEY MACHINE GO BRRRRRRRRRR	', CHEATER, entities.signDonate));
-}
+};
 addCHEATER(45, 27);
 
 // function donateCaps(_: any, client: IClient) {
@@ -318,7 +318,6 @@ map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));
 tower(66, 36);
 
 
-
 add(entities.metalsheetA(66.09375, 36.125));
 add(entities.metalsheet1(66.125, 36.125));
 add(entities.metalsheet1(66.40625, 36.125));
@@ -330,7 +329,7 @@ add(entities.metalsheetB(67.8125, 36.125));
 add(entities.collider1x1nofly(67.4375, 35.2916666666667));
 
 
-add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
+add(entities.ladderInteractible(65.15625, 35.5)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
 add(entities.ladderInteractible(65.15625, 32.205)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down');
 
 
@@ -338,37 +337,37 @@ const tent1greenlong = (x: number, y: number) => {
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1(x, y + 0.042));
-	}
+	};
 
 const tent1bluelong = (x: number, y: number) => {
 add(entities.tent1top2(x, y));
 add(entities.tent1back2(x, y - 2.25));
 add(entities.tent1topcut2(x, y + 0.042));
-}
+};
 
 const tent1brownlong = (x: number, y: number) => {
 	add(entities.tent1top3(x, y));
 	add(entities.tent1back3(x, y - 2.25));
 	add(entities.tent1topcut3(x, y + 0.042));
-}
+};
 
 const tent1greenshort = (x: number, y: number) => {
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1a(x, y + 0.042));
-	}
+	};
 
 const tent1blueshort = (x: number, y: number) => {
 add(entities.tent1top2(x, y));
 add(entities.tent1back2(x, y - 2.25));
 add(entities.tent1topcut2a(x, y + 0.042));
-}
+};
 
 const tent1brownshort = (x: number, y: number) => {
 	add(entities.tent1top3(x, y));
 	add(entities.tent1back3(x, y - 2.25));
 	add(entities.tent1topcut3a(x, y + 0.042));
-	}
+	};
 
 tent1greenlong(99, 55);
 tent1bluelong(104, 55);
@@ -378,23 +377,23 @@ tent1blueshort(104, 61);
 tent1brownshort(109, 61);
 
 
-const tent2green = (x:number, y:number) => {
+const tent2green = (x: number, y: number) => {
 add(entities.tent2top1(x, y));
 add(entities.tent2back1(x, y - 3.5));
 add(entities.tent2bottom(x - 0.125, y - 3.625));
-}
+};
 
-const tent2blue = (x:number, y:number) => {
+const tent2blue = (x: number, y: number) => {
 	add(entities.tent2top2(x, y));
 	add(entities.tent2back2(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
-	}
+	};
 
-	const tent2brown = (x:number, y:number) => {
+	const tent2brown = (x: number, y: number) => {
 		add(entities.tent2top3(x, y));
 		add(entities.tent2back3(x, y - 3.5));
 		add(entities.tent2bottom(x - 0.125, y - 3.625));
-		}
+		};
 
 tent2green(99, 68);
 tent2blue(104, 68);
@@ -415,15 +414,13 @@ add(entities.mreboxTall2 (96, 58)).interact = give(entities.mre1.type);
 
 add(entities.ammobox1556white (96.125, 61));
 add(entities.ammobox1556whiteTall2 (96.125, 61));
-add(entities.ammobox1greenTall2 (96.125, 61));;
+add(entities.ammobox1greenTall2 (96.125, 61));
 add(entities.ammobox1greenTall (96.125, 61));
 add(entities.ammobox1green (93.25, 61));
 add(entities.ammobox1brown (94.6875, 61));
-add(entities.ammobox1green (96.125, 61))
+add(entities.ammobox1green (96.125, 61));
 
-add(entities.barrelburied2 (96.125, 67))
-
-
+add(entities.barrelburied2 (96.125, 67));
 
 
 if (world.featureFlags.test) {
@@ -1072,7 +1069,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.woodenfencegap(x + 0.21875, y));
 		add(entities.woodenfence2(x + 0.25, y));
 		add(entities.woodenfencegap(x + 0.46875, y));
-		add(entities.woodenfence3(x +0.5, y));
+		add(entities.woodenfence3(x + 0.5, y));
 		add(entities.woodenfencegap(x + 0.71875, y));
 		add(entities.woodenfencebroken1(x + 0.75, y));
 		add(entities.woodenfencegap(x + 0.96875, y));
@@ -1106,9 +1103,9 @@ export function createCopyMainMap(world: World): ServerMap {
 		const ch2 = 83;
 		const ch3 = 7;
 		add(entities.chemlightBlue(ch1, ch2 + ch3, ));
-		add(entities.chemlightBlue(ch1, ch2 + ch3*2));
-		add(entities.chemlightBlue(ch1, ch2 + ch3*3));
-		add(entities.chemlightBlue(ch1, ch2 + ch3*4));
+		add(entities.chemlightBlue(ch1, ch2 + ch3 * 2));
+		add(entities.chemlightBlue(ch1, ch2 + ch3 * 3));
+		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 
 	add(createBoxOfLanterns(79.84, 29.00));
@@ -1318,8 +1315,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	}
 
 
-
-
 	if (BETA) {
 		const objects = [
 			entities.fence1, entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
@@ -1520,7 +1515,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	const cargo = (x: number, y: number, red = true, door:number, tall = false, backdoor:number) => {
+	const cargo = (x: number, y: number, red = true, door: number, tall = false, backdoor: number) => {
 		if (red && !tall) {
 		add(entities.cargotopA(x, y));
 		add(entities.cargobottomA(x, y - 3.041));
@@ -1645,22 +1640,22 @@ export function createCopyMainMap(world: World): ServerMap {
 		if (!red && !tall) {
 			add(entities.cargomidleftB (x, y));
 			add(entities.cargomidmidB  (x + 1.28125, y));
-			add(entities.cargomidmidB  (x + 1.28125*2, y));
+			add(entities.cargomidmidB  (x + 1.28125 * 2, y));
 			add(entities.cargomidrightB  (x + 3.78125, y));
 		}
 		if (red && tall ) {
 			add(entities.cargomidleftATall (x, y));
 			add(entities.cargomidmidATall  (x + 1.28125, y));
-			add(entities.cargomidmidATall  (x + 1.28125*2, y));
+			add(entities.cargomidmidATall  (x + 1.28125 * 2, y));
 			add(entities.cargomidrightATall  (x + 3.78125, y));
 			}
 		if (!red && tall) {
 			add(entities.cargomidleftBTall (x, y));
 			add(entities.cargomidmidBTall  (x + 1.28125, y));
-			add(entities.cargomidmidBTall  (x + 1.28125*2, y));
+			add(entities.cargomidmidBTall  (x + 1.28125 * 2, y));
 			add(entities.cargomidrightBTall  (x + 3.78125, y));
 		}
-		}
+		};
 		cargoH(13, 65, false, false);
 		cargoH(13, 65, true, true);
 
@@ -1948,8 +1943,8 @@ stablewalltest2(34, 86, 10);
 	add(entities.fencemetalleft(17.375, f1));
 	add(entities.fencemetalcenter1(15.6875 + f2, f1));
 	add(entities.fencemetalcenter2(15.6875 + f2 + f2, f1));
-	add(entities.fencemetalcenter3(15.6875 + f2*3, f1));
-	add(entities.fencemetalcenter3(15.6875 + f2*4, f1));
+	add(entities.fencemetalcenter3(15.6875 + f2 * 3, f1));
+	add(entities.fencemetalcenter3(15.6875 + f2 * 4, f1));
 	add(entities.fencemetalright(28.1875, f1));
 
 	add(entities.buildingCafe(19.5, 128));
@@ -1984,22 +1979,22 @@ stablewalltest2(34, 86, 10);
 add(entities.metalsheetA(m2 - 0.03125, m1));
 add(entities.metalsheet1(m2, m1));
 add(entities.metalsheet1(m2 + m3, m1));
-add(entities.metalsheet1(m2 + m3*2, m1));
-add(entities.metalsheet1(m2 + m3*3, m1));
-add(entities.metalsheet1(m2 + m3*4, m1));
-add(entities.metalsheet1(m2 + m3*5, m1));
-add(entities.metalsheetB(m2 + m3*6, m1));
+add(entities.metalsheet1(m2 + m3 * 2, m1));
+add(entities.metalsheet1(m2 + m3 * 3, m1));
+add(entities.metalsheet1(m2 + m3 * 4, m1));
+add(entities.metalsheet1(m2 + m3 * 5, m1));
+add(entities.metalsheetB(m2 + m3 * 6, m1));
 
 	const cw1 = 32;
 	const cw2 = 2.125;
 	add(entities.concretewallHstart(cw1, 97));
 	add(entities.concretewallH(cw1, 97));
 	add(entities.concretewallH(cw1 + cw2, 97));
-	add(entities.concretewallH(cw1 +cw2*2, 97));
-	add(entities.concretewallH(cw1 +cw2*3, 97));
-	add(entities.concretewallH(cw1 +cw2*4, 97));
-	add(entities.concretewallH(cw1 +cw2*5, 97));
-	add(entities.concretewallHend(cw1 +cw2*5, 97));
+	add(entities.concretewallH(cw1 + cw2 * 2, 97));
+	add(entities.concretewallH(cw1 + cw2 * 3, 97));
+	add(entities.concretewallH(cw1 + cw2 * 4, 97));
+	add(entities.concretewallH(cw1 + cw2 * 5, 97));
+	add(entities.concretewallHend(cw1 + cw2 * 5, 97));
 
 	add(entities.graffitiA4(40, 97));
 	add(entities.graffitiA5(37, 97));
@@ -2010,8 +2005,8 @@ add(entities.metalsheetB(m2 + m3*6, m1));
 	const cwv2 = 1.416;
 	add(entities.concretewallV(32, cwv1));
 	add(entities.concretewallV(32, cwv1 - cwv2));
-	add(entities.concretewallV(32, cwv1 - cwv2*2));
-	add(entities.concretewallV(32, cwv1 - cwv2*3));
+	add(entities.concretewallV(32, cwv1 - cwv2 * 2));
+	add(entities.concretewallV(32, cwv1 - cwv2 * 3));
 
 	return map;
 }

@@ -29,25 +29,24 @@ export function createStable2Map(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-	
 
 	//stable door
 	const addStableDoor = (x: number, y: number) => {
 		const entity = add(entities.stableDoor(x, y));
-		const collider = add(entities.colliderStableDoor(x-0.875, y-0.15));
-		const light = add(entities.stableDoorLight(x+1.25, y-2.5));
-		const terminalOn = add(entities.terminalDoorOn(x-1.1875, y+.041666666666668));
+		const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
+		const light = add(entities.stableDoorLight(x + 1.25, y - 2.5));
+		const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
 
-		add(entities.triggerStableDoorTall(x-1.0625, y-0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
-		add(entities.triggerStableDoor(x+1.15, y-0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-		add(entities.triggerStableDoor(x-2.15, y-0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-		add(entities.terminalDoorOff(x-1.1875, y+.041666666666668));
-	
+		add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
+		add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
+		add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
+		add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
+
 		let boopDelay = 5;
 		let closeDelay = 3;
 		let lightDelay = 0;
 		let closed = true;
-	
+
 		entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		entity.boop = () => {
@@ -62,12 +61,12 @@ export function createStable2Map(world: World): ServerMap {
 				boopDelay = 5;
 			}
 		};
-	
+
 		entity.serverUpdate = delta => {
 			closeDelay -= delta;
 			boopDelay -= delta;
 			lightDelay -= delta;
-	
+
 			if (!closed && closeDelay < 0) {
 				closed = true;
 				add(collider);
@@ -80,7 +79,7 @@ export function createStable2Map(world: World): ServerMap {
 				setEntityAnimation(entity, stableDoorAnimation.Closed);
 				lightDelay = 9999;
 			}
-		}
+		};
 	};
 	addStableDoor(32.5, 22);
 
@@ -88,10 +87,10 @@ export function createStable2Map(world: World): ServerMap {
 	const addExtraTrigger = (x: number, y: number) => {
 		const trigger = add(entities.triggerStableDoorTall(x, y));
 		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
-	}
+	};
 	addExtraTrigger(9.4375, 37.85);
 	addExtraTrigger(40.4375, 15.85);
-  
+
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
 	//	setEntityAnimation(entity, stableDoorAnimation.Open);
@@ -105,7 +104,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSecurityNoCover(47.59375, 10));
 	add(entities.stableWallSecurityNoCover(50.5625, 10));
 
-	
+
 	add(entities.stableWallSide(30, 22));
 	add(entities.stableWallSingle(30.5, 22));
 
@@ -246,7 +245,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSide(30, 13.042));
 	add(entities.stableWallSide(30, 10.042));
 	add(entities.stableWallTopShort(30, 10));
-	
+
 
 	add(entities.stableWallTop(23, 22));
 	add(entities.stableWallSide(37, 21.958333333333332));
@@ -422,8 +421,8 @@ export function createStable2Map(world: World): ServerMap {
 
 	//doorbotoms
 	add(entities.stableDoorBottom(32.5, 21.5));
-	
-	
+
+
 	//terminals
 	add(entities.terminal(5.34375, 22.041666666666668));
 	add(entities.terminalScan(5.4375, 22.09));
@@ -434,9 +433,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.terminalScan(30.90625, 38.09));
 	add(entities.terminalButtons(30.93755, 38.09));
 
-	
+
 	add(entities.cctvMoving(17.1875, 10.084));
-	
+
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
