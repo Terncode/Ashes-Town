@@ -13,7 +13,7 @@ import {
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, cloneDeep } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem } from '../../../common/utils';
 import { Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 
@@ -552,19 +552,26 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	decrementCounter(counter: { key: string; value: number; }) {
 		if (this.account) {
 			if (counter.value > 0) {
-				const clonedCounter = cloneDeep(counter);
-				clonedCounter.value--;
-				this.model.setCounter(this.account._id, clonedCounter.key, clonedCounter.value)
-					.then(() => this.refresh());
+				counter.value--;
 			}
 		}
 	}
 	incrementCounter(counter: { key: string; value: number; }) {
 		if (this.account) {
-			const clonedCounter = cloneDeep(counter);
-			clonedCounter.value++;
-			this.model.setCounter(this.account._id, clonedCounter.key, clonedCounter.value)
-				.then(() => this.refresh());
+			counter.value++;
+		}
+	}
+	setCounter(counter: { key: string; value: number; }) {
+		if (this.account) {
+			let number = counter.value;
+			if (typeof number === 'string') {
+				number = parseInt(number, 16);
+			}
+			if (isNaN(number)) number = 0;
+			if (number < 0) number = 0;
+
+			this.model.setCounter(this.account._id, counter.key, number)
+			.then(() => this.refresh());
 		}
 	}
 	private update() {

@@ -49,11 +49,15 @@ div(*ngIf="account")
 			.mb-2
 				div(*ngFor="let counter of counters")
 					span.text-muted {{counter.key}}:
-					span.ml-1 {{counter.value}}
+	
+					input.form-control.form-control-sm.admin-search(*ngIf="counter.key !== 'toys'" type="number" [(ngModel)]="counter.value")
+					span.ml-1(*ngIf="counter.key === 'toys'") {{counter.value}}
 					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="decrementCounter(counter)")
 						fa-icon([icon]="minusIcon")
 					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="incrementCounter(counter)")
 						fa-icon([icon]="plusIcon")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="setCounter(counter)")
+						| set
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Status
