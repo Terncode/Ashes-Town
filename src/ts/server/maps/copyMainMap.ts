@@ -233,10 +233,15 @@ addCHEATER(45, 27);
 
 
 function tradeInteract(_: any, client: IClient) {
-	client.openTradeInterface([
-		{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-		{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
-	], getStateCounter(client.account, 'caps'), 'Here is what I have for sale today!');
+	client.openTradeInterface(
+		{ tradeItems:
+			[
+			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
+			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			],
+			caps: getStateCounter(client.account, 'caps'),
+			message: 'Here is what I have for sale today!',
+	});
 }
 
 add(entities.roadblock1 (50, 38));
@@ -432,7 +437,7 @@ if (world.featureFlags.test) {
 }
 
 if (DEVELOPMENT) {
-		
+
 	//add(entities.winebarrel1(57.5, 120));
 	//add(entities.winebarrel2(60, 120));
 
@@ -659,7 +664,7 @@ add(entities.bench1 (39.75, 26));
 		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
 
 		add(entities.jackoOn(132.69, 108.79));
-	
+
 		addGhost(149.84, 100.58, 1);
 
 		createEyes(137.22, 112.27);
@@ -1134,7 +1139,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mm2window(70.40625, 54));
 	add(entities.mm2broke2(69.90625, 54));
 	add(entities.mm2broke3(71.875, 54));
-	
+
 
 	// bridge
 	add(plank()(110.7, 36.60));
@@ -1520,7 +1525,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.cargotopA(x, y));
 		add(entities.cargobottomA(x, y - 3.041));
 		}
-		if (red == false && tall == false) {	
+		if (red == false && tall == false) {
 			add(entities.cargotopB(x, y));
 			add(entities.cargobottomB(x, y - 3.041));
 		}
@@ -1730,9 +1735,9 @@ function stablewalltest2(x: number, y: number, w: number) {
 		stablewalltest2a(x + i, y);
 	}
 }
-stablewalltest2(34, 86, 10);	
+stablewalltest2(34, 86, 10);
 
-	
+
 	add(entities.ducttape(27, 75)).interact = give(entities.ducttape.type);
 	add(entities.ducttapeTall1(28.5625, 75)).interact = give(entities.ducttape.type);
 	add(entities.stellar1metal(28.5, 75));
@@ -1918,7 +1923,7 @@ stablewalltest2(34, 86, 10);
 
 	add(entities.mainmapHouse5base(35, 130));
 	add(entities.mainmapHouse5roof(35, 130));
-	
+
 	add(entities.mainmapHouse7base(13, 135));
 
 	add(entities.sofa1(35, 146));
@@ -1975,7 +1980,7 @@ stablewalltest2(34, 86, 10);
 
 	const m1 = 140.5;
 	const m2 = 24.78125;
-	const m3 = 0.28125; 
+	const m3 = 0.28125;
 add(entities.metalsheetA(m2 - 0.03125, m1));
 add(entities.metalsheet1(m2, m1));
 add(entities.metalsheet1(m2 + m3, m1));

@@ -12,18 +12,22 @@ type TradeItems = {
 	[P in TradeItemNames]: TradeItem;
 };
 
+type TradeInformation = {
+	caps: number;
+	tradeItem: TradeItem;
+};
+
 type TradeItemNames =
 	'confettiGun' |
 	'gift';
 
-export const TRADE_ITEMS: TradeItems = {
-	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', price: 30, amount: 1 },
-	gift: { id: 'gift-2', name: '🎁 Gift', price: 50, amount: 1 },
+export const TRADE_ITEMS: Readonly<TradeItems> = {
+	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 30, sellPrice: 15 },
+	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 50, sellPrice: 25 },
 };
 
-Object.freeze(TRADE_ITEMS);
-
-export function trade(itemId: string, client: IClient) {
+export function trade(itemId: string, client: IClient, sell: boolean) {
+	sell;
 	let item: TradeItem | undefined;
 	for (const [, ti] of Object.entries(TRADE_ITEMS)) {
 		if (ti.id === itemId) {
@@ -37,30 +41,39 @@ export function trade(itemId: string, client: IClient) {
 	const notEnoughCaps = () => {
 		saySystem(client, `I don't have enough caps for this...`);
 	};
-	const generateMessage = (ti: TradeItem, capsLeft: number, otherMessage: string) => {
-		const caps = ti.price === 1 ? 'cap' : 'caps';
-		return `Bought ${ti.name} for ${ti.price} ${caps}\n 🍀 Caps left: ${capsLeft} | ${otherMessage}`;
+
+	const doesNotHaveItem = () => {
+		saySystem(client, `I don't have this item...`);
+	};
+	const generateBuyMessage = (ti: TradeItem, capsLeft: number, otherMessage: string) => {
+		const caps = ti.buyPrice === 1 ? 'cap' : 'caps';
+		return `Bought ${ti.name} for ${ti.buyPrice} ${caps}\n 🍀 Caps left: ${capsLeft} | ${otherMessage}`;
+	};
+	const generateSellMessage = (ti: TradeItem, capsLeft: number, otherMessage: string) => {
+		const caps = ti.buyPrice === 1 ? 'cap' : 'caps';
+		return `Sold ${ti.name} for ${ti.sellPrice} ${caps}\n 🍀 Caps have: ${capsLeft} | ${otherMessage}`;
 	};
 	switch (item) {
 		case TRADE_ITEMS.confettiGun:
-			const traded = tradeItem(account, TRADE_ITEMS.confettiGun, 'confetti');
-			console.log(traded);
+			let traded = sell ? reverseTradeItem(account, TRADE_ITEMS.confettiGun, 'confetti') : tradeItem(account, TRADE_ITEMS.confettiGun, 'confetti');
 			if (traded) {
-				saySystem(client, generateMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
+				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
+				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
 				holdItem(pony, entities.confettiGun.type);
 				return { caps: traded.caps, tradeItem: { ...item, have: traded.tradeItem.have } };
 			} else {
-				notEnoughCaps();
+				sell ? doesNotHaveItem() : notEnoughCaps();
 			}
 			break;
 		case TRADE_ITEMS.gift:
-			const traded2 = tradeItem(account, TRADE_ITEMS.gift, 'gifts');
+			const traded2 = sell ? reverseTradeItem(account, TRADE_ITEMS.gift, 'gifts') : tradeItem(account, TRADE_ITEMS.gift, 'gifts');
 			if (traded2) {
-				saySystem(client, generateMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
+				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
+				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
 				holdItem(pony, entities.gift2.type);
 				return { caps: traded2.caps, tradeItem: { ...item, have: traded2.tradeItem.have } };
 			} else {
-				notEnoughCaps();
+				sell ? doesNotHaveItem() : notEnoughCaps();
 			}
 			break;
 		default:
@@ -74,12 +87,24 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 	return account.state ? account.state[counterType] || 0 : 0;
 }
 
-export function tradeItem(account: IAccount, item: TradeItem, counterType: keyof AccountState) {
+export function tradeItem(account: IAccount, item: TradeItem, counterType: keyof AccountState): TradeInformation | undefined {
 	let caps = getStateCounter(account, 'caps');
-	if (caps >= item.price) {
+	if (caps >= item.buyPrice) {
 		let itemCount = 0;
-		updateAccountState(account, state => state.caps = caps = Math.max(0, toInt(state.caps) - item.price));
-		updateAccountState(account, state => state[counterType] = itemCount = toInt(state[counterType]) + item.amount);
+		updateAccountState(account, state => state.caps = caps = Math.max(0, toInt(state.caps) - item.buyPrice));
+		updateAccountState(account, state => state[counterType] = itemCount = toInt(state[counterType]) + 1);
+		return { caps, tradeItem: { ...item, have: itemCount } };
+	}
+	return undefined;
+}
+
+export function reverseTradeItem(account: IAccount, item: TradeItem, counterType: keyof AccountState): TradeInformation | undefined {
+	let counter = getStateCounter(account, counterType);
+	let caps = getStateCounter(account, 'caps');
+	if (counter > 0) {
+		let itemCount = 0;
+		updateAccountState(account, state => state.caps = caps = Math.max(0, toInt(state.caps) + item.sellPrice));
+		updateAccountState(account, state => state[counterType] = itemCount = toInt(state[counterType]) - 1);
 		return { caps, tradeItem: { ...item, have: itemCount } };
 	}
 	return undefined;

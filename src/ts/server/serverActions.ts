@@ -426,10 +426,11 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
 	}
-	@Method({ promise: true, binary: [Bin.Str] })
-	async tradeItem(itemId: string): Promise<{ tradeItem?: TradeItem, caps: number }> {
-		validateString('itemName', itemId);
-		return trade(itemId, this.client);
+	@Method({ promise: true, binary: [Bin.Str, Bin.Bool] })
+	async tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }> {
+		validateString(itemId, 'itemName');
+		validateBoolean(sell, 'sell');
+		return trade(itemId, this.client, sell);
 	}
 	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
 	expression(expression: number) {
@@ -808,6 +809,12 @@ function validateNumber(value: number, fieldName: string) {
 function validateString(value: string, fieldName: string, allowNull = false) {
 	if (typeof value !== 'string' && !(allowNull && value === null)) {
 		throw new Error(`Not a string (${fieldName})`);
+	}
+}
+
+function validateBoolean(value: boolean, fieldName: string) {
+	if (typeof value !== 'boolean') {
+		throw new Error(`Not a boolean (${fieldName})`);
 	}
 }
 

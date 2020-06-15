@@ -8,6 +8,10 @@
 	.alert.alert-danger.mt-3.mb-0(*ngIf="error")
 		| {{error}}
 
-.modal-footer.justify-content-end
+
+.modal-footer.d-flex
+	.flex-grow-1
+		button.btn.btn-outline-secondary.mr-4(#buyButton [ngClass]="buyClass" (click)="buy()" [disabled]="!canBuy" [hidden]="!selected") 
+		button.btn.btn-outline-secondary(#sellButton [ngClass]="sellClass" (click)="sell()" [disabled]="!canSell" [hidden]="!selected") 
 	button.btn.btn-outline-secondary((click)="close.emit()")
 		| Close

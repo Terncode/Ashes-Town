@@ -77,10 +77,15 @@ function donateEgg(_: any, client: IClient) {
 }
 
 function tradeInteract(_: any, client: IClient) {
-	client.openTradeInterface([
-		{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-		{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
-	], getStateCounter(client.account, 'caps'), 'Here is what I have for sale today!');
+	client.openTradeInterface(
+		{ tradeItems:
+			[
+			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
+			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			],
+			caps: getStateCounter(client.account, 'caps'),
+			message: 'Here is what I have for sale today!',
+	});
 }
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -2641,7 +2646,7 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.ammobox3 (17.625, 3.125));
 			add(entities.assaultRifle (18.8125, 3.625));
 			add(entities.sheptat (16.125, 3.25));
-	
+
 		tent1brownshort(142.125, 28);
 		tent1greenshort(145.96875, 28);
 		tent1greenlong(149.9375, 28);
@@ -3193,7 +3198,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.saloonLogoLightGreen(37.21875, 65.667));
 	add(entities.saloonLogoLightYellow(35.125, 64.25));
 	add(entities.saloonLogoLightYellow(36.8125, 63.959));
-	
+
 	//saloon
 	const saloon = (x: number, y: number) => {
 		add(entities.buildingSaloon(x, y));

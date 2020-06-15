@@ -815,8 +815,8 @@ export interface TradeItemsData {
 export interface TradeItem {
 	id: string;
 	name: string;
-	price: number;
-	amount: number;
+	buyPrice: number;
+	sellPrice: number;
 	have?: number;
 }
 
@@ -1292,7 +1292,7 @@ export interface IServerActions {
 	changeTile(x: number, y: number, type: TileType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	tradeItem(itemId: string): Promise<{ tradeItem?: TradeItem, caps: number }>;
+	tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }>;
 }
 
 // Pony

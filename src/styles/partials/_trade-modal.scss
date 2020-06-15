@@ -8,7 +8,7 @@
 
 .can-trade {
     cursor: pointer;
-    background-color: #215c20;
+    background-color: #373b37;
 
     .text-muted-t {
         color: text-muted
@@ -18,7 +18,7 @@
 .cannot-trade {
     cursor: not-allowed;
     color: darken($text-muted, 15%);
-    background-color: #2e2e2e;
+    background-color: #1e211e;
 
     b {
         text-decoration: line-through;
@@ -32,3 +32,9 @@
         color: darken($text-muted, 15%);
     }
 }
+
+.trade-selected {
+    background: #434843;
+    color: white;
+}
+

@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, TradeItem
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, TradeItemsData
 } from '../common/interfaces';
 import { hasFlag, findById } from '../common/utils';
 import { isPony } from '../common/pony';
@@ -253,9 +253,9 @@ export class ClientActions implements SocketClient {
 	entityInfo(id: number, name: string, crc: number, nameBad: boolean) {
 		handleEntityInfo(this.game, id, name, crc, nameBad);
 	}
-	@Method({ binary: [Bin.Obj, Bin.U8, Bin.Str] })
-	openTradeInterface(tradeItems: TradeItem[], caps: number, message?: string) {
-		this.game.onTradeInterface.next({ tradeItems, caps: caps, message });
+	@Method({ binary: [Bin.Obj] })
+	openTradeInterface(tradeItemsData: TradeItemsData) {
+		this.game.onTradeInterface.next(tradeItemsData);
 		this.game.releaseKeys();
 	}
 	@Method({ binary: [Bin.Obj] })
