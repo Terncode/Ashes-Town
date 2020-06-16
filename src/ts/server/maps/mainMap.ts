@@ -1523,6 +1523,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('harbor', rect(5.2, 72, 3.4, 2));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
 	map.spawns.set('house', rect(131, 16, 2, 1));
+	map.spawns.set('mischouseinterior1exit', rect(148.5, 138, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -4986,7 +4987,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, positionCap,
+		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, positionCap,
 		() => world.season === Season.Spring || world.season === Season.Summer || world.season === Season.Autumn || world.season === Season.Winter));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
