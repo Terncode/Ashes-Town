@@ -536,6 +536,7 @@ switch (message) {
 	case 'magnum': saySystem(client, 'Magnum'); holdItem(client.pony, getEntityType('44magnum')); break;
 	//case 'blaster': saySystem(client, 'Alien Blaster'); holdItem(client.pony, getEntityType('alien-blaster')); break;
 	//case 'energyrifle': saySystem(client, 'Energy Rifle'); holdItem(client.pony, getEntityType('energy-rifle')); break;
+
 	//explosives
 	case 'dynamite': saySystem(client, 'Dynamite'); holdItem(client.pony, getEntityType('dynamite')); break;
 	case 'grenade': saySystem(client, 'Grenade (1)'); holdItem(client.pony, getEntityType('grenade')); break;
@@ -580,7 +581,7 @@ switch (message) {
 	}
 }),
 
-command(['giveadmin'], '/give <name> - hold item', 'admin', ({ }, client, message) => {
+command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, message) => {
 	switch (message) {
 		case 'banhammer': saySystem(client, 'Banhammer'); holdItem(client.pony, getEntityType('banhammer')); break;
 		case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
