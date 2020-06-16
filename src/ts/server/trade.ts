@@ -22,8 +22,8 @@ type TradeItemNames =
 	'gift';
 
 export const TRADE_ITEMS: Readonly<TradeItems> = {
-	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 30, sellPrice: 15 },
-	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 50, sellPrice: 25 },
+	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 15 },
+	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 50, sellPrice: 2 },
 };
 
 export function trade(itemId: string, client: IClient, sell: boolean) {
