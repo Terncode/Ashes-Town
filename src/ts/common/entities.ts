@@ -1383,7 +1383,7 @@ export const polebase = doodad(n('polebase'), sprites.utility_base, 4, 142, 0, m
 export const poleelecro = doodad(n('poleelecro'), sprites.utility_electro, 30, 142, 0);
 export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 125, 0, mixFlags(EntityFlags.Critter));
 
-export const polelamp = registerMix(n('polelamp-on'),
+export const polelamp = registerMix(n('polelamp'),
 	mixDraw(sprites.utility_lamp, 7, 109, 0),
 	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 109),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
@@ -3649,6 +3649,7 @@ export const mmInbox1 = doodad(n('mmInbox1'), sprites.mainmapHouses_inbox1, 9, 2
 export const mmInbox2 = doodad(n('mmInbox2'), sprites.mainmapHouses_inbox2, 6, 37, 0, mixColliderRounded(-5, -6	, 14, 9, 2, true));
 
 const mmPillarCollider = mixColliderRect(-10, -3, 21, 13);
+
 export const mmPillar1 = doodad(n('mmPillar1'), sprites.mainmapHouses_pillar1, 4, 52, 0, mmPillarCollider);
 export const mmPillar2 = doodad(n('mmPillar2'), sprites.mainmapHouses_pillar2, 4, 52, 0, mmPillarCollider);
 export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4, 52, 0, mmPillarCollider);
@@ -3686,20 +3687,6 @@ export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladde
 export const sewersWallArc = doodad(n('sewersWallArc'), sprites.sewers_arc, 16, 49, 0, mixOrder(1));
 export const sewersWallArcShadow = registerMix(n('sewersWallArcShadow'), mixDrawShadow(sprites.sewers_arcshadow, 15, 48, 0), mixOrder(2));
 
-export const sewerPipeExit = doodad(n('sewerPipeExit'), sprites.sewersyellow_exit1, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10));
-export const sewerPipeExitLocked = doodad(n('sewerPipeExitLocked'), sprites.sewersyellow_exit2, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10));
-export const sewerPipe3 = doodad(n('sewerPipe3'), sprites.sewersyellow_piece3, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10), mixOrder(1));
-export const sewerPipe2 = doodad(n('sewerPipe2'), sprites.sewersyellow_piece2, -4, 41, 0,
-	mixColliderRect(-5, -5, 54, 10), mixOrder(2));
-export const sewerPipe1a = doodad(n('sewerPipe1a'), sprites.sewersyellow_piece1a, -7, 58, 0,
-	mixColliderRect(0, -26, 44, 30), mixOrder(3));
-export const sewerPipe1b = doodad(n('sewerPipe1b'), sprites.sewersyellow_piece1b, -7, 58, 0,
-	mixColliderRect(0, -26, 44, 30), mixOrder(3));
-export const sewerPipe1water = doodad(n('sewerPipe1water'), sprites.sewersyellow_piece1water, -14, 28, 0, mixOrder(1),
-	mixColliderRect(6, 0, 30, 12), mixOrder(4));
 export const sewerSign = doodad(n('sewerSign'), sprites.sewersyellow_sign, -42, 32, 0, mixOrder(1));
 
 export const sewerDrenagefloor = doodad(n('sewerDrenagefloor'), sprites.sewers_drenagefloor, 0, -1, 0);
@@ -3722,7 +3709,81 @@ export const sewersCornerT3 = doodad(n('sewersCornerT3'), sprites.sewers_cornerT
 export const sewersCornerT4 = doodad(n('sewersCornerT4'), sprites.sewers_cornerT4, 6, 66, 0, mixFlags(EntityFlags.StaticY));
 export const sewersCornerTcenter = doodad(n('sewersCornerTcenter'), sprites.sewers_cornerTcenter, 6, 66, 0, mixFlags(EntityFlags.StaticY));
 
+//sewers borders
+
+export const sewersBorder1 = doodad(n('sewersBorder1'), sprites.sewers_border1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder2 = doodad(n('sewersBorder2'), sprites.sewers_border2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder3 = doodad(n('sewersBorder3'), sprites.sewers_border3, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder4 = doodad(n('sewersBorder4'), sprites.sewers_border4, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder5 = doodad(n('sewersBorder5'), sprites.sewers_border5, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder6 = doodad(n('sewersBorder6'), sprites.sewers_border6, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorderHorizontal1 = doodad(n('sewersBorderHorizontal1'), sprites.sewers_borderhorizontal1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorderHorizontal2 = doodad(n('sewersBorderHorizontal2'), sprites.sewers_borderhorizontal2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+
+//sewers pipes
+export const sewerPipeExit = doodad(n('sewerPipeExit'), sprites.sewersyellow_exit1, 0, 47, 0,
+	mixColliderRect(-8, -5, 60, 10));
+
+export const sewerPipeExitLocked = doodad(n('sewerPipeExitLocked'), sprites.sewersyellow_exit2, 0, 47, 0,
+	mixColliderRect(-8, -5, 60, 10));
+
+export const sewerPipe3 = doodad(n('sewerPipe3'), sprites.sewersyellow_piece3, 0, 47, 0,
+	mixColliderRect(-8, -5, 60, 10), mixOrder(1));
+
+export const sewerPipe2 = doodad(n('sewerPipe2'), sprites.sewersyellow_piece2, -4, 41, 0,
+	mixColliderRect(-5, -5, 54, 10), mixOrder(2));
+
+export const sewerPipe1a = doodad(n('sewerPipe1a'), sprites.sewersyellow_piece1a, -7, 58, 0,
+	mixColliderRect(0, -26, 44, 30), mixOrder(3));
+
+export const sewerPipe1b = doodad(n('sewerPipe1b'), sprites.sewersyellow_piece1b, -7, 58, 0,
+	mixColliderRect(0, -26, 44, 30), mixOrder(3));
+
+export const sewerPipe1water = doodad(n('sewerPipe1water'), sprites.sewersyellow_piece1water, -14, 28, 0, mixOrder(1),
+	mixColliderRect(6, 0, 30, 12), mixOrder(4));
+
+export const sewerPipeAlt1a = doodad(n('sewerPipeAlt1a'), sprites.sewersyellow_alt1a, 23, 24, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeAlt1b = doodad(n('sewerPipeAlt1b'), sprites.sewersyellow_alt1b, 23, 24, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeAlt1c = doodad(n('sewerPipeAlt1c'), sprites.sewersyellow_alt1c, 23, 24, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeAlt2a = doodad(n('sewerPipeAlt2a'), sprites.sewersyellow_alt2a, 19, 28, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeAlt2b = doodad(n('sewerPipeAlt2b'), sprites.sewersyellow_alt2b, 19, 28, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeAlt2c = doodad(n('sewerPipeAlt2c'), sprites.sewersyellow_alt2c, 19, 28, 0, mixFlags(EntityFlags.StaticY));
+
+//sewers extra
+
+export const sewerDarkTile = doodad(n('sewerDarkTile'), sprites. sewers_tile, 32, 0, 0,
+	mixColliders(
+		collider(-31, 0, 63, 48, true),
+	),
+	mixFlags(EntityFlags.StaticY));
+
+export const sewerDarkTileNoCollider = doodad(n('sewerDarkTileNoCollider'), sprites. sewers_tile, 32, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersWallLower = doodad(n('sewersWallLower'), sprites.sewers_walllower, 32, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprites.sewersbridge_1, 32, 0, 0,
+	mixColliders(
+		collider(-32, 0, 64, 10, true),
+		collider(-32, 30, 64, 10, true),
+	),
+	mixFlags(EntityFlags.StaticY));
+
+export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 32, 0, 0,
+	mixColliders(
+		collider(-34, 0, 1, 64, true),
+		collider(6, 0, 1, 64, true),
+	),
+	mixFlags(EntityFlags.StaticY));
+
+export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 1, 0, mixFlags(EntityFlags.StaticY));
+
+export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 31, 35, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 35, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 35, 0, mixFlags(EntityFlags.StaticY));
+
 export const manhole = doodad(n('manhole'), sprites.manhole, 20, 3, 0, mixFlags(EntityFlags.StaticY));
+
+export const manholeLight = registerMix(n('manholeLight'),
+	mixLight(0xffffd2ff, 0, -30, 250, 250),
+	mixFlags(EntityFlags.OnOff));
 
 //beds
 
