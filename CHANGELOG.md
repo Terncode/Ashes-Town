@@ -1,3 +1,12 @@
+#### v1.15.0-prerelease 3
+- Completely revamped the sewers!
+- Added a <code>sell</code> option to the shop UI
+- Increased the cap spawn rate
+- Fixed character tags not showing in some cases
+- Optimized campfire placement
+- Optimized game performance
+- Optimized server performance
+
 #### v1.15.0-prerelease 2
 - Added NPC shop UI
 - Added OOC (out of character) command <code>/ooc</code>
