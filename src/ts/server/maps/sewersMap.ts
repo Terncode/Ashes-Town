@@ -7,8 +7,9 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
 import { createSewersSideWallsMaker } from '../controllerUtils';
+import { randomPosition } from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
 
@@ -18,17 +19,17 @@ export function createSewersMap(world: World): ServerMap {
 
 	// initialize tiles
 	map.tilesLocked = true;
-    deserializeMap(map, mapData);
-    
-    map.spawnArea = rect(map.width / 2 -0.5, map.height / 2 + 1, 0, 0);
-    map.spawns.set('entrance1', rect(47.025, 27.9, 1, 1));
-    map.spawns.set('entrance-top', rect(60.75, 4.5, 1.5, 1));
-    map.spawns.set('entrance-left', rect(27.91, 60.5, 2, 1.5));
-    map.spawns.set('entrance-bottomleft', rect(41, 100, 2, 1.5));
-    map.spawns.set('entrance-bottomright', rect(90, 82, 2, 1.5));
-    map.spawns.set('entrance-topright', rect(96, 42, 1, 1));
-    
-    if (!DEVELOPMENT) {
+	deserializeMap(map, mapData);
+
+	map.spawnArea = rect(map.width / 2 - 0.5, map.height / 2 + 1, 0, 0);
+	map.spawns.set('entrance1', rect(47.025, 27.9, 1, 1));
+	map.spawns.set('entrance-top', rect(60.75, 4.5, 1.5, 1));
+	map.spawns.set('entrance-left', rect(27.91, 60.5, 2, 1.5));
+	map.spawns.set('entrance-bottomleft', rect(41, 100, 2, 1.5));
+	map.spawns.set('entrance-bottomright', rect(90, 82, 2, 1.5));
+	map.spawns.set('entrance-topright', rect(96, 42, 1, 1));
+
+	if (!DEVELOPMENT) {
 		snapshotTiles(map);
 	}
 
@@ -42,7 +43,7 @@ export function createSewersMap(world: World): ServerMap {
 	const addLowerWall = (x: number, y: number) => {
 		add(entities.sewersLowerShadow(x, y + 0.042));
 		add(entities.sewersWallLower(x, y));
-	}
+	};
 
 	const addLowerTile = (x: number, y: number, noCollide?: boolean) => {
 		if (!noCollide) {
@@ -52,7 +53,7 @@ export function createSewersMap(world: World): ServerMap {
 			add(entities.sewerDarkTileNoCollider(x, y));
 			add(entities.sewersLowerShadow(x, y + 0.042));
 		}
-	}
+	};
 
 	//lights
 	//add(entities.neon1(49, 27.5));
@@ -144,14 +145,14 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(34.5, 27));
 	add(entities.sewersWall2(34.5, 27));
 	add(entities.sewersWall1(34.5 + w1, 27));
-	add(entities.sewersWall2(34.5 + w1*2, 27));
-	add(entities.sewersWall2(34.5 + w1*3, 27));
-	add(entities.sewersWall2(34.5 + w1*4, 27));
-	add(entities.sewersWall1(34.5 + w1*5, 27));
-	add(entities.sewersWall1(34.5 + w1*6, 27));
-	add(entities.sewersWall2(34.5 + w1*7, 27));
-	add(entities.sewersWall1(34.5 + w1*8, 27));
-	add(entities.sewersWall2(34.5 + w1*9, 27));
+	add(entities.sewersWall2(34.5 + w1 * 2, 27));
+	add(entities.sewersWall2(34.5 + w1 * 3, 27));
+	add(entities.sewersWall2(34.5 + w1 * 4, 27));
+	add(entities.sewersWall1(34.5 + w1 * 5, 27));
+	add(entities.sewersWall1(34.5 + w1 * 6, 27));
+	add(entities.sewersWall2(34.5 + w1 * 7, 27));
+	add(entities.sewersWall1(34.5 + w1 * 8, 27));
+	add(entities.sewersWall2(34.5 + w1 * 9, 27));
 	add(entities.sewersWall1(58.6, 27));
 	add(entities.sewersWallCornerRight(61.25, 27));
 
@@ -199,8 +200,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(23.5, 45));
 	add(entities.sewersWall2(23.5, 45));
 	add(entities.sewersWall1(23.5 + w1, 45));
-	add(entities.sewersWall2(23.5 + w1*2, 45));
-	add(entities.sewersWall2(23.5 + w1*3, 45));
+	add(entities.sewersWall2(23.5 + w1 * 2, 45));
+	add(entities.sewersWall2(23.5 + w1 * 3, 45));
 	add(entities.sewersWall1(31.625, 45));
 	add(entities.sewersWallCornerRight(34.25, 45));
 	addLowerTile(26, 45, true);
@@ -238,12 +239,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(38.344, 41));
 	add(entities.sewersWall2(38.344, 41));
 	add(entities.sewersWall1(38.344 + w1, 41));
-	add(entities.sewersWall2(38.344 + w1*2, 41));
-	add(entities.sewersWall1(38.344 + w1*3, 41));
-	add(entities.sewersWall1(38.344 + w1*4, 41));
-	add(entities.sewersWall2(38.344 + w1*5, 41));
-	add(entities.sewersWall2(38.344 + w1*6, 41));
-	add(entities.sewersWall1(38.344 + w1*7, 41));
+	add(entities.sewersWall2(38.344 + w1 * 2, 41));
+	add(entities.sewersWall1(38.344 + w1 * 3, 41));
+	add(entities.sewersWall1(38.344 + w1 * 4, 41));
+	add(entities.sewersWall2(38.344 + w1 * 5, 41));
+	add(entities.sewersWall2(38.344 + w1 * 6, 41));
+	add(entities.sewersWall1(38.344 + w1 * 7, 41));
 	add(entities.sewersWall2(58.5, 41));
 	add(entities.sewersWallCornerRight(61.16, 41));
 
@@ -312,10 +313,10 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(54.313, 60));
 	add(entities.sewersWall2(54.313, 60));
 	add(entities.sewersWall1(54.313 + w1, 60));
-	add(entities.sewersWall2(54.313 + w1*2, 60));
-	add(entities.sewersWall1(54.313 + w1*3, 60));
-	add(entities.sewersWall1(54.313 + w1*4, 60));
-	add(entities.sewersWall2(54.313 + w1*5, 60));
+	add(entities.sewersWall2(54.313 + w1 * 2, 60));
+	add(entities.sewersWall1(54.313 + w1 * 3, 60));
+	add(entities.sewersWall1(54.313 + w1 * 4, 60));
+	add(entities.sewersWall2(54.313 + w1 * 5, 60));
 	add(entities.sewersWall2(68.594, 60));
 	add(entities.sewersWallCornerRight(71.25, 60));
 	add(entities.sewersCorner4(53, 55.75));
@@ -402,12 +403,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(74.313, 81));
 	add(entities.sewersWall2(74.313, 81));
 	add(entities.sewersWall1(74.313 + w1, 81));
-	add(entities.sewersWall2(74.313 + w1*2, 81));
-	add(entities.sewersWall1(74.313 + w1*3, 81));
-	add(entities.sewersWall1(74.313 + w1*4, 81));
-	add(entities.sewersWall2(74.313 + w1*5, 81));
-	add(entities.sewersWall1(74.313 + w1*6, 81));
-	add(entities.sewersWall1(74.313 + w1*7, 81));
+	add(entities.sewersWall2(74.313 + w1 * 2, 81));
+	add(entities.sewersWall1(74.313 + w1 * 3, 81));
+	add(entities.sewersWall1(74.313 + w1 * 4, 81));
+	add(entities.sewersWall2(74.313 + w1 * 5, 81));
+	add(entities.sewersWall1(74.313 + w1 * 6, 81));
+	add(entities.sewersWall1(74.313 + w1 * 7, 81));
 	add(entities.sewersWall2(93.594, 81));
 	add(entities.sewersWallCornerRight(96.25, 81));
 
@@ -427,17 +428,17 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerRight(99.1, 41));
 	add(entities.sewersWall1(64.313, 41));
 	add(entities.sewersWall1(64.313 + w1, 41));
-	add(entities.sewersWall2(64.313 + w1*2, 41));
-	add(entities.sewersWall1(64.313 + w1*3, 41));
-	add(entities.sewersWall2(64.313 + w1*4, 41));
-	add(entities.sewersWall1(64.313 + w1*5, 41));
-	add(entities.sewersWall1(64.313 + w1*6, 41));
-	add(entities.sewersWall2(64.313 + w1*7, 41));
-	add(entities.sewersWall2(64.313 + w1*8, 41));
-	add(entities.sewersWall1(64.313 + w1*9, 41));
-	add(entities.sewersWall2(64.313 + w1*10, 41));
-	add(entities.sewersWall1(64.313 + w1*11, 41));
-	add(entities.sewersWall2(64.313 + w1*12, 41));
+	add(entities.sewersWall2(64.313 + w1 * 2, 41));
+	add(entities.sewersWall1(64.313 + w1 * 3, 41));
+	add(entities.sewersWall2(64.313 + w1 * 4, 41));
+	add(entities.sewersWall1(64.313 + w1 * 5, 41));
+	add(entities.sewersWall1(64.313 + w1 * 6, 41));
+	add(entities.sewersWall2(64.313 + w1 * 7, 41));
+	add(entities.sewersWall2(64.313 + w1 * 8, 41));
+	add(entities.sewersWall1(64.313 + w1 * 9, 41));
+	add(entities.sewersWall2(64.313 + w1 * 10, 41));
+	add(entities.sewersWall1(64.313 + w1 * 11, 41));
+	add(entities.sewersWall2(64.313 + w1 * 12, 41));
 	add(entities.sewersWall2(96.47, 41));
 	add(entities.sewersWallCornerLeft(64.3125, 41));
 
