@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createBunny
+	pickCandy, checkBasket, pickEgg, pickCap, createBunny
 } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -1866,8 +1866,7 @@ stablewalltest2(34, 86, 10);
 		() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 2, pickCap, checkNotCollecting, 1, positionCap,
-		() => world.season === Season.Spring || world.season === Season.Summer));
+		world, map, [entities.cap], 2, pickCap, undefined, undefined, undefined));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),

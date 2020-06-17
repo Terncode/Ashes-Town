@@ -471,5 +471,8 @@ export function createSewersMap(world: World): ServerMap {
 
 	ctrls.push(new ctrl.UpdateController(map));
 
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.candy1], 1, pickCandy, undefined, undefined, randomPosition));
+
 	return map;
 }

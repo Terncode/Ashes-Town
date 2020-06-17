@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, positionCap, createRadroach
+	pickCandy, checkBasket, pickEgg, pickCap, createRadroach
 } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
@@ -82,6 +82,7 @@ function tradeInteract(_: any, client: IClient) {
 			[
 			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
 			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',
@@ -4976,7 +4977,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
+		() => world.holiday === Holiday.Christmas));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.candy], 60, pickCandy, checkLantern, undefined, undefined,
@@ -4987,8 +4988,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, positionCap,
-		() => world.season === Season.Spring || world.season === Season.Summer || world.season === Season.Autumn || world.season === Season.Winter));
+		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, undefined));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),
