@@ -27,6 +27,7 @@ export {
 	faTrash,
 	faLock,
 	faApple,
+	faAppleAlt,
 	faFolderOpen,
 	faDownload,
 	faUpload,
