@@ -19,11 +19,13 @@ type TradeInformation = {
 
 type TradeItemNames =
 	'confettiGun' |
-	'gift';
+	'gift' |
+	'mintals';
 
 export const TRADE_ITEMS: Readonly<TradeItems> = {
 	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 2 },
 	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 50, sellPrice: 20 },
+	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 3 },
 };
 
 export function trade(itemId: string, client: IClient, sell: boolean) {
@@ -72,6 +74,17 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
 				holdItem(pony, entities.gift2.type);
 				return { caps: traded2.caps, tradeItem: { ...item, have: traded2.tradeItem.have } };
+			} else {
+				sell ? doesNotHaveItem() : notEnoughCaps();
+			}
+			break;
+		case TRADE_ITEMS.mintals:
+			const traded3 = sell ? reverseTradeItem(account, TRADE_ITEMS.mintals, 'mintals') : tradeItem(account, TRADE_ITEMS.mintals, 'mintals');
+			if (traded3) {
+				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+				holdItem(pony, entities.candy1.type);
+				return { caps: traded3.caps, tradeItem: { ...item, have: traded3.tradeItem.have } };
 			} else {
 				sell ? doesNotHaveItem() : notEnoughCaps();
 			}
