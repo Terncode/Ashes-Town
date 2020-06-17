@@ -55,12 +55,6 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
-		name: 'Electron',
-		title: 'Artist',
-		avatarIndex: 2,
-		links: ['https://twitter.com/FR_Electron49']
-	},
-	{
 		name: 'Makeba',
 		title: 'Artist',
 		avatarIndex: 4,
@@ -100,12 +94,6 @@ export const CREDITS: Credit[] = [
 		name: 'Phoneyogurt',
 		title: 'Moderator',
 		avatarIndex: 10,
-		links: []
-	},
-	{
-		name: 'Bubble',
-		title: 'Moderator',
-		avatarIndex: 11,
 		links: []
 	},
 	{
@@ -199,10 +187,6 @@ export const ARTISTS: Contributors[] = [
 				title: 'Static prosthetic limbs'
 			},
 			{
-				name: 'Nova',
-				title: 'Past team member. Made the mouth held guns',
-			},
-			{
 				name: 'Lina Restr',
 				title: 'Updated the Velvet Remedy style mane, mane #38, back mane #33, tail #36',
 				links: ['https://vk.com/tigovnuk']
@@ -255,11 +239,16 @@ export const ARTISTS: Contributors[] = [
 			{
 				name: 'Alouis',
 				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Yellow Drapis"',
-				links: ['https://twitter.com/alouisvin ']
+				links: ['https://twitter.com/alouisvin']
 			},
 			{
 				name: 'Spunky Paintjob',
 				title: 'Saloon pool table, pool cue, darts target',
+			},
+			{
+				name: 'Electron',
+				title: 'Past team member',
+				links: ['https://twitter.com/FR_Electron49']
 			},
 		],
 	},
@@ -275,7 +264,7 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Stubenhocker',
-				title: 'Fixed held items being cropped, added tap-to-look, added new controlls'
+				title: 'Might as well be a dev for us now, keeps providing us with fixes and additions from PT / ST'
 			},
 			{
 				name: 'Kaponyt',
