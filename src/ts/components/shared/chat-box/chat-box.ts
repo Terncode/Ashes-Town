@@ -32,6 +32,7 @@ setupChatType(ChatType.Supporter3, 'sup3');
 setupChatType(ChatType.Whisper, 'whisper');
 setupChatType(ChatType.Think, 'think');
 setupChatType(ChatType.PartyThink, 'party think');
+setupChatType(ChatType.OutOfCharacter, 'ooc');
 
 function isActionCommand(message: string) {
 	return /^\/(yawn|sneeze|excite|tada|achoo|laugh|lol|haha|хаха|jaja)/i.test(message);
@@ -194,6 +195,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const isSup1 = /^\/(s1)$/i.test(this.message);
 			const isSup2 = /^\/(s2)$/i.test(this.message);
 			const isSup3 = /^\/(s3)$/i.test(this.message);
+			const isOoc = /^\/(ooc)$/i.test(this.message);
 
 			const supporter = this.game.model.supporter;
 			const isSayOrInvalid = isSay
@@ -215,6 +217,8 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 				this.changeChatType(e, ChatType.Supporter2);
 			} else if (isSup3) {
 				this.changeChatType(e, ChatType.Supporter3);
+			} else if (isOoc) {
+				this.changeChatType(e, ChatType.OutOfCharacter);
 			} else if (/^\/(t|think)$/i.test(this.message)) {
 				if (isPartyChat(this.chatType)) {
 					this.changeChatType(e, ChatType.PartyThink);
@@ -311,7 +315,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		this.updateChatType();
 		this.input.focus();
 	}
-	setChatType(type: 'say' | 'party' | 'whisper') {
+	setChatType(type: 'say' | 'party' | 'whisper' | 'ooc') {
 		if (type === 'say') {
 			this.chatType = ChatType.Say;
 			this.open();
@@ -320,6 +324,9 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			this.open();
 		} else if (type === 'whisper') {
 			this.chatType = ChatType.Whisper;
+			this.open();
+		} else if (type === 'ooc') {
+			this.chatType = ChatType.OutOfCharacter;
 			this.open();
 		}
 	}
@@ -406,7 +413,7 @@ function isValidChatType(type: ChatType, game: PonyTownGame) {
 }
 
 function getChatTypes(game: PonyTownGame) {
-	const chatTypes = [ChatType.Say];
+	const chatTypes = [ChatType.Say, ChatType.OutOfCharacter];
 	const supporter = game.model.supporter;
 
 	if (isInParty(game)) {
