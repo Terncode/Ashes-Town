@@ -55,12 +55,6 @@ export function createSewersMap(world: World): ServerMap {
 		}
 	};
 
-	//lights
-	//add(entities.neon1(49, 27.5));
-	//add(entities.neon1(54, 27.5));
-	add(entities.neon1(59, 27.5));
-	//add(entities.neon1(64.25, 27.5));
-
 	//colliders
 	add(entities.collider1x1nofly(36.00, 37.13));
 	add(entities.collider1x2nofly(35.66, 46.00));
@@ -155,10 +149,23 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash1(67.66, 50.13));
 
 	//lights
-	add(entities.neon1(49, 27.5));
 	add(entities.neon1(54, 27.5));
-	add(entities.neon1(59, 27.5));
-	add(entities.neon1(64.25, 27.5));
+	add(entities.neon1(35.00, 27.50));
+	add(entities.neon1(40.00, 41.50));
+	add(entities.neon1(74.00, 41.50));
+	add(entities.neon1(94.00, 41.50));
+	add(entities.neon1(84.00, 41.50));
+	add(entities.neon1(89.00, 81.50));
+	add(entities.neon1(65.00, 91.50));
+	add(entities.neon1(44.00, 99.50));
+	add(entities.neon1(31.00, 60.50));
+	add(entities.neon2(23.13, 47.00));
+	add(entities.neon2(36.13, 74.00));
+	add(entities.neon2(71.13, 70.00));
+	add(entities.neon2(61.13, 6.00));
+	add(entities.neon3(61.78, 21.00));
+	add(entities.neon3(51.72, 57.50));
+	add(entities.neon3(96.75, 63.00));
 
 	//Spawn upper
 	add(entities.sewersLadder(47.5, 27));
@@ -357,6 +364,30 @@ export function createSewersMap(world: World): ServerMap {
 	addSewerWall(53.313, 55.75, 8);
 	add(entities.sewersCorner1(59, 55.5));
 	addSewerWall(59.1, 52, 5, false);
+
+	add(entities.sewersRail3(59.00, 32.00));
+	add(entities.sewersRail2(42.00, 32.00));
+	add(entities.sewersRail1(44.00, 32.00));
+	add(entities.sewersRail1(47.00, 32.00));
+	add(entities.sewersRail1(49.00, 32.00));
+	add(entities.sewersRail1(51.00, 32.00));
+	add(entities.sewersRail1(53.00, 32.00));
+	add(entities.sewersRail1(56.00, 32.00));
+
+	add(entities.sewersRail2(74.00, 45.00));
+	add(entities.sewersRail3(94.00, 45.00));
+	add(entities.sewersRail1(76.00, 45.00));
+	add(entities.sewersRail1(79.00, 45.00));
+	add(entities.sewersRail1(81.00, 45.00));
+	add(entities.sewersRail1(83.00, 45.00));
+	add(entities.sewersRail1(86.00, 45.00));
+	add(entities.sewersRail1(88.00, 45.00));
+	add(entities.sewersRail1(90.00, 45.00));
+	add(entities.sewersRail1(92.00, 45.00));
+	add(entities.sewersRail1(39.00, 44.00));
+	add(entities.sewersRail1(41.00, 44.00));
+	add(entities.sewersRail1(47.00, 44.00));
+	add(entities.sewersRail3(49.00, 44.00));
 
 	//Spawn boat
 	add(entities.sewersLadder(28.94, 60));
