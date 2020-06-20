@@ -3840,6 +3840,9 @@ export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 31, 35
 export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 35, 0, mixFlags(EntityFlags.StaticY));
 export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 35, 0, mixFlags(EntityFlags.StaticY));
 
+export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
+export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash2, 17, 0, 0);
+
 export const manhole = doodad(n('manhole'), sprites.manhole, 20, 3, 0, mixFlags(EntityFlags.StaticY));
 
 export const manholeLight = registerMix(n('manholeLight'),
