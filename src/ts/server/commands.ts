@@ -3,7 +3,7 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType,
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, npcOvermare, getEntityType, getEntityTypeName } from '../common/entities';
+import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
@@ -154,30 +154,30 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 
 	return true;
 }
-/*
-function isMapForEditing(map: ServerMap, client: IClient) {
-	if (map.id === 'house' || map.id === 'house2') {
-		null;
-	} else {
-		saySystem(client, 'Can only be done outside the house');
-		return false;
-	}
 
-	return true;
-}
+// function isMapForEditing(map: ServerMap, client: IClient) {
+// 	if (map.id === 'house' || map.id === 'house2') {
+// 		null;
+// 	} else {
+// 		saySystem(client, 'Can only be done outside the house');
+// 		return false;
+// 	}
 
-function hasCampfire(map: ServerMap, type: number) {
-	for (const region of map.regions) {
-		for (const entity of region.entities) {
-			if (entity.type === type) {
-				return entity;
-			}
-		}
-	}
+// 	return true;
+// }
 
-	return undefined;
-}
-*/
+// function hasCampfire(map: ServerMap, type: number) {
+// 	for (const region of map.regions) {
+// 		for (const entity of region.entities) {
+// 			if (entity.type === type) {
+// 				return entity;
+// 			}
+// 		}
+// 	}
+
+// 	return undefined;
+// }
+
 let interval: any;
 
 export function createCommands(world: World): Command[] {
@@ -751,12 +751,6 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}),
 		BETA && command(['noclouds'], '/noclouds - remove clouds', 'superadmin', ({ world }, client) => {
 			findEntities(client.map, e => e.type === cloud.type).forEach(e => world.removeEntity(e, client.map));
-		}),
-		BETA && command(['a1'], '/a1', 'superadmin', ({ world }, client) => {
-			findEntities(client.map, e => e.type === npcOvermare.type).forEach(e => world.removeEntity(e, client.map));
-		}),
-		BETA && command(['a2'], '/a2', 'superadmin', ({ world }, client) => {
-			findEntities(client.map, e => e.type === npcOvermare.type).forEach(e => world.addEntity(e, client.map));
 		}),
 		BETA && command(['msg'], '/msg - say random stuff', 'superadmin', ({ }, client, _, __, ___, settings) => {
 			findEntities(client.map, e => !!e.options && e.name === 'debug 2')
