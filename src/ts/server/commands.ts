@@ -3,7 +3,7 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType,
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
+import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, npcOvermare, getEntityType, getEntityTypeName } from '../common/entities';
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -35,7 +35,7 @@ import { swapCharacter } from './characterUtils';
 import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
-// import { removeCampfire } from './mapUtils';
+import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
 
 export interface CommandContext {
@@ -155,28 +155,28 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 	return true;
 }
 
-// function isMapForEditing(map: ServerMap, client: IClient) {
-// 	if (map.id === 'house' || map.id === 'house2') {
-// 		null;
-// 	} else {
-// 		saySystem(client, 'Can only be done outside the house');
-// 		return false;
-// 	}
+function isMapForEditing(map: ServerMap, client: IClient) {
+	if (map.id === 'house' || map.id === 'house2') {
+		null;
+	} else {
+		saySystem(client, 'Can only be done outside the house');
+		return false;
+	}
 
-// 	return true;
-// }
+	return true;
+}
 
-// function hasCampfire(map: ServerMap, type: number) {
-// 	for (const region of map.regions) {
-// 		for (const entity of region.entities) {
-// 			if (entity.type === type) {
-// 				return entity;
-// 			}
-// 		}
-// 	}
+function hasCampfire(map: ServerMap, type: number) {
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (entity.type === type) {
+				return entity;
+			}
+		}
+	}
 
-// 	return undefined;
-// }
+	return undefined;
+}
 
 let interval: any;
 
@@ -383,18 +383,18 @@ export function createCommands(world: World): Command[] {
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
 		command(['removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
-			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
-			if (!campfires.length) {
+			if (!isMapForEditing(client.map, client))
+				return;
+
+			if (hasCampfire(client.map, entities.campfireOn.type) || hasCampfire(client.map, entities.campfireOff.type)) {
+				removeCampfire(world, client.map);
+
+				saySystem(client, 'Campfire removed');
+				client.reporter.systemLog(`Campfire removed`);
+			} else {
 				saySystem(client, 'No campfire to remove');
 				client.reporter.systemLog(`No campfire to remove`);
-				return;
 			}
-			for (const campfire of campfires) {
-				world.removeEntityFromSomeMap(campfire);
-				removeItem(client.placedEntities, campfire);
-			}
-			saySystem(client, 'Campfire removed');
-			client.reporter.systemLog(`Campfire removed`);
 
 		}),
 
@@ -408,7 +408,6 @@ export function createCommands(world: World): Command[] {
 			const query = { account: client.account._id, name: { $regex: regex } };
 			await swapCharacter(client, world, query);
 		}),
-		command(['ooc'], '', '', shouldNotBeCalled),
 		command(['s1'], '', 'sup1', shouldNotBeCalled),
 		command(['s2'], '', 'sup2', shouldNotBeCalled),
 		command(['s3'], '', 'sup3', shouldNotBeCalled),
@@ -506,6 +505,7 @@ switch (message) {
 	case 'sparklesign': saySystem(client, 'Sparkle Sign'); holdItem(client.pony, getEntityType('sparkleSign')); break;
 	case 'stopsign': saySystem(client, 'Stop Sign'); holdItem(client.pony, getEntityType('stopsign')); break;
 	case 'knifespear': saySystem(client, 'Knife-Spear'); holdItem(client.pony, getEntityType('knife-spear')); break;
+	case 'spear': saySystem(client, 'Spear'); holdItem(client.pony, getEntityType('spear')); break;
 	case 'razor': saySystem(client, 'Razor'); holdItem(client.pony, getEntityType('razor')); break;
 	case 'machete': saySystem(client, 'Machete (1)'); holdItem(client.pony, getEntityType('machetev1')); break;
 	case 'machete2': saySystem(client, 'Machete (2)'); holdItem(client.pony, getEntityType('machetev2')); break;
@@ -525,15 +525,28 @@ switch (message) {
 	case 'poolcue': saySystem(client, 'Pool cue'); holdItem(client.pony, getEntityType('poolcueheld')); break;
 
 	//ranged weapons
-	case 'tenmm': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('10mm')); break;
-	case 'lilmac': saySystem(client, 'Little Macintosh'); holdItem(client.pony, getEntityType('lil-mac')); break;
+	//case 'tenmm': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('10mm')); break;
+	case '9mm pistol': saySystem(client, '9mm'); holdItem(client.pony, getEntityType('pistol9mm')); break;
+	case '9mm SMG': saySystem(client, '9mmsmg'); holdItem(client.pony, getEntityType('smg9mm')); break;
+	case '10mm pistol': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('pistol10mm')); break;
+	case '10mm SMG': saySystem(client, '10mmsmg'); holdItem(client.pony, getEntityType('smg10mm')); break;
+	case '.44 Magnum revolver': saySystem(client, 'magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
+	case '12.7 pistol': saySystem(client, '127'); holdItem(client.pony, getEntityType('mmpistol127')); break;
+	case 'Scrap pistol': saySystem(client, 'scrapgun'); holdItem(client.pony, getEntityType('diypistol')); break;
+	case 'Scrap revolver': saySystem(client, 'scraprevolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
+	case 'Laser raygun': saySystem(client, 'laser'); holdItem(client.pony, getEntityType('laserpistol')); break;
+	case 'Plasma blaster': saySystem(client, 'plasma'); holdItem(client.pony, getEntityType('plasmapistol')); break;
+	
+
+	case 'flaregun': saySystem(client, 'Flaregun'); holdItem(client.pony, getEntityType('flaregun')); break;
+	//case 'lilmac': saySystem(client, 'Little Macintosh'); holdItem(client.pony, getEntityType('lil-mac')); break;
 	//case 'ak': saySystem(client, 'AK'); holdItem(client.pony, getEntityType('ak')); break;
 	//case 'redsak': saySystem(client, 'Reds AK'); holdItem(client.pony, getEntityType('reds-ak')); break;
-	case 'sheptat': saySystem(client, 'Sheptat'); holdItem(client.pony, getEntityType('sheptat')); break;
+	//case 'sheptat': saySystem(client, 'Sheptat'); holdItem(client.pony, getEntityType('sheptat')); break;
 	//case 'thumper': saySystem(client, 'Thumper'); holdItem(client.pony, getEntityType('thumper')); break;
 	//case 'shotgun': saySystem(client, 'Shotgun'); holdItem(client.pony, getEntityType('shotgun')); break;
 	//case 'rifle': saySystem(client, 'Assault Rifle'); holdItem(client.pony, getEntityType('assault-rifle')); break;
-	case 'magnum': saySystem(client, 'Magnum'); holdItem(client.pony, getEntityType('44magnum')); break;
+	//case 'magnum': saySystem(client, 'Magnum'); holdItem(client.pony, getEntityType('44magnum')); break;
 	//case 'blaster': saySystem(client, 'Alien Blaster'); holdItem(client.pony, getEntityType('alien-blaster')); break;
 	//case 'energyrifle': saySystem(client, 'Energy Rifle'); holdItem(client.pony, getEntityType('energy-rifle')); break;
 
@@ -555,6 +568,9 @@ switch (message) {
 	case 'cigar2': saySystem(client, 'Cigar (burning)'); holdItem(client.pony, getEntityType('cigar2')); break;
 	case 'cigar3': saySystem(client, 'Cigar (smoked)'); holdItem(client.pony, getEntityType('cigar3')); break;
 	case 'extinguisher': saySystem(client, 'Extinguisher'); holdItem(client.pony, getEntityType('extinguisher1held')); break;
+	case 'blowtorch': saySystem(client, 'Blowtorch'); holdItem(client.pony, getEntityType('blowtorch')); break;
+	case 'tape': saySystem(client, 'Duct tape'); holdItem(client.pony, getEntityType('ducttape')); break;
+	case 'ducttape': saySystem(client, 'Duct tape'); holdItem(client.pony, getEntityType('ducttape')); break;
 
 	//medical
 	case 'clipboard': saySystem(client, 'Clipboard'); holdItem(client.pony, getEntityType('clipboard-held')); break;
@@ -737,6 +753,12 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		BETA && command(['noclouds'], '/noclouds - remove clouds', 'superadmin', ({ world }, client) => {
 			findEntities(client.map, e => e.type === cloud.type).forEach(e => world.removeEntity(e, client.map));
 		}),
+		BETA && command(['a1'], '/a1', 'superadmin', ({ world }, client) => {
+			findEntities(client.map, e => e.type === npcOvermare.type).forEach(e => world.removeEntity(e, client.map));
+		}),
+		BETA && command(['a2'], '/a2', 'superadmin', ({ world }, client) => {
+			findEntities(client.map, e => e.type === npcOvermare.type).forEach(e => world.addEntity(e, client.map));
+		}),
 		BETA && command(['msg'], '/msg - say random stuff', 'superadmin', ({ }, client, _, __, ___, settings) => {
 			findEntities(client.map, e => !!e.options && e.name === 'debug 2')
 				.forEach(e => sayToAll(e, 'Hello there!', 'Hello there!', MessageType.Chat, settings));
@@ -826,7 +848,6 @@ chatTypes.set('ss', ChatType.Supporter);
 chatTypes.set('s1', ChatType.Supporter1);
 chatTypes.set('s2', ChatType.Supporter2);
 chatTypes.set('s3', ChatType.Supporter3);
-chatTypes.set('ooc', ChatType.OutOfCharacter);
 chatTypes.set('r', ChatType.Whisper);
 chatTypes.set('reply', ChatType.Whisper);
 chatTypes.set('w', ChatType.Whisper);

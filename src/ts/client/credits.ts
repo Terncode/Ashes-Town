@@ -246,6 +246,11 @@ export const ARTISTS: Contributors[] = [
 				title: 'Saloon pool table, pool cue, darts target',
 			},
 			{
+				name: 'СТАМИНА',
+				title: 'Laser rifle for battle saddle',
+				links: ['https://vk.com/ctamina']
+      },
+      {
 				name: 'Electron',
 				title: 'Past team member',
 				links: ['https://twitter.com/FR_Electron49']

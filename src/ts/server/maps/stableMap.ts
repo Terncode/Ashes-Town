@@ -88,11 +88,11 @@ function addSeasonalObjects(holiday: Holiday) {
 		add(entities.bloodwall3(24.90625, 34.0416666666667));
 		add(entities.bloodfloor3(23.6875, 33.875));
 		add(entities.bloodwall1(24.0625, 34.0416666666667));
-		add(entities.tenMm(24.375, 34.5));
+		//add(entities.tenMm(24.375, 34.5));
 
 		add(entities.shells1(18.625, 38));
 		add(entities.shells4(30.4, 35));
-		add(entities.assaultRifle(32, 35.1));
+		//add(entities.assaultRifle(32, 35.1));
 		add(entities.shells6(19.1875, 34));
 		add(entities.shells7(24.71875, 34.5833333333333));
 	}
@@ -127,13 +127,12 @@ add(entities.stableWallTopShortLeft (40.5, 45));
 const addStableDoor = (x: number, y: number) => {
 	const entity = add(entities.stableDoor(x, y));
 	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
+	const trigger1 = add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18));
+	const trigger2 = add(entities.triggerStableDoor(x + 1.15, y - 0.15));
+	const trigger3 = add(entities.triggerStableDoor(x - 2.15, y - 0.15));
 	const light = add(entities.stableDoorLight(x + 1.25, y - 2.5));
 	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
-
-	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
+	const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
 
 	let boopDelay = 5;
 	let closeDelay = 3;
@@ -148,6 +147,7 @@ const addStableDoor = (x: number, y: number) => {
 			remove(collider);
 			add(light);
 			add(terminalOn);
+			remove(terminalOff);
 			lightDelay = 4;
 			closeDelay = 3;
 			closed = false;
@@ -162,6 +162,9 @@ const addStableDoor = (x: number, y: number) => {
 
 		if (!closed && closeDelay < 0) {
 			closed = true;
+			add(trigger1).trigger = (_, client) => world.kick(client, 'unstuck');
+			add(trigger2).trigger = (_, client) => world.kick(client, 'unstuck');
+			add(trigger3).trigger = (_, client) => world.kick(client, 'unstuck');
 			add(collider);
 			setEntityAnimation(entity, stableDoorAnimation.Closing);
 			closeDelay = 5;
@@ -169,6 +172,10 @@ const addStableDoor = (x: number, y: number) => {
 		if (lightDelay < 0) {
 			remove(light);
 			remove(terminalOn);
+			remove(trigger1);
+			remove(trigger2);
+			remove(trigger3);
+			add(terminalOff);
 			setEntityAnimation(entity, stableDoorAnimation.Closed);
 			lightDelay = 9999;
 		}
@@ -426,6 +433,7 @@ add(entities.stableWallMiddleTop (21, 43));
 
 	add(entities.posterHardworkTall (22, 34.041666666666664));
 	add(entities.posterholderwork (22, 34.041666666666664));
+	add(entities.trashbin2b (29.625, 35.625));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');

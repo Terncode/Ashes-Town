@@ -11,7 +11,7 @@ import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
 import { createSewersSideWallsMaker } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewertest2.json'), 'utf8'));
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
@@ -126,6 +126,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(40.41, 26.75));
 	add(entities.collider1x1nofly(49.59, 59));
 
+	//lights
+	add(entities.neon1(49, 27.5));
+	add(entities.neon1(54, 27.5));
+	add(entities.neon1(59, 27.5));
+	add(entities.neon1(64.25, 27.5));
+
 	//Spawn upper
 	add(entities.sewersLadder(47.5, 27));
 	add(entities.triggerManhole(47.5, 27)).trigger = (_, client) => goToMap(world, client, '', 'manhole1');
@@ -164,7 +170,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.tenMm(41.9375, 27.625));
 	add(entities.shells7(42.625, 27.75));
 	add(entities.graffitiA6(40.5, 27));
-
 	add(entities.sewersWallCornerLeft(64.375, 27));
 	add(entities.sewersWall1(64.375, 27));
 
