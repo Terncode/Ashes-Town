@@ -2,14 +2,9 @@
 
 A [Pony Town](https://pony.town) custom server
 
-## Licensing
-
-Pony Town's code is released to public domain. The art and music assets are released under the CC BY-NC 4.0 non-commercial license.
-The assets cannot be used for commercial purposes in any way including crowdfunding such as Patreon or PayPal donations without permission.
-See `LICENSE_CODE.txt`, `LICENSE_ART.txt` and `LICENSE_MUSIC.txt` files for definitions.
-To discuss licensing, contact `ponytownhelp@gmail.com`.
-
 ## Prerequisites
+
+ In order to build you will need a copy of `sprites.ts`. You can always download the latest version from this google drive link [here](https://drive.google.com/file/d/1W0AD8WJ5WGk1ym0L1SG80mvL4D2lcEH4/view?usp=sharing)
 
 * [Node.js](https://nodejs.org/download/release/v9.11.2/) (version 9)
 * gulp `npm install -g gulp`
@@ -317,18 +312,6 @@ Tools are accessible at `<base_url>/tools/` (only available in dev mode or when 
 - `src/ts/common/entities.ts` - adding entities
 - `src/ts/server/start.ts:35` - adding custom map to the world
 - `src/ts/server/map/customMap.ts` - commented introduction to customizing maps
-
-## Repo quirks and notes
-
-### `sprites.ts`
-
-Due to an issue with the build system, an old copy of `src/ts/generated/sprites.ts` is shipped with this repository. In order to prevent Git from seeing changes to this file from local builds and warning you about them when changing branches or pulling new changes, you can use the following command:
-
-```bash
-git update-index --assume-unchanged src/ts/generated/sprites.ts
-```
-
-Read more about it [here](https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository).
 
 ### Adding assets
 
