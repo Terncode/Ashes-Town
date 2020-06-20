@@ -3209,7 +3209,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addCampfire(39.75, 35);
 
 	addCampfireHam(155, 143);
-	//aaaaaaaaaaaa add(entities.tenMm(158.6, 120.5));
+	add(entities.pistol10mm(158.6, 120.5));
 	add(entities.shells7(158.25, 120.5));
 
 	addCampfireHam(143.375, 14.675);

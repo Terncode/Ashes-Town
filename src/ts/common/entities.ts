@@ -790,6 +790,7 @@ const mixNeonLight = mixLight(neonLight, 0, 0, 500, 300);
 export const neon1 = registerMix(n('neon-1'),
 	mixDraw(sprites.neon_1, 14, 72),
 	mixLightSprite(sprites.light_neon_1, WHITE, 13, 71),
+	
 	mixNeonLight);
 	//mixColliderRounded(-7, -4, 16, 4, 1));
 
@@ -975,15 +976,16 @@ export const boxPassword = doodad(n('box-password'), sprites.box_password, 16, 3
 
 //guns
 
-//export const tenMm = collectable(n('10mm'), sprites.gun_10mm, 0, mixPickable(26, 43));
-//export const magnum = collectable(n('44magnum'), sprites.gun_44magnum, 0, mixPickable(26, 42));
-//export const ak = collectable(n('ak'), sprites.gun_ak, 0, mixPickable(25, 50));
-//export const assaultRifle = collectable(n('assault-rifle'), sprites.gun_assult_rifle, 0, mixPickable(25, 46));
-//export const lilMac = collectable(n('lil-mac'), sprites.gun_lil_mac, 0, mixPickable(26, 42));
-//export const redsAk = collectable(n('reds-ak'), sprites.gun_reds_ak, 0, mixPickable(19, 49));
-//export const sheptat = collectable(n('sheptat'), sprites.gun_sheptat, 0, mixPickable(25, 42));
-//export const thumper = collectable(n('thumper'), sprites.gun_thumper, 0, mixPickable(19, 49));
-//export const shotgun = collectable(n('shotgun'), sprites.gun_shotgun, 0, mixPickable(17, 51));
+export const pistol9mm = collectable(n('pistol9mm'), sprites.weprang_9mm, 0, mixPickable(26, 42));
+export const smg9mm = collectable(n('smg9mm'), sprites.weprang_9mmsmg, 0, mixPickable(25, 44));
+export const smg10mm = collectable(n('smg10mm'), sprites.weprang_10mmsmg, 0, mixPickable(25, 45));
+export const magnum44 = collectable(n('magnum44'), sprites.weprang_44magnum, 0, mixPickable(24, 42));
+export const mmpistol127 = collectable(n('mmpistol127'), sprites.weprang_127mm, 0, mixPickable(25, 44));
+export const diypistol = collectable(n('diypistol'), sprites.weprang_diygun, 0, mixPickable(25, 44));
+export const diyrevolver = collectable(n('diyrevolver'), sprites.weprang_diyrevolver, 0, mixPickable(25, 42));
+export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 0, mixPickable(26, 42));
+export const plasmapistol = collectable(n('plasmapistol'), sprites.weprang_plasma, 0, mixPickable(24, 42));
+export const pistol10mm = collectable(n('pistol10mm'), sprites.weprang_10mm, 0, mixPickable(25, 44));
 export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, mixPickable(26, 42));
 
 //Enegry weapons
@@ -996,18 +998,17 @@ export const boxGuns = doodad(n('box-guns'), sprites.box_ranged2, 16, 32, 0,
 	mixInteractAction(InteractAction.GiveGuns));
 
 export const guns = [
-	//{ type: tenMm.type, text: 'Gun: 10mm', textMobile: '10mm' },
-	//{ type: magnum.type, text: 'Gun: Magnum', textMobile: 'Magnum' },
-//	{ type: ak.type, text: 'Gun: AK', textMobile: 'AK' },
-//	{ type: assaultRifle.type, text: 'Gun: Assault Rifle', textMobile: 'Assault Rifle' },
-	//{ type: lilMac.type, text: 'Gun: Little Macintosh', textMobile: 'lil Mac' },
-//	{ type: redsAk.type, text: 'Gun: Reds AK', textMobile: 'Reds AK' },
-//{ type: sheptat.type, text: 'Gun: Sheptat', textMobile: 'Sheptat' },
-{ type: flaregun.type, text: 'Gun: Flaregun', textMobile: 'Flaregun' },
-	//{ type: thumper.type, text: 'Gun: Thumper', textMobile: 'Thumper' },
-//	{ type: shotgun.type, text: 'Gun: Shotgun', textMobile: 'Shotgun' },
-//	{ type: alienBlaster.type, text: 'Gun: Alien Blaster', textMobile: 'Alien Blaster' },
-//	{ type: enegryRifle.type, text: 'Gun: Energy Rifle', textMobile: 'Energy Rifle' },
+	{ type: pistol9mm.type, text: 'Gun: 9mm Pistol', textMobile: '9mm Pistol' },
+	{ type: pistol10mm.type, text: 'Gun: 10mm Pistol', textMobile: '10mm Pistol' },
+	{ type: smg9mm.type, text: 'Gun: 9mm SMG', textMobile: '9mm SMG' },
+	{ type: smg10mm.type, text: 'Gun: 10mm SMG', textMobile: '10mm SMG' },
+	{ type: magnum44.type, text: 'Gun: .44 Magnum', textMobile: '.44 Magnum' },
+	{ type: mmpistol127.type, text: 'Gun: 12.7 Pistol', textMobile: '12.7 Pistol' },
+	{ type: diypistol.type, text: 'Gun: Scrap Pistol', textMobile: 'DIY Pistol' },
+	{ type: diyrevolver.type, text: 'Gun: Scrap Revolver', textMobile: 'DIY Revolver' },
+	{ type: laserpistol.type, text: 'Gun: Laser Raygun', textMobile: 'Laster Raygun' },
+	{ type: plasmapistol.type, text: 'Gun: Plasma Blaster', textMobile: 'Plasma Blaster' },
+	{ type: flaregun.type, text: 'Gun: Flaregun', textMobile: 'Flaregun' },
 ];
 
 //Explosive weapons
@@ -1819,9 +1820,9 @@ export const fence3 = registerMix(n('fence-3'),
 // rain
 
 const rainColor = 0xffffff77; // 48
-export const RAIN_HEIGHT = 512;
+export const RAIN_HEIGHT = 350;
 export const rain = registerMix(n('rain'),
-	mixAnimation(sprites.rain, 12, 16, 512, { color: rainColor }));
+	mixAnimation(sprites.rain, 12, 16, 350, { color: rainColor }));
 
 export const raindrop = registerMix(n('raindrop'),
 	mixAnimation(sprites.raindrop, 12, 4, 0, { color: rainColor }));
@@ -5406,20 +5407,6 @@ export const flash = doodad(n('flash'),
 	mixPickable(29, 40),
 	mixLight(0x916a32ff, 0, 0, 384, 288),
 	mixLightSprite(sprites.flash, 0x656565ff, 0, 0));
-
-export const pistol9mm = collectable(n('pistol9mm'), sprites.weprang_9mm, 0, mixPickable(26, 42));
-export const smg9mm = collectable(n('smg9mm'), sprites.weprang_9mmsmg, 0, mixPickable(25, 44));
-export const smg10mm = collectable(n('smg10mm'), sprites.weprang_10mmsmg, 0, mixPickable(25, 45));
-export const magnum44 = collectable(n('magnum44'), sprites.weprang_44magnum, 0, mixPickable(24, 42));
-export const mmpistol127 = collectable(n('mmpistol127'), sprites.weprang_127mm, 0, mixPickable(25, 44));
-export const diypistol = collectable(n('diypistol'), sprites.weprang_diygun, 0, mixPickable(25, 44));
-export const diyrevolver = collectable(n('diyrevolver'), sprites.weprang_diyrevolver, 0, mixPickable(25, 42));
-export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 0, mixPickable(26, 42));
-export const plasmapistol = collectable(n('plasmapistol'), sprites.weprang_plasma, 0, mixPickable(24, 42));
-export const pistol10mm = collectable(n('pistol10mm'), sprites.weprang_10mm, 0, mixPickable(25, 44));
-
-//aaaaaaaaaaaaaaaaaa
-export const tenMm = collectable(n('tenMm'), sprites.weprang_plasma, 0, mixPickable(26, 42));
 
 export const radx = collectable(n('radx'), sprites.testing5_radx, 0, mixPickable(30, 47));
 export const radaway = collectable(n('radaway'), sprites.testing5_radaway, 0, mixPickable(31, 52));

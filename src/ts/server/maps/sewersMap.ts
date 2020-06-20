@@ -202,7 +202,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.skeleton1(42, 27.25));
 	add(entities.bloodwall3(42.1875, 27));
-	add(entities.tenMm(41.9375, 27.625));
+	add(entities.pistol10mm(41.9375, 27.625));
 	add(entities.shells7(42.625, 27.75));
 	add(entities.graffitiA6(40.5, 27));
 	add(entities.sewersWallCornerLeft(64.375, 27));
@@ -537,7 +537,7 @@ export function createSewersMap(world: World): ServerMap {
 	ctrls.push(new ctrl.UpdateController(map));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy1], 1, pickCandy, undefined, undefined, randomPosition));
+		world, map, [entities.candy1], 2, pickCandy, undefined, undefined, randomPosition));
 
 	return map;
 }

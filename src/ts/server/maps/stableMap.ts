@@ -88,11 +88,11 @@ function addSeasonalObjects(holiday: Holiday) {
 		add(entities.bloodwall3(24.90625, 34.0416666666667));
 		add(entities.bloodfloor3(23.6875, 33.875));
 		add(entities.bloodwall1(24.0625, 34.0416666666667));
-		//add(entities.tenMm(24.375, 34.5));
+		add(entities.pistol10mm(24.375, 34.5));
 
 		add(entities.shells1(18.625, 38));
 		add(entities.shells4(30.4, 35));
-		//add(entities.assaultRifle(32, 35.1));
+		add(entities.smg10mm(32, 35.1));
 		add(entities.shells6(19.1875, 34));
 		add(entities.shells7(24.71875, 34.5833333333333));
 	}

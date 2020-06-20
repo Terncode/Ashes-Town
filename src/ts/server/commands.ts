@@ -525,29 +525,17 @@ switch (message) {
 	case 'poolcue': saySystem(client, 'Pool cue'); holdItem(client.pony, getEntityType('poolcueheld')); break;
 
 	//ranged weapons
-	//case 'tenmm': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('10mm')); break;
-	case '9mm pistol': saySystem(client, '9mm'); holdItem(client.pony, getEntityType('pistol9mm')); break;
-	case '9mm SMG': saySystem(client, '9mmsmg'); holdItem(client.pony, getEntityType('smg9mm')); break;
-	case '10mm pistol': saySystem(client, '10mm'); holdItem(client.pony, getEntityType('pistol10mm')); break;
-	case '10mm SMG': saySystem(client, '10mmsmg'); holdItem(client.pony, getEntityType('smg10mm')); break;
-	case '.44 Magnum revolver': saySystem(client, 'magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
-	case '12.7 pistol': saySystem(client, '127'); holdItem(client.pony, getEntityType('mmpistol127')); break;
-	case 'Scrap pistol': saySystem(client, 'scrapgun'); holdItem(client.pony, getEntityType('diypistol')); break;
-	case 'Scrap revolver': saySystem(client, 'scraprevolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
-	case 'Laser raygun': saySystem(client, 'laser'); holdItem(client.pony, getEntityType('laserpistol')); break;
-	case 'Plasma blaster': saySystem(client, 'plasma'); holdItem(client.pony, getEntityType('plasmapistol')); break;
-
+	case '9mmpistol': saySystem(client, '9mm Pistol'); holdItem(client.pony, getEntityType('pistol9mm')); break;
+	case '9mmsmg': saySystem(client, '9mm SMG'); holdItem(client.pony, getEntityType('smg9mm')); break;
+	case '10mmpistol': saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
+	case '10mmsmg': saySystem(client, '10mm SMG'); holdItem(client.pony, getEntityType('smg10mm')); break;
+	case 'magnum': saySystem(client, '.44 Magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
+	case '127': saySystem(client, '12.7 Pistol'); holdItem(client.pony, getEntityType('mmpistol127')); break;
+	case 'scrappistol': saySystem(client, 'Scrap Pistol'); holdItem(client.pony, getEntityType('diypistol')); break;
+	case 'scraprevolver': saySystem(client, 'Scrap Revolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
+	case 'laserraygun': saySystem(client, 'Laser Raygun'); holdItem(client.pony, getEntityType('laserpistol')); break;
+	case 'plasmablaster': saySystem(client, 'Plasma Blaster'); holdItem(client.pony, getEntityType('plasmapistol')); break;
 	case 'flaregun': saySystem(client, 'Flaregun'); holdItem(client.pony, getEntityType('flaregun')); break;
-	//case 'lilmac': saySystem(client, 'Little Macintosh'); holdItem(client.pony, getEntityType('lil-mac')); break;
-	//case 'ak': saySystem(client, 'AK'); holdItem(client.pony, getEntityType('ak')); break;
-	//case 'redsak': saySystem(client, 'Reds AK'); holdItem(client.pony, getEntityType('reds-ak')); break;
-	//case 'sheptat': saySystem(client, 'Sheptat'); holdItem(client.pony, getEntityType('sheptat')); break;
-	//case 'thumper': saySystem(client, 'Thumper'); holdItem(client.pony, getEntityType('thumper')); break;
-	//case 'shotgun': saySystem(client, 'Shotgun'); holdItem(client.pony, getEntityType('shotgun')); break;
-	//case 'rifle': saySystem(client, 'Assault Rifle'); holdItem(client.pony, getEntityType('assault-rifle')); break;
-	//case 'magnum': saySystem(client, 'Magnum'); holdItem(client.pony, getEntityType('44magnum')); break;
-	//case 'blaster': saySystem(client, 'Alien Blaster'); holdItem(client.pony, getEntityType('alien-blaster')); break;
-	//case 'energyrifle': saySystem(client, 'Energy Rifle'); holdItem(client.pony, getEntityType('energy-rifle')); break;
 
 	//explosives
 	case 'dynamite': saySystem(client, 'Dynamite'); holdItem(client.pony, getEntityType('dynamite')); break;
