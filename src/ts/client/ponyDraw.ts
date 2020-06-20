@@ -367,7 +367,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
-		drawSet(batch, wing, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y, FAR_COLOR);
+		drawSet(batch, wing, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
+			FAR_COLOR);
+
 
 		batch.save();
 		batch.multiplyTransform(headTransform);
@@ -697,7 +699,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		extraX = -1;
 		extraY = 3;
 	}
-	
+
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Behind)) {
@@ -711,12 +713,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
-	} 
+	}
 
 	if (hasHatAccessory) {
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	}
-	
+
 	batch.restore();
 
 	if (swimming) {
