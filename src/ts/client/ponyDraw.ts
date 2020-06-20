@@ -364,7 +364,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 
-
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
 		drawSet(batch, wing, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
