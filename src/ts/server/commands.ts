@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -35,7 +35,7 @@ import { swapCharacter } from './characterUtils';
 import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
-import { removeCampfire } from './mapUtils';
+// import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
 
 export interface CommandContext {
@@ -154,7 +154,7 @@ function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boo
 
 	return true;
 }
-
+/*
 function isMapForEditing(map: ServerMap, client: IClient) {
 	if (map.id === 'house' || map.id === 'house2') {
 		null;
@@ -177,7 +177,7 @@ function hasCampfire(map: ServerMap, type: number) {
 
 	return undefined;
 }
-
+*/
 let interval: any;
 
 export function createCommands(world: World): Command[] {
@@ -383,19 +383,18 @@ export function createCommands(world: World): Command[] {
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
 		command(['removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
-			if (!isMapForEditing(client.map, client))
-				return;
-
-			if (hasCampfire(client.map, entities.campfireOn.type) || hasCampfire(client.map, entities.campfireOff.type)) {
-				removeCampfire(world, client.map);
-
-				saySystem(client, 'Campfire removed');
-				client.reporter.systemLog(`Campfire removed`);
-			} else {
+			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
+			if (!campfires.length) {
 				saySystem(client, 'No campfire to remove');
 				client.reporter.systemLog(`No campfire to remove`);
+				return;
 			}
-
+			for (const campfire of campfires) {
+				world.removeEntityFromSomeMap(campfire);
+				removeItem(client.placedEntities, campfire);
+			}
+			saySystem(client, 'Campfire removed');
+			client.reporter.systemLog(`Campfire removed`);
 		}),
 
 		// supporters
@@ -408,6 +407,7 @@ export function createCommands(world: World): Command[] {
 			const query = { account: client.account._id, name: { $regex: regex } };
 			await swapCharacter(client, world, query);
 		}),
+		command(['ooc'], '', '', shouldNotBeCalled),
 		command(['s1'], '', 'sup1', shouldNotBeCalled),
 		command(['s2'], '', 'sup2', shouldNotBeCalled),
 		command(['s3'], '', 'sup3', shouldNotBeCalled),
@@ -536,7 +536,6 @@ switch (message) {
 	case 'Scrap revolver': saySystem(client, 'scraprevolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
 	case 'Laser raygun': saySystem(client, 'laser'); holdItem(client.pony, getEntityType('laserpistol')); break;
 	case 'Plasma blaster': saySystem(client, 'plasma'); holdItem(client.pony, getEntityType('plasmapistol')); break;
-	
 
 	case 'flaregun': saySystem(client, 'Flaregun'); holdItem(client.pony, getEntityType('flaregun')); break;
 	//case 'lilmac': saySystem(client, 'Little Macintosh'); holdItem(client.pony, getEntityType('lil-mac')); break;
@@ -848,6 +847,7 @@ chatTypes.set('ss', ChatType.Supporter);
 chatTypes.set('s1', ChatType.Supporter1);
 chatTypes.set('s2', ChatType.Supporter2);
 chatTypes.set('s3', ChatType.Supporter3);
+chatTypes.set('ooc', ChatType.OutOfCharacter);
 chatTypes.set('r', ChatType.Whisper);
 chatTypes.set('reply', ChatType.Whisper);
 chatTypes.set('w', ChatType.Whisper);

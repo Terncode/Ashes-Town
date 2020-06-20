@@ -747,6 +747,9 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	if (isPony(entity) && 'hold' in options) {
 		updatePonyHold(entity, game);
 	}
+	if (isPony(entity) && entity.tag && !options.tag) {
+		entity.tag = options.tag;
+	}
 }
 
 export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusData[], removeMissing: boolean) {

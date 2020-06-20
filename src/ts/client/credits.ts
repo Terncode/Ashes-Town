@@ -249,8 +249,8 @@ export const ARTISTS: Contributors[] = [
 				name: 'СТАМИНА',
 				title: 'Laser rifle for battle saddle',
 				links: ['https://vk.com/ctamina']
-      },
-      {
+			},
+			{
 				name: 'Electron',
 				title: 'Past team member',
 				links: ['https://twitter.com/FR_Electron49']

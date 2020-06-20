@@ -424,7 +424,6 @@ add(entities.ammobox1green (96.125, 61));
 add(entities.barrelburied2 (96.125, 67));
 
 
-
 if (world.featureFlags.test) {
 	add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
 	add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
@@ -483,7 +482,7 @@ const addNPCTrader = (x: number, y: number) => {
 	const entity = add(createSign(x, y, '[NPC] Trader', CHEATER, entities.npcShopkeeper));
 	//const entity = add(entities.npcShopkeeper(x, y));
 	let delay = 5;
-	entity.interact = donateCaps;
+	entity.interact = tradeInteract;
 
 	entity.serverUpdate = delta => {
 		delay -= delta;
@@ -1105,7 +1104,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.chemlightBlue(ch1, ch2 + ch3, ));
 		add(entities.chemlightBlue(ch1, ch2 + ch3 * 2));
 		add(entities.chemlightBlue(ch1, ch2 + ch3 * 3));
-		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));r
+		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 
 	add(createBoxOfLanterns(79.84, 29.00));
@@ -1187,7 +1186,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
 	addEntities(createToyStash(30, 36));
-	
+
 
 	//addEntities(entities.pine3(72.78, 64.13, 0));
 
@@ -1516,7 +1515,7 @@ export function createCopyMainMap(world: World): ServerMap {
 				if (client.pony.options!.hold === entities.key1test.type) {
 					teleportTo(client, 21.5, 51.5);
 				}
-	}
+	};
 };
 key1(17, 52);
 add(entities.key1test (17.5, 54)).interact = give(entities.key1test.type);
@@ -1530,7 +1529,7 @@ const area1 = (x: number, y: number) => {
 			} else {
 				teleportTo(client, 21.5, 51.5);
 			}
-}
+};
 };
 area1(28.5, 51);
 add(entities.collider3x1nofly(25, 50));
@@ -1543,20 +1542,20 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	const cargo = (x: number, y: number, red = true, door:number, tall = false, backdoor:number) => {
-		if (red == true && tall == false) {
+	const cargo = (x: number, y: number, red = true, door: number, tall = false, backdoor: number) => {
+		if (red === true && tall === false) {
 		add(entities.cargotopA(x, y));
 		add(entities.cargobottomA(x, y - 3.041));
 		}
-		if (red == false && tall == false) {	
+		if (red === false && tall === false) {
 			add(entities.cargotopB(x, y));
 			add(entities.cargobottomB(x, y - 3.041));
 		}
-		if (red == true && tall == true) {
+		if (red === true && tall === true) {
 			add(entities.cargotopATall(x, y));
 			add(entities.cargobottomATall(x, y));
 			}
-		if (red == false && tall == true) {
+		if (red === false && tall === true) {
 				add(entities.cargotopBTall(x, y));
 				add(entities.cargobottomBTall(x, y));
 			}
@@ -1715,7 +1714,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.tent3pikes4(x + 2.21875, y - 0.33));
 	add(entities.tent3pikes5(x - 1.5, y + 0.875));
 	add(entities.tent3pikes6(x + 0.5625, y + 0.792));
-	}
+	};
 
 	tent3(32, 66);
 
@@ -1954,29 +1953,29 @@ stablewalltest2(34, 86, 10);
 	add(entities.mm2broke1(32.625, 119.792));
 	fence1a(33.78125, 119.5);
 
-	const house3 = (x: number, y: number, roof:number, dark = false, sheet1 = false, sheet2 = false) => {
+	const house3 = (x: number, y: number, roof: number, dark = false, sheet1 = false, sheet2 = false) => {
 		add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
 		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
 		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
-	if (dark == true) {
+	if (dark === true) {
 			add(entities.mainmapHouse3base(x, y));
 	} else {
 			add(entities.mainmapHouse3base2(x, y));
 	}
 		//1 = blue, 2 = pale blue, 3 = brown
-	if (roof == 1) {
+	if (roof === 1) {
 			add(entities.mainmapHouse3roof(x, y));
 	}
-	if (roof == 2) {
+	if (roof === 2) {
 			add(entities.mainmapHouse3roof2(x, y));
 	}
-	if (roof == 3) {
+	if (roof === 3) {
 			add(entities.mainmapHouse3roof3(x, y));
 	}
-	if (sheet1 == true) {
+	if (sheet1 === true) {
 		add(entities.mainmapHouse3sheet1(x, y));
 	}
-	if (sheet2 == true) {
+	if (sheet2 === true) {
 			add(entities.mainmapHouse3sheet2(x, y));
 	}
 };
@@ -2005,7 +2004,7 @@ stablewalltest2(34, 86, 10);
 	house5(35, 130);
 	cargo(41, 120, true, 1, false, 0);
 	house6(41, 121.25);
-  
+
 	add(entities.mainmapHouse7base(13, 135));
 
 	add(entities.sofa1(35, 146));
@@ -2029,8 +2028,8 @@ stablewalltest2(34, 86, 10);
 	add(entities.fencemetalleft(17.375, f1));
 	add(entities.fencemetalcenter1(15.6875 + f2, f1));
 	add(entities.fencemetalcenter2(15.6875 + f2 + f2, f1));
-	add(entities.fencemetalcenter3(15.6875 + f2*3, f1));
-	add(entities.fencemetalcenter3(15.6875 + f2*4, f1));
+	add(entities.fencemetalcenter3(15.6875 + f2 * 3, f1));
+	add(entities.fencemetalcenter3(15.6875 + f2 * 4, f1));
 	add(entities.fencemetalright(28.1875, f1));
 
 
@@ -2042,7 +2041,7 @@ stablewalltest2(34, 86, 10);
 	add(entities.collider4x4nofly(x - 4.4375, y - 3.875));
 	add(entities.collider4x4nofly(x - 0.4375, y - 3.875));
 	add(entities.collider1x4nofly(x + 3.46875, y - 3.875));
-	
+
 	};
 	cafe(20, 128);
 

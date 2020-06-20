@@ -11,7 +11,7 @@ import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
 import { createSewersSideWallsMaker } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewertest2.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
