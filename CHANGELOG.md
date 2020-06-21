@@ -1,3 +1,20 @@
+#### v1.15.0-prerelease 4
+- Replaced all held mouth weapons with new sprites
+- Added new mouth held weapons
+- Added OOC chat switcher / OOC chat lock
+- Added Mint-Als to the shop NPC
+- Added Mint-Als as a random spawn in the sewers
+- Increased cap spawns
+- Improved random cap placement
+- Improved the Sewers
+- Improved the Main map
+- Improved the Saloon
+- Improved the Stable
+- Updated the help page
+- Updated the apple logo on the actions page for mobile users
+- Fixed site background on loading page
+- Fixed being able to fly over the sewers colliders
+
 #### v1.15.0-prerelease 3
 - Completely revamped the sewers!
 - Added a <code>sell</code> option to the shop UI
