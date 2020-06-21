@@ -3,7 +3,7 @@ import { IClient } from './serverInterfaces';
 import { toInt } from '../common/utils';
 import { updateAccountState } from './accountUtils';
 import { saySystem } from './chat';
-import { holdItem } from './playerUtils';
+import { holdItem, unholdItem } from './playerUtils';
 import * as entities from '../common/entities';
 import { IAccount } from './db';
 import { AccountState } from '../common/adminInterfaces';
@@ -59,9 +59,15 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 		case TRADE_ITEMS.confettiGun:
 			let traded = sell ? reverseTradeItem(account, TRADE_ITEMS.confettiGun, 'confetti') : tradeItem(account, TRADE_ITEMS.confettiGun, 'confetti');
 			if (traded) {
-				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
-				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
-				holdItem(pony, entities.confettiGun.type);
+				if (sell) {
+					saySystem(client, generateSellMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
+					if (!getStateCounter(account, 'confetti') && client.pony.options && client.pony.options.hold === entities.confettiGun.type) {
+						unholdItem(client.pony);
+					}
+				} else {
+					saySystem(client, generateBuyMessage(TRADE_ITEMS.confettiGun, traded.caps, `🎉 Total: ${traded.tradeItem.have}`));
+					holdItem(client.pony, entities.confettiGun.type);
+				}
 				return { caps: traded.caps, tradeItem: { ...item, have: traded.tradeItem.have } };
 			} else {
 				sell ? doesNotHaveItem() : notEnoughCaps();
@@ -70,9 +76,15 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 		case TRADE_ITEMS.gift:
 			const traded2 = sell ? reverseTradeItem(account, TRADE_ITEMS.gift, 'gifts') : tradeItem(account, TRADE_ITEMS.gift, 'gifts');
 			if (traded2) {
-				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
-				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
-				holdItem(pony, entities.gift2.type);
+				if (sell) {
+					saySystem(client, generateSellMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
+					if (!getStateCounter(account, 'gifts') && client.pony.options && client.pony.options.hold === entities.gift2.type) {
+						unholdItem(client.pony);
+					}
+				} else {
+					saySystem(client, generateBuyMessage(TRADE_ITEMS.gift, traded2.caps, `🎁 Total: ${traded2.tradeItem.have}`));
+					holdItem(pony, entities.gift2.type);
+				}
 				return { caps: traded2.caps, tradeItem: { ...item, have: traded2.tradeItem.have } };
 			} else {
 				sell ? doesNotHaveItem() : notEnoughCaps();
@@ -81,9 +93,16 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 		case TRADE_ITEMS.mintals:
 			const traded3 = sell ? reverseTradeItem(account, TRADE_ITEMS.mintals, 'mintals') : tradeItem(account, TRADE_ITEMS.mintals, 'mintals');
 			if (traded3) {
-				!sell && saySystem(client, generateBuyMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
-				sell && saySystem(client, generateSellMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
-				holdItem(pony, entities.candy1.type);
+				if (sell) {
+					saySystem(client, generateBuyMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+					if (!getStateCounter(account, 'mintals') && client.pony.options && client.pony.options.hold === entities.candy1.type) {
+						unholdItem(client.pony);
+					}
+				} else {
+					saySystem(client, generateSellMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+					holdItem(pony, entities.candy1.type);
+
+				}
 				return { caps: traded3.caps, tradeItem: { ...item, have: traded3.tradeItem.have } };
 			} else {
 				sell ? doesNotHaveItem() : notEnoughCaps();
