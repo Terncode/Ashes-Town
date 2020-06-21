@@ -1980,19 +1980,19 @@ export function createMainMap(world: World): ServerMap {
 			}
 		};
 	};
-	if (BETA) {
-		addNPCTrader(146.84375, 28);
-		add(entities.npcShopkeeper2(146.0625, 28.959));
-		add(entities.lanternShopkeeper(146.34375, 28.959));
-		add(entities.tumba3 (146.0625, 28.959));
-		add(entities.graffitiShop(146.0625, 28.959));
-		add(entities.chemlightYellow (52.125, 30));
-		add(entities.chemlightRed (51, 32.25));
-		add(entities.chemlightBlue (53.25, 31));
-		add(entities.chemlightYellow (53.6875, 19));
-		add(entities.chemlightRed (56, 19.75));
-		add(entities.chemlightBlue (54.59375, 20.625));
-	}
+
+	addNPCTrader(146.84375, 28);
+	add(entities.npcShopkeeper2(146.0625, 28.959));
+	add(entities.lanternShopkeeper(146.34375, 28.959));
+	add(entities.tumba3 (146.0625, 28.959));
+	add(entities.graffitiShop(146.0625, 28.959));
+	add(entities.chemlightYellow (52.125, 30));
+	add(entities.chemlightRed (51, 32.25));
+	add(entities.chemlightBlue (53.25, 31));
+	add(entities.chemlightYellow (53.6875, 19));
+	add(entities.chemlightRed (56, 19.75));
+	add(entities.chemlightBlue (54.59375, 20.625));
+	add(entities.collider1x1(146.344, 27.71));
 
 	//towers
 	const tower = (x: number, y: number) => {
@@ -2721,7 +2721,7 @@ export function createMainMap(world: World): ServerMap {
 
 
 	add(entities.mrebox (144.8125, 27.5)).interact = give(entities.mre1.type);
-	add(entities.mrebox (146.9375, 27.25)).interact = give(entities.mre1.type);
+	add(entities.mrebox (146.9375, 27.25));
 	add(entities.mrebox (145.0625, 26.625)).interact = give(entities.mre1.type);
 	add(entities.mreboxTall (145.0625, 26.625)).interact = give(entities.mre1.type);
 	add(entities.mrebox (146.78125, 26.5)).interact = give(entities.mre1.type);

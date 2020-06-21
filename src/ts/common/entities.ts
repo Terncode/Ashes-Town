@@ -790,7 +790,7 @@ const mixNeonLight = mixLight(neonLight, 0, 0, 500, 300);
 export const neon1 = registerMix(n('neon-1'),
 	mixDraw(sprites.neon_1, 14, 72),
 	mixLightSprite(sprites.light_neon_1, WHITE, 13, 71),
-	
+
 	mixNeonLight);
 	//mixColliderRounded(-7, -4, 16, 4, 1));
 
@@ -2422,9 +2422,10 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 		}),
 		mixOrder(2));
 
-		export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
+export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-13, -37, 30, 34, 2));
+	mixInteract(-13, -27, 40, 74, 4));
+
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 
 
