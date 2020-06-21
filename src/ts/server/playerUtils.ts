@@ -966,9 +966,9 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchExplosives:
 			switchExplosives(client, false);
 			break;
-			case Action.SwitchEdibles:
-				switchEdibles(client, false);
-				break;
+		case Action.SwitchEdibles:
+			switchEdibles(client, false);
+			break;
 		case Action.SwitchToPlaceTool:
 			holdItem(client.pony, entities.hammer.type);
 			break;
