@@ -5400,7 +5400,7 @@ export const shelf1 = doodad(n('shelf1'), sprites.shelf, 26, 48, 0);
 
 export const tumba = doodad(n('tumba'), sprites.wood_tumba, 0, 24, 0, mixColliderRect(-8, -11, 54, 11));
 export const tumba2 = doodad(n('tumba2'), sprites.wood_tumba2, 0, 24, 0, mixColliderRect(-8, -11, 54, 11));
-export const tumba3 = doodad(n('tumba3'), sprites.wood_tumba3, 0, 24, 0, mixColliderRect(-8, -11, 66, 11));
+export const tumba3 = doodad(n('tumba3'), sprites.wood_tumba3, 0, 24, 0, mixColliderRect(-8, -11, 66, 18));
 export const alarmclock = doodad(n('alarmclock'), sprites.testing6_alarmclock, 0, 31, 0);
 
 export const flash = doodad(n('flash'),
