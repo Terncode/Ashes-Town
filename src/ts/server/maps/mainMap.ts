@@ -3049,49 +3049,50 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 	}
 
-	//boarded up house
-	//add(entities.house(48.2, 6.2));
-	//add(entities.blood1a(47.59375, 6.17));
-	//add(entities.blood2a(49.09375, 6.209));
-	//add(entities.boards2(47.5625, 6.2085));
-	//add(entities.collider2x1(46.5625, 5.42));
-	//add(entities.collider1x1nofly(47.0625, 5.417));
-	const house3 = (x: number, y: number, roof: number, dark = false, sheet1 = false, sheet2 = false) => {
+	const house3 = (x: number, y: number, roof: number, dark?: boolean, sheet1?: boolean, sheet2?: boolean) => {
 		add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
 		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
 		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
-	if (dark === true) {
+
+		if (dark) {
 			add(entities.mainmapHouse3base(x, y));
-	} else {
+		} else {
 			add(entities.mainmapHouse3base2(x, y));
-	}
+		}
+
 		//1 = blue, 2 = pale blue, 3 = brown
-	if (roof === 1) {
+		if (roof === 1) {
 			add(entities.mainmapHouse3roof(x, y));
-	}
-	if (roof === 2) {
+		}
+
+		if (roof === 2) {
 			add(entities.mainmapHouse3roof2(x, y));
-	}
-	if (roof === 3) {
+		}
+
+		if (roof === 3) {
 			add(entities.mainmapHouse3roof3(x, y));
-	}
-	if (sheet1 === true) {
-		add(entities.mainmapHouse3sheet1(x, y));
-	}
-	if (sheet2 === true) {
+		}
+
+		if (sheet1) {
+			add(entities.mainmapHouse3sheet1(x, y));
+		}
+
+		if (sheet2) {
 			add(entities.mainmapHouse3sheet2(x, y));
-	}
-};
-const house4 = (x: number, y: number) => {
-	add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
-	add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
-	add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
-	add(entities.mainmapHouse4base(x, y));
-};
-house3(118.59375, 35.75, 2, true, true);
-add(entities.boards2(119.21875, 35.75));
-house4(46.71875, 7);
-add(entities.boards2(47.15625, 7));
+		}
+	};
+
+	const house4 = (x: number, y: number) => {
+		add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
+		add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
+		add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
+		add(entities.mainmapHouse4base(x, y));
+	};
+
+	house3(118.59375, 35.75, 2, true, true, true);
+	add(entities.boards2(119.21875, 35.75));
+	house4(46.71875, 7);
+	add(entities.boards2(47.15625, 7));
 
 	//cages
 	add(entities.cage3(91.79, 92.95));

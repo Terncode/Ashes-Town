@@ -1953,32 +1953,39 @@ stablewalltest2(34, 86, 10);
 	add(entities.mm2broke1(32.625, 119.792));
 	fence1a(33.78125, 119.5);
 
-	const house3 = (x: number, y: number, roof: number, dark = false, sheet1 = false, sheet2 = false) => {
+	const house3 = (x: number, y: number, roof: number, dark?: boolean, sheet1?: boolean, sheet2?: boolean) => {
 		add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
 		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
 		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
-	if (dark === true) {
+
+		if (dark) {
 			add(entities.mainmapHouse3base(x, y));
-	} else {
+		} else {
 			add(entities.mainmapHouse3base2(x, y));
-	}
+		}
+
 		//1 = blue, 2 = pale blue, 3 = brown
-	if (roof === 1) {
+		if (roof === 1) {
 			add(entities.mainmapHouse3roof(x, y));
-	}
-	if (roof === 2) {
+		}
+
+		if (roof === 2) {
 			add(entities.mainmapHouse3roof2(x, y));
-	}
-	if (roof === 3) {
+		}
+
+		if (roof === 3) {
 			add(entities.mainmapHouse3roof3(x, y));
-	}
-	if (sheet1 === true) {
-		add(entities.mainmapHouse3sheet1(x, y));
-	}
-	if (sheet2 === true) {
+		}
+
+		if (sheet1) {
+			add(entities.mainmapHouse3sheet1(x, y));
+		}
+
+		if (sheet2) {
 			add(entities.mainmapHouse3sheet2(x, y));
-	}
-};
+		}
+	};
+
 	const house4 = (x: number, y: number) => {
 		add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
 		add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
