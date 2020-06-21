@@ -19,7 +19,7 @@ import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 
-const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'islandv2.json'), 'utf8'));
+const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
 let islandMapTemplate: ServerMap | undefined;
 
