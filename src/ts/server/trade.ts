@@ -24,7 +24,7 @@ type TradeItemNames =
 
 export const TRADE_ITEMS: Readonly<TradeItems> = {
 	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 2 },
-	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 50, sellPrice: 20 },
+	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 25, sellPrice: 10 },
 	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 1 },
 };
 
