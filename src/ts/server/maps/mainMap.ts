@@ -26,7 +26,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entit
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
-import { FlyingCritterController } from '../controllers';
+import { FlyingCritterController, randomPosition } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
@@ -5093,7 +5093,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, undefined));
+		world, map, [entities.cap], 10, pickCap, undefined, undefined, randomPosition));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),
