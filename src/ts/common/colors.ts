@@ -23,6 +23,7 @@ export const PURPLE = 0x800080ff;
 
 export const BG_COLOR = 0x333333ff;
 export const ADMIN_COLOR = 0xff2222ff;
+export const DEV_COLOR = 0xff69b4ff;
 export const MOD_COLOR = 0xb689ffff;
 export const SYSTEM_COLOR = 0xbbbbbbff;
 export const MESSAGE_COLOR = 0x333333ff;

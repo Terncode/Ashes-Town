@@ -1,13 +1,13 @@
 import { CharacterTag, FontPalettes } from './interfaces';
 import { hasRole, AccountRoles } from './accountUtils';
-import { MOD_COLOR, ADMIN_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE } from './colors';
+import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR } from './colors';
 
 const placeholder = { id: '', tagClass: '', label: '' };
 const tags: { [key: string]: CharacterTag; } = {
 	'mod': { ...placeholder, name: 'moderator', className: 'mod', color: MOD_COLOR },
-	'dev': { ...placeholder, name: 'developer', className: 'dev', color: ADMIN_COLOR },
-	'dev:art': { ...placeholder, name: 'dev artist', className: 'dev', color: ADMIN_COLOR },
-	'dev:music': { ...placeholder, name: 'dev musician', className: 'dev', color: ADMIN_COLOR },
+	'dev': { ...placeholder, name: 'developer', className: 'dev', color: DEV_COLOR },
+	'dev:art': { ...placeholder, name: 'dev artist', className: 'dev', color: DEV_COLOR },
+	'dev:music': { ...placeholder, name: 'dev musician', className: 'dev', color: DEV_COLOR },
 	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: SUPPORTER_COLOR },
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
 	'sup3': { ...placeholder, name: 'supporter', className: 'sup3', color: WHITE },
