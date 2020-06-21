@@ -1207,6 +1207,7 @@ export const enum Action {
 	SwitchExplosives,
 	SwitchEdibles,
 	SwitchMedical,
+	SwitchInventory,
 }
 
 export const enum InfoFlags {

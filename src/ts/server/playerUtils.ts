@@ -38,6 +38,7 @@ import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
 import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles } from '../common/entities';
 import { saySystem } from './chat';
+import { getStateCounter } from './trade';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -978,6 +979,9 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchCampfireTool:
 			holdItem(client.pony, entities.hammerCampfire.type);
 			break;
+		case Action.SwitchInventory:
+			switchInventory(client);
+			break;
 		default:
 			if (isExpressionAction(action)) {
 				expressionAction(client, action);
@@ -1082,6 +1086,39 @@ export function switchEdibles(client: IClient, reverse: boolean) {
 		holdItem(client.pony, wepEdibles.type);
 		const text = (client.isMobile && wepEdibles.textMobile) ? wepEdibles.textMobile : wepEdibles.text;
 		saySystem(client, text);
+	}
+}
+
+export function switchInventory(client: IClient) {
+	const holdGift = client.pony.options!.hold === entities.gift2.type;
+	const holdConfetti = client.pony.options!.hold === entities.confettiGun.type;
+	const holdMintAls = client.pony.options!.hold === entities.candy1.type;
+	const hasMintals = getStateCounter(client.account, 'mintals');
+	const hasGifts = getStateCounter(client.account, 'gifts');
+	const hasConffeti = getStateCounter(client.account, 'confetti');
+	const isHoldingAnything = holdGift || holdConfetti || holdMintAls;
+
+	const hold = (num: number, message: string) => {
+		holdItem(client.pony, num);
+		saySystem(client, message);
+	};
+
+	if (hasMintals && holdGift) {
+		return hold(entities.candy1.type, 'Mint-Als');
+	}
+	if (hasConffeti && (!isHoldingAnything || !holdConfetti)) {
+		return hold(entities.confettiGun.type, 'Confetti Gun');
+	}
+	if (hasGifts && (!isHoldingAnything || !holdGift) ) {
+		return hold(entities.gift2.type, 'Present');
+	}
+	if (hasMintals && (!isHoldingAnything || !holdMintAls) ) {
+		return hold(entities.candy1.type, 'Mint-Als');
+	}
+	if (hasMintals || hasGifts || hasConffeti) {
+		saySystem(client, 'You don\'t currently have any other inventory items!');
+	} else {
+		saySystem(client, 'You don\'t currently have any inventory items!');
 	}
 }
 

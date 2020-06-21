@@ -5413,3 +5413,9 @@ export const radx = collectable(n('radx'), sprites.testing5_radx, 0, mixPickable
 export const radaway = collectable(n('radaway'), sprites.testing5_radaway, 0, mixPickable(31, 52));
 export const jet = collectable(n('jet'), sprites.testing5_jet, 0, mixPickable(30, 42));
 export const buffout = collectable(n('buffout'), sprites.testing5_buffout, 0, mixPickable(30, 47));
+
+export const inventory = [
+	{ type: gift2.type, text: 'Present', textMobile: 'Present' },
+	{ type: confettiGun.type, text: 'Confetti Gun', textMobile: 'Confetti Gun' },
+	{ type: candy1.type, text: 'Mint-Als', textMobile: 'Mint-Als' },
+];
