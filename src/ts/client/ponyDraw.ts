@@ -363,6 +363,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = point(0, 1);
 	}
 
+	if (info.headAccessory !== undefined && info.headAccessory.type === 47) {
+		hatOffset = point(0, 1);
+	}
+
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
@@ -696,6 +700,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		extraY = 4;
 	} else if (info.headAccessory !== undefined && info.headAccessory.type === 45) {
 		extraX = -1;
+		extraY = 3;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 46) {
+		extraX = -1;
+		extraY = 5;
+	} else if (info.headAccessory !== undefined && info.headAccessory.type === 47) {
+		extraX = 0;
 		extraY = 3;
 	}
 
