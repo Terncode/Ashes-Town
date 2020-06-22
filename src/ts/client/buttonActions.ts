@@ -599,8 +599,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-gun': {
-								const palette = mockPaletteManager.addArray(sprites.gun_10mm.palettes![0]);
-								batch.drawSprite(sprites.gun_10mm.color, WHITE, palette, 0, 4);
+								const palette = mockPaletteManager.addArray(sprites.weprang_10mm.palettes![0]);
+								batch.drawSprite(sprites.weprang_10mm.color, WHITE, palette, 0, 3);
 								break;
 							}
 							case 'switch-misc': {
@@ -614,8 +614,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-inventory': {
-								const palette = mockPaletteManager.addArray(sprites.gun_10mm.palettes![0]);
-								batch.drawSprite(sprites.gun_10mm.color, WHITE, palette, 0, 4);
+								const palette = mockPaletteManager.addArray(sprites.crate_2.palettes![0]);
+								batch.drawSprite(sprites.crate_2.color, WHITE, palette, -8, -6);
 								break;
 							}
 							case 'switch-campfire': {
