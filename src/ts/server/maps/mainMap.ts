@@ -1941,7 +1941,9 @@ export function createMainMap(world: World): ServerMap {
 	//NPCs
 	const addNPCTrader = (x: number, y: number) => {
 		const entity = add(entities.npcShopkeeper(x, y));
+			setEntityName(entity, '[NPC] Trader');
 		const entityBlink = add(entities.npcShopkeeperBlink(x, y));
+
 		let delay = 5;
 		let blinkDelay = 5;
 		entity.interact = tradeInteract;
