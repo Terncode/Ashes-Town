@@ -40,7 +40,7 @@ page-loader(*ngIf="!playing")
 		h2.sr-only Character customization
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
 			tab(title="body")
-				.character-tab(*tabContent)
+				.box.character-tab(*tabContent)
 					div(*ngIf="account?.supporter")
 						.row.form-group
 							label.col-sm-4.col-form-label.text-supporter
@@ -180,7 +180,7 @@ page-loader(*ngIf="!playing")
 					butt-mark-editor([info]="info" [state]="buttMarkState")
 
 			tab(title="mane")
-				.character-tab(*tabContent)
+				.box.character-tab(*tabContent)
 					set-selection(
 						label="Mane" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
 						[darken]="darken" (change)="changed()")
@@ -190,7 +190,7 @@ page-loader(*ngIf="!playing")
 						[darken]="darken" (change)="changed()")
 
 			tab(title="tail")
-				.character-tab(*tabContent)
+				.box.character-tab(*tabContent)
 					set-selection(
 						label="Tail" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
 					.form-group.text-center
@@ -198,7 +198,7 @@ page-loader(*ngIf="!playing")
 							| Use body color
 
 			tab(title="face")
-				.character-tab(*tabContent)
+				.box.character-tab(*tabContent)
 
 					.row.form-group
 						.col-sm-4.col-lock-box
@@ -306,7 +306,7 @@ page-loader(*ngIf="!playing")
 					hr
 
 			tab(title="items")
-				.character-tab(*tabContent)
+				.box.character-tab(*tabContent)
 					tabset.accessories-tabset(saveActiveTab="character-active-accessory-tab" label="Character accessories")
 						tab(title="head")
 							.accessory-tab(*tabContent)

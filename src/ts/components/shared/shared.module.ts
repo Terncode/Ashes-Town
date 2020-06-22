@@ -80,6 +80,8 @@ import { VisitPTButton } from './visit-pt-button/visit-pt-button';
 import { VisitPTPony } from './visit-pt-pony/visit-pt-pony';
 import { TradeModal } from './trade-modal/trade-modal';
 import { TradeBox } from './trade-box/trade-box';
+import { ChangelogModal } from './changelog-modal/changelog-modal';
+import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 
 const declarations = [
 	ActionBar,
@@ -125,6 +127,8 @@ const declarations = [
 	FriendsBox,
 	InstallButton,
 	InvitesModal,
+	ChangelogModal,
+	ChangelogPopupButton,
 	KbdKey,
 	PlayBox,
 	PlayNotice,

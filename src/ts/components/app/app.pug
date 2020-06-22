@@ -28,6 +28,7 @@
 		menu-item(route="/about" name="About" [icon]="aboutIcon")
 		menu-item(route="/contributors" name="Contributors" [icon]="aboutIcon")
 		menu-item(route="/character" name="Characters" [icon]="charactersIcon" *ngIf="account")
+	
 
 	main
 		router-outlet
@@ -35,6 +36,8 @@
 	footer.text-muted.text-nowrap(*ngIf="!playing")
 		.app-version
 			| version #[b {{version}}]
+
+			changelog-popup-button
 
 		.text-right
 			.d-flex.flex-wrap

@@ -107,6 +107,23 @@ h1, h2 {
 	margin-right: -20px;
 }
 
+.image-box {
+	background: url('/images/update.gif'),url('/images/update.png'), #333;
+	background-size: cover;
+    display: block;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+	margin-bottom: 1rem;	
+}
+
+.box {
+	box-shadow:
+		5px 5px 5px $dark-bg,
+	  	0px 5px 5px $dark-bg,
+	 	-5px 5px 5px $dark-bg;
+   }
+
 character-preview {
 	margin: auto;
 	width: 400px;

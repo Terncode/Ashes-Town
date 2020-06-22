@@ -1,0 +1,27 @@
+.modal-header
+	h4#labelled-by-16.modal-title.d-flex.w-100 
+		| Welcome to v{{version}}!
+		div.flex-grow-1
+		button.close((click)="continue()" aria-label="Close")
+			span.pr-sm-2(aria-hidden="true")
+				| ×
+
+.modal-body.modal-checkboxes.text-large
+	.image-box.pixelart
+		.text-center
+			ul
+			img.pixelart.logo-large(revSrc="images/logo-large.png" alt="Ashes Town" width="287" height="65")
+	ul
+	p Here are the list of changes:
+	ul
+
+	div
+		h4 {{lastChangelog.version}}
+		ul
+			li(*ngFor="let c of lastChangelog.changes" [innerHTML]="c")
+
+	p.mb-0((click)="continue()") See the #[a(routerLink="/about" fragment="changelog") about page] for the full changelog.
+
+.modal-footer.d-flex
+	button.btn.btn-outline-secondary((click)="continue()")
+		| Close

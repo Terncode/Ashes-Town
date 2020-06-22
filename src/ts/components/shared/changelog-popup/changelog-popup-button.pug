@@ -1,0 +1,7 @@
+div
+	button((click)="openModal()")
+		| open changelog
+
+ng-template(#changelogModal)
+	.box
+		changelog-modal((close)="modalRef.hide()" [focusTrap]="true" (keydown)="$event.stopPropagation()")
