@@ -155,6 +155,7 @@ const commandActions = [
 	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
 	commandButtonAction('/removecampfire', '🔥'),
+	commandButtonAction('/listinventory', '💎'),
 ];
 
 const additionalActionsActions = [
