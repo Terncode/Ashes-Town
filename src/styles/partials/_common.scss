@@ -118,11 +118,10 @@ h1, h2 {
 }
 
 .box {
-	box-shadow:
-		5px 5px 5px $dark-bg,
-	  	0px 5px 5px $dark-bg,
-	 	-5px 5px 5px $dark-bg;
-   }
+	-webkit-box-shadow: 0px 0px 10px 10px rgba(59,112,41,1);
+	-moz-box-shadow: 0px 0px 10px 10px rgba(59,112,41,1);
+	box-shadow: 0px 0px 10px 10px rgba(59,112,41,1);
+}
 
 character-preview {
 	margin: auto;
