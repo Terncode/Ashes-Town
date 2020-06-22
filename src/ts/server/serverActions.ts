@@ -33,7 +33,7 @@ import { updateRegion, getExpectedRegion } from './regionUtils';
 import { findEntities } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
-import { swapCharacter } from './characterUtils';
+import { swapCharacter, removeStateItem } from './characterUtils';
 import { isOutsideMap } from '../common/collision';
 import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
@@ -106,6 +106,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.loading = true;
 		this.client.placedEntities = [];
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
+		removeStateItem(this.client.pony);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
 			setTimeout(() => this.world.joinClientToQueue(this.client), 5000);
@@ -115,6 +116,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	async disconnected() {
 		const state = createCharacterState(this.pony, this.client.map);
+		removeStateItem(this.client.pony);
 		const duration = Date.now() - this.client.connectedTime;
 		const leaveReason = this.client.leaveReason || 'disconnected';
 
