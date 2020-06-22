@@ -3,6 +3,7 @@
 - Added <code>/listinventory</code> command
 - Added new pop-up changelog
 - Added a glow to all UI box elements
+- Added an entity name to the NPCs
 - Updated the help page with new commands
 - Updated icons for several action buttons
 - Updated the buy/sell price of gifts
