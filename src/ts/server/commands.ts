@@ -258,8 +258,8 @@ export function createCommands(world: World): Command[] {
 			const { collected, total } = getCollectedToysCount(client);
 			sayToOthers(client, `collected ${collected}/${total} toys`, toAnnouncementMessageType(type), target, settings);
 		}),
-		command(['listinventory'], '/listinventory - show what you have in your inventory', '', ({ }, client, _, type, target, settings) => {
-			sayToOthers(client, `You have: ${getCounter(client, 'gifts')} 🎁 | ${getCounter(client, 'confetti')} 🎉 | ${getCounter(client, 'mintals')} 🍬`, toAnnouncementMessageType(type), target, settings);
+		command(['listinventory', 'listinv', 'inventory', 'inv'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
+			saySystem(client, `You have:\n ${getCounter(client, 'confetti')} 🎉\n ${getCounter(client, 'gifts')} 🎁\n ${getCounter(client, 'mintals')} 🍬`);
 		}),
 
 		// other
