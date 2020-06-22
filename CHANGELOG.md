@@ -1,4 +1,18 @@
-#### v1.15.0-prerelease 4
+#### v1.15.0 Prerelease 5
+- Added switch inventory action button
+- Added <code>/listinventory</code> command
+- Added new pop-up changelog
+- Added a glow to all UI box elements
+- Updated the help page with new commands
+- Updated icons for several action buttons
+- Updated the buy/sell price of gifts
+- Adjusted the spawn rate for caps and mint-als... again!
+- Fixed the collider on the NPC table
+- Fixed an item not being removed when selling it and your inventory count is 0
+- Fixed extra accessories not being positioned on the new hats
+- Fixed some of the battle saddle guns not having the correct colors
+
+#### v1.15.0 Prerelease 4
 - Replaced all held mouth weapons with new sprites
 - Added new mouth held weapons
 - Added OOC chat switcher / OOC chat lock
@@ -15,7 +29,7 @@
 - Fixed site background on loading page
 - Fixed being able to fly over the sewers colliders
 
-#### v1.15.0-prerelease 3
+#### v1.15.0 Prerelease 3
 - Completely revamped the sewers!
 - Added a <code>sell</code> option to the shop UI
 - Increased the cap spawn rate
@@ -24,7 +38,7 @@
 - Optimized game performance
 - Optimized server performance
 
-#### v1.15.0-prerelease 2
+#### v1.15.0 Prerelease 2
 - Added NPC shop UI
 - Added OOC (out of character) command <code>/ooc</code>
 - Added ability to mismatch ears and wings
@@ -36,7 +50,7 @@
 - Fixed character tags not updating in some cases
 - Fixed music sometimes playing for a split second when changing areas
 
-#### v1.15.0-prerelease 1
+#### v1.15.0 Prerelease 1
 - Added 3 battlesaddle weapons
 - Added pony, unicorn, zebra, bat pony and changeling wing emoji
 - Added 1 new mane and back mane
