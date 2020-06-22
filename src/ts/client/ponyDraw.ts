@@ -238,8 +238,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 
 	guns = [
 		// assult rifle
-		set(0, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff]), //assult rifle
-		//set(1, 0, [0x664a32ff, 0x4e4e4eff, 0xaaaaaaff, 0x88001bff]),
+		set(0, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x686a52ff]), //assult rifle
 		set(1, 0, [0x7f532fff, 0x4f4f4fff, 0x777777ff, 0x1b1b1bff, 0x626456ff]), //shotgun
 		set(2, 0, [0x553e34ff, 0x9d8989ff, 0x0d0d0dff]), //
 		set(3, 0, [0x693a35ff, 0x636262ff, 0x95856fff]), //
@@ -254,7 +253,6 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff]), //
 		set(13, 0, [0x432011ff, 0x595959ff, 0x0f0f0fff]), //
 		set(14, 0, [0x414b50ff, 0x3e5055ff, 0x616871ff, 0x666158ff]), // kakasnikov
-		//set(15, 0, [0x4e4e4eff, 0xaa5500ff]), // genrenad lananca
 		set(15, 0, [0x7f5f4aff, 0x4d4d4dff, 0x171717ff, 0x1e1f21ff]), // genrenad lananca
 		set(16, 0, [0x4d4d4dff, 0x2b2b2bff, 0x716563ff, 0xa19796ff, 0x136bffff]), // oilien lobster
 		set(17, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew
@@ -262,8 +260,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(19, 0, [0x7b6150ff, 0x5f5b50ff, 0x443e3cff, 0x5f5b50ff, 0xa79c98ff]), // rifle
 		set(20, 0, [0x56381eff, 0x40423fff, 0x92948fff]), // ass sault caribean
 		set(21, 0, [0x53301fff, 0xc2c0bfff, 0x3c3e3aff, 0x191619ff]), // shotty
-		//set(22, 0, [0x9e492aff, 0x353128ff, 0xd9d4d0ff, 0x6c6d6fff]), // burgergun
-		set(22, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x626456ff]), //assault rifle replaceament
+		set(22, 0, [0x9e492aff, 0x353128ff, 0xd9d4d0ff, 0x6c6d6fff, 0x626456ff]), //assault rifle replaceament
 		set(23, 0, [0xc2c6c3ff, 0x4c4c54ff, 0x3c3c3aff, 0x383c3fff, 0x404145ff, 0x5b5c5eff]), //weird scope
 		set(24, 0, [0x424242ff, 0x212121ff, 0x616161ff]), //gauss
 		set(25, 0, [0x323d39ff, 0x8b6f30ff, 0x868221ff, 0x595651ff, 0x772823ff]), //imma firin my lazo
