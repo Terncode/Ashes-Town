@@ -434,7 +434,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWallArc(16.5, 22));
 
-	add(entities.stableWallSide(30, 22));
+	add(entities.stableWallSide(30, 22.042));
 	add(entities.stableWallSingle(30.5, 22));
 
 	add(entities.stableWallNoCover(16.5, 10));
@@ -596,7 +596,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSide(25, 16.041666666666668));
 
 	add(entities.stableWallMiddleSideRight(25, 22));
-	add(entities.stableWallMiddleSideLeft(30, 22.042));
+	add(entities.stableWallMiddleSideLeft(30, 22));
 	add(entities.stableWallSide(30, 19.042));
 	add(entities.stableWallSide(30, 16.042));
 	add(entities.stableWallSide(30, 13.042));
@@ -841,7 +841,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.kitchencabinet1(13.40625, 4.09));
 	add(entities.kitchencabinet2(14.375, 4.09));
 	add(entities.bowl2Tall(13.15625, 4.25));
-	add(entities.knifeTall(4, 4)).interact = give(entities.knife.type);
+	add(entities.knifeTall(4, 4.583333333333333)).interact = give(entities.knife.type);
 
 	add(entities.table1metal(11.65625, 8.75));
 	add(entities.table1metal(12.5625, 8.75));

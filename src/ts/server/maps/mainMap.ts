@@ -30,7 +30,7 @@ import { FlyingCritterController, randomPosition } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -1540,6 +1540,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('barrels', rect(96, 26, 2, 3));
 
+	map.spawns.set('trade', rect(143, 31, 2, 2));
 	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
 	map.spawns.set('park', rect(90, 119, 4, 4));
 	map.spawns.set('saloon', rect(37.5, 71, 2.75, 1));
