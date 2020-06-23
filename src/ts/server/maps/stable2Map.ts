@@ -450,7 +450,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSingle(7.5, 22));
 	add(entities.stableWallSingle(6.5, 22));
 	add(entities.stableWallSide(25, 21.96));
-	add(entities.stableWallSide(25, 22));
+	add(entities.stableWallSide(25, 22.042));
 	add(entities.stableWindowBig(11, 22));
 	add(entities.stableWall(4.5, 22));
 	add(entities.stableWindowBig(22, 22));
@@ -596,7 +596,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSide(25, 16.041666666666668));
 
 	add(entities.stableWallMiddleSideRight(25, 22));
-	add(entities.stableWallMiddleSideLeft(30, 22));
+	add(entities.stableWallMiddleSideLeft(30, 22.042));
 	add(entities.stableWallSide(30, 19.042));
 	add(entities.stableWallSide(30, 16.042));
 	add(entities.stableWallSide(30, 13.042));
@@ -840,7 +840,8 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.kitchencabinet1(13.40625, 4.09));
 	add(entities.kitchencabinet2(14.375, 4.09));
-	add(entities.knifeTall(13.40625, 4.125)).interact = give(entities.knife.type);
+	add(entities.bowl2Tall(13.15625, 4.25));
+	add(entities.knifeTall(4, 4)).interact = give(entities.knife.type);
 
 	add(entities.table1metal(11.65625, 8.75));
 	add(entities.table1metal(12.5625, 8.75));
@@ -918,14 +919,14 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(23.5, 14.25));
 
 	//terminals
-	add(entities.terminal(5.34375, 22.041666666666668));
-	add(entities.terminalScan(5.4375, 22.09));
-	add(entities.terminalButtons(5.46875, 22.09));
+	add(entities.terminal(5.34375, 22.042));
+	add(entities.terminalScan(5.4375, 22.042));
+	add(entities.terminalButtons(5.46875, 22.042));
 	add(entities.terminalOff(41.5, 38.08));
 	add(entities.terminalOff(50.5, 38.041666666666664));
 	add(entities.terminalOn(30.8125, 38.0416666666667));
-	add(entities.terminalScan(30.90625, 38.09));
-	add(entities.terminalButtons(30.93755, 38.09));
+	add(entities.terminalScan(30.90625, 38.0416666666667));
+	add(entities.terminalButtons(30.93755, 38.0416666666667));
 
 	//crates
 	add(entities.crate1A(36.1875, 12.042));

@@ -3092,9 +3092,9 @@ export function createMainMap(world: World): ServerMap {
 	};
 
 	house3(118.59375, 35.75, 2, true, true, true);
-	add(entities.boards2(119.21875, 35.75));
+	add(entities.boards1B(119.21875, 35.75));
 	house4(46.71875, 7);
-	add(entities.boards2(47.15625, 7));
+	add(entities.boards1B(47.15625, 7));
 
 	//cages
 	add(entities.cage3(91.79, 92.95));
@@ -4041,7 +4041,7 @@ const addCampfireHam = (x: number, y: number) => {
 	mm2house(145.5625, 138.125);
 	//add(entities.triggerLadder(147.3125, 138.542)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior1');
 	add(entities.trashcontainer1(151.4375, 139));
-	add(entities.boards2(147.34375, 138.709));
+	add(entities.boards1B(147.34375, 138.709));
 
 	//posters
 	add(entities.posterPeace(72, 24.25));
@@ -4306,7 +4306,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.buildingDockPlank2(12.78125, 56));
 	add(entities.buildingDockPlank4(13.0625, 56));
 	add(entities.buildingDock(10.4375, 56));
-	add(entities.boards2(9.78125, 56));
+	add(entities.boards1B(9.78125, 56));
 
 	add(entities.collider3x1nofly(7.5, 53));
 	add(entities.collider3x1nofly(10.5, 53));

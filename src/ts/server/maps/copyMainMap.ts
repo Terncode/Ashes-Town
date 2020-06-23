@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
-const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'testing.json'), 'utf8'));
+const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'test1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -197,12 +197,12 @@ const addInteract = (x: number, y: number) => {
 	add(drink);
 	};
 };
-addInteract(52.5, 23.25);
-addInteract(52.5, 24.5);
+addInteract(95.78125, 69.375);
+addInteract(95.78125, 70.625);
 
-add(entities.salooncabinet1 (50, 23.67));
-add(entities.cabinetglass2 (50, 23.67));
-add(entities.saloontablesquare(53, 23));
+add(entities.salooncabinet1 (93.5, 71.5));
+add(entities.cabinetglass2 (93.5, 71.5));
+add(entities.saloontablesquare(96.28125, 69.125));
 
 
 function CHEATER(_: any, client: IClient) {
@@ -245,10 +245,10 @@ function tradeInteract(_: any, client: IClient) {
 }
 
 
-add(entities.roadblock1 (50, 38));
-add(entities.poolcue (52, 38)).interact = give(entities.poolcueheld.type);
-add(entities.dartswall1 (54, 38));
-add(entities.pooltable (50, 42));
+add(entities.roadblock1 (113, 53.25));
+add(entities.poolcue (117.25, 52)).interact = give(entities.poolcueheld.type);
+add(entities.dartswall1 (117, 51));
+add(entities.pooltable (114, 50));
 
 const addNPCRobot = (x: number, y: number) => {
 	const entity = add(entities.npcRobot(x, y));
@@ -294,9 +294,6 @@ add(createSign(48, 22, 'Return to main map', (_, client) => goToMap(world, clien
 add(entities.flare1 (46, 22.25));
 
 
-add(entities.benchtableTable (60, 42));
-add(entities.benchtableBench (60, 42.5));
-
 const tower = (x: number, y: number) => {
 add(entities.tower (x, y));
 add(entities.tower2roof (x - 0.02, y - 3.44));
@@ -309,29 +306,30 @@ add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
 add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
 add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
 };
-add(entities.towerladder (65.15625, 36.125));
+add(entities.towerladder (93.78125, 54.625));
 //add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
 //add(createLadder(65.15625, 31.75, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
 add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
 
 map.spawns.set('tower1up', rect(65.625, 30.625, 1, 1));
 map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));
-tower(66, 36);
+tower(94.5, 54.5);
+
+const wew = 94.78125;
+const waw = 0.28125;
+add(entities.metalsheetA(94.75, 56.0625));
+add(entities.metalsheet1(wew, 54.875));
+add(entities.metalsheet1(wew + waw, 54.875));
+add(entities.metalsheet1(wew + waw*2, 54.875));
+add(entities.metalsheet1(wew + waw*3, 54.875));
+add(entities.metalsheet1(wew + waw*4, 54.875));
+add(entities.metalsheet1(wew + waw*5, 54.875));
+add(entities.metalsheetB(wew + waw*6, 54.875));
+add(entities.collider1x1nofly(67.4375, 54));
 
 
-add(entities.metalsheetA(66.09375, 36.125));
-add(entities.metalsheet1(66.125, 36.125));
-add(entities.metalsheet1(66.40625, 36.125));
-add(entities.metalsheet1(66.6875, 36.125));
-add(entities.metalsheet1(66.96875, 36.125));
-add(entities.metalsheet1(67.25, 36.125));
-add(entities.metalsheet1(67.53125, 36.125));
-add(entities.metalsheetB(67.8125, 36.125));
-add(entities.collider1x1nofly(67.4375, 35.2916666666667));
-
-
-add(entities.ladderInteractible(65.15625, 35.5)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
-add(entities.ladderInteractible(65.15625, 32.205)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down');
+add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleportTo(client, 93.515625, 55.5);
+add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
 
 
 const tent1greenlong = (x: number, y: number) => {
@@ -448,9 +446,9 @@ if (DEVELOPMENT) {
 	add(entities.bed2Right(100, 72));
 	add(entities.bed2Up(102, 70));
 	add(entities.bed2Down(103.75, 70));
-	add(entities.bed3Left(107, 70));
-	add(entities.bed3Right(107, 72));
-	add(entities.bed3Up(109, 70));
+	add(entities.bed3Left(83, 47));
+	add(entities.bed3Right(89, 47));
+	add(entities.bed3Up(85, 47));
 
 	add(entities.tenttop(70, 146));
 	add(entities.tentbottom(67.8125, 143.917));
@@ -470,8 +468,8 @@ if (DEVELOPMENT) {
 	add(entities.lighttest4(81, 37));
 	add(entities.lighttest5(84, 37));
 
-	add(entities.posterholder(76, 43));
-	add(entities.posterholderwork(80, 43));
+	add(entities.posterholder(93.5, 65));
+	add(entities.posterholderwork(95.5, 65));
 
 }
 
@@ -1121,12 +1119,13 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	//add(entities.aaaaaaaaaaa(, 46));
 
-	add(entities.trashbin2a(58, 46));
-	add(entities.trashbin2b(60, 46));
-	add(entities.ammobox2(66, 46));
-	add(entities.ammobox3(67, 46));
-	add(entities.trashcontainer1(69.5, 46));
-	add(entities.safe1(72.5, 46));
+	add(entities.trashbin2a(113, 76));
+	add(entities.trashbin2b(115, 76));
+	add(entities.ammobox2(99, 76));
+	add(entities.ammobox3(101, 76));
+	add(entities.trashcontainer1(104, 76));
+	add(entities.safe1(107, 76));
+	add(entities.safe2	(110, 76));
 
 	add(entities.mm2base2(66, 54));
 	add(entities.mm2homefront(66.59375, 54.4583333333333));
@@ -1496,17 +1495,18 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mmPillar1(55.125, 31));
 
 
-	add(entities.window1(83, 75));
-	add(entities.window2a(85, 75));
-	add(entities.window3a(87, 75));
-	add(entities.window4a(89, 75));
-	add(entities.window5a(91, 75));
-	add(entities.window6a(93, 75));
-	add(entities.window7a(95, 75));
-	add(entities.window8broken(97, 75));
+	add(entities.window1(56, 75));
+	add(entities.window2a(58, 75));
+	add(entities.window3a(60, 75));
+	add(entities.window4a(62, 75));
+	add(entities.window5a(64, 75));
+	add(entities.window6a(66, 75));
+	add(entities.window7a(68, 75));
+	add(entities.window8broken(70, 75));
 
-	add(entities.benchtableTable(85, 60));
-	add(entities.benchtableTableSmaller(85, 63));
+	add(entities.benchtableTable(108, 70));
+	add(entities.benchtableTableSmaller(108, 72));
+	add(entities.benchtableBench (108, 72));
 
 	//add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
 	const key1 = (x: number, y: number) => {
@@ -1743,23 +1743,15 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		add(entities.stableWallTop(x, y));
 	}
 	function stablewalltest1(x: number, y: number, w: number) {
-		for (let i = 1; i < w; i++) {
-			stablewalltest1a(x + i + 3, y);
+		for (let i = 3; i < w; i=i+3) {
+			stablewalltest1a(x + i, y);
 		}
 	}
 stablewalltest1(34, 80, 10);
-	add(entities.stablelamp(42, 80));
 
-function stablewalltest2a(x: number, y: number) {
-	add(entities.stableWall(x + 3, y));
-	add(entities.stableWallTop(x + 3, y));
-}
-function stablewalltest2(x: number, y: number, w: number) {
-	for (let i = 0; i < w; i++) {
-		stablewalltest2a(x + i, y);
-	}
-}
-stablewalltest2(34, 86, 10);
+
+
+	add(entities.stablelamp(42, 80));
 
 	add(entities.ducttape(27, 75)).interact = give(entities.ducttape.type);
 	add(entities.ducttapeTall1(28.5625, 75)).interact = give(entities.ducttape.type);
@@ -1775,10 +1767,10 @@ stablewalltest2(34, 86, 10);
 	add(entities.diyrevolver(106, 48)).interact = give(entities.diyrevolver.type);
 	add(entities.laserpistol(107, 48)).interact = give(entities.laserpistol.type);
 	add(entities.plasmapistol(108, 48)).interact = give(entities.plasmapistol.type);
-	add(entities.buffout(109, 48)).interact = give(entities.buffout.type);
-	add(entities.radx(110, 48)).interact = give(entities.radx.type);
-	add(entities.jet(111, 48)).interact = give(entities.jet.type);
-	add(entities.radaway(112, 48)).interact = give(entities.radaway.type);
+	add(entities.buffout(82, 51)).interact = give(entities.buffout.type);
+	add(entities.radx(83, 51)).interact = give(entities.radx.type);
+	add(entities.jet(84, 51)).interact = give(entities.jet.type);
+	add(entities.radaway(85, 51)).interact = give(entities.radaway.type);
 
 
 	if (true) {
@@ -2066,7 +2058,7 @@ stablewalltest2(34, 86, 10);
 	add(entities.mmPillar1(39.96875, 130.75));
 
 	cargo(29.65625, 140, true, 3, false, 0);
-	add(entities.tower2roofShadowless(29.3125, 142));
+	add(entities.tower2roofShadowless(29.34375, 140.5));
 
 
 	add(entities.trashcontainer1(26.40625, 141));

@@ -763,7 +763,9 @@ export const sos = decalOffset(n('sos'), sprites.housedecor_sos, 27, 0);
 export const tinyface = decalOffset(n('tinyface'), sprites.housedecor_tinyface, 12, 0);
 
 export const boards = doodad(n('boards'), sprites.wood_boards, 21, 47, 0, mixOrder(2));
-export const boards2 = doodad(n('boards2'), sprites.wood_boards, 21, 47, 1, mixOrder(2));
+export const boards1B = doodad(n('boards1B'), sprites.wood_boards, 21, 47, 1, mixOrder(2));
+export const boards2A = doodad(n('boards2A'), sprites.wood_boards2, 21, 52, 0, mixOrder(2));
+export const boards2B = doodad(n('boards2B'), sprites.wood_boards2, 21, 52, 1, mixOrder(2));
 
 
 export const door1 = doodad(n('door1'), sprites.housedecor_door1, 16, 49, 0,
@@ -986,7 +988,7 @@ export const diyrevolver = collectable(n('diyrevolver'), sprites.weprang_diyrevo
 export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 0, mixPickable(26, 42));
 export const plasmapistol = collectable(n('plasmapistol'), sprites.weprang_plasma, 0, mixPickable(24, 42));
 export const pistol10mm = collectable(n('pistol10mm'), sprites.weprang_10mm, 0, mixPickable(25, 44));
-export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, mixPickable(26, 42));
+export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, mixPickable(27, 42));
 
 //Enegry weapons
 
@@ -2378,9 +2380,9 @@ export const terminal = registerMix(n('terminal'), mixAnimation(sprites.terminal
 export const terminalOn = doodad(n('terminal-on'), sprites.terminal_on, 15, 68, 0);
 export const terminalOff = doodad(n('terminal-off'), sprites.terminal_off, 15, 68, 0);
 	export const terminalScan = registerMix(n('terminalScan'),
-	mixAnimation(sprites.terminalscanlines, 6, 15, 55));
+	mixAnimation(sprites.terminalscanlines, 6, 15, 55), mixOrder(1));
 	export const terminalButtons = registerMix(n('terminalButtons'),
-	mixAnimation(sprites.terminalbuttons, 0.6, 16, 21	));
+	mixAnimation(sprites.terminalbuttons, 0.6, 16, 21), mixOrder(1));
 
 // NPC
 
@@ -4861,9 +4863,9 @@ export const particlesRadiation2 = registerMix(n('particlesRadiation2'),
 export const ducttape = collectable(n('ducttape'), sprites.misc3_ducttape, 0, mixPickable(30, 49));
 export const ducttapeTall1 = doodad(n('ducttapeTall1'), sprites.misc3_ducttape, 0, 34, 0, mixInteract(-1, -35, 11, 11, 2), mixOrder(1));
 
-export const knifeTall = doodad(n('knifeTall'), sprites.wepmel_knife, 6, 20, 0,
+export const knifeTall = doodad(n('knifeTall'), sprites.wepmel_knife, 6, 34, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-7, -21, 22, 8, 2));
+	mixInteract(-7, -35, 22, 8, 2));
 
 export const trashbin2a = doodad(n('trashbin2a'), sprites.misc1_trashbin2, 9, 38, 0,
 	mixColliderRounded(-16, -12, 31, 15, 4));
@@ -5001,7 +5003,10 @@ export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6
 		{ type: window2.type, name: 'Window (2)' },
 		{ type: window3.type, name: 'Window (3)' },
 		{ type: bookshelf.type, name: 'Bookshelf' },
-		{ type: boards.type, name: 'Boards' },
+		{ type: boards.type, name: 'Boards (big, bright)' },
+		{ type: boards1B.type, name: 'Boards (big, dark)' },
+		{ type: boards2A.type, name: 'Boards (window, bright)' },
+		{ type: boards2B.type, name: 'Boards (window, dark)' },
 		//{ type: door1.type, name: 'Door (1)' },
 		//{ type: door2.type, name: 'Door (2)' },
 		{ type: kill.type, name: 'Kill decal' },

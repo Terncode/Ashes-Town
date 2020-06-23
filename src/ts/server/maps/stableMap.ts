@@ -208,7 +208,7 @@ addStableDoor(37.5, 35);
 					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(12, 16, true);
 				} else {
-					sayToAll(entity, 'Floor 3 will be coming soon!', 'construction', MessageType.System, {});
+					sayToAll(entity, 'Check our Help page to see all available commands!', 'help', MessageType.System, {});
 					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(12, 16, true);
 				}
