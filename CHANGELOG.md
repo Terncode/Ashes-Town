@@ -20,9 +20,9 @@
 - Added the ability to place drinks back on saloon tables
 - Added lemonade and mug to saloon drinks
 - Added some buildings and long tents to Main map
+- Caps now spawn more frequently based on how many players are online
 - Replaced all old held mouth weapons with new sprites
 - Renamed other tab to items tab
-- Increased the cap spawn rate
 - Improved random cap placement
 - Improved the site background
 - Improved the Main, Stable and Saloon maps
@@ -46,6 +46,7 @@
 - Fixed music sometimes playing for a split second when changing areas
 - Fixed site background on loading page
 - Fixed waypoints of several radroaches
+- Fixed random collectable items from spawning on colliders
 - Optimized game performance
 - Optimized server performance
 
