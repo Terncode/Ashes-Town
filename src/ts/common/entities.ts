@@ -1017,17 +1017,16 @@ export const guns = [
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
 	mixPickable(21, 42));
-	export const grenade = doodad(n('grenade'), sprites.wepexp_grenade, 3, 3, 0,
-	mixPickable(30, 43));
-	export const grenade2 = doodad(n('grenade2'), sprites.wepexp_grenade2, 3, 3, 0,
+
+export const grenade = doodad(n('grenade2'), sprites.wepexp_grenade2, 3, 3, 0,
 	mixPickable(24, 41));
+
 export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0,
 	mixPickable(30, 41));
 
 export const explosives = [
 	{ type: molotov.type, text: 'Explosive: Molotov', textMobile: 'Molotov' },
 	{ type: grenade.type, text: 'Explosive: Grenade', textMobile: 'Grenade' },
-	{ type: grenade2.type, text: 'Explosive: Grenade 2', textMobile: 'Grenade 2' },
 	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: 'Dynamite' },
 ];
 

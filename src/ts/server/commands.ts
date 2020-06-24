@@ -542,8 +542,7 @@ switch (message) {
 
 	//explosives
 	case 'dynamite': saySystem(client, 'Dynamite'); holdItem(client.pony, getEntityType('dynamite')); break;
-	case 'grenade': saySystem(client, 'Grenade (1)'); holdItem(client.pony, getEntityType('grenade')); break;
-	case 'grenade2': saySystem(client, 'Grenade (2)'); holdItem(client.pony, getEntityType('grenade2')); break;
+	case 'grenade': saySystem(client, 'Grenade'); holdItem(client.pony, getEntityType('grenade')); break;
 	case 'molotov': saySystem(client, 'Molotov'); holdItem(client.pony, getEntityType('molotov')); break;
 
 	//misc
