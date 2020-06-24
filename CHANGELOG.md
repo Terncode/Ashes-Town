@@ -1,3 +1,12 @@
+#### v1.15.1
+- Added <code>/rc</code> command to remove campfire
+- Added <code>/removecampfire</code> command to the help page
+- Moved the <code>/removecampfire</code> and <code>/listinventory</code> action buttons to the actions tab
+- Fixed one of the ears not saving patterns
+- Fixed collider issues in the sewers
+- Fixed some misplaced radiation particles
+- Fixed some issues with the ooc chat commands
+
 #### v1.15.0
 - Added the Sewers
 - Added NPC shop UI
