@@ -1,68 +1,53 @@
-#### v1.15.0 Prerelease 5
+#### v1.15.0
+- Added the Sewers
+- Added NPC shop UI
 - Added switch inventory action button
 - Added <code>/listinventory</code> command
-- Added new pop-up changelog
-- Added a glow to all UI box elements
-- Added an entity name to the NPCs
-- Updated the help page with new commands
-- Updated icons for several action buttons
-- Updated the buy/sell price of gifts
-- Adjusted the spawn rate for caps and mint-als... again!
-- Fixed the collider on the NPC table
-- Fixed an item not being removed when selling it and your inventory count is 0
-- Fixed extra accessories not being positioned on the new hats
-- Fixed some of the battle saddle guns not having the correct colors
-
-#### v1.15.0 Prerelease 4
-- Replaced all held mouth weapons with new sprites
-- Added new mouth held weapons
-- Added OOC chat switcher / OOC chat lock
-- Added Mint-Als to the shop NPC
-- Added Mint-Als as a random spawn in the sewers
-- Increased cap spawns
-- Improved random cap placement
-- Improved the Sewers
-- Improved the Main map
-- Improved the Saloon
-- Improved the Stable
-- Updated the help page
-- Updated the apple logo on the actions page for mobile users
-- Fixed site background on loading page
-- Fixed being able to fly over the sewers colliders
-
-#### v1.15.0 Prerelease 3
-- Completely revamped the sewers!
-- Added a <code>sell</code> option to the shop UI
-- Increased the cap spawn rate
-- Fixed character tags not showing in some cases
-- Optimized campfire placement
-- Optimized game performance
-- Optimized server performance
-
-#### v1.15.0 Prerelease 2
-- Added NPC shop UI
-- Added OOC (out of character) command <code>/ooc</code>
+- Added OOC (out of character) command <code>/c</code> or <code>/ooc</code>
+- Added OOC chat switcher and OOC chat lock
+- Added ability to give items to other players
 - Added ability to mismatch ears and wings
 - Added placeable campfires
-- Updated the sewers and fixed some bugs
-- Adjusted the light level in the sewers
-- Adjusted weather times (now between 1-2 hours instead of 5-30 minutes)
-- Fixed some manhole spawns for the sewers not teleporting you to the right location
-- Fixed character tags not updating in some cases
-- Fixed music sometimes playing for a split second when changing areas
-
-#### v1.15.0 Prerelease 1
-- Added 3 battlesaddle weapons
-- Added pony, unicorn, zebra, bat pony and changeling wing emoji
-- Added 1 new mane and back mane
-- Improved site background
-- Improved the Stable map
-- Improved the main map
-- Improved the sewers (still a heavy WIP)
-- Improved light emitted by rad barrels
+- Added 7 damaged ears
+- Added 2 new hats
+- Added 3 new battle saddle weapons
+- Added mouth-held 9mm pistol, 9mm smg, 10mm pistol, 10mm smg, .44 Magnum revolver, 12.7mm Pistol, scrap pistol, scrap revolver, laser raygun, plasma blaster, flaregun, spear, blowtorch and duct tape
+- Added sugarbomb, drapis, chicken and new items to <code>/give</code> command
+- Added pony, unicorn, zebra, bat pony, changeling and wing emojis
+- Added displaying the changelog after a game update
+- Added a glow to all UI box elements
+- Added window boards, sofas, beds, kitchen sink, kitchen cabinets, crates, ammo boxes, safes, roadblock, hedgehog, clock, floor lamp, trashbin, MRE box to house items
+- Added the ability to place drinks back on saloon tables
+- Added lemonade and mug to saloon drinks
+- Added some buildings and long tents to Main map
+- Replaced all old held mouth weapons with new sprites
+- Renamed other tab to items tab
+- Increased the cap spawn rate
+- Improved random cap placement
+- Improved the site background
+- Improved the Main, Stable and Saloon maps
+- Improved the light emitted by rad barrels
+- Improved some sprites
+- Updated Stable design
+- Updated Saloon outerior look
+- Updated assault rifle, automatic shotgun, minigun, AK rifle and grenade launcher battle saddle weapons
+- Updated the Help and Contributors pages
+- Updated the apple logo on the actions page for mobile users
+- Updated icons for several action buttons
+- Updated the Overmare's messages
+- Adjusted weather start and end timers
 - Adjusted Saloon sofas width
-- Adjusted positions of some of the battle saddle weapons
-- Adjusted positions and colliders of square cages
+- Adjusted stands
+- Adjusted positions of several battle saddle weapons
+- Adjusted sprite positioning and colliders of some objects
+- Adjusted positioning of some of held items
+- Fixed character tags not updating in some cases
+- Fixed one of the sleeves breaking when kissing
+- Fixed music sometimes playing for a split second when changing areas
+- Fixed site background on loading page
+- Fixed waypoints of several radroaches
+- Optimized game performance
+- Optimized server performance
 
 #### v1.14.2
 - Added weather details slider in settings
