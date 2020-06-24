@@ -116,7 +116,11 @@ export const OGCONTRIBUTORS: OGContributors[] = [
 		OGcontributors: [
 			{
 				name: 'Industrialice',
-				title: 'Let us have body patterns and continually provides us with fixes and updates <3'
+				title: 'Let us have body patterns and continually provides us with fixes and updates'
+			},
+			{
+				name: 'Stubenhocker',
+				title: 'Continually provides us with fixes, updates and new features'
 			},
 		],
 	},
@@ -268,8 +272,12 @@ export const PROGRAMMERS: Contributors[] = [
 				links: ['https://twitter.com/CyberPon3']
 			},
 			{
+				name: 'Industrialice',
+				title: 'Let us have body patterns and continually provides us with fixes and updates.'
+			},
+			{
 				name: 'Stubenhocker',
-				title: 'Might as well be a dev for us now, keeps providing us with fixes and additions from PT / ST'
+				title: 'Might as well be a dev for us now lets be honest. Continually provides us with fixes, updates and new features'
 			},
 			{
 				name: 'Kaponyt',
