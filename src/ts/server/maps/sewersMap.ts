@@ -252,7 +252,6 @@ export function createSewersMap(world: World): ServerMap {
 	addLowerTile(36, 33, 2, true);
 	addLowerTile(37, 33, 3, false);
 
-
 	addLowerTile(42, 32, 1, false);
 	addLowerTile(43, 32, 2, false);
 	addLowerTile(44, 32, 2, false);
@@ -416,10 +415,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.caveCover(60, 50));
 	add(entities.caveCover(60, 51));
 
-
 	add(entities.sewersBridgeVertical(51.938, 47.083333333333336));
 	add(entities.sewersBridgeVertical(51.938, 49.375));
-
 
 	add(entities.sewerPipeAlt1c(36.72, 45.25));
 
@@ -439,7 +436,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall1(54.313 + w1 * 4, 60));
 	add(entities.sewersWall2(54.313 + w1 * 5, 60));
 	add(entities.sewersWall2(68.594, 60));
-	add(entities.sewersWallCornerRight(71.25, 60));
+	add(entities.sewersWallCornerRight(71.28125, 60));
 	add(entities.sewersCorner4(53, 55.75));
 	addSewerWall(52.91, 56.25, 5, false);
 	addSewerWall(53.313, 55.75, 8);
@@ -540,7 +537,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersCorner1(61.813, 104.25));
 
 	//Spawn bottomright
-	add(entities.sewersWallArc(85, 81));
+	add(entities.sewersWallArc(84.84375, 81));
 	add(entities.graffitiA2(75, 81));
 
 	add(entities.sewersLadder(91, 81));
@@ -590,8 +587,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(96.47, 41));
 	add(entities.sewersWallCornerLeft(64.3125, 41));
 
-
-
 	add(entities.sewerPipeAlt2a(75, 46.5));
 	add(entities.sewerPipeAlt2b(75.13, 47.71));
 	add(entities.sewerPipeAlt2c(75.13, 48.38));
@@ -605,7 +600,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeAlt1b(87.1, 47.25));
 	add(entities.sewerPipeAlt1b(88.313, 47.25));
 	add(entities.sewerPipeAlt1c(89.5313, 46.38));
-
 
 	add(entities.lanternOn(70.625, 54.125));
 	add(entities.lanternOn(63.3125, 44.5));
@@ -640,7 +634,6 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.whiskey1(39.6875, 56.375)).interact = give(entities.whiskey1.type);
 
-
 	add(entities.bloodfloor2(57.65625, 60.25));
 	add(entities.bloodwall2(53.5625, 99));
 	add(entities.bloodfloor3(54.375, 99));
@@ -648,7 +641,6 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.cage1top(64.15625, 60.75));
 	add(entities.cage1(64.15625, 60.125));
-
 
 
 	const ctrls = map.controllers;

@@ -229,7 +229,7 @@ export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 	mixTrigger(-3, 0, 6, 12, true));
 
 export const triggerManhole = registerMix(n('trigger-manhole'),
-	mixTrigger(-18, -8, 36, 16, false));
+	mixTrigger(-18, -8, 36, 26, false));
 
 //grave
 export const grave = registerMix(n('grave'),
