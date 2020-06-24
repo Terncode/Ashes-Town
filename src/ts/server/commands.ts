@@ -202,11 +202,12 @@ export function createCommands(world: World): Command[] {
 				sayToOthers(client, message, toAnnouncementMessageType(type), target, settings);
 			}, true),
 		command(['s', 'say'], '/s - say', '', shouldNotBeCalled),
+		command(['c', 'ooc'], '/c - out of character text', '', shouldNotBeCalled),
 		command(['p', 'party'], '/p - party chat', '', shouldNotBeCalled),
 		command(['t', 'think'], '/t - thinking balloon', '', shouldNotBeCalled),
 		command(['w', 'whisper'], '/w <name> - whisper to player', '', shouldNotBeCalled),
 		command(['r', 'reply'], '/r - reply to whisper', '', shouldNotBeCalled),
-		command(['shrug'], '/shrug - ¯\\_(ツ)_/¯', '', shouldNotBeCalled),
+		command(['shrug'], '/shrug - ¯\_(ツ)_/¯', '', shouldNotBeCalled),
 		command(['e'], '/e - set permanent expression', '', ({ }, { pony }, message) => {
 			pony.exprPermanent = parseExpression(message, true);
 			setEntityExpression(pony, undefined, 0);
@@ -410,7 +411,6 @@ export function createCommands(world: World): Command[] {
 			const query = { account: client.account._id, name: { $regex: regex } };
 			await swapCharacter(client, world, query);
 		}),
-		command(['ooc'], '', '', shouldNotBeCalled),
 		command(['s1'], '', 'sup1', shouldNotBeCalled),
 		command(['s2'], '', 'sup2', shouldNotBeCalled),
 		command(['s3'], '', 'sup3', shouldNotBeCalled),

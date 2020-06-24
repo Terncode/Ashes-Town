@@ -195,7 +195,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const isSup1 = /^\/(s1)$/i.test(this.message);
 			const isSup2 = /^\/(s2)$/i.test(this.message);
 			const isSup3 = /^\/(s3)$/i.test(this.message);
-			const isOoc = /^\/(ooc)$/i.test(this.message);
+			const isOoc = /^\/(c|ooc)$/i.test(this.message);
 
 			const supporter = this.game.model.supporter;
 			const isSayOrInvalid = isSay
