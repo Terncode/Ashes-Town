@@ -386,7 +386,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, 'Toolbox restored');
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
-		command(['removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
+		command(['rc', 'removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
 			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
 			if (!campfires.length) {
 				saySystem(client, 'No campfire to remove');
@@ -831,6 +831,7 @@ chatTypes.set('ss', ChatType.Supporter);
 chatTypes.set('s1', ChatType.Supporter1);
 chatTypes.set('s2', ChatType.Supporter2);
 chatTypes.set('s3', ChatType.Supporter3);
+chatTypes.set('c', ChatType.OutOfCharacter);
 chatTypes.set('ooc', ChatType.OutOfCharacter);
 chatTypes.set('r', ChatType.Whisper);
 chatTypes.set('reply', ChatType.Whisper);

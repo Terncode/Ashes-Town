@@ -3476,7 +3476,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.barrel1yellow (12.875, 149.5));
 	add(entities.barrel (13.625, 149.875));
-	addRadiationParticles(13.625 - 0.5, 49.875 - 0.46);
+	//addRadiationParticles(13.625 - 0.5, 49.875 - 0.46);
 	add(entities.barrel (13.8125, 149));
 	addRadiationParticles(13.8125 - 0.5, 149 - 0.46);
 	add(entities.barrel (14.65625, 149.25));

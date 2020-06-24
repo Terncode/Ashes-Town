@@ -127,6 +127,11 @@ const actionActions = [
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
+const actionCommandActions = [
+	commandButtonAction('/removecampfire', '🔥'),
+	commandButtonAction('/listinventory', '💎'),
+];
+
 const houseActions = [
 	actionButtonAction('switch-tool', 'Switch tool', Action.SwitchTool),
 	actionButtonAction('switch-entity', 'Switch item to place'),
@@ -154,8 +159,6 @@ const commandActions = [
 	commandButtonAction('/eggs', '🥚'),
 	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
-	commandButtonAction('/removecampfire', '🔥'),
-	commandButtonAction('/listinventory', '💎'),
 ];
 
 const additionalActionsActions = [
@@ -179,7 +182,7 @@ function getCommandAction(command: string) {
 }
 
 export function createButtionActionActions() {
-	return [...actionActions, ...additionalActionsActions];
+	return [...actionActions, ...additionalActionsActions, ...actionCommandActions];
 }
 
 export function createButtionHouseActions() {

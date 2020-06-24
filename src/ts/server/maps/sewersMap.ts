@@ -94,8 +94,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(45.41, 55.71));
 	add(entities.collider3x1nofly(45.41, 55.333333333333336));
 	add(entities.collider3x1nofly(47.28125, 55.333333333333336));
-	add(entities.collider1x3nofly(49.31, 52.33));
-	add(entities.collider1x1nofly(49.31, 51.33));
+	add(entities.collider1x3nofly(49.31, 52.333333333333336));
+	add(entities.collider1x1nofly(49.31, 51.333333333333336));
 	add(entities.collider1x1nofly(49.59, 51.17));
 	add(entities.collider1x2nofly(52.56, 51.88));
 	add(entities.collider1x1nofly(49.4375, 45.92));
@@ -137,6 +137,29 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(35.97, 32.83));
 	add(entities.collider1x3nofly(40.41, 26.75));
 	add(entities.collider1x1nofly(49.59, 59));
+
+	add(entities.collider4x4nofly(45.28125, 51.333333333333336));
+	add(entities.collider4x4nofly(41.41, 52.583333333333336));
+	add(entities.collider4x4nofly(46.50, 47.38));
+	add(entities.collider4x4nofly(42.50, 47.46));
+	add(entities.collider4x4nofly(38.50, 47.50));
+	add(entities.collider4x4nofly(33.44, 51.333333333333336));
+	add(entities.collider4x4nofly(37.28125, 51.333333333333336));
+	add(entities.collider4x4nofly(30.63, 53.04));
+	add(entities.collider4x4nofly(26.63, 53.00));
+	add(entities.collider4x4nofly(26.63, 49.04));
+	add(entities.collider4x4nofly(30.63, 49.04));
+	add(entities.collider4x3nofly(28.63, 47.46));
+	add(entities.collider4x3nofly(25.56, 47.46));
+	add(entities.collider1x4nofly(25.63, 50.42));
+	add(entities.collider1x4nofly(25.63, 53.17));
+	add(entities.collider1x4nofly(40.47, 52.63));
+	add(entities.collider4x3nofly(41.28125, 50.88));
+	add(entities.collider4x3nofly(45.66, 45.42));
+	add(entities.collider4x3nofly(41.66, 45.21));
+	add(entities.collider4x3nofly(37.66, 45.50));
+	add(entities.collider4x3nofly(34.63, 48.54));
+	add(entities.collider3x3nofly(36.25, 45.92));
 
 	//trash
 	add(entities.sewersTrash1(55.00, 28.00));
