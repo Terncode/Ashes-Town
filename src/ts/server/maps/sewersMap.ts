@@ -8,7 +8,7 @@ import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
-import { createSewersSideWallsMaker } from '../controllerUtils';
+import { createSewersSideWallsMaker, createSignWithText, give } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -23,8 +23,8 @@ export function createSewersMap(world: World): ServerMap {
 
 	map.spawnArea = rect(map.width / 2 - 0.5, map.height / 2 + 1, 0, 0);
 	map.spawns.set('entrance1', rect(47.025, 27.9, 1, 1));
-	map.spawns.set('entrance-top', rect(60.75, 4.5, 1.5, 1));
-	map.spawns.set('entrance-left', rect(27.91, 60.5, 2, 1.5));
+	map.spawns.set('entrance-top', rect(60.75, 4.75, 1.5, 1));
+	map.spawns.set('entrance-left', rect(27.91, 61.25, 2, 1.5));
 	map.spawns.set('entrance-bottomleft', rect(41, 100, 2, 1.5));
 	map.spawns.set('entrance-bottomright', rect(90, 82, 2, 1.5));
 	map.spawns.set('entrance-topright', rect(96, 42, 1, 1));
@@ -41,17 +41,35 @@ export function createSewersMap(world: World): ServerMap {
 	const addSewerWall = createSewersSideWallsMaker(world, map);
 
 	const addLowerWall = (x: number, y: number) => {
-		add(entities.sewersLowerShadow(x, y + 0.042));
+		add(entities.sewersLowerShadow(x, y));
+		add(entities.sewersLowerShadow(x + 1, y));
 		add(entities.sewersWallLower(x, y));
 	};
 
-	const addLowerTile = (x: number, y: number, noCollide?: boolean) => {
-		if (!noCollide) {
-			add(entities.sewerDarkTile(x, y));
-			add(entities.sewersLowerShadow(x, y + 0.042));
-		} else {
-			add(entities.sewerDarkTileNoCollider(x, y));
-			add(entities.sewersLowerShadow(x, y + 0.042));
+	const addLowerTile = (x: number, y: number, side: number, noCollide?: boolean, ) => {
+		if (side === 1 && noCollide) {
+			add(entities.sewerUnderwall1NoCollider(x, y));
+			add(entities.sewersLowerShadow(x, y));
+		}
+		if (side === 2 && noCollide) {
+			add(entities.sewerUnderwall2NoCollider(x, y));
+			add(entities.sewersLowerShadow(x, y));
+		}
+		if (side === 3 && noCollide) {
+			add(entities.sewerUnderwall3NoCollider(x, y));
+			add(entities.sewersLowerShadow(x, y));
+		}
+		if (side === 1 && noCollide === false) {
+			add(entities.sewerUnderwall1(x, y));
+			add(entities.sewersLowerShadow(x, y));
+		}
+		if (side === 2 && noCollide === false) {
+			add(entities.sewerUnderwall2(x, y));
+			add(entities.sewersLowerShadow(x, y));
+		}
+		if (side === 3 && noCollide === false) {
+			add(entities.sewerUnderwall3(x, y));
+			add(entities.sewersLowerShadow(x, y));
 		}
 	};
 
@@ -125,7 +143,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash1(44.00, 29.96));
 	add(entities.sewersTrash1(44.78, 42.71));
 	add(entities.sewersTrash1(83.97, 42.21));
-	add(entities.sewersTrash1(66.88, 61.46));
+	add(entities.sewersTrash1(64, 61.46));
 	add(entities.sewersTrash1(23.22, 56.00));
 	add(entities.sewersTrash1(96.47, 53.79));
 	add(entities.sewersTrash1(36.53, 74.71));
@@ -142,14 +160,14 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash2(50.06, 27.83));
 	add(entities.sewersTrash2(34.38, 28.71));
 	add(entities.sewersTrash2(60.59, 10.17));
-	add(entities.sewersTrash1(42.56, 50.96));
-	add(entities.sewersTrash1(55.75, 48.67));
-	add(entities.sewersTrash1(81.25, 49.79));
-	add(entities.sewersTrash1(90.25, 51.96));
-	add(entities.sewersTrash1(67.66, 50.13));
+	//add(entities.sewersTrash1(42.56, 50.96));
+	//add(entities.sewersTrash1(55.75, 48.67));
+	//add(entities.sewersTrash1(81.25, 49.79));
+	//add(entities.sewersTrash1(90.25, 51.96));
+	//add(entities.sewersTrash1(67.66, 50.13));
 
 	//lights
-	add(entities.neon1(54, 27.5));
+	add(entities.neon1(54.03125, 27.5));
 	add(entities.neon1(35.00, 27.50));
 	add(entities.neon1(40.00, 41.50));
 	add(entities.neon1(74.00, 41.50));
@@ -163,9 +181,16 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neon2(36.13, 74.00));
 	add(entities.neon2(71.13, 70.00));
 	add(entities.neon2(61.13, 6.00));
-	add(entities.neon3(61.78, 21.00));
+	add(entities.neon3(61.78125, 21.00));
 	add(entities.neon3(51.72, 57.50));
 	add(entities.neon3(96.75, 63.00));
+
+	add(createSignWithText(30, 60, 'Harbor', `Harbor`, entities.sewerSign));
+	add(createSignWithText(43, 99, 'Waste dump', `Waste dump`, entities.sewerSign));
+	add(createSignWithText(89.75, 81, 'Park', `Park`, entities.sewerSign));
+	add(createSignWithText(95.5, 41, 'Lake', `Lake`, entities.sewerSign));
+	add(createSignWithText(62.40625, 4, 'Hill', `Hill`, entities.sewerSign));
+	add(createSignWithText(46.5, 27, 'Spawn', `Spawn`, entities.sewerSign));
 
 	//Spawn upper
 	add(entities.sewersLadder(47.5, 27));
@@ -194,11 +219,11 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(34.5 + w1 * 7, 27));
 	add(entities.sewersWall1(34.5 + w1 * 8, 27));
 	add(entities.sewersWall2(34.5 + w1 * 9, 27));
-	add(entities.sewersWall1(58.6, 27));
+	add(entities.sewersWall1(58.5625, 27));
 	add(entities.sewersWallCornerRight(61.25, 27));
 
-	add(entities.sewersWallArc(52, 27));
-	add(entities.graffitiA1(56, 27));
+	add(entities.sewersWallArc(53.84375, 27));
+	add(entities.graffitiA1(81, 41));
 
 	add(entities.skeleton1(42, 27.25));
 	add(entities.bloodwall3(42.1875, 27));
@@ -222,20 +247,92 @@ export function createSewersMap(world: World): ServerMap {
 
 	addLowerWall(38, 27);
 	addLowerWall(40, 27);
-	addLowerTile(34, 33, true);
-	addLowerTile(36, 33, true);
-	addLowerTile(42, 32);
-	addLowerTile(44, 32);
-	addLowerTile(46, 32);
-	addLowerTile(48, 32);
-	addLowerTile(50, 32);
-	addLowerTile(52, 32);
-	addLowerTile(54, 32);
-	addLowerTile(56, 32);
-	addLowerTile(58, 32);
-	addLowerTile(59, 32);
-	addLowerTile(61, 34, true);
-	addLowerTile(62, 34, true);
+	addLowerTile(34, 33, 1, true);
+	addLowerTile(35, 33, 2, true);
+	addLowerTile(36, 33, 2, true);
+	addLowerTile(37, 33, 3, false);
+
+
+	addLowerTile(42, 32, 1, false);
+	addLowerTile(43, 32, 2, false);
+	addLowerTile(44, 32, 2, false);
+	addLowerTile(45, 32, 2, false);
+	addLowerTile(46, 32, 2, false);
+	addLowerTile(47, 32, 2, false);
+	addLowerTile(48, 32, 2, false);
+	addLowerTile(49, 32, 2, false);
+	addLowerTile(50, 32, 2, false);
+	addLowerTile(51, 32, 2, false);
+	addLowerTile(52, 32, 2, false);
+	addLowerTile(53, 32, 2, false);
+	addLowerTile(54, 32, 2, false);
+	addLowerTile(55, 32, 2, false);
+	addLowerTile(56, 32, 2, false);
+	addLowerTile(57, 32, 2, false);
+	addLowerTile(58, 32, 2, false);
+	addLowerTile(59, 32, 2, false);
+	addLowerTile(60, 32, 3, false);
+
+	addLowerTile(61, 34, 1, true);
+	addLowerTile(62, 34, 2, true);
+	addLowerTile(63, 34, 3, true);
+
+	addLowerTile(60, 45, 1, false);
+	addLowerTile(61, 45, 2, false);
+	addLowerTile(62, 45, 2, false);
+	addLowerTile(63, 45, 2, false);
+	addLowerTile(64, 45, 3, false);
+
+	addLowerTile(51, 47, 1, true);
+	addLowerTile(52, 47, 2, true);
+	addLowerTile(53, 47, 3, true);
+
+	addLowerTile(34, 48, 1, false);
+	addLowerTile(35, 48, 2, false);
+	addLowerTile(36, 48, 3, false);
+
+	addLowerWall(26, 45);
+	addLowerWall(28, 45);
+	addLowerWall(30, 45);
+	addLowerWall(32, 45);
+
+	addLowerTile(37, 44, 1, false);
+	addLowerTile(38, 44, 2, false);
+	addLowerTile(39, 44, 2, false);
+	addLowerTile(40, 44, 2, false);
+	addLowerTile(41, 44, 2, false);
+	addLowerTile(42, 44, 2, false);
+	addLowerTile(43, 44, 2, false);
+	addLowerTile(44, 44, 2, false);
+	addLowerTile(45, 44, 2, false);
+	addLowerTile(46, 44, 2, false);
+	addLowerTile(47, 44, 2, false);
+	addLowerTile(48, 44, 2, false);
+	addLowerTile(49, 44, 2, false);
+	addLowerTile(50, 44, 3, false);
+
+	addLowerTile(74, 45, 1, false);
+	addLowerTile(75, 45, 2, false);
+	addLowerTile(76, 45, 2, false);
+	addLowerTile(77, 45, 2, false);
+	addLowerTile(78, 45, 2, false);
+	addLowerTile(79, 45, 2, false);
+	addLowerTile(80, 45, 2, false);
+	addLowerTile(81, 45, 2, false);
+	addLowerTile(82, 45, 2, false);
+	addLowerTile(83, 45, 2, false);
+	addLowerTile(84, 45, 2, false);
+	addLowerTile(85, 45, 2, false);
+	addLowerTile(86, 45, 2, false);
+	addLowerTile(87, 45, 2, false);
+	addLowerTile(88, 45, 2, false);
+	addLowerTile(89, 45, 2, false);
+	addLowerTile(90, 45, 2, false);
+	addLowerTile(91, 45, 2, false);
+	addLowerTile(92, 45, 2, false);
+	addLowerTile(93, 45, 2, false);
+	addLowerTile(94, 45, 2, false);
+	addLowerTile(95, 45, 3, false);
 
 	add(entities.sewersWallCornerLeft(23.5, 45));
 	add(entities.sewersWall2(23.5, 45));
@@ -244,12 +341,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(23.5 + w1 * 3, 45));
 	add(entities.sewersWall1(31.625, 45));
 	add(entities.sewersWallCornerRight(34.25, 45));
-	addLowerTile(26, 45, true);
-	addLowerTile(28, 45, true);
-	addLowerTile(30, 45, true);
-	addLowerTile(32, 45, true);
-	addLowerTile(34, 48);
-	addLowerTile(35, 48);
 	add(entities.sewersBridgeHorizontal(26, 45.75));
 	add(entities.sewersBridgeHorizontal(28, 45.75));
 	add(entities.sewersBridgeHorizontal(30, 45.75));
@@ -285,7 +376,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(38.344 + w1 * 5, 41));
 	add(entities.sewersWall2(38.344 + w1 * 6, 41));
 	add(entities.sewersWall1(38.344 + w1 * 7, 41));
-	add(entities.sewersWall2(58.5, 41));
+	add(entities.sewersWall2(58.46875, 41));
 	add(entities.sewersWallCornerRight(61.16, 41));
 
 	add(entities.sewersCorner4(37.0313, 40.5));
@@ -311,9 +402,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBridgeHorizontal(67, 42));
 	add(entities.sewersBridgeHorizontal(69, 42));
 
-	addLowerTile(60, 45);
-	addLowerTile(62, 45);
-	addLowerTile(63, 45);
 	add(entities.sewerPipeAlt1a(63.188, 46.25));
 	add(entities.sewerPipeAlt1b(64.625, 47.125));
 	add(entities.sewerPipeAlt1b(65.844, 47.125));
@@ -328,18 +416,11 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.caveCover(60, 50));
 	add(entities.caveCover(60, 51));
 
-	addLowerTile(51, 47, true);
-	addLowerTile(52, 47, true);
+
 	add(entities.sewersBridgeVertical(51.938, 47.083333333333336));
 	add(entities.sewersBridgeVertical(51.938, 49.375));
 
-	addLowerTile(37, 44);
-	addLowerTile(39, 44);
-	addLowerTile(41, 44);
-	addLowerTile(43, 44);
-	addLowerTile(45, 44);
-	addLowerTile(47, 44);
-	addLowerTile(49, 44);
+
 	add(entities.sewerPipeAlt1c(36.72, 45.25));
 
 	add(entities.sewersCorner4(59.188, 51.5));
@@ -459,6 +540,9 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersCorner1(61.813, 104.25));
 
 	//Spawn bottomright
+	add(entities.sewersWallArc(85, 81));
+	add(entities.graffitiA2(75, 81));
+
 	add(entities.sewersLadder(91, 81));
 	add(entities.triggerManhole(91, 81)).trigger = (_, client) => goToMap(world, client, '', 'manhole-bottomright');
 
@@ -473,7 +557,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(74.313 + w1 * 5, 81));
 	add(entities.sewersWall1(74.313 + w1 * 6, 81));
 	add(entities.sewersWall1(74.313 + w1 * 7, 81));
-	add(entities.sewersWall2(93.594, 81));
+	add(entities.sewersWall2(93.5625, 81));
 	add(entities.sewersWallCornerRight(96.25, 81));
 
 	add(entities.sewersCorner4(73, 86.5));
@@ -506,17 +590,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(96.47, 41));
 	add(entities.sewersWallCornerLeft(64.3125, 41));
 
-	addLowerTile(74, 45);
-	addLowerTile(76, 45);
-	addLowerTile(78, 45);
-	addLowerTile(80, 45);
-	addLowerTile(82, 45);
-	addLowerTile(84, 45);
-	addLowerTile(86, 45);
-	addLowerTile(88, 45);
-	addLowerTile(90, 45);
-	addLowerTile(92, 45);
-	addLowerTile(94, 45);
+
 
 	add(entities.sewerPipeAlt2a(75, 46.5));
 	add(entities.sewerPipeAlt2b(75.13, 47.71));
@@ -531,6 +605,51 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeAlt1b(87.1, 47.25));
 	add(entities.sewerPipeAlt1b(88.313, 47.25));
 	add(entities.sewerPipeAlt1c(89.5313, 46.38));
+
+
+	add(entities.lanternOn(70.625, 54.125));
+	add(entities.lanternOn(63.3125, 44.5));
+	add(entities.skull1(89.375, 46.5));
+	add(entities.sewersCorner1a(60, 27));
+	add(entities.sewersCorner3(66.8125, 27));
+	add(entities.sewersCorner4(60.1875, 4));
+	add(entities.sewersCorner3(62.875, 4));
+	add(entities.sewersCorner4(33.1875, 27));
+	add(entities.sewersCorner1a(33, 45));
+	add(entities.sewersCorner4(22.1875, 45));
+	add(entities.sewersCorner1a(35, 60));
+	add(entities.sewersCorner1a(59, 99));
+	add(entities.sewersCorner4(59.1875, 91));
+	add(entities.sewersCorner1a(70, 91));
+	add(entities.sewersCorner1a(95, 81));
+	add(entities.sewersCorner3(97.84375, 41));
+	add(entities.sewersCorner1a(59.90625, 41));
+
+
+	add(entities.neonOff(44, 27.5));
+	add(entities.neonOff(51.5, 41.5));
+	add(entities.neonOff(28.8125, 45.5));
+	add(entities.neonOff3(21.25, 63.25));
+	add(entities.neonOff2(38.59375, 87));
+	add(entities.neonOff3(34.25, 102));
+	add(entities.neonOff(53.375, 99.5));
+
+	add(entities.barrel1yellow(59.625, 92.375));
+	add(entities.barrel1red(59.90625, 91.75));
+	add(entities.barrel1khakiTall(59.90625, 91.75));
+
+	add(entities.whiskey1(39.6875, 56.375)).interact = give(entities.whiskey1.type);
+
+
+	add(entities.bloodfloor2(57.65625, 60.25));
+	add(entities.bloodwall2(53.5625, 99));
+	add(entities.bloodfloor3(54.375, 99));
+	add(entities.bloodfloor4(49.1875, 99.125));
+
+	add(entities.cage1top(64.15625, 60.75));
+	add(entities.cage1(64.15625, 60.125));
+
+
 
 	const ctrls = map.controllers;
 
