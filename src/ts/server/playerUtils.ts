@@ -843,19 +843,21 @@ export function getCollectedConfettiCount(client: IClient) {
 
 export function shootConfetti(client: IClient) {
 	const options = client.pony.options || {};
+	const confettiCount = getStateCounter(client.account, 'confetti');
 
 	if (isConfettiGun(options.hold)) {
-
 		sendAction(client.pony, Action.ConfettiShoot);
 		unholdItem(client.pony);
-		setTimeout(() => 200);
+	} else if (confettiCount > 1) {
+		holdItem(client.pony, entities.confettiGun.type);
+		return;
 	}
 
-	if (client.account.state && client.account.state.confetti !== undefined && client.account.state.confetti > 1) {
+	if (confettiCount > 1) {
 		holdItem(client.pony, entities.confettiGun.type);
 	}
 
-	if (client.account.state && client.account.state.confetti) {
+	if (confettiCount) {
 		let count = 0;
 		updateAccountState(client.account, state => state.confetti = count = Math.max(0, toInt(state.confetti) - 1));
 		saySystem(client, `${count} 🎉`);
