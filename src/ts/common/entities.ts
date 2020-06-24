@@ -1005,7 +1005,7 @@ export const guns = [
 	{ type: smg9mm.type, text: 'Gun: 9mm SMG', textMobile: '9mm SMG' },
 	{ type: smg10mm.type, text: 'Gun: 10mm SMG', textMobile: '10mm SMG' },
 	{ type: magnum44.type, text: 'Gun: .44 Magnum', textMobile: '.44 Magnum' },
-	{ type: mmpistol127.type, text: 'Gun: 12.7 Pistol', textMobile: '12.7 Pistol' },
+	{ type: mmpistol127.type, text: 'Gun: 12.7mm Pistol', textMobile: '12.7mm Pistol' },
 	{ type: diypistol.type, text: 'Gun: Scrap Pistol', textMobile: 'DIY Pistol' },
 	{ type: diyrevolver.type, text: 'Gun: Scrap Revolver', textMobile: 'DIY Revolver' },
 	{ type: laserpistol.type, text: 'Gun: Laser Raygun', textMobile: 'Laster Raygun' },

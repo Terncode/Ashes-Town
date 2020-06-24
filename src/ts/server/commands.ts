@@ -533,7 +533,7 @@ switch (message) {
 	case '10mm': saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
 	case '10mmsmg': saySystem(client, '10mm SMG'); holdItem(client.pony, getEntityType('smg10mm')); break;
 	case 'magnum': saySystem(client, '.44 Magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
-	case '127': saySystem(client, '12.7 Pistol'); holdItem(client.pony, getEntityType('mmpistol127')); break;
+	case '127': saySystem(client, '12.7mm Pistol'); holdItem(client.pony, getEntityType('mmpistol127')); break;
 	case 'scrappistol': saySystem(client, 'Scrap Pistol'); holdItem(client.pony, getEntityType('diypistol')); break;
 	case 'scraprevolver': saySystem(client, 'Scrap Revolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
 	case 'laser': saySystem(client, 'Laser Raygun'); holdItem(client.pony, getEntityType('laserpistol')); break;
