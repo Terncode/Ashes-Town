@@ -6,6 +6,8 @@
 - Fixed collider issues in the sewers
 - Fixed some misplaced radiation particles
 - Fixed some issues with the ooc chat commands
+- Fixed not being able to remove campfires with the broom tool
+- Fixed not being able to remove some house items
 
 #### v1.15.0
 - Added the Sewers
