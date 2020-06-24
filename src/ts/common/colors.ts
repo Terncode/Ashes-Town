@@ -62,7 +62,7 @@ export const STABLE_SHADOW = 0x00000044;
 export const SALOON_LIGHT = 0xdad5b3ff; //0xccccccff;
 export const SALOON_SHADOW = 0x00000033;
 
-export const SEWERS_LIGHT = 0x202020ff; //0xaea394ff;
+export const SEWERS_LIGHT = 0x1f2f25ff; //0xaea394ff;
 export const SEWERS_SHADOW = 0x00000033;
 
 export let ACTION_EXPRESSION_BG = '#e7aa4e';
