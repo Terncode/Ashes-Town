@@ -2426,7 +2426,7 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 
 export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-13, -27, 40, 74, 4));
+	mixInteract(-16, -36, 32, 60, 3));
 
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 

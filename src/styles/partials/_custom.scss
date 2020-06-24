@@ -19,7 +19,7 @@ a.text-muted {
 	color: white !important;
 }
 
-// tags 
+// tags
 
 code {
 	padding: 2px 5px 2px;
@@ -333,6 +333,11 @@ tabset.fixed-height {
 		height: 100%;
 		margin-top: 0;
 		margin-bottom: 0;
+		@media (max-height: 860px) {
+			height: auto;
+			margin-top: 10px;
+			margin-bottom: 10px;
+		}
 	}
 }
 
