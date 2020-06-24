@@ -291,33 +291,64 @@ $argentina-blue: #74acdf;
 // TODO: make $action-bar-space 46px on desktop
 
 .actions-modal-opened {
-	$action-bar-space: 80px;	
-	
-	.modal-backdrop, .modal {
-		bottom: $action-bar-space;
-		height: auto;
-	}
-	
-	.modal-dialog {
-		@media screen and (max-height: 600px) {
-			height: auto;
-		}
+    .modal-backdrop, .modal {
+        bottom: 47px;
+        height: auto;
+    }
+    
+    .modal-dialog {
+        @media screen and (max-height: 600px) {
+            height: auto;
+        }
 
-		align-items: flex-end;
-		padding-bottom: 20px;
-	}
+        align-items: flex-end;
+        padding-bottom: 20px;
+        margin-bottom: 0 !important;
+    }
+}
+
+.is-mobile.actions-modal-opened {
+    .modal-backdrop, .modal {
+       bottom: 85px;
+    }
 }
 
 .translucent-modals .modal-content {
-	opacity: 0.5;
+    opacity: 0.5;
 }
 
 .d-none-for-low-height {
-	@media screen and (max-height: 600px) {
-		display: none !important;
-	}
+    @media screen and (max-height: 600px) {
+        display: none !important;
+    }
 }
 
 .tooltip.tooltip-desc .tooltip-inner {
-	max-width: 250px;
+    max-width: 250px;
+}
+
+.modal-open .modal{
+    display: flex!important;
+    padding: 10px;
+}
+
+.modal-dialog {
+    width: 100%;
+    box-shadow: 0px 0px 20px -10px #000;
+}
+
+.modal-content {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 500px;
+    @media (min-width: 576px) {
+        min-width: 500px;
+    }
+}
+
+
+.modal.show .modal-dialog{
+    margin: auto;
+    height: auto;
 }
