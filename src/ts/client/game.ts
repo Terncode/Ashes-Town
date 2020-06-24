@@ -1076,7 +1076,7 @@ export class PonyTownGame implements Game {
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
-					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool)) && !hasFlag(pickedEntity.flags, EntityFlags.Interactive)) {
+					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || (hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) && (holdingRemoveTool && pickedEntity.type === PONY_TYPE)) {
 						if (pickedEntity.type === PONY_TYPE) {
 							this.select(pickedEntity as Pony);
 						} else if (entityInRange(pickedEntity, player)) {
