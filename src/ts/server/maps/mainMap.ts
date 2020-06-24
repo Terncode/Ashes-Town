@@ -3029,28 +3029,26 @@ export function createMainMap(world: World): ServerMap {
 	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 
 	//manholes for sewers
-	if (BETA) {
-		const tmX = 0.094;
-		const tmY = 0.292;
+	const tmX = 0.094;
+	const tmY = 0.292;
 
-		add(entities.manhole(52.25, 31));
-		add(entities.triggerManhole(52.25 + tmX, 31 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
+	add(entities.manhole(52.25, 31));
+	add(entities.triggerManhole(52.25 + tmX, 31 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
 
-		add(entities.manhole(67.5, 13));
-		add(entities.triggerManhole(67.5  + tmX, 13 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	add(entities.manhole(67.5, 13));
+	add(entities.triggerManhole(67.5  + tmX, 13 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
 
-		add(entities.manhole(11, 92));
-		add(entities.triggerManhole(11 + tmX, 92 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
+	add(entities.manhole(11, 92));
+	add(entities.triggerManhole(11 + tmX, 92 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
 
-		add(entities.manhole(31, 138));
-		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+	add(entities.manhole(31, 138));
+	add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 
-		add(entities.manhole(120.5, 127));
-		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+	add(entities.manhole(120.5, 127));
+	add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
-		add(entities.manhole(127.5, 46));
-		add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
-	}
+	add(entities.manhole(127.5, 46));
+	add(entities.triggerManhole(127.5 + tmX, 46 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 
 	const house3 = (x: number, y: number, roof: number, dark?: boolean, sheet1?: boolean, sheet2?: boolean) => {
 		add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
