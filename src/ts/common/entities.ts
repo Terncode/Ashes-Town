@@ -1051,17 +1051,21 @@ export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0
 	mixPickable(24, 41),
 	mixLightSprite(sprites.light_nukasign, 0xff401dff, 32, 13),
 	mixLight(0xef0000fa, 27, 4, 130, 150));
+
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
 	mixPickable(24, 41),
 	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 32, 13),
 	mixLight(0xa65b98ff, 27, 4, 100, 120));
+
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0, mixPickable(27, 41));
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0, mixPickable(27, 41));
 export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0, mixPickable(23, 41));
 export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0, mixPickable(24, 41));
+
 export const fireaxe = doodad(n('fireaxe'), sprites.wepmel_fireaxe, 16, 7, 0,
 	mixPickable(30, 41),
 	mixFlags(EntityFlags.Usable));
+
 export const baseballbat1 = doodad(n('baseballbat1'), sprites.wepmel2_baseballbat1, 0, 0, 0, mixPickable(14, 40));
 export const baseballbat2 = doodad(n('baseballbat2'), sprites.wepmel2_baseballbat2, 0, 0, 0, mixPickable(14, 38));
 export const board1 = doodad(n('board1'), sprites.wepmel2_board1, 0, 0, 0, mixPickable(12, 40));
@@ -1072,23 +1076,30 @@ export const hatchet1 = doodad(n('hatchet1'), sprites.wepmel2_hatchet1, 0, 0, 0,
 export const hatchet2 = doodad(n('hatchet2'), sprites.wepmel2_hatchet2, 0, 0, 0, mixPickable(19, 40));
 export const hockeystick = doodad(n('hockeystick'), sprites.wepmel2_hockeystick, 0, 0, 0, mixPickable(9, 35));
 export const pan = doodad(n('pan'), sprites.wepmel2_pan, 0, 0, 0, mixPickable(15, 39));
+
 export const pan1 = doodad(n('pan1'), sprites.kitchenstuff_pan1, 0, 27, 0,
 	mixFlags(EntityFlags.StaticY));
+
 export const pan2 = doodad(n('pan2'), sprites.kitchenstuff_pan2, 0, 27, 0,
 	mixPickable(18, 64),
 	mixFlags(EntityFlags.StaticY));
+
 export const sledgehammer = doodad(n('sledgehammer'), sprites.wepmel2_sledgehammer, 0, 0, 0, mixPickable(14, 36));
 export const wrench = doodad(n('wrench'), sprites.wepmel2_wrench, 0, 0, 0, mixPickable(18, 40));
+
 export const ripper = registerMix(n('ripper'),
 	mixAnimation(sprites.wepmel_ripper, 24, 0, 0),
 	mixPickable(9, 38));
-	export const banhammer = doodad(n('banhammer'), sprites.admin_banhammer, 0, 0, 0,
+
+export const banhammer = doodad(n('banhammer'), sprites.admin_banhammer, 0, 0, 0,
 	mixPickable(8, 31),
 	mixLight(0xef0000fa, -17, -13, 100, 130));
-	export const nightvisionAdmin = doodad(n('nightvisionAdmin'), sprites.admin_nightvision, 0, 0, 0,
+
+export const nightvisionAdmin = doodad(n('nightvisionAdmin'), sprites.admin_nightvision, 0, 0, 0,
 	mixPickable(25, 30),
 	mixLight(0x00ff36fa, -11, -9, 250, 130));
-	export const pinkAdmin = doodad(n('pinkAdmin'), sprites.admin_pink, 0, 0, 0,
+
+export const pinkAdmin = doodad(n('pinkAdmin'), sprites.admin_pink, 0, 0, 0,
 	mixPickable(24, 46),
 	mixLight(0xff50abfa, -11, -9, 150, 45));
 
@@ -3730,7 +3741,7 @@ export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersSide = doodad(n('sewersSide'), sprites.sewers_topside, 3, 66, 0,
-	mixColliderRounded(-3, -57, 6, 18, 0, true),
+	mixColliderRounded(-3, -57, 5, 18, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersSideTop = doodad(n('sewersSideTop'), sprites.sewers_topside2, 9, 66, 0,
