@@ -22,22 +22,26 @@ export class CollectableController implements Controller {
 		private check: (client: IClient) => boolean = () => true,
 		private tries = 1,
 		private position = randomPosition,
-		private active = () => true
+		private active = () => true,
+		private scaleFactor? : number
 	) {
 	}
 	initialize() {
 	}
 	update() {
 		timingStart('CollectableController.update()');
-
 		if (this.active()) {
+			let limit = this.limit;
+			if (this.scaleFactor !== undefined) {
+				const clientsOnMap = this.world.clients.filter(c => c.map === this.map);
+				limit = Math.floor(clientsOnMap.length * this.scaleFactor + 5);
+			}
 			for (let i = 0; i < this.tries; i++) {
-				if (this.items.length < this.limit) {
+				if (this.items.length < limit) {
 					this.generateItem();
 				}
 			}
 		}
-
 		timingEnd();
 	}
 	private generateItem() {
