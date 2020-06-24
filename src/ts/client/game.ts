@@ -1032,9 +1032,9 @@ export class PonyTownGame implements Game {
 							this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
 						} else {
 							this.highlightEntity = pickEntities(this.map, hover, true, false).find(e => {
-								return this.model && this.model.account && e.options && e.options.ownership !== this.model.account.id;
+								return this.model && this.model.account && e.options && e.options.ownership === this.model.account.id;
 							});
-							}
+						}
 					} else if (player.hold === placeEntitiesTool.type && !editableEntitiesFire) {
 						if (!isOutsideMap(hover.x, hover.y, this.map)) {
 							const { type } = placeableEntities[this.placeEntity];
@@ -1076,7 +1076,7 @@ export class PonyTownGame implements Game {
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
-					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) {
+					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool)) && !hasFlag(pickedEntity.flags, EntityFlags.Interactive)) {
 						if (pickedEntity.type === PONY_TYPE) {
 							this.select(pickedEntity as Pony);
 						} else if (entityInRange(pickedEntity, player)) {
