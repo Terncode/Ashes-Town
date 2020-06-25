@@ -1,6 +1,6 @@
 #### v1.15.1
 - Added <code>/rc</code> command to remove campfire
-- Added <code>/removecampfire</code> command to the help page
+- Added <code>/removecampfire</code> and <code>/rc</code> commands to the Help page
 - Moved the <code>/removecampfire</code> and <code>/listinventory</code> action buttons to the actions tab
 - Removed testing chem lighs around the main map
 - Fixed one of the ears not saving patterns
