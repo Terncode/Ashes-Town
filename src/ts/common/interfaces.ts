@@ -302,7 +302,8 @@ export function isPublicMessage(type: MessageType) {
 		type === MessageType.Mod ||
 		type === MessageType.Supporter1 ||
 		type === MessageType.Supporter2 ||
-		type === MessageType.Supporter3;
+		type === MessageType.Supporter3 ||
+		type === MessageType.OutOfCharacter;
 }
 
 export function isNonIgnorableMessage(type: MessageType) {
