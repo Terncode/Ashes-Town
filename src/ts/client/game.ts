@@ -315,7 +315,6 @@ export class PonyTownGame implements Game {
 			settings.saveBrowserSettings();
 		}
 
-
 		this.scale = this.getScale();
 		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.setVolume(this.volume);
@@ -1076,10 +1075,10 @@ export class PonyTownGame implements Game {
 
 					if (BETA && this.editor.selectingEntities) {
 						editorSelectEntities(this, hover, shift);
-					} else if (pickedEntity && (!holdingTool || !editableMap ||!editableCampfire || (hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) && (holdingRemoveTool && pickedEntity.type === PONY_TYPE)) {
-						if (pickedEntity.type === PONY_TYPE) {
-							this.select(pickedEntity as Pony);
-						} else if (entityInRange(pickedEntity, player)) {
+					} else if (pickedEntity && pickedEntity.type === PONY_TYPE) {
+						this.select(pickedEntity as Pony);
+					} else if (pickedEntity && !holdingRemoveTool && (!holdingTool || !editableMap ||!editableCampfire || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool)) ) {
+						if (entityInRange(pickedEntity, player)) {
 							server.interact(pickedEntity.id);
 						}
 					} else if (BETA && this.editor.tile !== -1) {
