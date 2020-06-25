@@ -1,3 +1,7 @@
+#### v1.15.2
+- Oops
+- Fixed not being able to click on entities or other ponies
+
 #### v1.15.1
 - Added <code>/rc</code> command to remove campfire
 - Added <code>/removecampfire</code> and <code>/rc</code> commands to the Help page
