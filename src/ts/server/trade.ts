@@ -94,12 +94,12 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 			const traded3 = sell ? reverseTradeItem(account, TRADE_ITEMS.mintals, 'mintals') : tradeItem(account, TRADE_ITEMS.mintals, 'mintals');
 			if (traded3) {
 				if (sell) {
-					saySystem(client, generateBuyMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+					saySystem(client, generateSellMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
 					if (!getStateCounter(account, 'mintals') && client.pony.options && client.pony.options.hold === entities.candy1.type) {
 						unholdItem(client.pony);
 					}
 				} else {
-					saySystem(client, generateSellMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
+					saySystem(client, generateBuyMessage(TRADE_ITEMS.mintals, traded3.caps, `🍬 Total: ${traded3.tradeItem.have}`));
 					holdItem(pony, entities.candy1.type);
 
 				}
