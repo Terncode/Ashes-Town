@@ -8,7 +8,7 @@ import { SettingsService } from '../../services/settingsService';
 import { ACTIONS_LIMIT } from '../../../common/constants';
 import { last } from '../../../common/utils';
 import { faCog } from '../../../client/icons';
-import {CdkDragDrop,CdkDragMove} from '@angular/cdk/drag-drop';
+import { CdkDragDrop, CdkDragMove } from '@angular/cdk/drag-drop';
 import { actionsCommon } from '../actions-dragdrop/actions-dragdrop';
 
 @Component({
@@ -63,9 +63,9 @@ export class ActionBar {
 		this.updateFreeSlots();
 	}
 	drop(action: ButtonAction | undefined, index: number) {
-		if(this.actions[index].action !== undefined){
-			this.actions.splice(index,0,{action:action});
-		}else{
+		if (this.actions[index].action !== undefined) {
+			this.actions.splice(index, 0, {action: action});
+		} else {
 			this.actions[index].action = action;
 		}
 		this.updateFreeSlots();
@@ -75,38 +75,38 @@ export class ActionBar {
 	dropListDropped(event: CdkDragDrop<any[]>) {
 		this.transferActions.actionsDropListDropped(event); // change array order and add new object
 		if (event.previousContainer !== event.container) { // if it was placed from another container (edit panel)
-			event.container.data[event.currentIndex] = {"action":event.container.data[event.currentIndex]}; // Set the structure of JSON to go in the right way
+			event.container.data[event.currentIndex] = {action: event.container.data[event.currentIndex]}; // Set the structure of JSON to go in the right way
 		}
 		this.updateFreeSlots();
 	}
-	
+
 	// Colored red if in a high enough position
-	actionOutside=false;
-	dragMoved(event: CdkDragMove<string[]>){
-			if(event.distance.y <= -50){ // It was over 50px up?
-				document.querySelector("action-button.cdk-drag-preview .cover")!.classList.add("handleExclusion"); // Add red style (to show that it will be deleted)
+	actionOutside = false;
+	dragMoved(event: CdkDragMove<string[]>) {
+			if (event.distance.y <= -50) { // It was over 50px up?
+				document.querySelector('action-button.cdk-drag-preview .cover')!.classList.add('handleExclusion'); // Add red style (to show that it will be deleted)
 				this.actionOutside = true; // Save result outside
-			}else{
-				document.querySelector("action-button.cdk-drag-preview .cover")!.classList.remove("handleExclusion"); // remove red style
+			} else {
+				document.querySelector('action-button.cdk-drag-preview .cover')!.classList.remove('handleExclusion'); // remove red style
 				this.actionOutside = false; // Save result outside
 			}
 	}
 
 	// Exclude if dropped outside
 	dragDropped(event: CdkDragDrop<string[]>) {
-		if(this.actionOutside){ // Item was dropped outside?
-			if(this.actions[event.currentIndex].action !== undefined){ // action is not "undefined"?
+		if (this.actionOutside) { // Item was dropped outside?
+			if (this.actions[event.currentIndex].action !== undefined) { // action is not "undefined"?
 				this.actions[event.currentIndex].action = undefined; // put "undefined"
-			}else{
-				this.actions.splice(event.currentIndex,1); // delete if already was undefined
+			} else {
+				this.actions.splice(event.currentIndex, 1); // delete if already was undefined
 			}
 		}
 	}
-	
+
 	// Remove back animation to actionBar if dropped outside
-	dragReleased(){
-		if(this.actionOutside){ // Item was dropped outside?
-			document.querySelector(".cdk-drag-preview")!.classList.add("cdk-drag-animating-excluded"); // Remove back animation to actionBar
+	dragReleased() {
+		if (this.actionOutside) { // Item was dropped outside?
+			document.querySelector('.cdk-drag-preview')!.classList.add('cdk-drag-animating-excluded'); // Remove back animation to actionBar
 		}
 	}
 
@@ -164,16 +164,16 @@ export class ActionBar {
 			}
 
 			// Filters to leave a maximum of 1 element empty
-			this.game.actions = actions.filter(function(element:any, index:number, array:any):any{
-				if(index===0){return true}// Never remove first element (to always compare with the previous one [code below])
-				else if(element.action===undefined){ // If actual it is empty
-					if(array[index-1].action === element.action ){ // If the previous one is also empty
+			this.game.actions = actions.filter((element, index, array) => {
+				if (!index) return true; // Never remove first element (to always compare with the previous one [code below])
+				else if (element.action === undefined) { // If actual it is empty
+					if (array[index - 1].action === element.action) { // If the previous one is also empty
 						return false; // remove
 					}
 				}
-				if( index >= ACTIONS_LIMIT ){ // Remove last items if actions number is larger than allowed
-                    return false; // remove
-                }
+				if (index >= ACTIONS_LIMIT) { // Remove last items if actions number is larger than allowed
+					return false; // remove
+				}
 				return true; // If not leave the action without deleting
 			});
 		} else {
