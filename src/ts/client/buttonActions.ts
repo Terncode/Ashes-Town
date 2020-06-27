@@ -178,7 +178,7 @@ function getHouseCommands(command: string) {
 }
 
 function getCommandAction(command: string) {
-	return commandActions.find(a => a.command === command);
+	return commandActions.find(a => a.command === command) || actionCommandActions.find(a => a.command === command);
 }
 
 export function createButtionActionActions() {
