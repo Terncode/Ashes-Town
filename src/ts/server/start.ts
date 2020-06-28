@@ -19,6 +19,7 @@ import { createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createSaloonMap } from './maps/saloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
+import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createCustomMap } from './maps/customMap';
 import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
@@ -43,6 +44,7 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createSaloonMap(world));
 	world.maps.push(createSewersMap(world));
 	world.maps.push(createHouseInterior1(world));
+	world.maps.push(createHouseInterior2(world));
 
 	// custom map
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map

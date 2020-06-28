@@ -752,7 +752,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
-	map.spawns.set('mischouseinterior1exit', rect(50.5, 66.75, 2, 1));
+	map.spawns.set('mischouseinterior2exit', rect(50.5, 66.75, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -1737,19 +1737,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.blowtorch (39.5, 70)).interact = give(entities.blowtorch.type);
 	add(entities.pipebomb (41, 70)).interact = give(entities.pipebomb.type);
 	add(entities.spear (38, 71.5)).interact = give(entities.spear.type);
-
-	function stablewalltest1a(x: number, y: number) {
-		add(entities.stableWall(x, y));
-		add(entities.stableWallTop(x, y));
-	}
-	function stablewalltest1(x: number, y: number, w: number) {
-		for (let i = 3; i < w; i=i+3) {
-			stablewalltest1a(x + i, y);
-		}
-	}
-stablewalltest1(34, 80, 10);
-
-
 
 	add(entities.stablelamp(42, 80));
 

@@ -8,7 +8,7 @@ import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
-import { createSewersSideWallsMaker, createSignWithText, give } from '../controllerUtils';
+import { createSewersSideWallsMaker, createSignWithText, createHoverVoid, give } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -223,7 +223,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(61.5, 4));
 	add(entities.sewersWallCornerRight(64.125, 4));
 
-	addSewerWall(60.1, 4.25, 31, false);
+	addSewerWall(60.1, 4.25, 30, false);
 	addSewerWall(62.97, 4.25, 31, false);
 
 	//Spawn top
@@ -371,17 +371,17 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBridgeVertical(61.91, 34.083333333333336));
 	add(entities.sewersBridgeVertical(61.91, 36.375));
 
-	add(entities.sewerPipeAlt1a(46.16, 33.25));
-	add(entities.sewerPipeAlt1b(47.6, 34.13));
-	add(entities.sewerPipeAlt1b(48.813, 34.13));
-	add(entities.sewerPipeAlt1c(50.0313, 33.25));
+	add(entities.sewerPipeAlt1a(46.16, 33.292));
+	add(entities.sewerPipeAlt1b(47.6, 34.25));
+	add(entities.sewerPipeAlt1b(48.813, 34.25));
+	add(entities.sewerPipeAlt1c(50.0313, 33.292));
 
-	add(entities.sewerPipeAlt2a(55, 33.5));
-	add(entities.sewerPipeAlt2b(55.125, 34.71));
-	add(entities.sewerPipeAlt2c(55.125, 35.38));
-	add(entities.sewerPipeAlt2b(55.125, 36.5));
-	add(entities.sewerPipeAlt2b(55.125, 37.38));
-	add(entities.sewerPipeAlt2b(55.125, 38.25));
+	add(entities.sewerPipeAlt2a(55, 33.459));
+	add(entities.sewerPipeAlt2b(55.125, 34.75));
+	add(entities.sewerPipeAlt2c(55.125, 35.417));
+	add(entities.sewerPipeAlt2b(55.125, 36.542));
+	add(entities.sewerPipeAlt2b(55.125, 37.417));
+	add(entities.sewerPipeAlt2b(55.125, 38.292));
 	add(entities.caveCover(54.5, 39));
 
 	add(entities.sewersBridgeVertical(35.5, 33.042));
@@ -424,24 +424,24 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBridgeHorizontal(67, 42));
 	add(entities.sewersBridgeHorizontal(69, 42));
 
-	add(entities.sewerPipeAlt1a(63.188, 46.25));
-	add(entities.sewerPipeAlt1b(64.625, 47.125));
-	add(entities.sewerPipeAlt1b(65.844, 47.125));
-	add(entities.sewerPipeAlt1b(67.063, 47.125));
-	add(entities.sewerPipeAlt1b(68.28125, 47.125));
-	add(entities.sewerPipeAlt1b(69.5, 47.125));
+	add(entities.sewerPipeAlt1a(63.188, 46.292));
+	add(entities.sewerPipeAlt1b(64.625, 47.25));
+	add(entities.sewerPipeAlt1b(65.844, 47.25));
+	add(entities.sewerPipeAlt1b(67.063, 47.25));
+	add(entities.sewerPipeAlt1b(68.28125, 47.25));
+	add(entities.sewerPipeAlt1b(69.5, 47.25));
 
-	add(entities.sewerPipeAlt2a(60.5, 46.5));
-	add(entities.sewerPipeAlt2b(60.63, 47.71));
-	add(entities.sewerPipeAlt2b(60.63, 48.583333333333336));
-	add(entities.sewerPipeAlt2b(60.63, 49.46));
+	add(entities.sewerPipeAlt2a(60.5, 46.459));
+	add(entities.sewerPipeAlt2b(60.63, 47.75));
+	add(entities.sewerPipeAlt2b(60.63, 48.625));
+	add(entities.sewerPipeAlt2b(60.63, 49.5));
 	add(entities.caveCover(60, 50));
 	add(entities.caveCover(60, 51));
 
 	add(entities.sewersBridgeVertical(51.938, 47.083333333333336));
 	add(entities.sewersBridgeVertical(51.938, 49.375));
 
-	add(entities.sewerPipeAlt1c(36.72, 45.25));
+	add(entities.sewerPipeAlt1c(36.72, 45.292));
 
 	add(entities.sewersCorner4(59.188, 51.5));
 	addSewerWall(59.63, 51.5, 6);
@@ -610,19 +610,19 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall2(96.47, 41));
 	add(entities.sewersWallCornerLeft(64.3125, 41));
 
-	add(entities.sewerPipeAlt2a(75, 46.5));
-	add(entities.sewerPipeAlt2b(75.13, 47.71));
-	add(entities.sewerPipeAlt2c(75.13, 48.38));
+	add(entities.sewerPipeAlt2a(75, 46.459));
+	add(entities.sewerPipeAlt2b(75.13, 47.75));
+	add(entities.sewerPipeAlt2c(75.13, 48.375));
 	add(entities.sewerPipeAlt2b(75.13, 49.5));
 	add(entities.sewerPipe1water(74.28, 50.5));
 
-	add(entities.sewerPipeAlt1a(82, 46.38));
+	add(entities.sewerPipeAlt1a(82, 46.292));
 	add(entities.sewerPipeAlt1b(83.44, 47.25));
 	add(entities.sewerPipeAlt1b(84.66, 47.25));
 	add(entities.sewerPipeAlt1b(85.88, 47.25));
 	add(entities.sewerPipeAlt1b(87.1, 47.25));
 	add(entities.sewerPipeAlt1b(88.313, 47.25));
-	add(entities.sewerPipeAlt1c(89.5313, 46.38));
+	add(entities.sewerPipeAlt1c(89.5313, 46.292));
 
 	add(entities.lanternOn(70.625, 54.125));
 	add(entities.lanternOn(63.3125, 44.5));
@@ -664,6 +664,50 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.cage1top(64.15625, 60.75));
 	add(entities.cage1(64.15625, 60.125));
+
+	//void
+	//false = V, true = H
+	const hvoid = createHoverVoid(world, map);
+hvoid(53, 57, 4, false);
+hvoid(54, 57, 6, true);
+hvoid(59.1875, 52.75, 5, false);
+hvoid(60.1875, 52.75, 3, true);
+hvoid(62.8125, 52.75, 5, false);
+hvoid(63, 57, 7, true);
+hvoid(69, 58, 3, false);
+hvoid(73, 59.75, 22, false);
+hvoid(74, 59.75, 21, true);
+hvoid(94, 60.75, 21, false);
+hvoid(73, 87.75, 26, true);
+hvoid(73, 88.75, 10, false);
+hvoid(98.03125, 42, 46, false);
+hvoid(38, 62.75, 37, false);
+hvoid(34, 66.75, 40, false);
+hvoid(21, 46, 21, false);
+hvoid(22, 66.75, 12, true);
+hvoid(39, 62.75, 11, true);
+hvoid(49, 63.75, 4, false);
+hvoid(50, 66.75, 19, true);
+hvoid(69, 66.75, 25, false);
+hvoid(62, 97.75, 8, false);
+hvoid(63, 97.75, 10, true);
+hvoid(32, 28, 18, false);
+hvoid(59, 5, 23, false);
+hvoid(63.0625, 5, 23, false);
+hvoid(67, 28, 14, false);
+hvoid(58, 92, 8, false);
+hvoid(35, 105.75, 28, true);
+add(entities.sewersVoid(69, 91));
+add(entities.sewersVoid(73, 81));
+add(entities.sewersVoid(94, 81));
+add(entities.sewersVoid(38, 99));
+add(entities.sewersVoidThin(25, 60));
+add(entities.sewersVoidThin(34, 60));
+add(entities.sewersVoidThin(37.03125, 41));
+add(entities.sewersVoidThin(58.90625, 41));
+add(entities.sewersVoidThin(63, 41));
+//489 void entities total
+	
 
 
 	const ctrls = map.controllers;

@@ -1524,7 +1524,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('harbor', rect(5.2, 72, 3.4, 2));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
 	map.spawns.set('house', rect(131, 16, 2, 1));
-	map.spawns.set('mischouseinterior1exit', rect(148.5, 138, 2, 1));
+	map.spawns.set('mischouseinterior2exit', rect(146.5, 140, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
 	map.spawns.set('bridge', rect(107, 37, 2, 2));
@@ -2763,7 +2763,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox2(110.34375, 67.625));
 	add(entities.ammobox2(106.8125, 68));
 	add(entities.ammobox3(107.03125, 67.75));
-	//tent3(149.75, 138.125);
+	tent3(121.34375, 149.5);
+	add(entities.bed2Right(122.22, 148.17));
+	add(entities.table1(119.13, 147.04));
+	add(entities.table1(120.00, 147.04));
+	add(entities.syringered(120.00, 147.13)).interact = give(entities.syringered.type);
+	add(entities.potiongreen(118.97, 147.29)).interact = give(entities.potiongreen.type);
+	add(entities.potionmagenta(119.34, 147.08)).interact = give(entities.potionmagenta.type);
+	add(entities.ivstand2(122.91, 148.04));
 
 
 	// north-east fields
@@ -4006,7 +4013,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
-		add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'copyMainMap'), entities.signDebug));
+		add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'secondmap'), entities.signDebug));
 	}
 
 
@@ -4042,9 +4049,9 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.collider1x1nofly(x + 3.40625, y - 0.375));
 	}
 	mm2house(145.5625, 138.125);
-	//add(entities.triggerLadder(147.3125, 138.542)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior1');
+	add(entities.triggerLadder(147.3125, 138.542)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
 	add(entities.trashcontainer1(151.4375, 139));
-	add(entities.boards1B(147.34375, 138.709));
+	//add(entities.boards1B(147.34375, 138.709));
 
 	//posters
 	add(entities.posterPeace(72, 24.25));

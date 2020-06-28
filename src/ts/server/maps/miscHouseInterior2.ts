@@ -1,0 +1,123 @@
+import * as fs from 'fs';
+import { pathTo } from '../paths';
+import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { World, goToMap } from '../world';
+import { addSpawnPointIndicators } from '../mapUtils';
+import { createServerMap, deserializeMap } from '../serverMap';
+import { WallController } from '../controllers';
+import { TileType, MapType } from '../../common/interfaces';
+import { rect } from '../../common/rect';
+import * as entities from '../../common/entities';
+
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
+
+export function createHouseInterior2(world: World): ServerMap {
+	const map = createServerMap('mischouseinterior2', MapType.House, 2, 2, TileType.None, MapUsage.Public);
+
+	map.spawnArea = rect(7.25, 12, 1.5, 1);
+	map.tilesLocked = true;
+
+	deserializeMap(map, mapData);
+	map.spawns.set('mischouseinterior2', rect(7.25, 12, 1.5, 1));
+
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	add(entities.fridge2(6.9375, 3.75));
+	add(entities.mug1Tall1(9.5, 4.209));
+	add(entities.mug1Tall1(9.625, 4.5));
+	add(entities.teapot1tall(9.1875, 3.375));
+	add(entities.benchtableTableRuinedSmallerB(3.15625, 13.292));
+	add(entities.benchtableTaburetB (4.8125, 7.375));
+	add(entities.benchtableTaburetB (2.4375, 5.625));
+	//add(entities.window8broken(4.15625, 3.125));
+	add(entities.toilet1ruined(14.75, 3.125));
+	add(entities.sink1ruined(13, 3.25));
+	add(entities.radio1tall(3.53125, 3.959));
+	add(entities.tumba(2.84375, 3.875));
+	add(entities.benchtableTableRuinedB(2.5, 8.375));
+	add(entities.bowlplacedTall2(2.375, 8.375));
+	add(entities.bowlplacedTall1(3.5, 8.5));
+
+	add(entities.floorhanger(9.4375, 13.125));
+	add(entities.sofa3(1.71875, 9.375));
+	add(entities.tvSmallBackTall(3.46875, 13.375));
+	add(entities.sparkleCola1Tall(4.34375, 13.375));
+	add(entities.floorlamp(6.5, 9.5));
+	add(entities.nightstand2(12.09375, 9.542));
+	add(entities.collider1x1nofly(10.46875, 8.875));
+
+	add(entities.painting2 (14.09375, 3.125));
+	//add(entities.clock1(6.40625, 3.125));
+	
+	add(entities.salooncabinet2(4.9375, 3.875));
+	add(entities.cabinetglass2ruined1(4.9375, 3.875));
+
+	add(entities.bed2Up(10.28125, 9.25));
+	add(entities.bed2Up(14.65625, 9.25));
+	add(entities.alarmclock(11.625, 9.75));
+	add(entities.clock1(9.9375, 3.125));
+	add(entities.shelf1(2.3125, 3.125));
+	add(entities.oven(11.28125, 3.375));
+	add(entities.kitchensink1(10.34375, 3.375));
+	add(entities.kitchencabinet1(8.46875, 3.375));
+	add(entities.kitchencabinet1(9.40625, 3.375));
+
+const topWall = 3;
+const wallController = new WallController(world, map, entities.interiorWalls);
+	map.controllers.push(wallController);
+	wallController.top = 3;
+
+	if (wallController.toggleWall) {
+		for (let x = 1; x < 16; x++) {
+			wallController.toggleWall(x, topWall, TileType.WallH);
+			//entrance
+			if (x !== 7 && x !== 8) {
+				wallController.toggleWall(x, 14, TileType.WallH);
+			}
+			//bedroom kitchen doors
+			for (let x = 1; x < 16; x++) {
+			if (x !== 1 &&  x !== 2 &&  x !== 3 &&  x !== 4 &&  x !== 5 &&  x !== 7 &&  x !== 8 && x !== 13) {
+				wallController.toggleWall(x, 7, TileType.WallH);
+			}
+		}
+			//bedroom doors
+			if (x !== 7 &&  x !== 8 && x !== 13) {
+				wallController.toggleWall(x, 9, TileType.WallH);
+			}
+		}
+			//toilet wall
+		for (let y = topWall; y < 7; y++) {
+			wallController.toggleWall(12, y, TileType.WallV);
+		}
+		//bedroom wall
+		for (let y = 9; y < 14; y++) {
+				wallController.toggleWall(10, y, TileType.WallV);
+		}
+			//living room wall
+			for (let y = topWall; y < 9; y++) {
+				if (y !== 5 && y !== 10 && y !== 11) {
+			wallController.toggleWall(6, y, TileType.WallV);
+				}
+		}
+		//entrance room
+		for (let y = 9; y < 14; y++) {
+			if (y !== 10 && y !== 11 && y !== 12) {
+				wallController.toggleWall(6, y, TileType.WallV);
+			}
+		}
+
+		for (let y = topWall; y < 14; y++) {
+			wallController.toggleWall(1, y, TileType.WallV);
+			wallController.toggleWall(map.width, y, TileType.WallV);
+		}
+	}
+
+	wallController.lockOuterWalls = true;
+
+	add(entities.trigger3x1(8, 13.25)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior2exit');
+
+	if (DEVELOPMENT) {
+		addSpawnPointIndicators(world, map);
+	}
+
+	return map;
+}

@@ -171,3 +171,11 @@ export function createSewersSideWallsMaker(world: World, map: ServerMap) {
 		entities.sewersSide,
 	]);
 }
+
+export function createHoverVoid(world: World, map: ServerMap) {
+	return createWallMaker(world, map, 1, [
+		entities.sewersVoid,
+	], [
+		entities.sewersVoid,
+	]);
+}

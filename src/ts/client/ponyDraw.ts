@@ -264,6 +264,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(23, 0, [0xc2c6c3ff, 0x4c4c54ff, 0x3c3c3aff, 0x383c3fff, 0x404145ff, 0x5b5c5eff]), //weird scope
 		set(24, 0, [0x424242ff, 0x212121ff, 0x616161ff]), //gauss
 		set(25, 0, [0x323d39ff, 0x8b6f30ff, 0x868221ff, 0x595651ff, 0x772823ff]), //imma firin my lazo
+		set(26, 0, [0x4d4e48ff, 0x604c38ff, 0x93674cff]), //shotty
 	];
 }
 
@@ -275,7 +276,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2, 2];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2, 2, 2];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;

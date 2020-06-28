@@ -1,0 +1,8 @@
+Max: 128
+drinks - 97
+misc1 - 116
+misc2 - 122 *decreased
+misc3 - 66 *increased
+food - 121
+food2 - 70
+food3 - 94
