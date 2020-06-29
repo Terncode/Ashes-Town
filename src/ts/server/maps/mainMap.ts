@@ -5105,7 +5105,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, undefined, undefined, 0.5));
+		world, map, [entities.cap], 10, pickCap, checkNotCollecting, 1, undefined, undefined, 0.05));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(116.2, 14.2, 7.8, 9.6),
