@@ -268,6 +268,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(27, 0, [0x4e5954ff, 0x553617ff, 0x808681ff, 0x242a24ff, 0x343334ff, 0x34382bff]), //antimaterial scopeless
 		set(28, 0, [0x553617ff, 0x232323ff, 0x868585ff]), //wood rifle
 		set(29, 0, [0x774a47ff, 0x625f68ff, 0x7a6769ff, 0x414040ff]), //wood rifle2
+		set(30, 0, [0x693a35ff, 0x1d1b1bff, 0x535050ff, 0x636262ff]), //sniper rifle
 	];
 }
 
