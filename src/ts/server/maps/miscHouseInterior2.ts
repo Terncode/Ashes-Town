@@ -30,7 +30,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.benchtableTaburetB (2.4375, 5.625));
 	//add(entities.window8broken(4.15625, 3.125));
 	add(entities.toilet1ruined(14.75, 3.125));
-	add(entities.sink1ruined(13, 3.25));
+	add(entities.sink1ruined(13.09375, 3.25));
 	add(entities.radio1tall(3.53125, 3.959));
 	add(entities.tumba(2.84375, 3.875));
 	add(entities.benchtableTableRuinedB(2.5, 8.375));
@@ -45,7 +45,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.nightstand2(12.09375, 9.542));
 	add(entities.collider1x1nofly(10.46875, 8.875));
 
-	add(entities.painting2 (14.09375, 3.125));
+	add(entities.painting2 (12.4375, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
 	
 	add(entities.salooncabinet2(4.9375, 3.875));
@@ -60,6 +60,9 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.kitchensink1(10.34375, 3.375));
 	add(entities.kitchencabinet1(8.46875, 3.375));
 	add(entities.kitchencabinet1(9.40625, 3.375));
+
+	add(entities.wallhole1(1.75, 3.125));
+	add(entities.wallhole2(15.1875, 3.125));
 
 const topWall = 3;
 const wallController = new WallController(world, map, entities.interiorWalls);

@@ -478,6 +478,7 @@ switch (message) {
 	case 'pizza': saySystem(client, 'Pizza'); holdItem(client.pony, getEntityType('pizzaHeld0')); break;
 	case 'teapot': saySystem(client, 'Teapot'); holdItem(client.pony, getEntityType('teapot1held')); break;
 	case 'mug': saySystem(client, 'Mug'); holdItem(client.pony, getEntityType('mug1')); break;
+	case 'evergrain': saySystem(client, '"Evergrain"'); holdItem(client.pony, getEntityType('evergrain1')); break;
 	case 'mre': saySystem(client, 'MRE'); holdItem(client.pony, getEntityType('mre1')); break;
 	case 'condensedmilk': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
 	case 'sgushenka': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
@@ -542,7 +543,7 @@ switch (message) {
 
 	//explosives
 	case 'dynamite': saySystem(client, 'Dynamite'); holdItem(client.pony, getEntityType('dynamite')); break;
-	case 'grenade': saySystem(client, 'Grenade'); holdItem(client.pony, getEntityType('grenade')); break;
+	case 'grenade': saySystem(client, 'Grenade'); holdItem(client.pony, getEntityType('grenade2')); break;
 	case 'molotov': saySystem(client, 'Molotov'); holdItem(client.pony, getEntityType('molotov')); break;
 
 	//misc

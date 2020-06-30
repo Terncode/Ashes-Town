@@ -265,6 +265,9 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(24, 0, [0x424242ff, 0x212121ff, 0x616161ff]), //gauss
 		set(25, 0, [0x323d39ff, 0x8b6f30ff, 0x868221ff, 0x595651ff, 0x772823ff]), //imma firin my lazo
 		set(26, 0, [0x4d4e48ff, 0x604c38ff, 0x93674cff]), //shotty
+		set(27, 0, [0x4e5954ff, 0x553617ff, 0x808681ff, 0x242a24ff, 0x343334ff, 0x34382bff]), //antimaterial scopeless
+		set(28, 0, [0x553617ff, 0x232323ff, 0x868585ff]), //wood rifle
+		set(29, 0, [0x774a47ff, 0x625f68ff, 0x7a6769ff, 0x414040ff]), //wood rifle2
 	];
 }
 

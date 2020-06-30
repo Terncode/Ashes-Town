@@ -192,7 +192,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Updated the Velvet Remedy style mane, mane #38, back mane #33, tail #36',
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood and held pizza sprites',
 				links: ['https://vk.com/tigovnuk']
 			},
 			{
@@ -259,6 +259,10 @@ export const ARTISTS: Contributors[] = [
 				title: 'Past team member',
 				links: ['https://twitter.com/FR_Electron49']
 			},
+			{
+			name: 'Wrenn / homebound#2730',
+			title: '"Evergrain" drink',
+		},
 		],
 	},
 ];
