@@ -578,29 +578,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const waistOffset = at(offsets.waistAccessoryOffsets, waistFrame)!;
 	const hasGun = gunAccessory(info.waistBattleAccessory);
 	const gun = att(guns, info.waistGunAccessory !== undefined && info.waistGunAccessory.type);
-
-	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-
-	if (gun !== undefined && hasGun) {
-		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
-	} else if (hasGun) {
-		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
-	}
-
-	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-
-	// wings
-	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
-
 	// head
 	const headTurned = state.headTurned;
 	const headFlip = headTurned ? !flipped : flipped;
 	const headSprite = headFlip ? sprites.head0[frame.head] : sprites.head1[frame.head];
 
-	if (swimming) {
-		batch.clearCrop();
-	}
+	
 
 	batch.save();
 	batch.multiplyTransform(headTransform);
@@ -731,6 +714,21 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	batch.restore();
 
+	
+	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+	if (gun !== undefined && hasGun) {
+		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
+	} else if (hasGun) {
+		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
+	}
+	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+
+	if (swimming) {
+		batch.clearCrop();
+	}
 	if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
 	}
