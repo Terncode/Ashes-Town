@@ -207,7 +207,7 @@ export function createCommands(world: World): Command[] {
 		command(['t', 'think'], '/t - thinking balloon', '', shouldNotBeCalled),
 		command(['w', 'whisper'], '/w <name> - whisper to player', '', shouldNotBeCalled),
 		command(['r', 'reply'], '/r - reply to whisper', '', shouldNotBeCalled),
-		command(['shrug'], '/shrug - ¯\_(ツ)_/¯', '', shouldNotBeCalled),
+		command(['shrug'], '/shrug - `¯\\_(ツ)_/¯`', '', shouldNotBeCalled),
 		command(['e'], '/e - set permanent expression', '', ({ }, { pony }, message) => {
 			pony.exprPermanent = parseExpression(message, true);
 			setEntityExpression(pony, undefined, 0);
