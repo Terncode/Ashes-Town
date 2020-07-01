@@ -15,7 +15,7 @@ import {
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
-	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, NO_EAR_HAT_ACCESSORY,
+	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, NO_EAR_HAT_ACCESSORY, NO_EAR_MASK_ACCESSORY,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -61,6 +61,7 @@ const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
 const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
 const hatAccessory = partChecker(HAT_ACCESSORY);
 const noEarHatAccessory = partChecker(NO_EAR_HAT_ACCESSORY);
+const noEarMaskAccessory = partChecker(NO_EAR_MASK_ACCESSORY);
 
 const pointZero = point(0, 0);
 
@@ -352,6 +353,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	let hatOffset = at(HEAD_ACCESSORY_OFFSETS, info.mane ? info.mane.type : 0)!;
 	const hasHatAccessory = hatAccessory(info.headAccessory);
 	const hasNoEarHatAccessory = noEarHatAccessory(info.headAccessory);
+	const hasNoEarMaskAccessory = noEarMaskAccessory(info.masks);
 	const noMane = !info.mane || hasNoMane(info.mane.type);
 	//edit
 	const noEars = !info.ears || hasNoEars(info.ears.type);
@@ -397,7 +399,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-	if (draw(options, NoDraw.Body) && draw(options, NoDraw.FarEar) && !hasNoEarHatAccessory) {
+	if (draw(options, NoDraw.Body) && draw(options, NoDraw.FarEar) && !hasNoEarHatAccessory && !hasNoEarMaskAccessory) {
 		drawSet(batch, sprites.earsFar, info.ears, 0, 0, draw(options, NoDraw.FarEarShade) ? FAR_COLOR : WHITE);
 	}
 
@@ -862,6 +864,7 @@ export function drawHead(
 
 	const hasHatAccessory = hatAccessory(info.headAccessory);
 	const hasNoEarHatAccessory = noEarHatAccessory(info.headAccessory);
+	const hasNoEarMaskAccessory = noEarMaskAccessory(info.masks);
 
 	if (draw(options, NoDraw.TopMane) && !hasHatAccessory) {
 		drawSet(batch, sprites.topManes, info.mane, x, y, WHITE);
@@ -871,7 +874,7 @@ export function drawHead(
 		drawSet(batch, sprites.horns, info.horn, x, y, WHITE);
 	}
 
-	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars && !hasNoEarHatAccessory) {
+	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars && !hasNoEarHatAccessory && !hasNoEarMaskAccessory) {
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
