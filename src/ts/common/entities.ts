@@ -2158,6 +2158,7 @@ export const lemonade2Tall2 = doodad(n('lemonade2Tall2'), sprites.drinks_lemonad
 export const mug1Tall1 = doodad(n('mug1Tall1'), sprites.food2_mug1, 2, 45, 0, mixInteract(-2, -47, 8, 12, 2), mixOrder(1));
 export const lemonade1Tall1 = doodad(n('lemonade1Tall1'), sprites.food_lemonade1, 2, 47, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -49, 8, 13, 2), mixOrder(1));
 export const evergrain1Tall = doodad(n('evergrain1Tall'), sprites.drinks2_everclear, 2, 51, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -51, 8, 16, 2), mixOrder(1));
+export const evergrain1Tall2 = doodad(n('evergrain1Tall2'), sprites.drinks2_everclear, 2, 85, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -85, 8, 16, 2), mixOrder(1));
 
 export const sparkleCola1Tall2 = doodad(n('sparkleCola1Tall2'), sprites.drinks_sparklecola1, 2, 72, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -72, 6, 15, 2), mixOrder(1));
 export const whiskey1Tall2 = doodad(n('whiskey1Tall2'), sprites.drinks_whiskey1, 2, 72, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -72, 6, 13, 2));

@@ -859,6 +859,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.lemonade2Tall2(3.28125, 12.625)).interact = give(entities.lemonade2.type);
 	add(entities.drapis1Tall2(3.28125, 12.625)).interact = give(entities.drapis1.type);
 	add(entities.sparkleCola1Tall2(3.28125, 12.625)).interact = give(entities.sparklecola1.type);
+	add(entities.evergrain1Tall2(3.25, 12.625)).interact = give(entities.evergrain1.type);
 	add(entities.collider1x3nofly(3, 10));
 	add(entities.benchMetal(14.5, 11.125));
 	add(entities.table2metal(16, 11));
@@ -1185,7 +1186,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bowl2(15.3125, 12.375));
 	add(entities.soup1(5.9375, 16.875));
 	add(entities.muffin1(12.34375, 16.25)).interact = give(entities.muffin1.type);
-	add(entities.muffin1(3.875, 12.375)).interact = give(entities.muffin1.type);
+	add(entities.muffin1(3.875, 12.2917)).interact = give(entities.muffin1.type);
 	add(entities.lemonade1(12.5, 16.042));
 	add(entities.bowl4(12.03125, 17.25));
 	add(entities.pie1(21.25, 12));

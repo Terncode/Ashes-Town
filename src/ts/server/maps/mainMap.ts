@@ -3684,7 +3684,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.lanternOn(49.25, 142.08));
 	add(entities.lanternOn(54.97, 142.96));
 	add(entities.lanternOn(45.53, 146.04));
-	add(entities.flare1(128.8125, 140.84));
+	//add(entities.flare1(128.8125, 140.84));
 
 	// graveyard
 	addStoneWall(142, 98, 2, false, true); // left (1)

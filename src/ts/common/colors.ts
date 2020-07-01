@@ -35,7 +35,7 @@ export const OUTLINE_COLOR = withAlphaFloat(BLACK, 0.4);
 export const SUPPORTER_COLOR = 0xf86754ff;
 export const WHISPER_COLOR = 0xffa1dfff;
 export const FRIENDS_COLOR = 0x71ff7fff;
-export const OUT_OF_CHARACTER_COLOR = 0x00ff00ff;
+export const OUT_OF_CHARACTER_COLOR = 0x3bff3bff;
 
 export const SUPPORTER1_COLOR = SUPPORTER_COLOR;
 export const SUPPORTER2_COLOR = 0xffa32bff;
