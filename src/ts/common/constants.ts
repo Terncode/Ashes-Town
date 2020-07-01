@@ -192,7 +192,7 @@ export const GENERAL_RULES = [
     `Don't modify the game with any kind of scripts`,
     `Don't abuse bugs or glitches`,
     `Don't disrupt other people's RP's`,
-    `All ERP must be done in whisper or party chats only and no "humping" in crowded areas is allowed`,
+    `All ERP must be done in whisper or party chats and no "humping" in crowded areas`,
 	`Under no circumstances are you allowed to claim territories or areas on the map`,
 	`Any faction that currently exists in FoE is open to anyone`,
 	`All factions are equal`,
