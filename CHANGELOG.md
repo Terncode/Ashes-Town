@@ -1,3 +1,26 @@
+#### v1.15.3
+- Added floorhanger, ruined sink and toilet to house items
+- Added 5 new battlesaddle weapons
+- Added "Evergrain" drink to Saloon cabinet and <code>/give</code> command
+- Improved Stable
+- Improved Sewers
+- Improved main map
+- Improved some of the sprites
+- Lowered the total number of caps that spawn per player
+- Made bottom right house accessible
+- Updated rule regarding ERP
+- Updated the Contributor and Help pages
+- Updated OOC text color slightly
+- Fixed head accessories layering over battle saddle weapons and wings
+- Fixed one mask being layered behind the ears
+- Fixed OOC message type ignorning chatlog range
+- Fixed flipped ear not updating correctly
+- Fixed positions of some weapons
+- Fixed Mint-Als buy/sell messages
+- Fixed some actions buttons not saving on reload
+- Fixed interactable items not working in some cases
+- Fixed water tiles dirt not matching the main dirt tile
+
 #### v1.15.2
 - Oops
 - Fixed not being able to click on entities or other ponies
