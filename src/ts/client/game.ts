@@ -525,6 +525,13 @@ export class PonyTownGame implements Game {
 				}
 			});
 
+				}
+			});
+			this.input.onPressed(Key.F10, () => {
+				if (!this.settings.browser.disableFKeys) {
+					this.settings.browser.brightNight = !this.settings.browser.brightNight;
+					this.settings.saveBrowserSettings(this.settings.browser);
+					this.showSystemMessage((this.settings.browser.brightNight ? 'Enabled' : 'Disabled') + ' brighter darkness');
 			[
 				Key.KEY_1, Key.KEY_2, Key.KEY_3, Key.KEY_4, Key.KEY_5, Key.KEY_6,
 				Key.KEY_7, Key.KEY_8, Key.KEY_9, Key.KEY_0, Key.DASH, Key.EQUALS,
@@ -678,9 +685,6 @@ export class PonyTownGame implements Game {
 						loseContext = this.webgl!.gl.getExtension('WEBGL_lose_context')!;
 						loseContext.loseContext();
 					}
-				});
-				this.input.onPressed(Key.F10, () => {
-					this.settings.browser.brightNight = !this.settings.browser.brightNight;
 				});
 				this.input.onPressed(Key.KEY_R, this.applied(() => {
 					if (!Date.now() && this.player) {
