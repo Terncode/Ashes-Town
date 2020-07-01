@@ -1,7 +1,8 @@
 #### v1.15.3
-- Added floorhanger, ruined sink and toilet to house items
+- Added floorhanger, ruined sink and ruined toilet to house items
 - Added 5 new battlesaddle weapons
 - Added "Evergrain" drink to Saloon cabinet and <code>/give</code> command
+- Added ability to change the brightness by pressing the <kbd>F10</kbd> key
 - Improved Stable
 - Improved Sewers
 - Improved main map
