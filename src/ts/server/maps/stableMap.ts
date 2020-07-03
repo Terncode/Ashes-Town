@@ -11,6 +11,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation, stableDoorAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
+import { createHoverVoid } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
@@ -508,6 +509,17 @@ add(entities.stableWallMiddleTop (21, 43));
 
 
 	updateMainMapSeason(world.holiday);
+
+	const hvoid = createHoverVoid(world, map);
+		//false = V, true = H
+hvoid(15.875, 35.5, 1, false);
+hvoid(13.875, 36.5, 11, false);
+hvoid(19.875, 46.75, 13, false);
+hvoid(32.125, 48.75, 11, false);
+hvoid(38.125, 28.5, 3, false);
+hvoid(27.875, 28.875, 6, false);
+hvoid(41.125, 31.25, 18, false);
+
 
 	const ctrls = map.controllers;
 

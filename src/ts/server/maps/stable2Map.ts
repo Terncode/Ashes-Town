@@ -7,7 +7,7 @@ import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
-import { give } from '../controllerUtils';
+import { createHoverVoid, give } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
@@ -1254,6 +1254,22 @@ export function createStable2Map(world: World): ServerMap {
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//trigger = (_, client) => world.kick(client, 'unstuck');
+
+	const hvoid = createHoverVoid(world, map);
+	//false = V, true = H
+hvoid(1.875, 5, 46, false);
+hvoid(15.125, 5, 6, false);
+hvoid(52.125, 11, 40, false);
+hvoid(3.125, 31.75, 5, true);
+add(entities.sewersVoid(7.875, 31.75));
+hvoid(14.125, 31.75, 5, true);
+add(entities.sewersVoid(18.875, 31.75));
+hvoid(35.125, 31.75, 5, true);
+add(entities.sewersVoid(39.875, 31.75));
+hvoid(46.125, 31.75, 5, true);
+add(entities.sewersVoid(50.875, 31.75));
+add(entities.sewersVoid(25.125, 31.75));
+add(entities.sewersVoid(28.875, 31.75));
 
 
 	const ctrls = map.controllers;
