@@ -470,7 +470,7 @@ saloonRounded(11.375, 15.5);
 
 add(entities.lanternOnWall(9, 3.25));
 
-add(entities.teapot1tall (9.34375, 3.209)).interact = give(entities.teapot1held.type);
+add(entities.teapot1tall (9.34375, 3.167)).interact = give(entities.teapot1held.type);
 add(entities.mug1tall (8.9375, 3.292)).interact = give(entities.mug1.type);
 add(entities.mug1tall (9.1875, 3.625)).interact = give(entities.mug1.type);
 

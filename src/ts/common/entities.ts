@@ -1305,6 +1305,7 @@ export const barrel2yellow = doodad(n('barrel2yellow'), sprites.barrel_2, 13, 38
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0);
+export const benchSeatBars = doodad(n('bench-seatBars'), sprites.bench_metalbars, 0, 0);
 export const benchBack = doodad(n('bench-back'), sprites.bench_back, 37, 22, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeatH = doodad(n('bench-seat-h'), sprites.bench_seath, 11, 0);
 export const benchBackH = doodad(n('bench-back-h'), sprites.bench_backh, 9, 84, 0, mixColliderRect(-15, -64, 30, 65));

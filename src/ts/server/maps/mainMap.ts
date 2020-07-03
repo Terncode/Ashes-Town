@@ -2765,11 +2765,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox3(107.03125, 67.75));
 	tent3(121.34375, 149.5);
 	add(entities.bed2Right(122.22, 148.17));
-	add(entities.table1(119.13, 147.04));
-	add(entities.table1(120.00, 147.04));
+	add(entities.table1(119.13, 147.042));
+	add(entities.table1(120.00, 147.042));
 	add(entities.syringered(120.00, 147.13)).interact = give(entities.syringered.type);
 	add(entities.potiongreen(118.97, 147.29)).interact = give(entities.potiongreen.type);
-	add(entities.potionmagenta(119.34, 147.08)).interact = give(entities.potionmagenta.type);
+	add(entities.potionmagenta(119.34, 147.084)).interact = give(entities.potionmagenta.type);
 	add(entities.ivstand2(122.91, 148.04));
 
 
@@ -4287,13 +4287,17 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.lanternOn(117.09, 64.08));
 	add(entities.lanternOn(20.34, 89.04));
 	add(entities.benchSeatH(147.14, 13.02));
-	add(entities.benchBackH2(147.66, 15.70));
+	add(entities.benchBackH2(147.6875, 15.666));
+	add(entities.benchSeatBars(147.5, 13.417));
 	add(entities.benchSeatH(27.44, 117.21));
-	add(entities.benchBackH(26.97, 119.92));
+	add(entities.benchBackH(26.9375, 120.084));
+	add(entities.benchSeatBars(27.0625, 117.625));
 	add(entities.benchSeatH(136.63, 151.29));
 	add(entities.benchSeatH(129.34, 151.25));
-	add(entities.benchBackH(128.85, 153.96));
-	add(entities.benchBackH2(137.16, 153.96));
+	add(entities.benchBackH(128.8125, 154.125));
+	add(entities.benchSeatBars(128.9375, 151.667));
+	add(entities.benchBackH2(137.1875, 153.875));
+	add(entities.benchSeatBars(137, 151.667));
 
 	//dock
 	add(entities.buildingDockPlank1(8, 56));
@@ -4346,7 +4350,8 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchBack(100, 126.417));
 
 	add(entities.benchSeatH(106, 119));
-	add(entities.benchBackH2(106.53125, 121.625));
+	add(entities.benchBackH2(106.5625, 121.625));
+	add(entities.benchSeatBars(106.375, 119.417));
 
 	add(entities.statueluna(96.9375, 120.5));
 	add(entities.statuelunapieces1(95.40625, 119.75));
