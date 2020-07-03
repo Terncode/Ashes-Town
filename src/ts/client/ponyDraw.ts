@@ -720,13 +720,16 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	
 	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	
 
 	if (gun !== undefined && hasGun) {
 		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
 	} else if (hasGun) {
 		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
 	}
+
+	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
 	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
 	if (swimming) {
