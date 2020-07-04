@@ -302,21 +302,21 @@ export function createStable2Map(world: World): ServerMap {
 		const bottom = add(entities.stableDoorBottom(x, y - 0.5));
 		const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
 		const wall = add(entities.stableWallDoor(x, y));
-	remove(bottom);
-	remove(bottomTransp);
-	remove(terminalOn);
-	remove(terminalOff);
+		remove(bottom);
+		remove(bottomTransp);
+		remove(terminalOn);
+		remove(terminalOff);
 
-	
+
 		add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
 		add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
 		add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	
+
 		let boopDelay = 4.1;
 		let closeDelay = 3;
 		let lightDelay = 0;
 		let closed = true;
-	
+
 		wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		wall.boop = () => {
@@ -337,12 +337,12 @@ export function createStable2Map(world: World): ServerMap {
 				boopDelay = 5;
 			}
 	};
-	
+
 		door.serverUpdate = delta => {
 			closeDelay -= delta;
 			boopDelay -= delta;
 			lightDelay -= delta;
-	
+
 			if (!closed && closeDelay < 0) {
 				closed = true;
 				add(collider);
@@ -353,7 +353,7 @@ export function createStable2Map(world: World): ServerMap {
 				remove(light);
 				remove(light2);
 				remove(bottom);
-				add(bottomTransp);	
+				add(bottomTransp);
 				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
 				add(terminalOff);
 				remove(terminalOn);
@@ -383,29 +383,30 @@ export function createStable2Map(world: World): ServerMap {
 		const wall = add(entities.stableWallDoor(x, y));
 		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
 
-	let boopDelay = 5;
+		let boopDelay = 5;
 
+		wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
+		wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
+		wall.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
+				add(terminalOn);
+				boopDelay = 5;
+				add(light);
+			}
+		};
 
-	wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
-	wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
-	wall.boop = () => {
-		if (boopDelay < 0) {
-			setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
-			add(terminalOn);
-			boopDelay = 5;
-			add(light);
-		}
-};
-	door.serverUpdate = delta => {
-		boopDelay -= delta;
+		door.serverUpdate = delta => {
+			boopDelay -= delta;
 
-		if (boopDelay < 0) {
-			remove(terminalOn);
-			remove(light);
-		}
-	};
-};
-	addNOACCESS(27.5, 10);
+			if (boopDelay < 0) {
+					remove(terminalOn);
+					remove(light);
+					boopDelay = 5;
+				}
+			};
+		};
+		addNOACCESS(27.5, 10);
 
 	//extra triggers
 	const addExtraTrigger = (x: number, y: number) => {
@@ -1265,20 +1266,19 @@ export function createStable2Map(world: World): ServerMap {
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
-hvoid(1.875, 5, 46, false);
-hvoid(15.125, 5, 6, false);
-hvoid(52.125, 11, 40, false);
-hvoid(3.125, 31.75, 5, true);
-add(entities.sewersVoid(7.875, 31.75));
-hvoid(14.125, 31.75, 5, true);
-add(entities.sewersVoid(18.875, 31.75));
-hvoid(35.125, 31.75, 5, true);
-add(entities.sewersVoid(39.875, 31.75));
-hvoid(46.125, 31.75, 5, true);
-add(entities.sewersVoid(50.875, 31.75));
-add(entities.sewersVoid(25.125, 31.75));
-add(entities.sewersVoid(28.875, 31.75));
-
+	hvoid(1.875, 5, 46, false);
+	hvoid(15.125, 5, 6, false);
+	hvoid(52.125, 11, 40, false);
+	hvoid(3.125, 31.75, 5, true);
+	add(entities.sewersVoid(7.875, 31.75));
+	hvoid(14.125, 31.75, 5, true);
+	add(entities.sewersVoid(18.875, 31.75));
+	hvoid(35.125, 31.75, 5, true);
+	add(entities.sewersVoid(39.875, 31.75));
+	hvoid(46.125, 31.75, 5, true);
+	add(entities.sewersVoid(50.875, 31.75));
+	add(entities.sewersVoid(25.125, 31.75));
+	add(entities.sewersVoid(28.875, 31.75));
 
 	const ctrls = map.controllers;
 
