@@ -330,7 +330,6 @@ export function createStable2Map(world: World): ServerMap {
 				add(bottom);
 				remove(bottomTransp);
 				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
-				add(terminalOn);
 				lightDelay = 4;
 				closeDelay = 3;
 				closed = false;
@@ -382,8 +381,11 @@ export function createStable2Map(world: World): ServerMap {
 		add(entities.stableDoorAlarm(x, y));
 		const wall = add(entities.stableWallDoor(x, y));
 		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
+		remove(terminalOn);
+		remove(light);
 
 		let boopDelay = 5;
+		let activated = false;
 
 		wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
@@ -391,18 +393,19 @@ export function createStable2Map(world: World): ServerMap {
 			if (boopDelay < 0) {
 				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
 				add(terminalOn);
-				boopDelay = 5;
 				add(light);
+				boopDelay = 5;
+				activated = true;
 			}
 		};
 
 		door.serverUpdate = delta => {
 			boopDelay -= delta;
 
-			if (boopDelay < 0) {
+			if (boopDelay < 0 && activated) {
 					remove(terminalOn);
 					remove(light);
-					boopDelay = 5;
+					activated = false;
 				}
 			};
 		};
@@ -411,7 +414,7 @@ export function createStable2Map(world: World): ServerMap {
 	//extra triggers
 	const addExtraTrigger = (x: number, y: number) => {
 		const trigger = add(entities.triggerStableDoorTall(x, y));
-		add(trigger).trigger = (_, client) => world.kick(client, 'unstuck');
+		trigger .trigger = (_, client) => world.kick(client, 'unstuck');
 	};
 	addExtraTrigger(9.53125, 37.85);
 	addExtraTrigger(40.53125, 15.85);
