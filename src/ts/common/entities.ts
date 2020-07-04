@@ -3300,23 +3300,23 @@ export const stableWallSingleSecurityNoCover = doodad(n('stable-wall-security-si
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-const terminalDoorLight = 0x00ff00ff;
-const terminalDoorLightDenied = 0xff1200ff;
-const mixTerminalDoorLight = mixLight(terminalDoorLight, 0, 36, 50, 30);
-const mixTerminalDoorLightDenied = mixLight(terminalDoorLightDenied, 0, 36, 50, 30);
+//const terminalDoorLight = 0x00ff00ff;
+//const terminalDoorLightDenied = 0xff1200ff;
+//const mixTerminalDoorLight = mixLight(terminalDoorLight, 0, 36, 50, 30);
+//const mixTerminalDoorLightDenied = mixLight(terminalDoorLightDenied, 0, 36, 50, 30);
 
 export const terminalDoorOn = registerMix(n('terminal-door-on'),
-	mixDraw(sprites.terminal_door_on, 9, 43, 0),
-	mixLightSprite(sprites.light_terminal_door, 0x00ff00ff, 9, 43),
-	mixTerminalDoorLight);
+	mixDraw(sprites.terminal_door_on, 9, 38, 0), mixOrder(2),
+	mixLightSprite(sprites.light_terminal_door, 0x00ff00ff, 9, 38));
+//	mixTerminalDoorLight);
 
 export const terminalDoorDenied = registerMix(n('terminal-door-denied'),
-	mixDraw(sprites.terminal_door_denied, 9, 44, 0),
-	mixLightSprite(sprites.light_terminal_door, 0xff1200ff, 9, 42),
-	mixTerminalDoorLightDenied);
+	mixDraw(sprites.terminal_door_denied, 9, 38, 0),
+	mixLightSprite(sprites.light_terminal_door, 0xff1200ff, 9, 38),
+	mixOrder(4));
 
-export const terminalDoorOff = registerMix(n('terminal-door-off'),
-	mixDraw(sprites.terminal_door_off, 9, 43, 0));
+export const terminalDoorOff = doodad(n('terminal-door-off'),
+	sprites.terminal_door_off, 9, 38, 0, mixOrder(3));
 
 //entranceroom entrance room vault
 export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entranceroom_middle, 0, 22),
@@ -3346,36 +3346,53 @@ export const vaultdoorInside = doodad(n('vaultdoorinside'), sprites.vaultdoor_in
 export const vaultdoorOutside = doodad(n('vaultdooroutside'), sprites.vaultdoor_outside, 16, 113, 0);
 
 //animated stable door
-export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0xff0000ff, 0, 0, 50, 50));
+export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0x0cff00ff, 0, 0, 50, 50));
+export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
+
+export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stable_wall_door, 48, 72, 0,
+mixColliders(
+	collider(-36, 0, 10, 0, true),
+	collider(33, 0, 10, 0, true),
+	collider(-26, 0, 0, 5, true),
+	collider(-44, -5, 0, 5, true),
+),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const enum stableDoorAnimation {
 	Closing = 0,
 	Opening = 1,
 	Closed = 2,
-	Open = 3,
 }
 
-const stableDoorClosing = [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 0];
-const stableDoorOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+const stableDoorClosing = [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
+const stableDoorOpening = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
 const stableDoorClosed = [0];
-const stableDoorOpen = [28];
 
 export const stableDoor = registerMix(n('stableDoor'),
 	//mixCover(-48, -72, 96, 72),
-	mixColliders(
-		collider(-36, 0, 10, 0, true),
-		collider(33, 0, 10, 0, true),
-		collider(-26, 0, 0, 5, true),
-		collider(-44, -5, 0, 5, true),
-	),
-	mixAnimation(sprites.stable_door, 26, 48, 72, {
+	mixAnimation(sprites.stable_door, 26, 21, 55, {
 		repeat: false,
-		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed, stableDoorOpen ]
+		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed ]
 	}),
 	mixFlags(EntityFlags.SeeThrough));
 
-export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 17, -1, 0);
+	export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 18, -1, 0, mixOrder(-1));
+	export const stableDoorBottomTransp = doodad(n('stable-door-bottomTransp'), sprites.stable_door_bottom2, 18, -1, 0);
 
+export const enum stableDoorAlarmAnimation {
+	sDoorAoff = 0,
+	sDoorAon = 1,
+}
+const stableDoorAlarmOff = [0];
+const stableDoorAlarmOn = [1, 2, 3, 4, 5, 6, 7, 8];
+
+export const stableDoorAlarm = registerMix(n('stableDoorAlarm'),
+	mixOrder(2),
+	mixAnimation(sprites.stable_door_alarm, 26, -37, 67, {
+		repeat: true,
+		animations: [ stableDoorAlarmOff, stableDoorAlarmOn ]
+	}),
+	mixFlags(EntityFlags.SeeThrough));
 
 export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stable_elevator_open, 48, 72, 0,
 	mixColliders(
@@ -4620,18 +4637,47 @@ export const guardpostBlock = doodad(n('guardpostBlock'), sprites.guardpost_guar
 
 //saloon
 export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba0080, 0, 0, 100, 200));
-export const saloonLightsDoor = registerMix(n('saloonLightsDoor'), mixLight(0xd4cca3ff, 0, 0, 100, 150));
-export const buildingSaloon = registerMix(n('buildingSaloon'),
-	mixDraw(sprites.building_saloon_outside, 0, 165),
-	mixLightSprite(sprites.light_saloon_building, WHITE, -13, 151),
-	mixFlags(EntityFlags.StaticY));
+export const saloonLightsDoor = registerMix(n('saloonLightsDoor'), mixLight(0xd4cca3ff, 0, 0, 100, 150), mixFlags(EntityFlags.OnOff));
 	export const buildingSaloonShadow = registerMix(n('buildingSaloonShadow'),
-	mixDrawShadow(sprites.building_saloon_outside_shadow, 0, 49),
+	mixDrawShadow(sprites.building_saloon_outside_shadow, 0, 52),
 	mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
 	export const saloonLogoLightRed = registerMix(n('saloonLogoLightRed'), mixLight(0xc01c4320, 0, 0, 75, 75));
 	export const saloonLogoLightBlue = registerMix(n('saloonLogoLightBlue'), mixLight(0x4849b120, 0, 0, 75, 75));
 	export const saloonLogoLightGreen = registerMix(n('saloonLogoLightGreen'), mixLight(0x5cb14820, 0, 0, 75, 75));
 	export const saloonLogoLightYellow = registerMix(n('saloonLogoLightYellow'), mixLight(0xb1924820, 0, 0, 75, 75));
+
+	export const buildingSaloonSign = registerMix(n('buildingSaloonSign'),
+	mixDraw(sprites.building_saloon_sign, 0, 168),
+	mixLightSprite(sprites.saloon_sign, WHITE, 0, 168),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+	export const buildingSaloonWindow = registerMix(n('buildingSaloonWindow'),
+	mixDraw(sprites.building_saloon_window, 0, 77),
+	mixLightSprite(sprites.saloon_window, WHITE, 0, 77),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+	export const buildingSaloonEntrance = registerMix(n('buildingSaloonEntrance'),
+	mixDraw(sprites.building_saloon_entrance, 0, 77),
+	mixLightSprite(sprites.saloon_entrance, WHITE, 0, 77),
+	mixFlags(EntityFlags.StaticY));
+
+	export const buildingSaloonRoof = doodad(n('buildingSaloonRoof'),
+	sprites.building_saloon_roof, 0, 176, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonRoofLeft = doodad(n('buildingSaloonRoofLeft'),
+	sprites.building_saloon_roof_left, 0, 176, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonRoofRight = doodad(n('buildingSaloonRoofRight'),
+	sprites.building_saloon_roof_right, 0, 176, 0, mixFlags(EntityFlags.StaticY));
+
+	export const buildingSaloonPiece1 = doodad(n('buildingSaloonPiece1'),
+	sprites.building_saloon_piece1, 0, 77, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonPiece2 = doodad(n('buildingSaloonPiece2'),
+	sprites.building_saloon_piece2, 0, 77, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonPiece3 = doodad(n('buildingSaloonPiece3'),
+	sprites.building_saloon_piece3, 0, 77, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonPiece4 = doodad(n('buildingSaloonPiece4'),
+	sprites.building_saloon_piece4, 0, 77, 0, mixFlags(EntityFlags.StaticY));
+	export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'),
+	sprites.building_saloon_piece5, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 	//13
 
 	export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));

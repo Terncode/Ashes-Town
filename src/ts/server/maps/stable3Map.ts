@@ -6,7 +6,7 @@ import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { stableDoorAnimation } from '../../common/entities';
+import { stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 //import { holdItem } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
@@ -34,39 +34,44 @@ export function createStable2Map(world: World): ServerMap {
 	const addStableDoor = (x: number, y: number) => {
 		const entity = add(entities.stableDoor(x, y));
 		const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
-		const light = add(entities.stableDoorLight(x + 1.25, y - 2.5));
-		const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
-
+		const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
+		const light2 = add(entities.stableDoorLightRed(x + 1.25, y - 2.625));
+		//const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
+		const alarm = add(entities.stableDoorAlarm(x, y));
+		add(entities.stableDoorBottomTransp(x, y - 0.5))
+	
 		add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
 		add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
 		add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-		add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
-
+		add(alarm);
+	
 		let boopDelay = 5;
 		let closeDelay = 3;
 		let lightDelay = 0;
 		let closed = true;
-
+	
 		entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		entity.boop = () => {
 			if (closed && boopDelay < 0) {
-				setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+				setEntityAnimation(entity, stableDoorAnimation.Opening);
 				remove(collider);
 				add(light);
-				add(terminalOn);
+				add(light2);
+				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+			//	add(terminalOn);
 				lightDelay = 4;
 				closeDelay = 3;
 				closed = false;
 				boopDelay = 5;
 			}
 		};
-
+	
 		entity.serverUpdate = delta => {
 			closeDelay -= delta;
 			boopDelay -= delta;
 			lightDelay -= delta;
-
+	
 			if (!closed && closeDelay < 0) {
 				closed = true;
 				add(collider);
@@ -75,7 +80,9 @@ export function createStable2Map(world: World): ServerMap {
 			}
 			if (lightDelay < 0) {
 				remove(light);
-				remove(terminalOn);
+				remove(light2);
+				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
+			//	remove(terminalOn);
 				setEntityAnimation(entity, stableDoorAnimation.Closed);
 				lightDelay = 9999;
 			}

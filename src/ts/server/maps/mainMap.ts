@@ -3303,8 +3303,8 @@ const addCampfireHam = (x: number, y: number) => {
 
 	//saloon
 	const saloon = (x: number, y: number) => {
-		add(entities.buildingSaloon(x, y));
-		add(entities.buildingSaloonShadow(x + 7.03125, y + 0.34));
+		const sPos1 = 69.875;
+		add(entities.buildingSaloonShadow(x + 7.03125, sPos1));
 		add(entities.saloonLightsDoor(x + 7.625, y - 0.5));
 		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
 		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
@@ -3321,6 +3321,41 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.saloonLights(x + 1.905, y - 0.792));
 		add(entities.saloonLights(x + 3.407, y - 0.792));
 		add(entities.saloonLights(x + 5.185, y - 0.792));
+
+		const sRo1 = 31.71875;
+		const sRo2 = 0.50;
+		add(entities.buildingSaloonRoof(sRo1, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*2, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*3, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*4, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*5, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*6, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*7, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*8, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*9, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*10, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*11, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*12, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*13, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*14, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*15, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*16, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*17, sPos1));
+		add(entities.buildingSaloonRoof(40.4375, sPos1));
+
+		add(entities.buildingSaloonEntrance(38.28125, sPos1));
+		add(entities.buildingSaloonPiece5(39.63, sPos1));
+		add(entities.buildingSaloonPiece4(37.13, sPos1));
+		add(entities.buildingSaloonPiece3(35.34375, sPos1));
+		add(entities.buildingSaloonPiece2(33.84375, sPos1));
+		add(entities.buildingSaloonPiece1(31.38, sPos1));
+		add(entities.buildingSaloonWindow(32.78125, sPos1));
+		add(entities.buildingSaloonWindow(34.28125, sPos1));
+		add(entities.buildingSaloonWindow(36.0625, sPos1));
+		add(entities.buildingSaloonRoofLeft(31.38, sPos1));
+		add(entities.buildingSaloonRoofRight(40.94, sPos1));
+		add(entities.buildingSaloonSign(31.72, 70.042));
 
 		lockTile(map, x, y);
 		lockTile(map, x + 1, y);

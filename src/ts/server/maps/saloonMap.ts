@@ -197,7 +197,7 @@ const addInteract = (x: number, y: number) => {
 	};
 	bottle2.interact = (_, client) => {
 		remove(bottle2);
-		holdItem(client.pony, entities.bottle1.type);
+		holdItem(client.pony, entities.bottle2.type);
 		add(drink);
 	};
 	whiskey1.interact = (_, client) => {

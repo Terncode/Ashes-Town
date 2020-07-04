@@ -9,7 +9,7 @@ import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../comm
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { OvermareAnimation, stableDoorAnimation } from '../../common/entities';
+import { OvermareAnimation, stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { createHoverVoid } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
@@ -126,37 +126,52 @@ add(entities.stableWallTopShortLeft (40.5, 45));
 
 //stable door
 const addStableDoor = (x: number, y: number) => {
-	const entity = add(entities.stableDoor(x, y));
+	const door = add(entities.stableDoor(x, y));
 	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
-	const light = add(entities.stableDoorLight(x + 1.25, y - 2.5));
-	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y + .041666666666668));
+	const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
+	const light2 = add(entities.stableDoorLightRed(x + 1.25, y - 2.625));
+	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y));
+	const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y));
+	const alarm = add(entities.stableDoorAlarm(x, y));
+	const bottom = add(entities.stableDoorBottom(x, y - 0.5));
+	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
+	const wall = add(entities.stableWallDoor(x, y));
+	remove(bottom);
+	remove(bottomTransp);
+	remove(terminalOff);
+	remove(terminalOn);
+
 
 	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
 	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
 	add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.terminalDoorOff(x - 1.1875, y + .041666666666668));
 
 	let boopDelay = 5;
 	let closeDelay = 3;
 	let lightDelay = 0;
 	let closed = true;
 
-	entity.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
-	entity.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
-	entity.boop = () => {
+	wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
+	wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
+	wall.boop = () => {
 		if (closed && boopDelay < 0) {
-			setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Opening), 500);
+			setEntityAnimation(door, stableDoorAnimation.Opening);
 			remove(collider);
-			add(light);
 			add(terminalOn);
+			remove(terminalOff);
+			add(light);
+			add(light2);
+			add(bottom);
+			remove(bottomTransp);
+			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
 			lightDelay = 4;
 			closeDelay = 3;
 			closed = false;
 			boopDelay = 5;
 		}
-	};
+};
 
-	entity.serverUpdate = delta => {
+	door.serverUpdate = delta => {
 		closeDelay -= delta;
 		boopDelay -= delta;
 		lightDelay -= delta;
@@ -164,13 +179,18 @@ const addStableDoor = (x: number, y: number) => {
 		if (!closed && closeDelay < 0) {
 			closed = true;
 			add(collider);
-			setEntityAnimation(entity, stableDoorAnimation.Closing);
+			setEntityAnimation(door, stableDoorAnimation.Closing);
 			closeDelay = 5;
 		}
 		if (lightDelay < 0) {
 			remove(light);
+			remove(light2);
+			remove(bottom);
+			add(bottomTransp);	
+			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
+			add(terminalOff);
 			remove(terminalOn);
-			setEntityAnimation(entity, stableDoorAnimation.Closed);
+			setEntityAnimation(door, stableDoorAnimation.Closed);
 			lightDelay = 9999;
 		}
 	};
@@ -224,12 +244,9 @@ addStableDoor(37.5, 35);
 	addOvermare(30.125, 31);
 
 	//stable door open
-	const addStableDoorOpen = (x: number, y: number) => {
-		const entity = add(entities.stableDoor(x, y));
-	setTimeout(() => setEntityAnimation(entity, stableDoorAnimation.Open), 9999);
-
-			};
-	addStableDoorOpen(27.5, 43);
+	add(entities.stableWallDoor (27.5, 43));
+	add(entities.stableDoorBottom(27.5, 42.5));
+	add(entities.terminalDoorOff (26.3125, 43.042));
 
 //stable entrace stabledoor room vault
 
@@ -402,7 +419,6 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.stableWall (24.5, 43));
 	add(entities.stableWall (30.5, 43));
 	add(entities.stableWall (30.5, 43));
-	add(entities.stableDoorBottom(27.5, 42.5));
 	add(entities.stableWallTop (30, 43));
 	add(entities.stableWallTopShort (25, 43));
 	add(entities.stableWallTop (27, 43));
@@ -421,7 +437,7 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.stableWallMiddleSideRight (41, 45));
 
 
-	add(entities.stableDoorBottom (37.5, 34.5));
+	//add(entities.stableDoorBottom (37.5, 34.5));
 
 	add(entities.posterSafeTall (24.96875, 43));
 	add(entities.posterholderSafe (24.96875, 43));
@@ -447,13 +463,11 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.neon1 (36.5, 28.125));
 	add(entities.neon1 (16, 36.125));
 	add(entities.neon1 (24.5, 34.125));
-	add(entities.neon1 (31, 35.041666666666664));
-	add(entities.neon1 (35, 35.041666666666664));
-	add(entities.neon1 (40, 35.125));
+	add(entities.neon1 (33, 35.041666666666664));
 	add(entities.neon2 (16.0625, 41.041666666666664));
 
 	add(entities.neon2 (33.0625, 43.625));
-	add(entities.neon3 (39.78125, 41.125));
+	add(entities.neon3 (39.78125, 39.25));
 
 	add(entities.cctv1 (39.28125, 35.083333333333336));
 	add(entities.cctvMoving (26.03125, 43.042));
