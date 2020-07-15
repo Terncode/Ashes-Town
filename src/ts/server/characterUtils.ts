@@ -17,10 +17,10 @@ import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
 import { CounterService } from './services/counter';
 import { replaceEmojis } from '../client/emoji';
-import { setEntityName, pushUpdateEntity } from './entityUtils';
+import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, unholdItem } from './playerUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
+import { createCharacterState, updateClientCharacter, increaseDrunk, unholdItem } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -87,6 +87,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options.toy = state.toy;
 	} else if (pony.options.toy) {
 		pony.options.toy = 0;
+	}
+
+	if (state.drunk) {
+		pony.options.drunk = state.drunk;
 	}
 
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
@@ -210,10 +214,23 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		options.tag = undefined;
 	}
 
+	if (!options.drunk) {
+		options.drunk = undefined;
+	}
+
 	options.expr = encodeExpression(undefined);
 	removeStateItem(client.pony, options);
 
 	client.pony.state &= ~EntityState.Magic;
+
+	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
+	} else if (!isDrunk(options.drunk || 0) && isDrunkStandingState(client.pony.state)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
+	} else {
+		increaseDrunk(client, options.drunk);
+	}
+
 	pushUpdateEntity({
 		entity: client.pony, options: { hold: 0, toy: 0, ...options },
 		flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,

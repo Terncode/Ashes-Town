@@ -3,7 +3,7 @@ import {
 	stand, sit, sitDown, standUp, lie, lieDown, sitUp, flyBug, fly, flyUp, flyDown, flyUpBug, flyDownBug,
 	trot, boop, boopSit, swim, sitToTrot, lieToTrot, boopLie, trotToFly, trotToFlyBug, boopFly, boopFlyBug,
 	flyToTrot, flyToTrotBug, swing, swimToTrot, trotToSwim, swimToFly, flyToSwim, boopSwim, swimToFlyBug, flyToSwimBug,
-	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot
+	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit
 } from './ponyAnimations';
 import { BodyAnimation } from '../common/interfaces';
 
@@ -12,6 +12,7 @@ function n(value: string) {
 }
 
 export const standing = state(n('standing'), stand);
+export const drunkStanding = state(n('drunk'), drunk);
 export const trotting = state(n('trotting'), trot);
 
 export const swimming = state(n('swimming'), swim);
@@ -34,7 +35,9 @@ export const kissingSitting = state(n('kissing-sitting'), kissSitBody);
 export const kissingSwimming = state(n('kissing-swimming'), kissSwimBody);
 export const kissingToTrotting = state(n('sitting-to-trotting'), kissToTrot);
 
+
 export const sitting = state(n('sitting'), sit);
+export const drunkSitting = state(n('drunk-sit'), drunkSit);
 export const sittingDown = state(n('sitting-down'), sitDown);
 export const standingUp = state(n('standing-up'), standUp);
 export const sittingToTrotting = state(n('sitting-to-trotting'), sitToTrot);
@@ -61,19 +64,24 @@ export const ponyStates = [
 	lying, lyingDown, sittingUp, lyingToTrotting,
 	hovering, flying, flyingUp, flyingDown, trottingToFlying, flyingToTrotting,
 	swinging, swimmingToFlying, flyingToSwimming, boopingSwimming, kissing, kissingHoof,
-	kissingFlying, kissingLying, kissingSitting, kissingSwimming, kissingToTrotting
+	kissingFlying, kissingLying, kissingSitting, kissingSwimming, kissingToTrotting, drunkStanding, drunkSitting
 ];
 
 transition(hovering, flyingDown, { exitAfter: 0 });
 transition(flyingDown, standing);
+transition(flyingDown, drunkStanding);
 transition(standing, sittingDown, { exitAfter: 0 });
+transition(drunkStanding, sittingDown, { exitAfter: 0 });
 transition(sittingDown, sitting);
+transition(sittingDown, drunkSitting);
 transition(sitting, lyingDown, { exitAfter: 0 });
+transition(drunkSitting, lyingDown, { exitAfter: 0 });
 transition(lyingDown, lying);
 
 transition(lying, sittingUp, { exitAfter: 0 });
 transition(sittingUp, sitting);
 transition(sitting, standingUp, { exitAfter: 0 });
+transition(drunkSitting, standingUp, { exitAfter: 0 });
 transition(standingUp, standing);
 transition(standing, flyingUp, { exitAfter: 0 });
 transition(flyingUp, hovering);
@@ -114,8 +122,10 @@ transition(swimming, boopingSwimming, { exitAfter: 0 });
 
 transition(booping, standing);
 transition(standing, booping, { exitAfter: 0 });
+transition(drunkStanding, booping, { exitAfter: 0 });
 transition(boopingSitting, sitting);
 transition(sitting, boopingSitting, { exitAfter: 0 });
+transition(drunkSitting, boopingSitting, { exitAfter: 0 });
 transition(boopingLying, lying);
 transition(lying, boopingLying, { exitAfter: 0 });
 transition(boopingFlying, hovering, { enterTime: 1.1 / 10 });
@@ -125,8 +135,10 @@ transition(kissingSwimming, swimming);
 transition(swimming, kissingSwimming, { exitAfter: 0 });
 transition(kissing, standing);
 transition(standing, kissing, { exitAfter: 0 });
+transition(drunkStanding, kissing, { exitAfter: 0 });
 transition(kissingHoof, standing);
 transition(standing, kissingHoof, { exitAfter: 0 });
+transition(drunkStanding, kissingHoof, { exitAfter: 0 });
 transition(kissingFlying, hovering, { enterTime: 1.1 / 10 });
 transition(hovering, kissingFlying, { exitAfter: 0, onlyDirectTo: kissingFlying });
 
@@ -146,7 +158,14 @@ transition(anyState, trotting, { exitAfter: 0, keepTime: true });
 transition(anyState, flying, { exitAfter: 0, keepTime: true });
 
 transition(standing, swinging, { exitAfter: 0 });
+transition(drunkStanding, swinging, { exitAfter: 0 });
 transition(swinging, standing);
+
+transition(standing, drunkStanding);
+transition(drunkStanding, standing);
+
+transition(sitting, drunkSitting);
+transition(drunkSitting, sitting);
 
 export function isFlyingUp(state: AnimatorState<BodyAnimation> | undefined) {
 	return state === flyingUp || state === trottingToFlying || state === swimmingToFlying;
@@ -176,7 +195,9 @@ export function isSittingUp(state: AnimatorState<BodyAnimation> | undefined) {
 export function toBoopState(state: AnimatorState<BodyAnimation>) {
 	switch (state) {
 		case standing: return booping;
+		case drunkStanding: return booping;
 		case sitting: return boopingSitting;
+		case drunkSitting: return boopingSitting;
 		case lying: return boopingLying;
 		case hovering: return boopingFlying;
 		case swimming: return boopingSwimming;
@@ -187,7 +208,9 @@ export function toBoopState(state: AnimatorState<BodyAnimation>) {
 export function toKissState(state: AnimatorState<BodyAnimation>) {
 	switch (state) {
 		case standing: return (Math.random() < 0.5 ? kissing : kissingHoof);
+		case drunkStanding: return (Math.random() < 0.5 ? kissing : kissingHoof);
 		case sitting: return kissingSitting;
+		case drunkSitting: return kissingSitting;
 		case lying: return kissingLying;
 		case hovering: return kissingFlying;
 		case swimming: return kissingSwimming;

@@ -18,7 +18,7 @@ import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity, canFly as canFly2
+	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from './entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -26,12 +26,12 @@ import {
 } from './animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
-	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState,
+	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, //isDrunk,
 } from '../client/ponyStates';
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
 import {
-	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation
+	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation
 } from '../client/spriteAnimations';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList } from './worldMap';
@@ -96,13 +96,14 @@ export function createPony(
 		blinkTime: 0,
 		nextBlink: Math.random() * 5,
 		currentExpression: defaultExpr,
-		drawingOptions: { ...defaultDrawPonyOptions(), shadow: true, bounce: BETA },
+		drawingOptions: { ...defaultDrawPonyOptions(), shadow: true, bounce: false }, //bounce: BETA
 		zzzEffect: createAnimationPlayer(defaultPalette),
 		cryEffect: createAnimationPlayer(defaultPalette),
 		sneezeEffect: createAnimationPlayer(defaultPalette),
 		holdPoofEffect: createAnimationPlayer(defaultPalette),
 		confettiShootEffect: createAnimationPlayer(defaultPalette),
 		heartsEffect: createAnimationPlayer(defaultPalette),
+		drunkEffect: createAnimationPlayer(defaultPalette),
 		magicEffect: createAnimationPlayer(paletteManager.addArray(sprites.magic2.palette)),
 		animator: createAnimator<BodyAnimation>(),
 		lastX: 0,
@@ -147,7 +148,7 @@ export function releasePony(pony: Pony) {
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
-	return !!pony.palettePonyInfo && canFly(pony.palettePonyInfo) && canFly2(pony, map);
+	return !!pony.palettePonyInfo && canFly(pony.palettePonyInfo) && canFly2(pony, map) && !isPonyDrunk(pony);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
@@ -155,11 +156,11 @@ export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonySit<T>(pony: Pony, map: IMap<T>) {
-	return !isPonySitting(pony) && (isIdle(pony) || isFlyingDown(pony.animator.state)) &&
+	return !isPonySitting(pony) || !isPonyDrunkSitting(pony) && (isIdle(pony) || isFlyingDown(pony.animator.state)) &&
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonyStand<T>(pony: Pony, map: IMap<T>) {
-	return !isPonyStanding(pony) && (isIdleAnimation(pony.ponyState.animation) || isSittingUp(pony.animator.state)) &&
+	return !isPonyStanding(pony) || !isPonyDrunkStanding(pony) && (isIdleAnimation(pony.ponyState.animation) || isSittingUp(pony.animator.state)) &&
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
@@ -309,7 +310,8 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
 			isAnimationPlaying(pony.holdPoofEffect) || isAnimationPlaying(pony.heartsEffect) ||
-			isAnimationPlaying(pony.magicEffect) || isAnimationPlaying(pony.confettiShootEffect)
+			isAnimationPlaying(pony.drunkEffect) || isAnimationPlaying(pony.magicEffect) ||
+			isAnimationPlaying(pony.confettiShootEffect)
 		) {
 			const { x, y } = getPonyHeadPosition(pony.ponyState, 0, 0);
 			const right = isFacingRight(pony);
@@ -320,6 +322,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			drawAnimation(batch, pony.holdPoofEffect, 0, 0, WHITE, flip);
 			drawAnimation(batch, pony.confettiShootEffect, 0, 0, WHITE, flip);
 			drawAnimation(batch, pony.heartsEffect, 0, 0, HEARTS_COLOR, flip);
+			drawAnimation(batch, pony.drunkEffect, 0, 0, WHITE, flip);
 
 			if (pony.magicEffect.currentAnimation !== undefined) {
 				drawAnimation(batch, pony.magicEffect, 0, 0, pony.magicColor, flip);
@@ -341,6 +344,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			pony.holdPoofEffect.dirty = false;
 			pony.confettiShootEffect.dirty = false;
 			pony.heartsEffect.dirty = false;
+			pony.drunkEffect.dirty = false;
 			pony.magicEffect.dirty = false;
 			Object.assign(pony.lastState, ponyState);
 		}
@@ -412,7 +416,6 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 
 export function flagsToState(state: EntityState, moving: boolean, isSwimming: boolean): AnimatorState<BodyAnimation> {
 	const ponyState = state & EntityState.PonyStateMask;
-
 	if (isSwimming) {
 		return swimming;
 	} else if (moving) {
@@ -430,6 +433,8 @@ export function flagsToState(state: EntityState, moving: boolean, isSwimming: bo
 			case EntityState.PonySitting: return sitting;
 			case EntityState.PonyLying: return lying;
 			case EntityState.PonyFlying: return hovering;
+			case EntityState.PonyDrunkStanding: return drunkStanding;
+			case EntityState.PonyDrunkSitting: return drunkSitting;
 			default:
 				throw new Error(`Invalid pony state (${ponyState})`);
 		}
@@ -513,6 +518,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateAnimation(pony.holdPoofEffect, delta);
 	updateAnimation(pony.confettiShootEffect, delta);
 	updateAnimation(pony.heartsEffect, delta);
+	updateAnimation(pony.drunkEffect, delta);
 	updateAnimation(pony.magicEffect, delta);
 
 	// holding
@@ -554,7 +560,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			toScreenX(pony.x) !== pony.lastX || toScreenYWithZ(pony.y, pony.z) !== pony.lastY ||
 			pony.lastRight !== right ||
 			pony.zzzEffect.dirty || pony.cryEffect.dirty || pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty ||
-			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty ||
+			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			!isStateEqual(pony.lastState, state)
@@ -671,6 +677,12 @@ function updatePonyExpression(pony: Pony, expr: number, safe: boolean) {
 		playAnimation(pony.heartsEffect, heartsAnimation);
 	} else {
 		playAnimation(pony.heartsEffect, undefined);
+	}
+
+	if (hasFlag(extra, ExpressionExtra.Drunk)) {
+		playAnimation(pony.drunkEffect, drunkAnimation);
+	} else {
+		playAnimation(pony.drunkEffect, undefined);
 	}
 }
 

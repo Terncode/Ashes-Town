@@ -21,7 +21,7 @@ import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminIn
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -419,12 +419,20 @@ export class World {
 			// timeout expressions
 			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
 				setEntityExpression(client.pony, undefined); // NOTE: creates updates
+				applyDrunkExpression(client);
 			}
 
 			// count down in-the-air delay
 			if (client.pony.inTheAirDelay !== undefined && client.pony.inTheAirDelay > 0) {
 				client.pony.inTheAirDelay -= deltaSeconds;
 			}
+
+			if (client.drunkTimeout !== undefined && client.drunkTimeout  <= 0) {
+				decreasesDrunk(client);
+			} else if (client.drunkTimeout !== undefined) {
+				client.drunkTimeout--;
+			}
+
 		}
 		timingEnd();
 
@@ -692,6 +700,9 @@ export class World {
 		}
 
 		updateCamera(client.camera, client.pony, map);
+
+		const drunkLevel = client.pony.options  ? client.pony.options.drunk : 0;
+		increaseDrunk(client, drunkLevel);
 
 		this.addEntity(client.pony, client.map);
 

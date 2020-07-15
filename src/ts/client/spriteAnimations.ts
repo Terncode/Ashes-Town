@@ -15,6 +15,8 @@ export const tearsAnimation = createSpriteAnimation(sprites.emote_tears, 12, 0, 
 
 export const heartsAnimation = createSpriteAnimation(sprites.emote_hearts, 12, 18, 18, 9, true);
 
+export const drunkAnimation = createSpriteAnimation(sprites.emote_drunk, 12, 18, 18, 9, true);
+
 sprites.emote_sneeze.frames.unshift(sprites.emptySprite, sprites.emptySprite);
 export const sneezeAnimation = createSpriteAnimation(sprites.emote_sneeze, 8, 0, 4, 0, false);
 

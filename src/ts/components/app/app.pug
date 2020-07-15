@@ -1,5 +1,6 @@
 #app-game.app-game([hidden]="!playing")
 	canvas#canvas.unselectable.pixelart
+	screen-effects
 	span#stats.d-none.d-sm-inline
 	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)")
 	editor-box#editor(*hasFeature="'editor'; also playing && isMod")

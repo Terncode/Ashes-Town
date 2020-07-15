@@ -11,12 +11,13 @@ import { cleanMessage } from '../client/clientUtils';
 import { parseCommand, getChatPrefix, RunCommand } from './commands';
 import { IClient, OnSuspiciousMessage, ServerEntity, OnMessageSettings } from './serverInterfaces';
 import { World } from './world';
-import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction } from './playerUtils';
+import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction, getDrunkenness, exprLock } from './playerUtils';
 import { Suspicious, GameServerSettings } from '../common/adminInterfaces';
 import { isFriend } from './services/friends';
 import { invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
+import { isDrunk } from '../common/entityUtils';
 
 function isLaugh(message: string): boolean {
 	return /(^| )(ha(ha)+|he(he)+|ja(ja)+|ха(ха)+|lol|rofl)$/i.test(message);
@@ -124,8 +125,11 @@ export const createSay =
 					}
 				} else {
 					const expression = parseExpression(text.substr(1), true);
+					const drunk = exprLock(client) ? isDrunk(getDrunkenness(client)) : false;
 
-					if (expression) {
+					if (drunk && expression) {
+						saySystem(client, 'You are a bit too drunk to set expression');
+					} else if (expression) {
 						setEntityExpression(client.pony, expression);
 					} else {
 						saySystem(client, 'Invalid command');
@@ -134,7 +138,8 @@ export const createSay =
 			} else {
 				const message = args;
 				const think = type === ChatType.Think || type === ChatType.PartyThink;
-				const expression = (think || whisper) ? undefined : parseExpression(message);
+				const drunk = exprLock(client) ? isDrunk(getDrunkenness(client)) : false;
+				const expression = (think || whisper || drunk) ? undefined : parseExpression(message);
 
 				if (expression) {
 					setEntityExpression(client.pony, expression);

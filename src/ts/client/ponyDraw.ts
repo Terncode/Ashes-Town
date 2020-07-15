@@ -5,7 +5,7 @@ import {
 	getEyeOpenness, Expression, getMuzzleOpenness,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor } from '../common/colors';
-import { toInt, hasFlag, repeat, flatten, point } from '../common/utils';
+import { toInt, hasFlag, /*repeat,*/ flatten, point } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
@@ -142,14 +142,14 @@ export function getHeadY(frame: BodyAnimationFrame, headFrame: HeadAnimationFram
 }
 
 const defaultShadow: BodyShadow = { frame: 0, offset: 0 };
-const hairOffsets = [
+/*const hairOffsets = [
 	0, 0, 0, 0,
 	-1, -1, 0, 0,
 	0, 0, 0, -1,
 	-1, 0, 0, 0,
 	0, 0, 0, 0,
 	...repeat(100, 0),
-];
+]; */
 
 function draw(options: Options, flag: NoDraw) {
 	if (TOOLS) {
@@ -346,9 +346,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// head accessory
-	const bounce = BETA && options.bounce;
-	const maneOffsetY = bounce ? hairOffsets[state.animationFrame] : 0;
-	const maneBehindOffsetY = bounce ? hairOffsets[state.animationFrame] : 0;
+	//const bounce = BETA && options.bounce;
+	const maneOffsetY = /*bounce ? hairOffsets[state.animationFrame] : */0;
+	const maneBehindOffsetY = /*bounce ? hairOffsets[state.animationFrame] : */0;
 	const hatOffsetY = maneBehindOffsetY;
 	let hatOffset = at(HEAD_ACCESSORY_OFFSETS, info.mane ? info.mane.type : 0)!;
 	const hasHatAccessory = hatAccessory(info.headAccessory);

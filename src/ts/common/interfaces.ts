@@ -196,10 +196,12 @@ export const enum EntityState {
 	PonyStanding = 0 << 4,
 	PonyWalking = 1 << 4,
 	PonyTrotting = 2 << 4,
-	PonySprinting = 6 << 4,
 	PonySitting = 3 << 4,
 	PonyLying = 4 << 4,
 	PonyFlying = 5 << 4,
+	PonySprinting = 6 << 4,
+	PonyDrunkStanding = 7 << 4,
+	PonyDrunkSitting = 8 << 4,
 	PonyStateMask = 0xf << 4,
 
 	// animated entities
@@ -645,6 +647,7 @@ export interface Pony extends Entity {
 	holdPoofEffect: AnimationPlayer;
 	confettiShootEffect: AnimationPlayer;
 	heartsEffect: AnimationPlayer;
+	drunkEffect: AnimationPlayer;
 	magicEffect: AnimationPlayer;
 
 	// last state
@@ -654,6 +657,8 @@ export interface Pony extends Entity {
 	lastState: PonyState;
 
 	lastBoopSplash: number;
+
+	drunk?: number;
 }
 
 export interface Region {
@@ -705,6 +710,7 @@ export interface AccountSettings {
 	ignoreFriendInvites?: boolean;
 	ignorePublicChat?: boolean;
 	ignoreNonFriendWhispers?: boolean;
+	expressionLock?: boolean;
 	chatlogOpacity?: number;
 	seeThroughObjects?: boolean;
 	chatlogRange?: number;
@@ -730,6 +736,8 @@ export interface BrowserSettings {
 	graphicsQuality?: GraphicsQuality;
 	weatherDetails?: WeatherDetails;
 	chatlogClosed?: boolean;
+	screenEffects?: boolean;
+	talkManipulation?: boolean;
 	chatlogTab?: string;
 	chatlogWidth?: number;
 	chatlogHeight?: number;
@@ -863,6 +871,7 @@ export interface PonyOptions {
 	extra?: boolean; // TODO: move to flags ?
 	hold?: number;
 	toy?: number;
+	drunk?: number;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -1796,7 +1805,8 @@ export const enum ExpressionExtra {
 	Cry = 4, // overrides tears
 	Tears = 8,
 	Hearts = 16,
-	// max: 31
+	Drunk = 32
+	//max: 63
 }
 
 export interface Expression {

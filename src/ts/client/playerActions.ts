@@ -3,7 +3,7 @@ import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } 
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType } from '../common/interfaces';
 import { FLY_DELAY } from '../common/constants';
@@ -60,7 +60,7 @@ export function handleActionCommand(message: string, game: PonyTownGame): boolea
 				if (player) {
 					if (isPonyFlying(player)) {
 						standAction(player, game);
-					} else {
+					} else if (!isPonyDrunk(player)) {
 						flyAction(player, game);
 					}
 				}
@@ -77,9 +77,9 @@ export function upAction(game: PonyTownGame) {
 	if (player) {
 		if (isPonyLying(player)) {
 			sitAction(player, game);
-		} else if (isPonySitting(player)) {
+		} else if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			standAction(player, game);
-		} else if (isPonyStanding(player)) {
+		} else if (isPonyStanding(player) && !isPonyDrunk(player)) {
 			flyAction(player, game);
 		}
 	}
@@ -87,11 +87,10 @@ export function upAction(game: PonyTownGame) {
 
 export function downAction(game: PonyTownGame) {
 	const player = game.player;
-
 	if (player) {
-		if (isPonySitting(player)) {
+		if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			lieAction(player, game);
-		} else if (isPonyStanding(player)) {
+		} else if (isPonyStanding(player) || isPonyDrunkStanding(player)) {
 			sitAction(player, game);
 		} else if (isPonyFlying(player)) {
 			standAction(player, game);
@@ -101,16 +100,26 @@ export function downAction(game: PonyTownGame) {
 
 export function sitAction(player: Pony, game: PonyTownGame) {
 	if (canPonySit(player, game.map) && game.send(server => server.action(Action.Sit))) {
-		player.state = setPonyState(player.state, EntityState.PonySitting);
-		game.stateOverride = EntityState.PonySitting;
+		if (isPonyDrunk(player)) {
+			player.state = setPonyState(player.state, EntityState.PonyDrunkSitting);
+			game.stateOverride = EntityState.PonyDrunkSitting;
+		} else {
+			player.state = setPonyState(player.state, EntityState.PonySitting);
+			game.stateOverride = EntityState.PonySitting;
+		}
 		game.onActionsUpdate.next();
 	}
 }
 
 export function standAction(player: Pony, game: PonyTownGame) {
 	if (canPonyStand(player, game.map) && game.send(server => server.action(Action.Stand))) {
-		player.state = setPonyState(player.state, EntityState.PonyStanding);
-		game.stateOverride = EntityState.PonyStanding;
+		if (isPonyDrunk(player)) {
+			player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
+			game.stateOverride = EntityState.PonyDrunkStanding;
+		} else {
+			player.state = setPonyState(player.state, EntityState.PonyStanding);
+			game.stateOverride = EntityState.PonyStanding;
+		}
 		game.onActionsUpdate.next();
 	}
 }

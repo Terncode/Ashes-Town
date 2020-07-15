@@ -3,13 +3,13 @@ import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag } from './utils';
-import { stand, sit, lie, fly, flyBug, swim } from '../client/ponyAnimations';
+import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
 import { releasePony, isPony } from './pony';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList } from './worldMap';
-import { PONY_TYPE } from './constants';
+import { PONY_TYPE, DRUNK_ANIMATION } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 
 export function releaseEntity(entity: Entity) {
@@ -132,7 +132,7 @@ export function getSitOnBounds(pony: Pony) {
 
 export function isIdleAnimation(animation: BodyAnimation) {
 	return animation === stand || animation === sit || animation === lie || animation === fly ||
-		animation === flyBug || animation === swim;
+		animation === flyBug || animation === swim || animation === drunk || animation === drunkSit;
 }
 
 export function isIdle(pony: Pony) {
@@ -144,7 +144,7 @@ export function canBoop(pony: Pony) {
 }
 
 export function canBoopOrKiss(entity: Entity) {
-	return !isMoving(entity) && (isPonyStanding(entity) || isPonySitting(entity) || isPonyLying(entity) || isPonyFlying(entity));
+	return !isMoving(entity) && (isPonyStanding(entity) || isPonyDrunkStanding(entity) || isPonySitting(entity) || isPonyDrunkSitting(entity) || isPonyLying(entity) || isPonyFlying(entity));
 }
 
 // entity player state
@@ -199,6 +199,14 @@ export function isSittingState(state: EntityState) {
 	return getPonyState(state) === EntityState.PonySitting;
 }
 
+export function isDrunkSittingState(state: EntityState) {
+	return getPonyState(state) === EntityState.PonyDrunkSitting;
+}
+
+export function isDrunkStandingState(state: EntityState) {
+	return getPonyState(state) === EntityState.PonyDrunkStanding;
+}
+
 export function isLyingState(state: EntityState) {
 	return getPonyState(state) === EntityState.PonyLying;
 }
@@ -223,12 +231,28 @@ export function isPonyStanding(entity: Entity) {
 	return getPonyState(entity.state) === EntityState.PonyStanding;
 }
 
+export function isPonyDrunkStanding(entity: Entity) {
+	return getPonyState(entity.state) === EntityState.PonyDrunkStanding;
+}
+
+export function isPonyDrunkSitting(entity: Entity) {
+	return getPonyState(entity.state) === EntityState.PonyDrunkSitting;
+}
+
 export function isPonyLying(entity: Entity) {
 	return getPonyState(entity.state) === EntityState.PonyLying;
 }
 
 export function isPonyFlying(entity: Entity) {
 	return getPonyState(entity.state) === EntityState.PonyFlying;
+}
+
+export function isPonyDrunk(pony: Pony) {
+	return isDrunk(pony.drunk);
+}
+
+export function isDrunk(drunkLevel = 0) {
+	return drunkLevel >= DRUNK_ANIMATION;
 }
 
 export function isPonyLandedOrCanLand<T>(entity: Entity, map: IMap<T>) {

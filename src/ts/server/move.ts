@@ -2,12 +2,12 @@ import * as moment from 'moment';
 import chalk from 'chalk';
 import { IClient } from './serverInterfaces';
 import { decodeMovement, dirToVector, flagsToSpeed, isMovingRight } from '../common/movementUtils';
-import { setPonyState, isSittingState, isLyingState } from '../common/entityUtils';
+import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entityUtils';
 import { setupCamera } from '../common/camera';
 import { logger } from './logger';
 import { hasFlag, setFlag } from '../common/utils';
 import { EntityState } from '../common/interfaces';
-import { kickClient, setEntityExpression } from './playerUtils';
+import { kickClient, setEntityExpression, applyDrunkExpression } from './playerUtils';
 import { CounterService } from './services/counter';
 import { roundPositionX, roundPositionY } from '../common/positionUtils';
 import { tileWidth, tileHeight, SECOND } from '../common/constants';
@@ -30,6 +30,7 @@ export const createMove =
 			const connectionDuration = (now - client.connectedTime) >>> 0;
 			const pony = client.pony;
 			const { x, y, dir, flags, time, camera } = decodeMovement(a, b, c, d, e);
+
 			const v = dirToVector(dir);
 			const speed = flagsToSpeed(flags);
 
@@ -82,8 +83,12 @@ export const createMove =
 				ponyState = setFlag(ponyState, EntityState.HeadTurned, false);
 			}
 
-			if ((pony.vx || pony.vy) && (isSittingState(ponyState) || isLyingState(ponyState))) {
-				ponyState = setPonyState(ponyState, EntityState.PonyStanding);
+			if ((pony.vx || pony.vy) && (isSittingState(ponyState) || isDrunkSittingState(ponyState) || isLyingState(ponyState))) {
+				if (pony.options && isDrunk(pony.options.drunk)) {
+					ponyState = setPonyState(ponyState, EntityState.PonyDrunkStanding);
+				} else {
+					ponyState = setPonyState(ponyState, EntityState.PonyStanding);
+				}
 			}
 
 			pony.state = ponyState;
@@ -92,6 +97,9 @@ export const createMove =
 
 			if (pony.exprCancellable) {
 				setEntityExpression(pony, undefined);
+				if (pony.options && isDrunk(pony.options.drunk)) {
+					applyDrunkExpression(client);
+				}
 			}
 
 			pony.timestamp = now / 1000;

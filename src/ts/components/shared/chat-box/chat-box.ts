@@ -1,7 +1,7 @@
 import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces';
-import { SAY_MAX_LENGTH } from '../../../common/constants';
+import { SAY_MAX_LENGTH, MAX_DRUNK } from '../../../common/constants';
 import { Key } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { cleanMessage, isSpamMessage } from '../../../client/clientUtils';
@@ -14,6 +14,7 @@ import { replaceNodes } from '../../../client/htmlUtils';
 import { invalidEnumReturn } from '../../../common/utils';
 import { findMatchingEntityNames, findEntityOrMockByAnyMeans, findBestEntityByName } from '../../../client/handlers';
 import { sample } from 'lodash';
+import { random } from '../../../lodash';
 
 const chatTypeNames: string[] = [];
 const chatTypeClasses: string[] = [];
@@ -248,6 +249,57 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	}
 	private say(message: string, chatType: ChatType, entityId: number): boolean {
 		this.game.lastChatMessageType = chatType;
+
+		let shouldSlur = false;
+
+		switch (chatType) {
+			case ChatType.Say:
+			case ChatType.Think:
+			case ChatType.Supporter:
+			case ChatType.Supporter1:
+			case ChatType.Supporter2:
+			case ChatType.Supporter3:
+				shouldSlur = true;
+			break;
+		}
+
+		if (shouldSlur && this.game.player && this.game.player.drunk && !message.startsWith('/') &&
+			this.game.settings.browser.screenEffects && this.game.settings.browser.talkManipulation) {
+			const drunkLevel = this.game.player.drunk;
+			const array = message.split('');
+			for (let i = 0; i < array.length; i++) {
+				if (random(0, MAX_DRUNK * 2 - drunkLevel) < drunkLevel) {
+					const char = array[i];
+					switch (char) {
+						case 'c':
+							array[i] = char === char.toLowerCase() ? 'kk' : 'KK';
+							break;
+						case 's':
+							array[i] = char === char.toLowerCase() ? 'ch' : 'CH';
+							break;
+						case 'a':
+							array[i] = char === char.toLowerCase() ? 'ah' : 'AH';
+							break;
+						case 'u':
+							array[i] = char === char.toLowerCase() ? 'oo' : 'OO';
+							break;
+						case 'o':
+							array[i] = char === char.toLowerCase() ? 'u' : 'U';
+							break;
+						default:
+							break;
+					}
+				}
+			}
+			message = array.join('');
+
+			if (message.length < SAY_MAX_LENGTH * 0.75) {
+				const rand = random(0, 20);
+				if (!rand) message += ' ...huuuhhh...';
+				if (rand === 10 || (drunkLevel > 5 && random(0, 1))) message += ' *BURP*';
+			}
+		}
+
 		if (message.toLowerCase().startsWith('/shrug')) {
 			var rawMessage = message.substring(6);
 			return !!this.game.send(server =>

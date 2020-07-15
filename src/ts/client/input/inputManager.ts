@@ -16,6 +16,7 @@ export class InputManager {
 	disableArrows = false;
 	usingTouch = false;
 	private state: number[];
+	private inverted = false;
 	private prevState: number[];
 	private actions: Handler[][];
 	private controllers: InputController[] = [];
@@ -28,14 +29,20 @@ export class InputManager {
 		const axisX = this.getRange(Key.GAMEPAD_AXIS1_X);
 		const left = this.disableArrows ? this.getState(Key.KEY_A) : this.getState(Key.LEFT, Key.KEY_A);
 		const right = this.disableArrows ? this.getState(Key.KEY_D) : this.getState(Key.RIGHT, Key.KEY_D);
-		const x = axisX + (left ? -1 : (right ? 1 : 0));
+		let x = axisX + (left ? -1 : (right ? 1 : 0));
+		if (this.inverted) {
+			x = -x;
+		}
 		return clamp(x, -1, 1);
 	}
 	get axisY() {
 		const axisY = this.getRange(Key.GAMEPAD_AXIS1_Y);
 		const up = this.disableArrows ? this.getState(Key.KEY_W) : this.getState(Key.UP, Key.KEY_W);
 		const down = this.disableArrows ? this.getState(Key.KEY_S) : this.getState(Key.DOWN, Key.KEY_S);
-		const y = axisY + (up ? -1 : (down ? 1 : 0));
+		let y = axisY + (up ? -1 : (down ? 1 : 0));
+		if (this.inverted) {
+			y = -y;
+		}
 		return clamp(y, -1, 1);
 	}
 	get isMovementFromButtons() {
@@ -143,6 +150,9 @@ export class InputManager {
 	private getRange(input: Key): number {
 		return this.state[input];
 	}
+	invert(bool: boolean) {
+		this.inverted = bool;
+	}
 	setValue(input: Key, value: number): boolean {
 		if (input < 0 || input >= KEYS) {
 			console.warn(`Input out of range: ${input}`);
@@ -153,7 +163,6 @@ export class InputManager {
 				for (const action of this.actions[input]) {
 					action(input, value);
 				}
-
 				return true;
 			}
 		}
