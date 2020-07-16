@@ -490,6 +490,7 @@ switch (message) {
 	case 'whiskey': saySystem(client, 'Whiskey'); holdItem(client.pony, getEntityType('whiskey1')); break;
 	case 'vodka': saySystem(client, 'Vodka'); holdItem(client.pony, getEntityType('vodka1')); break;
 	case 'cola': saySystem(client, 'Cola'); holdItem(client.pony, getEntityType('sparklecola1')); break;
+	case 'water': saySystem(client, 'Water'); holdItem(client.pony, getEntityType('water1')); break;
 	case 'beer': saySystem(client, 'Beer'); holdItem(client.pony, getEntityType('bottle1')); break;
 	case 'beer2': saySystem(client, 'Beer (2)'); holdItem(client.pony, getEntityType('bottle2')); break;
 	case 'drapis': saySystem(client, '"Yellow drapis""'); holdItem(client.pony, getEntityType('drapis1')); break;

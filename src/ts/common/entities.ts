@@ -2117,6 +2117,7 @@ export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28
 export const lemonade1 = doodad(n('lemonade1'), sprites.food_lemonade1, 2, 7, 0, mixFlags(EntityFlags.Usable));
 export const lemonade1held = collectable(n('lemonade1held'), sprites.food_lemonade1, 0, mixPickable(31, 47), mixFlags(EntityFlags.Usable));
 export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
+export const water1 = collectable(n('water1'), sprites.drinks2_water, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 
 export const bowlsparklecola1 = collectable(n('bowlsparklecola1'), sprites.drinks_bowl_sparklecola1, 0, mixPickable(23, 45));
 export const bowlwhiskey1 = collectable(n('bowlwhiskey1'), sprites.drinks_bowl_whiskey1, 0, mixPickable(23, 45));
@@ -3693,6 +3694,7 @@ export const edibles = [
 	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
 	{ type: lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
+	{ type: water1.type, text: 'Water', textMobile: 'Bottled water' },
 	{ type: sgushenka.type, text: 'Condensed Milk', textMobile: 'Condensed Milk' },
 	{ type: mre1.type, text: 'MRE', textMobile: 'MRE' },
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },

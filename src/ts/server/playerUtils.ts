@@ -959,12 +959,14 @@ const drinkType = [
 	entities.bottle1.type,
 	entities.bottle2.type,
 	entities.vodka1.type,
+	entities.evergrain1.type,
 	entities.drinkpink1.type,
 	entities.drapis1.type,
 	entities.lemonade2.type,
 	entities.mug1.type,
 	entities.lemonade1.type,
-	entities.lemonade1held.type
+	entities.lemonade1held.type,
+	entities.water1.type
 ];
 
 export function isDrink(type: number|undefined) {
@@ -978,6 +980,9 @@ export function drinkBeverage(client: IClient) {
 	}
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
+		case entities.evergrain1.type:
+			increaseDrunk(client, 5);
+			return unholdItem(client.pony);
 		case entities.vodka1.type:
 		case entities.vodkaTall2.type:
 			increaseDrunk(client, 3);
@@ -992,6 +997,9 @@ export function drinkBeverage(client: IClient) {
 		case entities.bottle2Tall.type:
 		case entities.bottle2Tall2.type:
 			increaseDrunk(client);
+			return unholdItem(client.pony);
+		case entities.water1.type:
+			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
 		default:
 			let drunkLevel = getDrunkenness(client);
