@@ -621,13 +621,14 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'masks',
 		fieldName: 'masks',
 		single: true,
+		extra: true,
 		wrap: 8,
 		paletteOffsetY: 35,
 		layers: [
 			{ ...bodyLayer, options: { no: NoDraw.Nose } },
 			{ name: 'front', set: 'masksBehind' },
 			muzzleLayer,
-			{ name: 'front-2', set: 'masks' },
+			{ name: 'front-2', set: 'masks', extra: 'masks'},
 		],
 	},
 	{

@@ -843,8 +843,13 @@ export function drawHead(
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
 	}
 
-	if (draw(options, NoDraw.Front2)) {
-		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
+	const masks = info.masks;
+	if (masks !== undefined) {
+		if (draw(options, NoDraw.Front2)) {
+			drawTypePattern(
+				batch, sprites.masks, masks.type, masks.pattern,
+				masks.palette, masks.extraPalette, x, y, WHITE);
+		}
 	}
 
 	if (draw(options, NoDraw.FrontMane)) {
