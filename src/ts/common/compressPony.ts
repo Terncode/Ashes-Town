@@ -83,7 +83,7 @@ function empty<T>(set: SpriteSet<T> | undefined): boolean {
 
 function omitMane(info: PonyInfoNumber) {
 	return empty(info.mane) && emptyOrUnlocked(info.backMane)
-		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair) && emptyOrUnlocked(info.masks);
+		&& emptyOrUnlocked(info.tail) && emptyOrUnlocked(info.facialHair);
 }
 
 function omitHead(info: PonyInfoNumber): boolean {

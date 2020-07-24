@@ -80,7 +80,7 @@ export function createBasePony(): PonyInfo {
 		backMane: spriteSet(0),
 		tail: spriteSet(0),
 		facialHair: spriteSet(0),
-		masks: spriteSet(0),
+		masks: spriteSet(0, false, 'ee82ee', ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34']),
 
 		headAccessory: spriteSet(0, false, 'ee82ee'),
 		earAccessory: spriteSet(0, false, '808080'),
@@ -277,7 +277,7 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.backMane, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
 	syncLockedSpriteSet<T>(info.tail, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
 	syncLockedSpriteSet<T>(info.facialHair, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
-	syncLockedSpriteSet<T>(info.masks, customOutlines, fillToOutline, baseManeFill, baseManeOutline);
+	syncLockedSpriteSet<T>(info.masks, customOutlines, fillToOutline);
 
 	syncLockedSpriteSet<T>(info.headAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.earAccessory, customOutlines, fillToOutline);
