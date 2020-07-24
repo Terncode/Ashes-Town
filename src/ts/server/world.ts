@@ -51,6 +51,7 @@ import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
+import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 
@@ -989,6 +990,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			case 'mischouseinterior2':
 				map = createHouseInterior2(world);
+				break;
+			case 'boatrentals':
+				map = createBoatRentalsMap(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
