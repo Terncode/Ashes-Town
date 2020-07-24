@@ -831,7 +831,16 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			client.drunkTimeout = undefined;
 			drunkAnimation(client);
 		}),
+		DEVELOPMENT && command(['lagspike'], '/lagspike - lags the entire server for shot amount of time', 'superadmin' , ({ }, _) => {
+		let now = performance.now();
+		let counter = 0;
 
+		while (counter < 10000) {
+			const newNow = performance.now();
+			counter += newNow - now;
+			now = newNow;
+		}
+		}),
 	]);
 
 	return commands;

@@ -281,6 +281,10 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 					this.indexes = new Map();
 					this.clearList();
 				}
+				game.onMessage.next({
+					id: 1, crc: 1, name: 'system', type: MessageType.System,
+					message: `Reconnected, you might have missed some messages.`, isPersonal: true, isFromFriend: false, isBroadcast: true
+				});
 			}),
 			game.onEntityIdUpdate.subscribe(update => {
 				updateEntityId(this.local, update.old, update.new);
@@ -346,8 +350,8 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		});
 
 		if (DEVELOPMENT) {
-			sampleMessages.forEach(({ name, id, message, type, isPersonal = false }) =>
-				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isFromFriend: false }));
+			sampleMessages.forEach(({ name, id, message, type, isBroadcast, isPersonal = false }) =>
+				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isBroadcast, isFromFriend: false }));
 		}
 	}
 	ngOnDestroy() {
@@ -590,7 +594,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			const party = isPartyMessage(message.type);
 			const whisper = isWhisper(message.type) || isWhisperTo(message.type);
 			const isMe = this.game.playerName === message.name;
-			const open = this.open;
+			const isBroadcast = !!message.isBroadcast;
 			const scrolledToEnd = open ? this.scrolledToEnd : false;
 			const tab = this.activeTab;
 			const colors = this.getCharacterColors(message.id);

@@ -1120,6 +1120,7 @@ export interface ChatMessage {
 	message: string;
 	type: MessageType;
 	isFromFriend: boolean;
+	isBroadcast?: boolean;
 }
 
 export interface CommonButtonAction {
