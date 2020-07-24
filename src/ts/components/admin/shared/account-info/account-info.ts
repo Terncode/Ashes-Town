@@ -46,10 +46,14 @@ const predefinedAlerts = [
 
 const alertExpires = [
 	{ name: '1h', length: HOUR },
+	{ name: '3h', length: 3 * HOUR },
 	{ name: '5h', length: 5 * HOUR },
+	{ name: '10h', length: 10 * HOUR },
 	{ name: '12h', length: 12 * HOUR },
 	{ name: '1d', length: DAY },
 	{ name: '2d', length: 2 * DAY },
+	{ name: '3d', length: 3 * DAY },
+	{ name: '4d', length: 4 * DAY },
 	{ name: '5d', length: 5 * DAY },
 	{ name: '7d', length: 7 * DAY },
 	{ name: '2w', length: 14 * DAY },
