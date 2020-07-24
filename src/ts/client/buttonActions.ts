@@ -597,8 +597,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-melee': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel_machetev1.palettes![0]);
-								batch.drawSprite(sprites.wepmel_machetev1.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.wepmel_knife.palettes![0]);
+								batch.drawSprite(sprites.wepmel_knife.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'switch-gun': {

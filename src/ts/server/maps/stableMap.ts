@@ -250,9 +250,9 @@ addStableDoor(37.5, 35);
 
 //stable entrace stabledoor room vault
 
-add(entities.terminalOn (29.5, 43.09));
-add(entities.terminalScan (29.59375, 43.125));
-add(entities.terminalButtons (29.625, 43.125));
+add(entities.terminalOn (29.5, 43.042));
+add(entities.terminalScan (29.59375, 43.084));
+add(entities.terminalButtons (29.625, 43.084));
 
 add(entities.vendingSparkle (22.46875, 43.5));
 add(entities.vendingSparkle (23.46875, 43.5));

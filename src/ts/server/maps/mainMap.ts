@@ -2095,11 +2095,11 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(78.59, 36.63, 2));
 	addEntities(entities.tree4(80.97, 33.29, 1));
 	addEntities(entities.tree5(83.50, 36.54, 2));
-	addEntities(entities.tree5(83.16, 29.63, 0));
+	addEntities(entities.tree7(83.16, 29.63, 0));
 	addEntities(entities.tree5(86.00, 33.00, 1));
 	addEntities(entities.tree5(87.75, 36.54, 2));
 	addEntities(entities.tree5(87.66, 29.54, 0));
-	addEntities(entities.tree5(73.91, 36.17, 1));
+	addEntities(entities.tree7(73.91, 36.17, 1));
 	addEntities(entities.tree5(72.00, 32.83, 2));
 	addEntities(entities.tree5(69.59, 36.04, 0));
 	addWoodenFence(62, 38, 9);
@@ -2179,21 +2179,24 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.collider1x3(3.5, 69));
 	add(entities.collider1x3(3.5, 72));
-	add(entities.collider1x1(3.5, 75));
+	add(entities.collider1x1(3.5, 74.917));
+	add(entities.collider1x1(3.5, 75.209));
 
 	add(entities.collider3x1(4, 69));
 	add(entities.collider3x1(7, 69));
 	add(entities.collider1x1(9, 70));
 	add(entities.collider1x2(9.6, 69));
-	add(entities.collider3x1(10, 70.3));
 	add(entities.collider2x1(4, 70));
 	add(entities.collider1x3(4, 71));
+	add(entities.collider1x2(4, 73.375));
 	add(entities.collider1x2(4, 73));
-	add(entities.collider1x2(4, 73));
-	add(entities.collider3x1(4, 75));
-	add(entities.collider3x1(7, 75));
-	add(entities.collider1x2(9, 73));
-	add(entities.collider3x1(10, 73));
+	add(entities.collider3x075(4, 75.459));
+	add(entities.collider3x075(7, 75.459));
+	add(entities.collider1x2(9, 73.417));
+	add(entities.collider1x2(9.375, 74.177));
+	add(entities.collider3x075(10, 73.417));
+	add(entities.collider1x1(12.6875, 73.459));
+	add(entities.pixelShadow(10.4375, 73.375));
 
 	add(entities.plankShadowShort(pierX + 5.09, pierY + 74.08 - plankHeight * 6));
 	add(entities.plankShadowShort(pierX + 5.06, pierY + 74.08 - plankHeight * 4));
@@ -2211,19 +2214,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.plankShadow2(pierX + 5.75, pierY + 74.62));
 	add(entities.plankShadow(pierX + 5.75 + plankWidth, pierY + 74.62));
 
-	add(entities.lanternOn(pierX + 13.25, pierY + 70.83));
-	add(entities.lanternOn(pierX + 13.31, pierY + 73.04));
-	add(entities.lanternOn(pierX + 9.31, pierY + 73.10));
 	add(entities.lanternOn(pierX + 9.63, pierY + 70.88));
-	add(entities.lanternOn(pierX + 4.72, pierY + 70.96));
 	add(entities.lanternOn(pierX + 4.69, pierY + 74.96));
 
-	add(entities.barrel(pierX + 13.75, pierY + 73.71));
-	addRadiationParticles(pierX + 13.75 - 0.5, pierY + 73.71 - 0.46);
-	add(entities.barrel(pierX + 13.56, pierY + 74.46));
-	addRadiationParticles(pierX + 13.56 - 0.5, pierY + 74.46 - 0.46);
-	add(entities.barrel(pierX + 14.34, pierY + 74.17));
-	addRadiationParticles(pierX + 14.34 - 0.5, pierY + 74.17 - 0.46);
+	add(entities.barrel(13.75, 74));
+	addRadiationParticles(13.75 - 0.5, 74 - 0.46);
+	add(entities.barrel(13.53125, 74.75));
+	addRadiationParticles(13.53125 - 0.5, 74.75 - 0.46);
+	add(entities.barrel(14.3125, 74.5));
+	addRadiationParticles(14.3125 - 0.5, 74.5 - 0.46);
 	//add(entities.barrel(pierX + 16.56, pierY + 76.62));
 	add(entities.barrel(pierX + 5.41, pierY + 71.21));
 	addRadiationParticles(pierX + 5.41 - 0.5, pierY + 71.21 - 0.46);
@@ -2562,7 +2561,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(61.13, 43.67, 0));
 	addEntities(entities.tree4(24.44, 7.92, 0));
 	addEntities(entities.tree4(23.06, 16.54, 1));
-	addEntities(entities.tree4(24.66, 19.46, 2));
+	addEntities(entities.tree7(24.66, 19.46, 2));
 	addEntities(entities.tree4(38.97, 6.96, 0));
 	addEntities(entities.tree4(41.19, 4.54, 1));
 	addEntities(entities.tree4(59, 2.96, 2));
@@ -2790,7 +2789,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(138.22, 25.13, 1));
 	addEntities(entities.tree5(140.09, 23.54, 2));
 	addEntities(entities.tree5(125.72, 36.83, 0));
-	addEntities(entities.tree5(116.44, 35.00, 1));
+	addEntities(entities.tree7(116.44, 35.00, 1));
 	addEntities(entities.tree5(117.53, 32.25, 2));
 	addEntities(entities.pine(141.28, 37.29, 0));
 	addEntities(entities.pine(155.88, 34.67, 0));
@@ -2925,7 +2924,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(103.63, 46.04, 2));
 	addEntities(entities.tree5(62.81, 46.25, 0));
 
-	addEntities(entities.tree4(136.78, 8.79, 0));
+	addEntities(entities.tree7(136.78, 8.79, 0));
 	addEntities(entities.tree4(155.53, 26.58, 1));
 	addEntities(entities.tree4(127.63, 38.21, 2));
 	addEntities(entities.tree4(117.03, 8.42, 0));
@@ -2933,11 +2932,11 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(100.47, 20.96, 2));
 	addEntities(entities.tree4(108.94, 1.83, 0));
 	addEntities(entities.tree4(76.25, 15.42, 1));
-	addEntities(entities.tree4(77.81, 5.88, 2));
+	addEntities(entities.tree7(77.81, 5.88, 2));
 	addEntities(entities.tree4(42.78, 15.25, 0));
 	addEntities(entities.tree4(27.84, 28.21, 1));
 	addEntities(entities.tree4(28.25, 43.75, 2));
-	addEntities(entities.tree4(10.66, 46.75, 0));
+	addEntities(entities.tree7(10.66, 46.75, 0));
 	addEntities(entities.tree4(29.34, 66.25, 1));
 	addEntities(entities.tree4(25.59, 84.79, 2));
 	addEntities(entities.pine4(4.81, 59.46, 0));
@@ -3166,7 +3165,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//campfires
 	const addHam = (x: number, y: number) => {
-		const entity = add(entities.campfiresticksham(x, y));
+		const entity = add(entities.campfiresticksham(x + 0.03125, y));
 		entity.boopX = -0.25;
 		entity.boopY =  0.4;
 		entity.boop = (client) => {
@@ -3186,7 +3185,7 @@ export function createMainMap(world: World): ServerMap {
 };
 	};
 	const addCampfire = (x: number, y: number) => {
-		add(entities.campfire(x, y)).interact = (_, client) => {
+		add(entities.campfire(x - 0.03125, y - 0.75)).interact = (_, client) => {
 			if (client.pony.options!.hold === entities.stick1meat1.type) {
 				holdItem(client.pony, entities.stick1meat2.type);
 			} else if
@@ -3199,7 +3198,7 @@ export function createMainMap(world: World): ServerMap {
 const addCampfireHam = (x: number, y: number) => {
 	addCampfire(x, y);
 	addHam(x + 0.375, y - 0.375);
-		add(entities.campfiresticks(x - 0.0625, y - 0.45));
+		add(entities.campfiresticks(x - 0.125, y - 0.45));
 		//add(entities.collider05(x + 0.28125, y - 0.125095));
 };
 
@@ -3599,13 +3598,13 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.trees3[1](74.00, 83.80));
 	add(entities.trees3[2](46.00, 77.50));
 
-	addEntities(entities.tree4(61.70, 70.50, 0));
+	addEntities(entities.tree7(61.70, 70.50, 0));
 	addEntities(entities.tree4(47.50, 74.50, 1));
 	addEntities(entities.tree4(69.00, 53.50, 2));
 	addEntities(entities.tree4(88.50, 57.70, 0));
 	addEntities(entities.tree4(83.50, 64.50, 1));
 	addEntities(entities.tree4(76.00, 82.00, 2));
-	addEntities(entities.tree4(90.00, 82.70, 1));
+	addEntities(entities.tree7(90.00, 82.70, 1));
 	addEntities(entities.tree4(95.00, 80.00, 2));
 	addEntities(entities.tree4(97.00, 88.00, 0));
 	addEntities(entities.tree4(83.50, 96.50, 0));
@@ -3689,12 +3688,12 @@ const addCampfireHam = (x: number, y: number) => {
 	addEntities(entities.tree5(150.25, 115.92, 1));
 	addEntities(entities.tree5(118.69, 138.50, 2));
 	addEntities(entities.tree5(133.56, 121.67, 0));
-	addEntities(entities.tree4(130.50, 97.17, 0));
+	addEntities(entities.tree7(130.50, 97.17, 0));
 	addEntities(entities.tree4(116.00, 116.08, 1));
 	addEntities(entities.tree4(133.44, 108.00, 2));
 	addEntities(entities.tree4(107.78125, 130.5, 0));
 	addEntities(entities.tree4(145.31, 120.25, 1));
-	addEntities(entities.tree4(149.40, 129.33, 2));
+	addEntities(entities.tree7(149.40, 129.33, 2));
 	addEntities(entities.tree4(141.81, 85.67, 0));
 	addEntities(entities.tree4(158.19, 108.67, 1));
 	add(entities.tree3(123.50, 122.50));
@@ -4431,7 +4430,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addEntities(entities.tree5(99, 112, 0));
 	addEntities(entities.pine4(87.5, 111.5, 0));
 	addEntities(entities.pine(80, 130.5, 0));
-	addEntities(entities.tree4(76.875, 115.5, 0));
+	addEntities(entities.tree7(76.875, 115.5, 0));
 
 	addWoodenFence(79, 109, 9, false);
 	addWoodenFence(79, 111, 31, true, true, false);
@@ -4570,8 +4569,8 @@ const addCampfireHam = (x: number, y: number) => {
 		point(114.41, 133.63),
 		point(111.5, 136),
 		point(111.5, 143.5),
-		point(117.81, 145.83),
-		point(122.03, 148.08),
+		point(117, 145.83),
+		point(117, 149.5),
 		point(120.56, 151.42),
 		point(119.28, 154.29),
 		point(121.28, 154.71),

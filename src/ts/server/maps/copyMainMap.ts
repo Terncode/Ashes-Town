@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, createBunny
+	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright,
 } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, SignIcon } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -1426,6 +1426,57 @@ export function createCopyMainMap(world: World): ServerMap {
 		point(132.34, 9.88),
 	]));
 
+	
+	addEntities(createDogBright([
+		point(21, 55),
+		point(23, 55),
+		point(23, 57),
+		point(21, 55),
+	]));
+
+	const addDogDark = (x: number, y: number) => {
+		const entity = add(entities.dogDark(x, y));
+			setEntityName(entity, 'bark');
+
+		let delayBark = 4;
+		let headDelay = 4;
+		let boopDelay = 4;
+
+		entity.boopY = -0.125;
+		entity.boopX = -0.125;
+		entity.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(entity, '😵', 'oco', MessageType.Thinking, {}), 0);
+				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
+				boopDelay = 9;
+				delayBark = 7;
+			}
+		};
+
+		entity.serverUpdate = delta => {
+			delayBark -= delta;
+			boopDelay -= delta;
+			headDelay -= delta;
+
+			if (delayBark < 0) {
+				const rand = Math.random();
+				if (rand < 0.5) {
+					sayToAll(entity, 'Bark!', 'bark1', MessageType.Thinking, {});
+					setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
+					delayBark = random(12, 16, true);
+				}
+			}
+
+			if (headDelay < 0) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
+				headDelay = random(12, 20, true);
+			}
+		};
+	};
+	addDogDark(27, 55);
+
+	add(entities.kuler(19, 59));
+
 	//housing
 	add(entities.mmWallMiddle1(126.09375, 152.95833333333334));
 	add(entities.mmWallMiddle1(120.875, 153));
@@ -2087,6 +2138,12 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	add(entities.concretewallV(32, cwv1 - cwv2));
 	add(entities.concretewallV(32, cwv1 - cwv2 * 2));
 	add(entities.concretewallV(32, cwv1 - cwv2 * 3));
+
+	addEntities(entities.tree4(171.18, 100.04, 1));
+	addEntities(entities.tree7(175.18, 100.04, 1));
+	addEntities(entities.tree5(180.18, 100.04, 0));
+	addEntities(entities.tree5(185.18, 100.04, 1));
+
 
 	return map;
 }

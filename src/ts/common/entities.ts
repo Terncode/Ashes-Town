@@ -464,6 +464,11 @@ export const plankShadow = registerMix(n('plank-shadow'),
 	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
 	mixOrder(-1));
 
+	export const pixelShadow = registerMix(n('pixelShadow'),
+	mixDrawShadow(sprites.pixelshadow, 0, -12),
+	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
+	mixOrder(-1));
+
 export const plankShadow2 = registerMix(n('plank-shadow-2'),
 	mixDrawShadow(sprites.plank_shadow2, 39, -12),
 	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
@@ -636,13 +641,13 @@ export const jukeboxOn = registerMix(n('jukebox-on'),
 
 
 //campfire
-const campfireCollider = mixColliderRounded(-12, -8, 24, 13, 2, false);
-const campfireDX = 15;
-const campfireDY = 29;
+const campfireCollider = mixColliderRounded(-16, -1, 32, 22, 2, false);
+const campfireDX = 16;
+const campfireDY = 13;
 const campfireSprites = sprites.campfirefire;
 const campfireAnimOff = [0];
 const campfireAnimOn = campfireSprites.frames.map((_, i) => i).slice(1);
-const campfireinteract = mixInteract(-15, -16, 30, 17, 1.5);
+const campfireinteract = mixInteract(-14, -2, 28, 18, 1.5);
 
 const campfireUnlitSprite: PaletteRenderable = {
 	color: campfireSprites.frames[0],
@@ -2615,6 +2620,41 @@ export const stableKittyDoor1 = doodad(n('stable-wall-cat-door1'), sprites.stabl
 export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stable_stablekittydoor2, 16, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(-1));
 
+	//dog bright
+	export const enum DogBrightAnimation {
+		Still = 0,
+		Idle = 1,
+		Walk = 2,
+	}
+	
+	const dogBrightStill = [0];
+	const dogBrightIdle = [0, 0, 0, 0, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 14, 15, 16, 8, 0, ...repeat(40, 0)];
+	const dogBrightWalk = [1, 2, 3, 4, 5, 6, 7];
+	
+	export const dogBright = registerMix(n('dogBright'), mixOrder(-1),
+		mixAnimation(sprites.dogBright, 14, 16, 39, {
+			animations: [dogBrightStill, dogBrightIdle, dogBrightWalk],
+		}),
+		mixFlags(EntityFlags.Movable));
+
+	//dog dark
+	export const enum DogDarkAnimation {
+		dog2Idle = 0,
+		dog2Head = 1,
+		dog2Pat = 2,
+	}
+	
+	const dog2idle = [0];
+	const dog2head = [0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 5, 4, 7, 8, 9, 0];
+	const dog2pat = [10, 11];
+
+	export const dogDark = registerMix(n('dogDark'), mixOrder(-1),
+		mixAnimation(sprites.dogDark, 14, 11, 35, {
+			repeat: false,
+			animations: [dog2idle, dog2head, dog2pat],
+			lightSprite: sprites.dogDark,
+		}));
+
 // eyes
 
 const spritesEyes: AnimatedRenderable = {
@@ -4203,6 +4243,8 @@ export const mineRailsFadeUp = decal(n('mine-rails-fade-up'), sprites.mine_rail_
 export const collider05 = registerMix(n('collider-05'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, false, true));
 export const collider05nofly = registerMix(n('collider-05nofly'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, true, true));
 export const collider05wide = registerMix(n('collider-05wide'), mixColliderRect(0, 0, 1 * tileWidth, 0.5 * tileHeight, false, true));
+export const collider3x05 = registerMix(n('collider-3x05'), mixColliderRect(0, 0, 3 * tileWidth, 0.5 * tileHeight, false, true));
+export const collider3x075 = registerMix(n('collider-3x075'), mixColliderRect(0, 0, 3 * tileWidth, 0.75 * tileHeight, false, true));
 export const collider1x1 = registerMix('collider-1x1', mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight));
 export const collider2x1 = registerMix('collider-2x1', mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight));
 export const collider3x1 = registerMix('collider-3x1', mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight));
@@ -4228,6 +4270,7 @@ export const collider4x4nofly = registerMix(n('collider-4x4nofly'), mixColliderR
 // trees
 
 const stumpsTall = false;
+const multicolPals = [0, 1];
 const treeAutumnPals = [2, 3, 4];
 
 export const web = doodad(n('web'), sprites.web, -6, 39, 0,
@@ -4236,6 +4279,7 @@ export const web = doodad(n('web'), sprites.web, -6, 39, 0,
 
 export const xmasLights = registerMix(n('xmas-lights'), mixLightSprite(sprites.light6, WHITE, 75, 180));
 export const xmasLight = registerMix(n('xmas-light'), mixLight(0x926923ff, 0, 0, 50, 50));
+
 
 const tree1Options = { sprite: sprites.tree_1, dx: 5, dy: 9 };
 const tree2Options = { sprite: sprites.tree_2, dx: 10, dy: 32 };
@@ -4267,16 +4311,14 @@ export const tree1 = trees1[0];
 export const tree2 = trees2[0];
 export const tree3 = trees3[0];
 
-export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
-	stumpCollider: mixColliderRounded(-5, 2, 12, 8, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 2, 12, 8, 1),
+export const [tree4] = createTree(n('tree4'), 31, 86, 0, {
+	stumpCollider: mixColliderRounded(-5, 1, 12, 8, 1, stumpsTall),
+	trunkCollider: mixColliderRounded(-5, 1, 12, 8, 1),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
 			stump: sprites.tree_4Stump0,
 			stumpWinter: sprites.tree_winter_4Stump0,
-			trunk: sprites.tree_4Trunk0,
-			trunkWinter: sprites.tree_winter_4Trunk0,
 			crown: sprites.tree_4Crown0_0,
 			crownWinter: sprites.tree_winter_4Crown0_0,
 			palette: 0,
@@ -4285,18 +4327,34 @@ export const [tree4] = createTree(n('tree4'), 31, 92, 12, {
 		})),
 });
 
-export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 128, 24, {
-	stumpCollider: mixColliderRounded(-12, -8, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-21, -9, 38, 10, 6),
+export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
+	stumpCollider: mixColliderRounded(-12, 4, 16, 8, 2, stumpsTall),
+	trunkCollider: mixColliderRounded(-21, -3, 38, 10, 6),
 	cover: rect(-30, -106, 0, 0),
-	variants: times(3, i =>
-		({
+	variants: flatten(times(3, i => [
+		{
 			stump: sprites.tree_5Stump0,
 			stumpWinter: sprites.tree_winter_5Stump0,
-			trunk: sprites.tree_5Trunk0,
-			trunkWinter: sprites.tree_winter_5Trunk0,
 			crown: sprites.tree_5Crown0_0,
 			crownWinter: sprites.tree_winter_5Crown0_0,
+			palette: multicolPals[i],
+			paletteAutumn: treeAutumnPals[i],
+			paletteWinter: 0,
+		},
+	]))
+});
+
+
+export const [tree7] = createTree(n('tree7'), 31, 86, 0, {
+	stumpCollider: mixColliderRounded(-5, 1, 12, 8, 1, stumpsTall),
+	trunkCollider: mixColliderRounded(-5, 1, 12, 8, 1),
+	cover: rect(-20, -77, 0, 0),
+	variants: times(3, i =>
+		({
+			stump: sprites.tree_7Stump0,
+			stumpWinter: sprites.tree_winter_4Stump0,
+			crown: sprites.tree_7Crown0_0,
+			crownWinter: sprites.tree_winter_4Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
 			paletteWinter: 1,
@@ -4367,7 +4425,7 @@ export const pine2 = registerMix(n('pine2'),
 	}),
 	mixColliderRounded(-3, -2, 6, 4, 1));
 
-export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
+export const [pine3] = createTree(n('pine3'), 25, 68, 0, {
 	stumpCollider: mixColliderRounded(-5, -1, 12, 6, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, -1, 12, 6, 1),
 	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
@@ -4383,7 +4441,7 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 2, {
 	]
 });
 
-export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
+export const [pine4] = createTree(n('pine4'), 41, 95, 0, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
 	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
@@ -4399,9 +4457,9 @@ export const [pine4] = createTree(n('pine4'), 41, 95, 8, {
 	]
 });
 
-export const [pine5] = createTree(n('pine5'), 53, 136, 5, {
-	stumpCollider: mixColliderRounded(-9, -5, 18, 10, 4, stumpsTall),
-	trunkCollider: mixColliderRounded(-9, -5, 20, 10, 4),
+export const [pine5] = createTree(n('pine5'), 53, 136, 0, {
+	stumpCollider: mixColliderRounded(-6, -5, 18, 10, 4, stumpsTall),
+	trunkCollider: mixColliderRounded(-6, -5, 20, 10, 4),
 	cover: rect(-38, -95, 0, 0),
 	variants: [
 		{
@@ -4420,10 +4478,10 @@ const xmasCrown: ColorShadow = {
 	palettes: sprites.christmastree.palettes,
 };
 
-export const [pine] = createTree(n('pine'), 75, 212, 17, {
+export const [pine] = createTree(n('pine'), 75, 218, 0, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
-	crownCollider: mixColliderRounded(-19, -17, 38, 18, 7),
+	crownCollider: mixColliderRounded(-19, -8, 38, 18, 7),
 	cover: rect(-20, -120, 0, 0),
 	variants: [
 		{
@@ -4513,7 +4571,7 @@ function createTree(
 			winter: { sprite: v.crownWinter || v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
 				palette: v.paletteWinter || v.palette || 0 },
 		}),
-		mixFlags(EntityFlags.SeeThrough),
+		mixFlags(EntityFlags.SeeThrough), mixOrder(3),
 		crownCollider, crownCover, crownFlags, crownMinimap));
 
 	const trees = variants.map((v, i) => ({
@@ -4987,10 +5045,10 @@ export const knifeTall = doodad(n('knifeTall'), sprites.wepmel_knife, 6, 34, 0,
 	mixInteract(-7, -35, 22, 8, 2));
 
 export const trashbin2a = doodad(n('trashbin2a'), sprites.misc1_trashbin2, 9, 38, 0,
-	mixColliderRounded(-16, -12, 31, 15, 4));
+	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 15, 17, 1));
 
 export const trashbin2b = doodad(n('trashsbin2b'), sprites.misc1_trashbin2, 9, 38, 1,
-	mixColliderRounded(-16, -12, 31, 15, 4));
+	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 15, 17, 1));
 
 	//graffiti
 export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 44, 0, mixOrder(1));
@@ -5568,3 +5626,6 @@ export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc3_cardb7	, 0, -1, 
 
 export const sewersPlatformHole1 = doodad(n('sewersPlatformHole1'), sprites.sewers_platformhole1, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersPlatformHole2 = doodad(n('sewersPlatformHole2'), sprites.sewers_platformhole2, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+export const kuler = doodad(n('kuler'), sprites.testing5_water, 0, 53, 0,
+	mixColliderRect(-6, -12, 34, 14));
