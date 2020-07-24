@@ -15,10 +15,8 @@ import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
-import {
-	createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState
-} from './playerUtils';
+import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
+	updateEntityPlayerState, exprLock, getDrunkenness} from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -38,6 +36,7 @@ import { isOutsideMap } from '../common/collision';
 import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
+import { isDrunk } from '../common/entityUtils';
 
 interface AddedEntity {
 	name: string;
@@ -290,7 +289,6 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.updateLastAction();
 
 				const entity = this.world.getEntityById(param | 0);
-
 				if (
 					entity && hasFlag(entity.state, EntityState.Editable) && this.pony.options!.hold === entities.broom.type &&
 					this.map.regions.some(r => includes(r.entities, entity))
@@ -438,6 +436,9 @@ export class ServerActions implements IServerActions, SocketServer {
 	expression(expression: number) {
 		validateNumber(expression, 'expression');
 		this.updateLastAction();
+
+		const drunk = exprLock(this.client) ? isDrunk(getDrunkenness(this.client)) : false;
+		if (drunk) return;
 
 		const expr = decodeExpression(expression);
 		const cancellable = !!expr && isCancellableExpression(expr);

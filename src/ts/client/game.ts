@@ -49,7 +49,7 @@ import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
 	isPonyLying, isPonySitting, setPonyState, getInteractBounds, entityInRange, isFacingRight,
-	isHidden, updateEntityVelocity, releaseEntity, addChatBubble
+	isHidden, updateEntityVelocity, releaseEntity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
@@ -248,9 +248,9 @@ export class PonyTownGame implements Game {
 	private drawOptions: DrawOptions = {
 		...defaultDrawOptions,
 	};
-	private input = new InputManager();
+	input = new InputManager();
 	socket?: ClientSocketService;
-	private canvas?: HTMLCanvasElement;
+	canvas?: HTMLCanvasElement;
 	private statsText?: Text;
 	private timeSize = 0;
 	private lastStats = 0;
@@ -313,6 +313,14 @@ export class PonyTownGame implements Game {
 		if (settings.browser.weatherDetails === undefined) {
 			settings.browser.weatherDetails = WeatherDetails.Medium;
 			settings.saveBrowserSettings();
+		}
+
+		if (settings.browser.screenEffects === undefined) {
+			settings.browser.screenEffects = true;
+		}
+
+		if (settings.browser.talkManipulation === undefined) {
+			settings.browser.talkManipulation = true;
 		}
 
 		this.scale = this.getScale();
@@ -998,8 +1006,12 @@ export class PonyTownGame implements Game {
 				this.resizedCamera = false;
 			}
 
-			if ((vx || vy) && (isPonySitting(player) || isPonyLying(player))) {
-				player.state = setPonyState(player.state, EntityState.PonyStanding);
+			if ((vx || vy) && (isPonySitting(player) || isPonyDrunkSitting(player) || isPonyLying(player))) {
+				if (this.player && isPonyDrunk(this.player)) {
+					player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
+				} else {
+					player.state = setPonyState(player.state, EntityState.PonyStanding);
+				}
 			}
 
 			updateEntityVelocity(this.map, player, vx, vy);
@@ -1337,22 +1349,28 @@ export class PonyTownGame implements Game {
 		let lightColor = WHITE;
 		let shadowColor = 0;
 
-		if (this.map.type === MapType.Cave) {
-			lightColor = CAVE_LIGHT;
-			shadowColor = CAVE_SHADOW;
-		} else if (this.map.type === MapType.Stable) {
-			lightColor = STABLE_LIGHT;
-			shadowColor = STABLE_SHADOW;
-		} else if (this.map.type === MapType.Saloon) {
-			lightColor = SALOON_LIGHT;
-			shadowColor = SALOON_SHADOW;
-		} else if (this.map.type === MapType.Sewers) {
-			lightColor = SEWERS_LIGHT;
-			shadowColor = SEWERS_SHADOW;
-		} else {
-			lightColor = getLightColor(this.lightData, this.time);
-			shadowColor = getShadowColor(this.lightData, this.time);
+		switch (this.map.type) {
+			case MapType.Cave:
+				lightColor = CAVE_LIGHT;
+				shadowColor = CAVE_SHADOW;
+			break;
+			case MapType.Stable:
+				lightColor = STABLE_LIGHT;
+				shadowColor = STABLE_SHADOW;
+			break;
+			case MapType.Saloon:
+				lightColor = SALOON_LIGHT;
+				shadowColor = SALOON_SHADOW;
+			break;
+			case MapType.Sewers:
+				lightColor = SEWERS_LIGHT;
+				shadowColor = SEWERS_SHADOW;
+			break;
+			default:
+				lightColor = getLightColor(this.lightData, this.time);
+				shadowColor = getShadowColor(this.lightData, this.time);
 		}
+
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

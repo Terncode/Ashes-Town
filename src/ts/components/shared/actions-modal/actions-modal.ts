@@ -18,6 +18,7 @@ import { PonyTownGame } from '../../../client/game';
 import { getEntityNames } from '../../services/model';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import { actionsCommon } from '../actions-dragdrop/actions-dragdrop';
+import { SettingsService } from '../../services/settingsService';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -76,10 +77,13 @@ export class ActionsModal implements OnInit, OnDestroy {
 	private interval: any = 0;
 	private subscription?: Subscription;
 	private actionsToUndo: ButtonActionSlot[][] = [];
-	constructor(private game: PonyTownGame, private transferActions: actionsCommon) {
+	private expressionLock = true;
+	constructor(private game: PonyTownGame, private transferActions: actionsCommon, private settingsService: SettingsService) {
 		this.updateEmoteAction();
 	}
 	ngOnInit() {
+		this.expressionLock = this.settingsService.account.expressionLock === undefined ? true : !!this.settingsService.account.expressionLock;
+
 		document.body.classList.add('actions-modal-opened');
 		this.game.editingActions = true;
 		this.interval = setInterval(() => this.game.send(server => server.action(Action.KeepAlive)), 10000);
@@ -101,6 +105,10 @@ export class ActionsModal implements OnInit, OnDestroy {
 		this.notify.emit();
 	}
 	ok() {
+		if (this.expressionLock !== this.settingsService.account.expressionLock) {
+			this.settingsService.account.expressionLock = this.expressionLock;
+			this.settingsService.saveAccountSettings(this.settingsService.account);
+		}
 		this.close.emit();
 	}
 	changed(locked: boolean) {
@@ -184,5 +192,12 @@ export class ActionsModal implements OnInit, OnDestroy {
 			this.game.editingActions = false;
 			setTimeout(() => this.game.editingActions = true, 500);
 		}
+	}
+
+	get canSetExpressionOnEffect() {
+		return this.expressionLock;
+	}
+	set canSetExpressionOnEffect(bool: boolean) {
+		this.expressionLock = bool;
 	}
 }

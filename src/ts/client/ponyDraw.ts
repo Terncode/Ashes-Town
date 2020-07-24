@@ -5,7 +5,7 @@ import {
 	getEyeOpenness, Expression, getMuzzleOpenness,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor } from '../common/colors';
-import { toInt, hasFlag, repeat, flatten, point } from '../common/utils';
+import { toInt, hasFlag, /*repeat,*/ flatten, point } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
@@ -142,14 +142,14 @@ export function getHeadY(frame: BodyAnimationFrame, headFrame: HeadAnimationFram
 }
 
 const defaultShadow: BodyShadow = { frame: 0, offset: 0 };
-const hairOffsets = [
+/*const hairOffsets = [
 	0, 0, 0, 0,
 	-1, -1, 0, 0,
 	0, 0, 0, -1,
 	-1, 0, 0, 0,
 	0, 0, 0, 0,
 	...repeat(100, 0),
-];
+]; */
 
 function draw(options: Options, flag: NoDraw) {
 	if (TOOLS) {
@@ -346,9 +346,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// head accessory
-	const bounce = BETA && options.bounce;
-	const maneOffsetY = bounce ? hairOffsets[state.animationFrame] : 0;
-	const maneBehindOffsetY = bounce ? hairOffsets[state.animationFrame] : 0;
+	//const bounce = BETA && options.bounce;
+	const maneOffsetY = /*bounce ? hairOffsets[state.animationFrame] : */0;
+	const maneBehindOffsetY = /*bounce ? hairOffsets[state.animationFrame] : */0;
 	const hatOffsetY = maneBehindOffsetY;
 	let hatOffset = at(HEAD_ACCESSORY_OFFSETS, info.mane ? info.mane.type : 0)!;
 	const hasHatAccessory = hatAccessory(info.headAccessory);
@@ -586,7 +586,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const headFlip = headTurned ? !flipped : flipped;
 	const headSprite = headFlip ? sprites.head0[frame.head] : sprites.head1[frame.head];
 
-	
+
 
 	batch.save();
 	batch.multiplyTransform(headTransform);
@@ -607,93 +607,82 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const toy = att(toys, options.toy);
 	let inFront = true;
 
-	if (info.headAccessory !== undefined && info.headAccessory.type === 20) {
-		extraX = 0;
-		extraY = 3;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 21) {
-		extraX = 0;
-		extraY = 3;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 22) {
-		extraX = 0;
-		extraY = 3;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 23) {
-		extraX = 0;
-		extraY = 3;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 24) {
-		extraX = 0;
-		extraY = 2;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 25) {
-		extraX = 0;
-		extraY = 2;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 26) {
-		extraX = 0;
-		extraY = 8;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 27) {
-		extraX = 0;
-		extraY = 8;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 28) {
-		extraX = 0;
-		extraY = 8;
-		inFront = false;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 29) {
-		extraX = 0;
-		extraY = 8;
-		inFront = false;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 30) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 31) {
-		extraX = 0;
-		extraY = 4;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 32) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 33) {
-		extraX = 0;
-		extraY = 6;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 34) {
-		extraX = 0;
-		extraY = 6;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 35) {
-		extraX = 0;
-		extraY = 5;
-		inFront = false;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 36) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 37) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 38) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 39) {
-		extraX = 0;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 40) {
-		extraX = 0;
-		extraY = 8;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 41) {
-		extraX = 0;
-		extraY = 2;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 42) {
-		extraX = 0;
-		extraY = 6;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 43) {
-		extraX = 0;
-		extraY = 6;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 44) {
-		extraX = -2;
-		extraY = 4;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 45) {
-		extraX = -1;
-		extraY = 3;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 46) {
-		extraX = -1;
-		extraY = 5;
-	} else if (info.headAccessory !== undefined && info.headAccessory.type === 47) {
-		extraX = 0;
-		extraY = 3;
+	if (info.headAccessory !== undefined) {
+		switch (info.headAccessory.type) {
+			case 20:
+			case 21:
+			case 22:
+			case 23:
+				extraX = 0;
+				extraY = 3;
+			break;
+			case 24:
+			case 25:
+			case 41:
+				extraX = 0;
+				extraY = 2;
+			break;
+			case 26:
+			case 27:
+				extraX = 0;
+				extraY = 8;
+			break;
+			case 28:
+			case 29:
+				extraX = 0;
+				extraY = 8;
+				inFront = false;
+			break;
+			case 30:
+			case 32:
+				extraX = 0;
+				extraY = 5;
+			break;
+			case 31:
+				extraX = 0;
+				extraY = 4;
+			break;
+			case 33:
+			case 34:
+			case 42:
+			case 43:
+				extraX = 0;
+				extraY = 6;
+			break;
+			case 35:
+				extraX = 0;
+				extraY = 5;
+				inFront = false;
+			break;
+			case 36:
+			case 37:
+			case 38:
+			case 39:
+				extraX = 0;
+				extraY = 5;
+				inFront = false;
+			break;
+			case 40:
+				extraX = 0;
+				extraY = 8;
+			break;
+			case 44:
+				extraX = -2;
+				extraY = 4;
+			break;
+			case 45:
+				extraX = -1;
+				extraY = 3;
+			break;
+			case 46:
+				extraX = -1;
+				extraY = 5;
+			break;
+			case 47:
+				extraX = 0;
+				extraY = 3;
+			break;
+		}
 	}
 
 	if (toy !== undefined) {
@@ -717,11 +706,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	batch.restore();
 
-	
 	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-	
-
 	if (gun !== undefined && hasGun) {
 		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
 	} else if (hasGun) {
@@ -857,8 +843,13 @@ export function drawHead(
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
 	}
 
-	if (draw(options, NoDraw.Front2)) {
-		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
+	const masks = info.masks;
+	if (masks !== undefined) {
+		if (draw(options, NoDraw.Front2)) {
+			drawTypePattern(
+				batch, sprites.masks, masks.type, masks.pattern,
+				masks.palette, masks.extraPalette, x, y, WHITE);
+		}
 	}
 
 	if (draw(options, NoDraw.FrontMane)) {

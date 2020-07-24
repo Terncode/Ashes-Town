@@ -228,6 +228,9 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 	// debug
 	positions: { frame: number; x: number; y: number; moved: boolean; }[];
+
+	// effect timeouts
+	drunkTimeout?: number;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;

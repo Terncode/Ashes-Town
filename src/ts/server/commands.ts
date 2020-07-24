@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType,
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
@@ -14,8 +14,8 @@ import { parseExpression, expression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
-	getCounter, holdToy, getCollectedToysCount, holdItem, playerSleep, playerBlush, playerLove, playerCry,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti
+	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -28,7 +28,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
 } from './serverMap';
-import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
+import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -37,6 +37,7 @@ import { Account } from './db';
 import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
+import { isDrunk } from '../common/entityUtils';
 
 export interface CommandContext {
 	world: World;
@@ -73,11 +74,23 @@ function command(names: string[], help: string, role: string, handler: CommandHa
 }
 
 function emote(names: string[], expr: Expression, timeout?: number, cancellable?: boolean) {
-	return command(names, '', '', ({ }, { pony }) => setEntityExpression(pony, expr, timeout, cancellable));
+	return command(names, '', '', ({ }, client) => {
+		if (exprLock(client) && isDrunk(getDrunkenness(client))) {
+			saySystem(client, 'Unable to use this command while drunk');
+			return;
+		}
+		setEntityExpression(client.pony, expr, timeout, cancellable);
+	});
 }
 
 function action(names: string[], action: Action) {
-	return command(names, '', '', ({ }, client, _, __, ___, settings) => execAction(client, action, settings));
+	return command(names, '', '', ({ }, client, _, __, ___, settings) => {
+		if (exprLock(client) && isDrunk(getDrunkenness(client))) {
+			saySystem(client, 'Unable to use this action while drunk');
+			return;
+		}
+		execAction(client, action, settings);
+	});
 }
 
 function adminModChat(names: string[], help: string, role: string, type: MessageType) {
@@ -207,10 +220,14 @@ export function createCommands(world: World): Command[] {
 		command(['t', 'think'], '/t - thinking balloon', '', shouldNotBeCalled),
 		command(['w', 'whisper'], '/w <name> - whisper to player', '', shouldNotBeCalled),
 		command(['r', 'reply'], '/r - reply to whisper', '', shouldNotBeCalled),
-		command(['shrug'], '/shrug - `¯\\_(ツ)_/¯`', '', shouldNotBeCalled),
-		command(['e'], '/e - set permanent expression', '', ({ }, { pony }, message) => {
-			pony.exprPermanent = parseExpression(message, true);
-			setEntityExpression(pony, undefined, 0);
+		command(['shrug'], '/shrug - ¯\\_(ツ)_/¯', '', shouldNotBeCalled),
+		command(['e'], '/e - set permanent expression', '', ({ }, client, message) => {
+			if (exprLock(client) && isDrunk(getDrunkenness(client))) {
+				saySystem(client, 'Unable to use this command while drunk');
+				return;
+			}
+			client.pony.exprPermanent = parseExpression(message, true);
+			setEntityExpression(client.pony, undefined, 0);
 		}),
 
 		// actions
@@ -279,10 +296,16 @@ export function createCommands(world: World): Command[] {
 		command(['stand'], '/stand - stand up', '', shouldNotBeCalled),
 
 		// emotes
-		command(['blush'], '', '', ({ }, { pony }, message) => playerBlush(pony, message)),
-		command(['love', '<3'], '', '', ({ }, { pony }, message) => playerLove(pony, message)),
-		command(['sleep', 'zzz'], '', '', ({ }, { pony }, message) => playerSleep(pony, message)),
-		command(['cry'], '', '', ({ }, { pony }, message) => playerCry(pony, message)),
+		command(['blush'], '', '', ({ }, client, message) => {
+			if (exprLock(client) && isDrunk(getDrunkenness(client))) {
+				saySystem(client, 'Unable to use this command while drunk');
+				return;
+			}
+			playerBlush(client.pony, message);
+		}),
+		command(['love', '<3'], '', '', ({ }, client, message) => togglePlayerLove(client, message)),
+		command(['sleep', 'zzz'], '', '', ({ }, client, message) => togglePlayerSleep(client, message)),
+		command(['cry'], '', '', ({ }, client, message) => togglePlayerCry(client, message)),
 
 		// expressions
 		emote(['smile', 'happy'], expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile)),
@@ -467,6 +490,7 @@ switch (message) {
 	case 'whiskey': saySystem(client, 'Whiskey'); holdItem(client.pony, getEntityType('whiskey1')); break;
 	case 'vodka': saySystem(client, 'Vodka'); holdItem(client.pony, getEntityType('vodka1')); break;
 	case 'cola': saySystem(client, 'Cola'); holdItem(client.pony, getEntityType('sparklecola1')); break;
+	case 'water': saySystem(client, 'Water'); holdItem(client.pony, getEntityType('water1')); break;
 	case 'beer': saySystem(client, 'Beer'); holdItem(client.pony, getEntityType('bottle1')); break;
 	case 'beer2': saySystem(client, 'Beer (2)'); holdItem(client.pony, getEntityType('bottle2')); break;
 	case 'drapis': saySystem(client, '"Yellow drapis""'); holdItem(client.pony, getEntityType('drapis1')); break;
@@ -677,7 +701,9 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				}
 			}
 		}, true),
-
+		command(['drink'], '/drink - drinks beverage', '', ({}, client) => {
+			drinkBeverage(client);
+		}),
 
 		// superadmin
 		command(['update'], '/update - prepare server for update', 'superadmin', ({ world, liveSettings }) => {
@@ -786,6 +812,34 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			for (const e of entities.slice(0, PARTY_LIMIT - 1)) {
 				party.invite(client, e.client!);
 			}
+		}),
+		DEVELOPMENT && command(['drunk'], '/drunk <level> - makes you drunk', '' , ({ }, client, message) => {
+			const drunkLevel = parseInt(message, 16);
+			if (isNaN(drunkLevel)) return saySystem(client, 'Not a number');
+			if (drunkLevel < 0) {
+				return saySystem(client, 'Number cannot be negative');
+			} else if (drunkLevel >= MAX_DRUNK) {
+				return saySystem(client, `Number cannot be greater than ${MAX_DRUNK}`);
+			}
+			client.drunkTimeout = 60;
+			setDrunk(client.pony, drunkLevel);
+			applyDrunkExpression(client);
+			drunkAnimation(client);
+		}),
+		DEVELOPMENT && command(['sober'], '/sober - makes you sober', '' , ({ }, client) => {
+			makeSober(client.pony);
+			client.drunkTimeout = undefined;
+			drunkAnimation(client);
+		}),
+		DEVELOPMENT && command(['lagspike'], '/lagspike - lags the entire server for shot amount of time', 'superadmin' , ({ }, _) => {
+		let now = performance.now();
+		let counter = 0;
+
+		while (counter < 10000) {
+			const newNow = performance.now();
+			counter += newNow - now;
+			now = newNow;
+		}
 		}),
 	]);
 

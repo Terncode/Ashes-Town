@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds } from './serverMap';
@@ -32,12 +32,13 @@ import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
 import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles } from '../common/entities';
 import { saySystem } from './chat';
+import { random } from '../lodash';
 import { getStateCounter } from './trade';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -196,6 +197,10 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		state.toy = options.toy;
 	}
 
+	if (options.drunk) {
+		state.drunk = options.drunk;
+	}
+
 	return state;
 }
 
@@ -307,6 +312,7 @@ export function setEntityExpression(
 }
 
 export function playerBlush(pony: ServerEntity, args = '') {
+	if (pony.options && isDrunk(pony.options.drunk)) return;
 	const expr = parseOrCurrentExpression(pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Neutral);
 	expr.extra |= ExpressionExtra.Blush;
 	setEntityExpression(pony, expr, DAY, !!pony.exprCancellable);
@@ -326,9 +332,40 @@ export function playerSleep(pony: ServerEntity, args = '') {
 	}
 }
 
+export function togglePlayerSleep(client: IClient, args = '') {
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
+	if (hasFlag(expr.extra, ExpressionExtra.Zzz)) {
+		expr.extra &= ~ExpressionExtra.Zzz;
+	} else {
+		expr.extra |= ExpressionExtra.Zzz;
+	}
+	applyDrunkExpression(client);
+
+	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
+}
+
+
+export function togglePlayerLove(client: IClient, args = '') {
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
+	if (hasFlag(expr.extra, ExpressionExtra.Hearts)) {
+		expr.extra &= ~ExpressionExtra.Hearts;
+	} else {
+		expr.extra |= ExpressionExtra.Hearts;
+	}
+	applyDrunkExpression(client);
+	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
+}
+
+
 export function playerLove(pony: ServerEntity, args = '') {
 	const expr = parseOrCurrentExpression(pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
 	expr.extra |= ExpressionExtra.Hearts;
+	setEntityExpression(pony, expr, DAY, !!pony.exprCancellable);
+}
+
+export function playerDrunk(pony: ServerEntity, args = '') {
+	const expr = parseOrCurrentExpression(pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
+	expr.extra |= ExpressionExtra.Drunk;
 	setEntityExpression(pony, expr, DAY, !!pony.exprCancellable);
 }
 
@@ -336,6 +373,24 @@ export function playerCry(pony: ServerEntity, args = '') {
 	const expr = parseExpression(args) || expression(Eye.Sad, Eye.Sad, Muzzle.Frown);
 	expr.extra = expr.extra | ExpressionExtra.Cry;
 	setEntityExpression(pony, expr, 0);
+}
+
+export function togglePlayerCry(client: IClient, args = '') {
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
+	if (hasFlag(expr.extra, ExpressionExtra.Cry)) {
+		expr.extra &= ~ExpressionExtra.Cry;
+	} else {
+		expr.extra |= ExpressionExtra.Cry;
+
+	}
+	applyDrunkExpression(client);
+	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
+}
+
+export function exprLock(client: IClient) {
+	const lock = client.accountSettings.expressionLock;
+	if (lock === undefined) return true;
+	return !!lock;
 }
 
 const fruitTypes = entities.fruits.map(f => f.type);
@@ -494,6 +549,10 @@ export function useHeldItem(client: IClient) {
 	if (isConfettiGun(hold)) {
 		shootConfetti(client);
 	}
+
+	if (isDrink(hold)) {
+		drinkBeverage(client);
+	}
 }
 
 export function canPerformAction(client: IClient, now?: number) {
@@ -585,6 +644,7 @@ export function sneeze(client: IClient) {
 		sendAction(client.pony, Action.Sneeze);
 		boopEntity(client, getSneezeRect(client.pony), true);
 		client.lastExpressionAction = now + 750;
+		applyDrunkExpression(client);
 	}
 }
 
@@ -594,7 +654,11 @@ export function stand(client: IClient) {
 			cancelEntityExpression(client.pony);
 		}
 
-		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
+		if (isDrunk(getDrunkenness(client))) {
+			updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkStanding));
+		} else {
+			updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
+		}
 	}
 }
 
@@ -625,7 +689,11 @@ function checkSuspiciousSitting(client: IClient) {
 
 export function sit(client: IClient, settings: GameServerSettings) {
 	if (canPerformAction(client) && canSit(client.pony, client.map)) {
-		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
+		if (isDrunk(getDrunkenness(client))) {
+			updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkSitting));
+		} else {
+			updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
+		}
 
 		if (settings.reportSitting) {
 			checkSuspiciousSitting(client);
@@ -640,10 +708,11 @@ export function lie(client: IClient) {
 }
 
 export function fly(client: IClient) {
-	if (canPerformAction(client) && client.pony.canFly && !isPonyFlying(client.pony)) {
+	if (canPerformAction(client) && !isDrunk(getDrunkenness(client)) && client.pony.canFly && !isPonyFlying(client.pony)) {
 		cancelEntityExpression(client.pony);
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyFlying));
 		client.pony.inTheAirDelay = FLY_DELAY;
+		applyDrunkExpression(client);
 	}
 }
 
@@ -653,6 +722,7 @@ export function expressionAction(client: IClient, action: Action) {
 		cancelEntityExpression(client.pony);
 		sendAction(client.pony, action);
 		client.lastExpressionAction = now + 750;
+		applyDrunkExpression(client);
 	}
 }
 
@@ -668,6 +738,21 @@ export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
 		updateEntityOptions(entity, { hold: 0 });
 		delete entity.options.hold;
+	}
+}
+
+export function getDrunkenness({ pony }: IClient) {
+	return pony.options ? pony.options.drunk || 0 : 0;
+}
+
+export function setDrunk(entity: ServerEntity, drunk: number) {
+	updateEntityOptions(entity, { drunk });
+}
+
+export function makeSober(entity: ServerEntity) {
+	if (entity.options && entity.options.drunk) {
+		updateEntityOptions(entity, { drunk: undefined });
+		delete entity.options.drunk;
 	}
 }
 
@@ -868,6 +953,155 @@ export function isConfettiGun(type: number | undefined) {
 	return type !== undefined && includes(confettiGun, type);
 }
 
+const drinkType = [
+	entities.sparklecola1.type,
+	entities.whiskey1.type,
+	entities.bottle1.type,
+	entities.bottle2.type,
+	entities.vodka1.type,
+	entities.evergrain1.type,
+	entities.drinkpink1.type,
+	entities.drapis1.type,
+	entities.lemonade2.type,
+	entities.mug1.type,
+	entities.lemonade1.type,
+	entities.lemonade1held.type,
+	entities.water1.type
+];
+
+export function isDrink(type: number|undefined) {
+	return type !== undefined && includes(drinkType, type);
+}
+
+export function drinkBeverage(client: IClient) {
+	const options = client.pony.options || {};
+	if (!isDrink(options.hold)) {
+		return saySystem(client, 'You cannot drink this item');
+	}
+	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
+	switch (options.hold) {
+		case entities.evergrain1.type:
+			increaseDrunk(client, 5);
+			return unholdItem(client.pony);
+		case entities.vodka1.type:
+		case entities.vodkaTall2.type:
+			increaseDrunk(client, 3);
+			return unholdItem(client.pony);
+		case entities.whiskey1.type:
+		case entities.whiskey1Tall2.type:
+		case entities.whiskey1Tall.type:
+			increaseDrunk(client, 3);
+			return unholdItem(client.pony);
+		case entities.bottle1.type:
+		case entities.bottle2.type:
+		case entities.bottle2Tall.type:
+		case entities.bottle2Tall2.type:
+			increaseDrunk(client);
+			return unholdItem(client.pony);
+		case entities.water1.type:
+			decreasesDrunk(client, 3);
+			return unholdItem(client.pony);
+		default:
+			let drunkLevel = getDrunkenness(client);
+			if (drunkLevel >= 1) {
+				--drunkLevel;
+				decreasesDrunk(client, drunkLevel);
+				drunkAnimation(client);
+			}
+			return unholdItem(client.pony);
+
+	}
+}
+
+
+export function drunkAnimation(client: IClient) {
+	const drunkLevel = getDrunkenness(client);
+	if (isDrunk(drunkLevel) && isPonyStanding(client.pony)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkStanding));
+	} else if (!isDrunk(drunkLevel) && isPonyDrunkStanding(client.pony)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
+	} else if (isDrunk(drunkLevel) && isPonyFlying(client.pony)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkStanding));
+	}
+
+	if (isDrunk(drunkLevel) && isPonySitting(client.pony)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkSitting));
+	} else if (!isDrunk(drunkLevel) && isPonyDrunkSitting(client.pony)) {
+		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
+	}
+}
+
+const DRUNK_MIN_TIME = 200; // 20 seconds
+const DRUNK_MAX_TIME = 400; // 40 seconds
+
+export function decreasesDrunk(client: IClient, level = 1) {
+	if (level <= 0) return makeSober(client.pony);
+	let drunkLevel = getDrunkenness(client);
+	drunkLevel -= level;
+	if (drunkLevel <= 0) {
+		if (client.pony.options) {
+			makeSober(client.pony);
+			setDrunk(client.pony, 0);
+		}
+		client.drunkTimeout = undefined;
+	} else if (client.pony.options) {
+		setDrunk(client.pony, drunkLevel);
+		client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+	}
+	if (drunkLevel < 3) {
+		setEntityExpression(client.pony, undefined, 0);
+	} else if (drunkLevel >= 5 && drunkLevel < 9 ) {
+		const expr = parseOrCurrentExpression(client.pony, '') || expression(Eye.Neutral3, Eye.Neutral3, Muzzle.Smile);
+		if (expr.extra && hasFlag(expr.extra, ExpressionExtra.Drunk)) {
+			expr.extra &= ~ExpressionExtra.Drunk;
+		}
+		if (expr.extra && hasFlag(expr.extra, ExpressionExtra.Blush)) {
+			expr.extra &= ~ExpressionExtra.Blush;
+		}
+		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
+	}
+
+
+	drunkAnimation(client);
+}
+
+export function increaseDrunk(client: IClient, level?: number) {
+	if (level === undefined || level <= 0) return makeSober(client.pony);
+	let drunkLevel = getDrunkenness(client);
+	drunkLevel += level;
+	if (drunkLevel >= MAX_DRUNK) {
+		drunkLevel = MAX_DRUNK;
+	}
+
+	setDrunk(client.pony, drunkLevel);
+	applyDrunkExpression(client);
+	drunkAnimation(client);
+	client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+}
+
+export function applyDrunkExpression(client: IClient) {
+	const drunkLevel = getDrunkenness(client);
+	if (drunkLevel >= 3 && drunkLevel < 5) {
+		const expr = parseOrCurrentExpression(client.pony, '') || expression(Eye.Neutral3, Eye.Neutral3, Muzzle.Smile);
+		expr.extra |= ExpressionExtra.Blush;
+		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
+	} else if (drunkLevel >= 5 && drunkLevel < 9) {
+		const expr = expression(Eye.Neutral4, Eye.Neutral5, Muzzle.SmileOpen);
+		expr.extra |= ExpressionExtra.Blush;
+		expr.extra |= ExpressionExtra.Drunk;
+		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
+	} else if (drunkLevel >= 9) {
+		const expr = expression(Eye.X2, Eye.Neutral5, Muzzle.Oh);
+		if (!hasFlag(expr.extra, ExpressionExtra.Blush)) {
+			expr.extra |= ExpressionExtra.Blush;
+		}
+		if (!hasFlag(expr.extra, ExpressionExtra.Drunk)) {
+			expr.extra |= ExpressionExtra.Drunk;
+		}
+		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
+	}
+}
+
 export function isHiddenBy(a: IClient, b: IClient) {
 	return a.hides.has(b.accountId) || b.hides.has(a.accountId) ||
 		a.permaHides.has(b.accountId) || b.permaHides.has(a.accountId);
@@ -927,16 +1161,16 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			unholdItem(client.pony);
 			break;
 		case Action.Sleep:
-			playerSleep(client.pony);
+			togglePlayerSleep(client);
 			break;
 		case Action.Blush:
 			playerBlush(client.pony);
 			break;
 		case Action.Cry:
-			playerCry(client.pony);
+			togglePlayerCry(client);
 			break;
 		case Action.Love:
-			playerLove(client.pony);
+			togglePlayerLove(client);
 			break;
 		case Action.DropToy:
 			unholdToy(client.pony);

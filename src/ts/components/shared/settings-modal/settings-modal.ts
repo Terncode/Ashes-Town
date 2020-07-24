@@ -178,6 +178,14 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.weatherDetails === undefined) {
 			this.browser.weatherDetails = WeatherDetails.Medium;
 		}
+
+		if (this.browser.talkManipulation === undefined) {
+			this.browser.talkManipulation = true;
+		}
+
+		if (this.browser.screenEffects === undefined) {
+			this.browser.screenEffects = true;
+		}
 	}
 	export() {
 		const account = { ...this.account, actions: undefined };

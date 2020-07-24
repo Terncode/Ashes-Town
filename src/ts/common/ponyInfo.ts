@@ -534,7 +534,7 @@ export function toPaletteGeneric<T>(
 		backMane: toSet(info.backMane, mergedBackManes),
 		tail: toSet(info.tail, sprites.tails[0]),
 		facialHair: toSet(info.facialHair, mergedFacialHair),
-		masks: toSet(info.masks, mergedMasks),
+		masks: toSetExtra(info.masks, mergedMasks),
 
 		headAccessory: toSet(info.headAccessory, mergedHeadAccessories),
 		earAccessory: toSet(info.earAccessory, mergedEarAccessories),

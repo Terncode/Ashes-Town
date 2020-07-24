@@ -2110,18 +2110,19 @@ export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14
 export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 0, mixPickable(24, 44));
 
 //drinks
-export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 51));
-export const whiskey1 = collectable(n('whiskey1'), sprites.drinks_whiskey1, 0, mixPickable(30, 49));
-export const bottle1 = collectable(n('bottle1'), sprites.drinks_green1, 0, mixPickable(30, 49));
-export const bottle2 = collectable(n('bottle2'), sprites.drinks_brown1, 0, mixPickable(30, 49));
-export const vodka1 = collectable(n('vodka1'), sprites.drinks_vodka1, 0, mixPickable(30, 53));
-export const drinkpink1 = collectable(n('drinkpink1'), sprites.drinks_pink1, 0, mixPickable(30, 52));
-export const drapis1 = collectable(n('drapis1'), sprites.drinks_beer1, 0, mixPickable(30, 51));
-export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50));
-export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade2, 0, mixPickable(30, 52));
-export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 44));
-export const lemonade1 = doodad(n('lemonade1'), sprites.food_lemonade1, 2, 7, 0);
-export const lemonade1held = collectable(n('lemonade1held'), sprites.food_lemonade1, 0, mixPickable(31, 47));
+export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
+export const whiskey1 = collectable(n('whiskey1'), sprites.drinks_whiskey1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle1 = collectable(n('bottle1'), sprites.drinks_green1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle2 = collectable(n('bottle2'), sprites.drinks_brown1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const vodka1 = collectable(n('vodka1'), sprites.drinks_vodka1, 0, mixPickable(30, 53), mixFlags(EntityFlags.Usable));
+export const drinkpink1 = collectable(n('drinkpink1'), sprites.drinks_pink1, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
+export const drapis1 = collectable(n('drapis1'), sprites.drinks_beer1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
+export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade2, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
+export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 44), mixFlags(EntityFlags.Usable));
+export const lemonade1 = doodad(n('lemonade1'), sprites.food_lemonade1, 2, 7, 0, mixFlags(EntityFlags.Usable));
+export const lemonade1held = collectable(n('lemonade1held'), sprites.food_lemonade1, 0, mixPickable(31, 47), mixFlags(EntityFlags.Usable));
+export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
+export const water1 = collectable(n('water1'), sprites.drinks2_water, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 
 export const bowlsparklecola1 = collectable(n('bowlsparklecola1'), sprites.drinks_bowl_sparklecola1, 0, mixPickable(23, 45));
 export const bowlwhiskey1 = collectable(n('bowlwhiskey1'), sprites.drinks_bowl_whiskey1, 0, mixPickable(23, 45));
@@ -3733,6 +3734,7 @@ export const edibles = [
 	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
 	{ type: lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
+	{ type: water1.type, text: 'Water', textMobile: 'Bottled water' },
 	{ type: sgushenka.type, text: 'Condensed Milk', textMobile: 'Condensed Milk' },
 	{ type: mre1.type, text: 'MRE', textMobile: 'MRE' },
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },

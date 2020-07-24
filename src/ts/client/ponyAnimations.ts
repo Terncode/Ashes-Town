@@ -607,6 +607,20 @@ export const kissToTrot = createBodyAnimation('kiss-to-trot-body', 24, false, [
 	[1, 1, 0, 0, 17, 9, 17, 9]
 ]);
 
+export const drunk = createBodyAnimation('drunk', 24, true, [
+	...repeat(13, [1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]),
+	...repeat(10, [1, 1, 0, 0, 29, 29, 21, 21, 1, 0, 0, 0, -1, 0, -1, 0, 2, 0, 2]),
+	...repeat(13, [1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]),
+	...repeat(10, [1, 1, 0, 0, 26, 26, 18, 18, -1, 0, 0, 0, -1, -1, -1, -1, 1, 0, 1])
+]);
+
+export const drunkSit = createBodyAnimation('drunkSit', 24, true, [
+	...repeat(13, [9, 1, 2, 2, 34, 34, 26, 26]),
+	...repeat(10, [9, 1, 2, 2, 39, 39, 26, 26, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]),
+	...repeat(13, [9, 1, 2, 2, 34, 34, 26, 26]),
+	...repeat(10, [9, 1, 2, 2, 32, 32, 25, 25, 1, 0, 0, 0, 0, -1, 0, -1, -1, 0, -1])
+], [ ...repeat(46, [0, 6])]);
+
 export const flyAnims = [undefined, fly, fly, fly, flyBug, kissFlyBody, kissFlyBugBody];
 export const flyUpAnims = [undefined, flyUp, flyUp, flyUp, flyUpBug];
 export const flyDownAnims = [undefined, flyDown, flyDown, flyDown, flyDownBug];
@@ -615,7 +629,7 @@ export const animations = [
 	stand, trot, boop, boopSit, boopLie, boopSwim, boopFly, boopFlyBug, sit, sitDown, standUp, lie, lieDown, sitUp,
 	fly, flyBug, flyUp, flyUpBug, flyDown, flyDownBug, sitToTrot, lieToTrot, flyToTrot, flyToTrotBug,
 	swim, trotToSwim, swimToTrot, flyToSwim, swimToFly, kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody,
-	kissSitBody, kissSwimBody, kissToTrot
+	kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit
 ];
 
 export const sitDownUp = mergeAnimations('sit', 24, false, [...repeat(12, stand), sitDown, ...repeat(12, sit), standUp]);

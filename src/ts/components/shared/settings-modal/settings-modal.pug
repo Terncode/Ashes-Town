@@ -50,6 +50,11 @@
 						| {{weatherDetailsText}}
 				.form-group
 					custom-checkbox(
+						[(checked)]="browser.screenEffects"
+						help="Drunk effect and other drugs effect.")
+						| Screen effects
+				.form-group
+					custom-checkbox(
 						[(checked)]="browser.brightNight"
 						help="Increases brightness of the game at night and in dark areas")
 						| Brighter darkness
@@ -87,6 +92,12 @@
 						help="Don't show any whispers from players who are not on your friends list")
 						| Only allow whispers from friends
 					.form-group
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.talkManipulation"
+						help="This will change your messages if you are drunk of have other effects on you")
+						| Talk manipulation
+						
 				.form-group
 					label#chatlog-opacity-label Timestamp
 					div

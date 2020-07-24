@@ -24,7 +24,7 @@ export function decodeExpression(value: number): Expression | undefined {
 	const right = (value >> 10) & 0x1f;
 	const leftIris = (value >> 15) & 0xf;
 	const rightIris = (value >> 19) & 0xf;
-	const extra = (value >> 23) & 0x1f;
+	const extra = (value >> 23) & 0x3F;
 
 	return { muzzle, left, right, leftIris, rightIris, extra };
 }

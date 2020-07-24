@@ -436,6 +436,7 @@ export interface CharacterState {
 	confetti?: number;
 	flags?: CharacterStateFlags;
 	hold?: string;
+	drunk?: number;
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {

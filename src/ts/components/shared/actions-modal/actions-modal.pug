@@ -89,6 +89,8 @@
 
 		tab(title="Options" [icon]="optionsIcon")
 			div(*tabContent)
+				.form-group
+					custom-checkbox([(checked)]="canSetExpressionOnEffect" help="Locks setting your expression while you have effect on you") Lock expression on effect
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="resetToDefault()")
 					| Reset to default actions
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="clearActionBar()")

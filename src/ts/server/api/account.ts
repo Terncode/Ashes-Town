@@ -134,6 +134,10 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 		if (settings.hidden !== undefined) {
 			fixed.hidden = !!settings.hidden;
 		}
+
+		if (settings.expressionLock !== undefined) {
+			fixed.expressionLock = !!settings.expressionLock;
+		}
 	}
 
 	return fixed;

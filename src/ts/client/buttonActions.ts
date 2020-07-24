@@ -25,7 +25,7 @@ import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect, addRects, centerPoint } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
-import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying } from '../common/entityUtils';
+import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
 import { apple2, createAnEntity, } from '../common/entities';
 import { fakePaletteManager } from '../common/mixins';
@@ -159,6 +159,7 @@ const commandActions = [
 	commandButtonAction('/eggs', '🥚'),
 	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
+	commandButtonAction('/drink', '🍺'),
 ];
 
 const additionalActionsActions = [
@@ -473,17 +474,30 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				break;
 			}
 			case 'command': {
-				const buffer = drawCanvasCached(`command:${action.icon}`, batch => {
-					const bounds = rect(0, 0, 15, 15);
-					const options = { palette, emojiPalette };
-					drawTextAligned(batch, action.icon, fontPal, BLACK, bounds, HAlign.Center, VAlign.Middle, options);
-				});
+				if (action.icon === '🍺') {
+					const palette = mockPaletteManager.addArray(sprites.drinks_whiskey1.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.drinks_whiskey1.color, WHITE, palette, 4, 2);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else {
+					const buffer = drawCanvasCached(`command:${action.icon}`, batch => {
+						const bounds = rect(0, 0, 15, 15);
+						const options = { palette, emojiPalette };
+						drawTextAligned(batch, action.icon, fontPal, BLACK, bounds, HAlign.Center, VAlign.Middle, options);
+					});
 
-				context.fillStyle = ACTION_COMMAND_BG;
-				context.fillRect(0, 0, canvas.width, canvas.height);
-				context.scale(scale, scale);
-				context.drawImage(buffer, -0.5, 0.5);
-				break;
+					context.fillStyle = ACTION_COMMAND_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, -0.5, 0.5);
+					break;
+				}
 			}
 			case 'action': {
 				let buffer: HTMLCanvasElement;
@@ -735,9 +749,9 @@ function getUpDrawFunc(game: PonyTownGame) {
 	if (player) {
 		if (isPonyLying(player)) {
 			return 'sit';
-		} else if (isPonySitting(player)) {
+		} else if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			return 'stand';
-		} else if (isPonyStanding(player) && canPonyFly(player, game.map)) {
+		} else if (isPonyStanding(player) && canPonyFly(player, game.map) && !isPonyDrunk(player)) {
 			return 'fly';
 		}
 	}
@@ -749,9 +763,9 @@ function getDownDrawFunc(game: PonyTownGame) {
 	const player = game.player;
 
 	if (player) {
-		if (isPonySitting(player)) {
+		if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			return 'lie';
-		} else if (isPonyStanding(player)) {
+		} else if (isPonyStanding(player) || isPonyDrunkStanding(player)) {
 			return 'sit';
 		} else if (isPonyFlying(player)) {
 			return 'stand';

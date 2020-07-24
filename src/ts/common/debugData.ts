@@ -1,6 +1,6 @@
 import { MessageType } from './interfaces';
 
-export const sampleMessages: { name: string; message: string; id?: number; type?: MessageType; isPersonal?: boolean; }[] = [];
+export const sampleMessages: { name: string; message: string; id?: number; type?: MessageType; isPersonal?: boolean; isBroadcast?: boolean; }[] = [];
 
 if (DEVELOPMENT) {
 	sampleMessages.push(
@@ -31,6 +31,7 @@ if (DEVELOPMENT) {
 			message: '/help - show help\n/roll [[min-]max] - randomize a number\n/s - say\n/p - party chat\n/t - thinking baloon',
 			name: '', type: MessageType.System,
 		},
+		{ name: 'system', message: 'Broadcast... Should be visible in every chat-log tab', type: MessageType.System, isBroadcast: true },
 		{ name: 'Molley', message: 'Some admin message here', type: MessageType.Admin },
 		{ name: 'Dolleyert', message: 'Some moderator message here', type: MessageType.Mod },
 		{ name: '', message: 'The server will restart soon', type: MessageType.Announcement },
