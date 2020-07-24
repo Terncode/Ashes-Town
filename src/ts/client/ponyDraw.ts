@@ -2,7 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point } from '../common/utils';
@@ -588,6 +588,26 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 
 
+	if (!hasGun) {
+		drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+		if (gun !== undefined && hasGun) {
+			drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
+		} else if (hasGun) {
+			drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
+		}
+
+		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+		// wings
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+
+		if (swimming) {
+			batch.clearCrop();
+		}
+	}
+
 	batch.save();
 	batch.multiplyTransform(headTransform);
 
@@ -691,7 +711,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.extraAccessoriesBehind, info.extraAccessory, extraX, extraY, WHITE);
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY);
+	const maskType = info.masks ? info.masks.type : -1;
+	const masksThatDoNotCoverMouth = [6, 7, 16];
+	let shouldDrawMouthAfterGun = true;
+
+	if (maskType !== -1 && !masksThatDoNotCoverMouth.includes(maskType)) {
+		shouldDrawMouthAfterGun = false;
+	}
+
+	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY, !hasGun || !shouldDrawMouthAfterGun);
 	drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	if (toy !== undefined) {
@@ -706,22 +734,36 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	batch.restore();
 
-	drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-	if (gun !== undefined && hasGun) {
-		drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
-	} else if (hasGun) {
-		drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
-	}
+	if (hasGun) {
+		drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		if (gun !== undefined && hasGun) {
+			drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
+		} else if (hasGun) {
+			drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
+		}
 
-	drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
-	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
-	if (swimming) {
-		batch.clearCrop();
-	}
-	if (swimming) {
+		if (swimming) {
+			batch.clearCrop();
+			const increasedWidth = 70;
+			batch.crop(-increasedWidth / 2, headCropY, cropW + increasedWidth, cropH);
+		}
+
+		if (shouldDrawMouthAfterGun) {
+			batch.save();
+			batch.multiplyTransform(headTransform);
+			const { holding, expression } = state;
+			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, headFrame.headX, headFrame.headY);
+			batch.restore();
+		}
+		if (swimming) {
+			batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
+		}
+	} else if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
 	}
 }
@@ -729,7 +771,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 export function drawHead(
 	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
-	options: Options, flip: boolean, maneOffsetY: number,
+	options: Options, flip: boolean, maneOffsetY: number, shouldDrawMouth = true
 ) {
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
@@ -818,25 +860,8 @@ export function drawHead(
 			// }
 		}
 	}
-
-	if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
-		const muzzle = getMouthFrame(!(!holding || (holding && holding.type === nightvisionAdmin.type)), expression, headFrame.mouth, info.muzzle, animationProperties);
-		const noses = at(sprites.noses, muzzle);
-		const nose = att(noses, info.nose && info.nose.type)![0];
-
-		nose.mouth && batch.drawSprite(nose.mouth, WHITE, info.defaultPalette, x, y);
-
-		if (holding !== undefined && holding.draw !== undefined) {
-			holding.x = toWorldX(x + toInt(holding.pickableX));
-			holding.y = toWorldY(y + toInt(holding.pickableY));
-			holding.draw(batch, holdingDrawOptions);
-		}
-
-		drawSet(batch, noses, info.nose, x, y, WHITE);
-
-		if (info.fangs && nose.fangs) {
-			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
-		}
+	if (shouldDrawMouth) {
+		drawMouth(batch, info, options, holding, expression, headFrame, animationProperties, x, y);
 	}
 
 	if (draw(options, NoDraw.Front2)) {
@@ -897,6 +922,32 @@ export function drawHead(
 
 	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	}
+}
+
+function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity | undefined,
+	expression: Expression | undefined, headFrame: HeadAnimationFrame, animationProperties: HeadAnimationProperties, x: number, y: number) {
+		if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
+		const muzzle = getMouthFrame(!(!holding || (holding && holding.type === nightvisionAdmin.type)), expression, headFrame.mouth, info.muzzle, animationProperties);
+		const noses = at(sprites.noses, muzzle);
+		const nose = att(noses, info.nose && info.nose.type)![0];
+		nose.mouth && batch.drawSprite(nose.mouth, WHITE, info.defaultPalette, x, y);
+
+		drawHoldItem(batch, holding, x, y);
+
+		drawSet(batch, noses, info.nose, x, y, WHITE);
+
+		if (info.fangs && nose.fangs) {
+			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
+		}
+	}
+}
+
+function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: number) {
+	if (holding !== undefined && holding.draw !== undefined) {
+		holding.x = toWorldX(x + toInt(holding.pickableX));
+		holding.y = toWorldY(y + toInt(holding.pickableY));
+		holding.draw(batch, holdingDrawOptions);
 	}
 }
 
