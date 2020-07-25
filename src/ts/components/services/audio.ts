@@ -206,11 +206,9 @@ export class Audio {
 		this.initAmbientTrack(season, holiday, map, weather);
 	}
 	initMusicTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		console.log('MusicTracks', getMusicTracks(season, holiday, map, weather))
 		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map, weather));
 	}
 	initAmbientTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		console.log('AmbientTracks',getAmbientTracks(season, holiday, map, weather))
 		this._ambientPlayer.initTracks(getAmbientTracks(season, holiday, map, weather));
 	}
 	playRandomTrackAll() {
