@@ -748,7 +748,7 @@ export class PonyTownGame implements Game {
 				});
 				this.input.onPressed(Key.KEY_Y, () => {
 					this.audio.initAmbientTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-					this.audio.musicPlayer.playRandomTrack();
+					this.audio.ambientPlayer.playRandomTrack();
 				});
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
