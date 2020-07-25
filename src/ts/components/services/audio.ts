@@ -387,7 +387,7 @@ export class TrackPlayer {
 			(this.handlingOnEnd !== id || this.handlingOnEndAt < performance.now())
 		) {
 			this.handlingOnEnd = id;
-			this.handlingOnEndAt = performance.now();
+			this.handlingOnEndAt = performance.now() + 500;
 
 			if (this.volume && this.playing) {
 				this.playRandomTrack();
