@@ -46,13 +46,21 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get scale() {
 		return this.game.scale;
 	}
-	get volume() {
-		return this.game.volume;
+	get musicVolume() {
+		return this.game.musicVolume;
 	}
-	set volume(value: number) {
-		this.settingsService.browser.volume = value;
+	set musicVolume(value: number) {
+		this.settingsService.browser.musicVolume = value;
 		this.settingsService.saveBrowserSettings();
-		this.audio.setVolume(value);
+		this.audio.musicPlayer.setVolume(value);
+	}
+	get ambientVolume() {
+		return this.game.ambientVolume;
+	}
+	set ambientVolume(value: number) {
+		this.settingsService.browser.ambientVolume = value;
+		this.settingsService.saveBrowserSettings();
+		this.audio.ambientPlayer.setVolume(value);
 	}
 	get server() {
 		return this.gameService.server && this.gameService.server.name || '';
@@ -60,11 +68,17 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get settings() {
 		return this.model.account && this.model.account.settings || {};
 	}
-	get track() {
-		return this.game.audio.trackName;
+	get musicTrack() {
+		return this.game.audio.musicPlayer.trackName;
 	}
-	get volumeIcon() {
-		return this.volume === 0 ? faVolumeOff : (this.volume < 50 ? faVolumeDown : faVolumeUp);
+	get ambientTrack() {
+		return this.game.audio.ambientPlayer.trackName;
+	}
+	get musicVolumeIcon() {
+		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
+	}
+	get ambientVolumeIcon() {
+		return this.ambientVolume === 0 ? faVolumeOff : (this.ambientVolume < 50 ? faVolumeDown : faVolumeUp);
 	}
 	get isMod() {
 		return this.model.isMod;
@@ -88,14 +102,23 @@ export class SettingsBox implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	toggleVolume() {
-		this.volume = this.volume === 0 ? 50 : 0;
+	toggleMusicVolume() {
+		this.musicVolume = this.musicVolume === 0 ? 50 : 0;
 	}
-	volumeStarted() {
-		this.game.audio.forcePlay();
+	toggleAmbientVolume() {
+		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
 	}
-	nextTrack() {
-		this.game.audio.playRandomTrack();
+	musicVolumeStarted() {
+		this.game.audio.musicPlayer.forcePlay();
+	}
+	ambientVolumeStarted() {
+		this.game.audio.ambientPlayer.forcePlay();
+	}
+	nextMusicTrack() {
+		this.game.audio.musicPlayer.playRandomTrack();
+	}
+	nextAmbientTrack() {
+		this.game.audio.ambientPlayer.playRandomTrack();
 	}
 	leave() {
 		this.gameService.leave('From settings dropdown');

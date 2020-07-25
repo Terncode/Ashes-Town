@@ -26,15 +26,26 @@ ng-template(#actionsModal)
 				button.btn.btn-xs.btn-outline-secondary.ml-2((click)="zoomIn()" aria-label="Zoom in")
 					fa-icon([icon]="plusIcon" [fixedWidth]="true")
 			.dropdown-item.dropdown-item-static.mb-1
-				a((click)="toggleVolume()" title="Toggle sound")
-					fa-icon([icon]="volumeIcon" [fixedWidth]="true")
-					//.flex-grow-1 Volume
-				slider-bar([(value)]="volume" [step]="1" (started)="volumeStarted()")
-				.text-muted.text-right(*ngIf="track" style="margin-top: -5px;")
+				a.d-block Music 
+				a((click)="toggleMusicVolume()" title="Toggle sound")
+					fa-icon([icon]="musicVolumeIcon" [fixedWidth]="true")
+				slider-bar([(value)]="musicVolume" [step]="1" (started)="musicVolumeStarted()")
+				.text-muted.text-right(*ngIf="musicTrack" style="margin-top: -5px;")
 					small
-						| playing: #[b {{track}}]
-						a.text-muted.ml-1((click)="nextTrack()" title="Next track")
+						| playing: #[b {{musicTrack}}]
+						a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
 							fa-icon([icon]="forwardIcon" [fixedWidth]="true")
+			.dropdown-item.dropdown-item-static.mb-1
+				a.d-block Ambient volume
+				a((click)="toggleAmbientVolume()" title="Toggle sound")
+					fa-icon([icon]="ambientVolumeIcon" [fixedWidth]="true")
+				slider-bar([(value)]="ambientVolume" [step]="1" (started)="ambientVolumeStarted()")
+				.text-muted.text-right(*ngIf="ambientTrack" style="margin-top: -5px;")
+					//- small
+					//- 	| playing: #[b {{ambientTrack}}]
+					//- 	a.text-muted.ml-1((click)="nextAmbientTrack()" title="Next track")
+					//- 		fa-icon([icon]="forwardIcon" [fixedWidth]="true")
+							
 			a.dropdown-item((click)="unhideAllHiddenPlayers()").mb-1
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")
 				| Unhide players (temporary)
