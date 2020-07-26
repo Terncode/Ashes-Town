@@ -62,6 +62,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, weather:
 				'cave-tunnel',
 			];
 		case MapType.Stable:
+			return [];
 			/*return [
 				'stable-ambient',
 			];
