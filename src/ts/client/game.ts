@@ -337,10 +337,10 @@ export class PonyTownGame implements Game {
 		}
 	}
 	get musicVolume() {
-		return this.settings.browser.musicVolume || 0;
+		return this.settings.browser.musicVolume === undefined ? 50 : this.settings.browser.musicVolume;
 	}
 	get ambientVolume() {
-		return this.settings.browser.ambientVolume || 0;
+		return this.settings.browser.ambientVolume === undefined ? 50 : this.settings.browser.ambientVolume;
 	}
 	get disableLighting() {
 		if (this.settings.browser.graphicsQuality === GraphicsQuality.Low) {
