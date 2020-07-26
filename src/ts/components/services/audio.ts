@@ -245,6 +245,9 @@ export class TrackPlayer {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
 	initTracks(tracks: string[]) {
+		if (tracks.length === 1) {
+			tracks.push(tracks[0]);
+		}
 		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
 		if (this.tracks.length === 0) {
 			this.stopInstance(this.instance);
@@ -322,9 +325,6 @@ export class TrackPlayer {
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
 			;
-		} else {
-			this.stopInstance(this.instance);
-			this.instance = this.playTrack(this.tracks[0]);
 		}
 		if (MapType.House || MapType.Saloon) {
 			this.loops = 0;
