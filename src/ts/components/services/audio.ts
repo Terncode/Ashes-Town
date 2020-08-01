@@ -10,7 +10,7 @@ interface Track {
 	howl?: Howl;
 }
 
-function getMusicTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+function getMusicTracks(season: Season, holiday: Holiday, map: MapType, /*weather: Weather*/) {
 	switch (map) {
 		case MapType.Island:
 			return [
@@ -82,7 +82,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, weather:
 			];
 		default:
 			return [
-				...(weather === Weather.None ? [
+				//...(weather === Weather.None ? [
 					'theme',
 					'wanderer',
 					'wastelands',
@@ -104,7 +104,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, weather:
 						'ghost',
 						'pumpkin',
 					] : []),
-				] : []),
+				//] : []),
 				/*...(weather === Weather.Rain ? [
 					'wastelands',
 				] : []),
@@ -203,11 +203,11 @@ export class Audio {
 		// tracks.push(...duplicateTracks);
 		// tracks.push(...duplicateTracks);
 
-		this.initMusicTrack(season, holiday, map, weather);
+		this.initMusicTrack(season, holiday, map/*, weather*/);
 		this.initAmbientTrack(season, holiday, map, weather);
 	}
-	initMusicTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map, weather));
+	initMusicTrack(season: Season, holiday: Holiday, map: MapType/*, weather: Weather*/) {
+		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map/*, weather*/));
 	}
 	initAmbientTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
 		this._ambientPlayer.initTracks(getAmbientTracks(season, holiday, map, weather));
