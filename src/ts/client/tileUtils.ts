@@ -275,8 +275,7 @@ export function drawTiles(
 				if (DEVELOPMENT && !tileSet.sprites[tileSpriteIndex]) {
 					console.error('Missing sprite', tileSetIndex, tileSpriteIndex);
 				}
-
-				batch.drawSprite(tileSet.sprites[tileSpriteIndex], WHITE, tileSet.palette, rx, ry);
+				batch.drawSprite(tileSet.sprites[tileSpriteIndex], WHITE, tileSet.palette, rx, ry, undefined, options.ghosting);
 			}
 		}
 	}
@@ -399,7 +398,7 @@ export function drawTilesNew(
 				const baseY = (region.y * REGION_SIZE) | 0;
 
 				if (getTileNormal(region.tiles, baseX, baseY, x, y, map, TileType.None) === TileType.Grass) {
-					batch.drawSprite(grass.sprites[tileOffset], WHITE, grass.palette, rx * tileWidth, ry * tileHeight);
+					batch.drawSprite(grass.sprites[tileOffset], WHITE, grass.palette, rx * tileWidth, ry * tileHeight, undefined, options.ghosting);
 				}
 			}
 		}

@@ -28,7 +28,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
 } from './serverMap';
-import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK } from '../common/constants';
+import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK, MAX_GHOSTING } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -38,6 +38,7 @@ import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap
 // import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
+import { updateEntityOptions } from './entityUtils';
 
 export interface CommandContext {
 	world: World;
@@ -813,24 +814,46 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				party.invite(client, e.client!);
 			}
 		}),
-		DEVELOPMENT && command(['drunk'], '/drunk <level> - makes you drunk', '' , ({ }, client, message) => {
-			const drunkLevel = parseInt(message, 16);
-			if (isNaN(drunkLevel)) return saySystem(client, 'Not a number');
-			if (drunkLevel < 0) {
-				return saySystem(client, 'Number cannot be negative');
-			} else if (drunkLevel >= MAX_DRUNK) {
-				return saySystem(client, `Number cannot be greater than ${MAX_DRUNK}`);
+
+		DEVELOPMENT && command(['effect'], '/effect <name/clear> <number> - gives you mentioned effect', '', ({}, client, message) => {
+			const args = message.split(' ');
+			const effectLevel = parseInt(args[1], 10);
+			if (isNaN(effectLevel)) return saySystem(client, 'Not a number');
+			if (effectLevel < 0) saySystem(client, 'Number cannot be negative');
+			const bigNumber = 'Number cannot be greater than ';
+			switch (args[0].toLowerCase()) {
+				case 'drunk':
+					if (effectLevel > MAX_DRUNK) {
+						return saySystem(client, `${bigNumber}${MAX_DRUNK}`);
+					}
+					client.drunkTimeout = 60;
+					setDrunk(client.pony, effectLevel);
+					applyDrunkExpression(client);
+					drunkAnimation(client);
+				break;
+				case 'ghosting':
+					if (effectLevel > MAX_GHOSTING) {
+						return saySystem(client, `${bigNumber}${MAX_GHOSTING}`);
+					}
+					updateEntityOptions(client.pony, { ghosting : effectLevel }); // TODO: Replace with something else like in playerUtils
+				break;
+				case 'clear':
+					makeSober(client.pony);
+					client.drunkTimeout = undefined;
+					drunkAnimation(client);
+
+					if (client.pony.options && client.pony.options.ghosting) { // TODO: move to playerUtils
+						updateEntityOptions(client.pony, { drunk: undefined });
+						delete client.pony.options.ghosting;
+					}
+
+					saySystem(client, `Effects has been cleared!`);
+				break;
+				default:
+				saySystem(client, `Effect ${args[0]} does not exit!`);
 			}
-			client.drunkTimeout = 60;
-			setDrunk(client.pony, drunkLevel);
-			applyDrunkExpression(client);
-			drunkAnimation(client);
 		}),
-		DEVELOPMENT && command(['sober'], '/sober - makes you sober', '' , ({ }, client) => {
-			makeSober(client.pony);
-			client.drunkTimeout = undefined;
-			drunkAnimation(client);
-		}),
+
 		DEVELOPMENT && command(['lagspike'], '/lagspike - lags the entire server for shot amount of time', 'superadmin' , ({ }, _) => {
 		let now = performance.now();
 		let counter = 0;

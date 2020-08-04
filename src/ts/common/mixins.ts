@@ -840,7 +840,7 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 				const x = toScreenX(this.x + (this.ox || 0)) - dx;
 				const y = toScreenYWithZ(this.y + (this.oy || 0), this.z) - dy;
 				const color = shadowColor === undefined ? options.shadowColor : shadowColor;
-				sprite.shadow && batch.drawSprite(sprite.shadow, color, defaultPalette, x, y);
+				sprite.shadow && batch.drawSprite(sprite.shadow, color, defaultPalette, x, y, undefined, options.ghosting);
 			};
 		}
 	};

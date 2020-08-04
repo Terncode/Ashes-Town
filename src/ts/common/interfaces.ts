@@ -134,7 +134,7 @@ export interface PaletteSpriteBatch extends SpriteBatchCommons {
 		type: number, color: number, palette: Palette | undefined,
 		sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number
 	): void;
-	drawSprite(sprite: Sprite, color: number, palette: Palette | undefined, x: number, y: number): void;
+	drawSprite(sprite: Sprite, color: number, palette: Palette | undefined, x: number, y: number, isFlipped?: boolean, alpha?: number): void;
 	patchBatchDepth(batch: Batch): void;
 }
 
@@ -659,6 +659,7 @@ export interface Pony extends Entity {
 	lastBoopSplash: number;
 
 	drunk?: number;
+	ghosting?: number;
 }
 
 export interface Region {
@@ -872,6 +873,7 @@ export interface PonyOptions {
 	hold?: number;
 	toy?: number;
 	drunk?: number;
+	ghosting?: number;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -1853,6 +1855,7 @@ export interface DrawOptions {
 	season: Season;
 	useDepthBuffer: boolean;
 	variant: Variant;
+	ghosting?: number;
 	error: (message: string) => void;
 }
 

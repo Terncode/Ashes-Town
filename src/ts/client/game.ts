@@ -13,7 +13,7 @@ import {
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
 	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND, TILE_CHANGE_RANGE, MINUTE, PONY_TYPE,
-	REGION_SIZE, tileWidth, tileHeight
+	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
@@ -41,7 +41,7 @@ import { version, isMobile } from './data';
 import { Game } from './gameLoop';
 import { Audio } from '../components/services/audio';
 import { getPixelRatio } from './canvasUtils';
-import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent } from '../common/color';
+import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
 import { nom } from './ponyAnimations';
 import { InputManager } from './input/inputManager';
 import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ } from '../common/positionUtils';
@@ -278,6 +278,7 @@ export class PonyTownGame implements Game {
 	private lastFps = performance.now();
 	private frames = 0;
 	private drawFps = 0;
+	private clearCanvas = false;
 	private lastCanvasRatio = 0;
 	private extraStats = '';
 	private timingsText = '';
@@ -334,6 +335,9 @@ export class PonyTownGame implements Game {
 			attachDebugMethod('setScale', (x: number) => this.setScale(x));
 			attachDebugMethod('game', this);
 		}
+	}
+	get isConnected() {
+		return !(!this.socket || !this.socket.isConnected);
 	}
 	get volume() {
 		return this.settings.browser.volume || 0;
@@ -1293,6 +1297,7 @@ export class PonyTownGame implements Game {
 				friend.actualName = filterEntityName(this, friend.name, friend.nameBad) || '';
 			}
 		}
+		this.forceClear();
 	}
 	setPlayer(player: Pony) {
 		this.player = player;
@@ -1304,6 +1309,7 @@ export class PonyTownGame implements Game {
 		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.playOrSwitchToRandomTrack();
 		this.updateTileSets();
+		this.forceClear();
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.map.type);
@@ -1333,6 +1339,19 @@ export class PonyTownGame implements Game {
 			this.drawFps = this.frames * 1000 / (now - this.lastFps);
 			this.frames = 0;
 			this.lastFps = now;
+		}
+
+
+		let ghosting: number | undefined = undefined;
+//		let ghostingPercent: number | undefined = undefined;
+		if (this.isConnected && this.settings.browser.screenEffects && this.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.player && this.player.ghosting && this.player.ghosting > 0) {
+			const minTransparency = 0.05;
+			const maxTransparency = 0.20;
+			ghosting = maxTransparency + minTransparency - (((this.player.ghosting - 1) * (maxTransparency - minTransparency) / (MAX_GHOSTING - 1)) + minTransparency);
+			const expectedFps = 60;
+			const clampedFps = clamp(this.drawFps, 5 , 240);
+			ghosting = clamp(0 + (ghosting / (clampedFps / expectedFps)), 0.045, maxTransparency );
+//			ghostingPercent = this.player.ghosting / MAX_GHOSTING;
 		}
 
 		this.weatherHandler.tick(now - this.lastDraw);
@@ -1369,8 +1388,13 @@ export class PonyTownGame implements Game {
 			default:
 				lightColor = getLightColor(this.lightData, this.time);
 				shadowColor = getShadowColor(this.lightData, this.time);
-		}
+			}
 
+			if (ghosting) {
+				const hsva = colorToHSVA(shadowColor);
+				hsva.a *= 0.10;
+				shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
+			}
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);
@@ -1392,6 +1416,7 @@ export class PonyTownGame implements Game {
 		drawOptions.shadowColor = shadowColor;
 		drawOptions.drawHidden = this.mod;
 		drawOptions.season = this.season;
+		drawOptions.ghosting = ghosting || undefined;
 
 		if (DEVELOPMENT) {
 			drawOptions.debug = this.debug;
@@ -1481,7 +1506,9 @@ export class PonyTownGame implements Game {
 			TIMING && timeStart('color -> framebuffer');
 			bindFrameBuffer(gl, frameBuffer!);
 			gl.viewport(0, 0, frameBuffer!.width, frameBuffer!.height); // clearing the whole surface is preferable for most GPUs
-			gl.clear(clearMask);
+			if (!ghosting || this.clearCanvas || !this.isConnected) {
+				gl.clear(clearMask);
+			}
 			gl.viewport(0, 0, width, height);
 			this.drawMap(this.webgl, this.map, this.viewMatrix, mapDrawingColor, drawOptions);
 			gl.depthMask(false);
@@ -1577,7 +1604,7 @@ export class PonyTownGame implements Game {
 				paletteBatch, this.map.entitiesWithChat, this.camera, this.mod, palettes, this.hidePublicChat);
 		}
 
-		if (!this.socket || !this.socket.isConnected) {
+		if (!this.isConnected) {
 			this.drawMessage(this.webgl, 'Connecting...');
 		} else if (!this.loaded) {
 			if (this.placeInQueue) {
@@ -1585,7 +1612,7 @@ export class PonyTownGame implements Game {
 			} else {
 				this.drawMessage(this.webgl, 'Loading...');
 			}
-		} else if ((performance.now() - this.socket.lastPacket) > CONNECTION_ISSUE_TIMEOUT) {
+		} else if (this.socket && (performance.now() - this.socket.lastPacket) > CONNECTION_ISSUE_TIMEOUT) {
 			// this.drawMessage('Connection issues...');
 		}
 
@@ -1807,6 +1834,7 @@ export class PonyTownGame implements Game {
 				paletteBatch.end();
 			}
 		}
+		this.clearCanvas = false;
 		TIMING && timeEnd();
 	}
 	private updateCameraShift() {
@@ -1974,6 +2002,10 @@ export class PonyTownGame implements Game {
 	saveDebug() {
 		this.storage.setJSON('debug', this.debug);
 	}
+	forceClear() {
+		this.clearCanvas = true;
+	}
+
 	private updateStatsText() {
 		const { gl, spriteBatch, paletteBatch } = this.webgl!;
 

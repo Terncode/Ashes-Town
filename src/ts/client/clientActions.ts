@@ -80,6 +80,7 @@ export class ClientActions implements SocketClient {
 		this.game.map.state = state;
 		this.game.lightData = createLightData(this.game.season);
 		this.game.weatherHandler.updateWeather();
+		this.game.forceClear();
 	}
 	@Method({ binary: [] })
 	mapSwitching() {
