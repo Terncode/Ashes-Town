@@ -32,7 +32,7 @@ import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
@@ -1020,7 +1020,7 @@ export function drunkAnimation(client: IClient) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkStanding));
 	} else if (!isDrunk(drunkLevel) && isPonyDrunkStanding(client.pony)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
-	} else if (isDrunk(drunkLevel) && isPonyFlying(client.pony)) {
+	} else if (isDrunk(drunkLevel) && isPonyFlying(client.pony) && canLand(client.pony, client.map)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyDrunkStanding));
 	}
 

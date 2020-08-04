@@ -156,11 +156,11 @@ export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonySit<T>(pony: Pony, map: IMap<T>) {
-	return !isPonySitting(pony) || !isPonyDrunkSitting(pony) && (isIdle(pony) || isFlyingDown(pony.animator.state)) &&
+	return (!isPonySitting(pony) || !isPonyDrunkSitting(pony)) && (isIdle(pony) || isFlyingDown(pony.animator.state)) &&
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonyStand<T>(pony: Pony, map: IMap<T>) {
-	return !isPonyStanding(pony) || !isPonyDrunkStanding(pony) && (isIdleAnimation(pony.ponyState.animation) || isSittingUp(pony.animator.state)) &&
+	return (!isPonyStanding(pony) || !isPonyDrunkStanding(pony)) && (isIdleAnimation(pony.ponyState.animation) || isSittingUp(pony.animator.state)) &&
 		isPonyLandedOrCanLand(pony, map);
 }
 export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
