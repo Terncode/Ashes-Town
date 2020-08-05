@@ -223,7 +223,7 @@ export class PaletteSpriteBatch extends BaseSpriteBatch implements IPaletteSprit
 				if (w > 0 && h > 0) {
 					this.index = pushQuad(
 						this.vertices,
-						this.transform, this.index, s.type, getColorFloat(color, alpha || 0.005|| this.globalAlpha),
+						this.transform, this.index, s.type, getColorFloat(color, alpha || this.globalAlpha),
 						palette || this.defaultPalette, sx, sy, w, h, dx, dy, this.depth, w, h,
 					);
 					this.spritesCount++;
