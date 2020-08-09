@@ -1,18 +1,36 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { sample } from 'lodash';
-import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createSign } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
+import { setEntityName } from '../entityUtils';
+import { TRADE_ITEMS, getStateCounter } from '../trade';
+import { sayToAll } from '../chat';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBig.json'), 'utf8'));
+
+function tradeInteract(_: any, client: IClient) {
+	client.openTradeInterface(
+		{ tradeItems:
+			[
+			{ ...TRADE_ITEMS.beer1, have: getStateCounter(client.account, 'beer1') },
+			{ ...TRADE_ITEMS.beer2, have: getStateCounter(client.account, 'beer2') },
+			{ ...TRADE_ITEMS.whiskey, have: getStateCounter(client.account, 'whiskey') },
+			{ ...TRADE_ITEMS.vodka, have: getStateCounter(client.account, 'vodka') },
+			{ ...TRADE_ITEMS.evergrain, have: getStateCounter(client.account, 'evergrain') },
+			],
+			caps: getStateCounter(client.account, 'caps'),
+			message: 'What drink would ya like to buy?',
+	});
+}
 
 export function createSaloonMap(world: World): ServerMap {
 	const map = createServerMap('saloon', MapType.Saloon, 4, 3, TileType.None, MapUsage.Public);
@@ -30,449 +48,486 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.poolcue (17.4375, 19.875)).interact = give(entities.poolcueheld.type);
 	add(entities.poolcueheld (8.96875, 21.125)).interact = give(entities.poolcueheld.type);
 
-const topWall = 4;
+	const topWall = 4;
 
-const wallController = new WallController(world, map, entities.saloonWalls);
-	map.controllers.push(wallController);
-	wallController.top = 4;
+	const wallController = new WallController(world, map, entities.saloonWalls);
+		map.controllers.push(wallController);
+		wallController.top = 4;
 
-	if (wallController.toggleWall) {
-		for (let x = 4; x < map.width - 4; x++) {
-			wallController.toggleWall(x, topWall, TileType.WallH);
+		if (wallController.toggleWall) {
+			for (let x = 4; x < map.width - 4; x++) {
+				wallController.toggleWall(x, topWall, TileType.WallH);
 
-			if (x !== 20 && x !== 21 && x !== 22) {
-				wallController.toggleWall(x, map.height, TileType.WallH);
+				if (x !== 20 && x !== 21 && x !== 22) {
+					wallController.toggleWall(x, map.height, TileType.WallH);
+				}
+
+				if (x !== 20 && x !== 21 && x !== 22) {
+					wallController.toggleWall(x, 14, TileType.WallH);
+				}
 			}
 
-			if (x !== 20 && x !== 21 && x !== 22) {
-				wallController.toggleWall(x, 14, TileType.WallH);
+			for (let y = topWall; y < map.height; y++) {
+				wallController.toggleWall(4, y, TileType.WallV);
+				wallController.toggleWall(map.width - 4, y, TileType.WallV);
 			}
 		}
 
-		for (let y = topWall; y < map.height; y++) {
-			wallController.toggleWall(4, y, TileType.WallV);
-			wallController.toggleWall(map.width - 4, y, TileType.WallV);
-		}
-	}
-
-	wallController.lockOuterWalls = true;
+		wallController.lockOuterWalls = true;
 
 
-/*	add(entities.saloonsofa2(22.09375, 5.792));
-	add(entities.saloonsofa3(22.09375, 8.875));
-	add(entities.saloonsofa2(22.09375, 8.92));
-	add(entities.saloonsofa3(22.09375, 12));
-	add(entities.saloonsofa2(22.09375, 12.042));
-	add(entities.saloonsofa3(22.09375, 15.125)); */
+	/*	add(entities.saloonsofa2(22.09375, 5.792));
+		add(entities.saloonsofa3(22.09375, 8.875));
+		add(entities.saloonsofa2(22.09375, 8.92));
+		add(entities.saloonsofa3(22.09375, 12));
+		add(entities.saloonsofa2(22.09375, 12.042));
+		add(entities.saloonsofa3(22.09375, 15.125)); */
 
-	//aaaaaaaaaaaaaaaa
+		//aaaaaaaaaaaaaaaa
 
-	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 
 
 
-const addInteract = (x: number, y: number) => {
+	const addInteract = (x: number, y: number) => {
 
-	const drink = add(entities.salooninteractible(x, y));
-	const bottle1 = add(entities.bottle1(x, y));
-	const bottle2 = add(entities.bottle2(x, y));
-	const whiskey1 = add(entities.whiskey1(x, y));
-	const vodka1 = add(entities.vodka1(x, y));
-	const cola1 = add(entities.sparklecola1(x, y));
-	const lemonade2 = add(entities.lemonade2(x, y));
-	const drinkpink1 = add(entities.drinkpink1(x, y));
-	const drapis1 = add(entities.drapis1(x, y));
-	const mug1 = add(entities.mug1(x, y));
-	const lemonade1 = add(entities.lemonade1held(x, y));
-	const evergrain1 = add(entities.evergrain1(x, y));
-	remove(bottle1);
-	remove(bottle2);
-	remove(whiskey1);
-	remove(vodka1);
-	remove(cola1);
-	remove(lemonade2);
-	remove(drinkpink1);
-	remove(drapis1);
-	remove(mug1);
-	remove(lemonade1);
-	remove(evergrain1);
-
-	drink.interact = (_, client) => {
-		if (client.pony.options!.hold === entities.bowlbottle1.type) {
-			add(bottle1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
-			add(bottle2);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
-			add(whiskey1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
-			add(vodka1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
-			add(cola1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
-			add(drinkpink1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
-			add(lemonade2);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
-			add(drapis1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlmug1.type) {
-			add(mug1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
-			add(lemonade1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bottle1.type) {
-			add(bottle1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.bottle2.type) {
-			add(bottle2);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.whiskey1.type) {
-			add(whiskey1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.vodka1.type) {
-			add(vodka1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.sparklecola1.type) {
-			add(cola1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.drapis1.type) {
-			add(drapis1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.lemonade2.type) {
-			add(lemonade2);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.drinkpink1.type) {
-			add(drinkpink1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.mug1.type) {
-			add(mug1);
-			remove(drink);
-			unholdItem(client.pony);
-		}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
-			add(lemonade1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
-			add(evergrain1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.evergrain1.type) {
-			add(evergrain1);
-			remove(drink);
-			unholdItem(client.pony);
-		}
-	};
-
-	bottle1.interact = (_, client) => {
-			remove(bottle1);
-			holdItem(client.pony, entities.bottle1.type);
-			add(drink);
-	};
-	bottle2.interact = (_, client) => {
-		remove(bottle2);
-		holdItem(client.pony, entities.bottle2.type);
-		add(drink);
-	};
-	whiskey1.interact = (_, client) => {
-	remove(whiskey1);
-	holdItem(client.pony, entities.whiskey1.type);
-	add(drink);
-	};
-	vodka1.interact = (_, client) => {
-	remove(vodka1);
-	holdItem(client.pony, entities.vodka1.type);
-	add(drink);
-	};
-	cola1.interact = (_, client) => {
-	remove(cola1);
-	holdItem(client.pony, entities.sparklecola1.type);
-	add(drink);
-	};
-	drinkpink1.interact = (_, client) => {
-		remove(drinkpink1);
-		holdItem(client.pony, entities.drinkpink1.type);
-		add(drink);
-	};
-	drapis1.interact = (_, client) => {
-		remove(drapis1);
-		holdItem(client.pony, entities.drapis1.type);
-		add(drink);
-	};
-	lemonade2.interact = (_, client) => {
-		remove(lemonade2);
-		holdItem(client.pony, entities.lemonade2.type);
-		add(drink);
-	};
-	mug1.interact = (_, client) => {
-		remove(mug1);
-		holdItem(client.pony, entities.mug1.type);
-		add(drink);
-	};
-	lemonade1.interact = (_, client) => {
-		remove(lemonade1);
-		holdItem(client.pony, entities.lemonade1held.type);
-		add(drink);
-	};
-	evergrain1.interact = (_, client) => {
-		remove(evergrain1);
-		holdItem(client.pony, entities.evergrain1.type);
-		add(drink);
-	};
-};
-
-const addInteractTall = (x: number, y: number) => {
-
-	const drink = add(entities.salooninteractibleTall(x, y));
-	const bottle1 = add(entities.bottle1Tall(x, y));
-	const bottle2 = add(entities.bottle2Tall(x, y));
-	const whiskey1 = add(entities.whiskey1Tall(x, y));
-	const vodka1 = add(entities.vodkaTall(x, y));
-	const cola1 = add(entities.sparkleCola1Tall(x, y));
-	const lemonade2 = add(entities.lemonade2Tall(x, y));
-	const drinkpink1 = add(entities.drinkpink1Tall(x, y));
-	const drapis1 = add(entities.drapis1Tall(x, y));
-	const mug1 = add(entities.mug1Tall1(x, y));
-	const lemonade1 = add(entities.lemonade1Tall1(x, y));
-	const evergrain1 = add(entities.evergrain1Tall(x, y));
-	remove(bottle1);
-	remove(bottle2);
-	remove(whiskey1);
-	remove(vodka1);
-	remove(cola1);
-	remove(lemonade2);
-	remove(drinkpink1);
-	remove(drapis1);
-	remove(mug1);
-	remove(lemonade1);
-	remove(evergrain1);
-
-	drink.interact = (_, client) => {
-		if (client.pony.options!.hold === entities.bowlbottle1.type) {
-			add(bottle1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
-			add(bottle2);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
-			add(whiskey1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
-			add(vodka1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
-			add(cola1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
-			add(drinkpink1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
-			add(lemonade2);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
-			add(drapis1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlmug1.type) {
-			add(mug1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
-			add(lemonade1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bottle1.type) {
-			add(bottle1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.bottle2.type) {
-			add(bottle2);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.whiskey1.type) {
-			add(whiskey1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.vodka1.type) {
-			add(vodka1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.sparklecola1.type) {
-			add(cola1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.drapis1.type) {
-			add(drapis1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.lemonade2.type) {
-			add(lemonade2);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.drinkpink1.type) {
-			add(drinkpink1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.mug1.type) {
-			add(mug1);
-			remove(drink);
-			unholdItem(client.pony);
-		}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
-			add(lemonade1);
-			remove(drink);
-			unholdItem(client.pony);
-		} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
-			add(evergrain1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.evergrain1.type) {
-			add(evergrain1);
-			remove(drink);
-			unholdItem(client.pony);
-		}
-	};
-	bottle1.interact = (_, client) => {
+		const drink = add(entities.salooninteractible(x, y));
+		const bottle1 = add(entities.bottle1(x, y));
+		const bottle2 = add(entities.bottle2(x, y));
+		const whiskey1 = add(entities.whiskey1(x, y));
+		const vodka1 = add(entities.vodka1(x, y));
+		const cola1 = add(entities.sparklecola1(x, y));
+		const lemonade2 = add(entities.lemonade2(x, y));
+		const drinkpink1 = add(entities.drinkpink1(x, y));
+		const drapis1 = add(entities.drapis1(x, y));
+		const mug1 = add(entities.mug1(x, y));
+		const lemonade1 = add(entities.lemonade1held(x, y));
+		const evergrain1 = add(entities.evergrain1(x, y));
 		remove(bottle1);
-		holdItem(client.pony, entities.bottle1.type);
-		add(drink);
-	};
-	bottle2.interact = (_, client) => {
 		remove(bottle2);
-		holdItem(client.pony, entities.bottle2.type);
-		add(drink);
-	};
-	whiskey1.interact = (_, client) => {
+		remove(whiskey1);
+		remove(vodka1);
+		remove(cola1);
+		remove(lemonade2);
+		remove(drinkpink1);
+		remove(drapis1);
+		remove(mug1);
+		remove(lemonade1);
+		remove(evergrain1);
+
+		drink.interact = (_, client) => {
+			if (client.pony.options!.hold === entities.bowlbottle1.type) {
+				add(bottle1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+				add(bottle2);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+				add(whiskey1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+				add(vodka1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+				add(cola1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
+				add(drinkpink1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
+				add(lemonade2);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
+				add(drapis1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlmug1.type) {
+				add(mug1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
+				add(lemonade1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bottle1.type) {
+				add(bottle1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.bottle2.type) {
+				add(bottle2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.whiskey1.type) {
+				add(whiskey1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.vodka1.type) {
+				add(vodka1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.sparklecola1.type) {
+				add(cola1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.drapis1.type) {
+				add(drapis1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.lemonade2.type) {
+				add(lemonade2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.drinkpink1.type) {
+				add(drinkpink1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.mug1.type) {
+				add(mug1);
+				remove(drink);
+				unholdItem(client.pony);
+			}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
+				add(lemonade1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
+				add(evergrain1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.evergrain1.type) {
+				add(evergrain1);
+				remove(drink);
+				unholdItem(client.pony);
+			}
+		};
+
+		bottle1.interact = (_, client) => {
+				remove(bottle1);
+				holdItem(client.pony, entities.bottle1.type);
+				add(drink);
+		};
+		bottle2.interact = (_, client) => {
+			remove(bottle2);
+			holdItem(client.pony, entities.bottle2.type);
+			add(drink);
+		};
+		whiskey1.interact = (_, client) => {
 		remove(whiskey1);
 		holdItem(client.pony, entities.whiskey1.type);
 		add(drink);
-	};
-	vodka1.interact = (_, client) => {
+		};
+		vodka1.interact = (_, client) => {
 		remove(vodka1);
 		holdItem(client.pony, entities.vodka1.type);
 		add(drink);
-	};
-	cola1.interact = (_, client) => {
-	remove(cola1);
-	holdItem(client.pony, entities.sparklecola1.type);
-	add(drink);
-	};
-	drinkpink1.interact = (_, client) => {
-		remove(drinkpink1);
-		holdItem(client.pony, entities.drinkpink1.type);
+		};
+		cola1.interact = (_, client) => {
+		remove(cola1);
+		holdItem(client.pony, entities.sparklecola1.type);
 		add(drink);
+		};
+		drinkpink1.interact = (_, client) => {
+			remove(drinkpink1);
+			holdItem(client.pony, entities.drinkpink1.type);
+			add(drink);
+		};
+		drapis1.interact = (_, client) => {
+			remove(drapis1);
+			holdItem(client.pony, entities.drapis1.type);
+			add(drink);
+		};
+		lemonade2.interact = (_, client) => {
+			remove(lemonade2);
+			holdItem(client.pony, entities.lemonade2.type);
+			add(drink);
+		};
+		mug1.interact = (_, client) => {
+			remove(mug1);
+			holdItem(client.pony, entities.mug1.type);
+			add(drink);
+		};
+		lemonade1.interact = (_, client) => {
+			remove(lemonade1);
+			holdItem(client.pony, entities.lemonade1held.type);
+			add(drink);
+		};
+		evergrain1.interact = (_, client) => {
+			remove(evergrain1);
+			holdItem(client.pony, entities.evergrain1.type);
+			add(drink);
+		};
 	};
-	drapis1.interact = (_, client) => {
-		remove(drapis1);
-		holdItem(client.pony, entities.drapis1.type);
-		add(drink);
-	};
-	lemonade2.interact = (_, client) => {
+
+	const addInteractTall = (x: number, y: number) => {
+
+		const drink = add(entities.salooninteractibleTall(x, y));
+		const bottle1 = add(entities.bottle1Tall(x, y));
+		const bottle2 = add(entities.bottle2Tall(x, y));
+		const whiskey1 = add(entities.whiskey1Tall(x, y));
+		const vodka1 = add(entities.vodkaTall(x, y));
+		const cola1 = add(entities.sparkleCola1Tall(x, y));
+		const lemonade2 = add(entities.lemonade2Tall(x, y));
+		const drinkpink1 = add(entities.drinkpink1Tall(x, y));
+		const drapis1 = add(entities.drapis1Tall(x, y));
+		const mug1 = add(entities.mug1Tall1(x, y));
+		const lemonade1 = add(entities.lemonade1Tall1(x, y));
+		const evergrain1 = add(entities.evergrain1Tall(x, y));
+		remove(bottle1);
+		remove(bottle2);
+		remove(whiskey1);
+		remove(vodka1);
+		remove(cola1);
 		remove(lemonade2);
-		holdItem(client.pony, entities.lemonade2.type);
-		add(drink);
-	};
-	mug1.interact = (_, client) => {
+		remove(drinkpink1);
+		remove(drapis1);
 		remove(mug1);
-		holdItem(client.pony, entities.mug1.type);
-		add(drink);
-	};
-	lemonade1.interact = (_, client) => {
 		remove(lemonade1);
-		holdItem(client.pony, entities.lemonade1held.type);
-		add(drink);
-	};
-	evergrain1.interact = (_, client) => {
 		remove(evergrain1);
-		holdItem(client.pony, entities.evergrain1.type);
+
+		drink.interact = (_, client) => {
+			if (client.pony.options!.hold === entities.bowlbottle1.type) {
+				add(bottle1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+				add(bottle2);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+				add(whiskey1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+				add(vodka1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+				add(cola1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
+				add(drinkpink1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
+				add(lemonade2);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
+				add(drapis1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlmug1.type) {
+				add(mug1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
+				add(lemonade1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bottle1.type) {
+				add(bottle1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.bottle2.type) {
+				add(bottle2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.whiskey1.type) {
+				add(whiskey1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.vodka1.type) {
+				add(vodka1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.sparklecola1.type) {
+				add(cola1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.drapis1.type) {
+				add(drapis1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.lemonade2.type) {
+				add(lemonade2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.drinkpink1.type) {
+				add(drinkpink1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.mug1.type) {
+				add(mug1);
+				remove(drink);
+				unholdItem(client.pony);
+			}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
+				add(lemonade1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
+				add(evergrain1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.evergrain1.type) {
+				add(evergrain1);
+				remove(drink);
+				unholdItem(client.pony);
+			}
+		};
+		bottle1.interact = (_, client) => {
+			remove(bottle1);
+			holdItem(client.pony, entities.bottle1.type);
+			add(drink);
+		};
+		bottle2.interact = (_, client) => {
+			remove(bottle2);
+			holdItem(client.pony, entities.bottle2.type);
+			add(drink);
+		};
+		whiskey1.interact = (_, client) => {
+			remove(whiskey1);
+			holdItem(client.pony, entities.whiskey1.type);
+			add(drink);
+		};
+		vodka1.interact = (_, client) => {
+			remove(vodka1);
+			holdItem(client.pony, entities.vodka1.type);
+			add(drink);
+		};
+		cola1.interact = (_, client) => {
+		remove(cola1);
+		holdItem(client.pony, entities.sparklecola1.type);
 		add(drink);
+		};
+		drinkpink1.interact = (_, client) => {
+			remove(drinkpink1);
+			holdItem(client.pony, entities.drinkpink1.type);
+			add(drink);
+		};
+		drapis1.interact = (_, client) => {
+			remove(drapis1);
+			holdItem(client.pony, entities.drapis1.type);
+			add(drink);
+		};
+		lemonade2.interact = (_, client) => {
+			remove(lemonade2);
+			holdItem(client.pony, entities.lemonade2.type);
+			add(drink);
+		};
+		mug1.interact = (_, client) => {
+			remove(mug1);
+			holdItem(client.pony, entities.mug1.type);
+			add(drink);
+		};
+		lemonade1.interact = (_, client) => {
+			remove(lemonade1);
+			holdItem(client.pony, entities.lemonade1held.type);
+			add(drink);
+		};
+		evergrain1.interact = (_, client) => {
+			remove(evergrain1);
+			holdItem(client.pony, entities.evergrain1.type);
+			add(drink);
+		};
 	};
-};
-addInteractTall(6.5, 6.875);
-addInteractTall(7.5, 6.95833333333333);
-addInteractTall(8.5, 6.875);
-addInteractTall(9.5, 6.79166666666667);
-addInteractTall(10.5, 6.875);
-addInteractTall(11.5, 6.79166666666667);
-addInteractTall(12.5, 6.95833333333333);
-//addInteractTall(13.1875, 4.25);
+	addInteractTall(6.5, 6.875);
+	addInteractTall(7.5, 6.95833333333333);
+	addInteractTall(8.5, 6.875);
+	addInteractTall(9.5, 6.79166666666667);
+	addInteractTall(10.5, 6.875);
+	addInteractTall(11.5, 6.79166666666667);
+	addInteractTall(12.5, 6.95833333333333);
+	//addInteractTall(13.1875, 4.25);
 
-//aaaaaaaaaaaaaaaaa
+	//aaaaaaaaaaaaaaaaa
 
-const saloonSofa = (x: number, y: number) => {
-	add(entities.saloonsofaback(x, y));
-	add(entities.saloonsofa5(x - 0.125, y - 2.20833333333333));
-	add(entities.saloontablesquare(x + 2.21875, y - 2.33333333333));
-	add(entities.saloonsofa4(x + 3.25, y - 2.20833333333333));
-	add(entities.saloonsofaback(x + 4.28125, y));
-	addInteract(x + 1.78125, y - 2.25);
-	addInteract(x + 1.78125, y - 1.5);
-	addInteract(x + 1.78125, y - 0.75);
-	addInteract(x + 2.71875, y - 2.25);
-	addInteract(x + 2.71875, y - 1.5);
-	addInteract(x + 2.71875, y - 0.75);
-};
-saloonSofa(15.15625, 6.5);
-saloonSofa(23.28125, 6.5);
-saloonSofa(4.21875, 13.25);
-saloonSofa(13.21875, 13.25);
-saloonSofa(23.28125, 16.5);
+	const saloonSofa = (x: number, y: number) => {
+		add(entities.saloonsofaback(x, y));
+		add(entities.saloonsofa5(x - 0.125, y - 2.20833333333333));
+		add(entities.saloontablesquare(x + 2.21875, y - 2.33333333333));
+		add(entities.saloonsofa4(x + 3.25, y - 2.20833333333333));
+		add(entities.saloonsofaback(x + 4.28125, y));
+		addInteract(x + 1.78125, y - 2.25);
+		addInteract(x + 1.78125, y - 1.5);
+		addInteract(x + 1.78125, y - 0.75);
+		addInteract(x + 2.71875, y - 2.25);
+		addInteract(x + 2.71875, y - 1.5);
+		addInteract(x + 2.71875, y - 0.75);
+	};
+	saloonSofa(15.15625, 6.5);
+	saloonSofa(23.28125, 6.5);
+	saloonSofa(4.21875, 13.25);
+	saloonSofa(13.21875, 13.25);
+	saloonSofa(23.28125, 16.5);
 
-const saloonRounded = (x: number, y: number) => {
-	add(entities.saloontablerounded(x, y - 0.16666666667));
-	add(entities.saloonstool1(x - 1.4375, y + 0.125)); //left
-	add(entities.saloonstool1(x + 1.4375, y + 0.125)); //right
-	add(entities.saloonstool1(x, y - 1.125)); //top
-	add(entities.saloonstool1(x, y + 1.375)); //bottom
-	addInteract(x - 0.4375, y); //left
-	addInteract(x + 0.4375, y); //right
-	addInteract(x, y - 0.125); //top
-	addInteract(x, y + 0.375); //bottom
-};
-saloonRounded(25.34375, 10);
-saloonRounded(25.34375, 19.5);
-saloonRounded(7.9375, 15.5);
-saloonRounded(15.375, 15.5);
+	const saloonRounded = (x: number, y: number) => {
+		add(entities.saloontablerounded(x, y - 0.16666666667));
+		add(entities.saloonstool1(x - 1.4375, y + 0.125)); //left
+		add(entities.saloonstool1(x + 1.4375, y + 0.125)); //right
+		add(entities.saloonstool1(x, y - 1.125)); //top
+		add(entities.saloonstool1(x, y + 1.375)); //bottom
+		addInteract(x - 0.4375, y); //left
+		addInteract(x + 0.4375, y); //right
+		addInteract(x, y - 0.125); //top
+		addInteract(x, y + 0.375); //bottom
+	};
+	saloonRounded(25.34375, 10);
+	saloonRounded(25.34375, 19.5);
+	saloonRounded(7.9375, 15.5);
+	saloonRounded(15.375, 15.5);
 
-//aaaaaaaaaaaaaaaaa
+	//NPCs
+	const addNPCTrader = (x: number, y: number) => {
+		const entity = add(entities.sign(x, y));
+			setEntityName(entity, '[NPC] Testing');
+		//const entityBlink = add(entities.npcShopkeeperBlink(x, y));
 
-add(entities.lanternOnWall(13, 4.25));
+		let delay = 5;
+		entity.interact = tradeInteract;
 
-add(entities.teapot1tall (13.34375, 4.167)).interact = give(entities.teapot1held.type);
-add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
-add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
+		let boopDelay = 5;
+
+		entity.boopX = 0.25;
+		entity.boopY = -0.25;
+		entity.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(entity, 'Excuse you?', 'boop', MessageType.Thinking, {}), 500);
+				boopDelay = 5;
+			}
+		};
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.5) {
+					sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
+					delay = 12;
+				} else {
+					sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
+					delay = 12;
+				}
+			}
+		};
+	};
+
+	addNPCTrader(21, 9);
+
+	add(entities.lanternOnWall(13, 4.25));
+
+	add(entities.teapot1tall (13.34375, 4.167)).interact = give(entities.teapot1held.type);
+	add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
+	add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
 
 	add(entities.saloonstool2(6.5, 6.75));
 	add(entities.saloonstool2(7.5, 6.75));

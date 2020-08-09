@@ -369,6 +369,11 @@ export interface AccountState {
 	caps?: number;
 	toys?: number;
 	eggs?: number;
+	beer1?: number;
+	beer2?: number;
+	whiskey?: number;
+	vodka?: number;
+	evergrain?: number;
 }
 
 export interface AccountAlert {

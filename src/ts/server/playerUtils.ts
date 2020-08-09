@@ -985,8 +985,6 @@ export function drinkBeverage(client: IClient) {
 			return unholdItem(client.pony);
 		case entities.vodka1.type:
 		case entities.vodkaTall2.type:
-			increaseDrunk(client, 3);
-			return unholdItem(client.pony);
 		case entities.whiskey1.type:
 		case entities.whiskey1Tall2.type:
 		case entities.whiskey1Tall.type:
@@ -996,10 +994,18 @@ export function drinkBeverage(client: IClient) {
 		case entities.bottle2.type:
 		case entities.bottle2Tall.type:
 		case entities.bottle2Tall2.type:
-			increaseDrunk(client);
+			increaseDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.water1.type:
+		case entities.lemonade2.type:
+		case entities.lemonade2Tall.type:
+		case entities.lemonade2Tall2.type:
 			decreasesDrunk(client, 3);
+			return unholdItem(client.pony);
+		case entities.drapis1.type:
+		case entities.drapis1Tall.type:
+		case entities.drapis1Tall2.type:
+			decreasesDrunk(client, 5);
 			return unholdItem(client.pony);
 		default:
 			let drunkLevel = getDrunkenness(client);
