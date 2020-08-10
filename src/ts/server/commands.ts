@@ -278,7 +278,19 @@ export function createCommands(world: World): Command[] {
 			sayToOthers(client, `collected ${collected}/${total} toys`, toAnnouncementMessageType(type), target, settings);
 		}),
 		command(['listinventory', 'listinv', 'inventory', 'inv'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
-			saySystem(client, `You have:\n ${getCounter(client, 'confetti')} 🎉\n ${getCounter(client, 'gifts')} 🎁\n ${getCounter(client, 'mintals')} 🍬`);
+			const invList = [
+				`You have:`,
+				`${getCounter(client, 'confetti')} 🎉`,
+				`${getCounter(client, 'gifts')} 🎁`,
+				`${getCounter(client, 'mintals')} 🍬`,
+				//TODO: add emojis
+				`${getCounter(client, 'beer1')} Beer 1`,
+				`${getCounter(client, 'beer2')} Beer 1`,
+				`${getCounter(client, 'whiskey')} Whiskey`,
+				`${getCounter(client, 'vodka')} Vodka`,
+				`${getCounter(client, 'evergrain')} Evergrain`,
+			];
+			saySystem(client, invList.join('\n'));
 		}),
 
 		// other
@@ -818,6 +830,32 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		DEVELOPMENT && command(['effect'], '/effect <name/clear> <number> - gives you mentioned effect', '', ({}, client, message) => {
 			const args = message.split(' ');
 			const effectLevel = parseInt(args[1], 10);
+			if (args[0].toLowerCase() === 'clear') {
+				makeSober(client.pony);
+				client.drunkTimeout = undefined;
+				drunkAnimation(client);
+
+				if (client.pony.options && client.pony.options.ghosting) { // TODO: move to playerUtils
+					updateEntityOptions(client.pony, { ghosting: undefined });
+					delete client.pony.options.ghosting;
+				}
+				if (client.pony.options && client.pony.options.shaking) { // TODO: move to playerUtils
+					updateEntityOptions(client.pony, { shaking: undefined });
+					delete client.pony.options.shaking;
+				}
+				if (client.pony.options && client.pony.options.rotating) { // TODO: move to playerUtils
+					updateEntityOptions(client.pony, { rotating: undefined });
+					delete client.pony.options.rotating;
+				}
+				if (client.pony.options && client.pony.options.blur) { // TODO: move to playerUtils
+					updateEntityOptions(client.pony, { blur: undefined });
+					delete client.pony.options.blur;
+				}
+
+				saySystem(client, `Effects has been cleared!`);
+				return;
+			}
+
 			if (isNaN(effectLevel)) return saySystem(client, 'Not a number');
 			if (effectLevel < 0) saySystem(client, 'Number cannot be negative');
 			const bigNumber = 'Number cannot be greater than ';
@@ -837,17 +875,23 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					}
 					updateEntityOptions(client.pony, { ghosting : effectLevel }); // TODO: Replace with something else like in playerUtils
 				break;
-				case 'clear':
-					makeSober(client.pony);
-					client.drunkTimeout = undefined;
-					drunkAnimation(client);
-
-					if (client.pony.options && client.pony.options.ghosting) { // TODO: move to playerUtils
-						updateEntityOptions(client.pony, { drunk: undefined });
-						delete client.pony.options.ghosting;
+				case 'shake':
+					if (effectLevel > 10) {
+						return saySystem(client, `${bigNumber}${10}`);
 					}
-
-					saySystem(client, `Effects has been cleared!`);
+					updateEntityOptions(client.pony, { shaking : effectLevel }); // TODO: Replace with something else like in playerUtils
+				break;
+				case 'rotating':
+					if (effectLevel > 10) {
+						return saySystem(client, `${bigNumber}${10}`);
+					}
+					updateEntityOptions(client.pony, { rotating : effectLevel }); // TODO: Replace with something else like in playerUtils
+				break;
+				case 'blur':
+					if (effectLevel > 10) {
+						return saySystem(client, `${bigNumber}${10}`);
+					}
+					updateEntityOptions(client.pony, { blur : effectLevel }); // TODO: Replace with something else like in playerUtils
 				break;
 				default:
 				saySystem(client, `Effect ${args[0]} does not exit!`);
