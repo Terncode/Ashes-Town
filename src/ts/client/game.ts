@@ -1343,7 +1343,6 @@ export class PonyTownGame implements Game {
 
 
 		let ghosting: number | undefined = undefined;
-//		let ghostingPercent: number | undefined = undefined;
 		if (this.isConnected && this.settings.browser.screenEffects && this.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.player && this.player.ghosting && this.player.ghosting > 0) {
 			const minTransparency = 0.05;
 			const maxTransparency = 0.20;
@@ -1351,13 +1350,11 @@ export class PonyTownGame implements Game {
 			const expectedFps = 60;
 			const clampedFps = clamp(this.drawFps, 5 , 240);
 			ghosting = clamp(0 + (ghosting / (clampedFps / expectedFps)), 0.045, maxTransparency );
-//			ghostingPercent = this.player.ghosting / MAX_GHOSTING;
 		}
 
-		this.weatherHandler.tick(now - this.lastDraw);
-
+		const delta = now - this.lastDraw;
 		this.lastDraw = now;
-
+		this.weatherHandler.tick(delta);
 		// draw
 		const { gl, frameBuffer, frameBuffer2, spriteBatch, paletteBatch, palettes, failedFBO,
 			mergeShader, paletteShader, spriteShader, spriteShaderWithColor, lightShader } = this.webgl;
