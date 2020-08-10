@@ -28,7 +28,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS, getStateCounter } from '../trade';
+import { TRADE_ITEMS, getStateCounter, convertToClientTrade } from '../trade';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -80,9 +80,9 @@ function tradeInteract(_: any, client: IClient) {
 	client.openTradeInterface(
 		{ tradeItems:
 			[
-			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
-			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
+				convertToClientTrade(TRADE_ITEMS.confettiGun, getStateCounter(client.account, 'confetti')),
+				convertToClientTrade(TRADE_ITEMS.gift, getStateCounter(client.account, 'gifts')),
+				convertToClientTrade(TRADE_ITEMS.mintals, getStateCounter(client.account, 'mintals'))
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',
@@ -3325,22 +3325,22 @@ const addCampfireHam = (x: number, y: number) => {
 		const sRo2 = 0.50;
 		add(entities.buildingSaloonRoof(sRo1, sPos1));
 		add(entities.buildingSaloonRoof(sRo1 + sRo2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*3, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*4, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*5, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*6, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*7, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*8, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*9, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*10, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*11, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*12, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*13, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*14, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*15, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*16, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2*17, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 2, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 3, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 4, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 5, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 6, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 7, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 8, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 9, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 10, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 11, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 12, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 13, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 14, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 15, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 16, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 17, sPos1));
 		add(entities.buildingSaloonRoof(40.4375, sPos1));
 
 		add(entities.buildingSaloonEntrance(38.28125, sPos1));

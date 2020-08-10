@@ -12,7 +12,7 @@ import * as entities from '../../common/entities';
 import { give, createSign } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { setEntityName } from '../entityUtils';
-import { TRADE_ITEMS, getStateCounter } from '../trade';
+import { TRADE_ITEMS, getStateCounter, convertToClientTrade } from '../trade';
 import { sayToAll } from '../chat';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBig.json'), 'utf8'));
@@ -21,11 +21,11 @@ function tradeInteract(_: any, client: IClient) {
 	client.openTradeInterface(
 		{ tradeItems:
 			[
-			{ ...TRADE_ITEMS.beer1, have: getStateCounter(client.account, 'beer1') },
-			{ ...TRADE_ITEMS.beer2, have: getStateCounter(client.account, 'beer2') },
-			{ ...TRADE_ITEMS.whiskey, have: getStateCounter(client.account, 'whiskey') },
-			{ ...TRADE_ITEMS.vodka, have: getStateCounter(client.account, 'vodka') },
-			{ ...TRADE_ITEMS.evergrain, have: getStateCounter(client.account, 'evergrain') },
+				convertToClientTrade(TRADE_ITEMS.beer1, getStateCounter(client.account, 'beer1')),
+				convertToClientTrade(TRADE_ITEMS.beer2, getStateCounter(client.account, 'beer2')),
+				convertToClientTrade(TRADE_ITEMS.whiskey, getStateCounter(client.account, 'whiskey')),
+				convertToClientTrade(TRADE_ITEMS.vodka, getStateCounter(client.account, 'vodka')),
+				convertToClientTrade(TRADE_ITEMS.evergrain, getStateCounter(client.account, 'evergrain'))
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'What drink would ya like to buy?',

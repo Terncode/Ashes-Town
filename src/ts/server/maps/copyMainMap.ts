@@ -27,7 +27,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS, getStateCounter } from '../trade';
+import { TRADE_ITEMS, getStateCounter, convertToClientTrade } from '../trade';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'test1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -236,8 +236,8 @@ function tradeInteract(_: any, client: IClient) {
 	client.openTradeInterface(
 		{ tradeItems:
 			[
-			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			convertToClientTrade(TRADE_ITEMS.confettiGun, getStateCounter(client.account, 'confetti')),
+			convertToClientTrade(TRADE_ITEMS.gift, getStateCounter(client.account, 'gifts')),
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',
@@ -320,11 +320,11 @@ const waw = 0.28125;
 add(entities.metalsheetA(94.75, 56.0625));
 add(entities.metalsheet1(wew, 54.875));
 add(entities.metalsheet1(wew + waw, 54.875));
-add(entities.metalsheet1(wew + waw*2, 54.875));
-add(entities.metalsheet1(wew + waw*3, 54.875));
-add(entities.metalsheet1(wew + waw*4, 54.875));
-add(entities.metalsheet1(wew + waw*5, 54.875));
-add(entities.metalsheetB(wew + waw*6, 54.875));
+add(entities.metalsheet1(wew + waw * 2, 54.875));
+add(entities.metalsheet1(wew + waw * 3, 54.875));
+add(entities.metalsheet1(wew + waw * 4, 54.875));
+add(entities.metalsheet1(wew + waw * 5, 54.875));
+add(entities.metalsheetB(wew + waw * 6, 54.875));
 add(entities.collider1x1nofly(67.4375, 54));
 
 
@@ -1426,7 +1426,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		point(132.34, 9.88),
 	]));
 
-	
+
 	addEntities(createDogBright([
 		point(21, 55),
 		point(23, 55),
