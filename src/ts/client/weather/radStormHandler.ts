@@ -40,8 +40,11 @@ export class RadStormHandler implements WeatherHandler  {
 		}
 
 		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
-		const darkenLights = this.lightHandler.darkenLightData(this.radStormsTransition * 0.003);
-		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * 0.0025, darkenLights);
+		const darkFactor = 0.003;
+		const darkenLights = this.lightHandler.darkenLightData(this.radStormsTransition * darkFactor);
+
+		const greenFactor = 0.0025;
+		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * greenFactor, darkenLights);
 	}
 	create() {
 		this.radStormsTransition = 100;
