@@ -1,11 +1,10 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBounds, findEntityByCords } from '../../common/worldMap';
 import { bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain } from '../../common/entities';
-import { sampleSize, random, clamp } from '../../lodash';
+import { sampleSize, random, clamp, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, Point } from '../../common/interfaces';
 import { LightHandler } from './lightController';
 import { tileHeight, REGION_SIZE, tileWidth } from '../../common/constants';
-import { sample } from 'lodash';
 
 type Raindrop = {
 	entity: Entity;
