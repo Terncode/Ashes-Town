@@ -1,5 +1,7 @@
 svg()
-	defs(#Effect)
+	defs(#DrunkEffect)
+svg()
+	defs(#OtherEffect)
 
 //- div.position-fixed.bg-dark([ngStyle]="{'width': '200px'}")
 //- 	slider-bar.mr-2.mb-2(
@@ -10,3 +12,11 @@ svg()
 //- 		[(value)]="frequency" [min]="MIN_FREQUENCY" [max]="MAX_FREQUENCY" [step]="frequencyFactor"
 //- 		style="max-width: 300px" labelledBy="graphics-quality-label" )
 //- 	span {{frequency}}
+//- 	slider-bar.mr-2.mb-2(
+//- 		[(value)]="colorMatrixValue" [min]="-180" [max]="180" [step]="0.05"
+//- 		style="max-width: 300px" labelledBy="graphics-quality-label" )
+//- 	span {{colorMatrixValue}}
+//- 		slider-bar.mr-2.mb-2(
+//- 		[(value)]="c" [min]="-360" [max]="360" [step]="0.05"
+//- 		style="max-width: 300px" labelledBy="graphics-quality-label" )
+//- 	span {{c}}

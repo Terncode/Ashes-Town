@@ -2,6 +2,7 @@ import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
+import { AccountState } from './adminInterfaces';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -134,7 +135,7 @@ export interface PaletteSpriteBatch extends SpriteBatchCommons {
 		type: number, color: number, palette: Palette | undefined,
 		sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number
 	): void;
-	drawSprite(sprite: Sprite, color: number, palette: Palette | undefined, x: number, y: number): void;
+	drawSprite(sprite: Sprite, color: number, palette: Palette | undefined, x: number, y: number, isFlipped?: boolean, alpha?: number): void;
 	patchBatchDepth(batch: Batch): void;
 }
 
@@ -659,6 +660,11 @@ export interface Pony extends Entity {
 	lastBoopSplash: number;
 
 	drunk?: number;
+	ghosting?: number;
+	shaking?: number;
+	rotating?: number;
+	blur?: number;
+	unknownEffect? : number;
 }
 
 export interface Region {
@@ -829,6 +835,12 @@ export interface TradeItem {
 	have?: number;
 }
 
+export interface ServerTradeItem extends TradeItem {
+	counterType: keyof AccountState;
+	entityType: number;
+	emoji?: string;
+}
+
 export interface AccountData extends AccountDataExtra {
 	id: string;
 	name: string;
@@ -871,7 +883,12 @@ export interface PonyOptions {
 	extra?: boolean; // TODO: move to flags ?
 	hold?: number;
 	toy?: number;
+	//effect
 	drunk?: number;
+	ghosting?: number;
+	shaking?: number;
+	rotating?: number;
+	blur?: number;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -1855,6 +1872,7 @@ export interface DrawOptions {
 	season: Season;
 	useDepthBuffer: boolean;
 	variant: Variant;
+	ghosting?: number;
 	error: (message: string) => void;
 }
 

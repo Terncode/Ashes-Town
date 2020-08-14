@@ -114,9 +114,11 @@ export const PONY_INFO_KEY = 0x76;
 export const MIN_ADULT_AGE = 13;
 export const REQUEST_DATE_OF_BIRTH = true;
 
+//effects
 export const MAX_DRUNK = 10;
 export const DRUNK_ANIMATION = Math.round(MAX_DRUNK * 0.5);
 
+export const MAX_GHOSTING = 10;
 
 export const TIMEOUTS = [
 	{ value: MINUTE * 5, label: '5 minutes' },
