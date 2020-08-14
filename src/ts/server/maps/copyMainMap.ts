@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
-const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'test1.json'), 'utf8'));
+const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy2.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -1127,11 +1127,17 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.safe1(107, 76));
 	add(entities.safe2	(110, 76));
 
-	add(entities.mm2base2(66, 54));
-	add(entities.mm2homefront(66.59375, 54.4583333333333));
-	add(entities.mm2window(70.40625, 54));
-	add(entities.mm2broke2(69.90625, 54));
-	add(entities.mm2broke3(71.875, 54));
+//	add(entities.mm2base2(66, 54));
+//	add(entities.mm2homefront(66.59375, 54.4583333333333));
+//	add(entities.mm2window(70.40625, 54));
+//	add(entities.mm2broke2(69.90625, 54));
+//	add(entities.mm2broke3(71.875, 54));
+
+add(entities.terminal1down(57, 39));
+add(entities.terminal1up(58, 39));
+add(entities.terminal1left(59, 39));
+add(entities.terminal1right(60, 39));
+add(entities.terminal2wall(61, 39));
 
 	// bridge
 	add(plank()(110.7, 36.60));
@@ -1564,12 +1570,25 @@ export function createCopyMainMap(world: World): ServerMap {
 		const entity = add(entities.housedoor1test(x, y));
 			entity.interact = (_, client) => {
 				if (client.pony.options!.hold === entities.key1test.type) {
-					teleportTo(client, 21.5, 51.5);
+					teleportTo(client, 15.5, 52);
 				}
 	};
 };
-key1(17, 52);
+key1(15, 52.959);
 add(entities.key1test (17.5, 54)).interact = give(entities.key1test.type);
+add(entities.collider4x1nofly(11, 50));
+add(entities.collider3x1nofly(15, 50));
+add(entities.collider4x1nofly(11, 52));
+add(entities.collider2x1nofly(16, 52));
+add(entities.collider1x1nofly(11, 51));
+add(entities.collider1x1nofly(17, 51));
+
+add(entities.collider05nofly(15, 52.5));
+add(entities.collider05nofly(15.5, 52.5));
+add(entities.triggerLadder(12.34375, 51.25)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
+add(entities.triggerLadder(12.34375, 51.75)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
+
+
 
 
 const area1 = (x: number, y: number) => {
@@ -1584,7 +1603,7 @@ const area1 = (x: number, y: number) => {
 };
 area1(28.5, 51);
 add(entities.collider3x1nofly(25, 50));
-add(entities.collider3x1nofly(28, 50));
+add(entities.collider2x1nofly(29, 50));
 add(entities.collider1x1nofly(31, 50));
 add(entities.collider3x1nofly(25, 52));
 add(entities.collider3x1nofly(28, 52));
@@ -2143,6 +2162,49 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	addEntities(entities.tree7(175.18, 100.04, 1));
 	addEntities(entities.tree5(180.18, 100.04, 0));
 	addEntities(entities.tree5(185.18, 100.04, 1));
+
+
+
+	const woodenbridge = (x: number, y: number) => {
+		const a = 1.334;
+		const b = 0.125;
+		add(entities.bridgeplanks(x, y - b));
+		add(entities.bridgeplanks(x, y - b + a));
+		add(entities.bridgeplanks(x, y - b + a*2));
+		add(entities.bridgeplanks(x, y - b + a*3));
+		add(entities.bridgeplanks(x, y - b + a*4));
+		add(entities.bridgeplanks(x, y - b + a*5));
+		add(entities.bridgeplanks(x, y - b + a*6));
+		add(entities.bridgeplanksbottom(x, y + 9.209));
+
+	add(entities.bridgeperila(x - 0.3125, y + 0.0417));
+	add(entities.bridgebottomleft(x - 0.375, y - 0.25));
+	add(entities.bridgebottom(x - 0.3125, y + 8.917));
+	add(entities.bridgebottomright(x - 0.0625, y - 0.25));
+
+	add(entities.bridgeperila(x + 3.3125, y + 0.0417));
+	add(entities.bridgebottomleft(x + 3.25, y - 0.25));
+	add(entities.bridgebottom(x + 3.3125, y + 8.917));
+	add(entities.bridgebottomright(x + 3.5625, y - 0.25));
+
+	add(entities.bridge1hole1(x + 2.40625, y + 0.459));
+	add(entities.bridge1hole2(x + 0.25, y + 1.792));
+	add(entities.bridge1hole3(x + 1.125, y + 5.584));
+	add(entities.bridge1hole4(x + 2.5625, y + 4.542));
+	add(entities.bridge1hole4(x + 0.1875, y + 8.209));
+
+	add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
+	add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
+	add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
+	add(entities.collider2x3nofly(x - 1.21875, y + 7));
+
+	add(entities.collider2x3nofly(x + 2.5, y - 0.25));
+	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
+	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
+	add(entities.collider2x3nofly(x + 2.5, y + 7));
+	
+	};
+	woodenbridge(48, 43.25);
 
 
 	return map;

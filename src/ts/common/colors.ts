@@ -198,6 +198,10 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x9c624eff;
 		case TileType.ElevatedSaloonWood:
 			return 0x9c624eff;
+		case TileType.Asphalt:
+			return 0x080808ff;
+		case TileType.Asphalt2:
+			return 0x080808ff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

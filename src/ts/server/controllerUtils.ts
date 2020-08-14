@@ -179,3 +179,25 @@ export function createHoverVoid(world: World, map: ServerMap) {
 		entities.sewersVoid,
 	]);
 }
+
+
+export function createParkFenceMaker(world: World, map: ServerMap) {
+	return createFenceMaker(world, map, 1, [
+//		...repeat(2, entities.woodenFencePole1),
+//		...repeat(2, entities.woodenFencePole2),
+//		...repeat(2, entities.woodenFencePole3),
+//		...repeat(2, entities.woodenFencePole4),
+		entities.parkFencePole1,
+	], [
+			...repeat(1, entities.parkFenceBeamH2),
+			...repeat(1, entities.parkFenceBeamH3),
+	//		...repeat(5, entities.woodenFenceBeamH3),
+	//		entities.woodenFenceBeamH4,
+	//		entities.woodenFenceBeamH5,
+			entities.parkFenceBeamH1,
+		], [
+		//	entities.woodenFenceBeamV1,
+		//	entities.woodenFenceBeamV2,
+			entities.parkFenceBeamV1,
+		]);
+}

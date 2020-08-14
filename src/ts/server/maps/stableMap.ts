@@ -254,8 +254,6 @@ add(entities.terminalOn (29.5, 43.042));
 add(entities.terminalScan (29.59375, 43.084));
 add(entities.terminalButtons (29.625, 43.084));
 
-add(entities.vendingSparkle (22.46875, 43.5));
-add(entities.vendingSparkle (23.46875, 43.5));
 add(entities.benchMetal (21.5, 43.5));
 add(entities.benchMetal (21.5, 46.5));
 add(entities.benchMetal (31.5, 43.5));
@@ -482,9 +480,10 @@ add(entities.stableWallMiddleTop (21, 43));
 
 	add(entities.ventFanOn (39.5, 31.042));
 
-	add(entities.crate1A (36.625, 28.75));
-	add(entities.crate1A (37.375, 29.083333333333332));
-	add(entities.crate1AHigh (37.09375, 29.125));
+	add(entities.terminal1left (37.03125, 28.25));
+	add(entities.terminal1left (37.03125, 29.2917));
+	add(entities.table1metal (37.375, 28.25));
+	add(entities.table1metal (37.375, 29.25));
 
 	add(entities.trigger3x1(26, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
 
@@ -509,7 +508,6 @@ add(entities.stableWallMiddleTop (21, 43));
 	add(entities.pipe(40.4375, 31.125));
 
 	//vending
-	add(entities.vendingSparkle(30.46875, 28.5));
 
 	//xmas pile
 	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
@@ -533,6 +531,21 @@ hvoid(32.125, 48.75, 11, false);
 hvoid(38.125, 28.5, 3, false);
 hvoid(27.875, 28.875, 6, false);
 hvoid(41.125, 31.25, 18, false);
+
+add(entities.stellar1metal(30.96875, 28.67));
+
+add(entities.vending1(22.21875, 43.0417));
+add(entities.vendingGlass(22.21875, 43.0417));
+
+add(entities.vendingEmpty1(22.4375, 43.0417));
+add(entities.vendingEmpty1(22.6875, 43.0417));
+add(entities.vendingCola(22.9375, 43.0417));
+add(entities.vendingEmpty2(22.4375, 43.0417));
+add(entities.vendingEmpty2(22.6875, 43.0417));
+add(entities.vendingEmpty2(22.9375, 43.0417));
+add(entities.vendingLemon(22.4375, 43.0417));
+add(entities.vendingEmpty3(22.6875, 43.0417));
+add(entities.vendingLemon(22.9375, 43.0417));
 
 
 	const ctrls = map.controllers;

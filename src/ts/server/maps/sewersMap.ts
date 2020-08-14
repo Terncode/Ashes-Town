@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
+import { random } from 'lodash';
 import { rect } from '../../common/rect';
 import { TileType, MapType } from '../../common/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
@@ -10,7 +11,9 @@ import { pathTo } from '../paths';
 import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
 import { createSewersSideWallsMaker, createSignWithText, createHoverVoid, give } from '../controllerUtils';
 import { randomPosition } from '../controllers';
-import { holdItem, teleportTo } from '../playerUtils';
+import { teleportTo } from '../playerUtils';
+import { setEntityAnimation } from '../entityUtils';
+import { bubbletestAnim} from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
 
@@ -87,7 +90,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(24.63, 56.21));
 	add(entities.collider1x1nofly(37.44, 59.00));
 	add(entities.collider1x1nofly(34.59, 63.00));
-	add(entities.collider3x1nofly(34.63, 55.333333333333336));
+
 	add(entities.collider3x1nofly(37.63, 55.333333333333336));
 	add(entities.collider1x1nofly(39.63, 55.88));
 	add(entities.collider1x1nofly(39.63, 58.29));
@@ -143,19 +146,19 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.collider4x4nofly(45.28125, 51.333333333333336));
 	add(entities.collider4x4nofly(41.41, 52.583333333333336));
-	add(entities.collider4x4nofly(33.44, 51.333333333333336));
+
 	add(entities.collider4x4nofly(37.28125, 51.333333333333336));
-	add(entities.collider4x4nofly(30.63, 53.04));
+
 	add(entities.collider4x4nofly(26.63, 53.00));
 	add(entities.collider4x4nofly(26.63, 49.04));
-	add(entities.collider4x4nofly(30.63, 49.04));
+
 	add(entities.collider4x3nofly(28.63, 47.46));
 	add(entities.collider4x3nofly(25.56, 47.46));
 	add(entities.collider1x4nofly(25.63, 50.42));
 	add(entities.collider1x4nofly(25.63, 53.17));
 	add(entities.collider1x4nofly(40.47, 52.63));
 	add(entities.collider4x3nofly(41.28125, 50.88));
-	add(entities.collider2x2nofly(34.4375, 49.75));
+
 
 
 	//trash
@@ -254,6 +257,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(64.375, 27));
 	add(entities.sewersWall1(64.375, 27));
 
+	add(entities.graffitiA7(25.375, 45));
+
 	add(entities.sewerPipe3(63.5, 29));
 	add(entities.sewerPipe2(63.5, 29));
 	add(entities.sewerPipe1a(63.5, 30));
@@ -307,8 +312,8 @@ export function createSewersMap(world: World): ServerMap {
 	addLowerTile(52, 48, 2, true);
 	addLowerTile(53, 48, 3, true);
 
-	addLowerTile(34, 48, 1, false);
-	addLowerTile(35, 48, 2, false);
+	addLowerTile(34, 48, 1, true);
+	addLowerTile(35, 48, 2, true);
 	addLowerTile(36, 48, 3, false);
 
 	addLowerWall(26, 45);
@@ -500,7 +505,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerRight(36.25, 60));
 	addSewerWall(25.47, 59.5, 13);
 	add(entities.sewersCornerT3(35, 59.25));
-	add(entities.sewersSide(35.1, 58.75));
 
 	add(entities.sewersBridgeHorizontal(41, 56.75));
 	add(entities.sewersBridgeHorizontal(43, 56.75));
@@ -793,17 +797,7 @@ add(entities.collider1x1nofly(48.9375, 32.417));
 
 add(entities.graffitiA3(88.75, 46.625));
 
-const addCampfire = (x: number, y: number) => {
-	add(entities.campfireOn(x, y)).interact = (_, client) => {
-		if (client.pony.options!.hold === entities.stick1meat1.type) {
-			holdItem(client.pony, entities.stick1meat2.type);
-		} else if
-		(client.pony.options!.hold === entities.stick2meat1.type) {
-			holdItem(client.pony, entities.stick2meat2.type);
-		}
-};
-};
-addCampfire(38.78125, 48.375);
+add(entities.lanternOn(38.9375, 48.25));
 add(entities.sewersBed3(37.8125, 46.125));
 add(entities.sewersBed6(36.78125, 46.875));
 
@@ -817,7 +811,84 @@ add(entities.collider1x1nofly(55.125, 31.875));
 
 add(entities.sewersBed4(81.75, 41));
 add(entities.bottle1(81.9375, 42)).interact = give(entities.bottle1.type);
+
+
+add(entities.sewerPipeAlt2aW(34.375, 48.125));
+add(entities.sewerPipeAlt2bW (34.375, 49.375));
+add(entities.sewerPipeAlt2bW (34.375, 50.25));
+add(entities.sewerPipeAlt2bW (34.375, 51.125));
+add(entities.sewerPipeAlt2bW (34.375, 52));
+add(entities.sewerPipeAlt2bW (34.375, 52.875));
+add(entities.sewerPipeAlt2bW (34.375, 53.75));
+add(entities.sewerPipeAlt2bWnocol (34.375, 54.625));
+add(entities.sewerPipeAlt2bWnocol (34.375, 55.5));
+add(entities.sewerPipeAlt2bWnocol (34.375, 56.375));
+add(entities.sewersVoidThin(33, 60));
+
+add(entities.collider1x1nofly(33.28125, 47.83));
+add(entities.collider1x1nofly(34.50, 47.83));
+add(entities.collider3x3nofly(30.50, 51.00));
+add(entities.collider3x3nofly(30.50, 54.00));
+add(entities.collider3x1nofly(30.50, 50.00));
+add(entities.collider1x2nofly(32.50, 48.00));
+add(entities.collider1x1nofly(33.28125, 56.00));
+add(entities.collider1x1nofly(34.5625, 57.00));
+add(entities.collider4x1nofly(34.50, 55.34));
+add(entities.collider2x3nofly(35.38, 52.50));
+add(entities.collider2x3nofly(35.38, 50.00));
+
+if(BETA) {
+	const bubbletest = (x: number, y: number) => {
+		const entity = add(entities.bubbletest(x, y));
+
+		let delay = 5;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+
+					setEntityAnimation(entity, bubbletestAnim.bubbletestFr);
+					delay = random(41, 141, true);
+	
+			}
+		};
+	};
+bubbletest(27.09, 50.29)
+bubbletest(32.59, 51.79)
+bubbletest(28.66, 54.79)
+bubbletest(37.75, 51.21)
+bubbletest(41.41, 55.67)
+bubbletest(45.34, 53.42)
+bubbletest(48.25, 51.17)
+bubbletest(54.63, 46.00)
+bubbletest(57.56, 48.75)
+bubbletest(65.16, 45.08)
+bubbletest(67.94, 49.21)
+bubbletest(63.00, 48.29)
+bubbletest(77.16, 48.58)
+bubbletest(82.28, 50.63)
+bubbletest(93.63, 53.08)
+bubbletest(76.88, 54.71)
+bubbletest(74.69, 52.88)
+bubbletest(73.59, 48.79)
+bubbletest(66.00, 29.67)
+bubbletest(63.88, 32.58)
+bubbletest(65.34, 36.63)
+bubbletest(59.53, 36.92)
+bubbletest(56.53, 35.13)
+bubbletest(52.19, 34.67)
+bubbletest(42.50, 35.33)
+bubbletest(39.72, 34.88)
+bubbletest(36.31, 36.83)
+bubbletest(39.81, 29.13)
+bubbletest(33.28, 35.46)
+}
+
+
+
 	const ctrls = map.controllers;
+
 
 	ctrls.push(new ctrl.UpdateController(map));
 

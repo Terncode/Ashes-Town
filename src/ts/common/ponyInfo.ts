@@ -84,7 +84,7 @@ export function createBasePony(): PonyInfo {
 
 		headAccessory: spriteSet(0, false, 'ee82ee'),
 		earAccessory: spriteSet(0, false, '808080'),
-		faceAccessory: spriteSet(0, false, '000000'),
+		faceAccessory: spriteSet(0, false, 'ee82ee'),
 		neckAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessory: spriteSet(0, false, 'ee82ee'),
 		backLegAccessory: spriteSet(0, false, 'ee82ee'),
