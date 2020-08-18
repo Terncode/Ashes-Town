@@ -851,6 +851,11 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					updateEntityOptions(client.pony, { blur: undefined });
 					delete client.pony.options.blur;
 				}
+				if (client.pony.options && client.pony.options.vignette) { // TODO: move to playerUtils
+					updateEntityOptions(client.pony, { vignette: undefined });
+					delete client.pony.options.vignette;
+				}
+
 
 				saySystem(client, `Effects has been cleared!`);
 				return;
@@ -892,6 +897,12 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 						return saySystem(client, `${bigNumber}${10}`);
 					}
 					updateEntityOptions(client.pony, { blur : effectLevel }); // TODO: Replace with something else like in playerUtils
+				break;
+				case 'vignette':
+					if (effectLevel > 10) {
+						return saySystem(client, `${bigNumber}${10}`);
+					}
+					updateEntityOptions(client.pony, { vignette : effectLevel }); // TODO: Replace with something else like in playerUtils
 				break;
 				default:
 				saySystem(client, `Effect ${args[0]} does not exit!`);
