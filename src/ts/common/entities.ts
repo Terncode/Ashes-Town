@@ -1400,8 +1400,7 @@ export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 
 	mixInteract(-14, -50, 34, 54, 2),
 	mixInteractAction(InteractAction.GiveEdibles));
 
-	export const kuler = doodad(n('kuler'), sprites.testing5_water, 0, 53, 0,
-	mixColliderRect(-6, -12, 34, 14));
+	export const kuler = doodad(n('kuler'), sprites.testing5_water, 0, 53, 0, mixColliderRect(-6, -12, 34, 14));
 
 export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 0, 64, 0);
 export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 0, 64, 0);
@@ -1477,7 +1476,7 @@ export const crate3ATall = registerMix(n('crate-3aTall'), mixDrawShadowless(spri
 export const crate3BTall = registerMix(n('crate-3bTall'), mixDrawShadowless(sprites.crate_3, 15, 31, 1), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 
 export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 15, 23, 0, mixColliderRect(-14, -14, 34, 14));
-export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 15, 31, 0, mixOrder(1));
+	export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 15, 31, 0, mixOrder(1));
 
 // walls
 
@@ -2138,18 +2137,26 @@ export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 
 
 //drinks
 export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
-export const whiskey1 = collectable(n('whiskey1'), sprites.drinks_whiskey1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
-export const bottle1 = collectable(n('bottle1'), sprites.drinks_green1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
-export const bottle2 = collectable(n('bottle2'), sprites.drinks_brown1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
-export const vodka1 = collectable(n('vodka1'), sprites.drinks_vodka1, 0, mixPickable(30, 53), mixFlags(EntityFlags.Usable));
 export const drinkpink1 = collectable(n('drinkpink1'), sprites.drinks_pink1, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
 export const drapis1 = collectable(n('drapis1'), sprites.drinks_beer1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
 export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade2, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
 export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 44), mixFlags(EntityFlags.Usable));
 export const lemonade1 = doodad(n('lemonade1'), sprites.food_lemonade1, 2, 7, 0, mixFlags(EntityFlags.Usable));
 export const lemonade1held = collectable(n('lemonade1held'), sprites.food_lemonade1, 0, mixPickable(31, 47), mixFlags(EntityFlags.Usable));
-export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
 export const water1 = collectable(n('water1'), sprites.drinks2_water, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+
+export const whiskey1 = collectable(n('whiskey1'), sprites.drinks_whiskey1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle1 = collectable(n('bottle1'), sprites.drinks_green1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle2 = collectable(n('bottle2'), sprites.drinks_brown1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const vodka1 = collectable(n('vodka1'), sprites.drinks_vodka1, 0, mixPickable(30, 53), mixFlags(EntityFlags.Usable));
+export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
+
+//Invetory drinks
+export const whiskey1Inv = collectable(n('whiskey1-inv'), sprites.drinks_whiskey1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle1Inv = collectable(n('bottle1-inv'), sprites.drinks_green1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const bottle2Inv = collectable(n('bottle2-inv'), sprites.drinks_brown1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
+export const vodka1Inv = collectable(n('vodka1-inv'), sprites.drinks_vodka1, 0, mixPickable(30, 53), mixFlags(EntityFlags.Usable));
+export const evergrain1Inv = collectable(n('evergrain1-inv'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
 
 export const bowlsparklecola1 = collectable(n('bowlsparklecola1'), sprites.drinks_bowl_sparklecola1, 0, mixPickable(23, 45));
 export const bowlwhiskey1 = collectable(n('bowlwhiskey1'), sprites.drinks_bowl_whiskey1, 0, mixPickable(23, 45));
@@ -2484,7 +2491,7 @@ export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 
 export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 95, 0, mixOrder(1));
-export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
+	export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 
 //animated doorseye
@@ -4072,16 +4079,12 @@ export const keyboardMouse = doodad(n('keyboard-mouse'), sprites.keyboard_mouse,
 export const keyboard1 = doodad(n('keyboard1'), sprites.keyboard1, 0, 11, 0);
 export const keyboard2 = doodad(n('keyboard2'), sprites.keyboard2, 0, 11, 0);
 export const router = doodad(n('router'), sprites.router, 6, 14, 0, mixColliderRounded(-6, 0, 13, 0, 0, false));
-export const terminal1left = doodad(n('terminal1left'), sprites.terminal_left, 0, 17, 0,
-mixColliderRect(-5, -5, 33, 19));
-export const terminal1right = doodad(n('terminal1right'), sprites.terminal_right, 0, 17, 0,
-mixColliderRect(-5, -5, 33, 19));
-export const terminal1down = doodad(n('terminal1down'), sprites.terminal_front, 0, 17, 0,
-mixColliderRect(-5, -4, 31, 19));
-export const terminal1up = doodad(n('terminal1up'), sprites.terminal_back, 0, 17, 0,
-mixColliderRect(-5, -4, 31, 19));
-export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
-mixColliderRect(-7, -6, 37, 14));
+
+export const terminal1left = doodad(n('terminal1left'), sprites.terminal_left, 0, 17, 0, mixColliderRect(-5, -5, 33, 19));
+export const terminal1right = doodad(n('terminal1right'), sprites.terminal_right, 0, 17, 0, mixColliderRect(-5, -5, 33, 19));
+export const terminal1down = doodad(n('terminal1down'), sprites.terminal_front, 0, 17, 0, mixColliderRect(-5, -4, 31, 19));
+export const terminal1up = doodad(n('terminal1up'), sprites.terminal_back, 0, 17, 0, mixColliderRect(-5, -4, 31, 19));
+
 
 export const terminal1rightTall = doodad(n('terminal1rightTall'), sprites.terminal_right, 0, 17 + 40, 0);
 export const terminal1leftTall = doodad(n('terminal1leftTall'), sprites.terminal_left, 0, 17 + 7, 0, mixOrder(1));
@@ -4873,18 +4876,18 @@ export const statuelunapieces2 = doodad(n('statuelunapieces2'), sprites.statuelu
 export const statuelunapieces3 = doodad(n('statuelunapieces3'), sprites.statueluna_pieces3, 0, -1, 0);
 
 export const parkFenceEntrance1 = doodad(n('parkFenceEntrance1'), sprites.parkfence_entrance1, 4, 99, 0, mixOrder(4));
-export const parkFencePole1 = woodenFencePole(n('parkFencePole1'),
-sprites.parkfence_pole1, sprites.parkfence_pole1);
-export const parkFenceBeamH1 = woodenFenceBeamH(n('parkFenceBeamH1'),
-sprites.parkfence_beamh1, sprites.parkfence_beamh1);
-export const parkFenceBeamH2 = woodenFenceBeamH(n('parkFenceBeamH2'),
-sprites.parkfence_beamh2, sprites.parkfence_beamh2);
-export const parkFenceBeamH3 = woodenFenceBeamH(n('parkFenceBeamH3'),
-sprites.parkfence_beamh3, sprites.parkfence_beamh3);
-export const parkFenceBeamV1 = woodenFenceBeamV(n('parkFenceBeamV1'),
-sprites.parkfence_beamv1, sprites.parkfence_beamv1);
-export const parkfenceBeamHBroken1 = doodad(n('parkfenceBeamHBroken1'), sprites.parkfence_beambroken1, 0, 21, 0);
-export const parkfenceBeamHBroken2 = doodad(n('parkfenceBeamHBroken2'), sprites.parkfence_beambroken2, 0, 21, 0);
+	export const parkFencePole1 = woodenFencePole(n('parkFencePole1'),
+	sprites.parkfence_pole1, sprites.parkfence_pole1);
+	export const parkFenceBeamH1 = woodenFenceBeamH(n('parkFenceBeamH1'),
+	sprites.parkfence_beamh1, sprites.parkfence_beamh1);
+	export const parkFenceBeamH2 = woodenFenceBeamH(n('parkFenceBeamH2'),
+	sprites.parkfence_beamh2, sprites.parkfence_beamh2);
+	export const parkFenceBeamH3 = woodenFenceBeamH(n('parkFenceBeamH3'),
+	sprites.parkfence_beamh3, sprites.parkfence_beamh3);
+	export const parkFenceBeamV1 = woodenFenceBeamV(n('parkFenceBeamV1'),
+	sprites.parkfence_beamv1, sprites.parkfence_beamv1);
+	export const parkfenceBeamHBroken1 = doodad(n('parkfenceBeamHBroken1'), sprites.parkfence_beambroken1, 0, 21, 0);
+	export const parkfenceBeamHBroken2 = doodad(n('parkfenceBeamHBroken2'), sprites.parkfence_beambroken2, 0, 21, 0);
 
 //boats rental
 export const buildingDock = doodad(n('buildingDock'), sprites.building_dock, 73, 64, 0);
@@ -5071,7 +5074,7 @@ export const woodenpalette2 = doodad(n('woodenpalette2'), sprites.wood_palette2,
 export const woodenpalette3 = doodad(n('woodenpalette3'), sprites.wood_palette3, 0, 3, 0,
 	mixColliderRect(-5, 2, 53, 35));
 
-	
+
 	export const bridgeperila = doodad(n('bridgeperila'), sprites.wood_bridgeperila, 0, 25, 0, mixFlags(EntityFlags.StaticY));
 	export const bridgebottom = doodad(n('bridgebottom'), sprites.wood_bridgebottom, 0, -1, 0, mixFlags(EntityFlags.StaticY));
 	export const bridgebottomleft = doodad(n('bridgebottomleft'), sprites.wood_bridgebottomleft, 0, 2, 0, mixFlags(EntityFlags.StaticY));
@@ -5720,9 +5723,11 @@ export const bubbletest = registerMix(n('bubbletest'),
 		animations: [bubbletestFr],
 	}));
 
+	
 
-
-
+	export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
+	mixColliderRect(-7, -6, 37, 14));
+	
 
 	export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
 	mixColliderRect(-8, -3, 36, 14));
