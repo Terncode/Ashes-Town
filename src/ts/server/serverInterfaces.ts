@@ -2,7 +2,7 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, Point
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
@@ -100,11 +100,17 @@ export interface ServerRegion extends Region {
 	tilesSnapshot: Uint8Array | undefined;
 	tilesTimeouts: Uint8Array | undefined;
 	encodedTiles: Uint8Array | undefined;
+	tileFilled: boolean;
+	waterMapDirty: boolean;
 }
 
 export const enum MapUsage {
 	Public,
 	Party,
+}
+
+export const enum MapEditedState {
+	Dirty,
 }
 
 export interface ServerMap extends IMap<ServerRegion> {
@@ -130,6 +136,21 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableEntityLimit: number;
 	editableArea?: Rect;
 	editingLocked: boolean;
+	editableEntitiesCount: number;
+
+	//Interface
+	hasHouse: boolean;
+	editableWallLimits: number;
+	tileChangeRange: number;
+	editableObjectLimits: number;
+	originalTiles?: TileType;
+	editedState?: MapEditedState;
+}
+
+export const enum SetWallFail {
+	OutOfBounds,
+	ProtectedWall,
+	Limited,
 }
 
 export interface IClient extends ClientActions, ClientExtensions {
@@ -231,6 +252,12 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 	// effect timeouts
 	drunkTimeout?: number;
+
+	mapUndo: {
+		undo: () => boolean;
+		redo: () => boolean;
+		addActionToHistory: (historyActionWithId: any) => void;
+	};
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;
@@ -270,6 +297,8 @@ export interface ServerEntity extends Entity {
 	info?: string;
 	infoSafe?: string;
 	encryptedInfoSafe?: Uint8Array;
+
+	spawn?: number;
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;

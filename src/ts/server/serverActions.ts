@@ -2,10 +2,10 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, houseTiles, TradeItem
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, TILE_CHANGE_RANGE, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE } from '../common/constants';
+import { PARTY_LIMIT, OFFLINE_PONY, TILE_CHANGE_RANGE, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
@@ -16,7 +16,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness} from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -37,6 +37,10 @@ import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
+
+// temporarily variables
+const betaClientRate = '100/4';
+const betaServerRate = '100/4';
 
 interface AddedEntity {
 	name: string;
@@ -418,6 +422,66 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
+	@Method({ rateLimit: betaClientRate || '4/s', serverRateLimit: betaServerRate || '10/s', binary: [Bin.U8, Bin.Obj] })
+	actionParam3(action: Action, param: any) {
+		validateNumber(action, 'action');
+		this.updateLastAction();
+
+		switch (action) {
+			case Action.RemoveEntity: {
+				this.mapEditingStub();
+				break;
+			}
+			case Action.PlaceEntity: {
+				this.mapEditingStub();
+				break;
+			}
+			case Action.MoveEntity: {
+				this.mapEditingStub();
+				break;
+			}
+			case Action.HoldTool: {
+				this.mapEditingStub();
+				break;
+			}
+			default:
+				throw new Error(`Invalid Action (${action})`);
+		}
+	}
+	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })
+	undoRedo(_isRedo: boolean) {
+		this.mapEditingStub();
+	}
+	@Method({ rateLimit: '10/s', serverRateLimit: '20/s',
+		binary: EDITOR_DEFINED ? [Bin.U32, Bin.U16, Bin.U32] : [Bin.U32, Bin.U16] })
+	replaceEntity(_entityId: number, _type: number, _flags: ServerFlags) {
+		this.mapEditingStub();
+	}
+	@Method({ rateLimit: debugRate || betaClientRate || '5/s',
+		serverRateLimit: debugRate || betaServerRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.U8] })
+	changeTile(x: number, y: number, type: TileType) {
+		validateNumber(x, 'x');
+		validateNumber(y, 'y');
+		validateNumber(type, 'type');
+		this.updateLastAction();
+
+		if (isClientSwitchingMap(this.client))
+			return;
+
+		if (this.map.flags & MapFlags.EditableTiles) {
+			this.mapEditingStub();
+		} else if (isValidTile(type) && distanceXY(x, y, this.pony.x, this.pony.y) < this.map.tileChangeRange) {
+			const tile = getTile(this.map, x, y);
+
+			if (tile === TileType.Dirt || tile === TileType.Grass) {
+				if (this.client.shadowed) {
+					pushUpdateTileToClient(this.client, x, y, type);
+				} else {
+					this.world.setTile(this.map, x, y, type);
+				}
+			}
+		}
+	}
 	@Method({ promise: true, rateLimit: '1/s', binary: [] })
 	async getInvites(): Promise<SupporterInvite[]> {
 		return [
@@ -640,50 +704,6 @@ export class ServerActions implements IServerActions, SocketServer {
 	private isHouseLocked() {
 		return this.map.editingLocked && this.client.party && this.client.party.leader !== this.client;
 	}
-	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '7/s', binary: [Bin.U16, Bin.U16, Bin.U8] })
-	changeTile(x: number, y: number, type: TileType) {
-		validateNumber(x, 'x');
-		validateNumber(y, 'y');
-		validateNumber(type, 'type');
-		this.updateLastAction();
-
-		if (this.client.isSwitchingMap)
-			return;
-
-		const wallTile = type === TileType.WallH || type === TileType.WallV;
-
-		if (hasFlag(this.map.flags, MapFlags.EditableWalls) && wallTile) {
-			if (this.isHouseLocked()) {
-				saySystem(this.client, `House is locked`);
-			} else {
-				this.world.toggleWall(this.map, x, y, type);
-			}
-		} else if (BETA && this.client.isMod && wallTile) {
-			this.world.toggleWall(this.map, x, y, type);
-		} else if (hasFlag(this.map.flags, MapFlags.EditableTiles) && this.pony.options!.hold === entities.shovel.type) {
-			if (!houseTiles.some(t => t.type === type))
-				return;
-
-			if (this.isHouseLocked())
-				return saySystem(this.client, `House is locked`);
-
-			this.world.setTile(this.map, x, y, type);
-		} else if (BETA && this.client.isMod && isValidModTile(type)) {
-			this.world.setTile(this.map, x, y, type);
-		} else if (isValidTile(type)) {
-			if ((BETA || distanceXY(x, y, this.pony.x, this.pony.y) < TILE_CHANGE_RANGE)) {
-				const tile = getTile(this.map, x, y);
-
-				if (tile === TileType.Dirt || tile === TileType.Grass) {
-					if (this.client.shadowed) {
-						pushUpdateTileToClient(this.client, x, y, type);
-					} else {
-						this.world.setTile(this.map, x, y, type);
-					}
-				}
-			}
-		}
-	}
 	@Method({ rateLimit: '1/s', binary: [] })
 	leave() {
 		this.client.leaveReason = 'leave';
@@ -770,6 +790,17 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 		}
 	}
+	changeTileRegion(_startX: number, _startY: number, _numX: number, _numY: number, _type: TileType) {
+		this.mapEditingStub();
+	}
+	@Method({ rateLimit: debugRate || '5/s', serverRateLimit: debugRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.Bool, Bin.U8] })
+	setWall(_x: number, _y: number, _isXAxis: boolean, _type: WallType) {
+		this.mapEditingStub();
+	}
+	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
+	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
+		this.mapEditingStub();
+	}
 	private logModAction(client: IClient, title: string) {
 		client.reporter.system(`${title} by ${this.account.name}`);
 	}
@@ -798,6 +829,10 @@ export class ServerActions implements IServerActions, SocketServer {
 	private getClientByEntityId(entityId: number) {
 		return this.world.getClientByEntityId(entityId) || this.findClientByEntityId(this.client, entityId);
 	}
+	private mapEditingStub() {
+		this.updateLastAction();
+		saySystem(this.client, 'Map editing is not available');
+	}
 	private updateLastAction() {
 		this.client.lastPacket = Date.now();
 	}
@@ -819,6 +854,10 @@ function validateBoolean(value: boolean, fieldName: string) {
 	if (typeof value !== 'boolean') {
 		throw new Error(`Not a boolean (${fieldName})`);
 	}
+}
+
+function isClientSwitchingMap(client: IClient) {
+	return client.isSwitchingMap;
 }
 
 if (DEVELOPMENT) {

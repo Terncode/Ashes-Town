@@ -20,6 +20,14 @@ import { mockPaletteManager } from './ponyInfo';
 
 const entities: EntityDescriptor[] = [];
 
+// NOTE: these are used in serverActions.ts to get entity from type, but entities are never assigned to object
+export const placeableEntitiesHouseMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const entitySpawnMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+
+
+export const moveOnlyEntities = []; //FIXME: add moving only entities
+
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
 	return { id, type, x, y, z: 0, vx: 0, vy: 0, depth: 0, order: 0, state: 0, playerState: 0, flags: 0, timestamp: 0 };
 }
@@ -569,11 +577,12 @@ export const rose = doodad(n('rose'), sprites.rose, 8, 1, 0,
 export const hammer = doodad(n('hammer'), sprites.hammer, 8, 10, 0,
 	mixPickable(25, 46),
 	mixFlags(EntityFlags.Usable));
+export const placeEntitiesTool = hammer;
+
 
 export const hammerCampfire = doodad(n('hammer-campfire'), sprites.hammer, 8, 10, 0,
 	mixPickable(25, 46),
 	mixFlags(EntityFlags.Usable));
-
 export const shovel = doodad(n('shovel'), sprites.shovel, 16, 6, 0,
 	mixPickable(29, 42),
 	mixFlags(EntityFlags.Usable));
@@ -581,15 +590,26 @@ export const shovel = doodad(n('shovel'), sprites.shovel, 16, 6, 0,
 export const rake = doodad(n('rake'), sprites.rake, 16, 6, 0,
 	mixPickable(30, 42));
 
+
 export const pickaxe = doodad(n('pickaxe'), sprites.pickaxe, 10, 8, 0,
 	mixPickable(28, 42));
 
 export const broom = doodad(n('broom'), sprites.broom, 16, 6, 0,
 	mixPickable(27, 42));
-
-export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
+	export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 	mixPickable(26, 47));
 
+
+export const placeCampfireTool = hammerCampfire;
+export const changeTileTool = shovel;
+
+
+// FIXME: placeholders! Replace with something else
+export const removeEntitiesTool = broom;
+export const cloneEntitiesTool = rake;
+export const moveEntitiesTool = pickaxe;
+export const changeWallsTool = pickaxe;
+export const colorEntitiesTool = pickaxe;
 // jacko lanterns
 
 const jackoLightColor = 0x80281eff;
@@ -2664,11 +2684,11 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 		Idle = 1,
 		Walk = 2,
 	}
-	
+
 	const dogBrightStill = [0];
 	const dogBrightIdle = [0, 0, 0, 0, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 14, 15, 16, 8, 0, ...repeat(40, 0)];
 	const dogBrightWalk = [1, 2, 3, 4, 5, 6, 7];
-	
+
 	export const dogBright = registerMix(n('dogBright'), mixOrder(-1),
 		mixAnimation(sprites.dogBright, 14, 16, 39, {
 			animations: [dogBrightStill, dogBrightIdle, dogBrightWalk],
@@ -2681,7 +2701,7 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 		dog2Head = 1,
 		dog2Pat = 2,
 	}
-	
+
 	const dog2idle = [0];
 	const dog2head = [0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 5, 4, 7, 8, 9, 0];
 	const dog2pat = [10, 11];
@@ -5723,11 +5743,11 @@ export const bubbletest = registerMix(n('bubbletest'),
 		animations: [bubbletestFr],
 	}));
 
-	
+
 
 	export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
 	mixColliderRect(-7, -6, 37, 14));
-	
+
 
 	export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
 	mixColliderRect(-8, -3, 36, 14));

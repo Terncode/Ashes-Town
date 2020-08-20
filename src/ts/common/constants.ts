@@ -47,6 +47,8 @@ export const DEFAULT_CHATLOG_OPACITY = 35;
 export const MAX_CHATLOG_RANGE = 13;
 export const MIN_CHATLOG_RANGE = 2;
 
+export const EDITOR_DEFINED = true;
+
 export function isChatlogRangeUnlimited(range: number | undefined) {
 	return !range || range < MIN_CHATLOG_RANGE || range >= MAX_CHATLOG_RANGE;
 }

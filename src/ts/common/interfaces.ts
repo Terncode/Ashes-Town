@@ -996,6 +996,7 @@ export const defaultMapState: MapState = {
 export const enum WallType {
 	None = 0,
 	Wood = 1,
+	type
 }
 
 export const enum TileType {
@@ -1037,6 +1038,7 @@ export const tileTypeNames = [
 	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2',
 ];
 
+
 export const houseTiles = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
@@ -1055,6 +1057,13 @@ export const houseTiles = [
 	{ type: TileType.TiledFloor, name: 'White tiles' },
 	{ type: TileType.TiledFloorBlack, name: 'Black tiles' },
 	//{ type: TileType.SewerWater, name: 'Sewer Water' },
+];
+
+export const editableWallsHouse = [
+	{ type: WallType.Wood, name: 'Wood', }
+];
+export const editableWallsEditor = [
+	{ type: WallType.Wood, name: 'Wood', }
 ];
 
 export function canWalk(tile: TileType): boolean {
@@ -1240,7 +1249,19 @@ export const enum Action {
 	SwitchEdibles,
 	SwitchMedical,
 	SwitchInventory,
+
+	CancelWallPlacement,
+	HoldTool,
+	MoveEntity,
+	CancelTilePlacement,
 }
+export enum HistoryActionResult {
+	Fail,
+	Success,
+	Cooled,
+}
+
+
 
 export const enum InfoFlags {
 	None = 0,
@@ -1308,6 +1329,9 @@ export interface IServerActions {
 	action(action: Action): void;
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
+	actionParam3(action: Action, param: any): void;
+	undoRedo(isRedo: boolean): void;
+	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
@@ -1323,6 +1347,9 @@ export interface IServerActions {
 	updateCamera(x: number, y: number, w: number, h: number): void;
 	move(a: number, b: number, c: number, d: number, e: number): void;
 	changeTile(x: number, y: number, type: TileType): void;
+	changeTileRegion(startX: number, startY: number, numX: number, numY: number, type: TileType): void;
+	setWall(x: number, y: number, isXAxis: boolean, type: WallType): void;
+	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
 	tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }>;

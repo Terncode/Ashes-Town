@@ -79,8 +79,10 @@ export function createServerMap(
 	return {
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
-		dontUpdateTilesAndColliders: false, tilesLocked: false, editableEntityLimit: 0, editingLocked: false,
-	};
+		dontUpdateTilesAndColliders: false, tilesLocked: false,
+		editableEntityLimit: 0, editingLocked: false,
+
+		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0,editableEntitiesCount: 0};
 }
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
@@ -96,7 +98,8 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editableEntityLimit, editingLocked: false,
-	};
+
+		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {

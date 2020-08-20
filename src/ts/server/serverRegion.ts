@@ -55,6 +55,11 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 			bounds, REGION_SIZE, REGION_SIZE, REGION_SIZE + subscribeBoundsBottomPad, REGION_SIZE)),
 		unsubscribeBounds: rectToScreen(withPadding(
 			bounds, REGION_SIZE + 1, REGION_SIZE + 1, REGION_SIZE + subscribeBoundsBottomPad + 1, REGION_SIZE + 1)),
+
+		// map editing keys
+		tileFilled: false,
+		waterMapDirty: false,
+		lastTileUpdate: 0,
 	};
 }
 
@@ -86,6 +91,12 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		boundsWithBorder: region.boundsWithBorder,
 		subscribeBounds: region.subscribeBounds,
 		unsubscribeBounds: region.unsubscribeBounds,
+
+
+		// map editing keys
+		tileFilled: false,
+		waterMapDirty: false,
+		lastTileUpdate: 0,
 	};
 }
 
