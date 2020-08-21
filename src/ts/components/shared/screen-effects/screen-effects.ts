@@ -14,18 +14,39 @@ import { isPonyDrunk } from '../../../common/entityUtils';
 export class ScreenEffects implements OnInit, OnDestroy {
 	@ViewChild('DrunkEffect', { static: true }) DrunkEffect!: ElementRef<HTMLHeadElement>;
 	@ViewChild('OtherEffect', { static: true }) OtherEffect!: ElementRef<HTMLHeadElement>;
-	//drunk
+	@ViewChild('BlurEffect', { static: true }) BlurEffect!: ElementRef<HTMLHeadElement>;
+	@ViewChild('Vignette2Effect', { static: true }) VignetteEffect!: ElementRef<HTMLHeadElement>;
 	private drunkID = `${random(1000, 1999)}`;
+	private rotatingID = `${random(2000, 2999)}`;
+	private blurID = `${random(3000, 3999)}`;
+	private vignetteID = `${random(4000, 4999)}`;
+
+	//drunk
 	private drunkEffect: SVGFilterElement;
 	private feMerge: SVGFEMergeElement;
 	private feMergeNode: SVGFEMergeElement;
 	private feTurbulence: SVGFETurbulenceElement;
 	private feDisplacementMap: SVGFEDisplacementMapElement;
 	private otherEffect: SVGFilterElement;
+	private blurEffect: SVGFilterElement;
+	private vignetteEffect: SVGFilterElement;
 
 	//private feMorphologyMap: SVGFEMorphologyElement;
 	private feColorMatrix: SVGFEDisplacementMapElement;
-	private rotatingID = `${random(2000, 2999)}`;
+
+	//blur
+	private gaussianBlur: SVGFEGaussianBlurElement;
+
+	//vignette
+
+	private feFlood: SVGFEFloodElement;
+	private feSpecularLighting: SVGFESpecularLightingElement;
+	private fePointLight: SVGFEPointLightElement;
+	private feBlend: SVGFEBlendElement;
+	private feBlend2: SVGFEBlendElement;
+
+
+	private blur = 0;
 
 	private scale = 0;
 	private scaleTransition = 0.001;
@@ -36,7 +57,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	private readonly MAX_FREQUENCY = 0.020;
 	private readonly MIN_FREQUENCY = 0.010;
 	private frequency = this.MIN_FREQUENCY;
-
 	private colorMatrixValue = 1;
 
 	private now = 0;
@@ -87,6 +107,55 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.feColorMatrix.setAttribute('in', 'SourceGraphic');
 		this.otherEffect.append(this.feColorMatrix);
 
+		this.blurEffect = document.createElementNS(w3, 'filter');
+		this.blurEffect.setAttribute('id', this.blurID);
+
+		this.gaussianBlur = document.createElementNS(w3, 'feGaussianBlur');
+		this.blurEffect.append(this.gaussianBlur);
+
+		this.vignetteEffect = document.createElementNS(w3, 'filter');
+		this.vignetteEffect.setAttribute('id', this.vignetteID);
+
+
+		this.feFlood = document.createElementNS(w3, 'feFlood');
+		this.feFlood.setAttribute('id', 'vignette-flood');
+		this.feFlood.setAttribute('x', '0');
+		this.feFlood.setAttribute('y', '0');
+		this.feFlood.setAttribute('result', 'blackfield');
+		this.feFlood.setAttribute('flood-color', '#000000');
+		this.feFlood.setAttribute('flood-opacity', '1');
+		this.vignetteEffect.append(this.feFlood);
+
+		this.feSpecularLighting = document.createElementNS(w3, 'feSpecularLighting');
+		this.feSpecularLighting.setAttribute('id', 'vignette-specular');
+		this.feSpecularLighting.setAttribute('result', 'spotlight');
+		this.feSpecularLighting.setAttribute('lighting-color', '#FFFFFF');
+		this.feSpecularLighting.setAttribute('surfaceScale', '1');
+		this.feSpecularLighting.setAttribute('specularConstant', '1');
+		this.feSpecularLighting.setAttribute('specularExponent', '120');
+		this.vignetteEffect.append(this.feSpecularLighting);
+
+		this.fePointLight = document.createElementNS(w3, 'fePointLight');
+		this.fePointLight.setAttribute('id', 'vignette-pointlight');
+
+		this.feSpecularLighting.append(this.fePointLight);
+
+		this.feBlend = document.createElementNS(w3, 'feBlend');
+		this.feBlend.setAttribute('id', 'vignette-mask');
+		this.feBlend.setAttribute('result', 'mask');
+		this.feBlend.setAttribute('in', 'blackfield');
+		this.feBlend.setAttribute('in2', 'spotlight');
+		this.feBlend.setAttribute('mode', 'lighten');
+		this.vignetteEffect.append(this.feBlend);
+
+
+		this.feBlend2 = document.createElementNS(w3, 'feBlend');
+		this.feBlend2.setAttribute('id', 'vignette-mask-multiply');
+		this.feBlend2.setAttribute('in', 'mask');
+		this.feBlend2.setAttribute('in2', 'SourceGraphic');
+		this.feBlend2.setAttribute('mode', 'multiply');
+		this.feBlend2.setAttribute('result', 'vignette-result');
+		this.vignetteEffect.append(this.feBlend2);
 
 	}
 
@@ -96,6 +165,8 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		removeAllNodes(this.drunkEffectSvg);
 		this.drunkEffectSvg.append(this.drunkEffect);
 		this.otherEffectSvg.append(this.otherEffect);
+		this.blurEffectSvg.append(this.blurEffect);
+		this.vignetteEffectSvg.append(this.vignetteEffect);
 
 
 		this.effectLoop();
@@ -121,6 +192,12 @@ export class ScreenEffects implements OnInit, OnDestroy {
 					}
 					if (this.player && this.player.rotating !== undefined) {
 						effects.push(`url(#${this.rotatingID})`);
+					}
+					if (this.player && this.player.blur !== undefined) {
+						effects.push(`url(#${this.blurID})`);
+					}
+					if (this.player && this.player.vignette !== undefined) {
+						effects.push(`url(#${this.vignetteID})`);
 					}
 					this.game.canvas.style.filter = effects.join(' ');
 					this.doEffects(delta);
@@ -152,6 +229,8 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.updateDrunk(delta);
 		this.updateRotating(delta);
 		this.updateShake(delta);
+		this.updateBlur(delta);
+		this.updateVignette(delta);
 	}
 
 	updateDrunk(delta: number) {
@@ -251,7 +330,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 			this.xy.y += multiplayer;
 		} else {
 			const y = random(this.xy.y - multiplayer, this.xy.y + multiplayer);
-			console.log(y);
 			this.xy.y = y;
 		}
 
@@ -265,6 +343,28 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		}
 		this.updateCanvasPos();
 	}
+
+	updateBlur(delta: number) {
+		if (!this.player || this.player.blur === undefined) {
+			this.blur = 0;
+			return;
+		}
+		//this.blur = (this.player.blur * 0.1);
+		delta;
+		//this.blur = this.player.blur;
+		this.gaussianBlur.setAttribute('stdDeviation', `${this.blur} ${this.blur}`);
+	}
+
+	updateVignette(delta: number) {
+		delta;
+		if (this.game.canvas) {
+			const { height, width } = this.game.canvas;
+			this.fePointLight.setAttribute('x', `${width  * 0.5}` );
+			this.fePointLight.setAttribute('y', `${height * 0.5}` );
+			this.fePointLight.setAttribute('z', `${height * 0.5 + width * 0.5}`);
+		}
+	}
+
 	updateCanvasPos() {
 		if (this.game.canvas) {
 			this.game.canvas.style.top = `${this.xy.y}px`;
@@ -319,4 +419,12 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	get otherEffectSvg() {
 		return this.OtherEffect.nativeElement;
 	}
+
+	get blurEffectSvg() {
+		return this.BlurEffect.nativeElement;
+	}
+	get vignetteEffectSvg() {
+		return this.VignetteEffect.nativeElement;
+	}
+
 }

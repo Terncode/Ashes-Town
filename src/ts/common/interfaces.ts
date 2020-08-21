@@ -663,6 +663,7 @@ export interface Pony extends Entity {
 	ghosting?: number;
 	shaking?: number;
 	rotating?: number;
+	vignette?: number;
 	blur?: number;
 	unknownEffect? : number;
 }
@@ -889,6 +890,7 @@ export interface PonyOptions {
 	shaking?: number;
 	rotating?: number;
 	blur?: number;
+	vignette?: number;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
