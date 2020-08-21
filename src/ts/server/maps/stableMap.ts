@@ -534,18 +534,18 @@ hvoid(41.125, 31.25, 18, false);
 
 add(entities.stellar1metal(30.96875, 28.67));
 
-add(entities.vending1(22.21875, 43.0417));
-add(entities.vendingGlass(22.21875, 43.0417));
+add(entities.vending1(22.21875, 43.125));
+add(entities.vendingGlass(22.21875, 43.125));
 
-add(entities.vendingEmpty1(22.4375, 43.0417));
-add(entities.vendingEmpty1(22.6875, 43.0417));
-add(entities.vendingCola(22.9375, 43.0417));
-add(entities.vendingEmpty2(22.4375, 43.0417));
-add(entities.vendingEmpty2(22.6875, 43.0417));
-add(entities.vendingEmpty2(22.9375, 43.0417));
-add(entities.vendingLemon(22.4375, 43.0417));
-add(entities.vendingEmpty3(22.6875, 43.0417));
-add(entities.vendingLemon(22.9375, 43.0417));
+add(entities.vendingEmpty1(22.4375, 43.125));
+add(entities.vendingEmpty1(22.6875, 43.125));
+add(entities.vendingCola(22.9375, 43.125));
+add(entities.vendingEmpty2(22.4375, 43.125));
+add(entities.vendingEmpty2(22.6875, 43.125));
+add(entities.vendingEmpty2(22.9375, 43.125));
+add(entities.vendingLemon(22.4375, 43.125));
+add(entities.vendingEmpty3(22.6875, 43.125));
+add(entities.vendingLemon(22.9375, 43.125));
 
 
 	const ctrls = map.controllers;

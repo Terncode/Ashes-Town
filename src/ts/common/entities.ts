@@ -299,6 +299,9 @@ export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfen
 export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 4, 110, 0);
 export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0);
 export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -2, 110, 0);
+export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 110 - 44, 0);
+export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 110 - 44, 0);
+export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, 0, 55, 0);
 export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -1, 110, 0);
 export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 66, 0);
 export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
@@ -670,7 +673,7 @@ export const campfireOff = doodad(n('campfire-off'), campfireUnlitSprite, campfi
 export const campfireOn = registerMix(n('campfire-on'),
 	mixAnimation(campfireSpriteOn, 8, campfireDX, campfireDY, { lightSprite: campfireLightSpriteOn }),
 	campfireCollider, campfireinteract,
-	mixLight(0xd8b049ff, 0, 0, 450, 450)); // 0x924d23ff 0x917b32ff
+	mixLight(0xd8b049ff, -3, -10, 450, 450)); // 0x924d23ff 0x917b32ff
 
 export const campfire = registerMix(n('campfire'),
 	mixAnimation(campfireSprites, 10, campfireDX, campfireDY, {
@@ -1400,7 +1403,7 @@ export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 
 	mixInteract(-14, -50, 34, 54, 2),
 	mixInteractAction(InteractAction.GiveEdibles));
 
-	export const kuler = doodad(n('kuler'), sprites.testing5_water, 0, 53, 0, mixColliderRect(-6, -12, 34, 14));
+	export const kuler = doodad(n('kuler'), sprites.testing5_water, 0, 53, 0, mixColliderRect(-6, -12, 34, 16));
 
 export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 0, 64, 0);
 export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 0, 64, 0);
@@ -2113,10 +2116,10 @@ export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14
 	mixInteractAction(InteractAction.GiveBottle));
 
 	export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-10, -2, 74, 27));
+	mixColliderRect(-9, -2, 69, 27));
 
 	export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
-	mixColliderRect(-10, -2, 74, 27));
+	mixColliderRect(-9, -2, 69, 27));
 
 	export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 0, 31, 0, mixOrder(1));
 	export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 0, 20, 0, mixOrder(1));
@@ -5140,6 +5143,10 @@ export const graffitiA8 = doodad(n('graffitiA8'), sprites.graffiti_33, 14, 44, 0
 export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51, 101, 0, mixOrder(1));
 export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(1));
 
+//signs
+export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 11, 0, mixOrder(1));
+export const signArea = doodad(n('signArea'), sprites.signs_area, 0, 69, 0, mixOrder(1));
+
 export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 	mixColliderRect(-13, -6, 27, 7, true));
 
@@ -5327,9 +5334,9 @@ export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6
 		{ type: sink1.type, name: 'Sink (clean)' },
 		{ type: sink1ruined.type, name: 'Sink (ruined)' },
 		{ type: posterHardworkTall.type, name: 'Poster: Hardwork' },
-		{ type: posterPeaceTall.type, name: 'Poster: Peace' },
-		{ type: posterPinkieTall.type, name: 'Poster: Pinkie Pie' },
-		{ type: posterTwilightTall.type, name: 'Poster: Twilight' },
+		{ type: posterPeaceTall.type, name: 'Poster: Ministry of Peace' },
+		{ type: posterPinkieTall.type, name: 'Poster: Ministry of Morale' },
+		{ type: posterTwilightTall.type, name: 'Poster: Ministry of Science' },
 		{ type: posterVictoryTall.type, name: 'Poster: Victory 1' },
 		{ type: posterVictory2Tall.type, name: 'Poster: Victory 2' },
 		{ type: posterSafeTall.type, name: 'Poster: Safe' },

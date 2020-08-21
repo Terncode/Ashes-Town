@@ -28,7 +28,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS, getStateCounter, convertToClientTrade } from '../trade';
+import { TRADE_ITEMS, getStateCounter } from '../trade';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main2.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -80,9 +80,9 @@ function tradeInteract(_: any, client: IClient) {
 	client.openTradeInterface(
 		{ tradeItems:
 			[
-				convertToClientTrade(TRADE_ITEMS.confettiGun, getStateCounter(client.account, 'confetti')),
-				convertToClientTrade(TRADE_ITEMS.gift, getStateCounter(client.account, 'gifts')),
-				convertToClientTrade(TRADE_ITEMS.mintals, getStateCounter(client.account, 'mintals'))
+			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
+			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',
@@ -1828,9 +1828,9 @@ export function createMainMap(world: World): ServerMap {
 	cliffSE(91, 14);
 	cliffRightWithTrim(91, 14, 6);
 	// river ramp
-	cliffLeftWithTrim(96, 14, 6);
-	cliffSW(96, 14);
-	cliffSSection(97, 14, 3);
+	cliffLeftWithTrim(97, 14, 6);
+	cliffSW(97, 14);
+	cliffSSection(98, 14, 2);
 	cliffSE(100, 14);
 	cliffSSection(101, 13, 3);
 	cliffSE(104, 13);
@@ -2440,8 +2440,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush1(122.84, 107.63));
 	add(entities.largeLeafedBush2(81.00, 112.33));
 	add(entities.largeLeafedBush1(81.69, 113.21));
-	add(entities.largeLeafedBush2(91.53, 151.42));
-	add(entities.largeLeafedBush1(90.81, 150.75));
 
 	add(entities.largeLeafedBush2(108.50, 147.17));
 	add(entities.largeLeafedBush1(117.75, 153.38));
@@ -2532,7 +2530,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(28.66, 119.33));
 	add(entities.largeLeafedBush4(31.53, 133.17));
 	add(entities.largeLeafedBush3(53.47, 110.92));
-	add(entities.largeLeafedBush4(90.69, 151.54));
 	add(entities.largeLeafedBush4(95.78, 146.63));
 	add(entities.largeLeafedBush3(108.44, 148.00));
 	add(entities.largeLeafedBush4(93.25, 131.96));
@@ -2543,7 +2540,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(111.16, 152.63));
 	add(entities.largeLeafedBush4(133.06, 149.46));
 	add(entities.largeLeafedBush3(144.16, 144.96));
-
 	add(entities.largeLeafedBush3(132.09, 135.33));
 	add(entities.largeLeafedBush4(138.16, 131.88));
 	add(entities.largeLeafedBush3(152.63, 131.21));
@@ -3453,22 +3449,22 @@ const addCampfireHam = (x: number, y: number) => {
 		const sRo2 = 0.50;
 		add(entities.buildingSaloonRoof(sRo1, sPos1));
 		add(entities.buildingSaloonRoof(sRo1 + sRo2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 3, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 4, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 5, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 6, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 7, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 8, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 9, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 10, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 11, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 12, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 13, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 14, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 15, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 16, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 17, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*2, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*3, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*4, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*5, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*6, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*7, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*8, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*9, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*10, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*11, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*12, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*13, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*14, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*15, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*16, sPos1));
+		add(entities.buildingSaloonRoof(sRo1 + sRo2*17, sPos1));
 		add(entities.buildingSaloonRoof(40.4375, sPos1));
 
 		add(entities.buildingSaloonEntrance(38.28125, sPos1));
@@ -3564,7 +3560,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.roadblock1(91.9375, 5.5));
 	add(entities.roadblock1(94.9375, 3.375));
 	add(entities.hedgehog(92.75, 17.5));
-	add(entities.hedgehog(95.28125, 8.75));
+	add(entities.hedgehog(96.03125, 8.75));
 	add(entities.hedgehog(83.25, 6));
 	add(entities.hedgehog(96.09375, 0.625));
 	add(entities.hedgehog(106, 2.5));
@@ -4195,7 +4191,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	//posters
 	add(entities.posterPeace(72, 24.25));
-	add(entities.posterPinkie(98.5, 13.25));
+	add(entities.posterPinkie(99, 13.25));
 	add(entities.posterPinkie(16, 50.25));
 
 	// center lakes
@@ -5222,7 +5218,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.bedroll(35.9375, 94.875));
 	addWoodenFence(131, 140, 6, true);
 
-//buildings near water
+//rivertown
 house3(86.90625, 142.917, 3, false, false, true);
 add(entities.boards1B(87.53125, 142.917));
 const house5 = (x: number, y: number) => {
@@ -5241,9 +5237,16 @@ const house5 = (x: number, y: number) => {
 	cargo(96.21875, 142.25, true, 1, false, 2);
 	house6(96.21875, 143.34);
 	house5(82.5, 154.375);
+	add(entities.lanternOn(91.125, 143.5));
+	add(entities.benchSeatBars(89.6875, 149.959));
+	add(entities.benchSeatH(90.0625, 149.542));
+	add(entities.benchBackH(89.5625, 152.417));
 
 
 	//removed by water
+	//add(entities.largeLeafedBush2(91.53, 151.42));
+	//add(entities.largeLeafedBush1(90.81, 150.75));
+	//add(entities.largeLeafedBush4(90.69, 151.54));
 	//add(entities.bench1(93.59, 146.33));
 	//addEntities(entities.pine3(110.25, 140.25, 0));
 	//addEntities(entities.pine(108.13, 137.92, 0));

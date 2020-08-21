@@ -675,10 +675,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));
-	add(entities.lanternOn(18.41, 12.00));
-	add(entities.lanternOn(21.41, 12.13));
-	add(entities.lanternOn(18.47, 14.21));
-	add(entities.lanternOn(21.44, 14.33));
+	add(entities.lanternOnStatue(19.09375, 11.292));
 
 	add(entities.box(32.03, 49.13));
 
@@ -746,13 +743,21 @@ export function createCaveMap(world: World): ServerMap {
 
 	// top rooms
 	add(createBoxOfLanterns(15.3125, 10.625));
-	add(entities.crate1A(17.78, 11.21));
-	add(entities.crate1A(18.84, 11.29));
-	add(entities.crate1BHigh(18.25, 11.30));
-	add(entities.barrel(19.78, 10.75));
-	addRadiationParticles(19.78 - 0.5, 10.75 - 0.46);
-	add(entities.barrel(20.56, 11.25));
-	addRadiationParticles(20.56 - 0.5, 11.25 - 0.46);
+	add(entities.vending2(20.6875, 10.375));
+	add(entities.vendingEmpty1(17.65625, 10.375));
+	add(entities.vendingEmpty1(17.90625, 10.375));
+	add(entities.vendingEmpty1(18.15625, 10.375));
+	add(entities.vendingEmpty2(17.65625, 10.375));
+	add(entities.vendingEmpty2(17.90625, 10.375));
+	add(entities.vendingEmpty2(18.15625, 10.375));
+	add(entities.vendingEmpty3(17.65625, 10.375));
+	add(entities.vendingEmpty3(17.90625, 10.375));
+	add(entities.vendingEmpty3(18.15625, 10.375));
+
+
+	add(entities.benchMetal2(20.6875, 10.375));
+	add(entities.benchMetal(22.40625, 11));
+	add(entities.benchMetal(22.40625, 13.375));
 
 	function railsH(x: number, y: number, length: number) {
 		for (let i = 0; i < length; i++) {
@@ -810,7 +815,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.mineRailsSWE(27.5, 46));
 	railsV(27, 55, 9);
 
-	add(entities.wallMap(23.97, 36.96));
 	add(entities.table3(24.00, 37.2916));
 	add(entities.lanternOnTable(24.375, 37.30));
 	add(entities.lanternOn(22.50, 38.33));
@@ -822,8 +826,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.sandPileTiny(28.75, 45.33));
 	add(entities.sandPileSmall(32.63, 47.50));
 	add(entities.sandPileTiny(33.03, 47.96));
-	add(entities.sandPileSmall(27.94, 45.25));
-	add(entities.sandPileSmall(29.81, 48.00));
 	add(entities.sandPileTiny(29.13, 48.38));
 	add(entities.sandPileSmall(35.72, 42.46));
 	add(entities.sandPileTiny(32.53, 42.42));
@@ -911,6 +913,30 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.barrel(8.21875, 27));
 	addRadiationParticles(8.21875 - 0.5, 27 - 0.46);
 
+	//guardpost
+	add(entities.signStop (28.15625, 26.625));
+	add(entities.signArea (19.3125, 19.625));
+	add(entities.fencemetalwire (17.25, 22.292));
+	add(entities.fencemetalwire (17.25, 24.417));
+	add(entities.fencemetalstickShort(17.25, 20.5));
+	add(entities.fencemetalstickShort (17.25, 21.459));
+	add(entities.fencemetalstickShort (17.25, 23.542));	
+	add(entities.fencemetalstickCave(17.25, 26.084));
+	add(entities.fencemetalstickCaveDoor(16.1875, 21.875));
+	add(entities.collider4x1nofly(15.5, 20.5));
+	add(entities.collider4x1nofly(15.5, 20.875));
+	add(entities.collider1x1nofly(19.5, 20.875));
+	add(entities.collider1x1nofly(17.03125, 23.25));
+	add(entities.collider1x1nofly(15, 21.5));
+
+	add(entities.benchtableTaburet (24.25, 21.292));
+	add(entities.ammobox3(8.0625, 21.5));
+	add(entities.ammobox2(16.65625, 21.17));
+	add(entities.cavemushrooms3 (16.09375, 21.459));
+	add(entities.cavemushrooms2 (14.40625, 25.5));
+	//add(entities.collider4x1nofly(aaaaaaaa));
+	//add(entities.collider4x1nofly(aaaaaaaa));
+
 
 	add(entities.posterPinkie(32, 28.25));
 
@@ -921,10 +947,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(7, 9));
 	add(entities.stalactite2(7.4375, 8.75));
 
-	add(entities.stalactite3(17.06, 20.79));
+	add(entities.stalactite3(17.875, 20.625));
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));
-	add(entities.stalactite1(17.41, 21.08));
+	add(entities.stalactite1(18.21875, 21));
 	add(entities.stalactite1(28.31, 28.25));
 	add(entities.stalactite2(13.69, 20.63));
 	add(entities.stalactite3(6.56, 22.04));
@@ -973,26 +999,20 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
-	add(entities.stalactite3(15.03, 22.29));
-	add(entities.stalactite1(14.63, 22.17));
+	add(entities.stalactite3(15.25, 22.34));
+	add(entities.stalactite1(15.59375, 21.875));
 
 	// storage room
 	add(entities.table3(37.03, 23.71));
 	add(entities.lanternOnTable(37.25, 23.75));
-	add(entities.barrel(31.69, 24.71));
-	addRadiationParticles(31.69 - 0.5, 24.71 - 0.46);
-	add(entities.barrel(32.03, 25.50));
-	addRadiationParticles(32.03 - 0.5, 25.50 - 0.46);
-	add(entities.barrel(31.63, 26.17));
-	addRadiationParticles(31.63 - 0.5, 26.17 - 0.46);
-	add(entities.barrel(38.34, 25.75));
-	addRadiationParticles(38.34 - 0.5, 25.75 - 0.46);
-	add(entities.barrel(38.41, 27.04));
-	addRadiationParticles(38.4 - 0.5, 27.04 - 0.46);
+	add(entities.barrel1red(31.69, 24.71));
+	add(entities.barrel1red(32.03, 25.50));
+	add(entities.barrel1yellow(31.63, 26.17));
+	add(entities.barrel1khaki(38.34, 25.75));
+	add(entities.barrel1blue(38.41, 27.04));
 	add(entities.barrel(37.78, 26.38));
 	addRadiationParticles(37.78 - 0.5, 26.38 - 0.46);
-	add(entities.barrel(31.94, 26.96));
-	addRadiationParticles(31.94 - 0.5, 26.96 - 0.46);
+	add(entities.barrel1blue(31.94, 26.96));
 	add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
 	add(entities.box(38.22, 29.96));
 	add(entities.ropeRack(34.31, 22.20)).interact = give(entities.rope.type);
@@ -1138,7 +1158,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.cavemushrooms3 (11.21875, 23.375));
 	add(entities.cavemushrooms1 (5, 28.125));
 	add(entities.cavemushrooms2 (9.5, 22));
-	add(entities.cavemushrooms2 (19.6875, 22.25));
+	add(entities.cavemushrooms1 (18.28125, 23.75));
 	add(entities.cavemushrooms2 (34.71875, 12.584));
 	add(entities.cavemushrooms3 (33.65625, 3.25));
 	add(entities.cavemushrooms2 (27.3125, 5.25));
@@ -1162,7 +1182,8 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.deadPony (14.0625, 6.625));
 	add(entities.skull1 (44.6875, 41.125));
 	add(entities.skeleton2 (49.5, 41.75));
-	add(entities.skeleton1 (46.9375, 8.125));
+	add(entities.skeleton1 (46.75, 8.625));
+	add(entities.sewersBed3 (46.15625, 8.34));
 	add(entities.erPanel (15, 7));
 
 

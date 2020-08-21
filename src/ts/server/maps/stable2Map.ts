@@ -1297,13 +1297,13 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.vending1(50.21875, 22.125));
 	add(entities.vendingGlass(50.21875, 22.125));
-	add(entities.vendingCola(50.21875, 22.125));
+	add(entities.vendingCola(50.4375, 22.125));
 	add(entities.vendingCola(50.6875, 22.125));
 	add(entities.vendingEmpty1(50.9375, 22.125));
-	add(entities.vendingPink(50.21875, 22.125));
+	add(entities.vendingPink(50.4375, 22.125));
 	add(entities.vendingPink(50.6875, 22.125));
 	add(entities.vendingPink(50.9375, 22.125));
-	add(entities.vendingEmpty3(50.21875, 22.125));
+	add(entities.vendingEmpty3(50.4375, 22.125));
 	add(entities.vendingLemon(50.6875, 22.125));
 	add(entities.vendingLemon(50.9375, 22.125));
 

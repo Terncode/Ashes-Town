@@ -10,7 +10,7 @@ import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS 
 export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
-export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 export const SLEEVED_BACK_ACCESSORIES = [5];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const LEG_ACCESSORY_IN_FRONT = [5];
