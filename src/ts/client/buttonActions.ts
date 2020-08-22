@@ -27,7 +27,7 @@ import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
-import { apple2, createAnEntity, placeEntitiesTool, } from '../common/entities';
+import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
 import { fakePaletteManager } from '../common/mixins';
 import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
@@ -417,6 +417,35 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
 							break;
 						}
+						case 'next-tile': {
+							if (game.player && game.player.hold !== changeTileTool.type ) {
+								game.send(s => s.action(Action.SwitchToTileTool));
+							}
+							game.mapEditing.changePlaceTile(false);
+							break;
+						}
+						case 'previous-tile': {
+							if (game.player && game.player.hold !== changeTileTool.type ) {
+								game.send(s => s.action(Action.SwitchToTileTool));
+							}
+							game.mapEditing.changePlaceTile(true);
+							break;
+						}
+						case 'next-wall': {
+							if (game.player && game.player.hold !== changeWallsTool.type ) {
+								game.send(s => s.action(Action.SwitchToChangeWallsTool));
+							}
+							game.mapEditing.changePlaceWall(true);
+							break;
+						}
+						case 'previous-wall': {
+							if (game.player && game.player.hold !== changeWallsTool.type ) {
+								game.send(s => s.action(Action.SwitchToChangeWallsTool));
+							}
+							game.mapEditing.changePlaceWall(false);
+							break;
+						}
+
 						default:
 							console.log('Action not supported: ', action.action);
 					}
@@ -770,6 +799,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'change-wall': {
 								break;
 							}
+
 							// case 'manage-maps':
 							// case 'change-wall':
 							// case 'save-map':

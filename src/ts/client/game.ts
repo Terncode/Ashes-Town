@@ -29,7 +29,7 @@ import {
 	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
 	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
 	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
-	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4, placeEntitiesTool
+	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4, placeEntitiesTool, changeTileTool
 } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
@@ -1054,6 +1054,9 @@ export class PonyTownGame implements Game {
 			this.hover = hover;
 
 			const holdingPlaceTool = player.hold === placeEntitiesTool.type;
+			const changeTilePlaceTool = player.hold === changeTileTool.type;
+
+
 			if (this.fullyLoaded) {
 				this.mapEditing.update(now, this.lastClickLocation);
 
@@ -1199,7 +1202,11 @@ export class PonyTownGame implements Game {
 
 					if (holdingPlaceTool) {
 						this.mapEditing.changePlaceEntity(reverse);
-					 }
+					}
+
+					if (changeTilePlaceTool) {
+						this.mapEditing.changePlaceTile(reverse);
+					}
 					// if (input.isPressed(Key.SHIFT)) {
 					// 	if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
 					// 		const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;

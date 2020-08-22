@@ -66,7 +66,7 @@ export const TILE_MAP = [
 	40, 3, 2, 2, 1, 0 // 250-255
 ];
 
-const enum TileTypeNumber {
+export const enum TileTypeNumber {
 	None = 0,
 	Grass = 1,
 	Water = 2,
@@ -428,7 +428,7 @@ export function updateTileIndices(region: Region, map: IMap<Region | undefined>)
 	region.lastTileUpdate = performance.now();
 }
 
-function tileTypeNumber(type: TileType) {
+export function tileTypeNumber(type: TileType) {
 	switch (type) {
 		case TileType.Water:
 		case TileType.WalkableWater:
@@ -657,7 +657,7 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_stone_sewers_height_map, TileTypeNumber.Grass, 0.2, 0);
 }
 
-const waterHeight = WATER_HEIGHT.map(toWorldZ);
+export const waterHeight = WATER_HEIGHT.map(toWorldZ);
 
 function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTypeNumber: number) {
 	const tileType = (tileIndex & 0xff00) >> 8;

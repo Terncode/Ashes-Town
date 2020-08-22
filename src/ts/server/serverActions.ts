@@ -143,12 +143,13 @@ function addMapEditCooldown(client: IClient, cont: number, now: number) {
 }
 
 function isMapEditCooled(client: IClient, now: number) {
-	const time = clientCoolDown.get(client);
-	if (!time) return true;
-	return time > now;
+	return false;
+	//const time = clientCoolDown.get(client);
+	//if (!time) return true;
+	//return time < now;
 }
 
-///////////////////////////////////////////////
+////////////////////////////////////////////
 
 
 interface AddedEntity {
@@ -901,6 +902,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 		}
 	}
+	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s', binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	changeTileRegion(_startX: number, _startY: number, _numX: number, _numY: number, _type: TileType) {
 		this.mapEditingStub();
 	}
