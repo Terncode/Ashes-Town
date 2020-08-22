@@ -412,9 +412,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
 
-		drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
+		if(!hasHatAccessory) {
+			drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
+		}
 
-		if (!state.headTurned) {
+		if (!state.headTurned && !hasHatAccessory) {
 			drawSet(batch, sprites.behindManes, info.mane, 0, maneBehindOffsetY, WHITE);
 		}
 
@@ -637,7 +639,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		batch.crop(-increasedWidth / 2, headCropY, cropW + increasedWidth, cropH);
 	}
 
-	if (headTurned) {
+	if (headTurned && !hasHatAccessory) {
 		drawSet(batch, sprites.behindManes, info.mane, 0, maneBehindOffsetY, WHITE);
 	}
 
