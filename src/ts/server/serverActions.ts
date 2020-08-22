@@ -2,21 +2,21 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, TILE_CHANGE_RANGE, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, holdItem } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -39,8 +39,101 @@ import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
 
 // temporarily variables
-const betaClientRate = '100/4';
-const betaServerRate = '100/4';
+const betaClientRate = '10/s';
+const betaServerRate = '10/s';
+
+// mock things
+///////////////////////////////////////////////
+
+const config = {
+	unrestrictEditing: false
+};
+
+
+class WallsHistory {
+
+}
+//const history = new WallsHistory;
+
+function isClientShadowed(_client: IClient) {
+	console.log('isClientShadowed');
+	return false;
+}
+
+function mapEditableLimit(editableWallLimits: number, _client: IClient) {
+	console.log('mapEditableLimit', arguments);
+	return editableWallLimits;
+}
+
+function setWalls(_serverMap: ServerMap, _startX: number, _startY: number, _endX: number, _endY: number, _isXAxis: boolean, _type: WallType, _limit?: number | undefined): number {
+	console.log('setWalls', arguments);
+	return 0;
+}
+
+function setWall (_serverMap: ServerMap, _x: number, _y: number, _isXAxis: boolean, _type: WallType, _limit?: number | undefined): number {
+	console.log('setWall', arguments);
+	return 0;
+}
+
+function setWallsToHistory(_map: ServerMap, _history: WallsHistory, _limit: number | undefined, _bool: boolean): boolean {
+	console.log('setWallsToHistory', arguments);
+	return false;
+}
+
+function isEditable(_serverEntity: ServerEntity) {
+	console.log('isEditable', arguments);
+	return true;
+}
+
+function isOutsideEditableArea(x: number, y: number, map: ServerMap) {
+	console.log('isOutsideEditableArea', arguments);
+	return (x < 0 || y < 0 || x > map.width || x > map.height);
+}
+
+type ITool = {type: number, text: string, textMobile: undefined | string};
+
+function holdTool(client: IClient, tool: ITool) {
+	holdItem(client.pony, tool.type);
+}
+
+function isItemUnlocked(_client: IClient, _entry: CreateEntity): boolean {
+	return true;
+}
+
+function moveEntity(_entity: ServerEntity, _x: number, _y: number, _map: ServerMap, _time: number) {
+	console.log('moveEntity');
+}
+
+function mapEditableObjectCount(_map: ServerMap) {
+	console.log('mapEditableObjectCount');
+	return 0;
+}
+
+function serverFlagsForSeason(_season: Season) {
+	console.log('serverFlagsForSeason');
+	return 0; //?
+}
+
+function serverFlagsForHoliday(_holiday: Holiday) {
+	console.log('serverFlagsForHoliday');
+	return 0; //?
+}
+
+
+const clientCoolDown = new Map<IClient, number>();
+
+function addMapEditCooldown(client: IClient, cont: number, now: number) {
+	clientCoolDown.set(client, cont + now);
+}
+
+function isMapEditCooled(client: IClient, now: number) {
+	const time = clientCoolDown.get(client);
+	if (!time) return true;
+	return time > now;
+}
+
+///////////////////////////////////////////////
+
 
 interface AddedEntity {
 	name: string;
@@ -187,9 +280,11 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.updateSelection(entityId, 0);
 		}
 	}
-	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
-	interact(entityId: number) {
+	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32, Bin.Bool] })
+	interact(entityId: number, shift: boolean) {
 		validateNumber(entityId, 'entityId');
+		validateBoolean(shift, 'shift'); // what am I suppose to do with boolean?
+
 		this.updateLastAction();
 
 		if (this.client.isSwitchingMap)

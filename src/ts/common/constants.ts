@@ -122,6 +122,11 @@ export const DRUNK_ANIMATION = Math.round(MAX_DRUNK * 0.5);
 
 export const MAX_GHOSTING = 10;
 
+export const EDITOR_SELECTION_SENSITIVITY = 2;
+export const MAX_EDITOR_BRUSH_SIZE = 2;
+export const WATER_SURFACE_DEPTH = 2;
+
+
 export const TIMEOUTS = [
 	{ value: MINUTE * 5, label: '5 minutes' },
 	{ value: MINUTE * 10, label: '10 minutes' },

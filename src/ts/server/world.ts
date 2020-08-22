@@ -162,6 +162,7 @@ export class World {
 		if (x >= 0 && y >= 0 && x < map.width && y < map.height && !isTileLocked(map, x, y) && type !== getTile(map, x, y)) {
 			setTile(map, x, y, type);
 		}
+		return type;
 	}
 	toggleWall(map: ServerMap, x: number, y: number, type: TileType) {
 		for (const controller of map.controllers) {
@@ -237,6 +238,16 @@ export class World {
 
 		this.entityById.delete(entity.id);
 		return removed;
+	}
+	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap): boolean {
+		for (const region of map.regions) {
+				const indexOf = region.entities.indexOf(oldEntity);
+				if (indexOf !== -1) {
+					region.entities[indexOf] = newEntity;
+					return true;
+				}
+		}
+		return false;
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));

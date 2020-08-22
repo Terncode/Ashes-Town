@@ -173,6 +173,11 @@ export const enum EntityFlags {
 	IgnoreTool = 4096,
 	HasVariants = 8192,
 	SeeThrough = 16384,
+	Temporary = 32768,
+	HasColorVariants = 65536,
+	DoNotSave = 131072,
+	BobbingWater = 262144,
+	WalkableWater = 524288,
 }
 
 export const enum EntityState {
@@ -591,6 +596,9 @@ export interface Entity extends EntityPart {
 	// editor / debug
 	movedOnFrame?: number;
 	draggingStart?: Point;
+
+	children?: Entity[];
+	spawn?: Rect;
 }
 
 export interface FakeEntity {
@@ -1113,6 +1121,14 @@ export interface WorldMap extends IMap<Region | undefined> {
 	maxRegionY: number;
 	state: MapState;
 	editableArea?: Rect;
+	bunnyPaths: Path[][];
+}
+
+export interface Path {
+	wasModified: boolean;
+	name: string;
+	x: number;
+	y: number;
 }
 
 export interface TileSet {
@@ -1261,8 +1277,6 @@ export enum HistoryActionResult {
 	Cooled,
 }
 
-
-
 export const enum InfoFlags {
 	None = 0,
 	Incognito = 1,
@@ -1324,7 +1338,7 @@ export const enum SelectFlags {
 export interface IServerActions {
 	say(entityId: number, text: string, type: ChatType): void;
 	select(entityId: number, flags: SelectFlags): void;
-	interact(entityId: number): void;
+	interact(entityId: number, shift: boolean): void;
 	use(): void;
 	action(action: Action): void;
 	actionParam(action: Action, param: any): void;
@@ -2052,3 +2066,8 @@ export interface WeatherHandler {
 	create?(): void;
 	transition?: number;
 }
+
+export const LOAD_ALL_SEASONS = true;
+export const HOLIDAYS = Holiday.None;
+export const SEASONS = Season.Summer;
+export const SEASONS_HOLIDAYS = HOLIDAYS & SEASONS;

@@ -2,7 +2,7 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, Point
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
@@ -102,6 +102,7 @@ export interface ServerRegion extends Region {
 	encodedTiles: Uint8Array | undefined;
 	tileFilled: boolean;
 	waterMapDirty: boolean;
+	map: ServerMap;
 }
 
 export const enum MapUsage {
@@ -146,6 +147,11 @@ export interface ServerMap extends IMap<ServerRegion> {
 	originalTiles?: TileType;
 	editedState?: MapEditedState;
 }
+
+export interface HistoryAction {
+	undoRedo: (isUndo: boolean) => HistoryActionResult;
+}
+
 
 export const enum SetWallFail {
 	OutOfBounds,
@@ -298,7 +304,7 @@ export interface ServerEntity extends Entity {
 	infoSafe?: string;
 	encryptedInfoSafe?: Uint8Array;
 
-	spawn?: number;
+	spawn?: Rect;
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;

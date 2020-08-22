@@ -180,7 +180,7 @@ export function interact(game: PonyTownGame, shift: boolean) {
 		const entity = closestEntity(pointToWorld(center), entities);
 
 		if (entity && entityInRange(entity, player)) {
-			game.send(server => server.interact(entity.id));
+			game.send(server => server.interact(entity.id, shift));
 		} else if (player.hold === hammer.type) {
 			game.changePlaceEntity(shift);
 		} else if (player.hold === shovel.type) {
@@ -212,7 +212,8 @@ export function toggleWall(game: PonyTownGame, hover: Point) {
 	}
 }
 
-export function editorSelectEntities(game: PonyTownGame, hover: Point, shift: boolean) {
+export function editorSelectEntities(game: PonyTownGame, hover: Point, shift: boolean, ctrl =  false) {
+	console.log(editorSelectEntities)
 	game.apply(() => {
 		const entities = pickAnyEntities(game.map, hover);
 

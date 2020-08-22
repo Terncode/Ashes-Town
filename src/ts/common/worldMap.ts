@@ -2,7 +2,7 @@ import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
 	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags, CreateEntityMethod,
 } from './interfaces';
-import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast } from './utils';
+import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast, hasFlag } from './utils';
 import { isBoundsVisible, } from './camera';
 import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
@@ -60,6 +60,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		maxRegionY: 0,
 		state,
 		editableArea,
+		bunnyPaths: []
 	};
 
 	updateMinMaxRegion(map);
@@ -88,18 +89,22 @@ function pickAnyEvenLights(entity: Entity, point: Point): boolean {
 	return !!bounds && contains(entity.x, entity.y, bounds, point);
 }
 
-function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean): boolean {
+function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined): boolean {
 	const editableOrInteractive = pickEditable ?
 		(entity.type !== PONY_TYPE && ((entity.state & EntityState.Editable) !== 0)) :
 		((entity.flags & EntityFlags.Interactive) !== 0);
+
+	if (flag) {
+		return hasFlag(entity.flags, flag) && editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
+	}
 
 	return editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
 }
 
 function pickEntity(
-	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean
+	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
 ): boolean {
-	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable);
+	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
 }
 
 function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
@@ -119,8 +124,8 @@ export function pickAnyEntities(map: WorldMap, point: Point) {
 	return map.entities.filter(e => pickAnyEvenLights(e, point)).reverse();
 }
 
-export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false) {
-	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable)).reverse();
+export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
+	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
 }
 
 export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {
@@ -259,7 +264,7 @@ export function setTileAtRegion(map: WorldMap, regionX: number, regionY: number,
 	setTile(map, regionX * REGION_SIZE + x, regionY * REGION_SIZE + y, type);
 }
 
-export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number) {
+export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number, _bool = false) {
 	for (let y = 0; y < h; y++) {
 		for (let x = 0; x < w; x++) {
 			doRelativeToRegion(map, x + ox, y + oy, (region, x, y) => setRegionTileDirty(region, x, y));
@@ -542,7 +547,7 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 
 		if (e.triggerOn !== on) {
 			if (on) {
-				game.send(server => server.interact(e.id));
+				game.send(server => server.interact(e.id, false));
 			}
 
 			e.triggerOn = on;

@@ -74,6 +74,7 @@ export class ClientActions implements SocketClient {
 		this.game.setupMap();
 		this.game.lightData = createLightData(this.game.season);
 		this.game.weatherHandler.updateWeather(true);
+		this.game.mapEditing.setupMap();
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
@@ -97,6 +98,7 @@ export class ClientActions implements SocketClient {
 		const data = new Uint32Array(width * height);
 		(new Uint8Array(data.buffer)).set(buffer);
 		this.game.minimap = { width, height, data };
+		this.game.mapEditing.setupMap();
 	}
 	@Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
 	myEntity(id: number, name: string, info: string, characterId: string, crc: number) {
@@ -197,6 +199,7 @@ export class ClientActions implements SocketClient {
 		this.game.player = undefined;
 		this.game.map = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
+		this.game.mapEditing.setupMap();
 	}
 	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8] })
 	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags) {

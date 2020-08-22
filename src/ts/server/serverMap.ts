@@ -68,21 +68,24 @@ export function createServerMap(
 		throw new Error('Invalid map parameters');
 	}
 
-	if (initRegions) {
-		for (let ry = 0; ry < regionsY; ry++) {
-			for (let rx = 0; rx < regionsX; rx++) {
-				regions.push(createServerRegion(rx, ry, defaultTile));
-			}
-		}
-	}
 
-	return {
+	const serverMap = {
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false,
 
 		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0,editableEntitiesCount: 0};
+
+	if (initRegions) {
+		for (let ry = 0; ry < regionsY; ry++) {
+			for (let rx = 0; rx < regionsX; rx++) {
+				regions.push(createServerRegion(rx, ry, serverMap, defaultTile));
+			}
+		}
+	}
+
+	return serverMap;
 }
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
