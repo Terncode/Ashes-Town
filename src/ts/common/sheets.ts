@@ -258,6 +258,18 @@ export const sheets: (Sheet | Spacer)[] = [
 	},
 	{
 		...frontLegsSheet,
+		name: 'front legs - armor',
+		file: 'front-legs-accessories-armor',
+		fieldName: 'frontLegArmorAccessory',
+		layers: [
+			{ ...bodyLayer, frontLeg: false },
+			frontLegLayer,
+			{ name: 'top', set: 'frontLegArmorAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'bottom', set: 'bottomFrontLegArmorAccessories', fieldName: 'bottomFrontLegArmorAccessory', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+		],
+	},
+	{
+		...frontLegsSheet,
 		name: 'front legs - sleeves',
 		file: 'front-legs-sleeves',
 		fieldName: 'sleeveAccessory',

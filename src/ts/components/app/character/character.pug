@@ -424,3 +424,33 @@ page-loader(*ngIf="!playing")
 									[sets]="waistGunAccessories" (change)="changed()")
 								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistBattleAccessory.type)")
 									em.text-muted.ml-2
+								hr
+								.row.form-group
+									label.col-sm-4.col-form-label Use the same accessory
+									.col-sm-8.text-muted.pt-1
+										.mb-2
+											custom-checkbox([(checked)]="lockFrontLegArmorAccessory")
+												| for both front legs top
+										.mb-2
+											custom-checkbox([(checked)]="lockBottomFrontLegArmorAccessory")
+												| for both front legs bottom
+								set-selection(
+									[label]="info.lockFrontLegArmorAccessories ? 'Front leg top armor accessory' : 'Front leg top armor accessory (left)'"
+									[set]="info.frontLegArmorAccessory" [sets]="frontLegArmorAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockFrontLegArmorAccessory")
+									set-selection(
+										label="Front leg top armor accessory (right)"
+										[set]="info.frontLegArmorAccessoryRight" [sets]="frontLegArmorAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")
+								set-selection(
+									[label]="info.lockBottomFrontLegArmorAccessories ? 'Front leg bottom armor accessory' : 'Front leg bottom armor accessory (left)'"
+									[set]="info.bottomFrontLegArmorAccessory" [sets]="bottomFrontLegArmorAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockBottomFrontLegArmorAccessory")
+									set-selection(
+										label="Front leg bottom armor accessory (right)"
+										[set]="info.bottomFrontLegArmorAccessoryRight" [sets]="bottomFrontLegArmorAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")

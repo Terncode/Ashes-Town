@@ -160,6 +160,18 @@ const setFields: SetDefinition[] = [
 	},
 	{ name: 'waistGunAccessory', sets: sprites.waistGunAccessories[1]!, preserveOnZero: true, omit: omitGuns },
 	{ name: 'waistBattleAccessory', sets: mergedWaistBattleAccessories! },
+	{ name: 'frontLegArmorAccessory', sets: sprites.frontLegArmorAccessories[1]! },
+	{
+		name: 'frontLegArmorAccessoryRight',
+		sets: sprites.frontLegArmorAccessories[1]!,
+		omit: info => !info.unlockFrontLegArmorAccessory,
+	},
+	{ name: 'bottomFrontLegArmorAccessory', sets: sprites.bottomFrontLegArmorAccessories[1]! },
+	{
+		name: 'bottomFrontLegArmorAccessoryRight',
+		sets: sprites.bottomFrontLegArmorAccessories[1]!,
+		omit: info => !info.unlockBottomFrontLegArmorAccessory,
+	},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -179,6 +191,8 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockFrontLegAccessory' },
 	{ name: 'unlockBackLegAccessory', omit: info => !!info.lockBackLegAccessory },
 	{ name: 'unlockFrontLegExtraAccessory' },
+	{ name: 'unlockFrontLegArmorAccessory' },
+	{ name: 'unlockBottomFrontLegArmorAccessory' },
 	{ name: 'unlockEyelashColor' },
 	{ name: 'darkenLockedOutlines', omit: info => !info.freeOutlines },
 ];
