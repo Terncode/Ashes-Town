@@ -8,7 +8,7 @@
     "startlocal": "node pony-town.js --login --admin --game --local",
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
     "lint": "tslint -c tslint.json src/ts/**/*.ts",
-    "dev": "gulp dev",
+    "dev": "gulp dev --max_old_space_size=16384",
     "dev-sprites": "gulp dev --sprites",
     "sw-generate": "workbox generateSW workbox-config.js",
     "sw-uglify": "uglifyjs build/sw.js -o build/sw.min.js",
