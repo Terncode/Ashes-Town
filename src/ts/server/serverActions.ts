@@ -81,7 +81,7 @@ function setWallsToHistory(_map: ServerMap, _history: WallsHistory, _limit: numb
 }
 
 function isEditable(_serverEntity: ServerEntity) {
-	console.log('isEditable', arguments);
+	//console.log('isEditable', arguments);
 	return true;
 }
 

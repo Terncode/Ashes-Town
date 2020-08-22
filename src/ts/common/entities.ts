@@ -21,7 +21,8 @@ import { mockPaletteManager } from './ponyInfo';
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
 
-// NOTE: these are used in serverActions.ts to get entity from type, but entities are never assigned to object
+
+// NOTE: these are only used in serverActions.ts they are basically placeableEntities
 export const placeableEntitiesHouseMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
@@ -597,9 +598,9 @@ export const broom = doodad(n('broom'), sprites.broom, 16, 6, 0,
 export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 	mixPickable(26, 47));
 
-export const wand = doodad(n('wand'), sprites.wand, 16, 7, 0, mixPickable(26, 47));
-export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 16, 7, 0, mixPickable(26, 47));
-export const brush = doodad(n('brush'), sprites.brush, 16, 7, 0, mixPickable(26, 47));
+export const wand = doodad(n('wand'), sprites.wand, 8, 9, 0, mixPickable(26, 47));
+export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 9, 8, 0, mixPickable(26, 47));
+export const brush = doodad(n('brush'), sprites.brush, 12, 9, 0, mixPickable(26, 47));
 
 
 // export const brush = doodad(n('brush'), sprites, 16, 6, 0,
@@ -5211,9 +5212,16 @@ export const metalshelf1 = doodad(n('metalshelf1'), sprites.locker_shelf, 0, 100
 export const broomstanding = doodad(n('broomstanding'), sprites.misc3_broomstanding, 6, 39, 0, mixColliderRounded(-10, -9, 22, 12, 4));
 export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
 
+export interface ColorVariants {
+	variants: RandomVariants[];
+}
+export interface RandomVariants {
+	randoms: Entity['type'][];
+}
+
 export const placeableEntities: { name: string; types: number[]; }[] = [
-		{ name: 'Cushion M', types: [cushion1.type, cushion2.type, cushion3.type] },
-		{ name: 'Barrel M', types: [barrel.type, barrel1red.type, barrel1blue.type, barrel1yellow.type, barrel1yellow.type, barrel1khaki.type] },
+		{ name: 'Cushion M', types: [cushion1.type] },
+		{ name: 'Barrel M', types: [barrel.type] },
 		{ name: 'Box', types: [box.type] },
 		{ name: 'Bed (left) M', types: [bedLeft.type, bed2Left.type] },
 		{ name: 'Bed (right) M', types: [bedRight.type, bed2Right.type] },
@@ -5231,14 +5239,15 @@ export const placeableEntities: { name: string; types: number[]; }[] = [
 		{ name: 'Box of lanterns', types: [boxLanterns.type] },
 		{ name: 'Box of fruits', types: [boxFruits.type] },
 
-/*
+		{ name: 'Cookie table', types: [cookieTable2.type] },
+		{ name: 'Small wooden table', types: [table1.type] },
+		{ name: 'Large wooden table', types: [table2.type] },
 
-
-		{ types: [cookieTable2.type], name: 'Cookie table' },
-		{ types: [table1.type], name: 'Small wooden table' },
-		{ types: [table2.type], name: 'Large wooden table' },
 		{ types: [table1metal.type], name: 'Small metallic table' },
 		{ types: [table2metal.type], name: 'Large metallic table' },
+
+		/*
+
 		{ types: [locker1metal.type], name: 'Metallic locker (1)' },
 		{ types: [locker2metal.type], name: 'Metallic locker (2)' },
 		{ types: [locker1metalside.type], name: 'Metallic locker (side)' },
@@ -5406,12 +5415,57 @@ export const placeableEntities: { name: string; types: number[]; }[] = [
 		{ types: [mrebox.type],   	         name: 'MRE box' },
 	//	{ types: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
 	*/
-	];
+];
+
+export const colorableEntities: ColorVariants[] = [
+	{
+		variants: [
+			{ randoms: [cushion1.type]},
+			{ randoms: [cushion2.type]},
+			{ randoms: [cushion3.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [barrel.type]},
+			{ randoms: [barrel1red.type]},
+			{ randoms: [barrel1blue.type]},
+			{ randoms: [barrel1yellow.type]},
+			{ randoms: [barrel1khaki.type]}
+		]
+	}
+];
 
 
 export const moveOnlyEntities: Entity['type'][] = [
-	cushion1.type, cushion2.type, cushion3.type
+	//cushion1.type, cushion2.type, cushion3.type
 ]; //FIXME: add moving only entities
+
+
+if (SERVER) {
+	for (const placeableEntity of placeableEntities) {
+		for (const type of placeableEntity.types) {
+			const entity = entities.find(e => e.type === type);
+			if (entity) {
+				placeableEntitiesHouseMap.set(entity.type, entity.create);
+			} else {
+				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+
+	for (const {variants} of colorableEntities) {
+		for (const {randoms} of variants)
+			for (const type of randoms) {
+				const entity = entities.find(e => e.type === type);
+				if (entity) {
+					placeableEntitiesHouseMap.set(entity.type, entity.create);
+				} else {
+					DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+				}
+			}
+	}
+}
 
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
@@ -5774,14 +5828,13 @@ export const bubbletest = registerMix(n('bubbletest'),
 	}));
 
 
+export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
+mixColliderRect(-7, -6, 37, 14));
 
-	export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
-	mixColliderRect(-7, -6, 37, 14));
 
-
-	export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
-	mixColliderRect(-8, -3, 36, 14));
-	export const lamppostLeft = doodad(n('lamppostLeft'), sprites.lamppost_left, 0, 111, 0);
-	export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 0, 111, 0);
-	export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -5));
-	export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -5));
+export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
+mixColliderRect(-8, -3, 36, 14));
+export const lamppostLeft = doodad(n('lamppostLeft'), sprites.lamppost_left, 0, 111, 0);
+export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 0, 111, 0);
+export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -5));
+export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -5));

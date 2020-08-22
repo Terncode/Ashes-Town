@@ -395,6 +395,14 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							game.mapEditing.changePlaceEntity(true);
 							break;
 						}
+						case 'paint-object': {
+							game.send(s => s.action(Action.SwitchToColorEntitiesTool));
+							break;
+						}
+						case 'move-object': {
+							game.send(s => s.action(Action.SwitchToMoveEntitiesTool));
+							break;
+						}
 						default:
 							console.log('Action not supported: ', action.action);
 					}
@@ -697,7 +705,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
 								break;
 							}
-							case 'previous-object':{
+							case 'previous-object': {
 								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
 								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
@@ -731,18 +739,18 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'previous-tile': {
 								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
 								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
-								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}
 							case 'next-wall': {
 								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 6);
+								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
 								break;
 							}
 							case 'previous-wall': {
 								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 6);
-								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
+								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}
 							case 'change-wall': {

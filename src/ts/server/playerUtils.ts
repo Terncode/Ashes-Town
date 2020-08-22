@@ -1252,10 +1252,19 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			switchEdibles(client, false);
 			break;
 		case Action.SwitchToPlaceTool:
-			holdItem(client.pony, entities.hammer.type);
+			holdItem(client.pony, entities.placeEntitiesTool.type);
+			break;
+		case Action.SwitchToColorEntitiesTool:
+			holdItem(client.pony, entities.colorEntitiesTool.type);
+			break;
+		case Action.SwitchToMoveEntitiesTool:
+			holdItem(client.pony, entities.moveEntitiesTool.type);
+			break;
+		case Action.SwitchToCloneEntitiesTool:
+			holdItem(client.pony, entities.cloneEntitiesTool.type);
 			break;
 		case Action.SwitchToTileTool:
-			holdItem(client.pony, entities.shovel.type);
+			holdItem(client.pony, entities.changeTileTool.type);
 			break;
 		case Action.SwitchCampfireTool:
 			holdItem(client.pony, entities.hammerCampfire.type);

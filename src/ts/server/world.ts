@@ -32,7 +32,7 @@ import { roundPosition, roundPositionXMidPixel, roundPositionYMidPixel } from '.
 import { logger } from './logger';
 import { updateCamera, centerCameraOn } from '../common/camera';
 import { timingStart, timingEnd, timingUpdate } from './timing';
-import { getRegionGlobal, getTile } from '../common/worldMap';
+import { getRegionGlobal, getTile, removeEntity } from '../common/worldMap';
 import { getEntityTypeName } from '../common/entities';
 import { toFriendOnline, toFriendOffline, FriendsService } from './services/friends';
 // import { Pool, createPool } from './pool';
@@ -243,7 +243,8 @@ export class World {
 		for (const region of map.regions) {
 				const indexOf = region.entities.indexOf(oldEntity);
 				if (indexOf !== -1) {
-					region.entities[indexOf] = newEntity;
+					this.removeEntity(region.entities[indexOf], map);
+					this.addEntity(newEntity, map);
 					return true;
 				}
 		}

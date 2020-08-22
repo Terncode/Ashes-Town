@@ -1056,7 +1056,7 @@ export class PonyTownGame implements Game {
 			if (this.fullyLoaded) {
 				this.mapEditing.update(now, this.lastClickLocation);
 
-				if (space) {
+				if (input.wasPressed(Key.SPACE)) {
 					this.mapEditing.nextColor();
 				}
 
