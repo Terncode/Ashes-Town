@@ -29,7 +29,7 @@ import {
 	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
 	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
 	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
-	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4
+	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4, placeEntitiesTool
 } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
@@ -1053,12 +1053,14 @@ export class PonyTownGame implements Game {
 
 			this.hover = hover;
 
+			const holdingPlaceTool = player.hold === placeEntitiesTool.type;
 			if (this.fullyLoaded) {
 				this.mapEditing.update(now, this.lastClickLocation);
 
 				if (input.wasPressed(Key.SPACE)) {
 					this.mapEditing.nextColor();
 				}
+
 
 				// if (BETA && this.editor.draggingEntities) {
 				// 	editorDragEntities(this, hover, input.isPressed(Key.MOUSE_BUTTON2));
@@ -1105,7 +1107,7 @@ export class PonyTownGame implements Game {
 				// 		.filter(e => !(e.type === campfireOn.type || e.type === campfireOff.type));
 				// 	const pickedEntity = pickedEntities[(pickedEntities.indexOf(this.selected!) + 1) % pickedEntities.length];
 				// 	const holdingRemoveTool = player.hold === removeEntitiesTool.type;
-				// 	const holdingPlaceTool = player.hold === placeEntitiesTool.type;
+
 				// 	const holdingCampfireTool = player.hold === placeCampfireTool.type;
 				// 	const editableMap = editableEntities;
 				// 	const editableCampfire = editableEntitiesFire;
@@ -1194,7 +1196,10 @@ export class PonyTownGame implements Game {
 
 				if (this.player && input.wheelY) {
 					const reverse = input.wheelY < 0;
-					this.mapEditing.changePlaceEntity(reverse);
+
+					if (holdingPlaceTool) {
+						this.mapEditing.changePlaceEntity(reverse);
+					 }
 					// if (input.isPressed(Key.SHIFT)) {
 					// 	if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
 					// 		const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;

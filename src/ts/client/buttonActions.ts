@@ -27,7 +27,7 @@ import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
-import { apple2, createAnEntity, } from '../common/entities';
+import { apple2, createAnEntity, placeEntitiesTool, } from '../common/entities';
 import { fakePaletteManager } from '../common/mixins';
 import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
@@ -388,10 +388,16 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							break;
 						}
 						case 'next-object': {
+							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
+								game.send(s => s.action(Action.SwitchToPlaceTool));
+							}
 							game.mapEditing.changePlaceEntity(false);
 							break;
 						}
 						case 'previous-object': {
+							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
+								game.send(s => s.action(Action.SwitchToPlaceTool));
+							}
 							game.mapEditing.changePlaceEntity(true);
 							break;
 						}
@@ -401,6 +407,14 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'move-object': {
 							game.send(s => s.action(Action.SwitchToMoveEntitiesTool));
+							break;
+						}
+						case 'clone-object': {
+							game.send(s => s.action(Action.SwitchToCloneEntitiesTool));
+							break;
+						}
+						case 'remove-object': {
+							game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
 							break;
 						}
 						default:

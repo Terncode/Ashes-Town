@@ -2,12 +2,12 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday, SEASONS_HOLIDAYS
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
-import { banMessage } from '../common/adminUtils';
+import { banMessage, addToMap } from '../common/adminUtils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
@@ -26,8 +26,8 @@ import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile } from '../common/worldMap';
-import { updateRegion, getExpectedRegion } from './regionUtils';
+import { getTile, getRegionGlobal } from '../common/worldMap';
+import { updateRegion, getExpectedRegion, removeFromRegion, transferToRegion } from './regionUtils';
 import { findEntities } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
@@ -86,8 +86,7 @@ function isEditable(_serverEntity: ServerEntity) {
 }
 
 function isOutsideEditableArea(x: number, y: number, map: ServerMap) {
-	console.log('isOutsideEditableArea', arguments);
-	return (x < 0 || y < 0 || x > map.width || x > map.height);
+	return isOutsideMap(x, y, map);
 }
 
 type ITool = {type: number, text: string, textMobile: undefined | string};
@@ -100,8 +99,25 @@ function isItemUnlocked(_client: IClient, _entry: CreateEntity): boolean {
 	return true;
 }
 
-function moveEntity(_entity: ServerEntity, _x: number, _y: number, _map: ServerMap, _time: number) {
-	console.log('moveEntity');
+function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, _time: number) { // for what is time used for?
+	// If you move entity to different region then simple changing x and y cords is not enough
+
+	let region = entity.region;
+
+	if (!region) {
+		console.warn('region does not exist! seeking for correct region!');
+		for (const reg of map.regions) {
+			if (reg.entities.includes(entity)) {
+				region = reg;
+				break;
+			}
+		}
+		throw new Error('Region wasn\'t found');
+	}
+	const newRegion = getRegionGlobal(map, entity.x, entity.y);
+	entity.x = x;
+	entity.y = y;
+	transferToRegion(entity, newRegion, map); // TODO: This works but it's not optimized!
 }
 
 function mapEditableObjectCount(_map: ServerMap) {
