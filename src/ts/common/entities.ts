@@ -1,8 +1,8 @@
 import { compact } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
-	Entity, PaletteManager, Rect, ServerFlags, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
-	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction
+	Entity, Rect, ServerFlags, PaletteManager, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
+	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, TileType, Palette
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
 import { CLOUD_SHADOW_COLOR, WHITE } from './colors';
@@ -17,10 +17,10 @@ import { times, repeat, flatten, hasFlag } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
+import { createPalette } from '../graphics/paletteManager';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
-
 
 // NOTE: these are only used in serverActions.ts they are basically placeableEntities
 export const placeableEntitiesHouseMap = new Map<CreateEntityMethod['type'], CreateEntity>();
@@ -1506,7 +1506,12 @@ export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 15,
 
 export type Walls = ReturnType<typeof createWalls>;
 
-function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: ColorExtra[]) {
+export const walls: (Walls | undefined)[] = [];
+export const wallThickness = 5;
+export const wallTypesEntities: Entity['type'][] = [];
+
+
+function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: ColorExtra[], type: WallType) {
 	function wall(name: string, index: number, ox: number, oy: number, oy2: number, ...other: MixinEntity[]) {
 		return registerMix(name,
 			mixDrawWall(spriteFull[index], spritesHalf[index], ox, oy, oy2),
@@ -1594,16 +1599,56 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 		wallShort(n(`${baseName}-14-short`), 14, wallOffsetX, wallOffsetFullY, wallOffsetY), // 1 1 1 0
 		wallShort(n(`${baseName}-15-short`), 15, wallOffsetX, wallOffsetFullY, wallOffsetY), // 1 1 1 1
 	];
+	const wallTypes: Entity['type'][] = [];
 
-	return { wallH, wallHShort, wallV, wallVShort, wallCutL, wallCutR, wallCorners, wallCornersShort };
+	const containsWallType = (wallType: Entity['type']): boolean => {
+		return wallTypes.includes(wallType);
+	};
+
+	const addWallType = (type: Entity['type']) => {
+		wallTypes.push(type);
+
+		if (!wallTypesEntities.includes(type)) {
+			wallTypesEntities.push(type);
+		} else {
+			DEVELOPMENT && console.error(`Wall type ${type} has already been added to other Wall object this can cause issues!`);
+		}
+	};
+	addWallType(wallVShort.type);
+	addWallType(wallHShort.type);
+	addWallType(wallCutL.type);
+	addWallType(wallCutR.type);
+	addWallType(wallH.type);
+	addWallType(wallV.type);
+
+	if (!spritesHalf || !spritesHalf[0] || !spritesHalf[0].palettes || !spritesHalf[0].palettes[0]) {
+		throw new Error('Missing palette for wall');
+	}
+
+	const defaultHalfPalette = createPalette(spritesHalf[0].palettes![0]);
+
+
+	const that = {
+		wallH, wallHShort, wallV, wallVShort,
+		wallCutL, wallCutR, wallCorners, wallCornersShort,
+		spriteFull, spritesHalf, defaultHalfPalette, containsWallType, type };
+
+	if (walls[type]) {
+		DEVELOPMENT && console.error('Trying to add already existing wall!');
+	} else {
+		walls[type] = that;
+	}
+
+	return that;
 }
 
-export const woodenWalls = createWalls('wall', sprites.wall_wood_full, sprites.wall_wood_half);
-export const stoneWalls = createWalls('wall-stone', sprites.wall_stone_full, sprites.wall_stone_half);
-export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, sprites.wall_saloon_half);
-export const metalWalls = createWalls('wall-metal', sprites.wall_metal_full, sprites.wall_metal_half);
-export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_full, sprites.wall_interior_half);
-export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half);
+export const woodenWalls = createWalls('wall', sprites.wall_wood_full, sprites.wall_wood_half, WallType.Wood);
+export const stoneWalls = createWalls('wall-stone', sprites.wall_stone_full, sprites.wall_stone_half, WallType.Stone);
+export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, sprites.wall_saloon_half, WallType.Saloon);
+export const metalWalls = createWalls('wall-metal', sprites.wall_metal_full, sprites.wall_metal_half, WallType.Metal);
+export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_full, sprites.wall_interior_half, WallType.Interior);
+export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half, WallType.Interior2);
+
 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
 
@@ -5211,6 +5256,8 @@ export const stellar1metal = doodad(n('stellar1metal'), sprites.locker_stellar, 
 export const metalshelf1 = doodad(n('metalshelf1'), sprites.locker_shelf, 0, 100, 0);
 export const broomstanding = doodad(n('broomstanding'), sprites.misc3_broomstanding, 6, 39, 0, mixColliderRounded(-10, -9, 22, 12, 4));
 export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
+
+//woodenWalls.
 
 export interface ColorVariants {
 	variants: RandomVariants[];

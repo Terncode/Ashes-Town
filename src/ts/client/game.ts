@@ -1053,19 +1053,14 @@ export class PonyTownGame implements Game {
 
 			this.hover = hover;
 
-			const holdingPlaceTool = player.hold === placeEntitiesTool.type;
-			const changeTilePlaceTool = player.hold === changeTileTool.type;
-
-
 			if (this.fullyLoaded) {
 				this.mapEditing.update(now, this.lastClickLocation);
-
 				if (input.wasPressed(Key.SPACE)) {
 					this.mapEditing.nextColor();
 				}
 
 
-				// if (BETA && this.editor.draggingEntities) {
+				// if (BETA && this.editor.draggingEntiti  es) {
 				// 	editorDragEntities(this, hover, input.isPressed(Key.MOUSE_BUTTON2));
 				// }
 				// if (editableEntities || editableEntitiesFire) {
@@ -1196,35 +1191,36 @@ export class PonyTownGame implements Game {
 				// 		console.log(`${this.editor.type}(${hover.x.toFixed(2)}, ${hover.y.toFixed(2)})`);
 				// 	}
 				// }
+				// this.mapEditing.update();
+				// if (this.player && input.wheelY) {
+				// 	console.log(3)
+				// 	const reverse = input.wheelY < 0;
 
-				if (this.player && input.wheelY) {
-					const reverse = input.wheelY < 0;
+				// 	if (holdingPlaceTool) {
+				// 		this.mapEditing.changePlaceEntity(reverse);
+				// 	}
 
-					if (holdingPlaceTool) {
-						this.mapEditing.changePlaceEntity(reverse);
-					}
-
-					if (changeTilePlaceTool) {
-						this.mapEditing.changePlaceTile(reverse);
-					}
-					// if (input.isPressed(Key.SHIFT)) {
-					// 	if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
-					// 		const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;
-					// 		this.send(server => server.action(action));
-					// 	} else if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
-					// 		const action = input.wheelY < 0 ? Action.SwitchCampfireTool : Action.SwitchToolRev;
-					// 		this.send(server => server.action(action));
-					// 	}
-					// } else {
-					// 	if (this.player.hold === placeEntitiesTool.type) {
-					// 		this.changePlaceEntity(input.wheelY < 0);
-					// 	} else if (this.player.hold === changeTileTool.type) {
-					// 		this.changePlaceTile(input.wheelY < 0);
-					// 	} else if (this.player.hold === placeCampfireTool.type) {
-					// 		this.changeCampfireEntity(input.wheelY < 0);
-					// 	}
-					// }
-				}
+				// 	if (changeTilePlaceTool) {
+				// 		this.mapEditing.changePlaceTile(reverse);
+				// 	}
+				// 	// if (input.isPressed(Key.SHIFT)) {
+				// 	// 	if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
+				// 	// 		const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;
+				// 	// 		this.send(server => server.action(action));
+				// 	// 	} else if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+				// 	// 		const action = input.wheelY < 0 ? Action.SwitchCampfireTool : Action.SwitchToolRev;
+				// 	// 		this.send(server => server.action(action));
+				// 	// 	}
+				// 	// } else {
+				// 	// 	if (this.player.hold === placeEntitiesTool.type) {
+				// 	// 		this.changePlaceEntity(input.wheelY < 0);
+				// 	// 	} else if (this.player.hold === changeTileTool.type) {
+				// 	// 		this.changePlaceTile(input.wheelY < 0);
+				// 	// 	} else if (this.player.hold === placeCampfireTool.type) {
+				// 	// 		this.changeCampfireEntity(input.wheelY < 0);
+				// 	// 	}
+				// 	// }
+				// }
 
 				// const isHeadTurned = hasFlag(player.state, EntityState.HeadTurned);
 				// const isHeadFacingRight = right ? !isHeadTurned : isHeadTurned;
@@ -1862,7 +1858,7 @@ export class PonyTownGame implements Game {
 			paletteBatch.end();
 
 			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.drawOptions, this.time);
-
+			this.mapEditing.drawOverlays(this.webgl!.paletteBatch);
 			// if (this.highlightEntity && this.highlightEntity.draw) {
 			// 	if (this.highlightEntity.unavailable) {
 			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);
@@ -2048,7 +2044,13 @@ export class PonyTownGame implements Game {
 
 	// HOUSE EDITOR
 	get canEditMap() {
-		return true;
+		switch (this.map.type) {
+			case MapType.House:
+			case MapType.Island:
+				return true;
+			default:
+				return false;
+		}
 	}
 
 	hasEditableFlag(_mapFlags: MapFlags) {

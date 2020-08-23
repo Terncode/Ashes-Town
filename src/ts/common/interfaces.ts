@@ -1004,6 +1004,11 @@ export const defaultMapState: MapState = {
 export const enum WallType {
 	None = 0,
 	Wood = 1,
+	Stone = 2,
+	Saloon = 3,
+	Metal = 4,
+	Interior = 5,
+	Interior2 = 6,
 	type
 }
 
@@ -1068,7 +1073,8 @@ export const houseTiles = [
 ];
 
 export const editableWallsHouse = [
-	{ type: WallType.Wood, name: 'Wood', }
+	{ type: WallType.Wood, name: 'Wood', },
+	{ type: WallType.Metal, name: 'Metal', }
 ];
 export const editableWallsEditor = [
 	{ type: WallType.Wood, name: 'Wood', }
