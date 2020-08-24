@@ -675,7 +675,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));
-	add(entities.lanternOnStatue(19.09375, 11.292));
+	add(entities.lanternOnStatue(18.5625, 10.375));
 
 	add(entities.box(32.03, 49.13));
 
@@ -743,7 +743,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	// top rooms
 	add(createBoxOfLanterns(15.3125, 10.625));
-	add(entities.vending2(20.6875, 10.375));
+	add(entities.vending2(17.4375, 10.375));
 	add(entities.vendingEmpty1(17.65625, 10.375));
 	add(entities.vendingEmpty1(17.90625, 10.375));
 	add(entities.vendingEmpty1(18.15625, 10.375));
@@ -915,19 +915,18 @@ export function createCaveMap(world: World): ServerMap {
 
 	//guardpost
 	add(entities.signStop (28.15625, 26.625));
-	add(entities.signArea (19.3125, 19.625));
+	add(entities.signArea (19.03125, 21.75));
 	add(entities.fencemetalwire (17.25, 22.292));
 	add(entities.fencemetalwire (17.25, 24.417));
 	add(entities.fencemetalstickShort(17.25, 20.5));
 	add(entities.fencemetalstickShort (17.25, 21.459));
 	add(entities.fencemetalstickShort (17.25, 23.542));	
 	add(entities.fencemetalstickCave(17.25, 26.084));
-	add(entities.fencemetalstickCaveDoor(16.1875, 21.875));
+	add(entities.fencemetalstickCaveDoor(16.1875, 21.84));
 	add(entities.collider4x1nofly(15.5, 20.5));
 	add(entities.collider4x1nofly(15.5, 20.875));
 	add(entities.collider1x1nofly(19.5, 20.875));
 	add(entities.collider1x1nofly(17.03125, 23.25));
-	add(entities.collider1x1nofly(15, 21.5));
 
 	add(entities.benchtableTaburet (24.25, 21.292));
 	add(entities.ammobox3(8.0625, 21.5));
@@ -1158,7 +1157,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.cavemushrooms3 (11.21875, 23.375));
 	add(entities.cavemushrooms1 (5, 28.125));
 	add(entities.cavemushrooms2 (9.5, 22));
-	add(entities.cavemushrooms1 (18.28125, 23.75));
+	add(entities.cavemushrooms1 (18.28125, 23.792));
 	add(entities.cavemushrooms2 (34.71875, 12.584));
 	add(entities.cavemushrooms3 (33.65625, 3.25));
 	add(entities.cavemushrooms2 (27.3125, 5.25));

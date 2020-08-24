@@ -301,7 +301,7 @@ export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprite
 export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -2, 110, 0);
 export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 110 - 44, 0);
 export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 110 - 44, 0);
-export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, 0, 55, 0);
+export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1	, 56, 0);
 export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -1, 110, 0);
 export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 66, 0);
 export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
@@ -2116,7 +2116,7 @@ export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14
 	mixInteractAction(InteractAction.GiveBottle));
 
 	export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27));
+	mixColliderRect(-9, -2, 69, 27), mixInteract(-16, -63, 32, 63, 1), mixInteractAction(InteractAction.GiveBottle));
 
 	export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
 	mixColliderRect(-9, -2, 69, 27));
@@ -4668,7 +4668,7 @@ export const fruits = [
 ];
 
 export const vendingItems = [
-	sparklecola1, drinkpink1, drapis1, lemonade2,
+	sparklecola1, drinkpink1, lemonade2,
 ];
 
 export const tools = [
@@ -5737,8 +5737,32 @@ export const bubbletest = registerMix(n('bubbletest'),
 	
 
 	export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
-	mixColliderRect(-8, -3, 36, 14));
+	mixColliderRect(-8, -3, 34, 14));
 	export const lamppostLeft = doodad(n('lamppostLeft'), sprites.lamppost_left, 0, 111, 0);
 	export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 0, 111, 0);
-	export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -5));
-	export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -5));
+	export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -4));
+	export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -4));
+
+	export const buildingDockNaves = doodad(n('buildingDockNaves'), sprites.building_dock_naves, -8, 72, 0, mixOrder(1),
+	mixColliderRect(2, -28, 70, 26), modifyCollidersToNoneFlyable());
+	export const buildingDockSign = doodad(n('buildingDockSign'), sprites.building_dock_sign, -71, 55, 0, mixOrder(1));
+
+	export const hotdogStand1 = doodad(n('hotdogStand1'), sprites.hotdog1, 48, 41, 0, mixColliderRect(-42, -20, 68, 22));
+	export const hotdogStand2 = doodad(n('hotdogStand2'), sprites.hotdog2, 48, 86, 0, mixCover(-54, -51, 72, 70));
+
+	export const katushka = doodad(n('katushka'), sprites.katushka, 30, 62, 0, mixColliderRounded(-40, -45, 80, 47, 1));
+
+	export const testvisor1 = collectable(n('testvisor1'), sprites.testing6_visor1, 0, mixPickable(32, 43));
+	export const testvisor2 = collectable(n('testvisor2'), sprites.testing6_visor2, 0, mixPickable(32, 45));
+
+	export const statuelunaFountain = doodad(n('statuelunaFountain'), sprites.statueluna_circle, 61, 18, 0);
+
+export const collider1x1NE = registerMix(n('collider1x1NE'),
+mixColliders( ...taperColliderNE(0, 0, 32, 24)));
+export const collider1x1NW = registerMix(n('collider1x1NW'),
+mixColliders( ...taperColliderNW(0, 0, 32, 24)));
+export const collider1x1SE = registerMix(n('collider1x1SE'),
+mixColliders( ...taperColliderSE(0, 0, 32, 24)));
+export const collider1x1SW = registerMix(n('collider1x1SW'),
+mixColliders( ...taperColliderSW(0, 0, 32, 24)));
+

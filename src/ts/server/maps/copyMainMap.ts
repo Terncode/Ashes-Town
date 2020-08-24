@@ -1483,6 +1483,25 @@ add(entities.terminal2wall(61, 39));
 
 	add(entities.kuler(19, 59));
 
+	add(entities.katushka(22, 63));	
+	
+
+	const lamppostLeft = (x: number, y: number) => {
+	add(entities.lamppostPole(x, y));
+	add(entities.lamppostLeft(x - 1.34375, y));
+	add(entities.lamppostLeftShadow(x - 1.34375, y));
+	};
+	const lamppostRight = (x: number, y: number) => {
+	add(entities.lamppostPole(x, y));
+	add(entities.lamppostRight(x - 0.25, y));
+	add(entities.lamppostRightShadow(x + 0.375, y));
+	};
+	lamppostLeft(26, 60);
+	lamppostRight(30, 60);
+
+	add(entities.hotdogStand1(22, 69));
+	add(entities.hotdogStand2(22, 69));
+
 	//housing
 	add(entities.mmWallMiddle1(126.09375, 152.95833333333334));
 	add(entities.mmWallMiddle1(120.875, 153));
@@ -1603,8 +1622,8 @@ const area1 = (x: number, y: number) => {
 };
 area1(28.5, 51);
 add(entities.collider3x1nofly(25, 50));
-add(entities.collider3x1nofly(28, 50));
-add(entities.collider1x1nofly(31, 50));
+add(entities.collider2x1nofly(28, 50));
+add(entities.collider2x1nofly(30, 50));
 add(entities.collider3x1nofly(25, 52));
 add(entities.collider3x1nofly(28, 52));
 add(entities.collider1x1nofly(31, 52));
