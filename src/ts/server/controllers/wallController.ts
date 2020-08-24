@@ -16,7 +16,7 @@ const createSetAt = (width: number, height: number) => <T>(items: T[], x: number
 	}
 };
 
-export class WallController implements Controller {
+export class WallControllerOld implements Controller {
 	top = 0;
 	isTall = (_x: number, _y: number) => false;
 	lockOuterWalls = false;

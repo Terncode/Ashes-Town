@@ -1983,7 +1983,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	}
 
 	if (BETA) {
-		ctrls.push(new ctrl.WallController(world, map, entities.woodenWalls));
+		ctrls.push(new ctrl.WallController(world, map));
 	}
 
 	//town wwwwww
@@ -2202,7 +2202,7 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 7));
-	
+
 	};
 	woodenbridge(48, 43.25);
 

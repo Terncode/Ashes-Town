@@ -2044,13 +2044,14 @@ export class PonyTownGame implements Game {
 
 	// HOUSE EDITOR
 	get canEditMap() {
-		switch (this.map.type) {
-			case MapType.House:
-			case MapType.Island:
-				return true;
-			default:
-				return false;
-		}
+		// switch (this.map.type) {
+		// 	case MapType.House:
+		// 	case MapType.Island:
+		// 		return true;
+		// 	default:
+		// 		return false;
+		// }
+		return true;
 	}
 
 	hasEditableFlag(_mapFlags: MapFlags) {

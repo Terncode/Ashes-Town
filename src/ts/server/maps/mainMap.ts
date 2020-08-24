@@ -1902,7 +1902,7 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 
-		
+
 	};
 
 //cargo code
@@ -1973,7 +1973,7 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.cargodoor2leftBTall(x, y));
 			add(entities.cargodoor2rightBTall(x, y));
 		}
-	
+
 		if (red && !tall && backdoor === 2) {
 			add(entities.cargodoorleftA(x, y - 3.125));
 			add(entities.cargodoorrightA(x, y - 3.125));
@@ -5204,7 +5204,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 7));
-	
+
 	};
 	woodenbridge(126.25, 126.375);
 	house4(138.96875, 139);
@@ -5332,7 +5332,7 @@ const house5 = (x: number, y: number) => {
 	//}
 
 	if (BETA) {
-		ctrls.push(new ctrl.WallController(world, map, entities.woodenWalls));
+		ctrls.push(new ctrl.WallController(world, map));
 	}
 
 	return map;

@@ -18,7 +18,7 @@ import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName } from './entityUtils';
-import { WallController } from './controllers/wallController';
+import { WallController } from './controllers/wallControllerNew';
 import { isPony } from '../common/pony';
 
 export interface EntityData {
@@ -75,7 +75,7 @@ export function createServerMap(
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false,
 
-		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0,editableEntitiesCount: 0};
+		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
 
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
@@ -234,7 +234,7 @@ export function saveMap(map: ServerMap, saveOptions: MapSaveOptions): MapData {
 	}
 
 	if (saveOptions.saveWalls) {
-		const controller = map.controllers.find(c => c.toggleWall) as WallController | undefined;
+		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
 			data.walls = controller.serialize();
@@ -330,7 +330,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 	}
 
 	if (loadOptions.loadWalls && data.walls) {
-		const controller = map.controllers.find(c => c.toggleWall) as WallController | undefined;
+		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
 			controller.deserialize(data.width, data.height, data.walls);

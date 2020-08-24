@@ -1009,7 +1009,6 @@ export const enum WallType {
 	Metal = 4,
 	Interior = 5,
 	Interior2 = 6,
-	type
 }
 
 export const enum TileType {
@@ -1040,7 +1039,7 @@ export const enum TileType {
 	Asphalt = 24,
 	Asphalt2 = 25,
 
-	// special
+	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
 	WallV = 101,
 }
@@ -1074,11 +1073,21 @@ export const houseTiles = [
 
 export const editableWallsHouse = [
 	{ type: WallType.Wood, name: 'Wood', },
-	{ type: WallType.Metal, name: 'Metal', }
+	{ type: WallType.Metal, name: 'Metal' },
+	{ type: WallType.Saloon, name: 'Saloon' },
+	{ type: WallType.Stone, name: 'Stone' },
+	{ type: WallType.Interior, name: 'Interior' },
+	{ type: WallType.Interior2, name: 'Interior2' }
 ];
 export const editableWallsEditor = [
-	{ type: WallType.Wood, name: 'Wood', }
+	{ type: WallType.Wood, name: 'Wood', },
+	{ type: WallType.Metal, name: 'Metal' },
+	{ type: WallType.Saloon, name: 'Saloon' },
+	{ type: WallType.Stone, name: 'Stone' },
+	{ type: WallType.Interior, name: 'Interior' },
+	{ type: WallType.Interior2, name: 'Interior2' }
 ];
+
 
 export function canWalk(tile: TileType): boolean {
 	return tile !== TileType.None;

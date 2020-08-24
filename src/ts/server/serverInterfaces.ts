@@ -318,8 +318,8 @@ export interface Controller {
 	initialize(now: number): void;
 	update(delta: number, now: number): void;
 	sparseUpdate?(): void;
-	toggleWall?(x: number, y: number, type: TileType): void;
-	removeWalls?(): void;
+	//toggleWall?(x: number, y: number, type: TileType): void;
+	//removeWalls?(): void; ??
 }
 
 export interface AccountService {

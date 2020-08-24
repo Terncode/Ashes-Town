@@ -37,6 +37,7 @@ import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
+import { WallController } from './controllers/wallControllerNew';
 
 // temporarily variables
 const betaClientRate = '10/s';
@@ -65,13 +66,46 @@ function mapEditableLimit(editableWallLimits: number, _client: IClient) {
 	return editableWallLimits;
 }
 
-function setWalls(_serverMap: ServerMap, _startX: number, _startY: number, _endX: number, _endY: number, _isXAxis: boolean, _type: WallType, _limit?: number | undefined): number {
-	console.log('setWalls', arguments);
+function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): number {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (!wallController || !wallController.toggleWall) {
+		return 0;
+	}
+	if (startX > endX) {
+		let temp = startX;
+		startX = endX;
+		endX = temp;
+	}
+	if (startY > endY) {
+		let temp = startY;
+		startY = endY;
+		endY = temp;
+	}
+
+	if (isXAxis) {
+		endX--;
+	} else {
+		endY--;
+	}
+
+	let count = 0;
+	for (let y = startY; y <= endY; y++) {
+		for (let x = startX; x <= endX; x++) {
+			wallController.toggleWall(x, y, isXAxis, wallType);
+		}
+	}
+
+
+	//console.log('setWalls', arguments);
 	return 0;
 }
 
-function setWall (_serverMap: ServerMap, _x: number, _y: number, _isXAxis: boolean, _type: WallType, _limit?: number | undefined): number {
-	console.log('setWall', arguments);
+function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): number {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (!wallController || !wallController.toggleWall) {
+		throw new Error('?');
+	}
+	wallController.toggleWall(x, y, isXAxis, wallType);
 	return 0;
 }
 

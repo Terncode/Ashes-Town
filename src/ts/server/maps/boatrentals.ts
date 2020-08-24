@@ -6,7 +6,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { give } from '../controllerUtils';
@@ -28,22 +28,22 @@ export function createBoatRentalsMap(world: World): ServerMap {
 
 const topWall = 0;
 
-const wallController = new WallController(world, map, entities.saloonWalls);
+const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 0;
 
 	if (wallController.toggleWall) {
 		for (let x = 1; x < map.width - 1 ; x++) {
-			wallController.toggleWall(x, topWall, TileType.WallH);
+			wallController.toggleWall(x, topWall, true, WallType.Saloon);
 
 			if (x !== 3 && x !== 4) {
-				wallController.toggleWall(x, map.height, TileType.WallH);
+				wallController.toggleWall(x, map.height, true, WallType.Saloon);
 			}
 		}
 
 		for (let y = topWall; y < map.height; y++) {
-			wallController.toggleWall(1, y, TileType.WallV);
-			wallController.toggleWall(map.width - 1, y, TileType.WallV);
+			wallController.toggleWall(1, y, false, WallType.Saloon);
+			wallController.toggleWall(map.width - 1, y, false, WallType.Saloon);
 		}
 	}
 

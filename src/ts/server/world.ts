@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType,
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -54,6 +54,7 @@ import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
+import { WallController } from './controllers/wallControllerNew';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -164,19 +165,17 @@ export class World {
 		}
 		return type;
 	}
-	toggleWall(map: ServerMap, x: number, y: number, type: TileType) {
-		for (const controller of map.controllers) {
-			if (controller.toggleWall) {
-				controller.toggleWall(x, y, type);
-			}
-		}
+	toggleWall(map: ServerMap, x: number, y: number, xAxis: boolean, type: WallType) {
+		const wallController = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+		if (!wallController) return false;
+		wallController.toggleWall(x, y, xAxis, type);
+		return true;
 	}
 	removeWalls(map: ServerMap) {
-		for (const controller of map.controllers) {
-			if (controller.removeWalls) {
-				controller.removeWalls();
-			}
-		}
+		const wallController = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+		if (!wallController) return false;
+		wallController.removeWalls();
+		return true;
 	}
 	getState(): WorldState {
 		return {
