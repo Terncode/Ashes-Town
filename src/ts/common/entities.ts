@@ -214,8 +214,11 @@ export const triggerHouseDoor = registerMix(n('trigger-house-door'),
 export const triggerBoat = registerMix(n('trigger-boat'),
 	mixTrigger(-50, -12, 100, 24, false));
 
-export const trigger3x1 = registerMix(n('trigger-3x1'),
+	export const trigger3x1 = registerMix(n('trigger-3x1'),
 	mixTrigger(-48, 0, 96, 24, true));
+
+	export const trigger3x3 = registerMix(n('trigger-3x3'),
+	mixTrigger(-48, 0, 96, 24 * 3, true));
 
 export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
@@ -5766,3 +5769,35 @@ mixColliders( ...taperColliderSE(0, 0, 32, 24)));
 export const collider1x1SW = registerMix(n('collider1x1SW'),
 mixColliders( ...taperColliderSW(0, 0, 32, 24)));
 
+export const enum landmineExplosionAnim{
+	landmineExplosion1 = 0,
+}
+
+const landmineExplosion1 = [0, 1, 2, 3];
+
+export const enum landmineAnimation {
+	landexists = 0,
+	landbeep = 1,
+	landgone = 2,
+}
+
+const landbeep = [0, 1];
+const landgone = [2];
+const landexists = [0];
+
+export const landmineAnimated = registerMix(n('landmineAnimated'),
+	mixAnimation(sprites.landmine, 4, 0, -1, {
+		repeat: true,
+		animations: [ landexists, landbeep, landgone ],
+		lightSprite: sprites.landminelight
+	}));
+
+export const landmineExplosion = registerMix(n('landmineExplosion'),
+mixAnimation(sprites.explosion1, 10, 0, 75, {
+	repeat: false,
+	lightSprite: sprites.explosion1light,
+	animations: [landmineExplosion1],
+}));
+
+export const landmineAsh = doodad(n('landmineAsh'),
+sprites.misc3_landmineash, 0, -5, 0);

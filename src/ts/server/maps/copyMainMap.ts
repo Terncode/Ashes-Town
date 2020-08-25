@@ -16,7 +16,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineExplosionAnim, landmineAnimation} from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -109,6 +109,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}
 
+	
+
 	function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
 	}
@@ -127,8 +129,76 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(55.00, 76.50, true, false);
 
 	//stable door
+
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
+	//aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	const addLandmine = (x: number, y: number) => {
+		const landmine = add(entities.landmineAnimated(x, y));
+		const explosion = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
+		const postmortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
+		const trigger = add(entities.triggerManhole(x + 0.15625, y + 0.125));
+		const boomarea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
+		remove(explosion);
+		remove(postmortem);
+		remove(boomarea);
+
+		let beepDelay = 5;
+		let exploding = 9999;
+		let exploded = 9999;
+		let postmortemtime = 9999;
+		let safe = true;
+		let respawntime = 0;
+	
+		trigger.trigger = () => {
+			if (safe && beepDelay < 0) {
+				setEntityAnimation(landmine, landmineAnimation.landbeep);
+				remove(trigger);
+				exploded = 9999;
+				exploding = 4;
+				safe = false;
+				respawntime = 40;
+				beepDelay = 5;
+			}
+		};
+	
+		landmine.serverUpdate = delta => {
+			exploding -= delta;
+			beepDelay -= delta;
+			exploded -= delta;
+			postmortemtime -= delta;
+			respawntime -= delta;
+
+			if (exploding < 0) {
+				add(boomarea).trigger = (_, client) => world.resetToSpawn(client);
+				setEntityAnimation(landmine, landmineAnimation.landgone);
+				add(explosion);
+				setEntityAnimation(explosion, landmineExplosionAnim.landmineExplosion1);
+				exploding = 9999;
+				exploded = 0.4;
+				add(postmortem);
+				postmortemtime = 34;
+			}
+			if (!safe && exploded < 0) {
+				remove(boomarea);
+				remove(explosion);
+				postmortemtime = 5;
+				exploded = 9999;
+			}
+			if (postmortemtime < 0) {
+				remove(postmortem);
+			}
+			if (respawntime < 0) {
+				safe = true;
+				add(trigger);
+				setEntityAnimation(landmine, landmineAnimation.landexists);
+				respawntime = 9999;
+			}
+		};
+		
+	};
+	addLandmine(40, 36);
+	add(createSignWithText(40.125, 34, 'Landmine', `Respawns in ~35 seconds after explosion`, entities.signDebug));
 
 const addInteract = (x: number, y: number) => {
 
@@ -450,8 +520,8 @@ if (DEVELOPMENT) {
 	add(entities.bed3Right(89, 47));
 	add(entities.bed3Up(85, 47));
 
-	add(entities.tenttop(70, 146));
-	add(entities.tentbottom(67.8125, 143.917));
+	add(entities.tenttop(70, 46));
+	add(entities.tentbottom(67.8125, 43.917));
 
 	//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
 
@@ -2224,6 +2294,8 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	
 	};
 	woodenbridge(48, 43.25);
+
+
 
 
 	return map;

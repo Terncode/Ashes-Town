@@ -1527,7 +1527,7 @@ export function createMainMap(world: World): ServerMap {
 
 	// spawns
 
-	map.spawnArea = rect(51, 21, 8, 8);
+	map.spawnArea = rect(51, 21, 8, 3);
 
 	map.spawns.set('harbor', rect(5.2, 72, 3.4, 2));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
@@ -4205,7 +4205,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
-		add(createSign(55.0, 20.0, 'Copy of Main Map', (_, client) => goToMap(world, client, 'secondmap'), entities.signDebug));
+		add(createSign(55.0, 20.0, 'Map for testing', (_, client) => goToMap(world, client, 'secondmap'), entities.signDebug));
 	}
 
 
