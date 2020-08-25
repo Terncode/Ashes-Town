@@ -2,7 +2,7 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { tileHeight } from '../../common/constants';
-import { WallType, Entity } from '../../common/interfaces';
+import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces';
 import { walls, Walls } from '../../common/entities';
 import { array } from '../../common/utils';
 import { clamp } from 'lodash';
@@ -13,10 +13,22 @@ enum CornerUpdate {
 	Bottom,
 }
 
+interface WallEntities {
+	wallHShort: CreateEntityMethod;
+	wallVShort: CreateEntityMethod;
+	wallH: CreateEntityMethod;
+	wallV: CreateEntityMethod;
+	wallCorners: CreateEntityMethod[];
+	wallCornersShort: CreateEntityMethod[];
+	wallCutR: CreateEntityMethod;
+	wallCutL: CreateEntityMethod;
+}
+
 export class WallController implements Controller {
 	private readonly version = '_2v_';
 	top = 0;
 	lockOuterWalls = false;
+	private tall = false;
 	private width: number;
 	private height: number;
 	private yOffset: number;
@@ -66,7 +78,7 @@ export class WallController implements Controller {
 			this.updateCorners(x, y, wallType);
 			return false;
 		}
-		const { wallHShort, wallVShort, wallH, wallV, wallCutR, wallCutL } = this.getWalls(wallType);
+		const wallsObject = this.getWalls(wallType);
 
 		let result = false;
 		if (entity) {
@@ -74,12 +86,12 @@ export class WallController implements Controller {
 			walls.delete(hash);
 		} else {
 			if (isXAxis) {
-				const ctor = (y <= this.top || this.isTall(x, y)) ? wallH : (x === 0 ? wallCutL : (x === (this.width - 2) ? wallCutR : wallHShort));
+				const ctor = this.getYAxisCtor(x, y, wallsObject);
 				const newEntity = this.world.addEntity(ctor(x + 0.5, y + this.yOffset), this.map);
 				walls.set(hash, newEntity);
 				result = true;
 			} else {
-				const ctor = (x === 0 || x === (this.width - 1) || this.isTall(x, y)) ? wallV : wallVShort;
+				const ctor = this.getXAxisCtor(x, y, wallsObject);
 				const newEntity = this.world.addEntity(ctor(x, y + 0.5), this.map);
 				walls.set(hash, newEntity);
 				result = true;
@@ -96,12 +108,12 @@ export class WallController implements Controller {
 	serialize() {
 		const hWalls = array<Entity | undefined>(this.width * this.height, undefined);
 		const vWalls = array<Entity | undefined>(this.width * this.height, undefined);
-		for (const [number, entity] of this.vWalls) {
-			vWalls[number] = entity;
-		}
-		for (const [number, entity] of this.hWalls) {
-			hWalls[number] = entity;
-		}
+		// for (const [number, entity] of this.vWalls) {
+		// 	vWalls[number] = entity;
+		// }
+		// for (const [number, entity] of this.hWalls) {
+		// 	hWalls[number] = entity;
+		// }
 
 		const data = new Uint8Array(Math.ceil(vWalls.length / 8) + Math.ceil(hWalls.length / 8));
 		const walls = new Uint8Array(Math.ceil(vWalls.length / 8) + Math.ceil(hWalls.length / 8));
@@ -160,12 +172,12 @@ export class WallController implements Controller {
 
 		const hWalls = array<Entity | undefined>(width * height, undefined);
 		const vWalls = array<Entity | undefined>(width * height, undefined);
-		for (const [number, entity] of this.vWalls) {
-			vWalls[number] = entity;
-		}
-		for (const [number, entity] of this.hWalls) {
-			hWalls[number] = entity;
-		}
+		this.vWalls.forEach((entity, hash) => {
+			vWalls[hash] = entity;
+		});
+		this.hWalls.forEach((entity, hash) => {
+			hWalls[hash] = entity;
+		});
 
 		for (let i = 0; i < size; i += 8, offset++) {
 			let value = data[offset];
@@ -209,18 +221,25 @@ export class WallController implements Controller {
 	}
 
 	removeWalls() {
-		for (const [number, vWall] of this.vWalls) {
-			this.world.removeEntity(vWall, this.map);
-			this.vWalls.delete(number);
-		}
-		for (const [number, hWall] of this.hWalls) {
-			this.world.removeEntity(hWall, this.map);
-			this.hWalls.delete(number);
-		}
-		for (const [number, cWall] of this.cWalls) {
-			this.world.removeEntity(cWall, this.map);
-			this.cWalls.delete(number);
-		}
+		this.vWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.vWalls.delete(hash);
+		});
+		this.hWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.hWalls.delete(hash);
+		});
+		this.cWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.cWalls.delete(hash);
+		});
+	}
+
+	private getXAxisCtor(x: number, y: number, { wallV, wallVShort }: WallEntities) {
+		return (x === 0 || x === (this.width - 1) || this.isTall(x, y)) ? wallV : wallVShort;
+	}
+	private getYAxisCtor(x: number, y: number, { wallH, wallCutL, wallCutR, wallHShort }: WallEntities) {
+		return (y <= this.top || this.isTall(x, y)) ? wallH : (x === 0 ? wallCutL : (x === (this.width - 2) ? wallCutR : wallHShort));
 	}
 
 	private updateCorners(x: number, y: number, fallback: WallType) {
@@ -373,6 +392,12 @@ export class WallController implements Controller {
 	// 	return this.getWalls(fallback);
 	// }
 
+	private getCordsFromHash(hash: number) {
+		const x = (hash) % (this.width + 1);
+		const y = Math.floor((hash) / (this.width + 1));
+		return {x, y};
+	}
+
 	private getWalls(wallType: WallType) {
 		let wall = walls[wallType];
 		if (!wall) {
@@ -384,7 +409,7 @@ export class WallController implements Controller {
 		return this.wallsOfWall(wall);
 	}
 
-	private wallsOfWall(wall: Walls) {
+	private wallsOfWall(wall: Walls): WallEntities {
 		return {
 			wallHShort : wall.wallHShort,
 			wallVShort : wall.wallVShort,
@@ -397,8 +422,34 @@ export class WallController implements Controller {
 		};
 	}
 
+	toggleTall() {
+		this.tall = !this.tall;
+		this.hWalls.forEach((entity, hash) => {
+			const wallsObject = walls.find(e => e && e.containsWallType(entity.type));
+			if (!wallsObject) return;
+			const x = Math.round(entity.x - 0.5);
+			const y = Math.round(entity.y - this.yOffset);
+			const ctor =  this.getYAxisCtor(x, y, wallsObject);
+			this.world.removeEntity(entity, this.map);
+			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
+			this.hWalls.set(hash, replaced);
+			this.updateCorners(x, y, wallsObject.type);
+		});
+		this.vWalls.forEach((entity, hash) => {
+			const wallsObject = walls.find(e => e && e.containsWallType(entity.type));
+			if (!wallsObject) return;
+			const x = Math.round(entity.x);
+			const y = Math.round(entity.y - 0.5);
+			const ctor =  this.getXAxisCtor(x, y, wallsObject);
+			this.world.removeEntity(entity, this.map);
+			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
+			this.vWalls.set(hash, replaced);
+			this.updateCorners(x, y, wallsObject.type);
+		});
+
+	}
 
 	isTall(x: number, y: number) {
-		return false;
+		return this.tall;
 	}
 }

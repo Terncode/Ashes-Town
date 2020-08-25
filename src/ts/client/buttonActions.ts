@@ -445,6 +445,11 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							game.mapEditing.changePlaceWall(false);
 							break;
 						}
+						case 'change-wall': {
+							game.send(s => s.action(Action.ToggleTallWalls));
+							break;
+						}
+
 
 						default:
 							console.log('Action not supported: ', action.action);

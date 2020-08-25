@@ -1285,6 +1285,7 @@ export const enum Action {
 	SwitchEdibles,
 	SwitchMedical,
 	SwitchInventory,
+	ToggleTallWalls,
 
 	CancelWallPlacement,
 	HoldTool,

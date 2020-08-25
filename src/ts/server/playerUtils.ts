@@ -40,6 +40,7 @@ import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles 
 import { saySystem } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
+import { WallController } from './controllers/wallControllerNew';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1277,6 +1278,12 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			break;
 		case Action.SwitchInventory:
 			switchInventory(client);
+			break;
+		case Action.ToggleTallWalls:
+			const wallController = client.map.controllers.find(c => c instanceof WallController) as WallController | undefined; // TODO: move somewhere else
+			if (wallController) {
+				wallController.toggleTall();
+			}
 			break;
 		default:
 			if (isExpressionAction(action)) {
