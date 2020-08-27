@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK } from '../common/constants';
@@ -179,8 +179,13 @@ export function createMapUndo() {
 	const redo = (): boolean => {
 		if (redoHistory.length) {
 			const redo = redoHistory.pop()!;
-			redo.undoRedo(false);
-			undoHistory.push(redo);
+			const result = redo.undoRedo(false);
+			if (result === HistoryActionResult.Success) {
+				undoHistory.push(redo);
+			} else if (result === HistoryActionResult.Cooled) {
+				redoHistory.push(redo);
+			}
+
 			return true;
 		}
 		return false;
@@ -189,8 +194,12 @@ export function createMapUndo() {
 	const undo = (): boolean => {
 		if (undoHistory.length) {
 			const undo = undoHistory.pop()!;
-			undo.undoRedo(true);
-			redoHistory.push(undo);
+			const result = undo.undoRedo(true);
+			if (result === HistoryActionResult.Success) {
+				redoHistory.push(undo);
+			} else if (result === HistoryActionResult.Cooled) {
+				undoHistory.push(undo);
+			}
 			return true;
 		}
 		return false;

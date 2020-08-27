@@ -9,7 +9,7 @@ import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEE
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
 import { banMessage, addToMap } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap, WallsHistory } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
@@ -51,9 +51,6 @@ const config = {
 };
 
 
-class WallsHistory {
-
-}
 //const history = new WallsHistory;
 
 function isClientShadowed(_client: IClient) {
@@ -66,52 +63,59 @@ function mapEditableLimit(editableWallLimits: number, _client: IClient) {
 	return editableWallLimits;
 }
 
-function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): number {
+function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (!wallController || !wallController.toggleWall) {
-		return 0;
-	}
-	if (startX > endX) {
-		let temp = startX;
-		startX = endX;
-		endX = temp;
-	}
-	if (startY > endY) {
-		let temp = startY;
-		startY = endY;
-		endY = temp;
-	}
-
-	if (isXAxis) {
-		endX--;
-	} else {
-		endY--;
-	}
-
-	let count = 0;
-	for (let y = startY; y <= endY; y++) {
-		for (let x = startX; x <= endX; x++) {
-			wallController.toggleWall(x, y, isXAxis, wallType);
+	if (wallController && wallController.toggleWall) {
+		if (startX > endX) {
+			let temp = startX;
+			startX = endX;
+			endX = temp;
 		}
+		if (startY > endY) {
+			let temp = startY;
+			startY = endY;
+			endY = temp;
+		}
+
+		if (isXAxis) {
+			endX--;
+		} else {
+			endY--;
+		}
+
+		const wallsHistory: WallsHistory[] = [];
+		for (let y = startY; y <= endY; y++) {
+			for (let x = startX; x <= endX; x++) {
+				const type = wallController.setWall(x, y, isXAxis, wallType);
+				wallsHistory.push({x, y, type, isXAxis});
+			}
+		}
+		return wallsHistory;
 	}
 
-
-	//console.log('setWalls', arguments);
-	return 0;
+	return undefined;
 }
 
-function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): number {
+function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (!wallController || !wallController.toggleWall) {
-		throw new Error('?');
+	if (wallController && wallController.toggleWall) {
+		const type = wallController.setWall(x, y, isXAxis, wallType);
+		return [{ x, y, type, isXAxis }];
 	}
-	wallController.toggleWall(x, y, isXAxis, wallType);
-	return 0;
+	return undefined;
 }
 
-function setWallsToHistory(_map: ServerMap, _history: WallsHistory, _limit: number | undefined, _bool: boolean): boolean {
-	console.log('setWallsToHistory', arguments);
-	return false;
+function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallController[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		const wallsHistory: WallsHistory[] = [];
+		for (const {x, y, isXAxis, type } of history) {
+			const prevType = wallController.setWall(x, y, isXAxis, type);
+			wallsHistory.push({x, y, isXAxis, type: prevType});
+		}
+	//	return wallsHistory;
+	}
+	return undefined;
 }
 
 function isEditable(_serverEntity: ServerEntity) {

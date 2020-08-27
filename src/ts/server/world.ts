@@ -40,7 +40,7 @@ import { isStaticCollision, fixCollision, updatePosition } from '../common/colli
 import { HidingService } from './services/hiding';
 import { generateRegionCollider } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
-import { removeEntityFromRegion, addEntityToRegion } from './serverRegion';
+import { removeEntityFromRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';

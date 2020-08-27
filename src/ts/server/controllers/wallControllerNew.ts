@@ -84,22 +84,60 @@ export class WallController implements Controller {
 		if (entity) {
 			this.world.removeEntity(entity, this.map);
 			walls.delete(hash);
-		} else {
-			if (isXAxis) {
-				const ctor = this.getYAxisCtor(x, y, wallsObject);
-				const newEntity = this.world.addEntity(ctor(x + 0.5, y + this.yOffset), this.map);
-				walls.set(hash, newEntity);
-				result = true;
-			} else {
-				const ctor = this.getXAxisCtor(x, y, wallsObject);
-				const newEntity = this.world.addEntity(ctor(x, y + 0.5), this.map);
-				walls.set(hash, newEntity);
-				result = true;
-			}
 		}
+
+		if (isXAxis) {
+			const ctor = this.getYAxisCtor(x, y, wallsObject);
+			const newEntity = this.world.addEntity(ctor(x + 0.5, y + this.yOffset), this.map);
+			walls.set(hash, newEntity);
+			result = true;
+		} else {
+			const ctor = this.getXAxisCtor(x, y, wallsObject);
+			const newEntity = this.world.addEntity(ctor(x, y + 0.5), this.map);
+			walls.set(hash, newEntity);
+			result = true;
+		}
+
 		this.updateCorners(x, y, wallType);
 		return result;
 	}
+
+	setWall(x: number, y: number, isXAxis: boolean, wallType: WallType) {
+		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
+			return WallType.None;
+
+		if (isXAxis) {
+			const wType = this.getHorizontalWallTypeAt(x, y);
+			if (wType === wallType) return wallType;
+			this.toggleWall(x, y, isXAxis, wallType);
+
+			return wType;
+		} else {
+			const wType = this.getVerticalWallTypeAt(x, y);
+			if (wType === wallType) return wallType;
+			this.toggleWall(x, y, isXAxis, wallType);
+
+			return wType;
+		}
+	}
+
+	// removeWall(x: number, y: number, isXAxis: boolean) {
+	// 	if (x < 0 || y < 0 || x >= this.width || y >= this.height)
+	// 		return WallType.None;
+
+	// 		if (isXAxis) {
+	// 			if (wType === WallType.None) {
+	// 				this.toggleWall(x, y, isXAxis, wallType);
+	// 			}
+	// 			return wType;
+	// 		} else {
+	// 			if (wType !== WallType.None) {
+	// 				this.toggleWall(x, y, isXAxis, wallType);
+	// 			}
+	// 			return wType;
+	// 		}
+	// }
+
 
 	lockWall(x: number, y: number, type: WallType) {
 		this.lockedTiles.add(`${x},${y}:${type}`);
@@ -108,12 +146,13 @@ export class WallController implements Controller {
 	serialize() {
 		const hWalls = array<Entity | undefined>(this.width * this.height, undefined);
 		const vWalls = array<Entity | undefined>(this.width * this.height, undefined);
-		// for (const [number, entity] of this.vWalls) {
-		// 	vWalls[number] = entity;
-		// }
-		// for (const [number, entity] of this.hWalls) {
-		// 	hWalls[number] = entity;
-		// }
+		this.vWalls.forEach((entity, hash) => {
+			vWalls[hash] = entity;
+		});
+		this.hWalls.forEach((entity, hash) => {
+			hWalls[hash] = entity;
+		});
+
 
 		const data = new Uint8Array(Math.ceil(vWalls.length / 8) + Math.ceil(hWalls.length / 8));
 		const walls = new Uint8Array(Math.ceil(vWalls.length / 8) + Math.ceil(hWalls.length / 8));
