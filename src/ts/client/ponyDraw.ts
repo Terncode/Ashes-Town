@@ -412,6 +412,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
 
+		if(hasHatAccessory) {
+			drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
+		}
+
 		if(!hasHatAccessory) {
 			drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
 		}
@@ -591,12 +595,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const hasFrontNeckAccessory = frontNeckAccessory(info.neckAccessory);
 
 	if (!hasFrontNeckAccessory) {
-	 	drawSet(batch, neckAccessories[body], info.neckAccessory, x, y, WHITE);
-	}
-	if (hasFrontNeckAccessory) {
 		const neckOffset = at(offsets.neckAccessoryOffsets, body)!;
 		drawSet(batch, neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
+
 
 	// waist accessory
 	const waistFrame = frame.wing > 2 ? 16 : body;
@@ -744,9 +746,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY, !hasGun || !shouldDrawMouthAfterGun);
 	drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
-	if (frontNeckAccessory) {
+	if (hasFrontNeckAccessory) {
 		drawSet(batch, neckAccessories[body], info.neckAccessory, 0, 0, WHITE);
 	}
+	
 
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
