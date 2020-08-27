@@ -91,8 +91,8 @@ export function createBasePony(): PonyInfo {
 		frontLegAccessory: spriteSet(0, false, 'ee82ee'),
 		backLegAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegExtraAccessory: spriteSet(0, false, '04ff04'),
-		frontLegArmorAccessory: spriteSet(0, false, '3f2d1a'),
-		bottomFrontLegArmorAccessory: spriteSet(0, false, '3f2d1a'),
+		frontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
+		bottomFrontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		backLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		frontLegExtraAccessoryRight: spriteSet(0, false, 'ee82ee'),
@@ -301,6 +301,10 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.waistAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.waistBattleAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.chestAccessory, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.frontLegArmorAccessory, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.frontLegArmorAccessoryRight, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.bottomFrontLegArmorAccessory, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.bottomFrontLegArmorAccessoryRight, customOutlines, fillToOutline);
 
 	if (info.chestAccessory && !info.sleeveAccessory && includes(SLEEVED_ACCESSORIES, info.chestAccessory.type)) {
 		info.sleeveAccessory = {
