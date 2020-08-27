@@ -2977,7 +2977,7 @@ export function createMainMap(world: World): ServerMap {
 	// harbor road
 	addEntities(entities.tree5(12.91, 64.13, 0));
 	addEntities(entities.tree5(30.03, 77.58, 1));
-	addEntities(entities.tree5(21.22, 69.17, 2));
+	addEntities(entities.tree7(21.22, 69.17, 2));
 	addEntities(entities.tree5(30.69, 53.00, 0));
 	addEntities(entities.tree5(30.94, 62, 2));
 	addEntities(entities.tree5(39.72, 82.25, 0));
@@ -3563,7 +3563,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider3x3nofly(34.875, 66));
 	add(entities.collider3x3nofly(37.875, 66));
 
-	add(entities.powergenerator1(26.5, 68.125));
+	add(entities.powergenerator1(26.8125, 67.625));
 	add(entities.utilitypole(28, 68));
 	add(entities.utilitywire4(26.84375, 67.0416666666667));
 	add(entities.utilitywire3(30.90625, 67.5416666666667));
@@ -4511,7 +4511,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.buildingDockPlank4(13.0625, 56));
 	add(entities.buildingDock(10.4375, 56));
 	add(entities.buildingDockNaves(10.4375, 57));
-	const buildingDockSign1 = add(entities.buildingDockSign(10.4375, 56));
+	const buildingDockSign1 = add(entities.buildingDockSign(13.1875, 56));
 	setEntityName(buildingDockSign1, 'Boat rentals ');
 	add(entities.boards1B(9.78125, 56));
 

@@ -5748,7 +5748,7 @@ export const bubbletest = registerMix(n('bubbletest'),
 
 	export const buildingDockNaves = doodad(n('buildingDockNaves'), sprites.building_dock_naves, -8, 72, 0, mixOrder(1),
 	mixColliderRect(2, -28, 70, 26), modifyCollidersToNoneFlyable());
-	export const buildingDockSign = doodad(n('buildingDockSign'), sprites.building_dock_sign, -71, 55, 0, mixOrder(1));
+	export const buildingDockSign = doodad(n('buildingDockSign'), sprites.building_dock_sign, 18, 55, 0, mixOrder(1));
 
 	export const hotdogStand1 = doodad(n('hotdogStand1'), sprites.hotdog1, 48, 41, 0, mixColliderRect(-42, -20, 68, 22));
 	export const hotdogStand2 = doodad(n('hotdogStand2'), sprites.hotdog2, 48, 86, 0, mixCover(-54, -51, 72, 70));
