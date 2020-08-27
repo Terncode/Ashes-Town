@@ -972,6 +972,8 @@ const drinkType = [
 	entities.vodka1Inv.type,
 	entities.evergrain1Inv.type,
 	entities.whiskey1Inv.type,
+	entities.beermug3.type,
+	entities.beermug2.type,
 ];
 
 export function isDrink(type: number|undefined) {
@@ -1054,6 +1056,13 @@ export function drinkBeverage(client: IClient) {
 				drunkAnimation(client);
 			}
 			return unholdItem(client.pony);
+
+			case entities.beermug2.type:
+				increaseDrunk(client, 1);
+				return holdItem(client.pony, entities.beermug1.type);
+			case entities.beermug3.type:
+				increaseDrunk(client, 1);
+				return holdItem(client.pony, entities.beermug2.type);
 
 	}
 }

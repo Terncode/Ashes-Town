@@ -2119,7 +2119,7 @@ export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14
 	mixInteractAction(InteractAction.GiveBottle));
 
 	export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27), mixInteract(-16, -63, 32, 63, 1), mixInteractAction(InteractAction.GiveBottle));
+	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2), mixInteractAction(InteractAction.GiveBottle));
 
 	export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
 	mixColliderRect(-9, -2, 69, 27));
@@ -5700,9 +5700,14 @@ export const inventory = [
 	{ type: candy1.type, text: 'Mint-Als', textMobile: 'Mint-Als' },
 ];
 
-export const beermug1 = collectable(n('beermug1'), sprites.drinks_beermug1, 0, mixPickable(30, 47));
-export const beermug2 = collectable(n('beermug2'), sprites.drinks_beermug2, 0, mixPickable(30, 47));
-export const beermug3 = collectable(n('beermug3'), sprites.drinks_beermug3, 0, mixPickable(30, 47));
+export const beermug1Tall = doodad(n('beermug1Tall'), sprites.drinks_beermug1, 0, 65, 0, mixInteract(0, -65, 13, 13));
+export const beermug1 = collectable(n('beermug1'), sprites.drinks_beermug1, 0, mixPickable(27, 49));
+export const beermug2 = collectable(n('beermug2'), sprites.drinks_beermug2, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
+export const beermug3 = collectable(n('beermug3'), sprites.drinks_beermug3, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
+
+export const beermug1Tall1 = doodad(n('beermug1Tall1'), sprites.drinks_beermug1, 0, 47, 0, mixInteract(0, -47, 13, 13));
+export const beermug2Tall1 = doodad(n('beermug2Tall1'), sprites.drinks_beermug2, 0, 47, 0, mixInteract(0, -47, 13, 13));
+export const beermug3Tall1 = doodad(n('beermug3Tall1'), sprites.drinks_beermug3, 0, 47, 0, mixInteract(0, -47, 13, 13));
 
 export const wallhole1 = doodad(n('wallhole1'), sprites.mainmapHouses3_wallhole1, 0, 31, 0, mixOrder(1));
 export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2, 0, 33, 0, mixOrder(1));
@@ -5801,3 +5806,6 @@ mixAnimation(sprites.explosion1, 10, 0, 75, {
 
 export const landmineAsh = doodad(n('landmineAsh'),
 sprites.misc3_landmineash, 0, -5, 0);
+
+
+export const saloonBarrel = doodad(n('saloonBarrel'), sprites.saloon_barrel, 0, 40, 0, mixInteract(0, -31, 22, 26, 5));

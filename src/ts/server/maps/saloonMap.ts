@@ -87,7 +87,21 @@ export function createSaloonMap(world: World): ServerMap {
 
 		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
+		const addBarrel = (x: number, y: number) => {
+			const barrel = add(entities.saloonBarrel(x, y));
 
+			barrel.interact = (_, client) => {
+				if (client.pony.options!.hold === entities.beermug1.type) {
+					holdItem(client.pony, entities.beermug3.type);
+				} else if (client.pony.options!.hold === entities.beermug2.type) {
+					holdItem(client.pony, entities.beermug3.type);
+				}
+			};
+		};
+
+			addBarrel(12.8125, 4.167);
+			add(entities.beermug1Tall (13, 7)).interact = give(entities.beermug1.type);
+			add(entities.beermug1Tall (13.3125, 6.75)).interact = give(entities.beermug1.type);
 
 
 	const addInteract = (x: number, y: number) => {
@@ -104,6 +118,9 @@ export function createSaloonMap(world: World): ServerMap {
 		const mug1 = add(entities.mug1(x, y));
 		const lemonade1 = add(entities.lemonade1held(x, y));
 		const evergrain1 = add(entities.evergrain1(x, y));
+		const bmug1 = add(entities.beermug1(x, y));
+		const bmug2 = add(entities.beermug2(x, y));
+		const bmug3 = add(entities.beermug3(x, y));
 		remove(bottle1);
 		remove(bottle2);
 		remove(whiskey1);
@@ -115,6 +132,9 @@ export function createSaloonMap(world: World): ServerMap {
 		remove(mug1);
 		remove(lemonade1);
 		remove(evergrain1);
+		remove(bmug1);
+		remove(bmug2);
+		remove(bmug3);
 
 		drink.interact = (_, client) => {
 			if (client.pony.options!.hold === entities.bowlbottle1.type) {
@@ -203,6 +223,18 @@ export function createSaloonMap(world: World): ServerMap {
 				holdItem(client.pony, entities.bowlempty.type);
 			} else if (client.pony.options!.hold === entities.evergrain1.type) {
 				add(evergrain1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug1.type) {
+				add(bmug1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug2.type) {
+				add(bmug2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug3.type) {
+				add(bmug3);
 				remove(drink);
 				unholdItem(client.pony);
 			}
@@ -263,6 +295,21 @@ export function createSaloonMap(world: World): ServerMap {
 			holdItem(client.pony, entities.evergrain1.type);
 			add(drink);
 		};
+		bmug1.interact = (_, client) => {
+			remove(bmug1);
+			holdItem(client.pony, entities.beermug1.type);
+			add(drink);
+		};
+		bmug2.interact = (_, client) => {
+			remove(bmug2);
+			holdItem(client.pony, entities.beermug2.type);
+			add(drink);
+		};
+		bmug3.interact = (_, client) => {
+			remove(bmug3);
+			holdItem(client.pony, entities.beermug3.type);
+			add(drink);
+		};
 	};
 
 	const addInteractTall = (x: number, y: number) => {
@@ -279,6 +326,9 @@ export function createSaloonMap(world: World): ServerMap {
 		const mug1 = add(entities.mug1Tall1(x, y));
 		const lemonade1 = add(entities.lemonade1Tall1(x, y));
 		const evergrain1 = add(entities.evergrain1Tall(x, y));
+		const bmug1 = add(entities.beermug1Tall1(x, y));
+		const bmug2 = add(entities.beermug2Tall1(x, y));
+		const bmug3 = add(entities.beermug3Tall1(x, y));
 		remove(bottle1);
 		remove(bottle2);
 		remove(whiskey1);
@@ -290,6 +340,9 @@ export function createSaloonMap(world: World): ServerMap {
 		remove(mug1);
 		remove(lemonade1);
 		remove(evergrain1);
+		remove(bmug1);
+		remove(bmug2);
+		remove(bmug3);
 
 		drink.interact = (_, client) => {
 			if (client.pony.options!.hold === entities.bowlbottle1.type) {
@@ -380,6 +433,18 @@ export function createSaloonMap(world: World): ServerMap {
 				add(evergrain1);
 				remove(drink);
 				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug1.type) {
+				add(bmug1);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug2.type) {
+				add(bmug2);
+				remove(drink);
+				unholdItem(client.pony);
+			} else if (client.pony.options!.hold === entities.beermug3.type) {
+				add(bmug3);
+				remove(drink);
+				unholdItem(client.pony);
 			}
 		};
 		bottle1.interact = (_, client) => {
@@ -435,6 +500,21 @@ export function createSaloonMap(world: World): ServerMap {
 		evergrain1.interact = (_, client) => {
 			remove(evergrain1);
 			holdItem(client.pony, entities.evergrain1.type);
+			add(drink);
+		};
+		bmug1.interact = (_, client) => {
+			remove(bmug1);
+			holdItem(client.pony, entities.beermug1.type);
+			add(drink);
+		};
+		bmug2.interact = (_, client) => {
+			remove(bmug2);
+			holdItem(client.pony, entities.beermug2.type);
+			add(drink);
+		};
+		bmug3.interact = (_, client) => {
+			remove(bmug3);
+			holdItem(client.pony, entities.beermug3.type);
 			add(drink);
 		};
 	};
@@ -523,11 +603,11 @@ export function createSaloonMap(world: World): ServerMap {
 
 	addNPCTrader(21, 9);
 
-	add(entities.lanternOnWall(13, 4.25));
+	//add(entities.lanternOnWall(13, 4.25));
 
-	add(entities.teapot1tall (13.34375, 4.167)).interact = give(entities.teapot1held.type);
-	add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
-	add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
+	//add(entities.teapot1tall (13.34375, 4.167)).interact = give(entities.teapot1held.type);
+	//add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
+	//add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
 
 	add(entities.saloonstool2(6.5, 6.75));
 	add(entities.saloonstool2(7.5, 6.75));
