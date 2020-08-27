@@ -75,7 +75,7 @@ export function createServerMap(
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false,
 
-		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
+		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableEntitiesCount: 0};
 
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {

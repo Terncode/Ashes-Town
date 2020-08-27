@@ -6,6 +6,7 @@ import {
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
+import { MapUndo } from './playerUtils';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -143,7 +144,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	hasHouse: boolean;
 	editableWallLimits: number;
 	tileChangeRange: number;
-	editableObjectLimits: number;
+	editableObjectLimits?: number;
 	originalTiles?: TileType;
 	editedState?: MapEditedState;
 }
@@ -259,11 +260,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// effect timeouts
 	drunkTimeout?: number;
 
-	mapUndo: {
-		undo: () => boolean;
-		redo: () => boolean;
-		addActionToHistory: (historyActionWithId: any) => void;
-	};
+	mapUndo: MapUndo;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;

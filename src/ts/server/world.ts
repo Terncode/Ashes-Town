@@ -21,7 +21,7 @@ import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminIn
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, createMapUndo
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -32,7 +32,7 @@ import { roundPosition, roundPositionXMidPixel, roundPositionYMidPixel } from '.
 import { logger } from './logger';
 import { updateCamera, centerCameraOn } from '../common/camera';
 import { timingStart, timingEnd, timingUpdate } from './timing';
-import { getRegionGlobal, getTile, removeEntity } from '../common/worldMap';
+import { getRegionGlobal, getTile } from '../common/worldMap';
 import { getEntityTypeName } from '../common/entities';
 import { toFriendOnline, toFriendOffline, FriendsService } from './services/friends';
 // import { Pool, createPool } from './pool';
@@ -40,7 +40,7 @@ import { isStaticCollision, fixCollision, updatePosition } from '../common/colli
 import { HidingService } from './services/hiding';
 import { generateRegionCollider } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
-import { removeEntityFromRegion } from './serverRegion';
+import { removeEntityFromRegion, addEntityToRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
@@ -163,7 +163,6 @@ export class World {
 		if (x >= 0 && y >= 0 && x < map.width && y < map.height && !isTileLocked(map, x, y) && type !== getTile(map, x, y)) {
 			setTile(map, x, y, type);
 		}
-		return type;
 	}
 	toggleWall(map: ServerMap, x: number, y: number, xAxis: boolean, type: WallType) {
 		const wallController = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
@@ -239,15 +238,11 @@ export class World {
 		return removed;
 	}
 	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap): boolean {
-		for (const region of map.regions) {
-				const indexOf = region.entities.indexOf(oldEntity);
-				if (indexOf !== -1) {
-					this.removeEntity(region.entities[indexOf], map);
-					this.addEntity(newEntity, map);
-					return true;
-				}
-		}
-		return false;
+		this.removeEntity(oldEntity, map);
+		//newEntity.id =  oldEntity.id; //TODO: Find a method for client to yell in console trying to add already existing entity
+		this.addEntity(newEntity, map);
+
+		return true;
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
@@ -312,6 +307,7 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
+		client.mapUndo = createMapUndo();
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true);

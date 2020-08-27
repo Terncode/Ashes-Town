@@ -157,6 +157,10 @@ export class ClientActions implements SocketClient {
 			for (const tile of tiles) {
 				setTileAtRegion(this.game.map, x, y, tile.x, tile.y, tile.type);
 			}
+
+			if (tiles.length) {
+				this.game.mapEditing.onTileChanged();
+			}
 		}
 
 		for (const [id, message, type] of says) {

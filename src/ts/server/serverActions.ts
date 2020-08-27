@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday, SEASONS_HOLIDAYS
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
@@ -26,7 +26,7 @@ import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile, getRegionGlobal } from '../common/worldMap';
+import { getTile, getRegion, setTilesDirty, getRegionGlobal } from '../common/worldMap';
 import { updateRegion, getExpectedRegion, removeFromRegion, transferToRegion } from './regionUtils';
 import { findEntities } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
@@ -156,7 +156,7 @@ function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, 
 
 function mapEditableObjectCount(_map: ServerMap) {
 	console.log('mapEditableObjectCount');
-	return 0;
+	return 99;
 }
 
 function serverFlagsForSeason(_season: Season) {
@@ -435,69 +435,11 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			}
 			case Action.RemoveEntity: {
-				validateNumber(param, 'param');
-				this.updateLastAction();
-
-				const entity = this.world.getEntityById(param | 0);
-				if (
-					entity && hasFlag(entity.state, EntityState.Editable) && this.pony.options!.hold === entities.broom.type &&
-					this.map.regions.some(r => includes(r.entities, entity))
-				) {
-					if (entity.options && entity.options.ownership) {
-						if (entity.options.ownership === this.account.id) {
-							removeItem(this.client.placedEntities, entity);
-							this.world.removeEntity(entity, this.map);
-						}
-						return;
-					}
-					if (this.isHouseLocked()) {
-						saySystem(this.client, `House is locked`);
-					} else {
-						this.world.removeEntity(entity, this.map);
-					}
-				}
-
+				this.mapEditingStub();
 				break;
 			}
 			case Action.PlaceEntity: {
-				if (
-					!param || typeof param !== 'object' || typeof param.x !== 'number' || typeof param.y !== 'number' ||
-					typeof param.type !== 'number'
-				) {
-					return;
-				}
-				this.updateLastAction();
-
-				const { x, y, type } = param as { x: number; y: number; type: number; };
-
-				if (
-					isOutsideMap(x, y, this.map)
-				) {
-					return saySystem(this.client, `Cannot place object`);
-				}
-
-				if (this.isHouseLocked()) {
-					return saySystem(this.client, `House is locked`);
-				}
-
-				let totalEditableEntities = 0;
-
-				// TODO: optimize
-				for (const region of this.map.regions) {
-					for (const entity of region.entities) {
-						if (hasFlag(entity.state, EntityState.Editable)) {
-							totalEditableEntities++;
-						}
-					}
-				}
-
-				if (totalEditableEntities >= this.map.editableEntityLimit) {
-					return saySystem(this.client, `Object limit reached`);
-				}
-
-				const entity = createAnEntity(type, 0, x, y, {}, mockPaletteManager, this.world);
-				entity.state |= EntityState.Editable;
-				this.world.addEntity(entity, this.map);
+				this.mapEditingStub();
 				break;
 			}
 			case Action.PlaceFireEntity: {

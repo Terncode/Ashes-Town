@@ -264,7 +264,7 @@ export function setTileAtRegion(map: WorldMap, regionX: number, regionY: number,
 	setTile(map, regionX * REGION_SIZE + x, regionY * REGION_SIZE + y, type);
 }
 
-export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number, _bool = false) {
+export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number) {
 	for (let y = 0; y < h; y++) {
 		for (let x = 0; x < w; x++) {
 			doRelativeToRegion(map, x + ox, y + oy, (region, x, y) => setRegionTileDirty(region, x, y));

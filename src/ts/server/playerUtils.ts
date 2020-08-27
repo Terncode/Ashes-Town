@@ -1,6 +1,6 @@
 import { sample } from 'lodash';
 import { createBinaryWriter, resetWriter } from 'ag-sockets';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
@@ -164,7 +164,51 @@ export function createClient(
 
 	client.positions = [];
 
+
+	client.mapUndo = createMapUndo();
+
 	return client;
+}
+export type MapUndo = ReturnType<typeof createMapUndo>;
+
+export function createMapUndo() {
+	const limit = 50;
+	const undoHistory: HistoryAction[] = [];
+	const redoHistory: HistoryAction[] = [];
+
+	const redo = (): boolean => {
+		if (redoHistory.length) {
+			const redo = redoHistory.pop()!;
+			redo.undoRedo(false);
+			undoHistory.push(redo);
+			return true;
+		}
+		return false;
+	};
+
+	const undo = (): boolean => {
+		if (undoHistory.length) {
+			const undo = undoHistory.pop()!;
+			undo.undoRedo(true);
+			redoHistory.push(undo);
+			return true;
+		}
+		return false;
+	};
+
+	const addActionToHistory = (historyAction: HistoryAction) => {
+		undoHistory.push(historyAction);
+		redoHistory.length = 0;
+		if (undoHistory.length >= limit) {
+			undoHistory.shift();
+		}
+	};
+
+	return {
+		redo,
+		undo,
+		addActionToHistory
+	};
 }
 
 export function resetClientUpdates(client: IClient) {
