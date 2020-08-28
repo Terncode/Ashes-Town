@@ -53,9 +53,8 @@ const config = {
 
 //const history = new WallsHistory;
 
-function isClientShadowed(_client: IClient) {
-	console.log('isClientShadowed');
-	return false;
+function isClientShadowed(client: IClient) {
+	return client.shadowed;
 }
 
 function mapEditableLimit(editableWallLimits: number, _client: IClient) {

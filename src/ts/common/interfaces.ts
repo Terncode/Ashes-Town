@@ -949,7 +949,8 @@ export const enum UpdateType {
 	AddEntity = 1,
 	UpdateEntity = 2,
 	RemoveEntity = 3,
-	UpdateTile = 4,
+	ReplaceEntity = 4,
+	UpdateTile = 5,
 }
 
 export interface DecodedUpdate {

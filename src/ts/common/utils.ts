@@ -563,3 +563,19 @@ export function getY(e: AnyEvent): number {
 export function isKeyEventInvalid(e: KeyboardEvent) {
 	return e.target && /^(input|textarea|select)$/i.test((<any>e.target).tagName);
 }
+
+export function assignAndClean(target: {[key: string]: any}, source: {[key: string]: any}) {
+	const keys = Object.keys(target);
+	const keysToRemove: string[] = [];
+
+	for (const key of keys) {
+		if (source[key] === undefined) {
+			keysToRemove.push(key);
+		}
+	}
+
+	Object.assign(target, source);
+	for (const key of keysToRemove) {
+		delete target[key];
+	}
+}

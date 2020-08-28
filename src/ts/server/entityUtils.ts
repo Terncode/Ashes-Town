@@ -194,6 +194,21 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 	}
 }
 
+export function pushReplaceEntityToClient(client: IClient, entity: ServerEntity) {
+	const writer = client.updateQueue;
+	const offset = writer.offset;
+
+	while (true) {
+		try {
+			writeUint8(writer, UpdateType.ReplaceEntity);
+			writeOneEntity(writer, entity, client);
+			break;
+		} catch (e) {
+			resizePreserveWriter(e, writer, offset);
+		}
+	}
+}
+
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
 	const offset = writer.offset;

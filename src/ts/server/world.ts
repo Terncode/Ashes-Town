@@ -18,7 +18,7 @@ import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
 import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
-import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient } from './entityUtils';
+import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushReplaceEntityToClient } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, createMapUndo
@@ -40,7 +40,7 @@ import { isStaticCollision, fixCollision, updatePosition } from '../common/colli
 import { HidingService } from './services/hiding';
 import { generateRegionCollider } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
-import { removeEntityFromRegion } from './serverRegion';
+import { removeEntityFromRegion, addEntityToRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
@@ -238,10 +238,28 @@ export class World {
 		return removed;
 	}
 	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap): boolean {
-		this.removeEntity(oldEntity, map);
-		//newEntity.id =  oldEntity.id; //TODO: Find a method for client to yell in console trying to add already existing entity
-		this.addEntity(newEntity, map);
+		let region = oldEntity.region;
+		if (region) {
+			removeEntityFromRegion(region, newEntity, map);
+			oldEntity.region = undefined;
+		} else {
+			DEVELOPMENT && logger.error(`Replacing unknown entity`);
+			region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
+		}
+		const { vx, vy, x, y, z, id} = oldEntity;
+		Object.assign(newEntity, { vx, vy, x, y, z, id});
+		if (!newEntity.id) {
+			DEVELOPMENT && logger.error(`oldEntity does not have an id`);
+			newEntity.id = this.getNewEntityId();
+		}
+		newEntity.region = region;
 
+		this.entityById.set(newEntity.id, newEntity);
+		addEntityToRegion(region, newEntity, map);
+
+		for (const client of region.clients) {
+			pushReplaceEntityToClient(client, newEntity);
+		}
 		return true;
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {

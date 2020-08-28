@@ -351,6 +351,17 @@ function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
 	return removed;
 }
 
+export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, newEntity: Entity, map: WorldMap) {
+	if (canCollideWith(oldEntity)) {
+		removeItemFast(region.colliders, oldEntity);
+		invalidateRegionsCollider(region, map);
+	}
+	if (canCollideWith(newEntity)) {
+		region.colliders.push(newEntity);
+		invalidateRegionsCollider(region, map);
+	}
+}
+
 export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Entity) {
 	if (entity.id !== 0) {
 		const existing = map.entitiesById.get(entity.id);
@@ -766,4 +777,8 @@ export function getRegionBounds(region: Region) {
 	const yMin = region.y * REGION_SIZE;
 	const yMax = yMin + REGION_SIZE;
 	return {xMin, xMax, yMin, yMax};
+}
+
+export function setVariant(entities: Entity[] | Entity, map: WorldMap, waterMap: boolean) {
+	//console.log(entities, map, waterMap);
 }
