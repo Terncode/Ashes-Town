@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright,
+	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright, cargo,
 } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -1677,9 +1677,6 @@ add(entities.collider05nofly(15.5, 52.5));
 add(entities.triggerLadder(12.34375, 51.25)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
 add(entities.triggerLadder(12.34375, 51.75)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
 
-
-
-
 const area1 = (x: number, y: number) => {
 	const entity = add(entities.trigger3x1(x, y));
 		entity.interact = (_, client) => {
@@ -1701,120 +1698,12 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	const cargo = (x: number, y: number, red = true, door: number, tall = false, backdoor: number) => {
-		if (red === true && tall === false) {
-		add(entities.cargotopA(x, y));
-		add(entities.cargobottomA(x, y - 3.041));
-		}
-		if (red === false && tall === false) {
-			add(entities.cargotopB(x, y));
-			add(entities.cargobottomB(x, y - 3.041));
-		}
-		if (red === true && tall === true) {
-			add(entities.cargotopATall(x, y));
-			add(entities.cargobottomATall(x, y));
-			}
-		if (red === false && tall === true) {
-				add(entities.cargotopBTall(x, y));
-				add(entities.cargobottomBTall(x, y));
-			}
-			//door 1 = no door, door 2 = closed doors, door 3 = open doors
-		if (door === 1 && red && !tall) {
-			add(entities.cargonodoorleftA(x, y));
-			add(entities.cargonodoorrightA(x, y));
-		}
-		if (door === 1 && !red && !tall) {
-			add(entities.cargonodoorleftB(x, y));
-			add(entities.cargonodoorrightB(x, y));
-		}
-		if (door === 2 && red && !tall) {
-			add(entities.cargodoorleftA(x, y));
-			add(entities.cargodoorrightA(x, y));
-		}
-		if (door === 2 && !red && !tall) {
-			add(entities.cargodoorleftB(x, y));
-			add(entities.cargodoorrightB(x, y));
-		}
-		if (door === 3 && red && !tall) {
-			add(entities.cargodoor2leftA(x, y));
-			add(entities.cargodoor2rightA(x, y));
-		}
-		if (door === 3 && !red && !tall) {
-			add(entities.cargodoor2leftB(x, y));
-			add(entities.cargodoor2rightB(x, y));
-		}
-		if (door === 1 && red && tall) {
-			add(entities.cargonodoorleftATall(x, y));
-			add(entities.cargonodoorrightATall(x, y));
-		}
-		if (door === 1 && !red && tall) {
-			add(entities.cargonodoorleftBTall(x, y));
-			add(entities.cargonodoorrightBTall(x, y));
-		}
-		if (door === 2 && red && tall) {
-			add(entities.cargodoorleftATall(x, y));
-			add(entities.cargodoorrightATall(x, y));
-		}
-		if (door === 2 && !red && tall) {
-			add(entities.cargodoorleftBTall(x, y));
-			add(entities.cargodoorrightBTall(x, y));
-		}
-		if (door === 3 && red && tall) {
-			add(entities.cargodoor2leftATall(x, y));
-			add(entities.cargodoor2rightATall(x, y));
-		}
-		if (door === 3 && !red  && tall ) {
-			add(entities.cargodoor2leftBTall(x, y));
-			add(entities.cargodoor2rightBTall(x, y));
-		}
-
-		if (red && !tall && backdoor === 2) {
-			add(entities.cargodoorleftA(x, y - 3.125));
-			add(entities.cargodoorrightA(x, y - 3.125));
-		}
-		if ( !red && !tall && backdoor === 2) {
-			add(entities.cargodoorleftB(x, y - 3.125));
-			add(entities.cargodoorrightB(x, y - 3.125));
-		}
-		if (red && !tall && backdoor === 3) {
-			add(entities.cargodoor2leftA(x, y - 3.125));
-			add(entities.cargodoor2rightA(x, y - 3.125));
-		}
-		if (!red && !tall && backdoor === 3) {
-			add(entities.cargodoor2leftB(x, y - 3.125));
-			add(entities.cargodoor2rightB(x, y - 3.125));
-		}
-		if (red && tall && backdoor === 1) {
-			add(entities.cargonodoorleftA(x, y));
-			add(entities.cargonodoorrightA(x, y));
-		}
-		if (!red && tall && backdoor === 1) {
-			add(entities.cargonodoorleftB(x, y));
-			add(entities.cargonodoorrightB(x, y));
-		}
-		if (red && tall && backdoor === 2) {
-			add(entities.cargodoorleftATall(x, y - 3.125));
-			add(entities.cargodoorrightATall(x, y - 3.125));
-		}
-		if (!red && tall && backdoor === 2) {
-			add(entities.cargodoorleftBTall(x, y - 3.125));
-			add(entities.cargodoorrightBTall(x, y - 3.125));
-		}
-		if (red && tall && backdoor === 3) {
-			add(entities.cargodoor2leftATall(x, y - 3.125));
-			add(entities.cargodoor2rightATall(x, y - 3.125));
-		}
-		if (!red && tall && backdoor === 3) {
-			add(entities.cargodoor2leftBTall(x, y - 3.125));
-			add(entities.cargodoor2rightBTall(x, y - 3.125));
-		}
-	};
-	cargo(61, 72, true, 1, false, 0);
-	cargo(61, 72, false, 1, true, 1);
-	cargo(67, 72, false, 2, false, 0);
-	cargo(67, 72, true, 2, true, 2);
-	cargo(73, 72, true, 3, false, 0);
-	cargo(73, 72, true, 3, true, 0);
+	cargo(61, 72, true, 1, false, 0, world, map);
+	cargo(61, 72, false, 1, true, 1, world, map);
+	cargo(67, 72, false, 2, false, 0, world, map);
+	cargo(67, 72, true, 2, true, 2, world, map);
+	cargo(73, 72, true, 3, false, 0, world, map);
+	cargo(73, 72, true, 3, true, 0, world, map);
 
 	const cargoH = (x: number, y: number, red = true, tall = false) => {
 		if (red && !tall) {
@@ -2078,9 +1967,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	//town wwwwww
 	map.spawns.set('testarea2', rect(29, 126, 1, 1));
 
-	cargo(15, 106, false, 1, false,	2);
+	cargo(15, 106, false, 1, false,	2, world, map);
 	cargoH(14.9375, 102.875, true, false);
-	cargo(15, 106, true, 2, true, 2);
+	cargo(15, 106, true, 2, true, 2, world, map);
 	add(entities.sniperWeapon(17.1875 - 0.5625, 107.875 - 0.625));
 	add(entities.sniperTaburet(15.625 - 0.5625, 106.67 - 0.625));
 	add(entities.sniperAmmobox(15.4375 - 0.5625, 107.542 - 0.625));
@@ -2147,7 +2036,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	house3(46, 117, 1, false, true, true);
 	house4(48, 124);
 	house5(35, 130);
-	cargo(41, 120, true, 1, false, 0);
+	cargo(41, 120, true, 1, false, 0, world, map);
 	house6(41, 121.25);
 
 	add(entities.mainmapHouse7base(13, 135));
@@ -2203,7 +2092,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.mmPillar1(39.96875, 127.25));
 	add(entities.mmPillar1(39.96875, 130.75));
 
-	cargo(29.65625, 140, true, 3, false, 0);
+	cargo(29.65625, 140, true, 3, false, 0, world, map);
 	add(entities.tower2roofShadowless(29.34375, 140.5));
 
 
