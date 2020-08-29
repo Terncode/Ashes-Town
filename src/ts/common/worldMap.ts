@@ -782,3 +782,27 @@ export function getRegionBounds(region: Region) {
 export function setVariant(entities: Entity[] | Entity, map: WorldMap, waterMap: boolean) {
 	//console.log(entities, map, waterMap);
 }
+
+
+export function isFullyInWater(map: WorldMap, entity: Entity, dunno: boolean) {
+	const bounds = getAnyBounds(entity);
+
+	if (!bounds || true) {
+		const tile = getTile(map, entity.x, entity.y);
+		return tile === TileType.Water;
+	}
+	// const endY = entity.y + bounds.h - 1;
+	// const endX = entity.x + bounds.w - 1;
+
+	// for (let y = entity.y; y < endY; y++) {
+	// 	for (let x = entity.x; x < endX; x++) {
+	// 		const tile = getTile(map, x, y);
+	// 		console.log(x, y, tile);
+	// 		if (tile !== TileType.Water) {
+	// 			return false;
+	// 		}
+	// 	}
+	// }
+	return false;
+}
+

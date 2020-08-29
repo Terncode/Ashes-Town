@@ -376,9 +376,9 @@ export const clock1 = doodad(n('clock1'), sprites.testing2_clock1, 0, 62, 0, mix
 export const clock2 = doodad(n('clock2'), sprites.testing2_clock2, 0, 62, 0, mixOrder(1));
 
 const cushionPickable = mixPickable(32, 39);
-export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable);
-export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable);
-export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable);
+export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable, mixFlags(EntityFlags.BobbingWater));
+export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable, mixFlags(EntityFlags.BobbingWater));
+export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable, mixFlags(EntityFlags.BobbingWater));
 
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 28, 81, 0,
 	mixColliderRect(-32, -14, 66, 15));
