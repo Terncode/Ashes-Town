@@ -107,6 +107,13 @@ function pickEntity(
 	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
 }
 
+
+function pickEntityReverse(
+	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
+): boolean {
+	return pickEntity(entity, point, ignorePonies, pickHidden, pickEditable, flag);
+}
+
 function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
 	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
 		return false;

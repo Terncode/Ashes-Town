@@ -309,6 +309,7 @@ export class PonyTownGame implements Game {
 		private zone: NgZone,
 	) {
 		this.mapEditing = new MapEditing(this, storage);
+		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -988,10 +989,11 @@ export class PonyTownGame implements Game {
 			// 	this.highlightEntity = undefined;
 			// }
 
+			const canWalk = !this.input.isDisableWalking();
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
-			const x = this.fullyLoaded ? input.axisX : 0;
-			const y = this.fullyLoaded ? input.axisY : 0;
+			const x = this.fullyLoaded && canWalk ? input.axisX : 0;
+			const y = this.fullyLoaded && canWalk ? input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
 			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
@@ -1054,7 +1056,10 @@ export class PonyTownGame implements Game {
 			this.hover = hover;
 
 			if (this.fullyLoaded) {
-				this.mapEditing.update(now, this.lastClickLocation);
+				const x = this.input.pointerX * pixelRatio();
+				const y = this.input.pointerY * pixelRatio();
+
+				this.mapEditing.update(now, {x, y});
 				if (input.wasPressed(Key.SPACE)) {
 					this.mapEditing.nextColor();
 				}
