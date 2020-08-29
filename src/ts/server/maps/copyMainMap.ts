@@ -8,8 +8,11 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright, cargo,
+	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright,
 } from '../mapUtils';
+import {
+	cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, 
+} from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, createBoxOfLanterns
@@ -402,71 +405,18 @@ add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleport
 add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
 
 
-const tent1greenlong = (x: number, y: number) => {
-	add(entities.tent1top1(x, y));
-	add(entities.tent1back1(x, y - 2.25));
-	add(entities.tent1topcut1(x, y + 0.042));
-	};
-
-const tent1bluelong = (x: number, y: number) => {
-add(entities.tent1top2(x, y));
-add(entities.tent1back2(x, y - 2.25));
-add(entities.tent1topcut2(x, y + 0.042));
-};
-
-const tent1brownlong = (x: number, y: number) => {
-	add(entities.tent1top3(x, y));
-	add(entities.tent1back3(x, y - 2.25));
-	add(entities.tent1topcut3(x, y + 0.042));
-};
-
-const tent1greenshort = (x: number, y: number) => {
-	add(entities.tent1top1(x, y));
-	add(entities.tent1back1(x, y - 2.25));
-	add(entities.tent1topcut1a(x, y + 0.042));
-	};
-
-const tent1blueshort = (x: number, y: number) => {
-add(entities.tent1top2(x, y));
-add(entities.tent1back2(x, y - 2.25));
-add(entities.tent1topcut2a(x, y + 0.042));
-};
-
-const tent1brownshort = (x: number, y: number) => {
-	add(entities.tent1top3(x, y));
-	add(entities.tent1back3(x, y - 2.25));
-	add(entities.tent1topcut3a(x, y + 0.042));
-	};
-
-tent1greenlong(99, 55);
-tent1bluelong(104, 55);
-tent1brownlong(109, 55);
-tent1greenshort(99, 61);
-tent1blueshort(104, 61);
-tent1brownshort(109, 61);
 
 
-const tent2green = (x: number, y: number) => {
-add(entities.tent2top1(x, y));
-add(entities.tent2back1(x, y - 3.5));
-add(entities.tent2bottom(x - 0.125, y - 3.625));
-};
+tent1greenlong(99, 55, world, map);
+tent1bluelong(104, 55, world, map);
+tent1brownlong(109, 55, world, map);
+tent1greenshort(99, 61, world, map);
+tent1blueshort(104, 61, world, map);
+tent1brownshort(109, 61, world, map);
 
-const tent2blue = (x: number, y: number) => {
-	add(entities.tent2top2(x, y));
-	add(entities.tent2back2(x, y - 3.5));
-	add(entities.tent2bottom(x - 0.125, y - 3.625));
-	};
-
-	const tent2brown = (x: number, y: number) => {
-		add(entities.tent2top3(x, y));
-		add(entities.tent2back3(x, y - 3.5));
-		add(entities.tent2bottom(x - 0.125, y - 3.625));
-		};
-
-tent2green(99, 68);
-tent2blue(104, 68);
-tent2brown(109, 68);
+tent2green(99, 68, world, map);
+tent2blue(104, 68, world, map);
+tent2brown(109, 68, world, map);
 
 add(entities.woodenfencediagonal1 (56, 20));
 add(entities.woodenfencediagonal2 (58, 20));
@@ -1554,6 +1504,8 @@ add(entities.terminal2wall(61, 39));
 	add(entities.kuler(19, 59));
 
 	add(entities.katushka(22, 63));	
+
+	tent1brownshort(19, 15, world, map);
 	
 
 	const lamppostLeft = (x: number, y: number) => {
@@ -1705,34 +1657,8 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	cargo(73, 72, true, 3, false, 0, world, map);
 	cargo(73, 72, true, 3, true, 0, world, map);
 
-	const cargoH = (x: number, y: number, red = true, tall = false) => {
-		if (red && !tall) {
-			add(entities.cargomidleftA (x, y));
-			add(entities.cargomidmidA  (x + 1.28125, y));
-			add(entities.cargomidmidA  (x + 2.53125, y));
-			add(entities.cargomidrightA  (x + 3.78125, y));
-		}
-		if (!red && !tall) {
-			add(entities.cargomidleftB (x, y));
-			add(entities.cargomidmidB  (x + 1.28125, y));
-			add(entities.cargomidmidB  (x + 1.28125 * 2, y));
-			add(entities.cargomidrightB  (x + 3.78125, y));
-		}
-		if (red && tall ) {
-			add(entities.cargomidleftATall (x, y));
-			add(entities.cargomidmidATall  (x + 1.28125, y));
-			add(entities.cargomidmidATall  (x + 1.28125 * 2, y));
-			add(entities.cargomidrightATall  (x + 3.78125, y));
-			}
-		if (!red && tall) {
-			add(entities.cargomidleftBTall (x, y));
-			add(entities.cargomidmidBTall  (x + 1.28125, y));
-			add(entities.cargomidmidBTall  (x + 1.28125 * 2, y));
-			add(entities.cargomidrightBTall  (x + 3.78125, y));
-		}
-		};
-		cargoH(13, 65, false, false);
-		cargoH(13, 65, true, true);
+	cargoH(13, 65, false, false, world, map);
+	cargoH(13, 65, true, true, world, map);
 
 
 	add(entities.graffitiA1(13.5, 65));
@@ -1753,18 +1679,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.barrel2khaki(22, 76));
 	add(entities.barrel2yellow(24, 76));
 
-	const tent3 = (x: number, y: number) => {
-	add(entities.tent3top(x, y));
-	add(entities.tent3back(x, y - 2.5));
-	add(entities.tent3pikes1(x - 3.40625, y - 2));
-	add(entities.tent3pikes2(x - 3.40625, y - 0.16));
-	add(entities.tent3pikes3(x + 2.21875, y - 1.875));
-	add(entities.tent3pikes4(x + 2.21875, y - 0.33));
-	add(entities.tent3pikes5(x - 1.5, y + 0.875));
-	add(entities.tent3pikes6(x + 0.5625, y + 0.792));
-	};
-
-	tent3(32, 66);
+	tent3(32, 66, world, map);
 
 	add(entities.buildingCafe(43, 66));
 	add(entities.buildingCafeNaves(43, 66.25));
@@ -1968,7 +1883,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	map.spawns.set('testarea2', rect(29, 126, 1, 1));
 
 	cargo(15, 106, false, 1, false,	2, world, map);
-	cargoH(14.9375, 102.875, true, false);
+	cargoH(14.9375, 102.875, true, false, world, map);
 	cargo(15, 106, true, 2, true, 2, world, map);
 	add(entities.sniperWeapon(17.1875 - 0.5625, 107.875 - 0.625));
 	add(entities.sniperTaburet(15.625 - 0.5625, 106.67 - 0.625));
@@ -1980,64 +1895,11 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.mm2broke1(32.625, 119.792));
 	fence1a(33.78125, 119.5);
 
-	const house3 = (x: number, y: number, roof: number, dark?: boolean, sheet1?: boolean, sheet2?: boolean) => {
-		add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
-		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
-		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
-
-		if (dark) {
-			add(entities.mainmapHouse3base(x, y));
-		} else {
-			add(entities.mainmapHouse3base2(x, y));
-		}
-
-		//1 = blue, 2 = pale blue, 3 = brown
-		if (roof === 1) {
-			add(entities.mainmapHouse3roof(x, y));
-		}
-
-		if (roof === 2) {
-			add(entities.mainmapHouse3roof2(x, y));
-		}
-
-		if (roof === 3) {
-			add(entities.mainmapHouse3roof3(x, y));
-		}
-
-		if (sheet1) {
-			add(entities.mainmapHouse3sheet1(x, y));
-		}
-
-		if (sheet2) {
-			add(entities.mainmapHouse3sheet2(x, y));
-		}
-	};
-
-	const house4 = (x: number, y: number) => {
-		add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
-		add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
-		add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
-		add(entities.mainmapHouse4base(x, y));
-	};
-	const house5 = (x: number, y: number) => {
-		add(entities.mainmapHouse5base(x, y));
-		add(entities.mainmapHouse5roof(x, y));
-
-		add(entities.collider4x4nofly(x - 2.03125, y - 4.875));
-		add(entities.collider4x1nofly(x - 2.03125, y - 0.875));
-		};
-		const house6 = (x: number, y: number) => {
-			add(entities.mainmapHouse6front(x, y));
-			add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
-			add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
-			add(entities.collider05nofly(x + 0.84375, y - 0.125));
-		};
-
-	house3(46, 117, 1, false, true, true);
-	house4(48, 124);
-	house5(35, 130);
+	house3(46, 117, 1, false, true, true, world, map);
+	house4(48, 124, world, map);
+	house5(35, 130, world, map);
 	cargo(41, 120, true, 1, false, 0, world, map);
-	house6(41, 121.25);
+	house6(41, 121.25, world, map);
 
 	add(entities.mainmapHouse7base(13, 135));
 
@@ -2050,6 +1912,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.woodenpalette3(45, 142));
 	add(entities.floorlamp(50, 142));
 	add(entities.brick(51, 142));
+
+	add(entities.window8broken(65, 55));
+	add(entities.window8broken2(68, 55));
 
 	const f1 = 140;
 	const f2 = 2.5;

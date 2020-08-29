@@ -54,7 +54,8 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.bed2Up(10.28125, 9.25));
 	add(entities.bed2Up(14.65625, 9.25));
 	add(entities.alarmclock(11.625, 9.75));
-	add(entities.clock1(9.9375, 3.125));
+	add(entities.clock1(8.09375, 3.125));
+	add(entities.window8broken2(10.59375, 3.125));
 	add(entities.shelf1(2.3125, 3.125));
 	add(entities.oven(11.28125, 3.375));
 	add(entities.kitchensink1(10.34375, 3.375));

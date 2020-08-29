@@ -8,6 +8,7 @@ import { WallController } from '../controllers';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
+import { LightController, UpdateController } from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
@@ -19,6 +20,9 @@ export function createHouseInterior1(world: World): ServerMap {
 
 	deserializeMap(map, mapData);
 	map.spawns.set('mischouseinterior1', rect(12, 12, 2, 1));
+
+	map.controllers.push(new LightController(world, map));
+    map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.fridge2(14.96875, 3.75));
@@ -36,7 +40,7 @@ export function createHouseInterior1(world: World): ServerMap {
 
 
 	add(entities.sofa2(2.125, 8.25));
-	add(entities.tvSmallBack(3.34375, 13));
+	add(entities.tvSmallBack(3.375, 12.875));
 	add(entities.table1(3.3125, 12.375));
 	add(entities.floorlamp(5.09375, 8.625));
 	add(entities.tumba(9.25, 8.75));

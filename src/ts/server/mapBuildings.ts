@@ -1,0 +1,325 @@
+import * as entities from '../common/entities';
+import { ServerEntity, ServerMap } from './serverInterfaces';
+import { ServerFlags } from '../common/interfaces';
+import { World } from './world';
+
+export const cargo = (x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	if (red === true && tall === false) {
+	add(entities.cargotopA(x, y));
+	add(entities.cargobottomA(x, y - 3.041));
+	}
+	if (red === false && tall === false) {
+		add(entities.cargotopB(x, y));
+		add(entities.cargobottomB(x, y - 3.041));
+	}
+	if (red === true && tall === true) {
+		add(entities.cargotopATall(x, y));
+		add(entities.cargobottomATall(x, y));
+		}
+	if (red === false && tall === true) {
+			add(entities.cargotopBTall(x, y));
+			add(entities.cargobottomBTall(x, y));
+		}
+	//door 1 = no door, door 2 = closed doors, door 3 = open doors
+	if (door === 1 && red && !tall) {
+		add(entities.cargonodoorleftA(x, y));
+		add(entities.cargonodoorrightA(x, y));
+	}
+	if (door === 1 && !red && !tall) {
+		add(entities.cargonodoorleftB(x, y));
+		add(entities.cargonodoorrightB(x, y));
+	}
+	if (door === 2 && red && !tall) {
+		add(entities.cargodoorleftA(x, y));
+		add(entities.cargodoorrightA(x, y));
+	}
+	if (door === 2 && !red && !tall) {
+		add(entities.cargodoorleftB(x, y));
+		add(entities.cargodoorrightB(x, y));
+	}
+	if (door === 3 && red && !tall) {
+		add(entities.cargodoor2leftA(x, y));
+		add(entities.cargodoor2rightA(x, y));
+	}
+	if (door === 3 && !red && !tall) {
+		add(entities.cargodoor2leftB(x, y));
+		add(entities.cargodoor2rightB(x, y));
+	}
+	if (door === 1 && red && tall) {
+		add(entities.cargonodoorleftATall(x, y));
+		add(entities.cargonodoorrightATall(x, y));
+	}
+	if (door === 1 && !red && tall) {
+		add(entities.cargonodoorleftBTall(x, y));
+		add(entities.cargonodoorrightBTall(x, y));
+	}
+	if (door === 2 && red && tall) {
+		add(entities.cargodoorleftATall(x, y));
+		add(entities.cargodoorrightATall(x, y));
+	}
+	if (door === 2 && !red && tall) {
+		add(entities.cargodoorleftBTall(x, y));
+		add(entities.cargodoorrightBTall(x, y));
+	}
+	if (door === 3 && red && tall) {
+		add(entities.cargodoor2leftATall(x, y));
+		add(entities.cargodoor2rightATall(x, y));
+	}
+	if (door === 3 && !red  && tall ) {
+		add(entities.cargodoor2leftBTall(x, y));
+		add(entities.cargodoor2rightBTall(x, y));
+	}
+
+	if (red && !tall && backdoor === 2) {
+		add(entities.cargodoorleftA(x, y - 3.125));
+		add(entities.cargodoorrightA(x, y - 3.125));
+	}
+	if ( !red && !tall && backdoor === 2) {
+		add(entities.cargodoorleftB(x, y - 3.125));
+		add(entities.cargodoorrightB(x, y - 3.125));
+	}
+	if (red && !tall && backdoor === 3) {
+		add(entities.cargodoor2leftA(x, y - 3.125));
+		add(entities.cargodoor2rightA(x, y - 3.125));
+	}
+	if (!red && !tall && backdoor === 3) {
+		add(entities.cargodoor2leftB(x, y - 3.125));
+		add(entities.cargodoor2rightB(x, y - 3.125));
+	}
+	if (red && tall && backdoor === 1) {
+		add(entities.cargonodoorleftA(x, y));
+		add(entities.cargonodoorrightA(x, y));
+	}
+	if (!red && tall && backdoor === 1) {
+		add(entities.cargonodoorleftB(x, y));
+		add(entities.cargonodoorrightB(x, y));
+	}
+	if (red && tall && backdoor === 2) {
+		add(entities.cargodoorleftATall(x, y - 3.125));
+		add(entities.cargodoorrightATall(x, y - 3.125));
+	}
+	if (!red && tall && backdoor === 2) {
+		add(entities.cargodoorleftBTall(x, y - 3.125));
+		add(entities.cargodoorrightBTall(x, y - 3.125));
+	}
+	if (red && tall && backdoor === 3) {
+		add(entities.cargodoor2leftATall(x, y - 3.125));
+		add(entities.cargodoor2rightATall(x, y - 3.125));
+	}
+	if (!red && tall && backdoor === 3) {
+		add(entities.cargodoor2leftBTall(x, y - 3.125));
+		add(entities.cargodoor2rightBTall(x, y - 3.125));
+    }
+};
+
+export const cargoH = (x: number, y: number, red: boolean, tall: boolean, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+    }
+    if (red && !tall) {
+        add(entities.cargomidleftA (x, y));
+        add(entities.cargomidmidA  (x + 1.21875, y));
+        add(entities.cargomidmidA  (x + 2.46875, y));
+        add(entities.cargomidrightA  (x + 3.71875, y));
+    }
+    if (!red && !tall) {
+        add(entities.cargomidleftB (x, y));
+        add(entities.cargomidmidB  (x + 1.21875, y));
+        add(entities.cargomidmidB  (x + 2.46875, y));
+        add(entities.cargomidrightB  (x + 3.71875, y));
+    }
+    if (red && tall ) {
+        add(entities.cargomidleftATall (x, y));
+        add(entities.cargomidmidATall  (x + 1.21875, y));
+        add(entities.cargomidmidATall  (x + 2.46875, y));
+        add(entities.cargomidrightATall  (x + 3.71875, y));
+        }
+    if (!red && tall) {
+        add(entities.cargomidleftBTall (x, y));
+        add(entities.cargomidmidBTall  (x + 1.21875, y));
+        add(entities.cargomidmidBTall  (x + 2.46875, y));
+        add(entities.cargomidrightBTall  (x + 3.71875, y));
+    }
+    };
+
+export const tent1greenlong = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+    }
+    add(entities.tent1top1(x, y));
+	add(entities.tent1back1(x, y - 2.25));
+	add(entities.tent1topcut1(x, y + 0.042));
+	};
+
+    export const tent1bluelong = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+add(entities.tent1top2(x, y));
+add(entities.tent1back2(x, y - 2.25));
+add(entities.tent1topcut2(x, y + 0.042));
+};
+
+export const tent1brownlong = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent1top3(x, y));
+	add(entities.tent1back3(x, y - 2.25));
+	add(entities.tent1topcut3(x, y + 0.042));
+};
+
+export const tent1greenshort = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent1top1(x, y));
+	add(entities.tent1back1(x, y - 2.25));
+	add(entities.tent1topcut1a(x, y + 0.042));
+	};
+
+    export const tent1blueshort = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+add(entities.tent1top2(x, y));
+add(entities.tent1back2(x, y - 2.25));
+add(entities.tent1topcut2a(x, y + 0.042));
+};
+
+export const tent1brownshort = (x: number, y: number, world: World, map: ServerMap) => {
+    function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent1top3(x, y));
+	add(entities.tent1back3(x, y - 2.25));
+	add(entities.tent1topcut3a(x, y + 0.042));
+    };
+
+	export const tent2green = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+		add(entities.tent2top1(x, y));
+		add(entities.tent2back1(x, y - 3.5));
+		add(entities.tent2bottom(x - 0.125, y - 3.625));
+	};
+
+	export const tent2blue = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+		add(entities.tent2top2(x, y));
+		add(entities.tent2back2(x, y - 3.5));
+		add(entities.tent2bottom(x - 0.125, y - 3.625));
+	};
+
+	export const tent2brown = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+		add(entities.tent2top3(x, y));
+		add(entities.tent2back3(x, y - 3.5));
+		add(entities.tent2bottom(x - 0.125, y - 3.625));
+	};
+
+	export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+		add(entities.tent3top(x, y));
+		add(entities.tent3back(x, y - 2.5));
+		add(entities.tent3pikes1(x - 3.40625, y - 2));
+		add(entities.tent3pikes2(x - 3.40625, y - 0.16));
+		add(entities.tent3pikes3(x + 2.21875, y - 1.875));
+		add(entities.tent3pikes4(x + 2.21875, y - 0.33));
+		add(entities.tent3pikes5(x - 1.5, y + 0.875));
+		add(entities.tent3pikes6(x + 0.5625, y + 0.792));
+    };
+    
+
+
+    export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+        add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
+		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
+		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
+
+		if (dark) {
+			add(entities.mainmapHouse3base(x, y));
+		} else {
+			add(entities.mainmapHouse3base2(x, y));
+		}
+
+		//1 = blue, 2 = pale blue, 3 = brown
+		if (roof === 1) {
+			add(entities.mainmapHouse3roof(x, y));
+		}
+
+		if (roof === 2) {
+			add(entities.mainmapHouse3roof2(x, y));
+		}
+
+		if (roof === 3) {
+			add(entities.mainmapHouse3roof3(x, y));
+		}
+
+		if (sheet1) {
+			add(entities.mainmapHouse3sheet1(x, y));
+		}
+
+		if (sheet2) {
+			add(entities.mainmapHouse3sheet2(x, y));
+		}
+	};
+
+	export const house4 = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+		add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
+		add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
+		add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
+		add(entities.mainmapHouse4base(x, y));
+    };
+    
+    export const house5 = (x: number, y: number, world: World, map: ServerMap) => {
+        function add(entity: ServerEntity) {
+            entity.serverFlags! |= ServerFlags.Seasonal;
+            return world.addEntity(entity, map);
+        }
+        add(entities.mainmapHouse5base(x, y));
+        add(entities.mainmapHouse5roof(x, y));
+    
+        add(entities.collider4x4nofly(x - 2.03125, y - 4.875));
+        add(entities.collider4x1nofly(x - 2.03125, y - 0.875));
+        };
+    export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
+            function add(entity: ServerEntity) {
+                entity.serverFlags! |= ServerFlags.Seasonal;
+                return world.addEntity(entity, map);
+            }
+            add(entities.mainmapHouse6front(x, y));
+            add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
+            add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
+            add(entities.collider05nofly(x + 0.84375, y - 0.125));
+        };

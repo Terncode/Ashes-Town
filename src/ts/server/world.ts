@@ -48,6 +48,7 @@ import { createCopyMainMap } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
+import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
@@ -1001,6 +1002,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			case 'mischouseinterior2':
 				map = createHouseInterior2(world);
+				break;
+				case 'mischouseinterior3':
+				map = createHouseInterior3(world);
 				break;
 			case 'boatrentals':
 				map = createBoatRentalsMap(world);

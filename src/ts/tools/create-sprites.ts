@@ -1077,7 +1077,11 @@ function createWalls(result: Result, rootPath: string) {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
 
-	createWall(result, 'wall_metal', openPsd(path.join(rootPath, 'metal.psd')), {
+	createWall(result, 'wall_woodboards1', openPsd(path.join(rootPath, 'woodboards1.psd')), {
+		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
+	});
+
+	createWall(result, 'wall_woodboards2', openPsd(path.join(rootPath, 'woodboards2.psd')), {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
 

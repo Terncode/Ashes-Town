@@ -13,7 +13,7 @@ import * as entities from '../../common/entities';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBig.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.json'), 'utf8'));
 
 export function createBoatRentalsMap(world: World): ServerMap {
 	const map = createServerMap('boatrentals', MapType.Saloon, 2, 1, TileType.None, MapUsage.Public);
@@ -28,7 +28,7 @@ export function createBoatRentalsMap(world: World): ServerMap {
 
 const topWall = 0;
 
-const wallController = new WallController(world, map, entities.saloonWalls);
+const wallController = new WallController(world, map, entities.woodboards1Walls);
 	map.controllers.push(wallController);
 	wallController.top = 0;
 

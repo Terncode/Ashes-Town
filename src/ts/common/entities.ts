@@ -1583,7 +1583,8 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 export const woodenWalls = createWalls('wall', sprites.wall_wood_full, sprites.wall_wood_half);
 export const stoneWalls = createWalls('wall-stone', sprites.wall_stone_full, sprites.wall_stone_half);
 export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, sprites.wall_saloon_half);
-export const metalWalls = createWalls('wall-metal', sprites.wall_metal_full, sprites.wall_metal_half);
+export const woodboards1Walls = createWalls('wall-woodboards1', sprites.wall_woodboards1_full, sprites.wall_woodboards1_half);
+export const woodboards2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half);
 export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_full, sprites.wall_interior_half);
 export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half);
 
@@ -2403,7 +2404,7 @@ export const firefly = registerMix(n('firefly'),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
 
 export const spritebot = registerMix(n('spritebot'),
-	mixAnimation(sprites.spritebotNew, 50, 25, 100),
+		mixAnimation(sprites.spritebot, 20, 16, 100, { lightSprite: sprites.spritebot_light }),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
 
 export const bat = registerMix(n('bat'),
@@ -3734,8 +3735,14 @@ export const tablefan2tall = registerMix(n('tablefan2tall'), mixAnimation(sprite
 export const mediumfan = registerMix(n('mediumfan'), mixAnimation(sprites.mediumfan, 8, 8, 20),
 	mixColliderRounded(-11, -4, 28, 18, 4));
 
-	export const floorlamp = doodad(n('floorlamp'), sprites.misc1_lamp, 10, 54, 0, mixColliderRounded(-11, -3, 24, 14, 5));
+	export const floorlamp = registerMix(n('floorlamp'), 
+	mixDraw(sprites.misc1_lamp, 10, 54, 0),
+	mixColliderRounded(-11, -3, 24, 14, 5),
+	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
+	mixLight(0xafb148ff, 0, -5, 97, 95),
+	mixFlags(EntityFlags.OnOff));
 	export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 10, 55, 0, mixColliderRounded(-10, -8, 22, 9, 4));
+
 
 export const teapot1 = doodad(n('teapot1'), sprites.food_teapot1, 6, 10, 0);
 export const teapot1tall = doodad(n('teapot1tall'), sprites.food_teapot1, 6, 25, 0, mixInteract(-6, -25, 13, 15, 4), mixOrder(1));
@@ -5603,7 +5610,13 @@ export const buildingCafe = doodad(n('buildingCafe'), sprites.building_cafe, 124
 export const buildingCafeNaves = doodad(n('buildingCafeNaves'), sprites.building_cafe_naves, 102, 98, 0, mixOrder(1));
 export const buildingCafeMenu = doodad(n('buildingCafeMenu'), sprites.misc2_cafemenu, 16, 33, 0, mixColliderRounded(-25, -16, 54, 18, 2));
 export const window8broken = registerMix(n('window8broken'),
-	mixDrawWindow(sprites.window_broken, 21, 53, 0, 3, 0, 3, 1),
+	mixDraw(sprites.window_broken, 21, 53, 0),
+	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 7, 46),
+	mixOrder(1));
+
+	export const window8broken2 = registerMix(n('window8broken2'),
+	mixDraw(sprites.window_broken2, 25, 57, 0),
+	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 16, 50),
 	mixOrder(1));
 
 export const stablelamp = registerMix(n('stablelamp'),
@@ -5670,7 +5683,7 @@ export const flare1off = collectable(n('flare1off'), sprites.testing3_flareoff1,
 
 export const flare2off = collectable(n('flare2off'), sprites.testing3_flareoff2, 0, flarePickable);
 
-export const painting2 = doodad(n('painting2'), sprites.painting_fence, 0, 60, 0, mixOrder(1));
+export const painting2 = doodad(n('painting2'), sprites.painting_fence, 0, 61, 0, mixOrder(1));
 
 export const housedoor1test = doodad(n('housedoor1test'), sprites.housedoor_1, 0, 64, 0,
 	mixInteract(1, -63, 30, 62, 2));
@@ -5679,6 +5692,7 @@ export const key1test = collectable(n('key1test'), sprites.testing3_keytest, 0, 
 export const shelf1 = doodad(n('shelf1'), sprites.shelf, 26, 48, 0);
 
 export const tumba = doodad(n('tumba'), sprites.wood_tumba, 0, 24, 0, mixColliderRect(-8, -11, 54, 11));
+export const tumbaB = doodad(n('tumbaB'), sprites.wood_tumba, 0, 24, 1, mixColliderRect(-8, -11, 54, 11));
 export const tumba2 = doodad(n('tumba2'), sprites.wood_tumba2, 0, 24, 0, mixColliderRect(-8, -11, 54, 11));
 export const tumba3 = doodad(n('tumba3'), sprites.wood_tumba3, 0, 24, 0, mixColliderRect(-8, -11, 66, 18));
 export const alarmclock = doodad(n('alarmclock'), sprites.testing6_alarmclock, 0, 31, 0);
