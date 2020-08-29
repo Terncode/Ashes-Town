@@ -6,11 +6,11 @@ import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from '../common/constants';
-import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt } from '../common/worldMap';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
+import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater } from '../common/worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo } from './tileUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';
@@ -48,6 +48,12 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
+				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity, true)) {
+					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
+					entity.z = waterHeight[frame % waterHeight.length];
+				}
+
+
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&
 					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
