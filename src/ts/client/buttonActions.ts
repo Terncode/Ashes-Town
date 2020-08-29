@@ -736,11 +736,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'undo': {
-
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 5, 5);
 								break;
 							}
 							case 'redo': {
-
+								batch.drawSprite(sprites.arrow_right, BLACK, defaultPalette, 5, 5);
 								break;
 							}
 							case 'next-tool': {
