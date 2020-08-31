@@ -191,10 +191,10 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockFrontLegAccessory' },
 	{ name: 'unlockBackLegAccessory', omit: info => !!info.lockBackLegAccessory },
 	{ name: 'unlockFrontLegExtraAccessory' },
-	{ name: 'unlockFrontLegArmorAccessory' },
-	{ name: 'unlockBottomFrontLegArmorAccessory' },
 	{ name: 'unlockEyelashColor' },
 	{ name: 'darkenLockedOutlines', omit: info => !info.freeOutlines },
+	{ name: 'unlockFrontLegArmorAccessory' },
+	{ name: 'unlockBottomFrontLegArmorAccessory' },
 ];
 
 const numberFields: FieldDefinition<number>[] = [
