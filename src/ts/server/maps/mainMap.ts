@@ -629,18 +629,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
 
-//houses
-
-
-
-	add(entities.house_broken(64.6, 54));
-	add(entities.house_broken_front(64.59375, 57));
-	add(entities.house_broken_front(78.28125, 57.2083));
-	add(entities.house_broken(65.15625, 66.0416));
-	add(entities.house_broken(55, 80));
-	add(entities.house_broken_front(60.59375, 83));
-	add(entities.house_broken(60.6, 80));
-
 	if (isWinter) {
 		addSnowpony(44.00, 57.00, 1);
 		addSnowpony(65.00, 64.00, 1);
@@ -1863,6 +1851,15 @@ export function createMainMap(world: World): ServerMap {
 
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
+
+	//houses
+	add(entities.house_broken(64.6, 54));
+	add(entities.house_broken_front(64.59375, 57));
+	add(entities.house_broken_front(78.28125, 57.2083));
+	add(entities.house_broken(65.15625, 66.0416));
+	add(entities.house_broken(55, 80));
+	add(entities.house_broken_front(60.59375, 83));
+	add(entities.house_broken(60.6, 80));
 
 	add(entities.safeburied1 (91.875, 52.75));
 	add(entities.benchtableTableRuined (33, 15));
