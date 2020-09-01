@@ -11,7 +11,7 @@ import * as entities from '../../common/entities';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 6, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('stable3', MapType.Stable, 10, 4, TileType.None, MapUsage.Public);
 
 	//function addEntities(entities: ServerEntity[]) {
 		//return entities.map(add);
@@ -26,24 +26,24 @@ export function createStable3Map(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	//walls
-	add(entities.stableWallHalfLeft(0.50, 16.00));
-	add(entities.stableWallHalf(2.50, 16.00));
-	add(entities.stableWallHalf(5.50, 16.00));
-	add(entities.stableWallHalf(8.50, 16.00));
-	add(entities.stableWallHalf(11.50, 16.00));
-	add(entities.stableWallHalf(14.50, 16.00));
-	add(entities.stableWallHalf(17.50, 16.00));
-	add(entities.stableWallHalf(20.50, 16.00));
-	add(entities.stableWallHalf(23.50, 16.00));
-	add(entities.stableWallHalf(26.50, 16.00));
-	add(entities.stableWallHalf(29.50, 16.00));
-	add(entities.stableWallHalf(32.50, 16.00));
-	add(entities.stableWallHalf(35.50, 16.00));
-	add(entities.stableWallHalf(38.50, 16.00));
-	add(entities.stableWallHalf(41.50, 16.00));
-	add(entities.stableWallHalf(44.50, 16.00));
-	add(entities.stableWallHalfRight(47.50, 16.00));
-	add(entities.stableWallHalf(45.50, 16.00));
+	add(entities.stableWallHalfLeft(0.50, 32.00));
+	add(entities.stableWallHalf(2.50, 32.00));
+	add(entities.stableWallHalf(5.50, 32.00));
+	add(entities.stableWallHalf(8.50, 32.00));
+	add(entities.stableWallHalf(11.50, 32.00));
+	add(entities.stableWallHalf(14.50, 32.00));
+	add(entities.stableWallHalf(17.50, 32.00));
+	add(entities.stableWallHalf(20.50, 32.00));
+	add(entities.stableWallHalf(23.50, 32.00));
+	add(entities.stableWallHalf(26.50, 32.00));
+	add(entities.stableWallHalf(29.50, 32.00));
+	add(entities.stableWallHalf(32.50, 32.00));
+	add(entities.stableWallHalf(35.50, 32.00));
+	add(entities.stableWallHalf(38.50, 32.00));
+	add(entities.stableWallHalf(41.50, 32.00));
+	add(entities.stableWallHalf(44.50, 32.00));
+	add(entities.stableWallHalfRight(47.50, 32.00));
+	add(entities.stableWallHalf(45.50, 32.00));
 	add(entities.stableWallMiddleSideLeft(0.00, 16.13));
 	add(entities.stableWallSide(0.00, 16.041666666666668));
 	add(entities.stableWallSide(0.00, 9.75));
