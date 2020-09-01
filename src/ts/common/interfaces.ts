@@ -1052,7 +1052,7 @@ export const tileTypeNames = [
 ];
 
 
-export const houseTiles = [
+export const houseTiles: { type: number, name: string }[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
 	{ type: TileType.Wood, name: 'Wood' },
@@ -1069,12 +1069,15 @@ export const houseTiles = [
 	{ type: TileType.TiledFloorBlue, name: 'Blue tiles' },
 	{ type: TileType.TiledFloor, name: 'White tiles' },
 	{ type: TileType.TiledFloorBlack, name: 'Black tiles' },
-	//{ type: TileType.SewerWater, name: 'Sewer Water' },
+
+	// { type: TileType.WalkableWater, name: 'Walkable Water' },
+	// { type: TileType.Boat, name: 'Boat' },
 ];
+
 
 export const editableWallsHouse = [
 	{ type: WallType.Wood, name: 'Wood', },
-	{ type: WallType.Metal, name: 'Metal' },
+	// { type: WallType.Metal, name: 'Metal' }, // unfinished
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },
@@ -1082,7 +1085,7 @@ export const editableWallsHouse = [
 ];
 export const editableWallsEditor = [
 	{ type: WallType.Wood, name: 'Wood', },
-	{ type: WallType.Metal, name: 'Metal' },
+	// { type: WallType.Metal, name: 'Metal' }, // unfinished
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },

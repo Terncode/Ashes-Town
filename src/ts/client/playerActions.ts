@@ -5,10 +5,10 @@ import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType } from '../common/interfaces';
-import { FLY_DELAY } from '../common/constants';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType, Rect } from '../common/interfaces';
+import { FLY_DELAY, tileWidth, tileHeight } from '../common/constants';
 import { randomString } from '../common/stringUtils';
-import { pickEntitiesByRect, pickAnyEntities } from '../common/worldMap';
+import { pickEntitiesByRect, pickAnyEntities, getMapHeightAt } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
 import { hammer, shovel } from '../common/entities';
@@ -212,10 +212,20 @@ export function toggleWall(game: PonyTownGame, hover: Point) {
 	}
 }
 
-export function editorSelectEntities(game: PonyTownGame, hover: Point, shift: boolean, ctrl =  false) {
-	console.log(editorSelectEntities)
+export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: boolean, ctrl: boolean) {
+	const x = rect.x;
+	const y = rect.y;
+	const xw = rect.x + rect.w;
+	const yh = rect.y + rect.h;
+
 	game.apply(() => {
-		const entities = pickAnyEntities(game.map, hover);
+		const entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		if (ctrl && !shift) {
+			game.editor.selectedEntities = entities;
+			return;
+		}
+
+		//const entities = pickAnyEntities(game.map, hover);
 
 		if (shift) {
 			const entity = entities.filter(e => !includes(game.editor.selectedEntities, e))[0];

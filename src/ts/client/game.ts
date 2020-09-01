@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, TileType, Action, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Camera
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distanceXY
@@ -44,7 +44,7 @@ import { getPixelRatio } from './canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
 import { nom } from './ponyAnimations';
 import { InputManager } from './input/inputManager';
-import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ } from '../common/positionUtils';
+import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, toWorldX, toWorldY } from '../common/positionUtils';
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
@@ -1048,21 +1048,38 @@ export class PonyTownGame implements Game {
 			const scale = this.getPixelScale();
 			const hover = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
 
-			if (input.usingTouch && !input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH)) {
+			const clickedRaw = point(this.input.pointerX / this.getPixelScale(), this.input.pointerY / this.getPixelScale());
+			const clicked = {
+				x: toWorldX(clickedRaw.x + this.camera.x),
+				y: toWorldY(clickedRaw.y + this.camera.actualY)
+			};
+
+			if (input.usingTouch && (!input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH) || input.isPressed(Key.TOUCH_LONG_TAP)) ) {
 				hover.x = -1;
 				hover.y = -1;
+			} else {
+				this.hover = hover;
 			}
 
-			this.hover = hover;
+			this.mapEditing.update(now, clicked);
+			if (input.wasPressed(Key.SPACE)) {
+				this.mapEditing.nextColor();
+			}
+
 
 			if (this.fullyLoaded) {
-				const x = this.input.pointerX * pixelRatio();
-				const y = this.input.pointerY * pixelRatio();
+				// if (input.usingTouch) {
+				// 	const x = hover.x;
+				// 	const y = hover.y;
+				// 	if (!((x + y) === -2)) {
+				// 		this.mapEditing.update(now, {x, y});
+				// 	}
+				// } else {
+				// 	const x = this.input.pointerX * pixelRatio();
+				// 	const y = this.input.pointerY * pixelRatio();
+				// 	this.mapEditing.update(now, {x, y});
+				// }
 
-				this.mapEditing.update(now, {x, y});
-				if (input.wasPressed(Key.SPACE)) {
-					this.mapEditing.nextColor();
-				}
 
 
 				// if (BETA && this.editor.draggingEntiti  es) {
@@ -2059,8 +2076,8 @@ export class PonyTownGame implements Game {
 		return true;
 	}
 
-	hasEditableFlag(_mapFlags: MapFlags) {
-		return true;
+	hasEditableFlag(mapFlags: MapFlags) {
+		return hasFlag(this.map.flags, mapFlags);
 	}
 
 

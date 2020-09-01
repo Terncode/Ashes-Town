@@ -36,7 +36,7 @@ export class TouchController implements InputController {
 	private positionShown = false;
 	private positionTransform?: string;
 	private element?: HTMLElement;
-	private longTouch?: NodeJS.Timeout;
+	private longTouchTimeout?: NodeJS.Timeout;
 	constructor(private manager: InputManager) {
 	}
 	initialize(element: HTMLElement) {
@@ -68,7 +68,7 @@ export class TouchController implements InputController {
 	}
 	update() {
 		const showOrigin = this.touchIsDrag && this.touchId !== -1 && !this.manager.isDisableWalking();
-		const showPosition = this.touchId !== -1 && !this.manager.isDisableWalking();
+		const showPosition = this.touchId !== -1;
 
 		if (this.origin && this.position) {
 			if (this.originShown !== showOrigin) {
@@ -147,7 +147,7 @@ export class TouchController implements InputController {
 				this.manager.setValue(Key.MOUSE_Y, this.touchStart.y);
 				this.manager.setValue(Key.TOUCH, 1);
 				this.clearLongTouch();
-				this.longTouch = setTimeout(this.setLongTouch, SECOND);
+				this.longTouchTimeout = setTimeout(this.setLongTouch, SECOND);
 			}
 		} else if (this.touch2Id === -1) {
 			const touch = e.changedTouches.item(0);
@@ -168,6 +168,7 @@ export class TouchController implements InputController {
 			this.touchCurrent = this.getTouchXY(touch);
 			this.manager.setValue(Key.MOUSE_X, this.touchCurrent.x);
 			this.manager.setValue(Key.MOUSE_Y, this.touchCurrent.y);
+			this.manager.setValue(Key.TOUCH_MOVE, 1);
 			this.updateInput();
 			this.clearLongTouch();
 		}
@@ -198,12 +199,13 @@ export class TouchController implements InputController {
 	private setLongTouch = () => {
 		this.clearLongTouch();
 		this.manager.setValue(Key.TOUCH_LONG_TAP, 1);
+		this.resetTouch();
 	}
 
 	private clearLongTouch() {
-		if (this.longTouch !== undefined) {
-			clearTimeout(this.longTouch);
-			this.longTouch = undefined;
+		if (this.longTouchTimeout !== undefined) {
+			clearTimeout(this.longTouchTimeout);
+			this.longTouchTimeout = undefined;
 		}
 	}
 

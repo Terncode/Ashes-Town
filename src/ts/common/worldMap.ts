@@ -2,7 +2,7 @@ import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
 	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags, CreateEntityMethod,
 } from './interfaces';
-import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast, hasFlag } from './utils';
+import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast, hasFlag, point } from './utils';
 import { isBoundsVisible, } from './camera';
 import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
@@ -11,7 +11,7 @@ import {
 import { splash } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/tileUtils';
+import { getTileHeight, updateTileIndices, isInWater, isInIce, waterHeight } from '../client/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
@@ -101,7 +101,7 @@ function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: b
 	return editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
 }
 
-function pickEntity(
+export function pickEntity(
 	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
 ): boolean {
 	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
@@ -634,7 +634,20 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			updatePonyEntity(pony, delta, gameTime, safe);
 
 			const wasSwimming = pony.swimming;
-			pony.swimming = !isPonyFlying(pony) && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
+			if (!isPonyFlying(pony)) {
+				const bobbingWaterEntities = pickAnyEntities(map, point(pony.x, pony.y)).filter(e => hasFlag(e.flags, EntityFlags.BobbingWater));
+				if (bobbingWaterEntities.length) {
+					pony.swimming = false;
+					pony.z = bobbingWaterEntities[0].z;
+					// const frame = (((gameTime / 1000) * WATER_FPS) | 0);
+					// pony.z = waterHeight[frame % waterHeight.length];
+				} else {
+					pony.swimming = isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
+				}
+			} else {
+				pony.swimming = false;
+			}
+			//pony.swimming = !isPonyFlying(pony) && !!pickAnyEntities(map, point(pony.x, pony.y)).length && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
 				if (isFlyingDown(pony.animator.state)) {
