@@ -18,6 +18,12 @@ const toolboxY = 15.41;
 export function createHouseMap(world: World, instanced: boolean, _template = false): ServerMap {
 	const map = createServerMap('house', MapType.House, 2, 2, TileType.Wood, instanced ? MapUsage.Party : MapUsage.Public);
 
+	if (instanced) {
+		map.canCount = (type: number) => {
+			return !!entities.placeableEntitiesHouseMap.get(type);
+		};
+	}
+
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {
 			setTile(map, x, 0, TileType.None);

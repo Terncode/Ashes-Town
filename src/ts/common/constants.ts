@@ -232,3 +232,10 @@ export const RU_GENERAL_RULES = [
     `Нарушения этих правил могут привести бану на время или навсегда `,
 ];
 
+
+export const PARTY_MAP_HOUSE_LIMITS = {
+	base: 200,
+	supporter1: 250,
+	supporter2: 325,
+	supporter3: 400,
+};

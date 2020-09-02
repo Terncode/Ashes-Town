@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, PARTY_MAP_HOUSE_LIMITS
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
@@ -224,6 +224,9 @@ export class World {
 		this.entityById.set(entity.id, entity);
 		roundPosition(entity);
 		const region = getRegionGlobal(map, entity.x, entity.y);
+		if (map.canCount(entity.type)) {
+			map.objectsCount++;
+		}
 		addToRegion(entity, region, map);
 		return entity;
 	}
@@ -232,6 +235,9 @@ export class World {
 
 		if (entity.region) {
 			removed = removeFromRegion(entity, entity.region, map);
+			if (map.canCount(entity.type)) {
+				map.objectsCount--;
+			}
 		}
 
 		this.entityById.delete(entity.id);
@@ -983,7 +989,7 @@ export function goToMap(world: World, client: IClient, id: string, spawn?: strin
 	}
 }
 
-function findOrCreateMapInstance(world: World, id: string, instance: string) {
+function findOrCreateMapInstance(world: World, id: string, instance: string, client?: IClient) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -996,6 +1002,27 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 		switch (id) {
 			case 'house':
 				map = createHouseMap(world, true);
+				if (client) {
+					const sup = client.supporterLevel;
+					const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
+
+					switch (sup) {
+						case 1:
+							map.editableObjectLimits = supporter1;
+							break;
+						case 2:
+							map.editableObjectLimits = supporter2;
+							break;
+						case 3:
+							map.editableObjectLimits = supporter3;
+							break;
+
+						default:
+							map.editableObjectLimits = base;
+							break;
+					}
+				}
+
 				break;
 			case 'house2':
 				map = createHouse2Map(world);
@@ -1063,9 +1090,9 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 		return map;
 	} else {
 		if (client.party) {
-			return findOrCreateMapInstance(world, id, client.party.id);
+			return findOrCreateMapInstance(world, id, client.party.id, client);
 		} else {
-			return findOrCreateMapInstance(world, id, client.accountId);
+			return findOrCreateMapInstance(world, id, client.accountId, client);
 		}
 	}
 }

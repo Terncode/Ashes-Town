@@ -56,7 +56,7 @@ function isClientShadowed(client: IClient) {
 }
 
 function mapEditableLimit(editableWallLimits: number, _client: IClient) {
-	console.log('mapEditableLimit', arguments);
+	//console.log('mapEditableLimit', arguments);
 	return editableWallLimits;
 }
 
@@ -155,9 +155,8 @@ function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, 
 	transferToRegion(entity, newRegion, map); // TODO: This works but it's not optimized!
 }
 
-function mapEditableObjectCount(_map: ServerMap) {
-	console.log('mapEditableObjectCount');
-	return 99;
+function mapEditableObjectCount(map: ServerMap) {
+	return map.objectsCount;
 }
 
 function serverFlagsForSeason(_season: Season) {

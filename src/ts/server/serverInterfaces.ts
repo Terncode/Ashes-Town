@@ -7,6 +7,7 @@ import {
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
+import { boolean } from 'yargs';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -139,11 +140,13 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableArea?: Rect;
 	editingLocked: boolean;
 	editableEntitiesCount: number;
+	objectsCount: number;
+	canCount: (type: Entity['type']) => boolean;
 
 	//Interface
 	hasHouse: boolean;
-	editableWallLimits: number;
 	tileChangeRange: number;
+	editableWallLimits?: number;
 	editableObjectLimits?: number;
 	originalTiles?: TileType;
 	editedState?: MapEditedState;

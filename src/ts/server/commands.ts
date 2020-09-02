@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, EntityFlags
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, hasFlag } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -28,7 +28,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
 } from './serverMap';
-import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK, MAX_GHOSTING } from '../common/constants';
+import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK, MAX_GHOSTING, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -639,6 +639,30 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1tall.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 		}),
+
+		command(['objectlimit'], '/objectlimits - shows object limits for the current map', '' , (_, client) => {
+			const { editableObjectLimits, objectsCount }  = client.map;
+
+			if (!editableObjectLimits) {
+				return saySystem(client, 'This map does not have object limtis');
+			} else {
+				const entities =  flatten(client.map.regions.map(r => r.entities));
+				const count = entities.length;
+				const sup = client.supporterLevel;
+				const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
+
+				const objectLimitMessage = [
+					`Object count ${objectsCount}/${editableObjectLimits}`,
+					`-------------------`,
+					`base: ${base}${!sup ? ' (*)' : ''}`,
+					`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
+					`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
+					`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
+				].join('\n');
+				return saySystem(client, objectLimitMessage);
+			}
+		}),
+
 		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');

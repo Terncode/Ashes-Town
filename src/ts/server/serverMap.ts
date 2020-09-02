@@ -53,6 +53,8 @@ export interface MapSaveOptions {
 	saveWalls?: boolean;
 }
 
+const canCount = () => false;
+
 export function createServerMap(
 	id: string, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
 	initRegions = true
@@ -73,7 +75,7 @@ export function createServerMap(
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
-		editableEntityLimit: 0, editingLocked: false,
+		editableEntityLimit: 0, editingLocked: false, canCount, objectsCount: 0,
 
 		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableEntitiesCount: 0};
 
@@ -100,7 +102,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
-		editableEntityLimit, editingLocked: false,
+		editableEntityLimit, editingLocked: false, canCount, objectsCount: 0,
 
 		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
 }
