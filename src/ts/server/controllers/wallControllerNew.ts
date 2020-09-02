@@ -104,7 +104,7 @@ export class WallController implements Controller {
 
 	setWall(x: number, y: number, isXAxis: boolean, wallType: WallType) {
 		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
-			return WallType.None;
+		return WallType.None;
 
 		if (isXAxis) {
 			const wType = this.getHorizontalWallTypeAt(x, y);
@@ -353,7 +353,6 @@ export class WallController implements Controller {
 	}
 
 	private calcCorner(x: number, y: number) {
-		const hash = this.getHash(x, y);
 		// top right bottom left
 		return (this.vWalls.get(this.getHash(x, y - 1)) ? 8 : 0)
 			+  (this.hWalls.get(this.getHash(x, y)) ? 4 : 0)
@@ -431,12 +430,6 @@ export class WallController implements Controller {
 	// 	return this.getWalls(fallback);
 	// }
 
-	private getCordsFromHash(hash: number) {
-		const x = (hash) % (this.width + 1);
-		const y = Math.floor((hash) / (this.width + 1));
-		return {x, y};
-	}
-
 	private getWalls(wallType: WallType) {
 		let wall = walls[wallType];
 		if (!wall) {
@@ -489,6 +482,7 @@ export class WallController implements Controller {
 	}
 
 	isTall(x: number, y: number) {
+		//this.getWallTypeAt(x, y)
 		return this.tall;
 	}
 }

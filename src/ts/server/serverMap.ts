@@ -80,7 +80,7 @@ export function createServerMap(
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
 			for (let rx = 0; rx < regionsX; rx++) {
-				regions.push(createServerRegion(rx, ry, serverMap, defaultTile));
+				regions.push(createServerRegion(rx, ry, defaultTile));
 			}
 		}
 	}

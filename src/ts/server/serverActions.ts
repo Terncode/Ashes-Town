@@ -9,7 +9,7 @@ import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEE
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
 import { banMessage, addToMap } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap, WallsHistory } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap, WallsHistory, ServerRegion } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
@@ -50,8 +50,6 @@ const config = {
 	unrestrictEditing: false
 };
 
-
-//const history = new WallsHistory;
 
 function isClientShadowed(client: IClient) {
 	return client.shadowed;
@@ -104,7 +102,7 @@ function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, 
 	return undefined;
 }
 
-function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallController[] | undefined {
+function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
 	if (wallController && wallController.toggleWall) {
 		const wallsHistory: WallsHistory[] = [];
@@ -112,7 +110,7 @@ function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallC
 			const prevType = wallController.setWall(x, y, isXAxis, type);
 			wallsHistory.push({x, y, isXAxis, type: prevType});
 		}
-	//	return wallsHistory;
+		return wallsHistory;
 	}
 	return undefined;
 }
@@ -335,9 +333,9 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32, Bin.Bool] })
-	interact(entityId: number, shift: boolean) {
+	interact(entityId: number) {
 		validateNumber(entityId, 'entityId');
-		validateBoolean(shift, 'shift'); // what am I suppose to do with boolean?
+		//validateBoolean(shift, 'shift');
 
 		this.updateLastAction();
 

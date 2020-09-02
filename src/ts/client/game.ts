@@ -2,34 +2,32 @@ import { Injectable, NgZone } from '@angular/core';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { debounce } from 'lodash';
 import {
-	EntityState, Pony, Notification, TileType, Action, IServerActions, Season, WorldState, Holiday,
+	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Camera
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, houseTiles, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distanceXY
+	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
-	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND, TILE_CHANGE_RANGE, MINUTE, PONY_TYPE,
+	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
 	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
-	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, getTile,
-	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, isOnPlaceableGround, findEntitiesByCords
+	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap, findEntitiesByCords
 } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import {
-	getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity,
-	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
+	getEntityTypeName,  placeableEntities, placeableMapEntities, campfireOn, campfireOff,
 	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
 	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
-	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4, placeEntitiesTool, changeTileTool
+	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4
 } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
@@ -48,8 +46,8 @@ import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, t
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
-	isPonyLying, isPonySitting, setPonyState, getInteractBounds, entityInRange, isFacingRight,
-	isHidden, updateEntityVelocity, releaseEntity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
+	isPonyLying, isPonySitting, setPonyState, getInteractBounds, isFacingRight,
+	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
@@ -59,8 +57,7 @@ import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
 import {
-	downAction, upAction, turnHeadAction, boopAction, interact, toggleWall, editorMoveEntities,
-	editorSelectEntities, editorDragEntities
+	downAction, upAction, turnHeadAction, boopAction, interact,
 } from './playerActions';
 import { fontSmallPal, fontSmall, font, fontMono } from './fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
@@ -77,10 +74,8 @@ import {
 import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
-import { isOutsideMap } from '../common/collision';
 import { WeatherHandler, WEATHER_ENTITIES } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
-import { random } from '../lodash';
 
 interface Minimap {
 	width: number;

@@ -103,7 +103,7 @@ export interface ServerRegion extends Region {
 	encodedTiles: Uint8Array | undefined;
 	tileFilled: boolean;
 	waterMapDirty: boolean;
-	map: ServerMap;
+	//map: ServerMap;
 }
 
 export const enum MapUsage {

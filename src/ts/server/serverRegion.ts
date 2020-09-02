@@ -16,7 +16,7 @@ const subscribeBoundsBottomPad = 3;
 
 const randoms = new Uint8Array(REGION_SIZE * REGION_SIZE);
 
-export function createServerRegion(x: number, y: number, map: ServerMap, defaultTile = TileType.Dirt): ServerRegion {
+export function createServerRegion(x: number, y: number, defaultTile = TileType.Dirt): ServerRegion {
 	const bounds = rect(x * REGION_SIZE, y * REGION_SIZE, REGION_SIZE, REGION_SIZE);
 	const tiles = new Uint8Array(REGION_SIZE * REGION_SIZE);
 	const tileIndices = new Int16Array(REGION_SIZE * REGION_SIZE);
@@ -60,7 +60,6 @@ export function createServerRegion(x: number, y: number, map: ServerMap, default
 		tileFilled: false,
 		waterMapDirty: false,
 		lastTileUpdate: 0,
-		map
 	};
 }
 
@@ -98,7 +97,6 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		tileFilled: false,
 		waterMapDirty: false,
 		lastTileUpdate: 0,
-		map: region.map,
 	};
 }
 
