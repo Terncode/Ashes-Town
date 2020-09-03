@@ -102,7 +102,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
-		editableEntityLimit, editingLocked: false, canCount, objectsCount: 0,
+		editableEntityLimit, editingLocked: false, canCount,
 
 		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
 }

@@ -123,7 +123,6 @@ const actionActions = [
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('switch-inventory', 'Switch inventory item to hold', Action.SwitchInventory),
-	actionButtonAction('switch-campfire', 'Switch campfire to place', Action.SwitchCampfireTool),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -370,10 +369,6 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'switch-tile':
 							game.send(server => server.action(Action.SwitchToTileTool));
 							game.changePlaceTile(false);
-							break;
-						case 'switch-campfire':
-							game.send(server => server.action(Action.SwitchCampfireTool));
-							game.changeCampfireEntity(false);
 							break;
 						case 'undo': {
 							game.mapEditing.undo();

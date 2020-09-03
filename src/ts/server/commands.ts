@@ -641,18 +641,16 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 
 		command(['objectlimit'], '/objectlimits - shows object limits for the current map', '' , (_, client) => {
-			const { editableObjectLimits, objectsCount }  = client.map;
+			const { editableObjectLimits, editableEntitiesCount }  = client.map;
 
 			if (!editableObjectLimits) {
 				return saySystem(client, 'This map does not have object limtis');
 			} else {
-				const entities =  flatten(client.map.regions.map(r => r.entities));
-				const count = entities.length;
 				const sup = client.supporterLevel;
 				const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
 
 				const objectLimitMessage = [
-					`Object count ${objectsCount}/${editableObjectLimits}`,
+					`Object count ${editableEntitiesCount}/${editableObjectLimits}`,
 					`-------------------`,
 					`base: ${base}${!sup ? ' (*)' : ''}`,
 					`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,

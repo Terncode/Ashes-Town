@@ -23,7 +23,8 @@ export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
 
 // NOTE: these are only used in serverActions.ts they are basically placeableEntities
-export const placeableEntitiesHouseMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
 
@@ -5266,7 +5267,12 @@ export interface RandomVariants {
 	randoms: Entity['type'][];
 }
 
-export const placeableEntities: { name: string; types: number[] }[] = [
+interface Placable {
+	name: string;
+	types: number[];
+}
+
+export const placeableHouseEntities: Placable[] = [
 	{ name: 'Cushion (Brush)', types: [cushion1.type] },
 	// { name: 'Cushion (red)', types: [cushion1.type] },
 	// { name: 'Cushion (blue)', types: [cushion2.type] },
@@ -5473,6 +5479,12 @@ export const placeableEntities: { name: string; types: number[] }[] = [
 	//	{ types: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
 ];
 
+export const placeableFireEntities: Placable[] = [
+	{ name: 'Campfire (lit)', types: [campfireOn.type] },
+	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
+];
+
+
 export const colorableEntities: ColorVariants[] = [
 	{
 		variants: [
@@ -5494,34 +5506,8 @@ export const colorableEntities: ColorVariants[] = [
 
 
 export const moveOnlyEntities: Entity['type'][] = [
-	//cushion1.type, cushion2.type, cushion3.type
-]; //FIXME: add moving only entities
-
-
-if (SERVER) {
-	for (const placeableEntity of placeableEntities) {
-		for (const type of placeableEntity.types) {
-			const entity = entities.find(e => e.type === type);
-			if (entity) {
-				placeableEntitiesHouseMap.set(entity.type, entity.create);
-			} else {
-				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
-			}
-		}
-	}
-
-	for (const {variants} of colorableEntities) {
-		for (const {randoms} of variants)
-			for (const type of randoms) {
-				const entity = entities.find(e => e.type === type);
-				if (entity) {
-					placeableEntitiesHouseMap.set(entity.type, entity.create);
-				} else {
-					DEVELOPMENT && console.error(`Missing enetity ${type}!`);
-				}
-			}
-	}
-}
+	house.type, boat.type
+];
 
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
@@ -5894,3 +5880,44 @@ export const lamppostLeft = doodad(n('lamppostLeft'), sprites.lamppost_left, 0, 
 export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 0, 111, 0);
 export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -5));
 export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -5));
+
+
+// =================================================================================
+// Leave this code always at the bottom of this file
+
+if (SERVER) {
+	for (const placeableEntity of placeableHouseEntities) {
+		for (const type of placeableEntity.types) {
+			const entity = entities.find(e => e.type === type);
+			if (entity) {
+				placeableHouseEntitiesMap.set(entity.type, entity.create);
+			} else {
+				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+
+	for (const {variants} of colorableEntities) {
+		for (const {randoms} of variants)
+			for (const type of randoms) {
+				const entity = entities.find(e => e.type === type);
+				if (entity) {
+					placeableHouseEntitiesMap.set(entity.type, entity.create);
+				} else {
+					DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+
+	for (const placeableEntity of placeableFireEntities) {
+		for (const type of placeableEntity.types) {
+			const entity = entities.find(e => e.type === type);
+			if (entity) {
+				placeableFireEntitiesMap.set(entity.type, entity.create);
+			} else {
+				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+}
+// =================================================================================

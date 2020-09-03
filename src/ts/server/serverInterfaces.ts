@@ -140,7 +140,6 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableArea?: Rect;
 	editingLocked: boolean;
 	editableEntitiesCount: number;
-	objectsCount: number;
 	canCount: (type: Entity['type']) => boolean;
 
 	//Interface

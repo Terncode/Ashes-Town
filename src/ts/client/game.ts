@@ -24,10 +24,7 @@ import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW,
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import {
-	getEntityTypeName,  placeableEntities, placeableMapEntities, campfireOn, campfireOff,
-	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
-	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
-	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4
+	getEntityTypeName,  placeableHouseEntities, placeableMapEntities
 } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
@@ -99,7 +96,6 @@ const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
 const light = colorToFloatArray(WHITE);
 // const highlightColor = new Float32Array([2, 2, 2, 0.5]);
-// const highlightColorUnavailable = new Float32Array([2, 1, 1, 0.4]);
 // const toggleWallsTool = saw;
 // const removeEntitiesTool = broom;
 // const placeEntitiesTool = hammer;
@@ -1970,63 +1966,17 @@ export class PonyTownGame implements Game {
 			}
 		}
 	}
-	private canPlaceFireEntity(x: number, y: number) {
-		const placementRange = 10;
-		if (!this.player) return false;
-		if (!this.model.account) return false;
-		const accountId = this.model.account.id;
-		if (this.player.x + placementRange < x || this.player.x - placementRange > x || this.player.y + placementRange < y || this.player.y - placementRange > y) return false;
-
-		const distanceBetweenEntities = 0.5;
-		const foundEntities = findEntitiesByCords(this.map, x, y, distanceBetweenEntities).filter(e => {
-			if (e.options && e.options.ownership && this.model.account && e.options.ownership === this.model.account.id) return false;
-
-			switch (e.type) {
-				case utilitypole.type:
-				case utilitywire1.type:
-				case utilitywire2.type:
-				case utilitywire3.type:
-				case utilitywire4.type:
-				case utilitywiredown.type:
-				case utilitywiredownfix.type:
-				case utilitywireshadow1.type:
-				case utilitywireshadow2.type:
-				case utilitywireshadow3.type:
-				case spritebot.type:
-				case clover1.type:
-				case clover2.type:
-				case clover3.type:
-				case clover4.type:
-				case cloverPatch3.type:
-				case cloverPatch4.type:
-				case cloverPatch5.type:
-				case cloverPatch6.type:
-				case cloverPatch7.type:
-					return false;
-			}
-			return !WEATHER_ENTITIES.includes(e.type);
-		});
-
-		const distanceBetweenFires = 3;
-		const foundCampFires = findEntitiesByCords(this.map, x, y, distanceBetweenFires, [campfire.type, campfireOn.type, campfireOff.type])
-			.find(e => {
-				if (!e.options) return true;
-				return e.options && e.options.ownership !== accountId;
-			});
-		return !(foundEntities.length || foundCampFires);
-	}
-
 	private announce(announcement: string) {
 		this.announcements.next(announcement);
 	}
 	changePlaceEntity(reverse: boolean) {
 		if (reverse) {
-			this.placeEntity = this.placeEntity === 0 ? (placeableEntities.length - 1) : (this.placeEntity - 1);
+			this.placeEntity = this.placeEntity === 0 ? (placeableHouseEntities.length - 1) : (this.placeEntity - 1);
 		} else {
-			this.placeEntity = (this.placeEntity + 1) % placeableEntities.length;
+			this.placeEntity = (this.placeEntity + 1) % placeableHouseEntities.length;
 		}
 
-		const { name } = placeableEntities[this.placeEntity];
+		const { name } = placeableHouseEntities[this.placeEntity];
 		const total = getSaysTime(name);
 		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
 	}
@@ -2061,14 +2011,15 @@ export class PonyTownGame implements Game {
 
 	// HOUSE EDITOR
 	get canEditMap() {
-		// switch (this.map.type) {
-		// 	case MapType.House:
-		// 	case MapType.Island:
-		// 		return true;
-		// 	default:
-		// 		return false;
-		// }
-		return true;
+		if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+			return true;
+		}
+		switch (this.map.type) {
+			case MapType.House:
+		//	case MapType.Island:
+				return true;
+		}
+		return false;
 	}
 
 	hasEditableFlag(mapFlags: MapFlags) {

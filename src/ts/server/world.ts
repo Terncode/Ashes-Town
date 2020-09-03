@@ -225,7 +225,7 @@ export class World {
 		roundPosition(entity);
 		const region = getRegionGlobal(map, entity.x, entity.y);
 		if (map.canCount(entity.type)) {
-			map.objectsCount++;
+			map.editableEntitiesCount++;
 		}
 		addToRegion(entity, region, map);
 		return entity;
@@ -236,7 +236,7 @@ export class World {
 		if (entity.region) {
 			removed = removeFromRegion(entity, entity.region, map);
 			if (map.canCount(entity.type)) {
-				map.objectsCount--;
+				map.editableEntitiesCount--;
 			}
 		}
 

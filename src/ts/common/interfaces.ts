@@ -1279,7 +1279,6 @@ export const enum Action {
 	SwitchToCloneEntitiesTool,
 	SwitchToRemoveEntitiesTool,
 	SwitchToChangeWallsTool,
-	SwitchCampfireTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,

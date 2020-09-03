@@ -20,7 +20,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 
 	if (instanced) {
 		map.canCount = (type: number) => {
-			return !!entities.placeableEntitiesHouseMap.get(type);
+			return !!entities.placeableHouseEntitiesMap.get(type);
 		};
 	}
 

@@ -33,7 +33,7 @@ import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
 import { isOutsideMap } from '../common/collision';
-import { createAnEntity } from '../common/entities';
+import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
@@ -156,7 +156,7 @@ function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, 
 }
 
 function mapEditableObjectCount(map: ServerMap) {
-	return map.objectsCount;
+	return map.editableEntitiesCount;
 }
 
 function serverFlagsForSeason(_season: Season) {
@@ -189,6 +189,12 @@ function isMapEditCooled(client: IClient, now: number) {
 interface AddedEntity {
 	name: string;
 	entities: Entity[];
+}
+
+const enum ObjectPermission {
+	Allowed,
+	Forbidden,
+	Locked,
 }
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
@@ -447,36 +453,11 @@ export class ServerActions implements IServerActions, SocketServer {
 					!param || typeof param !== 'object' || typeof param.x !== 'number' || typeof param.y !== 'number' ||
 					typeof param.type !== 'number'
 				) {
-					return;
+					return this.client.reporter.danger('Invalid parameters in Action.PlaceFireEntity');
 				}
-
-				if (!hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) return;
 				this.updateLastAction();
 				const { x, y, type } = param as { x: number; y: number; type: number; };
-				const placementRange = 11;
-				if (this.pony.x + placementRange < x
-					|| this.pony.x - placementRange > x
-					|| this.pony.y + placementRange < y
-					|| this.pony.y - placementRange > y) return;
-
-
-				if (!(type !== entities.campfireOn.type || type !== entities.campfireOff.type)) return;
-
-				const existingEntity = this.client.placedEntities.find(e => e.type === entities.campfireOn.type || e.type === entities.campfireOff.type);
-				if (existingEntity) {
-					this.world.removeEntityFromSomeMap(existingEntity);
-					const indexOf = this.client.placedEntities.indexOf(existingEntity);
-					this.client.placedEntities.splice(indexOf, 1);
-				}
-
-
-				const entity = createAnEntity(type, 0, x, y, {}, mockPaletteManager, this.world);
-				entity.state |= EntityState.Editable;
-				if (!entity.options) entity.options = {};
-				entity.options.ownership = this.client.accountId;
-				this.world.addEntity(entity, this.map);
-				this.client.placedEntities.push(entity);
-
+				this.placeFireEntity(x, y, type);
 				break;
 			}
 
@@ -889,6 +870,53 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
 		this.mapEditingStub();
+	}
+
+	private placeFireEntity(x: number, y: number, type: Entity['type']) {
+		if (!hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+			return this.client.reporter.danger('Called placeFireEntity on map that does not have EditableEntitiesFire flag');
+		}
+
+		const tile = getTile(this.map, x, y);
+		const ignoreTile = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.None];
+		if (ignoreTile.includes(tile)) {
+			return this.client.reporter.danger('Tired to place entity on non-allowed tile');
+		}
+
+
+		const placementRange = 11;
+		if (this.pony.x + placementRange < x || this.pony.x - placementRange > x ||
+			this.pony.y + placementRange < y || this.pony.y - placementRange > y)
+			return this.client.reporter.danger('Client tried to placed fire entity outside placement area');
+		if (this.pony.options!.hold === entities.placeEntitiesTool.type) {
+
+			const permission = this.isAllowedType(type);
+			if (permission === ObjectPermission.Forbidden) {
+
+				return this.client.reporter.danger('Entity cannot be placed ' +
+					entities.getEntityTypeName(type));
+			}
+
+			if (permission === ObjectPermission.Allowed) {
+				if (this.client.placedEntities.length > this.map.editableEntityLimit) {
+					const entity = this.client.placedEntities.shift();
+					if (entity) {
+						this.world.removeEntityFromSomeMap(entity);
+					}
+				}
+				const entityRaw = createAnEntity(type, 0, x, y, emptyOptions, mockPaletteManager, this.world);
+				entityRaw.state |= EntityState.Editable;
+				if (!entityRaw.options) {
+					entityRaw.options = {};
+				}
+				entityRaw.options.ownership = this.client.accountId;
+				const entity = this.world.addEntity(entityRaw, this.client.map);
+				this.client.placedEntities.push(entity);
+			}
+		}
+	}
+	private isAllowedType(type: number): ObjectPermission {
+		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
 	private logModAction(client: IClient, title: string) {
 		client.reporter.system(`${title} by ${this.account.name}`);

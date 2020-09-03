@@ -1326,9 +1326,6 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchToChangeWallsTool:
 			holdItem(client.pony, entities.changeWallsTool.type);
 			break;
-		case Action.SwitchCampfireTool:
-			holdItem(client.pony, entities.hammerCampfire.type);
-			break;
 		case Action.SwitchInventory:
 			switchInventory(client);
 			break;
