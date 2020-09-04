@@ -37,7 +37,7 @@ import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
-import { WallController } from './controllers/wallControllerNew';
+import { WallController } from './controllers/wallController';
 
 // temporarily variables
 const betaClientRate = '10/s';

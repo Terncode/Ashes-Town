@@ -8,7 +8,7 @@ import { TileType, MapType, Holiday, ServerFlags, WallType } from '../../common/
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
-import { WallController } from '../controllers/wallControllerNew';
+import { WallController } from '../controllers/wallController';
 import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';

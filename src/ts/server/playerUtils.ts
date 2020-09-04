@@ -40,7 +40,7 @@ import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles 
 import { saySystem } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
-import { WallController } from './controllers/wallControllerNew';
+import { WallController } from './controllers/wallController';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);

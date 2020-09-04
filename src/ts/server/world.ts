@@ -54,7 +54,7 @@ import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
-import { WallController } from './controllers/wallControllerNew';
+import { WallController } from './controllers/wallController';
 
 interface MapSwitch {
 	map: ServerMap;

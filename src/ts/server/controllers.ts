@@ -3,7 +3,7 @@ export * from './controllers/cloudController';
 export * from './controllers/flyingCritterController';
 export * from './controllers/perfController';
 export * from './controllers/collectableController';
-export * from './controllers/wallControllerNew';
+export * from './controllers/wallController';
 export * from './controllers/fakeClientController';
 export * from './controllers/lightController';
 export * from './controllers/updateController';

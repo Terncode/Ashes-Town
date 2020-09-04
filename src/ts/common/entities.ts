@@ -1621,7 +1621,13 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 	addWallType(wallCutR.type);
 	addWallType(wallH.type);
 	addWallType(wallV.type);
+	for (const corner of wallCorners) {
+		addWallType(corner.type);
+	}
+	for (const cornerShort of wallCornersShort) {
+		addWallType(cornerShort.type);
 
+	}
 	if (!spritesHalf || !spritesHalf[0] || !spritesHalf[0].palettes || !spritesHalf[0].palettes[0]) {
 		throw new Error('Missing palette for wall');
 	}

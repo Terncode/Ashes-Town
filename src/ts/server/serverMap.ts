@@ -18,7 +18,7 @@ import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName } from './entityUtils';
-import { WallController } from './controllers/wallControllerNew';
+import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
 
 export interface EntityData {

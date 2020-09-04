@@ -133,6 +133,11 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	}
 
 	wallController.lockOuterWalls = true;
+	wallController.onlyReplaceableOuterWalls = true;
+	wallController.lockWall(4, 16, '*');
+	wallController.lockWall(5, 16, '*');
+	wallController.lockWall(5, 15, 'yAxis');
+
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
