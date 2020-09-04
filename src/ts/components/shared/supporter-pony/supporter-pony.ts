@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { defaultPonyState } from '../../../client/ponyHelpers';
 import { SUPPORTER_PONY } from '../../../common/constants';
-import { Expression, Muzzle, HeadAnimation, Iris } from '../../../common/interfaces';
+import { Expression, Muzzle, HeadAnimation, Eye } from '../../../common/interfaces';
 import { excite } from '../../../client/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { CharacterPreview } from '../character-preview/character-preview';
@@ -11,17 +11,19 @@ import { decompressPonyString } from '../../../common/compressPony';
 const BLEP: Expression = {
 	...defaultExpression,
 	muzzle: Muzzle.Blep,
+	left: Eye.Angry
 };
 
 const EXCITED: Expression = {
 	...defaultExpression,
-	muzzle: Muzzle.SmileOpen,
+	muzzle: Muzzle.Scrunch,
+	left: Eye.Angry2
 };
 
 const DERP: Expression = {
 	...defaultExpression,
-	muzzle: Muzzle.SmileOpen,
-	leftIris: Iris.Up,
+	muzzle: Muzzle.SmileTeeth,
+	left: Eye.Angry
 };
 
 @Component({
