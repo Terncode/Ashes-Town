@@ -16,7 +16,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, isValidMapForEditing } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -28,7 +28,7 @@ import { findFriends } from './db';
 import { Say, saySystem } from './chat';
 import { getTile, getRegionGlobal } from '../common/worldMap';
 import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
-import { findEntities } from './serverMap';
+import { findEntities, clearCoolDowns } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
@@ -37,17 +37,8 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
 
-// temporarily variables
-const betaClientRate = '10/s';
-const betaServerRate = '10/s';
-
 // mock things
 ///////////////////////////////////////////////
-
-const config = {
-	unrestrictEditing: false
-};
-
 
 function mapEditableLimit(editableWallLimits: number, _client: IClient) {
 	return editableWallLimits;
@@ -56,31 +47,6 @@ function mapEditableLimit(editableWallLimits: number, _client: IClient) {
 function isEditable(_serverEntity: ServerEntity) {
 	//console.log('isEditable', arguments);
 	return true;
-}
-
-
-type ITool = {type: number, text: string, textMobile: undefined | string};
-
-
-function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, _time: number) { // for what is time used for?
-	// If you move entity to different region then simple changing x and y cords is not enough
-
-	let region = entity.region;
-
-	if (!region) {
-		console.warn('region does not exist! seeking for correct region!');
-		for (const reg of map.regions) {
-			if (reg.entities.includes(entity)) {
-				region = reg;
-				break;
-			}
-		}
-		throw new Error('Region wasn\'t found');
-	}
-	const newRegion = getRegionGlobal(map, entity.x, entity.y);
-	entity.x = x;
-	entity.y = y;
-	transferToRegion(entity, newRegion, map); // TODO: This works but it's not optimized!
 }
 
 function mapEditableObjectCount(map: ServerMap) {
@@ -97,19 +63,6 @@ function serverFlagsForHoliday(_holiday: Holiday) {
 	return 0; //?
 }
 
-
-const clientCoolDown = new Map<IClient, number>();
-
-function addMapEditCooldown(client: IClient, cont: number, now: number) {
-	clientCoolDown.set(client, cont + now);
-}
-
-function isMapEditCooled(client: IClient, now: number) {
-	return false;
-	//const time = clientCoolDown.get(client);
-	//if (!time) return true;
-	//return time < now;
-}
 
 ////////////////////////////////////////////
 
@@ -208,6 +161,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.world.removeEntityFromSomeMap(placedEntity);
 			}
 		}
+		clearCoolDowns(this.client);
 		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
@@ -418,7 +372,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
-	@Method({ rateLimit: betaClientRate || '4/s', serverRateLimit: betaServerRate || '10/s', binary: [Bin.U8, Bin.Obj] })
+	@Method({ rateLimit: '4/s', serverRateLimit: '10/s', binary: [Bin.U8, Bin.Obj] })
 	actionParam3(action: Action, param: any) {
 		validateNumber(action, 'action');
 		this.updateLastAction();
@@ -453,8 +407,8 @@ export class ServerActions implements IServerActions, SocketServer {
 	replaceEntity(_entityId: number, _type: number, _flags: ServerFlags) {
 		this.mapEditingStub();
 	}
-	@Method({ rateLimit: debugRate || betaClientRate || '5/s',
-		serverRateLimit: debugRate || betaServerRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.U8] })
+	@Method({ rateLimit: debugRate || '5/s',
+		serverRateLimit: debugRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.U8] })
 	changeTile(x: number, y: number, type: TileType) {
 		validateNumber(x, 'x');
 		validateNumber(y, 'y');

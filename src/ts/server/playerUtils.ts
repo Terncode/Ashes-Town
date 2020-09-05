@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds } from './serverMap';
@@ -41,6 +41,7 @@ import { saySystem } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
 import { WallController } from './controllers/wallController';
+import { Server } from 'http';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1517,4 +1518,15 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 	}
 
 	return true;
+}
+
+export function generateLimitMessage(client: IClient, base: number, sup1: number, sup2: number, sup3: number ) {
+	const sup = client.supporterLevel;
+	return [
+	`-------------------`,
+	`base: ${base}${!sup ? ' (*)' : ''}`,
+	`supporter 1: ${sup1}${sup === 1 ? ' (*)' : ''}`,
+	`supporter 2: ${sup2}${sup === 2 ? ' (*)' : ''}`,
+	`supporter 3: ${sup3}${sup === 3 ? ' (*)' : ''}`,
+	].join('\n');
 }

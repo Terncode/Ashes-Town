@@ -17,8 +17,7 @@ import {
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
-	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap, findEntitiesByCords
-} from '../common/worldMap';
+	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
@@ -956,19 +955,6 @@ export class PonyTownGame implements Game {
 			if (BETA && this.editor.selectedEntities.length) {
 				input.disableArrows = true;
 			}
-			// const editableEntities = hasFlag(this.map.flags, MapFlags.EditableEntities);
-			// const editableWalls = hasFlag(this.map.flags, MapFlags.EditableWalls);
-			// const editableTiles = hasFlag(this.map.flags, MapFlags.EditableTiles);
-			// const editableEntitiesFire = hasFlag(this.map.flags, MapFlags.EditableEntitiesFire);
-			// this.showWallPlaceholder = player.hold === toggleWallsTool.type && editableWalls;
-
-			// if (this.highlightEntity) {
-			// 	if (this.highlightEntity.id === 0) {
-			// 		releaseEntity(this.highlightEntity);
-			// 	}
-
-			// 	this.highlightEntity = undefined;
-			// }
 
 			const canWalk = !this.input.isDisableWalking();
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);

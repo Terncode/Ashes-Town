@@ -10,7 +10,7 @@ import { getEntityTypeName, getEntityType, createAnEntity } from '../common/enti
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
@@ -20,6 +20,7 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
+import { transferToRegion } from './regionUtils';
 
 export interface EntityData {
 	type: string;
@@ -77,7 +78,7 @@ export function createServerMap(
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false, canCount, objectsCount: 0,
 
-		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableEntitiesCount: 0};
+		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
 
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
@@ -539,6 +540,24 @@ export function createMinimap(world: World, map: ServerMap) {
 	return new Uint8Array(buffer.buffer);
 }
 
+export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, _time: number) {
+	let region = entity.region;
+
+	if (!region) {
+		console.warn('region does not exist! seeking for correct region!');
+		for (const reg of map.regions) {
+			if (reg.entities.includes(entity)) {
+				region = reg;
+				break;
+			}
+		}
+		throw new Error('Region wasn\'t found');
+	}
+	const newRegion = getRegionGlobal(map, entity.x, entity.y);
+	entity.x = x;
+	entity.y = y;
+	transferToRegion(entity, newRegion, map); // TODO: This works but it's not optimized!
+}
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
@@ -595,8 +614,27 @@ export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[])
 	return undefined;
 }
 
-export function getWallSize(serverMap: ServerMap) {
+export function getWallsCount(serverMap: ServerMap) {
 	const wallController = serverMap.controllers.find(c => c instanceof WallController) as (WallController | undefined);
 	if (wallController) return wallController.count;
 	return undefined;
+}
+
+const clientCoolDown = new Map<IClient, number>();
+
+export function addMapEditCooldown(client: IClient, cont: number, now: number) {
+	//console.log(cont + now, Date.now());
+	clientCoolDown.set(client, cont + now);
+}
+
+export function isMapEditCooled(_client: IClient, _now: number) {
+	return false;
+	//const time = clientCoolDown.get(client);
+	//if (!time) return true;
+	//return time < now;
+}
+
+
+export function clearCoolDowns(client: IClient) {
+	clientCoolDown.delete(client);
 }

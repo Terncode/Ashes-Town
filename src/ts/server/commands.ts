@@ -15,7 +15,7 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing, generateLimitMessage
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, hasFlag } from '../common/utils';
@@ -26,7 +26,7 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, getWallsCount
 } from './serverMap';
 import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK, MAX_GHOSTING, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { PartyService } from './services/party';
@@ -626,21 +626,24 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			if (!editableObjectLimits) {
 				return saySystem(client, 'This map does not have object limtis');
 			} else {
-				const sup = client.supporterLevel;
 				const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
-
-				const objectLimitMessage = [
-					`Object count ${editableEntitiesCount}/${editableObjectLimits}`,
-					`-------------------`,
-					`base: ${base}${!sup ? ' (*)' : ''}`,
-					`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
-					`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
-					`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
-				].join('\n');
-				return saySystem(client, objectLimitMessage);
+				const limits = generateLimitMessage(client, base, supporter1, supporter2, supporter3);
+				return saySystem(client, `Object count ${editableEntitiesCount}/${editableObjectLimits}\n${limits}`);
 			}
 		}),
 
+		command(['walllimits'], '/objectlimits - shows wall limits for the current map', '' , (_, client) => {
+			const getWallLimit = getWallsCount(client.map);
+			if (client.map.editableWallLimits === undefined || getWallLimit === undefined) {
+				return saySystem(client, 'This map does not have wall limtis');
+			} else {
+				const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
+				const limits = generateLimitMessage(client, base, supporter1, supporter2, supporter3);
+				return saySystem(client, `Wall count ${getWallLimit}/${client.map.editableWallLimits}\n${limits}`);
+			}
+		}),
+
+		//objectlimits
 		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');

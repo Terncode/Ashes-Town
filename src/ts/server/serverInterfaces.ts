@@ -7,7 +7,6 @@ import {
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
-import { boolean } from 'yargs';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -354,3 +353,10 @@ export type LogAccountMessage = (accountId: string, message: string) => void;
 export type LogMessage = (message: string) => void;
 
 export type GetSettings = () => GameServerSettings;
+
+export interface ObjectLimits {
+	base: number;
+	supporter1: number;
+	supporter2: number;
+	supporter3: number;
+}

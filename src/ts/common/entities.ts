@@ -1628,17 +1628,11 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 		addWallType(cornerShort.type);
 
 	}
-	if (!spritesHalf || !spritesHalf[0] || !spritesHalf[0].palettes || !spritesHalf[0].palettes[0]) {
-		throw new Error('Missing palette for wall');
-	}
-
-	const defaultHalfPalette = createPalette(spritesHalf[0].palettes![0]);
-
 
 	const that = {
 		wallH, wallHShort, wallV, wallVShort,
 		wallCutL, wallCutR, wallCorners, wallCornersShort,
-		spriteFull, spritesHalf, defaultHalfPalette, containsWallType, type };
+		spriteFull, spritesHalf, containsWallType, type };
 
 	if (walls[type]) {
 		DEVELOPMENT && console.error('Trying to add already existing wall!');
