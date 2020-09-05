@@ -1,9 +1,9 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, MapFlags,
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
+import { removeItem, distance, clamp, randomPoint, includes, fromNow, hasFlag } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -21,7 +21,7 @@ import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminIn
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushReplaceEntityToClient } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, createMapUndo
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, createMapUndoRedo
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -300,6 +300,7 @@ export class World {
 		this.mapSwitchQueue.push({ client, map, x, y });
 
 		client.isSwitchingMap = true;
+		client.mapUndo = undefined;
 		client.pony.vx = 0;
 		client.pony.vy = 0;
 		updateEntity(client.pony, false);
@@ -331,7 +332,17 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
-		client.mapUndo = createMapUndo();
+		if (client.party) {
+			const undoRedoClient = client.party.clients.find(c => c.mapUndo);
+			if (undoRedoClient) {
+				client.mapUndo = undoRedoClient.mapUndo;
+			}
+		} else {
+			if (hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls)) {
+				client.mapUndo = createMapUndoRedo();
+			}
+		}
+
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true);

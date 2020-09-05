@@ -165,13 +165,13 @@ export function createClient(
 	client.positions = [];
 
 
-	client.mapUndo = createMapUndo();
+	client.mapUndo = createMapUndoRedo();
 
 	return client;
 }
-export type MapUndo = ReturnType<typeof createMapUndo>;
+export type MapUndo = ReturnType<typeof createMapUndoRedo>;
 
-export function createMapUndo() {
+export function createMapUndoRedo() {
 	const limit = 50;
 	const undoHistory: HistoryAction[] = [];
 	const redoHistory: HistoryAction[] = [];

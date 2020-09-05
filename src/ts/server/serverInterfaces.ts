@@ -269,7 +269,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// effect timeouts
 	drunkTimeout?: number;
 
-	mapUndo: MapUndo;
+	mapUndo?: MapUndo;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;
