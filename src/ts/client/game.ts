@@ -71,7 +71,7 @@ import {
 import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
-import { WeatherHandler, WEATHER_ENTITIES } from './weather/weatherHandler';
+import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
 
 interface Minimap {
@@ -87,20 +87,10 @@ interface IncompleteSay {
 	time: number;
 }
 
-interface HighlightEntity extends Entity {
-	unavailable?: boolean;
-}
-
 const LOG_POSITION = false;
 const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
 const light = colorToFloatArray(WHITE);
-// const highlightColor = new Float32Array([2, 2, 2, 0.5]);
-// const toggleWallsTool = saw;
-// const removeEntitiesTool = broom;
-// const placeEntitiesTool = hammer;
-// const placeCampfireTool = hammerCampfire;
-// const changeTileTool = shovel;
 
 const numpad = [
 	Key.NUMPAD_0,
@@ -2011,6 +2001,7 @@ export class PonyTownGame implements Game {
 
 	// HOUSE EDITOR
 	get canEditMap() {
+		return true;
 		if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
 			return true;
 		}

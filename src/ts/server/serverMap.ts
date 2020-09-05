@@ -1,7 +1,7 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState
+	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
 } from '../common/interfaces';
 import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
 import { distanceSquaredXY, containsPoint, hasFlag } from '../common/utils';
@@ -10,7 +10,7 @@ import { getEntityTypeName, getEntityType, createAnEntity } from '../common/enti
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
@@ -537,4 +537,66 @@ export function createMinimap(world: World, map: ServerMap) {
 	// context.restore();
 
 	return new Uint8Array(buffer.buffer);
+}
+
+
+export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		if (startX > endX) {
+			let temp = startX;
+			startX = endX;
+			endX = temp;
+		}
+		if (startY > endY) {
+			let temp = startY;
+			startY = endY;
+			endY = temp;
+		}
+
+		if (isXAxis) {
+			endX--;
+		} else {
+			endY--;
+		}
+
+		const wallsHistory: WallsHistory[] = [];
+		for (let y = startY; y <= endY; y++) {
+			for (let x = startX; x <= endX; x++) {
+				const type = wallController.setWall(x, y, isXAxis, wallType);
+				wallsHistory.push({x, y, type, isXAxis});
+			}
+		}
+		return wallsHistory;
+	}
+
+	return undefined;
+}
+
+export function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		const type = wallController.setWall(x, y, isXAxis, wallType);
+		return [{ x, y, type, isXAxis }];
+	}
+	return undefined;
+}
+
+export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		const wallsHistory: WallsHistory[] = [];
+		for (const {x, y, isXAxis, type } of history) {
+			const prevType = wallController.setWall(x, y, isXAxis, type);
+			wallsHistory.push({x, y, isXAxis, type: prevType});
+		}
+		return wallsHistory;
+	}
+	return undefined;
+}
+
+export function getWallSize(serverMap: ServerMap) {
+	const wallController = serverMap.controllers.find(c => c instanceof WallController) as (WallController | undefined);
+	if (wallController) return wallController.count;
+	return undefined;
 }
