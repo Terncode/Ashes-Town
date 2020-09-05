@@ -15,7 +15,7 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, hasFlag } from '../common/utils';
@@ -148,26 +148,6 @@ function shouldNotBeCalled() {
 	throw new Error('Should not be called');
 }
 
-function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boolean, onlyLeader: boolean) {
-	if (map.id === 'house' || map.id === 'house2') {
-		null;
-	} else {
-		saySystem(client, 'Can only be done inside the house');
-		return false;
-	}
-
-	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
-		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before loading or saving again`);
-		return false;
-	}
-
-	if (onlyLeader && client.party && client.party.leader !== client) {
-		saySystem(client, 'Only the party leader can do this');
-		return false;
-	}
-
-	return true;
-}
 
 // function isMapForEditing(map: ServerMap, client: IClient) {
 // 	if (map.id === 'house' || map.id === 'house2') {

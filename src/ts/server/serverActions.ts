@@ -2,21 +2,21 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, CreateEntity, Season, Holiday
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, Season, Holiday
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, EDITOR_DEFINED } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem } from '../common/utils';
-import { banMessage, addToMap } from '../common/adminUtils';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY } from '../common/constants';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC } from '../common/utils';
+import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap, WallsHistory, ServerRegion } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, holdItem } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, isValidMapForEditing } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -26,18 +26,16 @@ import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile, getRegion, setTilesDirty, getRegionGlobal } from '../common/worldMap';
-import { updateRegion, getExpectedRegion, removeFromRegion, transferToRegion } from './regionUtils';
+import { getTile, getRegionGlobal } from '../common/worldMap';
+import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
 import { findEntities } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
-import { isOutsideMap } from '../common/collision';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
-import { WallController } from './controllers/wallController';
 
 // temporarily variables
 const betaClientRate = '10/s';
@@ -51,68 +49,8 @@ const config = {
 };
 
 
-function isClientShadowed(client: IClient) {
-	return client.shadowed;
-}
-
 function mapEditableLimit(editableWallLimits: number, _client: IClient) {
-	//console.log('mapEditableLimit', arguments);
 	return editableWallLimits;
-}
-
-function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
-	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
-		if (startX > endX) {
-			let temp = startX;
-			startX = endX;
-			endX = temp;
-		}
-		if (startY > endY) {
-			let temp = startY;
-			startY = endY;
-			endY = temp;
-		}
-
-		if (isXAxis) {
-			endX--;
-		} else {
-			endY--;
-		}
-
-		const wallsHistory: WallsHistory[] = [];
-		for (let y = startY; y <= endY; y++) {
-			for (let x = startX; x <= endX; x++) {
-				const type = wallController.setWall(x, y, isXAxis, wallType);
-				wallsHistory.push({x, y, type, isXAxis});
-			}
-		}
-		return wallsHistory;
-	}
-
-	return undefined;
-}
-
-function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
-	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
-		const type = wallController.setWall(x, y, isXAxis, wallType);
-		return [{ x, y, type, isXAxis }];
-	}
-	return undefined;
-}
-
-function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
-	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
-		const wallsHistory: WallsHistory[] = [];
-		for (const {x, y, isXAxis, type } of history) {
-			const prevType = wallController.setWall(x, y, isXAxis, type);
-			wallsHistory.push({x, y, isXAxis, type: prevType});
-		}
-		return wallsHistory;
-	}
-	return undefined;
 }
 
 function isEditable(_serverEntity: ServerEntity) {
@@ -120,19 +58,9 @@ function isEditable(_serverEntity: ServerEntity) {
 	return true;
 }
 
-function isOutsideEditableArea(x: number, y: number, map: ServerMap) {
-	return isOutsideMap(x, y, map);
-}
 
 type ITool = {type: number, text: string, textMobile: undefined | string};
 
-function holdTool(client: IClient, tool: ITool) {
-	holdItem(client.pony, tool.type);
-}
-
-function isItemUnlocked(_client: IClient, _entry: CreateEntity): boolean {
-	return true;
-}
 
 function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, _time: number) { // for what is time used for?
 	// If you move entity to different region then simple changing x and y cords is not enough
@@ -194,7 +122,6 @@ interface AddedEntity {
 const enum ObjectPermission {
 	Allowed,
 	Forbidden,
-	Locked,
 }
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
@@ -522,7 +449,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.mapEditingStub();
 	}
 	@Method({ rateLimit: '10/s', serverRateLimit: '20/s',
-		binary: EDITOR_DEFINED ? [Bin.U32, Bin.U16, Bin.U32] : [Bin.U32, Bin.U16] })
+		binary: [Bin.U32, Bin.U16, Bin.U32] })
 	replaceEntity(_entityId: number, _type: number, _flags: ServerFlags) {
 		this.mapEditingStub();
 	}
@@ -534,7 +461,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(type, 'type');
 		this.updateLastAction();
 
-		if (isClientSwitchingMap(this.client))
+		if (this.client.isSwitchingMap)
 			return;
 
 		if (this.map.flags & MapFlags.EditableTiles) {
@@ -770,9 +697,6 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		this.moveFunc(this.client, Date.now(), a, b, c, d, e, this.getSettings());
 	}
-	private isHouseLocked() {
-		return this.map.editingLocked && this.client.party && this.client.party.leader !== this.client;
-	}
 	@Method({ rateLimit: '1/s', binary: [] })
 	leave() {
 		this.client.leaveReason = 'leave';
@@ -973,9 +897,6 @@ function validateBoolean(value: boolean, fieldName: string) {
 	}
 }
 
-function isClientSwitchingMap(client: IClient) {
-	return client.isSwitchingMap;
-}
 
 if (DEVELOPMENT) {
 	/* istanbul ignore next */

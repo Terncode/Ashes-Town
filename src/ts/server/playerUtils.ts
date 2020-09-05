@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds } from './serverMap';
@@ -1330,10 +1330,7 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			switchInventory(client);
 			break;
 		case Action.ToggleTallWalls:
-			const wallController = client.map.controllers.find(c => c instanceof WallController) as WallController | undefined; // TODO: move somewhere else
-			if (wallController) {
-				wallController.toggleTall();
-			}
+			toggleWallMode(client);
 			break;
 		default:
 			if (isExpressionAction(action)) {
@@ -1491,3 +1488,33 @@ export function teleportTo(client: IClient, x: number, y: number) {
 	client.lastTime = 0;
 }
 
+export function toggleWallMode(client: IClient) {
+	if (!isValidMapForEditing(client.map, client, false, true))
+		return;
+
+	const wallController = client.map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+	if (wallController) {
+		wallController.toggleTall();
+	}
+}
+
+export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boolean, onlyLeader: boolean) {
+	if (map.id === 'house' || map.id === 'house2') {
+		null;
+	} else {
+		saySystem(client, 'Can only be done inside the house');
+		return false;
+	}
+
+	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
+		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before modifying the house`);
+		return false;
+	}
+
+	if (onlyLeader && client.party && client.party.leader !== client) {
+		saySystem(client, 'Only the party leader can do this');
+		return false;
+	}
+
+	return true;
+}
