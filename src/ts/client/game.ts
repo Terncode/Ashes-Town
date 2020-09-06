@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, houseTiles, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance
+	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
@@ -574,9 +574,18 @@ export class PonyTownGame implements Game {
 					}
 				});
 				this.input.onPressed(Key.DELETE, this.applied(() => {
-					const entities = this.editor.selectedEntities.map(e => e.id);
-					this.send(server => server.editorAction({ type: 'remove', entities }));
-					this.editor.selectedEntities.length = 0;
+					if (this.editor.editingWayPoints && this.editor.selectedPoints.length) {
+						for (const waypoint of this.editor.wayPoints) {
+							for (const selected of this.editor.selectedPoints) {
+								removeItem(waypoint, selected);
+							}
+						}
+						this.editor.selectedPoints = [];
+					} else {
+						const entities = this.editor.selectedEntities.map(e => e.id);
+						this.send(server => server.editorAction({ type: 'remove', entities }));
+						this.editor.selectedEntities.length = 0;
+					}
 				}));
 
 				[
