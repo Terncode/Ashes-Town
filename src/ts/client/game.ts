@@ -1061,8 +1061,6 @@ export class PonyTownGame implements Game {
 				// 	this.mapEditing.update(now, {x, y});
 				// }
 
-
-
 				// if (BETA && this.editor.draggingEntiti  es) {
 				// 	editorDragEntities(this, hover, input.isPressed(Key.MOUSE_BUTTON2));
 				// }

@@ -106,7 +106,6 @@ export function pickEntity(
 	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
 }
 
-
 function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
 	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
 		return false;
@@ -798,7 +797,7 @@ export function pickAnyPoints(points: Point[][], rect: Rect) {
 		y: toWorldY(rect.y),
 		x: toWorldY(rect.x),
 		w: toWorldY(rect.w)
-	}
+	};
 	const pickedPoints: Point[] = [];
 	for (const point of points) {
 		const selected = point.filter(p =>
