@@ -682,6 +682,12 @@ export class ServerActions implements IServerActions, SocketServer {
 						saySystem(this.client, 'Invalid entity');
 					}
 					break;
+				case 'clone':
+					let entity = createAnEntity(action.typeNumber, 0, action.x, action.y, emptyOptions, mockPaletteManager, this.world);
+					Object.assign(entity, action.props);
+					entity.id = 0;
+					this.world.addEntity(entity, this.map);
+					break;
 				case 'move':
 					for (const { id, x, y } of action.entities) {
 						const entity = this.world.getEntityById(id);

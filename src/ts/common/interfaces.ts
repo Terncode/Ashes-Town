@@ -1340,6 +1340,14 @@ export interface EditorTileAction {
 	size: number;
 }
 
+export interface EditorCloneAction {
+	type: 'clone';
+	x: number;
+	y: number;
+	typeNumber: number;
+	props: any;
+}
+
 export interface EditorPartyAction {
 	type: 'party';
 }
@@ -1350,6 +1358,7 @@ export type EditorAction =
 	EditorRemoveAction |
 	EditorOtherAction |
 	EditorTileAction |
+	EditorCloneAction |
 	EditorPartyAction;
 
 export const enum SelectFlags {

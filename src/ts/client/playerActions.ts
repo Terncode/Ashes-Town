@@ -6,12 +6,13 @@ import {
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType, Rect } from '../common/interfaces';
-import { FLY_DELAY, tileWidth, tileHeight } from '../common/constants';
+import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
-import { pickEntitiesByRect, pickAnyEntities, getMapHeightAt } from '../common/worldMap';
+import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
 import { hammer, shovel } from '../common/entities';
+import { getEntityNameFromType } from '../components/services/model';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -219,8 +220,12 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const yh = rect.y + rect.h;
 
 	game.apply(() => {
-		const entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
-		if (ctrl && !shift) {
+		let entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		if (!ctrl && !shift) {
+			if (!entities.length) {
+				entities = pickAnyEntities(game.map, rect);
+			}
+
 			game.editor.selectedEntities = entities;
 			return;
 		}
@@ -276,6 +281,24 @@ export function editorSelectWaypointsPaths(game: PonyTownGame, rect: Rect) {
 	game.editor.selectedPoints = selectedPoints;
 }
 
+export function editorCloneEntities(game: PonyTownGame) {
+	for (const entity of game.editor.selectedEntities) {
+		const server = game.socket!.server;
+		const clone: any = {};
+
+		for (const [key, prop] of Object.entries(entity)) {
+				if (key === 'type' || key === 'x' || key === 'y' || key === 'id') continue;
+				if (typeof prop !== 'function') {
+					clone[key] = prop;
+				}
+		}
+		console.log(clone)
+		game.send(s => {
+			s.editorAction({ type: 'clone', typeNumber: entity.type, x: entity.x, y: entity.y, props: clone});
+		})
+		console.log(`${entity.type} ${entity.x.toFixed(2)}, ${entity.y.toFixed(2)}`);
+	}
+}
 
 export function editorDragPoints(game: PonyTownGame, hover: Point, buttonPressed: boolean) {
 	if (buttonPressed) {
@@ -288,10 +311,6 @@ export function editorDragPoints(game: PonyTownGame, hover: Point, buttonPressed
 		});
 	} else {
 		game.apply(() => game.editor.draggingEntities = false);
-		// game.send(server => server.editorAction({
-		// 	type: 'move',
-		// 	entities: game.editor.selectedEntities.map(({ id, x, y }) => ({ id, x, y })),
-		// }));
 	}
 }
 
