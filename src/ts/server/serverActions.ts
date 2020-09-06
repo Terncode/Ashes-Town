@@ -20,15 +20,15 @@ import { createCharacterState, interactWith, useHeldItem, setEntityExpression, g
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient } from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient} from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile, getRegionGlobal } from '../common/worldMap';
-import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
-import { findEntities, clearCoolDowns } from './serverMap';
+import { getTile} from '../common/worldMap';
+import { updateRegion, getExpectedRegion} from './regionUtils';
+import { findEntities, clearCoolDown } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
@@ -161,7 +161,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.world.removeEntityFromSomeMap(placedEntity);
 			}
 		}
-		clearCoolDowns(this.client);
+		clearCoolDown(this.client);
 		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();

@@ -623,18 +623,15 @@ export function getWallsCount(serverMap: ServerMap) {
 const clientCoolDown = new Map<IClient, number>();
 
 export function addMapEditCooldown(client: IClient, cont: number, now: number) {
-	//console.log(cont + now, Date.now());
 	clientCoolDown.set(client, cont + now);
 }
 
-export function isMapEditCooled(_client: IClient, _now: number) {
-	return false;
-	//const time = clientCoolDown.get(client);
-	//if (!time) return true;
-	//return time < now;
+export function isMapEditCooled(client: IClient, now: number) {
+	const time = clientCoolDown.get(client);
+	if (!time) return false;
+	return time > now;
 }
 
-
-export function clearCoolDowns(client: IClient) {
+export function clearCoolDown(client: IClient) {
 	clientCoolDown.delete(client);
 }
