@@ -107,12 +107,6 @@ export function pickEntity(
 }
 
 
-function pickEntityReverse(
-	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
-): boolean {
-	return pickEntity(entity, point, ignorePonies, pickHidden, pickEditable, flag);
-}
-
 function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
 	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
 		return false;
@@ -814,12 +808,7 @@ export function pickAnyPoints(points: Point[][], rect: Rect) {
 	return pickedPoints;
 }
 
-export function setVariant(entities: Entity[] | Entity, map: WorldMap, waterMap: boolean) {
-	//console.log(entities, map, waterMap);
-}
-
-
-export function isFullyInWater(map: WorldMap, entity: Entity, dunno: boolean) {
+export function isFullyInWater(map: WorldMap, entity: Entity, _dunno: boolean) { // TODO: Figure out third arg
 	const bounds = getAnyBounds(entity);
 
 	if (!bounds || true) {

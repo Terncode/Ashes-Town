@@ -4,7 +4,6 @@ import { World } from '../world';
 import { tileHeight } from '../../common/constants';
 import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces';
 import { walls, Walls } from '../../common/entities';
-import { array } from '../../common/utils';
 
 interface WallEntities {
 	wallHShort: CreateEntityMethod;
@@ -82,7 +81,7 @@ export class WallController implements Controller {
 				this.world.removeEntity(entity, this.map);
 			}
 			walls.delete(hash);
-			this.updateCorners(x, y, wallType);
+			this.updateCorners(x, y);
 			return false;
 		}
 		const wallsObject = this.getWalls(wallType);
@@ -105,7 +104,7 @@ export class WallController implements Controller {
 			result = true;
 		}
 
-		this.updateCorners(x, y, wallType);
+		this.updateCorners(x, y);
 		return result;
 	}
 
@@ -254,7 +253,7 @@ export class WallController implements Controller {
 			this.world.removeEntity(entity, this.map);
 			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
 			this.hWalls.set(hash, replaced);
-			this.updateCorners(x, y, wallsObject.type);
+			this.updateCorners(x, y);
 		});
 		this.vWalls.forEach((entity, hash) => {
 			const wallsObject = walls.find(e => e && e.containsWallType(entity.type));
@@ -265,12 +264,12 @@ export class WallController implements Controller {
 			this.world.removeEntity(entity, this.map);
 			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
 			this.vWalls.set(hash, replaced);
-			this.updateCorners(x, y, wallsObject.type);
+			this.updateCorners(x, y);
 		});
 
 	}
 
-	isTall(x: number, y: number) {
+	isTall(_x: number, _y: number) {
 		return this.tall;
 	}
 
@@ -281,7 +280,7 @@ export class WallController implements Controller {
 		return (y <= this.top || this.isTall(x, y)) ? wallH : (x === 0 ? wallCutL : (x === (this.width - 2) ? wallCutR : wallHShort));
 	}
 
-	private updateCorners(x: number, y: number, fallback: WallType) {
+	private updateCorners(x: number, y: number) {
 		this.updateCorner(x, y);
 		this.updateCorner(x + 1, y);
 		this.updateCorner(x, y + 1);

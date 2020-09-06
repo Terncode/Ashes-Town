@@ -12,7 +12,6 @@ import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
 import { hammer, shovel } from '../common/entities';
-import { getEntityNameFromType } from '../components/services/model';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -283,7 +282,6 @@ export function editorSelectWaypointsPaths(game: PonyTownGame, rect: Rect) {
 
 export function editorCloneEntities(game: PonyTownGame) {
 	for (const entity of game.editor.selectedEntities) {
-		const server = game.socket!.server;
 		const clone: any = {};
 
 		for (const [key, prop] of Object.entries(entity)) {
@@ -292,10 +290,9 @@ export function editorCloneEntities(game: PonyTownGame) {
 					clone[key] = prop;
 				}
 		}
-		console.log(clone)
 		game.send(s => {
 			s.editorAction({ type: 'clone', typeNumber: entity.type, x: entity.x, y: entity.y, props: clone});
-		})
+		});
 		console.log(`${entity.type} ${entity.x.toFixed(2)}, ${entity.y.toFixed(2)}`);
 	}
 }
