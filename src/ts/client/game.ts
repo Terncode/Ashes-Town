@@ -86,6 +86,10 @@ interface IncompleteSay {
 	time: number;
 }
 
+interface PointDrag extends Point {
+	draggingStart?: Point;
+}
+
 const LOG_POSITION = false;
 const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
@@ -176,8 +180,8 @@ export class PonyTownGame implements Game {
 		selectedEntities: [] as Entity[],
 		customLight: false,
 		lightColor: 'ffffff',
-		selectedPoints: [] as Point[],
-		wayPoints: [[]] as Point[][],
+		selectedPoints: [] as PointDrag[],
+		wayPoints: [[]] as PointDrag[][],
 		editingWayPoints: false,
 		flags: 0 as ServerFlags,
 	};

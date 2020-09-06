@@ -261,3 +261,42 @@ export function editorMoveEntities(game: PonyTownGame, hover: Point) {
 	game.editor.draggingStart = hover;
 	game.editor.selectedEntities.forEach(e => e.draggingStart = point(e.x, e.y));
 }
+
+export function editorSelectWaypointsPaths(game: PonyTownGame, rect: Rect) {
+	const x = rect.x;
+	const y = rect.y;
+	const xw = rect.x + rect.w;
+	const yh = rect.y + rect.h;
+
+	const selectedPoints: Point[] = [];
+	for (const point of game.editor.wayPoints) {
+		const selected = point.filter(p => p.x > x && p.y > y && p.x < xw && p.y < yh);
+		selected.forEach(p => selectedPoints.push(p));
+	}
+	game.editor.selectedPoints = selectedPoints;
+}
+
+
+export function editorDragPoints(game: PonyTownGame, hover: Point, buttonPressed: boolean) {
+	if (buttonPressed) {
+		const dx = hover.x - game.editor.draggingStart.x;
+		const dy = hover.y - game.editor.draggingStart.y;
+
+		game.editor.selectedPoints.forEach(e => {
+			e.x = parseFloat(roundPositionX(e.draggingStart!.x + dx).toFixed(2));
+			e.y = parseFloat(roundPositionY(e.draggingStart!.y + dy).toFixed(2));
+		});
+	} else {
+		game.apply(() => game.editor.draggingEntities = false);
+		// game.send(server => server.editorAction({
+		// 	type: 'move',
+		// 	entities: game.editor.selectedEntities.map(({ id, x, y }) => ({ id, x, y })),
+		// }));
+	}
+}
+
+export function editorMovePoints(game: PonyTownGame, hover: Point) {
+	game.editor.draggingEntities = true;
+	game.editor.draggingStart = hover;
+	game.editor.selectedPoints.forEach(e => e.draggingStart = point(e.x, e.y));
+}

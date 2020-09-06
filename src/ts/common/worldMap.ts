@@ -11,8 +11,8 @@ import {
 import { splash } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInWater, isInIce, waterHeight } from '../client/tileUtils';
-import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
+import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/tileUtils';
+import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
 import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT, tileWidth, tileHeight } from './constants';
@@ -60,7 +60,6 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		maxRegionY: 0,
 		state,
 		editableArea,
-		wayPoints: []
 	};
 
 	updateMinMaxRegion(map);
@@ -797,6 +796,22 @@ export function getRegionBounds(region: Region) {
 	const yMin = region.y * REGION_SIZE;
 	const yMax = yMin + REGION_SIZE;
 	return {xMin, xMax, yMin, yMax};
+}
+
+export function pickAnyPoints(points: Point[][], rect: Rect) {
+	const worldRect = {
+		h: toWorldY(rect.h),
+		y: toWorldY(rect.y),
+		x: toWorldY(rect.x),
+		w: toWorldY(rect.w)
+	}
+	const pickedPoints: Point[] = [];
+	for (const point of points) {
+		const selected = point.filter(p =>
+			p.x > worldRect.x && p.x < worldRect.x + worldRect.w && p.y > worldRect.y && p.y < worldRect.y + worldRect.h);
+		selected.forEach(p => pickedPoints.push(p));
+	}
+	return pickedPoints;
 }
 
 export function setVariant(entities: Entity[] | Entity, map: WorldMap, waterMap: boolean) {

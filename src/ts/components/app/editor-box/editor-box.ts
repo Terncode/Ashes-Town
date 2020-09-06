@@ -7,6 +7,7 @@ import { Model, getEntityNameFromType, getEntityNames } from '../../services/mod
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames } from '../../../common/interfaces';
+import { Point } from '../../../tools/types';
 
 @Component({
 	selector: 'editor-box',
@@ -91,6 +92,23 @@ export class EditorBox {
 	set editingWayPoints(value) {
 		this.game.editor.editingWayPoints = value;
 	}
+	get hasEntitiesWayPoints() {
+		return this.editor.selectedPoints.length > 0;
+	}
+	get selectedWayPoints() {
+		const selected: Point[][] = [];
+		for (const points of this.game.editor.wayPoints) {
+			if (!selected.includes(points)) {
+				for (const selectedPoints of this.game.editor.selectedPoints) {
+					if (points.includes(selectedPoints)) {
+						selected.push(points);
+						break;
+					}
+				}
+			}
+		}
+		return selected;
+	}
 
 	get shadowOpacity() {
 		return getAlpha(this.game.shadowColor);
@@ -167,6 +185,10 @@ export class EditorBox {
 			entities: [{ id, x, y }],
 		}));
 	}
+	isWayPointSelected(point: Point) {
+		return this.game.editor.selectedPoints.includes(point);
+	}
+
 	editorClear() {
 		this.game.send(server => server.editorAction({ type: 'clear' }));
 	}
@@ -188,7 +210,6 @@ export class EditorBox {
 	toggleSelecting() {
 		this.selectingEntities = !this.selectingEntities;
 		this.editingWayPoints = false;
-		this.game.editor.wayPoints = [[]];
 
 		if (!this.selectingEntities) {
 			this.editor.selectedEntities.length = 0;
@@ -196,21 +217,17 @@ export class EditorBox {
 	}
 	toggleWapPoints() {
 		this.editingWayPoints = !this.editingWayPoints;
-		if (this.editingWayPoints) {
-			this.game.send(async s => {
-				this.game.editor.wayPoints = await s.changeWayPoints(this.game.editor.wayPoints);
-			});
-		} else {
-			this.game.editor.wayPoints = [[]];
-		}
-
 		this.selectingEntities = false;
-		if (!this.selectingEntities) {
-			this.editor.selectedEntities.length = 0;
+
+		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
+			this.game.send(async s => {
+				this.game.editor.wayPoints = await s.changeWayPoints();
+			});
+		}
+		if (this.editor.selectedPoints.length) {
+			this.editor.selectedPoints.length = 0;
 		}
 	}
-
-
 	listEntities() {
 		this.game.send(server => server.editorAction({ type: 'list' }));
 	}
@@ -221,6 +238,10 @@ export class EditorBox {
 	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);
+	}
+	generatePaths(points: Point[]) {
+		const stringified = points.map(p => `	point(${p.x}, ${p.y}),`).join('\n');
+		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
 		(this.game.debug as any)[field] = !this.isShow(field);

@@ -20,14 +20,14 @@ import { createCharacterState, interactWith, useHeldItem, setEntityExpression, g
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, setWayPoints, getWayPoints} from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints } from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile} from '../common/worldMap';
-import { updateRegion, getExpectedRegion} from './regionUtils';
+import { getTile } from '../common/worldMap';
+import { updateRegion, getExpectedRegion } from './regionUtils';
 import { findEntities, clearCoolDown } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
@@ -589,13 +589,10 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	@Method({ promise: true, rateLimit: '5/s', binary: [Bin.Obj] })
-	async changeWayPoints(points: Point[][]) {
+	async changeWayPoints() {
 		if (!this.client.isMod) {
 			this.client.reporter.danger('Client tried to change with lack of permissions');
 			return [[]];
-		}
-		if (points && points.length) {
-			setWayPoints(this.map, points);
 		}
 		return getWayPoints(this.map);
 	}
