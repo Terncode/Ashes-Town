@@ -60,7 +60,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		maxRegionY: 0,
 		state,
 		editableArea,
-		bunnyPaths: []
+		wayPoints: []
 	};
 
 	updateMinMaxRegion(map);

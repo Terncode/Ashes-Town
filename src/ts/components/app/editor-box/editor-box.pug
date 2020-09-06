@@ -89,6 +89,10 @@
 		button.btn.btn-sm.btn-default.ml-1(
 			[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
 			fa-icon([icon]="selectIcon")
+	
+		button.btn.btn-sm.btn-default.ml-1(
+			[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit way points")
+			fa-icon([icon]="wayPointsIcon")
 
 		.dropdown.ml-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)

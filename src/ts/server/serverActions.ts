@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, Season, Holiday
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, Season, Holiday, Point
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY } from '../common/constants';
@@ -20,7 +20,7 @@ import { createCharacterState, interactWith, useHeldItem, setEntityExpression, g
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient} from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, setWayPoints, getWayPoints} from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
@@ -587,6 +587,17 @@ export class ServerActions implements IServerActions, SocketServer {
 				updateEntityPlayerState(friend, this.client.pony);
 			}
 		}
+	}
+	@Method({ promise: true, rateLimit: '5/s', binary: [Bin.Obj] })
+	async changeWayPoints(points: Point[][]) {
+		if (!this.client.isMod) {
+			this.client.reporter.danger('Client tried to change with lack of permissions');
+			return [[]];
+		}
+		if (points && points.length) {
+			setWayPoints(this.map, points);
+		}
+		return getWayPoints(this.map);
 	}
 	@Method({ binary: [Bin.U16] })
 	acceptNotification(id: number) {

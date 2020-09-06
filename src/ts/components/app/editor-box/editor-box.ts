@@ -1,6 +1,6 @@
 import { Component, NgZone } from '@angular/core';
 import { uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames } from '../../services/model';
@@ -20,6 +20,7 @@ export class EditorBox {
 	readonly deleteIcon = faTrash;
 	readonly checkIcon = faCheck;
 	readonly emptyIcon = emptyIcon;
+	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
 	readonly editorEntities: string[];
@@ -84,6 +85,13 @@ export class EditorBox {
 	set selectingEntities(value) {
 		this.game.editor.selectingEntities = value;
 	}
+	get editingWayPoints() {
+		return this.game.editor.editingWayPoints;
+	}
+	set editingWayPoints(value) {
+		this.game.editor.editingWayPoints = value;
+	}
+
 	get shadowOpacity() {
 		return getAlpha(this.game.shadowColor);
 	}
@@ -179,11 +187,30 @@ export class EditorBox {
 	}
 	toggleSelecting() {
 		this.selectingEntities = !this.selectingEntities;
+		this.editingWayPoints = false;
+		this.game.editor.wayPoints = [[]];
 
 		if (!this.selectingEntities) {
 			this.editor.selectedEntities.length = 0;
 		}
 	}
+	toggleWapPoints() {
+		this.editingWayPoints = !this.editingWayPoints;
+		if (this.editingWayPoints) {
+			this.game.send(async s => {
+				this.game.editor.wayPoints = await s.changeWayPoints(this.game.editor.wayPoints);
+			});
+		} else {
+			this.game.editor.wayPoints = [[]];
+		}
+
+		this.selectingEntities = false;
+		if (!this.selectingEntities) {
+			this.editor.selectedEntities.length = 0;
+		}
+	}
+
+
 	listEntities() {
 		this.game.send(server => server.editorAction({ type: 'list' }));
 	}

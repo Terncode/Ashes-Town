@@ -1140,7 +1140,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	maxRegionY: number;
 	state: MapState;
 	editableArea?: Rect;
-	bunnyPaths: Path[][];
+	wayPoints: Path[][];
 }
 
 export interface Path {
@@ -1377,6 +1377,7 @@ export interface IServerActions {
 	otherAction(entityId: number, action: ModAction, param: number): Promise<void>;
 	setNote(entityId: number, text: string): Promise<void>;
 	saveSettings(settings: AccountSettings): void;
+	changeWayPoints(wayPoints: Point[][]): Promise<Point[][]>;
 	acceptNotification(id: number): void;
 	rejectNotification(id: number): void;
 	getPonies(ids: number[]): void;

@@ -280,6 +280,7 @@ export function createBunny(waypoints: Point[]) {
 		const { x, y } = waypoints[waypoint];
 
 		const entity = entities.bunny(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const bunnySpeed = 2;
 
 		let sleepUntil = 0;
@@ -371,6 +372,7 @@ export function createBloatSprite(waypoints: Point[]) {
 		const { x, y } = waypoints[waypoint];
 
 		const entity = entities.bloatSprite(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const spriteSpeed = 2;
 
 		let sleepUntil = 0;
@@ -449,6 +451,7 @@ export function createRadroach(waypoints: Point[]) {
 	const createRadroachAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.radroach(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const roachSpeed = 2;
 
 		let sleepUntil = 0;
@@ -538,6 +541,7 @@ export function createstableKitty(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKitty(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
 //		const stableKittySpeedRun = 2;
 
@@ -627,6 +631,7 @@ export function createstableKittyXmas(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKittyXmas(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
 //		const stableKittySpeedRun = 2;
 
@@ -716,6 +721,7 @@ export function createDogBright(waypoints: Point[]) {
 	const createDogBrightAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.dogBright(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const dog1SpeedWalk = 1.2;
 
 		let sleepUntil = 0;

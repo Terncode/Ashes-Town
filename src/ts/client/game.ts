@@ -177,7 +177,8 @@ export class PonyTownGame implements Game {
 		customLight: false,
 		lightColor: 'ffffff',
 		selectedPoints: [] as Point[],
-		editingBunnies: false,
+		wayPoints: [[]] as Point[][],
+		editingWayPoints: false,
 		flags: 0 as ServerFlags,
 	};
 	incompleteSays: IncompleteSay[] = [];
