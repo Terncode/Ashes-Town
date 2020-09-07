@@ -1085,7 +1085,7 @@ export const editableWallsHouse = [
 ];
 export const editableWallsEditor = [
 	{ type: WallType.Wood, name: 'Wood', },
-	// { type: WallType.Metal, name: 'Metal' }, // unfinished
+	{ type: WallType.Metal, name: 'Metal' }, // unfinished
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },

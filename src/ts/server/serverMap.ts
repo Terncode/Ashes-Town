@@ -17,10 +17,10 @@ import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from 
 import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { setEntityName } from './entityUtils';
+import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
-import { transferToRegion } from './regionUtils';
+import { updateRegion, getExpectedRegion } from './regionUtils';
 
 export interface EntityData {
 	type: string;
@@ -540,23 +540,12 @@ export function createMinimap(world: World, map: ServerMap) {
 	return new Uint8Array(buffer.buffer);
 }
 
-export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap, _time: number) {
-	let region = entity.region;
-
-	if (!region) {
-		console.warn('region does not exist! seeking for correct region!');
-		for (const reg of map.regions) {
-			if (reg.entities.includes(entity)) {
-				region = reg;
-				break;
-			}
-		}
-		throw new Error('Region wasn\'t found');
-	}
-	const newRegion = getRegionGlobal(map, entity.x, entity.y);
+export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap) {
 	entity.x = x;
 	entity.y = y;
-	transferToRegion(entity, newRegion, map); // TODO: This works but it's not optimized!
+	updateEntity(entity, false);
+	updateRegion(entity, map);
+	getExpectedRegion(entity, map).colliderDirty = true;
 }
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
