@@ -187,7 +187,7 @@ const addStableDoor = (x: number, y: number) => {
 			remove(light2);
 			remove(bottom);
 			add(bottomTransp);	
-			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
+			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
 			add(terminalOff);
 			remove(terminalOn);
 			setEntityAnimation(door, stableDoorAnimation.Closed);

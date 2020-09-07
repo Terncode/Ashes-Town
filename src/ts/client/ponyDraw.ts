@@ -253,7 +253,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(9, 0, [0x8f5950ff, 0x4f4746ff, 0x191919ff, 0xb53622ff]), //
 		set(10, 0, [0xc66b35ff, 0x777473ff, 0x6c5450ff, 0xa13228ff]), //
 		set(11, 0, [0x5d5341ff, 0x444544ff, 0x131313ff]), //
-		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff]), //
+		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff, 0x4aa600ff]), //
 		set(13, 0, [0x432011ff, 0x595959ff, 0x0f0f0fff]), //
 		set(14, 0, [0x414b50ff, 0x3e5055ff, 0x616871ff, 0x666158ff]), // kakasnikov
 		set(15, 0, [0x7f5f4aff, 0x4d4d4dff, 0x171717ff, 0x1e1f21ff]), // genrenad lananca

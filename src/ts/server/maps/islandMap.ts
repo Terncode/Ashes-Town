@@ -71,9 +71,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.mmRoofMiddle(x + 1.09375, y + 0.542));
 		add(entities.mmTruba(x + 0.34375, y + 1));
 		//add(entities.mmDoor(x + 3.28125, y + 0.042));
-		add(entities.mmWindow(x + 1.09375, y + 0.042));
-		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
-		add(entities.mmVines1(x + 5.65625, y + 0.042));
+		add(entities.mmWindow(x + 1.09375, y));
+		add(entities.mmWindowBroken(x + 1.1875, y));
+		add(entities.mmVines1(x + 5.65625, y));
 		add(entities.mmVines2Tall(x + 0.78125, y + 0.209));
 		add(entities.lanternOn(130.46875, 15.25));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));

@@ -81,7 +81,7 @@ export function createStable2Map(world: World): ServerMap {
 			if (lightDelay < 0) {
 				remove(light);
 				remove(light2);
-				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
+			//	setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAoff);
 			//	remove(terminalOn);
 				setEntityAnimation(entity, stableDoorAnimation.Closed);
 				lightDelay = 9999;

@@ -327,7 +327,7 @@ export function createBunny(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {
@@ -406,7 +406,7 @@ export function createBloatSprite(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {
@@ -493,7 +493,7 @@ export function createRadroach(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {
@@ -583,7 +583,7 @@ export function createstableKitty(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {
@@ -672,7 +672,7 @@ export function createstableKittyXmas(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {
@@ -757,7 +757,7 @@ export function createDogBright(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (DEVELOPMENT && waypoints.length) {
+	if (false && DEVELOPMENT && waypoints.length) {
 		const step = 0.15;
 		const routePoles: ServerEntity[] = [];
 		const vecTo = function(from: Point, to: Point): vec2 {

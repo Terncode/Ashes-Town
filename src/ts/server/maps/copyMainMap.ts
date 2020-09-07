@@ -24,7 +24,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth } from '../../common/constants';
+import { tileHeight } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -361,8 +361,9 @@ const addNPCRobot = (x: number, y: number) => {
 };
 addNPCRobot(52, 30);
 
-add(createSign(46, 22, 'Test area #1', (_, client) => goToMap(world, client, 'copyMainMap', 'testarea1'), entities.signDebug));
-add(createSign(47, 22, 'Test area #2', (_, client) => goToMap(world, client, 'copyMainMap', 'testarea2'), entities.signDebug));
+
+add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
+add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
 add(createSign(48, 22, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
 add(entities.flare1 (46, 22.25));
 
@@ -1061,8 +1062,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	cliffSESection(109, 4, 2);
 	cliffRightWithTrim(110, 3, 4);
 
-	const plankWidth = 78 / tileWidth;
-	const plankHeight = 12 / tileHeight;
 
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
@@ -1177,36 +1176,10 @@ add(entities.terminal2wall(61, 39));
 	add(entities.collider3x1(110, 39));
 
 	// pier
-	const pierX = 0;
-	const pierY = 8 / tileHeight;
-
-	add(createSignWithText(pierX + 8.5, pierY + 71.1, 'Party Island',
+	add(createSignWithText(25.90625, 83.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
-	add(entities.triggerBoat(7.5, 70)).trigger = (_, client) => goToMap(world, client, 'island');
 
-	addEntities(entities.fullBoat(7, 69.66));
-	add(entities.pierLeg(pierX + 10, pierY + 72.6));
-	add(entities.pierLeg(pierX + 11.9, pierY + 72.6));
-	add(entities.pierLeg(pierX + 5, pierY + 74.6));
-	add(entities.pierLeg(pierX + 6.9, pierY + 74.6));
-	add(entities.pierLeg(pierX + 8.8, pierY + 74.6));
-	const plankOffsets = [0, -1, 0, -2, -1, -1, 0, -2, -1].map(x => x / tileWidth);
-
-	for (let y = 0; y < 9; y++) {
-		const maxX = y < 5 ? ((y % 2) ? 5 : 4) : ((y % 2) ? 3 : 2);
-		const baseX = pierX + 4.5 + ((y % 2) ? 0 : (plankWidth / 2)) + plankOffsets[y];
-		const baseY = pierY + 71 - (9 / tileHeight);
-
-		for (let x = 0; x < maxX; x++) {
-			if ((x === 0 && (y % 2)) || (x === (maxX - 1) && (y % 2))) {
-				const ox = x === 0 ? (18 / tileWidth) : (-18 / tileWidth);
-				add(shortPlank()(baseX + ox + x * plankWidth, baseY + y * plankHeight));
-			} else {
-				add(plank()(baseX + x * plankWidth, baseY + y * plankHeight));
-			}
-		}
-	}
 
 	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
@@ -1353,14 +1326,6 @@ add(entities.terminal2wall(61, 39));
 	add(entities.treeStump1(158.03, 110.12));
 	add(entities.treeStump1(158.75, 112.91));
 	add(entities.treeStump2(157.00, 111.50));
-
-	// sea
-	add(entities.waterRock1(3.78, 61.96));
-	add(entities.waterRock1(12.53, 75.88));
-	add(entities.waterRock1(9.38, 80.50));
-	add(entities.waterRock11(9.47, 66.88));
-	add(entities.waterRock11(12.28, 70.71));
-	add(entities.waterRock11(7.00, 91.25));
 
 	// river
 	add(entities.waterRock1(114.06, 1.96));
@@ -1701,12 +1666,8 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.pipebomb (41, 70)).interact = give(entities.pipebomb.type);
 	add(entities.spear (38, 71.5)).interact = give(entities.spear.type);
 
-	add(entities.stablelamp(42, 80));
+	add(entities.stablelamp(48, 80));
 
-	add(entities.ducttape(27, 75)).interact = give(entities.ducttape.type);
-	add(entities.ducttapeTall1(28.5625, 75)).interact = give(entities.ducttape.type);
-	add(entities.stellar1metal(28.5, 75));
-	add(entities.bucketwater(30, 75));
 	add(entities.pistol9mm(99, 48)).interact = give(entities.pistol9mm.type);
 	add(entities.smg9mm(100, 48)).interact = give(entities.smg9mm.type);
 	add(entities.pistol10mm(101, 48)).interact = give(entities.pistol9mm.type);
@@ -2049,8 +2010,143 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	};
 	woodenbridge(48, 43.25);
 
+	add(entities.stableWorkbench (31, 70));
+	add(entities.clothesrack1 (35, 70));
+	add(entities.chems (39, 70));
+
+	//inside
+	add(entities.caveEPlanks1 (40, 80.875));
+	add(entities.caveEPlanks2 (40, 84));
+	add(entities.caveEDoors (40.15625, 83.5));
+	add(entities.caveEDoorRight (42.34375, 83.84));
+	add(entities.caveEShadInside (40.1875, 83.875));
+
+	add(entities.caveEDoor (43.625, 82.875));
+
+	//x
+	add(entities.caveEX (40.1875, 84));
+
+	//xBack
+	add(entities.caveEShadX (40.1875, 81));
+	add(entities.caveEX (40.1875, 81));
+
+	//bars
+	add(entities.caveEBar1 (39.90625, 84.25));
+	add(entities.caveEBar2 (39.90625, 84.25));
+	add(entities.caveEbarBot (39.90625, 84.25));
+	add(entities.caveEFade1 (39.90625, 84.25));
+
+	add(entities.caveEBar1 (42.4375, 84.25));
+	add(entities.caveEBar2 (42.4375, 84.25));
+	add(entities.caveEbarBot (42.4375, 84.25));
+	add(entities.caveEFade1 (42.4375, 84.25));
+
+	//barsBack
+	add(entities.caveEBar1 (39.90625, 81.25));
+	add(entities.caveEBar2 (39.90625, 81.25));
+	add(entities.caveEShadBar1 (39.90625, 81.25));
+	add(entities.caveEShadBar2 (39.90625, 81.25));
+	add(entities.caveEbarBot (39.90625, 81.25));
+	add(entities.caveEFade2 (39.90625, 81.25));
+
+	add(entities.caveEBar1 (42.4375, 81.25));
+	add(entities.caveEBar2 (42.4375, 81.25));
+	add(entities.caveEShadBar1 (42.4375, 81.25));
+	add(entities.caveEShadBar2 (42.4375, 81.25));
+	add(entities.caveEbarBot (42.4375, 81.25));
+	add(entities.caveEFade2 (42.4375, 81.25));
+
+	//colliders
+	add(entities.collider1x1NW(40.53125, 83.25));
+	add(entities.collider1x3nofly (39.28125, 81.375));
+	add(entities.collider1x3nofly (41.8125, 81.375));
+	add(entities.collider1x3nofly (42.375, 81.375));
+	add(entities.collider4x1nofly (39.28125, 81.375));
+	add(entities.collider3x2nofly (39.78125, 81.625));
+	add(entities.ladderInteractible (41.5, 82.875));
 
 
+	add(entities.target1(33, 75));
+	add(entities.target2(35, 75));
+	add(entities.target3(37, 75));
+	add(entities.movecart(33, 78));
+	add(entities.movecart(37, 78));
+	add(entities.movecartBlood(37, 78));
+	add(entities.stake1(26, 78));
+	add(entities.stakeBarbed(26, 78));
+	add(entities.stake1(28, 78));
+	add(entities.stakeBarbed(28, 78));
+	add(entities.stake1(30, 78));
+
+	add(entities.collider3x05(25.5, 77.75));
+	add(entities.collider3x05(27.75, 77.75));
+
+	const pierBridge = (x: number, y: number, pier: boolean)  => {
+	const jjj = 0.2916666669;
+	add(entities.pierPlanks1(x, y));
+	add(entities.pierPlanks2(x, y + jjj*1));
+	add(entities.pierPlanks2(x, y + jjj*2));
+	add(entities.pierPlanks3(x, y + jjj*3));
+	add(entities.pierPlanks1(x, y + jjj*4));
+	add(entities.pierPlanks4(x, y + jjj*5));
+	add(entities.pierPlanks2(x, y + jjj*6));
+	add(entities.pierPlanks3(x, y + jjj*7));
+	add(entities.pierPlanks4(x, y + jjj*8));
+	add(entities.pierPlanks1(x, y + jjj*9));
+	add(entities.pierPlanks4(x, y + jjj*10));
+	add(entities.pierPlanks3(x, y + jjj*11));
+	add(entities.pierPlanks3(x, y + jjj*12));
+	add(entities.pierPlanks2(x, y + jjj*13));
+	add(entities.pierPlanks3(x, y + jjj*14));
+	add(entities.pierPlanks4(x, y + jjj*15));
+	add(entities.pierPlanks1(x, y + jjj*16));
+	add(entities.pierPlanks1(x, y + jjj*17));
+	add(entities.pierPlanks3(x, y + jjj*18));
+	add(entities.pierPlanks4(x, y + jjj*19));
+	add(entities.pierPlanks1(x, y + jjj*20));
+
+	add(entities.pierAnchor(x + 0.1875, y + 3.75));
+	add(entities.pierAnchor(x + 2.4375, y + 3.75));
+	add(entities.pierAnchor(x + 0.1875, y + 6.125));
+	add(entities.pierAnchor(x + 2.4375, y + 6.125));
+
+	add(entities.collider1x3(x - 0.90625, y + 0.375));
+	add(entities.collider1x3(x - 0.90625, y + 3));
+	add(entities.collider1x3(x - 0.4375, y + 0.375));
+	add(entities.collider1x3(x - 0.4375, y + 3));
+
+	add(entities.collider1x3(x + 2.5625, y + 0.375));
+	add(entities.collider1x3(x + 2.5625, y + 3));
+	add(entities.collider1x3(x + 2.96875, y + 0.375));
+	add(entities.collider1x3(x + 2.96875, y + 3));
+
+	if (pier) {
+		add(entities.pierPier(x - 0.0625, y + 6.125));
+		add(entities.pierWake(x + 0.25, y + 6.125));
+		add(entities.pierWake(x + 2.90625, y + 6.125));
+		}
+	}
+	pierBridge(14.40625, 83.375, true);
+	pierBridge(22.4375, 83.375, false);
+
+	add(entities.triggerBoat(23.96875, 90.875)).trigger = (_, client) => goToMap(world, client, 'island');
+	addEntities(entities.fullBoat(23.75, 90));
+
+	add(entities.collider1x1nofly(19.9375, 90));
+	add(entities.collider1x1nofly(19.9375, 90.25));
+	add(entities.collider1x1nofly(26.78125, 90));
+	add(entities.collider1x1nofly(26.78125, 90.25));
+	add(entities.collider1x1nofly(25.1875, 91.375));
+	add(entities.collider4x1nofly(21.5, 91.375));
+	add(entities.collider1x1SE(20.3125, 89));
+	add(entities.collider1x1SW(26.375, 89));
+	add(entities.collider1x1NE(20.25, 91.25));
+	add(entities.collider1x1NW(26.4375, 91.25));
+
+	add(entities.collider1x2nofly(22, 89.5));
+	add(entities.collider1x2nofly(25.25, 89.5));
+	
+	add(entities.towerlamp(95.59375, 51.084));
 
 	return map;
 }

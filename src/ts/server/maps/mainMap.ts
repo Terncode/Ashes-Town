@@ -3952,9 +3952,9 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.mmRoofMiddle(x + 1.09375, y + 0.542));
 		add(entities.mmTruba(x + 0.34375, y + 1));
 		//add(entities.mmDoor(x + 3.28125, y + 0.042));
-		add(entities.mmWindow(x + 1.09375, y + 0.042));
-		add(entities.mmWindowBroken(x + 1.1875, y + 0.084));
-		add(entities.mmVines1(x + 5.65625, y + 0.042));
+		add(entities.mmWindow(x + 1.09375, y));
+		add(entities.mmWindowBroken(x + 1.1875, y));
+		add(entities.mmVines1(x + 5.65625, y));
 		add(entities.mmVines2Tall(x + 0.78125, y + 0.13));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));
@@ -3996,7 +3996,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
-		add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
+		//add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
 		add(createSign(55.0, 20.0, 'Map for testing', (_, client) => goToMap(world, client, 'secondmap'), entities.signDebug));
 	}
 
