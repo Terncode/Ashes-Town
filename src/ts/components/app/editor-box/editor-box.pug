@@ -61,29 +61,29 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityLightSpriteY" type="number")
-		.dropdown-menu.p-0(*ngIf="hasEntitiesWayPoints" style="display: block; width: 500px; height: 500px; position: absolute; top: 36px; left: 0; overflow-y: auto; overflow-x: hidden;")
+		.dropdown-menu.p-0(*ngIf="hasEntitiesWayPoints" style="display: block; width: 250px; height: 350px; position: absolute; top: 36px; left: 0; overflow-y: auto; overflow-x: hidden;")
 			.px-2
 				div
 					.row.form-group.mb-2
 						label.col-12.col-form-label
 							| waypoints
 				div(*ngFor="let points of selectedWayPoints" style="border: 1px solid rga(255, 255, 255, 0.1)")
-					div TotalPoints: {{points.length}} 
+					div Total points: {{points.length}} 
 					button.btn.btn-xs.btn-dark.ml-1((click)="generatePaths(points)" title="Generate path in console")
 						| Generate path
 					div(*ngFor="let point of points")
 						div(*ngIf="isWayPointSelected(point)") 
-							.row.ml-5
-								label.col-1.col-form-label.p-0.m-0
+							.row.ml-2
+								label.col-form-label.p-0.m-0
 									| x
-								.col-4
+								.col-5
 									input.form-control([(ngModel)]="point.x" type="number" style="height: 25px; padding: 5px")
-								label.col-1.col-form-label.p-0.m-0
+								label.col-form-label.p-0.m-0
 									| y
-								.col-4
+								.col-5
 									input.form-control([(ngModel)]="point.y" type="number" style="height: 25px; padding: 5px")
 						div(*ngIf="!isWayPointSelected(point)") 
-							div.ml-5.text-danger X: {{point.x}}  Y: {{point.y}} 
+							div.ml-2.text-danger X: {{point.x}}  Y: {{point.y}} 
 
 	
 		.input-group.input-group-sm

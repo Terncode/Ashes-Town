@@ -188,7 +188,6 @@ export class EditorBox {
 	isWayPointSelected(point: Point) {
 		return this.game.editor.selectedPoints.includes(point);
 	}
-
 	editorClear() {
 		this.game.send(server => server.editorAction({ type: 'clear' }));
 	}
@@ -211,8 +210,8 @@ export class EditorBox {
 		this.selectingEntities = !this.selectingEntities;
 		this.editingWayPoints = false;
 
-		if (!this.selectingEntities) {
-			this.editor.selectedEntities.length = 0;
+		if (this.editor.selectedPoints.length) {
+			this.editor.selectedPoints.length = 0;
 		}
 	}
 	toggleWapPoints() {
@@ -224,8 +223,8 @@ export class EditorBox {
 				this.game.editor.wayPoints = await s.changeWayPoints();
 			});
 		}
-		if (this.editor.selectedPoints.length) {
-			this.editor.selectedPoints.length = 0;
+		if (!this.selectingEntities) {
+			this.editor.selectedEntities.length = 0;
 		}
 	}
 	listEntities() {
