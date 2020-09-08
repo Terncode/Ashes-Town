@@ -132,11 +132,6 @@ const actionCommandActions = [
 ];
 
 const houseActions = [
-	// actionButtonAction('switch-tool', 'Switch tool', Action.SwitchTool),
-	// actionButtonAction('switch-entity', 'Switch item to place'),
-	// actionButtonAction('switch-entity-rev', 'Switch item to place (reverse)'),
-	// actionButtonAction('switch-tile', 'Switch tile to place'),
-
 	actionButtonAction('undo', 'Undo'),
 	actionButtonAction('redo', 'Redo'),
 	actionButtonAction('next-tool', 'Next tool'),
@@ -358,18 +353,6 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'turn-head':
 							turnHeadAction(game);
 							break;
-						case 'switch-entity':
-							game.send(server => server.action(Action.SwitchToPlaceTool));
-							game.changePlaceEntity(false);
-							break;
-						case 'switch-entity-rev':
-							game.send(server => server.action(Action.SwitchToPlaceTool));
-							game.changePlaceEntity(true);
-							break;
-						case 'switch-tile':
-							game.send(server => server.action(Action.SwitchToTileTool));
-							game.changePlaceTile(false);
-							break;
 						case 'undo': {
 							game.mapEditing.undo();
 							break;
@@ -444,8 +427,6 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							game.send(s => s.action(Action.ToggleTallWalls));
 							break;
 						}
-
-
 						default:
 							console.log('Action not supported: ', action.action);
 					}

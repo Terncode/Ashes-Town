@@ -11,7 +11,6 @@ import { randomString } from '../common/stringUtils';
 import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
-import { hammer, shovel } from '../common/entities';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -181,10 +180,6 @@ export function interact(game: PonyTownGame, shift: boolean) {
 
 		if (entity && entityInRange(entity, player)) {
 			game.send(server => server.interact(entity.id, shift));
-		} else if (player.hold === hammer.type) {
-			game.changePlaceEntity(shift);
-		} else if (player.hold === shovel.type) {
-			game.changePlaceTile(shift);
 		} else if (player.ponyState.holding && hasFlag(player.ponyState.holding.flags, EntityFlags.Usable)) {
 			game.send(server => server.use());
 		}

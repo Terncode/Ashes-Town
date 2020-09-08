@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, houseTiles, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, EntityFlags
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem
@@ -22,9 +22,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import {
-	getEntityTypeName,  placeableHouseEntities, placeableMapEntities
-} from '../common/entities';
+import { getEntityTypeName } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -73,6 +71,9 @@ import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
 
+(window as any).hasFlag = hasFlag;
+(window as any).interactFlag = EntityFlags.Interactive;
+(window as any).npcFlag = EntityFlags.NPC;
 interface Minimap {
 	width: number;
 	height: number;
@@ -1027,15 +1028,21 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this.map);
 
 			const scale = this.getPixelScale();
-			const hover = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+		const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+			let hover: Point | undefined = clicked;
 
-			if (input.usingTouch && (!input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH) || input.isPressed(Key.TOUCH_LONG_TAP)) ) {
-				hover.x = -1;
-				hover.y = -1;
-			} else {
-				this.mapEditing.update(now, hover);
+			if (input.usingTouch &&
+				((!input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH_START)) || input.isPressed(Key.TOUCH_LONG_TAP))
+			) {
+				hover = undefined;
+				this.hover.x = -1;
+				this.hover.y = -1;
+			}
+			else {
 				this.hover = hover;
 			}
+
+			this.mapEditing.update(now, clicked);
 
 			if (input.wasPressed(Key.SPACE)) {
 				this.mapEditing.nextColor();
@@ -1776,39 +1783,6 @@ export class PonyTownGame implements Game {
 	}
 	private announce(announcement: string) {
 		this.announcements.next(announcement);
-	}
-	changePlaceEntity(reverse: boolean) {
-		if (reverse) {
-			this.placeEntity = this.placeEntity === 0 ? (placeableHouseEntities.length - 1) : (this.placeEntity - 1);
-		} else {
-			this.placeEntity = (this.placeEntity + 1) % placeableHouseEntities.length;
-		}
-
-		const { name } = placeableHouseEntities[this.placeEntity];
-		const total = getSaysTime(name);
-		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
-	}
-	changeCampfireEntity(reverse: boolean) {
-		if (reverse) {
-			this.placeEntity = this.placeEntity === 0 ? (placeableMapEntities.length - 1) : (this.placeEntity - 1);
-		} else {
-			this.placeEntity = (this.placeEntity + 1) % placeableMapEntities.length;
-		}
-		if (!placeableMapEntities[this.placeEntity]) return;
-		const { name } = placeableMapEntities[this.placeEntity];
-		const total = getSaysTime(name);
-//		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
-	}
-	changePlaceTile(reverse: boolean) {
-		if (reverse) {
-			this.placeTile = this.placeTile === 0 ? (houseTiles.length - 1) : (this.placeTile - 1);
-		} else {
-			this.placeTile = (this.placeTile + 1) % houseTiles.length;
-		}
-
-		const { name } = houseTiles[this.placeTile];
-		const total = getSaysTime(name);
-		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
 	}
 	saveDebug() {
 		this.storage.setJSON('debug', this.debug);
