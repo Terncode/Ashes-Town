@@ -17,7 +17,7 @@ import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
-import { findEntitiesInBounds } from './serverMap';
+import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
 import { CounterService } from './services/counter';
 import { create } from './reporter';
 import { updateAccountState } from './accountUtils';
@@ -1492,8 +1492,16 @@ export function toggleWallMode(client: IClient) {
 	if (!isValidMapForEditing(client.map, client, false, true))
 		return;
 
+	const now = Date.now();
+	if (isMapEditCooled(client, now)) {
+		saySystem(client, `You need to wait after previous edits`);
+		return;
+	}
+
 	const wallController = client.map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 	if (wallController) {
+		const coolDown = 20 * wallController.count;
+		addMapEditCooldown(client, coolDown, now);
 		wallController.toggleTall();
 	}
 }

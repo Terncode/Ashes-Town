@@ -155,12 +155,6 @@ export interface HistoryAction {
 }
 
 
-export const enum SetWallFail {
-	OutOfBounds,
-	ProtectedWall,
-	Limited,
-}
-
 export interface WallsHistory {
 	x: number;
 	y: number;

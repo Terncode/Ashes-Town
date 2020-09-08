@@ -178,6 +178,7 @@ export const enum EntityFlags {
 	DoNotSave = 131072,
 	BobbingWater = 262144,
 	WalkableWater = 524288,
+	NPC = 1048576,
 }
 
 export const enum EntityState {
@@ -1289,10 +1290,8 @@ export const enum Action {
 	SwitchInventory,
 	ToggleTallWalls,
 
-	CancelWallPlacement,
 	HoldTool,
 	MoveEntity,
-	CancelTilePlacement,
 }
 export enum HistoryActionResult {
 	Fail,

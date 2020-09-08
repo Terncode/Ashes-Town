@@ -1516,7 +1516,7 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 		return registerMix(name,
 			mixDrawWall(spriteFull[index], spritesHalf[index], ox, oy, oy2),
 			mixMinimap(0x503d45ff, rect(0, 0, 1, 1)),
-			mixFlags(EntityFlags.StaticY),
+			mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
 			mixServerFlags(ServerFlags.DoNotSave),
 			...other);
 	}
