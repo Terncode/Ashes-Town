@@ -129,6 +129,7 @@ export function getMapInfo(map: ServerMap): MapInfo {
 		regionsY: map.regionsY,
 		defaultTile: map.defaultTile,
 		editableArea: map.editableArea,
+		tileChangeRange: map.tileChangeRange,
 	};
 }
 

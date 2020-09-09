@@ -21,10 +21,6 @@ import { mockPaletteManager } from './ponyInfo';
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
 
-// NOTE: these are only used in serverActions.ts they are basically placeableEntities
-export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
-export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
-export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
@@ -5883,6 +5879,10 @@ export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDraw
 
 // =================================================================================
 // Leave this code always at the bottom of this file
+
+export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 
 if (SERVER) {
 	for (const placeableEntity of placeableHouseEntities) {

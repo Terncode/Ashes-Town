@@ -12,7 +12,7 @@ import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMa
 import { PONY_TYPE, DRUNK_ANIMATION } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { utilitypole, utilitywire1, utilitywire2, utilitywire3, utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1, utilitywireshadow2,
-	utilitywireshadow3, clover1, clover2, clover3, clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,  spritebot } from './entities';
+	utilitywireshadow3, clover1, clover2, clover3, clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,  spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap } from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
 
 export function releaseEntity(entity: Entity) {
@@ -271,6 +271,11 @@ export function isDecal(entity: Entity) {
 export function isCritter(entity: Entity) {
 	return (entity.flags & EntityFlags.Critter) !== 0;
 }
+
+export function isEditable({ type }: Entity) {
+	return placeableHouseEntitiesMap.get(type) || placeableFireEntitiesMap.get(type) || placeableEntitiesIslandMap.get(type);
+}
+
 
 const PLACE_FIRE_ENTITIES_IGNORE = [
 	utilitypole.type,

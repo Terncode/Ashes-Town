@@ -1052,8 +1052,12 @@ export const tileTypeNames = [
 	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2',
 ];
 
+interface PlaceableTiles {
+	type: number;
+	name: string;
+}
 
-export const houseTiles: { type: number, name: string }[] = [
+export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
 	{ type: TileType.Wood, name: 'Wood' },
@@ -1070,13 +1074,42 @@ export const houseTiles: { type: number, name: string }[] = [
 	{ type: TileType.TiledFloorBlue, name: 'Blue tiles' },
 	{ type: TileType.TiledFloor, name: 'White tiles' },
 	{ type: TileType.TiledFloorBlack, name: 'Black tiles' },
-
-	// { type: TileType.WalkableWater, name: 'Walkable Water' },
-	// { type: TileType.Boat, name: 'Boat' },
 ];
 
+export const editorTiles: PlaceableTiles[] = [
+	{ type: TileType.Dirt, name: 'Dirt tiles' },
+	{ type: TileType.Grass, name: 'Grass tiles' },
+	{ type: TileType.Water, name: 'Water tiles' },
+	{ type: TileType.Wood, name: 'Wood tiles' },
+	{ type: TileType.Ice, name: 'Ice tiles' },
+	{ type: TileType.SnowOnIce, name: 'SnowOnIce tiles' },
+	{ type: TileType.WalkableWater, name: 'WalkableWater tiles' },
+	{ type: TileType.Boat, name: 'Boat tiles' },
+	{ type: TileType.WalkableIce, name: 'WalkableIce tiles' },
+	{ type: TileType.Stone, name: 'Stone tiles' },
+	{ type: TileType.Stone2, name: 'Stone2 tiles' },
+	{ type: TileType.ElevatedDirt, name: 'ElevatedDirt tiles' },
+	{ type: TileType.Grate, name: 'Grate tiles' },
+	{ type: TileType.Road, name: 'Road tiles' },
+	{ type: TileType.Concrete, name: 'Concrete tiles' },
+	{ type: TileType.SewerWater, name: 'SewerWater tiles' },
+	{ type: TileType.SaloonWood, name: 'SaloonWood tiles' },
+	{ type: TileType.ElevatedSaloonWood, name: 'ElevatedSaloonWood tiles' },
+	{ type: TileType.Grass2, name: 'Grass2 tiles' },
+	{ type: TileType.TiledFloor, name: 'TiledFloor tiles' },
+	{ type: TileType.TiledFloorRed, name: 'TiledFloorRed tiles' },
+	{ type: TileType.TiledFloorBlue, name: 'TiledFloorBlue tiles' },
+	{ type: TileType.TiledFloorBlack, name: 'TiledFloorBlack tiles' },
+	{ type: TileType.Asphalt, name: 'Asphalt tiles' },
+	{ type: TileType.Asphalt2, name: 'Asphalt2 tiles' },
+];
 
-export const editableWallsHouse = [
+interface PlaceableWalls {
+	type: number;
+	name: string;
+}
+
+export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Wood, name: 'Wood', },
 	// { type: WallType.Metal, name: 'Metal' }, // unfinished
 	{ type: WallType.Saloon, name: 'Saloon' },
@@ -1084,9 +1117,9 @@ export const editableWallsHouse = [
 	{ type: WallType.Interior, name: 'Interior' },
 	{ type: WallType.Interior2, name: 'Interior2' }
 ];
-export const editableWallsEditor = [
+export const editableWallsEditor: PlaceableWalls[] = [
 	{ type: WallType.Wood, name: 'Wood', },
-	{ type: WallType.Metal, name: 'Metal' }, // unfinished
+	{ type: WallType.Metal, name: 'Metal' },
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },
@@ -1112,6 +1145,7 @@ export interface MapInfo {
 	regionsX: number;
 	regionsY: number;
 	defaultTile: TileType;
+	tileChangeRange: number;
 	editableArea?: Rect;
 }
 
@@ -1140,6 +1174,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	maxRegionX: number;
 	maxRegionY: number;
 	state: MapState;
+	tileChangeRange: number;
 	editableArea?: Rect;
 }
 
@@ -2098,8 +2133,3 @@ export interface WeatherHandler {
 	create?(): void;
 	transition?: number;
 }
-
-export const LOAD_ALL_SEASONS = true;
-export const HOLIDAYS = Holiday.None;
-export const SEASONS = Season.Summer;
-export const SEASONS_HOLIDAYS = HOLIDAYS & SEASONS;

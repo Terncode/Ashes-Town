@@ -86,7 +86,7 @@ export class ToolsMap implements OnInit {
 			const regionsY = map.height / REGION_SIZE;
 			const { type, defaultTile } = map;
 
-			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY });
+			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0 });
 			const tiles = deserializeTiles(map.tiles!);
 
 			for (let y = 0, i = 0; y < regionsX; y++) {

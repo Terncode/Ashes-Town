@@ -164,9 +164,6 @@ export function createClient(
 
 	client.positions = [];
 
-
-	client.mapUndo = createMapUndoRedo();
-
 	return client;
 }
 export type MapUndo = ReturnType<typeof createMapUndoRedo>;

@@ -2,14 +2,14 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, Season, Holiday
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerMap } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
@@ -44,25 +44,9 @@ function mapEditableLimit(editableWallLimits: number, _client: IClient) {
 	return editableWallLimits;
 }
 
-function isEditable(_serverEntity: ServerEntity) {
-	//console.log('isEditable', arguments);
-	return true;
-}
-
 function mapEditableObjectCount(map: ServerMap) {
 	return map.editableEntitiesCount;
 }
-
-function serverFlagsForSeason(_season: Season) {
-	console.log('serverFlagsForSeason');
-	return 0; //?
-}
-
-function serverFlagsForHoliday(_holiday: Holiday) {
-	console.log('serverFlagsForHoliday');
-	return 0; //?
-}
-
 
 ////////////////////////////////////////////
 
