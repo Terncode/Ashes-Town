@@ -7,7 +7,7 @@ import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud,
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
-import { World } from './world';
+import { World, goToMap } from './world';
 import { NotificationService } from './services/notification';
 import { UserError, isUserError } from './userError';
 import { parseExpression, expression } from '../common/expressionUtils';
@@ -15,7 +15,7 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing, generateLimitMessage
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing, generateLimitMessage,
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -26,7 +26,7 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, getWallsCount
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, getWallsCount, isPrivateMap
 } from './serverMap';
 import { PARTY_LIMIT, tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { PartyService } from './services/party';
@@ -274,9 +274,14 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		// other
-		command(['unstuck'], '/unstuck - respawn at spawn point', '', ({ world }, client) => {
-			world.resetToSpawn(client);
-			world.kick(client, '/unstuck');
+		command(['unstuck'], '/unstuck - respawn at spawn point', '', async ({ world }, client) => {
+			if (isPrivateMap(client.map)) {
+				goToMap(world, client, '');
+			} else {
+				world.resetToSpawn(client);
+				world.kick(client, '/unstuck');
+			}
+
 		}),
 		command(['leave'], '/leave - leave the game', '', ({ world }, client) => {
 			world.kick(client, '/leave');
