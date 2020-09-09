@@ -755,31 +755,27 @@ export function switchEntityRegion(map: WorldMap, entity: Entity, x: number, y: 
 	}
 }
 
-function isEntityInBounds(entity: Entity, x: number, y: number, offset: number) {
+export function isEntityInBounds(entity: Entity, point: Point, offset: number) {
 	const bound = getAnyBounds(entity);
 	if (!bound) return false;
 	const cx = entity.x + (bound.x / tileWidth) - offset * 0.5;
-	if (cx - offset > x) return false;
 	const cy = entity.y + (bound.y / tileHeight) - offset * 0.5;
-	if (cy - offset > y) return false;
 	const wx = cx + (bound.w / tileWidth) + offset;
-	if ( wx + offset < x) return false;
 	const hy = cy + (bound.h / tileHeight) + offset;
-	if ( hy + offset < y) return false;
-	return true;
+	return !(cx - offset > point.x || cy - offset > point.y || wx + offset < point.x || hy + offset < point.y);
 }
 
-export function findEntityByCords(world: WorldMap, x: number, y: number, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+export function findEntityByCords(world: WorldMap, point: Point, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
 	return world.entities.find(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, x, y, offset);
+		return isEntityInBounds(entity, point, offset);
 	});
 }
 
-export function findEntitiesByCords(world: WorldMap, x: number, y: number, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+export function findEntitiesByCords(world: WorldMap, point: Point, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
 	return world.entities.filter(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, x, y, offset);
+		return isEntityInBounds(entity, point, offset);
 	});
 }
 

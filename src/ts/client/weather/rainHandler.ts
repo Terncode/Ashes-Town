@@ -5,6 +5,7 @@ import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, Point } from '../../common/interfaces';
 import { LightHandler } from './lightController';
 import { tileHeight, REGION_SIZE, tileWidth } from '../../common/constants';
+import { point } from '../../common/utils';
 
 type Raindrop = {
 	entity: Entity;
@@ -120,7 +121,7 @@ export class RainHandler implements WeatherHandler {
 				const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
 				const x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
 				const y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-				if (!findEntityByCords(this.game.map, x, y, 0.1, doNotSpawnRainDropletsOn)) {
+				if (!findEntityByCords(this.game.map, point(x, y), 0.1, doNotSpawnRainDropletsOn)) {
 					raindropCache.push({x, y});
 					this.raindropCache.set(region, raindropCache);
 					const entity = raindrop(x, y) ;

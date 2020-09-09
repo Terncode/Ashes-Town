@@ -5,8 +5,8 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, Season, Holiday
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC } from '../common/utils';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND } from '../common/constants';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerEntity, ServerMap } from './serverInterfaces';
@@ -28,14 +28,14 @@ import { findFriends } from './db';
 import { Say, saySystem } from './chat';
 import { getTile } from '../common/worldMap';
 import { updateRegion, getExpectedRegion } from './regionUtils';
-import { findEntities, clearCoolDown } from './serverMap';
+import { findEntities, isMapEditCooled, addMapEditCooldown, clearCoolDown, moveEntity } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 
 // mock things
 ///////////////////////////////////////////////
@@ -322,6 +322,28 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			}
 			case Action.RemoveEntity: {
+				validateNumber(param, 'param');
+
+				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
+					const entity = this.world.getEntityById(param | 0);
+					if (entity && entity.options && entity.options.ownership) {
+						if (this.client.placedEntities.includes(entity)) {
+							removeItem(this.client.placedEntities, entity);
+							this.world.removeEntityFromSomeMap(entity);
+						} else if (this.client.isMod) {
+							const ownership = entity.options.ownership;
+							const target = this.world.clients.find(c => c.accountId === ownership);
+							if (target) {
+								removeItem(target.placedEntities, entity);
+								this.world.removeEntityFromSomeMap(entity);
+							}
+						} else {
+							this.client.reporter.danger('Tried to remove fire entity that client does not own!');
+						}
+					}
+					return;
+				}
+
 				this.mapEditingStub();
 				break;
 			}
@@ -338,7 +360,21 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				this.updateLastAction();
 				const { x, y, type } = param as { x: number; y: number; type: number; };
-				this.placeFireEntity(x, y, type);
+
+				const now = Date.now();
+
+				if (isMapEditCooled(this.client, now)) {
+					saySystem(this.client, `You need to wait after previous placement`);
+					return;
+				}
+
+				const entities = flatten(this.map.regions.map(r => r.entities));
+				if (canPlaceFireEntity(point(x, y), this.pony, this.client.accountId, this.map, entities)) {
+					this.placeFireEntity(x, y, type);
+				} else {
+					this.client.reporter.danger('Tried to place entity on not allowed spot');
+				}
+				addMapEditCooldown(this.client, SECOND * 2, now);
 				break;
 			}
 
@@ -387,6 +423,47 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			}
 			case Action.MoveEntity: {
+				validateNumber(param.entityId, 'entityId');
+				validateNumber(param.x, 'x');
+				validateNumber(param.y, 'y');
+
+				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
+					const now = Date.now();
+					const entity = this.world.getEntityById(param.entityId | 0);
+					if (entity && entity.options && entity.options.ownership) {
+						if (isMapEditCooled(this.client, now)) {
+							saySystem(this.client, `You need to wait after previous action`);
+							return;
+						}
+						if (this.client.placedEntities.includes(entity)) {
+							const entities = flatten(this.map.regions.map(r => r.entities));
+							if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
+								moveEntity(entity, param.x, param.y, this.map);
+							} else {
+								this.client.reporter.danger('Tried to move entity on not allowed spot');
+							}
+							addMapEditCooldown(this.client, SECOND * 2, now);
+						} else if (this.client.isMod) {
+							const ownership = entity.options.ownership;
+							const target = this.world.clients.find(c => c.accountId === ownership);
+							const entities = flatten(this.map.regions.map(r => r.entities));
+							if (target) {
+								if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
+									moveEntity(entity, param.x, param.y, this.map);
+								} else {
+									this.client.reporter.danger('Tried to move entity on not allowed spot');
+								}
+								addMapEditCooldown(this.client, SECOND * 2, now);
+							}
+
+
+						} else {
+							this.client.reporter.danger('Tried to move fire entity that client does not own!');
+						}
+					}
+					return;
+				}
+
 				this.mapEditingStub();
 				break;
 			}

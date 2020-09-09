@@ -579,3 +579,7 @@ export function assignAndClean(target: {[key: string]: any}, source: {[key: stri
 		delete target[key];
 	}
 }
+
+export function toFixed(number: number, decimals: number) {
+	return parseFloat(number.toFixed(decimals));
+}

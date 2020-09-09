@@ -4,7 +4,7 @@ import {
 	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
 } from '../common/interfaces';
 import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
-import { distanceSquaredXY, containsPoint, hasFlag } from '../common/utils';
+import { distanceSquaredXY, containsPoint, hasFlag, removeItemFast } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity } from '../common/entities';
 import { deserializeTiles } from '../common/compress';
@@ -21,7 +21,8 @@ import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
 import { updateRegion, getExpectedRegion } from './regionUtils';
-import { isOutsideMap } from '../common/collision';
+import { isOutsideMap, canCollideWith } from '../common/collision';
+import { invalidateRegionsCollider } from '../common/region';
 
 export interface EntityData {
 	type: string;
@@ -542,11 +543,25 @@ export function createMinimap(world: World, map: ServerMap) {
 }
 
 export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap) {
+	if (entity.region) {
+		if (canCollideWith(entity)) {
+			removeItemFast(entity.region.colliders, entity);
+			invalidateRegionsCollider(entity.region, map);
+		}
+	}
+
 	entity.x = x;
 	entity.y = y;
 	updateEntity(entity, false);
 	updateRegion(entity, map);
 	getExpectedRegion(entity, map).colliderDirty = true;
+
+	if (entity.region) {
+		if (canCollideWith(entity)) {
+			removeItemFast(entity.region.colliders, entity);
+			invalidateRegionsCollider(entity.region, map);
+		}
+	}
 }
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
