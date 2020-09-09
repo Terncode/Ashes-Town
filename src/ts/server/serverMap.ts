@@ -21,6 +21,7 @@ import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
 import { updateRegion, getExpectedRegion } from './regionUtils';
+import { isOutsideMap } from '../common/collision';
 
 export interface EntityData {
 	type: string;
@@ -623,4 +624,14 @@ export function isMapEditCooled(client: IClient, now: number) {
 
 export function clearCoolDown(client: IClient) {
 	clientCoolDown.delete(client);
+}
+
+export function isOutsideEditableArea(x: number, y: number, map: ServerMap): boolean {
+	if (!map.editableArea) return isOutsideMap(x, y, map);
+	const rect = map.editableArea;
+	return x < rect.x || y < rect.y || x >= rect.x + rect.w  || y >= rect.y + rect.h;
+}
+
+export function isPrivateMap(map: ServerMap) {
+	return map.id === 'house' || map.id === 'island' || map.id === 'house2';
 }
