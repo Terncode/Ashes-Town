@@ -64,34 +64,34 @@ const wallController = new WallController(world, map);
 
 	if (wallController.toggleWall) {
 		for (let x = 1; x < map.width; x++) {
-			wallController.toggleWall(x, topWall, false, WallType.Interior2);
+			wallController.toggleWall(x, topWall, true, WallType.Interior2);
 			//entrance
 			if (x !== 12 && x !== 13) {
-				wallController.toggleWall(x, 14, false, WallType.Interior2);
+				wallController.toggleWall(x, 14, true, WallType.Interior2);
 			}
 			//bedroom kitchen doors
 			if (x !== 7 &&  x !== 8 && x !== 13 && x !== 14) {
-				wallController.toggleWall(x, 8, false, WallType.Interior2);
+				wallController.toggleWall(x, 8, true, WallType.Interior2);
 			}
 		}
 			//kitchen wall
 		for (let y = topWall; y < 8; y++) {
-			wallController.toggleWall(10, y, true, WallType.Interior2);
+			wallController.toggleWall(10, y, false, WallType.Interior2);
 		}
 			//toilet wall
 			for (let y = topWall; y < 6; y++) {
-			wallController.toggleWall(4, y, true, WallType.Interior2);
+			wallController.toggleWall(4, y, false, WallType.Interior2);
 		}
 
 		for (let y = 8; y < 14; y++) {
 			if (y !== 10 && y !== 11 && y !== 12) {
-				wallController.toggleWall(6, y, true, WallType.Interior2);
+				wallController.toggleWall(6, y, false, WallType.Interior2);
 			}
 		}
 
 		for (let y = topWall; y < 14; y++) {
-			wallController.toggleWall(1, y, true, WallType.Interior2);
-			wallController.toggleWall(map.width, y, true, WallType.Interior2);
+			wallController.toggleWall(1, y, false, WallType.Interior2);
+			wallController.toggleWall(map.width, y, false, WallType.Interior2);
 		}
 	}
 
