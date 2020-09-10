@@ -202,6 +202,10 @@ export function drawMap(
 		drawDebugInWater(batch, map, camera);
 	}
 
+	if (BETA && options.showWalkableMap) {
+		drawDebugWalkable(batch, map, camera);
+	}
+
 	return entitiesDrawn;
 }
 
@@ -311,6 +315,45 @@ function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 				const tx = x;
 
 				while (collider[x + y * w] !== 0 && x < w) {
+					x++;
+				}
+
+				if (x > tx) {
+					batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+				}
+			}
+		}
+	});
+}
+
+function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
+	const color = withAlphaFloat(BLACK, 0.4);
+
+	forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
+		const sx = toScreenX(x * REGION_SIZE);
+		const sy = toScreenY(y * REGION_SIZE);
+		const w = REGION_WIDTH;
+		const h = REGION_HEIGHT;
+
+		const cameraLeft = camera.x;
+		const cameraRight = camera.x + camera.w;
+		const cameraTop = camera.actualY;
+		const cameraBottom = camera.actualY + camera.h;
+
+		if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+			return;
+
+		for (let y = 0; y < h; y++) {
+			if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
+				continue;
+
+			for (let x = 0; x < w; x++) {
+				if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+					continue;
+
+				const tx = x;
+
+				while (waterMap[x + y * w] !== 0 && x < w) {
 					x++;
 				}
 

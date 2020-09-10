@@ -689,7 +689,9 @@ export interface Region {
 	colliders: Entity[];
 	collider: Uint8Array;
 	colliderDirty: boolean;
-	// elevation: Uint8Array;
+	walkableMap: Uint8Array;
+	walkableMaps: Entity[];
+	walkableMapDirty: boolean;
 }
 
 export interface CharacterTag {
@@ -950,8 +952,7 @@ export const enum UpdateType {
 	AddEntity = 1,
 	UpdateEntity = 2,
 	RemoveEntity = 3,
-	ReplaceEntity = 4,
-	UpdateTile = 5,
+	UpdateTile = 4,
 }
 
 export interface DecodedUpdate {
@@ -1974,6 +1975,7 @@ export interface DrawOptions {
 	drawHidden: boolean;
 	showColliderMap: boolean;
 	showHeightmap: boolean;
+	showWalkableMap: boolean;
 	debug: DebugFlags;
 	gridLines: boolean;
 	tileIndices: boolean;
@@ -1993,6 +1995,7 @@ export const defaultDrawOptions: DrawOptions = {
 	drawHidden: false,
 	showColliderMap: false,
 	showHeightmap: false,
+	showWalkableMap: false,
 	debug: {},
 	gridLines: false,
 	tileIndices: false,

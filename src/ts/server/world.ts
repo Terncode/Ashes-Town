@@ -18,7 +18,7 @@ import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
 import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
-import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushReplaceEntityToClient } from './entityUtils';
+import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, bindMapUndoRedo
@@ -40,7 +40,7 @@ import { isStaticCollision, fixCollision, updatePosition } from '../common/colli
 import { HidingService } from './services/hiding';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
-import { removeEntityFromRegion, addEntityToRegion } from './serverRegion';
+import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
@@ -243,30 +243,18 @@ export class World {
 		this.entityById.delete(entity.id);
 		return removed;
 	}
-	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap): boolean {
-		let region = oldEntity.region;
-		if (region) {
-			removeEntityFromRegion(region, newEntity, map);
-			oldEntity.region = undefined;
-		} else {
-			DEVELOPMENT && logger.error(`Replacing unknown entity`);
-			region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
-		}
-		const { vx, vy, x, y, z, id} = oldEntity;
-		Object.assign(newEntity, { vx, vy, x, y, z, id});
-		if (!newEntity.id) {
-			DEVELOPMENT && logger.error(`oldEntity does not have an id`);
-			newEntity.id = this.getNewEntityId();
-		}
-		newEntity.region = region;
+	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
+		const region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
+		replaceEntityInRegion(region, oldEntity, newEntity, map);
 
-		this.entityById.set(newEntity.id, newEntity);
-		addEntityToRegion(region, newEntity, map);
-
-		for (const client of region.clients) {
-			pushReplaceEntityToClient(client, newEntity);
-		}
-		return true;
+		pushUpdateEntity({
+				entity: oldEntity,
+				flags:  UpdateFlags.Type
+			});
+		// for (const client of oldEntity.region!.clients) {
+		// 	pushReplaceEntityToClient(client, oldEntity);
+		// }
+		//updateEntity(oldEntity, false);
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));

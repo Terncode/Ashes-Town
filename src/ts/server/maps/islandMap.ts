@@ -5,7 +5,7 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createRadroach
+	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach
 } from '../mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap, lockTile } from '../serverMap';
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
@@ -145,15 +145,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
-	
+
 		let delay = 5;
-	
+
 		entity.serverUpdate = delta => {
 			delay -= delta;
-	
+
 			if (delay < 0) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
 					delay = random(1, 3, true);
@@ -450,7 +450,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	}
 
 	if (!islandMapTemplate) {
-		generateTileIndicesAndColliders(map);
+		generateTileIndicesAndCollidersAndWaterMap(map);
 	}
 
 	return map;

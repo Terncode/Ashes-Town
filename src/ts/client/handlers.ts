@@ -6,11 +6,11 @@ import {
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo,
 } from '../common/interfaces';
-import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, pushUniq, assignAndClean } from '../common/utils';
+import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isDrawable, isMoving } from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden,} from '../common/entityUtils';
 import {
 	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
@@ -29,12 +29,13 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite } from './ponyAnimations';
 import {
 	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
-	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList, replaceEntityUpdateColliders
+	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList,
 } from '../common/worldMap';
 import { isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
 import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
+import { hasWalkableFlag } from '../common/walkable';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
@@ -83,100 +84,10 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	}
 }
 
-function handleReplaceEntity(game: PonyTownGame, region: Region, update: DecodedUpdate) {
-	const {
-		id, type = 0, x = 0, y = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
-		name, filterName, info, crc = 0, action // , expression
-	} = update;
-
-
-	const entity = game.map.entitiesById.get(update.id);
-	if (!entity) {
-		DEVELOPMENT && console.error('Tying to replace entity that does not exist');
-		handleAddEntity(game, region, update, false);
-		return;
-	}
-
-
-	const filteredName = filterEntityName(game, name, filterName);
-	const newEntity = createEntityOrPony(game, type, id, x, y, options, crc, filteredName, info, state);
-
-	newEntity.id = id;
-	newEntity.x = x;
-	newEntity.y = y;
-	newEntity.vx = vx;
-	newEntity.vy = vy;
-	newEntity.playerState = playerState || EntityPlayerState.None;
-
-	replaceEntityUpdateColliders(region, entity, newEntity, game.map);
-
-	if (isPony(newEntity) && newEntity.palettePonyInfo === undefined) {
-		game.map.poniesToDecode.push(newEntity);
-	}
-
-	if (isDrawable(newEntity)) {
-		pushUniq(game.map.entitiesDrawable, entity);
-	} else {
-		removeItem(game.map.entitiesDrawable, entity);
-	}
-
-	if (isMoving(newEntity)) {
-		pushUniq(game.map.entitiesMoving, entity);
-	} else {
-		removeItem(game.map.entitiesMoving, entity);
-	}
-
-	if (hasDrawLight(newEntity)) {
-		pushUniq(game.map.entitiesLight, entity);
-	} else {
-		removeItem(game.map.entitiesLight, entity);
-	}
-
-	if (hasLightSprite(newEntity)) {
-		pushUniq(game.map.entitiesLightSprite, entity);
-	} else {
-		removeItem(game.map.entitiesLightSprite, entity);
-	}
-
-	if (hasLightSprite(newEntity)) {
-		pushUniq(game.map.entitiesLightSprite, entity);
-	} else {
-		removeItem(game.map.entitiesLightSprite, entity);
-	}
-
-	if (newEntity.triggerBounds !== undefined) {
-		pushUniq(game.map.entitiesTriggers, entity);
-	} else {
-		removeItem(game.map.entitiesTriggers, entity);
-	}
-
-	if (isPony(newEntity)) {
-		DEVELOPMENT && console.error('Trying to replace your own pony');
-		if (id === game.playerId) {
-			game.apply(() => setupPlayer(game, newEntity));
-		}
-	}
-
-	assignAndClean(entity, newEntity);
-
-	if (isSelected(game, id) && isPony(entity)) {
-		game.select(entity);
-	}
-
-	if (game.whisperTo && game.whisperTo.id === id) {
-		game.whisperTo = newEntity;
-	}
-
-
-	if (action !== undefined) {
-		handleAction(game, id, action);
-	}
-}
-
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 	const {
 		id, x, y, vx, vy, state, playerState, expression, options, switchRegion,
-		name, filterName, info, crc = 0, action
+		name, filterName, info, crc = 0, action, type
 	} = update;
 
 	const filteredName = filterEntityName(game, name, filterName);
@@ -259,6 +170,25 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 		if (action !== undefined) {
 			handleAction(game, id, action);
 		}
+		if (type !== undefined && !isPony(entity)) {
+			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game); // createEntityOrPony(game, type, id, entity.x , entity.y, options || {}, crc, filteredName, info, state || {});
+			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
+			assignAndClean(entity, newEntity);
+			if (updateWalkable) {
+				const rx = worldToRegionX(entity.x, game.map);
+				const ry = worldToRegionY(entity.y, game.map);
+				for (let y = -1; y <= 1; y++) {
+					for (let x = -1; x <= 1; x++) {
+						const region = getRegionUnsafe(game.map, rx + x, ry + y);
+
+						if (region) {
+							region.walkableMapDirty = true;
+						}
+					}
+				}
+			}
+		}
+
 
 		applyIfSelected(game, id);
 	} else {
@@ -405,18 +335,6 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 					handleAddEntity(game, region, update, false);
 				} else {
 					log(`handleUpdates (add): missing region at ${x} ${y}`);
-				}
-				break;
-			}
-			case UpdateType.ReplaceEntity: {
-				const update = readOneUpdate(reader)!;
-				const { x = 0, y = 0 } = update;
-				const region = getRegionGlobal(game.map, x, y);
-
-				if (region) {
-					handleReplaceEntity(game, region, update);
-				} else {
-					log(`handleUpdates (replace): missing region at ${x} ${y}`);
 				}
 				break;
 			}

@@ -1,7 +1,7 @@
-import { TileType, Region, IMap } from './interfaces';
-import { clamp } from './utils';
+import { TileType, Region, IMap, EntityFlags } from './interfaces';
+import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
-import { getRegion } from './worldMap';
+import { getRegion, getAnyBounds } from './worldMap';
 import { toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
@@ -15,6 +15,7 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 	const randoms = new Uint8Array(size * size);
 	// const elevation = new Uint8Array(size * size);
 	const collider = new Uint8Array(size * size * tileWidth * tileHeight);
+	const waterMap = new Uint8Array(size * size * tileWidth * tileHeight);
 
 	if (!tileData) {
 		tiles.fill(TileType.Dirt);
@@ -35,6 +36,9 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 		collider,
 		colliderDirty: true,
 		tilesDirty: true,
+		walkableMap: waterMap,
+		walkableMaps: [],
+		walkableMapDirty: true,
 	};
 }
 
@@ -69,6 +73,16 @@ export function worldToRegionX<T>(x: number, map: IMap<T>) {
 
 export function worldToRegionY<T>(y: number, map: IMap<T>) {
 	return clamp(floor(y / REGION_SIZE), 0, map.regionsY - 1);
+}
+
+export function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
+	const regionX = (x / REGION_WIDTH) | 0;
+	const regionY = (y / REGION_HEIGHT) | 0;
+	const insideX = (x % REGION_WIDTH) | 0;
+	const insideY = (y % REGION_HEIGHT) | 0;
+
+	const region = map.regions[regionX + regionY * map.regionsX];
+	return  {regionX, regionY, region, insideX, insideY };
 }
 
 export function invalidateRegionsCollider<T extends Region | undefined>(region: Region, map: IMap<T>) {
@@ -193,6 +207,88 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 									}
 								}
 							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+export function invalidateRegionsWalkable<T extends Region | undefined>(region: Region, map: IMap<T>) {
+	const minY = max(0, region.y - 1);
+	const maxY = min(map.regionsY - 1, region.y + 1);
+	const minX = max(0, region.x - 1);
+	const maxX = min(map.regionsX - 1, region.x + 1);
+
+	for (let ry = minY; ry <= maxY; ry++) {
+		for (let rx = minX; rx <= maxX; rx++) {
+			const r = getRegion(map, rx, ry);
+
+			if (r) {
+				r.walkableMapDirty = true;
+			}
+		}
+	}
+}
+
+export function generateRegionWalkableMap<T extends Region | undefined>(region: Region, map: IMap<T>) {
+	const regionWaterMap = region.walkableMap;
+
+	region.walkableMapDirty = false;
+	regionWaterMap.fill(0);
+
+	const minY = max(0, region.y - 1);
+	const maxY = min(map.regionsY - 1, region.y + 1);
+	const minX = max(0, region.x - 1);
+	const maxX = min(map.regionsX - 1, region.x + 1);
+
+	const baseX = region.x * REGION_SIZE;
+	const baseY = region.y * REGION_SIZE;
+
+	for (let ry = minY; ry <= maxY; ry++) {
+		for (let rx = minX; rx <= maxX; rx++) {
+			const r = getRegion(map, rx, ry);
+
+			if (r === undefined)
+				continue;
+
+			for (const entity of r.walkableMaps) {
+				const entityX = toScreenX(entity.x - baseX) | 0;
+				const entityY = toScreenY(entity.y - baseY) | 0;
+
+				const b = getAnyBounds(entity);
+				if (!b) continue;
+
+				let value = 0;
+				if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
+					value = 1;
+				}
+				if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
+					value = 2;
+				}
+
+				const baseX0 = (entityX + b.x) | 0;
+				const baseY0 = (entityY + b.y) | 0;
+				const baseX1 = (baseX0 + b.w) | 0;
+				const baseY1 = (baseY0 + b.h) | 0;
+
+				const tx0 = (baseX0) | 0;
+				const ty0 = (baseY0) | 0;
+				const tx1 = (baseX1 | 0) | 0;
+				const ty1 = (baseY1 | 0) | 0;
+
+				const x0 = (tx0 < 0 ? 0 : tx0) | 0;
+				const y0 = (ty0 < 0 ? 0 : ty0) | 0;
+				const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
+				const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
+
+				if (x1 > x0 && y1 > y0) {
+					for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+						const oy = (y * REGION_WIDTH) | 0;
+
+						for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+							regionWaterMap[(x + oy) | 0] |= value;
 						}
 					}
 				}

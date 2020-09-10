@@ -4,7 +4,7 @@ import {
 	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
 } from '../common/interfaces';
 import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
-import { distanceSquaredXY, containsPoint, hasFlag, removeItemFast } from '../common/utils';
+import { distanceSquaredXY, containsPoint, hasFlag, removeItem } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity } from '../common/entities';
 import { deserializeTiles } from '../common/compress';
@@ -20,9 +20,11 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
-import { updateRegion, getExpectedRegion } from './regionUtils';
-import { isOutsideMap, canCollideWith } from '../common/collision';
-import { invalidateRegionsCollider } from '../common/region';
+import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
+import { isOutsideMap, canCollideWith, } from '../common/collision';
+import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
+import { hasWalkableFlag } from '../common/walkable';
+
 
 export interface EntityData {
 	type: string;
@@ -544,25 +546,39 @@ export function createMinimap(world: World, map: ServerMap) {
 }
 
 export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap) {
-	if (entity.region) {
-		if (canCollideWith(entity)) {
-			removeItemFast(entity.region.colliders, entity);
-			invalidateRegionsCollider(entity.region, map);
-		}
-	}
-
+	const beforeMoveRegion = getExpectedRegion(entity, map);
 	entity.x = x;
 	entity.y = y;
-	updateEntity(entity, false);
-	updateRegion(entity, map);
-	getExpectedRegion(entity, map).colliderDirty = true;
-
-	if (entity.region) {
+	const afterMoveRegion = getExpectedRegion(entity, map);
+	const regionChanged = beforeMoveRegion === afterMoveRegion;
+	if (beforeMoveRegion) {
 		if (canCollideWith(entity)) {
-			removeItemFast(entity.region.colliders, entity);
-			invalidateRegionsCollider(entity.region, map);
+			removeItem(beforeMoveRegion.colliders, entity);
+			invalidateRegionsCollider(beforeMoveRegion, map);
+		}
+		if (hasWalkableFlag(entity)) {
+			removeItem(beforeMoveRegion.walkableMaps, entity);
+			invalidateRegionsWalkable(beforeMoveRegion, map);
 		}
 	}
+
+	if (regionChanged) {
+		if (afterMoveRegion) {
+			if (canCollideWith(entity)) {
+				removeItem(beforeMoveRegion.colliders, entity);
+				invalidateRegionsCollider(beforeMoveRegion, map);
+			}
+			if (hasWalkableFlag(entity)) {
+				removeItem(beforeMoveRegion.walkableMaps, entity);
+				invalidateRegionsWalkable(beforeMoveRegion, map);
+			}
+		}
+		transferToRegion(entity, afterMoveRegion, map);
+	} else {
+		updateEntity(entity, regionChanged);
+		updateRegion(entity, map);
+	}
+
 }
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {

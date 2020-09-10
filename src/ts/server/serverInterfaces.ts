@@ -102,7 +102,6 @@ export interface ServerRegion extends Region {
 	tilesTimeouts: Uint8Array | undefined;
 	encodedTiles: Uint8Array | undefined;
 	tileFilled: boolean;
-	waterMapDirty: boolean;
 	//map: ServerMap;
 }
 

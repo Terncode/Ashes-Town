@@ -6,7 +6,7 @@ import { getRegionGlobal } from '../common/worldMap';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
-import { generateRegionCollider } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
@@ -57,7 +57,7 @@ export function addSpawnPointIndicators(world: World, map: ServerMap) {
 	}
 }
 
-export function generateTileIndicesAndColliders(map: ServerMap) {
+export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
 	for (const region of map.regions) {
 		getRegionTiles(region); // initialize encodedTiles
 
@@ -69,6 +69,9 @@ export function generateTileIndicesAndColliders(map: ServerMap) {
 	for (const region of map.regions) {
 		if (region.colliderDirty) {
 			generateRegionCollider(region, map);
+		}
+		if (region.walkableMapDirty) {
+			generateRegionWalkableMap(region, map);
 		}
 	}
 }

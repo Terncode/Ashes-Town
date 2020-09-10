@@ -652,8 +652,18 @@ export class PonyTownGame implements Game {
 					this.debug.showInfo = !this.debug.showInfo;
 					this.saveDebug();
 				});
-				addDebugShortcut(2, 'show water bounds', () => {
-					this.drawOptions.showHeightmap = !this.drawOptions.showHeightmap;
+				addDebugShortcut(2, 'show water and walkable bounds', () => {
+					if (this.drawOptions.showHeightmap && this.drawOptions.showWalkableMap) {
+						this.drawOptions.showHeightmap = false;
+						this.drawOptions.showWalkableMap = false;
+						this.showSystemMessage('Disabled showing water and walkable bounds');
+					} else if (this.drawOptions.showHeightmap && !this.drawOptions.showWalkableMap) {
+						this.drawOptions.showWalkableMap = true;
+						this.showSystemMessage('Showing water and walkable bounds');
+					} else {
+						this.drawOptions.showHeightmap = true;
+						this.showSystemMessage('Showing water bounds');
+					}
 				});
 				addDebugShortcut(3, 'show helpers', () => {
 					this.debug.showHelpers = !this.debug.showHelpers;
@@ -677,7 +687,7 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT) {
 				let showingRange = false;
-				addDebugShortcut(8, 'show chatlog range', () => {
+				addDebugShortcut(9, 'show chatlog range', () => {
 					showingRange = !showingRange;
 					updateRangeIndicator(showingRange ? this.settings.account.chatlogRange : undefined, this);
 				});
