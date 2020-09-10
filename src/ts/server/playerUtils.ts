@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
@@ -215,6 +215,20 @@ export function createMapUndoRedo() {
 		undo,
 		addActionToHistory
 	};
+}
+
+export function bindMapUndoRedo(client: IClient, map: ServerMap) {
+	if (client.party) {
+		const undoRedoClient = client.party.clients.find(c => c.mapUndo);
+		if (undoRedoClient) {
+			client.mapUndo = undoRedoClient.mapUndo;
+		}
+	} else {
+		if (hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls)) {
+			client.mapUndo = createMapUndoRedo();
+		}
+	}
+
 }
 
 export function resetClientUpdates(client: IClient) {

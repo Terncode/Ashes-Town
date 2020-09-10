@@ -122,6 +122,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.lastPacket = Date.now();
 		this.client.loading = true;
 		this.client.placedEntities = [];
+
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
 		removeStateItem(this.client.pony);
 

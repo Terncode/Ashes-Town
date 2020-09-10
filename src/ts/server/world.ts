@@ -1,9 +1,9 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, MapFlags,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType,
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow, hasFlag } from '../common/utils';
+import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -21,7 +21,7 @@ import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminIn
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushReplaceEntityToClient } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, createMapUndoRedo
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, bindMapUndoRedo
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -38,7 +38,7 @@ import { toFriendOnline, toFriendOffline, FriendsService } from './services/frie
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
 import { HidingService } from './services/hiding';
-import { generateRegionCollider } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
 import { removeEntityFromRegion, addEntityToRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
@@ -332,16 +332,7 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
-		if (client.party) {
-			const undoRedoClient = client.party.clients.find(c => c.mapUndo);
-			if (undoRedoClient) {
-				client.mapUndo = undoRedoClient.mapUndo;
-			}
-		} else {
-			if (hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls)) {
-				client.mapUndo = createMapUndoRedo();
-			}
-		}
+		bindMapUndoRedo(client, map);
 
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
@@ -394,6 +385,9 @@ export class World {
 					}
 					if (region.colliderDirty) {
 						generateRegionCollider(region, map);
+					}
+					if (region.walkableMapDirty) {
+						generateRegionWalkableMap(region, map);
 					}
 				}
 			}
@@ -711,13 +705,14 @@ export class World {
 		this.hidingService.connected(client);
 
 		let map = findOrCreateMapForClient(this, client.characterState.map || '', client);
-
 		if (!map) {
 			map = this.getMainMap();
 			const { x, y } = randomPoint(map.spawnArea);
 			client.pony.x = x;
 			client.pony.y = y;
 		}
+
+		bindMapUndoRedo(client, map);
 
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {
