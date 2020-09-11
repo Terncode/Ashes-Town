@@ -18,6 +18,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
+import { placeInRow } from '../mapBuildings';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -65,16 +66,13 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.mmPillar1(x + 0.59375, y + 0.125));
 		add(entities.mmPillar2(x + 5.125, y + 0.125));
 		add(entities.mmPillar3(x + 6.40625, y + 0.125));
-		add(entities.mmRoofRight(x + 5.71875, y + 0.542));
-		add(entities.mmRoofLeft(x - 0.1245, y + 0.542));
-		add(entities.mmRoofMiddle(x + 3.71875, y + 0.542));
-		add(entities.mmRoofMiddle(x + 1.09375, y + 0.542));
+		add(entities.mmRoofRight(31.8125, 23.542));
+		add(entities.mmRoofLeft(24.96875, 23.542));
+		placeInRow(25.8125, 23.542, 8, 0.75, entities.mmRoofMiddle, world, map);
 		add(entities.mmTruba(x + 0.34375, y + 1));
 		//add(entities.mmDoor(x + 3.28125, y + 0.042));
 		add(entities.mmWindow(x + 1.09375, y));
-		add(entities.mmWindowBroken(x + 1.1875, y));
 		add(entities.mmVines1(x + 5.65625, y));
-		add(entities.mmVines2Tall(x + 0.78125, y + 0.209));
 		add(entities.lanternOn(130.46875, 15.25));
 		//add(entities.mmBanner(x + 5.0625, y + 0.584));
 		//add(entities.mmRoofhole(x + 1.65625, y + 0.8));

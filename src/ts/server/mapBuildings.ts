@@ -1,7 +1,7 @@
 import * as entities from '../common/entities';
 import { ServerEntity, ServerMap } from './serverInterfaces';
-import { ServerFlags } from '../common/interfaces';
-import { World } from './world';
+import { ServerFlags, CreateEntityMethod } from '../common/interfaces';
+import { World, goToMap} from './world';
 
 export const cargo = (x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, world: World, map: ServerMap) => {
 	function add(entity: ServerEntity) {
@@ -322,4 +322,95 @@ export const tent1brownshort = (x: number, y: number, world: World, map: ServerM
             add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
             add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
             add(entities.collider05nofly(x + 0.84375, y - 0.125));
-        };
+		};
+		
+	export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+		for (let i = 0; i < amount; i++) {
+			  add(entity(x + (i * distance), y));
+			}
+	}
+
+
+
+
+	export const pierBridge = (x: number, y: number, pier: boolean, boat:boolean, world: World, map: ServerMap)  => {
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+		function addEntities(entities: ServerEntity[]) {
+			return entities.map(add);
+		}
+		const jja = 0.5;
+		const jjj = 0.2916666669;
+		add(entities.pierPlanks1(x, y - jja));
+		add(entities.pierPlanks2(x, y - jja + jjj*1));
+		add(entities.pierPlanks2(x, y - jja + jjj*2));
+		add(entities.pierPlanks3(x, y - jja + jjj*3));
+		add(entities.pierPlanks1(x, y - jja + jjj*4));
+		add(entities.pierPlanks4(x, y - jja + jjj*5));
+		add(entities.pierPlanks2(x, y - jja + jjj*6));
+		add(entities.pierPlanks3(x, y - jja + jjj*7));
+		add(entities.pierPlanks4(x, y - jja + jjj*8));
+		add(entities.pierPlanks1(x, y - jja + jjj*9));
+		add(entities.pierPlanks4(x, y - jja + jjj*10));
+		add(entities.pierPlanks3(x, y - jja + jjj*11));
+		add(entities.pierPlanks3(x, y - jja + jjj*12));
+		add(entities.pierPlanks2(x, y - jja + jjj*13));
+		add(entities.pierPlanks3(x, y - jja + jjj*14));
+		add(entities.pierPlanks4(x, y - jja + jjj*15));
+		add(entities.pierPlanks1(x, y - jja + jjj*16));
+		add(entities.pierPlanks1(x, y - jja + jjj*17));
+		add(entities.pierPlanks3(x, y - jja + jjj*18));
+		add(entities.pierPlanks4(x, y - jja + jjj*19));
+		add(entities.pierPlanks1(x, y - jja + jjj*20));
+	
+		add(entities.pierAnchor(x + 0.1875, y + 3.75));
+		add(entities.pierAnchor(x + 2.4375, y + 3.75));
+		add(entities.pierAnchor(x + 0.1875, y + 6.125));
+		add(entities.pierAnchor(x + 2.4375, y + 6.125));
+
+		add(entities.pierLeft(x - 0.0625, y + 2.792));
+		add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.792));
+	
+		add(entities.collider1x3nofly(x - 0.90625, y + 0.375));
+		add(entities.collider1x3nofly(x - 0.90625, y + 3));
+		add(entities.collider1x3nofly(x - 0.4375, y + 0.375));
+		add(entities.collider1x3nofly(x - 0.4375, y + 3));
+	
+		add(entities.collider1x3nofly(x + 2.5625, y + 0.375));
+		add(entities.collider1x3nofly(x + 2.5625, y + 3));
+		add(entities.collider1x3nofly(x + 2.96875, y + 0.375));
+		add(entities.collider1x3nofly(x + 2.96875, y + 3));
+	
+		if (pier) {
+			add(entities.pierPier(x - 0.0625, y + 6.125));
+			add(entities.pierWake(x + 0.25, y + 6.125));
+			add(entities.pierWake(x + 2.90625, y + 6.125));
+			}
+
+		if (boat) {
+			add(entities.collider1x1nofly(x - 2.5, y + 6.625));
+			add(entities.collider1x1nofly(x - 2.5, y + 6.875));
+			add(entities.collider1x1nofly(x + 4.34375, y + 6.625));
+			add(entities.collider1x1nofly(x + 4.34375, y + 6.875));
+			add(entities.collider1x1nofly(x + 2.75, y + 8));
+			add(entities.collider4x1nofly(x - 0.9375, y + 8));
+			add(entities.collider4x1nofly(x - 0.9375, y + 7.75));
+			add(entities.collider1x1SE(x - 2.125, y + 5.625));
+			add(entities.collider1x1SW(x + 3.9375, y + 5.625));
+			add(entities.collider1x1NE(x - 2.1875, y + 7.875));
+			add(entities.collider1x1NW(x + 4, y + 7.875));
+			add(entities.collider1x2nofly(x - 0.4375, y + 6.125));
+			add(entities.collider1x2nofly(x + 2.8125, y + 6.125));
+			add(entities.collider2x2nofly(x - 1.90625, y + 6));
+			add(entities.collider1x1nofly(x + 3.59375, y + 6.75));
+
+			add(entities.triggerBoat(x + 1.53125, y + 7.5)).trigger = (_, client) => goToMap(world, client, 'island');
+			addEntities(entities.fullBoat(x + 1.3125, y + 6.625));
+		}
+		}

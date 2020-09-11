@@ -2124,27 +2124,12 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 		add(entities.pierPier(x - 0.0625, y + 6.125));
 		add(entities.pierWake(x + 0.25, y + 6.125));
 		add(entities.pierWake(x + 2.90625, y + 6.125));
+		
 		}
 	}
+
 	pierBridge(14.40625, 83.375, true);
 	pierBridge(22.4375, 83.375, false);
-
-	add(entities.triggerBoat(23.96875, 90.875)).trigger = (_, client) => goToMap(world, client, 'island');
-	addEntities(entities.fullBoat(23.75, 90));
-
-	add(entities.collider1x1nofly(19.9375, 90));
-	add(entities.collider1x1nofly(19.9375, 90.25));
-	add(entities.collider1x1nofly(26.78125, 90));
-	add(entities.collider1x1nofly(26.78125, 90.25));
-	add(entities.collider1x1nofly(25.1875, 91.375));
-	add(entities.collider4x1nofly(21.5, 91.375));
-	add(entities.collider1x1SE(20.3125, 89));
-	add(entities.collider1x1SW(26.375, 89));
-	add(entities.collider1x1NE(20.25, 91.25));
-	add(entities.collider1x1NW(26.4375, 91.25));
-
-	add(entities.collider1x2nofly(22, 89.5));
-	add(entities.collider1x2nofly(25.25, 89.5));
 	
 	add(entities.towerlamp(95.59375, 51.084));
 

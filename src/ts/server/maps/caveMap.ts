@@ -1019,10 +1019,12 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crate1A(38.19, 28.79));
 	add(entities.crate1A(34.81, 28.58));
 	add(entities.crate1A(34.72, 29.88));
+	add(entities.crateCover3(34.72, 29.88));
 	add(entities.crate2A(34.81, 30.67));
 
 	add(entities.ropeRack(34.31, 39.91)).interact = give(entities.rope.type);
 	add(entities.crate1A(34.22, 43.38));
+	add(entities.crateCover2(34.22, 43.38));
 	add(entities.crate1A(33.91, 44.50));
 
 	function placeMineCart(x: number, y: number) {

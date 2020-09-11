@@ -164,7 +164,7 @@ export class ClientActions implements SocketClient {
 	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
 	fixPosition(x: number, y: number, safe: boolean) {
 		if (DEVELOPMENT && !TESTS && !safe) {
-			console.error(`fix position (${x.toFixed(2)}, ${y.toFixed(2)})`);
+			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
 		}
 
 		const player = this.game.player;
@@ -262,7 +262,7 @@ export class ClientActions implements SocketClient {
 	@Method({ binary: [Bin.Obj] })
 	entityList(value: { name: string; x: number; y: number; }[]) {
 		if (DEVELOPMENT || BETA) {
-			const list = value.map(({ name, x, y }) => `${name}(${x.toFixed(2)}, ${y.toFixed(2)})`).join('\n');
+			const list = value.map(({ name, x, y }) => `${name}(${x.toFixed(3)}, ${y.toFixed(3)})`).join('\n');
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
