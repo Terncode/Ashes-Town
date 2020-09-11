@@ -803,19 +803,20 @@ export function isEntityInBounds(entity: Entity, point: Point, offset: number) {
 	return !(cx - offset > point.x || cy - offset > point.y || wx + offset < point.x || hy + offset < point.y);
 }
 
-export function findEntityByCords(world: WorldMap, point: Point, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return world.entities.find(entity => {
+export function pickEntityAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+	return entities.find(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, offset);
+		return isEntityInBounds(entity, point, range);
 	});
 }
 
-export function findEntitiesByCords(world: WorldMap, point: Point, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return world.entities.filter(entity => {
+export function pickEntitiesAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+	return entities.filter(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, offset);
+		return isEntityInBounds(entity, point, range);
 	});
 }
+
 
 export function getRegionBoundsCords(region: Region) {
 	const xMin = region.x * REGION_SIZE;
@@ -841,25 +842,8 @@ export function pickAnyPoints(points: Point[][], rect: Rect) {
 	return pickedPoints;
 }
 
-export function isFullyInWater(map: WorldMap, entity: Entity, _dunno: boolean) { // TODO: Figure out third arg
-	const bounds = getAnyBounds(entity);
-
-	if (!bounds || true) {
-		const tile = getTile(map, entity.x, entity.y);
-		return tile === TileType.Water;
-	}
-	// const endY = entity.y + bounds.h - 1;
-	// const endX = entity.x + bounds.w - 1;
-
-	// for (let y = entity.y; y < endY; y++) {
-	// 	for (let x = entity.x; x < endX; x++) {
-	// 		const tile = getTile(map, x, y);
-	// 		console.log(x, y, tile);
-	// 		if (tile !== TileType.Water) {
-	// 			return false;
-	// 		}
-	// 	}
-	// }
-	return false;
+export function isFullyInWater(map: WorldMap, entity: Entity) {
+	const tile = getTile(map, entity.x, entity.y);
+	return tile === TileType.Water;
 }
 

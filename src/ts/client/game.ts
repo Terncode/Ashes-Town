@@ -170,6 +170,7 @@ export class PonyTownGame implements Game {
 	showMinimap = false;
 	minimap: Minimap | undefined = undefined;
 	editor = {
+		active: false,
 		type: 'stoneWall',
 		brushSize: 1,
 		tile: -1,
@@ -1801,7 +1802,6 @@ export class PonyTownGame implements Game {
 		this.clearCanvas = true;
 	}
 
-	// HOUSE EDITOR
 	get canEditMap() {
 		if (hasFeatureFlag('editor') && this.mod) {
 			return true;
@@ -1809,25 +1809,20 @@ export class PonyTownGame implements Game {
 		if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
 			return true;
 		}
-		switch (this.map.type) {
-			case MapType.House:
-		//	case MapType.Island:
-				return true;
+		if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableTiles)) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableWalls)) {
+			return true;
 		}
 		return false;
 	}
 
 	hasEditableFlag(mapFlags: MapFlags) {
 		return hasFlag(this.map.flags, mapFlags);
-	}
-
-
-	resetTapToLookTimer() {
-
-	}
-
-	getWallsMode() {
-
 	}
 
 	private updateStatsText() {

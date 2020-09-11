@@ -1,4 +1,4 @@
-import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, findEntityByCords } from '../../common/worldMap';
+import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, pickEntityAroundPoint } from '../../common/worldMap';
 import { bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain } from '../../common/entities';
 import { sampleSize, random, clamp, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
@@ -121,7 +121,7 @@ export class RainHandler implements WeatherHandler {
 				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 				const x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
 				const y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-				if (!findEntityByCords(this.game.map, point(x, y), 0.1, doNotSpawnRainDropletsOn)) {
+				if (!pickEntityAroundPoint(this.game.map.entities, point(x, y), 0.1, doNotSpawnRainDropletsOn)) {
 					raindropCache.push({x, y});
 					this.raindropCache.set(region, raindropCache);
 					const entity = raindrop(x, y) ;

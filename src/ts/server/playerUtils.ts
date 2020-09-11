@@ -217,14 +217,14 @@ export function createMapUndoRedo() {
 	};
 }
 
-export function bindMapUndoRedo(client: IClient, map: ServerMap) {
+export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean) {
 	if (client.party) {
 		const undoRedoClient = client.party.clients.find(c => c.mapUndo);
 		if (undoRedoClient) {
 			client.mapUndo = undoRedoClient.mapUndo;
 		}
 	} else {
-		if (hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls)) {
+		if ((hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls) || (client.isMod && editor))) {
 			client.mapUndo = createMapUndoRedo();
 		}
 	}

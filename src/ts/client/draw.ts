@@ -48,11 +48,10 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
-				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity, true)) {
+				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity)) {
 					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
 					entity.z = waterHeight[frame % waterHeight.length];
 				}
-
 
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&

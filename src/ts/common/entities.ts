@@ -1627,7 +1627,7 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 	const that = {
 		wallH, wallHShort, wallV, wallVShort,
 		wallCutL, wallCutR, wallCorners, wallCornersShort,
-		spriteFull, spritesHalf, containsWallType, type };
+		spriteFull, spritesHalf, containsWallType, type, name:baseName };
 
 	if (walls[type]) {
 		DEVELOPMENT && console.error('Trying to add already existing wall!');
@@ -5262,7 +5262,7 @@ export interface RandomVariants {
 	randoms: Entity['type'][];
 }
 
-interface Placable {
+export interface Placable {
 	name: string;
 	types: number[];
 }

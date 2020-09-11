@@ -639,7 +639,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ promise: true, rateLimit: '5/s', binary: [Bin.Obj] })
 	async changeWayPoints() {
 		if (!this.client.isMod) {
-			this.client.reporter.danger('Client tried to change with lack of permissions');
+			this.client.reporter.danger('Client tried to obtain waypoints with lack of permissions');
 			return [[]];
 		}
 		return getWayPoints(this.map);
@@ -817,6 +817,12 @@ export class ServerActions implements IServerActions, SocketServer {
 			return this.client.reporter.danger('Called placeFireEntity on map that does not have EditableEntitiesFire flag');
 		}
 
+		const permission = this.isAllowedType(type);
+		if (permission === ObjectPermission.Forbidden) {
+			return this.client.reporter.danger('Entity cannot be placed ' +
+				entities.getEntityTypeName(type));
+		}
+
 		const tile = getTile(this.map, x, y);
 		const ignoreTile = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.None];
 		if (ignoreTile.includes(tile)) {
@@ -839,7 +845,7 @@ export class ServerActions implements IServerActions, SocketServer {
 
 			if (permission === ObjectPermission.Allowed) {
 				const maxFireEntities = 1;
-				if (this.client.placedEntities.length > maxFireEntities) {
+				if (this.client.placedEntities.length > maxFireEntities - 1) {
 					const entity = this.client.placedEntities.shift();
 					if (entity) {
 						this.world.removeEntityFromSomeMap(entity);

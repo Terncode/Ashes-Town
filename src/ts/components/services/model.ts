@@ -25,6 +25,7 @@ import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
 import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
+import { Placable } from '../../common/entities';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -97,6 +98,17 @@ export function getEntityTypesFromName(name: string) {
 
 export function getEntityNameFromType(type: number) {
 	return entityTypeToName.get(type);
+}
+
+export function getEditorEntities(): Placable[] {
+	const placable: Placable[] = [];
+	getEntityNames().forEach(name => {
+		const types = getEntityTypesFromName(name);
+		if (types && types.length > 0) {
+			placable.push({name, types: types});
+		}
+	});
+	return placable;
 }
 
 export function compareFriends(a: Friend, b: Friend) {

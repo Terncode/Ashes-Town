@@ -242,13 +242,9 @@ export class World {
 		replaceEntityInRegion(region, oldEntity, newEntity, map);
 
 		pushUpdateEntity({
-				entity: oldEntity,
-				flags:  UpdateFlags.Type
-			});
-		// for (const client of oldEntity.region!.clients) {
-		// 	pushReplaceEntityToClient(client, oldEntity);
-		// }
-		//updateEntity(oldEntity, false);
+			entity: oldEntity,
+			flags:  UpdateFlags.Type
+		});
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
@@ -314,7 +310,7 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
-		bindMapUndoRedo(client, map);
+		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
@@ -694,7 +690,7 @@ export class World {
 			client.pony.y = y;
 		}
 
-		bindMapUndoRedo(client, map);
+		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {

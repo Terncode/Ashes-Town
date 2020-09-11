@@ -8,6 +8,7 @@ import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
+import { getEntityType } from '../../../common/entities';
 
 @Component({
 	selector: 'editor-box',
@@ -36,6 +37,8 @@ export class EditorBox {
 		this.game.editor.type = this.storage.getItem('editor-entity') || 'rock';
 		this.showEditor = this.storage.getBoolean('show-editor');
 		this.editorEntities = getEntityNames().slice().sort();
+		this.game.editor.active = this.showEditor;
+		this.game.mapEditing.setupMap();
 	}
 	get editor() {
 		return this.game.editor;
@@ -54,6 +57,8 @@ export class EditorBox {
 	}
 	set editorEntity(value: string) {
 		this.game.editor.type = value;
+		const type = getEntityType(value);
+		this.game.mapEditing.changePlaceEntityByType(type, false);
 		this.storage.setItem('editor-entity', value);
 	}
 	get editorTile() {
@@ -203,6 +208,8 @@ export class EditorBox {
 	toggleEditor() {
 		this.zone.run(() => {
 			this.showEditor = !this.showEditor;
+			this.game.editor.active = this.showEditor;
+			this.game.mapEditing.setupMap();
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}

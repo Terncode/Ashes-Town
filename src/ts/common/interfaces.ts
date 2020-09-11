@@ -1053,7 +1053,7 @@ export const tileTypeNames = [
 	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2',
 ];
 
-interface PlaceableTiles {
+export interface PlaceableTiles {
 	type: number;
 	name: string;
 }
@@ -1105,7 +1105,7 @@ export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.Asphalt2, name: 'Asphalt2 tiles' },
 ];
 
-interface PlaceableWalls {
+export interface PlaceableWalls {
 	type: number;
 	name: string;
 }
@@ -1113,14 +1113,6 @@ interface PlaceableWalls {
 export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Wood, name: 'Wood', },
 	// { type: WallType.Metal, name: 'Metal' }, // unfinished
-	{ type: WallType.Saloon, name: 'Saloon' },
-	{ type: WallType.Stone, name: 'Stone' },
-	{ type: WallType.Interior, name: 'Interior' },
-	{ type: WallType.Interior2, name: 'Interior2' }
-];
-export const editableWallsEditor: PlaceableWalls[] = [
-	{ type: WallType.Wood, name: 'Wood', },
-	{ type: WallType.Metal, name: 'Metal' },
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },
