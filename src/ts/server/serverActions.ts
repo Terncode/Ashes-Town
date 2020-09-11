@@ -9,7 +9,7 @@ import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEE
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point } from '../common/utils';
 import { banMessage } from '../common/adminUtils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, ServerMap } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
@@ -36,20 +36,6 @@ import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
-
-// mock things
-///////////////////////////////////////////////
-
-function mapEditableLimit(editableWallLimits: number, _client: IClient) {
-	return editableWallLimits;
-}
-
-function mapEditableObjectCount(map: ServerMap) {
-	return map.editableEntitiesCount;
-}
-
-////////////////////////////////////////////
-
 
 interface AddedEntity {
 	name: string;
@@ -852,7 +838,8 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 
 			if (permission === ObjectPermission.Allowed) {
-				if (this.client.placedEntities.length > this.map.editableEntityLimit) {
+				const maxFireEntities = 1;
+				if (this.client.placedEntities.length > maxFireEntities) {
 					const entity = this.client.placedEntities.shift();
 					if (entity) {
 						this.world.removeEntityFromSomeMap(entity);

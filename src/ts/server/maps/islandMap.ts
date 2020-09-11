@@ -13,7 +13,7 @@ import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
-import { tileWidth, tileHeight, MAIN_ENTITY_LIMIT } from '../../common/constants';
+import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
@@ -36,7 +36,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	map.spawnArea = rect(43.4, 20.5, 3, 2);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(27, 24, 2, 2));
-	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
 
 	if (islandMapTemplate) {
 		copyMapTiles(map, islandMapTemplate);

@@ -11,10 +11,10 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -1538,13 +1538,65 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 	return true;
 }
 
-export function generateLimitMessage(client: IClient, base: number, sup1: number, sup2: number, sup3: number ) {
+export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
 	const sup = client.supporterLevel;
 	return [
 	`-------------------`,
 	`base: ${base}${!sup ? ' (*)' : ''}`,
-	`supporter 1: ${sup1}${sup === 1 ? ' (*)' : ''}`,
-	`supporter 2: ${sup2}${sup === 2 ? ' (*)' : ''}`,
-	`supporter 3: ${sup3}${sup === 3 ? ' (*)' : ''}`,
+	`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
+	`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
+	`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
 	].join('\n');
+}
+
+
+export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
+	const sup = client.supporterLevel;
+
+	const limits = getMapObjectLimit(map.id);
+	if (!limits) return undefined;
+
+	switch (sup) {
+		case 1:
+			return limits.supporter1;
+		case 2:
+			return limits.supporter2;
+		case 3:
+			return limits.supporter3;
+	}
+
+	return limits.base;
+}
+
+export function mapEditableWallLimit(map: ServerMap, client: IClient) {
+	const sup = client.supporterLevel;
+
+	const limits = getMapWallLimit(map.id);
+	if (!limits) return undefined;
+
+	switch (sup) {
+		case 1:
+			return limits.supporter1;
+		case 2:
+			return limits.supporter2;
+		case 3:
+			return limits.supporter3;
+	}
+
+	return limits.base;
+}
+
+
+export function getMapObjectLimit(mapId: string): MapLimits | undefined {
+	if (mapId === 'house' || mapId === 'house2') {
+		return PARTY_MAP_HOUSE_LIMITS;
+	}
+	return undefined;
+}
+
+export function getMapWallLimit(_mapId: string): MapLimits | undefined {
+	// if (mapId === 'island') {
+	// 	return PARTY_MAP_ISLAND_LIMITS;
+	// }
+	return undefined;
 }

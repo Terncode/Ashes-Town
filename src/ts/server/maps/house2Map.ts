@@ -8,7 +8,7 @@ import { createServerMap, setTile, MapData, saveMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { getTile } from '../../common/worldMap';
-import { tileHeight, HOUSE_ENTITY_LIMIT } from '../../common/constants';
+import { tileHeight } from '../../common/constants';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 
@@ -33,14 +33,13 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
-	map.editableEntityLimit = HOUSE_ENTITY_LIMIT;
 	map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
 
 	const topWall = 3;
 	const windowY = 76 / tileHeight;
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity));
+	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity), map.editableEntitiesCount++);
 
 	add(entities.triggerDoor(5, map.height))
 		.trigger = (_, client) => goToMap(world, client, '', 'house');

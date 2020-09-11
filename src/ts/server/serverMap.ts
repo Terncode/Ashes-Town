@@ -6,7 +6,7 @@ import {
 import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
-import { getEntityTypeName, getEntityType, createAnEntity } from '../common/entities';
+import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap } from '../common/entities';
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
@@ -98,7 +98,6 @@ export function createServerMap(
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	const {
 		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
-		editableEntityLimit
 	} = map;
 
 	return {
@@ -107,9 +106,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
-		editableEntityLimit, editingLocked: false, canCount,
-
-		hasHouse: false, editableWallLimits: 0, tileChangeRange: 0, editableObjectLimits: 0, editableEntitiesCount: 0};
+		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
@@ -318,6 +315,8 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 		}
 	}
 
+	map.editableEntitiesCount = 0;
+
 	if (loadOptions.loadEntities && data.entities) {
 		for (const { x, y, type, name, options } of data.entities) {
 			const typeNumber = getEntityType(type);
@@ -333,6 +332,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 				}
 
 				world.addEntity(entity, map);
+				map.editableEntitiesCount++;
 			}
 		}
 	}
@@ -667,3 +667,27 @@ export function isOutsideEditableArea(x: number, y: number, map: ServerMap): boo
 export function isPrivateMap(map: ServerMap) {
 	return map.id === 'house' || map.id === 'island' || map.id === 'house2';
 }
+
+export function incrementEditableEntitiesCount(map: ServerMap, entity: ServerEntity) {
+	if (map.id === 'house' || map.id === 'house2') {
+		if (placeableHouseEntitiesMap.get(entity.type)) {
+			map.editableEntitiesCount++;
+			return true;
+		}
+	}
+	return false;
+}
+export function decrementEditableEntitiesCount(map: ServerMap, entity: ServerEntity) {
+	if (map.editableEntitiesCount <= 0) {
+		return false;
+	}
+
+	if (map.id === 'house' || map.id === 'house2') {
+		if (placeableHouseEntitiesMap.get(entity.type)) {
+			map.editableEntitiesCount--;
+			return true;
+		}
+	}
+	return false;
+}
+

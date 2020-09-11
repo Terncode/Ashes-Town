@@ -7,12 +7,12 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, PARTY_MAP_HOUSE_LIMITS
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
@@ -224,9 +224,6 @@ export class World {
 		this.entityById.set(entity.id, entity);
 		roundPosition(entity);
 		const region = getRegionGlobal(map, entity.x, entity.y);
-		if (map.canCount(entity.type)) {
-			map.editableEntitiesCount++;
-		}
 		addToRegion(entity, region, map);
 		return entity;
 	}
@@ -235,9 +232,6 @@ export class World {
 
 		if (entity.region) {
 			removed = removeFromRegion(entity, entity.region, map);
-			if (map.canCount(entity.type)) {
-				map.editableEntitiesCount--;
-			}
 		}
 
 		this.entityById.delete(entity.id);
@@ -983,7 +977,7 @@ export function goToMap(world: World, client: IClient, id: string, spawn?: strin
 	}
 }
 
-function findOrCreateMapInstance(world: World, id: string, instance: string, client?: IClient) {
+function findOrCreateMapInstance(world: World, id: string, instance: string, savedMap?: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -996,27 +990,10 @@ function findOrCreateMapInstance(world: World, id: string, instance: string, cli
 		switch (id) {
 			case 'house':
 				map = createHouseMap(world, true);
-				if (client) {
-					const sup = client.supporterLevel;
-					const {base, supporter1, supporter2, supporter3} = PARTY_MAP_HOUSE_LIMITS;
-
-					switch (sup) {
-						case 1:
-							map.editableObjectLimits = supporter1;
-							break;
-						case 2:
-							map.editableObjectLimits = supporter2;
-							break;
-						case 3:
-							map.editableObjectLimits = supporter3;
-							break;
-
-						default:
-							map.editableObjectLimits = base;
-							break;
-					}
+				if (savedMap) {
+					loadMap(world, map, JSON.parse(savedMap),
+					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 				}
-
 				break;
 			case 'house2':
 				map = createHouse2Map(world);
@@ -1084,9 +1061,9 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 		return map;
 	} else {
 		if (client.party) {
-			return findOrCreateMapInstance(world, id, client.party.id, client);
+			return findOrCreateMapInstance(world, id, client.party.id);
 		} else {
-			return findOrCreateMapInstance(world, id, client.accountId, client);
+			return findOrCreateMapInstance(world, id, client.accountId, client.account.savedMap);
 		}
 	}
 }

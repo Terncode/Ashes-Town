@@ -2136,3 +2136,10 @@ export interface WeatherHandler {
 	create?(): void;
 	transition?: number;
 }
+
+export interface MapLimits {
+	base: number;
+	supporter1: number;
+	supporter2: number;
+	supporter3: number;
+}

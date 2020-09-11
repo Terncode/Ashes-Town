@@ -8,7 +8,7 @@ import { createServerMap, setTile, MapData, saveMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { getTile } from '../../common/worldMap';
-import { tileHeight, HOUSE_ENTITY_LIMIT } from '../../common/constants';
+import { tileHeight } from '../../common/constants';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 
@@ -17,12 +17,6 @@ const toolboxY = 15.41;
 
 export function createHouseMap(world: World, instanced: boolean, _template = false): ServerMap {
 	const map = createServerMap('house', MapType.House, 2, 2, TileType.Wood, instanced ? MapUsage.Party : MapUsage.Public);
-
-	if (instanced) {
-		map.canCount = (type: number) => {
-			return !!entities.placeableHouseEntitiesMap.get(type);
-		};
-	}
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {
@@ -39,7 +33,6 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
-	map.editableEntityLimit = HOUSE_ENTITY_LIMIT;
 	// 	map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
 	map.editableArea = rect(0.75, 76 / tileHeight, map.width - 0.75, map.height - 3.15);
 
@@ -47,7 +40,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	const windowY = 76 / tileHeight;
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity));
+	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity), map.editableEntitiesCount++);
 
 	add(entities.triggerDoor(5, map.height))
 		.trigger = (_, client) => goToMap(world, client, instanced ? 'island' : 'public-island', 'house');

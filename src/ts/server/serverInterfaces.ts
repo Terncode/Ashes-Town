@@ -134,19 +134,12 @@ export interface ServerMap extends IMap<ServerRegion> {
 	controllers: Controller[];
 	dontUpdateTilesAndColliders: boolean;
 	tilesLocked: boolean;
-	editableEntityLimit: number;
 	editableArea?: Rect;
 	editingLocked: boolean;
 	editableEntitiesCount: number;
-	canCount: (type: Entity['type']) => boolean;
 
-	//Interface
 	hasHouse: boolean;
 	tileChangeRange: number;
-	editableWallLimits?: number;
-	editableObjectLimits?: number;
-	originalTiles?: TileType;
-	editedState?: MapEditedState;
 }
 
 export interface HistoryAction {
