@@ -87,8 +87,8 @@ export function expressionButtonAction(expression: Expression | undefined): Expr
 	return { type: 'expression', expression, title: expression ? '' : 'Reset expression' };
 }
 
-export function commandButtonAction(command: string, icon: string): CommandButtonAction {
-	return { type: 'command', command, title: command, icon };
+export function commandButtonAction(command: string, icon: string, title?: string): CommandButtonAction {
+	return { type: 'command', command, title: title || command, icon,  };
 }
 
 export function actionButtonAction(action: string, title: string, sendAction = Action.None): ActionButtonAction {
@@ -148,23 +148,25 @@ const houseActions = [
 	actionButtonAction('change-wall', 'Change wall mode'),
 
 
-	// actionButtonAction('save-map', 'Save map'),
-	// actionButtonAction('load-map', 'Load map'),
-	// actionButtonAction('reset-map', 'Reset map'),
-	// actionButtonAction('clear-map', 'Clear map'),
-	// actionButtonAction('remove-toolbox', 'Remove toolbox'),
-	// actionButtonAction('restore-toolbox', 'Restore toolbox'),
+	// actionButtonAction('save-house', 'Save house'),
+	// actionButtonAction('load-house', 'Load house'),
+	// actionButtonAction('reset-house', 'Reset house'),
+	// actionButtonAction('lock-house', 'Lock house'),
+	// actionButtonAction('unlock-house', 'Unlock house'),
+	// actionButtonAction('remove-tool-box', 'Remove tool box'),
+	// actionButtonAction('restore-tool-box', 'Restore tool box'),
+
 
 ];
 
 const houseCommands = [
-	commandButtonAction('/savehouse', '🏠'),
-	commandButtonAction('/loadhouse', '🏘️'),
-	commandButtonAction('/resethouse', '🔄'),
-	commandButtonAction('/lockhouse', '🔒'),
-	commandButtonAction('/unlockhouse', '🔓'),
-	commandButtonAction('/removetoolbox', '❌'),
-	commandButtonAction('/restoretoolbox', '🧰'),
+	commandButtonAction('/savehouse', '🏠', 'Save house'),
+	commandButtonAction('/loadhouse', '🏘️', 'Load house'),
+	commandButtonAction('/resethouse', '🔄', 'Reset house'),
+	commandButtonAction('/lockhouse', '🔒', 'Lock house'),
+	commandButtonAction('/unlockhouse', '🔓', 'Unlock house'),
+	commandButtonAction('/removetoolbox', '❌', 'Remove tool box'),
+	commandButtonAction('/restoretoolbox', '🧰', 'Restore tool box'),
 ];
 
 const commandActions = [
