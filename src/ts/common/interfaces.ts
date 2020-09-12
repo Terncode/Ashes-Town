@@ -1118,7 +1118,9 @@ export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Interior' },
-	{ type: WallType.Interior2, name: 'Interior2' }
+	{ type: WallType.Interior2, name: 'Interior2' },
+	{ type: WallType.Woodboard, name: 'Woodboard' },
+	{ type: WallType.Woodboard2, name: 'Woodboard2' },
 ];
 
 
