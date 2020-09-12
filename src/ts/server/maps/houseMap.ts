@@ -34,7 +34,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
 	// 	map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
-	map.editableArea = rect(0.75, 76 / tileHeight, map.width - 0.75, map.height - 3.15);
+	map.editableArea = rect(0, 76 / tileHeight, map.width - 0.75, map.height - 3.15);
 
 	const topWall = 3;
 	const windowY = 76 / tileHeight;
