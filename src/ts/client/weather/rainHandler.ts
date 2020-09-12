@@ -1,10 +1,11 @@
-import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBounds, findEntityByCords } from '../../common/worldMap';
+import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, pickEntityAroundPoint } from '../../common/worldMap';
 import { bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain } from '../../common/entities';
 import { sampleSize, random, clamp, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, Point } from '../../common/interfaces';
 import { LightHandler } from './lightController';
 import { tileHeight, REGION_SIZE, tileWidth } from '../../common/constants';
+import { point } from '../../common/utils';
 
 type Raindrop = {
 	entity: Entity;
@@ -117,10 +118,10 @@ export class RainHandler implements WeatherHandler {
 				this.raindropSprites.set(region, droplets);
 				addEntity(this.game.map, entity);
 			} else if (droplets.length < this.MAX_RAINDROPS) {
-				const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
+				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 				const x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
 				const y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-				if (!findEntityByCords(this.game.map, x, y, 0.1, doNotSpawnRainDropletsOn)) {
+				if (!pickEntityAroundPoint(this.game.map.entities, point(x, y), 0.1, doNotSpawnRainDropletsOn)) {
 					raindropCache.push({x, y});
 					this.raindropCache.set(region, raindropCache);
 					const entity = raindrop(x, y) ;
@@ -170,7 +171,7 @@ export class RainHandler implements WeatherHandler {
 	}
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
-		const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
+		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		const RAIN_WIDTH = 25;
 		const rainHightCalculated = RAIN_HEIGHT / tileHeight;
 		const rainWidthCalculated = RAIN_WIDTH / tileWidth;

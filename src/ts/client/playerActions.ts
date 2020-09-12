@@ -1,17 +1,16 @@
-import { isCommand, processCommand, hasFlag, includes, point } from '../common/utils';
+import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem } from '../common/utils';
 import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } from '../common/pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType } from '../common/interfaces';
-import { FLY_DELAY } from '../common/constants';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType, Rect } from '../common/interfaces';
+import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
-import { pickEntitiesByRect, pickAnyEntities } from '../common/worldMap';
+import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
-import { hammer, shovel } from '../common/entities';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -180,11 +179,7 @@ export function interact(game: PonyTownGame, shift: boolean) {
 		const entity = closestEntity(pointToWorld(center), entities);
 
 		if (entity && entityInRange(entity, player)) {
-			game.send(server => server.interact(entity.id));
-		} else if (player.hold === hammer.type) {
-			game.changePlaceEntity(shift);
-		} else if (player.hold === shovel.type) {
-			game.changePlaceTile(shift);
+			game.send(server => server.interact(entity.id, shift));
 		} else if (player.ponyState.holding && hasFlag(player.ponyState.holding.flags, EntityFlags.Usable)) {
 			game.send(server => server.use());
 		}
@@ -212,9 +207,34 @@ export function toggleWall(game: PonyTownGame, hover: Point) {
 	}
 }
 
-export function editorSelectEntities(game: PonyTownGame, hover: Point, shift: boolean) {
+export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: boolean, ctrl: boolean) {
+	const x = rect.x;
+	const y = rect.y;
+	const xw = rect.x + rect.w;
+	const yh = rect.y + rect.h;
+
 	game.apply(() => {
-		const entities = pickAnyEntities(game.map, hover);
+		let entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		if (!shift) {
+			if (!entities.length) {
+				const entity = pickAnyEntities(game.map, rect)[0];
+				if (entity) {
+					entities = [entity];
+				}
+			}
+			if (ctrl) {
+				entities.forEach(e => {
+					if (game.editor.selectedEntities.includes(e)) {
+						removeItem(game.editor.selectedEntities, e);
+					} else {
+						pushUniq(game.editor.selectedEntities, e);
+					}
+				});
+			} else {
+				game.editor.selectedEntities = entities;
+			}
+			return;
+		}
 
 		if (shift) {
 			const entity = entities.filter(e => !includes(game.editor.selectedEntities, e))[0];
@@ -249,4 +269,76 @@ export function editorMoveEntities(game: PonyTownGame, hover: Point) {
 	game.editor.draggingEntities = true;
 	game.editor.draggingStart = hover;
 	game.editor.selectedEntities.forEach(e => e.draggingStart = point(e.x, e.y));
+}
+
+export function editorSelectWaypointsPaths(game: PonyTownGame, rect: Rect, ctrl: boolean) {
+	const x = rect.x;
+	const y = rect.y;
+	const xw = rect.x + rect.w;
+	const yh = rect.y + rect.h;
+
+	const selectedPoints: Point[] = [];
+	for (const point of game.editor.wayPoints) {
+		let selected = point.filter(p => p.x > x && p.y > y && p.x < xw && p.y < yh);
+		if (!selected.length) {
+			const offset = 0.25;
+			const x = rect.x - offset;
+			const y = rect.y - offset;
+			const xw = rect.x + offset;
+			const yh = rect.y + offset;
+			const p = point.filter(p => p.x > x && p.y > y && p.x < xw && p.y < yh)[0];
+			if (p) {
+				selectedPoints.push(p);
+			}
+		}
+		selected.forEach(p => selectedPoints.push(p));
+	}
+	if (ctrl) {
+		selectedPoints.forEach(p => {
+			if (game.editor.selectedPoints.includes(p)) {
+				removeItem(game.editor.selectedPoints, p);
+			} else {
+				pushUniq(game.editor.selectedPoints, p)
+			}
+		});
+	} else {
+		game.editor.selectedPoints = selectedPoints;
+	}
+}
+
+export function editorCloneEntities(game: PonyTownGame) {
+	for (const entity of game.editor.selectedEntities) {
+		const clone: any = {};
+
+		for (const [key, prop] of Object.entries(entity)) {
+				if (key === 'type' || key === 'x' || key === 'y' || key === 'id') continue;
+				if (typeof prop !== 'function') {
+					clone[key] = prop;
+				}
+		}
+		game.send(s => {
+			s.editorAction({ type: 'clone', typeNumber: entity.type, x: entity.x, y: entity.y, props: clone});
+		});
+		console.log(`${entity.type} ${entity.x.toFixed(2)}, ${entity.y.toFixed(2)}`);
+	}
+}
+
+export function editorDragPoints(game: PonyTownGame, hover: Point, buttonPressed: boolean) {
+	if (buttonPressed) {
+		const dx = hover.x - game.editor.draggingStart.x;
+		const dy = hover.y - game.editor.draggingStart.y;
+
+		game.editor.selectedPoints.forEach(e => {
+			e.x = parseFloat(roundPositionX(e.draggingStart!.x + dx).toFixed(2));
+			e.y = parseFloat(roundPositionY(e.draggingStart!.y + dy).toFixed(2));
+		});
+	} else {
+		game.apply(() => game.editor.draggingEntities = false);
+	}
+}
+
+export function editorMovePoints(game: PonyTownGame, hover: Point) {
+	game.editor.draggingEntities = true;
+	game.editor.draggingStart = hover;
+	game.editor.selectedPoints.forEach(e => e.draggingStart = point(e.x, e.y));
 }

@@ -1,12 +1,14 @@
 import { Component, NgZone } from '@angular/core';
 import { uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames } from '../../../common/interfaces';
+import { Point } from '../../../tools/types';
+import { getEntityType } from '../../../common/entities';
 
 @Component({
 	selector: 'editor-box',
@@ -20,6 +22,7 @@ export class EditorBox {
 	readonly deleteIcon = faTrash;
 	readonly checkIcon = faCheck;
 	readonly emptyIcon = emptyIcon;
+	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
 	readonly editorEntities: string[];
@@ -34,6 +37,8 @@ export class EditorBox {
 		this.game.editor.type = this.storage.getItem('editor-entity') || 'rock';
 		this.showEditor = this.storage.getBoolean('show-editor');
 		this.editorEntities = getEntityNames().slice().sort();
+		this.game.editor.active = this.showEditor;
+		this.game.mapEditing.setupMap();
 	}
 	get editor() {
 		return this.game.editor;
@@ -52,6 +57,8 @@ export class EditorBox {
 	}
 	set editorEntity(value: string) {
 		this.game.editor.type = value;
+		const type = getEntityType(value);
+		this.game.mapEditing.changePlaceEntityByType(type, false);
 		this.storage.setItem('editor-entity', value);
 	}
 	get editorTile() {
@@ -84,6 +91,30 @@ export class EditorBox {
 	set selectingEntities(value) {
 		this.game.editor.selectingEntities = value;
 	}
+	get editingWayPoints() {
+		return this.game.editor.editingWayPoints;
+	}
+	set editingWayPoints(value) {
+		this.game.editor.editingWayPoints = value;
+	}
+	get hasEntitiesWayPoints() {
+		return this.editor.selectedPoints.length > 0;
+	}
+	get selectedWayPoints() {
+		const selected: Point[][] = [];
+		for (const points of this.game.editor.wayPoints) {
+			if (!selected.includes(points)) {
+				for (const selectedPoints of this.game.editor.selectedPoints) {
+					if (points.includes(selectedPoints)) {
+						selected.push(points);
+						break;
+					}
+				}
+			}
+		}
+		return selected;
+	}
+
 	get shadowOpacity() {
 		return getAlpha(this.game.shadowColor);
 	}
@@ -159,6 +190,9 @@ export class EditorBox {
 			entities: [{ id, x, y }],
 		}));
 	}
+	isWayPointSelected(point: Point) {
+		return this.game.editor.selectedPoints.includes(point);
+	}
 	editorClear() {
 		this.game.send(server => server.editorAction({ type: 'clear' }));
 	}
@@ -174,12 +208,28 @@ export class EditorBox {
 	toggleEditor() {
 		this.zone.run(() => {
 			this.showEditor = !this.showEditor;
+			this.game.editor.active = this.showEditor;
+			this.game.mapEditing.setupMap();
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}
 	toggleSelecting() {
 		this.selectingEntities = !this.selectingEntities;
+		this.editingWayPoints = false;
 
+		if (this.editor.selectedPoints.length) {
+			this.editor.selectedPoints.length = 0;
+		}
+	}
+	toggleWapPoints() {
+		this.editingWayPoints = !this.editingWayPoints;
+		this.selectingEntities = false;
+
+		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
+			this.game.send(async s => {
+				this.game.editor.wayPoints = await s.changeWayPoints();
+			});
+		}
 		if (!this.selectingEntities) {
 			this.editor.selectedEntities.length = 0;
 		}
@@ -194,6 +244,10 @@ export class EditorBox {
 	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);
+	}
+	generatePaths(points: Point[]) {
+		const stringified = points.map(p => `	point(${p.x}, ${p.y}),`).join('\n');
+		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
 		(this.game.debug as any)[field] = !this.isShow(field);

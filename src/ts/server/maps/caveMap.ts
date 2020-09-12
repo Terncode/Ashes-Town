@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -1044,7 +1044,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.controllers.push(new FlyingCritterController(world, map, entities.bat, 2, 10, () => true, true));
 	map.controllers.push(new UpdateController(map));
 
-	const wallController = new WallController(world, map, entities.stoneWalls);
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 	wallController.isTall = (x, y) => {
@@ -1063,91 +1063,91 @@ export function createCaveMap(world: World): ServerMap {
 	if (wallController.toggleWall) {
 		// large crypt
 		//for (let x = 7; x <= 8; x++) {
-		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//	wallController.toggleWall(x, 3, true, WallType.Stone);
 		//}
 		//for (let x = 14.5; x <= 15; x++) {
-		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//	wallController.toggleWall(x, 3, true, WallType.Stone);
 		//}
 		//for (let x = 15; x <= 15.5; x++) {
-		//	wallController.toggleWall(x, 3, TileType.WallH);
+		//	wallController.toggleWall(x, 3, true, WallType.Stone);
 		//}
 
 		//for (let y = 3; y <= 10; y++) {
-		//	wallController.toggleWall(16, y, TileType.WallV);
+		//	wallController.toggleWall(16, y, false, WallType.Stone);
 		//}
 
 		for (let x = 13; x <= 15; x++) {
-			wallController.toggleWall(x, 11, TileType.WallH);
+			wallController.toggleWall(x, 11, true, WallType.Stone);
 		}
 
-		wallController.toggleWall(13, 11, TileType.WallV);
+		wallController.toggleWall(13, 11, false, WallType.Stone);
 
 		for (let x = 13; x <= 16; x++) {
-			wallController.toggleWall(x, 12, TileType.WallH);
+			wallController.toggleWall(x, 12, true, WallType.Stone);
 		}
 
-		wallController.toggleWall(17, 10, TileType.WallV);
-		wallController.toggleWall(17, 11, TileType.WallV);
+		wallController.toggleWall(17, 10, false, WallType.Stone);
+		wallController.toggleWall(17, 11, false, WallType.Stone);
 
 		for (let x = 17; x <= 22; x++) {
-			wallController.toggleWall(x, 10, TileType.WallH);
+			wallController.toggleWall(x, 10, true, WallType.Stone);
 		}
 
 		for (let y = 10; y <= 15; y++) {
-			wallController.toggleWall(23, y, TileType.WallV);
+			wallController.toggleWall(23, y, false, WallType.Stone);
 		}
 
 		for (let x = 17; x <= 22; x++) {
-			wallController.toggleWall(x, 16, TileType.WallH);
+			wallController.toggleWall(x, 16, true, WallType.Stone);
 		}
 
-		wallController.toggleWall(17, 15, TileType.WallV);
+		wallController.toggleWall(17, 15, false, WallType.Stone);
 
 		for (let x = 13; x <= 16; x++) {
-			wallController.toggleWall(x, 15, TileType.WallH);
+			wallController.toggleWall(x, 15, true, WallType.Stone);
 		}
 
 		// small crypt
-		wallController.toggleWall(33, 31, TileType.WallH);
-		wallController.toggleWall(34, 30, TileType.WallV);
-		wallController.toggleWall(34, 29, TileType.WallV);
-		wallController.toggleWall(34, 28, TileType.WallV);
-		wallController.toggleWall(34, 27, TileType.WallV);
-		wallController.toggleWall(33, 27, TileType.WallH);
-		wallController.toggleWall(32, 27, TileType.WallH);
-		wallController.toggleWall(31, 27, TileType.WallH);
-		wallController.toggleWall(31, 26, TileType.WallV);
-		wallController.toggleWall(31, 25, TileType.WallV);
-		wallController.toggleWall(31, 24, TileType.WallV);
-		wallController.toggleWall(31, 24, TileType.WallH);
-		wallController.toggleWall(32, 23, TileType.WallV);
-		wallController.toggleWall(32, 22, TileType.WallV);
-		wallController.toggleWall(32, 22, TileType.WallH);
-		wallController.toggleWall(33, 22, TileType.WallH);
-		wallController.toggleWall(34, 22, TileType.WallH);
-		wallController.toggleWall(35, 22, TileType.WallV);
-		wallController.toggleWall(35, 23, TileType.WallH);
-		wallController.toggleWall(36, 23, TileType.WallH);
-		wallController.toggleWall(37, 23, TileType.WallH);
-		wallController.toggleWall(38, 23, TileType.WallV);
-		wallController.toggleWall(38, 24, TileType.WallV);
-		wallController.toggleWall(38, 25, TileType.WallH);
-		wallController.toggleWall(39, 25, TileType.WallV);
-		wallController.toggleWall(39, 26, TileType.WallV);
-		wallController.toggleWall(39, 27, TileType.WallV);
-		wallController.toggleWall(39, 28, TileType.WallV);
-		wallController.toggleWall(39, 29, TileType.WallV);
-		wallController.toggleWall(38, 30, TileType.WallH);
-		wallController.toggleWall(38, 30, TileType.WallV);
-		wallController.toggleWall(38, 31, TileType.WallV);
-		wallController.toggleWall(38, 32, TileType.WallV);
-		wallController.toggleWall(38, 33, TileType.WallV);
-		wallController.toggleWall(37, 34, TileType.WallH);
-		wallController.toggleWall(36, 34, TileType.WallH);
-		wallController.toggleWall(35, 34, TileType.WallH);
-		wallController.toggleWall(34, 34, TileType.WallH);
-		wallController.toggleWall(33, 34, TileType.WallH);
-		wallController.toggleWall(33, 34, TileType.WallV);
+		wallController.toggleWall(33, 31, true, WallType.Stone);
+		wallController.toggleWall(34, 30, false, WallType.Stone);
+		wallController.toggleWall(34, 29, false, WallType.Stone);
+		wallController.toggleWall(34, 28, false, WallType.Stone);
+		wallController.toggleWall(34, 27, false, WallType.Stone);
+		wallController.toggleWall(33, 27, true, WallType.Stone);
+		wallController.toggleWall(32, 27, true, WallType.Stone);
+		wallController.toggleWall(31, 27, true, WallType.Stone);
+		wallController.toggleWall(31, 26, false, WallType.Stone);
+		wallController.toggleWall(31, 25, false, WallType.Stone);
+		wallController.toggleWall(31, 24, false, WallType.Stone);
+		wallController.toggleWall(31, 24, true, WallType.Stone);
+		wallController.toggleWall(32, 23, false, WallType.Stone);
+		wallController.toggleWall(32, 22, false, WallType.Stone);
+		wallController.toggleWall(32, 22, true, WallType.Stone);
+		wallController.toggleWall(33, 22, true, WallType.Stone);
+		wallController.toggleWall(34, 22, true, WallType.Stone);
+		wallController.toggleWall(35, 22, false, WallType.Stone);
+		wallController.toggleWall(35, 23, true, WallType.Stone);
+		wallController.toggleWall(36, 23, true, WallType.Stone);
+		wallController.toggleWall(37, 23, true, WallType.Stone);
+		wallController.toggleWall(38, 23, false, WallType.Stone);
+		wallController.toggleWall(38, 24, false, WallType.Stone);
+		wallController.toggleWall(38, 25, true, WallType.Stone);
+		wallController.toggleWall(39, 25, false, WallType.Stone);
+		wallController.toggleWall(39, 26, false, WallType.Stone);
+		wallController.toggleWall(39, 27, false, WallType.Stone);
+		wallController.toggleWall(39, 28, false, WallType.Stone);
+		wallController.toggleWall(39, 29, false, WallType.Stone);
+		wallController.toggleWall(38, 30, true, WallType.Stone);
+		wallController.toggleWall(38, 30, false, WallType.Stone);
+		wallController.toggleWall(38, 31, false, WallType.Stone);
+		wallController.toggleWall(38, 32, false, WallType.Stone);
+		wallController.toggleWall(38, 33, false, WallType.Stone);
+		wallController.toggleWall(37, 34, true, WallType.Stone);
+		wallController.toggleWall(36, 34, true, WallType.Stone);
+		wallController.toggleWall(35, 34, true, WallType.Stone);
+		wallController.toggleWall(34, 34, true, WallType.Stone);
+		wallController.toggleWall(33, 34, true, WallType.Stone);
+		wallController.toggleWall(33, 34, false, WallType.Stone);
 
 		updateMainMapSeason(world, map, world.holiday);
 	}

@@ -6,11 +6,11 @@ import {
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo,
 } from '../common/interfaces';
-import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem } from '../common/utils';
+import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden } from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden,} from '../common/entityUtils';
 import {
 	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
@@ -29,12 +29,13 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite } from './ponyAnimations';
 import {
 	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
-	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList
+	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList,
 } from '../common/worldMap';
 import { isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
 import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
+import { hasWalkableFlag } from '../common/walkable';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
@@ -86,7 +87,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 	const {
 		id, x, y, vx, vy, state, playerState, expression, options, switchRegion,
-		name, filterName, info, crc = 0, action
+		name, filterName, info, crc = 0, action, type
 	} = update;
 
 	const filteredName = filterEntityName(game, name, filterName);
@@ -169,6 +170,25 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 		if (action !== undefined) {
 			handleAction(game, id, action);
 		}
+		if (type !== undefined && !isPony(entity)) {
+			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game); // createEntityOrPony(game, type, id, entity.x , entity.y, options || {}, crc, filteredName, info, state || {});
+			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
+			assignAndClean(entity, newEntity);
+			if (updateWalkable) {
+				const rx = worldToRegionX(entity.x, game.map);
+				const ry = worldToRegionY(entity.y, game.map);
+				for (let y = -1; y <= 1; y++) {
+					for (let x = -1; x <= 1; x++) {
+						const region = getRegionUnsafe(game.map, rx + x, ry + y);
+
+						if (region) {
+							region.walkableMapDirty = true;
+						}
+					}
+				}
+			}
+		}
+
 
 		applyIfSelected(game, id);
 	} else {

@@ -1,153 +1,190 @@
 import { fromByteArray, toByteArray } from 'base64-js';
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
-import { Entity, TileType } from '../../common/interfaces';
 import { tileHeight } from '../../common/constants';
-import { array } from '../../common/utils';
-import { Walls } from '../../common/entities';
+import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces';
+import { walls, Walls } from '../../common/entities';
 
-const createGetAt = (width: number, height: number) => <T>(items: T[], x: number, y: number) => {
-	return (x < 0 || y < 0 || x >= width || y >= height) ? undefined : items[x + y * width];
-};
-
-const createSetAt = (width: number, height: number) => <T>(items: T[], x: number, y: number, value: T) => {
-	if (x >= 0 && y >= 0 && x < width && y < height) {
-		items[x + y * width] = value;
-	}
-};
+interface WallEntities {
+	wallHShort: CreateEntityMethod;
+	wallVShort: CreateEntityMethod;
+	wallH: CreateEntityMethod;
+	wallV: CreateEntityMethod;
+	wallCorners: CreateEntityMethod[];
+	wallCornersShort: CreateEntityMethod[];
+	wallCutR: CreateEntityMethod;
+	wallCutL: CreateEntityMethod;
+}
 
 export class WallController implements Controller {
+	private readonly version = '_2v_';
 	top = 0;
-	isTall = (_x: number, _y: number) => false;
 	lockOuterWalls = false;
+	onlyReplaceableOuterWalls = false;
+	private tall = false;
+	private width: number;
+	private height: number;
+	private yOffset: number;
+	private hWalls = new Map<number, Entity>();
+	private vWalls = new Map<number, Entity>();
+	private cWalls = new Map<number, Entity>();
 	private lockedTiles = new Set<string>();
-	private hWalls: (Entity | undefined)[];
-	private vWalls: (Entity | undefined)[];
-	constructor(world: World, map: ServerMap, walls: Walls) {
-		const width = map.width + 1;
-		const height = map.height + 1;
 
-		const getAt = createGetAt(width, height);
-		const setAt = createSetAt(width, height);
+	constructor(private world: World, private map: ServerMap) {
+		this.width = map.width + 1;
+		this.height = map.height + 1;
+		this.yOffset = 3 / tileHeight;
+	}
 
-		const hWalls = this.hWalls = array<Entity | undefined>(width * height, undefined);
-		const vWalls = this.vWalls = array<Entity | undefined>(width * height, undefined);
-		const cWalls = array<Entity | undefined>(width * height, undefined);
+	initialize() {}
+	update() {}
 
-		const yOffset = 3 / tileHeight;
+	toggleWall(x: number, y: number, isXAxis: boolean, wallType: WallType): boolean {
+		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
+			return false;
 
-		const { wallHShort, wallVShort, wallH, wallV, wallCorners, wallCornersShort, wallCutR, wallCutL } = walls;
+		if (this.lockedTiles.has(`${x},${y}:${wallType}`))
+			return false;
 
-		const calcCorner = (x: number, y: number) => {
-			// top right bottom left
-			return (getAt(vWalls, x, y - 1) ? 8 : 0)
-				+ (getAt(hWalls, x, y) ? 4 : 0)
-				+ (getAt(vWalls, x, y) ? 2 : 0)
-				+ (getAt(hWalls, x - 1, y) ? 1 : 0);
-		};
+		if (this.lockedTiles.has(`${x},${y}:*`))
+			return false;
 
-		const updateCorner = (x: number, y: number) => {
-			if (x < 0 || y < 0 || x >= width || y >= height)
-				return;
+		if (isXAxis && this.lockedTiles.has(`${x},${y}:xAxis`))
+			return false;
 
-			const top = this.top;
-			const isOutside = x === 0 || y <= top || x === map.width || this.isTall(x, y);
-			const corners = isOutside ? wallCorners : wallCornersShort;
-			const current = getAt(cWalls, x, y);
-			const calc = calcCorner(x, y);
+		if (!isXAxis && this.lockedTiles.has(`${x},${y}:yAxis`))
+			return false;
 
-			if (!current || current.type !== corners[calc].type) {
-				if (current) {
-					world.removeEntity(current, map);
+		const hash = this.getHash(x, y);
+		const walls = isXAxis ? this.hWalls : this.vWalls;
+		const entity = walls.get(hash);
+
+		if (isXAxis && x === (this.width - 1))
+			return false;
+
+		if (!isXAxis && y === (this.height - 1))
+			return false;
+
+		const canReplace = this.onlyReplaceableOuterWalls && wallType !== WallType.None;
+		if (this.lockOuterWalls) {
+			if (!canReplace) {
+				if (isXAxis && (y <= this.top || y === (this.width - 1))) {
+					return false;
 				}
-
-				setAt(cWalls, x, y, calc ? world.addEntity(corners[calc](x, y + yOffset), map) : undefined);
+				if (!isXAxis && (x === 0 || x === (this.height - 1) || y < this.top))
+					return false;
 			}
-		};
+		}
 
-		this.toggleWall = (x, y, type) => {
-			if (x < 0 || y < 0 || x >= width || y >= height)
-				return;
-
-			if (this.lockedTiles.has(`${x},${y}:${type}`))
-				return;
-
-			const walls = type === TileType.WallH ? hWalls : vWalls;
-			const entity = getAt(walls, x, y);
-			const top = this.top;
-
-			if (type === TileType.WallH && x === (width - 1))
-				return;
-
-			if (type === TileType.WallV && y === (height - 1))
-				return;
-
-			if (this.lockOuterWalls) {
-				if (type === TileType.WallH && (y <= top || y === (width - 1)))
-					return;
-				if (type === TileType.WallV && (x === 0 || x === (height - 1) || y < top))
-					return;
-			}
-
+		if (wallType === WallType.None) {
 			if (entity) {
-				world.removeEntity(entity, map);
-				setAt(walls, x, y, undefined);
-			} else {
-				if (type === TileType.WallH) {
-					const ctor = (y <= top || this.isTall(x, y)) ?
-						wallH : (x === 0 ? wallCutL : (x === (width - 2) ? wallCutR : wallHShort));
-					setAt(walls, x, y, world.addEntity(ctor(x + 0.5, y + yOffset), map));
-				} else {
-					const ctor = (x === 0 || x === (width - 1) || this.isTall(x, y)) ? wallV : wallVShort;
-					setAt(walls, x, y, world.addEntity(ctor(x, y + 0.5), map));
-				}
+				this.world.removeEntity(entity, this.map);
 			}
+			walls.delete(hash);
+			this.updateCorners(x, y);
+			return false;
+		}
+		const wallsObject = this.getWalls(wallType);
 
-			updateCorner(x, y);
-			updateCorner(x + 1, y);
-			updateCorner(x, y + 1);
-		};
+		let result = false;
+		if (entity) {
+			this.world.removeEntity(entity, this.map);
+			walls.delete(hash);
+		}
+
+		if (isXAxis) {
+			const ctor = this.getYAxisCtor(x, y, wallsObject);
+			const newEntity = this.world.addEntity(ctor(x + 0.5, y + this.yOffset), this.map);
+			walls.set(hash, newEntity);
+			result = true;
+		} else {
+			const ctor = this.getXAxisCtor(x, y, wallsObject);
+			const newEntity = this.world.addEntity(ctor(x, y + 0.5), this.map);
+			walls.set(hash, newEntity);
+			result = true;
+		}
+
+		this.updateCorners(x, y);
+		return result;
 	}
-	initialize() {
+
+	setWall(x: number, y: number, isXAxis: boolean, wallType: WallType) {
+		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
+		return WallType.None;
+
+		if (isXAxis) {
+			const wType = this.getHorizontalWallTypeAt(x, y);
+			if (wType === wallType) return wallType;
+			this.toggleWall(x, y, isXAxis, wallType);
+
+			return wType;
+		} else {
+			const wType = this.getVerticalWallTypeAt(x, y);
+			if (wType === wallType) return wallType;
+			this.toggleWall(x, y, isXAxis, wallType);
+
+			return wType;
+		}
 	}
-	update() {
-	}
-	toggleWall?: (x: number, y: number, type: TileType) => void;
-	lockWall(x: number, y: number, type: TileType.WallH | TileType.WallV) {
+
+	lockWall(x: number, y: number, type: WallType | '*' | 'xAxis' | 'yAxis') {
 		this.lockedTiles.add(`${x},${y}:${type}`);
 	}
+
 	serialize() {
-		const data = new Uint8Array(Math.ceil(this.vWalls.length / 8) + Math.ceil(this.hWalls.length / 8));
+		const size = this.width * this.height;
+		const arraySize = Math.ceil(size / 8) + Math.ceil(size / 8);
+		const data = new Uint8Array(arraySize);
+		const wallTypes: number[] = [];
 		let offset = 0;
+		let wOffset = 0;
 
-		for (let i = 0; i < this.vWalls.length; i += 8, offset++) {
+		for (let i = 0; i < size; i += 8, offset++, wOffset++) {
 			let value = 0;
 
 			for (let j = 0; j < 8; j++) {
-				if (this.vWalls[i + j]) {
+				if (!!this.vWalls.get(i + j)) {
 					value |= (1 << j);
+					wallTypes.push(this.getVerticalWallTypeHash(i + j));
 				}
 			}
-
 			data[offset] = value;
 		}
 
-		for (let i = 0; i < this.hWalls.length; i += 8, offset++) {
+		for (let i = 0; i < size; i += 8, offset++) {
 			let value = 0;
 
 			for (let j = 0; j < 8; j++) {
-				if (this.hWalls[i + j]) {
+				if (!!this.hWalls.get(i + j)) {
 					value |= (1 << j);
+					wallTypes.push(this.getHorizontalWallTypeHash(i + j));
 				}
 			}
-
 			data[offset] = value;
 		}
+		const wallTypes8Array = new Uint8Array(wallTypes.length);
+		wallTypes.forEach((w, i) => wallTypes8Array[i] = w);
 
-		return fromByteArray(data);
+		return `${this.version}|${fromByteArray(data)}|${fromByteArray(wallTypes8Array)}`;
 	}
 	deserialize(width: number, height: number, serialized: string) {
+		const temp = this.lockOuterWalls;
+		this.lockOuterWalls = false;
+		this.removeWalls();
+		const serializedArray = serialized.split('|');
+		const useVersion2 = serializedArray[0] === this.version;
+		if (useVersion2) {
+			serialized = serializedArray[1];
+		}
 		const data = toByteArray(serialized);
+		let walls: number[]|undefined = undefined;
+		if (useVersion2 && serializedArray[2]) {
+			walls = [];
+			const wallTypes8Array = toByteArray(serializedArray[2]);
+			for (let i = 0; i < wallTypes8Array.length; i++) {
+				walls.push(wallTypes8Array[i]);
+			}
+		}
 		const size = (width + 1) * (height + 1);
 		let offset = 0;
 
@@ -155,24 +192,207 @@ export class WallController implements Controller {
 			let value = data[offset];
 
 			for (let j = 0; j < 8; j++) {
-				if ((!!this.vWalls[i + j]) !== ((value & (1 << j)) !== 0)) {
-					const x = (i + j) % (width + 1);
-					const y = Math.floor((i + j) / (width + 1));
-					this.toggleWall!(x, y, TileType.WallV);
+				if (((value & (1 << j)) !== 0)) {
+					if (useVersion2) {
+						const x = (i + j) % (width + 1);
+						const y = Math.floor((i + j) / (width + 1));
+						const wallType =  useVersion2 && walls ? walls.shift() : WallType.Wood;
+						this.toggleWall(x, y, false, wallType || WallType.Wood);
+					} else {
+						const x = (i + j) % (width + 1);
+						const y = Math.floor((i + j) / (width + 1));
+						this.toggleWall(x, y, false, WallType.Wood);
+					}
 				}
 			}
 		}
-
 		for (let i = 0; i < size; i += 8, offset++) {
 			let value = data[offset];
-
 			for (let j = 0; j < 8; j++) {
-				if ((!!this.hWalls[i + j]) !== ((value & (1 << j)) !== 0)) {
-					const x = (i + j) % (width + 1);
-					const y = Math.floor((i + j) / (width + 1));
-					this.toggleWall!(x, y, TileType.WallH);
+				if (((value & (1 << j)) !== 0)) {
+					if (useVersion2) {
+						const x = (i + j) % (width + 1);
+						const y = Math.floor((i + j) / (width + 1));
+						const wallType =  useVersion2 && walls ? walls.shift() : WallType.Wood;
+						this.toggleWall!(x, y, true, wallType || WallType.Wood);
+					} else {
+						const x = (i + j) % (width + 1);
+						const y = Math.floor((i + j) / (width + 1));
+						this.toggleWall!(x, y, true, WallType.Wood);
+					}
 				}
 			}
 		}
+		this.lockOuterWalls = temp;
+	}
+
+
+	removeWalls() {
+		this.vWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.vWalls.delete(hash);
+		});
+		this.hWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.hWalls.delete(hash);
+		});
+		this.cWalls.forEach((entity, hash) => {
+			this.world.removeEntity(entity, this.map);
+			this.cWalls.delete(hash);
+		});
+	}
+
+	toggleTall() {
+		this.tall = !this.tall;
+		this.hWalls.forEach((entity, hash) => {
+			const wallsObject = walls.find(e => e && e.containsWallType(entity.type));
+			if (!wallsObject) return;
+			const x = Math.round(entity.x - 0.5);
+			const y = Math.round(entity.y - this.yOffset);
+			const ctor =  this.getYAxisCtor(x, y, wallsObject);
+			this.world.removeEntity(entity, this.map);
+			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
+			this.hWalls.set(hash, replaced);
+			this.updateCorners(x, y);
+		});
+		this.vWalls.forEach((entity, hash) => {
+			const wallsObject = walls.find(e => e && e.containsWallType(entity.type));
+			if (!wallsObject) return;
+			const x = Math.round(entity.x);
+			const y = Math.round(entity.y - 0.5);
+			const ctor =  this.getXAxisCtor(x, y, wallsObject);
+			this.world.removeEntity(entity, this.map);
+			const replaced = this.world.addEntity(ctor(entity.x, entity.y), this.map);
+			this.vWalls.set(hash, replaced);
+			this.updateCorners(x, y);
+		});
+
+	}
+
+	isTall(_x: number, _y: number) {
+		return this.tall;
+	}
+
+	private getXAxisCtor(x: number, y: number, { wallV, wallVShort }: WallEntities) {
+		return (x === 0 || x === (this.width - 1) || this.isTall(x, y)) ? wallV : wallVShort;
+	}
+	private getYAxisCtor(x: number, y: number, { wallH, wallCutL, wallCutR, wallHShort }: WallEntities) {
+		return (y <= this.top || this.isTall(x, y)) ? wallH : (x === 0 ? wallCutL : (x === (this.width - 2) ? wallCutR : wallHShort));
+	}
+
+	private updateCorners(x: number, y: number) {
+		this.updateCorner(x, y);
+		this.updateCorner(x + 1, y);
+		this.updateCorner(x, y + 1);
+	}
+
+	private getHash(x: number, y: number) {
+		return x + y * this.width;
+	}
+
+	private getHorizontalWallTypeHash(hash: number) {
+		let entity = this.hWalls.get(hash);
+		if (entity) {
+			const type = entity.type;
+			const wall = walls.find(e => e && e.containsWallType(type));
+			if (wall) {
+				return wall.type;
+			}
+		}
+		return WallType.None;
+	}
+
+	private getHorizontalWallTypeAt(x: number, y: number) {
+		const hash = this.getHash(x, y);
+		return this.getHorizontalWallTypeHash(hash);
+	}
+
+	private getVerticalWallTypeAt(x: number, y: number) {
+		const hash = this.getHash(x, y);
+		return this.getVerticalWallTypeHash(hash);
+	}
+	private getVerticalWallTypeHash(hash: number) {
+		let entity = this.vWalls.get(hash);
+		if (entity) {
+			const type = entity.type;
+			const wall = walls.find(e => e && e.containsWallType(type));
+			if (wall) {
+				return wall.type;
+			}
+		}
+		return WallType.None;
+	}
+
+	private calcCorner(x: number, y: number) {
+		// top right bottom left
+		return (this.vWalls.get(this.getHash(x, y - 1)) ? 8 : 0)
+			+  (this.hWalls.get(this.getHash(x, y)) ? 4 : 0)
+			+  (this.vWalls.get(this.getHash(x, y)) ? 2 : 0)
+			+  (this.hWalls.get(this.getHash(x - 1, y)) ? 1 : 0);
+	}
+
+	private cornerType(x: number, y: number) {
+		let wallType = this.getHorizontalWallTypeAt(x, y);
+		if (!wallType) wallType =  this.getHorizontalWallTypeAt(x - 1, y);
+		if (!wallType) wallType = this.getVerticalWallTypeAt(x, y);
+		if (!wallType) wallType = this.getVerticalWallTypeAt(x, y - 1);
+		return wallType ? wallType : WallType.Wood;
+	}
+
+	get count() {
+		return this.vWalls.size + this.hWalls.size;
+	}
+
+	private updateCorner(x: number, y: number) {
+		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
+			return;
+
+		const hash = this.getHash(x, y);
+		const top = this.top;
+		const isOutside = x === 0 || y <= top || x === this.map.width || this.isTall(x, y);
+		const current = this.cWalls.get(hash);
+		let calc = this.calcCorner(x, y);
+		const cornerType = this.cornerType(x, y) || WallType.Metal;
+		const { wallCorners, wallCornersShort} = this.getWalls(cornerType);
+
+		const corners = isOutside ? wallCorners : wallCornersShort;
+
+
+		if (!current || current.type !== corners[calc].type) {
+			if (current) {
+				this.world.removeEntity(current, this.map);
+			}
+			if (calc) {
+				const newEntity = this.world.addEntity(corners[calc](x, y + this.yOffset), this.map);
+				this.cWalls.set(hash, newEntity);
+
+			} else {
+				this.cWalls.delete(hash);
+			}
+		}
+	}
+
+	private getWalls(wallType: WallType) {
+		let wall = walls[wallType];
+		if (!wall) {
+			DEVELOPMENT && console.error(`Wall type ${wallType} does not exist!`);
+			wall = walls.find(e => e); // if doesn't exist we find one that does;
+		}
+		if (!wall) throw new Error('Cannot find a single existence of walls!');
+
+		return this.wallsOfWall(wall);
+	}
+
+	private wallsOfWall(wall: Walls): WallEntities {
+		return {
+			wallHShort : wall.wallHShort,
+			wallVShort : wall.wallVShort,
+			wallH : wall.wallH,
+			wallV : wall.wallV,
+			wallCorners : wall.wallCorners,
+			wallCornersShort : wall.wallCornersShort,
+			wallCutR : wall.wallCutR,
+			wallCutL : wall.wallCutL
+		};
 	}
 }

@@ -2,26 +2,27 @@ import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
 	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags, CreateEntityMethod,
 } from './interfaces';
-import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast } from './utils';
+import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast, hasFlag } from './utils';
 import { isBoundsVisible, } from './camera';
 import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
-	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider
+	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
 } from './region';
 import { splash } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInWater, isInIce } from '../client/tileUtils';
-import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ } from './positionUtils';
+import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight } from '../client/tileUtils';
+import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
-import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT, tileWidth, tileHeight } from './constants';
+import { WATER_FPS, PONY_TYPE, REGION_SIZE, tileWidth, tileHeight, PONY_IN_WATER_HEIGHT } from './constants';
 import { updatePosition, canCollideWith } from './collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../client/timing';
 import { playEffect } from '../client/handlers';
 import { isFlyingDown } from '../client/ponyStates';
 import { WeatherHandler } from '../client/weather/weatherHandler';
+import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 
 
 const defaultMapInfo: MapInfo = {
@@ -30,10 +31,11 @@ const defaultMapInfo: MapInfo = {
 	regionsX: 0,
 	regionsY: 0,
 	defaultTile: TileType.None,
+	tileChangeRange: 0,
 };
 
 export function createWorldMap(info = defaultMapInfo, state: MapState = { ...defaultMapState }): WorldMap {
-	const { type, flags, regionsX, regionsY, defaultTile, editableArea } = info;
+	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange } = info;
 	const map: WorldMap = {
 		type,
 		flags,
@@ -58,6 +60,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		minRegionY: 0,
 		maxRegionX: 0,
 		maxRegionY: 0,
+		tileChangeRange,
 		state,
 		editableArea,
 	};
@@ -88,18 +91,22 @@ function pickAnyEvenLights(entity: Entity, point: Point): boolean {
 	return !!bounds && contains(entity.x, entity.y, bounds, point);
 }
 
-function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean): boolean {
+function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined): boolean {
 	const editableOrInteractive = pickEditable ?
 		(entity.type !== PONY_TYPE && ((entity.state & EntityState.Editable) !== 0)) :
 		((entity.flags & EntityFlags.Interactive) !== 0);
 
+	if (flag) {
+		return hasFlag(entity.flags, flag) && editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
+	}
+
 	return editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
 }
 
-function pickEntity(
-	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean
+export function pickEntity(
+	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
 ): boolean {
-	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable);
+	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
 }
 
 function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
@@ -119,8 +126,8 @@ export function pickAnyEntities(map: WorldMap, point: Point) {
 	return map.entities.filter(e => pickAnyEvenLights(e, point)).reverse();
 }
 
-export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false) {
-	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable)).reverse();
+export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
+	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
 }
 
 export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {
@@ -333,6 +340,12 @@ function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
 		region.colliders.push(entity);
 		invalidateRegionsCollider(region, map);
 	}
+
+	if (hasWalkableFlag(entity)) {
+		region.walkableMaps.push(entity);
+		invalidateRegionsWalkable(region, map);
+	}
+
 }
 
 function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
@@ -343,7 +356,41 @@ function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
 		invalidateRegionsCollider(region, map);
 	}
 
+	if (hasWalkableFlag(entity)) {
+		removeItemFast(region.walkableMaps, entity);
+		invalidateRegionsWalkable(region, map);
+	}
 	return removed;
+}
+
+export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, newEntity: Entity, map: WorldMap) {
+	let shouldInvalidateCollider = false;
+	let shouldInvalidateWalkable = false;
+	if (canCollideWith(oldEntity)) {
+		removeItemFast(region.colliders, oldEntity);
+		shouldInvalidateCollider = true;
+	}
+	if (canCollideWith(newEntity)) {
+		region.colliders.push(newEntity);
+		shouldInvalidateCollider = true;
+	}
+	if (hasWalkableFlag(oldEntity)) {
+		console.log('old');
+		removeItemFast(region.walkableMaps, oldEntity);
+		shouldInvalidateWalkable = true;
+	}
+	if (hasWalkableFlag(newEntity)) {
+		console.log('new');
+		region.walkableMaps.push(newEntity);
+		shouldInvalidateWalkable = true;
+	}
+
+	if (shouldInvalidateCollider) {
+		invalidateRegionsCollider(region, map);
+	}
+	if (shouldInvalidateWalkable) {
+		invalidateRegionsWalkable(region, map);
+	}
 }
 
 export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Entity) {
@@ -542,7 +589,7 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 
 		if (e.triggerOn !== on) {
 			if (on) {
-				game.send(server => server.interact(e.id));
+				game.send(server => server.interact(e.id, false));
 			}
 
 			e.triggerOn = on;
@@ -561,6 +608,11 @@ export function updateMap(map: WorldMap, delta: number) {
 		if (region.colliderDirty) {
 			generateRegionCollider(region, map);
 		}
+
+		if (region.walkableMapDirty) {
+			generateRegionWalkableMap(region, map);
+		}
+
 	});
 }
 
@@ -611,7 +663,21 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			updatePonyEntity(pony, delta, gameTime, safe);
 
 			const wasSwimming = pony.swimming;
-			pony.swimming = !isPonyFlying(pony) && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
+			if (!isPonyFlying(pony)) {
+				const walkableState = isWalkable(pony.x, pony.y, map);
+				if (walkableState) {
+					pony.swimming = false;
+					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false)) {
+						const frame = (((gameTime / 1000) * WATER_FPS) | 0);
+						pony.z = waterHeight[frame % waterHeight.length];
+					}
+				} else {
+					pony.swimming = isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
+				}
+			} else {
+				pony.swimming = false;
+			}
+			//pony.swimming = !isPonyFlying(pony) && !!pickAnyEntities(map, point(pony.x, pony.y)).length && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
 				if (isFlyingDown(pony.animator.state)) {
@@ -727,38 +793,57 @@ export function switchEntityRegion(map: WorldMap, entity: Entity, x: number, y: 
 	}
 }
 
-function isEntityInBounds(entity: Entity, x: number, y: number, offset: number) {
+export function isEntityInBounds(entity: Entity, point: Point, offset: number) {
 	const bound = getAnyBounds(entity);
 	if (!bound) return false;
 	const cx = entity.x + (bound.x / tileWidth) - offset * 0.5;
-	if (cx - offset > x) return false;
 	const cy = entity.y + (bound.y / tileHeight) - offset * 0.5;
-	if (cy - offset > y) return false;
 	const wx = cx + (bound.w / tileWidth) + offset;
-	if ( wx + offset < x) return false;
 	const hy = cy + (bound.h / tileHeight) + offset;
-	if ( hy + offset < y) return false;
-	return true;
+	return !(cx - offset > point.x || cy - offset > point.y || wx + offset < point.x || hy + offset < point.y);
 }
 
-export function findEntityByCords(world: WorldMap, x: number, y: number, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return world.entities.find(entity => {
+export function pickEntityAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+	return entities.find(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, x, y, offset);
+		return isEntityInBounds(entity, point, range);
 	});
 }
 
-export function findEntitiesByCords(world: WorldMap, x: number, y: number, offset = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return world.entities.filter(entity => {
+export function pickEntitiesAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
+	return entities.filter(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, x, y, offset);
+		return isEntityInBounds(entity, point, range);
 	});
 }
 
-export function getRegionBounds(region: Region) {
+
+export function getRegionBoundsCords(region: Region) {
 	const xMin = region.x * REGION_SIZE;
 	const xMax = xMin + REGION_SIZE;
 	const yMin = region.y * REGION_SIZE;
 	const yMax = yMin + REGION_SIZE;
 	return {xMin, xMax, yMin, yMax};
 }
+
+export function pickAnyPoints(points: Point[][], rect: Rect) {
+	const worldRect = {
+		h: toWorldY(rect.h),
+		y: toWorldY(rect.y),
+		x: toWorldY(rect.x),
+		w: toWorldY(rect.w)
+	};
+	const pickedPoints: Point[] = [];
+	for (const point of points) {
+		const selected = point.filter(p =>
+			p.x > worldRect.x && p.x < worldRect.x + worldRect.w && p.y > worldRect.y && p.y < worldRect.y + worldRect.h);
+		selected.forEach(p => pickedPoints.push(p));
+	}
+	return pickedPoints;
+}
+
+export function isFullyInWater(map: WorldMap, entity: Entity) {
+	const tile = getTile(map, entity.x, entity.y);
+	return tile === TileType.Water;
+}
+

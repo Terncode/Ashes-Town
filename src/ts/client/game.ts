@@ -2,35 +2,27 @@ import { Injectable, NgZone } from '@angular/core';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { debounce } from 'lodash';
 import {
-	EntityState, Pony, Notification, TileType, Action, IServerActions, Season, WorldState, Holiday,
+	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, EntityFlags, houseTiles, isValidTile, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, EntityFlags
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distanceXY
+	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
-	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND, TILE_CHANGE_RANGE, MINUTE, PONY_TYPE,
+	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
 	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
-	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, getTile,
-	pickEntities, updateEntitiesTriggers, getElevation, setElevation, createWorldMap, isOnPlaceableGround, findEntitiesByCords
-} from '../common/worldMap';
+	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import {
-	getEntityTypeName, hammer, hammerCampfire, broom, createAnEntity,
-	saw, placeableEntities, shovel, placeableMapEntities, campfireOn, campfireOff,
-	utilitypole, utilitywire2, utilitywire1, utilitywire3, utilitywire4, spritebot,
-	utilitywireshadow1, utilitywireshadow2, utilitywireshadow3, campfire, utilitywiredown, utilitywiredownfix,
-	cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7, clover1, clover2, clover3, clover4
-} from '../common/entities';
+import { getEntityTypeName } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -48,19 +40,18 @@ import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ } 
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
-	isPonyLying, isPonySitting, setPonyState, getInteractBounds, entityInRange, isFacingRight,
-	isHidden, updateEntityVelocity, releaseEntity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
+	isPonyLying, isPonySitting, setPonyState, getInteractBounds, isFacingRight,
+	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
-import { attachDebugMethod, initFeatureFlags, updateRangeIndicator, initLogger, log, getSaysTime } from './clientUtils';
+import { attachDebugMethod, initFeatureFlags, updateRangeIndicator, initLogger, log, getSaysTime, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
 import {
-	downAction, upAction, turnHeadAction, boopAction, interact, toggleWall, editorMoveEntities,
-	editorSelectEntities, editorDragEntities
+	downAction, upAction, turnHeadAction, boopAction, interact,
 } from './playerActions';
 import { fontSmallPal, fontSmall, font, fontMono } from './fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
@@ -77,9 +68,12 @@ import {
 import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
-import { isOutsideMap } from '../common/collision';
-import { WeatherHandler, WEATHER_ENTITIES } from './weather/weatherHandler';
+import { WeatherHandler } from './weather/weatherHandler';
+import { MapEditing } from './mapEditing';
 
+(window as any).hasFlag = hasFlag;
+(window as any).interactFlag = EntityFlags.Interactive;
+(window as any).npcFlag = EntityFlags.NPC;
 interface Minimap {
 	width: number;
 	height: number;
@@ -93,21 +87,14 @@ interface IncompleteSay {
 	time: number;
 }
 
-interface HighlightEntity extends Entity {
-	unavailable?: boolean;
+interface PointDrag extends Point {
+	draggingStart?: Point;
 }
 
 const LOG_POSITION = false;
 const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
 const light = colorToFloatArray(WHITE);
-const highlightColor = new Float32Array([2, 2, 2, 0.5]);
-const highlightColorUnavailable = new Float32Array([2, 1, 1, 0.4]);
-const toggleWallsTool = saw;
-const removeEntitiesTool = broom;
-const placeEntitiesTool = hammer;
-const placeCampfireTool = hammerCampfire;
-const changeTileTool = shovel;
 
 const numpad = [
 	Key.NUMPAD_0,
@@ -167,6 +154,7 @@ export function redrawActionButtons(force: boolean) {
 
 @Injectable({ providedIn: 'root' })
 export class PonyTownGame implements Game {
+	hasDevEditing = DEVELOPMENT;
 	fallbackPonies = new Map<number, Pony>();
 	positions: { x: number; y: number; moved: boolean; }[] = [];
 	lastChatMessageType = ChatType.Say;
@@ -182,6 +170,7 @@ export class PonyTownGame implements Game {
 	showMinimap = false;
 	minimap: Minimap | undefined = undefined;
 	editor = {
+		active: false,
 		type: 'stoneWall',
 		brushSize: 1,
 		tile: -1,
@@ -193,6 +182,10 @@ export class PonyTownGame implements Game {
 		selectedEntities: [] as Entity[],
 		customLight: false,
 		lightColor: 'ffffff',
+		selectedPoints: [] as PointDrag[],
+		wayPoints: [[]] as PointDrag[][],
+		editingWayPoints: false,
+		flags: 0 as ServerFlags,
 	};
 	incompleteSays: IncompleteSay[] = [];
 	shadowColor = SHADOW_COLOR;
@@ -251,6 +244,7 @@ export class PonyTownGame implements Game {
 	input = new InputManager();
 	socket?: ClientSocketService;
 	canvas?: HTMLCanvasElement;
+	hover = point(0, 0);
 	private statsText?: Text;
 	private timeSize = 0;
 	private lastStats = 0;
@@ -258,7 +252,6 @@ export class PonyTownGame implements Game {
 	private recv = 0;
 	private hideText = false;
 	private hidePublicChat = false;
-	private hover = point(0, 0);
 	private viewMatrix = createMat4();
 	private fboMatrix = createMat4();
 	private initialized = false;
@@ -291,7 +284,7 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
-	private highlightEntity?: HighlightEntity;
+	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
 	constructor(
@@ -302,6 +295,8 @@ export class PonyTownGame implements Game {
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
+		this.mapEditing = new MapEditing(this, storage);
+		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -581,9 +576,18 @@ export class PonyTownGame implements Game {
 					}
 				});
 				this.input.onPressed(Key.DELETE, this.applied(() => {
-					const entities = this.editor.selectedEntities.map(e => e.id);
-					this.send(server => server.editorAction({ type: 'remove', entities }));
-					this.editor.selectedEntities.length = 0;
+					if (this.editor.editingWayPoints && this.editor.selectedPoints.length) {
+						for (const waypoint of this.editor.wayPoints) {
+							for (const selected of this.editor.selectedPoints) {
+								removeItem(waypoint, selected);
+							}
+						}
+						this.editor.selectedPoints = [];
+					} else {
+						const entities = this.editor.selectedEntities.map(e => e.id);
+						this.send(server => server.editorAction({ type: 'remove', entities }));
+						this.editor.selectedEntities.length = 0;
+					}
 				}));
 
 				[
@@ -649,8 +653,18 @@ export class PonyTownGame implements Game {
 					this.debug.showInfo = !this.debug.showInfo;
 					this.saveDebug();
 				});
-				addDebugShortcut(2, 'show water bounds', () => {
-					this.drawOptions.showHeightmap = !this.drawOptions.showHeightmap;
+				addDebugShortcut(2, 'show water and walkable bounds', () => {
+					if (this.drawOptions.showHeightmap && this.drawOptions.showWalkableMap) {
+						this.drawOptions.showHeightmap = false;
+						this.drawOptions.showWalkableMap = false;
+						this.showSystemMessage('Disabled showing water and walkable bounds');
+					} else if (this.drawOptions.showHeightmap && !this.drawOptions.showWalkableMap) {
+						this.drawOptions.showWalkableMap = true;
+						this.showSystemMessage('Showing water and walkable bounds');
+					} else {
+						this.drawOptions.showHeightmap = true;
+						this.showSystemMessage('Showing water bounds');
+					}
 				});
 				addDebugShortcut(3, 'show helpers', () => {
 					this.debug.showHelpers = !this.debug.showHelpers;
@@ -674,7 +688,7 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT) {
 				let showingRange = false;
-				addDebugShortcut(8, 'show chatlog range', () => {
+				addDebugShortcut(9, 'show chatlog range', () => {
 					showingRange = !showingRange;
 					updateRangeIndicator(showingRange ? this.settings.account.chatlogRange : undefined, this);
 				});
@@ -767,6 +781,7 @@ export class PonyTownGame implements Game {
 		if (!this.webgl) {
 			this.initWebGL();
 		}
+		this.mapEditing.setupDraw();
 	}
 	leave() {
 		if (this.socket) {
@@ -966,20 +981,12 @@ export class PonyTownGame implements Game {
 			if (BETA && this.editor.selectedEntities.length) {
 				input.disableArrows = true;
 			}
-			this.showWallPlaceholder = player.hold === toggleWallsTool.type && hasFlag(this.map.flags, MapFlags.EditableWalls);
 
-			if (this.highlightEntity) {
-				if (this.highlightEntity.id === 0) {
-					releaseEntity(this.highlightEntity);
-				}
-
-				this.highlightEntity = undefined;
-			}
-
+			const canWalk = !this.input.isDisableWalking();
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
-			const x = this.fullyLoaded ? input.axisX : 0;
-			const y = this.fullyLoaded ? input.axisY : 0;
+			const x = this.fullyLoaded && canWalk ? input.axisX : 0;
+			const y = this.fullyLoaded && canWalk ? input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
 			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
@@ -1032,158 +1039,28 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this.map);
 
 			const scale = this.getPixelScale();
-			const hover = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+		const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+			let hover: Point | undefined = clicked;
 
-			if (input.usingTouch && !input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH)) {
-				hover.x = -1;
-				hover.y = -1;
+			if (input.usingTouch &&
+				((!input.wasPressed(Key.TOUCH_CLICK) && !input.isPressed(Key.TOUCH_START)) || input.isPressed(Key.TOUCH_LONG_TAP))
+			) {
+				hover = undefined;
+				this.hover.x = -1;
+				this.hover.y = -1;
+			}
+			else {
+				this.hover = hover;
 			}
 
-			this.hover = hover;
+			this.mapEditing.update(now, clicked);
+
+			if (input.wasPressed(Key.SPACE)) {
+				this.mapEditing.nextColor();
+			}
+
 
 			if (this.fullyLoaded) {
-				if (BETA && this.editor.draggingEntities) {
-					editorDragEntities(this, hover, input.isPressed(Key.MOUSE_BUTTON2));
-				}
-				if (editableEntities || editableEntitiesFire) {
-					if (player.hold === removeEntitiesTool.type) {
-						if (editableEntities) {
-							this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
-						} else {
-							this.highlightEntity = pickEntities(this.map, hover, true, false).find(e => {
-								return this.model && this.model.account && e.options && e.options.ownership === this.model.account.id;
-							});
-						}
-					} else if (player.hold === placeEntitiesTool.type && !editableEntitiesFire) {
-						if (!isOutsideMap(hover.x, hover.y, this.map)) {
-							const { type } = placeableEntities[this.placeEntity];
-							let { x, y } = hover;
-
-							if (this.map.editableArea) {
-								x = clamp(x, this.map.editableArea.x, this.map.editableArea.x + this.map.editableArea.w);
-								y = clamp(y, this.map.editableArea.y, this.map.editableArea.y + this.map.editableArea.h);
-							}
-
-							this.highlightEntity = createAnEntity(type, 0, x, y, {}, this.paletteManager, this);
-						}
-					}
-				}
-
-				if (placeableMapEntities[this.placeEntity] && (editableEntitiesFire || editableEntities)) {
-					if (player.hold === placeCampfireTool.type && placeableMapEntities[this.placeEntity]) {
-						if (!isOutsideMap(hover.x, hover.y, this.map) && !isOnPlaceableGround(hover.x, hover.y, this.map)) {
-							const { type } = placeableMapEntities[this.placeEntity];
-							let { x, y } = hover;
-							this.highlightEntity = createAnEntity(type, 0, x, y, {}, this.paletteManager, this);
-							if (!editableEntities) {
-								this.highlightEntity.unavailable = !this.canPlaceFireEntity(x, y);
-							}
-						}
-					}
-				}
-
-				if (input.wasPressed(Key.MOUSE_BUTTON1) || input.wasPressed(Key.TOUCH_CLICK)) {
-					const pickedEntities = pickEntities(this.map, hover, shift, this.mod)
-						.filter(e => !(e.type === campfireOn.type || e.type === campfireOff.type));
-					const pickedEntity = pickedEntities[(pickedEntities.indexOf(this.selected!) + 1) % pickedEntities.length];
-					const holdingRemoveTool = player.hold === removeEntitiesTool.type;
-					const holdingPlaceTool = player.hold === placeEntitiesTool.type;
-					const holdingCampfireTool = player.hold === placeCampfireTool.type;
-					const editableMap = hasFlag(this.map.flags, MapFlags.EditableEntities);
-					const editableCampfire = hasFlag(this.map.flags, MapFlags.EditableEntitiesFire);
-					const holdingTool = holdingRemoveTool || holdingPlaceTool || holdingCampfireTool;
-
-					if (BETA && this.editor.selectingEntities) {
-						editorSelectEntities(this, hover, shift);
-					} else if (pickedEntity && pickedEntity.type === PONY_TYPE) {
-						this.select(pickedEntity as Pony);
-					} else if (pickedEntity && (!holdingTool || !editableMap || hasFlag(pickedEntity.flags, EntityFlags.IgnoreTool))) {
-						if (entityInRange(pickedEntity, player)) {
-							server.interact(pickedEntity.id);
-						}
-					} else if (BETA && this.editor.tile !== -1) {
-						if (this.editor.brushSize > 1) {
-							const x = Math.floor((hover.x - (this.editor.brushSize / 2)));
-							const y = Math.floor((hover.y - (this.editor.brushSize / 2)));
-							server.editorAction({ type: 'tile', x, y, tile: this.editor.tile, size: this.editor.brushSize });
-						} else {
-							const x = hover.x | 0;
-							const y = hover.y | 0;
-							const type = this.editor.tile === getTile(this.map, hover.x, hover.y) ? TileType.Dirt : this.editor.tile;
-							server.changeTile(x, y, type);
-						}
-					} else if (player.hold === changeTileTool.type && hasFlag(this.map.flags, MapFlags.EditableTiles)) {
-						const x = hover.x | 0;
-						const y = hover.y | 0;
-						server.changeTile(x, y, houseTiles[this.placeTile].type);
-					} else if (player.hold === toggleWallsTool.type && hasFlag(this.map.flags, MapFlags.EditableWalls)) {
-						toggleWall(this, hover);
-					} else if (holdingRemoveTool && this.highlightEntity && (editableMap || editableCampfire)) {
-						const id = this.highlightEntity.id;
-						this.send(server => server.actionParam(Action.RemoveEntity, id));
-					} else if (holdingPlaceTool && this.highlightEntity && editableMap) {
-						const { x, y, type } = this.highlightEntity;
-						this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
-					} else if (holdingCampfireTool && this.highlightEntity && (editableCampfire || editableMap)) {
-						const { x, y, type } = this.highlightEntity;
-						if (editableCampfire && this.canPlaceFireEntity(x, y)) {
-							this.send(server => server.actionParam(Action.PlaceFireEntity, { x, y, type }));
-						} else if (editableMap) {
-							this.send(server => server.actionParam(Action.PlaceEntity, { x, y, type }));
-						}
-
-					} else if (this.selected) {
-						this.select(undefined);
-					} else if (hasFlag(this.map.flags, MapFlags.EdibleGrass)) {
-						const tile = getTile(this.map, hover.x, hover.y);
-
-						if (isValidTile(tile) && distanceXY(player.x, player.y, hover.x, hover.y) < TILE_CHANGE_RANGE) {
-							const x = hover.x | 0;
-							const y = hover.y | 0;
-							let type = tile === TileType.Grass ? TileType.Dirt : TileType.Grass;
-							server.changeTile(x, y, type);
-						}
-					} else if (DEVELOPMENT && this.engine === Engine.LayeredTiles && this.editor.elevation) {
-						const value = getElevation(this.map, hover.x, hover.y);
-						setElevation(this.map, hover.x, hover.y, clamp(this.editor.elevation === 'up' ? value + 1 : value - 1, 0, 10));
-					}
-				}
-
-				if (BETA && input.wasPressed(Key.MOUSE_BUTTON2)) {
-					if (this.editor.selectingEntities) {
-						editorMoveEntities(this, hover);
-					} else if (this.mod) {
-						toggleWall(this, hover);
-					}
-				}
-
-				if (BETA && input.wasPressed(Key.MOUSE_BUTTON3)) {
-					if (this.mod) {
-						server.editorAction({ type: 'place', entity: this.editor.type, x: hover.x, y: hover.y });
-						console.log(`${this.editor.type}(${hover.x.toFixed(2)}, ${hover.y.toFixed(2)})`);
-					}
-				}
-
-				if (this.player && input.wheelY) {
-					if (input.isPressed(Key.SHIFT)) {
-						if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
-							const action = input.wheelY < 0 ? Action.SwitchTool : Action.SwitchToolRev;
-							this.send(server => server.action(action));
-						} else if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
-							const action = input.wheelY < 0 ? Action.SwitchCampfireTool : Action.SwitchToolRev;
-							this.send(server => server.action(action));
-						}
-					} else {
-						if (this.player.hold === placeEntitiesTool.type) {
-							this.changePlaceEntity(input.wheelY < 0);
-						} else if (this.player.hold === changeTileTool.type) {
-							this.changePlaceTile(input.wheelY < 0);
-						} else if (this.player.hold === placeCampfireTool.type) {
-							this.changeCampfireEntity(input.wheelY < 0);
-						}
-					}
-				}
-
 				const isHeadTurned = hasFlag(player.state, EntityState.HeadTurned);
 				const isHeadFacingRight = right ? !isHeadTurned : isHeadTurned;
 
@@ -1783,7 +1660,6 @@ export class PonyTownGame implements Game {
 			this.onMessage.next(this.messageQueue.shift()!);
 		}
 		TIMING && timeEnd();
-
 		TIMING && timeStart('onFrame');
 		this.onFrame.next();
 		TIMING && timeEnd();
@@ -1820,16 +1696,18 @@ export class PonyTownGame implements Game {
 				paletteBatch, map, this.camera, this.player, options, this.tileSets, this.editor.selectedEntities);
 			paletteBatch.end();
 
-			if (this.highlightEntity && this.highlightEntity.draw) {
-				if (this.highlightEntity.unavailable) {
-					gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);
-				} else {
-					gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColor);
-				}
-				paletteBatch.begin();
-				this.highlightEntity.draw(paletteBatch, this.drawOptions);
-				paletteBatch.end();
-			}
+			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.drawOptions, this.time);
+			this.mapEditing.drawOverlays(this.webgl!.paletteBatch);
+			// if (this.highlightEntity && this.highlightEntity.draw) {
+			// 	if (this.highlightEntity.unavailable) {
+			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);
+			// 	} else {
+			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColor);
+			// 	}
+			// 	paletteBatch.begin();
+			// 	this.highlightEntity.draw(paletteBatch, this.drawOptions);
+			// 	paletteBatch.end();
+			// }
 		}
 		this.clearCanvas = false;
 		TIMING && timeEnd();
@@ -1914,93 +1792,37 @@ export class PonyTownGame implements Game {
 			}
 		}
 	}
-	private canPlaceFireEntity(x: number, y: number) {
-		const placementRange = 10;
-		if (!this.player) return false;
-		if (!this.model.account) return false;
-		const accountId = this.model.account.id;
-		if (this.player.x + placementRange < x || this.player.x - placementRange > x || this.player.y + placementRange < y || this.player.y - placementRange > y) return false;
-
-		const distanceBetweenEntities = 0.5;
-		const foundEntities = findEntitiesByCords(this.map, x, y, distanceBetweenEntities).filter(e => {
-			if (e.options && e.options.ownership && this.model.account && e.options.ownership === this.model.account.id) return false;
-
-			switch (e.type) {
-				case utilitypole.type:
-				case utilitywire1.type:
-				case utilitywire2.type:
-				case utilitywire3.type:
-				case utilitywire4.type:
-				case utilitywiredown.type:
-				case utilitywiredownfix.type:
-				case utilitywireshadow1.type:
-				case utilitywireshadow2.type:
-				case utilitywireshadow3.type:
-				case spritebot.type:
-				case clover1.type:
-				case clover2.type:
-				case clover3.type:
-				case clover4.type:
-				case cloverPatch3.type:
-				case cloverPatch4.type:
-				case cloverPatch5.type:
-				case cloverPatch6.type:
-				case cloverPatch7.type:
-					return false;
-			}
-			return !WEATHER_ENTITIES.includes(e.type);
-		});
-
-		const distanceBetweenFires = 3;
-		const foundCampFires = findEntitiesByCords(this.map, x, y, distanceBetweenFires, [campfire.type, campfireOn.type, campfireOff.type])
-			.find(e => {
-				if (!e.options) return true;
-				return e.options && e.options.ownership !== accountId;
-			});
-		return !(foundEntities.length || foundCampFires);
-	}
-
 	private announce(announcement: string) {
 		this.announcements.next(announcement);
-	}
-	changePlaceEntity(reverse: boolean) {
-		if (reverse) {
-			this.placeEntity = this.placeEntity === 0 ? (placeableEntities.length - 1) : (this.placeEntity - 1);
-		} else {
-			this.placeEntity = (this.placeEntity + 1) % placeableEntities.length;
-		}
-
-		const { name } = placeableEntities[this.placeEntity];
-		const total = getSaysTime(name);
-		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
-	}
-	changeCampfireEntity(reverse: boolean) {
-		if (reverse) {
-			this.placeEntity = this.placeEntity === 0 ? (placeableMapEntities.length - 1) : (this.placeEntity - 1);
-		} else {
-			this.placeEntity = (this.placeEntity + 1) % placeableMapEntities.length;
-		}
-		if (!placeableMapEntities[this.placeEntity]) return;
-		const { name } = placeableMapEntities[this.placeEntity];
-		const total = getSaysTime(name);
-//		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
-	}
-	changePlaceTile(reverse: boolean) {
-		if (reverse) {
-			this.placeTile = this.placeTile === 0 ? (houseTiles.length - 1) : (this.placeTile - 1);
-		} else {
-			this.placeTile = (this.placeTile + 1) % houseTiles.length;
-		}
-
-		const { name } = houseTiles[this.placeTile];
-		const total = getSaysTime(name);
-		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
 	}
 	saveDebug() {
 		this.storage.setJSON('debug', this.debug);
 	}
 	forceClear() {
 		this.clearCanvas = true;
+	}
+
+	get canEditMap() {
+		if (hasFeatureFlag('editor') && this.mod) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableEntities)) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableTiles)) {
+			return true;
+		}
+		if (hasFlag(this.map.flags, MapFlags.EditableWalls)) {
+			return true;
+		}
+		return false;
+	}
+
+	hasEditableFlag(mapFlags: MapFlags) {
+		return hasFlag(this.map.flags, mapFlags);
 	}
 
 	private updateStatsText() {

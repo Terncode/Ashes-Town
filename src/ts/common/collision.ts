@@ -5,6 +5,7 @@ import { getRegionGlobal, isInWaterAt } from './worldMap';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
 import { isInTheAir, isFlying } from './entityUtils';
 import { isPony } from './pony';
+import { isWalkable } from './walkable';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
 	return x < 0 || y < 0 || x >= map.width || y >= map.height;
@@ -102,7 +103,10 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
 	const ex = entity.x;
 	const ey = entity.y;
-	const speed = (!isFlying(entity) && isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT, false)) ? 0.5 : 1.0;
+
+	const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT, false);
+
+	const speed = (!isFlying(entity) && inWater) ? 0.5 : 1.0;
 	const destX = ex + entity.vx * speed * delta;
 	const destY = ey + entity.vy * speed * delta;
 

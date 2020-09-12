@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 
@@ -47,7 +47,7 @@ export function createHouseInterior2(world: World): ServerMap {
 
 	add(entities.painting2 (12.4375, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
-	
+
 	add(entities.salooncabinet2(4.9375, 3.875));
 	add(entities.cabinetglass2ruined1(4.9375, 3.875));
 
@@ -66,52 +66,52 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.wallhole2(15.1875, 3.125));
 
 const topWall = 3;
-const wallController = new WallController(world, map, entities.interiorWalls);
+const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 
 	if (wallController.toggleWall) {
 		for (let x = 1; x < 16; x++) {
-			wallController.toggleWall(x, topWall, TileType.WallH);
+			wallController.toggleWall(x, topWall, true, WallType.Interior);
 			//entrance
 			if (x !== 7 && x !== 8) {
-				wallController.toggleWall(x, 14, TileType.WallH);
+				wallController.toggleWall(x, 14, true, WallType.Interior);
 			}
 			//bedroom kitchen doors
 			for (let x = 1; x < 16; x++) {
 			if (x !== 1 &&  x !== 2 &&  x !== 3 &&  x !== 4 &&  x !== 5 &&  x !== 7 &&  x !== 8 && x !== 13) {
-				wallController.toggleWall(x, 7, TileType.WallH);
+				wallController.toggleWall(x, 7, true, WallType.Interior);
 			}
 		}
 			//bedroom doors
 			if (x !== 7 &&  x !== 8 && x !== 13) {
-				wallController.toggleWall(x, 9, TileType.WallH);
+				wallController.toggleWall(x, 9, true, WallType.Interior);
 			}
 		}
 			//toilet wall
 		for (let y = topWall; y < 7; y++) {
-			wallController.toggleWall(12, y, TileType.WallV);
+			wallController.toggleWall(12, y, false, WallType.Interior);
 		}
 		//bedroom wall
 		for (let y = 9; y < 14; y++) {
-				wallController.toggleWall(10, y, TileType.WallV);
+				wallController.toggleWall(10, y, false, WallType.Interior);
 		}
 			//living room wall
 			for (let y = topWall; y < 9; y++) {
 				if (y !== 5 && y !== 10 && y !== 11) {
-			wallController.toggleWall(6, y, TileType.WallV);
+			wallController.toggleWall(6, y, false, WallType.Interior);
 				}
 		}
 		//entrance room
 		for (let y = 9; y < 14; y++) {
 			if (y !== 10 && y !== 11 && y !== 12) {
-				wallController.toggleWall(6, y, TileType.WallV);
+				wallController.toggleWall(6, y, false, WallType.Interior);
 			}
 		}
 
 		for (let y = topWall; y < 14; y++) {
-			wallController.toggleWall(1, y, TileType.WallV);
-			wallController.toggleWall(map.width, y, TileType.WallV);
+			wallController.toggleWall(1, y, false, WallType.Interior);
+			wallController.toggleWall(map.width, y, false, WallType.Interior);
 		}
 	}
 

@@ -2,7 +2,7 @@
 
 import { range, dropRight, compact, max, zip } from 'lodash';
 import {
-	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet
+	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet, HeadAnimation
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
@@ -189,4 +189,9 @@ function assertSizes(name: string, a: any[], b: any[]) {
 	if (a.length !== b.length) {
 		throw new Error(`Invalid ${name} length (${a.length} !== ${b.length})`);
 	}
+}
+
+// MISSING FEATURE;
+export function isEating(_animation?: HeadAnimation) {
+	return false;
 }

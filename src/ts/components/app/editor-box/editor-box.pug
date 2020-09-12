@@ -61,6 +61,30 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityLightSpriteY" type="number")
+		.dropdown-menu.p-0(*ngIf="hasEntitiesWayPoints" style="display: block; width: 250px; height: 350px; position: absolute; top: 36px; left: 0; overflow-y: auto; overflow-x: hidden;")
+			.px-2
+				div
+					.row.form-group.mb-2
+						label.col-12.col-form-label
+							| waypoints
+				div(*ngFor="let points of selectedWayPoints" style="border: 1px solid rga(255, 255, 255, 0.1)")
+					div Total points: {{points.length}} 
+					button.btn.btn-xs.btn-dark.ml-1((click)="generatePaths(points)" title="Generate path in console")
+						| Generate path
+					div(*ngFor="let point of points")
+						div(*ngIf="isWayPointSelected(point)") 
+							.row.ml-2
+								label.col-form-label.p-0.m-0
+									| x
+								.col-5
+									input.form-control([(ngModel)]="point.x" type="number" style="height: 25px; padding: 5px")
+								label.col-form-label.p-0.m-0
+									| y
+								.col-5
+									input.form-control([(ngModel)]="point.y" type="number" style="height: 25px; padding: 5px")
+						div(*ngIf="!isWayPointSelected(point)") 
+							div.ml-2.text-danger X: {{point.x}}  Y: {{point.y}} 
+
 	
 		.input-group.input-group-sm
 			input.form-control([(ngModel)]="editorEntity" placeholder="entity")
@@ -89,6 +113,10 @@
 		button.btn.btn-sm.btn-default.ml-1(
 			[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
 			fa-icon([icon]="selectIcon")
+	
+		button.btn.btn-sm.btn-default.ml-1(
+			[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit way points")
+			fa-icon([icon]="wayPointsIcon")
 
 		.dropdown.ml-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)

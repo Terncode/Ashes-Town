@@ -1,25 +1,30 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState
+	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
 } from '../common/interfaces';
 import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
-import { distanceSquaredXY, containsPoint, hasFlag } from '../common/utils';
+import { distanceSquaredXY, containsPoint, hasFlag, removeItem } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
-import { getEntityTypeName, getEntityType, createAnEntity } from '../common/entities';
+import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap } from '../common/entities';
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
 import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { setEntityName } from './entityUtils';
+import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { isPony } from '../common/pony';
+import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
+import { isOutsideMap, canCollideWith, } from '../common/collision';
+import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
+import { hasWalkableFlag } from '../common/walkable';
+
 
 export interface EntityData {
 	type: string;
@@ -53,6 +58,8 @@ export interface MapSaveOptions {
 	saveWalls?: boolean;
 }
 
+const canCount = () => false;
+
 export function createServerMap(
 	id: string, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
 	initRegions = true
@@ -68,6 +75,15 @@ export function createServerMap(
 		throw new Error('Invalid map parameters');
 	}
 
+
+	const serverMap = {
+		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
+		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
+		dontUpdateTilesAndColliders: false, tilesLocked: false,
+		editableEntityLimit: 0, editingLocked: false, canCount, objectsCount: 0,
+
+		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
+
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
 			for (let rx = 0; rx < regionsX; rx++) {
@@ -76,17 +92,12 @@ export function createServerMap(
 		}
 	}
 
-	return {
-		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
-		dontUpdateTilesAndColliders: false, tilesLocked: false, editableEntityLimit: 0, editingLocked: false,
-	};
+	return serverMap;
 }
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	const {
 		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
-		editableEntityLimit
 	} = map;
 
 	return {
@@ -95,8 +106,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
-		editableEntityLimit, editingLocked: false,
-	};
+		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
@@ -118,6 +128,7 @@ export function getMapInfo(map: ServerMap): MapInfo {
 		regionsY: map.regionsY,
 		defaultTile: map.defaultTile,
 		editableArea: map.editableArea,
+		tileChangeRange: map.tileChangeRange,
 	};
 }
 
@@ -228,7 +239,7 @@ export function saveMap(map: ServerMap, saveOptions: MapSaveOptions): MapData {
 	}
 
 	if (saveOptions.saveWalls) {
-		const controller = map.controllers.find(c => c.toggleWall) as WallController | undefined;
+		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
 			data.walls = controller.serialize();
@@ -304,6 +315,8 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 		}
 	}
 
+	map.editableEntitiesCount = 0;
+
 	if (loadOptions.loadEntities && data.entities) {
 		for (const { x, y, type, name, options } of data.entities) {
 			const typeNumber = getEntityType(type);
@@ -319,12 +332,13 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 				}
 
 				world.addEntity(entity, map);
+				map.editableEntitiesCount++;
 			}
 		}
 	}
 
 	if (loadOptions.loadWalls && data.walls) {
-		const controller = map.controllers.find(c => c.toggleWall) as WallController | undefined;
+		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
 			controller.deserialize(data.width, data.height, data.walls);
@@ -530,3 +544,150 @@ export function createMinimap(world: World, map: ServerMap) {
 
 	return new Uint8Array(buffer.buffer);
 }
+
+export function moveEntity(entity: ServerEntity, x: number, y: number, map: ServerMap) {
+	const beforeMoveRegion = getExpectedRegion(entity, map);
+	entity.x = x;
+	entity.y = y;
+	const afterMoveRegion = getExpectedRegion(entity, map);
+	const regionChanged = beforeMoveRegion === afterMoveRegion;
+	if (beforeMoveRegion) {
+		if (canCollideWith(entity)) {
+			removeItem(beforeMoveRegion.colliders, entity);
+			invalidateRegionsCollider(beforeMoveRegion, map);
+		}
+		if (hasWalkableFlag(entity)) {
+			removeItem(beforeMoveRegion.walkableMaps, entity);
+			invalidateRegionsWalkable(beforeMoveRegion, map);
+		}
+	}
+
+	if (regionChanged) {
+		if (afterMoveRegion) {
+			if (canCollideWith(entity)) {
+				removeItem(beforeMoveRegion.colliders, entity);
+				invalidateRegionsCollider(beforeMoveRegion, map);
+			}
+			if (hasWalkableFlag(entity)) {
+				removeItem(beforeMoveRegion.walkableMaps, entity);
+				invalidateRegionsWalkable(beforeMoveRegion, map);
+			}
+		}
+		transferToRegion(entity, afterMoveRegion, map);
+	} else {
+		updateEntity(entity, regionChanged);
+		updateRegion(entity, map);
+	}
+
+}
+
+export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		if (startX > endX) {
+			let temp = startX;
+			startX = endX;
+			endX = temp;
+		}
+		if (startY > endY) {
+			let temp = startY;
+			startY = endY;
+			endY = temp;
+		}
+
+		if (isXAxis) {
+			endX--;
+		} else {
+			endY--;
+		}
+
+		const wallsHistory: WallsHistory[] = [];
+		for (let y = startY; y <= endY; y++) {
+			for (let x = startX; x <= endX; x++) {
+				const type = wallController.setWall(x, y, isXAxis, wallType);
+				wallsHistory.push({x, y, type, isXAxis});
+			}
+		}
+		return wallsHistory;
+	}
+
+	return undefined;
+}
+
+export function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		const type = wallController.setWall(x, y, isXAxis, wallType);
+		return [{ x, y, type, isXAxis }];
+	}
+	return undefined;
+}
+
+export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
+	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
+	if (wallController && wallController.toggleWall) {
+		const wallsHistory: WallsHistory[] = [];
+		for (const {x, y, isXAxis, type } of history) {
+			const prevType = wallController.setWall(x, y, isXAxis, type);
+			wallsHistory.push({x, y, isXAxis, type: prevType});
+		}
+		return wallsHistory;
+	}
+	return undefined;
+}
+
+export function getWallsCount(serverMap: ServerMap) {
+	const wallController = serverMap.controllers.find(c => c instanceof WallController) as (WallController | undefined);
+	if (wallController) return wallController.count;
+	return undefined;
+}
+
+const clientCoolDown = new Map<IClient, number>();
+
+export function addMapEditCooldown(client: IClient, cont: number, now: number) {
+	clientCoolDown.set(client, cont + now);
+}
+
+export function isMapEditCooled(client: IClient, now: number) {
+	const time = clientCoolDown.get(client);
+	if (!time) return false;
+	return time > now;
+}
+
+export function clearCoolDown(client: IClient) {
+	clientCoolDown.delete(client);
+}
+
+export function isOutsideEditableArea(x: number, y: number, map: ServerMap): boolean {
+	if (!map.editableArea) return isOutsideMap(x, y, map);
+	const rect = map.editableArea;
+	return x < rect.x || y < rect.y || x >= rect.x + rect.w  || y >= rect.y + rect.h;
+}
+
+export function isPrivateMap(map: ServerMap) {
+	return map.id === 'house' || map.id === 'island' || map.id === 'house2';
+}
+
+export function incrementEditableEntitiesCount(map: ServerMap, entity: ServerEntity) {
+	if (map.id === 'house' || map.id === 'house2') {
+		if (placeableHouseEntitiesMap.get(entity.type)) {
+			map.editableEntitiesCount++;
+			return true;
+		}
+	}
+	return false;
+}
+export function decrementEditableEntitiesCount(map: ServerMap, entity: ServerEntity) {
+	if (map.editableEntitiesCount <= 0) {
+		return false;
+	}
+
+	if (map.id === 'house' || map.id === 'house2') {
+		if (placeableHouseEntitiesMap.get(entity.type)) {
+			map.editableEntitiesCount--;
+			return true;
+		}
+	}
+	return false;
+}
+

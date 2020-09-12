@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType,
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -12,16 +12,16 @@ import {
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
 import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
-import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient } from './entityUtils';
+import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, bindMapUndoRedo
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -38,9 +38,9 @@ import { toFriendOnline, toFriendOffline, FriendsService } from './services/frie
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
 import { HidingService } from './services/hiding';
-import { generateRegionCollider } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { updateTileIndices } from '../client/tileUtils';
-import { removeEntityFromRegion } from './serverRegion';
+import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
@@ -55,6 +55,7 @@ import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
+import { WallController } from './controllers/wallController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -164,19 +165,17 @@ export class World {
 			setTile(map, x, y, type);
 		}
 	}
-	toggleWall(map: ServerMap, x: number, y: number, type: TileType) {
-		for (const controller of map.controllers) {
-			if (controller.toggleWall) {
-				controller.toggleWall(x, y, type);
-			}
-		}
+	toggleWall(map: ServerMap, x: number, y: number, xAxis: boolean, type: WallType) {
+		const wallController = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+		if (!wallController) return false;
+		wallController.toggleWall(x, y, xAxis, type);
+		return true;
 	}
 	removeWalls(map: ServerMap) {
-		for (const controller of map.controllers) {
-			if (controller.removeWalls) {
-				controller.removeWalls();
-			}
-		}
+		const wallController = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+		if (!wallController) return false;
+		wallController.removeWalls();
+		return true;
 	}
 	getState(): WorldState {
 		return {
@@ -239,6 +238,15 @@ export class World {
 		this.entityById.delete(entity.id);
 		return removed;
 	}
+	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
+		const region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
+		replaceEntityInRegion(region, oldEntity, newEntity, map);
+
+		pushUpdateEntity({
+			entity: oldEntity,
+			flags:  UpdateFlags.Type
+		});
+	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
 
@@ -271,6 +279,7 @@ export class World {
 		this.mapSwitchQueue.push({ client, map, x, y });
 
 		client.isSwitchingMap = true;
+		client.mapUndo = undefined;
 		client.pony.vx = 0;
 		client.pony.vy = 0;
 		updateEntity(client.pony, false);
@@ -302,6 +311,8 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
+		bindMapUndoRedo(client, map, !!this.server.flags.editor);
+
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true);
@@ -353,6 +364,9 @@ export class World {
 					}
 					if (region.colliderDirty) {
 						generateRegionCollider(region, map);
+					}
+					if (region.walkableMapDirty) {
+						generateRegionWalkableMap(region, map);
 					}
 				}
 			}
@@ -670,13 +684,14 @@ export class World {
 		this.hidingService.connected(client);
 
 		let map = findOrCreateMapForClient(this, client.characterState.map || '', client);
-
 		if (!map) {
 			map = this.getMainMap();
 			const { x, y } = randomPoint(map.spawnArea);
 			client.pony.x = x;
 			client.pony.y = y;
 		}
+
+		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {
@@ -959,7 +974,7 @@ export function goToMap(world: World, client: IClient, id: string, spawn?: strin
 	}
 }
 
-function findOrCreateMapInstance(world: World, id: string, instance: string) {
+function findOrCreateMapInstance(world: World, id: string, instance: string, savedMap?: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -972,6 +987,10 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 		switch (id) {
 			case 'house':
 				map = createHouseMap(world, true);
+				if (savedMap) {
+					loadMap(world, map, JSON.parse(savedMap),
+					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+				}
 				break;
 			case 'house2':
 				map = createHouse2Map(world);
@@ -1050,7 +1069,7 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 		if (client.party) {
 			return findOrCreateMapInstance(world, id, client.party.id);
 		} else {
-			return findOrCreateMapInstance(world, id, client.accountId);
+			return findOrCreateMapInstance(world, id, client.accountId, client.account.savedMap);
 		}
 	}
 }

@@ -1,8 +1,8 @@
 import { compact } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
-	Entity, PaletteManager, Rect, ServerFlags, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
-	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction
+	Entity, Rect, ServerFlags, PaletteManager, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
+	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType,
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
 import { CLOUD_SHADOW_COLOR, WHITE } from './colors';
@@ -18,7 +18,10 @@ import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
 
+export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
+
+export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
 	return { id, type, x, y, z: 0, vx: 0, vy: 0, depth: 0, order: 0, state: 0, playerState: 0, flags: 0, timestamp: 0 };
@@ -375,9 +378,9 @@ export const clock1 = doodad(n('clock1'), sprites.testing2_clock1, 0, 62, 0, mix
 export const clock2 = doodad(n('clock2'), sprites.testing2_clock2, 0, 62, 0, mixOrder(1));
 
 const cushionPickable = mixPickable(32, 39);
-export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable);
-export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable);
-export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable);
+export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable, mixFlags(EntityFlags.BobbingWater));
+export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable, mixFlags(EntityFlags.BobbingWater));
+export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable, mixFlags(EntityFlags.BobbingWater));
 
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 28, 81, 0,
 	mixColliderRect(-32, -14, 66, 15));
@@ -576,16 +579,17 @@ export const hammer = doodad(n('hammer'), sprites.hammer, 8, 10, 0,
 	mixPickable(25, 46),
 	mixFlags(EntityFlags.Usable));
 
+
 export const hammerCampfire = doodad(n('hammer-campfire'), sprites.hammer, 8, 10, 0,
 	mixPickable(25, 46),
 	mixFlags(EntityFlags.Usable));
-
 export const shovel = doodad(n('shovel'), sprites.shovel, 16, 6, 0,
 	mixPickable(29, 42),
 	mixFlags(EntityFlags.Usable));
 
 export const rake = doodad(n('rake'), sprites.rake, 16, 6, 0,
 	mixPickable(30, 42));
+
 
 export const pickaxe = doodad(n('pickaxe'), sprites.pickaxe, 10, 8, 0,
 	mixPickable(28, 42));
@@ -596,6 +600,22 @@ export const broom = doodad(n('broom'), sprites.broom, 16, 6, 0,
 export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 	mixPickable(26, 47));
 
+export const wand = doodad(n('wand'), sprites.wand, 8, 9, 0, mixPickable(26, 47));
+export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 9, 8, 0, mixPickable(26, 47));
+export const brush = doodad(n('brush'), sprites.brush, 12, 9, 0, mixPickable(26, 47));
+
+
+// export const brush = doodad(n('brush'), sprites, 16, 6, 0,
+// mixPickable(27, 42));
+
+export const placeEntitiesTool = hammer;
+export const placeCampfireTool = hammerCampfire;
+export const changeTileTool = shovel;
+export const removeEntitiesTool = broom;
+export const cloneEntitiesTool = wand;
+export const moveEntitiesTool = crowbar2;
+export const changeWallsTool = saw;
+export const colorEntitiesTool = brush;
 // jacko lanterns
 
 const jackoLightColor = 0x80281eff;
@@ -1492,12 +1512,17 @@ export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 15,
 
 export type Walls = ReturnType<typeof createWalls>;
 
-function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: ColorExtra[]) {
+export const walls: (Walls | undefined)[] = [];
+export const wallThickness = 5;
+export const wallTypesEntities: Entity['type'][] = [];
+
+
+function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: ColorExtra[], type: WallType) {
 	function wall(name: string, index: number, ox: number, oy: number, oy2: number, ...other: MixinEntity[]) {
 		return registerMix(name,
 			mixDrawWall(spriteFull[index], spritesHalf[index], ox, oy, oy2),
 			mixMinimap(0x503d45ff, rect(0, 0, 1, 1)),
-			mixFlags(EntityFlags.StaticY),
+			mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
 			mixServerFlags(ServerFlags.DoNotSave),
 			...other);
 	}
@@ -1580,17 +1605,58 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 		wallShort(n(`${baseName}-14-short`), 14, wallOffsetX, wallOffsetFullY, wallOffsetY), // 1 1 1 0
 		wallShort(n(`${baseName}-15-short`), 15, wallOffsetX, wallOffsetFullY, wallOffsetY), // 1 1 1 1
 	];
+	const wallTypes: Entity['type'][] = [];
 
-	return { wallH, wallHShort, wallV, wallVShort, wallCutL, wallCutR, wallCorners, wallCornersShort };
+	const containsWallType = (wallType: Entity['type']): boolean => {
+		return wallTypes.includes(wallType);
+	};
+
+	const addWallType = (type: Entity['type']) => {
+		wallTypes.push(type);
+
+		if (!wallTypesEntities.includes(type)) {
+			wallTypesEntities.push(type);
+		} else {
+			DEVELOPMENT && console.error(`Wall type ${type} has already been added to other Wall object this can cause issues!`);
+		}
+	};
+	addWallType(wallVShort.type);
+	addWallType(wallHShort.type);
+	addWallType(wallCutL.type);
+	addWallType(wallCutR.type);
+	addWallType(wallH.type);
+	addWallType(wallV.type);
+	for (const corner of wallCorners) {
+		addWallType(corner.type);
+	}
+	for (const cornerShort of wallCornersShort) {
+		addWallType(cornerShort.type);
+
+	}
+
+	const that = {
+		wallH, wallHShort, wallV, wallVShort,
+		wallCutL, wallCutR, wallCorners, wallCornersShort,
+		spriteFull, spritesHalf, containsWallType, type, name:baseName };
+
+	if (walls[type]) {
+		DEVELOPMENT && console.error('Trying to add already existing wall!');
+	} else {
+		walls[type] = that;
+	}
+
+	return that;
 }
 
-export const woodenWalls = createWalls('wall', sprites.wall_wood_full, sprites.wall_wood_half);
-export const stoneWalls = createWalls('wall-stone', sprites.wall_stone_full, sprites.wall_stone_half);
-export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, sprites.wall_saloon_half);
-export const woodboards1Walls = createWalls('wall-woodboards1', sprites.wall_woodboards1_full, sprites.wall_woodboards1_half);
-export const woodboards2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half);
-export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_full, sprites.wall_interior_half);
-export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half);
+export const woodenWalls = createWalls('wall', sprites.wall_wood_full, sprites.wall_wood_half, WallType.Wood);
+export const stoneWalls = createWalls('wall-stone', sprites.wall_stone_full, sprites.wall_stone_half, WallType.Stone);
+export const saloonWalls = createWalls('wall-saloon', sprites.wall_saloon_full, sprites.wall_saloon_half, WallType.Saloon);
+//export const metalWalls = createWalls('wall-metal', sprites.wall_metal_full, sprites.wall_metal_half, WallType.Metal);
+export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_full, sprites.wall_interior_half, WallType.Interior);
+export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half, WallType.Interior2);
+export const woodboardWalls = createWalls('wall-woodboards1', sprites.wall_woodboards1_full, sprites.wall_woodboards1_half, WallType.Woodboard);
+export const woodboard2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half, WallType.Woodboard2);
+
 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
 
@@ -2675,11 +2741,11 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 		Idle = 1,
 		Walk = 2,
 	}
-	
+
 	const dogBrightStill = [0];
 	const dogBrightIdle = [0, 0, 0, 0, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 14, 15, 16, 8, 0, ...repeat(40, 0)];
 	const dogBrightWalk = [1, 2, 3, 4, 5, 6, 7];
-	
+
 	export const dogBright = registerMix(n('dogBright'), mixOrder(-1),
 		mixAnimation(sprites.dogBright, 14, 16, 39, {
 			animations: [dogBrightStill, dogBrightIdle, dogBrightWalk],
@@ -2692,7 +2758,7 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 		dog2Head = 1,
 		dog2Pat = 2,
 	}
-	
+
 	const dog2idle = [0];
 	const dog2head = [0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 5, 7, 8, 9, 10, 0];
 	const dog2pat = [11, 12, 14, 15];
@@ -4688,17 +4754,44 @@ export const vendingItems = [
 ];
 
 export const tools = [
-	{ type: saw.type, text: 'Saw: place & remove walls', textMobile: undefined },
-	{ type: broom.type, text: 'Broom: remove furniture', textMobile: undefined },
-	{ type: hammer.type,
-		text: 'Hammer: place furniture\nuse [mouse wheel] to switch item',
-		textMobile: 'Hammer: place furniture\nuse [Switch item to place] action to switch item' },
-	{ type: hammerCampfire.type,
-		text: 'Campfire: Use [mouse wheel] to switch between on and off',
-		textMobile: 'Campfire: use [Switch item to place] action to switch between on and off' },
-	{ type: shovel.type,
-		text: 'Shovel: change floor\nuse [mouse wheel] to switch floor type',
-		textMobile: 'Shovel: change floor\nuse [Switch tile to place] action to switch floor type' },
+	{
+		type: placeEntitiesTool.type,
+		text: 'Hammer: place object',
+		textMobile: 'It\'s hammer'
+	},
+	{
+		type: colorEntitiesTool.type,
+		text: 'Brush: change object color\nHold [shift] to switch to previous color',
+		textMobile: undefined
+	},
+	{
+		type: moveEntitiesTool.type,
+		text: 'Crowbar: move object Press [esc] to cancel',
+		textMobile: undefined
+	},
+	{
+		type: cloneEntitiesTool.type,
+		text: 'Wand: clone object',
+		textMobile: undefined
+	},
+	{
+		type: removeEntitiesTool.type,
+		text: 'Broom: remove object\nHold [shift] to clone objects',
+		textMobile: undefined },
+	{
+		type: changeTileTool.type,
+		text: 'Shovel: change floor\nUse [mouse wheel] to switch floor type',
+		textMobile: undefined },
+	{
+		type: changeWallsTool.type,
+		text: 'Saw: place & remove walls',
+		textMobile: undefined
+	},
+	// {
+	// 	type: hammerCampfire.type,
+	// 	text: 'Campfire: Use [mouse wheel] to switch between on and off',
+	// 	textMobile: 'Campfire: use [Switch item to place] action to switch between on and off'
+	// },
 ];
 
 export const candies1Types = [candyCane1, candyCane2, cookie, cookiePony].map(e => e.type);
@@ -5184,208 +5277,257 @@ export const metalshelf1 = doodad(n('metalshelf1'), sprites.locker_shelf, 0, 100
 export const broomstanding = doodad(n('broomstanding'), sprites.misc3_broomstanding, 6, 39, 0, mixColliderRounded(-10, -9, 22, 12, 4));
 export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
 
-	export const placeableEntities: { type: number; name: string; }[] = [
-		{ type: cushion1.type, name: 'Cushion (red)' },
-		{ type: cushion2.type, name: 'Cushion (blue)' },
-		{ type: cushion3.type, name: 'Cushion (green)' },
-		{ type: barrel.type, name: 'Barrel (radioactive)' },
-		{ type: barrel1red.type, name: 'Barrel (red)' },
-		{ type: barrel1blue.type, name: 'Barrel (blue)' },
-		{ type: barrel1yellow.type, name: 'Barrel (yellow)' },
-		{ type: barrel1khaki.type, name: 'Barrel (khaki)' },
-		{ type: box.type, name: 'Box' },
-		{ type: bedLeft.type, name: 'Bed (1, left)' },
-		{ type: bedRight.type, name: 'Bed (1, right)' },
-		{ type: bedUp.type, name: 'Bed (1, up)' },
-		{ type: bedDown.type, name: 'Bed (1, down)' },
-		{ type: bed2Left.type, name: 'Bed (2, left)' },
-		{ type: bed2Right.type, name: 'Bed (2, right)' },
-		{ type: bed2Up.type, name: 'Bed (2, up)' },
-		{ type: bed2Down.type, name: 'Bed (2, down)' },
-		{ type: oven.type, name: 'Oven' },
-		{ type: ovenside.type, name: 'Oven power table' },
-		{ type: kitchensink1.type, name: 'Kitchen sink' },
-		{ type: kitchencabinet1.type, name: 'Kitchen cabinet (1)' },
-		{ type: kitchencabinet2.type, name: 'Kitchen cabinet (2)' },
-		{ type: kitchencabinet3.type, name: 'Kitchen cabinet (3)' },
-		{ type: pan1.type, name: 'Pan (1)' },
-		{ type: pan2.type, name: 'Pan (2)' },
-		{ type: terminal.type, name: 'Terminal' },
-		{ type: microwave.type, name: 'Microwave' },
-		{ type: boxLanterns.type, name: 'Box of lanterns' },
-		{ type: boxFruits.type, name: 'Box of fruits' },
-		{ type: cookieTable2.type, name: 'Cookie table' },
-		{ type: table1.type, name: 'Small wooden table' },
-		{ type: table2.type, name: 'Large wooden table' },
-		{ type: table1metal.type, name: 'Small metallic table' },
-		{ type: table2metal.type, name: 'Large metallic table' },
-		{ type: locker1metal.type, name: 'Metallic locker (1)' },
-		{ type: locker2metal.type, name: 'Metallic locker (2)' },
-		{ type: locker1metalside.type, name: 'Metallic locker (side)' },
-		{ type: cabinetoffice1tall.type, name: 'Metallic cabinets' },
-		{ type: benchMetal.type, name: 'Metallic bench (1)' },
-		{ type: benchMetal2.type, name: 'Metallic bench (2)' },
-		{ type: cabinet1.type, name: 'Wooden cabinet (1)' },
-		{ type: cabinet2.type, name: 'Wooden cabinet (2)' },
-		{ type: cabinet3.type, name: 'Wooden cabinet (3)' },
-		{ type: stool1.type, name: 'Bar stool 1' },
-		{ type: stool2.type, name: 'Bar stool 2' },
-		{ type: tvBig.type, name: 'Big TV' },
-		{ type: tvSmall.type, name: 'Small TV' },
-		{ type: monitorForward.type, name: 'Monitor' },
-		{ type: monitorLeft.type, name: 'Monitor (left)' },
-		{ type: monitorBack.type, name: 'Monitor (back)' },
-		{ type: monitorRight.type, name: 'Monitor (right)' },
-		{ type: keyboardMouse.type, name: 'Keyboard and mouse (1)' },
-		{ type: keyboard1.type, name: 'Keyboard and mouse (2)' },
-		{ type: keyboard2.type, name: 'Keyboard and mouse (3)' },
-		{ type: router.type, name: 'Router' },
-		{ type: terminal1left.type, name: 'Terminal (left)' },
-		{ type: terminal1right.type, name: 'Terminal (right)' },
-		{ type: terminal1up.type, name: 'Terminal (back)' },
-		{ type: terminal1down.type, name: 'Terminal (front)' },
-		{ type: powergenerator1.type, name: 'Power generator' },
-		{ type: boxGuns.type, name: 'Box with guns' },
-		{ type: boxMelee.type, name: 'Box with melee' },
-		{ type: boxExplosives.type, name: 'Box with explosives' },
-		{ type: boxPassword.type, name: 'Box with password' },
-		{ type: wallsweapons1.type, name: 'Weapon holder (rifles)' },
-		{ type: wallsweapons2.type, name: 'Weapon holder (baton)' },
-		{ type: table3.type, name: 'Long table' },
-		{ type: lanternOn.type, name: 'Lantern' },
-		{ type: pumpkin.type, name: 'Pumpkin' },
-		{ type: jackoOn.type, name: `Jack-o'-lantern (lit)` },
-		{ type: jackoOff.type, name: `Jack-o'-lantern (unlit)` },
-		{ type: jackoLanternOn.type, name: `Skull Lantern (lit)` },
-		{ type: jackoLanternOff.type, name: `Skull Lantern (unlit)` },
-		{ type: campfireOn.type, name: 'Campfire (lit)' },
-		{ type: campfireOff.type, name: 'Campfire (unlit)' },
-		{ type: crate1A.type, name: 'Large crate' },
-		{ type: crate3A.type, name: 'Small crate' },
-		{ type: crate2A.type, name: 'Lockbox' },
-		{ type: crateEnclave.type, name: 'Small crate (Enclave)' },
-		{ type: sign.type, name: 'Sign' },
-		{ type: basket.type, name: 'Basket' },
-		{ type: clover1.type, name: 'Clover' },
-		{ type: cloverPatch5.type, name: 'Clover Patch' },
-		{ type: largeLeafedBush1.type, name: 'Large plant' },
-		{ type: largeLeafedBush3.type, name: 'Small plant' },
-		{ type: tree1.type, name: 'Tiny Tree' },
-		{ type: tree2.type, name: 'Small Tree' },
-		{ type: tree3.type, name: 'Medium Tree' },
-		{ type: pine1.type, name: 'Tiny Pine' },
-		{ type: pine2.type, name: 'Small Pine' },
-		{ type: tree5Stump.type, name: 'Small Stump' },
-		{ type: treeStump1.type, name: 'Large Stump' },
-		{ type: cage1.type, name: 'Cage 1 (bottom)' },
-		{ type: cage1top.type, name: 'Cage 1 (top)' },
-		{ type: cage2new.type, name: 'Cage 2 (bottom)' },
-		{ type: cage2newtop.type, name: 'Cage 2 (top)' },
-		{ type: picture1.type, name: 'Picture (1)' },
-		{ type: picture2.type, name: 'Picture (2)' },
-		{ type: window1.type, name: 'Window (1)' },
-		{ type: window2.type, name: 'Window (2)' },
-		{ type: window3.type, name: 'Window (3)' },
-		{ type: bookshelf.type, name: 'Bookshelf' },
-		{ type: boards.type, name: 'Boards (big, bright)' },
-		{ type: boards1B.type, name: 'Boards (big, dark)' },
-		{ type: boards2A.type, name: 'Boards (window, bright)' },
-		{ type: boards2B.type, name: 'Boards (window, dark)' },
-		//{ type: door1.type, name: 'Door (1)' },
-		//{ type: door2.type, name: 'Door (2)' },
-		{ type: kill.type, name: 'Kill decal' },
-		{ type: sos.type, name: 'SOS decal' },
-		{ type: tinyface.type, name: 'Tiny face decal' },
-		{ type: skull1.type, name: 'Skull (1)' },
-		{ type: skull2.type, name: 'Skull (2)' },
-		{ type: skull3.type, name: 'Skull (3)' },
-		{ type: skull4.type, name: 'Skull (4)' },
-		{ type: skull5.type, name: 'Skull (5)' },
-		{ type: skull6.type, name: 'Skull (6)' },
-		{ type: skullStick1.type, name: 'Skull on a stick' },
-		{ type: skeleton1.type, name: 'Skeleton (1)' },
-		{ type: skeleton2.type, name: 'Skeleton (2)' },
-		{ type: deadPony.type, name: 'Skeleton (3)' },
-		{ type: cruxi1.type, name: 'Cruxifiction (1)' },
-		{ type: cruxi2.type, name: 'Cruxifiction (2)' },
-		{ type: tablefan1.type, name: 'Small fan (green, static)' },
-		{ type: tablefan2.type, name: 'Small fan (gray, animated)' },
-		{ type: mediumfan.type, name: 'Fan' },
-		{ type: teapot1.type, name: 'Teapot' },
-		{ type: mug1.type, name: 'Mug' },
-		{ type: mre1.type, name: 'MRE' },
-		{ type: sgushenka.type, name: 'Condensed Milk' },
-		{ type: pizzabox1.type, name: 'Pizza box (fresh)' },
-		{ type: pizzabox2.type, name: 'Pizza box (spoiled)' },
-		{ type: flowerpot1.type, name: 'Flowerpot' },
-		{ type: painting1.type, name: 'Painting (stable)' },
-		{ type: cctv1.type, name: 'CCTV (1)' },
-		{ type: cctv2.type, name: 'CCTV (2)' },
-		{ type: cctvMoving.type, name: 'CCTV Animated' },
-		{ type: bedrollopen.type, name: 'Sleeping bag' },
-		{ type: bedroll.type, name: 'Sleeping bag (rolled)' },
-		{ type: jukeboxOff.type, name: 'Jukebox (off)' },
-		{ type: jukeboxOn.type, name: 'Jukebox (on)' },
-		{ type: toaster.type, name: 'Toaster' },
-		{ type: bowl1.type, name: 'Bowl (1)' },
-		{ type: bowl2.type, name: 'Bowl (2)' },
-		{ type: bowl3.type, name: 'Bowl (3)' },
-		{ type: bowl4.type, name: 'Bowl (4)' },
-		{ type: pie1.type, name: 'Pie' },
-		{ type: salad1.type, name: 'Salad' },
-		{ type: chickenplate1.type, name: 'Chicken' },
-		{ type: soup1.type, name: 'Soup' },
-		{ type: cookies1.type, name: 'Cookies' },
-		{ type: muffin1.type, name: 'Muffin' },
-		{ type: sparklecola1.type, name: 'Sparkle-Cola' },
-		{ type: drapis1.type, name: '"Drapis""' },
-		{ type: drinkpink1.type, name: '"Sugar bomb"' },
-		{ type: lemonade2.type, name: 'Lemonade' },
-		{ type: bottle1.type, name: 'Bottle (green)' },
-		{ type: bottle2.type, name: 'Bottle (brown)' },
-		{ type: lemonade1.type, name: 'Lemonade' },
-		{ type: whiskey1.type, name: 'Whiskey' },
-		{ type: toilet1.type, name: 'Toilet (clean)' },
-		{ type: toilet1ruined.type, name: 'Toilet (ruined)' },
-		{ type: sink1.type, name: 'Sink (clean)' },
-		{ type: sink1ruined.type, name: 'Sink (ruined)' },
-		{ type: posterHardworkTall.type, name: 'Poster: Hardwork' },
-		{ type: posterPeaceTall.type, name: 'Poster: Ministry of Peace' },
-		{ type: posterPinkieTall.type, name: 'Poster: Ministry of Morale' },
-		{ type: posterTwilightTall.type, name: 'Poster: Ministry of Science' },
-		{ type: posterVictoryTall.type, name: 'Poster: Victory 1' },
-		{ type: posterVictory2Tall.type, name: 'Poster: Victory 2' },
-		{ type: posterSafeTall.type, name: 'Poster: Safe' },
-		{ type: fridge1.type, name: 'Fridge (medium, dirty)' },
-		{ type: fridge2.type, name: 'Fridge (big, dirty)' },
-		{ type: fridge1clean.type, name: 'Fridge (medium, clean)' },
-		{ type: fridge2clean.type, name: 'Fridge (big, clean)' },
-		{ type: kuler.type, name: 'Water dispenser' },
-		{ type: housedoor1.type, name: 'Wooden door (1)' },
-		{ type: housedoor2.type, name: 'Wooden door (2)' },
-		{ type: housedoor3.type, name: 'Wooden door (3)' },
-		{ type: housedoor4.type, name: 'Wooden door (4)' },
-		{ type: nightstand1.type, name: 'Nightstand (1)' },
-		{ type: nightstand2.type, name: 'Nightstand (2)' },
-		{ type: radio1.type, name: 'Radio' },
-		{ type: ammobox1green.type, name: 'Crate (green)' },
-		{ type: ammobox1brown.type, name: 'Crate (brown)' },
-		{ type: ammobox2.type, name: 'Ammo box (1)' },
-		{ type: ammobox3.type, name: 'Ammo box (2)' },
-		{ type: safe1.type, name: 'Safe (tall)' },
-		{ type: safe2.type, name: 'Safe (cube)' },
-		{ type: safe3.type, name: 'Safe (wall)' },
-		{ type: trashbin2a.type, name: 'Trash bin' },
-		{ type: roadblock1	.type, name: 'Concrete roadblock' },
-		{ type: hedgehog.type, name: 'Hedgehog' },
-		{ type: clock1.type, name: 'Clock' },
-		{ type: floorlamp.type, name: 'Floor lamp' },
-		{ type: floorhanger.type, name: 'Floor hanger' },
-		{ type: sofa2.type, name: 'Sofa (1)' },
-		{ type: sofa3.type, name: 'Sofa (2)' },
-		{ type: mrebox.type, name: 'MRE box' },
-	//	{ type: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
-	];
+//woodenWalls.
+
+export interface ColorVariants {
+	variants: RandomVariants[];
+}
+export interface RandomVariants {
+	randoms: Entity['type'][];
+}
+
+export interface Placable {
+	name: string;
+	types: number[];
+}
+
+export const placeableHouseEntities: Placable[] = [
+	{ name: 'Cushion (Brush)', types: [cushion1.type] },
+	// { name: 'Cushion (red)', types: [cushion1.type] },
+	// { name: 'Cushion (blue)', types: [cushion2.type] },
+	// { name: 'Cushion (green)', types: [cushion3.type] },
+	{ name: 'Barrel (Brush)', types: [barrel.type] },
+	//{ name: 'Barrel (radioactive)', types: [barrel.type] },
+	//{ name: 'Barrel (red)', types: [barrel1red.type] },
+	//{ name: 'Barrel (blue)', types: [barrel1blue.type] },
+	//{ name: 'Barrel (yellow)', types: [barrel1yellow.type] },
+	//{ name: 'Barrel (khaki)', types: [barrel1khaki.type] },
+	{ name: 'Box', types: [box.type] },
+	{ name: 'Bed (1, left)', types: [bedLeft.type] },
+	{ name: 'Bed (1, right)', types: [bedRight.type] },
+	{ name: 'Bed (1, up)', types: [bedUp.type] },
+	{ name: 'Bed (1, down)', types: [bedDown.type] },
+	{ name: 'Bed (2, left)', types: [bed2Left.type] },
+	{ name: 'Bed (2, right)', types: [bed2Right.type] },
+	{ name: 'Bed (2, up)', types: [bed2Up.type] },
+	{ name: 'Bed (2, down)', types: [bed2Down.type] },
+	{ name: 'Oven', types: [oven.type] },
+	{ name: 'Oven power table', types: [ovenside.type] },
+	{ name: 'Kitchen sink', types: [kitchensink1.type] },
+	{ name: 'Kitchen cabinet (1)', types: [kitchencabinet1.type] },
+	{ name: 'Kitchen cabinet (2)', types: [kitchencabinet2.type] },
+	{ name: 'Kitchen cabinet (3)', types: [kitchencabinet3.type] },
+	{ name: 'Pan (1)', types: [pan1.type] },
+	{ name: 'Pan (2)', types: [pan2.type] },
+	{ name: 'Terminal', types: [terminal.type] },
+	{ name: 'Microwave', types: [microwave.type] },
+	{ name: 'Box of lanterns', types: [boxLanterns.type] },
+	{ name: 'Box of fruits', types: [boxFruits.type] },
+	{ name: 'Cookie table', types: [cookieTable2.type] },
+	{ name: 'Small wooden table', types: [table1.type] },
+	{ name: 'Large wooden table', types: [table2.type] },
+	{ name: 'Small metallic table', types: [table1metal.type],  },
+	{ name: 'Large metallic table', types: [table2metal.type],  },
+	{ name: 'Metallic locker (1)', types: [locker1metal.type] },
+	{ name: 'Metallic locker (2)', types: [locker2metal.type] },
+	{ name: 'Metallic locker (side)', types: [locker1metalside.type] },
+	{ name: 'Metallic cabinets', types: [cabinetoffice1tall.type] },
+	{ name: 'Metallic bench (1)', types: [benchMetal.type] },
+	{ name: 'Metallic bench (2)', types: [benchMetal2.type] },
+	{ name: 'Wooden cabinet (1)', types: [cabinet1.type] },
+	{ name: 'Wooden cabinet (2)', types: [cabinet2.type] },
+	{ name: 'Wooden cabinet (3)', types: [cabinet3.type] },
+	{ name: 'Bar stool 1', types: [stool1.type] },
+	{ name: 'Bar stool 2', types: [stool2.type] },
+	{ name: 'Big TV', types: [tvBig.type] },
+	{ name: 'Small TV', types: [tvSmall.type] },
+	{ name: 'Monitor', types: [monitorForward.type] },
+	{ name: 'Monitor (left)', types: [monitorLeft.type] },
+	{ name: 'Monitor (back)', types: [monitorBack.type] },
+	{ name: 'Monitor (right)', types: [monitorRight.type] },
+	{ name: 'Keyboard and mouse (1)', types: [keyboardMouse.type] },
+	{ name: 'Keyboard and mouse (2)', types: [keyboard1.type] },
+	{ name: 'Keyboard and mouse (3)', types: [keyboard2.type] },
+	{ name: 'Router', types: [router.type] },
+	{ name: 'Terminal (left)', types: [terminal1left.type] },
+	{ name: 'Terminal (right)', types: [terminal1right.type] },
+	{ name: 'Terminal (back)', types: [terminal1up.type] },
+	{ name: 'Terminal (front)', types: [terminal1down.type] },
+	{ name: 'Power generator', types: [powergenerator1.type] },
+	{ name: 'Box with guns', types: [boxGuns.type] },
+	{ name: 'Box with melee', types: [boxMelee.type] },
+	{ name: 'Box with explosives', types: [boxExplosives.type] },
+	{ name: 'Box with password', types: [boxPassword.type] },
+	{ name: 'Weapon holder (rifles)', types: [wallsweapons1.type] },
+	{ name: 'Weapon holder (baton)', types: [wallsweapons2.type] },
+	{ name: 'Long table', types: [table3.type] },
+	{ name: 'Lantern', types: [lanternOn.type] },
+	{ name: 'Pumpkin', types: [pumpkin.type] },
+	{ name: `Jack-o'-lantern (lit)`, types: [jackoOn.type] },
+	{ name: `Jack-o'-lantern (unlit)`, types: [jackoOff.type] },
+	{ name: `Skull Lantern (lit)`, types: [jackoLanternOn.type] },
+	{ name: `Skull Lantern (unlit)`, types: [jackoLanternOff.type] },
+	{ name: 'Campfire (lit)', types: [campfireOn.type] },
+	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
+	{ name: 'Large crate', types: [crate1A.type] },
+	{ name: 'Small crate', types: [crate3A.type] },
+	{ name: 'Lockbox', types: [crate2A.type] },
+	{ name: 'Small crate (Enclave)', types: [crateEnclave.type] },
+	{ name: 'Sign', types: [sign.type] },
+	{ name: 'Basket', types: [basket.type] },
+	{ name: 'Clover', types: [clover1.type] },
+	{ name: 'Clover Patch', types: [cloverPatch5.type] },
+	{ name: 'Large plant', types: [largeLeafedBush1.type] },
+	{ name: 'Small plant', types: [largeLeafedBush3.type] },
+	{ name: 'Tiny Tree', types: [tree1.type] },
+	{ name: 'Small Tree', types: [tree2.type] },
+	{ name: 'Medium Tree', types: [tree3.type] },
+	{ name: 'Tiny Pine', types: [pine1.type] },
+	{ name: 'Small Pine', types: [pine2.type] },
+	{ name: 'Small Stump', types: [tree5Stump.type] },
+	{ name: 'Large Stump', types: [treeStump1.type] },
+	{ name: 'Cage 1 (bottom)', types: [cage1.type] },
+	{ name: 'Cage 1 (top)', types: [cage1top.type] },
+	{ name: 'Cage 2 (bottom)', types: [cage2new.type] },
+	{ name: 'Cage 2 (top)', types: [cage2newtop.type] },
+	{ name: 'Picture (1)', types: [picture1.type] },
+	{ name: 'Picture (2)', types: [picture2.type] },
+	{ name: 'Window (1)', types: [window1.type] },
+	{ name: 'Window (2)', types: [window2.type] },
+	{ name: 'Window (3)', types: [window3.type] },
+	{ name: 'Bookshelf', types: [bookshelf.type] },
+	{ name: 'Boards (big, bright)', types: [boards.type] },
+	{ name: 'Boards (big, dark)', types: [boards1B.type] },
+	{ name: 'Boards (window, bright)', types: [boards2A.type] },
+	{ name: 'Boards (window, dark)', types: [boards2B.type] },
+	{ name: 'Kill decal', types: [kill.type] },
+	{ name: 'SOS decal', types: [sos.type] },
+	{ name: 'Tiny face decal', types: [tinyface.type] },
+	{ name: 'Skull (1)', types: [skull1.type] },
+	{ name: 'Skull (2)', types: [skull2.type] },
+	{ name: 'Skull (3)', types: [skull3.type] },
+	{ name: 'Skull (4)', types: [skull4.type] },
+	{ name: 'Skull (5)', types: [skull5.type] },
+	{ name: 'Skull (6)', types: [skull6.type] },
+	{ name: 'Skull on a stick', types: [skullStick1.type] },
+	{ name: 'Skeleton (1)', types: [skeleton1.type] },
+	{ name: 'Skeleton (2)', types: [skeleton2.type] },
+	{ name: 'Skeleton (3)', types: [deadPony.type] },
+	{ name: 'Cruxifiction (1)', types: [cruxi1.type] },
+	{ name: 'Cruxifiction (2)', types: [cruxi2.type] },
+	{ name: 'Small fan (green, static)', types: [tablefan1.type] },
+	{ name: 'Small fan (gray, animated)', types: [tablefan2.type] },
+	{ name: 'Fan', types: [mediumfan.type] },
+	{ name: 'Teapot', types: [teapot1.type] },
+	{ name: 'Mug', types: [mug1.type] },
+	{ name: 'MRE', types: [mre1.type] },
+	{ name: 'Condensed Milk', types: [sgushenka.type] },
+	{ name: 'Pizza box (fresh)', types: [pizzabox1.type] },
+	{ name: 'Pizza box (spoiled)', types: [pizzabox2.type] },
+	{ name: 'Flowerpot', types: [flowerpot1.type] },
+	{ name: 'Painting (stable)', types: [painting1.type] },
+	{ name: 'CCTV (1)', types: [cctv1.type] },
+	{ name: 'CCTV (2)', types: [cctv2.type] },
+	{ name: 'CCTV Animated', types: [cctvMoving.type] },
+	{ name: 'Sleeping bag', types: [bedrollopen.type] },
+	{ name: 'Sleeping bag (rolled)', types: [bedroll.type] },
+	{ name: 'Jukebox (off)', types: [jukeboxOff.type] },
+	{ name: 'Jukebox (on)', types: [jukeboxOn.type] },
+	{ name: 'Toaster', types: [toaster.type] },
+	{ name: 'Bowl (1)', types: [bowl1.type] },
+	{ name: 'Bowl (2)', types: [bowl2.type] },
+	{ name: 'Bowl (3)', types: [bowl3.type] },
+	{ name: 'Bowl (4)', types: [bowl4.type] },
+	{ name: 'Pie', types: [pie1.type] },
+	{ name: 'Salad', types: [salad1.type] },
+	{ name: 'Chicken', types: [chickenplate1.type] },
+	{ name: 'Soup', types: [soup1.type] },
+	{ name: 'Cookies', types: [cookies1.type] },
+	{ name: 'Muffin', types: [muffin1.type] },
+	{ name: 'Sparkle-Cola', types: [sparklecola1.type] },
+	{ name: '"Drapis""', types: [drapis1.type] },
+	{ name: '"Sugar bomb"', types: [drinkpink1.type] },
+	{ name: 'Lemonade', types: [lemonade2.type] },
+	{ name: 'Bottle (green)', types: [bottle1.type] },
+	{ name: 'Bottle (brown)', types: [bottle2.type] },
+	{ name: 'Lemonade', types: [lemonade1.type] },
+	{ name: 'Whiskey', types: [whiskey1.type] },
+	{ name: 'Toilet (clean)', types: [toilet1.type] },
+	{ name: 'Toilet (ruined)', types: [toilet1ruined.type] },
+	{ name: 'Sink (clean)', types: [sink1.type] },
+	{ name: 'Sink (ruined)', types: [sink1ruined.type] },
+	{ name: 'Poster: Hardwork', types: [posterHardworkTall.type] },
+	{ name: 'Poster: Peace', types: [posterPeaceTall.type] },
+	{ name: 'Poster: Pinkie Pie', types: [posterPinkieTall.type] },
+	{ name: 'Poster: Twilight', types: [posterTwilightTall.type] },
+	{ name: 'Poster: Victory 1', types: [posterVictoryTall.type] },
+	{ name: 'Poster: Victory 2', types: [posterVictory2Tall.type] },
+	{ name: 'Poster: Safe', types: [posterSafeTall.type] },
+	{ name: 'Fridge (medium, dirty)', types: [fridge1.type] },
+	{ name: 'Fridge (big, dirty)', types: [fridge2.type] },
+	{ name: 'Fridge (medium, clean)', types: [fridge1clean.type] },
+	{ name: 'Fridge (big, clean)', types: [fridge2clean.type] },
+	{ name: 'Water dispenser', types: [kuler.type] },
+	{ name: 'Wooden door (1)', types: [housedoor1.type] },
+	{ name: 'Wooden door (2)', types: [housedoor2.type] },
+	{ name: 'Wooden door (3)', types: [housedoor3.type] },
+	{ name: 'Wooden door (4)', types: [housedoor4.type] },
+	{ name: 'Nightstand (1)', types: [nightstand1.type] },
+	{ name: 'Nightstand (2)', types: [nightstand2.type] },
+	{ name: 'Radio', types: [radio1.type] },
+	{ name: 'Crate (green)', types: [ammobox1green.type] },
+	{ name: 'Crate (brown)', types: [ammobox1brown.type] },
+	{ name: 'Ammo box (1)', types: [ammobox2.type] },
+	{ name: 'Ammo box (2)', types: [ammobox3.type] },
+	{ name: 'Safe (tall)', types: [safe1.type] },
+	{ name: 'Safe (cube)', types: [safe2.type] },
+	{ name: 'Safe (wall)', types: [safe3.type] },
+	{ name: 'Trash bin', types: [trashbin2a.type] },
+	{ name: 'Concrete roadblock', types: [roadblock1.type] },
+	{ name: 'Hedgehog', types: [hedgehog.type] },
+	{ name: 'Clock', types: [clock1.type] },
+	{ name: 'Floor lamp', types: [floorlamp.type] },
+	{ name: 'Floor hanger', types: [floorhanger.type] },
+	{ name: 'Sofa (1)', types: [sofa2.type] },
+	{ name: 'Sofa (2)', types: [sofa3.type] },
+	{ name: 'MRE box', types: [mrebox.type] },
+
+	// { name: 'Door (1)', types: [door1.type] },
+	// { name: 'Door (2)', types: [door2.type] },
+
+	//	{ types: aaaaaaaaaaaaaaaaa.type, name: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+];
+
+export const placeableFireEntities: Placable[] = [
+	{ name: 'Campfire (lit)', types: [campfireOn.type] },
+	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
+];
+
+
+export const colorableEntities: ColorVariants[] = [
+	{
+		variants: [
+			{ randoms: [cushion1.type]},
+			{ randoms: [cushion2.type]},
+			{ randoms: [cushion3.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [barrel.type]},
+			{ randoms: [barrel1red.type]},
+			{ randoms: [barrel1blue.type]},
+			{ randoms: [barrel1yellow.type]},
+			{ randoms: [barrel1khaki.type]}
+		]
+	}
+];
+
+
+export const moveOnlyEntities: Entity['type'][] = [
+	house.type, boat.type
+];
+
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
 
@@ -5758,11 +5900,10 @@ export const bubbletest = registerMix(n('bubbletest'),
 		animations: [bubbletestFr],
 	}));
 
-	
 
-	export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
-	mixColliderRect(-7, -6, 37, 14));
-	
+export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
+mixColliderRect(-7, -6, 37, 14));
+
 
 	export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
 	mixColliderRect(-8, -3, 34, 14));
@@ -5912,3 +6053,47 @@ export const clothesrack1 = doodad(n('clothesrack1'), sprites.misc4_clothesrack,
 
 	export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 	export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+
+// =================================================================================
+// Leave this code always at the bottom of this file
+
+export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+
+if (SERVER) {
+	for (const placeableEntity of placeableHouseEntities) {
+		for (const type of placeableEntity.types) {
+			const entity = entities.find(e => e.type === type);
+			if (entity) {
+				placeableHouseEntitiesMap.set(entity.type, entity.create);
+			} else {
+				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+
+	for (const {variants} of colorableEntities) {
+		for (const {randoms} of variants)
+			for (const type of randoms) {
+				const entity = entities.find(e => e.type === type);
+				if (entity) {
+					placeableHouseEntitiesMap.set(entity.type, entity.create);
+				} else {
+					DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+
+	for (const placeableEntity of placeableFireEntities) {
+		for (const type of placeableEntity.types) {
+			const entity = entities.find(e => e.type === type);
+			if (entity) {
+				placeableFireEntitiesMap.set(entity.type, entity.create);
+			} else {
+				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+			}
+		}
+	}
+}
+// =================================================================================

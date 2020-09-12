@@ -98,8 +98,10 @@ export class InputManager {
 
 		this.setValue(Key.TOUCH_CLICK, 0);
 		this.setValue(Key.TOUCH_SECOND_CLICK, 0);
+		this.setValue(Key.TOUCH_LONG_TAP, 0);
 		this.setValue(Key.MOUSE_WHEEL_X, 0);
 		this.setValue(Key.MOUSE_WHEEL_Y, 0);
+		this.setValue(Key.TOUCH_END, 0);
 	}
 	clear() {
 		for (let i = 0; i < KEYS; i++) {
@@ -175,5 +177,9 @@ export class InputManager {
 		} else {
 			this.state[input] += value;
 		}
+	}
+
+	isDisableWalking() {
+		return false;
 	}
 }

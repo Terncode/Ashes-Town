@@ -30,7 +30,7 @@ import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 import {
-	placeInRow, pierBridge, cargo, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
+	placeInRow, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
 } from '../mapBuildings';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'dock2.json'), 'utf8'));
@@ -1517,7 +1517,7 @@ export function createMainMap(world: World): ServerMap {
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
-
+	map.tileChangeRange = 20;
 	// spawns
 
 	map.spawnArea = rect(51, 21, 8, 3);
@@ -1914,7 +1914,118 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 
-		
+
+	};
+
+//cargo code
+
+	const cargo = (x: number, y: number, red = true, door: number, tall = false, backdoor: number) => {
+		if (red === true && tall === false) {
+		add(entities.cargotopA(x, y));
+		add(entities.cargobottomA(x, y - 3.041));
+		}
+		if (red === false && tall === false) {
+			add(entities.cargotopB(x, y));
+			add(entities.cargobottomB(x, y - 3.041));
+		}
+		if (red === true && tall === true) {
+			add(entities.cargotopATall(x, y));
+			add(entities.cargobottomATall(x, y));
+			}
+		if (red === false && tall === true) {
+				add(entities.cargotopBTall(x, y));
+				add(entities.cargobottomBTall(x, y));
+			}
+			//door 1 = no door, door 2 = closed doors, door 3 = open doors
+		if (door === 1 && red && !tall) {
+			add(entities.cargonodoorleftA(x, y));
+			add(entities.cargonodoorrightA(x, y));
+		}
+		if (door === 1 && !red && !tall) {
+			add(entities.cargonodoorleftB(x, y));
+			add(entities.cargonodoorrightB(x, y));
+		}
+		if (door === 2 && red && !tall) {
+			add(entities.cargodoorleftA(x, y));
+			add(entities.cargodoorrightA(x, y));
+		}
+		if (door === 2 && !red && !tall) {
+			add(entities.cargodoorleftB(x, y));
+			add(entities.cargodoorrightB(x, y));
+		}
+		if (door === 3 && red && !tall) {
+			add(entities.cargodoor2leftA(x, y));
+			add(entities.cargodoor2rightA(x, y));
+		}
+		if (door === 3 && !red && !tall) {
+			add(entities.cargodoor2leftB(x, y));
+			add(entities.cargodoor2rightB(x, y));
+		}
+		if (door === 1 && red && tall) {
+			add(entities.cargonodoorleftATall(x, y));
+			add(entities.cargonodoorrightATall(x, y));
+		}
+		if (door === 1 && !red && tall) {
+			add(entities.cargonodoorleftBTall(x, y));
+			add(entities.cargonodoorrightBTall(x, y));
+		}
+		if (door === 2 && red && tall) {
+			add(entities.cargodoorleftATall(x, y));
+			add(entities.cargodoorrightATall(x, y));
+		}
+		if (door === 2 && !red && tall) {
+			add(entities.cargodoorleftBTall(x, y));
+			add(entities.cargodoorrightBTall(x, y));
+		}
+		if (door === 3 && red && tall) {
+			add(entities.cargodoor2leftATall(x, y));
+			add(entities.cargodoor2rightATall(x, y));
+		}
+		if (door === 3 && !red  && tall ) {
+			add(entities.cargodoor2leftBTall(x, y));
+			add(entities.cargodoor2rightBTall(x, y));
+		}
+
+		if (red && !tall && backdoor === 2) {
+			add(entities.cargodoorleftA(x, y - 3.125));
+			add(entities.cargodoorrightA(x, y - 3.125));
+		}
+		if ( !red && !tall && backdoor === 2) {
+			add(entities.cargodoorleftB(x, y - 3.125));
+			add(entities.cargodoorrightB(x, y - 3.125));
+		}
+		if (red && !tall && backdoor === 3) {
+			add(entities.cargodoor2leftA(x, y - 3.125));
+			add(entities.cargodoor2rightA(x, y - 3.125));
+		}
+		if (!red && !tall && backdoor === 3) {
+			add(entities.cargodoor2leftB(x, y - 3.125));
+			add(entities.cargodoor2rightB(x, y - 3.125));
+		}
+		if (red && tall && backdoor === 1) {
+			add(entities.cargonodoorleftA(x, y));
+			add(entities.cargonodoorrightA(x, y));
+		}
+		if (!red && tall && backdoor === 1) {
+			add(entities.cargonodoorleftB(x, y));
+			add(entities.cargonodoorrightB(x, y));
+		}
+		if (red && tall && backdoor === 2) {
+			add(entities.cargodoorleftATall(x, y - 3.125));
+			add(entities.cargodoorrightATall(x, y - 3.125));
+		}
+		if (!red && tall && backdoor === 2) {
+			add(entities.cargodoorleftBTall(x, y - 3.125));
+			add(entities.cargodoorrightBTall(x, y - 3.125));
+		}
+		if (red && tall && backdoor === 3) {
+			add(entities.cargodoor2leftATall(x, y - 3.125));
+			add(entities.cargodoor2rightATall(x, y - 3.125));
+		}
+		if (!red && tall && backdoor === 3) {
+			add(entities.cargodoor2leftBTall(x, y - 3.125));
+			add(entities.cargodoor2rightBTall(x, y - 3.125));
+		}
 	};
 
 	// barrel storage
@@ -5039,7 +5150,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
 	add(entities.collider2x3nofly(x + 2.5, y + 7));
-	
+
 	};
 	woodenbridge(126.25, 126.375);
 	house4(138.96875, 139, world, map);
@@ -5062,7 +5173,7 @@ const addCampfireHam = (x: number, y: number) => {
 house3(86.90625, 142.917, 3, false, false, true, world, map);
 add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 
-	cargo(96.21875, 142.25, true, 1, false, 2, world, map);
+	cargo(96.21875, 142.25, true, 1, false, 2);
 	house6(96.21875, 143.34, world, map);
 	house5(82.5, 154.375, world, map);
 	add(entities.lanternOn(91.125, 143.5));
@@ -5281,7 +5392,7 @@ add(entities.lanternOn(130.1875, 15.5));
 	//}
 
 	if (BETA) {
-		ctrls.push(new ctrl.WallController(world, map, entities.woodenWalls));
+		ctrls.push(new ctrl.WallController(world, map));
 	}
 
 	return map;

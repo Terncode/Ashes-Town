@@ -3,12 +3,12 @@ import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
-import { TileType, MapType, MapFlags, EntityState } from '../../common/interfaces';
+import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
 import { createServerMap, setTile, MapData, saveMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { getTile } from '../../common/worldMap';
-import { tileHeight, HOUSE_ENTITY_LIMIT } from '../../common/constants';
+import { tileHeight } from '../../common/constants';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 
@@ -33,14 +33,13 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	map.spawnArea = rect(4, 8 + 6, 2, 1);
 	map.defaultTile = TileType.None;
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
-	map.editableEntityLimit = HOUSE_ENTITY_LIMIT;
 	map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
 
 	const topWall = 3;
 	const windowY = 76 / tileHeight;
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity));
+	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity), map.editableEntitiesCount++);
 
 	add(entities.triggerDoor(5, map.height))
 		.trigger = (_, client) => goToMap(world, client, '', 'house');
@@ -88,41 +87,41 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	addEditable(entities.boxLanterns(0.72, 15.58));
 	addEditable(entities.toolboxFull(toolboxX, toolboxY));
 
-	const wallController = new WallController(world, map, entities.woodenWalls);
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 
 	if (wallController.toggleWall) {
 		for (let x = 0; x < map.width; x++) {
-			wallController.toggleWall(x, topWall, TileType.WallH);
+			wallController.toggleWall(x, topWall, true, WallType.Wood);
 
 			if (x !== 4 && x !== 5) {
-				wallController.toggleWall(x, map.height, TileType.WallH);
+				wallController.toggleWall(x, map.height, true, WallType.Wood);
 			}
 
 			if (x !== 5 && x !== 8 && x !== 12) {
-				wallController.toggleWall(x, 8, TileType.WallH);
+				wallController.toggleWall(x, 8, true, WallType.Wood);
 			}
 		}
 
 		for (let x = 0; x < 3; x++) {
-			wallController.toggleWall(x, 13, TileType.WallH);
+			wallController.toggleWall(x, 13, true, WallType.Wood);
 		}
 
 		for (let y = topWall; y < 8; y++) {
-			wallController.toggleWall(7, y, TileType.WallV);
-			wallController.toggleWall(11, y, TileType.WallV);
+			wallController.toggleWall(7, y, false, WallType.Wood);
+			wallController.toggleWall(11, y, false, WallType.Wood);
 		}
 
 		for (let y = 8; y < map.height; y++) {
 			if (y !== 11 && y !== 14) {
-				wallController.toggleWall(3, y, TileType.WallV);
+				wallController.toggleWall(3, y, false, WallType.Wood);
 			}
 		}
 
 		for (let y = topWall; y < map.height; y++) {
-			wallController.toggleWall(0, y, TileType.WallV);
-			wallController.toggleWall(map.width, y, TileType.WallV);
+			wallController.toggleWall(0, y, false, WallType.Wood);
+			wallController.toggleWall(map.width, y, false, WallType.Wood);
 		}
 	}
 

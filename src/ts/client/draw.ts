@@ -6,11 +6,11 @@ import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from '../common/constants';
-import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt } from '../common/worldMap';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
+import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater } from '../common/worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo } from './tileUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';
@@ -48,6 +48,11 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
+				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity)) {
+					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
+					entity.z = waterHeight[frame % waterHeight.length];
+				}
+
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&
 					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
@@ -196,6 +201,10 @@ export function drawMap(
 		drawDebugInWater(batch, map, camera);
 	}
 
+	if (BETA && options.showWalkableMap) {
+		drawDebugWalkable(batch, map, camera);
+	}
+
 	return entitiesDrawn;
 }
 
@@ -305,6 +314,45 @@ function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 				const tx = x;
 
 				while (collider[x + y * w] !== 0 && x < w) {
+					x++;
+				}
+
+				if (x > tx) {
+					batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+				}
+			}
+		}
+	});
+}
+
+function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
+	const color = withAlphaFloat(BLACK, 0.4);
+
+	forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
+		const sx = toScreenX(x * REGION_SIZE);
+		const sy = toScreenY(y * REGION_SIZE);
+		const w = REGION_WIDTH;
+		const h = REGION_HEIGHT;
+
+		const cameraLeft = camera.x;
+		const cameraRight = camera.x + camera.w;
+		const cameraTop = camera.actualY;
+		const cameraBottom = camera.actualY + camera.h;
+
+		if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+			return;
+
+		for (let y = 0; y < h; y++) {
+			if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
+				continue;
+
+			for (let x = 0; x < w; x++) {
+				if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+					continue;
+
+				const tx = x;
+
+				while (waterMap[x + y * w] !== 0 && x < w) {
 					x++;
 				}
 

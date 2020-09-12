@@ -5,7 +5,7 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndColliders, removePonies, worldForTemplates, createRadroach
+	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach
 } from '../mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap, lockTile } from '../serverMap';
 import { TileType, MapType, MapFlags, Season } from '../../common/interfaces';
@@ -13,7 +13,7 @@ import { rect } from '../../common/rect';
 import { createAddLight, createSignWithText, createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { getNextToyOrExtra, holdItem } from '../playerUtils';
-import { tileWidth, tileHeight, MAIN_ENTITY_LIMIT } from '../../common/constants';
+import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
@@ -37,7 +37,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	map.spawnArea = rect(43.4, 20.5, 3, 2);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(27, 24, 2, 2));
-	map.editableEntityLimit = MAIN_ENTITY_LIMIT;
 
 	if (islandMapTemplate) {
 		copyMapTiles(map, islandMapTemplate);
@@ -143,15 +142,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
-	
+
 		let delay = 5;
-	
+
 		entity.serverUpdate = delta => {
 			delay -= delta;
-	
+
 			if (delay < 0) {
 				const rand = Math.random();
-	
+
 				if (rand < 0.5) {
 					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
 					delay = random(1, 3, true);
@@ -448,7 +447,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	}
 
 	if (!islandMapTemplate) {
-		generateTileIndicesAndColliders(map);
+		generateTileIndicesAndCollidersAndWaterMap(map);
 	}
 
 	return map;

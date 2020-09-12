@@ -2,10 +2,11 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
+import { MapUndo } from './playerUtils';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -100,11 +101,17 @@ export interface ServerRegion extends Region {
 	tilesSnapshot: Uint8Array | undefined;
 	tilesTimeouts: Uint8Array | undefined;
 	encodedTiles: Uint8Array | undefined;
+	tileFilled: boolean;
+	//map: ServerMap;
 }
 
 export const enum MapUsage {
 	Public,
 	Party,
+}
+
+export const enum MapEditedState {
+	Dirty,
 }
 
 export interface ServerMap extends IMap<ServerRegion> {
@@ -127,9 +134,24 @@ export interface ServerMap extends IMap<ServerRegion> {
 	controllers: Controller[];
 	dontUpdateTilesAndColliders: boolean;
 	tilesLocked: boolean;
-	editableEntityLimit: number;
 	editableArea?: Rect;
 	editingLocked: boolean;
+	editableEntitiesCount: number;
+
+	hasHouse: boolean;
+	tileChangeRange: number;
+}
+
+export interface HistoryAction {
+	undoRedo: (isUndo: boolean) => HistoryActionResult;
+}
+
+
+export interface WallsHistory {
+	x: number;
+	y: number;
+	isXAxis: boolean;
+	type: WallType;
 }
 
 export interface IClient extends ClientActions, ClientExtensions {
@@ -231,6 +253,8 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 	// effect timeouts
 	drunkTimeout?: number;
+
+	mapUndo?: MapUndo;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;
@@ -271,6 +295,8 @@ export interface ServerEntity extends Entity {
 	infoSafe?: string;
 	encryptedInfoSafe?: Uint8Array;
 
+	spawn?: Rect;
+	wayPoints?: Point[];
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
 }
@@ -283,8 +309,8 @@ export interface Controller {
 	initialize(now: number): void;
 	update(delta: number, now: number): void;
 	sparseUpdate?(): void;
-	toggleWall?(x: number, y: number, type: TileType): void;
-	removeWalls?(): void;
+	//toggleWall?(x: number, y: number, type: TileType): void;
+	//removeWalls?(): void; ??
 }
 
 export interface AccountService {
@@ -313,3 +339,10 @@ export type LogAccountMessage = (accountId: string, message: string) => void;
 export type LogMessage = (message: string) => void;
 
 export type GetSettings = () => GameServerSettings;
+
+export interface ObjectLimits {
+	base: number;
+	supporter1: number;
+	supporter2: number;
+	supporter3: number;
+}

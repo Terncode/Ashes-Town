@@ -4,7 +4,7 @@ import { clamp, random } from '../../lodash';
 import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/interfaces';
 import { FlashHandler } from './flashHandler';
 import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
-import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBounds } from '../../common/worldMap';
+import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../../common/worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 
 export class RadStormHandler implements WeatherHandler  {
@@ -71,7 +71,7 @@ export class RadStormHandler implements WeatherHandler  {
 	}
 	private addFogEffectToRegion(map: WorldMap, region: Region) {
 		if (this.fogSprites.has(region)) return;
-		const {xMin, xMax, yMin, yMax} = getRegionBounds(region);
+		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 
 		// Fixes weird graphical glitch and aligns sprits
 		const graphicalGlitchFix = 99.99;

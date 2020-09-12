@@ -89,7 +89,6 @@ export const COMMAND_ACTION_TIME_DELAY = 1000;
 
 export const ENTITY_TYPE_LIMIT = 0xffff;
 
-export const HOUSE_ENTITY_LIMIT = 150;
 export const MAIN_ENTITY_LIMIT = 1;
 
 export const CAMERA_WIDTH_MIN = 64;
@@ -119,6 +118,11 @@ export const MAX_DRUNK = 10;
 export const DRUNK_ANIMATION = Math.round(MAX_DRUNK * 0.5);
 
 export const MAX_GHOSTING = 10;
+
+export const EDITOR_SELECTION_SENSITIVITY = 2;
+export const MAX_EDITOR_BRUSH_SIZE = 2;
+export const WATER_SURFACE_DEPTH = 2;
+
 
 export const TIMEOUTS = [
 	{ value: MINUTE * 5, label: '5 minutes' },
@@ -225,3 +229,10 @@ export const RU_GENERAL_RULES = [
     `Нарушения этих правил могут привести бану на время или навсегда `,
 ];
 
+
+export const PARTY_MAP_HOUSE_LIMITS = {
+	base: 200,
+	supporter1: 250,
+	supporter2: 325,
+	supporter3: 400,
+};

@@ -1,7 +1,7 @@
 import { resizeWriter, writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import {
-	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState
+	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
 } from '../common/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient } from './serverInterfaces';
@@ -344,4 +344,31 @@ export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: 
 		entity.client.fixPosition(entity.x, entity.y, safe);
 		entity.client.fixingPosition = true;
 	}
+}
+
+export function getWayPoints(map: ServerMap) {
+	const wayPoints: Point[][] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (entity.wayPoints) {
+				wayPoints.push(entity.wayPoints);
+			}
+		}
+	}
+	return wayPoints;
+}
+
+export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (entity.wayPoints) {
+				const newWayPoints = wayPoints.shift();
+				if (newWayPoints && newWayPoints.length) {
+					entity.wayPoints = newWayPoints;
+				}
+			}
+		}
+	}
+	return wayPoints;
 }

@@ -1,6 +1,6 @@
 import { sort } from 'timsort';
 import {
-	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap
+	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
@@ -8,9 +8,12 @@ import { releasePony, isPony } from './pony';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
-import { addOrRemoveFromEntityList } from './worldMap';
+import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
 import { PONY_TYPE, DRUNK_ANIMATION } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
+import { utilitypole, utilitywire1, utilitywire2, utilitywire3, utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1, utilitywireshadow2,
+	utilitywireshadow3, clover1, clover2, clover3, clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,  spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap } from './entities';
+import { ServerEntity } from '../server/serverInterfaces';
 
 export function releaseEntity(entity: Entity) {
 	if (isPony(entity)) {
@@ -267,4 +270,60 @@ export function isDecal(entity: Entity) {
 
 export function isCritter(entity: Entity) {
 	return (entity.flags & EntityFlags.Critter) !== 0;
+}
+
+export function isEditable({ type }: Entity) {
+	return placeableHouseEntitiesMap.get(type) || placeableFireEntitiesMap.get(type) || placeableEntitiesIslandMap.get(type);
+}
+
+
+const PLACE_FIRE_ENTITIES_IGNORE = [
+	utilitypole.type,
+	utilitywire1.type,
+	utilitywire2.type,
+	utilitywire3.type,
+	utilitywire4.type,
+	utilitywiredown.type,
+	utilitywiredownfix.type,
+	utilitywireshadow1.type,
+	utilitywireshadow2.type,
+	utilitywireshadow3.type,
+	spritebot.type,
+	clover1.type,
+	clover2.type,
+	clover3.type,
+	clover4.type,
+	cloverPatch3.type,
+	cloverPatch4.type,
+	cloverPatch5.type,
+	cloverPatch6.type,
+	cloverPatch7.type,
+];
+
+export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Entity['type'][]) {
+	const placementRange = 10;
+
+	if (distance(campfirePoint, playerPos) > placementRange) return false;
+	const tile = getTile(map, campfirePoint.x, campfirePoint.y);
+	const ignoreTile = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.None];
+	if (ignoreTile.includes(tile)) {
+		return false;
+	}
+	const distanceBetweenEntities = 0.5;
+	const filtered = entities.filter(e => {
+		if (e && e.options && (e.options.ownership === accountId)) return false;
+		if (weatherEntities && weatherEntities.includes(e.type)) return false;
+		if (isEntityInBounds(e, campfirePoint, distanceBetweenEntities)) {
+			return !PLACE_FIRE_ENTITIES_IGNORE.includes(e.type);
+		}
+		return false;
+	});
+
+	let foundOwnerEntities = entities.filter(e => e && e.options && e.options.ownership && e.options.ownership !== accountId);
+
+	const distanceBetweenFires = 3;
+	for (const fireEntity of foundOwnerEntities) {
+		if (distance(campfirePoint, fireEntity) < distanceBetweenFires) return false;
+	}
+	return !filtered.length;
 }

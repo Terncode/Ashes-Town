@@ -7,7 +7,7 @@ import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud,
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
-import { World } from './world';
+import { World, goToMap } from './world';
 import { NotificationService } from './services/notification';
 import { UserError, isUserError } from './userError';
 import { parseExpression, expression } from '../common/expressionUtils';
@@ -15,7 +15,7 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -26,9 +26,9 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount
 } from './serverMap';
-import { PARTY_LIMIT, tileWidth, tileHeight, MAP_LOAD_SAVE_TIMEOUT, MAX_DRUNK, MAX_GHOSTING } from '../common/constants';
+import { PARTY_LIMIT, tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -148,26 +148,6 @@ function shouldNotBeCalled() {
 	throw new Error('Should not be called');
 }
 
-function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boolean, onlyLeader: boolean) {
-	if (map.id === 'house' || map.id === 'house2') {
-		null;
-	} else {
-		saySystem(client, 'Can only be done inside the house');
-		return false;
-	}
-
-	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
-		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before loading or saving again`);
-		return false;
-	}
-
-	if (onlyLeader && client.party && client.party.leader !== client) {
-		saySystem(client, 'Only the party leader can do this');
-		return false;
-	}
-
-	return true;
-}
 
 // function isMapForEditing(map: ServerMap, client: IClient) {
 // 	if (map.id === 'house' || map.id === 'house2') {
@@ -294,9 +274,14 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		// other
-		command(['unstuck'], '/unstuck - respawn at spawn point', '', ({ world }, client) => {
-			world.resetToSpawn(client);
-			world.kick(client, '/unstuck');
+		command(['unstuck'], '/unstuck - respawn at spawn point', '', async ({ world }, client) => {
+			if (isPrivateMap(client.map)) {
+				goToMap(world, client, '');
+			} else {
+				world.resetToSpawn(client);
+				world.kick(client, '/unstuck');
+			}
+
 		}),
 		command(['leave'], '/leave - leave the game', '', ({ world }, client) => {
 			world.kick(client, '/leave');
@@ -339,6 +324,19 @@ export function createCommands(world: World): Command[] {
 		command(['savehouse'], '/savehouse - saves current house setup', '', async ({ }, client) => {
 			if (!isValidMapForEditing(client.map, client, true, false))
 				return;
+
+			const limit = mapEditableObjectLimit(client.map, client) || 0;
+			if (client.map.editableEntitiesCount > limit) {
+				saySystem(client, 'Saving failed! Your house has too many objects');
+				return;
+			}
+
+			const wallLimit = mapEditableWallLimit(client.map, client);
+			const wallCount = getWallsCount(client.map);
+			if (wallLimit !== undefined && wallCount !== undefined && wallCount > wallLimit) {
+				saySystem(client, 'Saving failed! Your house has too many walls');
+				return;
+			}
 
 			client.lastMapLoadOrSave = Date.now();
 
@@ -421,6 +419,30 @@ export function createCommands(world: World): Command[] {
 
 			saySystem(client, 'Toolbox restored');
 			client.reporter.systemLog(`Toolbox restored`);
+		}),
+		command(['objectlimit'], '/objectlimits - shows object limits for the current map', '' , (_, client) => {
+			const limits = getMapObjectLimit(client.map.id);
+
+			if (!limits) {
+				return saySystem(client, 'This map does not have object limits');
+			} else {
+				const limitText = generateLimitMessage(client, limits);
+				const mapLimit = mapEditableObjectLimit(client.map, client) || 0;
+				return saySystem(client, `Object count ${client.map.editableEntitiesCount}/${mapLimit}\n${limitText}`);
+			}
+		}),
+
+		command(['walllimits'], '/walllimits - shows wall limits for the current map', '' , (_, client) => {
+			const limits = getMapWallLimit(client.map.id);
+
+			if (!limits) {
+				return saySystem(client, 'This map does not have wall limtis');
+			} else {
+				const limitText = generateLimitMessage(client, limits);
+				const mapLimit = mapEditableWallLimit(client.map, client) || 0;
+				const count = getWallsCount(client.map) || 0;
+				return saySystem(client, `Wall count ${count}/${mapLimit}\n${limitText}`);
+			}
 		}),
 		command(['rc', 'removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
 			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
@@ -639,6 +661,8 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1tall.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 		}),
+
+		//objectlimits
 		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');

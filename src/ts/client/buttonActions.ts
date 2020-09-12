@@ -27,7 +27,7 @@ import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
-import { apple2, createAnEntity, } from '../common/entities';
+import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
 import { fakePaletteManager } from '../common/mixins';
 import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
@@ -87,8 +87,8 @@ export function expressionButtonAction(expression: Expression | undefined): Expr
 	return { type: 'expression', expression, title: expression ? '' : 'Reset expression' };
 }
 
-export function commandButtonAction(command: string, icon: string): CommandButtonAction {
-	return { type: 'command', command, title: command, icon };
+export function commandButtonAction(command: string, icon: string, title?: string): CommandButtonAction {
+	return { type: 'command', command, title: title || command, icon,  };
 }
 
 export function actionButtonAction(action: string, title: string, sendAction = Action.None): ActionButtonAction {
@@ -123,7 +123,6 @@ const actionActions = [
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('switch-inventory', 'Switch inventory item to hold', Action.SwitchInventory),
-	actionButtonAction('switch-campfire', 'Switch campfire to place', Action.SwitchCampfireTool),
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
@@ -133,20 +132,41 @@ const actionCommandActions = [
 ];
 
 const houseActions = [
-	actionButtonAction('switch-tool', 'Switch tool', Action.SwitchTool),
-	actionButtonAction('switch-entity', 'Switch item to place'),
-	actionButtonAction('switch-entity-rev', 'Switch item to place (reverse)'),
-	actionButtonAction('switch-tile', 'Switch tile to place'),
+	actionButtonAction('undo', 'Undo'),
+	actionButtonAction('redo', 'Redo'),
+	actionButtonAction('next-tool', 'Next tool'),
+	actionButtonAction('next-object', 'Next object'),
+	actionButtonAction('previous-object', 'Previous object'),
+	actionButtonAction('paint-object', 'Paint object'),
+	actionButtonAction('move-object', 'Move object'),
+	actionButtonAction('clone-object', 'Clone object'),
+	actionButtonAction('remove-object', 'Remove object'),
+	actionButtonAction('next-tile', 'Next tile'),
+	actionButtonAction('previous-tile', 'Previous tile'),
+	actionButtonAction('next-wall', 'Next wall'),
+	actionButtonAction('previous-wall', 'Previous wall'),
+	actionButtonAction('change-wall', 'Change wall mode'),
+
+
+	// actionButtonAction('save-house', 'Save house'),
+	// actionButtonAction('load-house', 'Load house'),
+	// actionButtonAction('reset-house', 'Reset house'),
+	// actionButtonAction('lock-house', 'Lock house'),
+	// actionButtonAction('unlock-house', 'Unlock house'),
+	// actionButtonAction('remove-tool-box', 'Remove tool box'),
+	// actionButtonAction('restore-tool-box', 'Restore tool box'),
+
+
 ];
 
 const houseCommands = [
-	commandButtonAction('/savehouse', '🏠'),
-	commandButtonAction('/loadhouse', '🏘️'),
-	commandButtonAction('/resethouse', '🔄'),
-	commandButtonAction('/lockhouse', '🔒'),
-	commandButtonAction('/unlockhouse', '🔓'),
-	commandButtonAction('/removetoolbox', '❌'),
-	commandButtonAction('/restoretoolbox', '🧰'),
+	commandButtonAction('/savehouse', '🏠', 'Save house'),
+	commandButtonAction('/loadhouse', '🏘️', 'Load house'),
+	commandButtonAction('/resethouse', '🔄', 'Reset house'),
+	commandButtonAction('/lockhouse', '🔒', 'Lock house'),
+	commandButtonAction('/unlockhouse', '🔓', 'Unlock house'),
+	commandButtonAction('/removetoolbox', '❌', 'Remove tool box'),
+	commandButtonAction('/restoretoolbox', '🧰', 'Restore tool box'),
 ];
 
 const commandActions = [
@@ -335,22 +355,80 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'turn-head':
 							turnHeadAction(game);
 							break;
-						case 'switch-entity':
-							game.send(server => server.action(Action.SwitchToPlaceTool));
-							game.changePlaceEntity(false);
+						case 'undo': {
+							game.mapEditing.undo();
 							break;
-						case 'switch-entity-rev':
-							game.send(server => server.action(Action.SwitchToPlaceTool));
-							game.changePlaceEntity(true);
+						}
+						case 'redo': {
+							game.mapEditing.redo();
 							break;
-						case 'switch-tile':
-							game.send(server => server.action(Action.SwitchToTileTool));
-							game.changePlaceTile(false);
+						}
+						case 'next-tool': {
+							game.send(s => s.action(Action.SwitchTool));
 							break;
-						case 'switch-campfire':
-							game.send(server => server.action(Action.SwitchCampfireTool));
-							game.changeCampfireEntity(false);
+						}
+						case 'next-object': {
+							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
+								game.send(s => s.action(Action.SwitchToPlaceTool));
+							}
+							game.mapEditing.changePlaceEntity(false);
 							break;
+						}
+						case 'previous-object': {
+							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
+								game.send(s => s.action(Action.SwitchToPlaceTool));
+							}
+							game.mapEditing.changePlaceEntity(true);
+							break;
+						}
+						case 'paint-object': {
+							game.send(s => s.action(Action.SwitchToColorEntitiesTool));
+							break;
+						}
+						case 'move-object': {
+							game.send(s => s.action(Action.SwitchToMoveEntitiesTool));
+							break;
+						}
+						case 'clone-object': {
+							game.send(s => s.action(Action.SwitchToCloneEntitiesTool));
+							break;
+						}
+						case 'remove-object': {
+							game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
+							break;
+						}
+						case 'next-tile': {
+							if (game.player && game.player.hold !== changeTileTool.type ) {
+								game.send(s => s.action(Action.SwitchToTileTool));
+							}
+							game.mapEditing.changePlaceTile(false);
+							break;
+						}
+						case 'previous-tile': {
+							if (game.player && game.player.hold !== changeTileTool.type ) {
+								game.send(s => s.action(Action.SwitchToTileTool));
+							}
+							game.mapEditing.changePlaceTile(true);
+							break;
+						}
+						case 'next-wall': {
+							if (game.player && game.player.hold !== changeWallsTool.type ) {
+								game.send(s => s.action(Action.SwitchToChangeWallsTool));
+							}
+							game.mapEditing.changePlaceWall(true);
+							break;
+						}
+						case 'previous-wall': {
+							if (game.player && game.player.hold !== changeWallsTool.type ) {
+								game.send(s => s.action(Action.SwitchToChangeWallsTool));
+							}
+							game.mapEditing.changePlaceWall(false);
+							break;
+						}
+						case 'change-wall': {
+							game.send(s => s.action(Action.ToggleTallWalls));
+							break;
+						}
 						default:
 							console.log('Action not supported: ', action.action);
 					}
@@ -589,11 +667,6 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
 								break;
 							}
-							case 'switch-tool': {
-								const palette = mockPaletteManager.addArray(sprites.tools_icon.palettes![0]);
-								batch.drawSprite(sprites.tools_icon.color, WHITE, palette, 0, 2);
-								break;
-							}
 							case 'switch-entity': {
 								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
 								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
@@ -640,6 +713,87 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
 								break;
 							}
+							case 'undo': {
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 5, 5);
+								break;
+							}
+							case 'redo': {
+								batch.drawSprite(sprites.arrow_right, BLACK, defaultPalette, 5, 5);
+								break;
+							}
+							case 'next-tool': {
+								const palette = mockPaletteManager.addArray(sprites.tools_icon.palettes![0]);
+								batch.drawSprite(sprites.tools_icon.color, WHITE, palette, 0, 2);
+								break;
+							}
+							case 'next-object': {
+								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
+								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								break;
+							}
+							case 'previous-object': {
+								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
+								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
+								break;
+							}
+							case 'paint-object': {
+								const palette = mockPaletteManager.addArray(sprites.brush.palettes![0]);
+								batch.drawSprite(sprites.brush.color, WHITE, palette, 2, 3);
+								break;
+							}
+							case 'move-object': {
+								const palette = mockPaletteManager.addArray(sprites.crowbar.palettes![0]);
+								batch.drawSprite(sprites.crowbar.color, WHITE, palette, 2, 3);
+								break;
+							}
+							case 'clone-object': {
+								const palette = mockPaletteManager.addArray(sprites.wand.palettes![0]);
+								batch.drawSprite(sprites.wand.color, WHITE, palette, 2, 3);
+								break;
+							}
+							case 'remove-object': {
+								const palette = mockPaletteManager.addArray(sprites.broom.palettes![0]);
+								batch.drawSprite(sprites.broom.color, WHITE, palette, 2, 3);
+								break;
+							}
+							case 'next-tile': {
+								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
+								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
+								break;
+							}
+							case 'previous-tile': {
+								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
+								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
+								break;
+							}
+							case 'next-wall': {
+								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
+								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								break;
+							}
+							case 'previous-wall': {
+								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
+								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
+								break;
+							}
+							case 'change-wall': {
+								break;
+							}
+
+							// case 'manage-maps':
+							// case 'change-wall':
+							// case 'save-map':
+							// case 'load-map':
+							// case 'reset-map':
+							// case 'clear-map':
+							// case 'remove-toolbox':
+							// case 'restore-toolbox': {
+							// 	break;
+							// }
+
 							default:
 								throw new Error(`Invalid action: ${action.action}`);
 						}

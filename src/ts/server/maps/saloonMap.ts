@@ -6,7 +6,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType, MessageType } from '../../common/interfaces';
+import { TileType, MapType, MessageType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createSign } from '../controllerUtils';
@@ -50,26 +50,26 @@ export function createSaloonMap(world: World): ServerMap {
 
 	const topWall = 4;
 
-	const wallController = new WallController(world, map, entities.saloonWalls);
+	const wallController = new WallController(world, map);
 		map.controllers.push(wallController);
 		wallController.top = 4;
 
 		if (wallController.toggleWall) {
 			for (let x = 4; x < map.width - 4; x++) {
-				wallController.toggleWall(x, topWall, TileType.WallH);
+				wallController.toggleWall(x, topWall, true, WallType.Saloon); //top
 
 				if (x !== 20 && x !== 21 && x !== 22) {
-					wallController.toggleWall(x, map.height, TileType.WallH);
+					wallController.toggleWall(x, map.height, true, WallType.Saloon); //bottom?
 				}
 
 				if (x !== 20 && x !== 21 && x !== 22) {
-					wallController.toggleWall(x, 14, TileType.WallH);
+					wallController.toggleWall(x, 14,  true, WallType.Saloon); //bottom?
 				}
 			}
 
 			for (let y = topWall; y < map.height; y++) {
-				wallController.toggleWall(4, y, TileType.WallV);
-				wallController.toggleWall(map.width - 4, y, TileType.WallV);
+				wallController.toggleWall(4, y,  false, WallType.Saloon); //left
+				wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
 			}
 		}
 

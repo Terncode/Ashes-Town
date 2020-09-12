@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { LightController, UpdateController } from '../controllers';
@@ -47,7 +47,7 @@ export function createHouseInterior1(world: World): ServerMap {
 
 	add(entities.painting2 (11.15625, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
-	
+
 	add(entities.salooncabinet2(8.90625, 3.75));
 	add(entities.cabinetglass2ruined1(8.90625, 3.75));
 
@@ -62,40 +62,40 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.kitchencabinet1(13.75, 3.375));
 
 const topWall = 3;
-const wallController = new WallController(world, map, entities.interiorWalls2);
+const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 
 	if (wallController.toggleWall) {
 		for (let x = 1; x < map.width; x++) {
-			wallController.toggleWall(x, topWall, TileType.WallH);
+			wallController.toggleWall(x, topWall, true, WallType.Interior2);
 			//entrance
 			if (x !== 12 && x !== 13) {
-				wallController.toggleWall(x, 14, TileType.WallH);
+				wallController.toggleWall(x, 14, true, WallType.Interior2);
 			}
 			//bedroom kitchen doors
 			if (x !== 7 &&  x !== 8 && x !== 13 && x !== 14) {
-				wallController.toggleWall(x, 8, TileType.WallH);
+				wallController.toggleWall(x, 8, true, WallType.Interior2);
 			}
 		}
 			//kitchen wall
 		for (let y = topWall; y < 8; y++) {
-			wallController.toggleWall(10, y, TileType.WallV);
+			wallController.toggleWall(10, y, false, WallType.Interior2);
 		}
 			//toilet wall
 			for (let y = topWall; y < 6; y++) {
-			wallController.toggleWall(4, y, TileType.WallV);
+			wallController.toggleWall(4, y, false, WallType.Interior2);
 		}
 
 		for (let y = 8; y < 14; y++) {
 			if (y !== 10 && y !== 11 && y !== 12) {
-				wallController.toggleWall(6, y, TileType.WallV);
+				wallController.toggleWall(6, y, false, WallType.Interior2);
 			}
 		}
 
 		for (let y = topWall; y < 14; y++) {
-			wallController.toggleWall(1, y, TileType.WallV);
-			wallController.toggleWall(map.width, y, TileType.WallV);
+			wallController.toggleWall(1, y, false, WallType.Interior2);
+			wallController.toggleWall(map.width, y, false, WallType.Interior2);
 		}
 	}
 

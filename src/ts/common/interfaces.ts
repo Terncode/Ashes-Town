@@ -173,6 +173,12 @@ export const enum EntityFlags {
 	IgnoreTool = 4096,
 	HasVariants = 8192,
 	SeeThrough = 16384,
+	Temporary = 32768,
+	HasColorVariants = 65536,
+	DoNotSave = 131072,
+	BobbingWater = 262144,
+	WalkableWater = 524288,
+	NPC = 1048576,
 }
 
 export const enum EntityState {
@@ -591,6 +597,9 @@ export interface Entity extends EntityPart {
 	// editor / debug
 	movedOnFrame?: number;
 	draggingStart?: Point;
+
+	children?: Entity[];
+	spawn?: Rect;
 }
 
 export interface FakeEntity {
@@ -680,7 +689,9 @@ export interface Region {
 	colliders: Entity[];
 	collider: Uint8Array;
 	colliderDirty: boolean;
-	// elevation: Uint8Array;
+	walkableMap: Uint8Array;
+	walkableMaps: Entity[];
+	walkableMapDirty: boolean;
 }
 
 export interface CharacterTag {
@@ -996,6 +1007,11 @@ export const defaultMapState: MapState = {
 export const enum WallType {
 	None = 0,
 	Wood = 1,
+	Stone = 2,
+	Saloon = 3,
+	Metal = 4,
+	Interior = 5,
+	Interior2 = 6,
 }
 
 export const enum TileType {
@@ -1026,7 +1042,7 @@ export const enum TileType {
 	Asphalt = 24,
 	Asphalt2 = 25,
 
-	// special
+	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
 	WallV = 101,
 }
@@ -1037,7 +1053,12 @@ export const tileTypeNames = [
 	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2',
 ];
 
-export const houseTiles = [
+export interface PlaceableTiles {
+	type: number;
+	name: string;
+}
+
+export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
 	{ type: TileType.Wood, name: 'Wood' },
@@ -1054,8 +1075,50 @@ export const houseTiles = [
 	{ type: TileType.TiledFloorBlue, name: 'Blue tiles' },
 	{ type: TileType.TiledFloor, name: 'White tiles' },
 	{ type: TileType.TiledFloorBlack, name: 'Black tiles' },
-	//{ type: TileType.SewerWater, name: 'Sewer Water' },
 ];
+
+export const editorTiles: PlaceableTiles[] = [
+	{ type: TileType.Dirt, name: 'Dirt tiles' },
+	{ type: TileType.Grass, name: 'Grass tiles' },
+	{ type: TileType.Water, name: 'Water tiles' },
+	{ type: TileType.Wood, name: 'Wood tiles' },
+	{ type: TileType.Ice, name: 'Ice tiles' },
+	{ type: TileType.SnowOnIce, name: 'SnowOnIce tiles' },
+	{ type: TileType.WalkableWater, name: 'WalkableWater tiles' },
+	{ type: TileType.Boat, name: 'Boat tiles' },
+	{ type: TileType.WalkableIce, name: 'WalkableIce tiles' },
+	{ type: TileType.Stone, name: 'Stone tiles' },
+	{ type: TileType.Stone2, name: 'Stone2 tiles' },
+	{ type: TileType.ElevatedDirt, name: 'ElevatedDirt tiles' },
+	{ type: TileType.Grate, name: 'Grate tiles' },
+	{ type: TileType.Road, name: 'Road tiles' },
+	{ type: TileType.Concrete, name: 'Concrete tiles' },
+	{ type: TileType.SewerWater, name: 'SewerWater tiles' },
+	{ type: TileType.SaloonWood, name: 'SaloonWood tiles' },
+	{ type: TileType.ElevatedSaloonWood, name: 'ElevatedSaloonWood tiles' },
+	{ type: TileType.Grass2, name: 'Grass2 tiles' },
+	{ type: TileType.TiledFloor, name: 'TiledFloor tiles' },
+	{ type: TileType.TiledFloorRed, name: 'TiledFloorRed tiles' },
+	{ type: TileType.TiledFloorBlue, name: 'TiledFloorBlue tiles' },
+	{ type: TileType.TiledFloorBlack, name: 'TiledFloorBlack tiles' },
+	{ type: TileType.Asphalt, name: 'Asphalt tiles' },
+	{ type: TileType.Asphalt2, name: 'Asphalt2 tiles' },
+];
+
+export interface PlaceableWalls {
+	type: number;
+	name: string;
+}
+
+export const editableWallsHouse: PlaceableWalls[] = [
+	{ type: WallType.Wood, name: 'Wood', },
+	// { type: WallType.Metal, name: 'Metal' }, // unfinished
+	{ type: WallType.Saloon, name: 'Saloon' },
+	{ type: WallType.Stone, name: 'Stone' },
+	{ type: WallType.Interior, name: 'Interior' },
+	{ type: WallType.Interior2, name: 'Interior2' }
+];
+
 
 export function canWalk(tile: TileType): boolean {
 	return tile !== TileType.None;
@@ -1075,6 +1138,7 @@ export interface MapInfo {
 	regionsX: number;
 	regionsY: number;
 	defaultTile: TileType;
+	tileChangeRange: number;
 	editableArea?: Rect;
 }
 
@@ -1103,7 +1167,15 @@ export interface WorldMap extends IMap<Region | undefined> {
 	maxRegionX: number;
 	maxRegionY: number;
 	state: MapState;
+	tileChangeRange: number;
 	editableArea?: Rect;
+}
+
+export interface Path {
+	wasModified: boolean;
+	name: string;
+	x: number;
+	y: number;
 }
 
 export interface TileSet {
@@ -1230,7 +1302,11 @@ export const enum Action {
 	SwitchTool,
 	SwitchToolRev,
 	SwitchToPlaceTool,
-	SwitchCampfireTool,
+	SwitchToColorEntitiesTool,
+	SwitchToMoveEntitiesTool,
+	SwitchToCloneEntitiesTool,
+	SwitchToRemoveEntitiesTool,
+	SwitchToChangeWallsTool,
 	SwitchToTileTool,
 	Excite,
 	SwitchGun,
@@ -1240,6 +1316,15 @@ export const enum Action {
 	SwitchEdibles,
 	SwitchMedical,
 	SwitchInventory,
+	ToggleTallWalls,
+
+	HoldTool,
+	MoveEntity,
+}
+export enum HistoryActionResult {
+	Fail,
+	Success,
+	Cooled,
 }
 
 export const enum InfoFlags {
@@ -1282,6 +1367,14 @@ export interface EditorTileAction {
 	size: number;
 }
 
+export interface EditorCloneAction {
+	type: 'clone';
+	x: number;
+	y: number;
+	typeNumber: number;
+	props: any;
+}
+
 export interface EditorPartyAction {
 	type: 'party';
 }
@@ -1292,6 +1385,7 @@ export type EditorAction =
 	EditorRemoveAction |
 	EditorOtherAction |
 	EditorTileAction |
+	EditorCloneAction |
 	EditorPartyAction;
 
 export const enum SelectFlags {
@@ -1303,11 +1397,14 @@ export const enum SelectFlags {
 export interface IServerActions {
 	say(entityId: number, text: string, type: ChatType): void;
 	select(entityId: number, flags: SelectFlags): void;
-	interact(entityId: number): void;
+	interact(entityId: number, shift: boolean): void;
 	use(): void;
 	action(action: Action): void;
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
+	actionParam3(action: Action, param: any): void;
+	undoRedo(isRedo: boolean): void;
+	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
@@ -1315,6 +1412,7 @@ export interface IServerActions {
 	otherAction(entityId: number, action: ModAction, param: number): Promise<void>;
 	setNote(entityId: number, text: string): Promise<void>;
 	saveSettings(settings: AccountSettings): void;
+	changeWayPoints(): Promise<Point[][]>;
 	acceptNotification(id: number): void;
 	rejectNotification(id: number): void;
 	getPonies(ids: number[]): void;
@@ -1323,6 +1421,9 @@ export interface IServerActions {
 	updateCamera(x: number, y: number, w: number, h: number): void;
 	move(a: number, b: number, c: number, d: number, e: number): void;
 	changeTile(x: number, y: number, type: TileType): void;
+	changeTileRegion(startX: number, startY: number, numX: number, numY: number, type: TileType): void;
+	setWall(x: number, y: number, isXAxis: boolean, type: WallType): void;
+	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
 	tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }>;
@@ -1872,6 +1973,7 @@ export interface DrawOptions {
 	drawHidden: boolean;
 	showColliderMap: boolean;
 	showHeightmap: boolean;
+	showWalkableMap: boolean;
 	debug: DebugFlags;
 	gridLines: boolean;
 	tileIndices: boolean;
@@ -1891,6 +1993,7 @@ export const defaultDrawOptions: DrawOptions = {
 	drawHidden: false,
 	showColliderMap: false,
 	showHeightmap: false,
+	showWalkableMap: false,
 	debug: {},
 	gridLines: false,
 	tileIndices: false,
@@ -2030,4 +2133,11 @@ export interface WeatherHandler {
 	remove?(): void;
 	create?(): void;
 	transition?: number;
+}
+
+export interface MapLimits {
+	base: number;
+	supporter1: number;
+	supporter2: number;
+	supporter3: number;
 }

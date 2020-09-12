@@ -6,7 +6,7 @@ import { getRegionGlobal } from '../common/worldMap';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
-import { generateRegionCollider } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
@@ -57,7 +57,7 @@ export function addSpawnPointIndicators(world: World, map: ServerMap) {
 	}
 }
 
-export function generateTileIndicesAndColliders(map: ServerMap) {
+export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
 	for (const region of map.regions) {
 		getRegionTiles(region); // initialize encodedTiles
 
@@ -69,6 +69,9 @@ export function generateTileIndicesAndColliders(map: ServerMap) {
 	for (const region of map.regions) {
 		if (region.colliderDirty) {
 			generateRegionCollider(region, map);
+		}
+		if (region.walkableMapDirty) {
+			generateRegionWalkableMap(region, map);
 		}
 	}
 }
@@ -280,6 +283,7 @@ export function createBunny(waypoints: Point[]) {
 		const { x, y } = waypoints[waypoint];
 
 		const entity = entities.bunny(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const bunnySpeed = 2;
 
 		let sleepUntil = 0;
@@ -371,6 +375,7 @@ export function createBloatSprite(waypoints: Point[]) {
 		const { x, y } = waypoints[waypoint];
 
 		const entity = entities.bloatSprite(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const spriteSpeed = 2;
 
 		let sleepUntil = 0;
@@ -449,6 +454,7 @@ export function createRadroach(waypoints: Point[]) {
 	const createRadroachAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.radroach(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const roachSpeed = 2;
 
 		let sleepUntil = 0;
@@ -538,6 +544,7 @@ export function createstableKitty(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKitty(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
 //		const stableKittySpeedRun = 2;
 
@@ -627,6 +634,7 @@ export function createstableKittyXmas(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKittyXmas(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
 //		const stableKittySpeedRun = 2;
 
@@ -716,6 +724,7 @@ export function createDogBright(waypoints: Point[]) {
 	const createDogBrightAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.dogBright(x, y) as ServerEntity;
+		entity.wayPoints = waypoints;
 		const dog1SpeedWalk = 1.2;
 
 		let sleepUntil = 0;

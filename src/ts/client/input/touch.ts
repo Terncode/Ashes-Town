@@ -2,6 +2,7 @@ import { Key, InputController } from './input';
 import { Point } from '../../common/interfaces';
 import { setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
+import { SECOND } from '../../common/constants';
 
 function getTouch(e: TouchEvent, id: number) {
 	if (id !== -1) {
@@ -35,6 +36,7 @@ export class TouchController implements InputController {
 	private positionShown = false;
 	private positionTransform?: string;
 	private element?: HTMLElement;
+	private longTouchTimeout?: NodeJS.Timeout;
 	constructor(private manager: InputManager) {
 	}
 	initialize(element: HTMLElement) {
@@ -65,7 +67,7 @@ export class TouchController implements InputController {
 		window.removeEventListener('blur', this.blur);
 	}
 	update() {
-		const showOrigin = this.touchIsDrag && this.touchId !== -1;
+		const showOrigin = this.touchIsDrag && this.touchId !== -1 && !this.manager.isDisableWalking();
 		const showPosition = this.touchId !== -1;
 
 		if (this.origin && this.position) {
@@ -108,7 +110,8 @@ export class TouchController implements InputController {
 		this.touchId = -1;
 		this.touchStart = this.touchCurrent = { x: 0, y: 0 };
 		this.touchIsDrag = false;
-		this.manager.setValue(Key.TOUCH, 0);
+		this.manager.setValue(Key.TOUCH_START, 0);
+		this.clearLongTouch();
 		this.updateInput();
 	}
 	private updateInput() {
@@ -142,7 +145,9 @@ export class TouchController implements InputController {
 				this.touchStart = this.touchCurrent = this.getTouchXY(touch);
 				this.manager.setValue(Key.MOUSE_X, this.touchStart.x);
 				this.manager.setValue(Key.MOUSE_Y, this.touchStart.y);
-				this.manager.setValue(Key.TOUCH, 1);
+				this.manager.setValue(Key.TOUCH_START, 1);
+				this.clearLongTouch();
+				this.longTouchTimeout = setTimeout(this.setLongTouch, SECOND);
 			}
 		} else if (this.touch2Id === -1) {
 			const touch = e.changedTouches.item(0);
@@ -163,7 +168,9 @@ export class TouchController implements InputController {
 			this.touchCurrent = this.getTouchXY(touch);
 			this.manager.setValue(Key.MOUSE_X, this.touchCurrent.x);
 			this.manager.setValue(Key.MOUSE_Y, this.touchCurrent.y);
+			this.manager.setValue(Key.TOUCH_MOVE, 1);
 			this.updateInput();
+			this.clearLongTouch();
 		}
 	}
 	private touchend = (e: any) => {
@@ -178,7 +185,7 @@ export class TouchController implements InputController {
 				this.manager.setValue(Key.MOUSE_Y, this.touchStart.y);
 				this.manager.setValue(Key.TOUCH_CLICK, 1);
 			}
-
+			this.manager.setValue(Key.TOUCH_END, 1);
 			this.resetTouch();
 		}
 
@@ -189,6 +196,19 @@ export class TouchController implements InputController {
 			this.touch2Id = -1;
 		}
 	}
+	private setLongTouch = () => {
+		this.clearLongTouch();
+		this.manager.setValue(Key.TOUCH_LONG_TAP, 1);
+		this.resetTouch();
+	}
+
+	private clearLongTouch() {
+		if (this.longTouchTimeout !== undefined) {
+			clearTimeout(this.longTouchTimeout);
+			this.longTouchTimeout = undefined;
+		}
+	}
+
 	private blur = () => {
 		this.reset();
 	}

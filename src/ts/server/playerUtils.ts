@@ -1,6 +1,6 @@
 import { sample } from 'lodash';
 import { createBinaryWriter, resetWriter } from 'ag-sockets';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
@@ -11,13 +11,13 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
-import { findEntitiesInBounds } from './serverMap';
+import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
 import { CounterService } from './services/counter';
 import { create } from './reporter';
 import { updateAccountState } from './accountUtils';
@@ -40,6 +40,7 @@ import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles 
 import { saySystem } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
+import { WallController } from './controllers/wallController';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -164,6 +165,70 @@ export function createClient(
 	client.positions = [];
 
 	return client;
+}
+export type MapUndo = ReturnType<typeof createMapUndoRedo>;
+
+export function createMapUndoRedo() {
+	const limit = 50;
+	const undoHistory: HistoryAction[] = [];
+	const redoHistory: HistoryAction[] = [];
+
+	const redo = (): boolean => {
+		if (redoHistory.length) {
+			const redo = redoHistory.pop()!;
+			const result = redo.undoRedo(false);
+			if (result === HistoryActionResult.Success) {
+				undoHistory.push(redo);
+			} else if (result === HistoryActionResult.Cooled) {
+				redoHistory.push(redo);
+			}
+
+			return true;
+		}
+		return false;
+	};
+
+	const undo = (): boolean => {
+		if (undoHistory.length) {
+			const undo = undoHistory.pop()!;
+			const result = undo.undoRedo(true);
+			if (result === HistoryActionResult.Success) {
+				redoHistory.push(undo);
+			} else if (result === HistoryActionResult.Cooled) {
+				undoHistory.push(undo);
+			}
+			return true;
+		}
+		return false;
+	};
+
+	const addActionToHistory = (historyAction: HistoryAction) => {
+		undoHistory.push(historyAction);
+		redoHistory.length = 0;
+		if (undoHistory.length >= limit) {
+			undoHistory.shift();
+		}
+	};
+
+	return {
+		redo,
+		undo,
+		addActionToHistory
+	};
+}
+
+export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean) {
+	if (client.party) {
+		const undoRedoClient = client.party.clients.find(c => c.mapUndo);
+		if (undoRedoClient) {
+			client.mapUndo = undoRedoClient.mapUndo;
+		}
+	} else {
+		if ((hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls) || (client.isMod && editor))) {
+			client.mapUndo = createMapUndoRedo();
+		}
+	}
+
 }
 
 export function resetClientUpdates(client: IClient) {
@@ -1261,16 +1326,31 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			switchEdibles(client, false);
 			break;
 		case Action.SwitchToPlaceTool:
-			holdItem(client.pony, entities.hammer.type);
+			holdItem(client.pony, entities.placeEntitiesTool.type);
+			break;
+		case Action.SwitchToColorEntitiesTool:
+			holdItem(client.pony, entities.colorEntitiesTool.type);
+			break;
+		case Action.SwitchToMoveEntitiesTool:
+			holdItem(client.pony, entities.moveEntitiesTool.type);
+			break;
+		case Action.SwitchToCloneEntitiesTool:
+			holdItem(client.pony, entities.cloneEntitiesTool.type);
 			break;
 		case Action.SwitchToTileTool:
-			holdItem(client.pony, entities.shovel.type);
+			holdItem(client.pony, entities.changeTileTool.type);
 			break;
-		case Action.SwitchCampfireTool:
-			holdItem(client.pony, entities.hammerCampfire.type);
+		case Action.SwitchToRemoveEntitiesTool:
+			holdItem(client.pony, entities.removeEntitiesTool.type);
+			break;
+		case Action.SwitchToChangeWallsTool:
+			holdItem(client.pony, entities.changeWallsTool.type);
 			break;
 		case Action.SwitchInventory:
 			switchInventory(client);
+			break;
+		case Action.ToggleTallWalls:
+			toggleWallMode(client);
 			break;
 		default:
 			if (isExpressionAction(action)) {
@@ -1428,3 +1508,104 @@ export function teleportTo(client: IClient, x: number, y: number) {
 	client.lastTime = 0;
 }
 
+export function toggleWallMode(client: IClient) {
+	if (!isValidMapForEditing(client.map, client, false, true))
+		return;
+
+	const now = Date.now();
+	if (isMapEditCooled(client, now)) {
+		saySystem(client, `You need to wait after previous edits`);
+		return;
+	}
+
+	const wallController = client.map.controllers.find(c => c instanceof WallController) as WallController | undefined;
+	if (wallController) {
+		const coolDown = 20 * wallController.count;
+		addMapEditCooldown(client, coolDown, now);
+		wallController.toggleTall();
+	}
+}
+
+export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeout: boolean, onlyLeader: boolean) {
+	if (map.id === 'house' || map.id === 'house2') {
+		null;
+	} else {
+		saySystem(client, 'Can only be done inside the house');
+		return false;
+	}
+
+	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
+		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before modifying the house`);
+		return false;
+	}
+
+	if (onlyLeader && client.party && client.party.leader !== client) {
+		saySystem(client, 'Only the party leader can do this');
+		return false;
+	}
+
+	return true;
+}
+
+export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
+	const sup = client.supporterLevel;
+	return [
+	`-------------------`,
+	`base: ${base}${!sup ? ' (*)' : ''}`,
+	`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
+	`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
+	`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
+	].join('\n');
+}
+
+
+export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
+	const sup = client.supporterLevel;
+
+	const limits = getMapObjectLimit(map.id);
+	if (!limits) return undefined;
+
+	switch (sup) {
+		case 1:
+			return limits.supporter1;
+		case 2:
+			return limits.supporter2;
+		case 3:
+			return limits.supporter3;
+	}
+
+	return limits.base;
+}
+
+export function mapEditableWallLimit(map: ServerMap, client: IClient) {
+	const sup = client.supporterLevel;
+
+	const limits = getMapWallLimit(map.id);
+	if (!limits) return undefined;
+
+	switch (sup) {
+		case 1:
+			return limits.supporter1;
+		case 2:
+			return limits.supporter2;
+		case 3:
+			return limits.supporter3;
+	}
+
+	return limits.base;
+}
+
+
+export function getMapObjectLimit(mapId: string): MapLimits | undefined {
+	if (mapId === 'house' || mapId === 'house2') {
+		return PARTY_MAP_HOUSE_LIMITS;
+	}
+	return undefined;
+}
+
+export function getMapWallLimit(_mapId: string): MapLimits | undefined {
+	// if (mapId === 'island') {
+	// 	return PARTY_MAP_ISLAND_LIMITS;
+	// }
+	return undefined;
+}
