@@ -7,7 +7,7 @@ export function getWallAt(map: WorldMap, x: number, y: number, isXAxis: boolean)
 	if (isXAxis) {
 		x += 0.5;
 	} else {
-		y += 0.5;
+		y -= 0.5;
 	}
 
 	const entities = pickAnyEntities(map, point(x, y));
