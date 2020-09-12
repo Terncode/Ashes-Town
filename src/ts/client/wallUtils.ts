@@ -1,26 +1,39 @@
 import { WorldMap, Entity } from '../common/interfaces';
 import { walls, wallTypesEntities } from '../common/entities';
-import { pickAnyEntities } from '../common/worldMap';
-import { point } from '../common/utils';
 
-export function getWallAt(map: WorldMap, x: number, y: number, isXAxis: boolean) { // TODO: Improve wall checker
-	if (isXAxis) {
-		x += 0.5;
-	} else {
-		y -= 0.5;
-	}
-
-	const entities = pickAnyEntities(map, point(x, y));
-	const wallEntity = entities.find(e => isWall(e.type));
-	if (wallEntity) {
-		const wallObject = walls.find(e => e && e.containsWallType(wallEntity.type));
-		if (wallObject) {
-			return wallObject.type;
-		}
+export function getWallAt(map: WorldMap, x: number, y: number, isXAxis: boolean) {
+	const wallsMap = getWallGrid(map, isXAxis);
+	const wallObject = wallsMap.find(w => w.x === x && w.y === y);
+	if (wallObject && wallObject.wall) {
+		return wallObject.wall.type;
 	}
 	return undefined;
 }
 
 export function isWall(type: Entity['type']) {
 	return wallTypesEntities.includes(type);
+}
+
+function getWallGrid(map: WorldMap, isXAxis: boolean) {
+	const wallsEntitites = map.entities.filter(e => isWall(e.type))
+										.map(e => ({wall: isFullWall(e, isXAxis), entity: e}))
+										.filter(w => w.wall);
+
+	return wallsEntitites.map(w => ({wall: w.wall, x: Math.floor(w.entity.x), y: Math.floor(w.entity.y)}));
+}
+
+function isFullWall(entity: Entity, isXAxis: boolean) {
+	const wall = walls.find(w =>  w && w.containsWallType(entity.type));
+	if (wall) {
+		let result = false;
+		if (isXAxis) {
+			result = wall.isXAxis(entity.type);
+		} else {
+			result = wall.isYAxis(entity.type);
+		}
+		if (result) {
+			return wall;
+		}
+	}
+	return undefined;
 }

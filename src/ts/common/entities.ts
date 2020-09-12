@@ -1610,6 +1610,15 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 	const containsWallType = (wallType: Entity['type']): boolean => {
 		return wallTypes.includes(wallType);
 	};
+	const isXAxis = (wallType: Entity['type']): boolean => {
+		const hWalls = [wallH.type, wallHShort.type, wallCutL.type, wallCutR.type];
+		return hWalls.includes(wallType);
+	};
+	const isYAxis = (wallType: Entity['type']): boolean => {
+		const vWalls = [wallV.type, wallVShort.type];
+		return vWalls.includes(wallType);
+	};
+
 
 	const addWallType = (type: Entity['type']) => {
 		wallTypes.push(type);
@@ -1637,7 +1646,7 @@ function createWalls(baseName: string, spriteFull: ColorExtra[], spritesHalf: Co
 	const that = {
 		wallH, wallHShort, wallV, wallVShort,
 		wallCutL, wallCutR, wallCorners, wallCornersShort,
-		spriteFull, spritesHalf, containsWallType, type, name:baseName };
+		spriteFull, spritesHalf, containsWallType, type, isXAxis, isYAxis, name: baseName };
 
 	if (walls[type]) {
 		DEVELOPMENT && console.error('Trying to add already existing wall!');
@@ -3805,7 +3814,7 @@ export const tablefan2tall = registerMix(n('tablefan2tall'), mixAnimation(sprite
 export const mediumfan = registerMix(n('mediumfan'), mixAnimation(sprites.mediumfan, 8, 8, 20),
 	mixColliderRounded(-11, -4, 28, 18, 4));
 
-	export const floorlamp = registerMix(n('floorlamp'), 
+	export const floorlamp = registerMix(n('floorlamp'),
 	mixDraw(sprites.misc1_lamp, 10, 54, 0),
 	mixColliderRounded(-11, -3, 24, 14, 5),
 	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
@@ -6001,7 +6010,7 @@ export const clothesrack1 = doodad(n('clothesrack1'), sprites.misc4_clothesrack,
 	export const caveEFade1 = doodad(n('caveEFade1'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
 	export const caveEFade2 = doodad(n('caveEFade2'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
 	export const caveEX = doodad(n('caveEX'), sprites.elevatorcave_x, 0, 164, 0, mixOrder(3));
-	
+
 	export const caveEShadInside = registerMix(n('caveEShadInside'),
 	mixDrawShadow(sprites.elevatorcave_inside, 0, 58));
 	export const caveEShadBar1 = registerMix(n('caveEShadSBar1'),
