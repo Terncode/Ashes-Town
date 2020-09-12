@@ -223,7 +223,8 @@ export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean
 		if (undoRedoClient) {
 			client.mapUndo = undoRedoClient.mapUndo;
 		}
-	} else {
+	}
+	if (!client.mapUndo) {
 		if ((hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls) || (client.isMod && editor))) {
 			client.mapUndo = createMapUndoRedo();
 		}
