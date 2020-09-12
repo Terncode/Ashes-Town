@@ -27,61 +27,60 @@ export function createHouseInterior3(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-    map.controllers.push(new LightController(world, map));
-    map.controllers.push(new UpdateController(map));
-    
-    const topWall = 0;
-    const wallController = new WallController(world, map);
-        map.controllers.push(wallController);
-        wallController.top = 3;
+	map.controllers.push(new LightController(world, map));
+	map.controllers.push(new UpdateController(map));
 
-        if (wallController.toggleWall) {
-            for (let x = 1; x < 15; x++) {
-                wallController.toggleWall(x, topWall, true, WallType.Woodboard2);
-                //entrance
-                if (x !== 1 && x !== 2 && x !== 3 && x !== 4 && x !== 5 && x !== 7 && x !== 8 && x !== 10 && x !== 11 && x !== 12 && x !== 13 && x !== 14) {
-                    wallController.toggleWall(x, 2, true, WallType.Woodboard2);
-                }
-                if (x !== 4 && x !== 5) {
-                    wallController.toggleWall(x, 8, true, WallType.Woodboard2);
-                }
-                //bedroom kitchen doors
-                if (x !== 4 &&  x !== 5 &&  x !== 11 &&  x !== 12) {
-                    wallController.toggleWall(x, 4, true, WallType.Woodboard2);
-                }
-            }
-                //kitchen wall
-                for (let y = topWall; y < 8; y++) {
-                    if (y !== 5 && y !== 6) {
-                    wallController.toggleWall(10, y, false, WallType.Woodboard2);
-                }
-                //toilet wall
-                for (let y = topWall; y < 2; y++) {
-                        wallController.toggleWall(6, y, false, WallType.Woodboard2);
-                }
-                for (let y = 8; y < 14; y++) {
-                    if (y !== 10 && y !== 11 && y !== 12) {
-                        wallController.toggleWall(6, y, false, WallType.Woodboard2);
-                    }
-                }
+	const topWall = 0;
+	const wallController = new WallController(world, map);
+		map.controllers.push(wallController);
+		//wallController.top = ;
 
-                for (let y = topWall; y < 14; y++) {
-                    wallController.toggleWall(1, y,  false, WallType.Woodboard2);
-                    wallController.toggleWall(15, y, false, WallType.Woodboard2);
-                }
-            }
-        }
+		if (wallController.toggleWall) {
+			for (let x = 1; x < 15; x++) {
+				wallController.toggleWall(x, topWall, true, WallType.Woodboard2);
+				//entrance
+				if (x !== 1 && x !== 2 && x !== 3 && x !== 4 && x !== 5 && x !== 7 && x !== 8 && x !== 10 && x !== 11 && x !== 12 && x !== 13 && x !== 14) {
+					wallController.toggleWall(x, 2, true, WallType.Woodboard2);
+				}
+				if (x !== 4 && x !== 5) {
+					wallController.toggleWall(x, 8, true, WallType.Woodboard2);
+				}
+				//bedroom kitchen doors
+				if (x !== 4 &&  x !== 5 &&  x !== 11 &&  x !== 12) {
+					wallController.toggleWall(x, 4, true, WallType.Woodboard2);
+				}
+			}
+				//kitchen wall
+				for (let y = topWall; y < 8; y++) {
+					if (y !== 5 && y !== 6) {
+					wallController.toggleWall(10, y, false, WallType.Woodboard2);
+				}
+				//toilet wall
+				for (let y = topWall; y < 2; y++) {
+						wallController.toggleWall(6, y, false, WallType.Woodboard2);
+				}
+				for (let y = 8; y < 14; y++) {
+					if (y !== 10 && y !== 11 && y !== 12) {
+						wallController.toggleWall(6, y, false, WallType.Woodboard2);
+					}
+				}
 
-        wallController.lockOuterWalls = true;
+				for (let y = topWall; y < 14; y++) {
+					wallController.toggleWall(1, y,  false, WallType.Woodboard2);
+					wallController.toggleWall(15, y, false, WallType.Woodboard2);
+				}
+			}
+		}
 
+		wallController.lockOuterWalls = true;
 
 //aaaaaaaaaaaaaaaa
 
 add(entities.fridge2(13.875, 0.75));
 	add(entities.mug1Tall1(12.375, 8.5));
 	add(entities.benchtableTableRuinedSmaller(13.15625, 7.75));
-    add(entities.benchtableTaburet (11.59375, 6));
-    add(entities.benchtableTaburet (14.09375, 5.375));
+	add(entities.benchtableTaburet (11.59375, 6));
+	add(entities.benchtableTaburet (14.09375, 5.375));
 	add(entities.window8broken(2.40625, 0.125));
 	add(entities.toilet1ruined(8.53125, 0.25));
 	add(entities.sink1ruined(7.15625, 0.375));
@@ -91,14 +90,14 @@ add(entities.fridge2(13.875, 0.75));
 
 
 	add(entities.floorhanger(3.4375, 7.25));
-    add(entities.floorlamp(9.46875, 0.375));
-    add(entities.tablefan1tall(14.34375, 4.875));
-    add(entities.tumbaB(13.5, 4.75));
-    add(entities.benchtableBench(7.78125, 6.625));
+	add(entities.floorlamp(9.46875, 0.375));
+	add(entities.tablefan1tall(14.34375, 4.875));
+	add(entities.tumbaB(13.5, 4.75));
+	add(entities.benchtableBench(7.78125, 6.625));
 
 	add(entities.painting2 (7.375, 0.125));
 	//add(entities.clock1(6.40625, 3.125));
-	
+
 	add(entities.salooncabinet2(4.9375, 0.625));
 	add(entities.cabinetglass2ruined1(4.9375, 0.625));
 
@@ -106,8 +105,8 @@ add(entities.fridge2(13.875, 0.75));
 	add(entities.shelf1(11.28125, 0.167));
 	add(entities.oven(10.6875, 0.25));
 	add(entities.kitchensink1(11.65625, 0.25));
-    add(entities.kitchencabinet2(12.59375, 0.25));
-    add(entities.pan2(10.78125, 0.375)).interact = give(entities.pan2.type);
+	add(entities.kitchencabinet2(12.59375, 0.25));
+	add(entities.pan2(10.78125, 0.375)).interact = give(entities.pan2.type);
 
 
 
