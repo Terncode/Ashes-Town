@@ -33,7 +33,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	const topWall = 0;
 	const wallController = new WallController(world, map);
 		map.controllers.push(wallController);
-		//wallController.top = ;
+		//wallController.top = 3;
 
 		if (wallController.toggleWall) {
 			for (let x = 1; x < 15; x++) {
