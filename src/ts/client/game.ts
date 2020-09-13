@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, EntityFlags
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem
@@ -71,9 +71,6 @@ import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
 
-(window as any).hasFlag = hasFlag;
-(window as any).interactFlag = EntityFlags.Interactive;
-(window as any).npcFlag = EntityFlags.NPC;
 interface Minimap {
 	width: number;
 	height: number;
@@ -1055,7 +1052,7 @@ export class PonyTownGame implements Game {
 
 			this.mapEditing.update(now, clicked);
 
-			if (input.wasPressed(Key.SPACE)) {
+			if (input.wasPressed(Key.SPACE) && !this.mapEditing.isFireEntityMap) {
 				this.mapEditing.nextColor();
 			}
 

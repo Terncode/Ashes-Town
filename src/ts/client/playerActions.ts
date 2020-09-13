@@ -217,7 +217,11 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 		let entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
 		if (!shift) {
 			if (!entities.length) {
-				const entity = pickAnyEntities(game.map, rect)[0];
+				const pickedEntities = pickAnyEntities(game.map, rect);
+				let entity = pickedEntities[0];
+				if (game.editor.selectedEntities.length === 1) {
+					entity = pickedEntities[Math.max((pickedEntities.indexOf(game.editor.selectedEntities[0]!) + 1) % pickedEntities.length, 0)];
+				}
 				if (entity) {
 					entities = [entity];
 				}
