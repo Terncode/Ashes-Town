@@ -164,6 +164,13 @@ export function isFriend(entity: Entity) {
 	return (entity.playerState & EntityPlayerState.Friend) !== 0;
 }
 
+export function isNpc(entity: Entity) {
+	if (isPony(entity)) {
+		return entity.npc;
+	}
+	return false;
+}
+
 export function isInTheAir(entity: Entity) {
 	return isFlying(entity) && (entity.inTheAirDelay === undefined || entity.inTheAirDelay <= 0);
 }

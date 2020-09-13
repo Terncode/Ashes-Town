@@ -201,7 +201,11 @@ export const pony = registerMix(n('pony'),
 		base.colliders = ponyColliders;
 		base.collidersBounds = ponyCollidersBounds;
 	},
+	mixFlags(EntityFlags.Interactive),
 	mixServerFlags(ServerFlags.DoNotSave));
+
+export const npc = registerMix(n('npc'),
+	mixFlags(EntityFlags.Interactive));
 
 // triggers
 
@@ -2759,7 +2763,7 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 		mixAnimation(sprites.dogBright, 14, 16, 39, {
 			animations: [dogBrightStill, dogBrightIdle, dogBrightWalk],
 		}),
-		mixFlags(EntityFlags.Movable));
+		mixFlags(EntityFlags.Movable | EntityFlags.Interactive));
 
 	//dog dark
 	export const enum DogDarkAnimation {

@@ -416,6 +416,7 @@ export class PonyTownGame implements Game {
 		this.setScale(Math.max(1, this.scale - 1));
 	}
 	select(pony: Pony | undefined) {
+		if (pony && pony.npc) return;
 		if (this.selected === pony)
 			return;
 

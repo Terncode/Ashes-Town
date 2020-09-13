@@ -1,36 +1,19 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { sample } from 'lodash';
-import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { WallController } from '../controllers';
-import { TileType, MapType, MessageType, WallType } from '../../common/interfaces';
+import { WallController, UpdateController } from '../controllers';
+import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createSign } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
-import { setEntityName } from '../entityUtils';
-import { TRADE_ITEMS, getStateCounter, convertToClientTrade } from '../trade';
-import { sayToAll } from '../chat';
+import { point } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBig.json'), 'utf8'));
-
-function tradeInteract(_: any, client: IClient) {
-	client.openTradeInterface(
-		{ tradeItems:
-			[
-				convertToClientTrade(TRADE_ITEMS.beer1, getStateCounter(client.account, 'beer1')),
-				convertToClientTrade(TRADE_ITEMS.beer2, getStateCounter(client.account, 'beer2')),
-				convertToClientTrade(TRADE_ITEMS.whiskey, getStateCounter(client.account, 'whiskey')),
-				convertToClientTrade(TRADE_ITEMS.vodka, getStateCounter(client.account, 'vodka')),
-				convertToClientTrade(TRADE_ITEMS.evergrain, getStateCounter(client.account, 'evergrain'))
-			],
-			caps: getStateCounter(client.account, 'caps'),
-			message: 'What drink would ya like to buy?',
-	});
-}
 
 export function createSaloonMap(world: World): ServerMap {
 	const map = createServerMap('saloon', MapType.Saloon, 4, 3, TileType.None, MapUsage.Public);
@@ -43,6 +26,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
 //	add(entities.terminalOn (29.5, 43.09));
 	add(entities.poolcue (17.4375, 19.875)).interact = give(entities.poolcueheld.type);
@@ -565,43 +549,12 @@ export function createSaloonMap(world: World): ServerMap {
 	saloonRounded(15.375, 15.5);
 
 	//NPCs
-	const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.sign(x, y));
-			setEntityName(entity, '[NPC] Testing');
-		//const entityBlink = add(entities.npcShopkeeperBlink(x, y));
 
-		let delay = 5;
-		entity.interact = tradeInteract;
-
-		let boopDelay = 5;
-
-		entity.boopX = 0.25;
-		entity.boopY = -0.25;
-		entity.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'Excuse you?', 'boop', MessageType.Thinking, {}), 500);
-				boopDelay = 5;
-			}
-		};
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-
-			if (delay < 0) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
-					delay = 12;
-				} else {
-					sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
-					delay = 12;
-				}
-			}
-		};
-	};
-
-	addNPCTrader(21, 9);
+	addEntities(createNpc([
+		point(7, 5.375),
+		point(9.5, 5.375),
+		point(12, 5.375),
+	]));
 
 	//add(entities.lanternOnWall(13, 4.25));
 
@@ -706,6 +659,8 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.sparkleCola1Tall2(9.09375 + aa1, 4.25));
 
 	add(entities.trigger3x1(21.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
+
+	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

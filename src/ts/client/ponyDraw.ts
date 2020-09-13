@@ -749,7 +749,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (hasFrontNeckAccessory) {
 		drawSet(batch, neckAccessories[body], info.neckAccessory, 0, 0, WHITE);
 	}
-	
+
 
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);

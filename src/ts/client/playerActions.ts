@@ -1,5 +1,5 @@
 import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem } from '../common/utils';
-import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } from '../common/pony';
+import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, isPony } from '../common/pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
@@ -173,7 +173,10 @@ export function interact(game: PonyTownGame, shift: boolean) {
 
 	if (player) {
 		const bounds = getInteractBounds(player);
-		const entities = pickEntitiesByRect(game.map, bounds, true, false);
+		const entities = pickEntitiesByRect(game.map, bounds, false, false).filter(e => {
+			if (!isPony(e)) return true;
+			return e.npc;
+		});
 		const center = centerPoint(bounds);
 		center.x += (bounds.w / 4) * (isFacingRight(player) ? -1 : 1);
 		const entity = closestEntity(pointToWorld(center), entities);

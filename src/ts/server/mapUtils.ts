@@ -1,6 +1,6 @@
-import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, NPC } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
@@ -8,8 +8,8 @@ import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
-import { sayTo, saySystem } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
+import { sayTo, saySystem, sayToAll } from './chat';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, updateEntityState } from './entityUtils';
 import { updateAccountState } from './accountUtils';
 import { toInt, includes } from '../common/utils';
 import { holdItem } from './playerUtils';
@@ -18,6 +18,8 @@ import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { vec2 } from 'gl-matrix';
+import { encryptInfo } from './characterUtils';
+import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -716,11 +718,6 @@ export function createstableKittyXmas(waypoints: Point[]) {
 
 //stableKitty
 export function createDogBright(waypoints: Point[]) {
-	if (!waypoints.length) {
-		console.error('dog empty waypoints');
-		return [entities.dogBright(0, 0) as ServerEntity];
-	}
-
 	const createDogBrightAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.dogBright(x, y) as ServerEntity;
@@ -800,3 +797,88 @@ export function createDogBright(waypoints: Point[]) {
 	}
 }
 
+
+export function createNpc(waypoints: Point[]) {
+	const { x, y } = waypoints[0];
+	const entity = entities.pony(x, y) as NPC;
+	entity.wayPoints = waypoints;
+	entity.flags |= EntityFlags.NPC;
+	const npcSpeed = 2;
+	entity.encryptedInfoSafe = encryptInfo('IBGmYUwxUFkAxv+ETTyHRUulcnaXW2BuYzVbPi48KyMiJCQrLS5kV0lzcF+PSUJQRTpyOjR/hLIIOwgEAAAAAAbsAE/+AAcAKZPXKQpuwQp+SUpuEEpNBABMEAyEAEZQCJVzgkWzIoAbSgkY7gFRWjwHFfiCGnwh+QBf3j/g');
+	entity.options = { npc: true };
+	// setEntityName(entity, 'Npc name');
+
+	entity.interact = (_, client) => {
+		client.openTradeInterface(
+			{ tradeItems:
+				[
+					convertToClientTrade(TRADE_ITEMS.beer1, getStateCounter(client.account, 'beer1')),
+					convertToClientTrade(TRADE_ITEMS.beer2, getStateCounter(client.account, 'beer2')),
+					convertToClientTrade(TRADE_ITEMS.whiskey, getStateCounter(client.account, 'whiskey')),
+					convertToClientTrade(TRADE_ITEMS.vodka, getStateCounter(client.account, 'vodka')),
+					convertToClientTrade(TRADE_ITEMS.evergrain, getStateCounter(client.account, 'evergrain'))
+				],
+				caps: getStateCounter(client.account, 'caps'),
+				message: 'What drink would ya like to buy?',
+		});
+	};
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+	let delay = 5;
+
+	entity.serverUpdate = (_delta, now) => {
+		delay -= _delta;
+
+		if (sleepUntil > now)
+		return;
+
+		let { x, y } = waypoints[waypoint];
+
+
+		const reachedX = Math.abs(entity.x - x) < 0.2;
+		const reachedY = Math.abs(entity.y - y) < 0.2;
+
+		if (delay < 0) {
+			const rand = Math.random();
+
+
+			if (rand < 0.5) {
+				sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
+				delay = 12;
+			} else {
+				sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
+				delay = 12;
+			}
+
+		}
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(entity, 0, 0, now);
+
+			if (rand < 0.9) {
+				//updateEntityState(entity, EntityState.PonyLying);
+				sleepUntil = now + 2;
+			} else {
+				waypoint = (waypoint + 1) % waypoints.length;
+				updateEntityState(entity, EntityState.PonySitting);
+				sleepUntil = now + random(4, 6, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < entity.x ? -npcSpeed : npcSpeed);
+			const vy = reachedY ? 0 : (y < entity.y ? -npcSpeed : npcSpeed);
+
+			if (entity.vx !== vx || entity.vy !== vy) {
+				updateEntityVelocity(entity, vx, vy, now);
+				setEntityAnimation(entity, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	};
+
+	if (DEVELOPMENT) {
+		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
+	} else {
+		return [entity];
+	}
+}

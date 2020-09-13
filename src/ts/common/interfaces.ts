@@ -649,6 +649,7 @@ export interface Pony extends Entity {
 	site: SocialSite | undefined;
 	modInfo: ModInfo | undefined;
 	ex: boolean; // extended data indicator, sent in extended options
+	npc?: boolean;
 
 	// effect animations
 	zzzEffect: AnimationPlayer;
@@ -905,6 +906,8 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+
+	npc?: boolean;
 }
 
 // id, options, name, info, playerState, badName

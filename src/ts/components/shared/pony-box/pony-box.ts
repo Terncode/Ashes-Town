@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { PlayerAction, Pony, EntityPlayerState, Entity } from '../../../common/interfaces';
+import { PlayerAction, Pony, EntityPlayerState, Entity, EntityFlags } from '../../../common/interfaces';
 import { getPaletteInfo } from '../../../common/pony';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
@@ -30,6 +30,7 @@ export class PonyBox {
 	readonly addFriendIcon = faUserPlus;
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
+	readonly npcFlag = EntityFlags.NPC;
 	isIgnored = isIgnored;
 	isFriend = isFriend;
 	removingFriend = false;
