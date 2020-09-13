@@ -499,6 +499,7 @@ addStableDoor(37.5, 35);
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
+	add(entities.stableElevatorShadow(18.96875, 33.875));
 	add(entities.elevatorlamp(19.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 	add(entities.triggerHouseDoor(19.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');

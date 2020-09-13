@@ -33,7 +33,7 @@ import {
 	placeInRow, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
 } from '../mapBuildings';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'dock2.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'dock1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -2297,12 +2297,30 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider3x1(110, 36));
 	add(entities.collider3x1(110, 39));
 
-	add(entities.pierMetal(6.15625, 79.25));
+	add(entities.pierMetal(6.0625, 77.209));
 
-	pierBridge(4.40625, 75.084, true, false, world, map);
-	pierBridge(12.4375, 76.175, false, true, world, map);
+	pierBridge(4.375, 75.084, true, false, world, map);
+	pierBridge(12.40625, 76.175, false, true, world, map);
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
 	`Hop on the boat to travel to an island, that is unique to your party`));
+
+	add(entities.crate1A(10.188, 73.292));
+	add(entities.crate1B(9.094, 74.125));
+	add(entities.crate1BHigh(10.313, 73.875));
+	add(entities.crateCover4(10.188, 73.292));
+	add(entities.crateCover2Tall(10.313, 73.875));
+	add(entities.crateCover3(9.094, 74.125));
+	add(entities.crate2A(5.719, 81.125));
+	add(entities.crate2B(10.844, 73.875));
+	add(entities.crate3A(8.625, 74.792));
+	add(entities.crate1B(5.219, 80.500));
+
+	add(entities.barrel1red(4.063, 70.292));
+	add(entities.barrelburied1yellow(3.531, 71.833));
+	add(entities.barrel1blueTall(4.125, 70.292));
+	add(entities.barrel1khaki(2.938, 70.458));
+	add(entities.barrel1khaki(13.844, 66.375));
+	add(entities.barrel1red(14.531, 65.917));
 
 	const oldPier = false;
 	if (oldPier) {
@@ -3049,7 +3067,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree7(1.4375, 46, 0));
 	addEntities(entities.tree4(29.34, 66.25, 1));
 	addEntities(entities.tree4(25.59, 84.79, 2));
-	addEntities(entities.pine4(11.15625, 74.75, 0));
+	addEntities(entities.pine4(10.625, 74, 0));
 	add(entities.tree2(7.40625, 74.5));
 	add(entities.tree3(14.75, 68));
 	addEntities(entities.pine4(10.81, 99.63, 0));
@@ -3841,7 +3859,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addEntities(entities.pine4(55.63, 133.92, 0));
 	addEntities(entities.pine4(50.31, 152.83, 0));
 	addEntities(entities.pine4(62.31, 143.92, 0));
-	addEntities(entities.pine4(98.50, 139.08, 0));
+	addEntities(entities.pine4(98.03125, 138, 0));
 	addEntities(entities.pine4(64.19, 149.00, 0));
 	addEntities(entities.pine3(57.00, 127.75, 0));
 	addEntities(entities.pine3(62.31, 151.17, 0));
@@ -3857,7 +3875,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	// pumpkin field
 	addEntities(entities.pine5(93.31, 128.58, 0));
-	addEntities(entities.pine5(100.00, 137.75, 0));
+	addEntities(entities.pine5(100.90625, 135.292, 0));
 
 	//addWoodenFence(76, 125, 13); // top
 	//addWoodenFence(76, 125, 2, false, true); // left 1
@@ -4024,7 +4042,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.ammobox1556yellowTall(50.5, 133.5));
 
 
-	const boxOfGunsRaiders = add(entities.boxGuns(47.125, 141.2));
+	const boxOfGunsRaiders = add(entities.boxGuns(47.125, 140.875));
 	setEntityName(boxOfGunsRaiders, 'Box of guns!');
 	const boxOfMeleeRaiders = add(entities.boxMelee(47.9, 141.8));
 	setEntityName(boxOfMeleeRaiders, 'Box of melee weapons!');
@@ -5171,6 +5189,12 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeatBars(89.6875, 149.959));
 	add(entities.benchSeatH(90.0625, 149.542));
 	add(entities.benchBackH(89.5625, 152.417));
+
+	add(entities.crate1A(98.656, 140.042));
+	add(entities.crate1AHigh(98.469, 140.500));
+	add(entities.crate2B(99.188, 140.708));
+	add(entities.crateCover3Tall(98.469, 140.500));
+	add(entities.crate1B(98.063, 141.042));
 
 
 	add(entities.mmWallLeft(146.41, 15));

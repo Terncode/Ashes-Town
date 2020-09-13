@@ -1026,7 +1026,7 @@ export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, 
 export const alienBlaster = collectable(n('alien-blaster'), sprites.weprang_alienblaster, 0, mixPickable(17, 44));
 export const enegryRifle = collectable(n('energy-rifle'), sprites.weprang_energyrifle, 0, mixPickable(18, 44));
 
-export const boxGuns = doodad(n('box-guns'), sprites.box_ranged2, 16, 32, 0,
+export const boxGuns = doodad(n('box-guns'), sprites.box_ranged2, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveGuns));
 
@@ -1203,7 +1203,7 @@ export const chemlightYellow = doodad(n('chemlightYellow'), sprites.chemlight_ye
 	mixLight(0xffd700fa, -7, 0, 150, 150));
 
 
-export const boxMelee = doodad(n('box-melee'), sprites.box_melee2, 16, 32, 0,
+export const boxMelee = doodad(n('box-melee'), sprites.box_melee2, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveMelee));
 
@@ -4805,7 +4805,7 @@ export const tools = [
 
 export const candies1Types = [candyCane1, candyCane2, cookie, cookiePony].map(e => e.type);
 export const candies2Types = [cookie, cookiePony].map(e => e.type);
-export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 32, 0,
+export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveMisc));
 
@@ -6059,9 +6059,15 @@ export const clothesrack1 = doodad(n('clothesrack1'), sprites.misc4_clothesrack,
 	export const crateCover2 = doodad(n('crateCover2'), sprites.crate_coverBig, 16, 45, 1, mixOrder(1));
 	export const crateCover3 = doodad(n('crateCover3'), sprites.crate_coverBig, 16, 45, 2, mixOrder(1));
 	export const crateCover4 = doodad(n('crateCover4'), sprites.crate_coverBig, 16, 45, 3, mixOrder(1));
+	export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverBig, 16, 45 + 35, 0, mixOrder(1));
+	export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 45 + 35, 1, mixOrder(1));
+	export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 45 + 35, 2, mixOrder(1));
+	export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 45 + 35, 3, mixOrder(1));
 
 	export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 	export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+
+	export const stableElevatorShadow = doodad(n('stableElevatorShadow'), sprites.stable_elevator_shadow, 0, 49, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file

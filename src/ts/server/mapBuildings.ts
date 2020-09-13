@@ -374,8 +374,10 @@ export const tent1brownshort = (x: number, y: number, world: World, map: ServerM
 		add(entities.pierAnchor(x + 0.1875, y + 6.125));
 		add(entities.pierAnchor(x + 2.4375, y + 6.125));
 
-		add(entities.pierLeft(x - 0.0625, y + 2.792));
-		add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.792));
+		add(entities.pierLeft(x - 0.0625, y + 1.25));
+		add(entities.pierRight(x + 15.5625 - 12.4375, y + 1.25));
+		add(entities.pierLeft(x - 0.0625, y + 2.75));
+		add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.75));
 	
 		add(entities.collider1x3nofly(x - 0.90625, y + 0.375));
 		add(entities.collider1x3nofly(x - 0.90625, y + 3));

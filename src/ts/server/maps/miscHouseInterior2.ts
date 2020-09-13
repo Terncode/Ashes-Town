@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { WallController } from '../controllers';
+import { WallController, LightController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -19,6 +19,9 @@ export function createHouseInterior2(world: World): ServerMap {
 
 	deserializeMap(map, mapData);
 	map.spawns.set('mischouseinterior2', rect(7.25, 12, 1.5, 1));
+
+	map.controllers.push(new LightController(world, map));
+	map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.fridge2(6.9375, 3.75));

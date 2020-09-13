@@ -734,6 +734,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(35.5, 4));
 	add(entities.stableWallNoCover(38.5, 4));
 	add(entities.stableElevatorOpen(41.5, 4));
+	add(entities.stableElevatorShadow(40.96875, 3.875));
 	add(entities.stableWallNoCover(43.5, 4));
 	add(entities.stableWallSide(25.00, 4.042));
 	add(entities.stableWallSide(25.00, 6.75));
@@ -1262,6 +1263,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
+	add(entities.stableElevatorShadow(26.96875, 31.875));
 	add(entities.elevatorlamp(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');

@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
 import { createServerMap, setTile, MapData, saveMap } from '../serverMap';
-import { WallController } from '../controllers';
+import { WallController, LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { getTile } from '../../common/worldMap';
 import { tileHeight } from '../../common/constants';
@@ -35,6 +35,9 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	map.flags |= MapFlags.EditableWalls | MapFlags.EditableEntities | MapFlags.EditableTiles;
 	//map.editableArea = rect(0, 76 / tileHeight, map.width, map.height);
 	map.editableArea = rect(0, 76 / tileHeight, map.width - 0.75, map.height - 3.15)
+
+	map.controllers.push(new LightController(world, map));
+	map.controllers.push(new UpdateController(map));
 
 	const topWall = 3;
 	const windowY = 76 / tileHeight;

@@ -1,5 +1,5 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, pickEntityAroundPoint } from '../../common/worldMap';
-import { bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain } from '../../common/entities';
+import { tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain } from '../../common/entities';
 import { sampleSize, random, clamp, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, Point } from '../../common/interfaces';
@@ -23,6 +23,9 @@ const doNotSpawnRainDropletsOn = [
 	raindrop.type,
 	tower4overlay.type,
 	bench1.type,
+	tent3top.type,
+	tent2bottom.type,
+	campfireOn.type,
 ];
 
 export class RainHandler implements WeatherHandler {

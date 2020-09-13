@@ -650,6 +650,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 	switch (message) {
 		case 'banhammer': saySystem(client, 'Banhammer'); holdItem(client.pony, getEntityType('banhammer')); break;
 		case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
+		case 'sprtbot': saySystem(client, 'Beep-boop'); holdItem(client.pony, getEntityType('spritebotAdmin')); break;
 		default: throw new UserError('invalid parameter');
 	}
 }),
