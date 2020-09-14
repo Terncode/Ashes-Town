@@ -17,7 +17,6 @@ import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
-import { vec2 } from 'gl-matrix';
 import { encryptInfo } from './characterUtils';
 import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 
@@ -333,38 +332,7 @@ export function createBunny(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createBunnyAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createBunnyAt(0)];
-	}
+	return [createBunnyAt(0)];
 }
 
 export function createBloatSprite(waypoints: Point[]) {
@@ -413,38 +381,7 @@ export function createBloatSprite(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createBloatSpriteAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createBloatSpriteAt(0)];
-	}
+	return [createBloatSpriteAt(0)];
 }
 
 export function createRadroach(waypoints: Point[]) {
@@ -501,38 +438,7 @@ export function createRadroach(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createRadroachAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createRadroachAt(0)];
-	}
+	return [createRadroachAt(0)];
 }
 
 
@@ -592,38 +498,7 @@ export function createstableKitty(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createstableKittyAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createstableKittyAt(0)];
-	}
+	return [createstableKittyAt(0)];
 }
 
 //stableKittyxmas
@@ -640,7 +515,6 @@ export function createstableKittyXmas(waypoints: Point[]) {
 		const stableKittySpeedWalk = 1;
 //		const stableKittySpeedRun = 2;
 
-//decerase chances for kitty to start walking and increase for it to start idle animation
 //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
 		let sleepUntil = 0;
@@ -682,38 +556,7 @@ export function createstableKittyXmas(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createstableKittyAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createstableKittyAt(0)];
-	}
+	return [createstableKittyAt(0)];
 }
 
 //stableKitty
@@ -763,38 +606,7 @@ export function createDogBright(waypoints: Point[]) {
 		return entity;
 	};
 
-	if (false && DEVELOPMENT && waypoints.length) {
-		const step = 0.15;
-		const routePoles: ServerEntity[] = [];
-		const vecTo = function(from: Point, to: Point): vec2 {
-			return vec2.fromValues(to.x - from.x, to.y - from.y);
-		};
-		const connectPoints = function(fromIndex: number, toIndex: number) {
-			const from = waypoints[fromIndex];
-			const to = waypoints[toIndex];
-			const name = `(${from.x} ; ${from.y}) ${fromIndex} -> ${toIndex} (${to.x} : ${to.y})`;
-			routePoles.push(setEntityName(entities.routePole(from.x, from.y), name));
-			const vec = vecTo(from, to);
-			const normalized = vec2.create();
-			vec2.normalize(normalized, vec);
-			vec2.scale(normalized, normalized, step);
-			while (vec2.length(vec) > step * 1.5) {
-				vec2.subtract(vec, vec, normalized);
-				const interim = vec2.fromValues(from.x, from.y);
-				vec2.add(interim, interim, vec);
-				routePoles.push(setEntityName(entities.routePole(interim[0], interim[1]), name));
-			}
-		};
-		const bunnies: ServerEntity[] = [];
-		for (let i = 0; i < waypoints.length - 1; ++i) {
-			connectPoints(i, i + 1);
-			bunnies.push(createDogBrightAt(i));
-		}
-		connectPoints(waypoints.length - 1, 0);
-		return [...bunnies, ...routePoles];
-	} else {
-		return [createDogBrightAt(0)];
-	}
+	return [createDogBrightAt(0)];
 }
 
 
@@ -876,9 +688,5 @@ export function createNpc(waypoints: Point[]) {
 		}
 	};
 
-	if (DEVELOPMENT) {
-		return [entity, ...waypoints.map(({ x, y }) => entities.routePole(x, y))];
-	} else {
-		return [entity];
-	}
+	return [entity];
 }
