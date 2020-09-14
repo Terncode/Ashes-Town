@@ -294,7 +294,7 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Ori / MM Lead',
-				title: 'Added the ability to sprint',
+				title: 'Added the ability to sprint and provided us with the base code for pony npcs',
 			},
 		],
 	},
