@@ -54,6 +54,9 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	if (options.npc && info) {
 		const pony = createPonyEntity(game, id, options, name, info ? bitmask(info, PONY_INFO_KEY) : '', state) as Pony;
 		pony.npc = options.npc;
+		if (options.npcInteract) {
+			pony.npcInteract = options.npcInteract;
+		}
 		const anEntity = createAnEntity(type, id, x, y, options, game.paletteManager, game);
 		Object.assign(pony, anEntity);
 		entity = pony;
@@ -86,6 +89,9 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
 		}
+	}
+	if (options.npc) {
+		entity.npc = options.npc;
 	}
 
 	if (action !== undefined) {

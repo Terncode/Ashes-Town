@@ -2072,7 +2072,7 @@ export function createMainMap(world: World): ServerMap {
 		const entity = add(entities.npcShopkeeper(x, y)) as NPC;
 		setEntityName(entity, 'Trader');
 		entity.encryptedInfoSafe = encryptInfo('IAR1RQD+AACxXx9CJBZ7AJUAIAAMyEZABPwADAANQAOCAYIBBFAEAA==');
-		entity.options = { npc : true };
+		entity.options = { npc: true, npcInteract: true };
 
 		const entityBlink = add(entities.npcShopkeeperBlink(x, y));
 
@@ -2124,7 +2124,8 @@ export function createMainMap(world: World): ServerMap {
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
-			setEntityName(entity, 'Good boy');
+		setEntityName(entity, 'Good boy');
+		entity.options = { npc: true };
 
 		let delayBark = 4;
 		let headDelay = 4;

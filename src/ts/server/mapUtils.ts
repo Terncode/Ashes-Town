@@ -617,7 +617,7 @@ export function createNpc(waypoints: Point[]) {
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
 	entity.encryptedInfoSafe = encryptInfo('IBGmYUwxUFkAxv+ETTyHRUulcnaXW2BuYzVbPi48KyMiJCQrLS5kV0lzcF+PSUJQRTpyOjR/hLIIOwgEAAAAAAbsAE/+AAcAKZPXKQpuwQp+SUpuEEpNBABMEAyEAEZQCJVzgkWzIoAbSgkY7gFRWjwHFfiCGnwh+QBf3j/g');
-	entity.options = { npc: true };
+	entity.options = { npc: true, npcInteract: true };
 	setEntityName(entity, 'Bartender');
 
 	entity.interact = (_, client) => {

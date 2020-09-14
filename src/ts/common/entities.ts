@@ -12,7 +12,7 @@ import {
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
-	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable } from './mixins';
+	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds } from './mixins';
 import { times, repeat, flatten, hasFlag } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
@@ -2576,7 +2576,9 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 
 export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-16, -36, 32, 60, 3));
+	mixInteract(-16, -36, 32, 60, 3),
+	mixHardcodeChatBounds(-20, -40, 40, 50),
+	);
 
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 

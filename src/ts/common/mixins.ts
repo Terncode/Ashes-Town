@@ -249,6 +249,14 @@ export function mixInteract(x: number, y: number, w: number, h: number, interact
 	};
 }
 
+export function mixHardcodeChatBounds(x: number, y: number, w: number, h: number): MixinEntity {
+	return base => {
+		if (!SERVER) {
+			base.chatBounds = rect(x, y, w, h);
+		}
+	};
+}
+
 export function mixInteractAt(interactRange?: number): MixinEntity {
 	return base => {
 		base.flags |= EntityFlags.Interactive;
