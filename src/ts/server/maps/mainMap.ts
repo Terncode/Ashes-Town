@@ -2124,7 +2124,7 @@ export function createMainMap(world: World): ServerMap {
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
-			setEntityName(entity, '[NPC] Barker');
+			setEntityName(entity, 'Good boy');
 
 		let delayBark = 4;
 		let headDelay = 4;

@@ -498,7 +498,7 @@ add(entities.caveSW (61, 17));
 //Overmare
 
 const addNPCTrader = (x: number, y: number) => {
-	const entity = add(createSign(x, y, '[NPC] Trader', CHEATER, entities.npcShopkeeper));
+	const entity = add(createSign(x, y, 'Trader', CHEATER, entities.npcShopkeeper));
 	//const entity = add(entities.npcShopkeeper(x, y));
 	let delay = 5;
 	entity.interact = tradeInteract;
