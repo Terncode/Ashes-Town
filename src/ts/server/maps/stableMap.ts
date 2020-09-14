@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { random } from 'lodash';
-import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, pickConfetti } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
@@ -15,6 +15,7 @@ import { createHoverVoid } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
+import { encryptInfo } from '../characterUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -199,8 +200,10 @@ addStableDoor(37.5, 35);
 
 //Overmare
 	const addOvermare = (x: number, y: number) => {
-		const entity = add(entities.npcOvermare(x, y));
+		const entity = add(entities.npcOvermare(x, y) as NPC);
 		setEntityName(entity, 'Overmare');
+		entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+		entity.options = { npc : true };
 		const entityBlink = add(entities.npcOvermareBlink(x, y));
 		add(entities.npcShadow(x, y));
 
