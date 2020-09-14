@@ -200,7 +200,7 @@ addStableDoor(37.5, 35);
 //Overmare
 	const addOvermare = (x: number, y: number) => {
 		const entity = add(entities.npcOvermare(x, y));
-			setEntityName(entity, '[NPC] Overmare');
+		setEntityName(entity, 'Overmare');
 		const entityBlink = add(entities.npcOvermareBlink(x, y));
 		add(entities.npcShadow(x, y));
 

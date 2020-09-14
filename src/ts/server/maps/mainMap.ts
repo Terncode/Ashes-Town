@@ -2070,7 +2070,7 @@ export function createMainMap(world: World): ServerMap {
 	//NPCs
 	const addNPCTrader = (x: number, y: number) => {
 		const entity = add(entities.npcShopkeeper(x, y)) as NPC;
-		setEntityName(entity, '[NPC] Trader');
+		setEntityName(entity, 'Trader');
 		entity.encryptedInfoSafe = encryptInfo('IAR1RQD+AACxXx9CJBZ7AJUAIAAMyEZABPwADAANQAOCAYIBBFAEAA==');
 		entity.options = { npc : true };
 
