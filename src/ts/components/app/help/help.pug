@@ -207,6 +207,7 @@ h1(focusTitle) Help
 					b expression
 					.pl-2.mb-1.
 						Use keys from #[kbd-key(title="Num 1") Num 1] to #[kbd-key(title="Num 9") Num 9] to change eye direction.
+						#[br]
 						Use #[kbd-key(title="Num *") Num *] to toggle tears.
 						#[br]
 						Use #[kbd-key(title="Num /") Num /] to toggle crying.
@@ -247,6 +248,16 @@ h1(focusTitle) Help
 					#[kbd-key(title="P key") P] and #[kbd-key(title="O key") O]
 					or #[kbd-key.gamepad.gamepad-yellow(title="Gamepad Y button") Y]
 				li.
+					#[b undo map edit] - #[kbd-key(title="Z key") Z]
+				li.
+					#[b redo map edit] - #[kbd-key(title="Y key") Y]
+				li.
+					#[b toggle floor (shovel) tool] - #[kbd-key(title="Q key") Q]
+				li.
+					#[b toggle place (hammer) tool] - #[kbd-key(title="F key") F]
+					#[.pl-2.mb-1 Hold #[kbd-key(title="Shift") shift] to clone objects.]
+					#[.pl-2.mb-1 Hold #[kbd-key(title="Crtl") ctrl] to move objects.]
+				li.
 					#[b hide all text] -
 					#[kbd-key(title="F2 key") F2]
 				li.
@@ -259,10 +270,10 @@ h1(focusTitle) Help
 					#[b show colliders] -
 					#[kbd-key(title="F8 key") F8]
 				li.
-					#[b disable tap-to-look] -
+					#[b enable/disable double click/tap to look] -
 					#[kbd-key(title="F9 key") F9]
 				li.
-					#[b change brightness] -
+					#[b enable/disable brighter darkness] -
 					#[kbd-key(title="F10 key") F10]
 				li
 					| #[b fullscreen] - 
