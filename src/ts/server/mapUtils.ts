@@ -806,7 +806,7 @@ export function createNpc(waypoints: Point[]) {
 	const npcSpeed = 2;
 	entity.encryptedInfoSafe = encryptInfo('IBGmYUwxUFkAxv+ETTyHRUulcnaXW2BuYzVbPi48KyMiJCQrLS5kV0lzcF+PSUJQRTpyOjR/hLIIOwgEAAAAAAbsAE/+AAcAKZPXKQpuwQp+SUpuEEpNBABMEAyEAEZQCJVzgkWzIoAbSgkY7gFRWjwHFfiCGnwh+QBf3j/g');
 	entity.options = { npc: true };
-	// setEntityName(entity, 'Npc name');
+	setEntityName(entity, 'Npc name');
 
 	entity.interact = (_, client) => {
 		client.openTradeInterface(

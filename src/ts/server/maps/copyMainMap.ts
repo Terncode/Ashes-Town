@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright,
 } from '../mapUtils';
 import {
-	cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, 
+	cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -112,7 +112,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}
 
-	
+
 
 	function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
@@ -152,7 +152,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		let postmortemtime = 9999;
 		let safe = true;
 		let respawntime = 0;
-	
+
 		trigger.trigger = () => {
 			if (safe && beepDelay < 0) {
 				setEntityAnimation(landmine, landmineAnimation.landbeep);
@@ -164,7 +164,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				beepDelay = 5;
 			}
 		};
-	
+
 		landmine.serverUpdate = delta => {
 			exploding -= delta;
 			beepDelay -= delta;
@@ -198,7 +198,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				respawntime = 9999;
 			}
 		};
-		
+
 	};
 	addLandmine(40, 36);
 	add(createSignWithText(40.125, 34, 'Landmine', `Respawns in ~35 seconds after explosion`, entities.signDebug));
@@ -1417,7 +1417,7 @@ add(entities.terminal2wall(61, 39));
 		point(132.34, 9.88),
 	]));
 
-	
+
 	addEntities(createDogBright([
 		point(21, 55),
 		point(23, 55),
@@ -1468,10 +1468,10 @@ add(entities.terminal2wall(61, 39));
 
 	add(entities.kuler(19, 59));
 
-	add(entities.katushka(22, 63));	
+	add(entities.katushka(22, 63));
 
 	tent1brownshort(19, 15, world, map);
-	
+
 
 	const lamppostLeft = (x: number, y: number) => {
 	add(entities.lamppostPole(x, y));
@@ -2124,13 +2124,13 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 		add(entities.pierPier(x - 0.0625, y + 6.125));
 		add(entities.pierWake(x + 0.25, y + 6.125));
 		add(entities.pierWake(x + 2.90625, y + 6.125));
-		
+
 		}
 	}
 
 	pierBridge(14.40625, 83.375, true);
 	pierBridge(22.4375, 83.375, false);
-	
+
 	add(entities.towerlamp(95.59375, 51.084));
 
 	return map;

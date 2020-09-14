@@ -164,11 +164,8 @@ export function isFriend(entity: Entity) {
 	return (entity.playerState & EntityPlayerState.Friend) !== 0;
 }
 
-export function isNpc(entity: Entity) {
-	if (isPony(entity)) {
-		return entity.npc;
-	}
-	return false;
+export function isNpc(entity: Pony) {
+	return entity.npc;
 }
 
 export function isInTheAir(entity: Entity) {

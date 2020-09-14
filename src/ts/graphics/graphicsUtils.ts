@@ -17,7 +17,7 @@ import { multiplyColor, colorToCSS } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { sortEntities, isHidden, isFriend } from '../common/entityUtils';
+import { sortEntities, isHidden, isFriend, isNpc } from '../common/entityUtils';
 
 const baloonTaper = [
 	{ w: 1, y: 2 },
@@ -416,7 +416,7 @@ export function drawNames(
 			if (chatBounds !== undefined && bounds !== undefined && contains(e.x, e.y, bounds, hover)) {
 				const { x, y } = worldToScreen(camera, e);
 				const nameOffset = nameOffsetBase - getChatHeight(e);
-				const tag = (isHidden(e) && drawHidden) ? 'hidden' : e.tag;
+				const tag = (isHidden(e) && drawHidden) ? 'hidden' : isNpc(e as Pony) ? 'npc' : e.tag;
 				const flags = DrawNameFlags.None |
 					(isPartyMember(e, party) ? DrawNameFlags.Party : 0) |
 					(isFriend(e) ? DrawNameFlags.Friend : 0);

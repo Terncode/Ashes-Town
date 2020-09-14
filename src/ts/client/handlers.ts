@@ -4,13 +4,13 @@ import { decodeString } from 'ag-sockets/dist/utf8';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
-	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo,
+	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden,} from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden} from '../common/entityUtils';
 import {
 	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
@@ -49,8 +49,17 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		name, filterName, info, crc = 0, action // , expression
 	} = update;
 
+	let entity: Entity | Pony;
 	const filteredName = filterEntityName(game, name, filterName);
-	const entity = createEntityOrPony(game, type, id, x, y, options, crc, filteredName, info, state);
+	if (options.npc && info) {
+		const pony = createPonyEntity(game, id, options, name, info ? bitmask(info, PONY_INFO_KEY) : '', state) as Pony;
+		pony.npc = options.npc;
+		const anEntity = createAnEntity(type, id, x, y, options, game.paletteManager, game);
+		Object.assign(pony, anEntity);
+		entity = pony;
+	} else {
+		entity = createEntityOrPony(game, type, id, x, y, options, crc, filteredName, info, state);
+	}
 
 	entity.id = id;
 	entity.x = x;
@@ -63,7 +72,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 
 	if (isPony(entity)) {
 		if (id === game.playerId) {
-			game.apply(() => setupPlayer(game, entity));
+			game.apply(() => setupPlayer(game, entity as Pony));
 		}
 
 		if (isSelected(game, id)) {

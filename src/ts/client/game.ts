@@ -41,7 +41,7 @@ import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
 	isPonyLying, isPonySitting, setPonyState, getInteractBounds, isFacingRight,
-	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk
+	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk, isNpc
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
@@ -416,7 +416,6 @@ export class PonyTownGame implements Game {
 		this.setScale(Math.max(1, this.scale - 1));
 	}
 	select(pony: Pony | undefined) {
-		if (pony && pony.npc) return;
 		if (this.selected === pony)
 			return;
 
@@ -430,7 +429,7 @@ export class PonyTownGame implements Game {
 
 			this.selected = pony;
 
-			if (pony && !pony.info && !pony.palettePonyInfo) {
+			if (pony && !pony.info && !pony.palettePonyInfo && !isNpc(pony as Pony)) {
 				this.send(server => server.select(pony.id, SelectFlags.FetchEx | SelectFlags.FetchInfo));
 			} else {
 				this.sendSelected();
@@ -444,6 +443,8 @@ export class PonyTownGame implements Game {
 	private sendSelected = debounce(() => {
 		const pony = this.selected;
 		const id = pony ? pony.id : 0;
+		if (pony && isNpc(pony))
+			return;
 		const fetchEx = !!pony && !hasExtendedInfo(pony);
 		this.send(server => server.select(id, fetchEx ? SelectFlags.FetchEx : SelectFlags.None));
 	}, 300);

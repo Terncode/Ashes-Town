@@ -12,6 +12,7 @@ const tags: { [key: string]: CharacterTag; } = {
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
 	'sup3': { ...placeholder, name: 'supporter', className: 'sup3', color: WHITE },
 	'hidden': { ...placeholder, name: 'hidden', className: 'hidden', color: ANNOUNCEMENT_COLOR },
+	'npc': { ...placeholder, name: 'npc', className: 'npc', color: ANNOUNCEMENT_COLOR },
 };
 
 Object.keys(tags).forEach(id => {

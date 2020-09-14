@@ -14,7 +14,7 @@ import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	boopLight, createBoxOfLanterns
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation, animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation, ShopkeeperAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
@@ -32,6 +32,7 @@ import { TRADE_ITEMS, getStateCounter } from '../trade';
 import {
 	placeInRow, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
 } from '../mapBuildings';
+import { encryptInfo } from '../characterUtils';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'dock1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -2068,8 +2069,11 @@ export function createMainMap(world: World): ServerMap {
 
 	//NPCs
 	const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.npcShopkeeper(x, y));
-			setEntityName(entity, '[NPC] Trader');
+		const entity = add(entities.npcShopkeeper(x, y)) as NPC;
+		setEntityName(entity, '[NPC] Trader');
+		entity.encryptedInfoSafe = encryptInfo('IAR1RQD+AACxXx9CJBZ7AJUAIAAMyEZABPwADAANQAOCAYIBBFAEAA==');
+		entity.options = { npc : true };
+
 		const entityBlink = add(entities.npcShopkeeperBlink(x, y));
 
 		let delay = 5;

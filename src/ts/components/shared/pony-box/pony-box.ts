@@ -10,8 +10,10 @@ import {
 import { DAY } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
-import { isIgnored, isHidden, isFriend } from '../../../common/entityUtils';
+import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds } from '../../../common/entityUtils';
 import { setFlag } from '../../../common/utils';
+import { pickEntitiesByRect } from '../../../common/worldMap';
+import { interact } from '../../../client/playerActions';
 
 @Component({
 	selector: 'pony-box',
@@ -30,10 +32,15 @@ export class PonyBox {
 	readonly addFriendIcon = faUserPlus;
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
+	readonly shopIcon = faGift;
 	readonly npcFlag = EntityFlags.NPC;
 	isIgnored = isIgnored;
 	isFriend = isFriend;
+	isNpc = isNpc;
 	removingFriend = false;
+	private dateNow = Date.now();
+	private lastCheck = false;
+	playerLastPos: {x: number, y: number, canShow: boolean} = {x: -1, y: -1, canShow: false};
 	@Input() pony?: Pony;
 	@Output() sendMessage = new EventEmitter<Entity>();
 	constructor(private model: Model, private game: PonyTownGame) {
@@ -107,6 +114,22 @@ export class PonyBox {
 	}
 	get isInvitedToSupporterServers() {
 		return false;
+	}
+	get canShowShopIcon() {
+		const player = this.game.player;
+		if (!player) return false;
+		const now = Date.now();
+
+		if (this.dateNow + 500 < now) {
+			const bounds = getInteractBounds(player);
+			const npc = pickEntitiesByRect(this.game.map, bounds, false, false).find(e => e === this.pony);
+			this.dateNow = now;
+			this.lastCheck = !!npc;
+		}
+		return this.lastCheck;
+	}
+	interact() {
+		interact(this.game, false);
 	}
 	inviteToSupporterServers() {
 		this.playerAction(PlayerAction.InviteToSupporterServers);

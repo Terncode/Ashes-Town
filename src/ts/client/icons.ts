@@ -140,7 +140,7 @@ import {
 	faLinux,
 	faAmilia,
 	faYandexInternational,
-	faDiscord
+	faDiscord,
 } from '../generated/fa-icons';
 
 export {
