@@ -126,11 +126,6 @@ const actionActions = [
 	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
-const actionCommandActions = [
-	commandButtonAction('/removecampfire', '🔥'),
-	commandButtonAction('/listinventory', '💎'),
-];
-
 const houseActions = [
 	actionButtonAction('undo', 'Undo'),
 	actionButtonAction('redo', 'Redo'),
@@ -180,6 +175,8 @@ const commandActions = [
 	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
 	commandButtonAction('/drink', '🍺'),
+	commandButtonAction('/removecampfire', '🔥'),
+	commandButtonAction('/listinventory', '💎'),
 ];
 
 const additionalActionsActions = [
@@ -199,11 +196,11 @@ function getHouseCommands(command: string) {
 }
 
 function getCommandAction(command: string) {
-	return commandActions.find(a => a.command === command) || actionCommandActions.find(a => a.command === command);
+	return commandActions.find(a => a.command === command);
 }
 
 export function createButtionActionActions() {
-	return [...actionActions, ...additionalActionsActions, ...actionCommandActions];
+	return [...actionActions, ...additionalActionsActions];
 }
 
 export function createButtionHouseActions() {
@@ -558,7 +555,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 						state.draw && getDrawFuncByName(state.draw)(batch);
 						batch.drawSprite(sprites.drinks_whiskey1.color, WHITE, palette, 4, 2);
 					});
-					context.fillStyle = ACTION_ACTION_BG;
+					context.fillStyle = ACTION_COMMAND_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
 					context.scale(scale, scale);
 					context.drawImage(buffer, 0, 0);
