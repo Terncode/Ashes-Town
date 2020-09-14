@@ -22,7 +22,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import { getEntityTypeName } from '../common/entities';
+import { getEntityTypeName, changeTileTool, placeEntitiesTool } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -538,6 +538,22 @@ export class PonyTownGame implements Game {
 					this.settings.browser.brightNight = !this.settings.browser.brightNight;
 					this.settings.saveBrowserSettings(this.settings.browser);
 					this.showSystemMessage((this.settings.browser.brightNight ? 'Enabled' : 'Disabled') + ' brighter darkness');
+				}
+			});
+			this.input.onReleased(Key.KEY_Q, () => {
+				if (this.player!.hold !== changeTileTool.type) {
+					this.send(server => server.action(Action.SwitchToTileTool));
+					this.showSystemMessage('Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type');
+				} else {
+					this.send(server => server.action(Action.Drop));
+				}
+			});
+			this.input.onReleased(Key.KEY_F, () => {
+				if (this.player!.hold !== placeEntitiesTool.type) {
+					this.send(server => server.action(Action.SwitchToPlaceTool));
+					this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+				} else {
+					this.send(server => server.action(Action.Drop));
 			[
 				Key.KEY_1, Key.KEY_2, Key.KEY_3, Key.KEY_4, Key.KEY_5, Key.KEY_6,
 				Key.KEY_7, Key.KEY_8, Key.KEY_9, Key.KEY_0, Key.DASH, Key.EQUALS,
@@ -741,7 +757,7 @@ export class PonyTownGame implements Game {
 					}
 				});
 				this.input.onPressed(Key.KEY_L, () => this.player && setHeadAnimation(this.player, nom));
-				this.input.onReleased(Key.KEY_Q, () => this.send(server => server.leave()));
+				//this.input.onReleased(Key.KEY_Q, () => this.send(server => server.leave()));
 				this.input.onReleased(Key.KEY_T, () => this.toggleDisableLighting());
 				this.input.onReleased(Key.KEY_U, () => {
 					if (this.player) {
