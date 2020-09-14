@@ -4769,7 +4769,7 @@ export const vendingItems = [
 export const tools = [
 	{
 		type: placeEntitiesTool.type,
-		text: 'Hammer: place object',
+		text: 'Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
 		textMobile: 'It\'s hammer'
 	},
 	{
@@ -4779,21 +4779,21 @@ export const tools = [
 	},
 	{
 		type: moveEntitiesTool.type,
-		text: 'Crowbar: move object Press [esc] to cancel',
+		text: 'Crowbar: move object',
 		textMobile: undefined
 	},
 	{
 		type: cloneEntitiesTool.type,
-		text: 'Wand: clone object',
+		text: 'Wand: clone object\nPress [spacebar] when cloning to switch colors',
 		textMobile: undefined
 	},
 	{
 		type: removeEntitiesTool.type,
-		text: 'Broom: remove object\nHold [shift] to clone objects',
+		text: 'Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects',
 		textMobile: undefined },
 	{
 		type: changeTileTool.type,
-		text: 'Shovel: change floor\nUse [mouse wheel] to switch floor type',
+		text: 'Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type',
 		textMobile: undefined },
 	{
 		type: changeWallsTool.type,
