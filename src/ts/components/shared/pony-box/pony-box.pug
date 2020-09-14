@@ -62,7 +62,7 @@
 					fa-icon([icon]="leaderIcon")
 			mod-box(*ngIf="isMod" [pony]="pony")
 		.pony-box-buttons-box(*ngIf="isNpc(pony)")
-			button.btn.btn-xs.btn-default(*ngIf="canShowShopIcon" (click)="interact()" tooltip="Interact with NPC")
+			button.btn.btn-xs.btn-default( *ngIf="pony.npcInteract" [ngClass]="canShowShopIcon ? '' : 'pony-box-shop-icon-disabled'" (click)="interact()" tooltip="Interact with NPC")
 				fa-icon([icon]="shopIcon")
 	
 	portrait-box.pony-box-avatar([pony]="paletteInfo")

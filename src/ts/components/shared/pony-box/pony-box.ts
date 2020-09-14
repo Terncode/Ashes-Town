@@ -10,7 +10,7 @@ import {
 import { DAY } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
-import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds } from '../../../common/entityUtils';
+import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
 import { interact } from '../../../client/playerActions';
@@ -115,6 +115,9 @@ export class PonyBox {
 	get isInvitedToSupporterServers() {
 		return false;
 	}
+	inviteToSupporterServers() {
+		this.playerAction(PlayerAction.InviteToSupporterServers);
+	}
 	get canShowShopIcon() {
 		const player = this.game.player;
 		if (!player) return false;
@@ -123,15 +126,17 @@ export class PonyBox {
 		if (this.dateNow + 500 < now) {
 			const bounds = getInteractBounds(player);
 			const npc = pickEntitiesByRect(this.game.map, bounds, false, false).find(e => e === this.pony);
+
 			this.dateNow = now;
-			this.lastCheck = !!npc;
+			this.lastCheck = !!npc && entityInRange(npc, player);
 		}
 		return this.lastCheck;
 	}
 	interact() {
-		interact(this.game, false);
-	}
-	inviteToSupporterServers() {
-		this.playerAction(PlayerAction.InviteToSupporterServers);
+		if (this.canShowShopIcon) {
+			interact(this.game, false);
+		} else {
+			this.game.showSystemMessage('NPC is out of range');
+		}
 	}
 }

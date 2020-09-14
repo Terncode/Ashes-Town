@@ -600,6 +600,7 @@ export interface Entity extends EntityPart {
 
 	children?: Entity[];
 	spawn?: Rect;
+	npc?: boolean;
 }
 
 export interface FakeEntity {
@@ -649,7 +650,6 @@ export interface Pony extends Entity {
 	site: SocialSite | undefined;
 	modInfo: ModInfo | undefined;
 	ex: boolean; // extended data indicator, sent in extended options
-	npc?: boolean;
 
 	// effect animations
 	zzzEffect: AnimationPlayer;
@@ -676,6 +676,10 @@ export interface Pony extends Entity {
 	vignette?: number;
 	blur?: number;
 	unknownEffect? : number;
+
+	//npc
+	npc?: boolean;
+	npcInteract?: boolean;
 }
 
 export interface Region {
@@ -906,8 +910,11 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+}
 
+export interface NPCOptions {
 	npc?: boolean;
+	npcInteract?: boolean;
 }
 
 // id, options, name, info, playerState, badName
@@ -2043,7 +2050,7 @@ export interface EntityDescriptor {
 }
 
 export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & EntityOptions & OwnableEntity;
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity;
 
 export interface EntityWorldState {
 	season: Season;
