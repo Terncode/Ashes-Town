@@ -386,9 +386,10 @@ export function createstableKitty(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKitty(x, y) as ServerEntity;
+		setEntityName(entity, 'Kepler');
+		entity.options = { npc: true };
 		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
-//		const stableKittySpeedRun = 2;
 		//const stableKittySpeedRun = 2; //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
 		let sleepUntil = 0;
@@ -438,6 +439,8 @@ export function createstableKittyXmas(waypoints: Point[]) {
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKittyXmas(x, y) as ServerEntity;
+		setEntityName(entity, 'Festive Kepler');
+		entity.options = { npc: true };
 		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
 		//const stableKittySpeedRun = 2; //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
