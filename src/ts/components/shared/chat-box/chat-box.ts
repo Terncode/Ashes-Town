@@ -286,6 +286,18 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 						case 'o':
 							array[i] = char === char.toLowerCase() ? 'u' : 'U';
 							break;
+						case 'я':
+							array[i] = char === char.toLowerCase() ? 'йаа' : 'ЙАА';
+							break;
+						case 'г':
+							array[i] = char === char.toLowerCase() ? 'х' : 'Х';
+							break;
+						case 'ь':
+							array[i] = char === char.toLowerCase() ? '' : '';
+							break;
+						case 'и':
+							array[i] = char === char.toLowerCase() ? 'е' : 'Е';
+							break;
 						default:
 							break;
 					}
