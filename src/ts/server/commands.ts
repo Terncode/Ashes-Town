@@ -15,7 +15,9 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage, drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression, isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
+	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
+	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -26,7 +28,7 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
 import { PARTY_LIMIT, tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, } from '../common/constants';
 import { PartyService } from './services/party';
@@ -325,15 +327,19 @@ export function createCommands(world: World): Command[] {
 			if (!isValidMapForEditing(client.map, client, true, false))
 				return;
 
-			const limit = mapEditableObjectLimit(client.map, client) || 0;
+			if (client.party && client.party.leader !== client) {
+				return saySystem(client, 'Only party leader can save house');
+			}
+
+			setMapLimits(client.map, client);
+			const limit = client.map.editableObjectLimits;
 			if (client.map.editableEntitiesCount > limit) {
 				saySystem(client, 'Saving failed! Your house has too many objects');
 				return;
 			}
-
-			const wallLimit = mapEditableWallLimit(client.map, client);
+			const wallLimit = client.map.editableWallLimits;
 			const wallCount = getWallsCount(client.map);
-			if (wallLimit !== undefined && wallCount !== undefined && wallCount > wallLimit) {
+			if (wallLimit && wallCount !== undefined && wallCount > wallLimit) {
 				saySystem(client, 'Saving failed! Your house has too many walls');
 				return;
 			}
@@ -360,6 +366,7 @@ export function createCommands(world: World): Command[] {
 
 			client.lastMapLoadOrSave = Date.now();
 
+			setMapLimits(client.map, client);
 			loadMap(world, client.map, JSON.parse(client.account.savedMap),
 				{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 
@@ -372,6 +379,7 @@ export function createCommands(world: World): Command[] {
 
 			client.lastMapLoadOrSave = Date.now();
 
+			setMapLimits(client.map, client);
 			if (defaultHouseSave) {
 				loadMap(world, client.map, defaultHouseSave,
 					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
@@ -421,26 +429,33 @@ export function createCommands(world: World): Command[] {
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
 		command(['objectlimit'], '/objectlimits - shows object limits for the current map', '' , (_, client) => {
-			const limits = getMapObjectLimit(client.map.id);
+			const objectLimit = client.map.editableObjectLimits;
 
-			if (!limits) {
+			if (!objectLimit) {
 				return saySystem(client, 'This map does not have object limits');
 			} else {
-				const limitText = generateLimitMessage(client, limits);
+				if (client.party && client.party.leader !== client) {
+					return saySystem(client, `Object count ${client.map.editableEntitiesCount}/${objectLimit}`);
+				}
+				const limits = getMapObjectLimit(client.map.id);
+				const limitText = limits ? generateLimitMessage(client, limits) : '';
 				const mapLimit = mapEditableObjectLimit(client.map, client) || 0;
 				return saySystem(client, `Object count ${client.map.editableEntitiesCount}/${mapLimit}\n${limitText}`);
 			}
 		}),
 
 		command(['walllimits'], '/walllimits - shows wall limits for the current map', '' , (_, client) => {
-			const limits = getMapWallLimit(client.map.id);
-
-			if (!limits) {
-				return saySystem(client, 'This map does not have wall limtis');
+			const wallLimit = client.map.editableWallLimits;
+			if (!wallLimit) {
+				return saySystem(client, 'This map does not have wall limits');
 			} else {
-				const limitText = generateLimitMessage(client, limits);
-				const mapLimit = mapEditableWallLimit(client.map, client) || 0;
 				const count = getWallsCount(client.map) || 0;
+				if (client.party && client.party.leader !== client) {
+					return saySystem(client, `Wall count ${count}/${wallLimit}`);
+				}
+				const limits = getMapWallLimit(client.map.id);
+				const limitText = limits ? generateLimitMessage(client, limits) : '';
+				const mapLimit = mapEditableWallLimit(client.map, client) || 0;
 				return saySystem(client, `Wall count ${count}/${mapLimit}\n${limitText}`);
 			}
 		}),
