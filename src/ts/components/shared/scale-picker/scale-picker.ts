@@ -8,7 +8,7 @@ import { times } from 'lodash';
 export class ScalePicker {
 	@Input() scale = 1;
 	@Output() scaleChange = new EventEmitter<number>();
-	scales = [1, 2, 3, 4];
+	scales = [1, 2, 3, 4, 6, 8];
 	@Input() set maxScale(value: number) {
 		this.scales = times(value, i => i + 1);
 	}
