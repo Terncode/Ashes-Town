@@ -788,14 +788,16 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.restore();
 		}
 		if (swimming) {
+			drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
 			batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
 		}
 	} else if (swimming) {
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
 		batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
 	}
-
-	// wings
-	drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+	if (!swimming) {
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
+	}
 }
 
 export function drawHead(
