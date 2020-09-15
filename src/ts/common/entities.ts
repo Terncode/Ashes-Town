@@ -4799,7 +4799,7 @@ export const tools = [
 		textMobile: undefined },
 	{
 		type: changeWallsTool.type,
-		text: 'Saw: place & remove walls',
+		text: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
 		textMobile: undefined
 	},
 	// {
