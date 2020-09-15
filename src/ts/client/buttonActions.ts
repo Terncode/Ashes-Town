@@ -91,8 +91,8 @@ export function commandButtonAction(command: string, icon: string, title?: strin
 	return { type: 'command', command, title: title || command, icon,  };
 }
 
-export function actionButtonAction(action: string, title: string, sendAction = Action.None): ActionButtonAction {
-	return { type: 'action', action, title, sendAction };
+export function actionButtonAction(action: string, title: string, sendAction = Action.None, key?: string): ActionButtonAction {
+	return { type: 'action', action, title, sendAction, key };
 }
 
 export function itemButtonAction(icon: ColorShadow, count?: number): ItemButtonAction {
@@ -104,10 +104,10 @@ export function entityButtonAction(entity: string): EntityButtonAction {
 }
 
 const actionActions = [
-	actionButtonAction('boop', 'Boop'),
-	actionButtonAction('down', 'Sit down / Land'),
-	actionButtonAction('up', 'Stand up / Fly up'),
-	actionButtonAction('turn-head', 'Turn head'),
+	actionButtonAction('down', 'Sit down / Land', 0, 'X'),
+	actionButtonAction('up', 'Stand up / Fly up', 0, 'C'),
+	actionButtonAction('boop', 'Boop', 0, 'B'),
+	actionButtonAction('turn-head', 'Turn head', 0, 'H'),
 	actionButtonAction('sneeze', 'Sneeze', Action.Sneeze),
 	actionButtonAction('sleep', 'Sleep', Action.Sleep),
 	actionButtonAction('yawn', 'Yawn', Action.Yawn),
@@ -115,6 +115,9 @@ const actionActions = [
 	actionButtonAction('laugh', 'Laugh', Action.Laugh),
 	actionButtonAction('excite', 'Excite', Action.Excite),
 	actionButtonAction('blush', 'Blush', Action.Blush),
+	actionButtonAction('cry', 'Cry', Action.Cry),
+	actionButtonAction('tears', 'Tears', Action.Tears),
+	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 	actionButtonAction('drop', 'Drop item', Action.Drop),
 	actionButtonAction('drop-toy', 'Drop toy', Action.DropToy),
 	actionButtonAction('magic', 'Magic', Action.Magic),
@@ -123,22 +126,21 @@ const actionActions = [
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('switch-inventory', 'Switch inventory item to hold', Action.SwitchInventory),
-	actionButtonAction('kiss', 'Kiss', Action.Kiss),
 ];
 
 const houseActions = [
-	actionButtonAction('undo', 'Undo'),
-	actionButtonAction('redo', 'Redo'),
+	actionButtonAction('undo', 'Undo', 0, 'Z'),
+	actionButtonAction('redo', 'Redo', 0, 'Y'),
 	actionButtonAction('next-tool', 'Next tool'),
-	actionButtonAction('next-object', 'Next object'),
+	actionButtonAction('next-object', 'Next object', 0, 'F'),
 	actionButtonAction('previous-object', 'Previous object'),
-	actionButtonAction('paint-object', 'Paint object'),
-	actionButtonAction('move-object', 'Move object'),
-	actionButtonAction('clone-object', 'Clone object'),
-	actionButtonAction('remove-object', 'Remove object'),
-	actionButtonAction('next-tile', 'Next tile'),
+	actionButtonAction('paint-object', 'Paint object', 0, 'F'),
+	actionButtonAction('move-object', 'Move object', 0, 'V'),
+	actionButtonAction('clone-object', 'Clone object', 0, 'V'),
+	actionButtonAction('remove-object', 'Remove object', 0, 'G'),
+	actionButtonAction('next-tile', 'Next tile', 0, 'Q'),
 	actionButtonAction('previous-tile', 'Previous tile'),
-	actionButtonAction('next-wall', 'Next wall'),
+	actionButtonAction('next-wall', 'Next wall', 0, 'T'),
 	actionButtonAction('previous-wall', 'Previous wall'),
 	actionButtonAction('change-wall', 'Change wall mode'),
 
@@ -649,6 +651,24 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
 								break;
 							}
+							case 'cry': {
+								const state = {
+									...createState(), expression: createExpression(
+										Eye.Sad, Eye.Sad, Muzzle.Frown, Iris.Forward, Iris.Forward, ExpressionExtra.Cry)
+								};
+								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
+								batch.drawSprite(sprites.emote_cry2.frames[4], WHITE, defaultPalette, headX + 3, headY + 1);
+								break;
+							}
+							case 'tears': {
+								const state = {
+									...createState(), expression: createExpression(
+										Eye.Sad, Eye.Sad, Muzzle.Neutral, Iris.Forward, Iris.Forward, ExpressionExtra.Tears)
+								};
+								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
+								batch.drawSprite(sprites.emote_tears.frames[0], WHITE, defaultPalette, headX + 3, headY);
+								break;
+							}
 							case 'love': {
 								batch.drawSprite(sprites.emote_hearts.frames[10], 0xbc414fff, defaultPalette, headX + 2, headY + 18);
 								break;
@@ -720,7 +740,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'next-tool': {
 								const palette = mockPaletteManager.addArray(sprites.tools_icon.palettes![0]);
-								batch.drawSprite(sprites.tools_icon.color, WHITE, palette, 0, 2);
+								batch.drawSprite(sprites.tools_icon.color, WHITE, palette, 0, 3);
 								break;
 							}
 							case 'next-object': {
@@ -736,7 +756,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'paint-object': {
 								const palette = mockPaletteManager.addArray(sprites.brush.palettes![0]);
-								batch.drawSprite(sprites.brush.color, WHITE, palette, 2, 3);
+								batch.drawSprite(sprites.brush.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'move-object': {
@@ -746,7 +766,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'clone-object': {
 								const palette = mockPaletteManager.addArray(sprites.wand.palettes![0]);
-								batch.drawSprite(sprites.wand.color, WHITE, palette, 2, 3);
+								batch.drawSprite(sprites.wand.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'remove-object': {
@@ -756,7 +776,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'next-tile': {
 								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
+								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'previous-tile': {
@@ -767,7 +787,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'next-wall': {
 								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'previous-wall': {

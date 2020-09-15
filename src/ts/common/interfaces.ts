@@ -1252,6 +1252,7 @@ export interface ActionButtonAction {
 	title: string;
 	action: string;
 	sendAction: Action;
+	key?: string;
 }
 
 export interface HouseButtonAction {
@@ -1300,6 +1301,7 @@ export const enum Action {
 	DropToy,
 	Blush,
 	Cry,
+	Tears,
 	Love,
 	CancelSupporterInvite,
 	Info,
