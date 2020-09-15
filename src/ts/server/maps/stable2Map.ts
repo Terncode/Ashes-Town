@@ -335,7 +335,24 @@ export function createStable2Map(world: World): ServerMap {
 				closed = false;
 				boopDelay = 5;
 			}
-	};
+		};
+		wall.interact = () => {
+			if (closed && boopDelay < 0) {
+				setEntityAnimation(door, stableDoorAnimation.Opening);
+				remove(collider);
+				add(terminalOn);
+				remove(terminalOff);
+				add(light);
+				add(light2);
+				add(bottom);
+				remove(bottomTransp);
+				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+				lightDelay = 4;
+				closeDelay = 3;
+				closed = false;
+				boopDelay = 5;
+			}
+		};
 
 		door.serverUpdate = delta => {
 			closeDelay -= delta;

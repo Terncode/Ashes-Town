@@ -3526,7 +3526,7 @@ mixColliders(
 	collider(-26, 0, 0, 5, true),
 	collider(-44, -5, 0, 5, true),
 ),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 export const enum stableDoorAnimation {
 	Closing = 0,
