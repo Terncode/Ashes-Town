@@ -544,7 +544,7 @@ export function createNpc(waypoints: Point[]) {
 	entity.wayPoints = waypoints;
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
-	entity.encryptedInfoSafe = encryptInfo('IBGmYUwxUFkAxv+ETTyHRUulcnaXW2BuYzVbPi48KyMiJCQrLS5kV0lzcF+PSUJQRTpyOjR/hLIIOwgEAAAAAAbsAE/+AAcAKZPXKQpuwQp+SUpuEEpNBABMEAyEAEZQCJVzgkWzIoAbSgkY7gFRWjwHFfiCGnwh+QBf3j/g');
+	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
 	entity.options = { npc: true, npcInteract: true };
 	setEntityName(entity, 'Bartender');
 
@@ -584,11 +584,11 @@ export function createNpc(waypoints: Point[]) {
 
 
 			if (rand < 0.5) {
-				sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
-				delay = 12;
+				sayToAll(entity, 'Welcome to the Chipped Hoof', 'welcome', MessageType.System, {});
+				delay = 15;
 			} else {
-				sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
-				delay = 12;
+				sayToAll(entity, 'What can I get for you?', 'question', MessageType.System, {});
+				delay = 15;
 			}
 
 		}
