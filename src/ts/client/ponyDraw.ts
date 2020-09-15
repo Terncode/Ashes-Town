@@ -415,11 +415,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
 
-		if(hasHatAccessory) {
+		if (hasHatAccessory) {
 			drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
-		}
-
-		if(!hasHatAccessory) {
+		} else {
 			drawSet(batch, sprites.backBehindManes, info.backMane, 0, maneBehindOffsetY, WHITE);
 		}
 
