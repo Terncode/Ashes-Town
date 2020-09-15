@@ -711,11 +711,13 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'undo': {
-								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 5, 5);
+								const palette = mockPaletteManager.addArray(sprites.icons_undo.palettes![0]);
+								batch.drawSprite(sprites.icons_undo.color, WHITE, palette, 1, 2);
 								break;
 							}
 							case 'redo': {
-								batch.drawSprite(sprites.arrow_right, BLACK, defaultPalette, 5, 5);
+								const palette = mockPaletteManager.addArray(sprites.icons_redo.palettes![0]);
+								batch.drawSprite(sprites.icons_redo.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'next-tool': {
@@ -777,6 +779,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'change-wall': {
+								const palette = mockPaletteManager.addArray(sprites.icons_wall.palettes![0]);
+								batch.drawSprite(sprites.icons_wall.color, WHITE, palette, 2, 1);
 								break;
 							}
 
