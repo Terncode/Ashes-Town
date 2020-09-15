@@ -410,10 +410,12 @@ export class PonyTownGame implements Game {
 		this.changedScale = true;
 	}
 	zoomIn() {
-		this.setScale(Math.min(MAX_SCALE, this.scale + 1));
+		let scale = Math.min(MAX_SCALE, this.scale + 1);
+		this.setScale(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		this.setScale(Math.max(1, this.scale - 1));
+		let scale = Math.max(1, this.scale - 1);
+		this.setScale(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
 		if (this.selected === pony)
