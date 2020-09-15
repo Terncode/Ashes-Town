@@ -14,7 +14,9 @@
 				.d-flex.align-items-center.mb-2(*ngFor="let a of actions; let i = index")
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{a.title}}
-		tab(title="House" [icon]="houseIcon")
+					div(*ngIf="a.key")
+						kbd-key.ml-2.mb-1 {{a.key}}
+		tab(title="Building" [icon]="houseIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
@@ -22,6 +24,8 @@
 				.d-flex.align-items-center.mb-2(*ngFor="let a of house; let i = index")
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{a.title}}
+					div(*ngIf="a.key")
+						kbd-key.ml-2.mb-1 {{a.key}}
 
 		tab(title="Expressions" [icon]="expressionsIcon")
 			div(*tabContent

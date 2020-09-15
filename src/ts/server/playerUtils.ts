@@ -442,11 +442,29 @@ export function playerCry(pony: ServerEntity, args = '') {
 }
 
 export function togglePlayerCry(client: IClient, args = '') {
-	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Sad, Eye.Sad, Muzzle.Frown);
 	if (hasFlag(expr.extra, ExpressionExtra.Cry)) {
 		expr.extra &= ~ExpressionExtra.Cry;
 	} else {
 		expr.extra |= ExpressionExtra.Cry;
+
+	}
+	applyDrunkExpression(client);
+	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
+}
+
+export function playerTears(pony: ServerEntity, args = '') {
+	const expr = parseExpression(args) || expression(Eye.Sad, Eye.Sad, Muzzle.Neutral);
+	expr.extra = expr.extra | ExpressionExtra.Tears;
+	setEntityExpression(pony, expr, 0);
+}
+
+export function togglePlayerTears(client: IClient, args = '') {
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Sad, Eye.Sad, Muzzle.Neutral);
+	if (hasFlag(expr.extra, ExpressionExtra.Tears)) {
+		expr.extra &= ~ExpressionExtra.Tears;
+	} else {
+		expr.extra |= ExpressionExtra.Tears;
 
 	}
 	applyDrunkExpression(client);
@@ -1287,7 +1305,10 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			playerBlush(client.pony);
 			break;
 		case Action.Cry:
-			togglePlayerCry(client);
+			playerCry(client.pony);
+			break;
+		case Action.Tears:
+			playerTears(client.pony);
 			break;
 		case Action.Love:
 			togglePlayerLove(client);

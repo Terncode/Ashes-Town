@@ -4,11 +4,12 @@ import { PartyFlags, NotificationFlags } from '../../common/interfaces';
 import { AccountFlags } from '../../common/adminInterfaces';
 import { removeItem, hasFlag, includes } from '../../common/utils';
 import { PARTY_LIMIT, HOUR, SECOND } from '../../common/constants';
-import { ServerParty, IClient } from '../serverInterfaces';
+import { ServerParty, IClient, MapUsage } from '../serverInterfaces';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
+import { setMapLimits } from '../serverMap';
 
 export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;
@@ -210,6 +211,9 @@ export class PartyService {
 			return saySystem(leader, 'Not in the party');
 
 		party.leader = client;
+		if (client.map.usage === MapUsage.Party) {
+			setMapLimits(client.map, client);
+		}
 		this.sendPartyUpdateToAll(party);
 	}
 	cleanupParties() {

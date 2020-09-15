@@ -3526,7 +3526,7 @@ mixColliders(
 	collider(-26, 0, 0, 5, true),
 	collider(-44, -5, 0, 5, true),
 ),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 export const enum stableDoorAnimation {
 	Closing = 0,
@@ -4799,7 +4799,7 @@ export const tools = [
 		textMobile: undefined },
 	{
 		type: changeWallsTool.type,
-		text: 'Saw: place & remove walls',
+		text: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
 		textMobile: undefined
 	},
 	// {

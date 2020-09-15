@@ -12,7 +12,7 @@ import {
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
@@ -974,7 +974,7 @@ export function goToMap(world: World, client: IClient, id: string, spawn?: strin
 	}
 }
 
-function findOrCreateMapInstance(world: World, id: string, instance: string, savedMap?: string) {
+function findOrCreateMapInstance(world: World, id: string, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -987,10 +987,6 @@ function findOrCreateMapInstance(world: World, id: string, instance: string, sav
 		switch (id) {
 			case 'house':
 				map = createHouseMap(world, true);
-				if (savedMap) {
-					loadMap(world, map, JSON.parse(savedMap),
-					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
-				}
 				break;
 			case 'house2':
 				map = createHouse2Map(world);
@@ -1067,9 +1063,29 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 		return map;
 	} else {
 		if (client.party) {
-			return findOrCreateMapInstance(world, id, client.party.id);
+			const foundOrCreatedMap = findOrCreateMapInstance(world, id, client.party.id);
+			const leader = client.party.leader;
+			if ((foundOrCreatedMap.id === 'house' || foundOrCreatedMap.id === 'house2') && foundOrCreatedMap.usage === MapUsage.Party) {
+				if (leader.account.savedMap && !foundOrCreatedMap.editableObjectLimits) {
+					foundOrCreatedMap.editingLocked = true;
+					loadMap(world, foundOrCreatedMap, JSON.parse(leader.account.savedMap),
+					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+					console.log('should auto load the map2');
+				}
+				setMapLimits(foundOrCreatedMap, leader);
+			}
+
+			return foundOrCreatedMap;
 		} else {
-			return findOrCreateMapInstance(world, id, client.accountId, client.account.savedMap);
+			const foundOrCreatedMap = findOrCreateMapInstance(world, id, client.accountId);
+			if ((foundOrCreatedMap.id === 'house' || foundOrCreatedMap.id === 'house2') && foundOrCreatedMap.usage === MapUsage.Party) {
+				if (client.account.savedMap && !foundOrCreatedMap.editableObjectLimits) {
+					loadMap(world, foundOrCreatedMap, JSON.parse( client.account.savedMap),
+					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+				}
+				setMapLimits(foundOrCreatedMap, client);
+			}
+			return foundOrCreatedMap;
 		}
 	}
 }

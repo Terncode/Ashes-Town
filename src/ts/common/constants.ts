@@ -56,7 +56,7 @@ export const WATER_HEIGHT = [0, -1, -2, -1];
 
 export const CM_SIZE = 5;
 export const MIN_SCALE = 1;
-export const MAX_SCALE = 4;
+export const MAX_SCALE = 8;
 
 export const SAY_MAX_LENGTH = 256;
 export const PLAYER_NAME_MAX_LENGTH = 30;

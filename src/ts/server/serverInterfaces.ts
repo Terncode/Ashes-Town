@@ -139,6 +139,9 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableEntitiesCount: number;
 
 	hasHouse: boolean;
+
+	editableWallLimits: number;
+	editableObjectLimits: number;
 	tileChangeRange: number;
 }
 

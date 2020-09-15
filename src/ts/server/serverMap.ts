@@ -24,6 +24,7 @@ import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils
 import { isOutsideMap, canCollideWith, } from '../common/collision';
 import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
+import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 
 
 export interface EntityData {
@@ -82,7 +83,7 @@ export function createServerMap(
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false, canCount, objectsCount: 0,
 
-		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
+		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0, editableWallLimits: 0};
 
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
@@ -106,7 +107,9 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
-		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0};
+		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
+		editableObjectLimits: 0, editableWallLimits: 0,
+	};
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
@@ -581,7 +584,7 @@ export function moveEntity(entity: ServerEntity, x: number, y: number, map: Serv
 
 }
 
-export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType, _limit?: number | undefined): WallsHistory[] | undefined {
+export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
 	if (wallController && wallController.toggleWall) {
 		if (startX > endX) {
@@ -614,7 +617,7 @@ export function setWalls(serverMap: ServerMap, startX: number, startY: number, e
 	return undefined;
 }
 
-export function setWall (serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
+export function setWall(serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
 	if (wallController && wallController.toggleWall) {
 		const type = wallController.setWall(x, y, isXAxis, wallType);
@@ -691,3 +694,10 @@ export function decrementEditableEntitiesCount(map: ServerMap, entity: ServerEnt
 	return false;
 }
 
+export function setMapLimits(map: ServerMap, client: IClient) {
+	const objectLimit = mapEditableObjectLimit(map, client);
+	const wallLimit = mapEditableWallLimit(map, client);
+
+	map.editableObjectLimits = objectLimit || 0;
+	map.editableWallLimits = wallLimit || 0;
+}

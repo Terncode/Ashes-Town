@@ -4,7 +4,7 @@ import { debounce } from 'lodash';
 import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
-	DoAction, ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
+	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
 } from '../common/interfaces';
 import {
@@ -22,7 +22,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
-import { getEntityTypeName, changeTileTool, placeEntitiesTool } from '../common/entities';
+import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
@@ -384,7 +384,7 @@ export class PonyTownGame implements Game {
 			this.changedScale = true;
 		}
 	}
-	private toggleDisableLighting() {
+/*	private toggleDisableLighting() {
 		if (!this.webgl) {
 			return;
 		}
@@ -397,7 +397,7 @@ export class PonyTownGame implements Game {
 			}
 			this.settings.saveBrowserSettings();
 		}
-	}
+	}*/
 	send<T>(action: (server: IServerActions) => T) {
 		if (this.socket && this.socket.isConnected) {
 			return action(this.socket.server);
@@ -410,10 +410,12 @@ export class PonyTownGame implements Game {
 		this.changedScale = true;
 	}
 	zoomIn() {
-		this.setScale(Math.min(MAX_SCALE, this.scale + 1));
+		let scale = Math.min(MAX_SCALE, this.scale + 1);
+		this.setScale(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		this.setScale(Math.max(1, this.scale - 1));
+		let scale = Math.max(1, this.scale - 1);
+		this.setScale(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
 		if (this.selected === pony)
@@ -540,6 +542,7 @@ export class PonyTownGame implements Game {
 					this.showSystemMessage((this.settings.browser.brightNight ? 'Enabled' : 'Disabled') + ' brighter darkness');
 				}
 			});
+			// building tools
 			this.input.onReleased(Key.KEY_Q, () => {
 				if (this.player!.hold !== changeTileTool.type) {
 					this.send(server => server.action(Action.SwitchToTileTool));
@@ -550,8 +553,44 @@ export class PonyTownGame implements Game {
 			});
 			this.input.onReleased(Key.KEY_F, () => {
 				if (this.player!.hold !== placeEntitiesTool.type) {
-					this.send(server => server.action(Action.SwitchToPlaceTool));
-					this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+					if (this.player!.hold !== colorEntitiesTool.type) {
+						this.send(server => server.action(Action.SwitchToPlaceTool));
+						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+					} else {
+						this.send(server => server.action(Action.Drop));
+					}
+				}
+				if (this.player!.hold === placeEntitiesTool.type) {
+					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
+					this.showSystemMessage('Brush: change object color\nHold [shift] to switch to previous color');
+				}
+			});
+			this.input.onReleased(Key.KEY_T, () => {
+				if (this.player!.hold !== changeWallsTool.type) {
+					this.send(server => server.action(Action.SwitchToChangeWallsTool));
+					this.showSystemMessage('Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section');
+				} else {
+					this.send(server => server.action(Action.Drop));
+				}
+			});
+			this.input.onReleased(Key.KEY_V, () => {
+				if (this.player!.hold !== moveEntitiesTool.type) {
+					if (this.player!.hold !== cloneEntitiesTool.type) {
+						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
+						this.showSystemMessage('Crowbar: move object');
+					} else {
+						this.send(server => server.action(Action.Drop));
+					}
+				}
+				if (this.player!.hold === moveEntitiesTool.type) {
+					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
+					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch colors');
+				}
+			});
+			this.input.onReleased(Key.KEY_G, () => {
+				if (this.player!.hold !== removeEntitiesTool.type) {
+					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
+					this.showSystemMessage('Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects');
 				} else {
 					this.send(server => server.action(Action.Drop));
 			[
@@ -621,7 +660,7 @@ export class PonyTownGame implements Game {
 
 				// debug
 				this.input.onReleased(Key.KEY_M, () => this.showMinimap = !this.showMinimap);
-				this.input.onPressed(Key.KEY_G, () => {
+			/*	this.input.onPressed(Key.KEY_G, () => {
 					if (this.input.isPressed(Key.SHIFT)) {
 						let faceDir = 0;
 						let dir = 1;
@@ -663,7 +702,7 @@ export class PonyTownGame implements Game {
 							}
 						}, 1000 / 24);
 					}
-				});
+				});*/
 				addDebugShortcut(1, 'show info at cursor', () => {
 					this.debug.showInfo = !this.debug.showInfo;
 					this.saveDebug();
@@ -758,7 +797,7 @@ export class PonyTownGame implements Game {
 				});
 				this.input.onPressed(Key.KEY_L, () => this.player && setHeadAnimation(this.player, nom));
 				//this.input.onReleased(Key.KEY_Q, () => this.send(server => server.leave()));
-				this.input.onReleased(Key.KEY_T, () => this.toggleDisableLighting());
+				//this.input.onReleased(Key.KEY_T, () => this.toggleDisableLighting());
 				this.input.onReleased(Key.KEY_U, () => {
 					if (this.player) {
 						console.log(

@@ -16,7 +16,7 @@ import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
-import { BunnyAnimation, bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
+import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { encryptInfo } from './characterUtils';
 import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 
@@ -274,67 +274,6 @@ export function removeCampfire(world: World, map: ServerMap) {
 	}
 }
 
-export function createBunny(waypoints: Point[]) {
-	if (!waypoints.length) {
-		console.error('bunny empty waypoints');
-		return [entities.bunny(0, 0) as ServerEntity];
-	}
-
-	const createBunnyAt = function(waypoint: number) {
-		const { x, y } = waypoints[waypoint];
-
-		const entity = entities.bunny(x, y) as ServerEntity;
-		entity.wayPoints = waypoints;
-		const bunnySpeed = 2;
-
-		let sleepUntil = 0;
-
-		entity.serverUpdate = (_delta, now) => {
-			if (sleepUntil > now)
-				return;
-
-			const { x, y } = waypoints[waypoint];
-			const reachedX = Math.abs(entity.x - x) < 0.2;
-			const reachedY = Math.abs(entity.y - y) < 0.2;
-
-			if (reachedX && reachedY) {
-				const rand = Math.random();
-				updateEntityVelocity(entity, 0, 0, now);
-
-				if (rand < 0.1) {
-					setEntityAnimation(entity, BunnyAnimation.Clean);
-					sleepUntil = now + 2;
-				} else if (rand < 0.2) {
-					setEntityAnimation(entity, BunnyAnimation.Look);
-					sleepUntil = now + 2;
-				} else if (rand < 0.3) {
-					setEntityAnimation(entity, BunnyAnimation.Blink);
-					sleepUntil = now + 2;
-				} else if (rand < 0.6) {
-					setEntityAnimation(entity, BunnyAnimation.Sit);
-					sleepUntil = now + 2;
-				} else {
-					waypoint = (waypoint + 1) % waypoints.length;
-					setEntityAnimation(entity, BunnyAnimation.Sit);
-					sleepUntil = now + random(0.2, 2, true);
-				}
-			} else {
-				const vx = reachedX ? 0 : (x < entity.x ? -bunnySpeed : bunnySpeed);
-				const vy = reachedY ? 0 : (y < entity.y ? -bunnySpeed : bunnySpeed);
-
-				if (entity.vx !== vx || entity.vy !== vy) {
-					updateEntityVelocity(entity, vx, vy, now);
-					setEntityAnimation(entity, BunnyAnimation.Walk, vx === 0 ? undefined : vx > 0);
-				}
-			}
-		};
-
-		return entity;
-	};
-
-	return [createBunnyAt(0)];
-}
-
 export function createBloatSprite(waypoints: Point[]) {
 	if (!waypoints.length) {
 		console.error('bunny empty waypoints');
@@ -444,20 +383,14 @@ export function createRadroach(waypoints: Point[]) {
 
 //stableKitty
 export function createstableKitty(waypoints: Point[]) {
-	if (!waypoints.length) {
-		console.error('bunny empty waypoints');
-		return [entities.bunny(0, 0) as ServerEntity];
-	}
-
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKitty(x, y) as ServerEntity;
+		setEntityName(entity, 'Kepler');
+		entity.options = { npc: true };
 		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
-//		const stableKittySpeedRun = 2;
-
-//decerase chances for kitty to start walking and increase for it to start idle animation
-//add kitty running (which would be somewhat rare and only if its already walking (not sitting))
+		//const stableKittySpeedRun = 2; //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
 		let sleepUntil = 0;
 
@@ -503,19 +436,14 @@ export function createstableKitty(waypoints: Point[]) {
 
 //stableKittyxmas
 export function createstableKittyXmas(waypoints: Point[]) {
-	if (!waypoints.length) {
-		console.error('kittyxmas empty waypoints');
-		return [entities.bunny(0, 0) as ServerEntity];
-	}
-
 	const createstableKittyAt = function(waypoint: number) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.stableKittyXmas(x, y) as ServerEntity;
+		setEntityName(entity, 'Festive Kepler');
+		entity.options = { npc: true };
 		entity.wayPoints = waypoints;
 		const stableKittySpeedWalk = 1;
-//		const stableKittySpeedRun = 2;
-
-//add kitty running (which would be somewhat rare and only if its already walking (not sitting))
+		//const stableKittySpeedRun = 2; //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
 
 		let sleepUntil = 0;
 
@@ -616,7 +544,7 @@ export function createNpc(waypoints: Point[]) {
 	entity.wayPoints = waypoints;
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
-	entity.encryptedInfoSafe = encryptInfo('IBGmYUwxUFkAxv+ETTyHRUulcnaXW2BuYzVbPi48KyMiJCQrLS5kV0lzcF+PSUJQRTpyOjR/hLIIOwgEAAAAAAbsAE/+AAcAKZPXKQpuwQp+SUpuEEpNBABMEAyEAEZQCJVzgkWzIoAbSgkY7gFRWjwHFfiCGnwh+QBf3j/g');
+	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
 	entity.options = { npc: true, npcInteract: true };
 	setEntityName(entity, 'Bartender');
 
@@ -656,11 +584,11 @@ export function createNpc(waypoints: Point[]) {
 
 
 			if (rand < 0.5) {
-				sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
-				delay = 12;
+				sayToAll(entity, 'Welcome to the Chipped Hoof', 'welcome', MessageType.System, {});
+				delay = 15;
 			} else {
-				sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
-				delay = 12;
+				sayToAll(entity, 'What can I get for you?', 'question', MessageType.System, {});
+				delay = 15;
 			}
 
 		}

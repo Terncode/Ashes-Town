@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, createBunny, createDogBright,
+	pickCandy, checkBasket, pickEgg, pickCap, createDogBright,
 } from '../mapUtils';
 import {
 	cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
@@ -1361,62 +1361,10 @@ add(entities.terminal2wall(61, 39));
 	add(entities.waterRock5(140.44, 122.71));
 	add(entities.waterRock4(140.13, 122.67));
 
-
 	add(entities.benchBackH(128.85, 153.96));
 	add(entities.benchBackH2(137.16, 153.96));
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
-
-	addEntities(createBunny([
-		point(133.75, 6.38),
-		point(131.81, 5.29),
-		point(128.88, 5.42),
-		point(128.69, 7.00),
-		point(131.72, 8.96),
-		point(133.38, 8.13),
-		point(133.09, 10.63),
-		point(129.16, 9.33),
-		point(128.84, 8.25),
-		point(125.84, 9.96),
-		point(124.91, 8.96),
-		point(122.41, 10.83),
-		point(119.44, 10.46),
-		point(117.00, 10.25),
-		point(115.16, 10.67),
-		point(114.88, 11.58),
-		point(113.97, 13.88),
-		point(114.66, 15.33),
-		point(114.34, 16.33),
-		point(115.09, 17.75),
-		point(115.41, 19.83),
-		point(115.47, 24.79),
-		point(116.84, 25.92),
-		point(117.34, 28.17),
-		point(120.56, 29.50),
-		point(122.09, 30.50),
-		point(121.28, 32.08),
-		point(123.25, 29.92),
-		point(126.31, 29.46),
-		point(128.69, 33.00),
-		point(131.22, 32.67),
-		point(132.50, 31.25),
-		point(134.47, 32.13),
-		point(135.31, 29.88),
-		point(136.41, 29.75),
-		point(136.25, 28.25),
-		point(134.59, 27.75),
-		point(135.84, 25.38),
-		point(136.22, 23.29),
-		point(137.22, 23.25),
-		point(137.78, 20.25),
-		point(138.69, 19.29),
-		point(137.34, 17.00),
-		point(137.31, 14.21),
-		point(134.41, 13.25),
-		point(131.91, 11.83),
-		point(132.34, 9.88),
-	]));
-
 
 	addEntities(createDogBright([
 		point(21, 55),
