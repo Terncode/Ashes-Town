@@ -130,6 +130,11 @@ export const emojis: Emoji[] = [
 	['🔪', 'knife'],
 	['🔫', 'gun', 'hoofgun', 'pistol', 'weapon'],
 	['💣', 'bomb', 'tnt', 'dynamite'],
+	['🚰', 'water'],
+	['🍺', 'beer'],
+	['🥃', 'whiskey'],
+	['🍶', 'vodka'],
+	['⚗️', 'evergrain'],
 
 	//characters
 	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],

@@ -31,11 +31,11 @@ export const TRADE_ITEMS: Readonly<ServerTradeItems> = {
 	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 1, counterType: 'mintals', entityType: entities.candy1.type, emoji: '🍬' },
 
 	// Bar NPC
-	water: { id: 'water', name: '🚰 Purified Water', buyPrice: 10, sellPrice: 4, counterType: 'water', entityType: entities.waterInv.type, emoji: '🚰'  },
+	water: { id: 'water', name: '🚰 Purified Water', buyPrice: 7, sellPrice: 3, counterType: 'water', entityType: entities.waterInv.type, emoji: '🚰'  },
 	beer1: { id: 'bottle1', name: '🍺 Beer', buyPrice: 5, sellPrice: 2, counterType: 'beer1', entityType: entities.bottle1Inv.type, emoji: '🍺'  },
 	whiskey: { id: 'whiskey1', name: '🥃 Whiskey', buyPrice: 15, sellPrice: 6, counterType: 'whiskey', entityType: entities.whiskey1Inv.type, emoji: '🥃'  },
 	vodka: { id: 'vodka1', name: '🍶 Vodka', buyPrice: 15, sellPrice: 6, counterType: 'vodka', entityType: entities.vodka1Inv.type, emoji: '🍶'  },
-	evergrain: { id: 'evergrain1', name: '⚗️ Evergrain', buyPrice: 50, sellPrice: 20, counterType: 'evergrain', entityType: entities.evergrain1Inv.type, emoji: '⚗️'  },
+	evergrain: { id: 'evergrain1', name: '⚗️ Evergrain', buyPrice: 25, sellPrice: 10, counterType: 'evergrain', entityType: entities.evergrain1Inv.type, emoji: '⚗️'  },
 };
 
 export function convertToClientTrade(serverTradeItem: ServerTradeItem, have: number): TradeItem {

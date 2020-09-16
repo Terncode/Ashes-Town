@@ -266,11 +266,11 @@ export function createCommands(world: World): Command[] {
 				`${getCounter(client, 'gifts')} 🎁`,
 				`${getCounter(client, 'mintals')} 🍬`,
 				//TODO: add emojis
-				`${getCounter(client, 'water')} Purified water`,
-				`${getCounter(client, 'beer1')} Beer`,
-				`${getCounter(client, 'whiskey')} Whiskey`,
-				`${getCounter(client, 'vodka')} Vodka`,
-				`${getCounter(client, 'evergrain')} Evergrain`,
+				`${getCounter(client, 'water')} 🚰`,
+				`${getCounter(client, 'beer1')} 🍺`,
+				`${getCounter(client, 'whiskey')} 🥃`,
+				`${getCounter(client, 'vodka')} 🍶`,
+				`${getCounter(client, 'evergrain')} ⚗️`,
 			];
 			saySystem(client, invList.join('\n'));
 		}),
