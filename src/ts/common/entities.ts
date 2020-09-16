@@ -3527,7 +3527,7 @@ export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stable_wall_d
 		collider(-26, 0, 0, 5, true),
 		collider(-44, -5, 0, 5, true),
 	),
-	mixInteract(-47, -38, 17, 19, 1),
+	mixInteract(-47, -38, 17, 19, 2),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 export const enum stableDoorAnimation {
