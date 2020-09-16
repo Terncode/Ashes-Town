@@ -625,6 +625,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+
 		if (swimming) {
 			batch.clearCrop();
 		}
@@ -772,6 +774,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
+		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+
 		if (swimming) {
 			batch.clearCrop();
 			const increasedWidth = 70;
@@ -786,15 +790,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.restore();
 		}
 		if (swimming) {
-			drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
 			batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
 		}
 	} else if (swimming) {
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
 		batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
-	}
-	if (!swimming) {
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE); // wings
 	}
 }
 
