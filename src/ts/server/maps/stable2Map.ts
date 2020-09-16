@@ -33,7 +33,6 @@ export function createStable2Map(world: World): ServerMap {
 
 	deserializeMap(map, mapData);
 	map.spawns.set('stableFloor2', rect(27, 32.5, 1, 1));
-												  
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
@@ -413,6 +412,15 @@ const addStableDoor = (x: number, y: number) => {
 		wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
 		wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
 		wall.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
+				add(terminalOn);
+				add(light);
+				boopDelay = 5;
+				activated = true;
+			}
+		};
+		wall.interact = () => {
 			if (boopDelay < 0) {
 				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
 				add(terminalOn);
@@ -920,7 +928,6 @@ const addStableDoor = (x: number, y: number) => {
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
-																								
 	add(entities.elevatorlamp(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
@@ -966,7 +973,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.triggerManhole(25.625, 8.5)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
 
 	map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
-	
+
 	add(entities.stableWallNoCover(26.5, 4));
 	add(entities.stableWallNoCover(29.5, 4));
 	add(entities.stableWallNoCover(32.5, 4));
