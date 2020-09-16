@@ -86,11 +86,14 @@ export function updateActionColor(color: string) {
 export function getMessageColor(type: MessageType): number {
 	switch (type) {
 		case MessageType.Chat: return WHITE;
-		case MessageType.System: return SYSTEM_COLOR;
+		case MessageType.System:
+		case MessageType.NPC: return SYSTEM_COLOR;
 		case MessageType.Admin: return ADMIN_COLOR;
 		case MessageType.Mod: return MOD_COLOR;
 		case MessageType.Party: return PARTY_COLOR;
-		case MessageType.Thinking: return THINKING_COLOR;
+		case MessageType.Thinking:
+		case MessageType.NPCThinking:
+			return THINKING_COLOR;
 		case MessageType.PartyThinking: return PARTY_THINKING_COLOR;
 		case MessageType.Supporter1: return SUPPORTER1_COLOR;
 		case MessageType.Supporter2: return SUPPORTER2_COLOR;

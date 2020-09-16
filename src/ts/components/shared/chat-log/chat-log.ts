@@ -589,6 +589,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			this.filterInput.nativeElement.blur();
 	}
 	addMessage(message: ChatMessage) {
+		if (message.type === MessageType.NPC || message.type === MessageType.NPCThinking) return;
 		if (message.name && message.message) {
 			const entry = this.createEntry(message);
 			const party = isPartyMessage(message.type);

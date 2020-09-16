@@ -259,6 +259,8 @@ export const enum MessageType {
 	WhisperAnnouncement = 15,
 	WhisperToAnnouncement = 16,
 	OutOfCharacter = 17,
+	NPC = 18,
+	NPCThinking = 19,
 }
 
 export function toMessageType(type: MessageType) {
@@ -289,7 +291,8 @@ export function isWhisperTo(type: MessageType) {
 
 export function isThinking(type: MessageType) {
 	return type === MessageType.Thinking ||
-		type === MessageType.PartyThinking;
+		type === MessageType.PartyThinking ||
+		type === MessageType.NPCThinking;
 }
 
 export function isModOrAdminMessage(type: MessageType) {
