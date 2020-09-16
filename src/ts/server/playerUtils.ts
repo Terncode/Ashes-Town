@@ -1204,6 +1204,13 @@ export function increaseDrunk(client: IClient, level?: number) {
 	client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
 }
 
+export function setDrunkAndState(client: IClient, drunkLevel: number) {
+	setDrunk(client.pony, drunkLevel);
+	applyDrunkExpression(client);
+	drunkAnimation(client);
+	client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+}
+
 export function applyDrunkExpression(client: IClient) {
 	const drunkLevel = getDrunkenness(client);
 	if (drunkLevel >= 3 && drunkLevel < 5) {

@@ -21,7 +21,8 @@ import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminIn
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates, isMutedOrShadowed, decreasesDrunk, increaseDrunk, applyDrunkExpression, bindMapUndoRedo
+	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -719,7 +720,10 @@ export class World {
 		updateCamera(client.camera, client.pony, map);
 
 		const drunkLevel = client.pony.options  ? client.pony.options.drunk : 0;
-		increaseDrunk(client, drunkLevel);
+		if (drunkLevel) {
+			setDrunkAndState(client, drunkLevel);
+		}
+
 
 		this.addEntity(client.pony, client.map);
 

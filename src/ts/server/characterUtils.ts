@@ -20,7 +20,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, increaseDrunk, unholdItem } from './playerUtils';
+import { createCharacterState, updateClientCharacter, unholdItem, setDrunkAndState } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -228,7 +228,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	} else if (!isDrunk(options.drunk || 0) && isDrunkStandingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
 	} else {
-		increaseDrunk(client, options.drunk);
+		setDrunkAndState(client, options.drunk || 0);
 	}
 
 	pushUpdateEntity({
