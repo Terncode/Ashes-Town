@@ -101,15 +101,6 @@ export const emojis: Emoji[] = [
 	['🍀', 'cap'],
 	['🍪', 'cookie'],
 
-	// house commands
-	['🏠', 'house'],
-	['🏘️', 'broken_house'],
-	['🔄', 'redo'],
-	['🔒', 'lock'],
-	['🔓', 'unlock'],
-	['❌', 'cancel'],
-	['🧰', 'toolbox'],
-
 	//new
 	['🌒', 'moon1'],
 	['🌓', 'moon2'],
