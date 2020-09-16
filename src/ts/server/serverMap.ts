@@ -83,7 +83,7 @@ export function createServerMap(
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editableEntityLimit: 0, editingLocked: false, canCount, objectsCount: 0,
 
-		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0, editableWallLimits: 0};
+		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};
 
 	if (initRegions) {
 		for (let ry = 0; ry < regionsY; ry++) {
@@ -108,7 +108,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
-		editableObjectLimits: 0, editableWallLimits: 0,
+		editableObjectLimits: 0,
 	};
 }
 
@@ -699,5 +699,5 @@ export function setMapLimits(map: ServerMap, client: IClient) {
 	const wallLimit = mapEditableWallLimit(map, client);
 
 	map.editableObjectLimits = objectLimit || 0;
-	map.editableWallLimits = wallLimit || 0;
+	map.editableWallLimits = wallLimit;
 }
