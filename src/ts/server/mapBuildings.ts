@@ -334,6 +334,16 @@ export const tent1brownshort = (x: number, y: number, world: World, map: ServerM
 			}
 	}
 
+	export function placeInColumn(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+		for (let i = 0; i < amount; i++) {
+			  add(entity(x, y + (i * distance)));
+			}
+	}
+
 
 
 

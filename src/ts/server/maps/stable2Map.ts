@@ -14,6 +14,7 @@ import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 import { sayToAll } from '../chat';
+import { placeInRow, placeInColumn } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -111,8 +112,8 @@ export function createStable2Map(world: World): ServerMap {
 			add(entities.meshura2right(41.03125, 32.416666666666664));
 
 			//kitchen
-			add(entities.stableWallSide(3, 10.25));
-			add(entities.stableWallSide(26, 10.25));
+			add(entities.stableWallSide(3, 12.25));
+			add(entities.stableWallSide(26, 12.25));
 			add(entities.meshura1kitchen(3, 10.083333333333334));
 			add(entities.meshura1kitchen(4, 10.083333333333334));
 			add(entities.meshura1kitchen(5, 10.083333333333334));
@@ -294,6 +295,7 @@ export function createStable2Map(world: World): ServerMap {
 			}
 		}
 
+
 //stable door
 const addStableDoor = (x: number, y: number) => {
 	const door = add(entities.stableDoor(x, y));
@@ -464,363 +466,8 @@ const addStableDoor = (x: number, y: number) => {
 
 	add(entities.stableWallArc(16.5, 22));
 
-	add(entities.stableWallSide(30, 22.042));
-	add(entities.stableWallSingle(30.5, 22));
 
-	add(entities.stableWallNoCover(16.5, 10));
-	add(entities.stableWallNoCover(19.5, 10));
-	add(entities.stableWallNoCover(22.5, 10));
-	add(entities.stableWallSingleNoCover(24.5, 10));
-	add(entities.stableWallSingleNoCover(25.5, 10));
-	add(entities.stableWallSingleNoCover(29.5, 10));
-	add(entities.stableWallNoCover(31.5, 10));
-	add(entities.stableWallNoCover(34.5, 10));
-	add(entities.stableWallSingleNoCover(36.5, 10));
-	add(entities.stableWallSingle(14.5, 22));
-	add(entities.stableWallSingle(7.5, 22));
-	add(entities.stableWallSingle(6.5, 22));
-	add(entities.stableWallSide(25, 21.96));
-	add(entities.stableWallSide(25, 22.042));
-	add(entities.stableWindowBig(11, 22));
-	add(entities.stableWall(4.5, 22));
-	add(entities.stableWindowBig(22, 22));
-	add(entities.stableWallSingle(18.5, 22));
-	add(entities.stableWallSingle(35.5, 22));
-	add(entities.stableWallSingle(36.5, 22));
-	add(entities.stableWallSingle(37.5, 22));
-
-	add(entities.stableWall(44.5, 22));
-	add(entities.stableWall(47.5, 22));
-	add(entities.stableWallSingle(41.5, 22));
-	add(entities.stableWallSingle(42.5, 22));
-	add(entities.stableWall(50.5, 22));
-	add(entities.stableWall(4.5, 28));
-	add(entities.stableWall(7.5, 28));
-	add(entities.stableWall(15.5, 28));
-	add(entities.stableWall(18.5, 28));
-	add(entities.stableWall(27.5, 28));
-	add(entities.stableWallSingle(25.5, 28));
-	add(entities.stableWallSingle(29.5, 28));
-	add(entities.stableWall(36.5, 28));
-	add(entities.stableWall(39.5, 28));
-	add(entities.stableWall(47.5, 28));
-	add(entities.stableWall(50.5, 28));
-	add(entities.stableWallNoCover(7.5, 32));
-	add(entities.stableWallNoCover(4.5, 32));
-	add(entities.stableWallSingle(3.5, 38));
-	add(entities.stableWall(5.5, 38));
-	add(entities.stableWallNoCover(15.5, 32));
-	add(entities.stableWindow(11.5, 38));
-	add(entities.stableWallNoCover(18.5, 32));
-	add(entities.stableWallSingle(13.5, 38));
-	add(entities.stableWall(15.5, 38));
-	add(entities.stableWall(18.5, 38));
-	add(entities.stableWallSingle(20.5, 38));
-	add(entities.stableWall(22.5, 38));
-	add(entities.stableWallSingleNoCover(25.5, 32));
-	add(entities.stableWallSingleNoCover(29.5, 32));
-	add(entities.stableWallSingle(30.5, 38));
-	add(entities.stableWallSingle(24.5, 38));
-	add(entities.stableWallSingle(25.5, 38));
-	add(entities.stableWallNoCover(36.5, 32));
-	add(entities.stableWallNoCover(39.5, 32));
-	add(entities.stableWindow(35.5, 38));
-	add(entities.stableWall(32.5, 38));
-	add(entities.stableWallNoCover(47.5, 32));
-	add(entities.stableWindow(44.5, 38));
-	add(entities.stableWall(41.5, 38));
-	add(entities.stableWall(50.5, 38));
-	add(entities.stableWallNoCover(50.5, 32));
-
-	add(entities.stableWallHalf(5.5, 47));
-	add(entities.stableWallHalf(8.5, 47));
-	add(entities.stableWallHalf(10.5, 47));
-
-	add(entities.stableWallHalf(15.5, 47));
-	add(entities.stableWallHalf(18.5, 47));
-	add(entities.stableWallHalf(23.5, 47));
-	add(entities.stableWallHalf(26.5, 47));
-	add(entities.stableWallHalf(29.5, 47));
-	add(entities.stableWallHalf(31.5, 47));
-	add(entities.stableWallHalf(36.5, 47));
-	add(entities.stableWallHalf(39.5, 47));
-	add(entities.stableWallHalf(40.5, 47));
-	add(entities.stableWallHalf(45.5, 47));
-	add(entities.stableWallHalf(48.5, 47));
-	add(entities.stableWallHalf(49.5, 47));
-
-	add(entities.stableWallTopShortRight(3.125, 47));
-	add(entities.stableWallTopShortLeft(12.5, 47));
-	add(entities.stableWallTopShortRight(13.125, 47));
-	add(entities.stableWallTopShortLeft(20.5, 47));
-	add(entities.stableWallTopShortRight(21.125, 47));
-	add(entities.stableWallTopShortLeft(33.5, 47));
-	add(entities.stableWallTopShortRight(34.125, 47));
-	add(entities.stableWallTopShortLeft(42.5, 47));
-	add(entities.stableWallTopShortRight(43.125, 47));
-	add(entities.stableWallTopShortLeft(51.5, 47));
-
-	add(entities.stableWallHalfLeft(3.5, 47));
-	add(entities.stableWallHalfRight(12.5, 47));
-	add(entities.stableWallHalfLeft(13.5, 47));
-	add(entities.stableWallSideShort(13, 46.875));
-	add(entities.stableWallMiddleCenterTop(13.375, 46.209));
-	add(entities.stableWallMiddleBottomNoCollision(13, 47));
-	add(entities.stableWallSideNoCollider(13, 46));
-	add(entities.stableWallHalfRight(33.5, 47));
-	add(entities.stableWallHalfLeft(21.5, 47));
-	add(entities.stableWallHalfRight(20.5, 47));
-	add(entities.stableWallHalfRight(33.5, 47));
-	add(entities.stableWallMiddleBottom(34, 47));
-	add(entities.stableWallHalfLeft(34.5, 47));
-	add(entities.stableWallHalfRight(42.5, 47));
-	add(entities.stableWallHalfLeft(43.5, 47));
-	add(entities.stableWallHalfRight(51.5, 47));
-
-	add(entities.stableWallSide(3, 13.041666666666666));
-	add(entities.stableWallSide(3, 10.041666666666666));
-	add(entities.stableWallMiddleSideLeft(3, 10));
-	add(entities.stableWallMiddleBottom(15, 10));
-	add(entities.stableWallTop(5, 10));
-	add(entities.stableWallTop(8, 10));
-	add(entities.stableWallTop(11, 10));
-	add(entities.stableWallTop(13, 10));
-	add(entities.stableWallTop(17, 10));
-	add(entities.stableWallTop(20, 10));
-	add(entities.stableWallTop(23, 10));
-	add(entities.stableWallSide(25, 10.041666666666666));
-	add(entities.stableWallSide(25, 13.041666666666666));
-	add(entities.stableWallMiddleTop(25, 10));
-	add(entities.stableWallMiddleTop(30, 10));
-	add(entities.stableWallTopShort(25, 10));
-	add(entities.stableWallMiddleTop(25, 10));
-	add(entities.stableWallTop(27, 10));
-	add(entities.stableWallTop(28, 10));
-	add(entities.stableWallTop(31, 10));
-	add(entities.stableWallSide(37, 10.041666666666666));
-	add(entities.stableWallSide(37, 13.041666666666666));
-	add(entities.stableWallTop(34, 10));
-	add(entities.stableWallTopShort(36, 10));
-	add(entities.stableWallMiddleTop(37, 10));
-	add(entities.stableWallSide(45, 10.041666666666666));
-	add(entities.stableWallSide(45, 13.041666666666666));
-
-	add(entities.stableWallMiddleTop(45, 10));
-	add(entities.stableWallTop(47, 10));
-	add(entities.stableWallSide(52, 13.041666666666666));
-	add(entities.stableWallSide(52, 10.041666666666666));
-	add(entities.stableWallTop(50, 10));
-	add(entities.stableWallTopRight(52, 10));
-	add(entities.stableWallSide(3, 22.041666666666668));
-	add(entities.stableWallSide(3, 19.041666666666668));
-	add(entities.stableWallSide(3, 16.041666666666668));
-	add(entities.stableWallMiddleSideLeft(3, 22));
-	add(entities.stableWallTop(6, 22));
-	add(entities.stableWallTopShort(4, 22));
-	add(entities.stableWallTop(12, 22));
-	add(entities.stableWallTop(9, 22));
-	add(entities.stableWallTop(15, 22));
-	add(entities.stableWallTop(21, 22));
-	add(entities.stableWallTop(18, 22));
-	add(entities.stableWallSide(25, 19.041666666666668));
-	add(entities.stableWallSide(25, 16.041666666666668));
-
-	add(entities.stableWallMiddleSideRight(25, 22));
-	add(entities.stableWallMiddleSideLeft(30, 22));
-	add(entities.stableWallSide(30, 19.042));
-	add(entities.stableWallSide(30, 16.042));
-	add(entities.stableWallSide(30, 13.042));
-	add(entities.stableWallSide(30, 10.042));
-	add(entities.stableWallTopShort(30, 10));
-
-
-	add(entities.stableWallTop(23, 22));
-	add(entities.stableWallSide(37, 21.958333333333332));
-	add(entities.stableWallSide(37, 16.041666666666668));
-	add(entities.stableWallSide(37, 19));
-	add(entities.stableWallTop(35, 22));
-	add(entities.stableWallTopShort(38, 22));
-	add(entities.stableWallMiddleBottom(37, 22));
-	add(entities.stableWallTop(32, 22));
-	add(entities.stableWallTop(47, 22));
-	add(entities.stableWallTop(43, 22));
-	add(entities.stableWallTopShort(45, 22));
-	add(entities.stableWallTop(40, 22));
-	add(entities.stableWallSide(52, 22.041666666666668));
-	add(entities.stableWallSide(52, 19.041666666666668));
-	add(entities.stableWallSide(52, 16.041666666666668));
-	add(entities.stableWallMiddleSideRight(52, 22));
-	add(entities.stableWallTop(50, 22));
-	add(entities.stableWallSide(3, 28.041666666666668));
-	add(entities.stableWallSideShort(3, 29));
-	add(entities.stableWallSide(3, 25.041666666666668));
-	add(entities.stableWallTop(5, 28));
-	add(entities.stableWallTopShort(7, 28));
-	add(entities.stableWallMiddleSideLeft(3, 28));
-	add(entities.stableWallSideShort(14, 29));
-	add(entities.stableWallTopShort(8, 28));
-	add(entities.stableWallTopRight(9, 28));
-	add(entities.stableWallSideNoCollider(9, 28.08));
-	add(entities.stableWallSideShort(9, 29));
-	add(entities.stableWallTopLeft(14, 28));
-	add(entities.stableWallSideNoCollider(14, 28.08));
-	add(entities.stableWallSideShort(20, 29));
-	add(entities.stableWallTop(16, 28));
-	add(entities.stableWallTopShort(18, 28));
-	add(entities.stableWallTopShort(19, 28));
-	add(entities.stableWallTopRight(20, 28));
-	add(entities.stableWallSideNoCollider(20, 28.041666666666668));
-	add(entities.stableWallTop(27, 28));
-	add(entities.stableWallTopShort(29, 28));
-	add(entities.stableWallTopLeft(25, 28));
-	add(entities.stableWallTopRight(30, 28));
-	add(entities.stableWallSideNoCollider(25, 28.041666666666668));
-	add(entities.stableWallSideNoCollider(30, 28.041666666666668));
-	add(entities.stableWallSideShort(25, 29));
-	add(entities.stableWallSideShort(30, 29));
-	add(entities.stableWallSideShort(35, 29));
-	add(entities.stableWallTop(37, 28));
-	add(entities.stableWallTopShort(39, 28));
-	add(entities.stableWallTopLeft(35, 28));
-	add(entities.stableWallSideNoCollider(35, 28.08));
-	add(entities.stableWallSideShort(41, 29));
-	add(entities.stableWallSideShort(46, 29));
-	add(entities.stableWallTopShort(40, 28));
-	add(entities.stableWallTopLeft(46, 28));
-	add(entities.stableWallTopRight(41, 28));
-	add(entities.stableWallSideNoCollider(41, 28.08));
-	add(entities.stableWallSideNoCollider(46, 28.08));
-	add(entities.stableWallSide(52, 28.041666666666668));
-	add(entities.stableWallSideShort(52, 29));
-	add(entities.stableWallSide(52, 25.041666666666668));
-	add(entities.stableWallTop(48, 28));
-	add(entities.stableWallTopShort(50, 28));
-	add(entities.stableWallTopShort(51, 28));
-	add(entities.stableWallMiddleSideRight(52, 28));
-	add(entities.stableWallSide(3, 32.041666666666664));
-	add(entities.stableWallSide(3, 35.041666666666664));
-	add(entities.stableWallSide(3, 38.041666666666664));
-	add(entities.stableWallTop(5, 32));
-	add(entities.stableWallTopShort(7, 32));
-	add(entities.stableWallMiddleSideLeft(3, 32));
-	add(entities.stableWallMiddleSideLeft(3, 38));
-	add(entities.stableWallTop(5, 38));
-	add(entities.stableWallSide(14, 32.041666666666664));
-	add(entities.stableWallSide(9, 32.08));
-	add(entities.stableWallTopShort(8, 32));
-	add(entities.stableWallMiddleSideRight(9, 32));
-	add(entities.stableWallMiddleSideLeft(14, 32));
-	add(entities.stableWallTop(8, 38));
-	add(entities.stableWallTop(15, 38));
-	add(entities.stableWallTop(11, 38));
-	add(entities.stableWallMiddleTop(13, 38));
-	add(entities.stableWallSideNoCollider(13, 38.08));
-	add(entities.stableWallSide(20, 32.041666666666664));
-	add(entities.stableWallTop(16, 32));
-	add(entities.stableWallTopShort(18, 32));
-	add(entities.stableWallTopShort(19, 32));
-	add(entities.stableWallMiddleSideRight(20, 32));
-	add(entities.stableWallTop(17, 38));
-	add(entities.stableWallTop(23, 38));
-	add(entities.stableWallTopShort(19, 38));
-	add(entities.stableWallTopShort(20, 38));
-	add(entities.stableWallMiddleTop(21, 38));
-	add(entities.stableWallSideNoCollider(21, 38.041666666666664));
-	add(entities.stableWallTop(27, 32));
-	add(entities.stableWallTopShort(29, 32));
-	add(entities.stableWallSide(25, 32.08));
-	add(entities.stableWallSide(30, 32.08));
-	add(entities.stableWallMiddleSideLeft(25, 32));
-	add(entities.stableWallMiddleSideRight(30, 32));
-	add(entities.stableWallTop(26, 38));
-	add(entities.stableWallTop(29, 38));
-	add(entities.stableWallSide(35, 32.041666666666664));
-	add(entities.stableWallTop(37, 32));
-	add(entities.stableWallTopShort(39, 32));
-	add(entities.stableWallMiddleSideLeft(35, 32));
-	add(entities.stableWallTop(32, 38));
-	add(entities.stableWallTop(36, 38));
-	add(entities.stableWallTop(39, 38));
-	add(entities.stableWallMiddleTop(34, 38));
-	add(entities.stableWallSideNoCollider(34, 38.041666666666664));
-	add(entities.stableWallSide(41, 32.041666666666664));
-	add(entities.stableWallSide(46, 32.08));
-	add(entities.stableWallTopShort(40, 32));
-	add(entities.stableWallMiddleSideRight(41, 32));
-	add(entities.stableWallMiddleSideLeft(46, 32));
-	add(entities.stableWallTop(45, 38));
-	add(entities.stableWallTopShort(41, 38));
-	add(entities.stableWallTopShort(42, 38));
-	add(entities.stableWallMiddleTop(43, 38));
-	add(entities.stableWallSideNoCollider(43, 38.041666666666664));
-	add(entities.stableWallSide(52, 32.041666666666664));
-	add(entities.stableWallSide(52, 35.041666666666664));
-	add(entities.stableWallSide(52, 38.041666666666664));
-	add(entities.stableWallTop(48, 32));
-	add(entities.stableWallTopShort(50, 32));
-	add(entities.stableWallTopShort(51, 32));
-	add(entities.stableWallMiddleSideRight(52, 32));
-	add(entities.stableWallTop(48, 38));
-	add(entities.stableWallTopShort(50, 38));
-	add(entities.stableWallTopShort(51, 38));
-	add(entities.stableWallMiddleSideRight(52, 38));
-	add(entities.stableWallSide(3, 41.041666666666664));
-	add(entities.stableWallSide(3, 44.041666666666664));
-	add(entities.stableWallSide(3, 47.041666666666664));
-
-	add(entities.stableWallMiddleSideLeft(3, 47));
-	//add(entities.stableWallSide(13, 40.041666666666664));
-	add(entities.stableWallSide(13, 41.041666666666664));
-	add(entities.stableWallSide(13, 42.7));
-	add(entities.stableWallSide(21, 41.041666666666664));
-	add(entities.stableWallSide(21, 44.041666666666664));
-	add(entities.stableWallSide(21, 46.95));
-	add(entities.stableWallMiddleBottom(21, 47));
-	add(entities.stableWallSide(34, 41.041666666666664));
-	add(entities.stableWallSide(34, 44.041666666666664));
-	add(entities.stableWallSide(34, 46.95));
-	add(entities.stableWallMiddleBottom(34, 47));
-	add(entities.stableWallSide(43, 41.041666666666664));
-	add(entities.stableWallSide(43, 44.041666666666664));
-	add(entities.stableWallSide(43, 46.95));
-	add(entities.stableWallMiddleBottom(43, 47));
-	add(entities.stableWallSide(52, 41.041666666666664));
-	add(entities.stableWallSide(52, 44.041666666666664));
-	add(entities.stableWallMiddleSideRight(52, 47));
-	add(entities.stableWallSide(52, 47.08));
-
-										  
-										  
-										  
-										  
-										  
-										   
-																							 
-										  
-											
-										   
-										   
-											
-											  
-										  
-										  
-										  
-										  
-										  
-										  
-										  
-										  
-										  
-											   
-										
-										  
-										 
-												   
-								 
-									   
-									   
-																																										  
-
+	
 	//doorbotoms
 	add(entities.stableDoorBottom(32.5, 21.5));
 	add(entities.stableDoorBottom(39.5, 21.5));
@@ -863,28 +510,12 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.teapot1tall(13.65625, 9.09)).interact = give(entities.teapot1held.type);
 
 	add(entities.radio1tall(8.75, 4.25));
-	add(entities.stableWallSide(3, 4));
-	add(entities.stableWallSide(3, 7));
-	add(entities.stableWallSide(15, 4));
-	add(entities.stableWallSide(15, 7));
-	add(entities.stableWallNoCover(4.5, 4));
-	add(entities.stableWallNoCover(7.5, 4));
-	add(entities.stableWallNoCover(10.5, 4));
-	add(entities.stableWallNoCover(13.5, 4));
-	add(entities.stableWallTopLeft(3, 4));
-	add(entities.stableWallTop(4.5, 4));
-	add(entities.stableWallTop(7.5, 4));
-	add(entities.stableWallTop(10.5, 4));
-	add(entities.stableWallTop(13.5, 4));
-	add(entities.stableWallTopRight(15, 4));
-	add(entities.stableWallSide(15, 9.75));
-	add(entities.stableWallSingle(3.5, 10));
+
 	add(entities.stableWallArcKitchen(5.5, 10));
 	add(entities.stableWallArcKitchenDoors(5.5, 10));
 	add(entities.stableWallSingle(6.5, 10));
 	add(entities.stableWindowKitchen(8.5, 10));
-	add(entities.stableWall(11.5, 10));
-	add(entities.stableWall(14.5, 10));
+
 
 	add(entities.stellar1metal(3.875, 4.542));
 	add(entities.fridge2clean(5.15625, 4.375));
@@ -926,25 +557,25 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.collider1x3nofly(3, 10));
 	add(entities.benchMetal(14.5, 11.125));
 	add(entities.table2metal(16, 11));
-	add(entities.benchMetal(17.5, 11.125));
+	add(entities.benchMetal(17.59375, 11.125));
 
 	add(entities.benchMetal(20.5, 11.125));
 	add(entities.table2metal(22, 11));
-	add(entities.benchMetal(23.5, 11.125));
+	add(entities.benchMetal(23.59375, 11.125));
 
 
 	add(entities.benchMetal(4, 16.125));
 	add(entities.table2metal(5.5, 16));
-	add(entities.benchMetal(7, 16.125));
+	add(entities.benchMetal(7.09375, 16.125));
 
 	add(entities.benchMetal(10.5, 16.125));
 	add(entities.table2metal(12, 16));
-	add(entities.benchMetal(13.5, 16.125));
+	add(entities.benchMetal(13.59375, 16.125));
 
 
 	add(entities.benchMetal(20.5, 16.125));
 	add(entities.table2metal(22, 16));
-	add(entities.benchMetal(23.5, 16.125));
+	add(entities.benchMetal(23.59375, 16.125));
 
 	add(entities.table1metal(12.25, 45.5));
 	add(entities.benchMetal(23, 41.125));
@@ -1044,42 +675,15 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(41.5625, 12));
 	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(43.90625, 12));
 
-	add(entities.stableWallMiddleTop(39.34375, 10));
-	add(entities.stableWallMiddleTop(41.6875, 10));
-	add(entities.stableWallMiddleTop(44.03125, 10));
+	
 
-	add(entities.stableWallSideNoCollider(39.34375, 10.042));
-	add(entities.stableWallSideNoCollider(41.6875, 10.042));
-	add(entities.stableWallSideNoCollider(44.03125, 10.042));
-	add(entities.stableWallSideNoCollider(39.34375, 10.59));
-	add(entities.stableWallSideNoCollider(41.6875, 10.59));
-	add(entities.stableWallSideNoCollider(44.03125, 10.59));
-	add(entities.stableWallSideNoCollider(39.34375, 11));
-	add(entities.stableWallSideNoCollider(39.34375, 11.625));
-	add(entities.stableWallSideNoCollider(41.6875, 11));
-	add(entities.stableWallSideNoCollider(41.6875, 11.625));
-	add(entities.stableWallSideNoCollider(44.03125, 11));
-	add(entities.stableWallSideNoCollider(44.03125, 11.625));
-
-	add(entities.wallsweapons2(48.40625, 10.083333333333334)).interact = give(entities.baton.type);
-	add(entities.stableWallSide(37, 15.042));
-	add(entities.stableWallSide(45, 15.042));
-	add(entities.stableWallMiddleSideRight(45, 16));
-	add(entities.stableWallMiddleSideLeft(37, 16));
-	add(entities.stableWallTopShort(38, 16));
-	add(entities.stableWallTop(40, 16));
-	add(entities.stableWallTop(43, 16));
-	add(entities.stableWallSingle(37.5, 16));
-	add(entities.stableWallSingle(44.5, 16));
-	add(entities.stableWall(42.5, 16));
+	add(entities.wallsweapons2(48.40625, 10.083333333333334)).interact = give(entities.baton.type)
 	add(entities.mane6shelf(42.65625, 16.042));
 	add(entities.radio1tall(41.3125, 16.125));
 	add(entities.posterWoodenboardTallSecurity(42.9375, 16.042));
 	add(entities.cabinetoffice1tall(44.53125, 16.042));
 	add(entities.stableWallMiddleCenterBottom(44.875, 18.75));
 	add(entities.stableWallMiddleCenterBottom(12.875, 42.75));
-	add(entities.stableWallSide(45, 17.042));
-	add(entities.stableWallSide(52, 17.042));
 
 	add(entities.cctvscreen(46.0625, 10.042));
 	add(entities.cctvscreenscan(46.15625, 10.084));
@@ -1089,15 +693,7 @@ const addStableDoor = (x: number, y: number) => {
 
 	add(entities.stableWallMiddleSideRight(52, 17));
 	add(entities.stableWallMiddleSideLeft(45, 17));
-	add(entities.stableWallTop(47, 17));
-	add(entities.stableWallTop(50, 17));
-
-	add(entities.stableWall(46.5, 17));
-	add(entities.stableWallSingle(51.5, 17));
-	add(entities.stableWallSingle(37.5, 16));
-	add(entities.stableWallTop(39, 10));
-	add(entities.stableWallTop(42, 10));
-	add(entities.stableWallTop(44, 10));
+	
 
 	add(entities.stablesecuritystand1(41.78125, 17.67));
 	add(entities.stablesecuritystand2(40.78125, 16.084));
@@ -1333,7 +929,7 @@ const addStableDoor = (x: number, y: number) => {
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
 	hvoid(1.875, 5, 46, false);
-	hvoid(15.125, 5, 6, false);
+	hvoid(15.125, 4.625, 6, false);
 	hvoid(52.125, 11, 40, false);
 	hvoid(3.125, 31.75, 5, true);
 	add(entities.sewersVoid(7.875, 31.75));
@@ -1379,10 +975,10 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableElevatorOpen(41.5, 4));
 	add(entities.stableElevatorShadow(40.96875, 3.875));
 	add(entities.stableWallNoCover(43.5, 4));
-	add(entities.stableWallSide(25.00, 4.042));
-	add(entities.stableWallSide(25.00, 6.75));
-	add(entities.stableWallSide(45.00, 6.50));
-	add(entities.stableWallSide(45.00, 4.042));
+	add(entities.stableWallSide(25.00, 6.042));
+	add(entities.stableWallSide(25.00, 8.75));
+	add(entities.stableWallSide(45.00, 8.50));
+	add(entities.stableWallSide(45.00, 6.042));
 	add(entities.stableWallTopLeft(25.00, 4.00));
 	add(entities.stableWallTop(27.00, 4.00));
 	add(entities.stableWallTop(30.00, 4.00));
@@ -1417,6 +1013,260 @@ const addStableDoor = (x: number, y: number) => {
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
+
+	//walls
+	placeInRow(30.5, 10, 2, 3, entities.stableWallNoCover, world, map);
+	placeInRow(4.5, 4, 4, 3, entities.stableWallNoCover, world, map);
+	placeInRow(16.5, 10, 3, 3, entities.stableWallNoCover, world, map);
+
+	placeInRow(4.5, 32, 2, 3, entities.stableWallNoCover, world, map);
+	placeInRow(15.5, 32, 2, 3, entities.stableWallNoCover, world, map);
+	placeInRow(36.5, 32, 2, 3, entities.stableWallNoCover, world, map);
+	placeInRow(47.5, 32, 2, 3, entities.stableWallNoCover, world, map);
+
+	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, world, map);
+
+	placeInRow(4.5, 32, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(15.5, 32, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(36.5, 32, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(47.5, 32, 2, 3, entities.stableWallTop, world, map);
+
+	placeInRow(42.5, 22, 3, 3, entities.stableWall, world, map);
+
+	placeInRow(11.5, 38, 5, 3, entities.stableWall, world, map);
+	
+
+	add(entities.stableWindowBig(11, 22));
+	add(entities.stableWindowBig(21, 22));
+
+	add(entities.stableWallSingle(3.5, 10));
+	add(entities.stableWall(11.5, 10));
+	add(entities.stableWallSingle(13.5, 10));
+	add(entities.stableWallSingle(14.5, 10));
+	add(entities.stableWallSingleNoCover(24.5, 10));
+	add(entities.stableWallSingleNoCover(25.5, 10));
+	add(entities.stableWallSingleNoCover(35.5, 10));
+	add(entities.stableWallSingleNoCover(36.5, 10));
+
+	add(entities.stableWall(4.5, 22));
+	add(entities.stableWallSingle(6.5, 22));
+	add(entities.stableWallSingle(7.5, 22));
+	add(entities.stableWallSingle(14.5, 22));
+	add(entities.stableWallSingle(24.5, 22));
+
+	add(entities.stableWallSingle(37.5, 16));
+	add(entities.stableWall(42.5, 16));
+	add(entities.stableWallSingle(44.5, 16));
+	add(entities.stableWall(46.5, 17));
+	add(entities.stableWallSingle(51.5, 17));
+
+	add(entities.stableWallSingle(50.5, 22));
+	add(entities.stableWallSingle(51.5, 22));
+
+	add(entities.stableWallSingle(28.5, 32));
+	add(entities.stableWall(26.5, 28));
+	add(entities.stableWallSingle(28.5, 28));
+	add(entities.stableWallSingle(29.5, 28));
+	add(entities.stableWallSingleNoCover(25.5, 32));
+	add(entities.stableWallSingleNoCover(29.5, 32));
+
+	add(entities.stableWallSingle(30.5, 22));
+	add(entities.stableWall(36.5, 22));
+
+	add(entities.stableWall(4.5, 38));
+	add(entities.stableWallSingle(6.5, 38));
+	add(entities.stableWallSingle(25.5, 38));
+	add(entities.stableWall(50.5, 38));
+
+	add(entities.stableWall(31.5, 38));
+	add(entities.stableWallSingle(33.5, 38));
+	add(entities.stableWindow(35.5, 38));
+	add(entities.stableWall(41.5, 38));
+	add(entities.stableWindow(44.5, 38));
+
+	placeInColumn(3, 4, 46, 1, entities.stableWallSideShort, world, map);
+	placeInColumn(52, 10, 40, 1, entities.stableWallSideShort, world, map);
+	placeInColumn(37, 12, 4, 3, entities.stableWallSide, world, map);
+
+	placeInColumn(45, 10, 9, 1, entities.stableWallSideShort, world, map);
+
+	placeInColumn(25, 12, 4, 3, entities.stableWallSide, world, map);
+	placeInColumn(30, 12, 4, 3, entities.stableWallSide, world, map);
+
+	placeInColumn(15, 6, 2, 3, entities.stableWallSide, world, map);
+
+	const columnWall = (x: number, y: number)  => {
+	add(entities.stableWallSideNoCollider(x, y));
+	add(entities.stableWallSideShort(x, y + 1));
+	add(entities.stableWallSideBehind(x, y + 2));
+	};
+	columnWall(9, 30);
+	columnWall(14, 30);
+	columnWall(20, 30);
+	columnWall(25, 30);
+	columnWall(30, 30);
+	columnWall(35, 30);
+	columnWall(41, 30);
+	columnWall(46, 30);
+
+	placeInColumn(21, 43, 2, 2, entities.stableWallSide, world, map);
+	placeInColumn(34, 43, 2, 2, entities.stableWallSide, world, map);
+	placeInColumn(43, 43, 2, 2, entities.stableWallSide, world, map);
+
+	placeInRow(5.5, 47, 3, 3, entities.stableWallHalf, world, map);
+	placeInRow(15.5, 47, 2, 3, entities.stableWallHalf, world, map);
+	placeInRow(23.5, 47, 4, 3, entities.stableWallHalf, world, map);
+	placeInRow(36.5, 47, 5, 3, entities.stableWallHalf, world, map);
+	add(entities.stableWallHalfLeft(3.5, 47));
+	add(entities.stableWallHalfLeft(13.5, 47));
+	add(entities.stableWallHalfLeft(21.5, 47));
+	add(entities.stableWallHalfLeft(34.5, 47));
+	add(entities.stableWallHalfLeft(43.5, 47));
+
+	add(entities.stableWallHalfRight(12.5, 47));
+	add(entities.stableWallHalfRight(20.5, 47));
+	add(entities.stableWallHalfRight(33.5, 47));
+	add(entities.stableWallHalfRight(42.5, 47));
+	add(entities.stableWallHalfRight(51.5, 47));
+	
+	placeInRow(4.5, 4, 4, 3, entities.stableWallTop, world, map);
+	placeInRow(4.5, 10, 16, 3, entities.stableWallTop, world, map);
+	placeInRow(4.5, 22, 7, 3, entities.stableWallTop, world, map);
+	placeInRow(31.5, 22, 7, 3, entities.stableWallTop, world, map);
+
+	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, world, map);
+
+	placeInRow(4.5, 28, 2, 3, entities.stableWall, world, map);
+	placeInRow(15.5, 28, 2, 3, entities.stableWall, world, map);
+	placeInRow(36.5, 28, 2, 3, entities.stableWall, world, map);
+	placeInRow(47.5, 28, 2, 3, entities.stableWall, world, map);
+
+	placeInRow(4.5, 38, 16, 3, entities.stableWallTop, world, map);
+
+	placeInRow(46.5, 17, 2, 3, entities.stableWallTop, world, map);
+
+	placeInRow(38.5, 16, 2, 3, entities.stableWallTop, world, map);
+
+	add(entities.stableWallSideBehind(37, 21.75));
+
+	add(entities.stableWallTopShort(51.5, 38));
+	add(entities.stableWallTopShort(51.5, 17));
+	add(entities.stableWallTopShort(51.5, 22));
+	add(entities.stableWallTopShort(51.5, 10));
+	add(entities.stableWallTopShort(24.5, 22));
+	add(entities.stableWallTop(26.5, 28));
+	add(entities.stableWallTop(28.5, 28));
+	add(entities.stableWallSideNoCollider(13, 40));
+	add(entities.stableWallSideNoCollider(13, 42));
+	add(entities.stableWallTop(26.5, 32));
+	add(entities.stableWallTop(28.5, 32));
+	add(entities.stableWallTop(43.5, 16));
+
+	add(entities.stableWallSideShort(39.34375, 10));
+	add(entities.stableWallSideShort(39.34375, 11));
+	add(entities.stableWallSideShort(41.6875, 10));
+	add(entities.stableWallSideShort(41.6875, 11));
+	add(entities.stableWallSideShort(44.03125, 10));
+	add(entities.stableWallSideShort(44.03125, 11));
+
+
+	add(entities.stableWallSideShort(21, 45));
+	add(entities.stableWallSideShort(21, 46));
+	add(entities.stableWallSideBehind(21, 46.75));
+
+	add(entities.stableWallSideShort(34, 45));
+	add(entities.stableWallSideShort(34, 46));
+	add(entities.stableWallSideBehind(34, 46.75));
+
+	add(entities.stableWallSideShort(43, 45));
+	add(entities.stableWallSideShort(43, 46));
+	add(entities.stableWallSideBehind(43, 46.75));
+
+	//add(entities.stableWallSideShortNoCollision(13, 46));
+
+	add(entities.stableWallHalf(49.5, 47));
+	
+	
+	add(entities.stableWallMiddleBottom(15, 10));
+	add(entities.stableWallMiddleBottom(43, 47));
+	add(entities.stableWallMiddleBottom(34, 47));
+	add(entities.stableWallMiddleBottom(21, 47));
+	add(entities.stableWallMiddleBottomNoCollision(13, 47));
+	add(entities.stableWallTopLeft(35, 28));
+	add(entities.stableWallTopLeft(25, 28));
+	add(entities.stableWallTopLeft(14, 28));
+	add(entities.stableWallTopLeft(46, 28));
+	add(entities.stableWallTopLeft(3, 4));
+	add(entities.stableWallTopRight(9, 28));
+	add(entities.stableWallTopRight(20, 28));
+	add(entities.stableWallTopRight(30, 28));
+	add(entities.stableWallTopRight(41, 28));
+	add(entities.stableWallTopRight(52, 10));
+	add(entities.stableWallTopRight(15, 4));
+	add(entities.stableWallTopShortLeft(12.5, 47));
+	add(entities.stableWallTopShortLeft(20.5, 47));
+	add(entities.stableWallTopShortLeft(33.5, 47));
+	add(entities.stableWallTopShortLeft(42.5, 47));
+	add(entities.stableWallTopShortLeft(51.5, 47));
+	add(entities.stableWallTopShortRight(43.125, 47));
+	add(entities.stableWallTopShortRight(34.125, 47));
+	add(entities.stableWallTopShortRight(21.125, 47));
+	add(entities.stableWallTopShortRight(13.125, 47));
+	add(entities.stableWallTopShortRight(3.125, 47));
+
+	add(entities.stableWallTopRight(15, 4));
+add(entities.stableWallMiddleSideLeft(3, 22));
+add(entities.stableWallMiddleSideLeft(3, 10));
+add(entities.stableWallMiddleSideLeft(3, 32));
+add(entities.stableWallMiddleSideLeft(3, 28));
+add(entities.stableWallMiddleSideLeft(3, 38));
+add(entities.stableWallMiddleSideLeft(14, 32));
+add(entities.stableWallMiddleSideLeft(25, 32));
+add(entities.stableWallMiddleSideLeft(35, 32));
+add(entities.stableWallMiddleSideLeft(46, 32));
+add(entities.stableWallMiddleSideLeft(45, 17));
+add(entities.stableWallMiddleSideRight(52, 17));
+add(entities.stableWallMiddleSideRight(52, 22));
+add(entities.stableWallMiddleSideRight(52, 28));
+add(entities.stableWallMiddleSideRight(52, 32));
+add(entities.stableWallMiddleSideRight(52, 38));
+add(entities.stableWallMiddleSideRight(41, 32));
+add(entities.stableWallMiddleSideRight(30, 32));
+add(entities.stableWallMiddleSideRight(20, 32));
+add(entities.stableWallMiddleSideRight(9, 32));
+
+add(entities.stableWallMiddleBottom(37, 22));
+add(entities.stableWallMiddleTop(41.6875, 10));
+add(entities.stableWallMiddleTop(44.03125, 10));
+add(entities.stableWallMiddleTop(45, 10));
+add(entities.stableWallMiddleTop(37, 10));
+add(entities.stableWallMiddleTop(39.34375, 10));
+add(entities.stableWallMiddleTop(13, 38));
+add(entities.stableWallMiddleTop(21, 38));
+add(entities.stableWallMiddleTop(34, 38));
+add(entities.stableWallMiddleTop(43, 38));
+add(entities.stableWallMiddleTop(30, 10));
+add(entities.stableWallMiddleTop(25, 10));
+add(entities.stableWallMiddleSideLeft(3, 47));
+add(entities.stableWallSideNoCollider(21, 40));
+add(entities.stableWallSideNoCollider(34, 40));
+add(entities.stableWallSideNoCollider(43, 40));
+add(entities.stableWallSideBehind(25, 22));
+add(entities.stableWallSideBehind(30, 22));
+add(entities.stableWallMiddleSideLeft(30, 22));
+add(entities.stableWallMiddleSideRight(25, 22));
+add(entities.stableWallSideBehind(15, 10));
+add(entities.stableWallMiddleCenterTop(13.375, 46.25));
+add(entities.stableWallMiddleCenterTop(13, 46.25));
+
+add(entities.stableWallMiddleSideRight(45, 16));
+add(entities.stableWallMiddleSideLeft(37, 16));
 
 	return map;
 }
