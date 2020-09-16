@@ -5996,87 +5996,92 @@ export const clothesrack1 = doodad(n('clothesrack1'), sprites.misc4_clothesrack,
 		collider(50, -4, 18, 7, true),
 	));
 
-	export const clothesrack2 = doodad(n('clothesrack2'), sprites.misc4_clothesrack, 48, 50, 1,
+export const clothesrack2 = doodad(n('clothesrack2'), sprites.misc4_clothesrack, 48, 50, 1,
 	mixCover(-54, -35, 124, 36),
 	mixColliders(
 		collider(-55, -4, 18, 7, true),
 		collider(50, -4, 18, 7, true),
 	));
 
-	export const stableWorkbench = doodad(n('stableWorkbench'), sprites.misc4_stable_workbench, 16, 66, 0, mixColliderRect(-24, -22, 75, 23));
-	export const chems = doodad(n('chems'), sprites.chems, 16, 66, 0);
-	export const towerlamp = doodad(n('towerlamp'), sprites.misc4_towerlamp, 16, 66, 0);
+export const stableWorkbench = doodad(n('stableWorkbench'), sprites.misc4_stable_workbench, 16, 66, 0, mixColliderRect(-24, -22, 75, 23));
+export const chems = doodad(n('chems'), sprites.chems, 16, 66, 0);
+export const towerlamp = doodad(n('towerlamp'), sprites.misc4_towerlamp, 16, 66, 0);
 
-	//cave elevator
-	export const caveEDoor = doodad(n('caveEDoor'), sprites.elevatorcave_door, 0, -5, 0);
-	export const caveEDoors = doodad(n('caveEDoors'), sprites.elevatorcave_doors, 0, 54, 0);
-	export const caveEDoorRight = doodad(n('caveEDoorRight'), sprites.elevatorcave_doorsright, 0, 62, 0);
-	export const caveEPlanks1 = doodad(n('caveEPlanks1'), sprites.elevatorcave_planks, 0, -5, 0);
-	export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 136, 0, mixOrder(1));
-	export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 88, 0);
-	export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 176, 0);
-	export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
-	export const caveEFade1 = doodad(n('caveEFade1'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
-	export const caveEFade2 = doodad(n('caveEFade2'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
-	export const caveEX = doodad(n('caveEX'), sprites.elevatorcave_x, 0, 164, 0, mixOrder(3));
+//cave elevator
+export const caveEDoor = doodad(n('caveEDoor'), sprites.elevatorcave_door, 0, -5, 0);
+export const caveEDoors = doodad(n('caveEDoors'), sprites.elevatorcave_doors, 0, 54, 0);
+export const caveEDoorRight = doodad(n('caveEDoorRight'), sprites.elevatorcave_doorsright, 0, 62, 0);
+export const caveEPlanks1 = doodad(n('caveEPlanks1'), sprites.elevatorcave_planks, 0, -5, 0);
+export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 136, 0, mixOrder(1));
+export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 88, 0);
+export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 176, 0);
+export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
+export const caveEFade1 = doodad(n('caveEFade1'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
+export const caveEFade2 = doodad(n('caveEFade2'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
+export const caveEX = doodad(n('caveEX'), sprites.elevatorcave_x, 0, 164, 0, mixOrder(3));
 
-	export const caveEShadInside = registerMix(n('caveEShadInside'),
+export const caveEShadInside = registerMix(n('caveEShadInside'),
 	mixDrawShadow(sprites.elevatorcave_inside, 0, 58));
-	export const caveEShadBar1 = registerMix(n('caveEShadSBar1'),
+
+export const caveEShadBar1 = registerMix(n('caveEShadSBar1'),
 	mixDrawShadow(sprites.elevatorcave_shadow_bar, 0, 88), mixOrder(2));
-	export const caveEShadBar2 = registerMix(n('caveEShadSBar2'),
+
+export const caveEShadBar2 = registerMix(n('caveEShadSBar2'),
 	mixDrawShadow(sprites.elevatorcave_shadow_bar, 0, 176), mixOrder(2));
-	export const caveEShadX = registerMix(n('caveEShadX1'),
+
+export const caveEShadX = registerMix(n('caveEShadX1'),
 	mixDrawShadow(sprites.elevatorcave_shadow_x, 0, 164), mixOrder(4));
 
-	export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0,
-	mixColliderRect(-19, -7, 40, 10));
-	export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0,
-	mixColliderRect(-19, -7, 40, 10));
-	export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0,
+export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0,
 	mixColliderRect(-19, -7, 40, 10));
 
-	export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0,
+export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0,
+	mixColliderRect(-19, -7, 40, 10));
+
+export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0,
+	mixColliderRect(-19, -7, 40, 10));
+
+export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0,
 	mixColliderRect(-37, -13, 71, 17));
-	export const movecartBlood = doodad(n('movecartBlood'), sprites.misc4_cartblood, 10, 25, 0, mixOrder(1));
 
-	export const mmBoards3 = doodad(n('mmBoards3'), sprites.wood_boardsMm, 1, 46, 0, mixOrder(3));
-	export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 1, 46, 1, mixOrder(3));
+export const movecartBlood = doodad(n('movecartBlood'), sprites.misc4_cartblood, 10, 25, 0, mixOrder(1));
+export const mmBoards3 = doodad(n('mmBoards3'), sprites.wood_boardsMm, 1, 46, 0, mixOrder(3));
+export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 1, 46, 1, mixOrder(3));
+export const stake1 = doodad(n('stake1'), sprites.wood_stake, 0, 23, 0, mixOrder(1));
+export const stakeBarbed = doodad(n('stakeBarbed'), sprites.misc4_barber, -4, 22, 0, mixOrder(1));
 
-	export const stake1 = doodad(n('stake1'), sprites.wood_stake, 0, 23, 0, mixOrder(1));
-	export const stakeBarbed = doodad(n('stakeBarbed'), sprites.misc4_barber, -4, 22, 0, mixOrder(1));
-
-
-	export const pierAnchor = doodad(n('pierAnchor'), sprites.pier_anchor, 0, 17, 0,
+export const pierAnchor = doodad(n('pierAnchor'), sprites.pier_anchor, 0, 17, 0,
 	mixColliderRect(0, -7, 17, 10), mixFlags(EntityFlags.StaticY));
-	export const pierPier = doodad(n('pierPier'), sprites.pier_pier, 0, -5, 0,
+
+export const pierPier = doodad(n('pierPier'), sprites.pier_pier, 0, -5, 0,
 	mixColliderRect(-15, -1, 131, 40, true), mixFlags(EntityFlags.StaticY));
-	export const pierWake = registerMix(n('pierWake'),
+
+export const pierWake = registerMix(n('pierWake'),
 	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, -21),
 	mixFlags(EntityFlags.StaticY), mixOrder(-1));
-	export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY));
 
-	export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY));
-	export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY));
-	export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY));
-	export const pierPlanks4 = doodad(n('pierPlanks4'), sprites.pier_plank4, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY));
+export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierPlanks4 = doodad(n('pierPlanks4'), sprites.pier_plank4, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 
-	export const dogHouse = doodad(n('dogHouse'), sprites.wood_doghouse, 4, 62, 0,
+export const dogHouse = doodad(n('dogHouse'), sprites.wood_doghouse, 4, 62, 0,
 	mixColliderRect(-11, -41, 63, 42));
 
-	export const crateCover1 = doodad(n('crateCover1'), sprites.crate_coverBig, 16, 45, 0, mixOrder(1));
-	export const crateCover2 = doodad(n('crateCover2'), sprites.crate_coverBig, 16, 45, 1, mixOrder(1));
-	export const crateCover3 = doodad(n('crateCover3'), sprites.crate_coverBig, 16, 45, 2, mixOrder(1));
-	export const crateCover4 = doodad(n('crateCover4'), sprites.crate_coverBig, 16, 45, 3, mixOrder(1));
-	export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverBig, 16, 45 + 35, 0, mixOrder(1));
-	export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 45 + 35, 1, mixOrder(1));
-	export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 45 + 35, 2, mixOrder(1));
-	export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 45 + 35, 3, mixOrder(1));
+export const crateCover1 = doodad(n('crateCover1'), sprites.crate_coverBig, 16, 45, 0, mixOrder(1));
+export const crateCover2 = doodad(n('crateCover2'), sprites.crate_coverBig, 16, 45, 1, mixOrder(1));
+export const crateCover3 = doodad(n('crateCover3'), sprites.crate_coverBig, 16, 45, 2, mixOrder(1));
+export const crateCover4 = doodad(n('crateCover4'), sprites.crate_coverBig, 16, 45, 3, mixOrder(1));
+export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverBig, 16, 45 + 35, 0, mixOrder(1));
+export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 45 + 35, 1, mixOrder(1));
+export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 45 + 35, 2, mixOrder(1));
+export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 45 + 35, 3, mixOrder(1));
 
-	export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
-	export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
+export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 
-	export const stableElevatorShadow = doodad(n('stableElevatorShadow'), sprites.stable_elevator_shadow, 0, 49, 0);
+export const stableElevatorShadow = doodad(n('stableElevatorShadow'), sprites.stable_elevator_shadow, 0, 49, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
