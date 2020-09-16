@@ -15,7 +15,7 @@ import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss
 import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
-	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, ACTION_ITEM_BG, blushColor, ENTITY_ITEM_BG, TRANSPARENT
+	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, ACTION_ITEM_BG, blushColor, ENTITY_ITEM_BG, TRANSPARENT, RED
 } from '../common/colors';
 import { resizeCanvasWithRatio, getPixelRatio, disableImageSmoothing } from './canvasUtils';
 import { drawCanvas, ContextSpriteBatch } from '../graphics/contextSpriteBatch';
@@ -558,6 +558,90 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 						batch.drawSprite(sprites.drinks_whiskey1.color, WHITE, palette, 4, 2);
 					});
 					context.fillStyle = ACTION_COMMAND_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🏠') {
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
+						batch.drawSprite(sprites.arrow_down, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🏘️') {
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
+						batch.drawSprite(sprites.arrow_up, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🔄') {
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
+						batch.drawSprite(sprites.reset_icon, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🔒') {
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
+						batch.drawSprite(sprites.lock_icon, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🔓') {
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
+						batch.drawSprite(sprites.unlock_icon, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '❌') {
+					const palette = mockPaletteManager.addArray(sprites.icons_toolbox.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_toolbox.color, WHITE, palette, 4, 6);
+						batch.drawSprite(sprites.delete_icon, RED, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🧰') {
+					const palette = mockPaletteManager.addArray(sprites.icons_toolbox.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_toolbox.color, WHITE, palette, 4, 6);
+						batch.drawSprite(sprites.reset_icon, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
 					context.scale(scale, scale);
 					context.drawImage(buffer, 0, 0);
