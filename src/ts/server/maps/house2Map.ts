@@ -130,6 +130,10 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	}
 
 	wallController.lockOuterWalls = true;
+	wallController.onlyReplaceableOuterWalls = true;
+	wallController.lockWall(4, 16, '*');
+	wallController.lockWall(5, 16, '*');
+	wallController.lockWall(5, 15, 'yAxis');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
