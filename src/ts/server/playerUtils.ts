@@ -1118,7 +1118,12 @@ export function drinkBeverage(client: IClient) {
 
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
-		case entities.whiskey1.type:
+		case entities.beermug2.type:
+			increaseDrunk(client, 1);
+			return holdItem(client.pony, entities.beermug1.type);
+		case entities.beermug3.type:
+			increaseDrunk(client, 1);
+			return holdItem(client.pony, entities.beermug2.type);
 		default:
 			let drunkLevel = getDrunkenness(client);
 			if (drunkLevel >= 1) {
@@ -1128,12 +1133,6 @@ export function drinkBeverage(client: IClient) {
 			}
 			return unholdItem(client.pony);
 
-			case entities.beermug2.type:
-				increaseDrunk(client, 1);
-				return holdItem(client.pony, entities.beermug1.type);
-			case entities.beermug3.type:
-				increaseDrunk(client, 1);
-				return holdItem(client.pony, entities.beermug2.type);
 
 	}
 }
