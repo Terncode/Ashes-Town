@@ -3520,12 +3520,13 @@ export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0x0c
 export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
 
 export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stable_wall_door, 48, 72, 0,
-mixColliders(
-	collider(-36, 0, 10, 0, true),
-	collider(33, 0, 10, 0, true),
-	collider(-26, 0, 0, 5, true),
-	collider(-44, -5, 0, 5, true),
-),
+	mixColliders(
+		collider(-36, 0, 10, 0, true),
+		collider(33, 0, 10, 0, true),
+		collider(-26, 0, 0, 5, true),
+		collider(-44, -5, 0, 5, true),
+	),
+	mixInteract(-47, -38, 17, 19, 1),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 export const enum stableDoorAnimation {
