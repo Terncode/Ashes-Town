@@ -22,7 +22,8 @@ type TradeItemNames =
 	'water' | 'beer1' | 'whiskey' | 'vodka' | 'evergrain';
 
 
-//NOTE: also edit ..src/ts/server/services/itemsService.ts:101 to prevent item duplication;
+export const tradeItems: number[] = [];
+
 export const TRADE_ITEMS: Readonly<ServerTradeItems> = {
 	// Shop NPC
 	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 2, counterType: 'confetti', entityType: entities.confettiGun.type, emoji: '🎉' },
@@ -130,4 +131,8 @@ export function reverseTradeItem(account: IAccount, item: ServerTradeItem): Trad
 		return { caps, tradeItem: { ...item, have: itemCount } };
 	}
 	return undefined;
+}
+
+for (const [, ti] of Object.entries(TRADE_ITEMS)) {
+	tradeItems.push(ti.entityType);
 }

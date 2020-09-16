@@ -10,7 +10,7 @@ import { hasFlag, randomPoint, bitmask, last, computeCRC } from '../common/utils
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { pony as ponyEntity, getEntityType, gift2, confettiGun, candy1 } from '../common/entities';
+import { pony as ponyEntity, getEntityType } from '../common/entities';
 import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
@@ -22,6 +22,7 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, unholdItem, setDrunkAndState } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
+import { tradeItems } from './trade';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -245,13 +246,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 export function removeStateItem(pony: ServerEntity, options?: PonyOptions) {
 	const opt = options || pony.options;
 	if (opt === undefined) return;
-	switch (opt.hold) {
-		case gift2.type:
-		case confettiGun.type:
-		case candy1.type:
-			unholdItem(pony);
-		break;
-		default:
-			break;
+	if (opt.hold && tradeItems.includes(opt.hold)) {
+		unholdItem(pony);
 	}
 }
