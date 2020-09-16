@@ -1038,14 +1038,9 @@ export function isConfettiGun(type: number | undefined) {
 }
 
 const drinkType = [
-	entities.sparklecola1.type,
-	entities.drinkpink1.type,
-	entities.drapis1.type,
-	entities.lemonade2.type,
 	entities.mug1.type,
-	entities.lemonade1.type,
-	entities.lemonade1held.type,
 	entities.water1.type,
+	entities.waterInv.type,
 	entities.bottle1.type,
 	entities.bottle2.type,
 	entities.vodka1.type,
@@ -1104,33 +1099,25 @@ export function drinkBeverage(client: IClient) {
 		case entities.bottle2Tall2.type:
 		case entities.bottle2.type:
 		case entities.bottle1.type:
-		case entities.bottle2Inv.type: // "fake" inventory
 		case entities.bottle1Inv.type: // "fake" inventory
 			if (options.hold === entities.bottle1Inv.type) {
 				let counter = getStateCounter(client.account, 'beer1');
 				counter = counter > 0 ? --counter : 0;
 				updateAccountState(client.account, state => state.beer1 = counter);
 			}
-			if (options.hold === entities.bottle2Inv.type) {
-				let counter = getStateCounter(client.account, 'beer2');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.beer2 = counter);
-			}
 
 			increaseDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.water1.type:
-		case entities.lemonade2.type:
-		case entities.lemonade2Tall.type:
-		case entities.lemonade2Tall2.type:
+		case entities.waterInv.type: // "fake" inventory
+			if (options.hold === entities.waterInv.type) {
+				let counter = getStateCounter(client.account, 'water');
+				counter = counter > 0 ? --counter : 0;
+				updateAccountState(client.account, state => state.water = counter);
+			}
+
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
-		case entities.drapis1.type:
-		case entities.drapis1Tall.type:
-		case entities.drapis1Tall2.type:
-			decreasesDrunk(client, 5);
-			return unholdItem(client.pony);
-
 		case entities.whiskey1.type:
 		default:
 			let drunkLevel = getDrunkenness(client);
@@ -1487,8 +1474,8 @@ export function switchInventory(client: IClient) {
 		{count: getStateCounter(client.account, 'gifts'), type: entities.gift2.type, message: 'Present'},
 		{count: getStateCounter(client.account, 'confetti'), type: entities.confettiGun.type, message: 'Confetti Gun'},
 
-		{count: getStateCounter(client.account, 'beer1'), type: entities.bottle1Inv.type, message: 'Beer 1'},
-		{count: getStateCounter(client.account, 'beer2'), type: entities.bottle2Inv.type, message: 'Beer 2'},
+		{count: getStateCounter(client.account, 'water'), type: entities.waterInv.type, message: 'Purified Water'},
+		{count: getStateCounter(client.account, 'beer1'), type: entities.bottle1Inv.type, message: 'Beer'},
 		{count: getStateCounter(client.account, 'whiskey'), type: entities.whiskey1Inv.type, message: 'Whiskey'},
 		{count: getStateCounter(client.account, 'vodka'), type: entities.vodka1Inv.type, message: 'Vodka'},
 		{count: getStateCounter(client.account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain'},

@@ -2242,6 +2242,7 @@ export const vodka1 = collectable(n('vodka1'), sprites.drinks_vodka1, 0, mixPick
 export const evergrain1 = collectable(n('evergrain1'), sprites.drinks2_everclear, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
 
 //Invetory drinks
+export const waterInv = collectable(n('water-inv'), sprites.drinks2_water, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 export const whiskey1Inv = collectable(n('whiskey1-inv'), sprites.drinks_whiskey1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 export const bottle1Inv = collectable(n('bottle1-inv'), sprites.drinks_green1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 export const bottle2Inv = collectable(n('bottle2-inv'), sprites.drinks_brown1, 0, mixPickable(30, 49), mixFlags(EntityFlags.Usable));

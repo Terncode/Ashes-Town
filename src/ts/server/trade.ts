@@ -18,10 +18,8 @@ type TradeInformation = {
 };
 
 type TradeItemNames =
-	'confettiGun' |
-	'gift' |
-	'mintals' |
-	'beer1' | 'beer2' | 'whiskey' | 'vodka' | 'evergrain';
+	'confettiGun' | 'gift' | 'mintals' |
+	'water' | 'beer1' | 'whiskey' | 'vodka' | 'evergrain';
 
 
 //NOTE: also edit ..src/ts/server/services/itemsService.ts:101 to prevent item duplication;
@@ -32,11 +30,11 @@ export const TRADE_ITEMS: Readonly<ServerTradeItems> = {
 	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 1, counterType: 'mintals', entityType: entities.candy1.type, emoji: '🍬' },
 
 	// Bar NPC
-	beer1: { id: 'bottle1', name: '🍺 Beer 1', buyPrice: 50, sellPrice: 5, counterType: 'beer1', entityType: entities.bottle1Inv.type, emoji: '🍺'  },
-	beer2: { id: 'bottle2', name: '🍺 Beer 2', buyPrice: 50, sellPrice: 5, counterType: 'beer2', entityType: entities.bottle2Inv.type, emoji: '🍺'  },
-	whiskey: { id: 'whiskey1', name: '🥃 Whiskey1', buyPrice: 70, sellPrice: 7, counterType: 'whiskey', entityType: entities.whiskey1Inv.type, emoji: '🥃'  },
-	vodka: { id: 'vodka1', name: '🍶 Vodka', buyPrice: 70, sellPrice: 7, counterType: 'vodka', entityType: entities.vodka1Inv.type, emoji: '🍶'  },
-	evergrain: { id: 'evergrain1', name: '⚗️ Evergrain', buyPrice: 100, sellPrice: 10, counterType: 'evergrain', entityType: entities.evergrain1Inv.type, emoji: '⚗️'  },
+	water: { id: 'water', name: '🚰 Purified Water', buyPrice: 10, sellPrice: 4, counterType: 'water', entityType: entities.waterInv.type, emoji: '🚰'  },
+	beer1: { id: 'bottle1', name: '🍺 Beer', buyPrice: 5, sellPrice: 2, counterType: 'beer1', entityType: entities.bottle1Inv.type, emoji: '🍺'  },
+	whiskey: { id: 'whiskey1', name: '🥃 Whiskey', buyPrice: 15, sellPrice: 6, counterType: 'whiskey', entityType: entities.whiskey1Inv.type, emoji: '🥃'  },
+	vodka: { id: 'vodka1', name: '🍶 Vodka', buyPrice: 15, sellPrice: 6, counterType: 'vodka', entityType: entities.vodka1Inv.type, emoji: '🍶'  },
+	evergrain: { id: 'evergrain1', name: '⚗️ Evergrain', buyPrice: 50, sellPrice: 20, counterType: 'evergrain', entityType: entities.evergrain1Inv.type, emoji: '⚗️'  },
 };
 
 export function convertToClientTrade(serverTradeItem: ServerTradeItem, have: number): TradeItem {

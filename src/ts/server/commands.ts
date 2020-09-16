@@ -266,8 +266,8 @@ export function createCommands(world: World): Command[] {
 				`${getCounter(client, 'gifts')} 🎁`,
 				`${getCounter(client, 'mintals')} 🍬`,
 				//TODO: add emojis
-				`${getCounter(client, 'beer1')} Beer 1`,
-				`${getCounter(client, 'beer2')} Beer 1`,
+				`${getCounter(client, 'water')} Purified water`,
+				`${getCounter(client, 'beer1')} Beer`,
 				`${getCounter(client, 'whiskey')} Whiskey`,
 				`${getCounter(client, 'vodka')} Vodka`,
 				`${getCounter(client, 'evergrain')} Evergrain`,
@@ -537,22 +537,15 @@ switch (message) {
 	case 'lemon': saySystem(client, 'Lemon'); holdItem(client.pony, getEntityType('lemon')); break;
 	case 'lime': saySystem(client, 'Lime'); holdItem(client.pony, getEntityType('lime')); break;
 	case 'muffin': saySystem(client, 'Muffin'); holdItem(client.pony, getEntityType('muffin1')); break;
-	case 'whiskey': saySystem(client, 'Whiskey'); holdItem(client.pony, getEntityType('whiskey1')); break;
-	case 'vodka': saySystem(client, 'Vodka'); holdItem(client.pony, getEntityType('vodka1')); break;
 	case 'cola': saySystem(client, 'Cola'); holdItem(client.pony, getEntityType('sparklecola1')); break;
-	case 'water': saySystem(client, 'Water'); holdItem(client.pony, getEntityType('water1')); break;
-	case 'beer': saySystem(client, 'Beer'); holdItem(client.pony, getEntityType('bottle1')); break;
-	case 'beer2': saySystem(client, 'Beer (2)'); holdItem(client.pony, getEntityType('bottle2')); break;
 	case 'drapis': saySystem(client, '"Yellow drapis""'); holdItem(client.pony, getEntityType('drapis1')); break;
 	case 'sugarbomb': saySystem(client, '"Sugar bomb""'); holdItem(client.pony, getEntityType('drinkpink1')); break;
 	case 'lemonade': saySystem(client, 'Bottled lemonade'); holdItem(client.pony, getEntityType('lemonade2')); break;
-	case 'mintals': saySystem(client, 'Mint-als'); holdItem(client.pony, getEntityType('candy1')); break;
 	case 'candycane': saySystem(client, 'Candycane'); holdItem(client.pony, getEntityType('candy-cane-1')); break;
 	case 'candycane2': saySystem(client, 'Candycane (2)'); holdItem(client.pony, getEntityType('candy-cane-2')); break;
 	case 'pizza': saySystem(client, 'Pizza'); holdItem(client.pony, getEntityType('pizzaHeld0')); break;
 	case 'teapot': saySystem(client, 'Teapot'); holdItem(client.pony, getEntityType('teapot1held')); break;
 	case 'mug': saySystem(client, 'Mug'); holdItem(client.pony, getEntityType('mug1')); break;
-	case 'evergrain': saySystem(client, '"Evergrain"'); holdItem(client.pony, getEntityType('evergrain1')); break;
 	case 'mre': saySystem(client, 'MRE'); holdItem(client.pony, getEntityType('mre1')); break;
 	case 'condensedmilk': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
 	case 'sgushenka': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;

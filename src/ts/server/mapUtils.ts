@@ -552,8 +552,8 @@ export function createNpc(waypoints: Point[]) {
 		client.openTradeInterface(
 			{ tradeItems:
 				[
+					convertToClientTrade(TRADE_ITEMS.water, getStateCounter(client.account, 'water')),
 					convertToClientTrade(TRADE_ITEMS.beer1, getStateCounter(client.account, 'beer1')),
-					convertToClientTrade(TRADE_ITEMS.beer2, getStateCounter(client.account, 'beer2')),
 					convertToClientTrade(TRADE_ITEMS.whiskey, getStateCounter(client.account, 'whiskey')),
 					convertToClientTrade(TRADE_ITEMS.vodka, getStateCounter(client.account, 'vodka')),
 					convertToClientTrade(TRADE_ITEMS.evergrain, getStateCounter(client.account, 'evergrain'))
