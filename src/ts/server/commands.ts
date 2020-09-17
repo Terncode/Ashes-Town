@@ -537,10 +537,6 @@ switch (message) {
 	case 'lemon': saySystem(client, 'Lemon'); holdItem(client.pony, getEntityType('lemon')); break;
 	case 'lime': saySystem(client, 'Lime'); holdItem(client.pony, getEntityType('lime')); break;
 	case 'muffin': saySystem(client, 'Muffin'); holdItem(client.pony, getEntityType('muffin1')); break;
-	case 'cola': saySystem(client, 'Cola'); holdItem(client.pony, getEntityType('sparklecola1')); break;
-	case 'drapis': saySystem(client, '"Yellow drapis""'); holdItem(client.pony, getEntityType('drapis1')); break;
-	case 'sugarbomb': saySystem(client, '"Sugar bomb""'); holdItem(client.pony, getEntityType('drinkpink1')); break;
-	case 'lemonade': saySystem(client, 'Bottled lemonade'); holdItem(client.pony, getEntityType('lemonade2')); break;
 	case 'candycane': saySystem(client, 'Candycane'); holdItem(client.pony, getEntityType('candy-cane-1')); break;
 	case 'candycane2': saySystem(client, 'Candycane (2)'); holdItem(client.pony, getEntityType('candy-cane-2')); break;
 	case 'pizza': saySystem(client, 'Pizza'); holdItem(client.pony, getEntityType('pizzaHeld0')); break;
