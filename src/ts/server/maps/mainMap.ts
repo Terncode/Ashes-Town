@@ -2083,7 +2083,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.boopY = -0.25;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'Excuse you?', 'boop', MessageType.Thinking, {}), 500);
+				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.Thinking, {}), 500);
 				boopDelay = 5;
 			}
 		};
@@ -2096,11 +2096,11 @@ export function createMainMap(world: World): ServerMap {
 				const rand = Math.random();
 
 				if (rand < 0.5) {
-					sayToAll(entity, 'Hey you! Come over here!', 'coin', MessageType.System, {});
+					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.System, {});
 					setEntityAnimation(entityBlink, ShopkeeperAnimation.Stand);
 					delay = 12;
 				} else {
-					sayToAll(entity, 'What ya lookin to buy?', 'money', MessageType.System, {});
+					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.System, {});
 					setEntityAnimation(entityBlink, ShopkeeperAnimation.Stand);
 					delay = 12;
 				}
@@ -2132,7 +2132,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.boopX = -0.125;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, '😵', 'oco', MessageType.Thinking, {}), 0);
+				setTimeout(() => sayToAll(entity, '😵', '😵', MessageType.Thinking, {}), 0);
 				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
 				boopDelay = 9;
 				delayBark = 7;

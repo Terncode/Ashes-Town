@@ -510,10 +510,10 @@ const addNPCTrader = (x: number, y: number) => {
 			const rand = Math.random();
 
 			if (rand < 0.1) {
-				sayToAll(entity, 'Khajit has wares, if you have coin.', 'coin', MessageType.System, {});
+				sayToAll(entity, 'Khajit has wares, if you have coin.', 'Khajit has wares, if you have coin.', MessageType.System, {});
 				delay = random(2, 4, true);
 			} else if (rand < 0.2) {
-				sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'money', MessageType.System, {});
+				sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', MessageType.System, {});
 				delay = random(2, 4, true);
 			} else {
 				delay = random(1, 3, true);

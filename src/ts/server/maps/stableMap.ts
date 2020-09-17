@@ -229,7 +229,7 @@ addStableDoor(37.5, 35);
 		entity.boopX = 0.25;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'OcO', 'oco', MessageType.Thinking, {}), 500);
+				setTimeout(() => sayToAll(entity, 'OcO', 'OcO', MessageType.Thinking, {}), 500);
 				boopDelay = 5;
 			}
 		};
