@@ -243,11 +243,11 @@ addStableDoor(37.5, 35);
 				const rand = Math.random();
 
 				if (rand < 0.5) {
-					sayToAll(entity, 'Hello there, welcome to Stable 49!', 'hello', MessageType.System, {});
+					sayToAll(entity, 'Hello there, welcome to Stable 49!', 'Hello there, welcome to Stable 49!', MessageType.System, {});
 					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(12, 16, true);
 				} else {
-					sayToAll(entity, 'Check our Help page to see all available commands!', 'help', MessageType.System, {});
+					sayToAll(entity, 'Check our Help page to see all available commands!', 'Check our Help page to see all available commands!', MessageType.System, {});
 					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 					delay = random(12, 16, true);
 				}

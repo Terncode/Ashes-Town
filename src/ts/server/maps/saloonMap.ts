@@ -9,7 +9,7 @@ import { WallController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { give, createSign } from '../controllerUtils';
+import { give, createSign, createHoverVoid } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 
@@ -659,6 +659,12 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.sparkleCola1Tall2(9.09375 + aa1, 4.25));
 
 	add(entities.trigger3x1(21.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
+
+
+	const hvoid = createHoverVoid(world, map);
+	//false = V, true = H
+	hvoid(2.875, 5.75, 22, false);
+	hvoid(28.125, 5.75, 22, false);
 
 	map.controllers.push(new UpdateController(map));
 

@@ -584,10 +584,10 @@ export function createNpc(waypoints: Point[]) {
 
 
 			if (rand < 0.5) {
-				sayToAll(entity, 'Welcome to the Chipped Hoof', 'welcome', MessageType.NPC, {});
+				sayToAll(entity, 'Welcome to the Chipped Hoof!', 'Welcome to the Chipped Hoof!', MessageType.NPC, {});
 				delay = 15;
 			} else {
-				sayToAll(entity, 'What can I get for you?', 'question', MessageType.NPC, {});
+				sayToAll(entity, 'What can I get for you?', 'What can I get for you?', MessageType.NPC, {});
 				delay = 15;
 			}
 

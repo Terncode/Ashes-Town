@@ -2147,7 +2147,7 @@ export function createMainMap(world: World): ServerMap {
 			if (delayBark < 0) {
 				const rand = Math.random();
 				if (rand < 0.5) {
-					sayToAll(entity, 'Bark!', 'bark1', MessageType.Thinking, {});
+					sayToAll(entity, 'Bark!', 'Bark!', MessageType.Thinking, {});
 					setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
 					delayBark = random(12, 16, true);
 				}

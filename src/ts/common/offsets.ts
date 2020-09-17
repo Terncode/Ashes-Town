@@ -119,21 +119,13 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3],
 	[0, 3],
 	[0, 3],
-	//[0, 3], //new
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
-	[0, 5],
+	[-1, 5], //griff1
+	[0, 6], //griff2
+	[1, 5], //griffback1
+	[1, 5], //griffback2
+	[0, 4], //dreads1
+	[0, 4], //dreads2
+	[0, 3], //native
 ]);
 
 export const HEAD_ACCESSORY_OFFSETS = createPoints([
@@ -178,19 +170,11 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -3],
 	[0, -3],
 	[0, -3],
-	//[0, -4], //new
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
+	[0, -2], //griff1
+	[0, -2], //griff2
+	[0, -2], //griffback1
+	[0, -2], //griffback2
+	[0, -2], //dreads1
+	[0, -2], //dreads2
+	[0, -3], //native
 ]);
