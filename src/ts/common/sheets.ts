@@ -598,7 +598,7 @@ export const sheets: (Sheet | Spacer)[] = [
 			['backFrontManes', 'backBehindManes'],
 		],
 		setsWithEmpties: ['backFrontManes', 'backBehindManes'],
-		empties: [3, 10, 13, 36, 37],
+		empties: [3, 10, 13, 36, 37, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
 		single: true,
 		wrap: 8,
 		layers: [
