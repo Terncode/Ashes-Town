@@ -21,7 +21,7 @@ import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
-import { tileHeight, tileWidth } from '../../common/constants';
+import { tileHeight } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1844,9 +1844,6 @@ export function createMainMap(world: World): ServerMap {
 	cliffSESection(109, 4, 2);
 	cliffRightWithTrim(110, 3, 4);
 
-	const plankWidth = 78 / tileWidth;
-	const plankHeight = 12 / tileHeight;
-
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
 
@@ -2327,110 +2324,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khaki(13.844, 66.375));
 	add(entities.barrel1red(14.531, 65.917));
 
-	const oldPier = false;
-	if (oldPier) {
-	// pier
-	const pierX = 0;
-	const pierY = 8 / tileHeight;
-
-	add(entities.collider05wide(6.625, 74.209));
-	add(entities.collider05wide(7.625, 74.209));
-	add(entities.collider05wide(7.875, 74.209));
-
-	add(entities.plankhole1(6.96875, 74));
-	add(entities.plankhole2(6.96875, 74.459));
-	add(entities.plankhole3(10.75, 72));
-	add(entities.plankhole3(4.625, 74.5));
-	add(entities.plankhole4(8.1875, 71.5));
-	add(entities.plankhole4(5.71875, 72.5));
-
-	add(createSignWithText(pierX + 8.5, pierY + 71.1, 'Party Island',
-		`Hop on the boat to travel to an island, that is unique to your party`));
-
-	add(entities.triggerBoat(7.5, 70.084)).trigger = (_, client) => goToMap(world, client, 'island');
-
-	add(entities.barrel(8.3125, 70.209));
-	addRadiationParticles(8.3125 - 0.5, 70.209 - 0.46);
-	addEntities(entities.fullBoat(7, 69.66));
-	add(entities.pierLeg(pierX + 10, pierY + 72.6));
-	add(entities.pierLeg(pierX + 11.9, pierY + 72.6));
-	add(entities.pierLeg(pierX + 5, pierY + 74.6));
-	add(entities.pierLeg(pierX + 6.9, pierY + 74.6));
-	add(entities.pierLeg(pierX + 8.8, pierY + 74.6));
-	const plankOffsets = [0, -1, 0, -2, -1, -1, 0, -2, -1].map(x => x / tileWidth);
-
-	for (let y = 0; y < 9; y++) {
-		const maxX = y < 5 ? ((y % 2) ? 5 : 4) : ((y % 2) ? 3 : 2);
-		const baseX = pierX + 4.5 + ((y % 2) ? 0 : (plankWidth / 2)) + plankOffsets[y];
-		const baseY = pierY + 71 - (9 / tileHeight);
-
-		for (let x = 0; x < maxX; x++) {
-			if ((x === 0 && (y % 2)) || (x === (maxX - 1) && (y % 2))) {
-				const ox = x === 0 ? (18 / tileWidth) : (-18 / tileWidth);
-				add(shortPlank()(baseX + ox + x * plankWidth, baseY + y * plankHeight));
-			} else {
-				add(plank()(baseX + x * plankWidth, baseY + y * plankHeight));
-			}
-		}
-	}
-
-	add(entities.collider1x3(3.5, 69));
-	add(entities.collider1x3(3.5, 72));
-	add(entities.collider1x1(3.5, 74.917));
-	add(entities.collider1x1(3.5, 75.209));
-
-	add(entities.collider3x1(4, 69));
-	add(entities.collider3x1(7, 69));
-	add(entities.collider1x1(9, 70));
-	add(entities.collider1x2(9.6, 69));
-	add(entities.collider2x1(4, 70));
-	add(entities.collider1x3(4, 71));
-	add(entities.collider1x2(4, 73.375));
-	add(entities.collider1x2(4, 73));
-	add(entities.collider3x075(4, 75.459));
-	add(entities.collider3x075(7, 75.459));
-	add(entities.collider1x2(9, 73.417));
-	add(entities.collider1x2(9.375, 74.177));
-	add(entities.collider3x075(10, 73.417));
-	add(entities.collider1x1(12.6875, 73.459));
-	add(entities.pixelShadow(10.4375, 73.375));
-
-	add(entities.plankShadowShort(pierX + 5.09, pierY + 74.08 - plankHeight * 6));
-	add(entities.plankShadowShort(pierX + 5.06, pierY + 74.08 - plankHeight * 4));
-	add(entities.plankShadowShort(pierX + 5.09, pierY + 74.08 - plankHeight * 2));
-	add(entities.plankShadowShort(pierX + 5.06, pierY + 74.08));
-
-	add(entities.plankShadowShort(pierX + 8.84, pierY + 74.12 - plankHeight * 2));
-	add(entities.plankShadowShort(pierX + 8.78, pierY + 74.12 - plankHeight));
-	add(entities.plankShadowShort(pierX + 8.81, pierY + 74.12));
-
-	add(entities.plankShadow(pierX + 11.68, pierY + 72.62));
-	add(entities.plankShadow2(pierX + 11.68 - plankWidth, pierY + 72.62));
-	add(entities.plankShadowShort(pierX + 13.5, pierY + 72.45));
-
-	add(entities.plankShadow2(pierX + 5.75, pierY + 74.62));
-	add(entities.plankShadow(pierX + 5.75 + plankWidth, pierY + 74.62));
-
-	add(entities.lanternOn(pierX + 9.63, pierY + 70.88));
-	add(entities.lanternOn(pierX + 4.69, pierY + 74.96));
-
-	add(entities.barrel(13.75, 74));
-	addRadiationParticles(13.75 - 0.5, 74 - 0.46);
-	add(entities.barrel(13.53125, 74.75));
-	addRadiationParticles(13.53125 - 0.5, 74.75 - 0.46);
-	add(entities.barrel(14.3125, 74.5));
-	addRadiationParticles(14.3125 - 0.5, 74.5 - 0.46);
-	//add(entities.barrel(pierX + 16.56, pierY + 76.62));
-	add(entities.barrel(pierX + 5.41, pierY + 71.21));
-	addRadiationParticles(pierX + 5.41 - 0.5, pierY + 71.21 - 0.46);
-	//add(entities.barrel(pierX + 13.96, pierY + 67.67));
-	add(entities.barrel2redleak1(16.53125, 76.92));
-	addRadiationParticles(16.53125 - 0.5, 76.92 - 0.46);
-	add(entities.barrelLightLeak1(16.1875, 76.875));
-	addRadiationParticles(16.1875 - 0.5, 76.875 - 0.46);
-	add(entities.barrel(pierX + 14.75, pierY + 67.96));
-	addRadiationParticles(pierX + 14.75 - 0.5, pierY + 67.96 - 0.46);
-	}
 	// plants
 	add(entities.largeLeafedBush1(13.59, 64.79));
 	add(entities.largeLeafedBush2(22.09, 68.75));
