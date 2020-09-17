@@ -1,3 +1,63 @@
+#### v1.16.0
+- Added drunk effects
+- Added new options in settings
+- Added drinkable beverages by using <code>/drink</code> or by pressing <kbd>E</kbd>
+- Added upgraded house tools
+- Added new keybinds for house tools (check the help page for list of new keybinds)
+- Added ability to click/tap to open stable doors
+- Added bartender NPC to the saloon
+- Added front leg armor section to other tab
+- Added 9 new front manes
+- Added 4 new back manes
+- Added 1 new tail, ear, body pattern, chest accessory, and waist accessory
+- Added 3 new masks
+- Added 5 new hats
+- Added 6 new neck accessories
+- Added ability to select custom blush color
+- Added (new) vending machine
+- Added Enclave crate, water dispenser and terminals to house items
+- Added refillable beer mugs to the saloon
+- Added NPC tags to all NPCs as well as gave them proper names
+- Added new alcohol emojis
+- Updated the contributors and team pages
+- Updated the ToS and Private Policy
+- Improved inventory command/action
+- Improved house action icons
+- Improved the overall design of the main, sewer, and cave maps
+- Improved sprite bot design
+- Improved design of stable doors
+- Improved the campfire sprites
+- Improved cave crystal sprites
+- Improved the design of the park statue
+- Improved various other sprites
+- Improved water wakes
+- Improved leg prosthetic animation
+- Improved manhole teleporters
+- Increased the cap spawn rate
+- Changed design of partreon and discord pony mascots
+- Changed arsenal tab to other tab
+- Changed the name of some house music tracks
+- Changed <code>/unstuck</code> command to send you to the main map if you are on a party map
+- Campfires now are placed with the hammer tool
+- Removed the campfire tool
+- Removed how to use stable door tutorial
+- Removed unnecessary emoji
+- Removed excessive colors from certain leg accessories, mask, hats
+- Fixed duplication bug for all inventory items
+- Fixed radroaches waypoints
+- Fixed battlesaddle layering
+- Fixed wings being drawn before held items
+- Fixed offsets for some of the manes
+- Fixed picking up wrong bottle in saloon
+- Fixed mug overlaying players in mischouse2
+- Fixed tables in one of the tents on main map
+- Fixed benches on main map
+- Fixed the saloon building sprite from "popping" in and out
+- Fixed some chat messages being in the wrong tab
+- Optimized weather performance
+- Optimized game performance
+- Optimized server performance
+
 #### v1.15.3
 - Added floorhanger, ruined sink and ruined toilet to house items
 - Added 5 new battlesaddle weapons
