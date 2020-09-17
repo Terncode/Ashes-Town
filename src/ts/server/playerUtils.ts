@@ -1118,6 +1118,12 @@ export function drinkBeverage(client: IClient) {
 
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
+		case entities.lemonade2.type:
+		case entities.sparklecola1.type:
+		case entities.drinkpink1.type:
+		case entities.drapis1.type:
+			decreasesDrunk(client, 1);
+			return unholdItem(client.pony);
 		case entities.beermug2.type:
 			increaseDrunk(client, 1);
 			return holdItem(client.pony, entities.beermug1.type);
