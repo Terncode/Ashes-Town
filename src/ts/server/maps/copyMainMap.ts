@@ -32,7 +32,7 @@ import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
-const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy2.json'), 'utf8'));
+const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copyMain.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {

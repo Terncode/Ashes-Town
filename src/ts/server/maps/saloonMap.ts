@@ -13,7 +13,7 @@ import { give, createSign } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloonBig.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
 export function createSaloonMap(world: World): ServerMap {
 	const map = createServerMap('saloon', MapType.Saloon, 4, 3, TileType.None, MapUsage.Public);
