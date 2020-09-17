@@ -55,12 +55,6 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
-		name: 'Makeba',
-		title: 'Artist',
-		avatarIndex: 4,
-		links: ['https://twitter.com/makebazebra']
-	},
-	{
 		name: '3eLEHblN',
 		title: 'Artist',
 		avatarIndex: 6	,
@@ -192,8 +186,8 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood and held pizza sprites',
-				links: ['https://vk.com/tigovnuk']
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood and held pizza sprites, improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
+				links: ['https://vk.com/id446993696']
 			},
 			{
 				name: 'Shizumi Miller',
@@ -207,7 +201,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'KannaKiller',
-				title: 'Hairstyle #37, tail #35',
+				title: 'Hairstyle #37, tail #35, mane #39, back mane #34, tail #37',
 				links: ['https://vk.com/ava_crystal', 'https://www.deviantart.com/kannakiller', 'https://twitter.com/killer_kanna']
 			},
 			{
@@ -262,7 +256,17 @@ export const ARTISTS: Contributors[] = [
 			{
 			name: 'Wrenn / homebound#2730',
 			title: '"Evergrain" drink',
-		},
+			},
+			{
+				name: 'wasabiii',
+				title: 'Mane #40, back mane #35',
+				links: ['https://vk.com/id491037682']
+			},
+			{
+				name: 'Makeba',
+				title: 'Past team member',
+				links: ['https://twitter.com/makebazebra']
+			},
 		],
 	},
 ];
