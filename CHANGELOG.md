@@ -13,18 +13,22 @@
 - Added 3 new masks
 - Added 5 new hats
 - Added 6 new neck accessories
+- Added extra patterns to certain items
 - Added ability to select custom blush color
-- Added (new) vending machine
 - Added Enclave crate, water dispenser and terminals to house items
 - Added refillable beer mugs to the saloon
 - Added NPC tags to all NPCs as well as gave them proper names
 - Added new alcohol emojis
+- Added entrable house in bottom right
+- Added glass to certain masks
 - Updated the contributors and team pages
+- Updated items used in /give command
 - Updated the ToS and Private Policy
+- Updated sprite-bot design
+- Updated main map
+- Improved the overall design of the saloon, sewer, stable, and cave maps
 - Improved inventory command/action
 - Improved house action icons
-- Improved the overall design of the main, sewer, and cave maps
-- Improved sprite bot design
 - Improved design of stable doors
 - Improved the campfire sprites
 - Improved cave crystal sprites
@@ -33,8 +37,9 @@
 - Improved water wakes
 - Improved leg prosthetic animation
 - Improved manhole teleporters
+- Improved vending machine
 - Increased the cap spawn rate
-- Changed design of partreon and discord pony mascots
+- Changed design of Patreon and Discord pony mascots
 - Changed arsenal tab to other tab
 - Changed the name of some house music tracks
 - Changed <code>/unstuck</code> command to send you to the main map if you are on a party map
@@ -43,6 +48,7 @@
 - Removed how to use stable door tutorial
 - Removed unnecessary emoji
 - Removed excessive colors from certain leg accessories, mask, hats
+- Fixed some map errors
 - Fixed duplication bug for all inventory items
 - Fixed radroaches waypoints
 - Fixed battlesaddle layering
@@ -54,9 +60,10 @@
 - Fixed benches on main map
 - Fixed the saloon building sprite from "popping" in and out
 - Fixed some chat messages being in the wrong tab
+- Fixed default mask color being the same color as hair
+- Fixed face accessories default color being pure black
 - Optimized weather performance
 - Optimized game performance
-- Optimized server performance
 
 #### v1.15.3
 - Added floorhanger, ruined sink and ruined toilet to house items
