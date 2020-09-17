@@ -16,9 +16,9 @@
 - Added extra patterns to certain items
 - Added ability to select custom blush color
 - Added Enclave crate, water dispenser and terminals to house items
-- Added refillable beer mugs to the saloon
+- Added refillable cider mugs to the saloon
 - Added NPC tags to all NPCs as well as gave them proper names
-- Added new alcohol emojis
+- Added new drink emojis
 - Added entrable house in bottom right
 - Added glass to certain masks
 - Updated the contributors and team pages
