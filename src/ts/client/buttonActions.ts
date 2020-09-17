@@ -8,7 +8,7 @@ import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
 import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';
 import { PonyTownGame } from './game';
-import { boopAction, upAction, downAction, turnHeadAction } from './playerActions';
+import { boopAction, upAction, downAction, turnHeadAction, interact } from './playerActions';
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
 import { cloneDeep, hasFlag } from '../common/utils';
 import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite } from './ponyAnimations';
@@ -126,6 +126,7 @@ const actionActions = [
 	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('switch-inventory', 'Switch inventory item to hold', Action.SwitchInventory),
+	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
 
 const houseActions = [
@@ -426,6 +427,10 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'change-wall': {
 							game.send(s => s.action(Action.ToggleTallWalls));
+							break;
+						}
+						case 'interact': {
+							interact(game, false);
 							break;
 						}
 						default:
@@ -807,6 +812,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'switch-inventory': {
 								const palette = mockPaletteManager.addArray(sprites.crate_2.palettes![0]);
 								batch.drawSprite(sprites.crate_2.color, WHITE, palette, -8, -6);
+								break;
+							}
+							case 'interact': {
+								const state = { ...createState(), animation: headlessBoop, animationFrame: 0 }; //TODO: change to something else
+								drawPony(batch, actionPony, state, 25, 32, defaultDrawPonyOptions());
 								break;
 							}
 							case 'switch-campfire': {
