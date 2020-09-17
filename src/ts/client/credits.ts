@@ -38,27 +38,27 @@ export const CREDITS: Credit[] = [
 	// },
 	{
 		name: 'NightlyH',
-		title: 'Programmer / Owner',
+		title: 'Owner / Programmer',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
 		name: '3aHo3a',
-		title: 'Artist / Programmer / Owner',
+		title: 'Owner / Artist / Programmer',
 		avatarIndex: 3,
 		links: ['https://twitter.com/imnuclearimwild']
 	},
 	{
-		name: 'Terncode',
-		title: 'Programmer',
-		avatarIndex: 7,
-		links: ['https://twitter.com/terncode']
+		name: 'Sunberry',
+		title: 'Human Resources / Moderator',
+		avatarIndex: 5,
+		links: []
 	},
 	{
-		name: '3eLEHblN',
-		title: 'Artist',
-		avatarIndex: 6	,
-		links: ['https://vk.com/3elehbly']
+		name: 'Business Dealer',
+		title: 'Public Relations / Moderator',
+		avatarIndex: 12,
+		links: []
 	},
 	{
 		name: 'Qualityboo',
@@ -73,24 +73,6 @@ export const CREDITS: Credit[] = [
 		links: []
 	},
 	{
-		name: 'Sunberry',
-		title: 'Moderator',
-		avatarIndex: 5,
-		links: []
-	},
-	{
-		name: 'Business Dealer',
-		title: 'Moderator',
-		avatarIndex: 12,
-		links: []
-	},
-	{
-		name: 'Phoneyogurt',
-		title: 'Moderator',
-		avatarIndex: 10,
-		links: []
-	},
-	{
 		name: 'That Peaceful Person',
 		title: 'Moderator',
 		avatarIndex: 9,
@@ -101,6 +83,18 @@ export const CREDITS: Credit[] = [
 		title: 'Moderator',
 		avatarIndex: 13,
 		links: []
+	},
+	{
+		name: 'Terncode',
+		title: 'Programmer',
+		avatarIndex: 7,
+		links: ['https://twitter.com/terncode']
+	},
+	{
+		name: '3eLEHblN',
+		title: 'Artist',
+		avatarIndex: 6	,
+		links: ['https://vk.com/3elehbly']
 	}
 ];
 
