@@ -1053,6 +1053,10 @@ const drinkType = [
 	entities.whiskey1Inv.type,
 	entities.beermug3.type,
 	entities.beermug2.type,
+	entities.lemonade2.type,
+	entities.sparklecola1.type,
+	entities.drinkpink1.type,
+	entities.drapis1.type
 ];
 
 export function isDrink(type: number|undefined) {
