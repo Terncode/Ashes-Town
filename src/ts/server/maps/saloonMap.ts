@@ -33,32 +33,44 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.poolcueheld (8.96875, 21.125)).interact = give(entities.poolcueheld.type);
 
 	const topWall = 4;
-
 	const wallController = new WallController(world, map);
-		map.controllers.push(wallController);
+	const tallWalls: {x: number, y: number}[] = [];
+	map.controllers.push(wallController);
+	wallController.isTall = (x, y) => {
+		return !!tallWalls.find(w => w.x === x && w.y === y);
+	};
+	tallWalls.push({x: 28, y: 24});
 		wallController.top = 4;
-
 		if (wallController.toggleWall) {
 			for (let x = 4; x < map.width - 4; x++) {
 				wallController.toggleWall(x, topWall, true, WallType.Saloon); //top
 
 				if (x !== 20 && x !== 21 && x !== 22) {
+					if (x === 4 || x === 27) {
+						add(entities.saloonWalls.wallCutL(4.5, 24.125));
+						add(entities.saloonWalls.wallCutR(27.5, 24.125));
+					}
 					wallController.toggleWall(x, map.height, true, WallType.Saloon); //bottom?
 				}
 
 				if (x !== 20 && x !== 21 && x !== 22) {
-					wallController.toggleWall(x, 14,  true, WallType.Saloon); //bottom?
+					wallController.toggleWall(x, 14,  true, WallType.Saloon); //middle?
 				}
 			}
 
 			for (let y = topWall; y < map.height; y++) {
+				tallWalls.push({x: 4, y});
+				tallWalls.push({x: map.width - 4, y});
+				if (y === map.height - 1) {
+					add(entities.saloonWalls.wallCorners[12](4, 24.125));
+				}
 				wallController.toggleWall(4, y,  false, WallType.Saloon); //left
 				wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
 			}
 		}
 
 		wallController.lockOuterWalls = true;
-
+		tallWalls.length = 0;
 
 	/*	add(entities.saloonsofa2(22.09375, 5.792));
 		add(entities.saloonsofa3(22.09375, 8.875));
