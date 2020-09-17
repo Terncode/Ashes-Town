@@ -575,7 +575,9 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const flyingOrFlyingUpOrDown = flying || flyingUpOrDown;
 
 	pony.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
-	pony.interactBounds = flying ? interactBoundsFly : interactBounds;
+	if (!pony.npc) {
+		pony.interactBounds = flying ? interactBoundsFly : interactBounds;
+	}
 	pony.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 	pony.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 }

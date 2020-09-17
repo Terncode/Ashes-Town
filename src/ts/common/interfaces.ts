@@ -918,6 +918,7 @@ export interface PonyOptions {
 export interface NPCOptions {
 	npc?: boolean;
 	npcInteract?: boolean;
+	npcInteractBounds?: Rect;
 }
 
 // id, options, name, info, playerState, badName

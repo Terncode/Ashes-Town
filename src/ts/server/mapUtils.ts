@@ -19,6 +19,7 @@ import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { encryptInfo } from './characterUtils';
 import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
+import { rect } from '../common/rect';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -545,7 +546,7 @@ export function createNpc(waypoints: Point[]) {
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
 	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
-	entity.options = { npc: true, npcInteract: true };
+	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
 	setEntityName(entity, 'Bartender');
 
 	entity.interact = (_, client) => {

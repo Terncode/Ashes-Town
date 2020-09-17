@@ -92,6 +92,9 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
+		if (options.npcInteractBounds) {
+			entity.interactBounds = options.npcInteractBounds;
+		}
 	}
 
 	if (action !== undefined) {
