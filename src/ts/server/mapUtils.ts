@@ -547,7 +547,7 @@ export function createNpc(waypoints: Point[]) {
 	const npcSpeed = 2;
 	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
 	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
-	setEntityName(entity, 'Bartender');
+	setEntityName(entity, 'Whiskey Shot');
 
 	entity.interact = (_, client) => {
 		client.openTradeInterface(
