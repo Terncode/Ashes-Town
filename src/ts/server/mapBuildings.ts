@@ -1,7 +1,7 @@
 import * as entities from '../common/entities';
 import { ServerEntity, ServerMap } from './serverInterfaces';
 import { ServerFlags, CreateEntityMethod } from '../common/interfaces';
-import { World, goToMap} from './world';
+import { World, goToMap } from './world';
 
 export const cargo = (x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, world: World, map: ServerMap) => {
 	function add(entity: ServerEntity) {
@@ -113,62 +113,62 @@ export const cargo = (x: number, y: number, red: boolean, door: number, tall: bo
 	if (!red && tall && backdoor === 3) {
 		add(entities.cargodoor2leftBTall(x, y - 3.125));
 		add(entities.cargodoor2rightBTall(x, y - 3.125));
-    }
+	}
 };
 
 export const cargoH = (x: number, y: number, red: boolean, tall: boolean, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
-    }
-    if (red && !tall) {
-        add(entities.cargomidleftA (x, y));
-        add(entities.cargomidmidA  (x + 1.21875, y));
-        add(entities.cargomidmidA  (x + 2.46875, y));
-        add(entities.cargomidrightA  (x + 3.71875, y));
-    }
-    if (!red && !tall) {
-        add(entities.cargomidleftB (x, y));
-        add(entities.cargomidmidB  (x + 1.21875, y));
-        add(entities.cargomidmidB  (x + 2.46875, y));
-        add(entities.cargomidrightB  (x + 3.71875, y));
-    }
-    if (red && tall ) {
-        add(entities.cargomidleftATall (x, y));
-        add(entities.cargomidmidATall  (x + 1.21875, y));
-        add(entities.cargomidmidATall  (x + 2.46875, y));
-        add(entities.cargomidrightATall  (x + 3.71875, y));
-        }
-    if (!red && tall) {
-        add(entities.cargomidleftBTall (x, y));
-        add(entities.cargomidmidBTall  (x + 1.21875, y));
-        add(entities.cargomidmidBTall  (x + 2.46875, y));
-        add(entities.cargomidrightBTall  (x + 3.71875, y));
-    }
-    };
+	}
+	if (red && !tall) {
+		add(entities.cargomidleftA (x, y));
+		add(entities.cargomidmidA  (x + 1.21875, y));
+		add(entities.cargomidmidA  (x + 2.46875, y));
+		add(entities.cargomidrightA  (x + 3.71875, y));
+	}
+	if (!red && !tall) {
+		add(entities.cargomidleftB (x, y));
+		add(entities.cargomidmidB  (x + 1.21875, y));
+		add(entities.cargomidmidB  (x + 2.46875, y));
+		add(entities.cargomidrightB  (x + 3.71875, y));
+	}
+	if (red && tall ) {
+		add(entities.cargomidleftATall (x, y));
+		add(entities.cargomidmidATall  (x + 1.21875, y));
+		add(entities.cargomidmidATall  (x + 2.46875, y));
+		add(entities.cargomidrightATall  (x + 3.71875, y));
+		}
+	if (!red && tall) {
+		add(entities.cargomidleftBTall (x, y));
+		add(entities.cargomidmidBTall  (x + 1.21875, y));
+		add(entities.cargomidmidBTall  (x + 2.46875, y));
+		add(entities.cargomidrightBTall  (x + 3.71875, y));
+	}
+};
 
 export const tent1greenlong = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
-    }
-    add(entities.tent1top1(x, y));
+	}
+	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1(x, y + 0.042));
 	};
 
-    export const tent1bluelong = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+export const tent1bluelong = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
-add(entities.tent1top2(x, y));
-add(entities.tent1back2(x, y - 2.25));
-add(entities.tent1topcut2(x, y + 0.042));
+	add(entities.tent1top2(x, y));
+	add(entities.tent1back2(x, y - 2.25));
+	add(entities.tent1topcut2(x, y + 0.042));
 };
 
 export const tent1brownlong = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
@@ -178,251 +178,246 @@ export const tent1brownlong = (x: number, y: number, world: World, map: ServerMa
 };
 
 export const tent1greenshort = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1a(x, y + 0.042));
-	};
+};
 
-    export const tent1blueshort = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+export const tent1blueshort = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
-add(entities.tent1top2(x, y));
-add(entities.tent1back2(x, y - 2.25));
-add(entities.tent1topcut2a(x, y + 0.042));
+	add(entities.tent1top2(x, y));
+	add(entities.tent1back2(x, y - 2.25));
+	add(entities.tent1topcut2a(x, y + 0.042));
 };
 
 export const tent1brownshort = (x: number, y: number, world: World, map: ServerMap) => {
-    function add(entity: ServerEntity) {
+	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
 	add(entities.tent1top3(x, y));
 	add(entities.tent1back3(x, y - 2.25));
 	add(entities.tent1topcut3a(x, y + 0.042));
-    };
+};
 
-	export const tent2green = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-		add(entities.tent2top1(x, y));
-		add(entities.tent2back1(x, y - 3.5));
-		add(entities.tent2bottom(x - 0.125, y - 3.625));
-	};
+export const tent2green = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent2top1(x, y));
+	add(entities.tent2back1(x, y - 3.5));
+	add(entities.tent2bottom(x - 0.125, y - 3.625));
+};
 
-	export const tent2blue = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-		add(entities.tent2top2(x, y));
-		add(entities.tent2back2(x, y - 3.5));
-		add(entities.tent2bottom(x - 0.125, y - 3.625));
-	};
+export const tent2blue = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent2top2(x, y));
+	add(entities.tent2back2(x, y - 3.5));
+	add(entities.tent2bottom(x - 0.125, y - 3.625));
+};
 
-	export const tent2brown = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-		add(entities.tent2top3(x, y));
-		add(entities.tent2back3(x, y - 3.5));
-		add(entities.tent2bottom(x - 0.125, y - 3.625));
-	};
+export const tent2brown = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent2top3(x, y));
+	add(entities.tent2back3(x, y - 3.5));
+	add(entities.tent2bottom(x - 0.125, y - 3.625));
+};
 
-	export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-		add(entities.tent3top(x, y));
-		add(entities.tent3back(x, y - 2.5));
-		add(entities.tent3pikes1(x - 3.40625, y - 2));
-		add(entities.tent3pikes2(x - 3.40625, y - 0.16));
-		add(entities.tent3pikes3(x + 2.21875, y - 1.875));
-		add(entities.tent3pikes4(x + 2.21875, y - 0.33));
-		add(entities.tent3pikes5(x - 1.5, y + 0.875));
-		add(entities.tent3pikes6(x + 0.5625, y + 0.792));
-    };
-    
+export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.tent3top(x, y));
+	add(entities.tent3back(x, y - 2.5));
+	add(entities.tent3pikes1(x - 3.40625, y - 2));
+	add(entities.tent3pikes2(x - 3.40625, y - 0.16));
+	add(entities.tent3pikes3(x + 2.21875, y - 1.875));
+	add(entities.tent3pikes4(x + 2.21875, y - 0.33));
+	add(entities.tent3pikes5(x - 1.5, y + 0.875));
+	add(entities.tent3pikes6(x + 0.5625, y + 0.792));
+};
 
+export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
+	add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
+	add(entities.collider1x3nofly(x + 3.625, y - 2.75));
 
-    export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-        add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
-		add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
-		add(entities.collider1x3nofly(x + 3.625, y - 2.75));
-
-		if (dark) {
-			add(entities.mainmapHouse3base(x, y));
-		} else {
-			add(entities.mainmapHouse3base2(x, y));
-		}
-
-		//1 = blue, 2 = pale blue, 3 = brown
-		if (roof === 1) {
-			add(entities.mainmapHouse3roof(x, y));
-		}
-
-		if (roof === 2) {
-			add(entities.mainmapHouse3roof2(x, y));
-		}
-
-		if (roof === 3) {
-			add(entities.mainmapHouse3roof3(x, y));
-		}
-
-		if (sheet1) {
-			add(entities.mainmapHouse3sheet1(x, y));
-		}
-
-		if (sheet2) {
-			add(entities.mainmapHouse3sheet2(x, y));
-		}
-	};
-
-	export const house4 = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-		add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
-		add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
-		add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
-		add(entities.mainmapHouse4base(x, y));
-    };
-    
-    export const house5 = (x: number, y: number, world: World, map: ServerMap) => {
-        function add(entity: ServerEntity) {
-            entity.serverFlags! |= ServerFlags.Seasonal;
-            return world.addEntity(entity, map);
-        }
-        add(entities.mainmapHouse5base(x, y));
-        add(entities.mainmapHouse5roof(x, y));
-    
-        add(entities.collider4x4nofly(x - 2.03125, y - 4.875));
-        add(entities.collider4x1nofly(x - 2.03125, y - 0.875));
-        };
-    export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
-            function add(entity: ServerEntity) {
-                entity.serverFlags! |= ServerFlags.Seasonal;
-                return world.addEntity(entity, map);
-            }
-            add(entities.mainmapHouse6front(x, y));
-            add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
-            add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
-            add(entities.collider05nofly(x + 0.84375, y - 0.125));
-		};
-		
-	export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
-		function add(entity: ServerEntity) {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-			return world.addEntity(entity, map);
-		}
-		for (let i = 0; i < amount; i++) {
-			  add(entity(x + (i * distance), y));
-			}
+	if (dark) {
+		add(entities.mainmapHouse3base(x, y));
+	} else {
+		add(entities.mainmapHouse3base2(x, y));
 	}
 
-	export function placeInColumn(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
-		function add(entity: ServerEntity) {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-			return world.addEntity(entity, map);
-		}
-		for (let i = 0; i < amount; i++) {
-			  add(entity(x, y + (i * distance)));
-			}
+	//1 = blue, 2 = pale blue, 3 = brown
+	if (roof === 1) {
+		add(entities.mainmapHouse3roof(x, y));
 	}
 
+	if (roof === 2) {
+		add(entities.mainmapHouse3roof2(x, y));
+	}
 
+	if (roof === 3) {
+		add(entities.mainmapHouse3roof3(x, y));
+	}
 
+	if (sheet1) {
+		add(entities.mainmapHouse3sheet1(x, y));
+	}
 
-	export const pierBridge = (x: number, y: number, pier: boolean, boat:boolean, world: World, map: ServerMap)  => {
-		function add(entity: ServerEntity) {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-			return world.addEntity(entity, map);
+	if (sheet2) {
+		add(entities.mainmapHouse3sheet2(x, y));
+	}
+};
+
+export const house4 = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
+	add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
+	add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
+	add(entities.mainmapHouse4base(x, y));
+};
+
+export const house5 = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.mainmapHouse5base(x, y));
+	add(entities.mainmapHouse5roof(x, y));
+	add(entities.collider4x4nofly(x - 2.03125, y - 4.875));
+	add(entities.collider4x1nofly(x - 2.03125, y - 0.875));
+};
+
+export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	add(entities.mainmapHouse6front(x, y));
+	add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
+	add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
+	add(entities.collider05nofly(x + 0.84375, y - 0.125));
+};
+
+export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	for (let i = 0; i < amount; i++) {
+			add(entity(x + (i * distance), y));
 		}
-		function addEntities(entities: ServerEntity[]) {
-			return entities.map(add);
-		}
-		const jja = 0.5;
-		const jjj = 0.2916666669;
-		add(entities.pierPlanks1(x, y - jja));
-		add(entities.pierPlanks2(x, y - jja + jjj*1));
-		add(entities.pierPlanks2(x, y - jja + jjj*2));
-		add(entities.pierPlanks3(x, y - jja + jjj*3));
-		add(entities.pierPlanks1(x, y - jja + jjj*4));
-		add(entities.pierPlanks4(x, y - jja + jjj*5));
-		add(entities.pierPlanks2(x, y - jja + jjj*6));
-		add(entities.pierPlanks3(x, y - jja + jjj*7));
-		add(entities.pierPlanks4(x, y - jja + jjj*8));
-		add(entities.pierPlanks1(x, y - jja + jjj*9));
-		add(entities.pierPlanks4(x, y - jja + jjj*10));
-		add(entities.pierPlanks3(x, y - jja + jjj*11));
-		add(entities.pierPlanks3(x, y - jja + jjj*12));
-		add(entities.pierPlanks2(x, y - jja + jjj*13));
-		add(entities.pierPlanks3(x, y - jja + jjj*14));
-		add(entities.pierPlanks4(x, y - jja + jjj*15));
-		add(entities.pierPlanks1(x, y - jja + jjj*16));
-		add(entities.pierPlanks1(x, y - jja + jjj*17));
-		add(entities.pierPlanks3(x, y - jja + jjj*18));
-		add(entities.pierPlanks4(x, y - jja + jjj*19));
-		add(entities.pierPlanks1(x, y - jja + jjj*20));
-	
-		add(entities.pierAnchor(x + 0.1875, y + 3.75));
-		add(entities.pierAnchor(x + 2.4375, y + 3.75));
-		add(entities.pierAnchor(x + 0.1875, y + 6.125));
-		add(entities.pierAnchor(x + 2.4375, y + 6.125));
+}
 
-		add(entities.pierLeft(x - 0.0625, y + 1.25));
-		add(entities.pierRight(x + 15.5625 - 12.4375, y + 1.25));
-		add(entities.pierLeft(x - 0.0625, y + 2.75));
-		add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.75));
-	
-		add(entities.collider1x3nofly(x - 0.90625, y + 0.375));
-		add(entities.collider1x3nofly(x - 0.90625, y + 3));
-		add(entities.collider1x3nofly(x - 0.4375, y + 0.375));
-		add(entities.collider1x3nofly(x - 0.4375, y + 3));
-	
-		add(entities.collider1x3nofly(x + 2.5625, y + 0.375));
-		add(entities.collider1x3nofly(x + 2.5625, y + 3));
-		add(entities.collider1x3nofly(x + 2.96875, y + 0.375));
-		add(entities.collider1x3nofly(x + 2.96875, y + 3));
-	
-		if (pier) {
-			add(entities.pierPier(x - 0.0625, y + 6.125));
-			add(entities.pierWake(x + 0.25, y + 6.125));
-			add(entities.pierWake(x + 2.90625, y + 6.125));
-			}
-
-		if (boat) {
-			add(entities.collider1x1nofly(x - 2.5, y + 6.625));
-			add(entities.collider1x1nofly(x - 2.5, y + 6.875));
-			add(entities.collider1x1nofly(x + 4.34375, y + 6.625));
-			add(entities.collider1x1nofly(x + 4.34375, y + 6.875));
-			add(entities.collider1x1nofly(x + 2.75, y + 8));
-			add(entities.collider4x1nofly(x - 0.9375, y + 8));
-			add(entities.collider4x1nofly(x - 0.9375, y + 7.75));
-			add(entities.collider1x1SE(x - 2.125, y + 5.625));
-			add(entities.collider1x1SW(x + 3.9375, y + 5.625));
-			add(entities.collider1x1NE(x - 2.1875, y + 7.875));
-			add(entities.collider1x1NW(x + 4, y + 7.875));
-			add(entities.collider1x2nofly(x - 0.4375, y + 6.125));
-			add(entities.collider1x2nofly(x + 2.8125, y + 6.125));
-			add(entities.collider2x2nofly(x - 1.90625, y + 6));
-			add(entities.collider1x1nofly(x + 3.59375, y + 6.75));
-
-			add(entities.triggerBoat(x + 1.53125, y + 7.5)).trigger = (_, client) => goToMap(world, client, 'island');
-			addEntities(entities.fullBoat(x + 1.3125, y + 6.625));
+export function placeInColumn(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	for (let i = 0; i < amount; i++) {
+			add(entity(x, y + (i * distance)));
 		}
-		}
+}
+
+export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, world: World, map: ServerMap)  => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+	function addEntities(entities: ServerEntity[]) {
+		return entities.map(add);
+	}
+	const jja = 0.5;
+	const jjj = 0.2916666669;
+	add(entities.pierPlanks1(x, y - jja));
+	add(entities.pierPlanks2(x, y - jja + jjj * 1));
+	add(entities.pierPlanks2(x, y - jja + jjj * 2));
+	add(entities.pierPlanks3(x, y - jja + jjj * 3));
+	add(entities.pierPlanks1(x, y - jja + jjj * 4));
+	add(entities.pierPlanks4(x, y - jja + jjj * 5));
+	add(entities.pierPlanks2(x, y - jja + jjj * 6));
+	add(entities.pierPlanks3(x, y - jja + jjj * 7));
+	add(entities.pierPlanks4(x, y - jja + jjj * 8));
+	add(entities.pierPlanks1(x, y - jja + jjj * 9));
+	add(entities.pierPlanks4(x, y - jja + jjj * 10));
+	add(entities.pierPlanks3(x, y - jja + jjj * 11));
+	add(entities.pierPlanks3(x, y - jja + jjj * 12));
+	add(entities.pierPlanks2(x, y - jja + jjj * 13));
+	add(entities.pierPlanks3(x, y - jja + jjj * 14));
+	add(entities.pierPlanks4(x, y - jja + jjj * 15));
+	add(entities.pierPlanks1(x, y - jja + jjj * 16));
+	add(entities.pierPlanks1(x, y - jja + jjj * 17));
+	add(entities.pierPlanks3(x, y - jja + jjj * 18));
+	add(entities.pierPlanks4(x, y - jja + jjj * 19));
+	add(entities.pierPlanks1(x, y - jja + jjj * 20));
+
+	add(entities.pierAnchor(x + 0.1875, y + 3.75));
+	add(entities.pierAnchor(x + 2.4375, y + 3.75));
+	add(entities.pierAnchor(x + 0.1875, y + 6.125));
+	add(entities.pierAnchor(x + 2.4375, y + 6.125));
+
+	add(entities.pierLeft(x - 0.0625, y + 1.25));
+	add(entities.pierRight(x + 15.5625 - 12.4375, y + 1.25));
+	add(entities.pierLeft(x - 0.0625, y + 2.75));
+	add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.75));
+
+	add(entities.collider1x3nofly(x - 0.90625, y + 0.375));
+	add(entities.collider1x3nofly(x - 0.90625, y + 3));
+	add(entities.collider1x3nofly(x - 0.4375, y + 0.375));
+	add(entities.collider1x3nofly(x - 0.4375, y + 3));
+
+	add(entities.collider1x3nofly(x + 2.5625, y + 0.375));
+	add(entities.collider1x3nofly(x + 2.5625, y + 3));
+	add(entities.collider1x3nofly(x + 2.96875, y + 0.375));
+	add(entities.collider1x3nofly(x + 2.96875, y + 3));
+
+	if (pier) {
+		add(entities.pierPier(x - 0.0625, y + 6.125));
+		add(entities.pierWake(x + 0.25, y + 6.125));
+		add(entities.pierWake(x + 2.90625, y + 6.125));
+	}
+
+	if (boat) {
+		add(entities.collider1x1nofly(x - 2.5, y + 6.625));
+		add(entities.collider1x1nofly(x - 2.5, y + 6.875));
+		add(entities.collider1x1nofly(x + 4.34375, y + 6.625));
+		add(entities.collider1x1nofly(x + 4.34375, y + 6.875));
+		add(entities.collider1x1nofly(x + 2.75, y + 8));
+		add(entities.collider4x1nofly(x - 0.9375, y + 8));
+		add(entities.collider4x1nofly(x - 0.9375, y + 7.75));
+		add(entities.collider1x1SE(x - 2.125, y + 5.625));
+		add(entities.collider1x1SW(x + 3.9375, y + 5.625));
+		add(entities.collider1x1NE(x - 2.1875, y + 7.875));
+		add(entities.collider1x1NW(x + 4, y + 7.875));
+		add(entities.collider1x2nofly(x - 0.4375, y + 6.125));
+		add(entities.collider1x2nofly(x + 2.8125, y + 6.125));
+		add(entities.collider2x2nofly(x - 1.90625, y + 6));
+		add(entities.collider1x1nofly(x + 3.59375, y + 6.75));
+
+		add(entities.triggerBoat(x + 1.53125, y + 7.5)).trigger = (_, client) => goToMap(world, client, 'island');
+		addEntities(entities.fullBoat(x + 1.3125, y + 6.825));
+	}
+};
