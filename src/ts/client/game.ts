@@ -555,7 +555,7 @@ export class PonyTownGame implements Game {
 				if (this.player!.hold !== placeEntitiesTool.type) {
 					if (this.player!.hold !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
-						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
 					} else {
 						this.send(server => server.action(Action.Drop));
 					}
