@@ -12,7 +12,7 @@ import {
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightToLightController } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
@@ -238,11 +238,11 @@ export class World {
 		}
 
 		this.entityById.delete(entity.id);
-		removeLightToLightController(map, entity);
+		removeLightFromLightController(map, entity);
 		return removed;
 	}
 	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
-		removeLightToLightController(map, oldEntity);
+		removeLightFromLightController(map, oldEntity);
 		const region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
 		replaceEntityInRegion(region, oldEntity, newEntity, map);
 		addLightToLightController(map, oldEntity);

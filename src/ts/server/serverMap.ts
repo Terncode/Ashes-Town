@@ -711,7 +711,7 @@ export function addLightToLightController(map: ServerMap, entity: ServerEntity) 
 		}
 	}
 }
-export function removeLightToLightController(map: ServerMap, entity: ServerEntity) {
+export function removeLightFromLightController(map: ServerMap, entity: ServerEntity) {
 	if (hasFlag(entity.flags, EntityFlags.OnOff)) {
 		const lightController = map.controllers.find(c => c instanceof LightController) as (LightController | undefined);
 		if (lightController) {
