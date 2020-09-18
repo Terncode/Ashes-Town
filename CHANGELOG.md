@@ -1,3 +1,21 @@
+#### v1.16.1
+- Added interaction/use action button
+- Added a party house sign to the main map
+- Added ability to switch between items of house tools by pressing <kbd>E</kbd>
+- Added ability to use drunk bubbles in the expressions editor
+- Added <code>/bubbles</code> command to enable drunk bubbles
+- Updated the help page with info regarding the drunk effects
+- Updated the help, about, and contributor pages
+- Removed alcohol beverages from the switch edible item to hold action
+- Fixed manes not showing properly with some hats
+- Fixed update gif not updating in some cases
+- Fixed crate see-through covers
+- Fixed radiation barrel light
+- Fixed not being able to drink some beverages in the saloon
+- Fixed levitating boxes of misc items and explosives
+- Fixed floor 2's elevator not having a shadow
+- Fixed facial hair layering issues with the battle saddle
+
 #### v1.16.0
 - Added drunk effects
 - Added new options in settings
@@ -61,6 +79,7 @@
 - Fixed some chat messages being in the wrong tab
 - Fixed default mask color being the same color as hair
 - Fixed face accessories default color being pure black
+- Fixed game not working with new Chrome on Linux
 - Optimized weather performance
 - Optimized game performance
 

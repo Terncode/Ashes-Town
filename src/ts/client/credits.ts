@@ -102,14 +102,8 @@ export const OGCONTRIBUTORS: OGContributors[] = [
 	{
 		group: 'PT Programmers',
 		OGcontributors: [
-			{
-				name: 'Industrialice',
-				title: 'Let us have body patterns and continually provides us with fixes and updates'
-			},
-			{
-				name: 'Stubenhocker',
-				title: 'Continually provides us with fixes, updates and new features'
-			},
+			{ name: 'Industrialice' },
+			{ name: 'Stubenhocker' },
 		],
 	},
 	{
@@ -294,6 +288,11 @@ export const PROGRAMMERS: Contributors[] = [
 				name: 'Ori / MM Lead',
 				title: 'Added the ability to sprint and provided us with the base code for pony npcs',
 			},
+			{
+				name: 'ChiraChan',
+				title: 'Animated/drew body patterns, provided some action icons and various other improvements',
+				links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/']
+			}
 		],
 	},
 ];
