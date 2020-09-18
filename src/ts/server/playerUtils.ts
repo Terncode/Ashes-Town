@@ -422,7 +422,6 @@ export function togglePlayerLove(client: IClient, args = '') {
 	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
 }
 
-
 export function playerLove(pony: ServerEntity, args = '') {
 	const expr = parseOrCurrentExpression(pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
 	expr.extra |= ExpressionExtra.Hearts;
@@ -433,6 +432,17 @@ export function playerDrunk(pony: ServerEntity, args = '') {
 	const expr = parseOrCurrentExpression(pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Smile);
 	expr.extra |= ExpressionExtra.Drunk;
 	setEntityExpression(pony, expr, DAY, !!pony.exprCancellable);
+}
+
+export function togglePlayerDrunk(client: IClient, args = '') {
+	const expr = parseOrCurrentExpression(client.pony, args) || expression(Eye.Neutral, Eye.Neutral, Muzzle.Neutral);
+	if (hasFlag(expr.extra, ExpressionExtra.Drunk)) {
+		expr.extra &= ~ExpressionExtra.Drunk;
+	} else {
+		expr.extra |= ExpressionExtra.Drunk;
+	}
+	applyDrunkExpression(client);
+	setEntityExpression(client.pony, expr, DAY, !!client.pony.exprCancellable);
 }
 
 export function playerCry(pony: ServerEntity, args = '') {

@@ -73,6 +73,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	tears = false;
 	crying = false;
 	hearts = false;
+	drunk = false;
 	activeTab = 'right-eye';
 	private interval: any = 0;
 	private subscription?: Subscription;
@@ -137,6 +138,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 			this.tears = hasFlag(e.extra, ExpressionExtra.Tears);
 			this.crying = hasFlag(e.extra, ExpressionExtra.Cry);
 			this.hearts = hasFlag(e.extra, ExpressionExtra.Hearts);
+			this.drunk = hasFlag(e.extra, ExpressionExtra.Drunk);
 			this.changed(this.lockEyes);
 		}
 	}
@@ -158,7 +160,8 @@ export class ActionsModal implements OnInit, OnDestroy {
 			(this.sleeping ? ExpressionExtra.Zzz : 0) |
 			(this.tears ? ExpressionExtra.Tears : 0) |
 			(this.crying ? ExpressionExtra.Cry : 0) |
-			(this.hearts ? ExpressionExtra.Hearts : 0);
+			(this.hearts ? ExpressionExtra.Hearts : 0) |
+			(this.drunk ? ExpressionExtra.Drunk : 0);
 
 		const expression = createExpression(this.eyeRight, this.eyeLeft, this.muzzle, this.irisRight, this.irisLeft, extra);
 		this.emoteAction = expressionButtonAction(expression);

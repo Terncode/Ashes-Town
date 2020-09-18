@@ -762,6 +762,10 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								batch.drawSprite(sprites.emote_hearts.frames[10], 0xbc414fff, defaultPalette, headX + 2, headY + 18);
 								break;
 							}
+							case 'bubbles': {
+								batch.drawSprite(sprites.emote_drunk.frames[10], WHITE, defaultPalette, headX + 2, headY + 18);
+								break;
+							}
 							case 'magic': {
 								const state = { ...createState(), headAnimation: laugh, headAnimationFrame: 3 };
 								drawPony(batch, actionPonyWithHorn, state, 17, 48, defaultDrawPonyOptions());
