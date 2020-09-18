@@ -4795,7 +4795,7 @@ export const vendingItems = [
 export const tools = [
 	{
 		type: placeEntitiesTool.type,
-		text: 'Hammer: place object\nUse [mouse wheel] to switch floor objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
+		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
 		textMobile: 'It\'s hammer'
 	},
 	{
