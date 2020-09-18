@@ -3,7 +3,7 @@ import { Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingStart, timingEnd } from '../timing';
 import { updateLights } from '../controllerUtils';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, pushUniq, removeItem } from '../../common/utils';
 import { EntityFlags } from '../../common/interfaces';
 
 export class LightController implements Controller {
@@ -30,4 +30,13 @@ export class LightController implements Controller {
 		updateLights(this.lights, isNight(this.world.time));
 		timingEnd();
 	}
+	addLightEntity(entity: ServerEntity) {
+		if (hasFlag(entity.flags, EntityFlags.OnOff)) {
+			pushUniq(this.lights, entity);
+		}
+	}
+	removeLightEntity(entity: ServerEntity) {
+		removeItem(this.lights, entity);
+	}
+
 }

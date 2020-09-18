@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType,
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -12,7 +12,7 @@ import {
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightToLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
@@ -227,6 +227,7 @@ export class World {
 		roundPosition(entity);
 		const region = getRegionGlobal(map, entity.x, entity.y);
 		addToRegion(entity, region, map);
+		addLightToLightController(map, entity);
 		return entity;
 	}
 	removeEntity(entity: ServerEntity, map: ServerMap) {
@@ -237,11 +238,14 @@ export class World {
 		}
 
 		this.entityById.delete(entity.id);
+		removeLightToLightController(map, entity);
 		return removed;
 	}
 	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
+		removeLightToLightController(map, oldEntity);
 		const region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
 		replaceEntityInRegion(region, oldEntity, newEntity, map);
+		addLightToLightController(map, oldEntity);
 
 		pushUpdateEntity({
 			entity: oldEntity,

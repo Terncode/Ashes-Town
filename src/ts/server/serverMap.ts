@@ -25,6 +25,7 @@ import { isOutsideMap, canCollideWith, } from '../common/collision';
 import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
+import { LightController } from './controllers/lightController';
 
 
 export interface EntityData {
@@ -700,4 +701,21 @@ export function setMapLimits(map: ServerMap, client: IClient) {
 
 	map.editableObjectLimits = objectLimit || 0;
 	map.editableWallLimits = wallLimit;
+}
+
+export function addLightToLightController(map: ServerMap, entity: ServerEntity) {
+	if (hasFlag(entity.flags, EntityFlags.OnOff)) {
+		const lightController = map.controllers.find(c => c instanceof LightController) as (LightController | undefined);
+		if (lightController) {
+			lightController.addLightEntity(entity);
+		}
+	}
+}
+export function removeLightToLightController(map: ServerMap, entity: ServerEntity) {
+	if (hasFlag(entity.flags, EntityFlags.OnOff)) {
+		const lightController = map.controllers.find(c => c instanceof LightController) as (LightController | undefined);
+		if (lightController) {
+			lightController.removeLightEntity(entity);
+		}
+	}
 }
