@@ -932,6 +932,7 @@ const addStableDoor = (x: number, y: number) => {
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//trigger = (_, client) => world.kick(client, 'unstuck');
+	add(entities.stableElevatorShadow(26.96875, 31.875));
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
