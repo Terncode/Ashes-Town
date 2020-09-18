@@ -3946,11 +3946,11 @@ const addCampfireHam = (x: number, y: number) => {
 	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
 	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
 
-	const boxOfGunsTopright = add(entities.boxGuns(120.8125, 23.375));
+	const boxOfGunsTopright = add(entities.boxGuns(120.8125, 23));
 	setEntityName(boxOfGunsTopright, 'Box of guns!');
-	const boxOfMeleeTopright = add(entities.boxMelee(121.875, 23.375));
+	const boxOfMeleeTopright = add(entities.boxMelee(121.875, 23));
 	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
-	const boxOfExplosivesTopright = add(entities.boxExplosives(119.75, 23.375));
+	const boxOfExplosivesTopright = add(entities.boxExplosives(119.75, 23));
 	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
 
 
@@ -3998,6 +3998,9 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.triggerHouseDoor(131.75, 15.125)).trigger = (_, client) => goToMap(world, client, 'house2');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
+
+	add(createSignWithText(130.5, 15.375, 'Party House',
+	`A party house that is unique to your party`));
 
 	if (BETA) {
 		const objects = [

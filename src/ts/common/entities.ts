@@ -1065,7 +1065,7 @@ export const explosives = [
 	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: 'Dynamite' },
 ];
 
-export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
+export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveExplosives));
 
@@ -1509,14 +1509,14 @@ export const crate2BTall = registerMix(n('crate-2bTall'), mixDrawShadowless(spri
 export const crate3ATall = registerMix(n('crate-3aTall'), mixDrawShadowless(sprites.crate_3, 15, 31, 0), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 export const crate3BTall = registerMix(n('crate-3bTall'), mixDrawShadowless(sprites.crate_3, 15, 31, 1), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 
-export const crateCover1 = doodad(n('crateCover1'), sprites.crate_coverBig, 16, 45, 0, mixOrder(1));
-export const crateCover2 = doodad(n('crateCover2'), sprites.crate_coverBig, 16, 45, 1, mixOrder(1));
-export const crateCover3 = doodad(n('crateCover3'), sprites.crate_coverBig, 16, 45, 2, mixOrder(1));
-export const crateCover4 = doodad(n('crateCover4'), sprites.crate_coverBig, 16, 45, 3, mixOrder(1));
-export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverBig, 16, 45 + 35, 0, mixOrder(1));
-export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 45 + 35, 1, mixOrder(1));
-export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 45 + 35, 2, mixOrder(1));
-export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 45 + 35, 3, mixOrder(1));
+export const crateCover1 = doodad(n('crateCover1'), sprites.crate_coverBig, 16, 46, 0, mixOrder(1));
+export const crateCover2 = doodad(n('crateCover2'), sprites.crate_coverBig, 16, 46, 1, mixOrder(1));
+export const crateCover3 = doodad(n('crateCover3'), sprites.crate_coverBig, 16, 46, 2, mixOrder(1));
+export const crateCover4 = doodad(n('crateCover4'), sprites.crate_coverBig, 16, 46, 3, mixOrder(1));
+export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverBig, 16, 46 + 35, 0, mixOrder(1));
+export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 46 + 35, 1, mixOrder(1));
+export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 46 + 35, 2, mixOrder(1));
+export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 46 + 35, 3, mixOrder(1));
 
 export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 15, 23, 0, mixColliderRect(-14, -14, 34, 14));
 	export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 15, 31, 0, mixOrder(1));
@@ -4852,7 +4852,7 @@ export const misc = [
 	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
 ];
 
-export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 32, 0,
+export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveTestsss));
 
@@ -5804,7 +5804,7 @@ const cargodoorColliderRight = mixColliderRect(31, -20, 44, 20);
 const cargohorizontalcollider = mixColliderRect(-8, -50, 59, 52);
 
 export const cargotopA = doodad(n('cargotopA'), sprites.cargo_cargotop, 40, 148, 0,
-	mixCover(-38, -146, 75, 125),
+	//mixCover(-38, -146, 75, 125),
 	mixColliders(
 		collider(-48, -95, 22, 95),
 		collider(25, -95, 22, 95))
