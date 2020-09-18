@@ -108,13 +108,12 @@ h1, h2 {
 }
 
 .image-box {
-	background: url('/images/update.gif'),url('/images/update.png'), #333;
 	background-size: cover;
     display: block;
     height: 0;
     padding-bottom: 56.25%;
     overflow: hidden;
-	margin-bottom: 1rem;	
+	margin-bottom: 1rem;
 }
 
 .box {
@@ -199,7 +198,7 @@ character-preview {
 .flag-mx {
 	position: relative;
 	@include flag-3h(#008158, white, #e40f27);
-	
+
 	&::after {
 		content: '•';
 		color: #be915d;
@@ -215,7 +214,7 @@ $argentina-blue: #74acdf;
 .flag-ar {
 	position: relative;
 	@include flag-3($argentina-blue, $flag-white, $argentina-blue);
-	
+
 	&::after {
 		content: '•';
 		color: #f7b50d;
@@ -254,7 +253,7 @@ $argentina-blue: #74acdf;
 		font-size: 23px;
 		transform: scaleY(0.8);
 	}
-		
+
 	&::after {
 		content: '•';
 		color: #003bb1;
@@ -295,7 +294,7 @@ $argentina-blue: #74acdf;
         bottom: 47px;
         height: auto;
     }
-    
+
     .modal-dialog {
         @media screen and (max-height: 600px) {
             height: auto;
