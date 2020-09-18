@@ -3879,7 +3879,6 @@ export const edibles = [
 	{ type: pizzaHeld1.type, text: 'Pizza (1)', textMobile: 'Pizza (1)' },
 	{ type: pizzaHeld2.type, text: 'Pizza (2)', textMobile: 'Pizza (2)' },
 	{ type: sparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
-	{ type: vodka1.type, text: 'Vodka', textMobile: 'Vodka' },
 	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
 	{ type: lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
