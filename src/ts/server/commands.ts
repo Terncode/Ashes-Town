@@ -17,7 +17,7 @@ import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
-	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit
+	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit, togglePlayerDrunk
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -304,6 +304,7 @@ export function createCommands(world: World): Command[] {
 			playerBlush(client.pony, message);
 		}),
 		command(['love', '<3'], '', '', ({ }, client, message) => togglePlayerLove(client, message)),
+		command(['bubbles'], '', '', ({ }, client, message) => togglePlayerDrunk(client, message)),
 		command(['sleep', 'zzz'], '', '', ({ }, client, message) => togglePlayerSleep(client, message)),
 		command(['cry'], '', '', ({ }, client, message) => togglePlayerCry(client, message)),
 

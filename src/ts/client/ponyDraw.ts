@@ -743,7 +743,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	let shouldDrawMouthAfterGun = true;
 
 	if ((maskType !== -1 && !masksThatDoNotCoverMouth.includes(maskType)) ||
-		headAccessoriesType  !== -1 && headAMasksThatCoverMouth.includes(headAccessoriesType)) {
+		headAccessoriesType  !== -1 && headAMasksThatCoverMouth.includes(headAccessoriesType) ||
+		info.facialHair) {
 		shouldDrawMouthAfterGun = false;
 	}
 
