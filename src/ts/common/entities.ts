@@ -3879,9 +3879,6 @@ export const edibles = [
 	{ type: pizzaHeld1.type, text: 'Pizza (1)', textMobile: 'Pizza (1)' },
 	{ type: pizzaHeld2.type, text: 'Pizza (2)', textMobile: 'Pizza (2)' },
 	{ type: sparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
-	{ type: whiskey1.type, text: 'Whiskey', textMobile: 'Whiskey' },
-	{ type: bottle1.type, text: 'Bottle (green)', textMobile: 'Bottle (green)' },
-	{ type: bottle2.type, text: 'Bottle (brown)', textMobile: 'Bottle (brown)' },
 	{ type: vodka1.type, text: 'Vodka', textMobile: 'Vodka' },
 	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
@@ -5931,7 +5928,7 @@ export const lighttest4 = doodad(n('lighttest4'), sprites.apple_1, 0, 0, 0,
 export const lighttest5 = doodad(n('lighttest5'), sprites.apple_1, 0, 0, 0,
 	mixLight(0xffffff20, 0, 20, 10, 10));
 
-	
+
 
 export const sniperWeapon = doodad(n('sniperWeapon'), sprites.sniperstanding, 48, 218 + 30, 0);
 export const sniperTaburet = doodad(n('sniperTaburet'), sprites.benchtable_taburet, 0, 177 + 40, 0);
