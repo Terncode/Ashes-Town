@@ -3947,11 +3947,11 @@ const addCampfireHam = (x: number, y: number) => {
 	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
 	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
 
-	const boxOfGunsTopright = add(entities.boxGuns(120.8125, 23.375));
+	const boxOfGunsTopright = add(entities.boxGuns(120.8125, 23));
 	setEntityName(boxOfGunsTopright, 'Box of guns!');
-	const boxOfMeleeTopright = add(entities.boxMelee(121.875, 23.375));
+	const boxOfMeleeTopright = add(entities.boxMelee(121.875, 23));
 	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
-	const boxOfExplosivesTopright = add(entities.boxExplosives(119.75, 23.375));
+	const boxOfExplosivesTopright = add(entities.boxExplosives(119.75, 23));
 	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
 
 

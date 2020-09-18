@@ -1065,7 +1065,7 @@ export const explosives = [
 	{ type: dynamite.type, text: 'Explosive: Dynamite', textMobile: 'Dynamite' },
 ];
 
-export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 32, 0,
+export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveExplosives));
 
@@ -4852,7 +4852,7 @@ export const misc = [
 	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
 ];
 
-export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 32, 0,
+export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 24, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveTestsss));
 
