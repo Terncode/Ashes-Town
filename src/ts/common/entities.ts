@@ -4796,7 +4796,7 @@ export const tools = [
 	{
 		type: placeEntitiesTool.type,
 		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-		textMobile: 'It\'s hammer'
+		textMobile: 'undefined'
 	},
 	{
 		type: colorEntitiesTool.type,
