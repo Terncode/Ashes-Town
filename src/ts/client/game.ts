@@ -493,7 +493,18 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(Key.FORWARD_SLASH, () => this.onCommand.next());
 			this.input.onPressed([Key.KEY_B, Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => boopAction(this));
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
-				interact(this, this.input.isPressed(Key.SHIFT));
+				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
+				const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
+				const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
+				if (holdingPlaceTool) {
+					this.mapEditing.changePlaceEntity(false);
+				} else if (holdingToggleWallsTool) {
+					this.mapEditing.changePlaceWall(false);
+				} else if (holdingTileChangeTool) {
+					this.mapEditing.changePlaceTile(false);
+				} else {
+					interact(this, this.input.isPressed(Key.SHIFT));
+				}
 			});
 			this.input.onPressed([Key.KEY_X, Key.GAMEPAD_BUTTON_DOWN], () => downAction(this));
 			this.input.onPressed([Key.KEY_C, Key.GAMEPAD_BUTTON_UP], () => {
