@@ -4796,35 +4796,37 @@ export const tools = [
 	{
 		type: placeEntitiesTool.type,
 		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-		textMobile: 'undefined'
+		textMobile: 'Hammer: place object'
 	},
 	{
 		type: colorEntitiesTool.type,
 		text: 'Brush: change object color\nHold [shift] to switch to previous color',
-		textMobile: undefined
+		textMobile: 'Brush: change object'
 	},
 	{
 		type: moveEntitiesTool.type,
 		text: 'Crowbar: move object',
-		textMobile: undefined
+		textMobile: 'Crowbar: move object'
 	},
 	{
 		type: cloneEntitiesTool.type,
 		text: 'Wand: clone object\nPress [spacebar] when cloning to switch colors',
-		textMobile: undefined
+		textMobile: 'Wand: clone object'
 	},
 	{
 		type: removeEntitiesTool.type,
 		text: 'Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-		textMobile: undefined },
+		textMobile: 'Broom: remove object'
+	},
 	{
 		type: changeTileTool.type,
 		text: 'Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type',
-		textMobile: undefined },
+		textMobile: 'Shovel: change floor'
+	},
 	{
 		type: changeWallsTool.type,
 		text: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
-		textMobile: undefined
+		textMobile: 'Saw: place & remove walls'
 	},
 	// {
 	// 	type: hammerCampfire.type,
