@@ -1048,7 +1048,6 @@ export function isConfettiGun(type: number | undefined) {
 }
 
 const drinkType = [
-	entities.mug1.type,
 	entities.water1.type,
 	entities.waterInv.type,
 	entities.bottle1.type,
