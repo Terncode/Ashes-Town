@@ -21,6 +21,7 @@
 - Added new drink emojis
 - Added entrable house in bottom right
 - Added glass to certain masks
+- Added more zoom in levels
 - Updated the contributors and team pages
 - Updated items used in /give command
 - Updated the ToS and Private Policy
@@ -55,8 +56,6 @@
 - Fixed wings being drawn before held items
 - Fixed offsets for some of the manes
 - Fixed picking up wrong bottle in saloon
-- Fixed mug overlaying players in mischouse2
-- Fixed tables in one of the tents on main map
 - Fixed benches on main map
 - Fixed the saloon building sprite from "popping" in and out
 - Fixed some chat messages being in the wrong tab

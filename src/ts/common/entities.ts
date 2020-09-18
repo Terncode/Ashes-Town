@@ -5592,7 +5592,7 @@ export const mainmapHouse3sheet2 = doodad(n('mainmapHouse3sheet2'), sprites.main
 export const mainmapHouse4base = doodad(n('mainmapHouse4base'), sprites.mainmapHouses3_2base, 48, 137, 0);
 export const mainmapHouse5base = doodad(n('mainmapHouse5base'), sprites.mainmapHouses3_3base, 48, 122, 0);
 export const mainmapHouse5roof = doodad(n('mainmapHouse5roof'), sprites.mainmapHouses3_3roof, 48, 189, 0, mixOrder(1));
-export const mainmapHouse6front = doodad(n('mainmapHouse6front'), sprites.mainmapHouses3_4front, 48, 121, 0, mixOrder(1));
+export const mainmapHouse6front = doodad(n('mainmapHouse6front'), sprites.mainmapHouses3_4front, 48, 121, 0, mixCover(-48, -114, 89, 76), mixOrder(1));
 export const mainmapHouse7base = doodad(n('mainmapHouse7base'), sprites.mainmapHouses3_5base, 48, 158, 0);
 
 export const blowtorch = doodad(n('blowtorch'), sprites.misc3_blowtorch, 14, 4, 0, mixPickable(29, 44), mixInteract(-13, -4, 22, 7, 2));
@@ -5804,9 +5804,11 @@ const cargodoorColliderRight = mixColliderRect(31, -20, 44, 20);
 const cargohorizontalcollider = mixColliderRect(-8, -50, 59, 52);
 
 export const cargotopA = doodad(n('cargotopA'), sprites.cargo_cargotop, 40, 148, 0,
-mixColliders(
-collider(-48, -95, 22, 95),
-collider(25, -95, 22, 95)));
+	mixCover(-38, -146, 75, 125),
+	mixColliders(
+		collider(-48, -95, 22, 95),
+		collider(25, -95, 22, 95))
+	);
 
 export const cargobottomA = doodad(n('cargobottomA'), sprites.cargo_cargobottom, 40, -1, 0, mixOrder(-1));
 export const cargodoorleftA = doodad(n('cargodoorleftA'), sprites.cargo_doorleft, 37, 75, 0, mixOrder(1), cargodoorCollider);
