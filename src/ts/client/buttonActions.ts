@@ -819,8 +819,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'interact': {
-								const state = { ...createState(), animation: headlessBoop, animationFrame: 0 }; //TODO: change to something else
-								drawPony(batch, actionPony, state, 25, 32, defaultDrawPonyOptions());
+								const palette = mockPaletteManager.addArray(sprites.icons_interact.palettes![0]);
+								batch.drawSprite(sprites.icons_interact.color, WHITE, palette, 1, 1);
 								break;
 							}
 							case 'switch-campfire': {
