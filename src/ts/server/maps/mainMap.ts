@@ -4000,6 +4000,9 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.mmInbox2(133.3125, 16.0417));
 
+	add(createSignWithText(130.5, 15.375, 'Party House',
+	`A party house that is unique to your party`));
+
 	if (BETA) {
 		const objects = [
 			entities.fence1, entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
