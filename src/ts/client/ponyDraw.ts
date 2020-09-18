@@ -752,7 +752,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	if (hasFrontNeckAccessory) {
-		drawSet(batch, neckAccessories[body], info.neckAccessory, 0, 0, WHITE);
+		batch.restore();
+		const neckOffset = at(offsets.neckAccessoryOffsets, body)!;
+		drawSet(batch, neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+		batch.save();
+		batch.multiplyTransform(headTransform);
 	}
 
 
