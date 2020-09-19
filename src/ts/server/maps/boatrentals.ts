@@ -48,7 +48,7 @@ const wallController = new WallController(world, map);
 	}
 
 	wallController.lockOuterWalls = true;
-
+	wallController.lockAllWalls = true;
 
 /*	add(entities.saloonsofa2(22.09375, 5.792));
 	add(entities.saloonsofa3(22.09375, 8.875));

@@ -73,7 +73,7 @@ export function createHouseInterior3(world: World): ServerMap {
 		}
 
 		wallController.lockOuterWalls = true;
-
+		wallController.lockAllWalls = true;
 //aaaaaaaaaaaaaaaa
 
 add(entities.fridge2(13.875, 0.75));

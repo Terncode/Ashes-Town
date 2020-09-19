@@ -920,7 +920,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.fencemetalwire (17.25, 24.417));
 	add(entities.fencemetalstickShort(17.25, 20.5));
 	add(entities.fencemetalstickShort (17.25, 21.459));
-	add(entities.fencemetalstickShort (17.25, 23.542));	
+	add(entities.fencemetalstickShort (17.25, 23.542));
 	add(entities.fencemetalstickCave(17.25, 26.084));
 	add(entities.fencemetalstickCaveDoor(16.1875, 21.84));
 	add(entities.collider4x1nofly(15.5, 20.5));
@@ -1148,7 +1148,7 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(34, 34, true, WallType.Stone);
 		wallController.toggleWall(33, 34, true, WallType.Stone);
 		wallController.toggleWall(33, 34, false, WallType.Stone);
-
+		wallController.lockAllWalls = true;
 		updateMainMapSeason(world, map, world.holiday);
 	}
 

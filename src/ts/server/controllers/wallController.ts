@@ -21,6 +21,7 @@ export class WallController implements Controller {
 	top = 0;
 	lockOuterWalls = false;
 	onlyReplaceableOuterWalls = false;
+	lockAllWalls = false;
 	private tall = false;
 	private width: number;
 	private height: number;
@@ -40,6 +41,7 @@ export class WallController implements Controller {
 	update() {}
 
 	toggleWall(x: number, y: number, isXAxis: boolean, wallType: WallType): boolean {
+		if (this.lockAllWalls) return false;
 		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
 			return false;
 

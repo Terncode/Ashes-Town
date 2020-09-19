@@ -70,6 +70,7 @@ export function createSaloonMap(world: World): ServerMap {
 		}
 
 		wallController.lockOuterWalls = true;
+		wallController.lockAllWalls = true;
 		tallWalls.length = 0;
 
 	/*	add(entities.saloonsofa2(22.09375, 5.792));
