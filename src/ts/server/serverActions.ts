@@ -343,7 +343,8 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (canPlaceFireEntity(point(x, y), this.pony, this.client.accountId, this.map, entities)) {
 					this.placeFireEntity(x, y, type);
 				} else {
-					this.client.reporter.danger('Tried to place entity on not allowed spot');
+					saySystem(this.client, 'Unable to place fire');
+					//this.client.reporter.danger('Tried to place entity on not allowed spot');
 				}
 				addMapEditCooldown(this.client, SECOND * 2, now);
 				break;
@@ -411,7 +412,8 @@ export class ServerActions implements IServerActions, SocketServer {
 							if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
 								moveEntity(entity, param.x, param.y, this.map);
 							} else {
-								this.client.reporter.danger('Tried to move entity on not allowed spot');
+								saySystem(this.client, 'Unable to move fire');
+								//this.client.reporter.danger('Tried to move entity on not allowed spot');
 							}
 							addMapEditCooldown(this.client, SECOND * 2, now);
 						} else if (this.client.isMod) {
@@ -422,7 +424,8 @@ export class ServerActions implements IServerActions, SocketServer {
 								if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
 									moveEntity(entity, param.x, param.y, this.map);
 								} else {
-									this.client.reporter.danger('Tried to move entity on not allowed spot');
+									saySystem(this.client, 'Unable to move fire');
+									//this.client.reporter.danger('Tried to move entity on not allowed spot');
 								}
 								addMapEditCooldown(this.client, SECOND * 2, now);
 							}
