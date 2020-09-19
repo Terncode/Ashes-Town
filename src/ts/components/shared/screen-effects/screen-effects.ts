@@ -178,6 +178,10 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 	effectLoop = () => {
 		if (this.destroyed) return;
+		if (!this.game.player) {
+			requestAnimationFrame(this.effectLoop);
+			return;
+		}
 		const now = performance.now();
 		const delta = now - this.now;
 		this.now = now;
