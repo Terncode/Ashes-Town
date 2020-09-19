@@ -1174,8 +1174,8 @@ export function drunkAnimation(client: IClient) {
 	}
 }
 
-const DRUNK_MIN_TIME = 200; // 20 seconds
-const DRUNK_MAX_TIME = 400; // 40 seconds
+const DRUNK_MIN_TIME = 600; // 60 seconds
+const DRUNK_MAX_TIME = 800; // 80 seconds
 
 export function decreasesDrunk(client: IClient, level = 1) {
 	if (level <= 0) return makeSober(client.pony);
