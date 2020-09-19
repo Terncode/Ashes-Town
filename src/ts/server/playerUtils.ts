@@ -1174,8 +1174,14 @@ export function drunkAnimation(client: IClient) {
 	}
 }
 
-const DRUNK_MIN_TIME = 600; // 60 seconds
-const DRUNK_MAX_TIME = 800; // 80 seconds
+const DRUNK_MIN_TIME = 200; // 20 seconds
+const DRUNK_MAX_TIME = 400; // 40 seconds
+
+function getDrunkennessTime(drunkLevel: number): number {
+	const ran = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+	return ran + ((ran * drunkLevel - 1) * 0.2);
+}
+
 
 export function decreasesDrunk(client: IClient, level = 1) {
 	if (level <= 0) return makeSober(client.pony);
@@ -1189,7 +1195,7 @@ export function decreasesDrunk(client: IClient, level = 1) {
 		client.drunkTimeout = undefined;
 	} else if (client.pony.options) {
 		setDrunk(client.pony, drunkLevel);
-		client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+		client.drunkTimeout = getDrunkennessTime(drunkLevel);
 	}
 	if (drunkLevel < 3) {
 		setEntityExpression(client.pony, undefined, 0);
@@ -1219,14 +1225,14 @@ export function increaseDrunk(client: IClient, level?: number) {
 	setDrunk(client.pony, drunkLevel);
 	applyDrunkExpression(client);
 	drunkAnimation(client);
-	client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+	client.drunkTimeout = getDrunkennessTime(drunkLevel);
 }
 
 export function setDrunkAndState(client: IClient, drunkLevel: number) {
 	setDrunk(client.pony, drunkLevel);
 	applyDrunkExpression(client);
 	drunkAnimation(client);
-	client.drunkTimeout = random(DRUNK_MIN_TIME, DRUNK_MAX_TIME);
+	client.drunkTimeout = getDrunkennessTime(drunkLevel);
 }
 
 export function applyDrunkExpression(client: IClient) {
