@@ -5,7 +5,7 @@ import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, TileType, Rect } from '../common/interfaces';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
@@ -185,27 +185,6 @@ export function interact(game: PonyTownGame, shift: boolean) {
 			game.send(server => server.interact(entity.id, shift));
 		} else if (player.ponyState.holding && hasFlag(player.ponyState.holding.flags, EntityFlags.Usable)) {
 			game.send(server => server.use());
-		}
-	}
-}
-
-export function toggleWall(game: PonyTownGame, hover: Point) {
-	const x = hover.x | 0;
-	const y = hover.y | 0;
-	const dx = hover.x - x;
-	const dy = hover.y - y;
-
-	if (dx > dy) {
-		if ((dx + dy) < 1) {
-			game.send(server => server.changeTile(x, y, TileType.WallH));
-		} else {
-			game.send(server => server.changeTile(x + 1, y, TileType.WallV));
-		}
-	} else {
-		if ((dx + dy) < 1) {
-			game.send(server => server.changeTile(x, y, TileType.WallV));
-		} else {
-			game.send(server => server.changeTile(x, y + 1, TileType.WallH));
 		}
 	}
 }
