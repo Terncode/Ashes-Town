@@ -1,8 +1,10 @@
 #### v1.16.2
 - Added a bubble to custom expression icon with "drunk" selected
 - Changed the duration of drunk effects; The more you drink, the longer the effect lasts
+- Increased the light range from the Floor lamp in the house entities
 - Removed vodka from switch edibles action
-- Fixed house entities with lights not working
+- Removed being able to obtain alcoholic beverages from outside the saloon
+- Fixed house entities with on/off lights not working
 - Fixed drunk effect not saving levels on map switch
 - Fixed drunk effect removing bubbles from custom expressions in some cases
 - Fixed issues with undo/redo house action
