@@ -219,7 +219,7 @@ export function createMapUndoRedo() {
 
 export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean) {
 	if (client.party) {
-		const undoRedoClient = client.party.clients.find(c => c.mapUndo);
+		const undoRedoClient = client.party.clients.find(c => c.map === map && c.mapUndo);
 		if (undoRedoClient) {
 			client.mapUndo = undoRedoClient.mapUndo;
 		}
