@@ -1078,7 +1078,7 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 					foundOrCreatedMap.editingLocked = true;
 					loadMap(world, foundOrCreatedMap, JSON.parse(leader.account.savedMap),
 					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
-					console.log('should auto load the map2');
+					//console.log('should auto load the map2');
 				}
 				setMapLimits(foundOrCreatedMap, leader);
 			}
