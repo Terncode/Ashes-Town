@@ -559,9 +559,9 @@ const addStableDoor = (x: number, y: number) => {
 
 	add(entities.metalshelf1(3.125, 12.625));
 	add(entities.lemonade2Tall2(3.28125, 12.625)).interact = give(entities.lemonade2.type);
-	add(entities.drapis1Tall2(3.25, 12.625)).interact = give(entities.drapis1.type);
+	add(entities.drapis1Tall2(3.25, 12.625));
 	add(entities.sparkleCola1Tall2(3.28125, 12.625)).interact = give(entities.sparklecola1.type);
-	add(entities.evergrain1Tall2(3.25, 12.625)).interact = give(entities.evergrain1.type);
+	add(entities.evergrain1Tall2(3.25, 12.625));
 	add(entities.collider1x3nofly(3, 10));
 	add(entities.benchMetal(14.5, 11.125));
 	add(entities.table2metal(16, 11));
@@ -876,14 +876,14 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.sparklecola1(5.34375, 16.25)).interact = give(entities.sparklecola1.type);
 	add(entities.sparklecola1(5.625, 16.875)).interact = give(entities.sparklecola1.type);
 	add(entities.sparklecola1(16.25, 11.46)).interact = give(entities.sparklecola1.type);
-	add(entities.whiskey1(21.625, 12.042)).interact = give(entities.whiskey1.type);
-	add(entities.bottle1(15.875, 11.875)).interact = give(entities.bottle1.type);
-	add(entities.bottle2(22.1875, 16.71)).interact = give(entities.bottle2.type);
+	add(entities.whiskey1(21.625, 12.042));
+	add(entities.bottle1(15.875, 11.875));
+	add(entities.bottle2(22.1875, 16.71));
 	add(entities.apple(22.21875, 11.042)).interact = give(entities.apple.type);
 	add(entities.orange(21.6875, 17.25)).interact = give(entities.orange.type);
 	add(entities.croissant1Tall(10.375, 12.459));
 	add(entities.croissant1(21.53125, 16.71));
-	add(entities.whiskey1(43.5, 46.75)).interact = give(entities.whiskey1.type);
+	add(entities.whiskey1(43.5, 46.75));
 
 	add(entities.pizzabox1(23.5, 14.3));
 

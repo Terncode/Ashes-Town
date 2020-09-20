@@ -9,7 +9,7 @@ import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { addSpawnPointIndicators, pickCandy } from '../mapUtils';
-import { createSewersSideWallsMaker, createSignWithText, createHoverVoid, give } from '../controllerUtils';
+import { createSewersSideWallsMaker, createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
@@ -672,7 +672,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.barrel1red(59.90625, 91.75));
 	add(entities.barrel1khakiTall(59.90625, 91.75));
 
-	add(entities.whiskey1(39.6875, 56.375)).interact = give(entities.whiskey1.type);
+	add(entities.whiskey1(39.6875, 56.375));
 
 	add(entities.bloodfloor2(57.65625, 60.25));
 	add(entities.bloodwall2(53.5625, 99));
@@ -810,7 +810,7 @@ add(entities.collider1x1nofly(53.90625, 31.875));
 add(entities.collider1x1nofly(55.125, 31.875));
 
 add(entities.sewersBed4(81.75, 41));
-add(entities.bottle1(81.9375, 42)).interact = give(entities.bottle1.type);
+add(entities.bottle1(81.9375, 42));
 
 
 add(entities.sewerPipeAlt2aW(34.375, 48.125));
