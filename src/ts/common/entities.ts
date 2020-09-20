@@ -3841,7 +3841,7 @@ export const mediumfan = registerMix(n('mediumfan'), mixAnimation(sprites.medium
 	mixDraw(sprites.misc1_lamp, 10, 54, 0),
 	mixColliderRounded(-11, -3, 24, 14, 5),
 	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
-	mixLight(0xafb148ff, 0, -5, 97, 95),
+	mixLight(0xafb148ff, 0, -5, 197, 195),
 	mixFlags(EntityFlags.OnOff));
 	export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 10, 55, 0, mixColliderRounded(-10, -8, 22, 9, 4));
 
