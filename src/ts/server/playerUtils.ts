@@ -1197,20 +1197,8 @@ export function decreasesDrunk(client: IClient, level = 1) {
 		setDrunk(client.pony, drunkLevel);
 		client.drunkTimeout = getDrunkennessTime(drunkLevel);
 	}
-	if (drunkLevel < 3) {
-		setEntityExpression(client.pony, undefined, 0);
-	} else if (drunkLevel >= 5 && drunkLevel < 9 ) {
-		const expr = parseOrCurrentExpression(client.pony, '') || expression(Eye.Neutral3, Eye.Neutral3, Muzzle.Smile);
-		if (expr.extra && hasFlag(expr.extra, ExpressionExtra.Drunk)) {
-			expr.extra &= ~ExpressionExtra.Drunk;
-		}
-		if (expr.extra && hasFlag(expr.extra, ExpressionExtra.Blush)) {
-			expr.extra &= ~ExpressionExtra.Blush;
-		}
-		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
-	}
 
-
+	applyDrunkExpression(client);
 	drunkAnimation(client);
 }
 
@@ -1237,7 +1225,9 @@ export function setDrunkAndState(client: IClient, drunkLevel: number) {
 
 export function applyDrunkExpression(client: IClient) {
 	const drunkLevel = getDrunkenness(client);
-	if (drunkLevel >= 3 && drunkLevel < 5) {
+	if (drunkLevel < 3) {
+		setEntityExpression(client.pony, undefined);
+	} else if (drunkLevel >= 3 && drunkLevel < 5) {
 		const expr = parseOrCurrentExpression(client.pony, '') || expression(Eye.Neutral3, Eye.Neutral3, Muzzle.Smile);
 		expr.extra |= ExpressionExtra.Blush;
 		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
