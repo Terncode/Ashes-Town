@@ -257,6 +257,10 @@ export function createDefaultButtonActions(): ButtonActionSlot[] {
 					Eye.Neutral2, Eye.Neutral2, Muzzle.Flat, Iris.Right, Iris.Left,
 					ExpressionExtra.Zzz | ExpressionExtra.Cry | ExpressionExtra.Hearts | ExpressionExtra.Blush))
 		},
+		{
+			action: expressionButtonAction(
+				createExpression(Eye.Neutral2, Eye.Neutral2, Muzzle.Flat, Iris.Right, Iris.Left, ExpressionExtra.Drunk))
+		},
 	] : [
 			{ action: getActionAction('boop') },
 			{ action: getActionAction('down') },
@@ -534,6 +538,10 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 
 						if (hasFlag(extra, ExpressionExtra.Hearts)) {
 							batch.drawSprite(sprites.emote_hearts.frames[41], HEARTS_COLOR, defaultPalette, headX + 8, headY + 22);
+						}
+
+						if (hasFlag(extra, ExpressionExtra.Drunk)) {
+							batch.drawSprite(sprites.emote_drunk.frames[41], WHITE, defaultPalette, headX + 3, headY + 21);
 						}
 
 						if (hasFlag(extra, ExpressionExtra.Cry)) {
