@@ -612,8 +612,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const headSprite = headFlip ? sprites.head0[frame.head] : sprites.head1[frame.head];
 
 
+	const maskType = info.masks ? info.masks.type : -1;
+	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
+	const hoodieMask = maskType === 17;
+	const useOtherDrawMethod = hasGun || hoodieMask;
 
-	if (!hasGun) {
+	if (!useOtherDrawMethod) {
 		drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
@@ -735,8 +739,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.extraAccessoriesBehind, info.extraAccessory, extraX, extraY, WHITE);
 	}
 
-	const maskType = info.masks ? info.masks.type : -1;
-	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
 
 	const masksThatDoNotCoverMouth = [6, 7, 17];
 	const headAMasksThatCoverMouth = [33, 35, 40, 43];
@@ -772,7 +774,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	batch.restore();
 
-	if (hasGun) {
+	if (useOtherDrawMethod) {
 		drawSet(batch, waistBattleAccessoriesBehind[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		if (gun !== undefined && hasGun) {
