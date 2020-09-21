@@ -100,420 +100,113 @@ export function createSaloonMap(world: World): ServerMap {
 			add(entities.beermug1Tall (13, 7)).interact = give(entities.beermug1.type);
 			add(entities.beermug1Tall (13.3125, 6.75)).interact = give(entities.beermug1.type);
 
-
 	const addInteract = (x: number, y: number) => {
+		const intractableRect = add(entities.salooninteractible(x, y));
 
-		const drink = add(entities.salooninteractible(x, y));
-		const bottle1 = add(entities.bottle1(x, y));
-		const bottle2 = add(entities.bottle2(x, y));
-		const whiskey1 = add(entities.whiskey1(x, y));
-		const vodka1 = add(entities.vodka1(x, y));
-		const cola1 = add(entities.sparklecola1(x, y));
-		const lemonade2 = add(entities.lemonade2(x, y));
-		const drinkpink1 = add(entities.drinkpink1(x, y));
-		const drapis1 = add(entities.drapis1(x, y));
-		const mug1 = add(entities.mug1(x, y));
-		const lemonade1 = add(entities.lemonade1held(x, y));
-		const evergrain1 = add(entities.evergrain1(x, y));
-		const bmug1 = add(entities.beermug1(x, y));
-		const bmug2 = add(entities.beermug2(x, y));
-		const bmug3 = add(entities.beermug3(x, y));
-		remove(bottle1);
-		remove(bottle2);
-		remove(whiskey1);
-		remove(vodka1);
-		remove(cola1);
-		remove(lemonade2);
-		remove(drinkpink1);
-		remove(drapis1);
-		remove(mug1);
-		remove(lemonade1);
-		remove(evergrain1);
-		remove(bmug1);
-		remove(bmug2);
-		remove(bmug3);
+		const entityTypeMap = new Map<number, ServerEntity>();
+		const bowlMap = new Map<number, ServerEntity>();
 
-		drink.interact = (_, client) => {
-			if (client.pony.options!.hold === entities.bowlbottle1.type) {
-				add(bottle1);
-				remove(drink);
+		const mapBowl = (entity: ServerEntity, bowlType: number, donNotGiveEmptyBowl = false) => {
+			entityTypeMap.set(entity.type, entity);
+			if (donNotGiveEmptyBowl) return;
+			bowlMap.set(bowlType, entity);
+		};
+
+		mapBowl(entities.bottle1(x, y),        entities.bowlbottle1.type);
+		mapBowl(entities.bottle2(x, y),        entities.bowlbottle2.type);
+		mapBowl(entities.whiskey1(x, y),       entities.bowlwhiskey1.type);
+		mapBowl(entities.vodka1(x, y),         entities.bowlvodka1.type);
+		mapBowl(entities.sparklecola1(x, y),   entities.bowlsparklecola1.type);
+		mapBowl(entities.lemonade2(x, y),      entities.bowllemonade2.type);
+		mapBowl(entities.drinkpink1(x, y),     entities.bowlpink1.type);
+		mapBowl(entities.drapis1(x, y),        entities.bowldrapis1.type);
+		mapBowl(entities.mug1(x, y),           entities.bowlmug1.type);
+		mapBowl(entities.lemonade1held(x, y),  entities.bowllemonade1.type);
+		mapBowl(entities.evergrain1(x, y),     entities.bowlevergrain1.type);
+
+		mapBowl(entities.beermug1(x, y),       entities.beermug1.type, true);
+		mapBowl(entities.beermug2(x, y),       entities.beermug2.type, true);
+		mapBowl(entities.beermug3(x, y),       entities.beermug3.type, true);
+
+		intractableRect.interact = (_, client) => {
+			const hold = client.pony.options!.hold || 0;
+			if (!hold) return;
+			const drinkToPlace = bowlMap.get(hold);
+			if (drinkToPlace) {
+				add(drinkToPlace);
+				remove(intractableRect);
 				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
-				add(bottle2);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
-				add(whiskey1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
-				add(vodka1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
-				add(cola1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
-				add(drinkpink1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
-				add(lemonade2);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
-				add(drapis1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlmug1.type) {
-				add(mug1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
-				add(lemonade1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bottle1.type) {
-				add(bottle1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.bottle2.type) {
-				add(bottle2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.whiskey1.type) {
-				add(whiskey1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.vodka1.type) {
-				add(vodka1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.sparklecola1.type) {
-				add(cola1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.drapis1.type) {
-				add(drapis1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.lemonade2.type) {
-				add(lemonade2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.drinkpink1.type) {
-				add(drinkpink1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.mug1.type) {
-				add(mug1);
-				remove(drink);
-				unholdItem(client.pony);
-			}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
-				add(lemonade1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
-				add(evergrain1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.evergrain1.type) {
-				add(evergrain1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug1.type) {
-				add(bmug1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug2.type) {
-				add(bmug2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug3.type) {
-				add(bmug3);
-				remove(drink);
+				return;
+			}
+			const drink = entityTypeMap.get(hold);
+			if (drink) {
+				add(drink);
+				remove(intractableRect);
 				unholdItem(client.pony);
 			}
 		};
 
-		bottle1.interact = (_, client) => {
-				remove(bottle1);
-				holdItem(client.pony, entities.bottle1.type);
-				add(drink);
-		};
-		bottle2.interact = (_, client) => {
-			remove(bottle2);
-			holdItem(client.pony, entities.bottle2.type);
-			add(drink);
-		};
-		whiskey1.interact = (_, client) => {
-		remove(whiskey1);
-		holdItem(client.pony, entities.whiskey1.type);
-		add(drink);
-		};
-		vodka1.interact = (_, client) => {
-		remove(vodka1);
-		holdItem(client.pony, entities.vodka1.type);
-		add(drink);
-		};
-		cola1.interact = (_, client) => {
-		remove(cola1);
-		holdItem(client.pony, entities.sparklecola1.type);
-		add(drink);
-		};
-		drinkpink1.interact = (_, client) => {
-			remove(drinkpink1);
-			holdItem(client.pony, entities.drinkpink1.type);
-			add(drink);
-		};
-		drapis1.interact = (_, client) => {
-			remove(drapis1);
-			holdItem(client.pony, entities.drapis1.type);
-			add(drink);
-		};
-		lemonade2.interact = (_, client) => {
-			remove(lemonade2);
-			holdItem(client.pony, entities.lemonade2.type);
-			add(drink);
-		};
-		mug1.interact = (_, client) => {
-			remove(mug1);
-			holdItem(client.pony, entities.mug1.type);
-			add(drink);
-		};
-		lemonade1.interact = (_, client) => {
-			remove(lemonade1);
-			holdItem(client.pony, entities.lemonade1held.type);
-			add(drink);
-		};
-		evergrain1.interact = (_, client) => {
-			remove(evergrain1);
-			holdItem(client.pony, entities.evergrain1.type);
-			add(drink);
-		};
-		bmug1.interact = (_, client) => {
-			remove(bmug1);
-			holdItem(client.pony, entities.beermug1.type);
-			add(drink);
-		};
-		bmug2.interact = (_, client) => {
-			remove(bmug2);
-			holdItem(client.pony, entities.beermug2.type);
-			add(drink);
-		};
-		bmug3.interact = (_, client) => {
-			remove(bmug3);
-			holdItem(client.pony, entities.beermug3.type);
-			add(drink);
-		};
+		entityTypeMap.forEach(drink => {
+			drink.interact = (_, client) => {
+				remove(drink);
+				holdItem(client.pony, drink.type);
+				add(intractableRect);
+			};
+		});
 	};
 
 	const addInteractTall = (x: number, y: number) => {
+		const intractableTallRect = add(entities.salooninteractibleTall(x, y));
 
-		const drink = add(entities.salooninteractibleTall(x, y));
-		const bottle1 = add(entities.bottle1Tall(x, y));
-		const bottle2 = add(entities.bottle2Tall(x, y));
-		const whiskey1 = add(entities.whiskey1Tall(x, y));
-		const vodka1 = add(entities.vodkaTall(x, y));
-		const cola1 = add(entities.sparkleCola1Tall(x, y));
-		const lemonade2 = add(entities.lemonade2Tall(x, y));
-		const drinkpink1 = add(entities.drinkpink1Tall(x, y));
-		const drapis1 = add(entities.drapis1Tall(x, y));
-		const mug1 = add(entities.mug1Tall1(x, y));
-		const lemonade1 = add(entities.lemonade1Tall1(x, y));
-		const evergrain1 = add(entities.evergrain1Tall(x, y));
-		const bmug1 = add(entities.beermug1Tall1(x, y));
-		const bmug2 = add(entities.beermug2Tall1(x, y));
-		const bmug3 = add(entities.beermug3Tall1(x, y));
-		remove(bottle1);
-		remove(bottle2);
-		remove(whiskey1);
-		remove(vodka1);
-		remove(cola1);
-		remove(lemonade2);
-		remove(drinkpink1);
-		remove(drapis1);
-		remove(mug1);
-		remove(lemonade1);
-		remove(evergrain1);
-		remove(bmug1);
-		remove(bmug2);
-		remove(bmug3);
+		const entityTypeMap = new Map<number, [ServerEntity, number]>();
+		const bowlMap = new Map<number, ServerEntity>();
 
-		drink.interact = (_, client) => {
-			if (client.pony.options!.hold === entities.bowlbottle1.type) {
-				add(bottle1);
-				remove(drink);
+		const mapBowl = (entity: ServerEntity, holdEntity: number, bowlType: number, donNotGiveEmptyBowl = false) => {
+			entityTypeMap.set(holdEntity, [entity, holdEntity]);
+			if (donNotGiveEmptyBowl) return;
+			bowlMap.set(bowlType, entity);
+		};
+
+		mapBowl(entities.bottle1Tall(x, y),     	entities.bottle1(x, y).type,        entities.bowlbottle1.type);
+		mapBowl(entities.bottle2Tall(x, y),     	entities.bottle2(x, y).type,        entities.bowlbottle2.type);
+		mapBowl(entities.whiskey1Tall(x, y),    	entities.whiskey1(x, y).type,       entities.bowlwhiskey1.type);
+		mapBowl(entities.vodkaTall(x, y),       	entities.vodka1(x, y).type,         entities.bowlvodka1.type);
+		mapBowl(entities.sparkleCola1Tall(x, y),	entities.sparklecola1(x, y).type,   entities.bowlsparklecola1.type);
+		mapBowl(entities.lemonade2Tall(x, y),   	entities.lemonade2(x, y).type,      entities.bowllemonade2.type);
+		mapBowl(entities.drinkpink1Tall(x, y),  	entities.drinkpink1(x, y).type,     entities.bowlpink1.type);
+		mapBowl(entities.drapis1Tall(x, y),     	entities.drapis1(x, y).type,        entities.bowldrapis1.type);
+		mapBowl(entities.mug1Tall1(x, y),       	entities.mug1(x, y).type,           entities.bowlmug1.type);
+		mapBowl(entities.lemonade1Tall1(x, y),  	entities.lemonade1held(x, y).type,  entities.bowllemonade1.type);
+		mapBowl(entities.evergrain1Tall(x, y),  	entities.evergrain1(x, y).type,     entities.bowlevergrain1.type);
+		mapBowl(entities.beermug1Tall1(x, y),   	entities.beermug1(x, y).type,       entities.beermug1.type, true);
+		mapBowl(entities.beermug2Tall1(x, y),   	entities.beermug2(x, y).type,       entities.beermug2.type, true);
+		mapBowl(entities.beermug3Tall1(x, y),   	entities.beermug3(x, y).type,       entities.beermug3.type, true);
+
+		intractableTallRect.interact = (_, client) => {
+			const hold = client.pony.options!.hold || 0;
+			if (!hold) return;
+			const drinkToPlace = bowlMap.get(hold);
+			if (drinkToPlace) {
+				add(drinkToPlace);
+				remove(intractableTallRect);
 				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
-				add(bottle2);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
-				add(whiskey1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
-				add(vodka1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
-				add(cola1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowlpink1.type) {
-				add(drinkpink1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowllemonade2.type) {
-				add(lemonade2);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			}  else if (client.pony.options!.hold === entities.bowldrapis1.type) {
-				add(drapis1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowlmug1.type) {
-				add(mug1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bowllemonade1.type) {
-				add(lemonade1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.bottle1.type) {
-				add(bottle1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.bottle2.type) {
-				add(bottle2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.whiskey1.type) {
-				add(whiskey1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.vodka1.type) {
-				add(vodka1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.sparklecola1.type) {
-				add(cola1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.drapis1.type) {
-				add(drapis1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.lemonade2.type) {
-				add(lemonade2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.drinkpink1.type) {
-				add(drinkpink1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.mug1.type) {
-				add(mug1);
-				remove(drink);
-				unholdItem(client.pony);
-			}  else if (client.pony.options!.hold === entities.lemonade1held.type) {
-				add(lemonade1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.bowlevergrain1.type) {
-				add(evergrain1);
-				remove(drink);
-				holdItem(client.pony, entities.bowlempty.type);
-			} else if (client.pony.options!.hold === entities.evergrain1.type) {
-				add(evergrain1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug1.type) {
-				add(bmug1);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug2.type) {
-				add(bmug2);
-				remove(drink);
-				unholdItem(client.pony);
-			} else if (client.pony.options!.hold === entities.beermug3.type) {
-				add(bmug3);
-				remove(drink);
+				return;
+			}
+			const drink = entityTypeMap.get(hold);
+			if (drink) {
+				add(drink[0]);
+				remove(intractableTallRect);
 				unholdItem(client.pony);
 			}
 		};
-		bottle1.interact = (_, client) => {
-			remove(bottle1);
-			holdItem(client.pony, entities.bottle1.type);
-			add(drink);
-		};
-		bottle2.interact = (_, client) => {
-			remove(bottle2);
-			holdItem(client.pony, entities.bottle2.type);
-			add(drink);
-		};
-		whiskey1.interact = (_, client) => {
-			remove(whiskey1);
-			holdItem(client.pony, entities.whiskey1.type);
-			add(drink);
-		};
-		vodka1.interact = (_, client) => {
-			remove(vodka1);
-			holdItem(client.pony, entities.vodka1.type);
-			add(drink);
-		};
-		cola1.interact = (_, client) => {
-		remove(cola1);
-		holdItem(client.pony, entities.sparklecola1.type);
-		add(drink);
-		};
-		drinkpink1.interact = (_, client) => {
-			remove(drinkpink1);
-			holdItem(client.pony, entities.drinkpink1.type);
-			add(drink);
-		};
-		drapis1.interact = (_, client) => {
-			remove(drapis1);
-			holdItem(client.pony, entities.drapis1.type);
-			add(drink);
-		};
-		lemonade2.interact = (_, client) => {
-			remove(lemonade2);
-			holdItem(client.pony, entities.lemonade2.type);
-			add(drink);
-		};
-		mug1.interact = (_, client) => {
-			remove(mug1);
-			holdItem(client.pony, entities.mug1.type);
-			add(drink);
-		};
-		lemonade1.interact = (_, client) => {
-			remove(lemonade1);
-			holdItem(client.pony, entities.lemonade1held.type);
-			add(drink);
-		};
-		evergrain1.interact = (_, client) => {
-			remove(evergrain1);
-			holdItem(client.pony, entities.evergrain1.type);
-			add(drink);
-		};
-		bmug1.interact = (_, client) => {
-			remove(bmug1);
-			holdItem(client.pony, entities.beermug1.type);
-			add(drink);
-		};
-		bmug2.interact = (_, client) => {
-			remove(bmug2);
-			holdItem(client.pony, entities.beermug2.type);
-			add(drink);
-		};
-		bmug3.interact = (_, client) => {
-			remove(bmug3);
-			holdItem(client.pony, entities.beermug3.type);
-			add(drink);
-		};
+
+		entityTypeMap.forEach(drink => {
+			drink[0].interact = (_, client) => {
+				remove(drink[0]);
+				holdItem(client.pony, drink[1]);
+				add(intractableTallRect);
+			};
+		});
 	};
 	addInteractTall(6.5, 6.875);
 	addInteractTall(7.5, 6.95833333333333);
