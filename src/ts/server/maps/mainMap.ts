@@ -1521,7 +1521,7 @@ export function createMainMap(world: World): ServerMap {
 	map.tileChangeRange = 20;
 	// spawns
 
-	map.spawnArea = rect(51, 21, 8, 3);
+	map.spawnArea = rect(51, 21, 6, 3);
 
 	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
 	map.spawns.set('cave', rect(75.5, 27, 2, 2));
