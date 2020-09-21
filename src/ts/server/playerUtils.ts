@@ -1066,6 +1066,7 @@ const drinkType = [
 	entities.sparklecola1.type,
 	entities.drinkpink1.type,
 	entities.drapis1.type
+	entities.lemonade1held.type,
 ];
 
 export function isDrink(type: number|undefined) {
@@ -1132,6 +1133,7 @@ export function drinkBeverage(client: IClient) {
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
 		case entities.lemonade2.type:
+		case entities.lemonade1held.type:
 		case entities.sparklecola1.type:
 		case entities.drinkpink1.type:
 		case entities.drapis1.type:
