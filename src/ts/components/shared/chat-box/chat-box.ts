@@ -264,7 +264,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 
 		if (shouldSlur && this.game.player && this.game.player.drunk && !message.startsWith('/') &&
-			this.game.settings.browser.screenEffects && this.game.settings.browser.talkManipulation) {
+			this.game.settings.browser.talkManipulation) {
 			const drunkLevel = this.game.player.drunk;
 			const array = message.split('');
 			for (let i = 0; i < array.length; i++) {
