@@ -1065,8 +1065,8 @@ const drinkType = [
 	entities.lemonade2.type,
 	entities.sparklecola1.type,
 	entities.drinkpink1.type,
-	entities.drapis1.type
-	entities.lemonade1held.type,
+	entities.drapis1.type,
+	entities.lemonade1held.type
 ];
 
 export function isDrink(type: number|undefined) {
