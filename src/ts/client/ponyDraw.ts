@@ -797,7 +797,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.save();
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
-			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, headFrame.headX, headFrame.headY);
+			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
 			batch.restore();
 		}
 		if (swimming) {
