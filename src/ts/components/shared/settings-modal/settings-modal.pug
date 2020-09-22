@@ -53,6 +53,11 @@
 						[(checked)]="browser.screenEffects"
 						[help]="screenEffect")
 						| Screen effects
+				.form-group(*ngIf="!effectFullySupported")
+					custom-checkbox(
+						[(checked)]="unsupported"
+						help="Forces your browser to render screen effects that have been known for unsupported")
+						| Force screen effects
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.brightNight"

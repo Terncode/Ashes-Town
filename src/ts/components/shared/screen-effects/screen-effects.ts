@@ -4,14 +4,14 @@ import { removeAllNodes } from '../../../client/htmlUtils';
 import { attachDebugMethod } from '../../../client/clientUtils';
 import {  GraphicsQuality, NotificationFlags } from '../../../common/interfaces';
 import { clamp, random } from '../../../lodash';
-import { MAX_DRUNK, SECOND, WHISKEY_SHOT_PONY } from '../../../common/constants';
+import { MAX_DRUNK, OFFLINE_PONY, SECOND, WHISKEY_SHOT_PONY } from '../../../common/constants';
 import { isPonyDrunk } from '../../../common/entityUtils';
-import { UAParser } from 'ua-parser-js';
 import { addNotification, removeNotification } from '../../../client/gameUtils';
 import { createPony } from '../../../common/pony';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { defaultPalette } from '../../../generated/sprites';
 import { StorageService } from '../../services/storageService';
+import { effectsFullySupported } from '../../../client/data';
 
 @Component({
 	selector: 'screen-effects',
@@ -73,16 +73,10 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		y: 0,
 	};
 
-	private disableDrunk = false;
-
 	constructor(
 		private game: PonyTownGame,
 		private storage: StorageService,
 	) {
-		if (!isDrunkEffectSupported()) {
-			this.disableDrunk = true;
-		}
-
 		const w3 = 'http://www.w3.org/2000/svg';
 
 		this.drunkEffect = document.createElementNS(w3, 'filter');
@@ -204,12 +198,14 @@ export class ScreenEffects implements OnInit, OnDestroy {
 					this.instantlyDisable();
 				} else {
 					let effects: string[] = [];
-					if (this.player.drunk !== undefined && this.disableDrunk) {
-						this.showUnsupportedBrowserNotification();
+					if (this.player.drunk !== undefined && !effectsFullySupported) {
+						this.showNotificationOnce('Your browser does not support drunk effects', WHISKEY_SHOT_PONY);
 					} else if (this.player.drunk !== undefined) {
 						effects.push(`url(#${this.drunkID})`);
 					}
-					if (this.player.rotating !== undefined) {
+					if (this.player.rotating !== undefined && !effectsFullySupported) {
+						this.showNotificationOnce('Your browser does not support this effect', OFFLINE_PONY);
+					} else if (this.player.rotating !== undefined) {
 						effects.push(`url(#${this.rotatingID})`);
 					}
 					if (this.player.blur !== undefined) {
@@ -396,20 +392,13 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.game.canvas.style.filter = '';
 		this.scale = 0;
 	}
-	showUnsupportedBrowserNotification() {
+	showNotificationOnce(msg: string, pony: string) {
 		if (this.notificationShown) return;
 		if (!this.game.settings.browser.screenEffects) return;
 		const storageKey = 'unsupportedDrunk';
 		const shouldShowNotification = !this.storage.getBoolean(storageKey);
 		if (shouldShowNotification) {
-			addNotification(this.game, {
-				id: -1,
-				fresh: true,
-				message: '<div><b>Unsupported</b></div>Your browser does not support drunk effects',
-				open: true,
-				pony: createPony(0, 0, WHISKEY_SHOT_PONY, mockPaletteManager.addArray(defaultPalette), this.game.paletteManager),
-				flags: NotificationFlags.None,
-			});
+			this.addNotification(msg, pony);
 
 			setTimeout(() => {
 				removeNotification(this.game, -1);
@@ -419,6 +408,23 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		}
 		this.storage.setBoolean(storageKey, true);
 	}
+	private addNotification(msg: string, pony: string) {
+		addNotification(this.game, {
+			id: -1,
+			fresh: true,
+			message: `<div><b>Unsupported</b></div>${msg}`,
+			open: true,
+			pony: createPony(0, 0, pony, mockPaletteManager.addArray(defaultPalette), this.game.paletteManager),
+			flags: NotificationFlags.None,
+		});
+
+		setTimeout(() => {
+			removeNotification(this.game, -1);
+		}, SECOND * 15);
+
+		this.notificationShown = true;
+	}
+
 
 	get player() {
 		return this.game.player;
@@ -468,15 +474,4 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	get vignetteEffectSvg() {
 		return this.VignetteEffect.nativeElement;
 	}
-
-}
-
-export function isDrunkEffectSupported() {
-	const parser = new UAParser(navigator.userAgent);
-	const { os, browser} = parser.getResult();
-	if (os.name && os.name.toLowerCase().includes('windows') &&
-		browser.name && browser.name.toLowerCase().includes('firefox')) {
-			return false;
-	}
-	return true;
 }

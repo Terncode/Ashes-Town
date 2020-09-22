@@ -10,7 +10,9 @@ import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
-import { isDrunkEffectSupported } from '../screen-effects/screen-effects';
+import { effectsFullySupported, overrideEffectsFullySupportedVar } from '../../../client/data';
+
+const _effectsFullySupported = effectsFullySupported;
 
 @Component({
 	selector: 'settings-modal',
@@ -30,6 +32,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly graphicsIcon = faImage;
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
+	readonly effectFullySupported = _effectsFullySupported;
 	@Output() close = new EventEmitter();
 	account: AccountSettings = {};
 	browser: BrowserSettings = {};
@@ -37,7 +40,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 	browserBackup: BrowserSettings = {};
 	private done = false;
 	private subscription?: Subscription;
-	private drunkSupported = isDrunkEffectSupported();
 	constructor(
 		private settingsService: SettingsService,
 		private storage: StorageService,
@@ -61,6 +63,10 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.maxGraphicsQuality = 2;
 			this.maxGraphicsQualityValue = GraphicsQuality.High;
 		}
+		if (this.browser.ignoreUnsupported) {
+			overrideEffectsFullySupportedVar(true);
+		}
+
 	}
 	get pane() {
 		return this.storage.getItem('settings-modal-pane') || 'game';
@@ -98,6 +104,13 @@ export class SettingsModal implements OnInit, OnDestroy {
 			default:
 				return 'None';
 		}
+	}
+	get unsupported() {
+		return effectsFullySupported;
+	}
+	set unsupported(value: boolean) {
+		this.browser.ignoreUnsupported = value;
+		overrideEffectsFullySupportedVar(value);
 	}
 	ngOnInit() {
 		this.accountBackup = cloneDeep(this.settingsService.account);
@@ -188,9 +201,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.screenEffects === undefined) {
 			this.browser.screenEffects = true;
 		}
+		if (this.browser.ignoreUnsupported === undefined) {
+			this.browser.ignoreUnsupported = false;
+		}
 	}
 	get screenEffect() {
-		return `Drunk effect and other drugs effect${this.drunkSupported ? '' : '. Your browser does not support all effects!'}`;
+		return `Drunk effect and other drugs effect${this.effectFullySupported ? '' : '. Your browser does not support all effects!'}`;
 	}
 
 	export() {
