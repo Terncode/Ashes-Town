@@ -10,6 +10,7 @@ import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
+import { isDrunkEffectSupported } from '../screen-effects/screen-effects';
 
 @Component({
 	selector: 'settings-modal',
@@ -36,6 +37,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	browserBackup: BrowserSettings = {};
 	private done = false;
 	private subscription?: Subscription;
+	private drunkSupported = isDrunkEffectSupported();
 	constructor(
 		private settingsService: SettingsService,
 		private storage: StorageService,
@@ -187,6 +189,10 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.browser.screenEffects = true;
 		}
 	}
+	get screenEffect() {
+		return `Drunk effect and other drugs effect${this.drunkSupported ? '' : '. Your browser does not support all effects!'}`;
+	}
+
 	export() {
 		const account = { ...this.account, actions: undefined };
 		const browser = this.browser;

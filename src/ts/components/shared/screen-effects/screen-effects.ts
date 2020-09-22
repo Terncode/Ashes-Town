@@ -2,10 +2,16 @@ import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/co
 import { PonyTownGame } from '../../../client/game';
 import { removeAllNodes } from '../../../client/htmlUtils';
 import { attachDebugMethod } from '../../../client/clientUtils';
-import { GraphicsQuality } from '../../../common/interfaces';
+import {  GraphicsQuality, NotificationFlags } from '../../../common/interfaces';
 import { clamp, random } from '../../../lodash';
-import { MAX_DRUNK } from '../../../common/constants';
+import { MAX_DRUNK, SECOND, WHISKEY_SHOT_PONY } from '../../../common/constants';
 import { isPonyDrunk } from '../../../common/entityUtils';
+import { UAParser } from 'ua-parser-js';
+import { addNotification, removeNotification } from '../../../client/gameUtils';
+import { createPony } from '../../../common/pony';
+import { mockPaletteManager } from '../../../common/ponyInfo';
+import { defaultPalette } from '../../../generated/sprites';
+import { StorageService } from '../../services/storageService';
 
 @Component({
 	selector: 'screen-effects',
@@ -20,6 +26,7 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	private rotatingID = `${random(2000, 2999)}`;
 	private blurID = `${random(3000, 3999)}`;
 	private vignetteID = `${random(4000, 4999)}`;
+	private notificationShown = false;
 
 	//drunk
 	private drunkEffect: SVGFilterElement;
@@ -45,7 +52,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	private feBlend: SVGFEBlendElement;
 	private feBlend2: SVGFEBlendElement;
 
-
 	private blur = 0;
 
 	private scale = 0;
@@ -67,9 +73,16 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		y: 0,
 	};
 
+	private disableDrunk = false;
+
 	constructor(
 		private game: PonyTownGame,
+		private storage: StorageService,
 	) {
+		if (!isDrunkEffectSupported()) {
+			this.disableDrunk = true;
+		}
+
 		const w3 = 'http://www.w3.org/2000/svg';
 
 		this.drunkEffect = document.createElementNS(w3, 'filter');
@@ -178,7 +191,7 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 	effectLoop = () => {
 		if (this.destroyed) return;
-		if (!this.game.player) {
+		if (!this.player) {
 			requestAnimationFrame(this.effectLoop);
 			return;
 		}
@@ -191,16 +204,18 @@ export class ScreenEffects implements OnInit, OnDestroy {
 					this.instantlyDisable();
 				} else {
 					let effects: string[] = [];
-					if (this.player && this.player.drunk !== undefined) {
+					if (this.player.drunk !== undefined && this.disableDrunk) {
+						this.showUnsupportedBrowserNotification();
+					} else if (this.player.drunk !== undefined) {
 						effects.push(`url(#${this.drunkID})`);
 					}
-					if (this.player && this.player.rotating !== undefined) {
+					if (this.player.rotating !== undefined) {
 						effects.push(`url(#${this.rotatingID})`);
 					}
-					if (this.player && this.player.blur !== undefined) {
+					if (this.player.blur !== undefined) {
 						effects.push(`url(#${this.blurID})`);
 					}
-					if (this.player && this.player.vignette !== undefined) {
+					if (this.player.vignette !== undefined) {
 						effects.push(`url(#${this.vignetteID})`);
 					}
 					this.game.canvas.style.filter = effects.join(' ');
@@ -381,6 +396,30 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.game.canvas.style.filter = '';
 		this.scale = 0;
 	}
+	showUnsupportedBrowserNotification() {
+		if (this.notificationShown) return;
+		if (!this.game.settings.browser.screenEffects) return;
+		const storageKey = 'unsupportedDrunk';
+		const shouldShowNotification = !this.storage.getBoolean(storageKey);
+		if (shouldShowNotification) {
+			addNotification(this.game, {
+				id: -1,
+				fresh: true,
+				message: '<div><b>Unsupported</b></div>Your browser does not support drunk effects',
+				open: true,
+				pony: createPony(0, 0, WHISKEY_SHOT_PONY, mockPaletteManager.addArray(defaultPalette), this.game.paletteManager),
+				flags: NotificationFlags.None,
+			});
+
+			setTimeout(() => {
+				removeNotification(this.game, -1);
+			}, SECOND * 15);
+
+			this.notificationShown = true;
+		}
+		this.storage.setBoolean(storageKey, true);
+	}
+
 	get player() {
 		return this.game.player;
 	}
@@ -415,7 +454,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		return true;
 	}
 
-
 	get drunkEffectSvg() {
 		return this.DrunkEffect.nativeElement;
 	}
@@ -431,4 +469,14 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		return this.VignetteEffect.nativeElement;
 	}
 
+}
+
+export function isDrunkEffectSupported() {
+	const parser = new UAParser(navigator.userAgent);
+	const { os, browser} = parser.getResult();
+	if (os.name && os.name.toLowerCase().includes('windows') &&
+		browser.name && browser.name.toLowerCase().includes('firefox')) {
+			return false;
+	}
+	return true;
 }
