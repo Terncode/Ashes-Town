@@ -15,13 +15,14 @@ import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation } from '../entityUtils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { random } from 'lodash';
+import { caveElevator } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
 export function createCaveMap(world: World): ServerMap {
 	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(27, 52, 1, 2);
+	map.spawnArea = rect(34.0625, 25.75, 2, 0.5);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
@@ -223,7 +224,7 @@ export function createCaveMap(world: World): ServerMap {
 	caveRightWithTrimNoEdge(7, 2, 2);
 	caveSE(8, 4);
 
-	caveLeftWithTrimNoEdge(16, 10, 10);
+	caveLeftWithTrimNoEdge(16, 10, 9);
 	caveRightWithTrim(7, 6, 4);
 	caveSW(15, 4);
 	//caveNE(4, 9);
@@ -326,9 +327,10 @@ export function createCaveMap(world: World): ServerMap {
 	caveNE(24, 48);
 	caveRightWithTrimNoEdge(24, 49, 1);
 	caveNE(25, 50);
-	caveRightWithTrimNoEdge(25, 55, 5);
+	caveNE(26, 51);
+	caveN(27, 52);
+	caveN(28, 52);
 	// entrance to caves
-	caveLeftWithTrimNoEdge(29, 55, 4);
 	caveNW(29, 51);
 	caveNW(30, 50);
 	caveN(31, 50);
@@ -379,7 +381,6 @@ export function createCaveMap(world: World): ServerMap {
 	caveSSection(33, 38, 3);
 	caveSW(32, 38);
 	caveLeftWithTrim(32, 38, 4);
-	caveNW(32, 34);
 	// small crypt
 
 	// large crypt
@@ -455,16 +456,33 @@ export function createCaveMap(world: World): ServerMap {
 	caveNW(31, 16);
 	caveN(30, 17);
 	caveNW(29, 17);
-	caveLeftWithTrimNoEdge(29, 19, 2);
-	caveNW(28, 20);
-	caveLeftWithTrimNoEdge(28, 21, 1);
-	caveNW(27, 22);
-	caveLeftWithTrim(27, 26, 4);
-	caveSW(27, 26);
-	caveS1(28, 26);
-	caveLeftWithTrim(29, 28, 4);
-	caveSWSection(29, 28, 2);
-	caveSSection(31, 29, 2);
+	caveLeftWithTrimNoEdge(29, 18, 1);
+	caveNW(28, 19);
+	caveLeftWithTrim(28, 23, 4);
+	///qqqqq
+	caveSW(28, 23);
+
+	caveLeftWithTrim(30, 31, 4);
+	
+
+	caveSW(31, 32);
+	caveLeftWithTrimNoEdge(32, 34, 4);
+
+	caveS1(29, 23);
+
+	add(entities.mineRailsVEnd(30.09375, 33.959));
+	add(entities.mineRailsVEnd(30.875, 33.959));
+	
+
+	caveSWSection(30, 31, 2);
+	
+
+	//qqqqqq
+	//caveLeftWithTrim = -0.5, 0
+	//caveS1 = +0.5, +1
+	//caveSW = +0.5, -2
+
+
 	//bloatnests
 	add(entities.bloatnest(6.0625, 45.625));
 	add(entities.bloatnest(46.625, 7.625));
@@ -647,7 +665,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(53, 40));
 	add(entities.caveFill(54, 38));
 	add(entities.caveFill(33, 34));
-	add(entities.caveFill(28, 22));
 	add(entities.caveFill(31, 17));
 	add(entities.caveFill(33, 16));
 	add(entities.caveFill(36, 15));
@@ -666,8 +683,8 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(25, 12));
 	add(entities.caveFill(21, 27));
 
-	add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
-	add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
+	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+	//add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	add(entities.lanternOn(15.5, 7.375));
 	add(entities.lanternOn(8.75, 6.125));
@@ -771,10 +788,7 @@ export function createCaveMap(world: World): ServerMap {
 		}
 	}
 
-	railsV(30, 40, 8);
-	add(entities.mineRailsSE(30.5, 32));
-	railsH(31, 32, 5);
-	add(entities.mineRailsEndRight(36.5, 32.5));
+	railsV(30, 40, 7);
 
 	railsH(5, 46, 13);
 	add(entities.mineRailsNW(18.5, 46));
@@ -804,7 +818,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.mineRailsNSW(26.5, 44));
 	railsV(26, 45, 1);
 	add(entities.mineRailsNE(26.5, 46));
-	railsH(28, 46, 5);
+	railsH(26, 46, 7);
 	add(entities.mineRailsEndRight(33.5, 46.5));
 	railsH(14, 42, 4);
 	add(entities.mineRailsEndLeft(13.5, 42.5));
@@ -812,14 +826,15 @@ export function createCaveMap(world: World): ServerMap {
 	railsV(47, 39, 8);
 	add(entities.mineRailsEndTop(47.5, 32));
 
-	add(entities.mineRailsSWE(27.5, 46));
-	railsV(27, 55, 9);
+	//add(entities.mineRailsSWE(27.5, 46));
+	//railsV(27, 55, 9);
 
-	add(entities.table3(24.00, 37.2916));
-	add(entities.lanternOnTable(24.375, 37.30));
+	add(entities.ropeRack(31, 25.17)).interact = give(entities.rope.type);
+
+	add(entities.lanternOnTable(37.375, 24.96));
 	add(entities.lanternOn(22.50, 38.33));
 	add(entities.sandPileSmall(25.50, 40.33));
-	add(entities.table3(37.81, 39.41));
+
 
 	add(entities.sandPileMedium(31.44, 42.67));
 	add(entities.sandPileSmall(32.03, 43.54));
@@ -853,8 +868,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.rock2B(32.03, 49.38));
 	add(entities.rock2B(50.63, 39.71));
 	add(entities.rock3B(41.59, 37.13));
-	add(entities.rock3B(32.13, 31.25));
-	add(entities.rock3B(22.34, 22.08));
+	add(entities.rock3B(24.71875, 21.25));
 	add(entities.rock2B(22.91, 22.29));
 	add(entities.rock3B(35.63, 4.17));
 	add(entities.rock2B(44.66, 9.29));
@@ -864,7 +878,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveCover(13.125, 11.625));
 	add(entities.caveCover(14.125, 11.625));
 	add(entities.caveCover(15.125, 11.625));
-	add(entities.caveCover(13.125, 15.625));
+	add(entities.caveCover(13.1875, 15.625));
 	add(entities.caveCover(14.125, 15.625));
 	add(entities.caveCover(15.125, 15.625));
 	add(entities.caveCover(15.875, 15.625));
@@ -875,20 +889,24 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveCover(20.875, 16.625));
 	add(entities.caveCover(21.875, 16.625));
 	add(entities.caveCover(22.875, 16.625));
-	add(entities.caveCover(30.88, 27.625));
-	add(entities.caveCover(31.88, 27.625));
-	add(entities.caveCover(32.88, 27.625));
-	add(entities.caveCover(38.125, 30.625));
 	add(entities.caveCover(33.125, 34.625));
 	add(entities.caveCover(34.03, 34.625));
 	add(entities.caveCover(35.03, 34.625));
 	add(entities.caveCover(36.03, 34.625));
 	add(entities.caveCover(37.03, 34.625));
-	add(entities.caveCover(38.03, 34.625));
 	add(entities.caveCover(32.88, 35.17));
 
+	//qqqqqqq
+	add(entities.caveCover(33.5, 33.625));
+	add(entities.caveCover(34.125, 33.625));
+	add(entities.caveCover(35.125, 33.625));
+	add(entities.caveCover(36.125, 33.625));
+	add(entities.caveCover(37.125, 33.625));
+	add(entities.caveCover(38.125, 33.625));
+	add(entities.caveCover(39.125, 33.625));
+
 	add(entities.crystals1(48.50, 10.42));
-	add(entities.crystals7(26.34, 23.71));
+	add(entities.crystals7(28.4375, 14.25));
 	add(entities.crystals6(7.31, 29.83));
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
@@ -914,7 +932,7 @@ export function createCaveMap(world: World): ServerMap {
 	addRadiationParticles(8.21875 - 0.5, 27 - 0.46);
 
 	//guardpost
-	add(entities.signStop (28.15625, 26.625));
+	add(entities.signStop (30.6875, 25.125));
 	add(entities.signArea (19.03125, 21.75));
 	add(entities.fencemetalwire (17.25, 22.292));
 	add(entities.fencemetalwire (17.25, 24.417));
@@ -931,13 +949,13 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.benchtableTaburet (24.25, 21.292));
 	add(entities.ammobox3(8.0625, 21.5));
 	add(entities.ammobox2(16.65625, 21.17));
-	add(entities.cavemushrooms3 (16.09375, 21.459));
-	add(entities.cavemushrooms2 (14.40625, 25.5));
+	add(entities.cavemushrooms3(16.09375, 21.459));
+	add(entities.cavemushrooms2(14.40625, 25.5));
 	//add(entities.collider4x1nofly(aaaaaaaa));
 	//add(entities.collider4x1nofly(aaaaaaaa));
 
 
-	add(entities.posterPinkie(32, 28.25));
+	add(entities.posterPinkie(22, 19.5));
 
 	add(entities.waterCrysta3(31.00, 7.29));
 	add(entities.waterCrysta3(46.72, 11.67));
@@ -950,7 +968,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(22.25, 22.83));
 	add(entities.stalactite2(21.81, 22.46));
 	add(entities.stalactite1(18.21875, 21));
-	add(entities.stalactite1(28.31, 28.25));
 	add(entities.stalactite2(13.69, 20.63));
 	add(entities.stalactite3(6.56, 22.04));
 	add(entities.stalactite3(7.38, 28.46));
@@ -961,7 +978,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite2(12.25, 25.79));
 	add(entities.stalactite1(11.91, 26.08));
 	add(entities.stalactite3(11.88, 25.71));
-	add(entities.stalactite2(31.25, 31.25));
 	add(entities.stalactite3(22.72, 42.88));
 	add(entities.stalactite1(23.06, 42.71));
 	add(entities.stalactite3(10.59, 40.21));
@@ -994,7 +1010,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite1(50.44, 21.29));
 	add(entities.stalactite1(47.41, 17.71));
 	add(entities.stalactite2(47.06, 17.71));
-	add(entities.stalactite1(28.66, 19.67));
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
@@ -1002,25 +1017,27 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite1(15.59375, 21.875));
 
 	// storage room
-	add(entities.table3(37.03, 23.71));
-	add(entities.lanternOnTable(37.25, 23.75));
-	add(entities.barrel1red(31.69, 24.71));
-	add(entities.barrel1red(32.03, 25.50));
-	add(entities.barrel1yellow(31.63, 26.17));
-	add(entities.barrel1khaki(38.34, 25.75));
-	add(entities.barrel1blue(38.41, 27.04));
-	add(entities.barrel(37.78, 26.38));
-	addRadiationParticles(37.78 - 0.5, 26.38 - 0.46);
-	add(entities.barrel1blue(31.94, 26.96));
-	add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
-	add(entities.box(38.22, 29.96));
-	add(entities.ropeRack(34.31, 22.20)).interact = give(entities.rope.type);
-	add(entities.boxLanterns(35.63, 24.04)).interact = give(entities.lanternOn.type);
-	add(entities.crate1A(38.19, 28.79));
-	add(entities.crate1A(34.81, 28.58));
-	add(entities.crate1A(34.72, 29.88));
-	add(entities.crateCover3(34.72, 29.88));
-	add(entities.crate2A(34.81, 30.67));
+	add(entities.barrel1blue(32.5625, 24.375));
+	add(entities.barrel1yellow(33.1875, 23.75));
+	add(entities.barrel1khaki(32.59375, 23.125));
+	add(entities.barrel1redTall(32.59375, 23.125));
+	add(entities.barrel1khaki(35.5, 32.875));
+	add(entities.barrel1yellowTall(34.625, 32.625));
+
+	add(entities.barrel(34.625, 32.625));
+	addRadiationParticles(34.625 - 0.5, 32.625 - 0.46);
+
+	//add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
+	
+	add(entities.crate1A(37.0625, 23.25));
+	add(entities.crate1BHigh(37.28125, 23.625));
+	add(entities.crateCover2Tall(37.28125, 23.625));
+	add(entities.crate1A(37.375, 24.25));
+	add(entities.crateCover3(37.375, 24.25));
+	add(entities.crate2A(37.125, 24.875));
+
+	add(entities.table3(37, 32.75));
+	add(entities.table3(38.9375, 32.75));
 
 	add(entities.ropeRack(34.31, 39.91)).interact = give(entities.rope.type);
 	add(entities.crate1A(34.22, 43.38));
@@ -1051,10 +1068,7 @@ export function createCaveMap(world: World): ServerMap {
 		if (y === 10 && x >= 17 && x <= 23)
 			return true;
 
-		if (x >= 31 && x <= 39 && y >= 22 && y <= 25)
-			return true;
-
-		if (y === 31 && x >= 33 && x <= 34)
+		if (x >= 30 && x <= 40 && y >= 22 && y <= 25)
 			return true;
 
 		return false;
@@ -1108,46 +1122,50 @@ export function createCaveMap(world: World): ServerMap {
 		}
 
 		// small crypt
-		wallController.toggleWall(33, 31, true, WallType.Stone);
-		wallController.toggleWall(34, 30, false, WallType.Stone);
-		wallController.toggleWall(34, 29, false, WallType.Stone);
-		wallController.toggleWall(34, 28, false, WallType.Stone);
-		wallController.toggleWall(34, 27, false, WallType.Stone);
-		wallController.toggleWall(33, 27, true, WallType.Stone);
-		wallController.toggleWall(32, 27, true, WallType.Stone);
-		wallController.toggleWall(31, 27, true, WallType.Stone);
-		wallController.toggleWall(31, 26, false, WallType.Stone);
-		wallController.toggleWall(31, 25, false, WallType.Stone);
-		wallController.toggleWall(31, 24, false, WallType.Stone);
-		wallController.toggleWall(31, 24, true, WallType.Stone);
+		//qqqqqq
+
+		wallController.toggleWall(30, 25, true, WallType.Stone);
+		wallController.toggleWall(31, 25, true, WallType.Stone);
+		wallController.toggleWall(32, 24, false, WallType.Stone);
 		wallController.toggleWall(32, 23, false, WallType.Stone);
 		wallController.toggleWall(32, 22, false, WallType.Stone);
 		wallController.toggleWall(32, 22, true, WallType.Stone);
 		wallController.toggleWall(33, 22, true, WallType.Stone);
 		wallController.toggleWall(34, 22, true, WallType.Stone);
-		wallController.toggleWall(35, 22, false, WallType.Stone);
-		wallController.toggleWall(35, 23, true, WallType.Stone);
-		wallController.toggleWall(36, 23, true, WallType.Stone);
-		wallController.toggleWall(37, 23, true, WallType.Stone);
+		wallController.toggleWall(35, 22, true, WallType.Stone);
+		wallController.toggleWall(36, 22, true, WallType.Stone);
+		wallController.toggleWall(37, 22, true, WallType.Stone);
+		wallController.toggleWall(38, 22, false, WallType.Stone);
 		wallController.toggleWall(38, 23, false, WallType.Stone);
 		wallController.toggleWall(38, 24, false, WallType.Stone);
 		wallController.toggleWall(38, 25, true, WallType.Stone);
-		wallController.toggleWall(39, 25, false, WallType.Stone);
-		wallController.toggleWall(39, 26, false, WallType.Stone);
-		wallController.toggleWall(39, 27, false, WallType.Stone);
-		wallController.toggleWall(39, 28, false, WallType.Stone);
-		wallController.toggleWall(39, 29, false, WallType.Stone);
-		wallController.toggleWall(38, 30, true, WallType.Stone);
-		wallController.toggleWall(38, 30, false, WallType.Stone);
-		wallController.toggleWall(38, 31, false, WallType.Stone);
-		wallController.toggleWall(38, 32, false, WallType.Stone);
-		wallController.toggleWall(38, 33, false, WallType.Stone);
-		wallController.toggleWall(37, 34, true, WallType.Stone);
-		wallController.toggleWall(36, 34, true, WallType.Stone);
-		wallController.toggleWall(35, 34, true, WallType.Stone);
-		wallController.toggleWall(34, 34, true, WallType.Stone);
-		wallController.toggleWall(33, 34, true, WallType.Stone);
-		wallController.toggleWall(33, 34, false, WallType.Stone);
+		wallController.toggleWall(39, 25, true, WallType.Stone);
+		wallController.toggleWall(40, 25, false, WallType.Stone);
+		wallController.toggleWall(40, 26, false, WallType.Stone);
+		wallController.toggleWall(40, 27, false, WallType.Stone);
+		wallController.toggleWall(40, 28, false, WallType.Stone);
+		wallController.toggleWall(40, 29, false, WallType.Stone);
+		wallController.toggleWall(40, 30, false, WallType.Stone);
+		wallController.toggleWall(40, 31, false, WallType.Stone);
+		wallController.toggleWall(40, 32, false, WallType.Stone);
+		wallController.toggleWall(39, 33, true, WallType.Stone);
+		wallController.toggleWall(38, 33, true, WallType.Stone);
+		wallController.toggleWall(37, 33, true, WallType.Stone);
+		wallController.toggleWall(36, 33, true, WallType.Stone);
+		wallController.toggleWall(35, 33, true, WallType.Stone);
+		wallController.toggleWall(34, 33, true, WallType.Stone);
+
+		wallController.toggleWall(34, 32, false, WallType.Stone);
+		wallController.toggleWall(34, 31, false, WallType.Stone);
+		wallController.toggleWall(34, 30, false, WallType.Stone);
+		wallController.toggleWall(34, 29, false, WallType.Stone);
+		wallController.toggleWall(34, 28, false, WallType.Stone);
+
+		wallController.toggleWall(33, 28, true, WallType.Stone);
+		wallController.toggleWall(32, 28, true, WallType.Stone);
+		wallController.toggleWall(31, 28, true, WallType.Stone);
+		wallController.toggleWall(30, 28, true, WallType.Stone);
+
 		wallController.lockAllWalls = true;
 		updateMainMapSeason(world, map, world.holiday);
 	}
@@ -1155,30 +1173,31 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.cctv1 (14.375, 3.2083333333333335));
 
 	//shrooms
-	add(entities.cavemushrooms1 (6.46875, 9.75));
-	add(entities.cavemushrooms3 (11.21875, 23.375));
-	add(entities.cavemushrooms1 (5, 28.125));
-	add(entities.cavemushrooms2 (9.5, 22));
-	add(entities.cavemushrooms1 (18.28125, 23.792));
-	add(entities.cavemushrooms2 (34.71875, 12.584));
-	add(entities.cavemushrooms3 (33.65625, 3.25));
-	add(entities.cavemushrooms2 (27.3125, 5.25));
-	add(entities.cavemushrooms1 (45.6875, 18.125));
-	add(entities.cavemushrooms3 (50.5625, 14.375));
-	add(entities.cavemushrooms2 (40.875, 16.5));
-	add(entities.cavemushrooms3 (39.6875, 15.25));
-	add(entities.cavemushrooms3 (28.625, 29.25));
-	add(entities.cavemushrooms2 (11.875, 42.75));
-	add(entities.cavemushrooms3 (11.5, 44.5));
-	add(entities.cavemushrooms1 (7.65625, 48));
-	add(entities.cavemushrooms3 (20.0625, 48.5));
-	add(entities.cavemushrooms1 (26.3125, 48));
-	add(entities.cavemushrooms3 (46.40625, 41.459));
-	add(entities.cavemushrooms1 (46.15625, 31));
-	add(entities.cavemushrooms2 (52.0625, 37));
-	add(entities.cavemushrooms3 (53.21875, 38.5));
-	add(entities.cavemushrooms2 (38.84375, 39.375));
-	add(entities.lanternOn (49.5, 37.625));
+	add(entities.cavemushrooms1(6.46875, 9.75));
+	add(entities.cavemushrooms3(11.21875, 23.375));
+	add(entities.cavemushrooms1(5, 28.125));
+	add(entities.cavemushrooms2(9.5, 22));
+	add(entities.cavemushrooms1(18.28125, 23.792));
+	add(entities.cavemushrooms2(34.71875, 12.584));
+	add(entities.cavemushrooms3(33.65625, 3.25));
+	add(entities.cavemushrooms2(27.3125, 5.25));
+	add(entities.cavemushrooms1(45.6875, 18.125));
+	add(entities.cavemushrooms3(50.5625, 14.375));
+	add(entities.cavemushrooms2(40.875, 16.5));
+	add(entities.cavemushrooms3(39.6875, 15.25));
+	add(entities.cavemushrooms1(26.4375, 30));
+	add(entities.cavemushrooms3(28.5625, 25.292));
+	add(entities.cavemushrooms2(11.875, 42.75));
+	add(entities.cavemushrooms3(11.5, 44.5));
+	add(entities.cavemushrooms1(7.65625, 48));
+	add(entities.cavemushrooms3(20.0625, 48.5));
+	add(entities.cavemushrooms1(26.3125, 48));
+	add(entities.cavemushrooms3(46.40625, 41.459));
+	add(entities.cavemushrooms1(46.15625, 31));
+	add(entities.cavemushrooms2(52.0625, 37));
+	add(entities.cavemushrooms3(53.21875, 38.5));
+	add(entities.cavemushrooms2(38.84375, 39.375));
+	add(entities.lanternOn(49.5, 37.625));
 
 	add(entities.deadPony (14.0625, 6.625));
 	add(entities.skull1 (44.6875, 41.125));
@@ -1199,6 +1218,107 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.collider3x3nofly(9.40625, 2));
 	add(entities.collider3x3nofly(12.40625, 3.5));
 	add(entities.collider3x3nofly(9.40625, 3.5));
+
+	caveElevator(33.75, 22 - 0.875, true, world, map);
+
+	add(entities.collider3x1nofly(32, 22));
+	add(entities.collider1x1nofly(36, 22));
+	add(entities.collider1x1nofly(37.03125, 24.5));
+	add(entities.collider1x1nofly(32.375, 24.25));
+
+	add(entities.collider1x1NE(32.28125, 24.375));
+
+	add(entities.caveCover(25, 52));
+	add(entities.caveCover(26, 53));
+	add(entities.caveCover(29, 53));
+	
+	add(entities.caveCover(32.875, 28.625));
+	add(entities.caveCover(31.875, 28.625));
+	add(entities.caveCover(30.875, 28.625));
+	add(entities.caveCover(30.1875, 28.625));
+
+	add(entities.caveTopTrim2(29.96875, 28.5));
+
+	add(entities.caveTopTrim2(12.96875, 15.5));
+
+	add(entities.vending2(38.09375, 25.5));
+	add(entities.vendingEmpty1(38.3125, 25.5));
+	add(entities.vendingEmpty1(38.5625, 25.5));
+	add(entities.vendingEmpty1(38.8125, 25.5));
+	add(entities.vendingEmpty2(38.3125, 25.5));
+	add(entities.vendingEmpty2(38.5625, 25.5));
+	add(entities.vendingEmpty2(38.8125, 25.5));
+	add(entities.vendingEmpty3(38.3125, 25.5));
+	add(entities.vendingEmpty3(38.5625, 25.5));
+	add(entities.vendingEmpty3(38.8125, 25.5));
+
+add(entities.caveTopCorner1B(5.907, 11.959));
+add(entities.caveTopCorner1(6.845, 13));
+add(entities.caveTopCorner1B(8.845, 13.959));
+add(entities.caveTopCorner1(5.845, 34));
+add(entities.caveTopCorner1B(4.907, 32.959));
+add(entities.caveTopCorner2(7, 34));
+add(entities.caveTopCorner2(11, 33));
+add(entities.caveTopCorner2(12, 32));
+add(entities.caveTopCorner2(13, 31));
+add(entities.caveTopCorner1B(3.907, 29));
+add(entities.caveTopCorner2(14, 28));
+add(entities.caveTopCorner2(15, 27));
+add(entities.caveTopCorner1B(18.845, 25.959));
+add(entities.caveTopCorner1(19.845, 27));
+add(entities.caveTopCorner1(21.845, 28));
+add(entities.caveTopCorner1B(25.845, 30.959));
+add(entities.caveTopCorner1B(23.845, 28.959));
+add(entities.caveTopCorner1B(24.845, 29.959));
+add(entities.caveTopCorner1B(26.875, 32.959));
+add(entities.caveTopCorner1B(27.845, 33.959));
+add(entities.caveTopCorner1B(10.781, 41.917));
+add(entities.caveTopCorner1B(3.907, 47.959));
+add(entities.caveTopCorner1(4.845, 49));
+add(entities.caveTopCorner1(11.845, 50));
+add(entities.caveTopCorner1(14.845, 53));
+add(entities.caveTopCorner1B(13.813, 50.917));
+add(entities.caveTopCorner2(18, 52));
+add(entities.caveTopCorner2(19, 51));
+add(entities.caveTopCorner2(16, 53));
+add(entities.caveTopCorner2(20, 50));
+add(entities.caveTopCorner2(21, 49));
+add(entities.caveTopCorner1B(24.907, 50.959));
+add(entities.caveTopCorner1B(23.907, 49));
+add(entities.caveTopCorner1B(25.845, 52));
+add(entities.caveTopCorner1(26.845, 53));
+add(entities.caveTopCorner2(30, 52));
+add(entities.caveTopCorner2(29, 53));
+add(entities.caveTopCorner2(33, 51));
+add(entities.caveTopCorner2(34, 50));
+add(entities.caveTopCorner2(35, 48));
+add(entities.caveTopCorner2(38, 44));
+add(entities.caveTopCorner2(47, 45));
+add(entities.caveTopCorner2(49, 44));
+add(entities.caveTopCorner1(43.845, 44));
+add(entities.caveTopCorner1(45.845, 45));
+add(entities.caveTopCorner2(54, 39));
+add(entities.caveTopCorner2(53, 41));
+add(entities.caveTopCorner2(52, 42));
+add(entities.caveTopCorner2(51, 43));
+add(entities.caveTopCorner2(31, 18));
+add(entities.caveTopCorner2(33, 17));
+add(entities.caveTopCorner2(34, 16));
+add(entities.caveTopCorner1(44.845, 23));
+add(entities.caveTopCorner1(39.845, 19));
+add(entities.caveTopCorner1(36.845, 16));
+add(entities.caveTopCorner1(46.845, 24));
+add(entities.caveTopCorner1B(43.845, 21.959));
+add(entities.caveTopCorner2(50, 23));
+add(entities.caveTopCorner2(51, 22));
+add(entities.caveTopCorner2(48, 24));
+add(entities.caveTopCorner2(52, 21));
+add(entities.caveTopCorner2(53, 20));
+add(entities.caveTopCorner2(54, 17));
+add(entities.caveTopCorner1B(25.781, 10.917));
+add(entities.caveTopCorner1B(25.907, 12.959));
+add(entities.caveTopCorner1B(24.907, 10));
+add(entities.caveTopCorner2(29, 20));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

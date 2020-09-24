@@ -983,14 +983,14 @@ const boxInteractive = mixInteract(-16, -32, 32, 36, 4);
 const boxPickable = mixPickable(32, 72);
 const boxParts = [boxCollider, boxInteractive, boxPickable];
 
-export const box = doodad(n('box'), sprites.box_empty, 16, 32, 0,
+export const box = doodad(n('box'), sprites.box_empty, 16, 26, 0,
 	...boxParts);
 
-export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 32, 0,
+export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 26, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveLantern));
 
-export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 32, 0,
+export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 26, 0,
 	...boxParts,
 	mixInteractAction(InteractAction.GiveFruits));
 
@@ -1678,6 +1678,7 @@ export const interiorWalls = createWalls('wall-interior', sprites.wall_interior_
 export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interior2_full, sprites.wall_interior2_half, WallType.Interior2);
 export const woodboardWalls = createWalls('wall-woodboards1', sprites.wall_woodboards1_full, sprites.wall_woodboards1_half, WallType.Woodboard);
 export const woodboard2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half, WallType.Woodboard2);
+export const stableWalls = createWalls('wall-stable', sprites.wall_stable_full, sprites.wall_stable_half, WallType.Stable);
 
 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
@@ -3266,6 +3267,12 @@ export const caveBotSb = cave(n('cave-bot-sb'), sprites.cave_walls_bot_sb, caveC
 export const caveBotSW = cave(n('cave-bot-sw'), sprites.cave_walls_bot_sw, caveCollider, caveExtra);
 export const caveBotSE = cave(n('cave-bot-se'), sprites.cave_walls_bot_se, caveCollider, caveExtra);
 
+//qqqqqq
+export const caveTopTrim2 = doodad(n('caveTopTrim2'), sprites.cavetrim_cavetrim1, 0, 22, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const caveTopCorner1 = doodad(n('caveTopCorner1'), sprites.cavetrim_corner1, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const caveTopCorner1B = doodad(n('caveTopCorner1B'), sprites.cavetrim_corner1, 0, 24, 1, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const caveTopCorner2 = doodad(n('caveTopCorner2'), sprites.cavetrim_corner2, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY)	);
+
 export const caveTopTrimLeft = caveDecal(
 	n('cave-top-trim-left'), sprites.cave_walls_top_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
 export const caveMidTrimLeft = caveDecal(
@@ -4275,7 +4282,7 @@ export const crystals7 = registerMix(n('crystals-7'),
 	mixDraw(sprites.crystals_7, 13, 16),
 	mixLightSprite(sprites.light_crystals_7, 0xff2323ff, 13, 16),
 	mixCrystalLight,
-	mixColliderRounded(-9, -4, 18, 4, 1));
+	mixColliderRounded(-9, -4, 12, 4, 1));
 
 export const crystals8 = registerMix(n('crystals-8'),
 	mixDraw(sprites.crystals_8, 8, 17),
@@ -4392,6 +4399,9 @@ export const mineRailsSE = decalOffset(n('mine-rails-se'), sprites.mine_rails_se
 export const mineRailsSW = decalOffset(n('mine-rails-sw'), sprites.mine_rails_sw, 16, 0, 0, railsExtra);
 export const mineRailsNE = decalOffset(n('mine-rails-ne'), sprites.mine_rails_ne, 16, 0, 0, railsExtra);
 export const mineRailsNW = decalOffset(n('mine-rails-nw'), sprites.mine_rails_nw, 16, 0, 0, railsExtra);
+//export const mineRailsHLeft = decal(n('mine-rails-h-left'), sprites.mine_rails_h_end_left, 0, railsExtra);
+//export const mineRailsHRight = decal(n('mine-rails-h-Right'), sprites.mine_rails_h_end_right, 0, railsExtra);
+export const mineRailsVEnd = decal(n('mine-rails-v-end'), sprites.mine_rails_v_end, 0, railsExtra);
 
 export const mineRailsNSW = decalOffset(n('mine-rails-nsw'), sprites.mine_rails_nsw, 16, 1, 0, railsExtra);
 export const mineRailsNSE = decalOffset(n('mine-rails-nse'), sprites.mine_rails_nse, 16, 1, 0, railsExtra);
@@ -4501,8 +4511,8 @@ export const tree2 = trees2[0];
 export const tree3 = trees3[0];
 
 export const [tree4] = createTree(n('tree4'), 31, 86, 0, {
-	stumpCollider: mixColliderRounded(-5, 1, 12, 8, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 1, 12, 8, 1),
+	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
+	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
@@ -4517,7 +4527,7 @@ export const [tree4] = createTree(n('tree4'), 31, 86, 0, {
 });
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
-	stumpCollider: mixColliderRounded(-12, 4, 16, 8, 2, stumpsTall),
+	stumpCollider: mixColliderRounded(-12, -2, 16, 8, 2, stumpsTall),
 	trunkCollider: mixColliderRounded(-21, -3, 38, 10, 6),
 	cover: rect(-30, -106, 0, 0),
 	variants: flatten(times(3, i => [
@@ -4535,8 +4545,8 @@ export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
 
 
 export const [tree7] = createTree(n('tree7'), 31, 86, 0, {
-	stumpCollider: mixColliderRounded(-5, 1, 12, 8, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 1, 12, 8, 1),
+	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
+	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
@@ -5354,7 +5364,7 @@ export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51
 export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(1));
 
 //signs
-export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 11, 0, mixOrder(1));
+export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
 export const signArea = doodad(n('signArea'), sprites.signs_area, 0, 69, 0, mixOrder(1));
 
 export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
@@ -6084,8 +6094,14 @@ export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 88,
 export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 176, 0);
 export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
 export const caveEFade1 = doodad(n('caveEFade1'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
-export const caveEFade2 = doodad(n('caveEFade2'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
+export const caveEFade2 = doodad(n('caveEFade2'), sprites.elevatorcave_shadow_fade, 0, 271 - 88, 0);
 export const caveEX = doodad(n('caveEX'), sprites.elevatorcave_x, 0, 164, 0, mixOrder(3));
+
+export const caveEXBottom = doodad(n('caveEXBottom'), sprites.elevatorcave_x, 0, 82, 0, mixOrder(3));
+export const caveEShadXBottom = registerMix(n('caveEShadXBottom'), mixDrawShadow(sprites.elevatorcave_shadow_x, 0, 82), mixOrder(4));
+
+export const caveTopHor = doodad(n('caveTopHor'), sprites.elevatorcave_tophor, 0, 164, 0, mixOrder(4));
+export const caveTopVert = doodad(n('caveTopVert'), sprites.elevatorcave_topvert, 0, 164, 0, mixOrder(3));
 
 export const caveEShadInside = registerMix(n('caveEShadInside'), mixDrawShadow(sprites.elevatorcave_inside, 0, 58));
 export const caveEShadBar1 = registerMix(n('caveEShadSBar1'), mixDrawShadow(sprites.elevatorcave_shadow_bar, 0, 88), mixOrder(2));

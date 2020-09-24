@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	caveElevator, cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -1962,56 +1962,9 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	add(entities.clothesrack1 (35, 70));
 	add(entities.chems (39, 70));
 
-	//inside
-	add(entities.caveEPlanks1 (40, 80.875));
-	add(entities.caveEPlanks2 (40, 84));
-	add(entities.caveEDoors (40.15625, 83.5));
-	add(entities.caveEDoorRight (42.34375, 83.84));
-	add(entities.caveEShadInside (40.1875, 83.875));
-
-	add(entities.caveEDoor (43.625, 82.875));
-
-	//x
-	add(entities.caveEX (40.1875, 84));
-
-	//xBack
-	add(entities.caveEShadX (40.1875, 81));
-	add(entities.caveEX (40.1875, 81));
-
-	//bars
-	add(entities.caveEBar1 (39.90625, 84.25));
-	add(entities.caveEBar2 (39.90625, 84.25));
-	add(entities.caveEbarBot (39.90625, 84.25));
-	add(entities.caveEFade1 (39.90625, 84.25));
-
-	add(entities.caveEBar1 (42.4375, 84.25));
-	add(entities.caveEBar2 (42.4375, 84.25));
-	add(entities.caveEbarBot (42.4375, 84.25));
-	add(entities.caveEFade1 (42.4375, 84.25));
-
-	//barsBack
-	add(entities.caveEBar1 (39.90625, 81.25));
-	add(entities.caveEBar2 (39.90625, 81.25));
-	add(entities.caveEShadBar1 (39.90625, 81.25));
-	add(entities.caveEShadBar2 (39.90625, 81.25));
-	add(entities.caveEbarBot (39.90625, 81.25));
-	add(entities.caveEFade2 (39.90625, 81.25));
-
-	add(entities.caveEBar1 (42.4375, 81.25));
-	add(entities.caveEBar2 (42.4375, 81.25));
-	add(entities.caveEShadBar1 (42.4375, 81.25));
-	add(entities.caveEShadBar2 (42.4375, 81.25));
-	add(entities.caveEbarBot (42.4375, 81.25));
-	add(entities.caveEFade2 (42.4375, 81.25));
-
-	//colliders
-	add(entities.collider1x1NW(40.53125, 83.25));
-	add(entities.collider1x3nofly (39.28125, 81.375));
-	add(entities.collider1x3nofly (41.8125, 81.375));
-	add(entities.collider1x3nofly (42.375, 81.375));
-	add(entities.collider4x1nofly (39.28125, 81.375));
-	add(entities.collider3x2nofly (39.78125, 81.625));
-	add(entities.ladderInteractible (41.5, 82.875));
+	//caveeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+	caveElevator(40, 80, true, world, map);
+	caveElevator(48, 80, false, world, map);
 
 
 	add(entities.target1(33, 75));

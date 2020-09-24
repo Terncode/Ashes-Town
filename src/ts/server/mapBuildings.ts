@@ -420,4 +420,62 @@ export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, w
 		add(entities.triggerBoat(x + 1.53125, y + 7.5)).trigger = (_, client) => goToMap(world, client, 'island');
 		addEntities(entities.fullBoat(x + 1.3125, y + 6.825));
 	}
-};
+}
+
+export const caveElevator = (x: number, y: number, ins:boolean, world: World, map: ServerMap)  => {
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	add(entities.caveEPlanks1 (x, y + 0.875));
+	add(entities.caveEPlanks2 (x, y + 4));
+	add(entities.caveEDoors (x + 0.15625, y + 3.5));
+	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
+	add(entities.caveEShadInside (x + 0.1875, y + 3.875));
+
+	add(entities.caveEBar1 (x - 0.09375, y + 4.25));
+	add(entities.caveEbarBot (x - 0.09375, y + 4.25));
+	add(entities.caveEBar1 (x + 2.4375, y + 4.25));
+	add(entities.caveEbarBot (x + 2.4375, y + 4.25));
+
+	add(entities.caveEBar1 (x - 0.09375, y + 1.25));
+	add(entities.caveEShadBar1 (x - 0.09375, y + 1.25));
+	add(entities.caveEBar1 (x + 2.4375, y + 1.25));
+	add(entities.caveEShadBar1 (x + 2.4375, y + 1.25));
+	
+	//colliders
+	add(entities.collider1x1NW(x + 0.53125, y + 3.25));
+	add(entities.collider1x3nofly (x - 0.71875, y + 1.375));
+	add(entities.collider1x3nofly (x + 2.46875, y + 1.375));
+	add(entities.collider4x1nofly (x - 0.71875, y + 1.375));
+	add(entities.collider3x2nofly (x - 0.21875, y + 1.625));
+
+	add(entities.collider1x1NE (x + 1.75, y + 3.25));
+
+	if (ins) {
+		add(entities.caveEX (x + 0.1875, y + 4));
+		add(entities.caveEShadX (x + 0.1875, y + 1));
+		add(entities.caveEX (x + 0.1875, y + 1));
+		add(entities.caveEBar2 (x - 0.09375, y + 4.25));
+		add(entities.caveEFade1 (x - 0.09375, y + 4.25));
+		add(entities.caveEFade1 (x + 2.4375, y + 4.25));
+		add(entities.caveEBar2 (x + 2.4375, y + 4.25));
+		add(entities.caveEBar2 (x - 0.09375, y + 1.25));
+		add(entities.caveEFade2 (x - 0.09375, y + 1.25));
+		add(entities.caveEShadBar2 (x - 0.09375, y + 1.25));
+		add(entities.caveEShadBar2 (x + 2.4375, y + 1.25));
+		add(entities.caveEBar2 (x + 2.4375, y + 1.25));
+		add(entities.caveEFade2 (x + 2.4375, y + 1.25));
+		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+		} else {
+			// 48, 80
+			add(entities.caveEXBottom (x + 0.1875, y + 1.4));
+			add(entities.caveEShadXBottom (x + 0.1875, y + 1.4));
+			add(entities.caveTopVert (x - 0.09375, y + 4.65));
+			add(entities.caveTopVert (x + 2.4375, y + 4.65));
+			add(entities.caveTopHor (x - 0.21875, y + 4.4));
+			add(entities.caveTopHor (x - 0.21875, y + 7.275));
+			add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, 'cave');
+		}
+}
