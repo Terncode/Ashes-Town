@@ -2690,13 +2690,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate3A(41.6875, 23.375));
 	add(entities.crate2BTall(41.8125, 23.375));
 	add(entities.crate2A(41.03125, 24.875));
-	add(entities.collder1x1nofly(48.4375, 27.875));
-	add(entities.collder1x3nofly(49.03125, 25.875));
+	add(entities.collider1x1nofly(48.4375, 27.875));
+	add(entities.collider1x3nofly(49.03125, 25.875));
 	tent1greenlong(49.5, 19.5, world, map);
 	add(entities.ammobox1brown(52.9375, 17.875));
 	add(entities.ammobox1green(54.4375, 17.75));
 	add(entities.ammobox1greenTall(54.4375, 17.75));
-	add(entities.ammobox1greenTall2 54.4375, 17.75));
+	add(entities.ammobox1greenTall2(54.4375, 17.75));
 	add(entities.ammobox1green(54.65625, 18.375));
 	add(entities.ammobox1brownTall(54.65625, 18.375));
 	add(entities.ammobox1556white(52.9375, 17.875));
