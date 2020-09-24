@@ -30,7 +30,7 @@ import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 import {
-	placeInRow, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
+	placeInRow, caveElevator, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 
@@ -1524,7 +1524,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawnArea = rect(51, 21, 6, 3);
 
 	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
-	map.spawns.set('cave', rect(75.5, 27, 2, 2));
+	map.spawns.set('cave', rect(76, 29.5, 2, 1));
 	map.spawns.set('house', rect(131, 16, 2, 1));
 	map.spawns.set('mischouseinterior2exit', rect(146.5, 140, 2, 1));
 	map.spawns.set('mischouseinterior3exit', rect(87, 145, 1, 1));
@@ -1811,9 +1811,9 @@ export function createMainMap(world: World): ServerMap {
 	cliffS1Entrance(75, 24);
 	cliffS1Entrance(76, 24);
 	cliffS1Entrance(77, 24);
+	cliffS1Entrance(78, 24);
 
-	cliffSW(78, 25);
-	cliffS1(79, 25);
+	cliffSW(79, 25);
 	cliffSW(80, 26);
 	cliffSSection(81, 26, 3);
 	cliffSE(84, 26);
@@ -2225,11 +2225,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => teleportTo(client, 135.25, 69);
 
 	// orchard / mine entrance
-	const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
+	
 	// const mineClosed = add(entities.mineClosed(76.5, 23.08));
 	// setEntityName(mineClosed, 'Mine Closed');
 
-	if (true) {
+	if (false) {
+		const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
 		add(entities.collider1x1(74.50, 25.17));
 		add(entities.collider1x1(77.50, 25.21));
 		mineEntrance.interact = (_, client) => goToMap(world, client, 'cave');
@@ -2247,17 +2248,17 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.rock(79.09, 27.33));
 	add(entities.rock2(79.47, 27.71));
-	add(entities.rock3(73.53, 27.21));
-	add(entities.rock2(73.88, 27.42));
+	add(entities.rock3(75.125, 26.625	));
+	add(entities.rock2(74.75, 27));
 	add(entities.lanternOn(74.59, 29.20));
 	add(entities.lanternOn(78.88, 27.67));
-	add(createBoxOfLanterns(79.84, 29.00));
+	add(createBoxOfLanterns(74.78125, 28.25));
 
 	// addEntities(entities.tree5(74.25, 30.00, 0));
 	// addEntities(entities.tree5(78.53, 30.04, 0));
 	// addEntities(entities.tree5(76.34, 33.00, 1));
 	add(entities.tree5Stump(74.59375, 31));
-	add(entities.tree5Stump(78.53, 30.04));
+	add(entities.tree5Stump(79.34375, 31.375));
 
 	addEntities(entities.tree5(78.59, 37.45, 2));
 	addEntities(entities.tree4(80.97, 33.29, 1));
@@ -5247,6 +5248,12 @@ const addCampfireHam = (x: number, y: number) => {
 	//add(entities.lanternOn(138.53, 120.54));
 	//add(entities.lanternOn(143.44, 119.04));
 	//add(entities.largeLeafedBush4(145.72, 120.67));
+
+
+	caveElevator(75.6875, 24.75, false, world, map);
+	add(entities.caveEDoor(78.59375, 28.375));
+	add(entities.collider3x1(75, 26));
+	add(entities.collider1x1(78, 26));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
