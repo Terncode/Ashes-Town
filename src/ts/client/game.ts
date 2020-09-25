@@ -566,14 +566,14 @@ export class PonyTownGame implements Game {
 				if (this.player!.hold !== placeEntitiesTool.type) {
 					if (this.player!.hold !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
-						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects');
 					} else {
 						this.send(server => server.action(Action.Drop));
 					}
 				}
 				if (this.player!.hold === placeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
-					this.showSystemMessage('Brush: change object color\nHold [shift] to switch to previous color');
+					this.showSystemMessage('Screwdriver: change object type\nHold [shift] to switch to previous type');
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
@@ -595,7 +595,7 @@ export class PonyTownGame implements Game {
 				}
 				if (this.player!.hold === moveEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
-					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch colors');
+					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch type');
 				}
 			});
 			this.input.onReleased(Key.KEY_G, () => {

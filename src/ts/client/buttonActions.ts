@@ -135,7 +135,7 @@ const houseActions = [
 	actionButtonAction('next-tool', 'Next tool'),
 	actionButtonAction('next-object', 'Next object', 0, 'F'),
 	actionButtonAction('previous-object', 'Previous object'),
-	actionButtonAction('paint-object', 'Paint object', 0, 'F'),
+	actionButtonAction('paint-object', 'Switch object type', 0, 'F'),
 	actionButtonAction('move-object', 'Move object', 0, 'V'),
 	actionButtonAction('clone-object', 'Clone object', 0, 'V'),
 	actionButtonAction('remove-object', 'Remove object', 0, 'G'),
@@ -863,8 +863,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'paint-object': {
-								const palette = mockPaletteManager.addArray(sprites.brush.palettes![0]);
-								batch.drawSprite(sprites.brush.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.wepmel2_screwdriver.palettes![0]);
+								batch.drawSprite(sprites.wepmel2_screwdriver.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'move-object': {

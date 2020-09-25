@@ -1226,7 +1226,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(37.03125, 24.5));
 	add(entities.collider1x1nofly(32.375, 24.25));
 
-	add(entities.collider1x1NE(32.28125, 24.375));
+	add(entities.collider1x1NEnofly(32.28125, 24.375));
 
 	add(entities.caveCover(25, 52));
 	add(entities.caveCover(26, 53));

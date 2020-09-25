@@ -369,8 +369,32 @@ export const house_broken_front = doodad(n('house_broken_front'), sprites.house_
 		collider(15, -2, 64, 3, true),
 	));
 
-export const window1 = registerMix(n('window-1'),
-	mixDrawWindow(sprites.window_1, 21, 53, 0, 3, 0, 3, 1),
+export const window1 = registerMix(n('window-1'), mixDraw(sprites.window_1, 21, 53, 0),
+	mixLightSprite(sprites.light_window1, 0xffffd2ff, 13, 52),
+	mixOrder(1));
+
+export const window2a = registerMix(n('window-2a'),
+	mixDrawWindow(sprites.window_2, 21, 53, 0, 3, 0, 3, 1),
+	mixOrder(1));
+
+export const window3a = registerMix(n('window-3a'), mixDraw(sprites.window_3, 21, 53, 0),
+	mixLightSprite(sprites.light_window3, 0xffffd2ff, 13, 52),
+	mixOrder(1));
+
+export const window4a = registerMix(n('window-4a'), mixDraw(sprites.window_4, 21, 53, 0),
+	mixLightSprite(sprites.light_window4, 0xffffd2ff, 13, 52),
+	mixOrder(1));
+
+export const window5a = registerMix(n('window-5a'), mixDraw(sprites.window_5, 21, 53, 0),
+	mixLightSprite(sprites.light_window5, 0xffffd2ff, 13, 52),
+	mixOrder(1));
+
+export const window6a = registerMix(n('window-6a'), mixDraw(sprites.window_6, 21, 53, 0),
+	mixLightSprite(sprites.light_window6, 0xffffd2ff, 13, 52),
+	mixOrder(1));
+
+export const window7a = registerMix(n('window-7a'), mixDraw(sprites.window_7, 21, 53, 0),
+	mixLightSprite(sprites.light_window7, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
 export const picture1 = doodad(n('picture-1'), sprites.picture_1, 15, 54, 0);
@@ -605,8 +629,10 @@ export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 	mixPickable(26, 47));
 
 export const wand = doodad(n('wand'), sprites.wand, 8, 9, 0, mixPickable(26, 47));
-export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 9, 8, 0, mixPickable(26, 47));
-export const brush = doodad(n('brush'), sprites.brush, 12, 9, 0, mixPickable(26, 47));
+export const screwdriver = doodad(n('screwdriver'), sprites.wepmel2_screwdriver, 8, 2, 0, mixPickable(26, 43));
+export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0, mixPickable(26, 41));
+//export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 9, 8, 0, mixPickable(26, 47));
+//export const brush = doodad(n('brush'), sprites.brush, 12, 9, 0, mixPickable(26, 47));
 
 
 // export const brush = doodad(n('brush'), sprites, 16, 6, 0,
@@ -617,9 +643,9 @@ export const placeCampfireTool = hammerCampfire;
 export const changeTileTool = shovel;
 export const removeEntitiesTool = broom;
 export const cloneEntitiesTool = wand;
-export const moveEntitiesTool = crowbar2;
+export const moveEntitiesTool = crowbar;
 export const changeWallsTool = saw;
-export const colorEntitiesTool = brush;
+export const colorEntitiesTool = screwdriver;
 // jacko lanterns
 
 const jackoLightColor = 0x80281eff;
@@ -1008,7 +1034,7 @@ export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 2
 	mixInteractAction(InteractAction.Toolbox),
 	mixFlags(EntityFlags.IgnoreTool));
 
-export const boxPassword = doodad(n('box-password'), sprites.box_password, 16, 32, 0,
+export const boxPassword = doodad(n('box-password'), sprites.box_password, 17, 24, 0,
 	...boxParts);
 
 //guns
@@ -1076,7 +1102,6 @@ export const baton = collectable(n('baton'), sprites.wepmel_baton, 0, mixPickabl
 export const wepBottle = doodad(n('wep-bottle'), sprites.wepmel_bottle, 9, 2, 0, mixPickable(28, 41));
 export const combatKnife = doodad(n('combat-knife'), sprites.wepmel2_combat_knife, 9, 2, 0, mixPickable(27, 41));
 export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0, mixPickable(27, 41));
-export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0, mixPickable(26, 41));
 export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0, mixPickable(21, 40));
 export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0, mixPickable(23, 42));
 export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0, mixPickable(25, 41));
@@ -1518,8 +1543,8 @@ export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverB
 export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 46 + 35, 2, mixOrder(1));
 export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 46 + 35, 3, mixOrder(1));
 
-export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 15, 23, 0, mixColliderRect(-14, -14, 34, 14));
-	export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 15, 31, 0, mixOrder(1));
+export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 13, 23, 0, mixColliderRect(-14, -14, 34, 14));
+	export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 13, 31, 0, mixOrder(1));
 
 // walls
 
@@ -3267,7 +3292,6 @@ export const caveBotSb = cave(n('cave-bot-sb'), sprites.cave_walls_bot_sb, caveC
 export const caveBotSW = cave(n('cave-bot-sw'), sprites.cave_walls_bot_sw, caveCollider, caveExtra);
 export const caveBotSE = cave(n('cave-bot-se'), sprites.cave_walls_bot_se, caveCollider, caveExtra);
 
-//qqqqqq
 export const caveTopTrim2 = doodad(n('caveTopTrim2'), sprites.cavetrim_cavetrim1, 0, 22, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const caveTopCorner1 = doodad(n('caveTopCorner1'), sprites.cavetrim_corner1, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const caveTopCorner1B = doodad(n('caveTopCorner1B'), sprites.cavetrim_corner1, 0, 24, 1, mixOrder(1), mixFlags(EntityFlags.StaticY));
@@ -4187,14 +4211,14 @@ export const ivstand2nocollider = doodad(n('ivstand2-nocollider'), sprites.misc1
 
 export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapons1, 33, 66, 0,
 	mixFlags(EntityFlags.StaticY),
-	mixInteract(-26, -66, 66, 50, 0),
+	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
 	mixInteractAction(InteractAction.GiveGuns));
 
 
-export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 26, 66, 0,
+export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 33, 66, 0,
 	mixFlags(EntityFlags.StaticY),
-	mixInteract(-26, -66, 66, 50, 0),
+	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
 	mixInteractAction(InteractAction.GiveBaton));
 
@@ -4424,17 +4448,23 @@ export const mineRailsFadeUp = decal(n('mine-rails-fade-up'), sprites.mine_rail_
 	railsExtra);
 
 // collider utils
-export const collider1x1NE = registerMix(n('collider1x1NE'),
+export const collider1x1NEnofly = registerMix(n('collider1x1NEnofly'),
 	mixColliders( ...taperColliderNE(0, 0, 32, 24)));
-
-export const collider1x1NW = registerMix(n('collider1x1NW'),
+export const collider1x1NWnofly = registerMix(n('collider1x1NWnofly'),
 	mixColliders( ...taperColliderNW(0, 0, 32, 24)));
-
-export const collider1x1SE = registerMix(n('collider1x1SE'),
+export const collider1x1SEnofly = registerMix(n('collider1x1SEnofly'),
 	mixColliders( ...taperColliderSE(0, 0, 32, 24)));
-
-export const collider1x1SW = registerMix(n('collider1x1SW'),
+export const collider1x1SWnofly = registerMix(n('collider1x1SWnofly'),
 	mixColliders( ...taperColliderSW(0, 0, 32, 24)));
+
+	export const collider1x1NE = registerMix(n('collider1x1NE'),
+	mixColliders( ...taperColliderNE(0, 0, 32, 24, false)));
+export const collider1x1NW = registerMix(n('collider1x1NW'),
+	mixColliders( ...taperColliderNW(0, 0, 32, 24, false)));
+export const collider1x1SE = registerMix(n('collider1x1SE'),
+	mixColliders( ...taperColliderSE(0, 0, 32, 24, false)));
+export const collider1x1SW = registerMix(n('collider1x1SW'),
+	mixColliders( ...taperColliderSW(0, 0, 32, 24, false)));
 
 export const colliderFence = registerMix(n('colliderFence'), mixColliderRect(-12, -3, 24, 6, woodenFenceTall));
 export const collider05 = registerMix(n('collider-05'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, false, true));
@@ -4450,7 +4480,9 @@ export const collider1x3 = registerMix('collider-1x3', mixColliderRect(0, 0, 1 *
 export const collider3x1nofly = registerMix(n('collider-3x1nofly'), mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight));
 export const collider3x2nofly = registerMix(n('collider-3x2nofly'), mixColliderRect(0, 0, 3 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 2 * tileHeight));
 export const collider2x2nofly = registerMix(n('collider-2x2nofly'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight));
+export const collider2x2 = registerMix(n('collider-2x2'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight));
 export const collider4x1nofly = registerMix(n('collider-4x1nofly'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight));
+export const collider4x1 = registerMix(n('collider-4x1'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight));
 export const collider2x4nofly = registerMix(n('collider-2x4nofly'), mixColliderRect(0, 0, 2 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight));
 export const collider1x4nofly = registerMix(n('collider-1x4nofly'), mixColliderRect(0, 0, 1 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 4 * tileHeight));
 export const collider1x3nofly = registerMix(n('collider-1x3nofly'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight));
@@ -4465,6 +4497,7 @@ export const collider2x1interactable = registerMix(n('collider-2x1interactable')
 export const collider3x3nofly = registerMix(n('collider-3x3nofly'), mixColliderRect(0, 0, 3 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 3 * tileHeight));
 export const collider4x3nofly = registerMix(n('collider-4x3nofly'), mixColliderRect(0, 0, 4 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 3 * tileHeight));
 export const collider4x4nofly = registerMix(n('collider-4x4nofly'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight));
+export const collider4x4 = registerMix(n('collider-4x4'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight));
 
 // trees
 
@@ -4819,13 +4852,13 @@ export const vendingItems = [
 export const tools = [
 	{
 		type: placeEntitiesTool.type,
-		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch colors\nHold [shift] to clone objects\nHold [ctrl] to move objects',
+		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects',
 		textMobile: 'Hammer: place object'
 	},
 	{
 		type: colorEntitiesTool.type,
-		text: 'Brush: change object color\nHold [shift] to switch to previous color',
-		textMobile: 'Brush: change object'
+		text: 'Screwdriver: change object type\nHold [shift] to switch to previous type',
+		textMobile: 'Screwdriver: change object'
 	},
 	{
 		type: moveEntitiesTool.type,
@@ -4834,7 +4867,7 @@ export const tools = [
 	},
 	{
 		type: cloneEntitiesTool.type,
-		text: 'Wand: clone object\nPress [spacebar] when cloning to switch colors',
+		text: 'Wand: clone object\nPress [spacebar] when cloning to switch type',
 		textMobile: 'Wand: clone object'
 	},
 	{
@@ -5402,130 +5435,76 @@ export interface Placable {
 	types: number[];
 }
 
+
+//qqqqqq
 export const placeableHouseEntities: Placable[] = [
-	{ name: 'Cushion (Brush)', types: [cushion1.type] },
+	{ name: 'Cushion (🪛)', types: [cushion1.type] },
 	// { name: 'Cushion (red)', types: [cushion1.type] },
 	// { name: 'Cushion (blue)', types: [cushion2.type] },
 	// { name: 'Cushion (green)', types: [cushion3.type] },
-	{ name: 'Barrel (Brush)', types: [barrel.type] },
+	{ name: 'Barrel (🪛)', types: [barrel.type] },
 	//{ name: 'Barrel (radioactive)', types: [barrel.type] },
 	//{ name: 'Barrel (red)', types: [barrel1red.type] },
 	//{ name: 'Barrel (blue)', types: [barrel1blue.type] },
 	//{ name: 'Barrel (yellow)', types: [barrel1yellow.type] },
 	//{ name: 'Barrel (khaki)', types: [barrel1khaki.type] },
 	{ name: 'Box', types: [box.type] },
-	{ name: 'Bed (1, left)', types: [bedLeft.type] },
-	{ name: 'Bed (1, right)', types: [bedRight.type] },
-	{ name: 'Bed (1, up)', types: [bedUp.type] },
-	{ name: 'Bed (1, down)', types: [bedDown.type] },
-	{ name: 'Bed (2, left)', types: [bed2Left.type] },
-	{ name: 'Bed (2, right)', types: [bed2Right.type] },
-	{ name: 'Bed (2, up)', types: [bed2Up.type] },
-	{ name: 'Bed (2, down)', types: [bed2Down.type] },
+	{ name: 'Bed (1) (🪛)', types: [bedLeft.type] },
+	{ name: 'Bed (2) (🪛)', types: [bed2Left.type] },
 	{ name: 'Oven', types: [oven.type] },
 	{ name: 'Oven power table', types: [ovenside.type] },
-	{ name: 'Kitchen sink', types: [kitchensink1.type] },
-	{ name: 'Kitchen cabinet (1)', types: [kitchencabinet1.type] },
-	{ name: 'Kitchen cabinet (2)', types: [kitchencabinet2.type] },
-	{ name: 'Kitchen cabinet (3)', types: [kitchencabinet3.type] },
-	{ name: 'Pan (1)', types: [pan1.type] },
-	{ name: 'Pan (2)', types: [pan2.type] },
-	{ name: 'Terminal', types: [terminal.type] },
+	{ name: 'Kitchen cabinets (🪛)', types: [kitchensink1.type] },
+//	{ name: 'Kitchen cabinet (1)', types: [kitchencabinet1.type] },
+//	{ name: 'Kitchen cabinet (2)', types: [kitchencabinet2.type] },
+//	{ name: 'Kitchen cabinet (3)', types: [kitchencabinet3.type] },
+	{ name: 'Pan (🪛)', types: [pan1.type] },
+	{ name: 'Terminal (wall)', types: [terminal.type] },
 	{ name: 'Microwave', types: [microwave.type] },
-	{ name: 'Box of lanterns', types: [boxLanterns.type] },
-	{ name: 'Box of fruits', types: [boxFruits.type] },
 	{ name: 'Cookie table', types: [cookieTable2.type] },
-	{ name: 'Small wooden table', types: [table1.type] },
-	{ name: 'Large wooden table', types: [table2.type] },
-	{ name: 'Small metallic table', types: [table1metal.type],  },
-	{ name: 'Large metallic table', types: [table2metal.type],  },
-	{ name: 'Metallic locker (1)', types: [locker1metal.type] },
-	{ name: 'Metallic locker (2)', types: [locker2metal.type] },
-	{ name: 'Metallic locker (side)', types: [locker1metalside.type] },
+	{ name: 'Table (small) (🪛)', types: [table1.type] },
+	{ name: 'Table (big) (🪛)', types: [table2.type] },
+	{ name: 'Metallic locker (🪛)', types: [locker1metal.type] },
 	{ name: 'Metallic cabinets', types: [cabinetoffice1tall.type] },
-	{ name: 'Metallic bench (1)', types: [benchMetal.type] },
-	{ name: 'Metallic bench (2)', types: [benchMetal2.type] },
-	{ name: 'Wooden cabinet (1)', types: [cabinet1.type] },
-	{ name: 'Wooden cabinet (2)', types: [cabinet2.type] },
-	{ name: 'Wooden cabinet (3)', types: [cabinet3.type] },
-	{ name: 'Bar stool 1', types: [stool1.type] },
-	{ name: 'Bar stool 2', types: [stool2.type] },
+	{ name: 'Metallic bench (🪛)', types: [benchMetal.type] },
+	{ name: 'Wooden cabinet (🪛)', types: [cabinet1.type] },
+	{ name: 'Bar stool (🪛)', types: [stool1.type] },
 	{ name: 'Big TV', types: [tvBig.type] },
-	{ name: 'Small TV', types: [tvSmall.type] },
-	{ name: 'Monitor', types: [monitorForward.type] },
-	{ name: 'Monitor (left)', types: [monitorLeft.type] },
-	{ name: 'Monitor (back)', types: [monitorBack.type] },
-	{ name: 'Monitor (right)', types: [monitorRight.type] },
-	{ name: 'Keyboard and mouse (1)', types: [keyboardMouse.type] },
-	{ name: 'Keyboard and mouse (2)', types: [keyboard1.type] },
-	{ name: 'Keyboard and mouse (3)', types: [keyboard2.type] },
+	{ name: 'Small TV (🪛)', types: [tvSmall.type] },
+	{ name: 'Monitor (🪛)', types: [monitorForward.type] },
+	{ name: 'Keyboard and mouse (🪛)', types: [keyboardMouse.type] },
 	{ name: 'Router', types: [router.type] },
-	{ name: 'Terminal (left)', types: [terminal1left.type] },
-	{ name: 'Terminal (right)', types: [terminal1right.type] },
-	{ name: 'Terminal (back)', types: [terminal1up.type] },
-	{ name: 'Terminal (front)', types: [terminal1down.type] },
+	{ name: 'Terminal (🪛)', types: [terminal1left.type] },
 	{ name: 'Power generator', types: [powergenerator1.type] },
-	{ name: 'Box with guns', types: [boxGuns.type] },
-	{ name: 'Box with melee', types: [boxMelee.type] },
-	{ name: 'Box with explosives', types: [boxExplosives.type] },
-	{ name: 'Box with password', types: [boxPassword.type] },
-	{ name: 'Weapon holder (rifles)', types: [wallsweapons1.type] },
-	{ name: 'Weapon holder (baton)', types: [wallsweapons2.type] },
+	{ name: 'Interactible box (🪛)', types: [boxLanterns.type] },
+	{ name: 'Weapons holder (🪛)', types: [wallsweapons1.type] },
 	{ name: 'Long table', types: [table3.type] },
 	{ name: 'Lantern', types: [lanternOn.type] },
 	{ name: 'Pumpkin', types: [pumpkin.type] },
-	{ name: `Jack-o'-lantern (lit)`, types: [jackoOn.type] },
-	{ name: `Jack-o'-lantern (unlit)`, types: [jackoOff.type] },
-	{ name: `Skull Lantern (lit)`, types: [jackoLanternOn.type] },
-	{ name: `Skull Lantern (unlit)`, types: [jackoLanternOff.type] },
+	{ name: `Jack-o'-lantern (🪛)`, types: [jackoOn.type] },
+	{ name: `Skull Lantern (🪛)`, types: [jackoLanternOn.type] },
 	{ name: 'Campfire (lit)', types: [campfireOn.type] },
 	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
-	{ name: 'Large crate', types: [crate1A.type] },
-	{ name: 'Small crate', types: [crate3A.type] },
-	{ name: 'Lockbox', types: [crate2A.type] },
-	{ name: 'Small crate (Enclave)', types: [crateEnclave.type] },
+	{ name: 'Large crate (🪛)', types: [crate1A.type] },
+	{ name: 'Small crate (🪛)', types: [crate2A.type] },
 	{ name: 'Sign', types: [sign.type] },
 	{ name: 'Basket', types: [basket.type] },
 	{ name: 'Clover', types: [clover1.type] },
 	{ name: 'Clover Patch', types: [cloverPatch5.type] },
 	{ name: 'Large plant', types: [largeLeafedBush1.type] },
 	{ name: 'Small plant', types: [largeLeafedBush3.type] },
-	{ name: 'Tiny Tree', types: [tree1.type] },
-	{ name: 'Small Tree', types: [tree2.type] },
-	{ name: 'Medium Tree', types: [tree3.type] },
-	{ name: 'Tiny Pine', types: [pine1.type] },
-	{ name: 'Small Pine', types: [pine2.type] },
-	{ name: 'Small Stump', types: [tree5Stump.type] },
-	{ name: 'Large Stump', types: [treeStump1.type] },
-	{ name: 'Cage 1 (bottom)', types: [cage1.type] },
-	{ name: 'Cage 1 (top)', types: [cage1top.type] },
-	{ name: 'Cage 2 (bottom)', types: [cage2new.type] },
-	{ name: 'Cage 2 (top)', types: [cage2newtop.type] },
-	{ name: 'Picture (1)', types: [picture1.type] },
-	{ name: 'Picture (2)', types: [picture2.type] },
-	{ name: 'Window (1)', types: [window1.type] },
-	{ name: 'Window (2)', types: [window2.type] },
-	{ name: 'Window (3)', types: [window3.type] },
+	{ name: 'Tree (🪛)', types: [tree1.type] },
+	{ name: 'Stump (🪛)', types: [tree5Stump.type] },
+	{ name: 'Cage (🪛)', types: [cage1.type] },
+	{ name: 'Picture (🪛)', types: [picture1.type] },
+	{ name: 'Painting (stable)', types: [painting1.type] },
+	{ name: 'Window (🪛)', types: [window1.type] },
 	{ name: 'Bookshelf', types: [bookshelf.type] },
-	{ name: 'Boards (big, bright)', types: [boards.type] },
-	{ name: 'Boards (big, dark)', types: [boards1B.type] },
-	{ name: 'Boards (window, bright)', types: [boards2A.type] },
-	{ name: 'Boards (window, dark)', types: [boards2B.type] },
+	{ name: 'Boards (🪛)', types: [boards.type] },
 	{ name: 'Kill decal', types: [kill.type] },
 	{ name: 'SOS decal', types: [sos.type] },
 	{ name: 'Tiny face decal', types: [tinyface.type] },
-	{ name: 'Skull (1)', types: [skull1.type] },
-	{ name: 'Skull (2)', types: [skull2.type] },
-	{ name: 'Skull (3)', types: [skull3.type] },
-	{ name: 'Skull (4)', types: [skull4.type] },
-	{ name: 'Skull (5)', types: [skull5.type] },
-	{ name: 'Skull (6)', types: [skull6.type] },
-	{ name: 'Skull on a stick', types: [skullStick1.type] },
-	{ name: 'Skeleton (1)', types: [skeleton1.type] },
-	{ name: 'Skeleton (2)', types: [skeleton2.type] },
-	{ name: 'Skeleton (3)', types: [deadPony.type] },
-	{ name: 'Cruxifiction (1)', types: [cruxi1.type] },
-	{ name: 'Cruxifiction (2)', types: [cruxi2.type] },
+	{ name: 'Skull (🪛)', types: [skull1.type] },
+	{ name: 'Skeleton (🪛)', types: [skeleton1.type] },
 	{ name: 'Small fan (green, static)', types: [tablefan1.type] },
 	{ name: 'Small fan (gray, animated)', types: [tablefan2.type] },
 	{ name: 'Fan', types: [mediumfan.type] },
@@ -5536,14 +5515,11 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Pizza box (fresh)', types: [pizzabox1.type] },
 	{ name: 'Pizza box (spoiled)', types: [pizzabox2.type] },
 	{ name: 'Flowerpot', types: [flowerpot1.type] },
-	{ name: 'Painting (stable)', types: [painting1.type] },
-	{ name: 'CCTV (1)', types: [cctv1.type] },
-	{ name: 'CCTV (2)', types: [cctv2.type] },
-	{ name: 'CCTV Animated', types: [cctvMoving.type] },
-	{ name: 'Sleeping bag', types: [bedrollopen.type] },
-	{ name: 'Sleeping bag (rolled)', types: [bedroll.type] },
-	{ name: 'Jukebox (off)', types: [jukeboxOff.type] },
-	{ name: 'Jukebox (on)', types: [jukeboxOn.type] },
+	{ name: 'CCTV (🪛)', types: [cctv1.type] },
+//	{ name: 'CCTV (2)', types: [cctv2.type] },
+//	{ name: 'CCTV Animated', types: [cctvMoving.type] },
+	{ name: 'Sleeping bag (🪛)', types: [bedrollopen.type] },
+	{ name: 'Jukebox (🪛)', types: [jukeboxOff.type] },
 	{ name: 'Toaster', types: [toaster.type] },
 	{ name: 'Bowl (1)', types: [bowl1.type] },
 	{ name: 'Bowl (2)', types: [bowl2.type] },
@@ -5556,43 +5532,30 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Cookies', types: [cookies1.type] },
 	{ name: 'Muffin', types: [muffin1.type] },
 	{ name: 'Sparkle-Cola', types: [sparklecola1.type] },
-	{ name: '"Drapis""', types: [drapis1.type] },
+	{ name: '"Drapis"', types: [drapis1.type] },
 	{ name: '"Sugar bomb"', types: [drinkpink1.type] },
 	{ name: 'Lemonade', types: [lemonade2.type] },
-	{ name: 'Bottle (green)', types: [bottle1.type] },
-	{ name: 'Bottle (brown)', types: [bottle2.type] },
+	{ name: 'Bottle (🪛)', types: [bottle1.type] },
 	{ name: 'Lemonade', types: [lemonade1.type] },
 	{ name: 'Whiskey', types: [whiskey1.type] },
-	{ name: 'Toilet (clean)', types: [toilet1.type] },
-	{ name: 'Toilet (ruined)', types: [toilet1ruined.type] },
-	{ name: 'Sink (clean)', types: [sink1.type] },
-	{ name: 'Sink (ruined)', types: [sink1ruined.type] },
-	{ name: 'Poster: Hardwork', types: [posterHardworkTall.type] },
-	{ name: 'Poster: Peace', types: [posterPeaceTall.type] },
-	{ name: 'Poster: Pinkie Pie', types: [posterPinkieTall.type] },
-	{ name: 'Poster: Twilight', types: [posterTwilightTall.type] },
-	{ name: 'Poster: Victory 1', types: [posterVictoryTall.type] },
-	{ name: 'Poster: Victory 2', types: [posterVictory2Tall.type] },
-	{ name: 'Poster: Safe', types: [posterSafeTall.type] },
-	{ name: 'Fridge (medium, dirty)', types: [fridge1.type] },
-	{ name: 'Fridge (big, dirty)', types: [fridge2.type] },
-	{ name: 'Fridge (medium, clean)', types: [fridge1clean.type] },
-	{ name: 'Fridge (big, clean)', types: [fridge2clean.type] },
+	{ name: 'Toilet (🪛)', types: [toilet1.type] },
+//	{ name: 'Toilet (ruined)', types: [toilet1ruined.type] },
+	{ name: 'Sink (🪛)', types: [sink1.type] },
+//	{ name: 'Sink (ruined)', types: [sink1ruined.type] },
+	{ name: 'Poster (🪛)', types: [posterSafeTall.type] },
+	{ name: 'Fridge (medium) (🪛)', types: [fridge1.type] },
+	{ name: 'Fridge (big) (🪛)', types: [fridge2.type] },
+//	{ name: 'Fridge (big, dirty)', types: [fridge2.type] },
+//	{ name: 'Fridge (medium, clean)', types: [fridge1clean.type] },
+//	{ name: 'Fridge (big, clean)', types: [fridge2clean.type] },
 	{ name: 'Water dispenser', types: [kuler.type] },
-	{ name: 'Wooden door (1)', types: [housedoor1.type] },
-	{ name: 'Wooden door (2)', types: [housedoor2.type] },
-	{ name: 'Wooden door (3)', types: [housedoor3.type] },
-	{ name: 'Wooden door (4)', types: [housedoor4.type] },
+	{ name: 'Wooden door (🪛)', types: [housedoor1.type] },
 	{ name: 'Nightstand (1)', types: [nightstand1.type] },
 	{ name: 'Nightstand (2)', types: [nightstand2.type] },
 	{ name: 'Radio', types: [radio1.type] },
-	{ name: 'Crate (green)', types: [ammobox1green.type] },
-	{ name: 'Crate (brown)', types: [ammobox1brown.type] },
-	{ name: 'Ammo box (1)', types: [ammobox2.type] },
-	{ name: 'Ammo box (2)', types: [ammobox3.type] },
-	{ name: 'Safe (tall)', types: [safe1.type] },
-	{ name: 'Safe (cube)', types: [safe2.type] },
-	{ name: 'Safe (wall)', types: [safe3.type] },
+	{ name: 'Ammo crate (🪛)', types: [ammobox1green.type] },
+	{ name: 'Ammo box (🪛)', types: [ammobox2.type] },
+	{ name: 'Safe (🪛)', types: [safe1.type] },
 	{ name: 'Trash bin', types: [trashbin2a.type] },
 	{ name: 'Concrete roadblock', types: [roadblock1.type] },
 	{ name: 'Hedgehog', types: [hedgehog.type] },
@@ -5610,8 +5573,156 @@ export const placeableFireEntities: Placable[] = [
 	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
 ];
 
-
+//qqqqqq
 export const colorableEntities: ColorVariants[] = [
+	{
+		variants: [
+			{ randoms: [jackoOn.type]},
+			{ randoms: [jackoOff.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [jackoLanternOn.type]},
+			{ randoms: [jackoLanternOff.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [tvSmall.type]},
+			{ randoms: [tvSmallBack.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [window1.type]},
+			{ randoms: [window3a.type]},
+			{ randoms: [window4a.type]},
+			{ randoms: [window5a.type]},
+			{ randoms: [window6a.type]},
+			{ randoms: [window7a.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [ammobox1green.type]},
+			{ randoms: [ammobox1brown.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [boxLanterns.type]},
+			{ randoms: [boxFruits.type]},
+			{ randoms: [boxGuns.type]},
+			{ randoms: [boxMelee.type]},
+			{ randoms: [boxExplosives.type]},
+			{ randoms: [boxMisc.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [posterSafeTall.type]},
+			{ randoms: [posterPeaceTall.type]},
+			{ randoms: [posterPinkieTall.type]},
+			{ randoms: [posterTwilightTall.type]},
+			{ randoms: [posterVictoryTall.type]},
+			{ randoms: [posterVictory2Tall.type]},
+			{ randoms: [posterHardworkTall.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [crate2A.type]},
+			{ randoms: [crate2B.type]},
+			{ randoms: [crate3A.type]},
+			{ randoms: [crate3B.type]},
+			{ randoms: [boxPassword.type]},
+			{ randoms: [crateEnclave.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [crate1A.type]},
+			{ randoms: [crate1B.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [picture1.type]},
+			{ randoms: [picture2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [tree5Stump.type]},
+			{ randoms: [treeStump1.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [pan1.type]},
+			{ randoms: [pan2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [stool1.type]},
+			{ randoms: [stool2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [bottle1.type]},
+			{ randoms: [bottle2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [tree1.type]},
+			{ randoms: [tree2.type]},
+			{ randoms: [tree3.type]},
+			{ randoms: [pine1.type]},
+			{ randoms: [pine2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [keyboardMouse.type]},
+			{ randoms: [keyboard1.type]},
+			{ randoms: [keyboard2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [safe1.type]},
+			{ randoms: [safe2.type]},
+			{ randoms: [safe3.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [benchMetal.type]},
+			{ randoms: [benchMetal2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [wallsweapons1.type]},
+			{ randoms: [wallsweapons2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [bedrollopen.type]},
+			{ randoms: [bedroll.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [jukeboxOff.type]},
+			{ randoms: [jukeboxOn.type]},
+		]
+	},
 	{
 		variants: [
 			{ randoms: [cushion1.type]},
@@ -5627,9 +5738,155 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [barrel1yellow.type]},
 			{ randoms: [barrel1khaki.type]}
 		]
-	}
+	},
+	{
+		variants: [
+			{ randoms: [fridge1.type]},
+			{ randoms: [fridge1clean.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [fridge2.type]},
+			{ randoms: [fridge2clean.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [kitchensink1.type]},
+			{ randoms: [kitchencabinet1.type]},
+			{ randoms: [kitchencabinet2.type]},
+			{ randoms: [kitchencabinet3.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [sink1.type]},
+			{ randoms: [sink1ruined.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [toilet1.type]},
+			{ randoms: [toilet1ruined.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [cctv1.type]},
+			{ randoms: [cctv2.type]},
+			{ randoms: [cctvMoving.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [skull1.type]},
+			{ randoms: [skull2.type]},
+			{ randoms: [skull3.type]},
+			{ randoms: [skull4.type]},
+			{ randoms: [skull5.type]},
+			{ randoms: [skull6.type]},
+			{ randoms: [skullStick1.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [skeleton1.type]},
+			{ randoms: [skeleton2.type]},
+			{ randoms: [deadPony.type]},
+			{ randoms: [cruxi1.type]},
+			{ randoms: [cruxi2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [housedoor1.type]},
+			{ randoms: [housedoor2.type]},
+			{ randoms: [housedoor3.type]},
+			{ randoms: [housedoor4.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [ammobox2.type]},
+			{ randoms: [ammobox3.type]},
+		]
+	},
+	{
+	variants: [
+		{ randoms: [locker1metal.type]},
+		{ randoms: [locker2metal.type]},
+		{ randoms: [locker1metalside.type]},
+		]
+	},
+	{
+	variants: [
+		{ randoms: [terminal1down.type]},
+		{ randoms: [terminal1left.type]},
+		{ randoms: [terminal1up.type]},
+		{ randoms: [terminal1right.type]},
+		]
+	},
+	{
+	variants: [
+		{ randoms: [monitorForward.type]},
+		{ randoms: [monitorRight.type]},
+		{ randoms: [monitorBack.type]},
+		{ randoms: [monitorLeft.type]},
+		]
+	},
+	{
+	variants: [
+		{ randoms: [table1.type]},
+		{ randoms: [table1metal.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [table2.type]},
+			{ randoms: [table2metal.type]},
+			]
+		},
+	{
+	variants: [
+		{ randoms: [boards.type]},
+		{ randoms: [boards1B.type]},
+		{ randoms: [boards2A.type]},
+		{ randoms: [boards2B.type]},
+	]
+},
+{
+	variants: [
+		{ randoms: [cabinet1.type]},
+		{ randoms: [cabinet2.type]},
+		{ randoms: [cabinet3.type]},
+	]
+},
+{
+	variants: [
+		{ randoms: [bedLeft.type]},
+		{ randoms: [bedRight.type]},
+		{ randoms: [bedUp.type]},
+		{ randoms: [bedDown.type]},
+	]
+},
+{
+	variants: [
+		{ randoms: [bed2Left.type]},
+		{ randoms: [bed2Right.type]},
+		{ randoms: [bed2Up.type]},
+		{ randoms: [bed2Down.type]},
+	]
+},
+{
+	variants: [
+		{ randoms: [cage1.type]},
+		{ randoms: [cage1top.type]},
+		{ randoms: [cage2new.type]},
+		{ randoms: [cage2newtop.type]},
+	]
+},
 ];
-
 
 export const moveOnlyEntities: Entity['type'][] = [
 	house.type, boat.type
@@ -5684,10 +5941,10 @@ export const clothesrack2 = doodad(n('clothesrack2'), sprites.misc4_clothesrack,
 ));
 
 export const pierAnchor = doodad(n('pierAnchor'), sprites.pier_anchor, 0, 17, 0,
-	mixColliderRect(0, -7, 17, 10), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(0, -7, 17, 10, false), mixFlags(EntityFlags.StaticY));
 
 export const pierPier = doodad(n('pierPier'), sprites.pier_pier, 0, -5, 0,
-	mixColliderRect(-15, -1, 131, 40, true), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-15, -1, 131, 40, false), mixFlags(EntityFlags.StaticY));
 
 export const pierWake = registerMix(n('pierWake'),
 	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, -21),
@@ -5836,30 +6093,6 @@ export const woodenfencegap = doodad(n('woodenfencegap'), sprites.woodenfence_ga
 
 export const woodenfenceside = doodad(n('woodenfenceside'), sprites.woodenfence_side, 0, 26, 0,
 	mixColliderRect(0, 0, 10, 10));
-
-export const window2a = registerMix(n('window-2a'),
-	mixDrawWindow(sprites.window_2, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window3a = registerMix(n('window-3a'),
-	mixDrawWindow(sprites.window_3, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window4a = registerMix(n('window-4a'),
-	mixDrawWindow(sprites.window_4, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window5a = registerMix(n('window-5a'),
-	mixDrawWindow(sprites.window_5, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window6a = registerMix(n('window-6a'),
-	mixDrawWindow(sprites.window_6, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window7a = registerMix(n('window-7a'),
-	mixDrawWindow(sprites.window_7, 21, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
 
 const cargodoorCollider = mixColliderRect(-28, -20, 55, 20);
 const cargodoorColliderLeft = mixColliderRect(-76, -20, 44, 20);
@@ -6117,6 +6350,13 @@ export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0, mix
 export const movecartBlood = doodad(n('movecartBlood'), sprites.misc4_cartblood, 10, 25, 0, mixOrder(1));
 export const stake1 = doodad(n('stake1'), sprites.wood_stake, 0, 23, 0, mixOrder(1));
 export const stakeBarbed = doodad(n('stakeBarbed'), sprites.misc4_barber, -4, 22, 0, mixOrder(1));
+
+export const tombstone3 = doodad(n('tombstone3'), sprites.tombstone_3, 10, 26, 0,
+	mixColliderRect(-17, -5, 36, 10));
+export const tombstone4 = doodad(n('tombstone4'), sprites.tombstone_4, 6, 36, 0,
+	mixColliderRect(-11, -10, 24, 18));
+export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0,
+	mixColliderRect(-24, -5, 50, 10));
 
 // =================================================================================
 // Leave this code always at the bottom of this file

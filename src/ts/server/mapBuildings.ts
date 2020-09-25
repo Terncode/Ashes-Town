@@ -384,15 +384,15 @@ export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, w
 	add(entities.pierLeft(x - 0.0625, y + 2.75));
 	add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.75));
 
-	add(entities.collider1x3nofly(x - 0.90625, y + 0.375));
-	add(entities.collider1x3nofly(x - 0.90625, y + 3));
-	add(entities.collider1x3nofly(x - 0.4375, y + 0.375));
-	add(entities.collider1x3nofly(x - 0.4375, y + 3));
+	add(entities.collider1x3(x - 0.90625, y + 0.375));
+	add(entities.collider1x3(x - 0.90625, y + 3));
+	add(entities.collider1x3(x - 0.4375, y + 0.375));
+	add(entities.collider1x3(x - 0.4375, y + 3));
 
-	add(entities.collider1x3nofly(x + 2.5625, y + 0.375));
-	add(entities.collider1x3nofly(x + 2.5625, y + 3));
-	add(entities.collider1x3nofly(x + 2.96875, y + 0.375));
-	add(entities.collider1x3nofly(x + 2.96875, y + 3));
+	add(entities.collider1x3(x + 2.5625, y + 0.375));
+	add(entities.collider1x3(x + 2.5625, y + 3));
+	add(entities.collider1x3(x + 2.96875, y + 0.375));
+	add(entities.collider1x3(x + 2.96875, y + 3));
 
 	if (pier) {
 		add(entities.pierPier(x - 0.0625, y + 6.125));
@@ -401,23 +401,24 @@ export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, w
 	}
 
 	if (boat) {
-		add(entities.collider1x1nofly(x - 2.5, y + 6.625));
-		add(entities.collider1x1nofly(x - 2.5, y + 6.875));
-		add(entities.collider1x1nofly(x + 4.34375, y + 6.625));
-		add(entities.collider1x1nofly(x + 4.34375, y + 6.875));
-		add(entities.collider1x1nofly(x + 2.75, y + 8));
-		add(entities.collider4x1nofly(x - 0.9375, y + 8));
-		add(entities.collider4x1nofly(x - 0.9375, y + 7.75));
+		add(entities.collider1x1(x + 2.96875, y + 5.25))
+
+		add(entities.collider1x1(x - 2.5, y + 6.625));
+		add(entities.collider1x1(x - 2.5, y + 6.875));
+		add(entities.collider1x1(x + 4.34375, y + 6.625));
+		add(entities.collider1x1(x + 4.34375, y + 6.875));
+		add(entities.collider1x1(x + 2.75, y + 8));
+		add(entities.collider4x1(x - 0.9375, y + 8));
+		add(entities.collider4x1(x - 0.9375, y + 7.75));
 		add(entities.collider1x1SE(x - 2.125, y + 5.625));
 		add(entities.collider1x1SW(x + 3.9375, y + 5.625));
 		add(entities.collider1x1NE(x - 2.1875, y + 7.875));
 		add(entities.collider1x1NW(x + 4, y + 7.875));
-		add(entities.collider1x2nofly(x - 0.4375, y + 6.125));
-		add(entities.collider1x2nofly(x + 2.8125, y + 6.125));
-		add(entities.collider2x2nofly(x - 1.90625, y + 6));
-		add(entities.collider1x1nofly(x + 3.59375, y + 6.75));
+		add(entities.collider1x2(x - 0.4375, y + 6.125));
+		add(entities.collider1x2(x + 2.8125, y + 6.125));
+		add(entities.collider2x2(x - 1.90625, y + 6));
+		add(entities.collider1x1(x + 3.59375, y + 6.75));
 
-		add(entities.triggerBoat(x + 1.53125, y + 7.5)).trigger = (_, client) => goToMap(world, client, 'island');
 		addEntities(entities.fullBoat(x + 1.3125, y + 6.825));
 	}
 }
@@ -445,13 +446,13 @@ export const caveElevator = (x: number, y: number, ins:boolean, world: World, ma
 	add(entities.caveEShadBar1 (x + 2.4375, y + 1.25));
 	
 	//colliders
-	add(entities.collider1x1NW(x + 0.53125, y + 3.25));
+	add(entities.collider1x1NWnofly(x + 0.53125, y + 3.25));
 	add(entities.collider1x3nofly (x - 0.71875, y + 1.375));
 	add(entities.collider1x3nofly (x + 2.46875, y + 1.375));
 	add(entities.collider4x1nofly (x - 0.71875, y + 1.375));
 	add(entities.collider3x2nofly (x - 0.21875, y + 1.625));
 
-	add(entities.collider1x1NE (x + 1.75, y + 3.25));
+	add(entities.collider1x1NEnofly (x + 1.75, y + 3.25));
 
 	if (ins) {
 		add(entities.caveEX (x + 0.1875, y + 4));
