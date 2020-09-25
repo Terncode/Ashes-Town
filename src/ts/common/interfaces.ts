@@ -1028,6 +1028,7 @@ export const enum WallType {
 	Interior2 = 6,
 	Woodboard = 7,
 	Woodboard2 = 8,
+	Stable = 9,
 }
 
 export const enum TileType {
@@ -1131,10 +1132,11 @@ export const editableWallsHouse: PlaceableWalls[] = [
 	// { type: WallType.Metal, name: 'Metal' }, // unfinished
 	{ type: WallType.Saloon, name: 'Saloon' },
 	{ type: WallType.Stone, name: 'Stone' },
-	{ type: WallType.Interior, name: 'Interior' },
-	{ type: WallType.Interior2, name: 'Interior2' },
-	{ type: WallType.Woodboard, name: 'Woodboard' },
-	{ type: WallType.Woodboard2, name: 'Woodboard2' },
+	{ type: WallType.Interior, name: 'Plain' },
+	{ type: WallType.Interior2, name: 'Plain and red' },
+	{ type: WallType.Woodboard, name: 'Wood (dark)' },
+	{ type: WallType.Woodboard2, name: 'Wood (light)' },
+	{ type: WallType.Stable, name: 'Stable' },
 ];
 
 
