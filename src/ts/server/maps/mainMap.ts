@@ -2304,6 +2304,7 @@ export function createMainMap(world: World): ServerMap {
 
 	pierBridge(4.375, 75.084, true, false, world, map);
 	pierBridge(12.40625, 76.175, false, true, world, map);
+	add(entities.triggerBoat(13.9375, 83.67)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
 	`Hop on the boat to travel to an island, that is unique to your party`));
 
@@ -2721,7 +2722,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tradePost(53, 26));
 	add(entities.tradePostShadow(53.125, 25.75));
 	add(entities.dogHouse(56.75, 18.875));
-	add(entities.collider1x1(57.5, 19.125));
+	add(entities.collider1x1(57.5, 19.5));
 	add(entities.collider2x1nofly(52.03125, 19.25));
 
 	add(entities.crate1A (58.25, 25.25));
@@ -4390,10 +4391,10 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.campfire(87, 119));
 	add(entities.lanternOnStatue(96.9375, 119.917));
 
-	add(entities.collider1x1SE(94.40625, 118.0417));
-	add(entities.collider1x1SW(97.71875, 118.0417));
-	add(entities.collider1x1NE(94.34375, 121.125));
-	add(entities.collider1x1NW(97.78125, 121.125));
+	add(entities.collider1x1SEnofly(94.40625, 118.0417));
+	add(entities.collider1x1SWnofly(97.71875, 118.0417));
+	add(entities.collider1x1NEnofly(94.34375, 121.125));
+	add(entities.collider1x1NWnofly(97.78125, 121.125));
 	add(entities.collider2x2nofly(95.5, 117.875));
 	add(entities.collider2x2nofly(94.03125, 119.0417));
 	add(entities.collider2x2nofly(97.125, 119.084));
