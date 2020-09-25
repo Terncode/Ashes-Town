@@ -763,6 +763,7 @@ export interface BrowserSettings {
 	weatherDetails?: WeatherDetails;
 	chatlogClosed?: boolean;
 	screenEffects?: boolean;
+	ignoreUnsupported?: boolean;
 	talkManipulation?: boolean;
 	chatlogTab?: string;
 	chatlogWidth?: number;

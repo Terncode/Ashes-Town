@@ -1,6 +1,7 @@
 import { toByteArray } from 'base64-js';
 import { ClientOptions, createBinaryReader, readObject } from 'ag-sockets/dist/browser';
 import { OAuthProvider } from '../common/interfaces';
+import { UAParser } from 'ua-parser-js';
 
 /* istanbul ignore next */
 function attr(name: string): string | undefined {
@@ -18,6 +19,7 @@ function json<T>(id: string, def: string): T {
 }
 
 export let isMobile = false;
+export let effectsFullySupported = true;
 export const sw = attr('data-sw') === 'true';
 export const host = attr('data-host')!;
 export const local = attr('data-local') === 'true';
@@ -70,4 +72,15 @@ if (typeof window !== 'undefined') {
 	if (/YaBrowser/.test(navigator.userAgent)) {
 		document.body.classList.add('is-yandex');
 	}
+
+	const parser = new UAParser(navigator.userAgent);
+	const { os, browser} = parser.getResult();
+	if (os.name && os.name.toLowerCase().includes('windows') &&
+		browser.name && browser.name.toLowerCase().includes('firefox')) {
+			effectsFullySupported = false;
+	}
+}
+
+export function overrideEffectsFullySupportedVar(value: boolean) {
+	effectsFullySupported = value;
 }
