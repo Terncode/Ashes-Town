@@ -19,7 +19,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.js
 export function createHouseInterior3(world: World): ServerMap {
 	const map = createServerMap('mischouseinterior3', MapType.House, 2, 1, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(4, 6, 1.5, 1);
+	map.spawnArea = rect(4.25, 6, 1.5, 1);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
@@ -91,7 +91,7 @@ add(entities.fridge2(13.875, 0.75));
 
 	add(entities.floorhanger(3.4375, 7.25));
 	add(entities.floorlamp(9.46875, 0.375));
-	add(entities.tablefan1tall(14.34375, 4.875));
+	add(entities.tablefan1tall(14.34375, 4.834));
 	add(entities.tumbaB(13.5, 4.75));
 	add(entities.benchtableBench(7.78125, 6.625));
 
