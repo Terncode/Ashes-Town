@@ -6351,6 +6351,13 @@ export const movecartBlood = doodad(n('movecartBlood'), sprites.misc4_cartblood,
 export const stake1 = doodad(n('stake1'), sprites.wood_stake, 0, 23, 0, mixOrder(1));
 export const stakeBarbed = doodad(n('stakeBarbed'), sprites.misc4_barber, -4, 22, 0, mixOrder(1));
 
+export const tombstone3 = doodad(n('tombstone3'), sprites.tombstone_3, 10, 26, 0,
+	mixColliderRect(-17, -5, 36, 10));
+export const tombstone4 = doodad(n('tombstone4'), sprites.tombstone_4, 6, 36, 0,
+	mixColliderRect(-11, -10, 24, 18));
+export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0,
+	mixColliderRect(-24, -5, 50, 10));
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 

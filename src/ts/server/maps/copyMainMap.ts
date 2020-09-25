@@ -2034,5 +2034,14 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 
 	add(entities.towerlamp(95.59375, 51.084));
 
+	const grv1 = 55;
+	const grv2 = 55;
+	const	 grv3 = 2;
+	add(entities.tombstone1(grv1 + grv3*0, grv2));
+	add(entities.tombstone2(grv1 + grv3*1, grv2));
+	add(entities.tombstone3(grv1 + grv3*2, grv2));
+	add(entities.tombstone4(grv1 + grv3*3, grv2));
+	add(entities.tombstone5(grv1 + grv3*4, grv2));
+
 	return map;
 }
