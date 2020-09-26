@@ -23,7 +23,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('mischouseiniterior3', rect(4, 6, 1.5, 1));
+	map.spawns.set('mischouseiniterior3', rect(4.25, 6, 1.5, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
