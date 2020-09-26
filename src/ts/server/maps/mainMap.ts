@@ -4460,6 +4460,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addTree(119, 112, 4);
 	addTree(102.3125, 102, 3);
 
+	//above middle map lake
 	addEntities(createRadroach([
 		point(70.453125, 49.9375),
 		point(69, 49.3125),
@@ -4477,6 +4478,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(75.25, 54),
 	]));
 
+	//goes around huge lake on the right
 	addEntities(createRadroach([
 		point(111.84, 63.92),
 		point(114.81, 64.79),
@@ -4541,6 +4543,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(112.84, 62.63),
 	]));
 
+	//goes near the park and around the tents
 	addEntities(createRadroach([
 		//point(85.00, 88.54),
 		point(85.25, 90),
@@ -4632,6 +4635,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(86.28, 86.33),
 	]));
 
+	//goes around small pounds above raidcamp
 	addEntities(createRadroach([
 		point(60.94, 119.21),
 		point(60.44, 116.92),
@@ -4681,6 +4685,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(55.59, 119.38),
 	]));
 
+	//goes around raidcamp
 	addEntities(createRadroach([
 		point(65.28, 127.13),
 		point(62.63, 129.54),
@@ -4724,6 +4729,8 @@ const addCampfireHam = (x: number, y: number) => {
 		point(59.56, 130.38),
 	]));
 
+
+	//goes to the right of the raidcamp
 	addEntities(createRadroach([
 		point(62.75, 128.29),
 		point(62.50, 130.54),
@@ -4745,6 +4752,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(67.41, 134.38),
 	]));
 
+	//goes to the right around raidcamp too
 	addEntities(createRadroach([
 		point(66.56, 130.17),
 		point(67.41, 128.33),
@@ -4779,6 +4787,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(63.63, 133.46),
 	]));
 
+	//goes on the left side of the map, above the rad wastes
 		addEntities(createRadroach([
 		point(9.09, 102.54),
 		point(6.84, 104.00),
@@ -4824,21 +4833,20 @@ const addCampfireHam = (x: number, y: number) => {
 		point(10.34, 103.17),
 	]));
 
+	//goes around saloon
 	addEntities(createRadroach([
-		point(21.72, 63.50),
+		point(21.72, 63.5),
 		point(23.09, 65.46),
 		point(24.53, 63.54),
 		point(25.59, 65.13),
-		point(25.28, 66.71),
-		//point(27.69, 67.92),
-		//point(30.22, 67.58),
-		//point(32.94, 67.79),
-		//point(36.38, 68.92),
-		//point(37.16, 67.83),
-		//point(35.88, 65.79),
-		//point(38.34, 65.25),
-		//point(39.50, 67.38),
-		point(40.19, 61.5),
+		point(25.09, 66.75),
+		point(28.38, 64.5),
+		point(38.31, 61.83),
+		point(39.25, 59.29),
+		point(40.59, 56.21),
+		point(43.47, 55.17),
+		point(47.81, 58.67),
+		point(41.88, 59.79),
 		point(39.34, 62.88),
 		point(37.28, 62.2),
 		point(34.44, 62.67),
@@ -4846,13 +4854,14 @@ const addCampfireHam = (x: number, y: number) => {
 		point(32.53, 59.63),
 		point(29.41, 58.88),
 		point(29.22, 61.79),
-		point(26.50, 61.83),
+		point(26.5, 61.83),
 		point(24.53, 61.58),
-		point(22.88, 61.50),
-		point(23.00, 63.38),
+		point(22.88, 61.5),
+		point(23, 63.38),
 		point(25.78, 62.88),
 	]));
 
+	//goes all around top hills
 	addEntities(createRadroach([
 		point(21.22, 23.75),
 		point(23.19, 25.29),
@@ -4975,21 +4984,19 @@ const addCampfireHam = (x: number, y: number) => {
 		point(19.03125, 22),
 	]));
 
+	//goes around village
 	addEntities(createRadroach([
 		point(133.75, 6.38),
 		point(131.81, 5.29),
 		point(128.88, 5.42),
-		point(128.69, 7.00),
-		point(131.72, 8.96),
+		point(128.69, 7),
 		point(133.38, 8.13),
-		//point(133.09, 10.63),
-		point(129.16, 9.33),
-		point(128.84, 8.25),
+		point(129.44, 8.04),
 		point(125.84, 9.96),
 		point(124.91, 8.96),
 		point(122.41, 10.83),
 		point(119.44, 10.46),
-		point(117.00, 10.25),
+		point(117, 10.25),
 		point(115.16, 10.67),
 		point(114.88, 11.58),
 		point(113.97, 13.88),
@@ -5000,29 +5007,22 @@ const addCampfireHam = (x: number, y: number) => {
 		point(115.47, 24.79),
 		point(116.84, 25.92),
 		point(117.34, 28.17),
-		point(120.56, 29.50),
-		point(122.09, 30.50),
-		point(121.28, 32.08),
-		point(123.25, 29.92),
-		point(129.31, 29.46),
-		point(128.69, 33.00),
-		point(131.22, 32.67),
-		point(132.50, 31.25),
-		point(134.47, 32.13),
-		point(135.31, 29.88),
-		point(136.41, 29.75),
-		point(136.25, 28.25),
-		point(134.59, 27.75),
+		point(120.56, 29.5),
+		point(122.09, 27.58),
+		point(124.81, 28.96),
+		point(129.16, 28.17),
+		point(133.72, 29.83),
+		point(133.97, 26.46),
 		point(135.84, 25.38),
 		point(136.22, 23.29),
-		point(137.22, 23.25),
-		point(137.78, 20.25),
-		point(138.69, 19.29),
-		point(137.34, 17.00),
-		point(137.31, 14.21),
-		//point(134.41, 13.25),
-		//point(131.91, 11.83),
-		//point(132.34, 9.88),
+		point(136.91, 21.29),
+		point(139.66, 21.21),
+		point(147.72, 24.5),
+		point(150.97, 21.46),
+		point(145.16, 17.63),
+		point(139.94, 19.17),
+		point(136.41, 17),
+		point(136.78, 14.25),
 	]));
 
 	//bottom right
