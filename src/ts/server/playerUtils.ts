@@ -671,7 +671,7 @@ const purpleGrapeTypes = entities.grapesPurple.map(x => x.type);
 const greenGrapeTypes = entities.grapesGreen.map(x => x.type);
 
 function boopEntity(client: IClient, rect: Rect, isOnlyBooping: boolean) {
-	if (!client.shadowed && (isPonySitting(client.pony) || isPonyStanding(client.pony))) {
+	if (!client.shadowed && (isPonySitting(client.pony) || isPonyStanding(client.pony) || isPonyDrunkSitting(client.pony) || isPonyDrunkStanding(client.pony))) {
 		const boopBounds = withBorder(rect, 1);
 		const entities = findEntitiesInBounds(client.map, boopBounds);
 		const entity = entities.find(e => canBoopEntity(e, rect));
