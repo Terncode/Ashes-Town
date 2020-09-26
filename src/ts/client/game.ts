@@ -491,7 +491,15 @@ export class PonyTownGame implements Game {
 			// this.input.onPressed(Key.BACKSPACE, () => this.backspace());
 			this.input.onPressed(Key.KEY_H, () => turnHeadAction(this));
 			this.input.onPressed(Key.FORWARD_SLASH, () => this.onCommand.next());
-			this.input.onPressed([Key.KEY_B, Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => boopAction(this));
+			this.input.onPressed([Key.KEY_B], () => boopAction(this));
+		//	forbids booping on gamepad and mobiles when holding hammer
+			this.input.onPressed([Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => {
+				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
+				if (!holdingPlaceTool) {
+				boopAction(this);
+				}
+			});
+
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
 				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
 				const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
