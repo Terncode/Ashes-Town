@@ -650,10 +650,18 @@ export class PonyTownGame implements Game {
 				});
 				this.input.onPressed(Key.DELETE, this.applied(() => {
 					if (this.editor.editingWayPoints && this.editor.selectedPoints.length) {
-						for (const waypoint of this.editor.wayPoints) {
+						const wayPointsToRemove: {path: PointDrag[], selected: PointDrag}[] = [];
+						for (const path of this.editor.wayPoints) {
 							for (const selected of this.editor.selectedPoints) {
-								removeItem(waypoint, selected);
+								wayPointsToRemove.push({path, selected});
 							}
+						}
+						for (const remove of wayPointsToRemove) {
+							removeItem(remove.path, remove.selected);
+						}
+						const emptyPaths = this.editor.wayPoints.filter(w => !w.length);
+						for (const emptyPath of emptyPaths) {
+							removeItem(this.editor.wayPoints, emptyPath);
 						}
 						this.editor.selectedPoints = [];
 					} else {
