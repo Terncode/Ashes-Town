@@ -375,12 +375,10 @@ export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, 
 		shouldInvalidateCollider = true;
 	}
 	if (hasWalkableFlag(oldEntity)) {
-		console.log('old');
 		removeItemFast(region.walkableMaps, oldEntity);
 		shouldInvalidateWalkable = true;
 	}
 	if (hasWalkableFlag(newEntity)) {
-		console.log('new');
 		region.walkableMaps.push(newEntity);
 		shouldInvalidateWalkable = true;
 	}
