@@ -616,7 +616,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const palette = mockPaletteManager.addArray(sprites.icons_clean.palettes![0]);
 					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
 						state.draw && getDrawFuncByName(state.draw)(batch);
-						batch.drawSprite(sprites.icons_clean.color, WHITE, palette, 2, 2);
+						batch.drawSprite(sprites.delete_icon, RED, defaultPalette, 1, 1);
+						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
 					});
 					context.fillStyle = ACTION_ACTION_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
