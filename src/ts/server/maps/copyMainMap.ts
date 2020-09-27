@@ -112,8 +112,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}
 
-
-
 	function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
 	}
