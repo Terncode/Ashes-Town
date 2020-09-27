@@ -160,6 +160,7 @@ const houseActions = [
 const houseCommands = [
 	commandButtonAction('/savehouse', '🏠', 'Save house'),
 	commandButtonAction('/loadhouse', '🏘️', 'Load house'),
+	commandButtonAction('/clearhouse', '🧹', 'Clear house'),
 	commandButtonAction('/resethouse', '🔄', 'Reset house'),
 	commandButtonAction('/lockhouse', '🔒', 'Lock house'),
 	commandButtonAction('/unlockhouse', '🔓', 'Unlock house'),
@@ -605,6 +606,17 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 						state.draw && getDrawFuncByName(state.draw)(batch);
 						batch.drawSprite(sprites.icons_house.color, WHITE, palette, 4, 3);
 						batch.drawSprite(sprites.reset_icon, BLACK, defaultPalette, 1, 1);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '🧹') {
+					const palette = mockPaletteManager.addArray(sprites.icons_clean.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_clean.color, WHITE, palette, 2, 2);
 					});
 					context.fillStyle = ACTION_ACTION_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
