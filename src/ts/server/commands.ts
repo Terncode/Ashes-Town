@@ -36,7 +36,7 @@ import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
 import { writeFileAsync } from 'fs';
 import { Account } from './db';
-import { defaultHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
+import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
@@ -388,6 +388,21 @@ export function createCommands(world: World): Command[] {
 
 			saySystem(client, 'Reset');
 			client.reporter.systemLog(`Reset house`);
+		}),
+		command(['clearhouse'], 'clearhouse - makes house empty', '', ({ }, client) => {
+			if (!isValidMapForEditing(client.map, client, true, true))
+				return;
+
+			client.lastMapLoadOrSave = Date.now();
+
+			setMapLimits(client.map, client);
+			if (emptyHouseSave) {
+				loadMap(world, client.map, emptyHouseSave,
+					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+			}
+
+			saySystem(client, 'Clear');
+			client.reporter.systemLog(`Clear house`);
 		}),
 		command(['lockhouse'], '/lockhouse - prevents other people from changing the house', '', ({ }, client) => {
 			if (!isValidMapForEditing(client.map, client, false, true))

@@ -11,6 +11,7 @@ import { getTile } from '../../common/worldMap';
 import { tileHeight } from '../../common/constants';
 
 export let defaultHouseSave: MapData | undefined = undefined;
+export let emptyHouseSave: MapData | undefined = undefined;
 
 const toolboxX = 2.125;
 const toolboxY = 15.41;
@@ -44,6 +45,62 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const addEditable = (entity: ServerEntity) => (entity.state |= EntityState.Editable, add(entity), map.editableEntitiesCount++);
+
+	const wallController = new WallController(world, map);
+	map.controllers.push(wallController);
+	wallController.top = 3;
+
+
+	// outer walls
+	for (let x = 0; x < map.width; x++) {
+		wallController.toggleWall(x, topWall, true, WallType.Wood);
+
+		if (x !== 4 && x !== 5) {
+			wallController.toggleWall(x, map.height, true, WallType.Wood);
+		}
+
+	}
+
+	for (let y = topWall; y < map.height; y++) {
+		wallController.toggleWall(0, y, false, WallType.Wood);
+		wallController.toggleWall(map.width, y, false, WallType.Wood);
+	}
+	addEditable(entities.toolboxFull(toolboxX, toolboxY));
+
+	if (!emptyHouseSave) {
+		emptyHouseSave = saveMap(map, {
+			saveTiles: true, saveEntities: true, saveOnlyEditableEntities: true, saveWalls: true
+		});
+	}
+
+	// other walls
+	for (let x = 0; x < map.width; x++) {
+		if (x !== 5 && x !== 8 && x !== 12) {
+			wallController.toggleWall(x, 8, true, WallType.Wood);
+		}
+	}
+
+	for (let x = 0; x < 3; x++) {
+		wallController.toggleWall(x, 13, true, WallType.Wood);
+	}
+
+	for (let y = topWall; y < 8; y++) {
+		wallController.toggleWall(7, y, false, WallType.Wood);
+		wallController.toggleWall(11, y, false, WallType.Wood);
+	}
+
+	for (let y = 8; y < map.height; y++) {
+		if (y !== 11 && y !== 14) {
+			wallController.toggleWall(3, y, false, WallType.Wood);
+		}
+	}
+
+	wallController.lockOuterWalls = true;
+	wallController.onlyReplaceableOuterWalls = true;
+	wallController.lockWall(4, 16, '*');
+	wallController.lockWall(5, 16, '*');
+	wallController.lockWall(5, 15, 'yAxis');
+
 
 	add(entities.triggerDoor(5, map.height))
 		.trigger = (_, client) => goToMap(world, client, instanced ? 'island' : 'public-island', 'house');
@@ -89,52 +146,6 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 	addEditable(entities.cushion1(8.03, 5.00));
 
 	addEditable(entities.boxLanterns(0.72, 15.58));
-	addEditable(entities.toolboxFull(toolboxX, toolboxY));
-
-	const wallController = new WallController(world, map);
-	map.controllers.push(wallController);
-	wallController.top = 3;
-
-	if (wallController.toggleWall) {
-		for (let x = 0; x < map.width; x++) {
-			wallController.toggleWall(x, topWall, true, WallType.Wood);
-
-			if (x !== 4 && x !== 5) {
-				wallController.toggleWall(x, map.height, true, WallType.Wood);
-			}
-
-			if (x !== 5 && x !== 8 && x !== 12) {
-				wallController.toggleWall(x, 8, true, WallType.Wood);
-			}
-		}
-
-		for (let x = 0; x < 3; x++) {
-			wallController.toggleWall(x, 13, true, WallType.Wood);
-		}
-
-		for (let y = topWall; y < 8; y++) {
-			wallController.toggleWall(7, y, false, WallType.Wood);
-			wallController.toggleWall(11, y, false, WallType.Wood);
-		}
-
-		for (let y = 8; y < map.height; y++) {
-			if (y !== 11 && y !== 14) {
-				wallController.toggleWall(3, y, false, WallType.Wood);
-			}
-		}
-
-		for (let y = topWall; y < map.height; y++) {
-			wallController.toggleWall(0, y, false, WallType.Wood);
-			wallController.toggleWall(map.width, y, false, WallType.Wood);
-		}
-	}
-
-	wallController.lockOuterWalls = true;
-	wallController.onlyReplaceableOuterWalls = true;
-	wallController.lockWall(4, 16, '*');
-	wallController.lockWall(5, 16, '*');
-	wallController.lockWall(5, 15, 'yAxis');
-
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
