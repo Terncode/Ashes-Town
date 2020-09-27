@@ -5556,8 +5556,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Sink (🪛)', types: [sink1.type] },
 //	{ name: 'Sink (ruined)', types: [sink1ruined.type] },
 	{ name: 'Poster (🪛)', types: [posterSafeTall.type] },
-	{ name: 'Fridge (medium) (🪛)', types: [fridge1.type] },
-	{ name: 'Fridge (big) (🪛)', types: [fridge2.type] },
+	{ name: 'Fridge (🪛)', types: [fridge1.type] },
 //	{ name: 'Fridge (big, dirty)', types: [fridge2.type] },
 //	{ name: 'Fridge (medium, clean)', types: [fridge1clean.type] },
 //	{ name: 'Fridge (big, clean)', types: [fridge2clean.type] },
@@ -5572,7 +5571,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Trash bin', types: [trashbin2a.type] },
 	{ name: 'Concrete roadblock', types: [roadblock1.type] },
 	{ name: 'Hedgehog', types: [hedgehog.type] },
-	{ name: 'Clock (🪛)', types: [clock1.type] },
+	{ name: 'Clock', types: [clock1.type] },
 	{ name: 'Floor lamp', types: [floorlamp.type] },
 	{ name: 'Floor hanger', types: [floorhanger.type] },
 	{ name: 'Sofa (🪛)', types: [sofa1.type] },
@@ -5756,10 +5755,6 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [fridge1.type]},
 			{ randoms: [fridge1clean.type]},
-		]
-	},
-	{
-		variants: [
 			{ randoms: [fridge2.type]},
 			{ randoms: [fridge2clean.type]},
 		]
@@ -5999,12 +5994,6 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [campfireOn.type]},
 			{ randoms: [campfireOff.type]},
-		]
-	},
-	{
-		variants: [
-			{ randoms: [clock1.type]},
-			{ randoms: [clock2.type]},
 		]
 	},
 ];
