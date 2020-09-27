@@ -4736,7 +4736,7 @@ export const [pine] = createTree(n('pine'), 75, 218, 0, {
 			stumpWinter: sprites.pine_winter_6Stump0,
 			crown: sprites.pine_6Crown0_0,
 			crownWinter: sprites.pine_winter_6Crown0_0,
-			palette: 0, paletteAutumn: 1, paletteWinter: 2
+			palette: 0, paletteWinter: 2
 		},
 		{
 			stump: sprites.pine_6Stump0,
