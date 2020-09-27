@@ -262,15 +262,14 @@ export function createCommands(world: World): Command[] {
 		command(['listinventory', 'listinv', 'inventory', 'inv'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
 			const invList = [
 				`You have:`,
-				`${getCounter(client, 'confetti')} 🎉`,
-				`${getCounter(client, 'gifts')} 🎁`,
-				`${getCounter(client, 'mintals')} 🍬`,
-				//TODO: add emojis
 				`${getCounter(client, 'water')} 🚰`,
 				`${getCounter(client, 'beer1')} 🍺`,
 				`${getCounter(client, 'whiskey')} 🥃`,
 				`${getCounter(client, 'vodka')} 🍶`,
 				`${getCounter(client, 'evergrain')} ⚗️`,
+				`${getCounter(client, 'confetti')} 🎉`,
+				`${getCounter(client, 'gifts')} 🎁`,
+				`${getCounter(client, 'mintals')} 🍬`,
 			];
 			saySystem(client, invList.join('\n'));
 		}),

@@ -1493,15 +1493,15 @@ export function switchEdibles(client: IClient, reverse: boolean) {
 
 export function switchInventory(client: IClient) {
 	const items: {count: number, type: number, message: string}[] = [
-		{count: getStateCounter(client.account, 'mintals'), type: entities.candy1.type, message: 'Mint-Als'},
-		{count: getStateCounter(client.account, 'gifts'), type: entities.gift2.type, message: 'Present'},
-		{count: getStateCounter(client.account, 'confetti'), type: entities.confettiGun.type, message: 'Confetti Gun'},
-
 		{count: getStateCounter(client.account, 'water'), type: entities.waterInv.type, message: 'Purified Water'},
 		{count: getStateCounter(client.account, 'beer1'), type: entities.bottle1Inv.type, message: 'Beer'},
 		{count: getStateCounter(client.account, 'whiskey'), type: entities.whiskey1Inv.type, message: 'Whiskey'},
 		{count: getStateCounter(client.account, 'vodka'), type: entities.vodka1Inv.type, message: 'Vodka'},
 		{count: getStateCounter(client.account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain'},
+		
+		{count: getStateCounter(client.account, 'mintals'), type: entities.candy1.type, message: 'Mint-Als'},
+		{count: getStateCounter(client.account, 'gifts'), type: entities.gift2.type, message: 'Present'},
+		{count: getStateCounter(client.account, 'confetti'), type: entities.confettiGun.type, message: 'Confetti Gun'},
 	].filter(i => !!i.count);
 
 
