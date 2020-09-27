@@ -534,7 +534,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.oven(10.40625, 4.09));
 	add(entities.oven(11.40625, 4.09));
 	add(entities.oven(12.40625, 4.09));
-	add(entities.ovenside(10.375, 4.2));
+	add(entities.ovenside(9.6875, 4.2));
 	add(entities.pan1(10.03125, 4.125)).interact = give(entities.pan2.type);
 	add(entities.pan1(12.5625, 4.17)).interact = give(entities.pan2.type);
 	add(entities.pan2(11.25, 4.542)).interact = give(entities.pan2.type);
