@@ -2794,7 +2794,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bedrollopen(107.21875, 64.625));
 	add(entities.bedroll(109.96875, 65.042));
 	add(entities.bedroll(110.6875, 65.292));
-	add(entities.bowl2(106.1875, 66.584));
+	add(entities.bowl2(106.5, 66.584));
 	add(entities.ammobox2(110.34375, 67.625));
 	add(entities.ammobox2(106.8125, 68));
 	add(entities.ammobox3(107.03125, 67.75));
