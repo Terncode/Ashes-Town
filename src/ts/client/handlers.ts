@@ -6,7 +6,7 @@ import {
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo
 } from '../common/interfaces';
-import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, } from '../common/utils';
+import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, poof, poof2 } from '../common/entities';
@@ -192,6 +192,9 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game);
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
 			const updateColliders = canCollideWith(entity) || canCollideWith(newEntity);
+			const addColliders = canCollideWith(newEntity);
+			const removeColliders = canCollideWith(entity);
+
 			assignAndClean(entity, newEntity);
 			if (updateWalkable) {
 				const rx = worldToRegionX(entity.x, game.map);
@@ -212,8 +215,13 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				for (let y = -1; y <= 1; y++) {
 					for (let x = -1; x <= 1; x++) {
 						const region = getRegionUnsafe(game.map, rx + x, ry + y);
-
 						if (region) {
+							if (addColliders) {
+								pushUniq(region.colliders, entity);
+							} else if  (removeColliders) {
+								removeItem(region.colliders, entity);
+							}
+
 							region.colliderDirty = true;
 						}
 					}
