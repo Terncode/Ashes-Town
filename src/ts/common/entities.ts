@@ -5575,8 +5575,9 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Clock', types: [clock1.type] },
 	{ name: 'Floor lamp', types: [floorlamp.type] },
 	{ name: 'Floor hanger', types: [floorhanger.type] },
-	{ name: 'Sofa (🪛)', types: [sofa1.type] },
-//	{ name: 'Sofa (2)', types: [sofa3.type] },
+	{ name: 'Sofa (1)', types: [sofa1.type] },
+	{ name: 'Sofa (2)', types: [sofa2.type] },
+	{ name: 'Sofa (3)', types: [sofa3.type] },
 	{ name: 'MRE box', types: [mrebox.type] },
 ];
 
@@ -5973,13 +5974,6 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [nightstand1.type]},
 			{ randoms: [nightstand2.type]},
-		]
-	},
-	{
-		variants: [
-			{ randoms: [sofa1.type]},
-			{ randoms: [sofa2.type]},
-			{ randoms: [sofa3.type]},
 		]
 	},
 	{
