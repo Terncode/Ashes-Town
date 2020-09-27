@@ -613,7 +613,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					context.drawImage(buffer, 0, 0);
 					break;
 				} else if (action.icon === '🧹') {
-					const palette = mockPaletteManager.addArray(sprites.icons_clean.palettes![0]);
+					const palette = mockPaletteManager.addArray(sprites.icons_house.palettes![0]);
 					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
 						state.draw && getDrawFuncByName(state.draw)(batch);
 						batch.drawSprite(sprites.delete_icon, RED, defaultPalette, 1, 1);
