@@ -91,6 +91,7 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'Discord',
 		color: '#7289DA',
 		strategy: DiscordStrategy,
+		connectOnly: true,
 	},
 ];
 
