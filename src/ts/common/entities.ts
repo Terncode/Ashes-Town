@@ -3824,6 +3824,7 @@ export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
 export const pie1 = doodad(n('pie1'), sprites.food_pie1, 8, 2, 0);
 export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 2, 0);
+export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0);
 
 //export const muffin1 = doodad(n('muffin1'), sprites.food_muffin1, 3, 7, 0, mixPickable(29, 46));
 export const muffin1 = collectable(n('muffin1'), sprites.food_muffin1, 0, mixPickable(29, 46));

@@ -526,23 +526,23 @@ const addStableDoor = (x: number, y: number) => {
 
 
 	add(entities.stellar1metal(3.875, 4.542));
-	add(entities.fridge2clean(5.15625, 4.375));
-	add(entities.fridge2clean(6.375, 4.375));
-	add(entities.fridge2clean(7.59375, 4.375));
+	add(entities.fridge2clean(5.25, 4.375));
+	add(entities.fridge2clean(6.46875, 4.375));
+	add(entities.fridge2clean(7.6875, 4.375));
 	add(entities.table1metalstableonly(8.4375, 4.25));
 	add(entities.microwaveTall(14.375, 4.5));
 	add(entities.oven(10.40625, 4.09));
 	add(entities.oven(11.40625, 4.09));
 	add(entities.oven(12.40625, 4.09));
 	add(entities.ovenside(10.375, 4.2));
-	add(entities.pan1(9.75, 4.125)).interact = give(entities.pan2.type);
-	add(entities.pan1(12.28125, 4.17)).interact = give(entities.pan2.type);
-	add(entities.pan2(10.96875, 4.542)).interact = give(entities.pan2.type);
+	add(entities.pan1(10.03125, 4.125)).interact = give(entities.pan2.type);
+	add(entities.pan1(12.5625, 4.17)).interact = give(entities.pan2.type);
+	add(entities.pan2(11.25, 4.542)).interact = give(entities.pan2.type);
 	add(entities.benchMetal(14.5, 5.375));
 
 	add(entities.kitchencabinet1(13.40625, 4.09));
 	add(entities.kitchencabinet2(14.375, 4.09));
-	add(entities.bowl2Tall(13.15625, 4.25));
+	add(entities.bowl2Tall(13.4375, 4.25));
 	add(entities.knifeTall(4, 4.583333333333333)).interact = give(entities.knife.type);
 
 	add(entities.table1metal(11.65625, 8.75));
@@ -634,9 +634,9 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.terminalButtons(30.93755, 38.0416666666667));
 
 
-	add(entities.terminal1left(42.03125, 38.042));
+	add(entities.terminal1left(42.375, 38.042));
 	add(entities.table1metal(42.375, 38));
-	add(entities.terminal1left(51.03125, 38.042));
+	add(entities.terminal1left(51.375, 38.042));
 	add(entities.table1metal(51.375, 38));
 
 	//crates
@@ -860,19 +860,19 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.neon3(50.78125, 43));
 
 	//food
-	add(entities.bowl1(4.8125, 16.75));
-	add(entities.bowl2(15.3125, 12.375));
+	add(entities.bowl1(5.125, 16.75));
+	add(entities.bowl2(15.625, 12.375));
 	add(entities.soup1(5.9375, 16.875));
 	add(entities.muffin1(12.34375, 16.25)).interact = give(entities.muffin1.type);
 	add(entities.muffin1(3.875, 12.2917)).interact = give(entities.muffin1.type);
 	add(entities.lemonade1(12.5, 16.042));
-	add(entities.bowl4(12.03125, 17.25));
-	add(entities.pie1(21.25, 12));
+	add(entities.bowl4(12.40625, 17.25));
+	add(entities.pie1(21.5, 11.666666666666666));
 	add(entities.salad1(22.46875, 11.1));
 	add(entities.banana(11.5, 16.625)).interact = give(entities.banana.type);
 	add(entities.chickenplate1(22.40625, 16.17)).interact = give(entities.chicken1held.type);
 	add(entities.mug1(22.625, 11.67)).interact = give(entities.mug1.type);
-	add(entities.cookies1(16.5, 11.25)).interact = give(entities.cookie.type);
+	add(entities.cookies1Tall(16.5, 11.292)).interact = give(entities.cookie.type);
 	add(entities.sparklecola1(5.34375, 16.25)).interact = give(entities.sparklecola1.type);
 	add(entities.sparklecola1(5.625, 16.875)).interact = give(entities.sparklecola1.type);
 	add(entities.sparklecola1(16.25, 11.46)).interact = give(entities.sparklecola1.type);
@@ -950,8 +950,8 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.sewersVoid(25.125, 31.75));
 	add(entities.sewersVoid(28.875, 31.75));
 
-	add(entities.kuler(46.03125, 17.625));
-	add(entities.kuler(18.6875, 10.625));
+	add(entities.kuler(46.375, 17.625));
+	add(entities.kuler(19, 10.625));
 
 	add(entities.vending1(50.21875, 22.125));
 	add(entities.vendingGlass(50.21875, 22.125));

@@ -24,7 +24,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	add(entities.fridge2(6.9375, 3.75));
+	add(entities.fridge2(7, 3.75));
 	add(entities.mug1Tall1(9.4375, 4.167));
 	add(entities.mug1Tall1(9.625, 4.292));
 	add(entities.teapot1tall(9.1875, 3.375));
@@ -41,7 +41,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.bowlplacedTall1(3.5, 8.5));
 
 	add(entities.floorhanger(9.4375, 13.125));
-	add(entities.sofa3(1.71875, 9.375));
+	add(entities.sofa3(3.5, 9.375));
 	add(entities.tvSmallBackTall(3.46875, 13.375));
 	add(entities.sparkleCola1Tall(4.34375, 13.375));
 	add(entities.floorlamp(6.5, 9.5));
@@ -54,10 +54,10 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.salooncabinet2(4.9375, 3.875));
 	add(entities.cabinetglass2ruined1(4.9375, 3.875));
 
-	add(entities.bed2Up(10.28125, 9.25));
-	add(entities.bed2Up(14.65625, 9.25));
+	add(entities.bed2Up(10.813, 9.25));
+	add(entities.bed2Up(15.188, 9.25));
 	add(entities.alarmclock(11.625, 9.75));
-	add(entities.clock1(8.09375, 3.125));
+	add(entities.clock1(8.438, 3.125));
 	add(entities.window8broken2(10.59375, 3.125));
 	add(entities.shelf1(2.3125, 3.125));
 	add(entities.oven(11.28125, 3.375));

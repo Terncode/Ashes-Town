@@ -22,10 +22,10 @@ export function createHouseInterior1(world: World): ServerMap {
 	map.spawns.set('mischouseinterior1', rect(12, 12, 2, 1));
 
 	map.controllers.push(new LightController(world, map));
-    map.controllers.push(new UpdateController(map));
+	map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	add(entities.fridge2(14.96875, 3.75));
+	add(entities.fridge2(15.063, 3.75));
 	add(entities.mug1Tall1(11.6875, 7.75));
 	add(entities.benchtableTableRuinedSmallerB(11.21875, 7.75));
 	add(entities.benchtableTaburetB (11.125, 5.25));
@@ -39,7 +39,7 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.bowlplacedTall2(10.9375, 7.75));
 
 
-	add(entities.sofa2(2.125, 8.25));
+	add(entities.sofa2(3.2813, 8.25));
 	add(entities.tvSmallBack(3.375, 12.875));
 	add(entities.table1(3.3125, 12.375));
 	add(entities.floorlamp(5.09375, 8.625));
