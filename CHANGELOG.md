@@ -7,7 +7,7 @@
 - Added <code>/clearhouse</code> chat command and action
 - Added ability to change house item type when using hammer tool by double-tapping for mobile devices
 - Added holdable screwdriver
-- Added Facebook as a sigh-up option
+- Added Facebook as a sign-up option
 - Replaced brush tool with switch object type tool
 - Grouped more house items together
 - Made Discord be login only
