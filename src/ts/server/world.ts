@@ -50,7 +50,6 @@ import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
-import { updateMainMapSeason } from './maps/mainMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
@@ -191,7 +190,7 @@ export class World {
 		this.season = season;
 		this.holiday = holiday;
 		this.updateWorldState();
-		updateMainMapSeason(this, this.getMainMap(), season, holiday);
+		//updateMainMapSeason(this, this.getMainMap(), season, holiday);
 	}
 	private updateWorldState() {
 		const state = this.getState();
