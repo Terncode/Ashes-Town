@@ -189,8 +189,9 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			handleAction(game, id, action);
 		}
 		if (type !== undefined && !isPony(entity)) {
-			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game); // createEntityOrPony(game, type, id, entity.x , entity.y, options || {}, crc, filteredName, info, state || {});
+			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game);
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
+			const updateColliders = canCollideWith(entity) || canCollideWith(newEntity);
 			assignAndClean(entity, newEntity);
 			if (updateWalkable) {
 				const rx = worldToRegionX(entity.x, game.map);
@@ -201,6 +202,19 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 						if (region) {
 							region.walkableMapDirty = true;
+						}
+					}
+				}
+			}
+			if (updateColliders) {
+				const rx = worldToRegionX(entity.x, game.map);
+				const ry = worldToRegionY(entity.y, game.map);
+				for (let y = -1; y <= 1; y++) {
+					for (let x = -1; x <= 1; x++) {
+						const region = getRegionUnsafe(game.map, rx + x, ry + y);
+
+						if (region) {
+							region.colliderDirty = true;
 						}
 					}
 				}
