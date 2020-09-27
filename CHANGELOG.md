@@ -1,3 +1,34 @@
+#### v1.16.3
+- Added notification alert for browsers that don't support drunk effects
+- Added force-enable option for drunk effects on unsupported browsers
+- Added stable walls to house walls
+- Added more window types to house items
+- Added screwdriver and sledgehammer emojis
+- Added <code>/clearhouse</code> chat command and action
+- Added ability to change house item type when using hammer tool by double-tapping for mobile devices
+- Added holdable screwdriver
+- Added Facebook as a sigh-up option
+- Replaced brush tool with switch object type tool
+- Grouped more house items together
+- Made Discord be login only
+- Made boat piers fly-throughable
+- Made lemonade glass drinkable
+- Enabled drunk chat slurring option to work when drunk effects option is disabled
+- Updated party island design
+- Updated cave entrance/exit
+- Improved main map
+- Improved tree colliders
+- Improved some sprites
+- Improved order of inventory items
+- Fixed sprite positioning of some house items
+- Fixed front legs armor missing some colors on some frames
+- Fixed player character head moving one pixel up when using certain expressions while wearing a battlesaddle
+- Fixed some map errors
+- Fixed hood mask rendering on top of the wings
+- Fixed radroaches waypoints
+- Fixed not being able to interact with stuff by booping when heavily drunk
+- Spelling is magic season 2: Return of the grammar
+
 #### v1.16.2
 - Added a bubble to custom expression icon with "drunk" selected
 - Changed the duration of drunk effects; The more you drink, the longer the effect lasts
@@ -48,7 +79,7 @@
 - Added refillable cider mugs to the saloon
 - Added NPC tags to all NPCs as well as gave them proper names
 - Added new drink emojis
-- Added entrable house in bottom right
+- Added enterable house in bottom right
 - Added glass to certain masks
 - Added more zoom in levels
 - Updated the contributors and team pages
