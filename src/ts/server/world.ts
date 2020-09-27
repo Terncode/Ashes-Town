@@ -1026,13 +1026,13 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'sewers':
 				map = createSewersMap(world);
 				break;
-				case 'mischouseinterior1':
+			case 'mischouseinterior1':
 				map = createHouseInterior1(world);
 				break;
 			case 'mischouseinterior2':
 				map = createHouseInterior2(world);
 				break;
-				case 'mischouseinterior3':
+			case 'mischouseinterior3':
 				map = createHouseInterior3(world);
 				break;
 			case 'boatrentals':
