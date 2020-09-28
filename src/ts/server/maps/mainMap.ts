@@ -34,7 +34,7 @@ import {
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -1428,7 +1428,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.benchtableTaburet(152.28125, 93.75));
 		add(entities.benchtableTaburetB(153.59375, 96));
 		add(entities.bottle2Tall(150.96875, 97.25));
-		add(entities.vodkaTall(151.90625, 97.5417));
+		add(entities.vodkaTall2(151.9375, 97.25));
 		add(entities.bottle1Tall(152.15625, 97.209));
 		//add(entities.deadPony(126.75, 85.92));
 

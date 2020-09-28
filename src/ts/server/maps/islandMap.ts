@@ -20,7 +20,7 @@ import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { placeInRow, pierBridge, tent2blue} from '../mapBuildings';
 
-const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island2.json'), 'utf8'));
+const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island1.json'), 'utf8'));
 
 let islandMapTemplate: ServerMap | undefined;
 
