@@ -1252,7 +1252,6 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableWallMiddleSideRight(25, 22));
 	add(entities.stableWallSideBehind(15, 10));
 	add(entities.stableWallMiddleCenterTop(13.375, 46.25));
-	add(entities.stableWallMiddleCenterTop(13, 46.25));
 
 	add(entities.stableWallMiddleSideRight(45, 16));
 	add(entities.stableWallMiddleSideLeft(37, 16));
