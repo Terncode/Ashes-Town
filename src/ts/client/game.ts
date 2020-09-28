@@ -543,6 +543,9 @@ export class PonyTownGame implements Game {
 					this.settings.saveAccountSettings(this.settings.account);
 				}
 			});
+			this.input.onPressed(Key.F6, () => {
+				this.enableDisableUI();
+			});
 
 			this.input.onPressed(Key.F8, () => {
 				if (!this.settings.browser.disableFKeys) {
@@ -773,10 +776,10 @@ export class PonyTownGame implements Game {
 					showingRange = !showingRange;
 					updateRangeIndicator(showingRange ? this.settings.account.chatlogRange : undefined, this);
 				});
-				this.input.onPressed(Key.F6, () => {
-					this.cameraShiftOn = !this.cameraShiftOn;
-					this.cameraShiftTarget = 400;
-				});
+				// this.input.onPressed(Key.F6, () => {
+				// 	this.cameraShiftOn = !this.cameraShiftOn;
+				// 	this.cameraShiftTarget = 400;
+				// });
 				this.input.onPressed(Key.F7, () => {
 					this.debug.showPalette = !this.debug.showPalette;
 					this.saveDebug();
@@ -1881,6 +1884,15 @@ export class PonyTownGame implements Game {
 	}
 	forceClear() {
 		this.clearCanvas = true;
+	}
+
+	enableDisableUI() {
+		this.settings.browser.disableUI = !this.settings.browser.disableUI ;
+		if (this.settings.browser.disableUI) {
+			this.showSystemMessage('Disabled UI');
+		} else {
+			this.showSystemMessage('Enabled UI');
+		}
 	}
 
 	get canEditMap() {

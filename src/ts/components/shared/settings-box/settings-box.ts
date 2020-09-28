@@ -122,6 +122,9 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.openModal(this.actionsModal);
 		this.dropdown.close();
 	}
+	disableUI() {
+		this.game.enableDisableUI();
+	}
 	openInvites() {
 		if (BETA) {
 			this.openModal(this.invitesModal);

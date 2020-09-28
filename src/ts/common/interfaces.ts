@@ -779,6 +779,7 @@ export interface BrowserSettings {
 	walkByDefault?: boolean;
 	isDesktop?: boolean;
 	brightNight?: boolean;
+	disableUI?: boolean;
 	timestamp?: '24' | '12';
 }
 

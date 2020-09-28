@@ -3,16 +3,16 @@
 	screen-effects
 	span#stats.d-none.d-sm-inline
 	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)")
-	editor-box#editor(*hasFeature="'editor'; also playing && isMod")
-	party-list#party-list
+	editor-box#editor(*hasFeature="'editor'; also playing && isMod" [hidden]="disabledUI")
+	party-list#party-list([hidden]="disabledUI")
 	settings-box#settings-box
 	trade-box#trade-box
-	swap-box#swap-box
+	swap-box#swap-box([hidden]="disabledUI")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
-	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)")
-	action-bar#action-bar(*ngIf="showActionBar" [blurred]="chatBox.isOpen" [editable]="editingActions")
-	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)")
-	chat-box#chat-box(#chatBox [disabled]="editingActions")
+	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI")
+	action-bar#action-bar(*ngIf="showActionBar" [blurred]="chatBox.isOpen" [editable]="editingActions" [hidden]="disabledUI")
+	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI")
+	chat-box#chat-box(#chatBox [disabled]="editingActions" [hidden]="disabledUI")
 	#game-announcer(#announcer style="display: none")
 		div(#announcerText aria-live="assertive")
 	#touch-origin

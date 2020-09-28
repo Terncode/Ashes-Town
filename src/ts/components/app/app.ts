@@ -18,6 +18,7 @@ import { ChatLogMessage } from '../shared/chat-log/chat-log';
 import { isPony } from '../../common/pony';
 import { findEntityById } from '../../common/worldMap';
 import { isSelected } from '../../client/gameUtils';
+import { SettingsService } from '../services/settingsService';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -64,6 +65,7 @@ export class App implements OnInit, OnDestroy {
 		private gameService: GameService,
 		private model: Model,
 		private game: PonyTownGame,
+		private settingsService: SettingsService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private errorReporter: ErrorReporter,
@@ -204,5 +206,8 @@ export class App implements OnInit, OnDestroy {
 			this.game.whisperTo = pony;
 			chatBox.setChatType('whisper');
 		});
+	}
+	get disabledUI() {
+		return this.settingsService.browser.disableUI;
 	}
 }
