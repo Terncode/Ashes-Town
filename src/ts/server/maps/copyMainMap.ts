@@ -19,7 +19,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineExplosionAnim, landmineAnimation} from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineExplosionAnim, landmineAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -392,18 +392,16 @@ const waw = 0.28125;
 add(entities.metalsheetA(94.75, 56.0625));
 add(entities.metalsheet1(wew, 54.875));
 add(entities.metalsheet1(wew + waw, 54.875));
-add(entities.metalsheet1(wew + waw*2, 54.875));
-add(entities.metalsheet1(wew + waw*3, 54.875));
-add(entities.metalsheet1(wew + waw*4, 54.875));
-add(entities.metalsheet1(wew + waw*5, 54.875));
-add(entities.metalsheetB(wew + waw*6, 54.875));
+add(entities.metalsheet1(wew + waw * 2, 54.875));
+add(entities.metalsheet1(wew + waw * 3, 54.875));
+add(entities.metalsheet1(wew + waw * 4, 54.875));
+add(entities.metalsheet1(wew + waw * 5, 54.875));
+add(entities.metalsheetB(wew + waw * 6, 54.875));
 add(entities.collider1x1nofly(67.4375, 54));
 
 
 add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleportTo(client, 93.515625, 55.5);
 add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
-
-
 
 
 tent1greenlong(99, 55, world, map);
@@ -1178,7 +1176,6 @@ add(entities.terminal2wall(61, 39));
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
 
-
 	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
 	addEntities(createToyStash(30, 36));
@@ -1914,17 +1911,16 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	addEntities(entities.tree5(185.18, 100.04, 1));
 
 
-
 	const woodenbridge = (x: number, y: number) => {
 		const a = 1.334;
 		const b = 0.125;
 		add(entities.bridgeplanks(x, y - b));
 		add(entities.bridgeplanks(x, y - b + a));
-		add(entities.bridgeplanks(x, y - b + a*2));
-		add(entities.bridgeplanks(x, y - b + a*3));
-		add(entities.bridgeplanks(x, y - b + a*4));
-		add(entities.bridgeplanks(x, y - b + a*5));
-		add(entities.bridgeplanks(x, y - b + a*6));
+		add(entities.bridgeplanks(x, y - b + a * 2));
+		add(entities.bridgeplanks(x, y - b + a * 3));
+		add(entities.bridgeplanks(x, y - b + a * 4));
+		add(entities.bridgeplanks(x, y - b + a * 5));
+		add(entities.bridgeplanks(x, y - b + a * 6));
 		add(entities.bridgeplanksbottom(x, y + 9.209));
 
 	add(entities.bridgeperila(x - 0.3125, y + 0.0417));
@@ -1983,26 +1979,26 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	const pierBridge = (x: number, y: number, pier: boolean)  => {
 	const jjj = 0.2916666669;
 	add(entities.pierPlanks1(x, y));
-	add(entities.pierPlanks2(x, y + jjj*1));
-	add(entities.pierPlanks2(x, y + jjj*2));
-	add(entities.pierPlanks3(x, y + jjj*3));
-	add(entities.pierPlanks1(x, y + jjj*4));
-	add(entities.pierPlanks4(x, y + jjj*5));
-	add(entities.pierPlanks2(x, y + jjj*6));
-	add(entities.pierPlanks3(x, y + jjj*7));
-	add(entities.pierPlanks4(x, y + jjj*8));
-	add(entities.pierPlanks1(x, y + jjj*9));
-	add(entities.pierPlanks4(x, y + jjj*10));
-	add(entities.pierPlanks3(x, y + jjj*11));
-	add(entities.pierPlanks3(x, y + jjj*12));
-	add(entities.pierPlanks2(x, y + jjj*13));
-	add(entities.pierPlanks3(x, y + jjj*14));
-	add(entities.pierPlanks4(x, y + jjj*15));
-	add(entities.pierPlanks1(x, y + jjj*16));
-	add(entities.pierPlanks1(x, y + jjj*17));
-	add(entities.pierPlanks3(x, y + jjj*18));
-	add(entities.pierPlanks4(x, y + jjj*19));
-	add(entities.pierPlanks1(x, y + jjj*20));
+	add(entities.pierPlanks2(x, y + jjj * 1));
+	add(entities.pierPlanks2(x, y + jjj * 2));
+	add(entities.pierPlanks3(x, y + jjj * 3));
+	add(entities.pierPlanks1(x, y + jjj * 4));
+	add(entities.pierPlanks4(x, y + jjj * 5));
+	add(entities.pierPlanks2(x, y + jjj * 6));
+	add(entities.pierPlanks3(x, y + jjj * 7));
+	add(entities.pierPlanks4(x, y + jjj * 8));
+	add(entities.pierPlanks1(x, y + jjj * 9));
+	add(entities.pierPlanks4(x, y + jjj * 10));
+	add(entities.pierPlanks3(x, y + jjj * 11));
+	add(entities.pierPlanks3(x, y + jjj * 12));
+	add(entities.pierPlanks2(x, y + jjj * 13));
+	add(entities.pierPlanks3(x, y + jjj * 14));
+	add(entities.pierPlanks4(x, y + jjj * 15));
+	add(entities.pierPlanks1(x, y + jjj * 16));
+	add(entities.pierPlanks1(x, y + jjj * 17));
+	add(entities.pierPlanks3(x, y + jjj * 18));
+	add(entities.pierPlanks4(x, y + jjj * 19));
+	add(entities.pierPlanks1(x, y + jjj * 20));
 
 	add(entities.pierAnchor(x + 0.1875, y + 3.75));
 	add(entities.pierAnchor(x + 2.4375, y + 3.75));
@@ -2025,7 +2021,7 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 		add(entities.pierWake(x + 2.90625, y + 6.125));
 
 		}
-	}
+	};
 
 	pierBridge(14.40625, 83.375, true);
 	pierBridge(22.4375, 83.375, false);
@@ -2035,11 +2031,11 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	const grv1 = 55;
 	const grv2 = 55;
 	const	 grv3 = 2;
-	add(entities.tombstone1(grv1 + grv3*0, grv2));
-	add(entities.tombstone2(grv1 + grv3*1, grv2));
-	add(entities.tombstone3(grv1 + grv3*2, grv2));
-	add(entities.tombstone4(grv1 + grv3*3, grv2));
-	add(entities.tombstone5(grv1 + grv3*4, grv2));
+	add(entities.tombstone1(grv1 + grv3 * 0, grv2));
+	add(entities.tombstone2(grv1 + grv3 * 1, grv2));
+	add(entities.tombstone3(grv1 + grv3 * 2, grv2));
+	add(entities.tombstone4(grv1 + grv3 * 3, grv2));
+	add(entities.tombstone5(grv1 + grv3 * 4, grv2));
 
 	return map;
 }
