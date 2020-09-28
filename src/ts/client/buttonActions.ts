@@ -877,7 +877,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'paint-object': {
 								const palette = mockPaletteManager.addArray(sprites.wepmel2_screwdriver.palettes![0]);
-								batch.drawSprite(sprites.wepmel2_screwdriver.color, WHITE, palette, 2, 4);
+								batch.drawSprite(sprites.wepmel2_screwdriver.color, WHITE, palette, 2, 6);
 								break;
 							}
 							case 'move-object': {
