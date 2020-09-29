@@ -2304,6 +2304,8 @@ export const bowldrapis1 = collectable(n('bowldrapis1'), sprites.drinks_bowl_bee
 export const bowlevergrain1 = collectable(n('bowlevergrain1'), sprites.drinks2_bowl_everclear, 0, mixPickable(23, 45));
 export const bowllemonade2 = collectable(n('bowllemonade2'), sprites.drinks_bowl_lemonade2, 0, mixPickable(23, 45));
 
+export const bowlwater1 = collectable(n('bowlwater1'), sprites.drinks2_bowl_water, 0, mixPickable(23, 45));
+
 export const bowlmug1 = collectable(n('bowlmug1'), sprites.drinks_bowl_mug, 0, mixPickable(23, 45));
 export const bowllemonade1 = collectable(n('bowllemonade1'), sprites.drinks_bowl_lemonade, 0, mixPickable(23, 45));
 
@@ -3947,6 +3949,7 @@ export const alcohol = [
 	{ type: bowlbottle2.type, text: 'Bottle (brown)', textMobile: 'Bottle (brown)' },
 	{ type: bowlvodka1.type, text: 'Vodka', textMobile: 'Vodka' },
 	{ type: bowlevergrain1.type, text: '"Evergrain"', textMobile: '"Evergrain"' },
+	{ type: bowlwater1.type, text: 'Purified water', textMobile: '"Purified water' },
 	{ type: bowlpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: bowldrapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
 	{ type: bowlsparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
