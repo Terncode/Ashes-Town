@@ -124,6 +124,8 @@ export function createSaloonMap(world: World): ServerMap {
 		mapBowl(entities.lemonade1held(x, y),  entities.bowllemonade1.type);
 		mapBowl(entities.evergrain1(x, y),     entities.bowlevergrain1.type);
 
+		mapBowl(entities.water1(x, y),     entities.water1.type);
+
 		mapBowl(entities.beermug1(x, y),       entities.beermug1.type, true);
 		mapBowl(entities.beermug2(x, y),       entities.beermug2.type, true);
 		mapBowl(entities.beermug3(x, y),       entities.beermug3.type, true);
@@ -178,6 +180,9 @@ export function createSaloonMap(world: World): ServerMap {
 		mapBowl(entities.mug1Tall1(x, y),       	entities.mug1(x, y).type,           entities.bowlmug1.type);
 		mapBowl(entities.lemonade1Tall1(x, y),  	entities.lemonade1held(x, y).type,  entities.bowllemonade1.type);
 		mapBowl(entities.evergrain1Tall(x, y),  	entities.evergrain1(x, y).type,     entities.bowlevergrain1.type);
+
+		mapBowl(entities.water1Tall(x, y),   	entities.water1(x, y).type,       entities.water1.type, true);
+
 		mapBowl(entities.beermug1Tall1(x, y),   	entities.beermug1(x, y).type,       entities.beermug1.type, true);
 		mapBowl(entities.beermug2Tall1(x, y),   	entities.beermug2(x, y).type,       entities.beermug2.type, true);
 		mapBowl(entities.beermug3Tall1(x, y),   	entities.beermug3(x, y).type,       entities.beermug3.type, true);
