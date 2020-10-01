@@ -116,12 +116,17 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isSewers = mapType === MapType.Sewers;
 
 	const grassTiles = isCave ? sprites.caveTiles : isStable ? sprites.stableTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
-	const roadTiles = isWinter ? sprites.roadTiles : sprites.roadTiles;
-	const roadPalette = roadTiles.palettes[isWinter ? 1 : 0];
 	const grassPalette = grassTiles.palettes[isCave ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 3 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
+	const darkerGrassPaletteIndex = isAutumn ? 1 : 0;
+	const roadPaletteIndex = isAutumn ? 1 : 0;
+
+	const tiledfloorPaletteWhite = isAutumn ? 7 : 0;
+	const tiledfloorPaletteBlack = isAutumn ? 6 : 3;
+	const tiledfloorPaletteRed = isAutumn ? 4 : 1;
+	const tiledfloorPaletteBlue = isAutumn ? 5 : 2;
 
 	// indexes equal to TileTypeNumber values
 	return [
@@ -186,7 +191,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		// road
 		{ // 13
 			sprites: sprites.roadTiles.sprites,
-			palette: paletteManager.addArray(roadPalette),
+			palette: paletteManager.addArray(sprites.roadTiles.palettes[roadPaletteIndex]),
 		},
 		// concrete
 		{ // 14
@@ -206,7 +211,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		//grass2
 		{ // 17
 			sprites: sprites.grass2Tiles.sprites,
-			palette: paletteManager.addArray(sprites.grass2Tiles.palettes[0]),
+			palette: paletteManager.addArray((sprites.grass2Tiles.palettes[darkerGrassPaletteIndex]),),
 		},
 		{ // boat 18
 			sprites: sprites.waterTiles2.sprites,
@@ -214,19 +219,19 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		},
 		{ // tiledfloor 19
 			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[0]),
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteWhite]),
 		},
 		{ // tiledfloor red 20
 			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[1]),
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteRed]),
 		},
 		{ // tiledfloor blue 21
 			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[2]),
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteBlue]),
 		},
 		{ // tiledfloor black 22
 			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[3]),
+			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteBlack]),
 		},
 		{ // asphalt 23
 			sprites: sprites.asphaltTiles.sprites,

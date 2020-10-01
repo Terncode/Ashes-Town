@@ -1178,11 +1178,11 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
 		{ name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, alts: [] },
 		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
-		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: [] },
-		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-winter.png'] },
+		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png'] },
+		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png'] },
 		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
 		{ name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
-		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, alts: ['tiled-floor-red.png', 'tiled-floor-blue.png', 'tiled-floor-black.png'] },
+		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, alts: ['tiled-floor-red.png', 'tiled-floor-blue.png', 'tiled-floor-black.png', 'tiled-floor-red-autumn.png', 'tiled-floor-blue-autumn.png', 'tiled-floor-black-autumn.png', 'tiled-floor-white-autumn.png'] },
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
 			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png', 'dirt-water-1-cave.png', 'dirt-water-1-stable.png']
