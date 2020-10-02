@@ -161,7 +161,7 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x96c3bdff;
 		case TileType.Grass:
 			if (season === Season.Autumn) {
-				return 0xddcf71ff;
+				return 0xc0a58aff;
 			} else if (season === Season.Winter) {
 				return 0xe1ebf8ff;
 			} else {
