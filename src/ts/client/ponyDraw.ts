@@ -273,6 +273,8 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(28, 0, [0x553617ff, 0x232323ff, 0x868585ff]), //wood rifle
 		set(29, 0, [0x774a47ff, 0x625f68ff, 0x7a6769ff, 0x414040ff]), //wood rifle2
 		set(30, 0, [0x693a35ff, 0x1d1b1bff, 0x535050ff, 0x636262ff]), //sniper rifle
+		set(31, 0, [0x693a35ff, 0x3f3f3fff, 0x3b4443ff, 0x424347ff]), //ppsh
+		set(32, 0, [0x53301fff, 0x322b23ff, 0x454442ff, 0x2f2f31ff, 0x2f3033ff]), //vampyr rifle
 	];
 }
 
@@ -284,7 +286,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2, 2, 2];
+const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2, 2, 2, 1];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -614,7 +616,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	const maskType = info.masks ? info.masks.type : -1;
 	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
-	const hoodieMask = maskType === 17;
+	const hoodieMask = maskType === 17 || 19;
 	const useOtherDrawMethod = hasGun || hoodieMask;
 
 	if (!useOtherDrawMethod) {
