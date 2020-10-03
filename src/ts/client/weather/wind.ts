@@ -1,0 +1,250 @@
+import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common/interfaces';
+import { pushUniq, removeItem } from '../../common/utils';
+import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
+import { clamp, random, sample } from '../../lodash';
+import { PonyTownGame } from '../game';
+
+interface EntityLife {
+	entity: Entity;
+	speed: number;
+}
+
+export class Wind {
+	private readonly TRANSITION_TIME = 0.001;
+	private readonly MAX_ENTITIES_IN_REGION = 3;
+	private readonly MIN_ENTITIES_IN_REGION = 1;
+	private readonly REGION_SAFE_OFFSET = 0.05;
+	private readonly MIN_SPEED = 0.004;
+	private readonly MAX_SPEED = 0.0025;
+	private speed = random(this.MIN_SPEED, this.MAX_SPEED);
+	private maxEntitiesInRegion = random(this.MIN_ENTITIES_IN_REGION, this.MAX_ENTITIES_IN_REGION);
+
+	private direction = 0;
+	private leavesMap = new Map<Region, EntityLife[]>();
+	private leafTransition = 0;
+	private nextIntensity = 0;
+	private nextRotation = 0;
+	private nextSpeed = 0;
+
+	constructor(private game: PonyTownGame, private airborneEntities: CreateEntityMethod[]) {
+		this.getNewMaxEntititesInRegion();
+		this.getNewDirection();
+	}
+
+	create() {
+		this.leafTransition = 100;
+	}
+
+	update(delta: number, canDoTransition: boolean) {
+		const multiplayer = delta * this.TRANSITION_TIME;
+		if (canDoTransition) {
+			this.leafTransition += multiplayer;
+		} else if (this.leafTransition === 0) {
+			/* do nothing */
+		} else {
+			this.leafTransition -= multiplayer;
+		}
+		this.leafTransition = clamp(this.leafTransition, 0, 100);
+
+		if (this.weatherDetails !== WeatherDetails.None && this.transition !== 0) {
+			delta = clamp(delta, 0, 50);
+			this.nextIntensity += delta;
+			this.nextRotation += delta;
+			this.nextSpeed += delta;
+
+			if (this.nextIntensity > random(50000, 100000)) {
+				this.nextIntensity = 0;
+				this.getNewMaxEntititesInRegion();
+			}
+			if (this.nextRotation > random(100, 200)) {
+				this.nextRotation = 0;
+				this.getNewDirection();
+			}
+			if (this.nextSpeed > random(5000, 1000)) {
+				this.nextSpeed = 0;
+				this.getNewSpeed();
+			}
+
+			this.updateLeaves(delta);
+
+		} else if (this.leavesMap.size) {
+			this.leavesMap.forEach((entities, region) => {
+				for (const entity of entities) {
+					this.removeEntity(entity, region);
+				}
+			});
+		}
+	}
+
+	updateLeaves(delta: number) {
+		const speed = delta * this.speed;
+		const { speedX, speedY } = this.calculateSpeed();
+
+		let existingRegions = this.game.map.regions.filter(r => r) as Region[];
+		const missingRegions: Region[] = [...existingRegions];
+		this.leavesMap.forEach((entities, region) => {
+			for (const entity of entities) {
+				entity.entity.x += ((speedX * speed) * entity.speed);
+				entity.entity.y += ((speedY * speed) * entity.speed);
+			}
+			removeItem(missingRegions, region);
+			if (!existingRegions.includes(region)) {
+				this.leavesMap.delete(region);
+				for (const entity of entities) {
+					this.removeEntity(entity, region);
+				}
+			} else {
+				const { xMax, xMin, yMax, yMin } = getRegionBoundsCords(region);
+				const updateEntities: EntityLife[] = [];
+				for (const entity of entities) {
+					if (entity.entity.x > xMax || entity.entity.y > yMax ||
+						entity.entity.x < xMin || entity.entity.y < yMin ) {
+						updateEntities.push(entity);
+					}
+				}
+				for (const entity of updateEntities) {
+					this.updateRegion(entity, region);
+				}
+			}
+		});
+
+		if (this.transition === 100) {
+			for (const region of missingRegions) {
+				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
+				for (let i = 0; i  < this.maxEntitiesInRegion; i++) {
+					let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
+					let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
+
+					const entity = sample(this.airborneEntities)!(x, y);
+					const entityLife: EntityLife = { entity, speed: random(0.9, 1.1) };
+					this.addEntity(entityLife, region);
+				}
+			}
+		}
+
+		if (this.transition < 50) {
+			const region = sample(existingRegions);
+			if (!region)
+				return;
+			const entities = this.leavesMap.get(region) || [];
+			const entity = sample(entities);
+			if (!entity)
+				return;
+			this.removeEntity(entity, region);
+			return;
+		}
+
+		const maxEntitiesInRegion = this.maxEntitiesInRegion * (this.transition / 100);
+		if (this.direction > 45 && this.direction < 135) {
+			const left = Math.min.apply(null, existingRegions.map(r => r.x));
+			existingRegions = existingRegions.filter(r => r.x === left);
+
+		} else if (this.direction > 135 && this.direction < 225) {
+			const bottom = Math.max.apply(null, existingRegions.map(r => r.y));
+			existingRegions = existingRegions.filter(r => r.y === bottom);
+
+		} else if (this.direction > 225 && this.direction < 315)  {
+			const right = Math.max.apply(null, existingRegions.map(r => r.x));
+			existingRegions = existingRegions.filter(r => r.x === right);
+		} else {
+			const top = Math.min.apply(null, existingRegions.map(r => r.y));
+			existingRegions = existingRegions.filter(r => r.y === top);
+		}
+
+		const region = sample(existingRegions);
+		if (region) {
+			const entities = this.leavesMap.get(region) || [];
+			if (entities.length < maxEntitiesInRegion) {
+				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
+				let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
+				let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
+				const entity = sample(this.airborneEntities)!(x, y);
+				const entityLife: EntityLife = { entity, speed: random(0.9, 1.1) };
+				this.addEntity(entityLife, region);
+			}
+
+		}
+	}
+
+	private get weatherDetails() {
+		return this.game.settings.browser.weatherDetails;
+	}
+	private addEntity(entity: EntityLife, region: Region) {
+		const entities = this.leavesMap.get(region) || [];
+		if (!entities.includes(entity)) {
+			pushUniq(entities, entity);
+			addEntity(this.game.map, entity.entity);
+			this.leavesMap.set(region, entities);
+		}
+	}
+	private removeEntity(entity: EntityLife, region: Region) {
+		const entities = this.leavesMap.get(region) || [];
+		removeItem(entities, entity);
+		this.leavesMap.set(region, entities);
+		removeEntity(this.game.map, entity.entity);
+		if (!entities.length) {
+			this.leavesMap.delete(region);
+		}
+	}
+	private updateRegion(entity: EntityLife, region: Region) {
+		const newRegion = getRegionGlobal(this.game.map, entity.entity.x, entity.entity.y);
+		if (newRegion === region) {
+			return region;
+		}
+		if (newRegion) {
+			const entities = this.leavesMap.get(region) || [];
+			removeItem(entities, entity);
+			removeEntityFromRegion(region, entity.entity, this.game.map);
+			this.leavesMap.set(region, entities);
+
+			const newEntities = this.leavesMap.get(newRegion) || [];
+			pushUniq(newEntities, entity);
+			addEntityToRegion(newRegion, entity.entity, this.game.map);
+			this.leavesMap.set(newRegion, newEntities);
+		} else {
+			this.removeEntity(entity, region);
+		}
+		return region;
+	}
+
+	private getNewMaxEntititesInRegion() {
+		const entitiesCount = random(this.MIN_ENTITIES_IN_REGION, this.MAX_ENTITIES_IN_REGION);
+		this.maxEntitiesInRegion = entitiesCount;
+	}
+	private getNewDirection() {
+		this.setDirection(random(this.direction - 10, this.direction + 10));
+	}
+	private getNewSpeed() {
+		const counter = this.MIN_SPEED * 0.1;
+		const ran = random(this.speed - counter, this.speed + counter, true);
+		this.speed = clamp(ran, this.MIN_SPEED, this.MAX_SPEED);
+	}
+	private calculateSpeed() {
+		let direction = this.direction;
+		let speedX = 0;
+		let speedY = 0;
+		if (direction < 90) {
+			speedX = direction / 90;
+			speedY = 1 - (direction / 90);
+		} else if (direction < 180) {
+			direction = direction - 90;
+			speedX = 1 - (direction / 90);
+			speedY = -(direction / 90);
+		} else if (direction < 270) {
+			direction = direction - 180;
+			speedX = -(direction / 90);
+			speedY = -(1 - (direction / 90));
+		} else {
+			direction = direction - 270;
+			speedX = -(1 - direction / 90);
+			speedY = direction / 90;
+		}
+		return { speedX, speedY };
+	}
+	private setDirection(direction: number) {
+		this.direction = Math.abs(direction % 360);
+	}
+	get transition() {
+		return this.leafTransition;
+	}
+}

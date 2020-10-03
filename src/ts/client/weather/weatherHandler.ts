@@ -7,12 +7,14 @@ import { RadStormHandler } from './radStormHandler';
 import { FlashHandler } from './flashHandler';
 import { LightData } from '../../common/timeUtils';
 import * as entities from '../../common/entities';
+import { Wind } from './Wind';
 
 export const WEATHER_ENTITIES = [
 	entities.rain.type,
 	entities.raindrop.type,
 	entities.fog.type,
 	entities.cloud.type,
+	entities.canada.type,
 ];
 
 export class WeatherHandler {
@@ -24,20 +26,23 @@ export class WeatherHandler {
 	private rainHandler: RainHandler;
 	private radStormHandler: RadStormHandler;
 	private flashHandler: FlashHandler;
+	private leafWind: Wind;
 
 	constructor(private game: PonyTownGame) {
 		this.lightHandler = new LightHandler(game);
 		this.flashHandler = new FlashHandler(game, this.lightHandler);
 		this.rainHandler = new RainHandler(game, this.lightHandler);
 		this.radStormHandler = new RadStormHandler(game, this.lightHandler, this.flashHandler);
+		this.leafWind = new Wind(game, [entities.canada]);
 
 		this.weather = game.map.state.weather;
 		this.indoor = this.isIndoor(game.map.type);
 	}
-	tick(delta: number) {
+	tick (delta: number) {
 		if (!this.indoor) {
 			this.rainHandler.update(delta, this.canDoTransition(Weather.Rain));
 			this.radStormHandler.update(delta, this.canDoTransition(Weather.RadStorm));
+			this.leafWind.update(delta, this.canDoTransition(Weather.AutumnWind));
 			this.flashHandler.update(delta);
 		}
 		if (!this.isWeatherInProgress) {
@@ -63,11 +68,14 @@ export class WeatherHandler {
 			if (!indoor) {
 				switch (this.mapWeather) {
 					case Weather.Rain:
-						this.rainHandler.create();
-						break;
+							this.rainHandler.create();
+							break;
 						case Weather.RadStorm:
-						this.radStormHandler.create();
-						break;
+							this.radStormHandler.create();
+							break;
+						case Weather.AutumnWind:
+							this.leafWind.create();
+							break;
 					default:
 					break;
 				}
@@ -110,10 +118,13 @@ export class WeatherHandler {
 		if (this.weather !== weather) return false;
 		switch (weather) {
 			case Weather.RadStorm:
-				if (this.rainHandler.transition !== 0) return false;
+				if (this.rainHandler.transition !== 0 || this.leafWind.transition !== 0) return false;
 				return true;
 			case Weather.Rain:
-				if (this.radStormHandler.transition !== 0) return false;
+				if (this.radStormHandler.transition !== 0 || this.leafWind.transition !== 0) return false;
+				return true;
+			case Weather.AutumnWind:
+				if (this.rainHandler.transition !== 0 || this.radStormHandler.transition !== 0) return false;
 				return true;
 			default:
 				return false;
@@ -123,6 +134,7 @@ export class WeatherHandler {
 		if (this.weather !== Weather.None) return true;
 		if (this.rainHandler.transition !== 0) return true;
 		if (this.radStormHandler.transition !== 0) return true;
+		if (this.leafWind.transition !== 0) return true;
 		return false;
 	}
 	private get mapWeather() {
@@ -131,5 +143,4 @@ export class WeatherHandler {
 	private get mapType() {
 		return this.game.map.type;
 	}
-
 }

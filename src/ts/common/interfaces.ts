@@ -33,6 +33,7 @@ export const enum Weather {
 	None,
 	Rain,
 	RadStorm,
+	AutumnWind,
 }
 
 
