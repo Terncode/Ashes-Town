@@ -333,7 +333,7 @@ function doRelativeToRegion(
 	}
 }
 
-function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
+export function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
 	region.entities.push(entity);
 
 	if (canCollideWith(entity)) {
@@ -348,7 +348,7 @@ function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
 
 }
 
-function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
+export function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
 	const removed = removeItemFast(region.entities, entity);
 
 	if (removed && canCollideWith(entity)) {
