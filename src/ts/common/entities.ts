@@ -6462,6 +6462,20 @@ export const tombstone4 = doodad(n('tombstone4'), sprites.tombstone_4, 6, 36, 0,
 export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0,
 	mixColliderRect(-24, -5, 50, 10));
 
+	export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
+
+
+	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp4 = doodad(n('tiletransp4'), sprites.testlands_tiletransp4, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp5 = doodad(n('tiletransp5'), sprites.testlands_tiletransp5, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp6 = doodad(n('tiletransp6'), sprites.testlands_tiletransp6, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp7 = doodad(n('tiletransp7'), sprites.testlands_tiletransp7, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp8 = doodad(n('tiletransp8'), sprites.testlands_tiletransp8, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp9 = doodad(n('tiletransp9'), sprites.testlands_tiletransp9, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+	//export const tiletransp10 = doodad(n('tiletransp10'), sprites.testlands_tiletransp10, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 
