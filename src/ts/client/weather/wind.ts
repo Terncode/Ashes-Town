@@ -10,7 +10,7 @@ interface EntityLife {
 }
 
 export class Wind {
-	private readonly TRANSITION_TIME = 0.001;
+	private readonly TRANSITION_TIME = 0.005;
 	private readonly MAX_ENTITIES_IN_REGION = 3;
 	private readonly MIN_ENTITIES_IN_REGION = 1;
 	private readonly REGION_SAFE_OFFSET = 0.05;
