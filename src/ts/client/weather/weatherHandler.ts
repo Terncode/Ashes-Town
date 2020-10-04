@@ -7,7 +7,7 @@ import { RadStormHandler } from './radStormHandler';
 import { FlashHandler } from './flashHandler';
 import { LightData } from '../../common/timeUtils';
 import * as entities from '../../common/entities';
-import { Wind } from './Wind';
+import { Wind } from '../../client/weather/wind';
 
 export const WEATHER_ENTITIES = [
 	entities.rain.type,
