@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
-import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
+import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
 import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	caveElevator, cargo, cargoH, house3, house4, house5, house6, tent3, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -32,7 +32,7 @@ import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 
-const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copyMain.json'), 'utf8'));
+const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
 
 function createCookieTable(x: number, y: number) {
@@ -285,9 +285,15 @@ function CHEATER(_: any, client: IClient) {
 }
 
 const addCHEATER = (x: number, y: number) => {
-	add(createSign(x, y, 'MONEY MACHINE GO BRRRRRRRRRR	', CHEATER, entities.signDonate));
+	add(createSign(x, y, 'MONEY MACHINE GO BRRRRRRRRRR', CHEATER, entities.signDonate));
 };
 addCHEATER(45, 27);
+
+const tradesign = (x: number, y: number) => {
+	add(createSign(x, y, 'Trader', tradeInteract, entities.signDonate));
+};
+tradesign(43, 27);
+
 
 // function donateCaps(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.caps) {
@@ -467,17 +473,17 @@ if (DEVELOPMENT) {
 	add(entities.bed3Right(89, 47));
 	add(entities.bed3Up(85, 47));
 
-	add(entities.tenttop(70, 46));
-	add(entities.tentbottom(67.8125, 43.917));
+	add(entities.tenttop(70, 27));
+	add(entities.tentbottom(67.8125, 24.917));
 
 	//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
 
-	add(entities.testobject1(72, 33));
-	add(entities.testobject2(73.5, 33));
-	add(entities.testobject3(75, 33));
-	add(entities.testobject4(76.5, 33));
-	add(entities.testobject5(78, 33));
-	add(entities.testobject6(79.5, 33));
+	add(entities.testobject1(73, 33));
+	add(entities.testobject2(75, 33));
+	add(entities.testobject3(77, 33));
+	add(entities.testobject4(79, 33));
+	add(entities.testobject5(81, 33));
+	add(entities.testobject6(83, 33));
 
 	add(entities.lighttest1(72, 37));
 	add(entities.lighttest2(75, 37));
@@ -490,35 +496,6 @@ if (DEVELOPMENT) {
 
 }
 
-add(entities.caveSW (61, 17));
-//Overmare
-
-const addNPCTrader = (x: number, y: number) => {
-	const entity = add(createSign(x, y, 'Trader', CHEATER, entities.npcShopkeeper));
-	//const entity = add(entities.npcShopkeeper(x, y));
-	let delay = 5;
-	entity.interact = tradeInteract;
-
-	entity.serverUpdate = delta => {
-		delay -= delta;
-
-		if (delay < 0) {
-			const rand = Math.random();
-
-			if (rand < 0.1) {
-				sayToAll(entity, 'Khajit has wares, if you have coin.', 'Khajit has wares, if you have coin.', MessageType.System, {});
-				delay = random(2, 4, true);
-			} else if (rand < 0.2) {
-				sayToAll(entity, 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', 'Give me twenty dollars\ngive me twenty dollars,\ngive me twenty dollars!\n🎵', MessageType.System, {});
-				delay = random(2, 4, true);
-			} else {
-				delay = random(1, 3, true);
-			}
-		}
-	};
-};
-addNPCTrader(39.84375, 25.25);
-add(entities.bench1 (39.75, 26));
 
 	if (isAutumn) {
 
@@ -768,7 +745,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	map.spawnArea = rect(55, 22, 3, 3);
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
-	map.spawns.set('cave', rect(75.5, 27, 2, 2));
 	map.spawns.set('mischouseinterior2exit', rect(50.5, 66.75, 2, 1));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
@@ -823,258 +799,9 @@ export function createCopyMainMap(world: World): ServerMap {
 		addEntities(entities.tree(x, y, variant, web, spider && !isWinter));
 	}
 
-	function cliffNE(x: number, y: number) {
-		add(entities.cliffTopNE(x + 0.5, y));
-		lockTiles(map, x - 1, y - 1, 3, 3);
-	}
-
-	const cliffDecals = [entities.cliffDecal1, entities.cliffDecal3, entities.cliffDecal2];
-
-	function cracksS(x: number, y: number) {
-		const code = (Math.random() * 1000) % 64;
-		const index1 = code & 0b11;
-		const index2 = (code >> 2) & 0b11;
-		const index3 = (code >> 4) & 0b11;
-		index1 && index1 !== 3 && add(cliffDecals[index1 - 1](x + 0.5, y - 1)); // no decal 2 here
-		index2 && add(cliffDecals[index2 - 1](x + 0.5, y));
-		index3 && add(cliffDecals[index3 - 1](x + 0.5, y + 1));
-	}
-
-	function cracksSLeft(x: number, y: number) {
-		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalL(x + 0.5, y - 1));
-		(code & 0b10) && add(entities.cliffDecalL(x + 0.5, y));
-	}
-
-	function cracksSRight(x: number, y: number) {
-		const code = (Math.random() * 1000) % 4;
-		(code & 0b01) && add(entities.cliffDecalR(x + 0.5, y - 1));
-		(code & 0b10) && add(entities.cliffDecalR(x + 0.5, y));
-	}
-
-	function cliffSW(x: number, y: number) {
-		add(entities.cliffSW(x + 0.5, y - 2));
-		lockTiles(map, x - 1, y - 4, 3, 7);
-		cracksSLeft(x, y);
-	}
-
-	function cliffSE(x: number, y: number) {
-		add(entities.cliffSE(x + 0.5, y - 2));
-		lockTiles(map, x - 1, y - 3, 3, 6);
-		cracksSRight(x, y);
-	}
-
-	function cliffS(x: number, y: number) {
-		add(entities.cliffS2(x + 0.5, y - 1));
-		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
-	}
-
-	function cliffSStart(x: number, y: number) {
-		add(entities.cliffS1(x + 0.5, y - 1));
-		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
-	}
-
-	function cliffSEnd(x: number, y: number) {
-		add(entities.cliffS3(x + 0.5, y - 1));
-		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
-	}
-
-	function cliffS1(x: number, y: number) {
-		add(entities.cliffSb(x + 0.5, y - 1));
-		lockTiles(map, x, y - 2, 1, 5);
-		cracksS(x, y);
-	}
-
-	function cliffS1Entrance(x: number, y: number) {
-		add(entities.cliffSbEntrance(x + 0.5, y - 1));
-		lockTiles(map, x, y - 2, 1, 5);
-	}
-
-	function cliffRightWithTrimNoEdge(x: number, y: number, h: number) {
-		cliffRight(x, y, h);
-		cliffTrimRight(x + 1, y, h, false);
-	}
-
-	function cliffRightWithTrim(x: number, y: number, h: number) {
-		cliffRight(x, y - 3, h - 3);
-		cliffTrimRight(x + 1, y, h);
-	}
-
-	function cliffLeftWithTrim(x: number, y: number, h: number) {
-		cliffLeft(x, y - 3, h - 3);
-		cliffTrimLeft(x, y, h);
-	}
-
-	function cliffLeft(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.cliffTopW(x + 0.5, y - i));
-			lockTiles(map, x, y - i - 1, 2, 3);
-		}
-	}
-
-	function cliffRight(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.cliffTopE(x + 0.5, y - i));
-			lockTiles(map, x - 1, y - i - 1, 2, 3);
-		}
-	}
-
-	function cliffTrimLeft(x: number, y: number, h: number) {
-		add(entities.cliffBotTrimLeft(x - 0.5, y));
-
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.cliffMidTrimLeft(x - 0.5, y - 1 - i));
-		}
-
-		add(entities.cliffTopTrimLeft(x - 0.5, y - h + 1));
-	}
-
-	function cliffTrimRight(x: number, y: number, h: number, botTrim = true) {
-		if (botTrim) {
-			add(entities.cliffBotTrimRight(x + 0.5, y));
-		} else {
-			add(entities.cliffMidTrimRight(x + 0.5, y));
-		}
-
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.cliffMidTrimRight(x + 0.5, y - 1 - i));
-		}
-
-		if (h > 1) {
-			add(entities.cliffTopTrimRight(x + 0.5, y - h + 1));
-		}
-	}
-
-	function cliffSSection(x: number, y: number, w: number) {
-		cliffSStart(x, y);
-
-		for (let i = 1; i < (w - 1); i++) {
-			cliffS(x + i, y);
-		}
-
-		cliffSEnd(x + w - 1, y);
-	}
-
-	function cliffSESection(x: number, y: number, w: number) {
-		for (let i = 0; i < w; i++) {
-			cliffSE(x + i, y - i);
-		}
-	}
-
-	function cliffSWSection(x: number, y: number, w: number) {
-		for (let i = 0; i < w; i++) {
-			cliffSW(x + i, y + i);
-		}
-	}
-
-
-	// harbor ramp
-	cliffSESection(30, 45, 2);
-	cliffRightWithTrim(31, 44, 5);
-	cliffSESection(32, 41, 1);
-	cliffRightWithTrim(32, 41, 4);
-	cliffSESection(33, 39, 2);
-	cliffRightWithTrim(34, 38, 5);
-	cliffNE(34, 33);
-	// no path spot
-	cliffRightWithTrimNoEdge(33, 32, 6);
-	cliffSE(34, 28);
-	cliffRightWithTrim(34, 28, 5);
-	cliffSESection(35, 25, 2);
-	cliffS1(37, 23);
-	cliffSE(38, 23);
-	cliffRightWithTrim(38, 23, 4);
-	cliffSESection(39, 21, 2);
-	cliffRightWithTrim(40, 20, 4);
-	cliffSESection(41, 18, 1);
-	cliffS1(42, 17);
-	cliffSE(43, 17);
-	// corner
-	cliffSSection(44, 16, 2);
-	cliffSE(46, 16);
-	cliffS1(47, 15);
-	cliffSW(48, 16);
-	cliffSSection(49, 16, 2);
-	cliffSESection(51, 16, 2);
-	// end corner
-	cliffSSection(53, 14, 3);
-	cliffSW(56, 15);
-	cliffSSection(57, 15, 2);
-	cliffSE(59, 15);
-	cliffSSection(60, 14, 3);
-	cliffSWSection(63, 15, 2);
-	cliffS1(65, 16);
-	cliffSW(66, 17);
-	cliffLeftWithTrim(67, 19, 4);
-	cliffSW(67, 19);
-	cliffLeftWithTrim(68, 23, 6);
-	cliffSW(68, 23);
-	cliffLeftWithTrim(69, 25, 4);
-	cliffSW(69, 25);
-	cliffSSection(70, 25, 4);
-	cliffSE(74, 25);
-
-	// mine entrance
-	cliffS1Entrance(75, 24);
-	cliffS1Entrance(76, 24);
-	cliffS1Entrance(77, 24);
-
-	cliffSW(78, 25);
-	cliffS1(79, 25);
-	cliffSW(80, 26);
-	cliffSSection(81, 26, 3);
-	cliffSE(84, 26);
-	cliffSSection(85, 25, 2);
-	cliffSE(87, 25);
-	cliffRightWithTrim(87, 25, 5);
-	cliffNE(87, 20);
-	cliffNE(86, 19);
-	cliffRightWithTrimNoEdge(85, 18, 1);
-	cliffNE(85, 17);
-	cliffRightWithTrimNoEdge(84, 16, 3);
-	cliffSESection(85, 15, 2);
-	cliffS1(87, 13);
-	cliffSW(88, 14);
-	cliffSSection(89, 14, 2);
-	cliffSE(91, 14);
-	cliffRightWithTrim(91, 14, 6);
-	// river ramp
-	cliffLeftWithTrim(96, 14, 6);
-	cliffSW(96, 14);
-	cliffSSection(97, 14, 3);
-	cliffSE(100, 14);
-	cliffSSection(101, 13, 3);
-	cliffSE(104, 13);
-	cliffRightWithTrim(104, 13, 5);
-	cliffSESection(105, 10, 1);
-	cliffRightWithTrim(105, 10, 5);
-	cliffSESection(106, 7, 1);
-	cliffS1(107, 6);
-	cliffSE(108, 6);
-	cliffRightWithTrim(108, 6, 4);
-	cliffSESection(109, 4, 2);
-	cliffRightWithTrim(110, 3, 4);
-
-
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
 
-	// orchard / mine entrance
-	const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
-	// const mineClosed = add(entities.mineClosed(76.5, 23.08));
-	// setEntityName(mineClosed, 'Mine Closed');
-
-	if (true) {
-		add(entities.collider1x1(74.50, 25.17));
-		add(entities.collider1x1(77.50, 25.21));
-		mineEntrance.interact = (_, client) => goToMap(world, client, 'cave');
-		add(entities.triggerHouseDoor(76.50, 25.88)).trigger = (_, client) => goToMap(world, client, 'cave');
-		add(entities.mineRailsFadeUp(76.5, 25));
-		add(entities.mineCart(74, 28));
-	}
 
 		function fence1a(x: number, y: number) {
 		add(entities.woodenfence1(x, y));
@@ -1124,13 +851,14 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.tree5Stump(78.53, 30.04));
 
-
-	add(entities.barrel(64, 41));
-	add(entities.barrelTall(64, 41));
-	add(entities.barrel1blue(65.25, 41));
-	add(entities.barrel1khakiTall(65.25, 41));
-	add(entities.barrelburied1(66.5, 41));
-	add(entities.barrelburied2(67.75, 41));
+const wewew1 = 56;
+const wewew2 = 7;
+	add(entities.barrel(64 + wewew1, 41 + wewew2));
+	add(entities.barrelTall(64 + wewew1, 41 + wewew2));
+	add(entities.barrel1blue(65.25 + wewew1, 41 + wewew2));
+	add(entities.barrel1khakiTall(65.25 + wewew1, 41 + wewew2));
+	add(entities.barrelburied1(66.5 + wewew1, 41 + wewew2));
+	add(entities.barrelburied2(67.75 + wewew1, 41 + wewew2));
 
 	//add(entities.aaaaaaaaaaa(, 46));
 
@@ -1411,8 +1139,6 @@ add(entities.terminal2wall(61, 39));
 
 	add(entities.kuler(19, 59));
 
-	add(entities.katushka(22, 63));
-
 	tent1brownshort(19, 15, world, map);
 
 
@@ -1428,9 +1154,6 @@ add(entities.terminal2wall(61, 39));
 	};
 	lamppostLeft(26, 60);
 	lamppostRight(30, 60);
-
-	add(entities.hotdogStand1(22, 69));
-	add(entities.hotdogStand2(22, 69));
 
 	//housing
 	add(entities.mmWallMiddle1(126.09375, 152.95833333333334));
@@ -1487,28 +1210,18 @@ add(entities.terminal2wall(61, 39));
 	add(entities.woodpikes(52, 33));
 	add(entities.woodpikes(55.28125, 33));
 	add(entities.woodpikes(58.5625, 33));
-	add(entities.mmWallLeft(55.46875, 31.5));
-	add(entities.mmWallMiddle1(56.84375, 31.5));
-	add(entities.mmWallMiddle1(58.25, 31.5));
-	add(entities.mmWallMiddle1(59.65625, 31.5));
-	add(entities.mmWallRight(61.0625, 31.5));
-	add(entities.mmRoofLeft(54.59375, 32.0416666666667));
-	add(entities.mmRoofMiddle(55.78125, 32.0416666666667));
-	add(entities.mmRoofMiddle(58.03125, 32.0416666666667));
-	add(entities.mmRoofRight(60.34375, 32.0416666666667));
-	add(entities.mmTruba(60.28125, 32.7083333333333));
 	add(entities.mmPillar1(55.125, 27.5));
 	add(entities.mmPillar1(55.125, 31));
 
-
-	add(entities.window1(56, 75));
-	add(entities.window2a(58, 75));
-	add(entities.window3a(60, 75));
-	add(entities.window4a(62, 75));
-	add(entities.window5a(64, 75));
-	add(entities.window6a(66, 75));
-	add(entities.window7a(68, 75));
-	add(entities.window8broken(70, 75));
+const wewew3 = 61;
+	add(entities.window1(56 + wewew3, 75));
+	add(entities.window2a(58 + wewew3, 75));
+	add(entities.window3a(60 + wewew3, 75));
+	add(entities.window4a(62 + wewew3, 75));
+	add(entities.window5a(64 + wewew3, 75));
+	add(entities.window6a(66 + wewew3, 75));
+	add(entities.window7a(68 + wewew3, 75));
+	add(entities.window8broken(70 + wewew3, 75));
 
 	add(entities.benchtableTable(108, 70));
 	add(entities.benchtableTableSmaller(108, 72));
@@ -1587,8 +1300,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.barrel2khaki(22, 76));
 	add(entities.barrel2yellow(24, 76));
 
-	tent3(32, 66, world, map);
-
 	add(entities.buildingCafe(43, 66));
 	add(entities.buildingCafeNaves(43, 66.25));
 	add(entities.buildingCafeMenu(47, 68));
@@ -1609,7 +1320,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.pipebomb (41, 70)).interact = give(entities.pipebomb.type);
 	add(entities.spear (38, 71.5)).interact = give(entities.spear.type);
 
-	add(entities.stablelamp(48, 80));
+	add(entities.stablelamp(45.25, 80));
 
 	add(entities.pistol9mm(99, 48)).interact = give(entities.pistol9mm.type);
 	add(entities.smg9mm(100, 48)).interact = give(entities.smg9mm.type);
@@ -1698,11 +1409,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			n: [toSpawn, toTownCenter, toHarbor, toMines],
 			w: [undefined, toPineForest],
 			e: [toForest, undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(54.91, 7.92, {
-			w: [toHarbor, toPineForest],
-			e: [toBridge, toMines, toLake],
 		}));
 
 		addEntities(createDirectionSign(90.17, 5.35, {
@@ -2036,6 +1742,28 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 	add(entities.tombstone3(grv1 + grv3 * 2, grv2));
 	add(entities.tombstone4(grv1 + grv3 * 3, grv2));
 	add(entities.tombstone5(grv1 + grv3 * 4, grv2));
+
+//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
+//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
+//	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
+//	placeInRow(42, 11, 10, 1, entities.tiletransp7, world, map);
+//	placeInRow(42, 12, 10, 1, entities.tiletransp6, world, map);
+//	placeInRow(42, 13, 10, 1, entities.tiletransp5, world, map);
+//	placeInRow(42, 14, 10, 1, entities.tiletransp4, world, map);
+//	placeInRow(42, 15, 10, 1, entities.tiletransp3, world, map);
+//	placeInRow(42, 16, 10, 1, entities.tiletransp2, world, map);
+//	placeInRow(42, 17, 10, 1, entities.tiletransp1, world, map);
+
+//	placeInColumn(54, 8, 10, 1, entities.tiletransp10, world, map);
+//	placeInColumn(55, 8, 10, 1, entities.tiletransp9, world, map);
+//	placeInColumn(56, 8, 10, 1, entities.tiletransp8, world, map);
+//	placeInColumn(57, 8, 10, 1, entities.tiletransp7, world, map);
+//	placeInColumn(58, 8, 10, 1, entities.tiletransp6, world, map);
+//	placeInColumn(59, 8, 10, 1, entities.tiletransp5, world, map);
+//	placeInColumn(60, 8, 10, 1, entities.tiletransp4, world, map);
+//	placeInColumn(61, 8, 10, 1, entities.tiletransp3, world, map);
+//	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
+//	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
 
 	return map;
 }
