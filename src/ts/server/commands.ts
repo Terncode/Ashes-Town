@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
@@ -709,10 +709,16 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				throw new UserError('invalid season');
 			} else {
 				world.setSeason(season, holiday === undefined ? world.holiday : holiday);
+				const weatherControler = world.controllers.find( c => c instanceof WeatherController) as WeatherController;
+				if (weatherControler) weatherControler.setRandomWeather();
 			}
 		}),
-		command(['globalweather'], '/globalweather <none | rain | radstorm> - set global weather', 'admin', ({ }, _, message) => {
+		command(['globalweather'], '/globalweather <none | rain | radstorm> - set global weather', 'admin', ({ world }, _, message) => {
 			const weather = parseWeather(message);
+			if (world.season === Season.Autumn && weather !== Weather.AutumnWind) {
+				throw new UserError('This weather cannot only be set in autumn');
+			}
+
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
 			} else {
