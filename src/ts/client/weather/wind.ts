@@ -23,16 +23,32 @@ export class Wind {
 	private leavesMap = new Map<Region, EntityLife[]>();
 	private leafTransition = 0;
 	private nextIntensity = 0;
-	private nextRotation = 0;
 	private nextSpeed = 0;
+	private regionCheckRate = 1;
+	private nextRegionCheck = 0;
 
 	constructor(private game: PonyTownGame, private airborneEntities: CreateEntityMethod[]) {
-		this.getNewMaxEntititesInRegion();
-		this.getNewDirection();
+		this.getNewMaxEntitiesInRegion();
+		this.setDirection(random(0, 360));
 	}
 
 	create() {
+		this.getNewMaxEntitiesInRegion();
+		this.setDirection(random(0, 360));
 		this.leafTransition = 100;
+		this.removeAllLeaves();
+		this.nextRegionCheck = 0;
+		const waitForRegions = () => {
+			const regions = this.game.map.regions.filter(r => r) as Region[];
+			if (!regions.length) {
+				requestAnimationFrame(waitForRegions);
+				return;
+			}
+			for (const region of regions) {
+				this.addRandomLeaveToRegion(region);
+			}
+		};
+		requestAnimationFrame(waitForRegions);
 	}
 
 	update(delta: number, canDoTransition: boolean) {
@@ -49,35 +65,34 @@ export class Wind {
 		if (this.weatherDetails !== WeatherDetails.None && this.transition !== 0) {
 			delta = clamp(delta, 0, 50);
 			this.nextIntensity += delta;
-			this.nextRotation += delta;
 			this.nextSpeed += delta;
 
 			if (this.nextIntensity > random(50000, 100000)) {
 				this.nextIntensity = 0;
-				this.getNewMaxEntititesInRegion();
-			}
-			if (this.nextRotation > random(100, 200)) {
-				this.nextRotation = 0;
-				this.getNewDirection();
+				this.getNewMaxEntitiesInRegion();
 			}
 			if (this.nextSpeed > random(5000, 1000)) {
 				this.nextSpeed = 0;
 				this.getNewSpeed();
 			}
-
 			this.updateLeaves(delta);
 
+			if (this.nextRegionCheck > this.regionCheckRate) {
+				this.nextRegionCheck = 0;
+			} else {
+				this.nextRegionCheck += delta;
+			}
+
+
 		} else if (this.leavesMap.size) {
-			this.leavesMap.forEach((entities, region) => {
-				for (const entity of entities) {
-					this.removeEntity(entity, region);
-				}
-			});
+			this.removeAllLeaves();
 		}
 	}
 
 	updateLeaves(delta: number) {
 		const speed = delta * this.speed;
+		this.updateDirection(delta);
+
 		const { speedX, speedY } = this.calculateSpeed();
 
 		let existingRegions = this.game.map.regions.filter(r => r) as Region[];
@@ -108,20 +123,13 @@ export class Wind {
 			}
 		});
 
-		if (this.transition === 100) {
-			for (const region of missingRegions) {
-				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
-				for (let i = 0; i  < this.maxEntitiesInRegion; i++) {
-					let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-					let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
-
-					const entity = sample(this.airborneEntities)!(x, y);
-					const entityLife: EntityLife = { entity, speed: random(0.9, 1.1) };
-					this.addEntity(entityLife, region);
-				}
-			}
+		for (const region of missingRegions) {
+			this.leavesMap.set(region, []);
 		}
 
+		if (this.nextRegionCheck !== 0) {
+			return;
+		}
 		if (this.transition < 50) {
 			const region = sample(existingRegions);
 			if (!region)
@@ -155,15 +163,26 @@ export class Wind {
 		if (region) {
 			const entities = this.leavesMap.get(region) || [];
 			if (entities.length < maxEntitiesInRegion) {
-				const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
-				let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
-				let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
-				const entity = sample(this.airborneEntities)!(x, y);
-				const entityLife: EntityLife = { entity, speed: random(0.9, 1.1) };
-				this.addEntity(entityLife, region);
+				this.addRandomLeaveToRegion(region);
 			}
-
 		}
+	}
+
+	private addRandomLeaveToRegion(region: Region) {
+		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
+		let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
+		let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
+		const entity = sample(this.airborneEntities)!(x, y);
+		const entityLife: EntityLife = { entity, speed: random(0.75, 1.25) };
+		this.addEntity(entityLife, region);
+	}
+
+	private removeAllLeaves() {
+		this.leavesMap.forEach((entitiesLife, region) => {
+			for (const entity of entitiesLife) {
+				this.removeEntity(entity, region);
+			}
+		});
 	}
 
 	private get weatherDetails() {
@@ -207,15 +226,17 @@ export class Wind {
 		return region;
 	}
 
-	private getNewMaxEntititesInRegion() {
+	private getNewMaxEntitiesInRegion() {
 		const entitiesCount = random(this.MIN_ENTITIES_IN_REGION, this.MAX_ENTITIES_IN_REGION);
+		this.regionCheckRate = random(0, 800);
 		this.maxEntitiesInRegion = entitiesCount;
 	}
-	private getNewDirection() {
-		this.setDirection(random(this.direction - 10, this.direction + 10));
+	private updateDirection(delta: number) {
+		const multiplayer = delta * 0.5;
+		this.setDirection(random(this.direction - multiplayer, this.direction + multiplayer));
 	}
 	private getNewSpeed() {
-		const counter = this.MIN_SPEED * 0.1;
+		const counter = this.MIN_SPEED * 0.001;
 		const ran = random(this.speed - counter, this.speed + counter, true);
 		this.speed = clamp(ran, this.MIN_SPEED, this.MAX_SPEED);
 	}
