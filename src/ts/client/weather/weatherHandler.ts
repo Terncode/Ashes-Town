@@ -15,6 +15,7 @@ export const WEATHER_ENTITIES = [
 	entities.fog.type,
 	entities.cloud.type,
 	entities.canada.type,
+	entities.canada2.type,
 ];
 
 export class WeatherHandler {
@@ -33,7 +34,7 @@ export class WeatherHandler {
 		this.flashHandler = new FlashHandler(game, this.lightHandler);
 		this.rainHandler = new RainHandler(game, this.lightHandler);
 		this.radStormHandler = new RadStormHandler(game, this.lightHandler, this.flashHandler);
-		this.leafWind = new Wind(game, [entities.canada]);
+		this.leafWind = new Wind(game, [entities.canada, entities.canada2]);
 
 		this.weather = game.map.state.weather;
 		this.indoor = this.isIndoor(game.map.type);

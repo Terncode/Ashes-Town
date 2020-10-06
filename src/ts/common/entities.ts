@@ -369,7 +369,11 @@ export const house_broken_front = doodad(n('house_broken_front'), sprites.house_
 		collider(15, -2, 64, 3, true),
 	));
 
-export const window1 = registerMix(n('window-1'), mixDraw(sprites.window_1, 21, 53, 0),
+export const window1 = registerMix(n('window-1'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window1, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
@@ -377,23 +381,43 @@ export const window2a = registerMix(n('window-2a'),
 	mixDrawWindow(sprites.window_2, 21, 53, 0, 3, 0, 3, 1),
 	mixOrder(1));
 
-export const window3a = registerMix(n('window-3a'), mixDraw(sprites.window_3, 21, 53, 0),
+export const window3a = registerMix(n('window-3a'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_3, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_3, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window3, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
-export const window4a = registerMix(n('window-4a'), mixDraw(sprites.window_4, 21, 53, 0),
+export const window4a = registerMix(n('window-4a'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_4, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_4, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window4, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
-export const window5a = registerMix(n('window-5a'), mixDraw(sprites.window_5, 21, 53, 0),
+export const window5a = registerMix(n('window-5a'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_5, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_5, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window5, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
-export const window6a = registerMix(n('window-6a'), mixDraw(sprites.window_6, 21, 53, 0),
+export const window6a = registerMix(n('window-6a'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window6, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
-export const window7a = registerMix(n('window-7a'), mixDraw(sprites.window_7, 21, 53, 0),
+export const window7a = registerMix(n('window-7a'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window7, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
@@ -1743,7 +1767,7 @@ export const rock3B = doodad(n('rock-3b'), sprites.rock_3, 10, 11, 1,
 // other
 
 export const bomb1 = doodad(n('bomb1'), sprites.misc2_bomb, 28, 76, 0,
-	mixColliderRounded(-24, -18, 48, 25, 2, true),
+	mixColliderRounded(-30, -18, 60, 25, 2, true),
 	mixFlags(EntityFlags.StaticY));
 
 // water rocks
@@ -6297,12 +6321,18 @@ export const buildingCafe = doodad(n('buildingCafe'), sprites.building_cafe, 124
 export const buildingCafeNaves = doodad(n('buildingCafeNaves'), sprites.building_cafe_naves, 102, 98, 0, mixOrder(1));
 export const buildingCafeMenu = doodad(n('buildingCafeMenu'), sprites.misc2_cafemenu, 16, 33, 0, mixColliderRounded(-25, -16, 54, 18, 2));
 export const window8broken = registerMix(n('window8broken'),
-	mixDraw(sprites.window_broken, 21, 53, 0),
+mixDrawSeasonal({
+	summer: { sprite: sprites.window_broken, dx: 21, dy: 53, palette: 0 },
+	autumn: { sprite: sprites.window_broken, dx: 21, dy: 53, palette: 1 },
+}),
 	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 7, 46),
 	mixOrder(1));
 
 	export const window8broken2 = registerMix(n('window8broken2'),
-	mixDraw(sprites.window_broken2, 25, 57, 0),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.window_broken2, dx: 25, dy: 57, palette: 0 },
+		autumn: { sprite: sprites.window_broken2, dx: 25, dy: 57, palette: 1 },
+	}),
 	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 16, 50),
 	mixOrder(1));
 
@@ -6463,7 +6493,7 @@ export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0
 	mixColliderRect(-24, -5, 50, 10));
 
 	export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
-
+	export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
 
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
