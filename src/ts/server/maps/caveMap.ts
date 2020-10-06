@@ -1254,6 +1254,7 @@ export function createCaveMap(world: World): ServerMap {
 
 add(entities.caveTopCorner1B(5.907, 11.959));
 add(entities.caveTopCorner1(6.845, 13));
+add(entities.caveTopCorner1(13.875, 51.959));
 add(entities.caveTopCorner1B(8.845, 13.959));
 add(entities.caveTopCorner1(5.845, 34));
 add(entities.caveTopCorner1B(4.907, 32.959));
