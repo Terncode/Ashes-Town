@@ -11,14 +11,10 @@ interface EntityLife {
 
 export class Wind {
 	private readonly TRANSITION_TIME = 0.005;
-	private readonly MAX_ENTITIES_IN_REGION = 3;
-	private readonly MIN_ENTITIES_IN_REGION = 1;
 	private readonly REGION_SAFE_OFFSET = 0.05;
 	private readonly MIN_SPEED = 0.004;
 	private readonly MAX_SPEED = 0.0025;
 	private speed = random(this.MIN_SPEED, this.MAX_SPEED);
-	private maxEntitiesInRegion = random(this.MIN_ENTITIES_IN_REGION, this.MAX_ENTITIES_IN_REGION);
-
 	private direction = 0;
 	private leavesMap = new Map<Region, EntityLife[]>();
 	private leafTransition = 0;
@@ -28,12 +24,12 @@ export class Wind {
 	private nextRegionCheck = 0;
 
 	constructor(private game: PonyTownGame, private airborneEntities: CreateEntityMethod[]) {
-		this.getNewMaxEntitiesInRegion();
+		this.getNewRegionRate();
 		this.setDirection(random(0, 360));
 	}
 
 	create() {
-		this.getNewMaxEntitiesInRegion();
+		this.getNewRegionRate();
 		this.setDirection(random(0, 360));
 		this.leafTransition = 100;
 		this.removeAllLeaves();
@@ -45,7 +41,12 @@ export class Wind {
 				return;
 			}
 			for (const region of regions) {
-				this.addRandomLeaveToRegion(region);
+				if (random(0, Math.floor(this.regionCheckRate * 0.01)) === 0) {
+					this.addRandomLeaveToRegion(region);
+				} else {
+					const entities = this.leavesMap.get(region) || [];
+					this.leavesMap.set(region, entities);
+				}
 			}
 		};
 		requestAnimationFrame(waitForRegions);
@@ -69,7 +70,7 @@ export class Wind {
 
 			if (this.nextIntensity > random(50000, 100000)) {
 				this.nextIntensity = 0;
-				this.getNewMaxEntitiesInRegion();
+				this.getNewRegionRate();
 			}
 			if (this.nextSpeed > random(5000, 1000)) {
 				this.nextSpeed = 0;
@@ -142,7 +143,7 @@ export class Wind {
 			return;
 		}
 
-		const maxEntitiesInRegion = this.maxEntitiesInRegion * (this.transition / 100);
+		const maxEntitiesInRegion = 1;
 		if (this.direction > 45 && this.direction < 135) {
 			const left = Math.min.apply(null, existingRegions.map(r => r.x));
 			existingRegions = existingRegions.filter(r => r.x === left);
@@ -226,13 +227,11 @@ export class Wind {
 		return region;
 	}
 
-	private getNewMaxEntitiesInRegion() {
-		const entitiesCount = random(this.MIN_ENTITIES_IN_REGION, this.MAX_ENTITIES_IN_REGION);
-		this.regionCheckRate = random(0, 800);
-		this.maxEntitiesInRegion = entitiesCount;
+	private getNewRegionRate() {
+		this.regionCheckRate = random(300, 1000);
 	}
 	private updateDirection(delta: number) {
-		const multiplayer = delta * 0.5;
+		const multiplayer = delta * 0.25;
 		this.setDirection(random(this.direction - multiplayer, this.direction + multiplayer));
 	}
 	private getNewSpeed() {
