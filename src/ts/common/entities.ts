@@ -5609,7 +5609,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Sofa (2)', types: [sofa2.type] },
 	{ name: 'Sofa (3)', types: [sofa3.type] },
 	{ name: 'MRE box', types: [mrebox.type] },
-];
+].sort((a, b) => a.name > b.name ? -1 : 1);
 
 export const placeableFireEntities: Placable[] = [
 	{ name: 'Campfire (lit)', types: [campfireOn.type] },
