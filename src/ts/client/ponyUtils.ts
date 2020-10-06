@@ -17,11 +17,11 @@ export const LEG_ACCESSORY_IN_FRONT = [5];
 export const BATTLE_SADDLE = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
 export const NO_EARS_HEAD_ACCESSORIES = [0, 16, 17, 18, 19, 5, 6, 7];
-export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
-export const NO_EAR_HAT_ACCESSORY = [21, 22, 23, 24, 25, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 41];
+export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
+export const NO_EAR_HAT_ACCESSORY = [21, 22, 23, 24, 25, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 41, 53, 54, 55, 56, 57];
 export const NO_EAR_MASK_ACCESSORY = [7, 17];
 export const FRONT_NECK_ACCESSORIES = [21, 22, 23, 24];
-export const SHOW_BACKMANE_HAT_ACCESSORY = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52];
+export const SHOW_BACKMANE_HAT_ACCESSORY = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
 
 export type Sprites = (Sprite | undefined)[];
 export type Sets = ColorExtraSets[]; // [frame][type][pattern]
