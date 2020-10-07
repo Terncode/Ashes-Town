@@ -663,6 +663,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'head-accessory',
 		fieldName: 'headAccessory',
 		single: true,
+		extra: true,
 		wrap: 8,
 		layers: [
 			{ name: '<far ear>', head: true, noFace: true, drawBlack: false, options: { no: NoDraw.CloseEar } },
@@ -674,7 +675,7 @@ export const sheets: (Sheet | Spacer)[] = [
 					pony.backMane = specialSet(1);
 				}
 			},
-			{ name: 'front', set: 'headAccessories' },
+			{ name: 'front', set: 'headAccessories', extra: 'headAccessory' },
 		],
 	},
 	{
