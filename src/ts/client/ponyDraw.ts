@@ -275,6 +275,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(30, 0, [0x693a35ff, 0x1d1b1bff, 0x535050ff, 0x636262ff]), //sniper rifle
 		set(31, 0, [0x693a35ff, 0x3f3f3fff, 0x3b4443ff, 0x424347ff]), //ppsh
 		set(32, 0, [0x53301fff, 0x322b23ff, 0x454442ff, 0x2f2f31ff, 0x2f3033ff]), //vampyr rifle
+		set(33, 0, [0x4e4e4eff, 0x3c3c3cff]), //shotty
 	];
 }
 
