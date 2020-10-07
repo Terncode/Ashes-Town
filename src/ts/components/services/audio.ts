@@ -90,7 +90,7 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 					'theme',
 					'wanderer',
 					'wastelands',
-					...(holiday == Holiday.None ? [
+					...(holiday === Holiday.None ? [
 						'guardian',
 						'highpool',
 						'needles',
@@ -116,7 +116,7 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 				...(weather === Weather.RadStorm ? [
 					'radstorm',
 					'radstorm',
-				] : []),
+				] : ['theme']),
 			];
 	}
 }
