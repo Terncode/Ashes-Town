@@ -715,7 +715,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 		command(['globalweather'], '/globalweather <none | rain | radstorm> - set global weather', 'admin', ({ world }, _, message) => {
 			const weather = parseWeather(message);
-			if (world.season === Season.Autumn && weather !== Weather.AutumnWind) {
+			if (world.season !== Season.Autumn && weather === Weather.AutumnWind) {
 				throw new UserError('This weather cannot only be set in autumn');
 			}
 
