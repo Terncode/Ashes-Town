@@ -76,10 +76,14 @@ export function updateLights(entities: ServerEntity[], on: boolean) {
 	for (const entity of entities) {
 		if (hasFlag(entity.state, EntityState.On) !== on && Math.random() < 0.2) {
 			if (entity.lightDelay === undefined || entity.lightDelay < Date.now()) {
+				const hasEditable = hasFlag(entity.state, EntityState.Editable);
 				if (on) {
 					turnOn(entity);
 				} else {
 					turnOff(entity);
+				}
+				if (hasEditable) {
+					entity.state |= EntityState.Editable;
 				}
 			}
 		}
