@@ -211,7 +211,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		//grass2
 		{ // 17
 			sprites: sprites.grass2Tiles.sprites,
-			palette: paletteManager.addArray((sprites.grass2Tiles.palettes[darkerGrassPaletteIndex]),),
+			palette: paletteManager.addArray((sprites.grass2Tiles.palettes[darkerGrassPaletteIndex])),
 		},
 		{ // boat 18
 			sprites: sprites.waterTiles2.sprites,
