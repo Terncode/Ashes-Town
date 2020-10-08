@@ -754,7 +754,14 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY, !hasGun || !shouldDrawMouthAfterGun);
-	drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
+	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
+
+	const headAccessory = info.headAccessory;
+	if (headAccessory) {
+		drawTypePattern(
+			batch, sprites.headAccessories, headAccessory.type, headAccessory.pattern,
+			headAccessory.palette, headAccessory.extraPalette, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
+	}
 
 	if (hasFrontNeckAccessory) {
 		batch.restore();
