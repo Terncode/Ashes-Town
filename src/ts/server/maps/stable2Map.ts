@@ -298,7 +298,7 @@ export function createStable2Map(world: World): ServerMap {
 //stable door
 const addStableDoor = (x: number, y: number) => {
 	const door = add(entities.stableDoor(x, y));
-	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
+	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.125));
 	const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
 	const light2 = add(entities.stableDoorLightRed(x + 1.25, y - 2.625));
 	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y));
@@ -307,6 +307,9 @@ const addStableDoor = (x: number, y: number) => {
 	const bottom = add(entities.stableDoorBottom(x, y - 0.5));
 	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
 	const wall = add(entities.stableWallDoor(x, y));
+	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
+	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
+
 	remove(bottom);
 	remove(bottomTransp);
 	remove(terminalOff);
@@ -328,6 +331,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (closed && boopDelay < 0) {
 			setEntityAnimation(door, stableDoorAnimation.Opening);
 			remove(collider);
+			remove(triggermove1);
+			remove(triggermove2);
 			add(terminalOn);
 			remove(terminalOff);
 			add(light);
@@ -345,6 +350,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (closed && boopDelay < 0) {
 			setEntityAnimation(door, stableDoorAnimation.Opening);
 			remove(collider);
+			remove(triggermove1);
+			remove(triggermove2);
 			add(terminalOn);
 			remove(terminalOff);
 			add(light);
@@ -367,6 +374,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (!closed && closeDelay < 0) {
 			closed = true;
 			add(collider);
+			add(triggermove1).trigger = (_, client) => teleportTo(client, x, y - 0.35);
+			add(triggermove2).trigger = (_, client) => teleportTo(client, x, y + 0.25);
 			setEntityAnimation(door, stableDoorAnimation.Closing);
 			closeDelay = 5;
 		}
@@ -449,6 +458,8 @@ const addStableDoor = (x: number, y: number) => {
 	};
 	addExtraTrigger(9.53125, 37.85);
 	addExtraTrigger(40.53125, 15.85);
+	addExtraTrigger(7.40625, 38.25);
+	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
@@ -621,8 +632,8 @@ const addStableDoor = (x: number, y: number) => {
 
 	//terminals
 	add(entities.terminal(4.5, 22.042));
-	add(entities.terminalScan(5.4375, 22.042));
-	add(entities.terminalButtons(5.46875, 22.042));
+	add(entities.terminalScan(4.59375, 22.042));
+	add(entities.terminalButtons(4.625, 22.042));
 	add(entities.terminalOn(30.8125, 38.0416666666667));
 	add(entities.terminalScan(30.90625, 38.0416666666667));
 	add(entities.terminalButtons(30.93755, 38.0416666666667));

@@ -12,6 +12,7 @@ import * as entities from '../../common/entities';
 import { OvermareAnimation, stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { createHoverVoid } from '../controllerUtils';
+import { teleportTo } from '../playerUtils';
 //import { holdItem } from '../playerUtils';
 import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
@@ -135,6 +136,8 @@ const addStableDoor = (x: number, y: number) => {
 	const bottom = add(entities.stableDoorBottom(x, y - 0.5));
 	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
 	const wall = add(entities.stableWallDoor(x, y));
+	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
+	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
 	remove(bottom);
 	remove(bottomTransp);
 	remove(terminalOff);
@@ -156,6 +159,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (closed && boopDelay < 0) {
 			setEntityAnimation(door, stableDoorAnimation.Opening);
 			remove(collider);
+			remove(triggermove1);
+			remove(triggermove2);
 			add(terminalOn);
 			remove(terminalOff);
 			add(light);
@@ -173,6 +178,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (closed && boopDelay < 0) {
 			setEntityAnimation(door, stableDoorAnimation.Opening);
 			remove(collider);
+			remove(triggermove1);
+			remove(triggermove2);
 			add(terminalOn);
 			remove(terminalOff);
 			add(light);
@@ -195,6 +202,8 @@ const addStableDoor = (x: number, y: number) => {
 		if (!closed && closeDelay < 0) {
 			closed = true;
 			add(collider);
+			add(triggermove1).trigger = (_, client) => teleportTo(client, x, y - 0.35);
+			add(triggermove2).trigger = (_, client) => teleportTo(client, x, y + 0.25);
 			setEntityAnimation(door, stableDoorAnimation.Closing);
 			closeDelay = 5;
 		}

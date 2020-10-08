@@ -237,6 +237,13 @@ export const triggerStableDoor = registerMix(n('trigger-stable-door'), mixTrigge
 
 export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 	mixTrigger(-3, 0, 6, 12, true));
+	export const triggerStableDoorTall2 = registerMix(n('trigger-stable-door-tall2'),
+	mixTrigger(-3, -12, 6, 12, true));
+
+	export const triggerStableDoorDoor1 = registerMix(n('triggerStableDoorDoor1'),
+	mixTrigger(-31, -4, 67, 3, true), mixFlags(EntityFlags.StaticY));
+	export const triggerStableDoorDoor2 = registerMix(n('triggerStableDoorDoor2'),
+	mixTrigger(-31, -1, 67, 4, true), mixFlags(EntityFlags.StaticY));
 
 export const triggerManhole = registerMix(n('trigger-manhole'),
 	mixTrigger(-18, -8, 36, 26, false));
@@ -3628,7 +3635,7 @@ export const stableDoor = registerMix(n('stableDoor'),
 		repeat: false,
 		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed ]
 	}),
-	mixFlags(EntityFlags.SeeThrough));
+	mixFlags(EntityFlags.SeeThrough |EntityFlags.StaticY));
 
 export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 18, -1, 0, mixOrder(-1));
 export const stableDoorBottomTransp = doodad(n('stable-door-bottomTransp'), sprites.stable_door_bottom2, 18, -1, 0);
@@ -4533,7 +4540,7 @@ export const collider1x4nofly = registerMix(n('collider-1x4nofly'), mixColliderR
 export const collider1x3nofly = registerMix(n('collider-1x3nofly'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight));
 export const collider2x3nofly = registerMix(n('collider-2x3nofly'), mixColliderRect(0, 0, 2 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight));
 export const collider105x3nofly = registerMix(n('collider-105x3nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight));
-export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, 0, 2 * tileWidth, 7, true, true));
+export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, -1, 2 * tileWidth, 7, true, true), mixFlags(EntityFlags.StaticY));
 export const collider1x1nofly = registerMix(n('collider-1x1nofly'), mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight));
 export const collider2x1nofly = registerMix(n('collider-2x1nofly'), mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight));
 export const collider1x2nofly = registerMix(n('collider-1x2nofly'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight));
