@@ -10,6 +10,7 @@ interface Track {
 	howl?: Howl;
 }
 
+// NOTE: Never return empty array or array with only one track because the game will break!
 function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
 	switch (map) {
 		case MapType.Island:
@@ -116,10 +117,11 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 				...(weather === Weather.RadStorm ? [
 					'radstorm',
 					'radstorm',
-				] : ['theme']),
+				] : ['theme', 'wanderer', 'wastelands']),
 			];
 	}
 }
+const fallbackTracks = ['theme', 'wanderer', 'wastelands'];
 
 const FADE_TRACKS = true;
 
@@ -165,6 +167,13 @@ export class Audio {
 	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
 		const tracks = getTracks(season, holiday, map, weather);
 
+		if (tracks.length <= 1) {
+			DEVELOPMENT && console.error(new Error(`Not enough tracks to load!`));
+			for (const track of fallbackTracks) {
+				tracks.push(track);
+			}
+			return;
+		}
 		// Make new tracks more frequent
 		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
 		// tracks.push(...duplicateTracks);
