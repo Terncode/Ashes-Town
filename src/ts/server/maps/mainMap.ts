@@ -207,7 +207,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves5(143.66, 105.88));
 		add(entities.leaves4(149.91, 106.00));
 		add(entities.leaves2(143.14, 100.50));
-		add(entities.leaves1(67.00, 48.00));
+//		add(entities.leaves1(67.00, 48.00));
 		add(entities.leaves2(68.00, 45.00));
 		add(entities.leaves3(61.20, 71.50));
 		add(entities.leaves3(46.00, 46.00));
@@ -216,8 +216,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves4(88.50, 58.00));
 		add(entities.leaves4(71.50, 47.00));
 		add(entities.leaves4(45.00, 76.20));
-		add(entities.leaves4(84.00, 55.50));
-		add(entities.leaves5(82.00, 54.00));
+	//	add(entities.leaves4(84.00, 55.50));
+	//	add(entities.leaves5(82.00, 54.00));
 		add(entities.leaves5(69.00, 53.00));
 		add(entities.leaves5(42.50, 48.70));
 		add(entities.leaves3(70.50, 70.50));
@@ -272,7 +272,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(79.00, 77.00));
 		add(entities.leaves2(83.00, 73.00));
 		add(entities.leaves3(87.00, 71.00));
-		add(entities.leaves4(98.00, 73.00));
+		//add(entities.leaves4(98.00, 73.00));
 		//add(entities.leafpileBigYellow(96.25, 103.29));
 		//add(entities.leafpileBigstickYellow(127.69, 95.46));
 		//add(entities.leafpileBigOrange(118.63, 116.04));
@@ -541,7 +541,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(117.59, 68.46));
 		add(entities.leaves1(119.34, 70.96));
 		add(entities.leaves2(87.13, 44.96));
-		add(entities.leaves2(83.31, 53.04));
+	//	add(entities.leaves2(83.31, 53.04));
 		add(entities.leaves5(155.84, 73.50));
 		add(entities.leaves4(156.66, 75.67));
 		add(entities.leaves1(154.56, 75.88));
@@ -585,9 +585,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(86.25, 117.00));
 		add(entities.leaves1(84.25, 117.21));
 		add(entities.leaves5(41.75, 82.58));
-		add(entities.leaves2(38.91, 80.96));
-		add(entities.leaves1(40.78, 84.29));
-		add(entities.leaves3(40.75, 81.38));
+	//	add(entities.leaves2(38.91, 80.96));
+	//	add(entities.leaves1(40.78, 84.29));
+	//	add(entities.leaves3(40.75, 81.38));
 	}
 
 	function addSnowpony(x: number, y: number, type: number) {
@@ -3621,7 +3621,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	// trees - bottom right
 	addTree(85.00, 82.00, 0 + 8, isHalloween);
-	addTree(81.00, 92.00, 0 + 8, isHalloween, isHalloween);
+	addTree(81.00, 92.00, 3, isHalloween, isHalloween);
 	addTree(93.00, 92.00, 0 + 8, isHalloween);
 	addTree(97.00, 82.00, 1 + 4, false, isHalloween);
 
