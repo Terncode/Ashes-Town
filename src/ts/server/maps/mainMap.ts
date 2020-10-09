@@ -1476,7 +1476,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 }
 
-function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+export function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
 
@@ -5309,8 +5309,6 @@ const addCampfireHam = (x: number, y: number) => {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
 	//}
-
-	updateMainMapSeason(world, map, world.season, world.holiday);
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));

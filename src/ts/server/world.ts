@@ -56,6 +56,7 @@ import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
+import { updateMainMapSeason } from './maps/mainMap';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -190,7 +191,7 @@ export class World {
 		this.season = season;
 		this.holiday = holiday;
 		this.updateWorldState();
-		//updateMainMapSeason(this, this.getMainMap(), season, holiday);
+		updateMainMapSeason(this, this.getMainMap(), season, holiday);
 	}
 	private updateWorldState() {
 		const state = this.getState();
