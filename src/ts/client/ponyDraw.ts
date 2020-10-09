@@ -733,6 +733,31 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraX = 0;
 				extraY = 3;
 			break;
+			case 48:
+			case 49:
+			case 50:
+				extraX = 2;
+				extraY = 4;
+				break;
+			case 51:
+			case 52:
+				extraX = 2;
+				extraY = 5;
+				break;
+			case 53:
+			case 54:
+				extraX = 4;
+				extraY = 7;
+				break;
+			case 55:
+			case 56:
+				extraX = 0;
+				extraY = 4;
+				break;
+			case 57:
+				extraX = 0;
+				extraY = 8;
+				break;
 		}
 	}
 
