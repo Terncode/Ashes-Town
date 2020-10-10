@@ -1077,7 +1077,7 @@ export const magnum44 = collectable(n('magnum44'), sprites.weprang_44magnum, 0, 
 export const mmpistol127 = collectable(n('mmpistol127'), sprites.weprang_127mm, 0, mixPickable(25, 44));
 export const diypistol = collectable(n('diypistol'), sprites.weprang_diygun, 0, mixPickable(25, 44));
 export const diyrevolver = collectable(n('diyrevolver'), sprites.weprang_diyrevolver, 0, mixPickable(25, 42));
-export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 0, mixPickable(26, 42));
+export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 0, mixPickable(25, 44));
 export const plasmapistol = collectable(n('plasmapistol'), sprites.weprang_plasma, 0, mixPickable(24, 42));
 export const pistol10mm = collectable(n('pistol10mm'), sprites.weprang_10mm, 0, mixPickable(25, 44));
 export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, mixPickable(26, 42));
@@ -6506,7 +6506,8 @@ export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0
 	export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
 
 	export const deadHanged1 = doodad(n('deadHanged1'), sprites.halloween2_hanged, -2, 187, 0);
-	export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hangedshadow, -3, -8, 0);
+	export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hanged, -2, 187, 1);
+	export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.halloween2_hangedshadow, -3, -8, 0);
 
 	export const deadChar1 = doodad(n('deadChar1'), sprites.halloween2_dead1, 27, 25, 0);
 	export const deadChar2 = doodad(n('deadChar2'), sprites.halloween2_dead2, 26, 23, 0);

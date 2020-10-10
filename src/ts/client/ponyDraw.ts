@@ -245,7 +245,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(0, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x686a52ff]), //assult rifle
 		set(1, 0, [0x7f532fff, 0x4f4f4fff, 0x777777ff, 0x1b1b1bff, 0x626456ff]), //shotgun
 		set(2, 0, [0x553e34ff, 0x9d8989ff, 0x0d0d0dff]), //
-		set(3, 0, [0x693a35ff, 0x636262ff, 0x95856fff]), //
+		set(3, 0, [0x774a47ff, 0x636262ff, 0x2f2e2eff]),
 		set(4, 0, [0x2e2e2eff, 0x404040ff]), //
 		set(5, 0, [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //
 		set(6, 0, [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //
@@ -272,7 +272,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(27, 0, [0x4e5954ff, 0x553617ff, 0x808681ff, 0x242a24ff, 0x343334ff, 0x34382bff]), //antimaterial scopeless
 		set(28, 0, [0x553617ff, 0x232323ff, 0x868585ff]), //wood rifle
 		set(29, 0, [0x774a47ff, 0x625f68ff, 0x7a6769ff, 0x414040ff]), //wood rifle2
-		set(30, 0, [0x693a35ff, 0x1d1b1bff, 0x535050ff, 0x636262ff]), //sniper rifle
+		set(30, 0, [0x693a35ff, 0x636262ff]), //sniper rifle
 		set(31, 0, [0x693a35ff, 0x3f3f3fff, 0x3b4443ff, 0x424347ff]), //ppsh
 		set(32, 0, [0x53301fff, 0x322b23ff, 0x454442ff, 0x2f2f31ff, 0x2f3033ff]), //vampyr rifle
 		set(33, 0, [0x4e4e4eff, 0x3c3c3cff]), //shotty
@@ -664,10 +664,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 21:
 			case 22:
 			case 23:
+			case 24:
 				extraX = 0;
 				extraY = 3;
 			break;
-			case 24:
 			case 25:
 			case 41:
 				extraX = 0;
@@ -711,7 +711,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 39:
 				extraX = 0;
 				extraY = 5;
-				inFront = false;
 			break;
 			case 40:
 				extraX = 0;
@@ -731,7 +730,32 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			break;
 			case 47:
 				extraX = 0;
-				extraY = 3;
+				extraY = 2;
+			case 48:
+			case 49:
+			case 50:
+				extraY = 4;
+				extraX = 0;
+			break;
+			case 51:
+			case 52:
+				extraX = 0;
+				extraY = 4;
+			break;
+			case 53:
+			case 54:
+			case 58:
+				extraX = 0;
+				extraY = 5;
+			break;
+			case 55:
+			case 56:
+				extraX = 0;
+				extraY = 7;
+			break;
+			case 57:
+				extraX = 0;
+				extraY = 6;
 			break;
 		}
 	}

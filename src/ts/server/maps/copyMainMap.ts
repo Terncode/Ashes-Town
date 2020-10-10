@@ -1766,9 +1766,10 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 //	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
 
 //halloween
+if (isHalloween) {
 add(entities.deadHanged1(42, 14));
 add(entities.utilitypole(42, 14));
-add(entities.deadHanged2(42, 13.5));
+add(entities.deadHangedShadow(42, 13.5));
 
 add(entities.deadSpritebot1(57, 9));
 add(entities.deadSpritebot2(57, 8.792));
@@ -1794,6 +1795,7 @@ add(entities.skull1left(53, 7));
 
 add(entities.deadChar1(47, 7));
 add(entities.deadChar2(50, 7));
+}
 
 	return map;
 }
