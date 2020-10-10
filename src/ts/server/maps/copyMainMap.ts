@@ -662,6 +662,35 @@ if (DEVELOPMENT) {
 
 		createEyes(137.22, 112.27);
 		addJackoLanternSpot(165.00, 95.00);
+
+		add(entities.deadHanged1(42, 14));
+		add(entities.utilitypole(42, 14));
+		add(entities.deadHangedShadow(42, 13.5));
+
+		add(entities.deadSpritebot1(57, 9));
+		add(entities.deadSpritebot2(57, 8.792));
+
+		add(entities.satana1(46.59375, 9.5));
+		add(entities.satana2(50.34375, 9.125));
+		add(entities.satana3(49, 13));
+		add(entities.satana4(51.6875, 12.625));
+		add(entities.satana5(46.1875, 11));
+		add(entities.satana6(48.5, 14.625));
+		add(entities.satana7(44.75, 13.75));
+		add(entities.cruxi1(49.28125, 13));
+
+		add(entities.halloweenGhoul(58, 14.125));
+		add(entities.npcShadow(58.0625, 14.084));
+
+		add(entities.halloweenWindow(60, 7));
+		add(entities.window8broken(60, 7));
+
+		add(entities.halloweenSan(55, 7));
+		add(entities.halloweenTrick(53, 7));
+		add(entities.skull1left(53, 7));
+
+		add(entities.deadChar1(47, 7));
+		add(entities.deadChar2(50, 7));
 	}
 
 	if (isChristmas) {
@@ -699,7 +728,7 @@ if (DEVELOPMENT) {
 	}
 }
 
-function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+export function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
 
@@ -1086,8 +1115,6 @@ add(entities.terminal2wall(61, 39));
 
 	add(entities.benchBackH(128.85, 153.96));
 	add(entities.benchBackH2(137.16, 153.96));
-
-	updateMainMapSeason(world, map, world.season, world.holiday);
 
 	addEntities(createDogBright([
 		point(21, 55),
@@ -1476,6 +1503,8 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		isActive: () => world.season !== Season.Winter,
 	}));
 
+	updateCopyMainMapSeason(world, map, world.season, world.holiday);
+
 	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
@@ -1579,14 +1608,14 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	const m1 = 140.5;
 	const m2 = 24.78125;
 	const m3 = 0.28125;
-add(entities.metalsheetA(m2 - 0.03125, m1));
-add(entities.metalsheet1(m2, m1));
-add(entities.metalsheet1(m2 + m3, m1));
-add(entities.metalsheet1(m2 + m3 * 2, m1));
-add(entities.metalsheet1(m2 + m3 * 3, m1));
-add(entities.metalsheet1(m2 + m3 * 4, m1));
-add(entities.metalsheet1(m2 + m3 * 5, m1));
-add(entities.metalsheetB(m2 + m3 * 6, m1));
+	add(entities.metalsheetA(m2 - 0.03125, m1));
+	add(entities.metalsheet1(m2, m1));
+	add(entities.metalsheet1(m2 + m3, m1));
+	add(entities.metalsheet1(m2 + m3 * 2, m1));
+	add(entities.metalsheet1(m2 + m3 * 3, m1));
+	add(entities.metalsheet1(m2 + m3 * 4, m1));
+	add(entities.metalsheet1(m2 + m3 * 5, m1));
+	add(entities.metalsheetB(m2 + m3 * 6, m1));
 
 	const cw1 = 32;
 	const cw2 = 2.125;
@@ -1764,38 +1793,6 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 //	placeInColumn(61, 8, 10, 1, entities.tiletransp3, world, map);
 //	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
 //	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
-
-//halloween
-if (isHalloween) {
-add(entities.deadHanged1(42, 14));
-add(entities.utilitypole(42, 14));
-add(entities.deadHangedShadow(42, 13.5));
-
-add(entities.deadSpritebot1(57, 9));
-add(entities.deadSpritebot2(57, 8.792));
-
-add(entities.satana1(46.59375, 9.5));
-add(entities.satana2(50.34375, 9.125));
-add(entities.satana3(49, 13));
-add(entities.satana4(51.6875, 12.625));
-add(entities.satana5(46.1875, 11));
-add(entities.satana6(48.5, 14.625));
-add(entities.satana7(44.75, 13.75));
-add(entities.cruxi1(49.28125, 13));
-
-add(entities.halloweenGhoul(58, 14.125));
-add(entities.npcShadow(58.0625, 14.084));
-
-add(entities.halloweenWindow(60, 7));
-add(entities.window8broken(60, 7));
-
-add(entities.halloweenSan(55, 7));
-add(entities.halloweenTrick(53, 7));
-add(entities.skull1left(53, 7));
-
-add(entities.deadChar1(47, 7));
-add(entities.deadChar2(50, 7));
-}
 
 	return map;
 }

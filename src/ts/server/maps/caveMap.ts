@@ -19,6 +19,43 @@ import { caveElevator } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+	const isHalloween = holiday === Holiday.Halloween;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	if (isHalloween) {
+		add(entities.deadPony(13.6875, 3.33333333333333));
+		add(entities.bloodwall4(11.75, 3.29166666666667));
+		add(entities.bloodfloor2(11.5, 3.16666666666667));
+		add(entities.bloodfloor3(12.53125, 3.25));
+	}
+}
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
+}
+
+export function updateCaveMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+	removeSeasonalObjects(world, map);
+	addSeasonalObjects(world, map, holiday);
+}
+
 export function createCaveMap(world: World): ServerMap {
 	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
 
@@ -43,22 +80,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
-	}
-
-	function removeSeasonalObjects(world: World, map: ServerMap) {
-		const remove: ServerEntity[] = [];
-
-		for (const region of map.regions) {
-			for (const entity of region.entities) {
-				if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
-					remove.push(entity);
-				}
-			}
-		}
-
-		for (const entity of remove) {
-			world.removeEntity(entity, map);
-		}
 	}
 
 	const caveDecals = [entities.caveDecal1, entities.caveDecal3, entities.caveDecal2];
@@ -463,7 +484,6 @@ export function createCaveMap(world: World): ServerMap {
 	caveSW(28, 23);
 
 	caveLeftWithTrim(30, 31, 4);
-	
 
 	caveSW(31, 32);
 	caveLeftWithTrimNoEdge(32, 34, 4);
@@ -472,10 +492,8 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.mineRailsVEnd(30.09375, 33.959));
 	add(entities.mineRailsVEnd(30.875, 33.959));
-	
 
 	caveSWSection(30, 31, 2);
-	
 
 	//qqqqqq
 	//caveLeftWithTrim = -0.5, 0
@@ -703,27 +721,6 @@ export function createCaveMap(world: World): ServerMap {
 			holdItem(client.pony, entities.lanternOn.type);
 		}
 	};
-
-	function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
-		const isHalloween = holiday === Holiday.Halloween;
-
-		function add(entity: ServerEntity) {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-			return world.addEntity(entity, map);
-		}
-
-		if (isHalloween) {
-			add(entities.deadPony(13.6875, 3.33333333333333));
-			add(entities.bloodwall4(11.75, 3.29166666666667));
-			add(entities.bloodfloor2(11.5, 3.16666666666667));
-			add(entities.bloodfloor3(12.53125, 3.25));
-		}
-	}
-
-	function updateMainMapSeason(world: World, map: ServerMap, holiday: Holiday) {
-		removeSeasonalObjects(world, map);
-		addSeasonalObjects(world, map, holiday);
-	}
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
@@ -1167,7 +1164,7 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(30, 28, true, WallType.Stone);
 
 		wallController.lockAllWalls = true;
-		updateMainMapSeason(world, map, world.holiday);
+		updateCaveMapSeason(world, map, world.holiday);
 	}
 
 	//add(entities.cctv1 (14.375, 3.2083333333333335));

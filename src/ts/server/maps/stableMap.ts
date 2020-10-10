@@ -21,18 +21,6 @@ import { placeInRow, placeInColumn } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
-export function createStableMap(world: World): ServerMap {
-	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
-
-	map.spawnArea = rect(24.75, 53, 2.15, 2);
-	map.tilesLocked = true;
-
-	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor1', rect(19, 34.5, 1, 1));
-
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
-
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
@@ -49,9 +37,14 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 	const isNewYears = holiday === Holiday.NewYears;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
 
 	if (isHalloween) {
 		//doorseye
@@ -115,14 +108,26 @@ function addSeasonalObjects(holiday: Holiday) {
 	}
 }
 
-function updateMainMapSeason(holiday: Holiday) {
+export function updateStableMapSeason(world: World, map: ServerMap, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(holiday);
+	addSeasonalObjects(world, map, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
 	}
 }
+
+export function createStableMap(world: World): ServerMap {
+	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
+
+	map.spawnArea = rect(24.75, 53, 2.15, 2);
+	map.tilesLocked = true;
+
+	deserializeMap(map, mapData);
+	map.spawns.set('stableFloor1', rect(19, 34.5, 1, 1));
+
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 //stable door
 const addStableDoor = (x: number, y: number) => {
@@ -470,7 +475,7 @@ addStableDoor(37.5, 35);
 		add(entities.extinguisher1wallmountGlass (29.53125, 28));
 
 
-	updateMainMapSeason(world.holiday);
+	updateStableMapSeason(world, map, world.holiday);
 
 	const hvoid = createHoverVoid(world, map);
 		//false = V, true = H

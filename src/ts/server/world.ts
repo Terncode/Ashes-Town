@@ -45,7 +45,7 @@ import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
-import { createCopyMainMap } from './maps/copyMainMap';
+import { createCopyMainMap, updateCopyMainMapSeason } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
@@ -57,6 +57,9 @@ import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
 import { updateMainMapSeason } from './maps/mainMap';
+import { updateCaveMapSeason } from './maps/caveMap';
+import { updateStableMapSeason } from './maps/stableMap';
+import { updateStable2MapSeason } from './maps/stable2Map';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -192,6 +195,10 @@ export class World {
 		this.holiday = holiday;
 		this.updateWorldState();
 		updateMainMapSeason(this, this.getMainMap(), season, holiday);
+		updateCopyMainMapSeason(this, this.getCopyMainMap(), season, holiday);
+		updateCaveMapSeason(this, this.getCaveMap(), holiday);
+		updateStableMapSeason(this, this.getStableMap(), holiday);
+		updateStable2MapSeason(this, this.getStable2Map(), holiday);
 	}
 	private updateWorldState() {
 		const state = this.getState();
@@ -266,7 +273,19 @@ export class World {
 		return this.maps[0];
 	}
 
+	getCopyMainMap() {
+		return this.maps.find(v => v.id === 'secondmap')!;
+	}
+
+	getCaveMap() {
+		return this.maps.find(v => v.id === 'cave')!;
+	}
+
 	getStableMap() {
+		return this.maps.find(v => v.id === 'stable')!;
+	}
+
+	getStable2Map() {
 		return this.maps.find(v => v.id === 'stable2')!;
 	}
 	

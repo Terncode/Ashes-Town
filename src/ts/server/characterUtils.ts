@@ -58,7 +58,7 @@ export async function updateCharacterState(characterId: string, serverId: string
 export function getAndFixCharacterState(
 	server: ServerConfig, character: ICharacter, world: World, states: CounterService<CharacterState>
 ): CharacterState {
-	const map = world.getStableMap();
+	const map = world.getStable2Map();
 	const savedState = last(states.get(character._id.toString()).items) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
