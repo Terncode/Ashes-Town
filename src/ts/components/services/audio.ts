@@ -118,6 +118,10 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 	switch (map) {
 		case MapType.Island:
 			return [
+				...(weather === Weather.AutumnWind ? [
+					'lightbreeze',
+					'lightbreeze',
+				] : []),
 				...(weather === Weather.RadStorm ? [
 					'radstorm',
 					'radstorm',
@@ -153,6 +157,10 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 			];
 		default:
 			return [
+				...(weather === Weather.AutumnWind ? [
+					'lightbreeze',
+					'lightbreeze',
+				] : []),
 				...(weather === Weather.Rain ? [
 					'rain',
 					'rain',
