@@ -102,7 +102,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, /*weathe
 					] : []),
 					...(holiday === Holiday.Halloween ? [
 						'ghost',
-						'pumpkin',
+						'yourlastnightmare',
 					] : []),
 				//] : []),
 				/*...(weather === Weather.Rain ? [
