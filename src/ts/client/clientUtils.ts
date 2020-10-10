@@ -48,6 +48,7 @@ export function isValid(c: number): boolean {
 		|| (c >= 0x1f600 && c <= 0x1f64f) || (c >= 0x1f680 && c <= 0x1f6f6) || (c >= 0x1f300 && c <= 0x1f5ff) // emoji
 		|| (c >= 0x231a && c <= 0x231b) || (c >= 0x23e9 && c <= 0x23fa) // emoji
 		|| (c >= 0x1f900 && c <= 0x1f9ff) // Supplemental Symbols and Pictographs
+		|| c === 0x1fa9b // screwdriver emoji
 		|| otherValid.has(c) // other symbols
 		;
 }
