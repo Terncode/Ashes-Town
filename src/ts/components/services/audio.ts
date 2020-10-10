@@ -11,19 +11,17 @@ interface Track {
 }
 
 // NOTE: Never return empty array or array with only one track because the game will break!
-function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+function getMusicTracks(season: Season, holiday: Holiday, map: MapType, /*weather: Weather*/) {
 	switch (map) {
 		case MapType.Island:
 			return [
-				...(weather === Weather.RadStorm ? [
-					'radstorm',
+				/*...(weather === Weather.RadStorm ? [
 					'radstorm',
 				] : []),
 				...(weather === Weather.Rain ? [
 					'rain',
-					'rain',
 				] : []),
-				...(weather === Weather.None ? [
+				...(weather === Weather.None ? [*/
 					...(season !== Season.Winter ? [
 						'brotherhood',
 						'desert',
@@ -32,7 +30,7 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 						'trees-winter',
 						'reindeer-winter',
 					] : []),
-				] : []),
+				/*] : []),*/
 			];
 		case MapType.House:
 			return [
@@ -65,29 +63,27 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 				'cave-tunnel',
 			];
 		case MapType.Stable:
-			return [
-				'stable-ambient',
+			return [];
+			/*return [
 				'stable-ambient',
 			];
 		case MapType.Sewers:
 			return [
 				'sewers-ambiance',
-				'sewers-ambiance',
-			];
+			];*/
 		case MapType.Saloon:
 			return [
-				...(weather === Weather.Rain ? [
-					'muffled-rain',
+				.../*(weather === Weather.Rain ? [
 					'muffled-rain',
 				] : []),
-				...(weather !== Weather.Rain ? [
+				...(weather !== Weather.Rain ? */[
 					'saloon-bitters',
 					'saloon-honkytonkin',
-				] : []),
+				]/* : [])*/,
 			];
 		default:
 			return [
-				...(weather === Weather.None ? [
+				//...(weather === Weather.None ? [
 					'theme',
 					'wanderer',
 					'wastelands',
@@ -109,7 +105,55 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 						'ghost',
 						'pumpkin',
 					] : []),
+				//] : []),
+				/*...(weather === Weather.Rain ? [
+					'wastelands',
 				] : []),
+				...(weather === Weather.RadStorm ? [
+					'radstorm',
+				] : []),*/
+			];
+	}
+}
+function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, weather: Weather) {
+	switch (map) {
+		case MapType.Island:
+			return [
+				...(weather === Weather.RadStorm ? [
+					'radstorm',
+					'radstorm',
+				] : []),
+				...(weather === Weather.Rain ? [
+					'rain',
+					'rain',
+				] : []),
+			];
+		case MapType.House:
+
+		case MapType.Cave:
+			return [
+				'cave-tunnel',
+				'cave-tunnel',
+			];
+		case MapType.Stable:
+			return [
+				'stable-ambient',
+				'stable-ambient',
+			];
+		case MapType.Sewers:
+			return [
+				'sewers-ambiance',
+				'sewers-ambiance',
+			];
+		case MapType.Saloon:
+			return [
+				...(weather === Weather.Rain ? [
+					'muffled-rain',
+					'muffled-rain',
+				] : [])
+			];
+		default:
+			return [
 				...(weather === Weather.Rain ? [
 					'rain',
 					'rain',
@@ -117,11 +161,10 @@ function getTracks(season: Season, holiday: Holiday, map: MapType, weather: Weat
 				...(weather === Weather.RadStorm ? [
 					'radstorm',
 					'radstorm',
-				] : ['theme', 'wanderer', 'wastelands']),
+				] : []),
 			];
 	}
 }
-const fallbackTracks = ['theme', 'wanderer', 'wastelands'];
 
 const FADE_TRACKS = true;
 
@@ -155,6 +198,53 @@ interface Instance {
 
 @Injectable({ providedIn: 'root' })
 export class Audio {
+	private _musicPlayer = new TrackPlayer();
+	private _ambientPlayer = new TrackPlayer();
+	private players: TrackPlayer[] = [
+		this._musicPlayer,
+		this._ambientPlayer
+	];
+
+	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+
+		// Make new tracks more frequent
+		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
+		// tracks.push(...duplicateTracks);
+		// tracks.push(...duplicateTracks);
+
+		this.initMusicTrack(season, holiday, map/*, weather*/);
+		this.initAmbientTrack(season, holiday, map, weather);
+	}
+	initMusicTrack(season: Season, holiday: Holiday, map: MapType/*, weather: Weather*/) {
+		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map/*, weather*/));
+	}
+	initAmbientTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+		this._ambientPlayer.initTracks(getAmbientTracks(season, holiday, map, weather));
+	}
+	playRandomTrackAll() {
+		this.players.forEach(p => p.playRandomTrack());
+	}
+
+	touchAll() {
+		this.players.forEach(p => p.touch());
+	}
+	stopAll() {
+		this.players.forEach(p => p.stop());
+	}
+	playOrSwitchToRandomTrackAll() {
+		this.players.forEach(p => p.playOrSwitchToRandomTrack());
+	}
+
+	get musicPlayer() {
+		return this._musicPlayer;
+	}
+	get ambientPlayer() {
+		return this._ambientPlayer;
+	}
+
+}
+
+export class TrackPlayer {
 	private tracks: Track[] = [];
 	private volume = 0;
 	private loops = 0;
@@ -164,22 +254,19 @@ export class Audio {
 	get trackName() {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
-	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		const tracks = getTracks(season, holiday, map, weather);
-
-		if (tracks.length <= 1) {
-			DEVELOPMENT && console.error(new Error(`Not enough tracks to load!`));
-			for (const track of fallbackTracks) {
-				tracks.push(track);
-			}
-			return;
+	initTracks(tracks: string[]) {
+		if (tracks.length === 1) {
+			tracks.push(tracks[0]);
 		}
 		// Make new tracks more frequent
 		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
 		// tracks.push(...duplicateTracks);
 		// tracks.push(...duplicateTracks);
-
-		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)] }));
+		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
+		if (this.tracks.length === 0) {
+			this.stopInstance(this.instance);
+			this.instance = undefined;
+		}
 		this.loops = 0;
 	}
 	setVolume(volume: number) {
@@ -194,6 +281,7 @@ export class Audio {
 		}
 	}
 	play() {
+		if (!this.tracks.length) return;
 		try {
 			if (!this.playing) {
 				this.playing = true;
@@ -246,8 +334,12 @@ export class Audio {
 		}
 	}
 	playRandomTrack() {
-		while (!this.switchToTrack(sample(this.tracks)!))
+		if (!this.tracks.length) return;
+		if (!this.volume) return;
+		if (this.tracks.length > 1) {
+			while (!this.switchToTrack(sample(this.tracks)!))
 			;
+		}
 		if (MapType.House || MapType.Saloon) {
 			this.loops = 0;
 		} else {
@@ -292,6 +384,7 @@ export class Audio {
 			track.howl = new Howl({
 				src: track.src,
 				loop: true,
+				volume: this.volume,
 				html5: true,
 			});
 

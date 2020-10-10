@@ -769,7 +769,8 @@ export interface BrowserSettings {
 	chatlogTab?: string;
 	chatlogWidth?: number;
 	chatlogHeight?: number;
-	volume?: number;
+	musicVolume?: number;
+	ambientVolume?: number;
 	disableGamepad?: boolean;
 	disableFKeys?: boolean;
 	showStats?: boolean;
