@@ -84,7 +84,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, /*weathe
 		default:
 			return [
 				//...(weather === Weather.None ? [
-					'wanderer',
+					'yettobenamed',
 					'wastelands',
 					...(holiday === Holiday.None ? [
 						'guardian',
