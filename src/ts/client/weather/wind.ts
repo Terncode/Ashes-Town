@@ -10,7 +10,7 @@ interface EntityLife {
 }
 
 export class Wind {
-	private readonly TRANSITION_TIME = 0.005;
+	private readonly TRANSITION_TIME = 0.008;
 	private readonly REGION_SAFE_OFFSET = 0.05;
 	private readonly MIN_SPEED = 0.004;
 	private readonly MAX_SPEED = 0.0025;
@@ -91,7 +91,9 @@ export class Wind {
 	}
 
 	updateLeaves(delta: number) {
-		const speed = delta * this.speed;
+		const maxTransition = 100;
+		const maxMultiplayer = 2;
+		const speed = delta * this.speed * (1 + (1 - (this.transition / maxTransition)) * maxMultiplayer);
 		this.updateDirection(delta);
 
 		const { speedX, speedY } = this.calculateSpeed();
