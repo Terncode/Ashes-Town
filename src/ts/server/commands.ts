@@ -713,7 +713,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				if (weatherControler) weatherControler.setRandomWeather();
 			}
 		}),
-		command(['globalweather'], '/globalweather <none | rain | radstorm> - set global weather', 'admin', ({ world }, _, message) => {
+		command(['gw', 'gweather', 'globalweather'], '/globalweather <none | rain | radstorm | autumnwind> - set global weather', 'admin', ({ world }, _, message) => {
 			const weather = parseWeather(message);
 			if (world.season !== Season.Autumn && weather === Weather.AutumnWind) {
 				throw new UserError('This weather cannot only be set in autumn');
@@ -728,7 +728,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 		}),
 
-		command(['weather'], '/weather <none | rain | radstorm> - set island weather', '', ({ }, client, message) => {
+		command(['weather'], '/weather <none | rain | radstorm | autumnwind> - set island weather', '', ({ }, client, message) => {
 			if (!client.isMod && client.supporterLevel < 2) {
 				saySystem(client, 'invalid command');
 				return;
