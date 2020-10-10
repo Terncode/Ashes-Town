@@ -5300,6 +5300,8 @@ const addCampfireHam = (x: number, y: number) => {
 		isActive: () => world.season !== Season.Winter,
 	}));
 
+	updateMainMapSeason(world, map, world.season, world.holiday);
+
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
 //	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(
