@@ -98,6 +98,7 @@ export class WeatherHandler {
 	private removeAllWeatherEffects() {
 		this.rainHandler.remove();
 		this.radStormHandler.remove();
+		this.leafWind.remove();
 	}
 	private isIndoor(mapType: MapType) {
 		switch (mapType) {

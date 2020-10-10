@@ -228,6 +228,10 @@ export class Wind {
 		}
 		return region;
 	}
+	remove() {
+		this.leafTransition = 0;
+		this.removeAllLeaves();
+	}
 
 	private getNewRegionRate() {
 		this.regionCheckRate = random(300, 1000);
