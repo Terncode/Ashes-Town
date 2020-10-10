@@ -6506,7 +6506,8 @@ export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0
 	export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
 
 	export const deadHanged1 = doodad(n('deadHanged1'), sprites.halloween2_hanged, -2, 187, 0);
-	export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hangedshadow, -3, -8, 0);
+	export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hanged, -2, 187, 1);
+	export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.halloween2_hangedshadow, -3, -8, 0);
 
 	export const deadChar1 = doodad(n('deadChar1'), sprites.halloween2_dead1, 27, 25, 0);
 	export const deadChar2 = doodad(n('deadChar2'), sprites.halloween2_dead2, 26, 23, 0);
