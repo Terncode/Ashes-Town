@@ -1769,7 +1769,7 @@ add(entities.metalsheetB(m2 + m3 * 6, m1));
 if (isHalloween) {
 add(entities.deadHanged1(42, 14));
 add(entities.utilitypole(42, 14));
-add(entities.deadHanged2(42, 13.5));
+add(entities.deadHangedShadow(42, 13.5));
 
 add(entities.deadSpritebot1(57, 9));
 add(entities.deadSpritebot2(57, 8.792));
