@@ -127,7 +127,7 @@ export const emojis: Emoji[] = [
 	['🍶', 'vodka'],
 	['⚗️', 'evergrain'],
 	['🔨', 'hammer', 'sledgehammer'],
-	['🪛', 'screwdriver'],
+	['🔧', 'screwdriver'],
 
 	//characters
 	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],
