@@ -10,8 +10,7 @@ interface Track {
 	howl?: Howl;
 }
 
-// NOTE: Never return empty array or array with only one track because the game will break!
-function getMusicTracks(season: Season, holiday: Holiday, map: MapType, /*weather: Weather*/) {
+function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather: Weather) {
 	switch (map) {
 		case MapType.Island:
 			return [
@@ -219,17 +218,20 @@ export class Audio {
 		// tracks.push(...duplicateTracks);
 		// tracks.push(...duplicateTracks);
 
-		this.initMusicTrack(season, holiday, map/*, weather*/);
+		this.initMusicTrack(season, holiday, map, weather);
 		this.initAmbientTrack(season, holiday, map, weather);
 	}
-	initMusicTrack(season: Season, holiday: Holiday, map: MapType/*, weather: Weather*/) {
-		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map/*, weather*/));
+	initMusicTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
+		this._musicPlayer.initTracks(getMusicTracks(season, holiday, map, weather));
 	}
 	initAmbientTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
 		this._ambientPlayer.initTracks(getAmbientTracks(season, holiday, map, weather));
 	}
 	playRandomTrackAll() {
 		this.players.forEach(p => p.playRandomTrack());
+	}
+	playNextIfNotSameAll() {
+		this.players.forEach(p => p.playNextIfNotSame());
 	}
 
 	touchAll() {
@@ -340,19 +342,52 @@ export class TrackPlayer {
 			return true;
 		}
 	}
-	playRandomTrack() {
+	playNextIfNotSame() {
 		if (!this.tracks.length) return;
-		if (!this.volume) return;
+		if (!this.volume) {
+			this.prepareAndPause();
+			return;
+		}
+		const instance = this.instance;
+		if (instance && this.tracks.find(t => areTracksEqual(t, instance.track))) {
+			return;
+		}
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
 			;
 		}
+		this.setLoops();
+	}
+	playRandomTrack() {
+		if (!this.tracks.length) return;
+		if (!this.volume) {
+			this.prepareAndPause();
+			return;
+		}
+		if (this.tracks.length > 1) {
+			while (!this.switchToTrack(sample(this.tracks)!))
+			;
+		}
+		this.setLoops();
+	}
+	private prepareAndPause() {
+		this.stopInstance(this.instance);
+		const track = sample(this.tracks)!;
+		this.prepareTrack(track);
+		const id = track.howl!.play();
+		track.howl!.pause();
+		this.instance = {id, track};
+	}
+
+
+	private setLoops() {
 		if (MapType.House || MapType.Saloon) {
 			this.loops = 0;
 		} else {
 			this.loops = random(1, 3);
 		}
 	}
+
 	private playTrack(track: Track): Instance {
 		this.prepareTrack(track);
 		const id = track.howl!.play();
@@ -415,4 +450,8 @@ export class TrackPlayer {
 			}
 		}
 	}
+}
+
+function areTracksEqual(track: Track, compare: Track) {
+	return track.name === compare.name && track.src.includes(compare.src[0]);
 }

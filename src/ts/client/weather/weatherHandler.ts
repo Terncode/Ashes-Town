@@ -114,7 +114,7 @@ export class WeatherHandler {
 	}
 	private updateTracks() {
 		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
-		this.game.audio.playRandomTrackAll();
+		this.game.audio.playNextIfNotSameAll();
 	}
 	private canDoTransition(weather: Weather): boolean {
 		if (this.weather !== weather) return false;

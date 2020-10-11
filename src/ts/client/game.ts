@@ -845,7 +845,7 @@ export class PonyTownGame implements Game {
 				});
 				// this.input.onReleased(Key.KEY_N, () => this.engine = (this.engine + 1) % Engine.Total);
 				this.input.onPressed(Key.KEY_N, () => {
-					this.audio.initMusicTrack(this.season, this.holiday, this.map.type/*, this.map.state.weather*/);
+					this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
 					this.audio.musicPlayer.playRandomTrack();
 				});
 				this.input.onPressed(Key.KEY_Y, () => {
@@ -887,7 +887,7 @@ export class PonyTownGame implements Game {
 	joined() {
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
-		this.audio.initMusicTrack(this.season, this.holiday, this.map.type/*, this.map.state.weather*/);
+		this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.playOrSwitchToRandomTrackAll();
 	}
 	togglePixelRatio() {
