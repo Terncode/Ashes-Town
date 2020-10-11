@@ -6526,6 +6526,9 @@ export const halloweenTrick = doodad(n('halloweenTrick'), sprites.halloween_tric
 export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(sprites.halloween_ghoul, 7, 18, 57), mixOrder(1));
 export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46), mixOrder(3));
 
+export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
+export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 36, 0, mixColliderRect(-51, -2, 100, 33));
+
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

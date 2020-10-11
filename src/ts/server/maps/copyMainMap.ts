@@ -1772,6 +1772,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.tombstone4(grv1 + grv3 * 3, grv2));
 	add(entities.tombstone5(grv1 + grv3 * 4, grv2));
 
+	add(entities.bedBunk1Left(66, 18));
+	add(entities.bedBunk2Left(70, 18));
+
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
 //	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
