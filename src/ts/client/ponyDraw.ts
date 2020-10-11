@@ -984,7 +984,8 @@ export function drawHead(
 	}
 
 	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
-	const frontEarAccessory = false; // info.earAccessory !== undefined && info.earAccessory.type === 13;
+	const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47];
+	const frontEarAccessory = info.mane && !drawEarAccessoriesBehindManes.includes(info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
 
 	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
