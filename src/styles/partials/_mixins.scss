@@ -1,3 +1,5 @@
+@import './variables';
+
 @mixin nipple($right) {
 	&:before {
 		content: '';
@@ -16,7 +18,7 @@
 		display: inline-block;
 		border-left: 8px solid transparent;
 		border-right: 8px solid transparent;
-		border-bottom: 6px solid #ffffff;
+		border-bottom: 6px solid $default;
 		position: absolute;
 		top: -6px;
 		right: $right;
@@ -41,7 +43,7 @@
 		display: inline-block;
 		border-left: 8px solid transparent;
 		border-right: 8px solid transparent;
-		border-bottom: 6px solid #ffffff;
+		border-bottom: 6px solid $default;
 		position: absolute;
 		top: -6px;
 		left: $left;
@@ -59,7 +61,7 @@
 
 	&:after {
 		border-bottom: none;
-		border-top: 6px solid #ffffff;
+		border-top: 6px solid $default;
 		top: auto;
 		bottom: -6px;
 	}

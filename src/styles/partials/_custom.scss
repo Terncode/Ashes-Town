@@ -95,6 +95,10 @@ code {
 .dropdown-item, .dropdown-item:active {
 	color: inherit;
 	background-color: inherit;
+	&:hover {
+		color: inherit;
+		background-color: rgba(white, .05);
+	}
 }
 
 .dropdown-toggle {
@@ -347,5 +351,30 @@ tabset.fixed-height {
 		&::before, &::after {
 			margin-top: 2px;
 		}
+	}
+}
+
+.popover-content{
+	background: $default;
+}
+
+.popover.left {
+	.arrow::after {
+		border-left-color: $default;
+	}
+}
+.popover.right {
+	.arrow::after {
+		border-right-color: $default;
+	}
+}
+.popover.top {
+	.arrow::after {
+		border-top-color: $default;
+	}
+}
+.popover.bottom {
+	.arrow::after {
+		border-bottom-color: $default;
 	}
 }
