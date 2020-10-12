@@ -14,22 +14,14 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 	switch (map) {
 		case MapType.Island:
 			return [
-				/*...(weather === Weather.RadStorm ? [
-					'radstorm',
+				...(season !== Season.Winter ? [
+					'brotherhood',
+					'desert',
 				] : []),
-				...(weather === Weather.Rain ? [
-					'rain',
+				...(season === Season.Winter ? [
+					'trees-winter',
+					'reindeer-winter',
 				] : []),
-				...(weather === Weather.None ? [*/
-					...(season !== Season.Winter ? [
-						'brotherhood',
-						'desert',
-					] : []),
-					...(season === Season.Winter ? [
-						'trees-winter',
-						'reindeer-winter',
-					] : []),
-				/*] : []),*/
 			];
 		case MapType.House:
 			return [
@@ -63,43 +55,27 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		case MapType.Stable:
 			return [];
-			/*return [
-				'stable-ambient',
-			];
+
 		case MapType.Sewers:
 			return [
 				'sewers-ambiance',
 			];*/
 		case MapType.Saloon:
 			return [
-				.../*(weather === Weather.Rain ? [
-					'muffled-rain',
-				] : []),
-				...(weather !== Weather.Rain ? */[
-					'saloon-bitters',
-					'saloon-honkytonkin',
-				]/* : [])*/,
+				'saloon-bitters',
+				'saloon-honkytonkin',
 			];
 		default:
 			return [
-				//...(weather === Weather.None ? [
-					'yettobenamed',
-					'wastelands',
-					...(holiday === Holiday.None ? [
-						'guardian',
-						'highpool',
-						'needles',
-						'quartz',
-						'shadows',
-					] : []),
-					] : []),
-					...(holiday === Holiday.Halloween ? [
-						'ghost',
-						'yourlastnightmare',
-					] : []),
-				//] : []),
-				/*...(weather === Weather.Rain ? [
-					'wastelands',
+				'yettobenamed',
+				'wastelands',
+				...(holiday === Holiday.None ? [
+					'guardian',
+					'highpool',
+					'needles',
+					'quartz',
+					'shadows',
+				] : []),
 				...(holiday === Holiday.Christmas ? [
 					'countdown',
 					'reachingout',
@@ -107,9 +83,6 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'opportunity',
 					'treat',
 				] : []),
-				...(weather === Weather.RadStorm ? [
-					'radstorm',
-				] : []),*/
 			];
 	}
 }
@@ -212,12 +185,6 @@ export class Audio {
 	];
 
 	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-
-		// Make new tracks more frequent
-		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
-		// tracks.push(...duplicateTracks);
-		// tracks.push(...duplicateTracks);
-
 		this.initMusicTrack(season, holiday, map, weather);
 		this.initAmbientTrack(season, holiday, map, weather);
 	}
@@ -233,7 +200,6 @@ export class Audio {
 	playNextIfNotSameAll() {
 		this.players.forEach(p => p.playNextIfNotSame());
 	}
-
 	touchAll() {
 		this.players.forEach(p => p.touch());
 	}
@@ -243,7 +209,6 @@ export class Audio {
 	playOrSwitchToRandomTrackAll() {
 		this.players.forEach(p => p.playOrSwitchToRandomTrack());
 	}
-
 	get musicPlayer() {
 		return this._musicPlayer;
 	}
