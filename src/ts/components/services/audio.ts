@@ -58,12 +58,15 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 
 		case MapType.Sewers:
 			return [
-				'sewers-ambiance',
-			];*/
+				'sewers-watchout',
+				'sewers-waterhazard',
+			];
 		case MapType.Saloon:
 			return [
 				'saloon-bitters',
 				'saloon-honkytonkin',
+				'saloon-dixie',
+				'saloon-fivecardshuffle',
 			];
 		default:
 			return [
@@ -82,6 +85,10 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'winterland',
 					'opportunity',
 					'treat',
+				] : []),
+				...(holiday === Holiday.Halloween ? [
+					'ghost',
+					'yourlastnightmare',
 				] : []),
 			];
 	}
