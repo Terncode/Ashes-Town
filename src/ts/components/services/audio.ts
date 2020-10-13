@@ -26,24 +26,17 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 		case MapType.House:
 			return [
 				'atombombbaby',
-				'camels',
 				'civilization',
-				'crazygal',
 				'crazyhecallsme',
 				'easyliving',
-				'freedomorpower',
 				'bigiron',
-				'government',
-				'grandmaplaysthenumbers',
 				'happytimes',
-				'itsalloverbutthecrying',
+				'itsallover',
 				'maybe',
-				'onemoretomorrow',
 				'orangecoloredsky',
 				'rightbehindyoubaby',
 				'rocket69',
-				'theendoftheworld',
-				'vims',
+				'endoftheworld',
 				'worldonfire',
 			];
 		case MapType.Cave:
@@ -111,6 +104,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 				] : []),
 			];
 		case MapType.House:
+			return [];
 
 		case MapType.Cave:
 			return [
