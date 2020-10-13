@@ -2689,8 +2689,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate3A(41.6875, 23.375));
 	add(entities.crate2BTall(41.8125, 23.375));
 	add(entities.crate2A(41.03125, 24.875));
-	add(entities.collider1x1nofly(48.4375, 27.875));
-	add(entities.collider1x3nofly(49.03125, 25.875));
 	tent1greenlong(49.5, 19.5, world, map);
 	add(entities.ammobox1brown(52.9375, 17.875));
 	add(entities.ammobox1green(54.4375, 17.75));
@@ -2723,12 +2721,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider1x1(57.5, 19.5));
 	add(entities.collider2x1nofly(52.03125, 19.25));
 
-	add(entities.crate1A (58.25, 25.25));
-	add(entities.crateCover1 (58.25, 25.25));
-	add(entities.crate1A (47.90625, 28.125));
-	add(entities.crateCover4 (47.90625, 28.125));
-	add(entities.crate1AHigh (49.09375, 27.959));
-	add(entities.crate1B (48.96875, 27.625));
+	add(entities.crate1A(58.25, 25.25));
+	add(entities.crateCover2(58.25, 25.25));
+	add(entities.crate1B(49.3125, 26.875));
+	add(entities.crateCover4(49.3125, 26.875));
+	add(entities.crate3A(48.1875, 27));
+
+	add(entities.cartBody(48.75, 27.875));
+	add(entities.cartBodyBack(48.75, 27.25));
 
 
 	tent1blueshort(65.5, 6.75, world, map);
@@ -3577,7 +3577,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	// small trees
 	add(entities.trees1[0](51.50, 69.00));
-	add(entities.trees1[1](75.30, 72.20));
+	add(entities.trees1[1](77, 72));
 	add(entities.trees1[2](93.00, 67.00));
 	add(entities.trees1[0](87.60, 47.00));
 	add(entities.trees2[0](71.78125, 76));
@@ -5255,6 +5255,28 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.caveEDoor(78.59375, 28.375));
 	add(entities.collider3x1(75, 26));
 	add(entities.collider1x1(78, 26));
+
+	function addCart(x: number, y: number) {
+		lockTiles(map, x, y - 1, 2, 2);
+		add(entities.cartBodyBuriedAutumn(x, y));
+	}
+	function addGoo(x: number, y: number) {
+		lockTiles(map, x, y + 1, 1, 1);
+		add(entities.deadGoo(x, y));
+	}
+	addCart(74.9375, 104.75);
+	addGoo(76.6875, 103.625);
+	addCart(121, 72.75);
+	add(entities.cartWheel(121.75, 72.917));
+
+	add(entities.cartBody(122.71875, 36.625));
+	add(entities.cartBodyBack(122.71875, 36));
+	add(entities.cartCover1(122.71875, 36.625));
+	add(entities.crate1A(123.21875, 35.625));
+
+	add(entities.cartBody(83.59375, 155.25));
+	add(entities.cartBodyBack(83.59375, 154.625));
+	add(entities.cartCover2(83.59375, 155.25));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
-import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
+import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
 import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -1342,10 +1342,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.collider3x1nofly(41.5, 65.25));
 	add(entities.collider3x1nofly(44.5, 65.25));
 
-	add(entities.flaregun (38, 70)).interact = give(entities.flaregun.type);
-	add(entities.blowtorch (39.5, 70)).interact = give(entities.blowtorch.type);
 	add(entities.pipebomb (41, 70)).interact = give(entities.pipebomb.type);
-	add(entities.spear (38, 71.5)).interact = give(entities.spear.type);
 
 	add(entities.stablelamp(45.25, 80));
 
@@ -1774,6 +1771,17 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	add(entities.bedBunk1Left(66, 18));
 	add(entities.bedBunk2Left(70, 18));
+
+	function addCart(x: number, y: number) {
+		lockTiles(map, x - 1, y - 1, 2, 2);
+		add(entities.cartBody(x, y));
+		add(entities.cartBodyBack(x, y - 0.625));
+	}
+	addCart(27, 65);
+	add(entities.cartCover1(27, 65));
+	add(entities.cartBodyBuried(22, 66));
+	add(entities.cartWheel(22.875, 66.125));
+	add(entities.deadGoo(23, 63));
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);

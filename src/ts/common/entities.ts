@@ -6529,6 +6529,13 @@ export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sp
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 36, 0, mixColliderRect(-51, -2, 100, 33));
 
+export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
+export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
+export const cartBodyBuried = doodad(n('cartBodyBuried'), sprites.cart_bodyburied, 25, 29, 0, mixColliderRect(-40, -19, 80, 21));
+export const cartWheel = doodad(n('cartWheel'), sprites.cart_wheel, 8, 18, 0, mixColliderRect(-14, -6, 29, 10));
+export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0, mixOrder(1));
+export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
+export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
