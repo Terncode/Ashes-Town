@@ -120,10 +120,10 @@ export class WeatherHandler {
 		if (this.weather !== weather) return false;
 		switch (weather) {
 			case Weather.RadStorm:
-				if (this.rainHandler.transition !== 0 || this.leafWind.transition !== 0) return false;
+				if (this.rainHandler.transition !== 0) return false;
 				return true;
 			case Weather.Rain:
-				if (this.radStormHandler.transition !== 0 || this.leafWind.transition !== 0) return false;
+				if (this.radStormHandler.transition !== 0) return false;
 				return true;
 			case Weather.AutumnWind:
 				if (this.rainHandler.transition !== 0 || this.radStormHandler.transition !== 0) return false;
