@@ -6532,10 +6532,49 @@ export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38,
 export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
 export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
 export const cartBodyBuried = doodad(n('cartBodyBuried'), sprites.cart_bodyburied, 25, 29, 0, mixColliderRect(-40, -19, 80, 21));
+export const cartBodyBuriedAutumn = doodad(n('cartBodyBuriedAutumn'), sprites.cart_bodyburied, 25, 29, 1, mixColliderRect(-40, -19, 80, 21));
 export const cartWheel = doodad(n('cartWheel'), sprites.cart_wheel, 8, 18, 0, mixColliderRect(-14, -6, 29, 10));
 export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0, mixOrder(1));
 export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
+
+export const signExit = doodad(n('signExit'), sprites.misc5_exit, -86, 65, 0,
+	mixLight(0x108d1120, 0, 20, 10, 10), mixOrder(1));
+export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);
+
+export const antennaeBase = doodad(n('antennaeBase'), sprites.antennae_bottom, 22, 12, 0);
+export const antennaeSide = doodad(n('antennaeSide'), sprites.antennae_side, 18, 192, 0);
+export const antennaeSideTall = doodad(n('antennaeSideTall'), sprites.antennae_side, 18, 242, 0);
+export const antennaeTop = doodad(n('antennaeTop'), sprites.antennae_top, 19, 168, 0);
+export const antennaeTopTall = doodad(n('antennaeTopTall'), sprites.antennae_top, 19, 218, 0);
+
+export const antennaeBaseShad = registerMix(n('antennaeBaseShad'), mixDrawShadow(sprites.antennae_bottomshadow, 22, 12, 0), mixOrder(1));
+export const antennaeTopShad = registerMix(n('antennaeTopShad'), mixDrawShadow(sprites.antennae_topshadow, 19, 168), mixOrder(1));
+export const antennaeTopTallShad = registerMix(n('antennaeTopTallShad'), mixDrawShadow(sprites.antennae_topshadow, 19, 218), mixOrder(1));
+
+export const antennaeUnderShad = registerMix(n('antennaeUnderShad'), mixDrawShadow(sprites.antennae_undershadow, 20, -7));
+
+export const antennaeSputnik = doodad(n('antennaeSputnik'), sprites.antennae_sputniki, 36, 193, 0, mixOrder(1));
+
+const ante = 25;
+const ante1 = 37;
+export const antennaePart1 = doodad(n('antennaePart1'), sprites.antennae_part, 19, ante1, 0);
+export const antennaePart2 = doodad(n('antennaePart2'), sprites.antennae_part, 19, ante1 + ante*1, 0);
+export const antennaePart3 = doodad(n('antennaePart3'), sprites.antennae_part, 19, ante1 + ante*2, 0);
+export const antennaePart4 = doodad(n('antennaePart4'), sprites.antennae_part, 19, ante1 + ante*3, 0);
+export const antennaePart5 = doodad(n('antennaePart5'), sprites.antennae_part, 19, ante1 + ante*4, 0);
+export const antennaePart6 = doodad(n('antennaePart6'), sprites.antennae_part, 19, ante1 + ante*5, 0);
+export const antennaePart7 = doodad(n('antennaePart7'), sprites.antennae_part, 19, ante1 + ante*6, 0);
+export const antennaePart8 = doodad(n('antennaePart8'), sprites.antennae_part, 19, ante1 + ante*7, 0);
+
+export const antennaePart1Shad = registerMix(n('antennaePart1Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1), mixOrder(1));
+export const antennaePart2Shad = registerMix(n('antennaePart2Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*1), mixOrder(1));
+export const antennaePart3Shad = registerMix(n('antennaePart3Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*2), mixOrder(1));
+export const antennaePart4Shad = registerMix(n('antennaePart4Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*3), mixOrder(1));
+export const antennaePart5Shad = registerMix(n('antennaePart5Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*4), mixOrder(1));
+export const antennaePart6Shad = registerMix(n('antennaePart6Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*5), mixOrder(1));
+export const antennaePart7Shad = registerMix(n('antennaePart7Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*6), mixOrder(1));
+export const antennaePart8Shad = registerMix(n('antennaePart8Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*7), mixOrder(1));
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

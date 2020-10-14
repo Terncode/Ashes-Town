@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	antennae, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -1692,6 +1692,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	caveElevator(40, 80, true, world, map);
 	caveElevator(48, 80, false, world, map);
 
+	antennae(73, 21, false, false, world, map);
+	antennae(75, 21, true, false, world, map);
+	antennae(77, 21, false, true, world, map);
 
 	add(entities.target1(33, 75));
 	add(entities.target2(35, 75));

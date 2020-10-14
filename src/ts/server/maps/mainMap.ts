@@ -30,7 +30,7 @@ import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 import {
-	placeInRow, caveElevator, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
+	placeInRow, antennae, caveElevator, pierBridge, house3, house4, house5, house6, tent1brownshort, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 
@@ -1432,7 +1432,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.bottle1Tall(152.15625, 97.209));
 		//add(entities.deadPony(126.75, 85.92));
 
-		add(entities.skeleton1(8.53, 102.63));
+		add(entities.skeleton1(16.875, 88.25));
 		add(entities.deadPony(25.1875, 131.25));
 		add(entities.deadPony(2.66, 117.96));
 		add(entities.deadPony(23.47, 21.96));
@@ -2867,7 +2867,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock(29.09, 119.00));
 	add(entities.rock(36.81, 141.83));
 	add(entities.rock(5.53, 121.88));
-	add(entities.rock(3.28, 103.38));
+
 	add(entities.rock(36.84, 122.42));
 	add(entities.lanternOn(33.19, 135.83));
 	add(entities.lanternOn(28.16, 135.38));
@@ -5277,6 +5277,18 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.cartBody(83.59375, 155.25));
 	add(entities.cartBodyBack(83.59375, 154.625));
 	add(entities.cartCover2(83.59375, 155.25));
+
+	antennae(113.25, 78.125, false, false, world, map);
+	antennae(115.25, 78.125, false, true, world, map);
+
+	antennae(3.125, 102.625, true, false, world, map);
+	add(entities.crateEnclave(2.5, 105.125));
+	add(entities.crateEnclaveTall(2.5, 105.125));
+	add(entities.crateEnclave(2.71875, 105.875));
+	add(entities.rock(5.1875, 102));
+	add(entities.radio1tall(5.09375, 102.0417));
+	add(entities.ammobox2(4.8125, 106.5));
+	
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
