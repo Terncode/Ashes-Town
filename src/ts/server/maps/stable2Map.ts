@@ -787,7 +787,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.cctvMoving(13.21875, 22.042));
 	add(entities.cctvMoving(34.21875, 22.042));
 	add(entities.cctv1(41.28125, 22.084));
-	add(entities.cctv1(28.34375, 32.042));
+	add(entities.signExit(27.5, 32));
 	add(entities.cctv1(20.21875, 38.042));
 	add(entities.cctvMoving(17.1875, 10.084));
 	add(entities.cctv2(3.3125, 22.042));

@@ -1218,6 +1218,8 @@ export function createCaveMap(world: World): ServerMap {
 
 	caveElevator(33.75, 22 - 0.875, true, world, map);
 
+	add(entities.signExitBroken(36.84375, 25.5));	
+
 	add(entities.collider3x1nofly(32, 22));
 	add(entities.collider1x1nofly(36, 22));
 	add(entities.collider1x1nofly(37.03125, 24.5));
