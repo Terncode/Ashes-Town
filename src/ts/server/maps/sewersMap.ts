@@ -643,7 +643,9 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	add(entities.lanternOn(70.625, 54.125));
+	add(entities.collider1x1(70.1875, 53.625));
 	add(entities.lanternOn(63.15625, 41.5));
+	add(entities.collider1x1(62.625, 40.875));
 	add(entities.sewersCorner1a(60, 27));
 	add(entities.sewersCorner3(66.8125, 27));
 	add(entities.sewersCorner4(60.1875, 4));
