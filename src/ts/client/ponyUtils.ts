@@ -99,8 +99,8 @@ export function flipFaceAccessoryType(type: number) {
 	if (type === 15) return 16;
 	if (type === 16) return 15;
 
-	if (type === 20) return 21;
-	if (type === 21) return 20;
+	if (type === 21) return 22;
+	if (type === 22) return 21;
 
 	return type;
 }
