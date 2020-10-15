@@ -1,15 +1,16 @@
 import { ServerEntity, ServerMap, IClient, NPC } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags } from '../common/interfaces';
+import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
+import { getEntityType } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem, sayToAll } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, updateEntityState } from './entityUtils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, sendAction, updateEntityState } from './entityUtils';
 import { updateAccountState } from './accountUtils';
 import { toInt, includes } from '../common/utils';
 import { holdItem } from './playerUtils';
@@ -604,6 +605,79 @@ export function createNpc(waypoints: Point[]) {
 			} else {
 				waypoint = (waypoint + 1) % waypoints.length;
 				updateEntityState(entity, EntityState.PonySitting);
+				sleepUntil = now + random(4, 6, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < entity.x ? -npcSpeed : npcSpeed);
+			const vy = reachedY ? 0 : (y < entity.y ? -npcSpeed : npcSpeed);
+
+			if (entity.vx !== vx || entity.vy !== vy) {
+				updateEntityVelocity(entity, vx, vy, now);
+				setEntityAnimation(entity, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	};
+
+	return [entity];
+}
+
+
+export function createNpcKILL(waypoints: Point[]) {
+	const { x, y } = waypoints[0];
+	const entity = entities.pony(x, y) as NPC;
+	entity.wayPoints = waypoints;
+	entity.flags |= EntityFlags.NPC;
+	const npcSpeed = 2;
+	entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
+	//entity.options = { npc: true, npcInteract: false, npcInteractBounds: rect(-20, -50, 50, 100) };
+	entity.options = { npc: true };
+	setEntityName(entity, 'Death Grip');
+	holdItem(entity, getEntityType('combat-knife-blood'));
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+	let delay = 5;
+
+	entity.serverUpdate = (_delta, now) => {
+		delay -= _delta;
+
+		if (sleepUntil > now)
+		return;
+
+		let { x, y } = waypoints[waypoint];
+
+
+		const reachedX = Math.abs(entity.x - x) < 0.2;
+		const reachedY = Math.abs(entity.y - y) < 0.2;
+
+		if (delay < 0) {
+			const rand = Math.random();
+
+
+			if (rand < 0.4) {
+				sayToAll(entity, 'Hahaha!', 'Hahaha!', MessageType.NPC, {});
+				sendAction(entity, Action.Laugh);
+				delay = 10;
+			} else if (rand < 0.4) {
+				sayToAll(entity, 'Get fucked.', 'Get owned.', MessageType.NPC, {});
+				sendAction(entity, Action.Yawn);
+				delay = 15;
+			} else {
+				sendAction(entity, Action.TurnHead);
+				delay = 7;
+			}
+
+		}
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(entity, 0, 0, now);
+
+			if (rand < 0.9) {
+				//updateEntityState(entity, EntityState.PonyLying);
+				sleepUntil = now + 2;
+			} else {
+				waypoint = (waypoint + 1) % waypoints.length;
 				sleepUntil = now + random(4, 6, true);
 			}
 		} else {
