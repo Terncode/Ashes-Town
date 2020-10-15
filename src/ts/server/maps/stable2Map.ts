@@ -146,21 +146,17 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(12.5, 14.125),
 			point(22, 14.75),
 			point(18.5, 14.75),
-			point(16.5, 21),
-			point(16.5, 24),
-
+			point(15.56, 20.83),
+			point(15.56, 23.83),
 			point(26.5, 24),
 			point(27.5, 17),
-
 			point(29, 24),
-
 			point(32, 27),
 			point(21, 26),
 			point(12, 27),
 			point(10, 34),
 			point(11.5, 36.5),
 			point(18.25, 33),
-
 			point(28, 34),
 			point(29.75, 38.5),
 			point(25, 40.25),
@@ -170,7 +166,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(32.75, 40),
 			point(29.75, 39),
 			point(29.25, 37.5),
-
 			point(34, 30),
 			point(34.5, 34),
 			point(42, 33),
@@ -179,15 +174,13 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(44, 33),
 			point(42, 25),
 			point(39.5, 22.25),
-
 			point(34.40625, 22.25),
 			point(35, 13.25),
 			point(32, 15.25),
 			point(34.5, 21.75),
-
 			point(34, 26),
 			point(25, 22.25),
-			point(16.5, 22.5),
+			point(15.56, 22.33),
 			point(16, 20),
 			point(9, 18.5),
 			point(8.5, 14),
