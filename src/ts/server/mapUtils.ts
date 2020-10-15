@@ -637,9 +637,11 @@ export function createNpcKILL(waypoints: Point[]) {
 	let waypoint = 0;
 	let sleepUntil = 0;
 	let delay = 5;
+	let headTurn = 5;
 
 	entity.serverUpdate = (_delta, now) => {
 		delay -= _delta;
+		headTurn -= _delta;
 
 		if (sleepUntil > now)
 		return;
@@ -653,20 +655,21 @@ export function createNpcKILL(waypoints: Point[]) {
 		if (delay < 0) {
 			const rand = Math.random();
 
-
-			if (rand < 0.4) {
+			if (rand < 0.5) {
 				sayToAll(entity, 'Hahaha!', 'Hahaha!', MessageType.NPC, {});
 				sendAction(entity, Action.Laugh);
 				delay = 10;
-			} else if (rand < 0.4) {
+			} else {
 				sayToAll(entity, 'Get fucked.', 'Get owned.', MessageType.NPC, {});
 				sendAction(entity, Action.Yawn);
 				delay = 15;
-			} else {
-				sendAction(entity, Action.TurnHead);
-				delay = 7;
 			}
 
+		}
+
+		if (headTurn < 0) {
+			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
+			headTurn = 5 * Math.random() + 4;
 		}
 
 		if (reachedX && reachedY) {
