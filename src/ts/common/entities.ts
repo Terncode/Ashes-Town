@@ -1491,12 +1491,12 @@ export const fridge1clean = doodad(n('fridge1clean'), sprites.fridge_mediumclean
 
 export const fridge2 = doodad(n('fridge2'), sprites.fridge_hugeold, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -50, 34, 54, 2),
+	mixInteract(-17, -50, 34, 54, 2),
 	mixInteractAction(InteractAction.GiveEdibles));
 
 export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -50, 34, 54, 2),
+	mixInteract(-17, -50, 34, 54, 2),
 	mixInteractAction(InteractAction.GiveEdibles));
 
 export const kuler = doodad(n('kuler'), sprites.testing5_water, 11, 53, 0, mixColliderRect(-17, -12, 34, 16));
@@ -5141,7 +5141,10 @@ export const poolballx3bblack = doodad(n('poolballx3bblack'), sprites.pooltable_
 export const poolballx4bblack = doodad(n('poolballx4bblack'), sprites.pooltable_ball4b, 0, 25, 3);
 export const dartswall1 = doodad(n('dartswall1'), sprites.saloon_darts1, 32, 60, 0);
 export const pooltable = doodad(n('pooltable'), sprites.pooltable_pool, 60, 19, 0, mixColliderRect(-65, -2, 126, 58), mixFlags(EntityFlags.StaticY));
-
+export const saloonShelfInteract = registerMix(n('saloonShelfInteract'),
+mixFlags(EntityFlags.Interactive),
+mixInteract(0, -72, 150, 50, 3),
+mixInteractAction(InteractAction.GiveAlcohol));
 
 //statues
 export const statueluna = doodad(n('statueluna'), sprites.statueluna_statueluna, 36, 110, 0, mixColliderRect(-27, -19, 58, 32, true), mixFlags(EntityFlags.StaticY));

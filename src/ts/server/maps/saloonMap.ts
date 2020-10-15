@@ -1,6 +1,5 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createNpc } from '../mapUtils';
@@ -9,7 +8,7 @@ import { WallController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { give, createSign, createHoverVoid } from '../controllerUtils';
+import { give, createHoverVoid } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 
@@ -332,6 +331,7 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(12.3125, 3));
 	add(entities.collider1x3nofly(13.1875, 3));
 
+	add(entities.saloonShelfInteract(6.09375, 4.25));
 	const aa1 = 0.375;
 	add(entities.drinksshelf(6.21875, 4.167));
 	add(entities.drinksshelflower(6.21875, 4.167));
@@ -347,17 +347,12 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.whiskey1Tall(9.125 + aa1, 4.292));
 	add(entities.bottle2Tall(6.59375 + aa1, 4.25));
 
-	const alcohol = [
-		entities.bowlbottle1, entities.bowlbottle2, entities.bowldrapis1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlevergrain1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1, entities.bowllemonade1, entities.bowlmug1,
-	].map(e => e.type);
+	//const alcohol = [
+	//	entities.bowlbottle1, entities.bowlbottle2, entities.bowldrapis1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlevergrain1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1, entities.bowllemonade1, entities.bowlmug1,
+	//].map(e => e.type);
 
-	add(createSign(5.1875, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
-	add(createSign(8.1875, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider2x1interactable));
-	add(createSign(5.1875, 2.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
-	add(createSign(8.1875, 2.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider2x1interactable));
+	//add(createSign(5.1875, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
 	//add(entities.collider3x1nofly(0.8125, 0.125)).interact = give(client.pony, sample(alcohol);
-	//add(entities.collider2x1nofly(3.8125, 6.125)).interact = giveAlcohol;
-	//add(entities.collider3x1nofly(0.8125, 1.125)).interact = giveAlcohol;
 	//add(entities.collider2x1nofly(3.8125, 1.125)).interact = giveAlcohol;
 
 	add(entities.bottle2Tall2(5.375 + aa1, 4.25));
