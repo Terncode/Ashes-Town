@@ -6499,26 +6499,29 @@ export const tombstone4 = doodad(n('tombstone4'), sprites.tombstone_4, 6, 36, 0,
 export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0,
 	mixColliderRect(-24, -5, 50, 10));
 
-	export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
-	export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
+export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
+export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
 
-	export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween3_spritebot1, 0, 34, 0, mixOrder(1));
-	export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
+export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween3_spritebot1, 0, 34, 0, mixOrder(1));
+export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
 
-	export const deadHanged1 = doodad(n('deadHanged1'), sprites.halloween2_hanged, -2, 187, 0);
-	export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hanged, -2, 187, 1);
-	export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.halloween2_hangedshadow, -3, -8, 0);
+export const deadHanged1 = doodad(n('deadHanged1'), sprites.halloween2_hanged, -2, 187, 0, mixFlags(EntityFlags.StaticY));
+export const deadHanged2 = doodad(n('deadHanged2'), sprites.halloween2_hanged, -2, 187, 1, mixFlags(EntityFlags.StaticY));
+export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.halloween3_hangedblood, -10, 128, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.halloween2_hangedshadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
 
-	export const deadChar1 = doodad(n('deadChar1'), sprites.halloween2_dead1, 27, 25, 0);
-	export const deadChar2 = doodad(n('deadChar2'), sprites.halloween2_dead2, 26, 23, 0);
+export const deadChar1 = doodad(n('deadChar1'), sprites.halloween2_dead1, 27, 25, 0);
+export const deadChar2 = doodad(n('deadChar2'), sprites.halloween2_dead2, 26, 23, 0);
 
-	export const satana1 = doodad(n('satana1'), sprites.halloween2_satana1, 0, -6, 0);
-	export const satana2 = doodad(n('satana2'), sprites.halloween2_satana2, 0, -6, 0);
-	export const satana3 = doodad(n('satana3'), sprites.halloween2_satana3, 0, -6, 0);
-	export const satana4 = doodad(n('satana4'), sprites.halloween2_satana4, 0, -6, 0);
-	export const satana5 = doodad(n('satana5'), sprites.halloween2_satana5, 0, -6, 0);
-	export const satana6 = doodad(n('satana6'), sprites.halloween2_satana6, 0, -6, 0);
-	export const satana7 = doodad(n('satana7'), sprites.halloween2_satana7, 0, -6, 0);
+export const satana1 = doodad(n('satana1'), sprites.halloween2_satana1, 0, -6, 0);
+export const satana2 = doodad(n('satana2'), sprites.halloween2_satana2, 0, -6, 0);
+export const satana3 = doodad(n('satana3'), sprites.halloween2_satana3, 0, -6, 0);
+export const satana4 = doodad(n('satana4'), sprites.halloween2_satana4, 0, -6, 0);
+export const satana5 = doodad(n('satana5'), sprites.halloween2_satana5, 0, -6, 0);
+export const satana6 = doodad(n('satana6'), sprites.halloween2_satana6, 0, -6, 0);
+export const satana7 = doodad(n('satana7'), sprites.halloween2_satana7, 0, -6, 0);
+
+export const bloodfloortriangle = doodad(n('bloodfloortriangle'), sprites.bloodfloor_triangle, 0, -6, 0);
 
 export const halloweenSan = doodad(n('halloweenSan'), sprites.halloween_san, 8, 63, 0, mixColliderRounded(-10, -5, 22, 8, 3, false));
 export const halloweenTrick = doodad(n('halloweenTrick'), sprites.halloween_trick, 4, 12, 0, mixOrder(1));
@@ -6538,7 +6541,8 @@ export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0,
 export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
-export const signExit = doodad(n('signExit'), sprites.misc5_exit, -86, 65, 0,
+export const signExit = doodad(n('signExit'), sprites.misc5_exit, 29, 65, 0,
+// - 12 - 24 - 11
 	mixLight(0x108d1120, 0, 20, 10, 10), mixOrder(1));
 export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);
 
@@ -6575,6 +6579,9 @@ export const antennaePart5Shad = registerMix(n('antennaePart5Shad'), mixDrawShad
 export const antennaePart6Shad = registerMix(n('antennaePart6Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*5), mixOrder(1));
 export const antennaePart7Shad = registerMix(n('antennaePart7Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*6), mixOrder(1));
 export const antennaePart8Shad = registerMix(n('antennaePart8Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*7), mixOrder(1));
+
+//export const sewersManholeLight = registerMix(n('sewersManholeLight'),
+	//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

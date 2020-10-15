@@ -664,8 +664,10 @@ if (DEVELOPMENT) {
 		addJackoLanternSpot(165.00, 95.00);
 
 		add(entities.deadHanged1(42, 14));
+		add(entities.deadHangedBlood(42, 14));
 		add(entities.utilitypole(42, 14));
 		add(entities.deadHangedShadow(42, 13.5));
+		add(createSignWithText(42.34375, 10.25, 'Hanged pony', `Word "RAIDER" is written on the chest of the pony, \npossibly with their own blood."`, entities.stake1));
 
 		add(entities.deadSpritebot1(57, 9));
 		add(entities.deadSpritebot2(57, 8.792));

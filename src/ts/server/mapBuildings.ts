@@ -515,7 +515,7 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 			add(entities.antennaePart8Shad(x, y));
 			add(entities.antennaeTopTallShad(x, y));
 			} else {
-				add(entities.antennaeTopShad(x, y));
+			add(entities.antennaeTopShad(x, y));
 			};
 			}
 		up(x, y);
