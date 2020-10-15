@@ -793,6 +793,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 		batch.save();
 		batch.multiplyTransform(headTransform);
+		if (swimming) {
+			//batch.crop(0, headCropY, cropW, cropH);
+			const increasedWidth = 70;
+			batch.crop(-increasedWidth / 2, headCropY, cropW + increasedWidth, cropH);
+		}
 	}
 
 
