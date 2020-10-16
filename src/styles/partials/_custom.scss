@@ -378,3 +378,9 @@ tabset.fixed-height {
 		border-bottom-color: $default;
 	}
 }
+.popover-content {
+	textarea {
+		border-bottom-color: $default !important;
+		color: #00fa00 !important;
+	}
+}
