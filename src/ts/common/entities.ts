@@ -777,10 +777,10 @@ mixInteract(-23, -32, 22, 16, 3));
 
 //cctv
 export const cctv1 = registerMix(n('cctv1'),
-	mixAnimation(sprites.cctv1, 1, 0, 60, { lightSprite: sprites.cctv1_light }));
+	mixAnimation(sprites.cctv1, 1, 0, 60, { lightSprite: sprites.cctv1_light }), mixOrder(1));
 
 export const cctv2 = registerMix(n('cctv2'),
-	mixAnimation(sprites.cctv2, 1, 0, 60, { lightSprite: sprites.cctv2_light }));
+	mixAnimation(sprites.cctv2, 1, 0, 60, { lightSprite: sprites.cctv2_light }), mixOrder(1));
 
 export const cctvscreen = registerMix(n('cctvscreen'),
 	mixAnimation(sprites.cctvscreen, 1, 22, 63	),
@@ -804,7 +804,7 @@ export const cctvMoving = registerMix(n('cctvMoving'),
 		animations: [cctvMovingFrames],
 		lightSprite: sprites.cctv_light,
 	}),
-	mixFlags(EntityFlags.Movable));
+	mixFlags(EntityFlags.Movable), mixOrder(1));
 
 
 	//flies
@@ -3706,10 +3706,10 @@ export const stableWallShadowSmall = doodad(n('stableWallShadowSmall'), sprites.
 
 export const ventFanOn = registerMix(n('vent-fan-on'),
 	mixAnimation(sprites.stable_vent_fan_on, 5, 12, 65),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const ventFanOff = doodad(n('vent-fan-off'), sprites.stable_vent_fan_off, 12, 65, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const benchMetal = doodad(n('metal-bench'), sprites.bench_metal_1, 10, 5, 0,
 	mixFlags(EntityFlags.StaticY));
@@ -3750,7 +3750,7 @@ export const ovenside = doodad(n('ovenside'), sprites.kitchenstuff_ovenside, 6, 
 
 export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 42, 0,
 	mixColliderRect(-19, 2, 34, 6),
-	mixInteract(-9, -42, 19, 28, 3),
+	mixInteract(-10, -41, 19, 30, 3),
 	mixOrder(1));
 
 export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 35, 0,
@@ -3759,7 +3759,7 @@ export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.heldmisc1_extinguisherheld, 0, mixPickable(29, 46));
 
 export const intercom = doodad(n('intercom'), sprites.intercom, 6, 38, 0,
-	mixFlags(EntityFlags.Critter | EntityFlags.StaticY));
+	mixFlags(EntityFlags.Critter | EntityFlags.StaticY), mixOrder(1));
 
 //posters
 export const posterPeace = doodad(n('poster-peace'), sprites.poster_peace, 18, 0, 0,
@@ -3815,14 +3815,14 @@ export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-S
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
 	mixCover(-22, -57, 0, 0));
 
-export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 72, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 67), mixOrder(2), mixLight(0xffffff20, 0, 0 + 40, 44 + 65, 57 + 50));
+export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 70, 0,
+	mixLightSprite(sprites.posterholder, WHITE, 5, 65), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
 
-export const posterholderSafe = doodad(n('posterholderSafe'), sprites.misc3_posterholder, 22, 68, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 0 + 40, 44 + 65, 57 + 50));
+export const posterholderSafe = doodad(n('posterholderSafe'), sprites.misc3_posterholder, 22, 67, 0,
+	mixLightSprite(sprites.posterholder, WHITE, 5, 64), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
 
-export const posterholderwork = doodad(n('posterholderwork'), sprites.misc3_posterholderwork, 18, 68, 0,
-	mixLightSprite(sprites.posterholderwork, WHITE, 4, 63), mixOrder(2), mixLight(0xffffff20, 0, 0 + 40, 36 + 65, 55 + 50));
+export const posterholderwork = doodad(n('posterholderwork'), sprites.misc3_posterholderwork, 18, 66, 0,
+	mixLightSprite(sprites.posterholderwork, WHITE, 4, 61), mixOrder(2), mixLight(0xffffff20, 0, 40, 101, 105));
 
 //medical items
 export const syringered = collectable(n('syringe-red'), sprites.syringe_red, 0, mixPickable(29, 43));
@@ -6544,9 +6544,7 @@ export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0,
 export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
-export const signExit = doodad(n('signExit'), sprites.misc5_exit, 29, 65, 0,
-// - 12 - 24 - 11
-	mixLight(0x108d1120, 0, 20, 10, 10), mixOrder(1));
+export const signExit = doodad(n('signExit'), sprites.misc5_exit, -27, 65, 0, mixOrder(1));
 export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);
 
 export const antennaeBase = doodad(n('antennaeBase'), sprites.antennae_bottom, 22, 12, 0);
