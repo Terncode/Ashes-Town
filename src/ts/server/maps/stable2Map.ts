@@ -769,38 +769,38 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.extinguisher1wallmountGlass(35.53125, 32));
 
 	//intercoms
-	add(entities.intercom(17.46875, 32.042));
-	add(entities.intercom(46.5, 22.084));
-	add(entities.intercom(22.5, 10.042));
-	add(entities.intercom(40.5, 38.042));
-	add(entities.intercom(49.5, 38.042));
+	add(entities.intercom(17.46875, 32));
+	add(entities.intercom(46.5, 22));
+	add(entities.intercom(22.5, 10));
+	add(entities.intercom(40.5, 38));
+	add(entities.intercom(49.5, 38));
 
 	//cctvs
-	add(entities.cctv2(7.125, 10.084));
-	add(entities.cctvMoving(13.21875, 22.042));
-	add(entities.cctvMoving(34.21875, 22.042));
-	add(entities.cctv1(41.28125, 22.084));
+	add(entities.cctv2(7.125, 10));
+	add(entities.cctvMoving(13.21875, 22));
+	add(entities.cctvMoving(34.21875, 22));
+	add(entities.cctv1(41.28125, 22));
 	add(entities.signExit(27.5, 32));
-	add(entities.cctv1(20.21875, 38.042));
-	add(entities.cctvMoving(17.1875, 10.084));
-	add(entities.cctv2(3.3125, 22.042));
-	add(entities.cctvMoving(16.1875, 32.1));
-	add(entities.cctv2(26.1875, 38.1));
-	add(entities.cctv2(37.34375, 16.042));
-	add(entities.cctv1(43.75, 12.042));
+	add(entities.cctv1(20.21875, 38));
+	add(entities.cctvMoving(17.1875, 10));
+	add(entities.cctv2(3.3125, 22));
+	add(entities.cctvMoving(16.1875, 32));
+	add(entities.cctv2(26.1875, 38));
+	add(entities.cctv2(37.34375, 16));
+	add(entities.cctv1(43.75, 12));
 
-	add(entities.cctv2(45.40625, 17.042));
-	add(entities.cctv1(51.15625, 17.042));
+	add(entities.cctv2(45.40625, 17));
+	add(entities.cctv1(51.15625, 17));
 
 	//fans
-	add(entities.ventFanOn(4.5, 32.042));
-	add(entities.ventFanOn(7.5, 32.042));
-	add(entities.ventFanOn(15.5, 32.042));
-	add(entities.ventFanOn(39.5, 32.042));
-	add(entities.ventFanOn(47.5, 32.042));
-	add(entities.ventFanOff(18.5, 32.042));
-	add(entities.ventFanOff(36.5, 32.042));
-	add(entities.ventFanOff(50.5, 32.042));
+	add(entities.ventFanOn(4.5, 32));
+	add(entities.ventFanOn(7.5, 32));
+	add(entities.ventFanOn(15.5, 32));
+	add(entities.ventFanOn(39.5, 32));
+	add(entities.ventFanOn(47.5, 32));
+	add(entities.ventFanOff(18.5, 32));
+	add(entities.ventFanOff(36.5, 32));
+	add(entities.ventFanOff(50.5, 32));
 
 	//pipe
 	add(entities.pipe(16.625, 10.125));
@@ -980,28 +980,28 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableElevatorOpen(41.5, 4));
 	add(entities.stableElevatorShadow(40.96875, 3.875));
 	add(entities.stableWallNoCover(43.5, 4));
-	add(entities.stableWallSide(25.00, 6.042));
-	add(entities.stableWallSide(25.00, 8.75));
-	add(entities.stableWallSide(45.00, 8.50));
-	add(entities.stableWallSide(45.00, 6.042));
-	add(entities.stableWallTopLeft(25.00, 4.00));
-	add(entities.stableWallTop(27.00, 4.00));
-	add(entities.stableWallTop(30.00, 4.00));
-	add(entities.stableWallTop(33.38, 3.00));
-	add(entities.stableWallTop(33.00, 4.00));
-	add(entities.stableWallTop(36.00, 4.00));
+	add(entities.stableWallSide(25, 6.042));
+	add(entities.stableWallSide(25, 8.75));
+	add(entities.stableWallSide(45, 8.50));
+	add(entities.stableWallSide(45, 6.042));
+	add(entities.stableWallTopLeft(25, 4));
+	add(entities.stableWallTop(27, 4));
+	add(entities.stableWallTop(30, 4));
+	add(entities.stableWallTop(33.38, 3));
+	add(entities.stableWallTop(33, 4));
+	add(entities.stableWallTop(36, 4));
 	add(entities.stableWallTop(38.69, 2.29));
-	add(entities.stableWallTop(39.00, 4.00));
-	add(entities.stableWallTop(42.00, 4.00));
-	add(entities.stableWallTop(43.00, 4.00));
-	add(entities.stableWallTopRight(45.00, 4.00));
-	add(entities.elevatorTop(41.50, 4.00));
+	add(entities.stableWallTop(39, 4));
+	add(entities.stableWallTop(42, 4));
+	add(entities.stableWallTop(43, 4));
+	add(entities.stableWallTopRight(45, 4));
+	add(entities.elevatorTop(41.50, 4));
 	add(entities.elevatorFloor(41.50, 1.75));
-	add(entities.elevatorlamp(41.50, 4.00));
-	add(entities.cctv1(39.25, 4.08));
-	add(entities.pipe(27.00, 4.08));
-	add(entities.ventFanOff(31.50, 4.08));
-	add(entities.ventFanOff(34.50, 4.08));
+	add(entities.elevatorlamp(41.50, 4));
+	add(entities.cctv1(39.25, 4));
+	add(entities.pipe(27, 4.08));
+	add(entities.ventFanOff(31.50, 4));
+	add(entities.ventFanOff(34.50, 4));
 	add(entities.triggerHouseDoor(41.5, 2.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
 	}
 
