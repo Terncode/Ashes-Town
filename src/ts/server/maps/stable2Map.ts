@@ -641,10 +641,10 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.table1metal(51.375, 38));
 
 	//crates
-	add(entities.crate1A(36.1875, 12.042));
-	add(entities.crate1AHigh(35.875, 12.125));
-	add(entities.crate1B(36.34375, 10.92));
-	add(entities.crate1B(35.25, 11.084));
+	add(entities.crate1A(36.25, 19.708333333333332));
+	add(entities.crate1AHigh(35.9375, 19.75));
+	add(entities.crate1B(35.3125, 18.708333333333332));
+	add(entities.crate1B(36.40625, 18.583333333333332));
 
 	add(entities.collider1x1nofly(34.40625, 10.709));
 	add(entities.collider2x1nofly(34.875, 11.209));
@@ -809,9 +809,11 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.pipe(3.4375, 32.041666666666664));
 	add(entities.pipe(25.78125, 38.208333333333336));
 
-	add(entities.stellar1metal(31.0625, 10.625));
-	add(entities.ducttapeTall1 (30.59375, 10.625)).interact = give(entities.ducttape.type);
-	add(entities.blowtorchTall (31.375, 10.75)).interact = give(entities.blowtorch.type);
+	add(entities.stableWorkbench(31.125, 11));
+
+	add(entities.stellar1metal(35.625, 10.625));
+	add(entities.ducttapeTall1 (35.25, 10.625)).interact = give(entities.ducttape.type);
+	add(entities.blowtorchTall (35.875, 10.75)).interact = give(entities.blowtorch.type);
 	add(entities.bucketwater (32.5625, 10.5));
 	add(entities.broomstanding (32.28125, 10.125));
 	//cages
