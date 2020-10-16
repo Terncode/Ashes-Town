@@ -1,3 +1,36 @@
+#### v1.17.0
+- Autumn has arrived!
+- Added 6 new head accessories
+- Added 3 new tails
+- Added 3 new face accessories
+- Added 3 new battle-saddle weapons
+- Added 1 new mask
+- Added windy autumn weather
+- Added 1 new pattern to the hood mask and hood head accessories
+- Added water bottles on bowls for Saloon and made them place-able to tables
+- Added disable UI option (in cogwheel in top right OR via <kbd>F6</kbd>)
+- Added new raider NPC on the main map
+- Completely revamped the in-game audio system: <br>&nbsp;&nbsp;- Added separate ambient audio slider<br>&nbsp;&nbsp;- Added 1 new main music track<br>&nbsp;&nbsp;- Added 2 new saloon music tracks<br>&nbsp;&nbsp;- Added 1 new sewers music tracks<br>&nbsp;&nbsp;- Renamed some house tracks<br>&nbsp;&nbsp;- Removed theme and wanderer tracks<br>&nbsp;&nbsp;- Removed all commercial tracks from the house
+- Sorted all house items in alphabetical order
+- Updated one head accessory helmet
+- Updated the help page
+- Changed the color of the party notification to grey
+- Improved some mane patterns
+- Improved stable doors
+- Improved some mouth held objects positions
+- Improved some sprites
+- Improved the main and stable maps
+- Fixed house objects that emit light not being saved or cleared correctly
+- Fixed various map errors
+- Fixed changing types of some house objects kicking players from the game
+- Fixed screwdriver emoji not working in chat
+- Fixed Kepler's waypoints
+- Fixed radroach waypoints
+- Fixed face accessories
+- Fixed toys offsets with some head accessories
+- Fixed toys from disappearing in water in some cases
+- Fixed saloon drinks shelf interact range
+
 #### v1.16.3
 - Added notification alert for browsers that don't support drunk effects
 - Added force-enable option for drunk effects on unsupported browsers
@@ -174,7 +207,7 @@
 - Added OOC chat switcher and OOC chat lock
 - Added ability to give items to other players
 - Added ability to mismatch ears and wings
-- Added placeable campfires
+- Added place-able campfires
 - Added 7 damaged ears
 - Added 2 new hats
 - Added 3 new battle saddle weapons
@@ -244,7 +277,7 @@
 - Fixed the waypoints of one of the radroaches
 - Optimized server performance
 
-#### v1.40.0 - A Storm's a Brewin'
+#### v1.14.0
 - Added weather!
 - Added 2 new types of weather: <code>rain</code> and <code>radstorm</code>
 - Added new audio tracks for rain and radstorms
@@ -476,7 +509,7 @@
 - Fixed some presents spawning in campfires ¯\_(ツ)_/¯
 - Fixed pizza not being held correctly
 
-#### v1.12.0 - Happy New Year!
+#### v1.12.0
 - Main spawn is now set in the stable!
 - The default pony now includes proper stable garments
 - Added Stable doors for kitty
@@ -513,7 +546,7 @@
 - Fixed various issues with the stable kitty (we're on good terms now)
 - Patreon and Discord are now log-in only
 
-#### v1.11.0 A Nuclear Winter Wonderland!
+#### v1.11.0
 - Baby it's cold outside
 - Added new xmas music for the season
 - Added new trees
@@ -618,7 +651,7 @@
 - Fixed some invisible walls to not be invisible
 - Fixed some cages allowing ponies to show in front of it while being inside.
 
-#### v1.9.0 Ashes Town is born!
+#### v1.9.0
 - Rebrand electric boogaloo
 - Added floor 2 to the Stable
 - Added raider mane and tail

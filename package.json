@@ -1,7 +1,7 @@
 {
   "name": "ashes-town",
-  "version": "1.16.3-alpha",
-  "description": "A custom Pony Town server set in the world of Fallout: Equestria!",
+  "version": "1.17.0-alpha",
+  "description": "A custom Pony Town server set in a post apocalyptic world!",
   "main": "pony-town.js",
   "scripts": {
     "start": "node pony-town.js --login --admin --game",
