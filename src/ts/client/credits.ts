@@ -95,6 +95,12 @@ export const CREDITS: Credit[] = [
 		title: 'Artist',
 		avatarIndex: 6	,
 		links: ['https://vk.com/3elehbly']
+	},
+	{
+		name: 'Luka Mynt',
+		title: 'Musician',
+		avatarIndex: 2	,
+		links: []
 	}
 ];
 

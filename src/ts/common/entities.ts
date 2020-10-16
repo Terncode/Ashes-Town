@@ -6457,7 +6457,7 @@ export const landmineExplosion = registerMix(n('landmineExplosion'),
 export const landmineAsh = doodad(n('landmineAsh'),
 	sprites.misc3_landmineash, 0, -5, 0);
 
-export const stableWorkbench = doodad(n('stableWorkbench'), sprites.misc4_stable_workbench, 16, 66, 0, mixColliderRect(-24, -22, 75, 23));
+export const stableWorkbench = doodad(n('stableWorkbench'), sprites.misc4_stable_workbench, 29, 66, 0, mixColliderRect(-37, -30, 75, 30));
 export const chems = doodad(n('chems'), sprites.chems, 16, 66, 0);
 export const towerlamp = doodad(n('towerlamp'), sprites.misc4_towerlamp, 16, 66, 0);
 
