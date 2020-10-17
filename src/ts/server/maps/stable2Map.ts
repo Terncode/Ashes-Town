@@ -306,12 +306,10 @@ const addStableDoor = (x: number, y: number) => {
 	const wall = add(entities.stableWallDoor(x, y));
 	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
 	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
-
 	remove(bottom);
 	remove(bottomTransp);
 	remove(terminalOff);
 	remove(terminalOn);
-
 
 	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
 	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
@@ -646,8 +644,9 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.crate1B(35.3125, 18.708333333333332));
 	add(entities.crate1B(36.40625, 18.583333333333332));
 
-	add(entities.collider1x1nofly(34.40625, 10.709));
-	add(entities.collider2x1nofly(34.875, 11.209));
+
+	add(entities.collider2x1nofly(34.46875, 18.625));
+	add(entities.collider2x1nofly(34.46875, 18.792));
 	//add(entities.crate1A(47.78125, 11.166666666666666));
 	//add(entities.crate1A(46.90625, 11.416666666666666));
 	//add(entities.crate1AHigh(47.15625, 11.458333333333334));

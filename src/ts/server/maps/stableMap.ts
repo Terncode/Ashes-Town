@@ -132,7 +132,7 @@ export function createStableMap(world: World): ServerMap {
 //stable door
 const addStableDoor = (x: number, y: number) => {
 	const door = add(entities.stableDoor(x, y));
-	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.15));
+	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.125));
 	const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
 	const light2 = add(entities.stableDoorLightRed(x + 1.25, y - 2.625));
 	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y));
@@ -147,7 +147,6 @@ const addStableDoor = (x: number, y: number) => {
 	remove(bottomTransp);
 	remove(terminalOff);
 	remove(terminalOn);
-
 
 	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
 	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
