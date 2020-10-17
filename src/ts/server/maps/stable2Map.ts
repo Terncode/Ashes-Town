@@ -175,7 +175,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(42, 25),
 			point(39.5, 22.25),
 			point(34.40625, 22.25),
-			point(35, 13.25),
+			point(33.5, 13.25),
 			point(32, 15.25),
 			point(34.5, 21.75),
 			point(34, 26),
