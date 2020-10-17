@@ -50,6 +50,7 @@ import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
+import { createShelter1 } from './maps/shelter1';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
@@ -1056,6 +1057,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			case 'boatrentals':
 				map = createBoatRentalsMap(world);
+				break;
+			case 'shelter1':
+				map = createShelter1(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);

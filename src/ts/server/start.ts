@@ -23,6 +23,7 @@ import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
+import { createShelter1 } from './maps/shelter1';
 import { createCustomMap } from './maps/customMap';
 import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
@@ -51,6 +52,7 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createHouseInterior1(world));
 	world.maps.push(createHouseInterior2(world));
 	world.maps.push(createHouseInterior3(world));
+	world.maps.push(createShelter1(world));
 
 	// custom map
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
