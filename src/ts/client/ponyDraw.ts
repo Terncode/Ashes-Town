@@ -768,7 +768,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 
 	const masksThatDoNotCoverMouth = [6, 7, 17];
-	const headAMasksThatCoverMouth = [33, 35, 40, 43, 54, 55, 56, 57, 58];
+	const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58];
 	let shouldDrawMouthAfterGun = true;
 
 	if ((maskType !== -1 && !masksThatDoNotCoverMouth.includes(maskType)) ||
