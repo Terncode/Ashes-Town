@@ -92,14 +92,11 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 			return [
 				...(weather === Weather.AutumnWind ? [
 					'lightbreeze',
-					'lightbreeze',
 				] : []),
 				...(weather === Weather.RadStorm ? [
 					'radstorm',
-					'radstorm',
 				] : []),
 				...(weather === Weather.Rain ? [
-					'rain',
 					'rain',
 				] : []),
 			];
@@ -109,22 +106,18 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 		case MapType.Cave:
 			return [
 				'cave-tunnel',
-				'cave-tunnel',
 			];
 		case MapType.Stable:
 			return [
-				'stable-ambient',
 				'stable-ambient',
 			];
 		case MapType.Sewers:
 			return [
 				'sewers-ambiance',
-				'sewers-ambiance',
 			];
 		case MapType.Saloon:
 			return [
 				...(weather === Weather.Rain ? [
-					'muffled-rain',
 					'muffled-rain',
 				] : [])
 			];
@@ -132,14 +125,11 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 			return [
 				...(weather === Weather.AutumnWind ? [
 					'lightbreeze',
-					'lightbreeze',
 				] : []),
 				...(weather === Weather.Rain ? [
 					'rain',
-					'rain',
 				] : []),
 				...(weather === Weather.RadStorm ? [
-					'radstorm',
 					'radstorm',
 				] : []),
 			];
@@ -241,6 +231,7 @@ export class TrackPlayer {
 		if (this.tracks.length === 0) {
 			this.stopInstance(this.instance);
 			this.instance = undefined;
+			this.playing = false;
 		}
 		this.loops = 0;
 	}
@@ -322,6 +313,7 @@ export class TrackPlayer {
 			while (!this.switchToTrack(sample(this.tracks)!))
 			;
 		}
+		this.playing = true;
 		this.setLoops();
 	}
 	playRandomTrack() {
