@@ -63,22 +63,14 @@ stellar2(13, 4.625);
 stellar3(15, 4.625);
 stellar4(17, 4.625);
 
-
-
-
-add(entities.shelterTable(12, 12));
+add(entities.shelterSofaFront(15.906, 9.417));
+add(entities.shelterTable(16.5, 11.375));
+add(entities.tvSmallBack(16.5625, 11.875));
 
 add(entities.shelterBunkBed2(19, 4));
 
 add(entities.shelterNeon(9, 4));
 add(entities.shelterNeon(16, 4));
-
-
-
-add(entities.tvSmallBack(12.0625, 12.5));
-
-
-
 
 placeInRow(3, 4, 18, 1, entities.shelterWallTop, world, map);
 placeInRow(3, 4, 18, 1, entities.shelterWallSingle, world, map);
@@ -87,16 +79,43 @@ add(entities.shelterWallHalfLeft(3, 14));
 placeInRow(4, 14, 16, 1, entities.shelterWallHalf, world, map);
 add(entities.shelterWallHalfRight(20, 14));
 
+placeInRow(3, 9, 9, 1, entities.shelterWallSingleCover, world, map);
+placeInRow(3, 9, 9, 1, entities.shelterWallTopCover, world, map);
+
+placeInRow(14, 9, 7, 1, entities.shelterWallSingleCover, world, map);
+placeInRow(14, 9, 7, 1, entities.shelterWallTopCover, world, map);
+
+placeInColumn(5.90625, 11, 5, 1, entities.shelterWallSide, world, map);
+placeInColumn(11.90625, 11, 5, 1, entities.shelterWallSide, world, map);
+
+placeInColumn(17.90625, 11, 5, 1, entities.shelterWallSide, world, map);
+
+add(entities.shelterWallCorner(5.90625, 10));
+add(entities.shelterWallCornerLeft(11.90625, 10));
+add(entities.shelterWallCorner(17.96875, 9.125));
 
 add(entities.shelterWallCornerRight(3, 5));
 add(entities.shelterWallCornerLeft(21, 5));
-placeInColumn(3, 6, 10, 1, entities.shelterWallSide, world, map);
-placeInColumn(21, 6, 10, 1, entities.shelterWallSide, world, map);
-add(entities.shelterWallSideLeft(21, 16));
-add(entities.shelterWallSideRight(3, 16));
+placeInColumn(3, 6, 9, 1, entities.shelterWallSide, world, map);
+placeInColumn(21, 6, 9, 1, entities.shelterWallSide, world, map);
+add(entities.shelterWallSideLeft(21, 15));
+add(entities.shelterWallSideRight(3, 15));
+add(entities.shelterWallSide(21, 16));
+add(entities.shelterWallSide(3, 16));
 add(entities.shelterWallSide(21, 17));
 add(entities.shelterWallSide(3, 17));
 
+add(entities.shelterSofaLeft(9.750, 9.042));
+add(entities.shelterSofaRight(6.219, 9.042));
+add(entities.shelterSofaBack(6.344, 11.209));
+add(entities.shelterSofaBack(10.78125, 11.209));
+add(entities.shelterTableBig(8.656, 9.292));
+//add(entities.shelterSofaBehind(16.156, 8.125));
+//add(entities.shelterSofaBehind(19.156, 8.125));
+
+
+add(entities.toilet1(3.84375, 9.125));
+add(entities.sink1(5.21875, 9.125));
 
 if (false) {
 placeInRow(3, 3, 18, 1, entities.shelterTile, world, map);
