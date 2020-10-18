@@ -58,10 +58,10 @@ const stellar4 = (x: number, y: number) => {
 
 
 
-stellar1(11, 7);
-stellar2(13, 7);
-stellar3(15, 7);
-stellar4(17, 7);
+stellar1(11, 4.625);
+stellar2(13, 4.625);
+stellar3(15, 4.625);
+stellar4(17, 4.625);
 
 
 
