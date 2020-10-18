@@ -9,7 +9,7 @@ div(*ngIf="!playing")
 			h1.sr-only(focusTitle) Home
 
 			.form-group(*ngIf="authError")
-				.alert.alert-danger(role="alert")
+				.alert.alert-danger(role="alert" style="white-space: pre-line;")
 					| {{authError}}
 				.alert.alert-warning(role="alert" *ngIf="accountAlert")
 					| {{accountAlert}}

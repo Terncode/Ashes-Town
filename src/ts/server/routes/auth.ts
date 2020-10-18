@@ -135,7 +135,7 @@ async function loginUser(server: ServerConfig, req: Request, res: Response, acco
 
 	if (isBanned(account)) {
 		// const message = isTemporarilyBanned(account) ? `Account locked()` : 'Account locked';
-		throw new UserError('Account locked', undefined, getAccountAlertMessage(account));
+		throw new UserError(`Account locked.\nAccount ID: (${account.id})`, undefined, getAccountAlertMessage(account));
 	}
 
 	await logIn(req, account);
