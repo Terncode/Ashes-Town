@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import * as ctrl from './controllers';
-import { World, goToMap } from './world';
+import { World } from './world';
+//import { goToMap } from './world';
 import { create } from './reporter';
 import { logger } from './logger';
 import { SERVER_FPS } from '../common/constants';
@@ -24,9 +25,9 @@ import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createShelter1 } from './maps/shelter1';
-import { createCustomMap } from './maps/customMap';
-import { createSign } from './controllerUtils';
-import { signQuestion } from '../common/entities';
+//import { createCustomMap } from './maps/customMap';
+//import { createSign } from './controllerUtils';
+//import { signQuestion } from '../common/entities';
 import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
 
@@ -54,15 +55,15 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createHouseInterior3(world));
 	world.maps.push(createShelter1(world));
 
-	// custom map
-	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
-		// place sign that will teleport the player to your custom map
-		world.addEntity(createSign(
-			75, 69, 'Go to custom map', (_, client) => goToMap(world, client, 'custom'), signQuestion), world.getMainMap());
-
-		// add map to the world, go to `/src/ts/server/maps/customMap.ts` to customize your map
-		world.maps.push(createCustomMap(world));
-	}
+//	// custom map
+//	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
+//		// place sign that will teleport the player to your custom map
+//		world.addEntity(createSign(
+//			75, 69, 'Go to custom map', (_, client) => goToMap(world, client, 'custom'), signQuestion), world.getMainMap());
+//
+//		// add map to the world, go to `/src/ts/server/maps/customMap.ts` to customize your map
+//		world.maps.push(createCustomMap(world));
+//	}
 
 	if (world.featureFlags.test) {
 		const island = createIslandMap(world, false);
