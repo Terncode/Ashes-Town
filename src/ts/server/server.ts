@@ -161,6 +161,34 @@ app.use(bodyParser.json({ type: ['json', 'application/csp-report'], limit }));
 app.use(bodyParser.urlencoded({ extended: true, limit }));
 app.use(require('cookie-parser')());
 
+const bannedApps = [
+	'ru.etysoft.ponytown',
+	'com.my.ponytownserser', // yes it is misspelled
+	'io.cdjiefptservers'
+];
+
+function unauthorizedApp(res: express.Response) {
+	res.status(400);
+	res.render('unauthorizedApp');
+}
+
+app.use((req, res, next) => {
+	const requestedWith = req.headers['x-requested-with'];
+	if (requestedWith && typeof requestedWith === 'string' && bannedApps.includes(requestedWith)) {
+		return unauthorizedApp(res);
+	} else if (requestedWith && Array.isArray(requestedWith)) {
+		if (requestedWith.length > 10) {
+			return unauthorizedApp(res);
+		}
+		for (const reqWith of requestedWith) {
+			if (bannedApps.includes(reqWith)) {
+				return unauthorizedApp(res);
+			}
+		}
+	}
+	next();
+});
+
 if (args.login || args.admin) {
 	passport.serializeUser<IAccount, string>((account, done) => done(null, account._id.toString()));
 	passport.deserializeUser<IAccount | false, string>((id, done) =>
