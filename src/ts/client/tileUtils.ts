@@ -660,6 +660,7 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_stable_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_sewers_height_map, TileTypeNumber.Grass, 0.2, 0);
+	createTileHeightMaps(sprites.sewer_water_heightmap, TileTypeNumber.SewerWater, PONY_IN_WATER_HEIGHT, 0);
 }
 
 export const waterHeight = WATER_HEIGHT.map(toWorldZ);
@@ -681,7 +682,7 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 }
 
 export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
-	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water);
+	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) || isInTile(tileIndex, x, y, depth, TileTypeNumber.SewerWater);
 }
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
@@ -721,4 +722,8 @@ export function getTileHeight(
 	}
 
 	return 0;
+}
+
+export function isSewerTile(tileType: TileType) {
+	return tileType === TileType.SewerWater || tileType === TileType.Dirt;
 }

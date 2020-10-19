@@ -3,12 +3,12 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState,
+	Iris, EntityPlayerState, WorldMap, Swimtype,
 } from './interfaces';
 import { hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
-import { createAnEntity, boopSplashRight, boopSplashLeft } from './entities';
+import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight, boopSplashSewerLeft } from './entities';
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
 } from './animationPlayer';
@@ -34,13 +34,14 @@ import {
 	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation
 } from '../client/spriteAnimations';
 import { rect } from './rect';
-import { addOrRemoveFromEntityList } from './worldMap';
+import { addOrRemoveFromEntityList, getTile } from './worldMap';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { PonyTownGame } from '../client/game';
 import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
+import { isSewerTile } from '../client/tileUtils';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -229,10 +230,14 @@ export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 	doPonyAction(pony, DoAction.Boop);
 
 	if (pony.swimming && pony.lastBoopSplash < performance.now()) {
+		const tile = getTile(game.map, pony.x, pony.y);
+
 		if (isFacingRight(pony)) {
-			playEffect(game, pony, boopSplashRight.type);
+			const splashRight = isSewerTile(tile) ? boopSplashSewerRight : boopSplashRight;
+			playEffect(game, pony, splashRight.type);
 		} else {
-			playEffect(game, pony, boopSplashLeft.type);
+			const splashLeft = isSewerTile(tile) ? boopSplashSewerLeft : boopSplashLeft;
+			playEffect(game, pony, splashLeft.type);
 		}
 
 		pony.lastBoopSplash = performance.now() + 800;
@@ -262,7 +267,7 @@ export function setHeadAnimation(pony: Pony, headAnimation: HeadAnimation | unde
 	}
 }
 
-export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions) {
+export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions, map: WorldMap) {
 	if (pony.discardBatch && pony.batch !== undefined) {
 		batch.releaseBatch(pony.batch);
 		pony.batch = undefined;
@@ -293,12 +298,13 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		batch.save();
 		transformBatch(batch, pony);
 
+
 		const options = pony.drawingOptions;
 		options.flipped = right;
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
-		options.swimming = swimming;
+		options.swimming = swimming ? isSewerTile(getTile(map, pony.x, pony.y)) ? Swimtype.Sewer : Swimtype.Normal : Swimtype.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
 

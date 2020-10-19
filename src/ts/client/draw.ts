@@ -35,7 +35,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 
 			if (entity.type === PONY_TYPE) {
 				batch.depth = -batch.depth;
-				drawPonyEntity(batch, entity as Pony, options);
+				drawPonyEntity(batch, entity as Pony, options, map);
 				if (entity === player) {
 					playerDrawn = true;
 				}

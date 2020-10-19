@@ -1741,7 +1741,7 @@ export interface DrawPonyOptions {
 	shadow: boolean;
 	extra: boolean;
 	toy: number;
-	swimming: boolean;
+	swimming: Swimtype;
 	bounce: boolean;
 	shadowColor: number;
 	noEars: boolean;
@@ -1751,6 +1751,12 @@ export interface DrawPonyOptions {
 	no: NoDraw;
 	useAllHooves: boolean;
 }
+export enum Swimtype {
+	None,
+	Normal,
+	Sewer,
+}
+
 
 // other
 

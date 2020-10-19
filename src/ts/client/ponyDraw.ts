@@ -2,9 +2,9 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, Swimtype, TileType, Season,
 } from '../common/interfaces';
-import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor } from '../common/colors';
+import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
@@ -333,9 +333,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const wakeY = baseY + wake.oy;
 	const wakeFrame = Math.floor(options.gameTime * 7 / 1000) % wake.behind.frames.length;
 	const swimming = options.swimming;
-
+	const wakeColor = swimming === Swimtype.Sewer ? getTileColor(TileType.SewerWater, Season.Summer) : WHITE;
 	if (swimming) {
-		batch.drawSprite(wake.behind.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
+		batch.drawSprite(wake.behind.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		batch.crop(-40, -70, cropW, cropH);
 	}
 
@@ -840,10 +840,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.restore();
 		}
 		if (swimming) {
-			batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
+			batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		}
 	} else if (swimming) {
-		batch.drawSprite(wake.front.frames[wakeFrame], WHITE, info.waterPalette, wakeX, wakeY);
+		batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 	}
 }
 
@@ -976,7 +976,10 @@ export function drawHead(
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
-	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)) {
+	// const faceAccessotyType = info.faceAccessory && info.faceAccessory.type;
+	// const drawAccessoryBehindMane = [22];
+	// const faceAccessotyInFrontOfTheMane = !(faceAccessotyType && drawAccessoryBehindMane.includes(faceAccessotyType));
+	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)/* && faceAccessotyInFrontOfTheMane*/) {
 		drawTypePattern(
 			batch, sprites.faceAccessories2, faceAccessoryType, faceAccessoryPattern,
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
