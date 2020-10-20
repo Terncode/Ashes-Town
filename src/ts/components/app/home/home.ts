@@ -4,6 +4,7 @@ import { defaultPonyState } from '../../../client/ponyHelpers';
 import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces';
 import { stand } from '../../../client/ponyAnimations';
+import { urlRegexTexts } from '../../../common/filterUtils';
 
 @Component({
 	selector: 'home',
@@ -16,12 +17,29 @@ export class Home {
 	error?: string;
 	private animationTime = 0;
 	private interval?: any;
+	private regExp = new RegExp(urlRegexTexts.join('|'), 'ui');
+	private lastReg: string[] = [];
 	constructor(
 		private gameService: GameService,
 		private model: Model,
 	) {
 	}
 	get authError() {
+		const string = this.model.authError;
+		if (string) {
+			if (this.lastReg[0] === string) {
+				return this.lastReg[1];
+			}
+			const matches = string.match(this.regExp);
+			if (matches) {
+				let newString = string;
+				for (const match of matches) {
+					newString = newString .replace(match, `<a target="_blank" href="${match}">${match}</a>`);
+				}
+				this.lastReg = [string, newString];
+				return newString ;
+			}
+		}
 		return this.model.authError;
 	}
 	get accountAlert() {
