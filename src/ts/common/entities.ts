@@ -2532,14 +2532,26 @@ export const poof2 = registerMix(n('poof-2'),
 
 export const splash = registerMix(n('splash'),
 	mixAnimation({
-		frames: [...sprites.splash.frames, sprites.emptySprite2],
-		palette: sprites.splash.palette
+		frames: [...sprites.splash_1.frames, sprites.emptySprite2],
+		palette: sprites.splash_1.palette
+	}, 20, 25, 22, { repeat: false }),
+	mixOrder(50));
+
+export const splashSewer = registerMix(n('splash-sewer'),
+	mixAnimation({
+		frames: [...sprites.splash_palette_1_1.frames, sprites.emptySprite2],
+		palette: sprites.splash_palette_1_1.palette
 	}, 20, 25, 22, { repeat: false }),
 	mixOrder(50));
 
 const boopSplashFrames = [
 	...repeat(3, sprites.emptySprite2),
-	...sprites.splash_boop.frames,
+	...sprites.splash_boop_1.frames,
+	sprites.emptySprite2,
+];
+const boopSplashSewerFrames = [
+	...repeat(3, sprites.emptySprite2),
+	...sprites.splash_boop_palette_1_1.frames,
 	sprites.emptySprite2,
 ];
 
@@ -2550,14 +2562,28 @@ const boopSlashDY = 55;
 export const boopSplashRight = registerMix(n('boop-splash-right'),
 	mixAnimation({
 		frames: boopSplashFrames,
-		palette: sprites.splash_boop.palette
+		palette: sprites.splash_boop_1.palette
 	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false }),
 	mixOrder(51));
 
 export const boopSplashLeft = registerMix(n('boop-splash-left'),
 	mixAnimation({
 		frames: boopSplashFrames,
-		palette: sprites.splash_boop.palette
+		palette: sprites.splash_boop_1.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
+	mixOrder(51));
+
+export const boopSplashSewerRight = registerMix(n('boop-splash-sewer-right'),
+	mixAnimation({
+		frames: boopSplashSewerFrames,
+		palette: sprites.splash_boop_palette_1_1.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false }),
+	mixOrder(51));
+
+export const boopSplashSewerLeft = registerMix(n('boop-splash-sewer-left'),
+	mixAnimation({
+		frames: boopSplashSewerFrames,
+		palette: sprites.splash_boop_palette_1_1.palette
 	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
 	mixOrder(51));
 
@@ -4145,18 +4171,18 @@ const sewerPipeVCollider = mixColliders(
 	collider(16, 12, 4, 44),
 );
 
-export const sewerPipeAlt1aW = doodad(n('sewerPipeAlt1aW'), sprites.sewersyellow_alt1a, 23, -4, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1cW = doodad(n('sewerPipeAlt1cW'), sprites.sewersyellow_alt1c, 23, -4, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1bW = doodad(n('sewerPipeAlt1bW'), sprites.sewersyellow_alt1b, 23, -3, 0, mixFlags(EntityFlags.StaticY),
+export const sewerPipeAlt1aW = doodad(n('sewerPipeAlt1aW'), sprites.sewersyellow_alt1a, 23, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const sewerPipeAlt1cW = doodad(n('sewerPipeAlt1cW'), sprites.sewersyellow_alt1c, 23, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const sewerPipeAlt1bW = doodad(n('sewerPipeAlt1bW'), sprites.sewersyellow_alt1b, 23, -3, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater),
 	mixColliders(
 		collider(-20, -7, 36, 10),
 		collider(-20, 13, 36, 10),
 	));
 
-export const sewerPipeAlt2aW = doodad(n('sewerPipeAlt2aW'), sprites.sewersyellow_alt2a, 19, -4, 0, mixFlags(EntityFlags.StaticY), sewerPipeVCollider);
-export const sewerPipeAlt2bW = doodad(n('sewerPipeAlt2bW'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY), sewerPipeVCollider);
-export const sewerPipeAlt2bWnocol = doodad(n('sewerPipeAlt2bWnocol'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt2cW = doodad(n('sewerPipeAlt2cW'), sprites.sewersyellow_alt2c, 15, -4, 0, mixFlags(EntityFlags.StaticY), sewerPipeVCollider);
+export const sewerPipeAlt2aW = doodad(n('sewerPipeAlt2aW'), sprites.sewersyellow_alt2a, 19, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
+export const sewerPipeAlt2bW = doodad(n('sewerPipeAlt2bW'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
+export const sewerPipeAlt2bWnocol = doodad(n('sewerPipeAlt2bWnocol'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const sewerPipeAlt2cW = doodad(n('sewerPipeAlt2cW'), sprites.sewersyellow_alt2c, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
 
 export const sewerPipeAlt1cShadow = registerMix(n('sewerPipeAlt1cShadow'),
 	mixDrawShadow(sprites.sewersyellow_alt1cShadow, 0, -4));
@@ -4190,21 +4216,25 @@ export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprite
 		collider(-32, 0, 64, 10, true),
 		collider(-32, 30, 64, 10, true),
 	),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY),
+	mixFlags(EntityFlags.WalkableWater));
 
 export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 32, 0, 0,
 	mixColliders(
 		collider(-34, 0, 1, 64, true),
 		collider(6, 0, 1, 64, true),
 	),
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY),
+	mixFlags(EntityFlags.WalkableWater));
 
 export const sewersBridgeVerticalShorter = doodad(n('sewersBridgeVerticalShorter'), sprites.sewersbridge_2shorter, 32, 0, 0,
 	mixColliders(
 		collider(-34, 0, 1, 30, true),
 		collider(6, 0, 1, 30, true),
 	),
-	mixFlags(EntityFlags.StaticY));
+	mixBounds(-32, -1, 38, 32),
+	mixFlags(EntityFlags.StaticY),
+	mixFlags(EntityFlags.WalkableWater));
 
 export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 0, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 

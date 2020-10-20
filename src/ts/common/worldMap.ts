@@ -8,10 +8,10 @@ import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
 	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
 } from './region';
-import { splash } from './entities';
+import { splash, splashSewer } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight } from '../client/tileUtils';
+import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile } from '../client/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
 import { PonyTownGame } from '../client/game';
@@ -621,8 +621,8 @@ export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: nu
 export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
 							considerWalkableAsWater: boolean) {
 	const tile = getTile(map, x, y);
-	return (tile === TileType.Water || considerWalkableAsWater && tile === TileType.WalkableWater)
-				&& isInWater(getTileIndex(map, x, y), x, y, depth);
+	return (tile === TileType.Water || tile === TileType.SewerWater || considerWalkableAsWater && tile === TileType.WalkableWater) 
+			&& isInWater(getTileIndex(map, x, y), x, y, depth);
 }
 
 export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
@@ -678,10 +678,14 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			//pony.swimming = !isPonyFlying(pony) && !!pickAnyEntities(map, point(pony.x, pony.y)).length && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
+				const tile = getTile(map, pony.x, pony.y);
+				const sewerTile = isSewerTile(tile);
+				const waterSplash = sewerTile ? splashSewer : splash;
+
 				if (isFlyingDown(pony.animator.state)) {
-					setTimeout(() => playEffect(game, pony, splash.type), 400);
+					setTimeout(() => playEffect(game, pony, waterSplash.type), 400);
 				} else {
-					playEffect(game, pony, splash.type);
+					playEffect(game, pony, waterSplash.type);
 				}
 			}
 		} else if (entity.update !== undefined) {
