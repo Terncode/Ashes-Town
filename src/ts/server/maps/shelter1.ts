@@ -67,7 +67,7 @@ add(entities.shelterSofaFront(15.906, 9.417));
 add(entities.shelterTable(16.5, 11.375));
 add(entities.tvSmallBack(16.5625, 11.875));
 
-add(entities.shelterBunkBed2(19, 4));
+add(entities.shelterBunkBed2(19, 5));
 
 add(entities.shelterNeon(9, 4));
 add(entities.shelterNeon(16, 4));
@@ -80,10 +80,10 @@ placeInRow(4, 14, 16, 1, entities.shelterWallHalf, world, map);
 add(entities.shelterWallHalfRight(20, 14));
 
 placeInRow(3, 9, 9, 1, entities.shelterWallSingleCover, world, map);
-placeInRow(3, 9, 9, 1, entities.shelterWallTopCover, world, map);
+placeInRow(3, 9, 9, 1, entities.shelterWallTop, world, map);
 
 placeInRow(14, 9, 7, 1, entities.shelterWallSingleCover, world, map);
-placeInRow(14, 9, 7, 1, entities.shelterWallTopCover, world, map);
+placeInRow(14, 9, 7, 1, entities.shelterWallTop, world, map);
 
 placeInColumn(5.90625, 11, 5, 1, entities.shelterWallSide, world, map);
 placeInColumn(11.90625, 11, 5, 1, entities.shelterWallSide, world, map);
@@ -92,7 +92,7 @@ placeInColumn(17.90625, 11, 5, 1, entities.shelterWallSide, world, map);
 
 add(entities.shelterWallCorner(5.90625, 10));
 add(entities.shelterWallCornerLeft(11.90625, 10));
-add(entities.shelterWallCorner(17.96875, 9.125));
+add(entities.shelterWallCorner(17.90625, 10));
 
 add(entities.shelterWallCornerRight(3, 5));
 add(entities.shelterWallCornerLeft(21, 5));
@@ -116,6 +116,20 @@ add(entities.shelterTableBig(8.656, 9.292));
 
 add(entities.toilet1(3.84375, 9.125));
 add(entities.sink1(5.21875, 9.125));
+
+add(entities.shelterFlag(8.25, 4));
+add(entities.shelterBookonbed(19, 5));
+add(entities.shelterPainting(8, 9));
+add(entities.safe1(14.65625, 9.75));
+
+add(entities.crate2B(19.15625, 9.625));
+add(entities.crate3BSideHigh(20.46875, 11.125));
+add(entities.crate3ASide(20.46875, 11.125));
+add(entities.crate1AHigh(20.4375, 10.5));
+add(entities.crate1B(20.25, 10));
+add(entities.collider1x1(19.28125, 9.75));
+
+add(entities.shelterWallTopEnd(14, 9));
 
 if (false) {
 placeInRow(3, 3, 18, 1, entities.shelterTile, world, map);

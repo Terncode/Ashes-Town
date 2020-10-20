@@ -1568,6 +1568,10 @@ export const crate2A = doodad(n('crate-2a'), sprites.crate_2, 15, 23, 0, mixColl
 export const crate2B = doodad(n('crate-2b'), sprites.crate_2, 15, 23, 1, mixColliderRect(-14, -14, 29, 14));
 export const crate3A = doodad(n('crate-3a'), sprites.crate_3, 15, 23, 0, mixColliderRect(-14, -14, 29, 14));
 export const crate3B = doodad(n('crate-3b'), sprites.crate_3, 15, 23, 1, mixColliderRect(-14, -14, 29, 14));
+export const crate3ASide = doodad(n('crate3ASide'), sprites.crate_3side, 9, 32, 0, mixColliderRect(-16, -25, 34, 24));
+export const crate3BSide = doodad(n('crate3BSide'), sprites.crate_3side, 9, 32, 1, mixColliderRect(-16, -25, 34, 24));
+export const crate3ASideHigh = doodad(n('crate3ASideHigh'), sprites.crate_3side, 9, 41, 0);
+export const crate3BSideHigh = doodad(n('crate3BSideHigh'), sprites.crate_3side, 9, 41, 1);
 
 export const crate2ATall = registerMix(n('crate-2aTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 0), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 export const crate2BTall = registerMix(n('crate-2bTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 1), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
@@ -6561,8 +6565,8 @@ export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(spri
 export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46), mixOrder(3));
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
-export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 36, 0, mixColliderRect(-51, -2, 100, 33));
-export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 36, 0, mixColliderRect(-51, -2, 100, 33));
+export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-51, -28, 100, 33));
+export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 62, 0, mixColliderRect(-51, -28, 100, 33));
 
 export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
 export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
@@ -6586,23 +6590,25 @@ export const shelterWallTop = doodad(n('shelterWallTop'), sprites.shelter_wallTo
 export const shelterWallTopDown = doodad(n('shelterWallTopDown'), sprites.shelter_wallTopDown, 0, 65, 0);
 export const shelterWallTopUp = doodad(n('shelterWallTopUp'), sprites.shelter_wallTopUp, 0, 65, 0);
 export const shelterWallSingle = doodad(n('shelterWallSingle'), sprites.shelter_wall_single, 0, 59, 0, mixColliderRect(0, -11, 35, 10));
-export const shelterWallTopCover = doodad(n('shelterWallTopCover'), sprites.shelter_wallTop, 0, 65, 0, mixCover(32, 69, 32, 6), mixFlags(EntityFlags.SeeThrough));
 export const shelterWallSingleCover = doodad(n('shelterWallSingleCover'), sprites.shelter_wall_single, 0, 59, 0, mixColliderRect(0, -11, 35, 10), mixCover(0, 0, 32, 58), mixFlags(EntityFlags.SeeThrough));
 export const shelterWallTopEnd = doodad(n('shelterWallTopEnd'), sprites.shelter_wallTopEnd, 0, 64, 0, mixOrder(3));
+export const shelterWallTopSideEnd = doodad(n('shelterWallTopSideEnd'), sprites.shelter_wallTopSideEnd, 0, 64, 0);
 
 
 export const shelterWallHalf = doodad(n('shelterWallHalf'), sprites.shelter_wall_half, 0, 16, 0, mixColliderRect(0, -8, 32, 10));
 export const shelterWallHalfLeft = doodad(n('shelterWallHalfLeft'), sprites.shelter_wall_halfleft, 0, 65, 0, mixColliderRect(0, -89, 32, 10));
 export const shelterWallHalfRight = doodad(n('shelterWallHalfRight'), sprites.shelter_wall_halfright, 0, 65, 0, mixColliderRect(0, -8, 32, 10));
 
-export const shelterWallSide = doodad(n('shelterWallSide'), sprites.shelter_wallTopside, 0, 137 - 41, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
+export const shelterWallSide = doodad(n('shelterWallSide'), sprites.shelter_wallTopSide, 0, 137 - 41, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
 export const shelterWallSideLeft = doodad(n('shelterWallSideLeft'), sprites.shelter_wallTopSideLeft, 0, 137 - 41, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41), mixOrder(1));
 export const shelterWallSideRight = doodad(n('shelterWallSideRight'), sprites.shelter_wallTopSideRight, 0, 137 - 41, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41), mixOrder(1));
 
-export const shelterWallCorner = doodad(n('shelterWallCorner'), sprites.shelter_wallTopsideCorner, 0, 137 - 41, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
-export const shelterWallCornerLeft = doodad(n('shelterWallCornerLeft'), sprites.shelter_wallTopSideCornerLeft, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
-export const shelterWallCornerRight = doodad(n('shelterWallCornerRight'), sprites.shelter_wallTopSideCornerRight, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
-export const shelterWallTopSideNone = doodad(n('shelterWallTopSideNone'), sprites.shelter_wallTopSideNone, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
+export const shelterWallCorner = doodad(n('shelterWallCorner'), sprites.shelter_wallTopSideCorner, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
+export const shelterWallCornerLeft = doodad(n('shelterWallCornerLeft'), sprites.shelter_wallTopSideCornerLeft, 0, 137 - 48, 0);
+export const shelterWallCornerRight = doodad(n('shelterWallCornerRight'), sprites.shelter_wallTopSideCornerRight, 0, 137 - 48, 0);
+//mixColliderRect(-12, -100 + 41, 30, 102 - 41)
+export const shelterWallTopSideNoneDown = doodad(n('shelterWallTopSideNoneDown'), sprites.shelter_wallTopSideNoneDown, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
+export const shelterWallTopSideNoneDownUp = doodad(n('shelterWallTopSideNoneDownUp'), sprites.shelter_wallTopSideNoneUp, 0, 137 - 48, 0, mixColliderRect(-12, -100 + 41, 30, 102 - 41));
 
 export const shelterCan1A = doodad(n('shelterCan1A'), sprites.shelter_can1, 0, 63, 0);
 export const shelterCan1B = doodad(n('shelterCan1B'), sprites.shelter_can1, 0, 63, 1);
@@ -6626,8 +6632,8 @@ export const shelterBooks1 = doodad(n('shelterBooks1'), sprites.shelter_books1, 
 export const shelterBooks2 = doodad(n('shelterBooks2'), sprites.shelter_books2, 17, 41, 0, mixOrder(1));
 export const shelterBooks3 = doodad(n('shelterBooks3'), sprites.shelter_books3, 18, 22, 0, mixOrder(1));
 
-export const shelterBunkBed1 = doodad(n('shelterBunkBed1'), sprites.bed_bunk2left, 38, 36, 1, mixColliderRect(-51, -2, 100, 33));
-export const shelterBunkBed2 = doodad(n('shelterBunkBed2'), sprites.bed_bunk2right, 38, 36, 1, mixColliderRect(-51, -2, 100, 33));
+export const shelterBunkBed1 = doodad(n('shelterBunkBed1'), sprites.bed_bunk2left, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
+export const shelterBunkBed2 = doodad(n('shelterBunkBed2'), sprites.bed_bunk2right, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
 
 export const shelterNeon = registerMix(n('shelterNeon'),
 	mixDraw(sprites.neon_1, 14, 57),
@@ -6638,11 +6644,11 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 	export const shelterSofaRight = doodad(n('shelterSofaRight'), sprites.saloon_sofaright, 0, 3, 1);
 	export const shelterSofaBack = doodad(n('shelterSofaBack'), sprites.saloon_sofaback, 3, 90, 1, mixColliderRect(-7, -62, 20, 64, true));
 	export const shelterSofaFront = doodad(n('shelterSofaFront'), sprites.saloon_sofa2, 18, 39, 1, mixColliderRect(-25, -15, 85, 15, true));
-	export const shelterSofaBehind = doodad(n('shelterSofaBehind'), sprites.saloon_sofa3, 18, 45, 1, mixColliderRect(-25, -15, 85, 28, true));
+	export const shelterSofaBehind = doodad(n('shelterSofaBehind'), sprites.saloon_sofa3, 18, 20, 1, mixColliderRect(-25, -15, 85, 28, true));
 
-	export const shelterPainting = doodad(n('shelterPainting'), sprites.shelter_painting, 0, 63, 0, mixOrder(3));
-	export const shelterFlag = doodad(n('shelterFlag'), sprites.eqflag, 0, 63, 0, mixOrder(3));
-	export const shelterBookonbed = doodad(n('shelterBookonbed'), sprites.shelter_bookonbed, 0, 63, 0, mixOrder(3));
+	export const shelterPainting = doodad(n('shelterPainting'), sprites.shelter_painting, 0, 44, 0, mixOrder(3));
+	export const shelterFlag = doodad(n('shelterFlag'), sprites.eqflag, 0, 40, 0, mixOrder(3));
+	export const shelterBookonbed = doodad(n('shelterBookonbed'), sprites.shelter_bookonbed, 0, 57, 0, mixOrder(3));
 
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 	//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
