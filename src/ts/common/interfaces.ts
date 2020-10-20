@@ -876,6 +876,7 @@ export interface AccountData extends AccountDataExtra {
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
+	warningAlert?: string;
 }
 
 export interface UpdateAccountData {

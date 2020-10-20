@@ -12,6 +12,10 @@
 	.alert.alert-warning(role="alert")
 		| {{accountAlert}}
 
+.form-group(*ngIf="warningAlert" style="white-space: pre-line;")
+	.alert.alert-warning(role="alert")
+		| {{warningAlert}}
+
 .form-group(*ngIf="leftMessage")
 	.alert.alert-warning(role="alert")
 		| {{leftMessage}}

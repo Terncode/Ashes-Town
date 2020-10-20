@@ -121,6 +121,10 @@ export class PlayBox implements OnInit {
 	get accountAlert() {
 		return this.model.accountAlert;
 	}
+	get warningAlert() {
+		return this.model.warningAlert;
+	}
+
 	get canShowPlayButton() {
 		if (this.model.missingBirthdate) return false;
 		if (this.model.isUnder13) return false;

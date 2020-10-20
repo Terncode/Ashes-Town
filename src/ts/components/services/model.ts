@@ -128,6 +128,7 @@ export class Model {
 	protectionErrors = new Subject<void>();
 	authError?: string;
 	accountAlert?: string;
+	warningAlert?: string;
 	mergedAccount = false;
 	updating = false;
 	updatingTakesLongTime = false;
@@ -212,6 +213,7 @@ export class Model {
 				this.storage.setItem('vid', account.id);
 				this.loading = false;
 				this.accountAlert = account.alert;
+				this.warningAlert = account.warningAlert;
 				this.accountChanged.next();
 				this.fetchFriends();
 
