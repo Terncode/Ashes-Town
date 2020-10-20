@@ -5,7 +5,7 @@ import {
 	getEyeOpenness, Expression, getMuzzleOpenness, Entity, Swimtype, TileType, Season,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
-import { toInt, hasFlag, /*repeat,*/ flatten, point } from '../common/utils';
+import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
@@ -293,6 +293,10 @@ function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
 	return wakeIndices[tail];
 }
+
+const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47];
+const masksThatDoNotCoverMouth = [6, 7, 17];
+const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58];
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
 	const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
@@ -767,12 +771,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 
-	const masksThatDoNotCoverMouth = [6, 7, 17];
-	const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58];
 	let shouldDrawMouthAfterGun = true;
 
-	if ((maskType !== -1 && !masksThatDoNotCoverMouth.includes(maskType)) ||
-		headAccessoriesType  !== -1 && headAMasksThatCoverMouth.includes(headAccessoriesType) ||
+	if ((maskType !== -1 && !includes(masksThatDoNotCoverMouth, maskType)) ||
+		headAccessoriesType  !== -1 && includes(headAMasksThatCoverMouth, headAccessoriesType) ||
 		info.facialHair) {
 		shouldDrawMouthAfterGun = false;
 	}
@@ -976,10 +978,7 @@ export function drawHead(
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
-	// const faceAccessotyType = info.faceAccessory && info.faceAccessory.type;
-	// const drawAccessoryBehindMane = [22];
-	// const faceAccessotyInFrontOfTheMane = !(faceAccessotyType && drawAccessoryBehindMane.includes(faceAccessotyType));
-	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)/* && faceAccessotyInFrontOfTheMane*/) {
+	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)) {
 		drawTypePattern(
 			batch, sprites.faceAccessories2, faceAccessoryType, faceAccessoryPattern,
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
@@ -992,8 +991,8 @@ export function drawHead(
 	}
 
 	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
-	const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47];
-	const frontEarAccessory = info.mane && !drawEarAccessoriesBehindManes.includes(info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
+
+	const frontEarAccessory = info.mane && !includes(drawEarAccessoriesBehindManes, info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
 
 	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
