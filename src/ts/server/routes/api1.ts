@@ -76,6 +76,9 @@ export default function (server: ServerConfig, settings: Settings) {
 					data.warningAlert = [
 						`You are using unauthorized app! This app cannot be trusted and it might show you unwanted advertisements.`,
 						`Please consider using browser.`
+						``,
+						`Вы используете постороннее приложение для игры! Данному приложению нельзя доверять, и оно может показывать нежелательную рекламу.`,
+						`Пожалуйста, используйте браузер.`
 					].join('\n');
 				}
 				handleJSON(server, req, res, accountData);
