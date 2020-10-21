@@ -6598,9 +6598,9 @@ export const bloodStatue = doodad(n('bloodStatue'), sprites.halloween5_lunablood
 export const bloodStatue2 = doodad(n('bloodStatue2'), sprites.halloween5_luna2blood, 11, 45, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatuelunaFountain = doodad(n('bloodStatuelunaFountain'), sprites.statueluna_circle, 61, 18, 1);
 export const skeletonCart = doodad(n('skeletonCart'), sprites.halloween3_skeletoncart, 0, 30, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-	const halloweenStatueDripFrames = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 3, 4, 5, 6, 0];
+	const halloweenStatueDripFrames = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 6, 0];
 export const bloodStatueDrip = registerMix(n('bloodStatueDrip'),
-		mixAnimation(sprites.halloweenStatueDrip, 10, 8, 82, {
+		mixAnimation(sprites.halloween_statueDrip, 10, 8, 82, {
 			animations: [halloweenStatueDripFrames],
 		}), mixOrder(2));
 export const bloodfloortriangle = doodad(n('bloodfloortriangle'), sprites.bloodfloor_triangle, 0, -6, 0);
@@ -6608,7 +6608,7 @@ export const bloodfloortriangle = doodad(n('bloodfloortriangle'), sprites.bloodf
 export const halloweenSan = doodad(n('halloweenSan'), sprites.halloween_san, 8, 63, 0, mixColliderRounded(-10, -5, 22, 8, 3, false));
 export const halloweenTrick = doodad(n('halloweenTrick'), sprites.halloween_trick, 4, 12, 0, mixOrder(1));
 
-export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(sprites.halloween_ghoul, 7, 18, 57), mixOrder(1));
+export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(sprites.halloween_ghoul, 8, 18, 57, {lightSprite: sprites.ghoul_light}), mixLight(0xff62e0ff, 6, 35, 75, 75), mixOrder(1));
 export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46), mixOrder(3));
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
