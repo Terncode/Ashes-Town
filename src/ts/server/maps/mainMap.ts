@@ -8,8 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, checkBasket, pickEgg, pickCap, createRadroach, createNpcKILL
-} from '../mapUtils';
+	pickCandy, checkBasket, pickEgg, pickCap, createRadroach } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	boopLight, createBoxOfLanterns
@@ -221,7 +220,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves5(69.00, 53.00));
 		add(entities.leaves5(42.50, 48.70));
 		add(entities.leaves3(70.50, 70.50));
-		add(entities.leaves5(53.00, 87.00));
 		add(entities.leaves4(57.00, 89.00));
 		add(entities.leaves4(117.28, 46.00));
 		add(entities.leaves2(61.00, 86.00));
@@ -1386,7 +1384,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPonyXmas(64.22, 5.63));
 	} else {
 		add(entities.deadPony(66.00, 61.00));
-		add(entities.skeleton1(56.00, 89.70));
 		add(entities.skeleton2(58.03, 112.92));
 		add(entities.deadPony(53.31, 99.88));
 
@@ -3875,7 +3872,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.rock(56.50, 86.50));
 	add(entities.rock(55.50, 83.50));
 	add(entities.rock(52.50, 81.50));
-	add(entities.rock(50.50, 87.50));
 	add(entities.rock(70.50, 62.30));
 	add(entities.rock(74.50, 67.50));
 	add(entities.rock(86.50, 52.50));
@@ -3886,6 +3882,10 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.rock(61.50, 71.50));
 	add(entities.rock(83.50, 91.50));
 	add(entities.rock(90.50, 83.50));
+
+	if(isHalloween === false) {
+		add(entities.rock(50.50, 87.50));
+	}
 
 	// pumpkins
 	add(entities.pumpkin(74.50, 88.50));
@@ -4366,7 +4366,11 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeatBars(81.625, 119.417));
 
 	add(entities.statueluna(96.46875, 119.875));
+	if(isHalloween === false) {
 	add(entities.statuelunaFountain(96.46875, 118.584));
+	} else {
+	add(entities.bloodStatuelunaFountain(96.46875, 118.584));
+	}
 	add(entities.statuelunapieces1(94, 119));
 	add(entities.statuelunapieces2(98.21875, 118.375));
 	add(entities.statuelunapieces3(94.46875, 118.375));
@@ -5065,6 +5069,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeatBars(89.6875, 149.959));
 	add(entities.benchSeatH(90.0625, 149.542));
 	add(entities.benchBackH(89.5625, 152.417));
+	add(entities.grave(72.4375, 153.625));
 
 	add(entities.crate1A(98.656, 140.042));
 	add(entities.crate1AHigh(98.469, 140.500));
@@ -5265,23 +5270,54 @@ const addCampfireHam = (x: number, y: number) => {
 
 	
 	add(entities.cage1(100.125, 43.5));
-	add(entities.cage1top(100.125, 44.125));
-	add(entities.skull1left(100.09375, 43.875));
+	//add(entities.skull1left(100.09375, 43.875));
 	add(entities.skull4(103.875, 46.5));
-	add(entities.cruxi2(102.34375, 45.375));
-	add(entities.bloodfloortriangle(98.5125, 45.625));
+	//add(entities.cruxi2(102.34375, 45.375));
+	//add(entities.bloodfloortriangle(98.5125, 45.625));
+	add(entities.cageBroken1(101.28125, 44.75));
+	add(entities.cageBroken2(99.46875, 46));
+	//add(entities.whiskey1(100.78125, 44.5));
+	//add(entities.vodka1(102.0625, 45.5));
 
-	add(entities.whiskey1(100.78125, 44.5));
-	add(entities.vodka1(102.0625, 45.5));
+	//addEntities(createNpcKILL([
+	//	point(98.3, 46),
+	//	point(102.2, 46.5),
+	//	point(99.85, 49.2),
+	//]));
+	add(entities.deadHanged1(97.09375, 45));
+	add(entities.deadHangedShadow(97.09375, 44.459));
+	add(entities.deadHangedBlood(97.09375, 45));
+	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on the chest of the pony, \npossibly with their own blood."`, entities.deadHangedInteract));
+	add(entities.shells7(99.0625, 46.375));
+	add(entities.combatKnifeBlood(104.125, 46.875));
 
-	addEntities(createNpcKILL([
-		point(98.3, 46),
-		point(102.2, 46.5),
-		point(99.85, 49.2),
-	]));
 
-	add(entities.grave(72.4375, 153.625));
-	
+	if(isHalloween) {
+		add(entities.skeleton1Right(87.90625, 104.84));
+		add(entities.halloweenTrick(88.8125, 104.875));
+		add(entities.halloweenSan(90.59375, 105.5));
+		add(entities.bloodfloor2(90.28125, 105.34));
+		//		add(entities.lanternOn(xxxxxxxxxxx));
+		add(entities.satana1(47.78125, 84));
+		add(entities.satana2(51.53125, 83.625));
+		add(entities.satana3(50.1875, 87.542));
+		add(entities.satana4(52.875, 87.167));
+		add(entities.satana5(47.375, 85.542));
+		add(entities.satana6(49.6875, 89.167));
+		add(entities.satana7(45.9375, 88.292));
+		add(entities.cruxi1(50.46875, 87.542));
+
+
+		add(entities.bloodStatue(96.46875, 119.875));
+		add(entities.bloodStatue2(96.46875, 119.875));
+		add(entities.bloodStatueDrip(96.46875, 119.875));
+
+		add(entities.cartBody(144.84375, 143.875));
+		add(entities.cartBodyBack(144.84375, 143.25));
+		add(entities.skeletonCart(144.84375, 143.875));
+	}
+		add(entities.deadChar1(7.6875, 32.75));
+		add(entities.collider2x1(6.78125, 32.25));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
