@@ -931,12 +931,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOn(x - 0.9, 19.2 + y - 18.5));
 	};
 
-	if (isHalloween === false) {
-		//add(entities.deadPony(58.69, 150.83));
-		//add(entities.deadPony(143.81, 95.75));
-		//add(entities.deadPony(122.09, 28.42));
-		//add(entities.deadPony(64.22, 5.63));
-	} else {
+	if (isHalloween) {
 		const donateX = 64, donateY = 79;
 		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
 		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
@@ -1233,6 +1228,34 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addJackoLanternSpot(190.00, 176.00);
 		addJackoLanternSpot(107.00, 173.00);
 		addJackoLanternSpot(165.00, 95.00);
+
+		add(entities.skeleton1Right(87.90625, 104.84));
+		add(entities.halloweenTrick(88.8125, 104.875));
+		add(entities.halloweenSan(90.59375, 105.5));
+		add(entities.bloodfloor2(90.28125, 105.34));
+		//		add(entities.lanternOn(xxxxxxxxxxx));
+		add(entities.satana1(47.78125, 84));
+		add(entities.satana2(51.53125, 83.625));
+		add(entities.satana3(50.1875, 87.542));
+		add(entities.satana4(52.875, 87.167));
+		add(entities.satana5(47.375, 85.542));
+		add(entities.satana6(49.6875, 89.167));
+		add(entities.satana7(45.9375, 88.292));
+		add(entities.cruxi1(50.46875, 87.542));
+
+
+		add(entities.bloodStatue(96.46875, 119.875));
+		add(entities.bloodStatue2(96.46875, 119.875));
+		add(entities.bloodStatueDrip(96.46875, 119.875));
+
+		add(entities.cartBody(144.84375, 143.875));
+		add(entities.cartBodyBack(144.84375, 143.25));
+		add(entities.skeletonCart(144.84375, 143.875));
+		add(entities.bloodStatuelunaFountain(96.46875, 118.584));
+	}	else {
+		add(entities.rock(50.50, 87.50));
+		add(entities.statuelunaFountain(96.46875, 118.584));
+
 	}
 
 	if (isChristmas || isNewYears) {
@@ -2153,7 +2176,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	tower(82.5, 22.125);
 	add(entities.towerladder(81.6875, 22.25));
-	add(entities.towerbarber(43.625, 20.542));
+	add(entities.towerlamp(83.40625, 18.67));
 
 	add(entities.ammobox1556yellow(83.6875, 22.75));
 	add(entities.ammobox1556whiteTall(83.6875, 22.75));
@@ -2171,6 +2194,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.metalsheet1(44.53125, 22.125));
 	add(entities.metalsheet1(44.8125, 22.125));
 	add(entities.metalsheetB(45.09375, 22.125));
+	add(entities.towerbarber(43.625, 20.542));
 
 
 	tower(135.625, 68.75);
@@ -3883,9 +3907,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.rock(83.50, 91.50));
 	add(entities.rock(90.50, 83.50));
 
-	if(isHalloween === false) {
-		add(entities.rock(50.50, 87.50));
-	}
+
 
 	// pumpkins
 	add(entities.pumpkin(74.50, 88.50));
@@ -4366,11 +4388,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeatBars(81.625, 119.417));
 
 	add(entities.statueluna(96.46875, 119.875));
-	if(isHalloween === false) {
-	add(entities.statuelunaFountain(96.46875, 118.584));
-	} else {
-	add(entities.bloodStatuelunaFountain(96.46875, 118.584));
-	}
+
 	add(entities.statuelunapieces1(94, 119));
 	add(entities.statuelunapieces2(98.21875, 118.375));
 	add(entities.statuelunapieces3(94.46875, 118.375));
@@ -5298,31 +5316,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
-
-	if(isHalloween) {
-		add(entities.skeleton1Right(87.90625, 104.84));
-		add(entities.halloweenTrick(88.8125, 104.875));
-		add(entities.halloweenSan(90.59375, 105.5));
-		add(entities.bloodfloor2(90.28125, 105.34));
-		//		add(entities.lanternOn(xxxxxxxxxxx));
-		add(entities.satana1(47.78125, 84));
-		add(entities.satana2(51.53125, 83.625));
-		add(entities.satana3(50.1875, 87.542));
-		add(entities.satana4(52.875, 87.167));
-		add(entities.satana5(47.375, 85.542));
-		add(entities.satana6(49.6875, 89.167));
-		add(entities.satana7(45.9375, 88.292));
-		add(entities.cruxi1(50.46875, 87.542));
-
-
-		add(entities.bloodStatue(96.46875, 119.875));
-		add(entities.bloodStatue2(96.46875, 119.875));
-		add(entities.bloodStatueDrip(96.46875, 119.875));
-
-		add(entities.cartBody(144.84375, 143.875));
-		add(entities.cartBodyBack(144.84375, 143.25));
-		add(entities.skeletonCart(144.84375, 143.875));
-	}
 		add(entities.deadChar1(7.6875, 32.75));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
