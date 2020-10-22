@@ -83,7 +83,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodfloor3(29.4375, 28.2083));
 
 		add(entities.jackoOn(25.3125, 34.042));
-		add(entities.jackoStable1(31.15625, 29.084));
+		add(entities.jackoStable1(31.15625, 28.67));
 	//	add(entities.deadPony(24.8125, 34.2));
 	//	add(entities.bloodwall3(24.90625, 34.0416666666667));
 	//	add(entities.bloodfloor3(23.6875, 33.875));

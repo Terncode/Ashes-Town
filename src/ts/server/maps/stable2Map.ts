@@ -159,7 +159,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(18.25, 33),
 			point(28, 34),
 			point(29.75, 38.5),
-			point(25, 40.25),
+			point(26, 39.25),
 			point(27.5, 40.5),
 			point(28, 47),
 			point(33, 44.25),
@@ -1280,7 +1280,8 @@ const addStableDoor = (x: number, y: number) => {
 
 	//HALLOWEEN NIGHTMARE NIGHT
 	add(entities.bloodFan(18.1875, 32));
-	add(entities.jackoStable2(24.75, 41.5));
+	add(entities.jackoStable2(11.15625, 12.417));
+	add(entities.jackoOn(24.75, 41.75));
 	add(entities.jackoStable3(46.4375, 17.625));
 
 	return map;
