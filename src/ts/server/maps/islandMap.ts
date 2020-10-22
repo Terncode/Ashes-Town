@@ -410,7 +410,6 @@ add(entities.benchtableTableRuined(21.53125, 29.5));
 	add(entities.campfire(11.25, 18.125));
 
 	if (world.season === Season.Autumn) {
-		add(entities.leafpileStickRed(31.00, 22.75));
 		add(entities.leaves5(18.41, 21.46));
 		add(entities.leaves2(21.59, 18.17));
 		add(entities.leaves2(23.56, 18.00));
@@ -420,7 +419,7 @@ add(entities.benchtableTableRuined(21.53125, 29.5));
 		add(entities.leaves1(33.47, 26.75));
 		add(entities.leaves1(35.66, 27.08));
 		add(entities.leaves3(30.31, 24.04));
-		add(entities.leaves1(31.56, 23.00));
+		add(entities.leaves1(31.56, 23.292));
 		add(entities.leaves1(29.47, 23.21));
 		add(entities.leaves3(8.84, 17.04));
 		add(entities.leaves2(8.91, 15.25));

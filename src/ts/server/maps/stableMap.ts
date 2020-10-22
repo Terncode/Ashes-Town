@@ -70,28 +70,31 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		//};
 		//addDoorseye(36.5, 28);
 
-		add(entities.halo_stableElevatorBroken(19.5, 34));
-		add(entities.halo_stableElevatorBlood (19.03125, 33.61));
-		add(entities.halo_stableWindowBlood (22.5, 34));
-		add(entities.stableWallSingleNoCover (24.5, 34));
-		add(entities.stableWallSingleNoCover (25.5, 34));
-		add(entities.skull2(28.375, 35.75));
-		add(entities.deadPony(35.4375, 35.25));
-		add(entities.bloodfloor1(35.25, 35));
+	//	add(entities.halo_stableElevatorBroken(19.5, 34));
+	//	add(entities.halo_stableElevatorBlood (19.03125, 33.61));
+	//	add(entities.halo_stableWindowBlood (22.5, 34));
+	//	add(entities.stableWallSingleNoCover (24.5, 34));
+	//	add(entities.stableWallSingleNoCover (25.5, 34));
+	//	add(entities.skull2(28.375, 35.75));
+	//	add(entities.deadPony(35.4375, 35.25));
+	//	add(entities.bloodfloor1(35.25, 35));
 		add(entities.bloodwall2(29.3, 35.05));
 		add(entities.bloodfloor2(39.1875, 38));
 		add(entities.bloodfloor3(29.4375, 28.2083));
-		add(entities.deadPony(24.8125, 34.2));
-		add(entities.bloodwall3(24.90625, 34.0416666666667));
-		add(entities.bloodfloor3(23.6875, 33.875));
-		add(entities.bloodwall1(24.0625, 34.0416666666667));
-		add(entities.pistol10mm(24.375, 34.5));
 
-		add(entities.shells1(18.625, 38));
-		add(entities.shells4(30.4, 35));
-		add(entities.smg10mm(32, 35.1));
-		add(entities.shells6(19.1875, 34));
-		add(entities.shells7(24.71875, 34.5833333333333));
+		add(entities.jackoOn(25.3125, 34.042));
+		add(entities.jackoStable1(31.15625, 29.084));
+	//	add(entities.deadPony(24.8125, 34.2));
+	//	add(entities.bloodwall3(24.90625, 34.0416666666667));
+	//	add(entities.bloodfloor3(23.6875, 33.875));
+	//	add(entities.bloodwall1(24.0625, 34.0416666666667));
+	//	add(entities.pistol10mm(24.375, 34.5));
+
+	//	add(entities.shells1(18.625, 38));
+	//	add(entities.shells4(30.4, 35));
+	//	add(entities.smg10mm(32, 35.1));
+	//	add(entities.shells6(19.1875, 34));
+	//	add(entities.shells7(24.71875, 34.5833333333333));
 	}
 
 	if (isNewYears) {

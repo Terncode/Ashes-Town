@@ -106,6 +106,8 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.kitchencabinet2(12.59375, 0.25));
 	add(entities.pan2(11.063, 0.375)).interact = give(entities.pan2.type);
 
+	//HALLOWEEN NIGHTMARE NIGHT
+	add(entities.bloodSink(11.28125, 0.25));
 
 
 	wallController.lockOuterWalls = true;

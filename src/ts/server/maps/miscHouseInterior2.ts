@@ -127,5 +127,8 @@ const wallController = new WallController(world, map);
 		addSpawnPointIndicators(world, map);
 	}
 
+		//HALLOWEEN NIGHTMARE NIGHT
+		add(entities.bloodSink(9.96875, 3.375));
+
 	return map;
 }

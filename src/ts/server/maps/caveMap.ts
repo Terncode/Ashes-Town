@@ -710,7 +710,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.lanternOn(10.38, 18.38));
 	add(entities.lanternOn(12.66, 18.38));
-	add(entities.lanternOnStatue(18.5625, 10.375));
 
 	add(entities.box(32.03, 49.13));
 
@@ -952,7 +951,7 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.collider4x1nofly(aaaaaaaa));
 
 
-	add(entities.posterPinkie(22, 19.5));
+
 
 	add(entities.waterCrysta3(31.00, 7.29));
 	add(entities.waterCrysta3(46.72, 11.67));
@@ -1218,7 +1217,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	caveElevator(33.75, 22 - 0.875, true, world, map);
 
-	add(entities.signExitBroken(36.84375, 25.5));	
+	add(entities.signExitBroken(36.84375, 25.5));
 
 	add(entities.collider3x1nofly(32, 22));
 	add(entities.collider1x1nofly(36, 22));
@@ -1320,9 +1319,34 @@ add(entities.caveTopCorner1B(25.907, 12.959));
 add(entities.caveTopCorner1B(24.907, 10));
 add(entities.caveTopCorner2(29, 20));
 
+add(entities.deadChar2(49.25, 30.5));
+add(entities.shells7(48.125, 32));
+add(entities.bloodfloor2(48.34375, 30.417));
+add(entities.bloodwall4(48.75, 30.167));
+add(entities.bloodwall5(48.90625, 30.375));
+
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
+
+//HALLOWEEN NIGHTMARE NIGHT
+//ADD THIS LANTERN BACK AFTER HALLOWEEN
+//	add(entities.lanternOnStatue(18.5625, 10.375));
+//ADD THIS POSTER BACK AFTER HALLOWEEN
+//	add(entities.posterPinkie(22, 19.5));
+add(entities.deadPony(20.438, 10.417));
+add(entities.skeleton1Right(18.125, 11.583));
+add(entities.skull3(21.500, 14.750));
+add(entities.skull4(22.188, 10.542));
+add(entities.skull1left(17.688, 15.125));
+add(entities.bloodfloor2(17.938, 14.000));
+add(entities.bloodfloor2(20.406, 11.958));
+add(entities.bloodfloor3(17.813, 11.458));
+add(entities.bloodwall1(18.750, 10.34));
+add(entities.bloodwall2(19, 10.125));
+add(entities.bloodwall4(21.844, 10.34));
+add(entities.posterPinkieTall(20.6875, 10.17));
+add(entities.bloodPoster(20.25, 10.17));
 
 	return map;
 }

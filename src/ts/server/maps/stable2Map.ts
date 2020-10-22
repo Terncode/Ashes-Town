@@ -1278,5 +1278,10 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableWallShadowSmall(13.875, 31.5));
 	add(entities.stableWallShadowSmall(9, 31.5));
 
+	//HALLOWEEN NIGHTMARE NIGHT
+	add(entities.bloodFan(18.1875, 32));
+	add(entities.jackoStable2(24.75, 41.5));
+	add(entities.jackoStable3(46.4375, 17.625));
+
 	return map;
 }

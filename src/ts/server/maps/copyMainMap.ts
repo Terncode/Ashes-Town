@@ -1232,15 +1232,12 @@ add(entities.terminal2wall(61, 39));
 	add(entities.fencemetalcenter3(36.8125, 50.875));
 	add(entities.fencemetalright(39.25, 50.875));
 
-	//woodpikes testing
-	//add(entities.aaaaaaaaaaaa(bbbbbbbbbb, ccccccccccc));
+	//woodpikes testing	
 	add(entities.woodpikes(43.25, 33));
 	add(entities.woodpikes(46.5625, 33));
 	add(entities.woodpikes(52, 33));
 	add(entities.woodpikes(55.28125, 33));
 	add(entities.woodpikes(58.5625, 33));
-	add(entities.mmPillar1(55.125, 27.5));
-	add(entities.mmPillar1(55.125, 31));
 
 const wewew3 = 61;
 	add(entities.window1(56 + wewew3, 75));

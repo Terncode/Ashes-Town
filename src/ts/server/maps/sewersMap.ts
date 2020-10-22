@@ -200,7 +200,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neon1(65.00, 91.50));
 	add(entities.neon1(44.00, 99.50));
 	add(entities.neon1(31.00, 60.50));
-	add(entities.neon2(23.13, 47.00));
+	add(entities.neonOff2(23.13, 47.00));
 	add(entities.neon2(36.13, 74.00));
 	add(entities.neon2(71.13, 70.00));
 	add(entities.neon2(61.13, 6.00));
@@ -257,7 +257,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(64.375, 27));
 	add(entities.sewersWall1(64.375, 27));
 
-	add(entities.graffitiA7(25.375, 45));
+	add(entities.graffitiA7(31.375, 45));
 
 	add(entities.sewerPipe3(63.5, 29));
 	add(entities.sewerPipe2(63.5, 29));
@@ -677,7 +677,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neonOff(44, 27.5));
 	add(entities.neon1(51.5, 41.5));
 	add(entities.neonOff(28.8125, 45.5));
-	add(entities.neonOff3(21.25, 63.25));
+	add(entities.neon2(21.25, 63.25));
 	add(entities.neonOff2(38.59375, 87));
 	add(entities.neonOff3(34.25, 102));
 	add(entities.neonOff(53.375, 99.5));
@@ -899,6 +899,13 @@ bubbletest(39.81, 29.13)
 bubbletest(33.28, 35.46)
 }
 
+//HALLOWEEN NIGHTMARE NIGHT
+add(entities.deadSpritebot1(22.28125, 45.125));
+add(entities.deadSpritebot2(22.28125, 44.917));
+add(entities.deadSpritebotHead(24.1875, 45.375));
+add(entities.screwdriver(22.9375, 45.75));
+add(entities.blowtorch(24.4375, 45.5));
+add(entities.bloodfloor3(21.84375, 44.917));
 
 
 	const ctrls = map.controllers;

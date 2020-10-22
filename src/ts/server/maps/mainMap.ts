@@ -5229,6 +5229,13 @@ const addCampfireHam = (x: number, y: number) => {
 	//add(entities.lanternOn(143.44, 119.04));
 	//add(entities.largeLeafedBush4(145.72, 120.67));
 
+	add(entities.tombstone3(144.5, 100.5));
+	add(entities.tombstone2(147, 100.5));
+	add(entities.tombstone5(149.5, 100.5));
+	add(entities.tombstone1(144.5, 105.75));
+	add(entities.tombstone4(147, 105.5));
+	add(entities.tombstone3(149.5, 105.5));
+
 
 	caveElevator(75.6875, 24.75, false, world, map);
 	add(entities.caveEDoor(78.59375, 28.375));
@@ -5317,7 +5324,6 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.skeletonCart(144.84375, 143.875));
 	}
 		add(entities.deadChar1(7.6875, 32.75));
-		add(entities.collider2x1(6.78125, 32.25));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
