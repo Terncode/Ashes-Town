@@ -364,9 +364,16 @@ export class ScreenEffects implements OnInit, OnDestroy {
 			this.blur = 0;
 			return;
 		}
-		//this.blur = (this.player.blur * 0.1);
-		delta;
-		//this.blur = this.player.blur;
+		const maxBlur = (this.player.blur * 0.25);
+		const multiplayer = delta * 0.0005;
+
+		if (maxBlur < this.blur) {
+			this.blur = clamp(this.blur - multiplayer, 0, Number.MAX_SAFE_INTEGER);
+		} else {
+			this.blur = clamp(this.blur + multiplayer, 0, maxBlur);
+		}
+
+		// this.blur = this.player.blur;
 		this.gaussianBlur.setAttribute('stdDeviation', `${this.blur} ${this.blur}`);
 	}
 
