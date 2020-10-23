@@ -65,7 +65,12 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	private frequency = this.MIN_FREQUENCY;
 	private colorMatrixValue = 1;
 
+
+	private readonly MAX_SPECULAR_CONSTANT = 100;
+	private specularConstant = this.MAX_SPECULAR_CONSTANT;
+
 	private now = 0;
+
 	private destroyed = false;
 
 	private xy = {
@@ -125,7 +130,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 
 		this.feFlood = document.createElementNS(w3, 'feFlood');
-		this.feFlood.setAttribute('id', 'vignette-flood');
 		this.feFlood.setAttribute('x', '0');
 		this.feFlood.setAttribute('y', '0');
 		this.feFlood.setAttribute('result', 'blackfield');
@@ -134,7 +138,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.vignetteEffect.append(this.feFlood);
 
 		this.feSpecularLighting = document.createElementNS(w3, 'feSpecularLighting');
-		this.feSpecularLighting.setAttribute('id', 'vignette-specular');
 		this.feSpecularLighting.setAttribute('result', 'spotlight');
 		this.feSpecularLighting.setAttribute('lighting-color', '#FFFFFF');
 		this.feSpecularLighting.setAttribute('surfaceScale', '1');
@@ -143,12 +146,11 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		this.vignetteEffect.append(this.feSpecularLighting);
 
 		this.fePointLight = document.createElementNS(w3, 'fePointLight');
-		this.fePointLight.setAttribute('id', 'vignette-pointlight');
 
 		this.feSpecularLighting.append(this.fePointLight);
 
 		this.feBlend = document.createElementNS(w3, 'feBlend');
-		this.feBlend.setAttribute('id', 'vignette-mask');
+
 		this.feBlend.setAttribute('result', 'mask');
 		this.feBlend.setAttribute('in', 'blackfield');
 		this.feBlend.setAttribute('in2', 'spotlight');
@@ -157,7 +159,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 
 		this.feBlend2 = document.createElementNS(w3, 'feBlend');
-		this.feBlend2.setAttribute('id', 'vignette-mask-multiply');
 		this.feBlend2.setAttribute('in', 'mask');
 		this.feBlend2.setAttribute('in2', 'SourceGraphic');
 		this.feBlend2.setAttribute('mode', 'multiply');
@@ -375,15 +376,40 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 		// this.blur = this.player.blur;
 		this.gaussianBlur.setAttribute('stdDeviation', `${this.blur} ${this.blur}`);
+
+		if (this.blur === 0) {
+			this.player.blur = 0;
+		}
+
 	}
 
 	updateVignette(delta: number) {
-		delta;
+		if (!this.player || this.player.vignette === undefined) {
+			this.specularConstant = this.MAX_SPECULAR_CONSTANT;
+			return;
+		}
 		if (this.game.canvas) {
 			const { height, width } = this.game.canvas;
+			const maxVignette = 10;
+			const percentage = this.player.vignette / maxVignette;
+			const specularConstant = this.MAX_SPECULAR_CONSTANT - (this.MAX_SPECULAR_CONSTANT * percentage);
+			const multiplayer = delta * 0.05;
+
+			if (Math.floor(this.specularConstant) !== Math.floor(specularConstant)) {
+				if (this.specularConstant > specularConstant) {
+					this.specularConstant = clamp(this.specularConstant - multiplayer, 1, this.MAX_SPECULAR_CONSTANT);
+				} else {
+					this.specularConstant = clamp(this.specularConstant + multiplayer, 1, this.MAX_SPECULAR_CONSTANT);
+				}
+			}
 			this.fePointLight.setAttribute('x', `${width  * 0.5}` );
 			this.fePointLight.setAttribute('y', `${height * 0.5}` );
 			this.fePointLight.setAttribute('z', `${height * 0.5 + width * 0.5}`);
+			if (this.specularConstant === this.MAX_SPECULAR_CONSTANT) {
+				this.player.vignette = undefined;
+			}
+
+			this.feSpecularLighting.setAttribute('specularConstant', `${this.specularConstant}`);
 		}
 	}
 
