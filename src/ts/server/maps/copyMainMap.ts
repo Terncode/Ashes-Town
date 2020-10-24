@@ -1805,13 +1805,13 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			trigger.trigger = (_, client) => {
 				removeTrigger();
 				let x = client.pony.x;
+				let ghoul: ServerEntity;
 				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-					x -= 3;
+					ghoul = add(entities.apple(x - 3, client.pony.y)); // replace this with flipped
 				} else {
-					x += 3;
+					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y));
 				}
-				const ghoul = add(entities.halloweenGhoul(x, client.pony.y));
-				// it should use ghoul.serverUpdate but fuction is never called this works.
+				// it should use ghoul.serverUpdate but function is never called this works.
 				setTimeout(() => {
 					world.removeEntity(ghoul, map);
 					setTimeout(() => {
