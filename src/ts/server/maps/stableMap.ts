@@ -73,8 +73,8 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	//	add(entities.halo_stableElevatorBroken(19.5, 34));
 	//	add(entities.halo_stableElevatorBlood (19.03125, 33.61));
 	//	add(entities.halo_stableWindowBlood (22.5, 34));
-	//	add(entities.stableWallSingleNoCover (24.5, 34));
-	//	add(entities.stableWallSingleNoCover (25.5, 34));
+	//	add(entities.stableWallSingleNoCover(24.5, 34));
+	//	add(entities.stableWallSingleNoCover(25.5, 34));
 	//	add(entities.skull2(28.375, 35.75));
 	//	add(entities.deadPony(35.4375, 35.25));
 	//	add(entities.bloodfloor1(35.25, 35));
@@ -233,7 +233,8 @@ addStableDoor(37.5, 35);
 	const addOvermare = (x: number, y: number) => {
 		const entity = add(entities.npcOvermare(x, y) as NPC);
 		setEntityName(entity, 'Overmare');
-		entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+		//HALLOWEEN NIGHTMARE NIGHT entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+		entity.encryptedInfoSafe = encryptInfo('IA/08/SEymvxs8+4kL9JSEnsYwD/tQA7OztAVXWzwWqSk5LkKmPtqse2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUdESsGZRIIBCEFgrPBOAEhCChNXANH3MM3eDP/gz/4Azg=');
 		entity.options = { npc : true };
 		const entityBlink = add(entities.npcOvermareBlink(x, y));
 		add(entities.npcShadow(x, y));
@@ -276,64 +277,65 @@ addStableDoor(37.5, 35);
 		};
 	};
 	addOvermare(30.125, 31);
+	add(entities.npcOvermareHalloweenHat(30.125, 31));
 
 	//stable door open
-	add(entities.stableWallDoor (27.5, 43));
+	add(entities.stableWallDoor(27.5, 43));
 	add(entities.stableDoorBottom(27.5, 42.5));
-	add(entities.terminalDoorOff (26.3125, 43.042));
+	add(entities.terminalDoorOff(26.3125, 43.042));
 
 	//stable entrace stabledoor room vault
 
-	add(entities.terminalOn (29.5, 43.042));
-	add(entities.terminalScan (29.59375, 43.084));
-	add(entities.terminalButtons (29.625, 43.084));
+	add(entities.terminalOn(29.5, 43.042));
+	add(entities.terminalScan(29.59375, 43.084));
+	add(entities.terminalButtons(29.625, 43.084));
 
-	add(entities.benchMetal (21.5, 43.5));
-	add(entities.benchMetal (21.5, 46.5));
-	add(entities.benchMetal (31.5, 43.5));
-	add(entities.benchMetal (31.5, 46.5));
+	add(entities.benchMetal(21.5, 43.5));
+	add(entities.benchMetal(21.5, 46.5));
+	add(entities.benchMetal(31.5, 43.5));
+	add(entities.benchMetal(31.5, 46.5));
 
-	add(entities.erTopTop (24.53125, 48.92));
-	add(entities.erTopTop (27, 48.92));
+	add(entities.erTopTop(24.53125, 48.92));
+	add(entities.erTopTop(27, 48.92));
 	add(entities.erDerp1 (21.125, 50.375));
 	add(entities.erDerp2 (31.78125, 50.375));
-	add(entities.erWallLeft (24.53125, 51.125));
-	add(entities.erWallRight (26.96875, 51.125));
+	add(entities.erWallLeft(24.53125, 51.125));
+	add(entities.erWallRight(26.96875, 51.125));
 	add(entities.erStairs (24.6875, 48.875));
-	add(entities.erTop (21.125, 50.25));
-	add(entities.erTop (21.625, 50.25));
-	add(entities.erTop (22.125, 50.25));
-	add(entities.erTop (22.625, 50.25));
-	add(entities.erTop (23.125, 50.25));
-	add(entities.erTop (23.625, 50.25));
-	add(entities.erTop (24.125, 50.25));
-	add(entities.erTop (27.125, 50.25));
-	add(entities.erTop (27.625, 50.25));
-	add(entities.erTop (28.125, 50.25));
-	add(entities.erTop (28.625, 50.25));
-	add(entities.erTop (29.125, 50.25));
-	add(entities.erTop (29.625, 50.25));
-	add(entities.erTop (30.125, 50.25));
-	add(entities.erTop (30.625, 50.25));
-	add(entities.erTop (31.125, 50.25));
-	add(entities.erTop (31.625, 50.25));
-	add(entities.erWallMiddle (21.125, 51.125));
-	add(entities.erWallMiddle (21.625, 51.125));
-	add(entities.erWallMiddle (22.125, 51.125));
-	add(entities.erWallMiddle (22.625, 51.125));
-	add(entities.erWallMiddle (23.125, 51.125));
-	add(entities.erWallMiddle (23.625, 51.125));
-	add(entities.erWallMiddle (24.125, 51.125));
-	add(entities.erWallMiddle (27.125, 51.125));
-	add(entities.erWallMiddle (27.625, 51.125));
-	add(entities.erWallMiddle (28.125, 51.125));
-	add(entities.erWallMiddle (28.625, 51.125));
-	add(entities.erWallMiddle (29.125, 51.125));
-	add(entities.erWallMiddle (29.625, 51.125));
-	add(entities.erWallMiddle (30.125, 51.125));
-	add(entities.erWallMiddle (30.625, 51.125));
-	add(entities.erWallMiddle (31.125, 51.125));
-	add(entities.erWallMiddle (31.625, 51.125));
+	add(entities.erTop(21.125, 50.25));
+	add(entities.erTop(21.625, 50.25));
+	add(entities.erTop(22.125, 50.25));
+	add(entities.erTop(22.625, 50.25));
+	add(entities.erTop(23.125, 50.25));
+	add(entities.erTop(23.625, 50.25));
+	add(entities.erTop(24.125, 50.25));
+	add(entities.erTop(27.125, 50.25));
+	add(entities.erTop(27.625, 50.25));
+	add(entities.erTop(28.125, 50.25));
+	add(entities.erTop(28.625, 50.25));
+	add(entities.erTop(29.125, 50.25));
+	add(entities.erTop(29.625, 50.25));
+	add(entities.erTop(30.125, 50.25));
+	add(entities.erTop(30.625, 50.25));
+	add(entities.erTop(31.125, 50.25));
+	add(entities.erTop(31.625, 50.25));
+	add(entities.erWallMiddle(21.125, 51.125));
+	add(entities.erWallMiddle(21.625, 51.125));
+	add(entities.erWallMiddle(22.125, 51.125));
+	add(entities.erWallMiddle(22.625, 51.125));
+	add(entities.erWallMiddle(23.125, 51.125));
+	add(entities.erWallMiddle(23.625, 51.125));
+	add(entities.erWallMiddle(24.125, 51.125));
+	add(entities.erWallMiddle(27.125, 51.125));
+	add(entities.erWallMiddle(27.625, 51.125));
+	add(entities.erWallMiddle(28.125, 51.125));
+	add(entities.erWallMiddle(28.625, 51.125));
+	add(entities.erWallMiddle(29.125, 51.125));
+	add(entities.erWallMiddle(29.625, 51.125));
+	add(entities.erWallMiddle(30.125, 51.125));
+	add(entities.erWallMiddle(30.625, 51.125));
+	add(entities.erWallMiddle(31.125, 51.125));
+	add(entities.erWallMiddle(31.625, 51.125));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
@@ -341,64 +343,64 @@ addStableDoor(37.5, 35);
 
 
 	add(entities.vaultdoorInside (24.4375, 59));
-	add(entities.stableWallMiddleSideLeft (21, 58.125));
-	add(entities.stableWallMiddleSideRight (32, 58.125));
-	add(entities.neon3 (30.8125, 47));
-	add(entities.neon2 (22.0625, 47));
-	add(entities.neon3 (30.8125, 54));
-	add(entities.neon2 (22.0625, 54));
+	add(entities.stableWallMiddleSideLeft(21, 58.125));
+	add(entities.stableWallMiddleSideRight(32, 58.125));
+	add(entities.neon3(30.8125, 47));
+	add(entities.neon2(22.0625, 47));
+	add(entities.neon3(30.8125, 54));
+	add(entities.neon2(22.0625, 54));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 
-	add(entities.stableWallMiddleTop (21, 43));
-	add(entities.stableWallNoCover (30.5, 28));
-	add(entities.stableWallNoCover (36.5, 28));
-	add(entities.stableWallNoCover (33.5, 28));
-	add(entities.stableWallSingleNoCover (39.5, 31));
-	add(entities.stableWallSingleNoCover (38.5, 31));
-	add(entities.stableWallMiddleSideLeft (38, 31));
-	add(entities.stableWallSingleNoCover (40.5, 31));
-	add(entities.stableWallSingleNoCover (15.5, 36));
-	add(entities.stableWallSingleNoCover (22.5, 34));
-	add(entities.stableWallSingleNoCover (17.5, 34));
-	add(entities.stableWallSingleNoCover (21.5, 34));
-	add(entities.stableWallSingleNoCover (16.5, 36));
-	add(entities.stableWallMiddleSideRight (17, 36));
-	add(entities.stableWallNoCover (24.5, 34));
-	add(entities.stableWallSingleNoCover (26.5, 34));
-	add(entities.stableWallSingleNoCover (27.5, 34));
-	add(entities.stableWallSingleNoCover (28.5, 34));
+	add(entities.stableWallMiddleTop(21, 43));
+	add(entities.stableWallNoCover(30.5, 28));
+	add(entities.stableWallNoCover(36.5, 28));
+	add(entities.stableWallNoCover(33.5, 28));
+	add(entities.stableWallSingleNoCover(39.5, 31));
+	add(entities.stableWallSingleNoCover(38.5, 31));
+	add(entities.stableWallMiddleSideLeft(38, 31));
+	add(entities.stableWallSingleNoCover(40.5, 31));
+	add(entities.stableWallSingleNoCover(15.5, 36));
+	add(entities.stableWallSingleNoCover(22.5, 34));
+	add(entities.stableWallSingleNoCover(17.5, 34));
+	add(entities.stableWallSingleNoCover(21.5, 34));
+	add(entities.stableWallSingleNoCover(16.5, 36));
+	add(entities.stableWallMiddleSideRight(17, 36));
+	add(entities.stableWallNoCover(24.5, 34));
+	add(entities.stableWallSingleNoCover(26.5, 34));
+	add(entities.stableWallSingleNoCover(27.5, 34));
+	add(entities.stableWallSingleNoCover(28.5, 34));
 	add(entities.stableWallSingle (29.5, 35));
 	add(entities.stableWallMiddleCenterBottom (28.875, 36.5));
-	add(entities.stableWallMiddleSideLeft (29, 35));
-	add(entities.stableWallMiddleSideRight (29, 34));
+	add(entities.stableWallMiddleSideLeft(29, 35));
+	add(entities.stableWallMiddleSideRight(29, 34));
 	add(entities.stableWallSingle (39.5, 35));
 	add(entities.stableWindowBig (33, 35));
 	add(entities.stableWallSingle (40.5, 35));
-	add(entities.stableWallMiddleSideRight (41, 35));
-	add(entities.stableWallMiddleSideLeft (15, 43));
+	add(entities.stableWallMiddleSideRight(41, 35));
+	add(entities.stableWallMiddleSideLeft(15, 43));
 
-	add(entities.stableWallHalf (34.5, 45));
-	add(entities.stableWallHalf (37.5, 45));
-	add(entities.stableWallHalf (38.5, 45));
-	add(entities.stableWallHalfLeft (32.5, 45));
+	add(entities.stableWallHalf(34.5, 45));
+	add(entities.stableWallHalf(37.5, 45));
+	add(entities.stableWallHalf(38.5, 45));
+	add(entities.stableWallHalfLeft(32.5, 45));
 
-	add(entities.stableWallMiddleSideLeft (32, 45));
-	add(entities.stableWallHalfRight (40.5, 45));
-	add(entities.stableWallMiddleSideRight (41, 45));
+	add(entities.stableWallMiddleSideLeft(32, 45));
+	add(entities.stableWallHalfRight(40.5, 45));
+	add(entities.stableWallMiddleSideRight(41, 45));
 
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
 
-	add(entities.posterSafeTall (24.96875, 43));
-	add(entities.posterholderSafe (24.96875, 43));
+	add(entities.posterSafeTall(24.96875, 43));
+	add(entities.posterholderSafe(24.96875, 43));
 
-	add(entities.posterHardworkTall (22, 34.041666666666664));
-	add(entities.posterholderwork (22, 34.041666666666664));
-	add(entities.trashbin2b (29.625, 35.625));
+	add(entities.posterHardworkTall(22, 34.041666666666664));
+	add(entities.posterholderwork(22, 34.041666666666664));
+	add(entities.trashbin2b(29.625, 35.625));
 
 	const boxOfGuns = add(entities.boxGuns(40, 37));
 		setEntityName(boxOfGuns, 'Box of guns!');
@@ -418,28 +420,28 @@ addStableDoor(37.5, 35);
 	add(entities.neon1 (16, 36.125));
 	add(entities.neon1 (24.5, 34.125));
 	add(entities.neon1 (33, 35.041666666666664));
-	add(entities.neon2 (16.0625, 41.041666666666664));
+	add(entities.neon2(16.0625, 41.041666666666664));
 
-	add(entities.neon2 (33.0625, 43.625));
-	add(entities.neon3 (39.78125, 39.25));
+	add(entities.neon2(33.0625, 43.625));
+	add(entities.neon3(39.78125, 39.25));
 
 	add(entities.cctv1 (39.28125, 35.083333333333336));
 	add(entities.cctvMoving (26.03125, 43.042));
 	add(entities.cctv2 (15.34375, 36.041666666666664));
 
-	add(entities.locker1metal (28.375, 34.5));
-	add(entities.locker1metal (26.84375, 34.5));
-	add(entities.locker2metal (27.59375, 34.5));
+	add(entities.locker1metal(28.375, 34.5));
+	add(entities.locker1metal(26.84375, 34.5));
+	add(entities.locker2metal(27.59375, 34.5));
 
 	add(entities.benchMetal2 (24.46875, 34));
 	add(entities.benchMetal2 (33.46875, 28));
 
 	add(entities.ventFanOn (39.5, 31.042));
 
-	add(entities.terminal1left (37.375, 28.25));
-	add(entities.terminal1left (37.375, 29.2917));
-	add(entities.table1metal (37.375, 28.25));
-	add(entities.table1metal (37.375, 29.25));
+	add(entities.terminal1left(37.375, 28.25));
+	add(entities.terminal1left(37.375, 29.2917));
+	add(entities.table1metal(37.375, 28.25));
+	add(entities.table1metal(37.375, 29.25));
 
 	add(entities.trigger3x1(26, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
 
@@ -451,7 +453,7 @@ addStableDoor(37.5, 35);
 
 	//elevator
 	add(entities.elevatorFloor (19.5, 31.75));
-	add(entities.elevatorTop (19.5, 33.6666666666667));
+	add(entities.elevatorTop(19.5, 33.6666666666667));
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));

@@ -1016,16 +1016,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addanimatedskeleton(143.81, 95.75);
 		addanimatedskeleton(122.09, 28.42);
 
-		add(entities.jackoOn(132.69, 108.79));
-		add(entities.jackoOn(131.31, 134.79));
-		add(entities.jackoOn(134.55, 139.38));
-		add(entities.jackoOn(122.94, 105.38));
-		add(entities.jackoOn(126.63, 107.38));
-		add(entities.jackoOn(127.75, 110.88));
-		add(entities.jackoOn(126.13, 124.38));
-		add(entities.jackoOn(126.44, 133.71));
-		add(entities.jackoOn(126.88, 137.71));
-		add(entities.jackoOn(132.38, 136.88));
+
 /*
 		addGhost(149.53, 135.58, 1);
 		addGhost(144.38, 100.21, 1);
@@ -1071,6 +1062,19 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(154.87, 97.20);
 		createEyes(155.53, 97.79);
 
+		if (false) {
+
+			add(entities.jackoOn(132.69, 108.79));
+			add(entities.jackoOn(131.31, 134.79));
+			add(entities.jackoOn(134.55, 139.38));
+			add(entities.jackoOn(122.94, 105.38));
+			add(entities.jackoOn(126.63, 107.38));
+			add(entities.jackoOn(127.75, 110.88));
+			add(entities.jackoOn(126.13, 124.38));
+			add(entities.jackoOn(126.44, 133.71));
+			add(entities.jackoOn(126.88, 137.71));
+			add(entities.jackoOn(132.38, 136.88));
+
 		add(entities.jackoLanternOn(131.97, 149.77));
 		add(entities.jackoLanternOn(132.02, 83.46));
 		add(entities.jackoLanternOn(131.98, 149.85));
@@ -1097,6 +1101,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addGhost(135.46, 67.66, 1);
 		addGhost(131.53, 149.50, 1);
 */
+
 		add(entities.jackoLanternOn(45.84, 153.20));
 		add(entities.jackoLanternOn(46.15, 152.75));
 		add(entities.jackoLanternOn(48.56, 64.58));
@@ -1221,6 +1226,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.jackoLanternOff(66.60, 72.10));
 		add(entities.jackoLanternOff(67.20, 71.90));
+	}
 
 		addJackoLanternSpot(58.00, 32.00);
 		addJackoLanternSpot(101.00, 100.00);
@@ -1252,7 +1258,31 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cartBodyBack(144.84375, 143.25));
 		add(entities.skeletonCart(144.84375, 143.875));
 		add(entities.bloodStatuelunaFountain(96.46875, 118.584));
+
+		add(entities.jackoTrader1(52.4375, 20.375));
+		add(entities.jackoTrader1(32.28125, 15));
+		add(entities.jackoMain2(124.4375, 93));
+		add(entities.jackoStable3(123.0625, 36.625));
+		add(entities.jackoStable2(41.25, 24.875));
+		add(entities.jackoMain1(146.8125, 15.542));
+		add(entities.jackoMain1(135.0625, 65.292));
+		add(entities.jackoMain1(82.75, 18.67));
+		add(entities.jackoMain1(45.375, 18.542));
+
+		add(entities.jackoOn(15.1875, 83.792));
+		add(entities.jackoTrader1(8.59375, 74.792));
+		add(entities.jackoMain1(9.75, 68.042));
+		add(entities.jackoStable1(54.03125, 134.917));
+		add(entities.jackoTrader1(47.375, 140.875));
+		add(entities.jackoSaloon1(96.9375, 120.625));
+		add(entities.jackoMain2(152, 139));
+		add(entities.jackoOn(109.21875, 65.125));
+		add(entities.jackoTrader1(74.71875, 28.25));
+		add(entities.jackoTrader1(18.25, 124.542));
+		add(entities.jackoMain2(88.46875, 64));
 	}	else {
+		add(entities.lanternOnStatue(96.9375, 119.917));
+		add(entities.lanternShopkeeper(52.40625, 20.375));
 		add(entities.rock(50.50, 87.50));
 		add(entities.statuelunaFountain(96.46875, 118.584));
 
@@ -2107,7 +2137,6 @@ export function createMainMap(world: World): ServerMap {
 
 	addNPCTrader(52.90625, 19.417);
 	add(entities.npcShopkeeper2(52.125, 20.375));
-	add(entities.lanternShopkeeper(52.40625, 20.375));
 	add(entities.tumba3 (52.125, 20.375));
 	add(entities.graffitiShop(52.125, 20.375));
 
@@ -4395,7 +4424,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.statuelunapieces3(94.9375, 120.375));
 	add(entities.statuelunapieces3(97.875, 122));
 	add(entities.campfire(87, 119));
-	add(entities.lanternOnStatue(96.9375, 119.917));
 
 	add(entities.collider1x1SEnofly(94.40625, 118.0417));
 	add(entities.collider1x1SWnofly(97.71875, 118.0417));
@@ -5312,7 +5340,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.deadHanged1(97.09375, 45));
 	add(entities.deadHangedShadow(97.09375, 44.459));
 	add(entities.deadHangedBlood(97.09375, 45));
-	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on the chest of the pony, \npossibly with their own blood."`, entities.deadHangedInteract));
+	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on the chest of the pony, \npossibly with their own blood.`, entities.deadHangedInteract));
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 

@@ -489,6 +489,58 @@ export function createstableKittyXmas(waypoints: Point[]) {
 	return [createstableKittyAt(0)];
 }
 
+export function createstableKittyHalloween(waypoints: Point[]) {
+	const createstableKittyAt = function(waypoint: number) {
+		const { x, y } = waypoints[waypoint];
+		const entity = entities.stableKittyHalloween(x, y) as ServerEntity;
+		setEntityName(entity, 'Spooky Kepler');
+		entity.options = { npc: true };
+		entity.wayPoints = waypoints;
+		const stableKittySpeedWalk = 1;
+		//const stableKittySpeedRun = 2; //add kitty running (which would be somewhat rare and only if its already walking (not sitting))
+
+		let sleepUntil = 0;
+
+		entity.serverUpdate = (_delta, now) => {
+			if (sleepUntil > now)
+				return;
+
+			const { x, y } = waypoints[waypoint];
+			const reachedX = Math.abs(entity.x - x) < 0.2;
+			const reachedY = Math.abs(entity.y - y) < 0.2;
+
+			if (reachedX && reachedY) {
+				const rand = Math.random();
+				updateEntityVelocity(entity, 0, 0, now);
+
+				if (rand < 0.3) {
+					setEntityAnimation(entity, StableKittyXmasAnimation.Idle);
+					sleepUntil = now + 4;
+				} else if (rand < 0.6) {
+					setEntityAnimation(entity, StableKittyXmasAnimation.Still);
+					sleepUntil = now + 2;
+				} else {
+					waypoint = (waypoint + 1) % waypoints.length;
+					setEntityAnimation(entity, StableKittyXmasAnimation.Idle);
+					sleepUntil = now + random(0.2, 2, true);
+				}
+			} else {
+				const vx = reachedX ? 0 : (x < entity.x ? -stableKittySpeedWalk : stableKittySpeedWalk);
+				const vy = reachedY ? 0 : (y < entity.y ? -stableKittySpeedWalk : stableKittySpeedWalk);
+
+				if (entity.vx !== vx || entity.vy !== vy) {
+					updateEntityVelocity(entity, vx, vy, now);
+					setEntityAnimation(entity, StableKittyXmasAnimation.Walk, vx === 0 ? undefined : vx > 0);
+				}
+			}
+		};
+
+		return entity;
+	};
+
+	return [createstableKittyAt(0)];
+}
+
 //stableKitty
 export function createDogBright(waypoints: Point[]) {
 	const createDogBrightAt = function(waypoint: number) {

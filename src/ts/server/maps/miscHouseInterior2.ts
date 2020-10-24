@@ -129,6 +129,7 @@ const wallController = new WallController(world, map);
 
 		//HALLOWEEN NIGHTMARE NIGHT
 		add(entities.bloodSink(9.96875, 3.375));
+		add(entities.jackoOn(2.125, 9.625));
 
 	return map;
 }

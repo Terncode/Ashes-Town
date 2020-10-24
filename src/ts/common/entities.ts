@@ -1338,7 +1338,7 @@ export const barrelTall = registerMix(n('barrelTall'),
 	mixDrawShadowless(sprites.barrel_rad1, 13, 61, 0),
 	mixLightSprite(sprites.light_barrel, 0xffff00ff, 13, 61),
 	mixLight(barrelLight, -1, 39, 70, 99),
-	mixOrder(1));
+	mixOrder(1), barrelCollider);
 
 export const barrelburied1 = registerMix(n('barrelburied1'),
 	mixDraw(sprites.barrel_rad1buried1, 16, 29, 0),
@@ -2673,6 +2673,8 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 	}),
 	mixOrder(2));
 
+	export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+
 	export const enum ShopkeeperAnimation {
 		Stand = 0,
 		Blink = 1,
@@ -2855,6 +2857,12 @@ const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 
 export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
 	mixAnimation(sprites.stablekittyxmas, 14, 8, 15, {
+		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
+	}),
+	mixFlags(EntityFlags.Movable));
+
+	export const stableKittyHalloween = registerMix(n('stableKittyHalloween'),
+	mixAnimation(sprites.stablekittyhalloween, 14, 8, 13, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
@@ -6628,11 +6636,14 @@ export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0,
 export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
-export const jackoSaloon1 = doodad(n('jackoSaloon1'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2));
-export const jackoSaloon2 = doodad(n('jackoSaloon2'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2));
-export const jackoStable1 = doodad(n('jackoStable1'), sprites.pumpkin_on, 11, 65, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 65), mixOrder(2));
-export const jackoStable2 = doodad(n('jackoStable2'), sprites.pumpkin_on, 11, 27, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 27), mixOrder(2));
-export const jackoStable3 = doodad(n('jackoStable3'), sprites.pumpkin_on, 11, 54, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 54), mixOrder(2));
+export const jackoSaloon1 = doodad(n('jackoSaloon1'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
+export const jackoSaloon2 = doodad(n('jackoSaloon2'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));
+export const jackoStable1 = doodad(n('jackoStable1'), sprites.pumpkin_on, 11, 65, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 65), mixOrder(2), mixLight(jackoLightColor, 0, 50, 256, 192));
+export const jackoStable2 = doodad(n('jackoStable2'), sprites.pumpkin_on, 11, 27, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 27), mixOrder(2), mixLight(jackoLightColor, 0, 12, 256, 192));
+export const jackoStable3 = doodad(n('jackoStable3'), sprites.pumpkin_on, 11, 60, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 60), mixOrder(2), mixLight(jackoLightColor, 0, 45, 256, 192));
+export const jackoTrader1 = doodad(n('jackoTrader1'), sprites.pumpkin_on, 11, 32, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 32), mixOrder(2), mixLight(jackoLightColor, 0, 17, 256, 192));
+export const jackoMain1 = doodad(n('jackoMain1'), sprites.pumpkin_on, 11, 90, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 90), mixOrder(2), mixLight(jackoLightColor, 0, 75, 256, 192));
+export const jackoMain2 = doodad(n('jackoMain2'), sprites.pumpkin_on, 11, 47, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 47), mixOrder(2), mixLight(jackoLightColor, 0, 32, 256, 192));
 
 export const signExit = doodad(n('signExit'), sprites.misc5_exit, -27, 65, 0, mixOrder(1));
 export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);

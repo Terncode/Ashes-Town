@@ -1329,6 +1329,10 @@ add(entities.bloodwall5(48.90625, 30.375));
 		addSpawnPointIndicators(world, map);
 	}
 
+	add(entities.chemlightGreen(35.750, 23));
+	add(entities.chemlightGreen(29.563, 28.292));
+	add(entities.chemlightGreen(20.250, 21.958));
+
 //HALLOWEEN NIGHTMARE NIGHT
 //ADD THIS LANTERN BACK AFTER HALLOWEEN
 //	add(entities.lanternOnStatue(18.5625, 10.375));
@@ -1347,6 +1351,7 @@ add(entities.bloodwall2(19, 10.125));
 add(entities.bloodwall4(21.844, 10.34));
 add(entities.posterPinkieTall(20.6875, 10.17));
 add(entities.bloodPoster(20.25, 10.17));
+add(entities.jackoStable1(38.40625, 25.5));
 
 	return map;
 }

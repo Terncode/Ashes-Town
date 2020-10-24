@@ -108,6 +108,7 @@ export function createHouseInterior3(world: World): ServerMap {
 
 	//HALLOWEEN NIGHTMARE NIGHT
 	add(entities.bloodSink(11.28125, 0.25));
+	add(entities.jackoStable3(14.09375, 8.417));
 
 
 	wallController.lockOuterWalls = true;

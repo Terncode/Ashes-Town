@@ -462,7 +462,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWall1(54.313 + w1 * 4, 60));
 	add(entities.sewersWall2(54.313 + w1 * 5, 60));
 	add(entities.sewersWall2(68.594, 60));
-	add(entities.sewersWallCornerRight(71.28125, 60));
+	add(entities.sewersWallCornerRight(71.25, 60));
 	add(entities.sewersCorner4(53, 55.75));
 	addSewerWall(52.91, 56.25, 5, false);
 	addSewerWall(53.313, 55.75, 8);
@@ -677,7 +677,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neonOff(44, 27.5));
 	add(entities.neon1(51.5, 41.5));
 	add(entities.neonOff(28.8125, 45.5));
-	add(entities.neon2(21.25, 63.25));
+	add(entities.neon2(23.125, 63.25));
 	add(entities.neonOff2(38.59375, 87));
 	add(entities.neonOff3(34.25, 102));
 	add(entities.neonOff(53.375, 99.5));
@@ -906,6 +906,12 @@ add(entities.deadSpritebotHead(24.1875, 45.375));
 add(entities.screwdriver(22.9375, 45.75));
 add(entities.blowtorch(24.4375, 45.5));
 add(entities.bloodfloor3(21.84375, 44.917));
+
+add(entities.jackoOn(39.625, 46.5));
+add(entities.jackoTrader1(82.09375, 47.25));
+add(entities.jackoMain1(64.09375, 31.25));
+add(entities.jackoOn(76.75, 81.25));
+add(entities.jackoOn(39.625, 99.375));
 
 
 	const ctrls = map.controllers;
