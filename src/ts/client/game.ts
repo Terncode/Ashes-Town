@@ -1178,6 +1178,7 @@ export class PonyTownGame implements Game {
 			if (player) {
 				centerCameraOn(camera, player);
 			}
+			this.forceClear();
 		}
 
 		if (player) {
