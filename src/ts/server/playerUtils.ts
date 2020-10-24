@@ -267,6 +267,10 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		state.drunk = options.drunk;
 	}
 
+	if (options.mintAlts) {
+		state.mintAlts = options.mintAlts;
+	}
+
 	return state;
 }
 
@@ -1269,6 +1273,10 @@ export function eatHeldItem(client: IClient) {
 	sendAction(client.pony, Action.HoldPoof);
 	switch (options.hold) {
 		case entities.candy1.type:
+			let counter = getStateCounter(client.account, 'mintals');
+				counter = counter > 0 ? --counter : 0;
+				updateAccountState(client.account, state => state.evergrain = counter);
+
 			addMintAltEffect(client);
 			unholdItem(client.pony);
 		break;
@@ -1278,18 +1286,16 @@ export function eatHeldItem(client: IClient) {
 }
 
 export function addMintAltEffect(client: IClient) {
-	updateEntityOptions(client.pony, { ghosting : 3 });
-	updateEntityOptions(client.pony, { rotating : 3 });
+	updateEntityOptions(client.pony, { mintAlts : 1 });
+
 	client.mintAltsTimeout = random(MINT_ALTS_MIN_TIME, MINT_ALTS_MAX_TIME);
 }
 
 export function removeMintAltEffect(client: IClient) {
 	const pony = client.pony;
-	if (pony.options && (pony.options.ghosting || pony.options.rotating)) {
-		updateEntityOptions(pony, { rotating: undefined });
-		updateEntityOptions(pony, { ghosting: undefined });
-		delete pony.options.rotating;
-		delete pony.options.ghosting;
+	const options = client.pony.options || {};
+	if (options.mintAlts) {
+		updateEntityOptions(pony, { mintAlts: 0 });
 	}
 }
 
@@ -1541,7 +1547,7 @@ export function switchInventory(client: IClient) {
 		{count: getStateCounter(client.account, 'whiskey'), type: entities.whiskey1Inv.type, message: 'Whiskey'},
 		{count: getStateCounter(client.account, 'vodka'), type: entities.vodka1Inv.type, message: 'Vodka'},
 		{count: getStateCounter(client.account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain'},
-		
+
 		{count: getStateCounter(client.account, 'mintals'), type: entities.candy1.type, message: 'Mint-Als'},
 		{count: getStateCounter(client.account, 'gifts'), type: entities.gift2.type, message: 'Present'},
 		{count: getStateCounter(client.account, 'confetti'), type: entities.confettiGun.type, message: 'Confetti Gun'},

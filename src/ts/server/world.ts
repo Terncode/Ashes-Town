@@ -22,7 +22,7 @@ import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityTo
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -748,9 +748,14 @@ export class World {
 
 		updateCamera(client.camera, client.pony, map);
 
-		const drunkLevel = client.pony.options ? client.pony.options.drunk : 0;
+		const options = client.pony.options || {};
+		const drunkLevel = options.drunk || 0;
+		const mintAlts = options.mintAlts || 0;
 		if (drunkLevel) {
 			setDrunkAndState(client, drunkLevel);
+		}
+		if (mintAlts) {
+			addMintAltEffect(client);
 		}
 
 		this.addEntity(client.pony, client.map);

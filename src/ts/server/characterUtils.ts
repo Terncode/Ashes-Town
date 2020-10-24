@@ -20,7 +20,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, unholdItem, setDrunkAndState } from './playerUtils';
+import { createCharacterState, updateClientCharacter, unholdItem, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { tradeItems } from './trade';
 
@@ -92,6 +92,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 
 	if (state.drunk) {
 		pony.options.drunk = state.drunk;
+	}
+
+	if (state.mintAlts) {
+		pony.options.mintAlts = state.mintAlts;
 	}
 
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
@@ -219,6 +223,10 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		options.drunk = undefined;
 	}
 
+	if (!options.mintAlts) {
+		options.mintAlts = undefined;
+	}
+
 	options.expr = encodeExpression(undefined);
 	removeStateItem(client.pony, options);
 
@@ -230,6 +238,9 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
 	} else {
 		setDrunkAndState(client, options.drunk || 0);
+	}
+	if (options.mintAlts) {
+		addMintAltEffect(client);
 	}
 
 	pushUpdateEntity({

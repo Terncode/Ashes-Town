@@ -674,6 +674,8 @@ export interface Pony extends Entity {
 	lastBoopSplash: number;
 
 	drunk?: number;
+	mintAlts?: number;
+
 	ghosting?: number;
 	shaking?: number;
 	rotating?: number;
@@ -910,6 +912,8 @@ export interface PonyOptions {
 	toy?: number;
 	//effect
 	drunk?: number;
+	mintAlts?: number;
+
 	ghosting?: number;
 	shaking?: number;
 	rotating?: number;
