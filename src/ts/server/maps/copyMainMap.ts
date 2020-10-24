@@ -682,7 +682,7 @@ if (DEVELOPMENT) {
 		add(entities.cruxi1(49.28125, 13));
 
 		add(entities.halloweenGhoul(58, 14.125));
-		add(entities.npcShadow(58.0625, 14.084));
+		add(entities.halloweenGhoulFlipped(58, 14.125));
 
 		add(entities.halloweenWindow(60, 7));
 		add(entities.window8broken(60, 7));
@@ -1801,15 +1801,15 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		const createRandomTriger = () => {
 			removeTrigger();
 			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-			trigger = add(entities.trigger3x1(lastPoint.x, lastPoint.y));
+			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
 			trigger.trigger = (_, client) => {
 				removeTrigger();
 				let x = client.pony.x;
 				let ghoul: ServerEntity;
 				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-					ghoul = add(entities.apple(x - 3, client.pony.y)); // replace this with flipped
+					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
 				} else {
-					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y));
+					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
 				}
 				// it should use ghoul.serverUpdate but function is never called this works.
 				setTimeout(() => {

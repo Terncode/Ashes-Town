@@ -1325,13 +1325,14 @@ const addStableDoor = (x: number, y: number) => {
 
 	//HALLOWEEN NIGHTMARE NIGHT
 	add(entities.bloodFan(18.1875, 32));
+	add(entities.bloodStableDoor(26.875, 10));
 	add(entities.jackoStable2(11.15625, 12.417));
 	add(entities.jackoStable2(6.59375, 40.084));
 	add(entities.jackoStable2(41.46875, 17.67));
 	add(entities.jackoStable1(16.875, 38.125));
 	add(entities.jackoStable1(50.53125, 22.125));
 	add(entities.jackoOn(24.75, 41.75));
-	add(entities.jackoStable3(46.4375, 17.625));
+	add(entities.jackoStable3(46.375, 17.625));
 	add(entities.jackoSaloon2(5.5, 4.75));
 
 	return map;
