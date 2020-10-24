@@ -1811,7 +1811,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 					x += 3;
 				}
 				const ghoul = add(entities.halloweenGhoul(x, client.pony.y));
-				// it should user ghoul.serverUpdate but fuction is never called this works.
+				// it should use ghoul.serverUpdate but fuction is never called this works.
 				setTimeout(() => {
 					world.removeEntity(ghoul, map);
 					setTimeout(() => {
