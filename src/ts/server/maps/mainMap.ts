@@ -1280,7 +1280,28 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoTrader1(74.71875, 28.25));
 		add(entities.jackoTrader1(18.25, 124.542));
 		add(entities.jackoMain2(88.46875, 64));
-	}	else {
+		addanimatedskeleton(66, 61);
+		addanimatedskeleton(127.97, 4.67);
+		addanimatedskeleton(53.31, 99.88);
+		addanimatedskeleton(146.72, 153.25);
+		addanimatedskeleton(25.1875, 131.25);
+		addanimatedskeleton(2.66, 117.96);
+		addanimatedskeleton(23.47, 21.96);
+		addanimatedskeleton(48.47, 38.00);
+		addanimatedskeleton(42, 5.63);
+		addanimatedskeleton(159.1, 120.2);
+	} else {
+		//halloween replacer qqqqq
+		add(entities.deadPony(42, 5.63));
+		add(entities.deadPony(159.1, 120.2));
+		add(entities.deadPony(146.72, 153.25));
+		add(entities.deadPony(25.1875, 131.25));
+		add(entities.deadPony(2.66, 117.96));
+		add(entities.deadPony(23.47, 21.96));
+		add(entities.deadPony(48.47, 38.00));
+		add(entities.deadPony(53.31, 99.88));
+		add(entities.deadPony(127.97, 4.67));
+		add(entities.deadPony(66, 61));
 		add(entities.lanternOnStatue(96.9375, 119.917));
 		add(entities.lanternShopkeeper(52.40625, 20.375));
 		add(entities.rock(50.50, 87.50));
@@ -1436,18 +1457,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPonyXmas(77.38, 18));
 		add(entities.deadPonyXmas(64.22, 5.63));
 	} else {
-		add(entities.deadPony(66.00, 61.00));
-		add(entities.skeleton2(58.03, 112.92));
-		add(entities.deadPony(53.31, 99.88));
-
-		add(entities.deadPony(103.3, 150));
-		add(entities.bloodfloor4(104.5, 149.8));
-
 		add(entities.deadPony(62.44, 131.25));
+		add(entities.skeleton2(58.03, 112.92));
+		add(entities.bloodfloor4(104.5, 149.8));
 		add(entities.skeleton2(59.71875, 159));
-		add(entities.deadPony(146.72, 153.25));
 		add(entities.skeleton2(150.25, 98.75));
-
 		add(entities.katushka(151.65625, 97.209));
 		add(entities.benchtableTaburetB(149.75, 95.25));
 		add(entities.benchtableTaburet(152.28125, 93.75));
@@ -1456,25 +1470,18 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.vodkaTall2(151.9375, 97.25));
 		add(entities.bottle1Tall(152.15625, 97.209));
 		//add(entities.deadPony(126.75, 85.92));
-
 		add(entities.skeleton1(16.875, 88.25));
-		add(entities.deadPony(25.1875, 131.25));
-		add(entities.deadPony(2.66, 117.96));
-		add(entities.deadPony(23.47, 21.96));
 		//add(entities.deadPony(100.94, 44.96));
 		add(entities.skeleton2(135.47, 27.33));
-		add(entities.deadPony(127.97, 4.67));
-		add(entities.deadPony(48.47, 38.00));
+	
 
 
 		add(entities.cruxi1(113.375, 40));
 		add(entities.cruxi1(54.78125, 133.25));
 		add(entities.cruxi2(93.625, 95.5));
 
-		// hill above orchard
-
 		add(entities.deadPony(77.38, 18.17));
-		add(entities.deadPony(42, 5.63));
+		add(entities.deadPony(103.3, 150));
 	}
 
 	if (isEaster) {
@@ -3248,7 +3255,7 @@ const addCampfireHam = (x: number, y: number) => {
 	//addCampfireHam(143.375, 14.675);
 
 	add(entities.campfireOff(159, 121));
-	add(entities.deadPony(159.1, 120.2));
+
 
 	//utility poles and wires
 	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
