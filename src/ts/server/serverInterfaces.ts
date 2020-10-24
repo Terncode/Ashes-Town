@@ -256,6 +256,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 	// effect timeouts
 	drunkTimeout?: number;
+	mintAltsTimeout?: number;
 
 	mapUndo?: MapUndo;
 }

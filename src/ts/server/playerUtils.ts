@@ -1153,8 +1153,6 @@ export function drinkBeverage(client: IClient) {
 				drunkAnimation(client);
 			}
 			return unholdItem(client.pony);
-
-
 	}
 }
 
@@ -1247,6 +1245,51 @@ export function applyDrunkExpression(client: IClient) {
 			expr.extra |= ExpressionExtra.Drunk;
 		}
 		setEntityExpression(client.pony, expr, 0, !!client.pony.exprCancellable);
+	}
+}
+
+
+const MINT_ALTS_MIN_TIME = 400; // 20 seconds
+const MINT_ALTS_MAX_TIME = 600; // 40 seconds
+
+const eatableType = [
+	entities.candy1.type,
+];
+
+export function isEatable(type: number|undefined) {
+	return type !== undefined && includes(eatableType, type);
+}
+
+export function eatHeldItem(client: IClient) {
+	const options = client.pony.options || {};
+	if (!isEatable(options.hold)) {
+		return saySystem(client, 'You cannot eat this item');
+	}
+
+	sendAction(client.pony, Action.HoldPoof);
+	switch (options.hold) {
+		case entities.candy1.type:
+			addMintAltEffect(client);
+			unholdItem(client.pony);
+		break;
+		default:
+			return unholdItem(client.pony);
+	}
+}
+
+export function addMintAltEffect(client: IClient) {
+	updateEntityOptions(client.pony, { ghosting : 3 });
+	updateEntityOptions(client.pony, { rotating : 3 });
+	client.mintAltsTimeout = random(MINT_ALTS_MIN_TIME, MINT_ALTS_MAX_TIME);
+}
+
+export function removeMintAltEffect(client: IClient) {
+	const pony = client.pony;
+	if (pony.options && (pony.options.ghosting || pony.options.rotating)) {
+		updateEntityOptions(pony, { rotating: undefined });
+		updateEntityOptions(pony, { ghosting: undefined });
+		delete pony.options.rotating;
+		delete pony.options.ghosting;
 	}
 }
 
