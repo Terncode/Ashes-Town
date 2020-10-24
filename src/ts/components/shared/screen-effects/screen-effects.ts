@@ -298,14 +298,17 @@ export class ScreenEffects implements OnInit, OnDestroy {
 			this.colorMatrixValue = 0;
 			return;
 		}
-		this.colorMatrixValue += (delta * 0.10) * (this.player.rotating * 0.1);
-		if (this.colorMatrixValue > 180) {
-			if (this.colorMatrixValue > 360) {
-				this.colorMatrixValue = -180;
-			} else {
-				this.colorMatrixValue -= 360;
+		const multiplayer = delta * 0.10;
+		if (this.player.rotating === 0) {
+			this.colorMatrixValue -= multiplayer;
+			if (this.colorMatrixValue < 0) {
+				this.colorMatrixValue = 0;
+				this.player.rotating = undefined;
 			}
+		} else {
+			this.colorMatrixValue = (this.colorMatrixValue + (multiplayer * (this.player.rotating * 0.1))) % 360;
 		}
+
 		this.feColorMatrix.setAttribute('values', `${this.colorMatrixValue}`);
 	}
 
