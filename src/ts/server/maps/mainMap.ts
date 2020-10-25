@@ -7,7 +7,7 @@ import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags,
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift, checkLantern,
+	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
 	pickCandy, checkBasket, pickEgg, pickCap, createRadroach } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
@@ -5373,7 +5373,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Christmas));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy], 60, pickCandy, checkLantern, undefined, undefined,
+		world, map, [entities.candy], 60, pickCandy, undefined, undefined, undefined,
 		() => world.holiday === Holiday.Halloween));
 
 	ctrls.push(new ctrl.CollectableController(
