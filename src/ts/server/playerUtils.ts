@@ -651,6 +651,10 @@ export function useHeldItem(client: IClient) {
 	if (isDrink(hold)) {
 		drinkBeverage(client);
 	}
+
+	if (isEatable(hold)) {
+		eatHeldItem(client);
+	}
 }
 
 export function canPerformAction(client: IClient, now?: number) {
@@ -1274,9 +1278,8 @@ export function eatHeldItem(client: IClient) {
 	switch (options.hold) {
 		case entities.candy1.type:
 			let counter = getStateCounter(client.account, 'mintals');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.evergrain = counter);
-
+			counter = counter > 0 ? --counter : 0;
+			updateAccountState(client.account, state => state.mintals = counter);
 			addMintAltEffect(client);
 			unholdItem(client.pony);
 		break;

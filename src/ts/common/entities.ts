@@ -617,7 +617,7 @@ export const candyCane1 = collectable(n('candy-cane-1'), sprites.candy_cane_1, 0
 export const candyCane2 = collectable(n('candy-cane-2'), sprites.candy_cane_2, 0, mixPickable(31, 49)); // vertical
 export const cookie = collectable(n('cookie'), sprites.cookie, 0, mixPickable(31, 46));
 export const candy = collectable(n('candy'), sprites.candy, 0, mixPickable(30, 51));
-export const candy1 = collectable(n('candy1'), sprites.candy1, 0, mixPickable(31, 46));
+export const candy1 = collectable(n('candy1'), sprites.candy1, 0, mixPickable(31, 46), mixFlags(EntityFlags.Usable));
 export const cookiePony = collectable(n('cookie-pony'), sprites.cookie_pony, 0, mixPickable(30, 45));
 
 export const cookieTable = doodad(n('cookie-table'), sprites.cookie_table_1, 13, 28, 0,
