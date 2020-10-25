@@ -765,20 +765,23 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				}
 			}
 		}, true),
-		command(['consume', 'eat', 'drink'], '/consume - consume held item', '', ({}, client) => {
+		command(['consume'], '/consume - consume held item', '', ({}, client) => {
 			const hold = client.pony.options!.hold || 0;
-
 			if (isDrink(hold)) {
 				drinkBeverage(client);
 				return;
 			}
-
 			if (isEatable(hold)) {
 				eatHeldItem(client);
 				return;
 			}
-
 			return saySystem(client, 'You cannot consume this item');
+		}),
+		command(['drink'], '/drink - drink held item', '', ({}, client) => {
+			drinkBeverage(client);
+		}),
+		command(['eat'], '/eat - eat held item', '', ({}, client) => {
+			eatHeldItem(client);
 		}),
 
 		// superadmin
