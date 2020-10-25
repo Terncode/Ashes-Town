@@ -1223,7 +1223,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.jackoLanternOff(66.60, 72.10));
 		add(entities.jackoLanternOff(67.20, 71.90));
-	}
 
 		addJackoLanternSpot(58.00, 32.00);
 		addJackoLanternSpot(101.00, 100.00);
@@ -1231,6 +1230,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addJackoLanternSpot(190.00, 176.00);
 		addJackoLanternSpot(107.00, 173.00);
 		addJackoLanternSpot(165.00, 95.00);
+	}
+
+
 
 		add(entities.skeleton1Right(87.90625, 104.84));
 		add(entities.halloweenTrick(88.8125, 104.875));
@@ -5370,7 +5372,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Christmas));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy], 60, pickCandy, undefined, undefined, undefined,
+		world, map, [entities.candy2], 60, pickCandy, undefined, undefined, undefined,
 		() => world.holiday === Holiday.Halloween));
 
 	ctrls.push(new ctrl.CollectableController(
