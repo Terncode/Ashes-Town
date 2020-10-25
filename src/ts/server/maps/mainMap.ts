@@ -140,65 +140,85 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		}
 	}
 
+	function addSnowpony(x: number, y: number, type: number) {
+		const snowpony = entities.snowponies[type - 1];
+		const entity = add(snowpony(x, y + 0.5));
+		lockTile(map, entity.x - 0.5, entity.y);
+		lockTile(map, entity.x + 0.5, entity.y);
+	}
+
+	function addSnowPile(entity: ServerEntity) {
+		add(entity);
+		lockTile(map, entity.x - 0.5, entity.y);
+		lockTile(map, entity.x + 0.5, entity.y);
+
+		if (
+			entity.type === entities.snowPileSmall.type ||
+			entity.type === entities.snowPileMedium.type ||
+			entity.type === entities.snowPileBig.type
+		) {
+			lockTile(map, entity.x - 0.5, entity.y - 1);
+			lockTile(map, entity.x + 0.5, entity.y - 1);
+		}
+
+		if (
+			entity.type === entities.snowPileMedium.type ||
+			entity.type === entities.snowPileBig.type
+		) {
+			lockTile(map, entity.x - 1, entity.y);
+			lockTile(map, entity.x - 0.5, entity.y + 1);
+			lockTile(map, entity.x + 0.5, entity.y + 1);
+		}
+
+		if (entity.type === entities.snowPileBig.type) {
+			lockTile(map, entity.x + 1, entity.y);
+			lockTile(map, entity.x - 1.5, entity.y);
+			lockTile(map, entity.x - 1, entity.y + 1);
+			lockTile(map, entity.x + 1, entity.y + 1);
+		}
+	}
+
+	function spawnTestGhoul(points: Point[]) {
+		if (DEVELOPMENT) {
+			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
+		}
+		let trigger: ServerEntity | undefined;
+		let lastPoint: Point | undefined;
+		const removeTrigger = () => {
+			if (trigger) {
+				world.removeEntity(trigger, map);
+				trigger = undefined;
+			}
+		};
+
+		const createRandomTriger = () => {
+			removeTrigger();
+			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
+			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
+			trigger.trigger = (_, client) => {
+				removeTrigger();
+				let x = client.pony.x;
+				let ghoul: ServerEntity;
+				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
+				} else {
+					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
+				}
+				// it should use ghoul.serverUpdate but function is never called this works.
+				setTimeout(() => {
+					world.removeEntity(ghoul, map);
+					setTimeout(() => {
+						createRandomTriger();
+					}, random(MINUTE * 40, MINUTE * 70));
+				}, SECOND * 1.75);
+			};
+		};
+		createRandomTriger();
+	}
+
 	addHollyDecoration(65.00, 71.00, true, false, true, false);
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
-
-		if (!isWinter) {
-		add(entities.cloverPatch4(43.94, 116.83));
-		add(entities.cloverPatch4(51.00, 116.29));
-		add(entities.cloverPatch4(60.47, 117.92));
-		add(entities.cloverPatch4(58.16, 109.04));
-		add(entities.cloverPatch3(60.66, 116.17));
-		add(entities.cloverPatch3(57.13, 117.50));
-		add(entities.cloverPatch3(58.06, 110.46));
-		add(entities.cloverPatch5(48.88, 113.58));
-		add(entities.cloverPatch5(64.38, 113.75));
-		add(entities.cloverPatch5(41.97, 105.54));
-		add(entities.cloverPatch4(52.97, 103.71));
-		add(entities.cloverPatch3(82.25, 126.625));
-		add(entities.cloverPatch4(85.5, 105.5));
-		add(entities.cloverPatch5(82.50, 113.54));
-		add(entities.cloverPatch3(103.38, 108.17));
-		add(entities.cloverPatch3(106.09375, 124.875));
-		add(entities.cloverPatch5(107.6875, 118.875));
-		add(entities.cloverPatch5(105.91, 107.00));
-		add(entities.cloverPatch5(104.47, 109.75));
-		add(entities.cloverPatch4(117.47, 97.17));
-		add(entities.cloverPatch6(89.69, 83.46));
-		add(entities.cloverPatch6(108.50, 73.88));
-		add(entities.cloverPatch3(99.00, 64.80));
-		add(entities.cloverPatch5(97.78, 66.63));
-		add(entities.cloverPatch5(90.38, 69.29));
-		add(entities.cloverPatch6(80.59, 53.42));
-		add(entities.cloverPatch6(115.03, 45.58));
-		add(entities.cloverPatch7(84.66, 55.29));
-		add(entities.cloverPatch7(116.16, 45.79));
-		add(entities.cloverPatch5(81.72, 54.29));
-		add(entities.cloverPatch5(43.53, 75.83));
-		add(entities.cloverPatch7(46.38, 76.63));
-		add(entities.cloverPatch3(69.98, 48.58));
-		add(entities.cloverPatch3(73.11, 43.50));
-		add(entities.cloverPatch5(67.27, 48.31));
-		add(entities.cloverPatch5(74.25, 45.19));
-		add(entities.cloverPatch6(69.94, 47.40));
-
-		add(entities.clover1(71.25, 70.00));
-		add(entities.cloverPatch4(55.38, 148.38));
-		add(entities.cloverPatch4(42.91, 141.83));
-		add(entities.cloverPatch5(64.66, 145.75));
-		add(entities.cloverPatch5(48.78, 131.00));
-		add(entities.cloverPatch6(46.34, 131.96));
-		add(entities.cloverPatch6(91.16, 146.83));
-		add(entities.cloverPatch6(134.22, 149.08));
-		add(entities.cloverPatch6(133.78, 135.79));
-		add(entities.cloverPatch4(156.84, 109.63));
-		add(entities.cloverPatch4(123.19, 108.54));
-		add(entities.cloverPatch3(152.09, 91.63));
-		add(entities.cloverPatch3(126.94, 97.04));
-		add(entities.cloverPatch7(149.22, 81.13));
-		add(entities.cloverPatch6(157.34, 74.00));
-		}
 
 	if (isAutumn) {
 		//add(entities.leafpileStickRed(151.19, 98.60));
@@ -565,44 +585,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//	add(entities.leaves3(40.75, 81.38));
 	}
 
-	function addSnowpony(x: number, y: number, type: number) {
-		const snowpony = entities.snowponies[type - 1];
-		const entity = add(snowpony(x, y + 0.5));
-		lockTile(map, entity.x - 0.5, entity.y);
-		lockTile(map, entity.x + 0.5, entity.y);
-	}
-
-	function addSnowPile(entity: ServerEntity) {
-		add(entity);
-		lockTile(map, entity.x - 0.5, entity.y);
-		lockTile(map, entity.x + 0.5, entity.y);
-
-		if (
-			entity.type === entities.snowPileSmall.type ||
-			entity.type === entities.snowPileMedium.type ||
-			entity.type === entities.snowPileBig.type
-		) {
-			lockTile(map, entity.x - 0.5, entity.y - 1);
-			lockTile(map, entity.x + 0.5, entity.y - 1);
-		}
-
-		if (
-			entity.type === entities.snowPileMedium.type ||
-			entity.type === entities.snowPileBig.type
-		) {
-			lockTile(map, entity.x - 1, entity.y);
-			lockTile(map, entity.x - 0.5, entity.y + 1);
-			lockTile(map, entity.x + 0.5, entity.y + 1);
-		}
-
-		if (entity.type === entities.snowPileBig.type) {
-			lockTile(map, entity.x + 1, entity.y);
-			lockTile(map, entity.x - 1.5, entity.y);
-			lockTile(map, entity.x - 1, entity.y + 1);
-			lockTile(map, entity.x + 1, entity.y + 1);
-		}
-	}
-
 	if (isWinter) {
 		addSnowpony(44.00, 57.00, 1);
 		addSnowpony(65.00, 64.00, 1);
@@ -824,6 +806,60 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileTiny(51.13, 4.71));
 		addSnowPile(entities.snowPileTinier(50.94, 13.33));
 		addSnowPile(entities.snowPileSmall(89.22, 2.71));
+	} else {
+		add(entities.cloverPatch4(43.94, 116.83));
+		add(entities.cloverPatch4(51.00, 116.29));
+		add(entities.cloverPatch4(60.47, 117.92));
+		add(entities.cloverPatch4(58.16, 109.04));
+		add(entities.cloverPatch3(60.66, 116.17));
+		add(entities.cloverPatch3(57.13, 117.50));
+		add(entities.cloverPatch3(58.06, 110.46));
+		add(entities.cloverPatch5(48.88, 113.58));
+		add(entities.cloverPatch5(64.38, 113.75));
+		add(entities.cloverPatch5(41.97, 105.54));
+		add(entities.cloverPatch4(52.97, 103.71));
+		add(entities.cloverPatch3(82.25, 126.625));
+		add(entities.cloverPatch4(85.5, 105.5));
+		add(entities.cloverPatch5(82.50, 113.54));
+		add(entities.cloverPatch3(103.38, 108.17));
+		add(entities.cloverPatch3(106.09375, 124.875));
+		add(entities.cloverPatch5(107.6875, 118.875));
+		add(entities.cloverPatch5(105.91, 107.00));
+		add(entities.cloverPatch5(104.47, 109.75));
+		add(entities.cloverPatch4(117.47, 97.17));
+		add(entities.cloverPatch6(89.69, 83.46));
+		add(entities.cloverPatch6(108.50, 73.88));
+		add(entities.cloverPatch3(99.00, 64.80));
+		add(entities.cloverPatch5(97.78, 66.63));
+		add(entities.cloverPatch5(90.38, 69.29));
+		add(entities.cloverPatch6(80.59, 53.42));
+		add(entities.cloverPatch6(115.03, 45.58));
+		add(entities.cloverPatch7(84.66, 55.29));
+		add(entities.cloverPatch7(116.16, 45.79));
+		add(entities.cloverPatch5(81.72, 54.29));
+		add(entities.cloverPatch5(43.53, 75.83));
+		add(entities.cloverPatch7(46.38, 76.63));
+		add(entities.cloverPatch3(69.98, 48.58));
+		add(entities.cloverPatch3(73.11, 43.50));
+		add(entities.cloverPatch5(67.27, 48.31));
+		add(entities.cloverPatch5(74.25, 45.19));
+		add(entities.cloverPatch6(69.94, 47.40));
+
+		add(entities.clover1(71.25, 70.00));
+		add(entities.cloverPatch4(55.38, 148.38));
+		add(entities.cloverPatch4(42.91, 141.83));
+		add(entities.cloverPatch5(64.66, 145.75));
+		add(entities.cloverPatch5(48.78, 131.00));
+		add(entities.cloverPatch6(46.34, 131.96));
+		add(entities.cloverPatch6(91.16, 146.83));
+		add(entities.cloverPatch6(134.22, 149.08));
+		add(entities.cloverPatch6(133.78, 135.79));
+		add(entities.cloverPatch4(156.84, 109.63));
+		add(entities.cloverPatch4(123.19, 108.54));
+		add(entities.cloverPatch3(152.09, 91.63));
+		add(entities.cloverPatch3(126.94, 97.04));
+		add(entities.cloverPatch7(149.22, 81.13));
+		add(entities.cloverPatch6(157.34, 74.00));
 	}
 
 	function addXmasTree(x: number, y: number) {
@@ -850,44 +886,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasLight(x + 35.00, y + 23.63));
 		add(entities.xmasLight(x + 34.56, y + 24.17));
 	}
-/*
-	function addGraveWithGhost(x: number, y: number, tombType: number) {
-		const tombs = [entities.tombstone1, entities.tombstone2];
-		const tomb = add(tombs[tombType](x, y));
-		const createGhost = tombType === 0 ? entities.ghost1 : entities.ghost2;
-		const createGhostHooves = tombType === 0 ? entities.ghostHooves1 : entities.ghostHooves2;
-		const ghost = add(createGhost(x + toWorldX(1), y));
-		const hooves = add(createGhostHooves(x + toWorldX(1), y));
-		return { tomb, ghost, hooves };
-	}
 
-	const addGhost = (x: number, y: number, tombType: number, anims?: number[]) => {
-		const { ghost, hooves, tomb } = addGraveWithGhost(x, y, tombType);
-		const randomDelay = () => random(1 * 60, 5 * 60, true);
-		let delay = randomDelay();
-		let resetDelay = 0;
-		let reset = true;
-
-		ghost.serverUpdate = delta => {
-			delay -= delta;
-			resetDelay -= delta;
-
-			if (delay < 0) {
-				const flip = Math.random() > 0.5;
-				const anim = sample(anims || (tomb.type === entities.tombstone1.type ? [1, 3] : [1, 2, 3]))!;
-				setEntityAnimation(ghost, anim, flip);
-				setEntityAnimation(hooves, anim, flip);
-				delay = randomDelay();
-				reset = false;
-				resetDelay = 5;
-			} else if (!reset && resetDelay < 0) {
-				setEntityAnimation(ghost, GhostAnimation.None);
-				setEntityAnimation(hooves, GhostAnimation.None);
-				reset = true;
-			}
-		};
-	};
-*/
 	const createEyes = (x: number, y: number) => {
 		const entity = add(entities.eyes(x, y));
 		let delay = 5;
@@ -1084,6 +1083,24 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.tombstone1(144.5, 105.75));
 		add(entities.tombstone4(147, 105.5));
 		add(entities.tombstone3(149.5, 105.5));
+
+		spawnTestGhoul([
+			point(141.96875, 102.75),
+			point(135.15625, 141.75),
+			point(149, 110),
+			point(89.1875, 98),
+			point(90.53125, 123),
+			point(61, 104),
+			point(15, 107),
+			point(20, 139),
+			point(45, 108.5),
+			point(85.1875, 134),
+			point(147.4375, 86),
+			point(137.03125, 41),
+			point(132, 7),
+			point(61.84375, 9.75),
+			point(15.59375, 16.75),
+		]);
 	} else {
 		//halloween replacer qqqqq
 		add(entities.deadPony(42, 5.63));
@@ -5112,7 +5129,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.radio1tall(5.09375, 102.0417));
 	add(entities.ammobox2(4.8125, 106.5));
 
-
 	add(entities.cage1(100.125, 43.5));
 	//add(entities.skull1left(100.09375, 43.875));
 	add(entities.skull4(103.875, 46.5));
@@ -5120,8 +5136,6 @@ const addCampfireHam = (x: number, y: number) => {
 	//add(entities.bloodfloortriangle(98.5125, 45.625));
 	add(entities.cageBroken1(101.28125, 44.75));
 	add(entities.cageBroken2(99.46875, 46));
-	//add(entities.whiskey1(100.78125, 44.5));
-	//add(entities.vodka1(102.0625, 45.5));
 
 	//addEntities(createNpcKILL([
 	//	point(98.3, 46),
@@ -5184,74 +5198,16 @@ const addCampfireHam = (x: number, y: number) => {
 	updateMainMapSeason(world, map, world.season, world.holiday);
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
-//	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
-	//}
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));
 	}
-
-	function spawnTestGhoul(points: Point[]) {
-		if (DEVELOPMENT) {
-			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
-		}
-		let trigger: ServerEntity | undefined;
-		let lastPoint: Point | undefined;
-		const removeTrigger = () => {
-			if (trigger) {
-				world.removeEntity(trigger, map);
-				trigger = undefined;
-			}
-		};
-
-		const createRandomTriger = () => {
-		removeTrigger();
-		lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-		trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
-		trigger.trigger = (_, client) => {
-			removeTrigger();
-			let x = client.pony.x;
-			let ghoul: ServerEntity;
-			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-				ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
-			} else {
-				ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
-			}
-			// it should use ghoul.serverUpdate but function is never called this works.
-			setTimeout(() => {
-				world.removeEntity(ghoul, map);
-				setTimeout(() => {
-					createRandomTriger();
-				}, random(MINUTE * 40, MINUTE * 70));
-			}, SECOND * 1.75);
-		};
-	};
-	createRandomTriger();
-
-}
-spawnTestGhoul([
-	point(141.96875, 102.75),
-	point(135.15625, 141.75),
-	point(149, 110),
-	point(89.1875, 98),
-	point(90.53125, 123),
-	point(61, 104),
-	point(15, 107),
-	point(20, 139),
-	point(45, 108.5),
-	point(85.1875, 134),
-	point(147.4375, 86),
-	point(137.03125, 41),
-	point(132, 7),
-	point(61.84375, 9.75),
-	point(15.59375, 16.75),
-]);
 
 	return map;
 }
