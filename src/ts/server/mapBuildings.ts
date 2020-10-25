@@ -4,10 +4,7 @@ import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
 
 export const cargo = (x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		////entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	if (red === true && tall === false) {
 	add(entities.cargotopA(x, y));
 	add(entities.cargobottomA(x, y - 3.041));
@@ -117,10 +114,7 @@ export const cargo = (x: number, y: number, red: boolean, door: number, tall: bo
 };
 
 export const cargoH = (x: number, y: number, red: boolean, tall: boolean, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	if (red && !tall) {
 		add(entities.cargomidleftA (x, y));
 		add(entities.cargomidmidA  (x + 1.21875, y));
@@ -148,100 +142,70 @@ export const cargoH = (x: number, y: number, red: boolean, tall: boolean, world:
 };
 
 export const tent1greenlong = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1(x, y + 0.042));
 	};
 
 export const tent1bluelong = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top2(x, y));
 	add(entities.tent1back2(x, y - 2.25));
 	add(entities.tent1topcut2(x, y + 0.042));
 };
 
 export const tent1brownlong = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top3(x, y));
 	add(entities.tent1back3(x, y - 2.25));
 	add(entities.tent1topcut3(x, y + 0.042));
 };
 
 export const tent1greenshort = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1a(x, y + 0.042));
 };
 
 export const tent1blueshort = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top2(x, y));
 	add(entities.tent1back2(x, y - 2.25));
 	add(entities.tent1topcut2a(x, y + 0.042));
 };
 
 export const tent1brownshort = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent1top3(x, y));
 	add(entities.tent1back3(x, y - 2.25));
 	add(entities.tent1topcut3a(x, y + 0.042));
 };
 
 export const tent2green = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent2top1(x, y));
 	add(entities.tent2back1(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
 };
 
 export const tent2blue = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent2top2(x, y));
 	add(entities.tent2back2(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
 };
 
 export const tent2brown = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent2top3(x, y));
 	add(entities.tent2back3(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
 };
 
 export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.tent3top(x, y));
 	add(entities.tent3back(x, y - 2.5));
 	add(entities.tent3pikes1(x - 3.40625, y - 2));
@@ -253,10 +217,7 @@ export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
 };
 
 export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
 	add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
 	add(entities.collider1x3nofly(x + 3.625, y - 2.75));
@@ -290,10 +251,7 @@ export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1
 };
 
 export const house4 = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.collider3x3nofly(x - 1.9375, y - 2.75));
 	add(entities.collider3x3nofly(x + 1.0625, y - 2.75));
 	add(entities.collider1x3nofly(x + 3.5625, y - 2.75));
@@ -301,10 +259,7 @@ export const house4 = (x: number, y: number, world: World, map: ServerMap) => {
 };
 
 export const house5 = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.mainmapHouse5base(x, y));
 	add(entities.mainmapHouse5roof(x, y));
 	add(entities.collider4x4nofly(x - 2.03125, y - 4.875));
@@ -312,10 +267,7 @@ export const house5 = (x: number, y: number, world: World, map: ServerMap) => {
 };
 
 export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.mainmapHouse6front(x, y));
 	add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
 	add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
@@ -323,30 +275,21 @@ export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
 };
 
 export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	for (let i = 0; i < amount; i++) {
 			add(entity(x + (i * distance), y));
 		}
 }
 
 export function placeInColumn(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	for (let i = 0; i < amount; i++) {
 			add(entity(x, y + (i * distance)));
 		}
 }
 
 export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, world: World, map: ServerMap)  => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
 	}
@@ -424,10 +367,7 @@ export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, w
 };
 
 export const caveElevator = (x: number, y: number, ins: boolean, world: World, map: ServerMap)  => {
-	function add(entity: ServerEntity) {
-		//entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	add(entities.caveEPlanks1 (x, y + 0.875));
 	add(entities.caveEPlanks2 (x, y + 4));
