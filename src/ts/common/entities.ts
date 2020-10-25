@@ -3683,7 +3683,7 @@ export const stableDoor = registerMix(n('stableDoor'),
 		repeat: false,
 		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed ]
 	}),
-	mixFlags(EntityFlags.SeeThrough |EntityFlags.StaticY));
+	mixFlags(EntityFlags.SeeThrough | EntityFlags.StaticY));
 
 export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 18, -1, 0, mixOrder(-1));
 export const stableDoorBottomTransp = doodad(n('stable-door-bottomTransp'), sprites.stable_door_bottom2, 18, -1, 0);
@@ -6185,7 +6185,7 @@ export const tumbaB = doodad(n('tumbaB'), sprites.wood_tumba, 0, 24, 1, mixColli
 export const tumba2 = doodad(n('tumba2'), sprites.wood_tumba2, 0, 24, 0, mixColliderRect(-8, -11, 54, 11));
 export const tumba3 = doodad(n('tumba3'), sprites.wood_tumba3, 0, 24, 0, mixColliderRect(-8, -11, 66, 18));
 export const alarmclock = doodad(n('alarmclock'), sprites.testing6_alarmclock, 0, 31, 0);
-//antenna	
+//antenna
 export const antennaeBase = doodad(n('antennaeBase'), sprites.antennae_bottom, 22, 12, 0);
 export const antennaeSide = doodad(n('antennaeSide'), sprites.antennae_side, 18, 192, 0);
 export const antennaeSideTall = doodad(n('antennaeSideTall'), sprites.antennae_side, 18, 242, 0);
@@ -6199,21 +6199,21 @@ export const antennaeSputnik = doodad(n('antennaeSputnik'), sprites.antennae_spu
 const ante = 25;
 const ante1 = 37;
 export const antennaePart1 = doodad(n('antennaePart1'), sprites.antennae_part, 19, ante1, 0);
-export const antennaePart2 = doodad(n('antennaePart2'), sprites.antennae_part, 19, ante1 + ante*1, 0);
-export const antennaePart3 = doodad(n('antennaePart3'), sprites.antennae_part, 19, ante1 + ante*2, 0);
-export const antennaePart4 = doodad(n('antennaePart4'), sprites.antennae_part, 19, ante1 + ante*3, 0);
-export const antennaePart5 = doodad(n('antennaePart5'), sprites.antennae_part, 19, ante1 + ante*4, 0);
-export const antennaePart6 = doodad(n('antennaePart6'), sprites.antennae_part, 19, ante1 + ante*5, 0);
-export const antennaePart7 = doodad(n('antennaePart7'), sprites.antennae_part, 19, ante1 + ante*6, 0);
-export const antennaePart8 = doodad(n('antennaePart8'), sprites.antennae_part, 19, ante1 + ante*7, 0);
+export const antennaePart2 = doodad(n('antennaePart2'), sprites.antennae_part, 19, ante1 + ante * 1, 0);
+export const antennaePart3 = doodad(n('antennaePart3'), sprites.antennae_part, 19, ante1 + ante * 2, 0);
+export const antennaePart4 = doodad(n('antennaePart4'), sprites.antennae_part, 19, ante1 + ante * 3, 0);
+export const antennaePart5 = doodad(n('antennaePart5'), sprites.antennae_part, 19, ante1 + ante * 4, 0);
+export const antennaePart6 = doodad(n('antennaePart6'), sprites.antennae_part, 19, ante1 + ante * 5, 0);
+export const antennaePart7 = doodad(n('antennaePart7'), sprites.antennae_part, 19, ante1 + ante * 6, 0);
+export const antennaePart8 = doodad(n('antennaePart8'), sprites.antennae_part, 19, ante1 + ante * 7, 0);
 export const antennaePart1Shad = registerMix(n('antennaePart1Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1), mixOrder(1));
-export const antennaePart2Shad = registerMix(n('antennaePart2Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*1), mixOrder(1));
-export const antennaePart3Shad = registerMix(n('antennaePart3Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*2), mixOrder(1));
-export const antennaePart4Shad = registerMix(n('antennaePart4Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*3), mixOrder(1));
-export const antennaePart5Shad = registerMix(n('antennaePart5Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*4), mixOrder(1));
-export const antennaePart6Shad = registerMix(n('antennaePart6Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*5), mixOrder(1));
-export const antennaePart7Shad = registerMix(n('antennaePart7Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*6), mixOrder(1));
-export const antennaePart8Shad = registerMix(n('antennaePart8Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante*7), mixOrder(1));
+export const antennaePart2Shad = registerMix(n('antennaePart2Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 1), mixOrder(1));
+export const antennaePart3Shad = registerMix(n('antennaePart3Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 2), mixOrder(1));
+export const antennaePart4Shad = registerMix(n('antennaePart4Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 3), mixOrder(1));
+export const antennaePart5Shad = registerMix(n('antennaePart5Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 4), mixOrder(1));
+export const antennaePart6Shad = registerMix(n('antennaePart6Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 5), mixOrder(1));
+export const antennaePart7Shad = registerMix(n('antennaePart7Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 6), mixOrder(1));
+export const antennaePart8Shad = registerMix(n('antennaePart8Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 7), mixOrder(1));
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
 
