@@ -5500,6 +5500,7 @@ export const graffitiA7 = doodad(n('graffitiA7'), sprites.graffiti_hero, 0, 23, 
 export const graffitiA8 = doodad(n('graffitiA8'), sprites.graffiti_33, 14, 44, 0, mixOrder(1));
 export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51, 101, 0, mixOrder(1));
 export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(1));
+export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(1));
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
@@ -6626,7 +6627,9 @@ export const halloweenTrick = doodad(n('halloweenTrick'), sprites.halloween_tric
 
 export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(sprites.halloween_ghoul, 6, 18, 57, {lightSprite: sprites.ghoul_light}), mixLight(0xff62e0ff, 7, 35, 76, 75), mixOrder(1));
 export const halloweenGhoulFlipped = registerMix(n('halloweenGhoulFlipped'), mixAnimation(sprites.halloween_ghoulFlipped, 6, 18, 57, {lightSprite: sprites.ghoulFlipped_light}), mixLight(0xff62e0ff, -9, 35, 76, 75), mixOrder(1));
-export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46), mixOrder(3));
+export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46, { repeat: false, lightSprite: sprites.windowspook_light }), mixOrder(3));
+export const halloweenWindow2 = registerMix(n('halloweenWindow2'), mixAnimation(sprites.halloween_windowspook, 12, 7, 50, { repeat: false, lightSprite: sprites.windowspook_light }), mixOrder(3));
+
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-51, -28, 100, 33));

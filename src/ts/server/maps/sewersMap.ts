@@ -261,6 +261,8 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.graffitiA7(31.375, 45));
 
+	add(entities.graffitiCybermancy(67, 91));
+
 	add(entities.sewerPipe3(63.5, 29));
 	add(entities.sewerPipe2(63.5, 29));
 	add(entities.sewerPipe1a(63.5, 30));

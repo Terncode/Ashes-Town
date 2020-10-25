@@ -8,6 +8,7 @@ import { WallController, LightController, UpdateController } from '../controller
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
+import { random } from 'lodash';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
@@ -130,6 +131,34 @@ const wallController = new WallController(world, map);
 		//HALLOWEEN NIGHTMARE NIGHT
 		add(entities.bloodSink(9.96875, 3.375));
 		add(entities.jackoOn(2.125, 9.625));
+
+		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+		const addSpookyWindow = (x: number, y: number) => {
+			const spook = add(entities.halloweenWindow2(x, y));
+		
+			let timer = 5;
+			let removetimer = -1;
+		
+			spook.serverUpdate = delta => {
+				timer -= delta;
+				removetimer -= delta;
+		
+				if (timer < 0) {
+					add(spook);
+					removetimer = 1;
+					timer = 999;
+				}
+		
+				if (removetimer < 0) {
+					remove(spook);
+					removetimer = 999;
+					timer = random(600, 900, true);
+				}
+			};
+		
+		};
+		addSpookyWindow(10.3125, 3.125);
 
 	return map;
 }
