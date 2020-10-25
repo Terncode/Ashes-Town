@@ -206,7 +206,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 	}
 	get screenEffect() {
-		return `Drunk effect and other drugs effect${this.effectFullySupported ? '' : '. Your browser does not support all effects!'}`;
+		return `Drunk effect and other drugs effect${this.effectFullySupported ? '' : '. Your browser does not support all screen effects!'}`;
 	}
 
 	export() {
