@@ -13,6 +13,7 @@ import { give } from '../controllerUtils';
 import { LightController, UpdateController } from '../controllers';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
+import { random } from 'lodash';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.json'), 'utf8'));
 
@@ -109,6 +110,35 @@ export function createHouseInterior3(world: World): ServerMap {
 	//HALLOWEEN NIGHTMARE NIGHT
 	add(entities.bloodSink(11.28125, 0.25));
 	add(entities.jackoStable3(14.09375, 8.417));
+
+
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+	const addSpookyWindow = (x: number, y: number) => {
+		const spook = add(entities.halloweenWindow(x, y));
+	
+		let timer = 5;
+		let removetimer = -1;
+	
+		spook.serverUpdate = delta => {
+			timer -= delta;
+			removetimer -= delta;
+	
+			if (timer < 0) {
+				add(spook);
+				removetimer = 1;
+				timer = 999;
+			}
+	
+			if (removetimer < 0) {
+				remove(spook);
+				removetimer = 999;
+				timer = random(600, 900, true);
+			}
+		};
+	
+	};
+	addSpookyWindow(2.40625, 0.125);
 
 
 	wallController.lockOuterWalls = true;
