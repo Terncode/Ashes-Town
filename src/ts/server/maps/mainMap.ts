@@ -5171,8 +5171,8 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Christmas));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy2], 60, pickCandy, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Halloween));
+		world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
+		() => world.holiday === Holiday.Halloween, 0.1));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
