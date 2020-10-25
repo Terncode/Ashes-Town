@@ -5145,7 +5145,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.deadHanged1(97.09375, 45));
 	add(entities.deadHangedShadow(97.09375, 44.459));
 	add(entities.deadHangedBlood(97.09375, 45));
-	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on the chest of the pony, \npossibly with their own blood.`, entities.deadHangedInteract));
+	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on its chest, \npossibly with its own blood.`, entities.deadHangedInteract));
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
