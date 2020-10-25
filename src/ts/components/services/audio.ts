@@ -302,7 +302,7 @@ export class TrackPlayer {
 	playNextIfNotSame() {
 		if (!this.tracks.length) return;
 		if (!this.volume) {
-			this.prepareAndPause();
+			this.prepareNext();
 			return;
 		}
 		const instance = this.instance;
@@ -319,7 +319,7 @@ export class TrackPlayer {
 	playRandomTrack() {
 		if (!this.tracks.length) return;
 		if (!this.volume) {
-			this.prepareAndPause();
+			this.prepareNext();
 			return;
 		}
 		if (this.tracks.length > 1) {
@@ -328,13 +328,10 @@ export class TrackPlayer {
 		}
 		this.setLoops();
 	}
-	private prepareAndPause() {
+	private prepareNext() {
 		this.stopInstance(this.instance);
 		const track = sample(this.tracks)!;
 		this.prepareTrack(track);
-		const id = track.howl!.play();
-		track.howl!.pause();
-		this.instance = {id, track};
 	}
 
 
