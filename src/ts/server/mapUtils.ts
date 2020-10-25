@@ -177,6 +177,7 @@ export function pickCandy(client: IClient) {
 	let count = 0;
 	updateAccountState(client.account, state => state.mintals = count = toInt(state.mintals) + 1);
 	saySystem(client, `${count} 🍬`);
+	holdItem(client.pony, entities.candy1.type);
 }
 
 export function pickGift(client: IClient) {

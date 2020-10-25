@@ -7,7 +7,7 @@ import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags,
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift, checkLantern,
+	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
 	pickCandy, checkBasket, pickEgg, pickCap, createRadroach } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
@@ -975,37 +975,34 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		//animatedskeleton
 		const addanimatedskeleton = (x: number, y: number) => {
 			const entity = add(entities.halo_animatedskeleton(x, y));
-			let delay = 5;
-			let lieDelay = 300;
+			let lieDelay = 600;
+			let turnDelay = 2;
+			let shouldTurn = 1;
+			let lieDown = 5;
 			let lying = true;
 
 
 			entity.serverUpdate = delta => {
-				delay -= delta;
 				lieDelay -= delta;
+				turnDelay -= delta;
+				lieDown -= delta;
 
-				if (lieDelay < 0 && delay < 0.5) {
-					if (lying) {
-						lying = false;
-						setEntityAnimation(entity, animatedskeletonAnimation.Wake);
-						lieDelay = random(15, 30, true);
-						delay = random(2, 4, true);
-					} else {
-						lying = true;
-						setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-						lieDelay = random(300, 480, true);
-						delay = random(2, 4, true);
-					}
-				} else if (!lying && delay < 0.5) {
-					const rand = Math.random();
+				if (lieDelay <= 0) {
+					lying = false;
+					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+					turnDelay = 2;
+					lieDelay = random(600, 900, true);
+					shouldTurn = random(0, 1, true);
+					lieDown = 5;
+				} else if (lieDown <= 0) {
+					lying = true;
+					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+				}
 
-					if (rand < 0.5) {
-							setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-						delay = random(2, 4, true);
-					} else {
-						lying = true;
-						setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-						delay = random(2, 4, true);
+				if (lying === false) {
+					if (turnDelay <= 0 && shouldTurn <= 0.5) {
+						setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+						shouldTurn = 1;
 					}
 				}
 			};
@@ -5373,7 +5370,7 @@ const addCampfireHam = (x: number, y: number) => {
 		() => world.holiday === Holiday.Christmas));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy], 60, pickCandy, checkLantern, undefined, undefined,
+		world, map, [entities.candy], 60, pickCandy, undefined, undefined, undefined,
 		() => world.holiday === Holiday.Halloween));
 
 	ctrls.push(new ctrl.CollectableController(
