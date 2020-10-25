@@ -48,11 +48,11 @@ import { createStableMap } from './maps/StableMap';
 import { createCopyMainMap, updateCopyMainMapSeason } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
-import { createHouseInterior2 } from './maps/miscHouseInterior2';
-import { createHouseInterior3 } from './maps/miscHouseInterior3';
+import { createHouseInterior2, updateMisc2MapSeason } from './maps/miscHouseInterior2';
+import { createHouseInterior3, updateMisc3MapSeason } from './maps/miscHouseInterior3';
 import { createShelter1 } from './maps/shelter1';
 import { updateWorldPerfStats } from './worldPerfStats';
-import { createSewersMap } from './maps/sewersMap';
+import { createSewersMap, updateSewersMapSeason } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
@@ -198,8 +198,11 @@ export class World {
 		updateMainMapSeason(this, this.getMainMap(), season, holiday);
 		updateCopyMainMapSeason(this, this.getCopyMainMap(), season, holiday);
 		updateCaveMapSeason(this, this.getCaveMap(), holiday);
+		updateSewersMapSeason(this, this.getSewersMap(), holiday);
 		updateStableMapSeason(this, this.getStableMap(), holiday);
 		updateStable2MapSeason(this, this.getStable2Map(), holiday);
+		updateMisc2MapSeason(this, this.getMisc2Map(), holiday);
+		updateMisc3MapSeason(this, this.getMisc3Map(), holiday);
 	}
 	private updateWorldState() {
 		const state = this.getState();
@@ -282,6 +285,10 @@ export class World {
 		return this.maps.find(v => v.id === 'cave')!;
 	}
 
+	getSewersMap() {
+		return this.maps.find(v => v.id === 'sewers')!;
+	}
+
 	getStableMap() {
 		return this.maps.find(v => v.id === 'stable')!;
 	}
@@ -290,6 +297,14 @@ export class World {
 		return this.maps.find(v => v.id === 'stable2')!;
 	}
 	
+	getMisc2Map() {
+		return this.maps.find(v => v.id === 'mischouseinterior2')!;
+	}
+
+	getMisc3Map() {
+		return this.maps.find(v => v.id === 'mischouseinterior3')!;
+	}
+
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
 		if (client.map === map) {
 			DEVELOPMENT && logger.error(`Switching to the same map`);

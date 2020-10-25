@@ -13,7 +13,7 @@ import { createBoxOfLanterns, give } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation } from '../entityUtils';
-import { ParticleRadiationAnimation } from '../../common/entities';
+import { animatedskeletonAnimation, ParticleRadiationAnimation } from '../../common/entities';
 import { random, sample } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
@@ -28,11 +28,122 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		return world.addEntity(entity, map);
 	}
 
+	//animatedskeleton
+	const addanimatedskeleton = (x: number, y: number) => {
+		const entity = add(entities.halo_animatedskeleton(x, y));
+		let lieDelay = 600;
+		let turnDelay = 2;
+		let shouldTurn = 1;
+		let lieDown = 5;
+		let lying = true;
+
+
+		entity.serverUpdate = delta => {
+			lieDelay -= delta;
+			turnDelay -= delta;
+			lieDown -= delta;
+
+			if (lieDelay <= 0) {
+				lying = false;
+				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
+				turnDelay = 2;
+				lieDelay = random(600, 900, true);
+				shouldTurn = random(0, 1, true);
+				lieDown = 5;
+			} else if (lieDown <= 0) {
+				lying = true;
+				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
+			}
+
+			if (lying === false) {
+				if (turnDelay <= 0 && shouldTurn <= 0.5) {
+					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
+					shouldTurn = 1;
+				}
+			}
+		};
+	};
+
+	function spawnTestGhoul(points: Point[]) {
+		if (DEVELOPMENT) {
+			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
+		}
+		let trigger: ServerEntity | undefined;
+		let lastPoint: Point | undefined;
+		const removeTrigger = () => {
+			if (trigger) {
+				world.removeEntity(trigger, map);
+				trigger = undefined;
+			}
+		};
+
+		const createRandomTriger = () => {
+			removeTrigger();
+			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
+			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
+			trigger.trigger = (_, client) => {
+				removeTrigger();
+				let x = client.pony.x;
+				let ghoul: ServerEntity;
+				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
+				} else {
+					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
+				}
+				// it should use ghoul.serverUpdate but function is never called this works.
+				setTimeout(() => {
+					world.removeEntity(ghoul, map);
+					setTimeout(() => {
+						createRandomTriger();
+					}, random(MINUTE * 30, MINUTE * 50));
+				}, SECOND * 1.75);
+			};
+		};
+		createRandomTriger();
+
+	}
+
 	if (isHalloween) {
 		add(entities.deadPony(13.6875, 3.33333333333333));
 		add(entities.bloodwall4(11.75, 3.29166666666667));
 		add(entities.bloodfloor2(11.5, 3.16666666666667));
 		add(entities.bloodfloor3(12.53125, 3.25));
+
+		add(entities.deadChar2(49.25, 30.5));
+		add(entities.shells7(48.125, 32));
+		add(entities.bloodfloor2(48.34375, 30.417));
+		add(entities.bloodwall4(48.75, 30.167));
+		add(entities.bloodwall5(48.90625, 30.375));
+
+		addanimatedskeleton(20.438, 10.417);
+		add(entities.skeleton1Right(18.125, 11.583));
+		add(entities.skull3(21.500, 14.750));
+		add(entities.skull4(22.188, 10.542));
+		add(entities.skull1left(17.688, 15.125));
+		add(entities.bloodfloor2(17.938, 14.000));
+		add(entities.bloodfloor2(20.406, 11.958));
+		add(entities.bloodfloor3(17.813, 11.458));
+		add(entities.bloodwall1(18.750, 10.34));
+		add(entities.bloodwall2(19, 10.125));
+		add(entities.bloodwall4(21.844, 10.34));
+		add(entities.posterPinkieTall(20.6875, 10.17));
+		add(entities.bloodPoster(20.25, 10.17));
+		add(entities.jackoStable1(38.40625, 25.5));
+
+		spawnTestGhoul([
+			point(39.65625, 13),
+			point(22.28125, 44),
+			point(16.0625, 43.75),
+			point(40.875, 42),
+			point(47.4375, 37.75),
+			point(46.96875, 17),
+			point(30.90625, 7.875),
+			point(16.8125, 13.375),
+			point(9.59375, 27.625),
+		]);
+	} else {
+		add(entities.lanternOnStatue(18.5625, 10.375));
+		add(entities.posterPinkie(22, 19.5));
 	}
 }
 
@@ -952,8 +1063,6 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.collider4x1nofly(aaaaaaaa));
 
 
-
-
 	add(entities.waterCrysta3(31.00, 7.29));
 	add(entities.waterCrysta3(46.72, 11.67));
 	add(entities.waterCrysta3(10.47, 27.54));
@@ -1025,7 +1134,7 @@ export function createCaveMap(world: World): ServerMap {
 	addRadiationParticles(34.625 - 0.5, 32.625 - 0.46);
 
 	//add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
-	
+
 	add(entities.crate1A(37.0625, 23.25));
 	add(entities.crate1BHigh(37.28125, 23.625));
 	add(entities.crateCover2Tall(37.28125, 23.625));
@@ -1164,7 +1273,6 @@ export function createCaveMap(world: World): ServerMap {
 		wallController.toggleWall(30, 28, true, WallType.Stone);
 
 		wallController.lockAllWalls = true;
-		updateCaveMapSeason(world, map, world.holiday);
 	}
 
 	//add(entities.cctv1 (14.375, 3.2083333333333335));
@@ -1230,7 +1338,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveCover(25, 52));
 	add(entities.caveCover(26, 53));
 	add(entities.caveCover(29, 53));
-	
+
 	add(entities.caveCover(32.875, 28.625));
 	add(entities.caveCover(31.875, 28.625));
 	add(entities.caveCover(30.875, 28.625));
@@ -1251,158 +1359,84 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.vendingEmpty3(38.5625, 25.5));
 	add(entities.vendingEmpty3(38.8125, 25.5));
 
-add(entities.caveTopCorner1B(5.907, 11.959));
-add(entities.caveTopCorner1(6.845, 13));
-add(entities.caveTopCorner1(13.875, 51.959));
-add(entities.caveTopCorner1B(8.845, 13.959));
-add(entities.caveTopCorner1(5.845, 34));
-add(entities.caveTopCorner1B(4.907, 32.959));
-add(entities.caveTopCorner2(7, 34));
-add(entities.caveTopCorner2(11, 33));
-add(entities.caveTopCorner2(12, 32));
-add(entities.caveTopCorner2(13, 31));
-add(entities.caveTopCorner1B(3.907, 29));
-add(entities.caveTopCorner2(14, 28));
-add(entities.caveTopCorner2(15, 27));
-add(entities.caveTopCorner1B(18.845, 25.959));
-add(entities.caveTopCorner1(19.845, 27));
-add(entities.caveTopCorner1(21.845, 28));
-add(entities.caveTopCorner1B(25.845, 30.959));
-add(entities.caveTopCorner1B(23.845, 28.959));
-add(entities.caveTopCorner1B(24.845, 29.959));
-add(entities.caveTopCorner1B(26.875, 32.959));
-add(entities.caveTopCorner1B(27.845, 33.959));
-add(entities.caveTopCorner1B(10.781, 41.917));
-add(entities.caveTopCorner1B(3.907, 47.959));
-add(entities.caveTopCorner1(4.845, 49));
-add(entities.caveTopCorner1(11.845, 50));
-add(entities.caveTopCorner1(14.845, 53));
-add(entities.caveTopCorner1B(13.813, 50.917));
-add(entities.caveTopCorner2(18, 52));
-add(entities.caveTopCorner2(19, 51));
-add(entities.caveTopCorner2(16, 53));
-add(entities.caveTopCorner2(20, 50));
-add(entities.caveTopCorner2(21, 49));
-add(entities.caveTopCorner1B(24.907, 50.959));
-add(entities.caveTopCorner1B(23.907, 49));
-add(entities.caveTopCorner1B(25.845, 52));
-add(entities.caveTopCorner1(26.845, 53));
-add(entities.caveTopCorner2(30, 52));
-add(entities.caveTopCorner2(29, 53));
-add(entities.caveTopCorner2(33, 51));
-add(entities.caveTopCorner2(34, 50));
-add(entities.caveTopCorner2(35, 48));
-add(entities.caveTopCorner2(38, 44));
-add(entities.caveTopCorner2(47, 45));
-add(entities.caveTopCorner2(49, 44));
-add(entities.caveTopCorner1(43.845, 44));
-add(entities.caveTopCorner1(45.845, 45));
-add(entities.caveTopCorner2(54, 39));
-add(entities.caveTopCorner2(53, 41));
-add(entities.caveTopCorner2(52, 42));
-add(entities.caveTopCorner2(51, 43));
-add(entities.caveTopCorner2(31, 18));
-add(entities.caveTopCorner2(33, 17));
-add(entities.caveTopCorner2(34, 16));
-add(entities.caveTopCorner1(44.845, 23));
-add(entities.caveTopCorner1(39.845, 19));
-add(entities.caveTopCorner1(36.845, 16));
-add(entities.caveTopCorner1(46.845, 24));
-add(entities.caveTopCorner1B(43.845, 21.959));
-add(entities.caveTopCorner2(50, 23));
-add(entities.caveTopCorner2(51, 22));
-add(entities.caveTopCorner2(48, 24));
-add(entities.caveTopCorner2(52, 21));
-add(entities.caveTopCorner2(53, 20));
-add(entities.caveTopCorner2(54, 17));
-add(entities.caveTopCorner1B(25.781, 10.917));
-add(entities.caveTopCorner1B(25.907, 12.959));
-add(entities.caveTopCorner1B(24.907, 10));
-add(entities.caveTopCorner2(29, 20));
-
-add(entities.deadChar2(49.25, 30.5));
-add(entities.shells7(48.125, 32));
-add(entities.bloodfloor2(48.34375, 30.417));
-add(entities.bloodwall4(48.75, 30.167));
-add(entities.bloodwall5(48.90625, 30.375));
-
-	if (DEVELOPMENT) {
-		addSpawnPointIndicators(world, map);
-	}
+	add(entities.caveTopCorner1B(5.907, 11.959));
+	add(entities.caveTopCorner1(6.845, 13));
+	add(entities.caveTopCorner1(13.875, 51.959));
+	add(entities.caveTopCorner1B(8.845, 13.959));
+	add(entities.caveTopCorner1(5.845, 34));
+	add(entities.caveTopCorner1B(4.907, 32.959));
+	add(entities.caveTopCorner2(7, 34));
+	add(entities.caveTopCorner2(11, 33));
+	add(entities.caveTopCorner2(12, 32));
+	add(entities.caveTopCorner2(13, 31));
+	add(entities.caveTopCorner1B(3.907, 29));
+	add(entities.caveTopCorner2(14, 28));
+	add(entities.caveTopCorner2(15, 27));
+	add(entities.caveTopCorner1B(18.845, 25.959));
+	add(entities.caveTopCorner1(19.845, 27));
+	add(entities.caveTopCorner1(21.845, 28));
+	add(entities.caveTopCorner1B(25.845, 30.959));
+	add(entities.caveTopCorner1B(23.845, 28.959));
+	add(entities.caveTopCorner1B(24.845, 29.959));
+	add(entities.caveTopCorner1B(26.875, 32.959));
+	add(entities.caveTopCorner1B(27.845, 33.959));
+	add(entities.caveTopCorner1B(10.781, 41.917));
+	add(entities.caveTopCorner1B(3.907, 47.959));
+	add(entities.caveTopCorner1(4.845, 49));
+	add(entities.caveTopCorner1(11.845, 50));
+	add(entities.caveTopCorner1(14.845, 53));
+	add(entities.caveTopCorner1B(13.813, 50.917));
+	add(entities.caveTopCorner2(18, 52));
+	add(entities.caveTopCorner2(19, 51));
+	add(entities.caveTopCorner2(16, 53));
+	add(entities.caveTopCorner2(20, 50));
+	add(entities.caveTopCorner2(21, 49));
+	add(entities.caveTopCorner1B(24.907, 50.959));
+	add(entities.caveTopCorner1B(23.907, 49));
+	add(entities.caveTopCorner1B(25.845, 52));
+	add(entities.caveTopCorner1(26.845, 53));
+	add(entities.caveTopCorner2(30, 52));
+	add(entities.caveTopCorner2(29, 53));
+	add(entities.caveTopCorner2(33, 51));
+	add(entities.caveTopCorner2(34, 50));
+	add(entities.caveTopCorner2(35, 48));
+	add(entities.caveTopCorner2(38, 44));
+	add(entities.caveTopCorner2(47, 45));
+	add(entities.caveTopCorner2(49, 44));
+	add(entities.caveTopCorner1(43.845, 44));
+	add(entities.caveTopCorner1(45.845, 45));
+	add(entities.caveTopCorner2(54, 39));
+	add(entities.caveTopCorner2(53, 41));
+	add(entities.caveTopCorner2(52, 42));
+	add(entities.caveTopCorner2(51, 43));
+	add(entities.caveTopCorner2(31, 18));
+	add(entities.caveTopCorner2(33, 17));
+	add(entities.caveTopCorner2(34, 16));
+	add(entities.caveTopCorner1(44.845, 23));
+	add(entities.caveTopCorner1(39.845, 19));
+	add(entities.caveTopCorner1(36.845, 16));
+	add(entities.caveTopCorner1(46.845, 24));
+	add(entities.caveTopCorner1B(43.845, 21.959));
+	add(entities.caveTopCorner2(50, 23));
+	add(entities.caveTopCorner2(51, 22));
+	add(entities.caveTopCorner2(48, 24));
+	add(entities.caveTopCorner2(52, 21));
+	add(entities.caveTopCorner2(53, 20));
+	add(entities.caveTopCorner2(54, 17));
+	add(entities.caveTopCorner1B(25.781, 10.917));
+	add(entities.caveTopCorner1B(25.907, 12.959));
+	add(entities.caveTopCorner1B(24.907, 10));
+	add(entities.caveTopCorner2(29, 20));
 
 	add(entities.chemlightGreen(35.750, 23));
 	add(entities.chemlightGreen(29.563, 28.292));
 	add(entities.chemlightGreen(20.250, 21.958));
 
-//HALLOWEEN NIGHTMARE NIGHT
-//ADD THIS LANTERN BACK AFTER HALLOWEEN
-//	add(entities.lanternOnStatue(18.5625, 10.375));
-//ADD THIS POSTER BACK AFTER HALLOWEEN
-//	add(entities.posterPinkie(22, 19.5));
-add(entities.deadPony(20.438, 10.417));
-add(entities.skeleton1Right(18.125, 11.583));
-add(entities.skull3(21.500, 14.750));
-add(entities.skull4(22.188, 10.542));
-add(entities.skull1left(17.688, 15.125));
-add(entities.bloodfloor2(17.938, 14.000));
-add(entities.bloodfloor2(20.406, 11.958));
-add(entities.bloodfloor3(17.813, 11.458));
-add(entities.bloodwall1(18.750, 10.34));
-add(entities.bloodwall2(19, 10.125));
-add(entities.bloodwall4(21.844, 10.34));
-add(entities.posterPinkieTall(20.6875, 10.17));
-add(entities.bloodPoster(20.25, 10.17));
-add(entities.jackoStable1(38.40625, 25.5));
-
-function spawnTestGhoul(points: Point[]) {
 	if (DEVELOPMENT) {
-		points.forEach(p => add(entities.spawnPole(p.x, p.y)));
+		addSpawnPointIndicators(world, map);
 	}
-	let trigger: ServerEntity | undefined;
-	let lastPoint: Point | undefined;
-	const removeTrigger = () => {
-		if (trigger) {
-			world.removeEntity(trigger, map);
-			trigger = undefined;
-		}
-	};
 
-	const createRandomTriger = () => {
-		removeTrigger();
-		lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-		trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
-		trigger.trigger = (_, client) => {
-			removeTrigger();
-			let x = client.pony.x;
-			let ghoul: ServerEntity;
-			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-				ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
-			} else {
-				ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
-			}
-			// it should use ghoul.serverUpdate but function is never called this works.
-			setTimeout(() => {
-				world.removeEntity(ghoul, map);
-				setTimeout(() => {
-					createRandomTriger();
-				}, random(MINUTE * 30, MINUTE * 50));
-			}, SECOND * 1.75);
-		};
-	};
-	createRandomTriger();
-
-}
-spawnTestGhoul([
-	point(39.65625, 13),
-	point(22.28125, 44),
-	point(16.0625, 43.75),
-	point(40.875, 42),
-	point(47.4375, 37.75),
-	point(46.96875, 17),
-	point(30.90625, 7.875),
-	point(16.8125, 13.375),
-	point(9.59375, 27.625),
-]);
+	updateCaveMapSeason(world, map, world.holiday);
 
 	return map;
 }

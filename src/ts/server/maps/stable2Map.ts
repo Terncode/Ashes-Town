@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween} from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -140,7 +140,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.neonOff3(25.1875, 16));
 		add(entities.neonOff(27.5, 10.125));
 		add(entities.neonOff(34, 10.125));
-	} else if (isHalloween) {
+	}
+
+	if (isHalloween) {
 		addEntities(createstableKittyHalloween([
 			point(4.75, 14.5),
 			point(12.5, 14.125),
@@ -185,6 +187,17 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(9, 18.5),
 			point(8.5, 14),
 		]));
+
+		add(entities.bloodFan(18.1875, 32));
+		add(entities.bloodStableDoor(26.875, 10));
+		add(entities.jackoStable2(11.15625, 12.417));
+		add(entities.jackoStable2(6.59375, 40.084));
+		add(entities.jackoStable2(41.46875, 17.67));
+		add(entities.jackoStable1(16.875, 38.125));
+		add(entities.jackoStable1(50.53125, 22.125));
+		add(entities.jackoOn(24.75, 41.75));
+		add(entities.jackoStable3(46.375, 17.625));
+		add(entities.jackoSaloon2(5.5, 4.75));
 	} else {
 		addEntities(createstableKitty([
 			point(4.75, 14.5),
@@ -1322,18 +1335,6 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableWallShadowSmall(20, 31.5));
 	add(entities.stableWallShadowSmall(13.875, 31.5));
 	add(entities.stableWallShadowSmall(9, 31.5));
-
-	//HALLOWEEN NIGHTMARE NIGHT
-	add(entities.bloodFan(18.1875, 32));
-	add(entities.bloodStableDoor(26.875, 10));
-	add(entities.jackoStable2(11.15625, 12.417));
-	add(entities.jackoStable2(6.59375, 40.084));
-	add(entities.jackoStable2(41.46875, 17.67));
-	add(entities.jackoStable1(16.875, 38.125));
-	add(entities.jackoStable1(50.53125, 22.125));
-	add(entities.jackoOn(24.75, 41.75));
-	add(entities.jackoStable3(46.375, 17.625));
-	add(entities.jackoSaloon2(5.5, 4.75));
 
 	return map;
 }

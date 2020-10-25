@@ -5,12 +5,52 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType } from '../../common/interfaces';
+import { TileType, MapType, WallType, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { random } from 'lodash';
+import { hasFlag } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
+}
+
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+	const isHalloween = holiday === Holiday.Halloween;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	if (isHalloween) {
+		add(entities.bloodSink(9.96875, 3.375));
+		add(entities.jackoOn(2.125, 9.625));
+	}
+}
+
+export function updateMisc2MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+	removeSeasonalObjects(world, map);
+	addSeasonalObjects(world, map, holiday);
+
+	for (const controller of map.controllers) {
+		controller.initialize(world.now / 1000);
+	}
+}
 
 export function createHouseInterior2(world: World): ServerMap {
 	const map = createServerMap('mischouseinterior2', MapType.House, 2, 2, TileType.None, MapUsage.Public);
@@ -128,37 +168,35 @@ const wallController = new WallController(world, map);
 		addSpawnPointIndicators(world, map);
 	}
 
-		//HALLOWEEN NIGHTMARE NIGHT
-		add(entities.bloodSink(9.96875, 3.375));
-		add(entities.jackoOn(2.125, 9.625));
-
 		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 		const addSpookyWindow = (x: number, y: number) => {
 			const spook = add(entities.halloweenWindow2(x, y));
-		
+
 			let timer = 5;
 			let removetimer = -1;
-		
+
 			spook.serverUpdate = delta => {
 				timer -= delta;
 				removetimer -= delta;
-		
+
 				if (timer < 0) {
 					add(spook);
 					removetimer = 1;
 					timer = 999;
 				}
-		
+
 				if (removetimer < 0) {
 					remove(spook);
 					removetimer = 999;
 					timer = random(600, 900, true);
 				}
 			};
-		
+
 		};
 		addSpookyWindow(10.3125, 3.125);
+
+	updateMisc2MapSeason(world, map, world.holiday);
 
 	return map;
 }

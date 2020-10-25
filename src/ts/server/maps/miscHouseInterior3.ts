@@ -6,7 +6,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType, WallType } from '../../common/interfaces';
+import { TileType, MapType, WallType, ServerFlags, Holiday } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -14,8 +14,48 @@ import { LightController, UpdateController } from '../controllers';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
 import { random } from 'lodash';
+import { hasFlag } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.json'), 'utf8'));
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
+}
+
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+	const isHalloween = holiday === Holiday.Halloween;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	if (isHalloween) {
+		add(entities.bloodSink(11.28125, 0.25));
+		add(entities.jackoStable3(14.09375, 8.417));
+	}
+}
+
+export function updateMisc3MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+	removeSeasonalObjects(world, map);
+	addSeasonalObjects(world, map, holiday);
+
+	for (const controller of map.controllers) {
+		controller.initialize(world.now / 1000);
+	}
+}
 
 export function createHouseInterior3(world: World): ServerMap {
 	const map = createServerMap('mischouseinterior3', MapType.House, 2, 1, TileType.None, MapUsage.Public);
@@ -107,51 +147,43 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.kitchencabinet2(12.59375, 0.25));
 	add(entities.pan2(11.063, 0.375)).interact = give(entities.pan2.type);
 
-	//HALLOWEEN NIGHTMARE NIGHT
-	add(entities.bloodSink(11.28125, 0.25));
-	add(entities.jackoStable3(14.09375, 8.417));
-
-
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	const addSpookyWindow = (x: number, y: number) => {
 		const spook = add(entities.halloweenWindow(x, y));
-	
+
 		let timer = 5;
 		let removetimer = -1;
-	
+
 		spook.serverUpdate = delta => {
 			timer -= delta;
 			removetimer -= delta;
-	
+
 			if (timer < 0) {
 				add(spook);
 				removetimer = 1;
 				timer = 999;
 			}
-	
+
 			if (removetimer < 0) {
 				remove(spook);
 				removetimer = 999;
 				timer = random(600, 900, true);
 			}
 		};
-	
+
 	};
 	addSpookyWindow(2.40625, 0.125);
 
-
 	wallController.lockOuterWalls = true;
-
-
-
-//aaaaaaaaaaaaaaaaa
 
 	add(entities.trigger3x1(5, 7.75)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior3exit');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
+
+	updateMisc3MapSeason(world, map, world.holiday);
 
 	return map;
 }

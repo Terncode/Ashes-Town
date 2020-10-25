@@ -47,54 +47,109 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 
 	if (isHalloween) {
-		//doorseye
-	//	const addDoorseye = (x: number, y: number) => {
-	//		const entity = add(entities.halo_doorseye(x, y));
-	//		let delay = 30;
-
-	//		entity.serverUpdate = delta => {
-		//		delay -= delta;
-
-		//		if (delay < 0) {
-		//			const rand = Math.random();
-
-		//			if (rand < 0.1) {
-		//				setEntityAnimation(entity, doorseyeAnimation.Closed);
-			//			delay = random(30, 80, true);
-		//			} else {
-			//			setEntityAnimation(entity, doorseyeAnimation.Opening);
-		//				delay = random(5, 10, true);
-			//		}
-			//	}
-			//};
-		//};
-		//addDoorseye(36.5, 28);
-
-	//	add(entities.halo_stableElevatorBroken(19.5, 34));
-	//	add(entities.halo_stableElevatorBlood (19.03125, 33.61));
-	//	add(entities.halo_stableWindowBlood (22.5, 34));
-	//	add(entities.stableWallSingleNoCover(24.5, 34));
-	//	add(entities.stableWallSingleNoCover(25.5, 34));
-	//	add(entities.skull2(28.375, 35.75));
-	//	add(entities.deadPony(35.4375, 35.25));
-	//	add(entities.bloodfloor1(35.25, 35));
 		add(entities.bloodwall2(29.3, 35.05));
 		add(entities.bloodfloor2(38.75, 38));
 		add(entities.bloodfloor3(29.4375, 28.2083));
 
 		add(entities.jackoOn(25.3125, 34.042));
 		add(entities.jackoStable1(31.15625, 28.67));
-	//	add(entities.deadPony(24.8125, 34.2));
-	//	add(entities.bloodwall3(24.90625, 34.0416666666667));
-	//	add(entities.bloodfloor3(23.6875, 33.875));
-	//	add(entities.bloodwall1(24.0625, 34.0416666666667));
-	//	add(entities.pistol10mm(24.375, 34.5));
 
-	//	add(entities.shells1(18.625, 38));
-	//	add(entities.shells4(30.4, 35));
-	//	add(entities.smg10mm(32, 35.1));
-	//	add(entities.shells6(19.1875, 34));
-	//	add(entities.shells7(24.71875, 34.5833333333333));
+		//Overmare
+		const addOvermare = (x: number, y: number) => {
+			const entity = add(entities.npcOvermare(x, y) as NPC);
+			setEntityName(entity, 'Overmare');
+			entity.encryptedInfoSafe = encryptInfo('IA/08/SEymvxs8+4kL9JSEnsYwD/tQA7OztAVXWzwWqSk5LkKmPtqse2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUdESsGZRIIBCEFgrPBOAEhCChNXANH3MM3eDP/gz/4Azg=');
+			entity.options = { npc : true };
+			const entityBlink = add(entities.npcOvermareBlink(x, y));
+			add(entities.npcShadow(x, y));
+
+			let delay = 5;
+			let blinkDelay = 5;
+			let boopDelay = 5;
+
+			entity.boopX = 0.25;
+			entity.boop = () => {
+				if (boopDelay < 0) {
+					setTimeout(() => sayToAll(entity, '>c<', '>c<', MessageType.Thinking, {}), 500);
+					boopDelay = 5;
+				}
+			};
+
+			entity.serverUpdate = delta => {
+				delay -= delta;
+				boopDelay -= delta;
+				blinkDelay -= delta;
+
+				if (delay < 0) {
+					const rand = Math.random();
+
+					if (rand < 0.5) {
+						sayToAll(entity, 'Have a happy Halloween!', 'Have a happy Halloween!', MessageType.System, {});
+						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
+						delay = random(12, 16, true);
+					} else {
+						sayToAll(entity, 'Dont step on the landmines, or you might regret it...', 'Dont step on the landmines, or you might regret it...', MessageType.System, {});
+						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
+						delay = random(12, 16, true);
+					}
+				}
+
+				if (blinkDelay < 0) {
+					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
+					blinkDelay = random(4, 6, true);
+				}
+			};
+		};
+		addOvermare(30.125, 31);
+		add(entities.npcOvermareHalloweenHat(30.125, 31));
+	} else {
+		//Overmare
+		const addOvermare = (x: number, y: number) => {
+			const entity = add(entities.npcOvermare(x, y) as NPC);
+			setEntityName(entity, 'Overmare');
+			entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+			entity.options = { npc : true };
+			const entityBlink = add(entities.npcOvermareBlink(x, y));
+			add(entities.npcShadow(x, y));
+
+			let delay = 5;
+			let blinkDelay = 5;
+			let boopDelay = 5;
+
+			entity.boopX = 0.25;
+			entity.boop = () => {
+				if (boopDelay < 0) {
+					setTimeout(() => sayToAll(entity, 'OcO', 'OcO', MessageType.Thinking, {}), 500);
+					boopDelay = 5;
+				}
+			};
+
+			entity.serverUpdate = delta => {
+				delay -= delta;
+				boopDelay -= delta;
+				blinkDelay -= delta;
+
+				if (delay < 0) {
+					const rand = Math.random();
+
+					if (rand < 0.5) {
+						sayToAll(entity, 'Hello there, welcome to Stable 49!', 'Hello there, welcome to Stable 49!', MessageType.System, {});
+						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
+						delay = random(12, 16, true);
+					} else {
+						sayToAll(entity, 'Check our Help page to see all available commands!', 'Check our Help page to see all available commands!', MessageType.System, {});
+						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
+						delay = random(12, 16, true);
+					}
+				}
+
+				if (blinkDelay < 0) {
+					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
+					blinkDelay = random(4, 6, true);
+				}
+			};
+		};
+		addOvermare(30.125, 31);
 	}
 
 	if (isNewYears) {
@@ -228,56 +283,6 @@ const addStableDoor = (x: number, y: number) => {
 	};
 };
 addStableDoor(37.5, 35);
-
-//Overmare
-	const addOvermare = (x: number, y: number) => {
-		const entity = add(entities.npcOvermare(x, y) as NPC);
-		setEntityName(entity, 'Overmare');
-		//HALLOWEEN NIGHTMARE NIGHT entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
-		entity.encryptedInfoSafe = encryptInfo('IA/08/SEymvxs8+4kL9JSEnsYwD/tQA7OztAVXWzwWqSk5LkKmPtqse2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUdESsGZRIIBCEFgrPBOAEhCChNXANH3MM3eDP/gz/4Azg=');
-		entity.options = { npc : true };
-		const entityBlink = add(entities.npcOvermareBlink(x, y));
-		add(entities.npcShadow(x, y));
-
-		let delay = 5;
-		let blinkDelay = 5;
-		let boopDelay = 5;
-
-		entity.boopX = 0.25;
-		entity.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'OcO', 'OcO', MessageType.Thinking, {}), 500);
-				boopDelay = 5;
-			}
-		};
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-			boopDelay -= delta;
-			blinkDelay -= delta;
-
-			if (delay < 0) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					sayToAll(entity, 'Hello there, welcome to Stable 49!', 'Hello there, welcome to Stable 49!', MessageType.System, {});
-					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-					delay = random(12, 16, true);
-				} else {
-					sayToAll(entity, 'Check our Help page to see all available commands!', 'Check our Help page to see all available commands!', MessageType.System, {});
-					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-					delay = random(12, 16, true);
-				}
-			}
-
-			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, OvermareAnimation.Blink);
-				blinkDelay = random(4, 6, true);
-			}
-		};
-	};
-	addOvermare(30.125, 31);
-	add(entities.npcOvermareHalloweenHat(30.125, 31));
 
 	//stable door open
 	add(entities.stableWallDoor(27.5, 43));

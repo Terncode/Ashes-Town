@@ -3,7 +3,7 @@ import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { random, sample } from 'lodash';
 import { rect } from '../../common/rect';
-import { TileType, MapType, EntityState, Point  } from '../../common/interfaces';
+import { TileType, MapType, EntityState, Point, Holiday, ServerFlags  } from '../../common/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
@@ -13,11 +13,109 @@ import { createSewersSideWallsMaker, createSignWithText, createHoverVoid } from 
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
-import { bubbletestAnim} from '../../common/entities';
+import { bubbletestAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
+}
+
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+	const isHalloween = holiday === Holiday.Halloween;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	function spawnTestGhoul(points: Point[]) {
+		if (DEVELOPMENT) {
+			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
+		}
+		let trigger: ServerEntity | undefined;
+		let lastPoint: Point | undefined;
+		const removeTrigger = () => {
+			if (trigger) {
+				world.removeEntity(trigger, map);
+				trigger = undefined;
+			}
+		};
+
+		const createRandomTriger = () => {
+			removeTrigger();
+			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
+			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
+			trigger.trigger = (_, client) => {
+				removeTrigger();
+				let x = client.pony.x;
+				let ghoul: ServerEntity;
+				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
+				} else {
+					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
+				}
+				// it should use ghoul.serverUpdate but function is never called this works.
+				setTimeout(() => {
+					world.removeEntity(ghoul, map);
+					setTimeout(() => {
+						createRandomTriger();
+					}, random(MINUTE * 40, MINUTE * 50));
+				}, SECOND * 1.75);
+			};
+		};
+		createRandomTriger();
+
+	}
+
+	if (isHalloween) {
+		add(entities.deadSpritebot1(22.28125, 45.125));
+		add(entities.deadSpritebot2(22.28125, 44.917));
+		add(entities.deadSpritebotHead(24.1875, 45.375));
+		add(entities.screwdriver(22.9375, 45.75));
+		add(entities.blowtorch(24.4375, 45.5));
+		add(entities.bloodfloor3(21.84375, 44.917));
+
+		add(entities.jackoOn(39.625, 46.5));
+		add(entities.jackoTrader1(82.09375, 47.25));
+		add(entities.jackoMain1(64.09375, 31.25));
+		add(entities.jackoOn(76.75, 81.25));
+		add(entities.jackoOn(39.625, 99.375));
+
+		spawnTestGhoul([
+			point(64.15625, 61.875),
+			point(79.8125, 83),
+			point(51.78125, 99),
+			point(42.9375, 57.875),
+			point(41.875, 41),
+			point(51.4375, 28),
+			point(55.71875, 42.375),
+		]);
+	}
+}
+
+export function updateSewersMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+	removeSeasonalObjects(world, map);
+	addSeasonalObjects(world, map, holiday);
+
+	for (const controller of map.controllers) {
+		controller.initialize(world.now / 1000);
+	}
+}
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
@@ -162,7 +260,6 @@ export function createSewersMap(world: World): ServerMap {
 	//add(entities.collider4x3nofly(41.28125, 50.88));
 
 
-
 	//trash
 	add(entities.sewersTrash1(55.00, 28.00));
 	add(entities.sewersTrash1(44.00, 29.96));
@@ -249,7 +346,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewersWallArc(53.84375, 27));
 	add(entities.graffitiA2(81, 41));
-	
+
 
 	add(entities.skeleton1(42, 27.25));
 	add(entities.bloodwall3(42.1875, 27));
@@ -855,68 +952,52 @@ add(entities.collider4x1nofly(34.50, 55.34));
 //add(entities.collider2x3nofly(35.38, 52.50));
 //add(entities.collider2x3nofly(35.38, 50.00));
 
-if(BETA) {
-	const bubbletest = (x: number, y: number) => {
-		const entity = add(entities.bubbletest(x, y));
+	if (BETA) {
+		const bubbletest = (x: number, y: number) => {
+			const entity = add(entities.bubbletest(x, y));
+			let delay = 5;
 
-		let delay = 5;
+			entity.serverUpdate = delta => {
+				delay -= delta;
 
-		entity.serverUpdate = delta => {
-			delay -= delta;
+				if (delay < 0) {
 
-			if (delay < 0) {
+						setEntityAnimation(entity, bubbletestAnim.bubbletestFr);
+						delay = random(41, 141, true);
 
-					setEntityAnimation(entity, bubbletestAnim.bubbletestFr);
-					delay = random(41, 141, true);
-	
-			}
+				}
+			};
 		};
-	};
-bubbletest(27.09, 50.29)
-bubbletest(32.59, 51.79)
-bubbletest(28.66, 54.79)
-bubbletest(37.75, 51.21)
-bubbletest(41.41, 55.67)
-bubbletest(45.34, 53.42)
-bubbletest(48.25, 51.17)
-bubbletest(54.63, 46.00)
-bubbletest(57.56, 48.75)
-bubbletest(65.16, 45.08)
-bubbletest(67.94, 49.21)
-bubbletest(63.00, 48.29)
-bubbletest(77.16, 48.58)
-bubbletest(82.28, 50.63)
-bubbletest(93.63, 53.08)
-bubbletest(76.88, 54.71)
-bubbletest(74.69, 52.88)
-bubbletest(73.59, 48.79)
-bubbletest(66.00, 29.67)
-bubbletest(63.88, 32.58)
-bubbletest(65.34, 36.63)
-bubbletest(59.53, 36.92)
-bubbletest(56.53, 35.13)
-bubbletest(52.19, 34.67)
-bubbletest(42.50, 35.33)
-bubbletest(39.72, 34.88)
-bubbletest(36.31, 36.83)
-bubbletest(39.81, 29.13)
-bubbletest(33.28, 35.46)
-}
-
-//HALLOWEEN NIGHTMARE NIGHT
-add(entities.deadSpritebot1(22.28125, 45.125));
-add(entities.deadSpritebot2(22.28125, 44.917));
-add(entities.deadSpritebotHead(24.1875, 45.375));
-add(entities.screwdriver(22.9375, 45.75));
-add(entities.blowtorch(24.4375, 45.5));
-add(entities.bloodfloor3(21.84375, 44.917));
-
-add(entities.jackoOn(39.625, 46.5));
-add(entities.jackoTrader1(82.09375, 47.25));
-add(entities.jackoMain1(64.09375, 31.25));
-add(entities.jackoOn(76.75, 81.25));
-add(entities.jackoOn(39.625, 99.375));
-
+		bubbletest(27.09, 50.29);
+		bubbletest(32.59, 51.79);
+		bubbletest(28.66, 54.79);
+		bubbletest(37.75, 51.21);
+		bubbletest(41.41, 55.67);
+		bubbletest(45.34, 53.42);
+		bubbletest(48.25, 51.17);
+		bubbletest(54.63, 46.00);
+		bubbletest(57.56, 48.75);
+		bubbletest(65.16, 45.08);
+		bubbletest(67.94, 49.21);
+		bubbletest(63.00, 48.29);
+		bubbletest(77.16, 48.58);
+		bubbletest(82.28, 50.63);
+		bubbletest(93.63, 53.08);
+		bubbletest(76.88, 54.71);
+		bubbletest(74.69, 52.88);
+		bubbletest(73.59, 48.79);
+		bubbletest(66.00, 29.67);
+		bubbletest(63.88, 32.58);
+		bubbletest(65.34, 36.63);
+		bubbletest(59.53, 36.92);
+		bubbletest(56.53, 35.13);
+		bubbletest(52.19, 34.67);
+		bubbletest(42.50, 35.33);
+		bubbletest(39.72, 34.88);
+		bubbletest(36.31, 36.83);
+		bubbletest(39.81, 29.13);
+		bubbletest(33.28, 35.46);
+	}
 
 	const ctrls = map.controllers;
 
@@ -926,53 +1007,7 @@ add(entities.jackoOn(39.625, 99.375));
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.candy1], 1, pickCandy, undefined, undefined, randomPosition));
 
-		function spawnTestGhoul(points: Point[]) {
-			if (DEVELOPMENT) {
-				points.forEach(p => add(entities.spawnPole(p.x, p.y)));
-			}
-			let trigger: ServerEntity | undefined;
-			let lastPoint: Point | undefined;
-			const removeTrigger = () => {
-				if (trigger) {
-					world.removeEntity(trigger, map);
-					trigger = undefined;
-				}
-			};
-		
-			const createRandomTriger = () => {
-				removeTrigger();
-				lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-				trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
-				trigger.trigger = (_, client) => {
-					removeTrigger();
-					let x = client.pony.x;
-					let ghoul: ServerEntity;
-					if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-						ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
-					} else {
-						ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
-					}
-					// it should use ghoul.serverUpdate but function is never called this works.
-					setTimeout(() => {
-						world.removeEntity(ghoul, map);
-						setTimeout(() => {
-							createRandomTriger();
-						}, random(MINUTE * 40, MINUTE * 50));
-					}, SECOND * 1.75);
-				};
-			};
-			createRandomTriger();
-		
-		}
-		spawnTestGhoul([
-			point(64.15625, 61.875),
-			point(79.8125, 83),
-			point(51.78125, 99),
-			point(42.9375, 57.875),
-			point(41.875, 41),
-			point(51.4375, 28),
-			point(55.71875, 42.375),
-		]);
+	updateSewersMapSeason(world, map, world.holiday);
 
 	return map;
 }

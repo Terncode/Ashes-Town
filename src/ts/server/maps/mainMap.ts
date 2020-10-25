@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createRadroach } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
-	boopLight, createBoxOfLanterns
+	createBoxOfLanterns
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
@@ -910,27 +910,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 	};
 
-	const addJacko = (x: number, y: number) => {
-		add(entities.jacko(x, y)).boop = boopLight;
-	};
-
-	const addJackoLanternSpot = (x: number, y: number) => {
-		const giveLantern = give(entities.jackoLanternOn.type, 'Now go collect some Mint-Als!');
-
-		add(createSign(x, y, 'Jack-o-Lanterns', giveLantern, entities.signQuest));
-
-		addJacko(x + 0.5, y - 0.3);
-		addJacko(x - 0.3, y + 0.3);
-
-		add(entities.jackoLanternOff(x + 0.2, 17.7 + y - 18.5));
-		add(entities.jackoLanternOff(x + 0.7, 17.8 + y - 18.5));
-		add(entities.jackoLanternOff(x + 0.3, y + 0.2));
-		add(entities.jackoLanternOff(x + 0.7, y + 0.5));
-		add(entities.jackoLanternOn(x, 19.2 + y - 18.5));
-		add(entities.jackoLanternOn(x + 0.5, 19.4 + y - 18.5));
-		add(entities.jackoLanternOn(x - 0.9, 19.2 + y - 18.5));
-	};
-
 	if (isHalloween) {
 		const donateX = 64, donateY = 79;
 		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
@@ -1013,21 +992,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addanimatedskeleton(143.81, 95.75);
 		addanimatedskeleton(122.09, 28.42);
 
-
-/*
-		addGhost(149.53, 135.58, 1);
-		addGhost(144.38, 100.21, 1);
-		addGhost(149.84, 100.58, 1);
-		add(entities.tombstone2(144.56, 105.25));
-		addGhost(146.34, 105.29, 1);
-		add(entities.tombstone1(146.28, 100.50));
-		addGhost(148.25, 100.50, 0);
-		add(entities.tombstone1(148.34, 105.38));
-		add(entities.tombstone1(150.03, 105.21));
-		addGhost(102.28, 93.29, 1);
-		addGhost(66.59, 57.46, 1);
-		addGhost(72.19, 69.21, 1);
-*/
 		createEyes(155.52, 102.73);
 		createEyes(156.81, 104.02);
 		createEyes(155.66, 104.71);
@@ -1059,186 +1023,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(154.87, 97.20);
 		createEyes(155.53, 97.79);
 
-		if (false) {
-
-			add(entities.jackoOn(132.69, 108.79));
-			add(entities.jackoOn(131.31, 134.79));
-			add(entities.jackoOn(134.55, 139.38));
-			add(entities.jackoOn(122.94, 105.38));
-			add(entities.jackoOn(126.63, 107.38));
-			add(entities.jackoOn(127.75, 110.88));
-			add(entities.jackoOn(126.13, 124.38));
-			add(entities.jackoOn(126.44, 133.71));
-			add(entities.jackoOn(126.88, 137.71));
-			add(entities.jackoOn(132.38, 136.88));
-
-		add(entities.jackoLanternOn(131.97, 149.77));
-		add(entities.jackoLanternOn(132.02, 83.46));
-		add(entities.jackoLanternOn(131.98, 149.85));
-		add(entities.jackoLanternOn(106.45, 150.31));
-		add(entities.jackoLanternOn(107.14, 149.79));
-		add(entities.jackoLanternOn(80.33, 93.19));
-/*
-		addGhost(45.34, 152.83, 0);
-		addGhost(45.75, 106.08, 0);
-		addGhost(59.78, 96.83, 0);
-		addGhost(81.00, 93.00, 0);
-		addGhost(83.62, 132.875, 0);
-		addGhost(115.96, 45.79, 0);
-		addGhost(149.75, 81.58, 0);
-		addGhost(52.12, 88.29, 1);
-		addGhost(49.06, 64.83, 1);
-		addGhost(48.43, 50.83, 1);
-		addGhost(80.72, 115.83, 1);
-		addGhost(86.50, 46.83, 1);
-		addGhost(113.812, 107.37, 1);
-		addGhost(118.062, 125.12, 1);
-		addGhost(106.59, 149.83, 1);
-		addGhost(132.43, 83.12, 1);
-		addGhost(135.46, 67.66, 1);
-		addGhost(131.53, 149.50, 1);
-*/
-
-		add(entities.jackoLanternOn(45.84, 153.20));
-		add(entities.jackoLanternOn(46.15, 152.75));
-		add(entities.jackoLanternOn(48.56, 64.58));
-		add(entities.jackoLanternOn(48.93, 51.04));
-		add(entities.jackoLanternOn(72.53, 69.58));
-		add(entities.jackoLanternOn(80.31, 116.16));
-		add(entities.jackoLanternOn(83.06, 133.29));
-		add(entities.jackoLanternOn(86.15, 47.12));
-		add(entities.jackoLanternOn(115.50, 46.13));
-		add(entities.jackoLanternOn(114.25, 107.83));
-		add(entities.jackoLanternOn(114.53, 107.41));
-		add(entities.jackoLanternOn(132.03, 83.41));
-		add(entities.jackoLanternOn(132.93, 83.08));
-		add(entities.jackoLanternOn(115.50, 46.12));
-		add(entities.jackoLanternOn(149.15, 81.37));
-		add(entities.jackoLanternOn(144.15, 105.58));
-		add(entities.jackoLanternOn(146.75, 100.83));
-		add(entities.jackoLanternOn(150.63, 105.58));
-
-		add(entities.jackoLanternOn(46.28, 106.41));
-		add(entities.jackoLanternOn(52.53, 88.62));
-
-		add(entities.jackoLanternOff(106.09, 150.04));
-
-		addJacko(71.90, 70.00);
-		addJacko(90.20, 66.40);
-		addJacko(80.00, 53.80);
-		addJacko(67.30, 88.60);
-		addJacko(86.20, 97.30);
-		addJacko(99.70, 92.00);
-		addJacko(91.00, 86.10);
-		addJacko(85.70, 75.10);
-		addJacko(84.50, 91.40);
-		addJacko(99.00, 87.00);
-		addJacko(91.60, 55.90);
-		addJacko(95.60, 47.50);
-		addJacko(98.40, 44.20);
-		addJacko(87.20, 46.50);
-		addJacko(69.70, 47.20);
-		addJacko(49.10, 89.50);
-		addJacko(59.10, 97.60);
-		addJacko(46.70, 98.10);
-		addJacko(52.20, 77.40);
-		addJacko(62.50, 72.20);
-		addJacko(66.70, 71.40);
-
-		addJacko(97.50, 100.79);
-		addJacko(110.34, 92.79);
-		addJacko(117.34, 99.38);
-		addJacko(108.94, 101.50);
-		addJacko(109.63, 102.21);
-		addJacko(108.00, 85.00);
-		addJacko(93.50, 106.17);
-		addJacko(113.22, 108.17);
-		addJacko(117.56, 117.38);
-		addJacko(118.81, 125.33);
-		addJacko(117.25, 127.71);
-		addJacko(118.03, 129.50);
-		addJacko(93.22, 135.46);
-		addJacko(78.94, 147.54);
-		addJacko(82.00, 147.67);
-		addJacko(102.06, 146.83);
-		addJacko(96.59, 146.58);
-		addJacko(108.75, 141.33);
-		addJacko(110.03, 146.71);
-		addJacko(147.88, 148.04);
-		addJacko(145.41, 150.08);
-		addJacko(147.28, 153.67);
-		addJacko(150.78, 153.00);
-		addJacko(150.78, 149.08);
-		addJacko(152.88, 131.38);
-		addJacko(143.25, 137.17);
-		addJacko(141.22, 116.13);
-		addJacko(138.16, 132.46);
-		addJacko(141.34, 102.04);
-		addJacko(141.31, 103.88);
-		addJacko(134.56, 86.71);
-		addJacko(139.34, 85.29);
-		addJacko(148.50, 81.71);
-		addJacko(150.09, 82.54);
-		addJacko(129.78, 98.67);
-		addJacko(136.75, 66.38);
-		addJacko(117.63, 70.33);
-		addJacko(131.81, 52.63);
-		addJacko(116.72, 46.21);
-		addJacko(137.22, 55.25);
-		addJacko(131.91, 49.21);
-		addJacko(124.63, 47.08);
-		addJacko(122.69, 51.58);
-
-		addJacko(125.97, 145.21);
-		addJacko(115.91, 139.92);
-		addJacko(119.59, 145.54);
-
-		addJacko(53.59, 133.58);
-		addJacko(48.78, 136.08);
-		addJacko(48.22, 142.75);
-		addJacko(55.22, 143.50);
-		addJacko(58.34, 135.21);
-		addJacko(58.94, 140.63);
-
-		addJacko(76.63, 125.00);
-		addJacko(76.59, 128.88);
-		addJacko(77.06, 120.88);
-		addJacko(86.91, 121.08);
-		addJacko(86.84, 129.33);
-		addJacko(76.91, 134.63);
-		addJacko(86.47, 135.50);
-		addJacko(137.40, 97.60);
-
-		addJacko(44.53, 152.91);
-		addJacko(49.56, 65.16);
-		addJacko(81.50, 92.41);
-		addJacko(81.18, 116.25);
-		addJacko(116.71, 46.20);
-		addJacko(118.81, 125.33);
-		addJacko(148.50, 81.70);
-		addJacko(150.09, 82.54);
-		addJacko(151.46, 99.08);
-
-		addJacko(45.09, 105.75);
-
-		add(entities.jackoLanternOff(66.60, 72.10));
-		add(entities.jackoLanternOff(67.20, 71.90));
-
-		addJackoLanternSpot(58.00, 32.00);
-		addJackoLanternSpot(101.00, 100.00);
-		addJackoLanternSpot(147.00, 135.00);
-		addJackoLanternSpot(190.00, 176.00);
-		addJackoLanternSpot(107.00, 173.00);
-		addJackoLanternSpot(165.00, 95.00);
-	}
-
-
-
 		add(entities.skeleton1Right(87.90625, 104.84));
 		add(entities.halloweenTrick(88.8125, 104.875));
 		add(entities.halloweenSan(90.59375, 105.5));
 		add(entities.bloodfloor2(90.28125, 105.34));
-		//		add(entities.lanternOn(xxxxxxxxxxx));
 		add(entities.satana1(47.78125, 84));
 		add(entities.satana2(51.53125, 83.625));
 		add(entities.satana3(50.1875, 87.542));
@@ -1289,6 +1077,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addanimatedskeleton(48.47, 38.00);
 		addanimatedskeleton(42, 5.63);
 		addanimatedskeleton(159.1, 120.2);
+
+		add(entities.tombstone3(144.5, 100.5));
+		add(entities.tombstone2(147, 100.5));
+		add(entities.tombstone5(149.5, 100.5));
+		add(entities.tombstone1(144.5, 105.75));
+		add(entities.tombstone4(147, 105.5));
+		add(entities.tombstone3(149.5, 105.5));
 	} else {
 		//halloween replacer qqqqq
 		add(entities.deadPony(42, 5.63));
@@ -1472,7 +1267,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.skeleton1(16.875, 88.25));
 		//add(entities.deadPony(100.94, 44.96));
 		add(entities.skeleton2(135.47, 27.33));
-	
 
 
 		add(entities.cruxi1(113.375, 40));
@@ -2808,7 +2602,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.oven(25.34375, 28.375));
 	add(entities.pan2(25.4375, 28.917));
 	add(entities.benchtableBenchRuined2B(22.8125, 28.17));
-	
+
 	antennae(18.34375, 26.75, true, false, world, map);
 
 	add(entities.bomb1(15.94, 4.83));
@@ -3941,7 +3735,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.rock(61.50, 71.50));
 	add(entities.rock(83.50, 91.50));
 	add(entities.rock(90.50, 83.50));
-
 
 
 	// pumpkins
@@ -5281,14 +5074,6 @@ const addCampfireHam = (x: number, y: number) => {
 	//add(entities.lanternOn(143.44, 119.04));
 	//add(entities.largeLeafedBush4(145.72, 120.67));
 
-	add(entities.tombstone3(144.5, 100.5));
-	add(entities.tombstone2(147, 100.5));
-	add(entities.tombstone5(149.5, 100.5));
-	add(entities.tombstone1(144.5, 105.75));
-	add(entities.tombstone4(147, 105.5));
-	add(entities.tombstone3(149.5, 105.5));
-
-
 	caveElevator(75.6875, 24.75, false, world, map);
 	add(entities.caveEDoor(78.59375, 28.375));
 	add(entities.collider3x1(75, 26));
@@ -5327,7 +5112,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.radio1tall(5.09375, 102.0417));
 	add(entities.ammobox2(4.8125, 106.5));
 
-	
+
 	add(entities.cage1(100.125, 43.5));
 	//add(entities.skull1left(100.09375, 43.875));
 	add(entities.skull4(103.875, 46.5));
@@ -5424,7 +5209,7 @@ const addCampfireHam = (x: number, y: number) => {
 				trigger = undefined;
 			}
 		};
-	
+
 		const createRandomTriger = () => {
 		removeTrigger();
 		lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
