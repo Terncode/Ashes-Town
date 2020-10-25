@@ -2641,26 +2641,26 @@ export const bloatSprite = registerMix(n('bloat-sprite'),
 	mixLight(0xffc11440, 0, 50, 50, 50),
 	mixFlags(EntityFlags.Critter | EntityFlags.Movable | EntityFlags.StaticY));
 
-
 //terminal
 
 export const terminal = registerMix(n('terminal'), mixAnimation(sprites.terminal, 3, 15, 68));
 export const terminalOn = doodad(n('terminal-on'), sprites.terminal_on, 15, 68, 0);
 export const terminalOff = doodad(n('terminal-off'), sprites.terminal_off, 15, 68, 0);
-	export const terminalScan = registerMix(n('terminalScan'),
+export const terminalScan = registerMix(n('terminalScan'),
 	mixAnimation(sprites.terminalscanlines, 6, 15, 55), mixOrder(1));
-	export const terminalButtons = registerMix(n('terminalButtons'),
+
+export const terminalButtons = registerMix(n('terminalButtons'),
 	mixAnimation(sprites.terminalbuttons, 0.6, 16, 21), mixOrder(1));
 
 // NPC
 
 export const npcOvermare = doodad(n('overmare'), sprites.npc_overmare, 20, 47, 0,
-mixFlags(EntityFlags.Interactive),
-base => {
-	base.interactRange = 10,
-	base.chatY = -1.7;
-	base.chatX = -0.3;
-}, mixOrder(1));
+	mixFlags(EntityFlags.Interactive),
+	base => {
+		base.interactRange = 10,
+		base.chatY = -1.7;
+		base.chatX = -0.3;
+	}, mixOrder(1));
 
 export const enum OvermareAnimation {
 	Stand = 0,
@@ -2677,22 +2677,22 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 	}),
 	mixOrder(2));
 
-	export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-	export const enum ShopkeeperAnimation {
-		Stand = 0,
-		Blink = 1,
-	}
+export const enum ShopkeeperAnimation {
+	Stand = 0,
+	Blink = 1,
+}
 
-	const shopkeeperStand = [0];
-	const shopkeeperBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
+const shopkeeperStand = [0];
+const shopkeeperBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
 
-	export const npcShopkeeperBlink = registerMix(n('shopkeeperBlink'),
-		mixAnimation(sprites.npc_shopkeeper_blink, 39, 5, 18, {
-			repeat: false,
-			animations: [ shopkeeperStand, shopkeeperBlinking]
-		}),
-		mixOrder(2));
+export const npcShopkeeperBlink = registerMix(n('shopkeeperBlink'),
+	mixAnimation(sprites.npc_shopkeeper_blink, 39, 5, 18, {
+		repeat: false,
+		animations: [ shopkeeperStand, shopkeeperBlinking]
+	}),
+	mixOrder(2));
 
 export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -2703,7 +2703,7 @@ export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 
 export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 95, 0, mixOrder(2));
-	export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
+export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 
 //animated doorseye
