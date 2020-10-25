@@ -2,13 +2,16 @@ import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
 import { random } from 'lodash';
-import { Season, Weather } from '../../common/interfaces';
+import { Season, Weather, Holiday } from '../../common/interfaces';
 
-type Weathers = 'summer' | 'autumn' | 'winter' | 'spring';
+type SeasonsStrings = 'summer' | 'autumn' | 'winter' | 'spring';
+type HolidaysStrings = 'christmas' | 'easter' | 'halloween' | 'newyears' | 'stpatricks' | 'none';
+
 
 interface WeatherDescription {
 	weather: Weather;
 	probability: number;
+	default?: boolean;
 	times: {
 		maxTime: number;
 		minTime: number;
@@ -16,8 +19,37 @@ interface WeatherDescription {
 }
 
 type SeasonWeathers = {
-	[key in Weathers]: WeatherDescription[];
+	[key in (SeasonsStrings | 'halloween')]: WeatherDescription[];
 };
+
+
+const autumn: WeatherDescription[] = [
+	{
+		weather: Weather.RadStorm,
+		probability: 5,
+		times: {
+			minTime: 5,
+			maxTime: 10,
+		}
+	},
+	{
+		weather: Weather.Rain,
+		probability: 25,
+		times: {
+			minTime: 5,
+			maxTime: 20,
+		}
+	},
+	{
+		weather: Weather.AutumnWind,
+		probability: 100,
+		times: {
+			maxTime: 8,
+			minTime: 16,
+		}
+	},
+];
+
 
 export class WeatherController implements Controller {
 	private readonly MIN_TIME_SPAWN = 3600; // 1 hour
@@ -33,7 +65,7 @@ export class WeatherController implements Controller {
 	private nextWeatherChange = 0;
 	private currentTime = 0;
 	private initialized = false;
-	private weathers: SeasonWeathers = { // Do not at RadStorm in array
+	private weathers: SeasonWeathers = {
 		spring: [],
 		summer: [
 			{
@@ -61,41 +93,20 @@ export class WeatherController implements Controller {
 				}
 			},
 		],
-		autumn: [
+		autumn,
+		winter: [],
+		halloween : [
+			...autumn,
 			{
-				weather: Weather.RadStorm,
-				probability: 5,
-				times: {
-					minTime: 5,
-					maxTime: 10,
-				}
-			},
-			{
-				weather: Weather.Rain,
-				probability: 25,
-				times: {
-					minTime: 5,
-					maxTime: 20,
-				}
-			},
-			{
-				weather: Weather.None,
+				weather: Weather.Fog,
 				probability: 100,
+				default: true,
 				times: {
-					maxTime: 18,
-					minTime: 16,
-				}
-			},
-			{
-				weather: Weather.AutumnWind,
-				probability: 100,
-				times: {
-					maxTime: 8,
-					minTime: 16,
+					minTime: 60,
+					maxTime: 120,
 				}
 			},
 		],
-		winter: [],
 	};
 
 	constructor(private world: World, private map: ServerMap) {	}
@@ -104,6 +115,7 @@ export class WeatherController implements Controller {
 			return;
 
 		this.initialized = true;
+		this.setRandomWeather();
 	}
 	update(delta: number, _: number) {
 		timingStart('WeatherController.update()');
@@ -124,21 +136,24 @@ export class WeatherController implements Controller {
 
 	getNewWeather() {
 		const currentWeather = this.map.state.weather;
-		const seasonWeather = [...this.weathers[this.stringSeason]];
-		const currentSeasonWeather = this.weathers[this.stringSeason].find(e => e.weather === currentWeather);
 
-		if (currentWeather !== Weather.None) {
-			let defaultWeather = seasonWeather.find(s => s.weather === Weather.None);
-			return defaultWeather || this.defaultWeatherDescription;
+		const key = this.stringHoliday === 'halloween' ? 'halloween' : this.stringSeason;
+		const weathers = [...this.weathers[key]];
+		const currentSeasonWeather = this.weathers[key].find(e => e.weather === currentWeather);
+		const defaultWeatherDescription = weathers.find(s => s.default === true || s.weather === Weather.None);
+		const defaultWeather = defaultWeatherDescription ? defaultWeatherDescription.weather : Weather.None;
+
+		if (currentWeather !== defaultWeather) {
+			return defaultWeatherDescription || this.defaultWeatherDescription;
 		}
 		if (currentSeasonWeather) {
-			const indexOf = seasonWeather.indexOf(currentSeasonWeather);
-			if (seasonWeather.length && indexOf !== -1) {
-				seasonWeather.splice(indexOf, 1);
+			const indexOf = weathers.indexOf(currentSeasonWeather);
+			if (weathers.length && indexOf !== -1) {
+				weathers.splice(indexOf, 1);
 			}
 		}
 		const randomNumber = random(0, 100);
-		const possibleWeathers = seasonWeather.filter(w => w.probability >= randomNumber);
+		const possibleWeathers = weathers.filter(w => w.probability >= randomNumber);
 		const lowestProbability = Math.min.apply(null, possibleWeathers.map(w => w.probability));
 		const nextWeather = possibleWeathers.find(w => w.probability === lowestProbability);
 		return nextWeather || this.defaultWeatherDescription;
@@ -159,7 +174,10 @@ export class WeatherController implements Controller {
 	get season() {
 		return this.world.season;
 	}
-	get stringSeason(): Weathers {
+	get holiday() {
+		return this.world.holiday;
+	}
+	get stringSeason(): SeasonsStrings {
 		switch (this.season) {
 			case Season.Spring:
 				return 'spring';
@@ -169,6 +187,22 @@ export class WeatherController implements Controller {
 				return 'autumn';
 			case Season.Winter:
 				return 'winter';
+		}
+	}
+	get stringHoliday(): HolidaysStrings {
+		switch (this.holiday) {
+			case Holiday.Christmas:
+				return 'christmas';
+			case Holiday.Easter:
+				return 'easter';
+			case Holiday.Halloween:
+				return 'halloween';
+			case Holiday.NewYears:
+				return 'newyears';
+			case Holiday.StPatricks:
+				return 'stpatricks';
+			case Holiday.None:
+					return 'none';
 		}
 	}
 }

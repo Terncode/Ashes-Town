@@ -3,7 +3,7 @@ import {  Weather, Region, MapType } from '../../common/interfaces';
 
 import { LightHandler } from './lightController';
 import { RainHandler } from './rainHandler';
-import { RadStormHandler } from './radStormHandler';
+import { FogHandler } from './radStormHandler';
 import { FlashHandler } from './flashHandler';
 import { LightData } from '../../common/timeUtils';
 import * as entities from '../../common/entities';
@@ -25,7 +25,8 @@ export class WeatherHandler {
 
 	private lightHandler: LightHandler;
 	private rainHandler: RainHandler;
-	private radStormHandler: RadStormHandler;
+	private radStorm: FogHandler;
+	private fog: FogHandler;
 	private flashHandler: FlashHandler;
 	private leafWind: Wind;
 
@@ -33,7 +34,8 @@ export class WeatherHandler {
 		this.lightHandler = new LightHandler(game);
 		this.flashHandler = new FlashHandler(game, this.lightHandler);
 		this.rainHandler = new RainHandler(game, this.lightHandler);
-		this.radStormHandler = new RadStormHandler(game, this.lightHandler, this.flashHandler);
+		this.radStorm = new FogHandler(game, this.lightHandler, this.flashHandler, true);
+		this.fog = new FogHandler(game, this.lightHandler, this.flashHandler, false);
 		this.leafWind = new Wind(game, [entities.canada, entities.canada2]);
 
 		this.weather = game.map.state.weather;
@@ -42,7 +44,8 @@ export class WeatherHandler {
 	tick (delta: number) {
 		if (!this.indoor) {
 			this.rainHandler.update(delta, this.canDoTransition(Weather.Rain));
-			this.radStormHandler.update(delta, this.canDoTransition(Weather.RadStorm));
+			this.radStorm.update(delta, this.canDoTransition(Weather.RadStorm));
+			this.fog.update(delta, this.canDoTransition(Weather.Fog));
 			this.leafWind.update(delta, this.canDoTransition(Weather.AutumnWind));
 			this.flashHandler.update(delta);
 		}
@@ -68,11 +71,14 @@ export class WeatherHandler {
 			this.removeAllWeatherEffects();
 			if (!indoor) {
 				switch (this.mapWeather) {
-					case Weather.Rain:
+						case Weather.Rain:
 							this.rainHandler.create();
 							break;
 						case Weather.RadStorm:
-							this.radStormHandler.create();
+							this.radStorm.create();
+							break;
+						case Weather.Fog:
+							this.fog.create();
 							break;
 						case Weather.AutumnWind:
 							this.leafWind.create();
@@ -97,7 +103,8 @@ export class WeatherHandler {
 	}
 	private removeAllWeatherEffects() {
 		this.rainHandler.remove();
-		this.radStormHandler.remove();
+		this.radStorm.remove();
+		this.fog.remove();
 		this.leafWind.remove();
 	}
 	private isIndoor(mapType: MapType) {
@@ -122,11 +129,14 @@ export class WeatherHandler {
 			case Weather.RadStorm:
 				if (this.rainHandler.transition !== 0) return false;
 				return true;
+			case Weather.Fog:
+				if (this.rainHandler.transition !== 0) return false;
+				return true;
 			case Weather.Rain:
-				if (this.radStormHandler.transition !== 0) return false;
+				if (this.radStorm.transition !== 0 || this.fog.transition !== 0) return false;
 				return true;
 			case Weather.AutumnWind:
-				if (this.rainHandler.transition !== 0 || this.radStormHandler.transition !== 0) return false;
+				if (this.rainHandler.transition !== 0 || this.radStorm.transition !== 0 || this.fog.transition !== 0) return false;
 				return true;
 			default:
 				return false;
@@ -135,7 +145,8 @@ export class WeatherHandler {
 	private get isWeatherInProgress(): boolean {
 		if (this.weather !== Weather.None) return true;
 		if (this.rainHandler.transition !== 0) return true;
-		if (this.radStormHandler.transition !== 0) return true;
+		if (this.fog.transition !== 0) return true;
+		if (this.radStorm.transition !== 0) return true;
 		if (this.leafWind.transition !== 0) return true;
 		return false;
 	}

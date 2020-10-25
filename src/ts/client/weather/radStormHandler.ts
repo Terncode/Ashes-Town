@@ -7,55 +7,63 @@ import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../../common/worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 
-export class RadStormHandler implements WeatherHandler  {
+export class FogHandler implements WeatherHandler  {
 	private readonly TRANSITION_TIME = 0.05;
-	private radStormsTransition = 0;
+	private fogTransition = 0;
 	private randomFlash: number | undefined;
 	private fogSprites = new Set<Region>();
 
-	constructor(private game: PonyTownGame, private lightHandler: LightHandler, private flashHandler: FlashHandler) {}
+	constructor(
+		private game: PonyTownGame,
+		private lightHandler: LightHandler,
+		private flashHandler: FlashHandler,
+		private isRadStorm: boolean) {}
 
 	update(delta: number, canDoTransition: boolean) {
-		if (this.randomFlash) this.randomFlash -= delta;
-		const multiplayer = delta * this.TRANSITION_TIME;
+		if (this.isRadStorm && this.randomFlash) this.randomFlash -= delta;
+		const transitionTime = this.isRadStorm ? this.TRANSITION_TIME : 1;
+		const multiplayer = delta * transitionTime;
 		if (canDoTransition) {
-			this.radStormsTransition += multiplayer;
-		} else if (this.radStormsTransition === 0) {
+			this.fogTransition += multiplayer;
+		} else if (this.fogTransition === 0) {
 			return;
 		} else {
-			this.radStormsTransition -= multiplayer;
+			this.fogTransition -= multiplayer;
 		}
-		if (!this.randomFlash) {
-			this.randomFlash = random(20000, 50000);
-		} else if (this.randomFlash < 0) {
-			this.flashHandler.flash(random(1, 2));
-			this.randomFlash = undefined;
+		if (this.isRadStorm) {
+			if (!this.randomFlash) {
+				this.randomFlash = random(20000, 50000);
+			} else if (this.randomFlash < 0) {
+				this.flashHandler.flash(random(1, 2));
+				this.randomFlash = undefined;
+			}
 		}
 
-		if (this.radStormsTransition > 50 && this.weatherDetails !== WeatherDetails.None) {
+		if (this.fogTransition > 50 && this.weatherDetails !== WeatherDetails.None) {
 			this.addFogEffects();
 
-		} else if (this.radStormsTransition < 50 || this.weatherDetails === WeatherDetails.None ) {
+		} else if (this.fogTransition < 50 || this.weatherDetails === WeatherDetails.None ) {
 			this.removeFog();
 		}
+		this.fogTransition = clamp(this.fogTransition, 0, 100);
+		if (this.isRadStorm) {
+			const darkFactor = 0.003;
+			const darkenLights = this.lightHandler.darkenLightData(this.fogTransition * darkFactor);
 
-		this.radStormsTransition = clamp(this.radStormsTransition, 0, 100);
-		const darkFactor = 0.003;
-		const darkenLights = this.lightHandler.darkenLightData(this.radStormsTransition * darkFactor);
-
-		const greenFactor = 0.0025;
-		this.game.lightData = this.lightHandler.greenifyLightData(this.radStormsTransition * greenFactor, darkenLights);
+			const greenFactor = 0.0025;
+			this.game.lightData = this.lightHandler.greenifyLightData(this.fogTransition * greenFactor, darkenLights);
+		}
 	}
 	create() {
-		this.radStormsTransition = 100;
+		this.fogTransition = 100;
 	}
 
 	remove() {
-		this.radStormsTransition = 0;
+		this.fogTransition = 0;
 		this.removeFog();
 	}
 	get transition() {
-		return this.radStormsTransition;
+		return this.fogTransition;
 	}
 	private addFogEffects() {
 		forEachRegion(this.game.map, region => {
