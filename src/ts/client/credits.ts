@@ -100,7 +100,7 @@ export const CREDITS: Credit[] = [
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 2	,
-		links: []
+		links: ['https://soundcloud.com/luka_mynt']
 	}
 ];
 

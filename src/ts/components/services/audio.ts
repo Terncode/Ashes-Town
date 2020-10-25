@@ -63,7 +63,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		default:
 			return [
-				'yettobenamed',
+				'traveler',
 				'wastelands',
 				...(holiday === Holiday.None ? [
 					'guardian',
@@ -82,6 +82,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				...(holiday === Holiday.Halloween ? [
 					'ghost',
 					'yourlastnightmare',
+					'eternal',
 				] : []),
 			];
 	}
