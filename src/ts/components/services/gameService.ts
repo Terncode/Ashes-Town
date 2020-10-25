@@ -183,6 +183,8 @@ export class GameService {
 		if (reason === LeaveReason.Swearing) {
 			this.leftMessage = 'Kicked for swearing or inappropriate language';
 			this.locked = true;
+		} else if (reason === LeaveReason.LandMine) {
+			this.leftMessage = 'You stepped on land mine and you died.';
 		} else {
 			this.leftMessage = undefined;
 		}

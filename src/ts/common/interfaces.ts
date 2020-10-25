@@ -959,6 +959,7 @@ export const enum ModAction {
 export const enum LeaveReason {
 	None,
 	Swearing,
+	LandMine,
 }
 
 export interface TileUpdate {

@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Point, LeaveReason } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -171,7 +171,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			respawntime -= delta;
 
 			if (exploding < 0) {
-				add(boomarea).trigger = (_, client) => world.resetToSpawn(client);
+				add(boomarea).trigger = (_, client) => world.kick(client, 'land mine', LeaveReason.LandMine);
 				setEntityAnimation(landmine, landmineAnimation.landgone);
 				add(explosion);
 				setEntityAnimation(explosion, landmineExplosionAnim.landmineExplosion1);
