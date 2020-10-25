@@ -2748,6 +2748,7 @@ export const enum animatedskeletonAnimation {
 	Turn = 2,
 }
 
+const animatedskeletonDefault = [0];
 const animatedskeletonLie = [4, 3, 2, 1, 0];
 const animatedskeletonWake = [0, 1, 2, 3, 4];
 const animatedskeletonTurn = [5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 6, 5 ];
@@ -2755,7 +2756,7 @@ const animatedskeletonTurn = [5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
 export const halo_animatedskeleton = registerMix(n('halo-animatedskeleton'),
 	mixAnimation(sprites.halo_skeleton, 12, 8, 23, {
 		repeat: false,
-		animations: [ animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn ]
+		animations: [ animatedskeletonDefault, animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn ]
 	}
 	), 	mixColliderRounded(7, 2, 52, 8, 5));
 
