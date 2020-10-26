@@ -88,7 +88,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 						delay = random(12, 16, true);
 					} else {
-						sayToAll(entity, 'Dont step on the landmines, or you might regret it...', 'Dont step on the landmines, or you might regret it...', MessageType.System, {});
+						sayToAll(entity, 'Don\'t step on the landmines, or you might regret it...', 'Don\'t step on the landmines, or you might regret it...', MessageType.System, {});
 						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 						delay = random(12, 16, true);
 					}
