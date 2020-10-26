@@ -74,10 +74,26 @@ if (typeof window !== 'undefined') {
 	}
 
 	const parser = new UAParser(navigator.userAgent);
-	const { os, browser} = parser.getResult();
-	if (os.name && os.name.toLowerCase().includes('windows') &&
-		browser.name && browser.name.toLowerCase().includes('firefox')) {
-			effectsFullySupported = false;
+	const { os, browser } = parser.getResult();
+	const isWindows = os.name && os.name.toLowerCase().includes('windows');
+	const isFirefox = browser.name && browser.name.toLowerCase().includes('firefox');
+
+	if (isWindows && isFirefox) {
+		const canvas = document.createElement('canvas');
+		const gl = canvas.getContext('webgl');
+		if (gl) {
+			const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+			if (debugInfo) {
+				const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+				if (typeof renderer === 'string') {
+					effectsFullySupported = !renderer.toLowerCase().includes('nvidia');
+				} else {
+					effectsFullySupported = false;
+				}
+			} else {
+				effectsFullySupported = false;
+			}
+		}
 	}
 }
 
