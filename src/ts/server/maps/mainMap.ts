@@ -182,11 +182,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		if (DEVELOPMENT) {
 			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
 		}
-		let trigger: ServerEntity;
+		let trigger: ServerEntity | undefined;
 		let lastPoint: Point | undefined;
 		const removeTrigger = () => {
 			if (trigger) {
 				world.removeEntity(trigger, map);
+				trigger = undefined;
 			}
 		};
 

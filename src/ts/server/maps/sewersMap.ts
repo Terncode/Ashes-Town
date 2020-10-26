@@ -47,11 +47,12 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		if (DEVELOPMENT) {
 			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
 		}
-		let trigger: ServerEntity;
+		let trigger: ServerEntity | undefined;
 		let lastPoint: Point | undefined;
 		const removeTrigger = () => {
 			if (trigger) {
 				world.removeEntity(trigger, map);
+				trigger = undefined;
 			}
 		};
 
@@ -258,12 +259,12 @@ export function createSewersMap(world: World): ServerMap {
 	//add(entities.collider1x4nofly(40.47, 52.63));
 	//add(entities.collider4x3nofly(41.28125, 50.88));
 
-	add(entities.collider4x1nofly(73.40625, 46.75));
-	add(entities.collider4x1nofly(77.40625, 46.75));
-	add(entities.collider4x1nofly(81.40625, 46.75));
-	add(entities.collider3x1nofly(85.1875, 46.75));
+	add(entities.collider4x1nofly(73.40625, 46.75)); 
+	add(entities.collider4x1nofly(77.40625, 46.75)); 
+	add(entities.collider4x1nofly(81.40625, 46.75)); 
+	add(entities.collider3x1nofly(85.1875, 46.75)); 
 
-	add(entities.collider1x2nofly(64.625, 30.875));
+	add(entities.collider1x2nofly(64.625, 30.875)); 
 
 
 	//trash
