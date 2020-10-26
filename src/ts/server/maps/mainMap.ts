@@ -986,7 +986,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			};
 		};
 		addanimatedskeleton(64.22, 5.63);
-		addanimatedskeleton(38.94, 62.25);
 		addanimatedskeleton(58.69, 150.83);
 		addanimatedskeleton(143.81, 95.75);
 		addanimatedskeleton(122.09, 28.42);
@@ -1267,7 +1266,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPonyXmas(64.22, 5.63));
 	} else {
 		add(entities.deadPony(62.44, 131.25));
-		add(entities.skeleton2(58.03, 112.92));
+		add(entities.skeleton2(59, 112.92));
 		add(entities.bloodfloor4(104.5, 149.8));
 		add(entities.skeleton2(59.71875, 159));
 		add(entities.skeleton2(150.25, 98.75));
@@ -4465,7 +4464,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(122.5, 82.5),
 		point(120.25, 82.5),
 		point(119.22, 87.17),
-		point(113.50, 83.25),
+		point(103.50, 85.25),
 		point(98.09, 78.04),
 		point(99.97, 75.92),
 		point(95.53, 76.25),
