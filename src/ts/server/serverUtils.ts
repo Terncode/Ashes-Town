@@ -1,14 +1,16 @@
 import * as fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
-import { noop } from 'lodash';
+import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
-import { AccountData, SocialSite, PonyObject, AccountDataFlags } from '../common/interfaces';
+import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces';
 import { IAccount, ICharacter, IAuth } from './db';
-import { TokenService, TokenData } from './serverInterfaces';
+import { TokenService, TokenData, ServerEntity, ServerMap } from './serverInterfaces';
 import { AccountFlags, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
 import { supporterLevel, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
 import * as paths from './paths';
+import { World } from './world';
+import { halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -142,4 +144,52 @@ export function cached<TResult, T extends Function>(func: T, cacheTimeout = 1000
 	};
 
 	return cachedFunc;
+}
+
+export function spawnGhoul(args: {
+		world: World,
+		map: ServerMap,
+		points: Point[],
+		reSpawnTime: () => number,
+		presenceTime: () => number
+	}) {
+	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
+
+	if (DEVELOPMENT) {
+		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+	}
+	let trigger: ServerEntity | undefined;
+	let lastPoint: Point | undefined;
+	const removeTrigger = () => {
+		if (trigger) {
+			args.world.removeEntity(trigger, args.map);
+			trigger = undefined;
+		}
+	};
+
+	const createRandomTrigger = () => {
+		removeTrigger();
+		lastPoint = sample([...args.points.filter(p => p !== lastPoint)])!;
+		trigger = add(trigger2x2(lastPoint!.x, lastPoint!.y));
+
+		trigger.trigger = (_, client) => {
+			removeTrigger();
+			let x = client.pony.x;
+			let ghoul: ServerEntity;
+			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+				ghoul = add(halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
+			} else {
+				ghoul = add(halloweenGhoulFlipped(x - 3, client.pony.y));
+			}
+			// it should use ghoul.serverUpdate but function is never called this works.
+			setTimeout(() => {
+				args.world.removeEntity(ghoul, args.map);
+				setTimeout(() => {
+					createRandomTrigger();
+				}, args.reSpawnTime());
+			}, args.presenceTime());
+		};
+		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+	};
+	createRandomTrigger();
 }

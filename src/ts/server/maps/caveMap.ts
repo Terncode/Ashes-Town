@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, EntityState, Point } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -14,9 +14,10 @@ import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation } from '../entityUtils';
 import { animatedskeletonAnimation, ParticleRadiationAnimation } from '../../common/entities';
-import { random, sample } from 'lodash';
+import { random } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
+import { spawnGhoul } from '../serverUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
 
@@ -64,45 +65,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		};
 	};
 
-	function spawnTestGhoul(points: Point[]) {
-		if (DEVELOPMENT) {
-			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
-		}
-		let trigger: ServerEntity | undefined;
-		let lastPoint: Point | undefined;
-		const removeTrigger = () => {
-			if (trigger) {
-				world.removeEntity(trigger, map);
-				trigger = undefined;
-			}
-		};
-
-		const createRandomTriger = () => {
-			removeTrigger();
-			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-			trigger = add(entities.trigger2x2(lastPoint!.x, lastPoint!.y));
-			trigger.trigger = (_, client) => {
-				removeTrigger();
-				let x = client.pony.x;
-				let ghoul: ServerEntity;
-				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
-				} else {
-					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
-				}
-				// it should use ghoul.serverUpdate but function is never called this works.
-				setTimeout(() => {
-					world.removeEntity(ghoul, map);
-					setTimeout(() => {
-						createRandomTriger();
-					}, random(MINUTE * 30, MINUTE * 50));
-				}, SECOND * 1.75);
-			};
-		};
-		createRandomTriger();
-
-	}
-
 	if (isHalloween) {
 		add(entities.deadPony(13.6875, 3.33333333333333));
 		add(entities.bloodwall4(11.75, 3.29166666666667));
@@ -130,17 +92,23 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodPoster(20.25, 10.17));
 		add(entities.jackoStable1(38.40625, 25.5));
 
-		spawnTestGhoul([
-			point(39.65625, 13),
-			point(22.28125, 44),
-			point(16.0625, 43.75),
-			point(40.875, 42),
-			point(47.4375, 37.75),
-			point(46.96875, 17),
-			point(30.90625, 7.875),
-			point(16.8125, 13.375),
-			point(9.59375, 27.625),
-		]);
+		spawnGhoul({
+			points: [
+				point(39.65625, 13),
+				point(22.28125, 44),
+				point(16.0625, 43.75),
+				point(40.875, 42),
+				point(47.4375, 37.75),
+				point(46.96875, 17),
+				point(30.90625, 7.875),
+				point(16.8125, 13.375),
+				point(9.59375, 27.625),
+			],
+			map,
+			world,
+			presenceTime: () => SECOND * 1.75,
+			reSpawnTime: () => random(SECOND * 30, MINUTE * 50),
+		});
 	} else {
 		add(entities.lanternOnStatue(18.5625, 10.375));
 		add(entities.posterPinkie(22, 19.5));

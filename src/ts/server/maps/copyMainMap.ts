@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Point, LeaveReason } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -31,6 +31,7 @@ import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
+import { spawnGhoul } from '../serverUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -1785,46 +1786,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.cartWheel(22.875, 66.125));
 	add(entities.deadGoo(23, 63));
 
-	function spawnTestGhoul(points: Point[]) {
-		if (DEVELOPMENT) {
-			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
-		}
-		let trigger: ServerEntity | undefined;
-		let lastPoint: Point | undefined;
-		const removeTrigger = () => {
-			if (trigger) {
-				world.removeEntity(trigger, map);
-				trigger = undefined;
-			}
-		};
-
-		const createRandomTriger = () => {
-			removeTrigger();
-			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-			trigger = add(entities.trigger2x2(lastPoint!.x, lastPoint!.y));
-			trigger.trigger = (_, client) => {
-				removeTrigger();
-				let x = client.pony.x;
-				let ghoul: ServerEntity;
-				if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-					ghoul = add(entities.halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
-				} else {
-					ghoul = add(entities.halloweenGhoulFlipped(x - 3, client.pony.y));
-				}
-				// it should use ghoul.serverUpdate but function is never called this works.
-				setTimeout(() => {
-					world.removeEntity(ghoul, map);
-					setTimeout(() => {
-						createRandomTriger();
-					}, random(SECOND * 1, SECOND * 3));
-				}, SECOND * 3);
-			};
-		};
-		createRandomTriger();
-
-	}
-	spawnTestGhoul([
-		point(71.47, 6.58),
+	spawnGhoul({
+		points: [
+			point(71.47, 6.58),
 		point(71.5, 10.46),
 		point(69.88, 11.79),
 		point(66.75, 11.75),
@@ -1832,7 +1796,12 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		point(64.91, 6.54),
 		point(66.94, 4.92),
 		point(69.97, 4.88),
-	]);
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 3,
+		reSpawnTime: () => random(SECOND * 1, SECOND * 3),
+	});
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
