@@ -2916,17 +2916,13 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 
 // eyes
 
-const spritesEyes: AnimatedRenderable = {
-	frames: [sprites.emptySprite2],
-	palette: sprites.defaultPalette,
-};
-
 export const eyes = registerMix(n('eyes'),
-	mixAnimation(spritesEyes, 24, 16, 8, {
+	mixAnimation(sprites.halo_eyes2, 24, 16, 350, {
 		repeat: false,
-		animations: [[9], [10]],
-		lightSprite: sprites.cat_light,
-	}));
+		animations: [[0], [1]],
+		lightSprite: sprites.halo_eyes_light,
+	}),
+	mixOrder(1));
 
 // ghosts
 
