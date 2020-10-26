@@ -897,11 +897,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			if (delay < 0) {
 				if (open) {
-					setEntityAnimation(entity, 1);
+					setEntityAnimation(entity, 0);
 					delay = 0.2;
 					open = false;
 				} else {
-					setEntityAnimation(entity, 0);
+					setEntityAnimation(entity, 1);
 					delay = random(5, 10, true);
 					open = true;
 				}
