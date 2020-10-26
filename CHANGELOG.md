@@ -1,3 +1,27 @@
+#### v1.17.1
+- Halloween is here!
+- Added fog weather for Halloween
+- Added 2 new Halloween tracks
+- Added landmines to main map
+- Added various event related objects
+- Added dead bodies and ghouls
+- Added two face accessories
+- Added consumable mintals
+- Added <code>/eat</code> command
+- Added <code>/consume</code> command that functions like <code>/eat</code> and <code>/drink</code>
+- Added a ban appeals link to the bottom of the site
+- Added a notification when using an unofficial mobile app
+- Made sewer water swimmable
+- Improved some sprites
+- Improved 1 helmet pattern
+- Updated Help and About pages
+- Renamed some of the music tracks
+- Fixed ambient tracks not looping in some cases
+- Fixed map errors
+- Fixed Kepler's and some radroach's waypoints
+- Fixed some sleeves breaking when kissing
+- Removed raider NPC
+
 #### v1.17.0
 - Autumn has arrived!
 - Added 6 new head accessories
