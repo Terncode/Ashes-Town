@@ -986,7 +986,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			};
 		};
 		addanimatedskeleton(64.22, 5.63);
-		addanimatedskeleton(38.94, 62.25);
 		addanimatedskeleton(58.69, 150.83);
 		addanimatedskeleton(143.81, 95.75);
 		addanimatedskeleton(122.09, 28.42);
@@ -1267,7 +1266,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPonyXmas(64.22, 5.63));
 	} else {
 		add(entities.deadPony(62.44, 131.25));
-		add(entities.skeleton2(58.03, 112.92));
+		add(entities.skeleton2(59, 112.92));
 		add(entities.bloodfloor4(104.5, 149.8));
 		add(entities.skeleton2(59.71875, 159));
 		add(entities.skeleton2(150.25, 98.75));
@@ -4465,7 +4464,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(122.5, 82.5),
 		point(120.25, 82.5),
 		point(119.22, 87.17),
-		point(113.50, 83.25),
+		point(103.50, 85.25),
 		point(98.09, 78.04),
 		point(99.97, 75.92),
 		point(95.53, 76.25),
@@ -5175,7 +5174,7 @@ const addCampfireHam = (x: number, y: number) => {
 				exploded = 9999;
 				exploding = 4;
 				safe = false;
-				respawntime = random(60, 120, true);
+				respawntime = random(80, 120, true);
 				beepDelay = 5;
 			}
 		};
@@ -5195,7 +5194,7 @@ const addCampfireHam = (x: number, y: number) => {
 				exploding = 9999;
 				exploded = 0.4;
 				add(postmortem);
-				postmortemtime = 34;
+				postmortemtime = random(34, 50, true);
 			}
 			if (!safe && exploded < 0) {
 				remove(boomarea);
@@ -5228,6 +5227,12 @@ addLandmine(7.75, 144.583);
 addLandmine(16.844, 131.958);
 addLandmine(121.5, 27.75);
 addLandmine(5.71875, 149.625);
+
+
+add(entities.landmineAsh (151.59375, 57.75));
+add(entities.deadChar3(154.21875, 58.5));
+add(entities.bloodfloor2(152.8125, 58.417));
+add(entities.bloodfloor3(152.375, 58.417));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
