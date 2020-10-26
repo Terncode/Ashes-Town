@@ -59,7 +59,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		const createRandomTriger = () => {
 			removeTrigger();
 			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
+			trigger = add(entities.trigger2x2(lastPoint!.x, lastPoint!.y));
 			trigger.trigger = (_, client) => {
 				removeTrigger();
 				let x = client.pony.x;

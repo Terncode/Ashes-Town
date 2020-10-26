@@ -1801,7 +1801,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		const createRandomTriger = () => {
 			removeTrigger();
 			lastPoint = sample([...points.filter(p => p !== lastPoint)])!;
-			trigger = add(entities.trigger2x2(lastPoint.x, lastPoint.y));
+			trigger = add(entities.trigger2x2(lastPoint!.x, lastPoint!.y));
 			trigger.trigger = (_, client) => {
 				removeTrigger();
 				let x = client.pony.x;
