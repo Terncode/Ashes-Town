@@ -19,7 +19,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineExplosionAnim, landmineAnimation } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -135,71 +135,148 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaa
-	const addLandmine = (x: number, y: number) => {
-		const landmine = add(entities.landmineAnimated(x, y));
-		const explosion = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
-		const postmortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
-		const trigger = add(entities.triggerManhole(x + 0.15625, y + 0.125));
-		const boomarea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
-		remove(explosion);
-		remove(postmortem);
-		remove(boomarea);
+	const createLandmine = (x: number, y: number) => {
+		const DETONATION_TIME = 2;
+		const EXPLOSION_DURATION = 1;
+		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
+		const PRESENCE_POST_MORTEM = 20;
+		const RESPAWN_TIME = 35;
 
-		let beepDelay = 5;
-		let exploding = 9999;
-		let exploded = 9999;
-		let postmortemtime = 9999;
-		let safe = true;
-		let respawntime = 0;
+		let activated = false;
+		let detonating = false;
+		let detonationTime = 0;
+		let exploded = false;
+
+		let exploding = false;
+		let explodingTime = 0;
+
+		let respawning = false;
+		let respawningTime = 0;
+
+		let explosionEntity: ServerEntity | undefined;
+		let explosionEntityTime = 0;
+
+		let postMortem: ServerEntity | undefined;
+		let postMortemTime = 0;
+		const landmine = add(entities.landmineAnimated(x, y));
+		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y + 0.125);
+		let triggerOnMap = false;
+		let explosionArea: ServerEntity | undefined;
+		const removeLandMineTrigger = () => {
+			if (triggerOnMap) {
+				remove(trigger);
+				trigger.id = 0;
+				triggerOnMap = false;
+			}
+		};
+		const createLandMineTriggerZone = () => {
+			removeLandMineTrigger();
+			exploded = false;
+			if (!triggerOnMap) {
+				add(trigger);
+				triggerOnMap = true;
+			}
+		};
+		const removeExplosionArea = () => {
+			if (explosionArea) {
+				remove(explosionArea);
+				explosionArea.id = 0;
+				explosionArea = undefined;
+			}
+		};
+		const addExplosionArea = () => {
+			removeExplosionArea();
+			explosionArea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
+			return explosionArea;
+		};
 
 		trigger.trigger = () => {
-			if (safe && beepDelay < 0) {
-				setEntityAnimation(landmine, landmineAnimation.landbeep);
-				remove(trigger);
-				exploded = 9999;
-				exploding = 4;
-				safe = false;
-				respawntime = 40;
-				beepDelay = 5;
+			if (!activated) {
+				activated = true;
+				removeLandMineTrigger();
 			}
 		};
-
-		landmine.serverUpdate = delta => {
-			exploding -= delta;
-			beepDelay -= delta;
-			exploded -= delta;
-			postmortemtime -= delta;
-			respawntime -= delta;
-
-			if (exploding < 0) {
-				add(boomarea).trigger = (_, client) => world.kick(client, 'land mine', LeaveReason.LandMine);
+		const explode = () => {
+			activated = false;
+			detonating = false;
+			detonationTime = 0;
+			exploding = true;
+			explodingTime = EXPLOSION_DURATION;
+			exploded = false;
+			addExplosionArea().trigger = (_, client) => {
+				world.resetToSpawn(client);
+				world.kick(client, 'Land mine explosion', LeaveReason.LandMine);
+				if (exploded)
+					return;
+				exploded = true;
 				setEntityAnimation(landmine, landmineAnimation.landgone);
-				add(explosion);
-				setEntityAnimation(explosion, landmineExplosionAnim.landmineExplosion1);
-				exploding = 9999;
-				exploded = 0.4;
-				add(postmortem);
-				postmortemtime = 34;
+				respawning = true;
+				respawningTime = RESPAWN_TIME;
+				if (!postMortem) {
+					postMortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
+					postMortemTime = PRESENCE_POST_MORTEM;
+				}
+				if (!explosionEntity) {
+					explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
+					explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
+				}
+			};
+		};
+		landmine.serverUpdate = delta => {
+			if (activated) {
+				if (detonating) {
+					if (detonationTime > 0) {
+						detonationTime -= delta;
+					} else if (detonating && detonationTime < 0) {
+						explode();
+					}
+				} else {
+					detonating = true;
+					setEntityAnimation(landmine, landmineAnimation.landbeep);
+					detonationTime = DETONATION_TIME;
+				}
 			}
-			if (!safe && exploded < 0) {
-				remove(boomarea);
-				remove(explosion);
-				postmortemtime = 5;
-				exploded = 9999;
+			if (exploding) {
+				explodingTime -= delta;
+				if (explodingTime < 0) {
+					exploding = false;
+					explodingTime = 0;
+					removeExplosionArea();
+					if (!exploded) {
+						setEntityAnimation(landmine, landmineAnimation.landexists);
+						createLandMineTriggerZone();
+					}
+				}
 			}
-			if (postmortemtime < 0) {
-				remove(postmortem);
+			if (respawning) {
+				respawningTime -= delta;
+				if (respawningTime < 0) {
+					respawning = false;
+					respawningTime = 0;
+					setEntityAnimation(landmine, landmineAnimation.landexists);
+					createLandMineTriggerZone();
+				}
 			}
-			if (respawntime < 0) {
-				safe = true;
-				add(trigger);
-				setEntityAnimation(landmine, landmineAnimation.landexists);
-				respawntime = 9999;
+			if (explosionEntity) {
+				explosionEntityTime -= delta;
+				if (explosionEntityTime < 0) {
+					remove(explosionEntity);
+					explosionEntity = undefined;
+					explosionEntityTime = 0;
+				}
+			}
+			if (postMortem) {
+				postMortemTime -= delta;
+				if (postMortemTime < 0) {
+					remove(postMortem);
+					postMortem = undefined;
+					postMortemTime = 0;
+				}
 			}
 		};
-
+		createLandMineTriggerZone();
 	};
-	addLandmine(40, 36);
+	createLandmine(40, 36);
 	add(createSignWithText(40.125, 34, 'Landmine', `Respawns in ~35 seconds after explosion`, entities.signDebug));
 
 const addInteract = (x: number, y: number) => {
