@@ -16,10 +16,9 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation, animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation, ShopkeeperAnimation, landmineExplosionAnim, landmineAnimation } from '../../common/entities';
-import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
-import { toInt, hasFlag, point } from '../../common/utils';
-import { updateAccountState } from '../accountUtils';
-import { saySystem, sayToAll } from '../chat';
+import { holdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
+import { hasFlag, point } from '../../common/utils';
+import { sayToAll } from '../chat';
 import { tileHeight, SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
@@ -1088,10 +1087,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	if (isChristmas || isNewYears) {
 		addEntities(createToyStash(103.87, 86.12));
 
-		const donateX = 58, donateY = 26.5;
-		add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
-		//add(entities.boxGifts(donateX + 0.1, donateY + 1.2)).interact = donateGift;
-
 		const xmasTreeY = 49.5, xmasTreeX = 40.25;
 		addXmasTree(14.75 + xmasTreeX, -25.5 + xmasTreeY);
 		add(entities.giftPilePine(14.75 + xmasTreeX, 25));
@@ -1276,10 +1271,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
 		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
 
-		// donation spot
-		add(createSign(62.00, 78.00, 'Donate eggs', donateEgg, entities.signDonate));
-		add(entities.barrel(62.15, 78.87)).interact = donateEgg;
-		//addRadiationParticles(62.15 - 0.5, 78.87 - 0.46);
 	}
 }
 
