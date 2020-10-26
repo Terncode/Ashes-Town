@@ -5,7 +5,7 @@
 - Added landmines to main map
 - Added various event related objects
 - Added dead bodies and ghouls
-- Added two face accessories
+- Added 2 face accessories
 - Added consumable mintals
 - Added <code>/eat</code> command
 - Added <code>/consume</code> command that functions like <code>/eat</code> and <code>/drink</code>
