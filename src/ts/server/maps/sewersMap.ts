@@ -259,6 +259,13 @@ export function createSewersMap(world: World): ServerMap {
 	//add(entities.collider1x4nofly(40.47, 52.63));
 	//add(entities.collider4x3nofly(41.28125, 50.88));
 
+	add(entities.collider4x1nofly(73.40625, 46.75)); 
+	add(entities.collider4x1nofly(77.40625, 46.75)); 
+	add(entities.collider4x1nofly(81.40625, 46.75)); 
+	add(entities.collider3x1nofly(85.1875, 46.75)); 
+
+	add(entities.collider1x2nofly(64.625, 30.875)); 
+
 
 	//trash
 	add(entities.sewersTrash1(55.00, 28.00));
@@ -724,7 +731,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeAlt1b(85.71875, 47.25));
 	add(entities.sewerPipeAlt1c2(86.9375, 47.0834));
 
-	add(entities.collider1x3nofly(84.5625, 46.5));
+	//add(entities.collider1x3nofly(84.5625, 46.5));
 	//add(entities.collider1x2nofly(84.5625, 49.375));
 	add(entities.collider1x3nofly(93.75, 46.5));
 	add(entities.collider1x2nofly(93.75, 49.375));
