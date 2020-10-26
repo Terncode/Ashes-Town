@@ -1789,12 +1789,11 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		if (DEVELOPMENT) {
 			points.forEach(p => add(entities.spawnPole(p.x, p.y)));
 		}
-		let trigger: ServerEntity | undefined;
+		let trigger: ServerEntity;
 		let lastPoint: Point | undefined;
 		const removeTrigger = () => {
 			if (trigger) {
 				world.removeEntity(trigger, map);
-				trigger = undefined;
 			}
 		};
 
