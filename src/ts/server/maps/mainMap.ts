@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Point, LeaveReason } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -15,7 +15,7 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation, animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation, ShopkeeperAnimation } from '../../common/entities';
+import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation, animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation, ShopkeeperAnimation, landmineExplosionAnim, landmineAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -5147,7 +5147,87 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
-		add(entities.deadChar1(7.6875, 32.75));
+	add(entities.deadChar1(7.6875, 32.75));
+
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+	const addLandmine = (x: number, y: number) => {
+		const landmine = add(entities.landmineAnimated(x, y));
+		const explosion = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
+		const postmortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
+		const trigger = add(entities.triggerManhole(x + 0.15625, y + 0.125));
+		const boomarea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
+		remove(explosion);
+		remove(postmortem);
+		remove(boomarea);
+
+		let beepDelay = 5;
+		let exploding = 9999;
+		let exploded = 9999;
+		let postmortemtime = 9999;
+		let safe = true;
+		let respawntime = 0;
+
+		trigger.trigger = () => {
+			if (safe && beepDelay < 0) {
+				setEntityAnimation(landmine, landmineAnimation.landbeep);
+				remove(trigger);
+				exploded = 9999;
+				exploding = 4;
+				safe = false;
+				respawntime = random(60, 120, true);
+				beepDelay = 5;
+			}
+		};
+
+		landmine.serverUpdate = delta => {
+			exploding -= delta;
+			beepDelay -= delta;
+			exploded -= delta;
+			postmortemtime -= delta;
+			respawntime -= delta;
+
+			if (exploding < 0) {
+				add(boomarea).trigger = (_, client) => world.kick(client, 'land mine', LeaveReason.LandMine);
+				setEntityAnimation(landmine, landmineAnimation.landgone);
+				add(explosion);
+				setEntityAnimation(explosion, landmineExplosionAnim.landmineExplosion1);
+				exploding = 9999;
+				exploded = 0.4;
+				add(postmortem);
+				postmortemtime = 34;
+			}
+			if (!safe && exploded < 0) {
+				remove(boomarea);
+				remove(explosion);
+				postmortemtime = 5;
+				exploded = 9999;
+			}
+			if (postmortemtime < 0) {
+				remove(postmortem);
+			}
+			if (respawntime < 0) {
+				safe = true;
+				add(trigger);
+				setEntityAnimation(landmine, landmineAnimation.landexists);
+				respawntime = 9999;
+			}
+		};
+
+	};
+	addLandmine(49.125, 18.625);
+addLandmine(151.688, 122.75);
+addLandmine(156.906, 125.458);
+addLandmine(148.469, 128.875);
+addLandmine(139.813, 129.75);
+addLandmine(142.688, 103.25);
+addLandmine(120.719, 116.625);
+addLandmine(145.25, 36.375);
+addLandmine(139.25, 4.875);
+addLandmine(7.75, 144.583);
+addLandmine(16.844, 131.958);
+addLandmine(121.5, 27.75);
+addLandmine(5.71875, 149.625);
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
