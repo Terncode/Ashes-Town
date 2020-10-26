@@ -551,14 +551,6 @@ export class PonyTownGame implements Game {
 				this.enableDisableUI();
 			});
 
-			this.input.onPressed(Key.F8, () => {
-				if (!this.settings.browser.disableFKeys) {
-					this.settings.browser.showColliders = !this.settings.browser.showColliders;
-					this.settings.saveBrowserSettings(this.settings.browser);
-					this.showSystemMessage((this.settings.browser.showColliders ? 'Enabled' : 'Disabled') + ' showing colliders');
-				}
-			});
-
 				}
 			});
 			this.input.onPressed(Key.F10, () => {
@@ -754,8 +746,8 @@ export class PonyTownGame implements Game {
 						this.showSystemMessage('Showing water bounds');
 					}
 				});
-				addDebugShortcut(3, 'show helpers', () => {
-					this.debug.showHelpers = !this.debug.showHelpers;
+				addDebugShortcut(3, 'show collision map', () => {
+					this.drawOptions.showColliderMap = !this.drawOptions.showColliderMap;
 				});
 					this.saveDebug();
 				});
@@ -790,6 +782,8 @@ export class PonyTownGame implements Game {
 				});
 
 				let loseContext: WEBGL_lose_context | null = null;
+
+				this.input.onPressed(Key.F8, () => toggleWalls());
 
 				this.input.onPressed(Key.F9, () => {
 					if (loseContext) {
@@ -854,7 +848,6 @@ export class PonyTownGame implements Game {
 				});
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
-				this.input.onPressed(Key.F11, () => toggleWalls());
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
 				this.input.onPressed(Key.BACK_SLASH, () => this.deltaMultiplier = 1);
 				this.input.onPressed(Key.PERIOD, () => this.deltaMultiplier = 2);
@@ -1409,12 +1402,6 @@ export class PonyTownGame implements Game {
 
 		if (this.settings.browser.brightNight) {
 			lerpColor(light, white, 0.3);
-		}
-
-		if (this.settings.browser.showColliders) {
-			this.drawOptions.showColliderMap = true;
-		} else {
-			this.drawOptions.showColliderMap = false;
 		}
 
 		// you'd draw directly onto the screen only when there's no framebuffer
