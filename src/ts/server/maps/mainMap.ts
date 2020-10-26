@@ -5228,6 +5228,12 @@ addLandmine(16.844, 131.958);
 addLandmine(121.5, 27.75);
 addLandmine(5.71875, 149.625);
 
+
+add(entities.landmineAsh (151.59375, 57.75));
+add(entities.deadChar3(154.21875, 58.5));
+add(entities.bloodfloor2(152.8125, 58.417));
+add(entities.bloodfloor3(152.375, 58.417);
+
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
