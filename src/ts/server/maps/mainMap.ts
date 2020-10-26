@@ -51,34 +51,6 @@ function createToyStash(x: number, y: number) {
 	];
 }
 
-function donateGift(_: any, client: IClient) {
-	if (client.account.state && client.account.state.gifts) {
-		let count = 0;
-		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
-		saySystem(client, `${count} 🎁`);
-	}
-
-	if (isGift(client.pony.options && client.pony.options.hold)) {
-		unholdItem(client.pony);
-	}
-}
-
-function donateCandy(_: any, client: IClient) {
-	if (client.account.state && client.account.state.mintals) {
-		let count = 0;
-		updateAccountState(client.account, state => state.mintals = count = Math.max(0, toInt(state.mintals) - 1));
-		saySystem(client, `${count} 🍬`);
-	}
-}
-
-function donateEgg(_: any, client: IClient) {
-	if (client.account.state && client.account.state.eggs) {
-		let count = 0;
-		updateAccountState(client.account, state => state.eggs = count = Math.max(0, toInt(state.eggs) - 1));
-		saySystem(client, `${count} 🥚`);
-	}
-}
-
 function tradeInteract(_: any, client: IClient) {
 	client.openTradeInterface(
 		{ tradeItems:
@@ -910,10 +882,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	if (isHalloween) {
-		const donateX = 64, donateY = 79;
-		add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
-		add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
-
 		addEntities(entities.tree4(155.18, 100.04, 1));
 		addEntities(entities.tree4(144.97, 96.25, 0));
 		addEntities(entities.pine(157.50, 96.79, 0));
