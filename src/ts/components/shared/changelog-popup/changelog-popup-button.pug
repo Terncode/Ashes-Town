@@ -1,6 +1,8 @@
 div
 	button((click)="openModal()")
-		| open changelog
+		a.text-muted open changelog
+		span.mx-2 |
+		a.text-muted(href="https://appeals.ashes.town/" target="_blank" title="Ban Appeals") ban appeals
 
 ng-template(#changelogModal)
 	.box
