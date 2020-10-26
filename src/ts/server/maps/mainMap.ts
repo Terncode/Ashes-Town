@@ -5175,7 +5175,7 @@ const addCampfireHam = (x: number, y: number) => {
 				exploded = 9999;
 				exploding = 4;
 				safe = false;
-				respawntime = random(60, 120, true);
+				respawntime = random(80, 120, true);
 				beepDelay = 5;
 			}
 		};
@@ -5195,7 +5195,7 @@ const addCampfireHam = (x: number, y: number) => {
 				exploding = 9999;
 				exploded = 0.4;
 				add(postmortem);
-				postmortemtime = 34;
+				postmortemtime = random(34, 50, true);
 			}
 			if (!safe && exploded < 0) {
 				remove(boomarea);

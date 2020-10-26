@@ -6507,7 +6507,7 @@ export const enum landmineExplosionAnim {
 	landmineExplosion1 = 0,
 }
 
-const landmineExplosion1 = [0, 1, 2, 3];
+const landmineExplosion1 = [0, 1, 2, 3, 4];
 
 export const enum landmineAnimation {
 	landexists = 0,
