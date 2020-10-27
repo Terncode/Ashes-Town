@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
@@ -37,10 +37,11 @@ import {
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
 import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles } from '../common/entities';
-import { saySystem } from './chat';
+import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
 import { WallController } from './controllers/wallController';
+import { getLocalizedString } from '../client/clientUtils';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1193,6 +1194,8 @@ function getDrunkennessTime(drunkLevel: number): number {
 
 export function decreasesDrunk(client: IClient, level = 1) {
 	if (level <= 0) return makeSober(client.pony);
+	delete client.drunkDeathIncoming;
+
 	let drunkLevel = getDrunkenness(client);
 	drunkLevel -= level;
 	if (drunkLevel <= 0) {
@@ -1210,14 +1213,25 @@ export function decreasesDrunk(client: IClient, level = 1) {
 	drunkAnimation(client);
 }
 
+
+const notFeelingGood = {
+	text: 'I don\'t feel so good...',
+	textRu: 'Что-то мне нехорошо...',
+};
+
 export function increaseDrunk(client: IClient, level?: number) {
 	if (level === undefined || level <= 0) return makeSober(client.pony);
 	let drunkLevel = getDrunkenness(client);
 	drunkLevel += level;
 	if (drunkLevel >= MAX_DRUNK) {
 		drunkLevel = MAX_DRUNK;
-		killPlayer(client, LeaveReason.AlcoholOverdose);
-		return;
+		if (client.drunkDeathIncoming) {
+			killPlayer(client, LeaveReason.AlcoholOverdose);
+			return;
+		} else {
+			client.drunkDeathIncoming = true;
+			sayTo(client, client.pony, getLocalizedString(client, notFeelingGood), MessageType.Thinking);
+		}
 	}
 
 	setDrunk(client.pony, drunkLevel);

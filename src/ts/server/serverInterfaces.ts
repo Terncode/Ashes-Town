@@ -256,7 +256,9 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 	// effect timeouts
 	drunkTimeout?: number;
+	drunkDeathIncoming?: boolean;
 	mintAltsTimeout?: number;
+	mintAltsDeathIncoming?: boolean;
 
 	death?: {leaveReason: LeaveReason, reason: string, time: number };
 
