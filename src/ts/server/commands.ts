@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
@@ -17,7 +17,7 @@ import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
-	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit, togglePlayerDrunk, eatHeldItem, isDrink, isEatable
+	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit, togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -884,6 +884,13 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				saveRegionCollider(region);
 				saySystem(client, 'saved');
 				// console.log(region.tileIndices);
+			}
+		}),
+		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {
+			if (message.includes('instant')) {
+				killPlayer(client, LeaveReason.None, true);
+			} else {
+				killPlayer(client, LeaveReason.None);
 			}
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {

@@ -493,6 +493,13 @@ export class World {
 			} else if (client.mintAltsTimeout !== undefined) {
 				client.mintAltsTimeout--;
 			}
+			if (client.death !== undefined && client.death.time  <= 0) {
+				client.map = this.getMainMap();
+				this.resetToSpawn(client);
+				this.kick(client, client.death.reason, client.death.leaveReason);
+			} else if (client.death !== undefined) {
+				client.death.time--;
+			}
 
 		}
 		timingEnd();

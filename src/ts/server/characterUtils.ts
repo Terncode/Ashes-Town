@@ -190,6 +190,9 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	if (client.isSwitchingMap)
 		return;
 
+	if (client.death)
+		return;
+
 	if ((Date.now() - client.lastSwap) < SWAP_TIMEOUT) {
 		return;
 	}

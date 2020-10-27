@@ -18,7 +18,7 @@ import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
 	ShopkeeperAnimation, landmineAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
+import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { tileHeight, SECOND, MINUTE } from '../../common/constants';
@@ -5150,8 +5150,7 @@ const addCampfireHam = (x: number, y: number) => {
 			explodingTime = EXPLOSION_DURATION;
 			exploded = false;
 			addExplosionArea().trigger = (_, client) => {
-				world.resetToSpawn(client);
-				world.kick(client, 'Land mine explosion', LeaveReason.LandMine);
+				killPlayer(client, LeaveReason.LandMine, true);
 				if (exploded)
 					return;
 				exploded = true;

@@ -681,6 +681,7 @@ export interface Pony extends Entity {
 	shaking?: number;
 	rotating?: number;
 	vignette?: number;
+	dead?: boolean;
 	blur?: number;
 	unknownEffect? : number;
 
@@ -919,6 +920,7 @@ export interface PonyOptions {
 	rotating?: number;
 	blur?: number;
 	vignette?: number;
+	dead?: boolean;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -960,6 +962,7 @@ export const enum LeaveReason {
 	None,
 	Swearing,
 	LandMine,
+	AlcoholOverdose,
 }
 
 export interface TileUpdate {

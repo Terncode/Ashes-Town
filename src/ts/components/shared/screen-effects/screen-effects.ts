@@ -212,7 +212,7 @@ export class ScreenEffects implements OnInit, OnDestroy {
 					if (this.player.blur !== undefined) {
 						effects.push(`url(#${this.blurID})`);
 					}
-					if (this.player.vignette !== undefined) {
+					if (this.player.vignette !== undefined || this.player.dead === true  ) {
 						effects.push(`url(#${this.vignetteID})`);
 					}
 					this.game.canvas.style.filter = effects.join(' ');
@@ -400,16 +400,17 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	}
 
 	updateVignette(delta: number) {
-		if (!this.player || this.player.vignette === undefined) {
+		if (!this.player || (this.player.vignette === undefined && this.player.dead !== true)) {
 			this.specularConstant = this.MAX_SPECULAR_CONSTANT;
 			return;
 		}
 		if (this.game.canvas) {
 			const { height, width } = this.game.canvas;
 			const maxVignette = 10;
-			const percentage = this.player.vignette / maxVignette;
+			const vignetteLevel = this.player.vignette ? this.player.vignette : maxVignette;
+			const percentage = vignetteLevel / maxVignette;
 			const specularConstant = this.MAX_SPECULAR_CONSTANT - (this.MAX_SPECULAR_CONSTANT * percentage);
-			const multiplayer = delta * 0.05;
+			const multiplayer = this.player.dead ? delta * 0.25 : delta * 0.05;
 
 			if (Math.floor(this.specularConstant) !== Math.floor(specularConstant)) {
 				if (this.specularConstant > specularConstant) {

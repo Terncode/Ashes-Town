@@ -20,7 +20,7 @@ import {
 import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation } from '../../common/entities';
-import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
+import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
 import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
@@ -204,8 +204,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			explodingTime = EXPLOSION_DURATION;
 			exploded = false;
 			addExplosionArea().trigger = (_, client) => {
-				world.resetToSpawn(client);
-				world.kick(client, 'Land mine explosion', LeaveReason.LandMine);
+				killPlayer(client, LeaveReason.LandMine, true);
 				if (exploded)
 					return;
 				exploded = true;

@@ -2,7 +2,7 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
@@ -257,6 +257,8 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// effect timeouts
 	drunkTimeout?: number;
 	mintAltsTimeout?: number;
+
+	death?: {leaveReason: LeaveReason, reason: string, time: number };
 
 	mapUndo?: MapUndo;
 }

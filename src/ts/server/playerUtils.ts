@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
@@ -1216,6 +1216,8 @@ export function increaseDrunk(client: IClient, level?: number) {
 	drunkLevel += level;
 	if (drunkLevel >= MAX_DRUNK) {
 		drunkLevel = MAX_DRUNK;
+		killPlayer(client, LeaveReason.AlcoholOverdose);
+		return;
 	}
 
 	setDrunk(client.pony, drunkLevel);
@@ -1692,4 +1694,31 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	// 	return PARTY_MAP_ISLAND_LIMITS;
 	// }
 	return undefined;
+}
+
+export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false) {
+	if (client.death) {
+		return;
+	}
+	if (!instant) {
+		updateEntityOptions(client.pony, { dead : true });
+	}
+	makeSober(client.pony);
+	removeMintAltEffect(client);
+
+	let leaveReasonString = 'killed';
+	switch (leaveReason) {
+		case LeaveReason.LandMine:
+			leaveReasonString = 'Stepped on landmine';
+			break;
+		case LeaveReason.AlcoholOverdose:
+			leaveReasonString = 'Alcohol overdose';
+			break;
+	}
+
+	client.death = {
+		leaveReason,
+		reason: leaveReasonString,
+		time: instant ? 1 : 5,
+	};
 }
