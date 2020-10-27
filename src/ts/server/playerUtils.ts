@@ -982,7 +982,7 @@ export function openGift(client: IClient) {
 			toyType = sample(toyTypes)!;
 		} while (toyType === options.toy);
 
-		sendAction(client.pony, Action.HoldPoof);
+		sendAction(client.pony, Action.PresentPoof);
 		unholdItem(client.pony);
 		setTimeout(() => holdToy(client.pony, toyType), 200);
 

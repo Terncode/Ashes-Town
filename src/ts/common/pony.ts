@@ -31,7 +31,7 @@ import {
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
 import {
-	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation
+	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation, presentOpenAnimation
 } from '../client/spriteAnimations';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile } from './worldMap';
@@ -467,6 +467,9 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 				break;
 			case DoAction.HoldPoof:
 				playAnimation(pony.holdPoofEffect, holdPoofAnimation);
+				break;
+			case DoAction.PresentPoof:
+				playAnimation(pony.holdPoofEffect, presentOpenAnimation);
 				break;
 			case DoAction.ConfettiShoot:
 				playAnimation(pony.confettiShootEffect, confettiShootAnimation);

@@ -20,6 +20,9 @@ export const drunkAnimation = createSpriteAnimation(sprites.emote_drunk, 12, 18,
 sprites.emote_sneeze.frames.unshift(sprites.emptySprite, sprites.emptySprite);
 export const sneezeAnimation = createSpriteAnimation(sprites.emote_sneeze, 8, 0, 4, 0, false);
 
+sprites.present_poof.frames.push(sprites.emptySprite);
+export const presentOpenAnimation = createSpriteAnimation(sprites.present_poof, 12, 0, 4, 0, false);
+
 sprites.hold_poof.frames.push(sprites.emptySprite);
 export const holdPoofAnimation = createSpriteAnimation(sprites.hold_poof, 12, 0, 4, 0, false);
 

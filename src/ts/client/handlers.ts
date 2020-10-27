@@ -460,6 +460,9 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 			case Action.HoldPoof:
 				doPonyAction(pony, DoAction.HoldPoof);
 				break;
+			case Action.PresentPoof:
+				doPonyAction(pony, DoAction.PresentPoof);
+				break;
 			case Action.ConfettiShoot:
 				doPonyAction(pony, DoAction.ConfettiShoot);
 				break;

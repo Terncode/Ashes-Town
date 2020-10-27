@@ -621,6 +621,7 @@ export const enum DoAction {
 	Boop,
 	Swing,
 	HoldPoof,
+	PresentPoof,
 	Kiss,
 	ConfettiShoot,
 }
@@ -1315,6 +1316,7 @@ export const enum Action {
 	Stand,
 	SwapCharacter,
 	HoldPoof,
+	PresentPoof,
 	ConfettiShoot,
 	Sleep,
 	Drop,
