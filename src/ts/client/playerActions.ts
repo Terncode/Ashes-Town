@@ -284,7 +284,7 @@ export function editorSelectWaypointsPaths(game: PonyTownGame, rect: Rect, ctrl:
 			if (game.editor.selectedPoints.includes(p)) {
 				removeItem(game.editor.selectedPoints, p);
 			} else {
-				pushUniq(game.editor.selectedPoints, p)
+				pushUniq(game.editor.selectedPoints, p);
 			}
 		});
 	} else {

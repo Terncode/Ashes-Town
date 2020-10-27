@@ -175,7 +175,7 @@ const declarations = [
 		// ScrollingModule,
 	],
 	declarations: declarations,
-	exports: [declarations, DragDropModule,]
+	exports: [declarations, DragDropModule]
 })
 export class SharedModule {
 }

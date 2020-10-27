@@ -421,26 +421,26 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 	}
 };
 
-	export const antennae = (x: number, y: number, sputnik:boolean, tall:boolean, world: World, map: ServerMap)  => {
+	export const antennae = (x: number, y: number, sputnik: boolean, tall: boolean, world: World, map: ServerMap)  => {
 		function add(entity: ServerEntity) {
 			return world.addEntity(entity, map);
 		}
-	
+
 		function up(x: number, y: number) {
-		add(entities.antennaeBase(x, y));
-		add(entities.antennaePart1(x, y));
-		add(entities.antennaePart2(x, y));
-		add(entities.antennaePart3(x, y));
-		add(entities.antennaePart4(x, y));
-		add(entities.antennaePart5(x, y));
-		add(entities.antennaePart6(x, y));
-		if(tall) {
-			add(entities.antennaePart7(x, y));
-			add(entities.antennaePart8(x, y));
-			add(entities.antennaeTopTall(x, y));
-		} else {
-			add(entities.antennaeTop(x, y));
-		};
+			add(entities.antennaeBase(x, y));
+			add(entities.antennaePart1(x, y));
+			add(entities.antennaePart2(x, y));
+			add(entities.antennaePart3(x, y));
+			add(entities.antennaePart4(x, y));
+			add(entities.antennaePart5(x, y));
+			add(entities.antennaePart6(x, y));
+			if (tall) {
+				add(entities.antennaePart7(x, y));
+				add(entities.antennaePart8(x, y));
+				add(entities.antennaeTopTall(x, y));
+			} else {
+				add(entities.antennaeTop(x, y));
+			}
 		}
 		function upS(x: number, y: number) {
 			add(entities.antennaeBaseShad(x, y));
@@ -450,14 +450,14 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 			add(entities.antennaePart4Shad(x, y));
 			add(entities.antennaePart5Shad(x, y));
 			add(entities.antennaePart6Shad(x, y));
-			if(tall) {
-			add(entities.antennaePart7Shad(x, y));
-			add(entities.antennaePart8Shad(x, y));
-			add(entities.antennaeTopTallShad(x, y));
+			if (tall) {
+				add(entities.antennaePart7Shad(x, y));
+				add(entities.antennaePart8Shad(x, y));
+				add(entities.antennaeTopTallShad(x, y));
 			} else {
-			add(entities.antennaeTopShad(x, y));
-			};
+				add(entities.antennaeTopShad(x, y));
 			}
+		}
 		up(x, y);
 		upS(x, y - 1.3);
 		up(x, y - 1.3);
@@ -467,11 +467,11 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 		add(entities.collider2x2nofly(x - 1.125, y - 1.5));
 		add(entities.collider1x2nofly(x + 0.375, y - 1.5));
 
-		if(sputnik) {
+		if (sputnik) {
 			add(entities.antennaeSputnik(x, y));
 		}
 
-		if(tall) {
+		if (tall) {
 			add(entities.antennaeSideTall(x, y));
 			add(entities.antennaeSideTall(x + 1.25, y));
 		} else {
