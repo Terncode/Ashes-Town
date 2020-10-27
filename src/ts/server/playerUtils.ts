@@ -1277,7 +1277,23 @@ const MINT_ALTS_MIN_TIME = 400; // 20 seconds
 const MINT_ALTS_MAX_TIME = 600; // 40 seconds
 
 const eatableType = [
+	entities.pizzaHeld0.type,
+	entities.pizzaHeld1.type,
+	entities.pizzaHeld2.type,
+	entities.pizzaHeld3.type,
 	entities.candy1.type,
+	entities.candyCane1.type,
+	entities.candyCane2.type,
+	entities.carrotHeld.type,
+	entities.apple.type,
+	entities.apple2.type,
+	entities.appleGreen.type,
+	entities.appleGreen2.type,
+	entities.lime.type,
+	entities.lemon.type,
+	entities.chicken1held.type,
+	entities.muffin1.type,
+	entities.mre1.type,
 ];
 
 export function isEatable(type: number|undefined) {
