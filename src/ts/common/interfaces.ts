@@ -963,6 +963,7 @@ export const enum LeaveReason {
 	Swearing,
 	LandMine,
 	AlcoholOverdose,
+	MintAltsOverdose,
 }
 
 export interface TileUpdate {

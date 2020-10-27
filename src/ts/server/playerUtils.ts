@@ -1305,14 +1305,30 @@ export function eatHeldItem(client: IClient) {
 }
 
 export function addMintAltEffect(client: IClient) {
-	updateEntityOptions(client.pony, { mintAlts : 1 });
-
+	const MAX_MINT_ALTS_LEVEL = 3;
+	let mintAlts = client.pony.options ? client.pony.options.mintAlts || 0 : 0;
+	mintAlts++;
+	if (mintAlts > MAX_MINT_ALTS_LEVEL) {
+		if (client.mintAltsDeathIncoming) {
+			killPlayer(client, LeaveReason.MintAltsOverdose);
+			return;
+		} else {
+			client.mintAltsDeathIncoming = true;
+			sayTo(client, client.pony, getLocalizedString(client, notFeelingGood), MessageType.Thinking);
+		}
+		mintAlts = MAX_MINT_ALTS_LEVEL;
+	}
+	updateEntityOptions(client.pony, { mintAlts });
 	client.mintAltsTimeout = random(MINT_ALTS_MIN_TIME, MINT_ALTS_MAX_TIME);
 }
 
 export function removeMintAltEffect(client: IClient) {
 	const pony = client.pony;
 	const options = client.pony.options || {};
+	if (client.mintAltsDeathIncoming) {
+		delete client.mintAltsDeathIncoming;
+	}
+
 	if (options.mintAlts) {
 		updateEntityOptions(pony, { mintAlts: 0 });
 	}

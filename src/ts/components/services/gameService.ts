@@ -187,6 +187,8 @@ export class GameService {
 			this.leftMessage = 'You died from stepping on a landmine. Watch your step next time.';
 		} else if (reason === LeaveReason.AlcoholOverdose) {
 			this.leftMessage = 'You had a bit too much fun with alcohol. You died because of alcohol overdose';
+		} else if (reason === LeaveReason.MintAltsOverdose) {
+			this.leftMessage = 'You died from mint alts overdose. ';
 		} else {
 			this.leftMessage = undefined;
 		}
