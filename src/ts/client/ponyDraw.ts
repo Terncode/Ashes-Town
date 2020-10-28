@@ -621,7 +621,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	const maskType = info.masks ? info.masks.type : -1;
 	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
-	const hoodieMask = maskType === 17 || 19;
+	const hoodieMask = maskType === 17;
 	const useOtherDrawMethod = hasGun || hoodieMask;
 
 	if (!useOtherDrawMethod) {
