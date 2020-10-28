@@ -4015,11 +4015,9 @@ export const edibles = [
 	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
 	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
 	{ type: lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
-	{ type: water1.type, text: 'Water', textMobile: 'Bottled water' },
 	{ type: sgushenka.type, text: 'Condensed Milk', textMobile: 'Condensed Milk' },
 	{ type: mre1.type, text: 'MRE', textMobile: 'MRE' },
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },
-	{ type: candy1.type, text: 'Mint-als', textMobile: 'Mint-als' },
 ];
 
 export const alcohol = [
