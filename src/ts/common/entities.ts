@@ -1755,6 +1755,8 @@ export const interiorWalls2 = createWalls('wall-interior2', sprites.wall_interio
 export const woodboardWalls = createWalls('wall-woodboards1', sprites.wall_woodboards1_full, sprites.wall_woodboards1_half, WallType.Woodboard);
 export const woodboard2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half, WallType.Woodboard2);
 export const stableWalls = createWalls('wall-stable', sprites.wall_stable_full, sprites.wall_stable_half, WallType.Stable);
+export const interiorWalls3 = createWalls('wall-interior3', sprites.wall_interior3_full, sprites.wall_interior3_half, WallType.Interior3);
+
 
 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));

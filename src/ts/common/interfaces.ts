@@ -1044,6 +1044,7 @@ export const enum WallType {
 	Woodboard = 7,
 	Woodboard2 = 8,
 	Stable = 9,
+	Interior3 = 10,
 }
 
 export const enum TileType {
