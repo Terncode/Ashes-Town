@@ -4187,18 +4187,18 @@ const sewerPipeVCollider = mixColliders(
 	collider(16, 12, 4, 44),
 );
 
-export const sewerPipeAlt1aW = doodad(n('sewerPipeAlt1aW'), sprites.sewersyellow_alt1a, 23, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
-export const sewerPipeAlt1cW = doodad(n('sewerPipeAlt1cW'), sprites.sewersyellow_alt1c, 23, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
-export const sewerPipeAlt1bW = doodad(n('sewerPipeAlt1bW'), sprites.sewersyellow_alt1b, 23, -3, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater),
+export const sewerPipeAlt1aW = doodad(n('sewerPipeAlt1aW'), sprites.sewersyellow_alt1a, 23, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipeAlt1cW = doodad(n('sewerPipeAlt1cW'), sprites.sewersyellow_alt1c, 23, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipeAlt1bW = doodad(n('sewerPipeAlt1bW'), sprites.sewersyellow_alt1b, 23, -3, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
 	mixColliders(
 		collider(-20, -7, 36, 10),
 		collider(-20, 13, 36, 10),
 	));
 
-export const sewerPipeAlt2aW = doodad(n('sewerPipeAlt2aW'), sprites.sewersyellow_alt2a, 19, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
-export const sewerPipeAlt2bW = doodad(n('sewerPipeAlt2bW'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
-export const sewerPipeAlt2bWnocol = doodad(n('sewerPipeAlt2bWnocol'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
-export const sewerPipeAlt2cW = doodad(n('sewerPipeAlt2cW'), sprites.sewersyellow_alt2c, 15, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), sewerPipeVCollider);
+export const sewerPipeAlt2aW = doodad(n('sewerPipeAlt2aW'), sprites.sewersyellow_alt2a, 19, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
+export const sewerPipeAlt2bW = doodad(n('sewerPipeAlt2bW'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
+export const sewerPipeAlt2bWnocol = doodad(n('sewerPipeAlt2bWnocol'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipeAlt2cW = doodad(n('sewerPipeAlt2cW'), sprites.sewersyellow_alt2c, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
 
 export const sewerPipeAlt1cShadow = registerMix(n('sewerPipeAlt1cShadow'),
 	mixDrawShadow(sprites.sewersyellow_alt1cShadow, 0, -4));
@@ -4232,25 +4232,22 @@ export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprite
 		collider(-32, 0, 64, 10, true),
 		collider(-32, 30, 64, 10, true),
 	),
-	mixFlags(EntityFlags.StaticY),
-	mixFlags(EntityFlags.WalkableWater));
+	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 32, 0, 0,
 	mixColliders(
-		collider(-34, 0, 1, 64, true),
-		collider(6, 0, 1, 64, true),
+		collider(-50, 0, 16, 64, true),
+		collider(6, 0, 16, 64, true),
 	),
-	mixFlags(EntityFlags.StaticY),
-	mixFlags(EntityFlags.WalkableWater));
+	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const sewersBridgeVerticalShorter = doodad(n('sewersBridgeVerticalShorter'), sprites.sewersbridge_2shorter, 32, 0, 0,
 	mixColliders(
-		collider(-34, 0, 1, 30, true),
-		collider(6, 0, 1, 30, true),
+		collider(-50, 0, 16, 30, true),
+		collider(6, 0, 16, 30, true),
 	),
 	mixBounds(-32, -1, 38, 32),
-	mixFlags(EntityFlags.StaticY),
-	mixFlags(EntityFlags.WalkableWater));
+	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 0, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
@@ -4262,9 +4259,10 @@ export const sewersVoidThin = registerMix(n('sewersVoidThin'),
 	mixDraw(sprites.sewersother_voidthin, 0, 72),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 31, 35, 0, mixFlags(EntityFlags.StaticY));
-export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 35, 0, mixFlags(EntityFlags.StaticY));
-export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 35, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewers_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
 export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash2, 17, 0, 0);
@@ -4589,6 +4587,8 @@ export const collider2x4nofly = registerMix(n('collider-2x4nofly'), mixColliderR
 export const collider1x4nofly = registerMix(n('collider-1x4nofly'), mixColliderRect(0, 0, 1 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 4 * tileHeight));
 export const collider1x3nofly = registerMix(n('collider-1x3nofly'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight));
 export const collider2x3nofly = registerMix(n('collider-2x3nofly'), mixColliderRect(0, 0, 2 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight));
+export const collider105x1nofly = registerMix(n('collider-105x1nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight));
+export const collider105x2nofly = registerMix(n('collider-105x2nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight));
 export const collider105x3nofly = registerMix(n('collider-105x3nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight));
 export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, -1, 2 * tileWidth, 7, true, true), mixFlags(EntityFlags.StaticY));
 export const collider1x1nofly = registerMix(n('collider-1x1nofly'), mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight));
@@ -6158,8 +6158,8 @@ export const wallhole1 = doodad(n('wallhole1'), sprites.mainmapHouses3_wallhole1
 export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2, 0, 33, 0, mixOrder(1));
 
 export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, 40, 0, mixFlags(EntityFlags.StaticY));
-export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY));
-export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY));
+export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0);
 export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
 export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);
