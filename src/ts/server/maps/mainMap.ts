@@ -1293,7 +1293,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
 	map.spawns.set('cave', rect(76, 29.5, 2, 1));
-	map.spawns.set('house', rect(131, 16, 2, 1));
+	map.spawns.set('house', rect(131, 16.5, 2, 0.75));
 	map.spawns.set('mischouseinterior2exit', rect(146.5, 140, 2, 1));
 	map.spawns.set('mischouseinterior3exit', rect(87, 145, 1, 1));
 
