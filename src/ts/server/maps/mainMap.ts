@@ -5086,7 +5086,7 @@ const addCampfireHam = (x: number, y: number) => {
 		const EXPLOSION_DURATION = 1;
 		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
 		const PRESENCE_ASH = 20;
-		const RESPAWN_TIME = random(34, 45);
+		const getRespawnTime = () => random(34, 45);
 
 		let activated = false;
 		let detonating = false;
@@ -5156,7 +5156,7 @@ const addCampfireHam = (x: number, y: number) => {
 				exploded = true;
 				setEntityAnimation(landmine, landmineAnimation.landgone);
 				respawning = true;
-				respawningTime = RESPAWN_TIME;
+				respawningTime = getRespawnTime();
 				if (!ash) {
 					ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 					ashTime = PRESENCE_ASH;
