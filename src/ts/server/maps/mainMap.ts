@@ -5085,8 +5085,8 @@ const addCampfireHam = (x: number, y: number) => {
 		const DETONATION_TIME = 2;
 		const EXPLOSION_DURATION = 1;
 		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
-		const PRESENCE_POST_MORTEM = 20;
-		const RESPAWN_TIME = 35;
+		const PRESENCE_ASH = 20;
+		const RESPAWN_TIME = random(34, 45);
 
 		let activated = false;
 		let detonating = false;
@@ -5102,8 +5102,8 @@ const addCampfireHam = (x: number, y: number) => {
 		let explosionEntity: ServerEntity | undefined;
 		let explosionEntityTime = 0;
 
-		let postMortem: ServerEntity | undefined;
-		let postMortemTime = 0;
+		let ash: ServerEntity | undefined;
+		let ashTime = 0;
 		const landmine = add(entities.landmineAnimated(x, y));
 		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y + 0.125);
 		let triggerOnMap = false;
@@ -5157,9 +5157,9 @@ const addCampfireHam = (x: number, y: number) => {
 				setEntityAnimation(landmine, landmineAnimation.landgone);
 				respawning = true;
 				respawningTime = RESPAWN_TIME;
-				if (!postMortem) {
-					postMortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
-					postMortemTime = PRESENCE_POST_MORTEM;
+				if (!ash) {
+					ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
+					ashTime = PRESENCE_ASH;
 				}
 				if (!explosionEntity) {
 					explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
@@ -5210,12 +5210,12 @@ const addCampfireHam = (x: number, y: number) => {
 					explosionEntityTime = 0;
 				}
 			}
-			if (postMortem) {
-				postMortemTime -= delta;
-				if (postMortemTime < 0) {
-					remove(postMortem);
-					postMortem = undefined;
-					postMortemTime = 0;
+			if (ash) {
+				ashTime -= delta;
+				if (ashTime < 0) {
+					remove(ash);
+					ash = undefined;
+					ashTime = 0;
 				}
 			}
 		};

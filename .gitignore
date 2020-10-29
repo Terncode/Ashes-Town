@@ -23,3 +23,14 @@ node_modules/
 src/ts/server/oauth.ts
 *.sh
 src/ts/generated/sprites.ts
+/views/index.pug
+assets-source/objects/testlands/tiletransp1.psd
+assets-source/objects/testlands/tiletransp10.psd
+assets-source/objects/testlands/tiletransp2.psd
+assets-source/objects/testlands/tiletransp3.psd
+assets-source/objects/testlands/tiletransp4.psd
+assets-source/objects/testlands/tiletransp5.psd
+assets-source/objects/testlands/tiletransp6.psd
+assets-source/objects/testlands/tiletransp7.psd
+assets-source/objects/testlands/tiletransp8.psd
+assets-source/objects/testlands/tiletransp9.psd
