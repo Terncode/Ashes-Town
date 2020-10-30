@@ -1,3 +1,12 @@
+#### v1.17.2
+- Added more edible items
+- Added ability to die from overdosing on mintals and alcohol
+- Improved eating and drinking effects
+- Updated sewers
+- Updated play warning message
+- Fixed some issues with landmines
+- Removed water and mintals from "switch edibles to hold" action
+
 #### v1.17.1
 - Halloween is here!
 - Added fog weather for Halloween
