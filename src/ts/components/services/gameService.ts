@@ -188,7 +188,7 @@ export class GameService {
 		} else if (reason === LeaveReason.AlcoholOverdose) {
 			this.leftMessage = 'You had a bit too much fun with alcohol. You died because of alcohol overdose';
 		} else if (reason === LeaveReason.MintAltsOverdose) {
-			this.leftMessage = 'You died from mint alts overdose. ';
+			this.leftMessage = 'You died from Mint-als overdose. ';
 		} else {
 			this.leftMessage = undefined;
 		}
