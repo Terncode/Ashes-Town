@@ -184,9 +184,9 @@ export class GameService {
 			this.leftMessage = 'Kicked for swearing or inappropriate language';
 			this.locked = true;
 		} else if (reason === LeaveReason.LandMine) {
-			this.leftMessage = 'You died from stepping on a landmine. Watch your step next time.';
+			this.leftMessage = 'You died from stepping on a landmine! Watch your step next time.';
 		} else if (reason === LeaveReason.AlcoholOverdose) {
-			this.leftMessage = 'You had a bit too much fun with alcohol. You died because of alcohol overdose';
+			this.leftMessage = 'You died from drinking way more than necessary!';
 		} else if (reason === LeaveReason.MintAlsOverdose) {
 			this.leftMessage = 'You died from a Mint-als overdose!';
 		} else {
