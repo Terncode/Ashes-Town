@@ -4308,8 +4308,8 @@ const addCampfireHam = (x: number, y: number) => {
 		point(108.16, 37.75),
 		point(108.66, 40.25),
 		point(108.53, 41.63),
-		point(107.59, 42.67),
-		point(101.5, 44.5),
+		point(105, 42.67),
+		point(103, 45.25),
 		point(94.5, 49.5),
 		point(95.75, 54),
 		point(104.75, 55.75),
@@ -5057,7 +5057,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.radio1tall(5.09375, 102.0417));
 	add(entities.ammobox2(4.8125, 106.5));
 
-	add(entities.cage1(100.125, 43.5));
+	add(entities.cageBroken3(100.125, 43.5));
 	//add(entities.skull1left(100.09375, 43.875));
 	add(entities.skull4(103.875, 46.5));
 	//add(entities.cruxi2(102.34375, 45.375));
