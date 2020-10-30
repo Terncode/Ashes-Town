@@ -1043,6 +1043,7 @@ add(entities.sewerUnderwallSmall3(47, 77.67));
 	add(entities.collider4x4nofly(43.375, 70.875));
 	add(entities.collider4x4nofly(41.09375, 69));
 	add(entities.collider1x1nofly(45.0625, 70));
+	add(entities.collider3x1nofly(43.59375, 76.125));
 
 	if (BETA) {
 		const bubbletest = (x: number, y: number) => {
