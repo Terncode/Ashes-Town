@@ -68,18 +68,18 @@
 
 .form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'EN'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
-	| By playing on this server you confirm that you take no issue with seeing adult topics, excessive gore, or drugs.
-	| This game is recommended for those who are 16 years of age or older and those who are not easily triggered.
+	| By playing on this server you confirm that you take no issue with seeing adult topics, intense violence, or drugs.
+	| This game is recommended for those who are 17 years of age or older and those who are not easily triggered.
 
 .form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'RU'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
-	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых, чрезмерной крови или наркотиков.
-	| Эта игра рекомендуется для тех, кому 16 лет и старше, а также тем, у кого не легко срабатывают.
+	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых, чрезмерного насилия или наркотиков.
+	| Эта игра рекомендуется для тех, кому исполнилось 17 лет и более, а также тех, кого не задевают болезненные темы.
 
 .form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 &&server?.alert === 'ES'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| Al jugar en este servidor, confirma que no tiene problemas para ver temas para adultos, sangre excesiva o drogas.
-	| Este juego se recomienda para jugadores mayores de 16 años o más y para aquellos que no se enojan fácilmente.
+	| Este juego se recomienda para jugadores mayores de 17 años o más y para aquellos que no se enojan fácilmente.
 
 .form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'test'")
 	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
