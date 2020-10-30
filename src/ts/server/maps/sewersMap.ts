@@ -950,31 +950,31 @@ add(entities.collider105x2nofly(52.34375, 46));
 add(entities.collider105x2nofly(52.4375, 51.875)); 
 
 add(entities.sewersWallCornerLeft(39.3125, 73));
-add(entities.sewersWall2(39.3125, 73));
+add(entities.sewersWall1(39.3125, 73));
 add(entities.sewersWallCornerRight(42, 73));
 add(entities.sewersCorner4(40.9375, 68.75));
 addSewerWall(40.84375, 69.25, 5, false);
 add(entities.sewersCorner3(46.3125, 68.75));
 addSewerWall(46.40625, 69.25, 2, false);
 add(entities.sewersWall2(42.25, 68.75));
-add(entities.sewersWall2(44.875, 68.75));
+add(entities.sewersWall1(44.875, 68.75));
 add(entities.sewersWallCornerRight(47.5625, 68.75));
 add(entities.sewersCorner2(46.5, 70.75));
 add(entities.sewersWallCornerLeft(47.8125, 71));
 add(entities.sewersWall2(47.8125, 71));
-add(entities.sewersWall2(50.4375, 71));
+add(entities.sewersWall1(50.4375, 71));
 add(entities.sewersWall2(53.0625, 71));
 add(entities.sewersWallCornerRight(55.75, 71));
 add(entities.sewersCorner3(54.5, 71));
 addSewerWall(54.59375, 71.5, 2, false);
 add(entities.sewersWallCornerLeft(42.25, 68.75));
 add(entities.sewersWallCornerLeft(56, 73));
-add(entities.sewersWall2 (56, 73));
-add(entities.sewersWall2 (58.625, 73));
-add(entities.sewersWall2 (61.25, 73));
-add(entities.sewersWall2 (63.875, 73));
-add(entities.sewersWall2 (66.5, 73));
-add(entities.sewersWall2 (68.5625, 73));
+add(entities.sewersWall2(56, 73));
+add(entities.sewersWall1(58.625, 73));
+add(entities.sewersWall2(61.25, 73));
+add(entities.sewersWall2(63.875, 73));
+add(entities.sewersWall1(66.5, 73));
+add(entities.sewersWall1(68.5625, 73));
 add(entities.sewersWallCornerRight(71.25, 73));
 add(entities.sewersWallCornerRight(71.25, 73));
 //under
@@ -1008,7 +1008,7 @@ add(entities.sewerUnderwallSmall3(47, 77.67));
 	add(entities.collider1x1nofly(42.40625, 77));
 	add(entities.collider1x1nofly(42.625, 76));
 	add(entities.collider1x2nofly(46.40625, 76));
-	add(entities.collider1x2nofly(46.71875, 76));
+
 	add(entities.collider4x1nofly(50.21875, 72.125));
 	add(entities.collider3x1nofly(47.375, 72.125));
 	add(entities.collider1x2nofly(46.40625, 72.875));
@@ -1017,7 +1017,6 @@ add(entities.sewerUnderwallSmall3(47, 77.67));
 
 	add(entities.collider1x2nofly(42.6875, 76.25));
 	add(entities.collider1x2nofly(46.40625, 77.67));
-	add(entities.collider1x2nofly(46.71875, 77.67));
 
 	add(entities.sewersLadder3(49.8125, 79.5));
 	add(entities.ladderInteractible(49.40625, 77.75)).trigger = (_, client) => teleportTo(client, 49.375, 80);
@@ -1043,7 +1042,6 @@ add(entities.sewerUnderwallSmall3(47, 77.67));
 	add(entities.collider4x4nofly(43.375, 70.875));
 	add(entities.collider4x4nofly(41.09375, 69));
 	add(entities.collider1x1nofly(45.0625, 70));
-	add(entities.collider3x1nofly(43.59375, 76.125));
 
 	if (BETA) {
 		const bubbletest = (x: number, y: number) => {
