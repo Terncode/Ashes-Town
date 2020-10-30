@@ -442,7 +442,7 @@ export interface CharacterState {
 	flags?: CharacterStateFlags;
 	hold?: string;
 	drunk?: number;
-	mintAlts?: number;
+	mintAls?: number;
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {

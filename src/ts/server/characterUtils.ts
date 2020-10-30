@@ -94,8 +94,8 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options.drunk = state.drunk;
 	}
 
-	if (state.mintAlts) {
-		pony.options.mintAlts = state.mintAlts;
+	if (state.mintAls) {
+		pony.options.mintAls = state.mintAls;
 	}
 
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
@@ -226,8 +226,8 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		options.drunk = undefined;
 	}
 
-	if (!options.mintAlts) {
-		options.mintAlts = undefined;
+	if (!options.mintAls) {
+		options.mintAls = undefined;
 	}
 
 	options.expr = encodeExpression(undefined);
@@ -242,7 +242,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	} else {
 		setDrunkAndState(client, options.drunk || 0);
 	}
-	if (options.mintAlts) {
+	if (options.mintAls) {
 		addMintAltEffect(client);
 	}
 

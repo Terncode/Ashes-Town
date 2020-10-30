@@ -243,13 +243,13 @@ export class ScreenEffects implements OnInit, OnDestroy {
 		}
 		if (this.game.player) {
 			const player = this.game.player;
-			if (!player.ghosting && !player.rotating && player.mintAlts) {
+			if (!player.ghosting && !player.rotating && player.mintAls) {
 				player.ghosting = 3;
 				player.rotating = 3;
-			} else if (player.mintAlts === 0 && player.ghosting === 3 && player.rotating === 3) {
+			} else if (player.mintAls === 0 && player.ghosting === 3 && player.rotating === 3) {
 				player.ghosting = 0;
 				player.rotating = 0;
-			} else if (player.mintAlts === undefined) {
+			} else if (player.mintAls === undefined) {
 				player.ghosting = undefined;
 				player.rotating = undefined;
 			}

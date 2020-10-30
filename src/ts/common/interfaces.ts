@@ -676,7 +676,7 @@ export interface Pony extends Entity {
 	lastBoopSplash: number;
 
 	drunk?: number;
-	mintAlts?: number;
+	mintAls?: number;
 
 	ghosting?: number;
 	shaking?: number;
@@ -914,7 +914,7 @@ export interface PonyOptions {
 	toy?: number;
 	//effect
 	drunk?: number;
-	mintAlts?: number;
+	mintAls?: number;
 
 	ghosting?: number;
 	shaking?: number;
@@ -964,7 +964,7 @@ export const enum LeaveReason {
 	Swearing,
 	LandMine,
 	AlcoholOverdose,
-	MintAltsOverdose,
+	MintAlsOverdose,
 }
 
 export interface TileUpdate {

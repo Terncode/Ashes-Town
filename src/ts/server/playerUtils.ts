@@ -268,8 +268,8 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		state.drunk = options.drunk;
 	}
 
-	if (options.mintAlts) {
-		state.mintAlts = options.mintAlts;
+	if (options.mintAls) {
+		state.mintAls = options.mintAls;
 	}
 
 	return state;
@@ -1273,8 +1273,8 @@ export function applyDrunkExpression(client: IClient) {
 }
 
 
-const MINT_ALTS_MIN_TIME = 400; // 20 seconds
-const MINT_ALTS_MAX_TIME = 600; // 40 seconds
+const MINT_ALS_MIN_TIME = 400; // 20 seconds
+const MINT_ALS_MAX_TIME = 600; // 40 seconds
 
 const eatableType = [
 	entities.pizzaHeld0.type,
@@ -1321,32 +1321,32 @@ export function eatHeldItem(client: IClient) {
 }
 
 export function addMintAltEffect(client: IClient) {
-	const MAX_MINT_ALTS_LEVEL = 3;
-	let mintAlts = client.pony.options ? client.pony.options.mintAlts || 0 : 0;
-	mintAlts++;
-	if (mintAlts > MAX_MINT_ALTS_LEVEL) {
-		if (client.mintAltsDeathIncoming) {
-			killPlayer(client, LeaveReason.MintAltsOverdose);
+	const MAX_MINT_ALS_LEVEL = 3;
+	let mintAls = client.pony.options ? client.pony.options.mintAls || 0 : 0;
+	mintAls++;
+	if (mintAls > MAX_MINT_ALS_LEVEL) {
+		if (client.mintAlsDeathIncoming) {
+			killPlayer(client, LeaveReason.MintAlsOverdose);
 			return;
 		} else {
-			client.mintAltsDeathIncoming = true;
+			client.mintAlsDeathIncoming = true;
 			sayTo(client, client.pony, getLocalizedString(client, notFeelingGood), MessageType.Thinking);
 		}
-		mintAlts = MAX_MINT_ALTS_LEVEL;
+		mintAls = MAX_MINT_ALS_LEVEL;
 	}
-	updateEntityOptions(client.pony, { mintAlts });
-	client.mintAltsTimeout = random(MINT_ALTS_MIN_TIME, MINT_ALTS_MAX_TIME);
+	updateEntityOptions(client.pony, { mintAls });
+	client.mintAlsTimeout = random(MINT_ALS_MIN_TIME, MINT_ALS_MAX_TIME);
 }
 
 export function removeMintAltEffect(client: IClient) {
 	const pony = client.pony;
 	const options = client.pony.options || {};
-	if (client.mintAltsDeathIncoming) {
-		delete client.mintAltsDeathIncoming;
+	if (client.mintAlsDeathIncoming) {
+		delete client.mintAlsDeathIncoming;
 	}
 
-	if (options.mintAlts) {
-		updateEntityOptions(pony, { mintAlts: 0 });
+	if (options.mintAls) {
+		updateEntityOptions(pony, { mintAls: 0 });
 	}
 }
 

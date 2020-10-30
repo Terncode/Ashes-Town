@@ -488,10 +488,10 @@ export class World {
 			} else if (client.drunkTimeout !== undefined) {
 				client.drunkTimeout--;
 			}
-			if (client.mintAltsTimeout !== undefined && client.mintAltsTimeout  <= 0) {
+			if (client.mintAlsTimeout !== undefined && client.mintAlsTimeout  <= 0) {
 				removeMintAltEffect(client);
-			} else if (client.mintAltsTimeout !== undefined) {
-				client.mintAltsTimeout--;
+			} else if (client.mintAlsTimeout !== undefined) {
+				client.mintAlsTimeout--;
 			}
 			if (client.death !== undefined && client.death.time  <= 0) {
 				client.map = this.getMainMap();
@@ -772,11 +772,11 @@ export class World {
 
 		const options = client.pony.options || {};
 		const drunkLevel = options.drunk || 0;
-		const mintAlts = options.mintAlts || 0;
+		const mintAls = options.mintAls || 0;
 		if (drunkLevel) {
 			setDrunkAndState(client, drunkLevel);
 		}
-		if (mintAlts) {
+		if (mintAls) {
 			addMintAltEffect(client);
 		}
 
