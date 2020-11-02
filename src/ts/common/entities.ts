@@ -588,7 +588,7 @@ export const grapePurple = collectable(n('grape-purple'), sprites.grapes_one, 0,
 export const grapeGreen = collectable(n('grape-green'), sprites.grapes_one, 1, mixPickable(29, 43));
 
 function grapes(name: string, sprite: ColorShadow, palette: number) {
-	return doodad(name, sprite, 5, 15, palette, collectableInteractive, grapesPickable);
+	return doodad(name, sprite, 5, 15, palette, collectableInteractive, grapesPickable, mixFlags(EntityFlags.Usable));
 }
 
 export const grapesPurple = [
