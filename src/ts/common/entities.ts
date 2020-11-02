@@ -1758,7 +1758,6 @@ export const stableWalls = createWalls('wall-stable', sprites.wall_stable_full, 
 export const interiorWalls3 = createWalls('wall-interior3', sprites.wall_interior3_full, sprites.wall_interior3_half, WallType.Interior3);
 
 
-
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
 
 export const rock = doodad(n('rock'), sprites.rock_1, 15, 20, 0,
@@ -4262,7 +4261,7 @@ export const sewersBridgeVerticalShorter = doodad(n('sewersBridgeVerticalShorter
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
-export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));4
+export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const sewersVoid = registerMix(n('sewersVoid'),
 	mixDraw(sprites.tile_none, 0, 90),
 	mixFlags(EntityFlags.StaticY));
