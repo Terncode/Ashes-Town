@@ -17,7 +17,7 @@ import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { getEntityNames } from '../../services/model';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
-import { actionsCommon } from '../actions-dragdrop/actions-dragdrop';
+import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
 import { SettingsService } from '../../services/settingsService';
 
 function eyeSprite(e: PonyEye | undefined) {
@@ -79,7 +79,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	private subscription?: Subscription;
 	private actionsToUndo: ButtonActionSlot[][] = [];
 	private expressionLock = true;
-	constructor(private game: PonyTownGame, private transferActions: actionsCommon, private settingsService: SettingsService) {
+	constructor(private game: PonyTownGame, private transferActions: ActionsCommon, private settingsService: SettingsService) {
 		this.updateEmoteAction();
 	}
 	ngOnInit() {

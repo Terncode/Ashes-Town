@@ -9,7 +9,7 @@ import { ACTIONS_LIMIT } from '../../../common/constants';
 import { last } from '../../../common/utils';
 import { faCog } from '../../../client/icons';
 import { CdkDragDrop, CdkDragMove } from '@angular/cdk/drag-drop';
-import { actionsCommon } from '../actions-dragdrop/actions-dragdrop';
+import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
 
 @Component({
 	selector: 'action-bar',
@@ -26,7 +26,7 @@ export class ActionBar {
 	private modalRef?: BsModalRef;
 	private _editable = false;
 	private isWaitingForActionsModal = false;
-	constructor(private game: PonyTownGame, private settings: SettingsService, private modalService: BsModalService, private transferActions: actionsCommon) {
+	constructor(private game: PonyTownGame, private settings: SettingsService, private modalService: BsModalService, private transferActions: ActionsCommon) {
 	}
 	@Input() get editable() {
 		return this._editable;
