@@ -18,7 +18,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { placeInRow, pierBridge, tent2blue} from '../mapBuildings';
+import { placeInRow, pierBridge, tent2blue } from '../mapBuildings';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island1.json'), 'utf8'));
 

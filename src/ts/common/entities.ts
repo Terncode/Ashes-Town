@@ -588,7 +588,7 @@ export const grapePurple = collectable(n('grape-purple'), sprites.grapes_one, 0,
 export const grapeGreen = collectable(n('grape-green'), sprites.grapes_one, 1, mixPickable(29, 43));
 
 function grapes(name: string, sprite: ColorShadow, palette: number) {
-	return doodad(name, sprite, 5, 15, palette, collectableInteractive, grapesPickable);
+	return doodad(name, sprite, 5, 15, palette, collectableInteractive, grapesPickable, mixFlags(EntityFlags.Usable));
 }
 
 export const grapesPurple = [
@@ -1756,7 +1756,6 @@ export const woodboardWalls = createWalls('wall-woodboards1', sprites.wall_woodb
 export const woodboard2Walls = createWalls('wall-woodboards2', sprites.wall_woodboards2_full, sprites.wall_woodboards2_half, WallType.Woodboard2);
 export const stableWalls = createWalls('wall-stable', sprites.wall_stable_full, sprites.wall_stable_half, WallType.Stable);
 export const interiorWalls3 = createWalls('wall-interior3', sprites.wall_interior3_full, sprites.wall_interior3_half, WallType.Interior3);
-
 
 
 const rockMinimap = mixMinimap(0x78716aff, rect(0, 0, 1, 1));
@@ -4262,7 +4261,7 @@ export const sewersBridgeVerticalShorter = doodad(n('sewersBridgeVerticalShorter
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
-export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));4
+export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const sewersVoid = registerMix(n('sewersVoid'),
 	mixDraw(sprites.tile_none, 0, 90),
 	mixFlags(EntityFlags.StaticY));
