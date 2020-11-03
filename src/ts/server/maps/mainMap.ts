@@ -5091,7 +5091,6 @@ const addCampfireHam = (x: number, y: number) => {
 		let activated = false;
 		let detonating = false;
 		let detonationTime = 0;
-		let exploded = false;
 
 		let exploding = false;
 		let explodingTime = 0;
@@ -5117,7 +5116,6 @@ const addCampfireHam = (x: number, y: number) => {
 		};
 		const createLandMineTriggerZone = () => {
 			removeLandMineTrigger();
-			exploded = false;
 			if (!triggerOnMap) {
 				add(trigger);
 				triggerOnMap = true;
@@ -5148,23 +5146,19 @@ const addCampfireHam = (x: number, y: number) => {
 			detonationTime = 0;
 			exploding = true;
 			explodingTime = EXPLOSION_DURATION;
-			exploded = false;
+			setEntityAnimation(landmine, landmineAnimation.landgone);
+			respawning = true;
+			respawningTime = getRespawnTime();
+			if (!ash) {
+				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
+				ashTime = PRESENCE_ASH;
+			}
+			if (!explosionEntity) {
+				explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
+				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
+			}
 			addExplosionArea().trigger = (_, client) => {
 				killPlayer(client, LeaveReason.LandMine, true);
-				if (exploded)
-					return;
-				exploded = true;
-				setEntityAnimation(landmine, landmineAnimation.landgone);
-				respawning = true;
-				respawningTime = getRespawnTime();
-				if (!ash) {
-					ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
-					ashTime = PRESENCE_ASH;
-				}
-				if (!explosionEntity) {
-					explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
-					explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
-				}
 			};
 		};
 		landmine.serverUpdate = delta => {
@@ -5187,10 +5181,6 @@ const addCampfireHam = (x: number, y: number) => {
 					exploding = false;
 					explodingTime = 0;
 					removeExplosionArea();
-					if (!exploded) {
-						setEntityAnimation(landmine, landmineAnimation.landexists);
-						createLandMineTriggerZone();
-					}
 				}
 			}
 			if (respawning) {
