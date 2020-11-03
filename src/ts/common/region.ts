@@ -257,9 +257,6 @@ export function generateRegionWalkableMap<T extends Region | undefined>(region: 
 				const entityX = toScreenX(entity.x - baseX) | 0;
 				const entityY = toScreenY(entity.y - baseY) | 0;
 
-				const b = getAnyBounds(entity);
-				if (!b) continue;
-
 				let value = 0;
 				if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
 					value = 1;
@@ -267,6 +264,61 @@ export function generateRegionWalkableMap<T extends Region | undefined>(region: 
 				if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
 					value = 2;
 				}
+
+				if (!value) continue;
+
+				if (entity.walkable) {
+					for (const w of entity.walkable) {
+						const baseX0 = (entityX + w.x) | 0;
+						const baseY0 = (entityY + w.y) | 0;
+						const baseX1 = (baseX0 + w.w) | 0;
+						const baseY1 = (baseY0 + w.h) | 0;
+
+
+						if (w.exact) {
+							const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
+							const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
+							const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
+							const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
+
+							if (x1 > x0 && y1 > y0) {
+								for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+									const oy = (y * REGION_WIDTH) | 0;
+
+									for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+										regionWaterMap[(x + oy) | 0] |= value;
+									}
+								}
+							}
+						} else {
+							for (const pc of ponyColliders) {
+								const tx0 = (baseX0 + pc.x) | 0;
+								const ty0 = (baseY0 + pc.y) | 0;
+								const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
+								const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
+
+								const x0 = (tx0 < 0 ? 0 : tx0) | 0;
+								const y0 = (ty0 < 0 ? 0 : ty0) | 0;
+								const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
+								const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
+
+								if (x1 > x0 && y1 > y0) {
+									for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+										const oy = (y * REGION_WIDTH) | 0;
+
+										for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+											regionWaterMap[(x + oy) | 0] |= value;
+										}
+									}
+								}
+							}
+						}
+					}
+					continue;
+				}
+
+				const b = getAnyBounds(entity);
+				if (!b) continue;
 
 				const baseX0 = (entityX + b.x) | 0;
 				const baseY0 = (entityY + b.y) | 0;

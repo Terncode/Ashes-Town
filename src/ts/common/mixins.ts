@@ -2,7 +2,7 @@ import { clamp } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
-	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, MixinEntity,
+	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
 	Season, Variant,
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
@@ -106,6 +106,10 @@ export function collider(x: number, y: number, w: number, h: number, tall = true
 	return { x, y, w, h, tall, exact };
 }
 
+export function walkable(x: number, y: number, w: number, h: number, exact = false): Walkable {
+	return { x, y, w, h,  exact };
+}
+
 export const ponyColliders = roundedColliderList(-12, -4, 25, 7, 2);
 export const ponyCollidersBounds = getColliderBounds(ponyColliders);
 
@@ -156,6 +160,43 @@ export function mixColliders(...list: Collider[]): MixinEntity {
 		base.flags |= EntityFlags.CanCollideWith;
 		base.colliders = list;
 		base.collidersBounds = bounds;
+	};
+}
+
+function roundedWalkableList(x: number, y: number, w: number, h: number, stepsCount: number) {
+	const list: Walkable[] = [];
+	const steps = predefinedSteps[stepsCount];
+
+	if (DEVELOPMENT && !steps) {
+		console.error('Invalid step count', steps);
+	}
+
+	for (let i = 0; i < steps.length; i++) {
+		list.push(walkable(x + steps[i], y + i, w - steps[i] * 2, 1));
+	}
+
+	list.push(walkable(x, y + steps.length, w, h - steps.length * 2));
+
+	for (let i = 0; i < steps.length; i++) {
+		const ii = steps.length - (i + 1);
+		list.push(walkable(x + steps[ii], y + h - steps.length + i, w - steps[ii] * 2, 1));
+	}
+
+	return list;
+}
+
+
+export function mixWalkableRect(x: number, y: number, w: number, h: number, exact = false): MixinEntity {
+	return mixWalkable(collider(x, y, w, h, exact));
+}
+
+export function mixWalkableRounded(x: number, y: number, w: number, h: number, stepsCount: number): MixinEntity {
+	return mixWalkable(...roundedWalkableList(x, y, w, h, stepsCount));
+}
+
+export function mixWalkable(...list: Walkable[]): MixinEntity {
+	return base => {
+		base.walkable = list;
 	};
 }
 

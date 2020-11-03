@@ -10,7 +10,7 @@ import {
 	mixDrawSpider, setPaletteManager, AnimatedRenderable,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
-	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixLight, mixLightSprite, mixColliders,
+	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
 	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds } from './mixins';
 import { times, repeat, flatten, hasFlag } from './utils';
@@ -443,9 +443,9 @@ export const clock1 = doodad(n('clock1'), sprites.testing2_clock1, 12, 62, 0, mi
 export const clock2 = doodad(n('clock2'), sprites.testing2_clock2, 12, 62, 0, mixOrder(1));
 
 const cushionPickable = mixPickable(32, 39);
-export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable, mixFlags(EntityFlags.BobbingWater));
-export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable, mixFlags(EntityFlags.BobbingWater));
-export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable, mixFlags(EntityFlags.BobbingWater));
+export const cushion1 = decal(n('cushion-1'), sprites.cushion_1, 0, cushionPickable, mixFlags(EntityFlags.BobbingWater), mixWalkableRounded(-16, 4, 32, 14, 2));
+export const cushion2 = decal(n('cushion-2'), sprites.cushion_1, 1, cushionPickable, mixFlags(EntityFlags.BobbingWater), mixWalkableRounded(-16, 4, 32, 14, 2));
+export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPickable, mixFlags(EntityFlags.BobbingWater), mixWalkableRounded(-16, 4, 32, 14, 2));
 
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 28, 81, 0,
 	mixColliderRect(-32, -14, 66, 15));

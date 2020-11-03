@@ -467,6 +467,14 @@ export interface Collider {
 	blockFlying?: boolean;
 }
 
+export interface Walkable {
+	x: number;
+	y: number;
+	w: number;
+	h: number;
+	exact: boolean;
+}
+
 export const enum InteractAction {
 	None,
 	Toolbox,
@@ -509,6 +517,9 @@ export interface EntityPart {
 	// collisions
 	colliders?: Collider[];
 	collidersBounds?: Rect;
+
+	// walkable map
+	walkable?: Walkable[];
 
 	// cover
 	coverBounds?: Rect;
