@@ -562,6 +562,9 @@ export class PonyTownGame implements Game {
 			});
 			// building tools
 			this.input.onReleased(Key.KEY_Q, () => {
+				if (DEVELOPMENT && this.input.isPressed(Key.CTRL)) {
+					return this.send(server => server.leave());
+				}
 				if (this.player!.hold !== changeTileTool.type) {
 					this.send(server => server.action(Action.SwitchToTileTool));
 					this.showSystemMessage('Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type');
