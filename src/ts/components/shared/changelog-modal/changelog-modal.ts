@@ -17,9 +17,14 @@ export class ChangelogModal implements OnInit, OnDestroy {
 	@ViewChild('image', { static: true }) image!: ElementRef<HTMLDivElement>;
 	constructor(private storageService: StorageService) {}
 	ngOnInit() {
-		const gif = getUrl('images/update.gif');
-		const png = getUrl('images/update.png');
-		this.image.nativeElement.style.background = `url('${gif}'),url('${png}'), #333`;
+		try {
+			const gif = getUrl('images/update.gif');
+			const png = getUrl('images/update.png');
+			this.image.nativeElement.style.background = `url('${gif}'),url('${png}'), #333`;
+		} catch (_) { // Will throw error in production if image is missing
+			this.image.nativeElement.style.display = 'inline';
+		}
+
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
