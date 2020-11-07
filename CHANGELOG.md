@@ -1,6 +1,9 @@
 #### v1.17.3
+- Finished Halloween event
 - Added more edible items
-- Changed landmine mechanic
+- Updated landmine mechanic
+- Improved sewers
+- Improved some sprites
 - Fixed bugs
 
 #### v1.17.2
