@@ -846,14 +846,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	if (isHalloween) {
-		addEntities(entities.tree4(155.18, 100.04, 1));
-		addEntities(entities.tree4(144.97, 96.25, 0));
-		addEntities(entities.pine(157.50, 96.79, 0));
-		add(entities.treeStump1(158.03, 110.12));
-		add(entities.treeStump1(158.75, 112.91));
-		add(entities.treeStump2(157.00, 111.50));
-
-		// caveeyes
+// caveeyes
 
 		const addEyes = (x: number, y: number) => {
 			const entity = add(entities.halo_eyes(x, y));
@@ -1005,37 +998,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addanimatedskeleton(48.47, 38.00);
 		addanimatedskeleton(42, 5.63);
 		addanimatedskeleton(159.1, 120.2);
-
-		add(entities.tombstone3(144.5, 100.5));
-		add(entities.tombstone2(147, 100.5));
-		add(entities.tombstone5(149.5, 100.5));
-		add(entities.tombstone1(144.5, 105.75));
-		add(entities.tombstone4(147, 105.5));
-		add(entities.tombstone3(149.5, 105.5));
-
-		spawnGhoul({
-			points: [
-				point(141.96875, 102.75),
-				point(135.15625, 141.75),
-				point(149, 110),
-				point(89.1875, 98),
-				point(90.53125, 123),
-				point(61, 104),
-				point(15, 107),
-				point(20, 139),
-				point(45, 108.5),
-				point(85.1875, 134),
-				point(147.4375, 86),
-				point(137.03125, 41),
-				point(132, 7),
-				point(61.84375, 9.75),
-				point(15.59375, 16.75),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-		});
 
 	} else {
 		//halloween replacer qqqqq
@@ -1641,7 +1603,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined (124, 93.5));
 	add(entities.benchtableBenchRuined2 (124, 90.75));
 	add(entities.skull2(125.375, 93.875));
-	add(entities.sparkleCola1Tall (123.03125, 93.375)).interact = give(entities.sparklecola1.type);
+	add(entities.sparkleCola1Tall (125, 93)).interact = give(entities.sparklecola1.type);
 	add(entities.bowl2Tall (123.21875, 93));
 
 	add(entities.benchtableTableRuined (154, 154));
@@ -5230,6 +5192,44 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.deadChar3(154.21875, 58.5));
 	add(entities.bloodfloor2(152.8125, 58.417));
 	add(entities.bloodfloor3(152.375, 58.417));
+
+	add(entities.tombstone3(144.5, 100.5));
+	add(entities.tombstone2(147, 100.5));
+	add(entities.tombstone5(149.5, 100.5));
+	add(entities.tombstone1(144.5, 105.75));
+	add(entities.tombstone4(147, 105.5));
+	add(entities.tombstone3(149.5, 105.5));
+
+	addEntities(entities.tree4(155.18, 100.04, 1));
+	addEntities(entities.tree4(144.97, 96.25, 0));
+	addEntities(entities.pine(157.50, 96.79, 0));
+	add(entities.treeStump1(158.03, 110.12));
+	add(entities.treeStump1(158.75, 112.91));
+	add(entities.treeStump2(157.00, 111.50));
+
+	spawnGhoul({
+		points: [
+			point(141.96875, 102.75),
+			point(135.15625, 141.75),
+			point(149, 110),
+			point(89.1875, 98),
+			point(90.53125, 123),
+			point(61, 104),
+			point(15, 107),
+			point(20, 139),
+			point(45, 108.5),
+			point(85.1875, 134),
+			point(147.4375, 86),
+			point(137.03125, 41),
+			point(132, 7),
+			point(61.84375, 9.75),
+			point(15.59375, 16.75),
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+	});
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

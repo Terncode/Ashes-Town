@@ -46,35 +46,11 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 
 	if (isHalloween) {
-		add(entities.deadSpritebot1(22.28125, 45.125));
-		add(entities.deadSpritebot2(22.28125, 44.917));
-		add(entities.deadSpritebotHead(24.1875, 45.375));
-		add(entities.screwdriver(22.9375, 45.75));
-		add(entities.blowtorch(24.4375, 45.5));
-		add(entities.bloodfloor3(21.84375, 44.917));
-
 		add(entities.jackoOn(39.625, 46.5));
 		add(entities.jackoTrader1(82.09375, 47.25));
 		add(entities.jackoMain1(64.09375, 31.25));
 		add(entities.jackoOn(76.75, 81.25));
 		add(entities.jackoOn(39.625, 99.375));
-
-		spawnGhoul({
-			points: [
-				point(64.15625, 61.875),
-				point(79.8125, 83),
-				point(51.78125, 99),
-				point(42.9375, 57.875),
-				point(41.875, 41),
-				point(51.4375, 28),
-				point(55.71875, 42.375),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 50),
-		});
-
 	}
 }
 
@@ -1039,6 +1015,28 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider4x4nofly(43.375, 70.875));
 	add(entities.collider4x4nofly(41.09375, 69));
 	add(entities.collider1x1nofly(45.0625, 70));
+
+add(entities.deadSpritebot1(22.28125, 45.125));
+add(entities.deadSpritebot2(22.28125, 44.917));
+add(entities.deadSpritebotHead(24.1875, 45.375));
+add(entities.screwdriver(22.9375, 45.75));
+add(entities.blowtorch(24.4375, 45.5));
+add(entities.bloodfloor3(21.84375, 44.917));
+spawnGhoul({
+	points: [
+		point(64.15625, 61.875),
+		point(79.8125, 83),
+		point(51.78125, 99),
+		point(42.9375, 57.875),
+		point(41.875, 41),
+		point(51.4375, 28),
+		point(55.71875, 42.375),
+	],
+	map,
+	world,
+	presenceTime: () => SECOND * 1.75,
+	reSpawnTime: () => random(MINUTE * 40, MINUTE * 50),
+});
 
 	if (BETA) {
 		const bubbletest = (x: number, y: number) => {

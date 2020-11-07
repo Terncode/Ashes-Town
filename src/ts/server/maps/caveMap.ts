@@ -71,12 +71,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodfloor2(11.5, 3.16666666666667));
 		add(entities.bloodfloor3(12.53125, 3.25));
 
-		add(entities.deadChar2(49.25, 30.5));
-		add(entities.shells7(48.125, 32));
-		add(entities.bloodfloor2(48.34375, 30.417));
-		add(entities.bloodwall4(48.75, 30.167));
-		add(entities.bloodwall5(48.90625, 30.375));
-
 		addanimatedskeleton(20.438, 10.417);
 		add(entities.skeleton1Right(18.125, 11.583));
 		add(entities.skull3(21.500, 14.750));
@@ -91,24 +85,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.posterPinkieTall(20.6875, 10.17));
 		add(entities.bloodPoster(20.25, 10.17));
 		add(entities.jackoStable1(38.40625, 25.5));
-
-		spawnGhoul({
-			points: [
-				point(39.65625, 13),
-				point(22.28125, 44),
-				point(16.0625, 43.75),
-				point(40.875, 42),
-				point(47.4375, 37.75),
-				point(46.96875, 17),
-				point(30.90625, 7.875),
-				point(16.8125, 13.375),
-				point(9.59375, 27.625),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(SECOND * 30, MINUTE * 50),
-		});
 	} else {
 		add(entities.lanternOnStatue(18.5625, 10.375));
 		add(entities.posterPinkie(22, 19.5));
@@ -1399,6 +1375,29 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.chemlightGreen(35.750, 23));
 	add(entities.chemlightGreen(29.563, 28.292));
 	add(entities.chemlightGreen(20.250, 21.958));
+
+	add(entities.deadChar2(49.25, 30.5));
+	add(entities.shells7(48.125, 32));
+	add(entities.bloodfloor2(48.34375, 30.417));
+	add(entities.bloodwall4(48.75, 30.167));
+	add(entities.bloodwall5(48.90625, 30.375));
+	spawnGhoul({
+		points: [
+			point(39.65625, 13),
+			point(22.28125, 44),
+			point(16.0625, 43.75),
+			point(40.875, 42),
+			point(47.4375, 37.75),
+			point(46.96875, 17),
+			point(30.90625, 7.875),
+			point(16.8125, 13.375),
+			point(9.59375, 27.625),
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 60),
+	});
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

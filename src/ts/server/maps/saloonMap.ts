@@ -5,14 +5,54 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType } from '../../common/interfaces';
+import { TileType, MapType, WallType, ServerFlags, Holiday  } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createHoverVoid } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
+import { hasFlag } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
+}
+
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+	const isHalloween = holiday === Holiday.Halloween;
+
+	function add(entity: ServerEntity) {
+		entity.serverFlags! |= ServerFlags.Seasonal;
+		return world.addEntity(entity, map);
+	}
+
+	if (isHalloween) {
+		add(entities.jackoSaloon1(4.75, 4.75));
+		add(entities.jackoSaloon2(18.65625, 14.625));
+	}
+}
+
+export function updateMisc3MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+	removeSeasonalObjects(world, map);
+	addSeasonalObjects(world, map, holiday);
+
+	for (const controller of map.controllers) {
+		controller.initialize(world.now / 1000);
+	}
+}
 
 export function createSaloonMap(world: World): ServerMap {
 	const map = createServerMap('saloon', MapType.Saloon, 4, 3, TileType.None, MapUsage.Public);
@@ -366,8 +406,6 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.trigger3x1(21.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
 
-	add(entities.jackoSaloon1(4.75, 4.75));
-	add(entities.jackoSaloon2(18.65625, 14.625));
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H

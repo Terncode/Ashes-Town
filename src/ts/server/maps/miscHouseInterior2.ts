@@ -189,7 +189,7 @@ const wallController = new WallController(world, map);
 				if (removetimer < 0) {
 					remove(spook);
 					removetimer = 999;
-					timer = random(600, 900, true);
+					timer = random(1200, 1500, true);
 				}
 			};
 
