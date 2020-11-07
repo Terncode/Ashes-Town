@@ -19,7 +19,7 @@ import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInRow } from '../mapBuildings';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers3.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers4.json'), 'utf8'));
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];

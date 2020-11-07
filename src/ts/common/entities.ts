@@ -10,7 +10,7 @@ import {
 	mixDrawSpider, setPaletteManager, AnimatedRenderable,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
-	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixLight, mixLightSprite, mixColliders,
+	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixWalkableRect, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
 	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds } from './mixins';
 import { times, repeat, flatten, hasFlag } from './utils';
@@ -2036,9 +2036,9 @@ export const raindrop = registerMix(n('raindrop'),
 export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 //original green fog color:
-//const fogColor = 0x9bc798b5;
+const fogColor = 0x9bc798b5;
 //gray for for NIGHTMARE NIGHT HALLOWEEN:
-const fogColor = 0x3c3c3cb5;
+//const fogColor = 0x3c3c3cb5;
 //export const FOG_HEIGHT = 150;
 export const FOG_WIDTH = 50;
 export const fog = registerMix(n('fog'),
@@ -6170,8 +6170,8 @@ export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2
 
 export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, 40, 0, mixFlags(EntityFlags.StaticY));
 export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, 29, 0, mixFlags(EntityFlags.StaticY));
-export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
-export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY), mixWalkableRect(0, 0, 32, 98));
+export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY), mixWalkableRect(0, 0, 32, 98));
 export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0);
 export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
 export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);
