@@ -1,3 +1,8 @@
+#### v1.17.3
+- Added more edible items
+- Changed landmine mechanic
+- Fixed bugs
+
 #### v1.17.2
 - Added more edible items
 - Added ability to die from overdosing on Mint-als and alcohol
