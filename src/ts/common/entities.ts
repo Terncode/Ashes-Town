@@ -233,6 +233,11 @@ export const triggerBoat = registerMix(n('trigger-boat'),
 export const triggerOops = registerMix(n('trigger-oops'),
 	mixTrigger(0, 0, 30, 100, true));
 
+	export const triggerPlatform = registerMix(n('trigger-platform'),
+	mixTrigger(0, 0, 32, 10, false));
+	export const triggerPlatformLong = registerMix(n('trigger-platform-long'),
+	mixTrigger(0, 0, 96, 10, false));
+
 //export const triggerStableDoor = registerMix(n('trigger-stable-door'),
 	//mixTrigger(0, -1, 3, 1, true));
 
@@ -6170,8 +6175,8 @@ export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2
 
 export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, 40, 0, mixFlags(EntityFlags.StaticY));
 export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, 29, 0, mixFlags(EntityFlags.StaticY));
-export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY), mixWalkableRect(0, 0, 32, 98));
-export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY), mixWalkableRect(0, 0, 32, 98));
+export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 0, 32, 100, true));
+export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 0, 32, 100, true));
 export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0);
 export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
 export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);

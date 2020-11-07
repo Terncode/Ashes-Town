@@ -124,6 +124,8 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	//colliders
+	add(entities.collider1x2nofly(49.6875, 49.875));
+	
 	add(entities.collider1x1nofly(36.00, 37.13));
 	add(entities.collider1x2nofly(35.66, 46.00));
 	add(entities.collider1x1nofly(33.50, 37.13));
@@ -824,6 +826,22 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.ladderInteractible(45.09375, 43.75)).trigger = (_, client) => teleportTo(client, 45.75, 46.75);
 	add(entities.ladderInteractible(45.09375, 45.375)).trigger = (_, client) => teleportTo(client, 45.75, 43.5);
 
+	
+	/*add(entities.triggerPlatform(37, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y + 1.25);
+	add(entities.triggerPlatform(38, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y + 1.25);
+	add(entities.triggerPlatformLong(39, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y + 1.25);
+	add(entities.triggerPlatformLong(42, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y + 1.25);
+	add(entities.triggerPlatformLong(44, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y + 1.25);
+	add(entities.triggerPlatform(47, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y + 1.25);
+	add(entities.triggerPlatform(48, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y + 1.25);
+	
+	add(entities.triggerPlatform(37, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y - 1.25);
+	add(entities.triggerPlatform(38, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y - 1.25);
+	add(entities.triggerPlatformLong(39, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y - 1.25);
+	add(entities.triggerPlatformLong(42, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y - 1.25);
+	add(entities.triggerPlatformLong(44, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y - 1.25);
+	add(entities.triggerPlatform(47, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y - 1.25);
+	add(entities.triggerPlatform(48, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y - 1.25);*/
 
 	add(entities.sewersPlatform1(88.00, 46.875));
 	add(entities.sewersPlatform1(85.00, 46.875));
@@ -915,7 +933,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.collider105x3nofly(49.1875, 43.834));
 	add(entities.collider105x2nofly(49.1875, 46.625));
-	add(entities.collider105x2nofly(49.1875, 48.125));
+	add(entities.collider105x2nofly(49.1875, 48.333));
 	add(entities.collider105x3nofly(49.1875, 51.75));
 	add(entities.collider105x2nofly(49.1875, 54.334));
 	add(entities.collider105x3nofly(52.34375, 43.084));
