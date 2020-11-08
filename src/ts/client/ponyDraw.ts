@@ -2,7 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, Swimtype, TileType, Season,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -294,6 +294,16 @@ function getWakeIndex(info: Info) {
 	return wakeIndices[tail];
 }
 
+function getWakeColor(swimType: SwimType) {
+	switch (swimType) {
+		case SwimType.Sewer:
+			return getTileColor(TileType.SewerWater, Season.Summer);
+		case SwimType.Swamp:
+			return getTileColor(TileType.SwampWater, Season.Summer);
+	}
+	return WHITE;
+}
+
 const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47];
 const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58];
@@ -337,7 +347,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const wakeY = baseY + wake.oy;
 	const wakeFrame = Math.floor(options.gameTime * 7 / 1000) % wake.behind.frames.length;
 	const swimming = options.swimming;
-	const wakeColor = swimming === Swimtype.Sewer ? getTileColor(TileType.SewerWater, Season.Summer) : WHITE;
+	const wakeColor = getWakeColor(swimming);
 	if (swimming) {
 		batch.drawSprite(wake.behind.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		batch.crop(-40, -70, cropW, cropH);

@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, Swimtype,
+	Iris, EntityPlayerState, WorldMap, SwimType,
 } from './interfaces';
 import { hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_TYPE } from './constants';
@@ -41,7 +41,7 @@ import { PonyTownGame } from '../client/game';
 import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
-import { isSewerTile } from '../client/tileUtils';
+import { isSewerTile, isSwampTile } from '../client/tileUtils';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -233,10 +233,10 @@ export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 		const tile = getTile(game.map, pony.x, pony.y);
 
 		if (isFacingRight(pony)) {
-			const splashRight = isSewerTile(tile) ? boopSplashSewerRight : boopSplashRight;
+			const splashRight = isSewerTile(tile) ? boopSplashSewerRight : isSwampTile(tile) ? boopSplashSewerRight : boopSplashRight;
 			playEffect(game, pony, splashRight.type);
 		} else {
-			const splashLeft = isSewerTile(tile) ? boopSplashSewerLeft : boopSplashLeft;
+			const splashLeft = isSewerTile(tile) ? boopSplashSewerLeft : isSwampTile(tile) ? boopSplashSewerLeft : boopSplashLeft;
 			playEffect(game, pony, splashLeft.type);
 		}
 
@@ -304,7 +304,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
-		options.swimming = swimming ? isSewerTile(getTile(map, pony.x, pony.y)) ? Swimtype.Sewer : Swimtype.Normal : Swimtype.None;
+		options.swimming = swimming ? getSwimType(map, pony) : SwimType.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
 
@@ -719,4 +719,14 @@ function drawFaceExtra(batch: PaletteSpriteBatch, pony: Pony) {
 		const maxY = isPonyLying(pony) ? 62 : (isPonySitting(pony) ? 65 : 0);
 		drawAnimation(batch, pony.cryEffect, 0, 0, WHITE, flip, maxY);
 	}
+}
+
+function getSwimType(map: WorldMap, pony: Pony) {
+	const tile = getTile(map, pony.x, pony.y);
+	if (isSewerTile(tile)) {
+		return SwimType.Sewer;
+	} else if (isSwampTile(tile)) {
+		return SwimType.Swamp;
+	}
+	return SwimType.None;
 }

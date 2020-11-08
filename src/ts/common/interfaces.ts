@@ -1085,6 +1085,7 @@ export const enum TileType {
 	TiledFloorBlack = 23,
 	Asphalt = 24,
 	Asphalt2 = 25,
+	SwampWater = 26,
 
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
@@ -1094,7 +1095,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water',
 ];
 
 export interface PlaceableTiles {
@@ -1765,7 +1766,7 @@ export interface DrawPonyOptions {
 	shadow: boolean;
 	extra: boolean;
 	toy: number;
-	swimming: Swimtype;
+	swimming: SwimType;
 	bounce: boolean;
 	shadowColor: number;
 	noEars: boolean;
@@ -1775,10 +1776,11 @@ export interface DrawPonyOptions {
 	no: NoDraw;
 	useAllHooves: boolean;
 }
-export enum Swimtype {
+export enum SwimType {
 	None,
 	Normal,
 	Sewer,
+	Swamp,
 }
 
 

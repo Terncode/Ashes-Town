@@ -1,4 +1,4 @@
-import { DrawPonyOptions, NoDraw, PonyState, PonyStateFlags, Swimtype } from '../common/interfaces';
+import { DrawPonyOptions, NoDraw, PonyState, PonyStateFlags, SwimType } from '../common/interfaces';
 import { SHADOW_COLOR, blushColor } from '../common/colors';
 import { stand } from './ponyAnimations';
 
@@ -45,7 +45,7 @@ export function defaultDrawPonyOptions(): DrawPonyOptions {
 		shadow: false,
 		extra: false,
 		toy: 0,
-		swimming: Swimtype.None,
+		swimming: SwimType.None,
 		bounce: false,
 		shadowColor: SHADOW_COLOR,
 		noEars: false,

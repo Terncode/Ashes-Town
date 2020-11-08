@@ -2562,6 +2562,13 @@ export const splashSewer = registerMix(n('splash-sewer'),
 	}, 20, 25, 22, { repeat: false }),
 	mixOrder(50));
 
+export const splashSwamp = registerMix(n('splash-swamp'),
+	mixAnimation({
+		frames: [...sprites.splash_palette_1_2.frames, sprites.emptySprite2],
+		palette: sprites.splash_palette_1_2.palette
+	}, 20, 25, 22, { repeat: false }),
+	mixOrder(50));
+
 const boopSplashFrames = [
 	...repeat(3, sprites.emptySprite2),
 	...sprites.splash_boop_1.frames,
@@ -2570,6 +2577,11 @@ const boopSplashFrames = [
 const boopSplashSewerFrames = [
 	...repeat(3, sprites.emptySprite2),
 	...sprites.splash_boop_palette_1_1.frames,
+	sprites.emptySprite2,
+];
+const boopSplashSwampFrames = [
+	...repeat(3, sprites.emptySprite2),
+	...sprites.splash_boop_palette_1_2.frames,
 	sprites.emptySprite2,
 ];
 
@@ -2602,6 +2614,20 @@ export const boopSplashSewerLeft = registerMix(n('boop-splash-sewer-left'),
 	mixAnimation({
 		frames: boopSplashSewerFrames,
 		palette: sprites.splash_boop_palette_1_1.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
+	mixOrder(51));
+
+export const boopSplashSwampRight = registerMix(n('boop-splash-swamp-right'),
+	mixAnimation({
+		frames: boopSplashSwampFrames,
+		palette: sprites.splash_boop_palette_1_2.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false }),
+	mixOrder(51));
+
+export const boopSplashSwampLeft = registerMix(n('boop-splash-swamp-left'),
+	mixAnimation({
+		frames: boopSplashSwampFrames,
+		palette: sprites.splash_boop_palette_1_2.palette
 	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
 	mixOrder(51));
 

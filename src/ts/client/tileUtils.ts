@@ -92,10 +92,18 @@ export const enum TileTypeNumber {
 	TiledFloorBlack = 22,
 	Asphalt = 23,
 	Asphalt2 = 24,
+	SwampWater = 25,
+	SwampWater2 = 26,
+	SwampWater3 = 27,
+	SwampWater4 = 28,
 }
 
 const waterFrames: number[] = [
 	TileTypeNumber.Water, TileTypeNumber.Water2, TileTypeNumber.Water3, TileTypeNumber.Water4
+];
+
+const swampWaterFrames: number[] = [
+	TileTypeNumber.SwampWater, TileTypeNumber.SwampWater2, TileTypeNumber.SwampWater3, TileTypeNumber.SwampWater4
 ];
 
 export function updateTileSets(
@@ -120,6 +128,9 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 3 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
+	const swampWaterPaletteIndex = isAutumn ? 6 : 6;
+	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
+
 	const darkerGrassPaletteIndex = isAutumn ? 1 : 0;
 	const roadPaletteIndex = isAutumn ? 1 : 0;
 
@@ -241,6 +252,22 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 			sprites: sprites.asphaltTiles.sprites,
 			palette: paletteManager.addArray(sprites.asphaltTiles.palettes[1]),
 		},
+		{ // swamp water 25
+			sprites: sprites.waterTiles1.sprites,
+			palette: paletteManager.addArray(swampWaterPalette),
+		},
+		{ // swamp water frame 26
+			sprites: sprites.waterTiles2.sprites,
+			palette: paletteManager.addArray(swampWaterPalette),
+		},
+		{ // swamp water frame 27
+			sprites: sprites.waterTiles3.sprites,
+			palette: paletteManager.addArray(swampWaterPalette),
+		},
+		{ // swamp water frame 28
+			sprites: sprites.waterTiles4.sprites,
+			palette: paletteManager.addArray(swampWaterPalette),
+		},
 	];
 }
 
@@ -271,9 +298,12 @@ export function drawTiles(
 				}
 
 				const tileTypeNumber = tileIndex >>> 8;
-				const isWater = tileTypeNumber === TileTypeNumber.Water || tileTypeNumber === TileTypeNumber.Boat;
+				const isSwamp = tileTypeNumber === TileTypeNumber.SwampWater;
+				const isWater = tileTypeNumber === TileTypeNumber.Water || tileTypeNumber === TileTypeNumber.Boat || isSwamp;
+
 				const tileSpriteIndex = tileIndex & 0xff;
-				const tileSetIndex = isWater ? at(waterFrames, toInt(tileTime) % waterFrames.length)! : tileTypeNumber;
+				const waterFramesVar = isSwamp ? swampWaterFrames : waterFrames;
+				const tileSetIndex = isWater ? at(waterFramesVar, toInt(tileTime) % waterFramesVar.length)! : tileTypeNumber;
 				const tileSet = tileSets[tileSetIndex];
 
 				if (!tileSet) {
@@ -481,6 +511,8 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.Dirt:
 		case TileType.ElevatedDirt:
 			return TileTypeNumber.Grass;
+		case TileType.SwampWater:
+			return TileTypeNumber.SwampWater;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:
@@ -656,6 +688,7 @@ export function initializeTileHeightmaps() {
 	}
 
 	createTileHeightMaps(sprites.dirt_water_heightmap, TileTypeNumber.Water, PONY_IN_WATER_HEIGHT, 0);
+	createTileHeightMaps(sprites.dirt_water_heightmap, TileTypeNumber.SwampWater, PONY_IN_WATER_HEIGHT, 0);
 	createTileHeightMaps(sprites.dirt_ice_heightmap, TileTypeNumber.Ice, -0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_stable_height_map, TileTypeNumber.Grass, 0.2, 0);
@@ -682,7 +715,9 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 }
 
 export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
-	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) || isInTile(tileIndex, x, y, depth, TileTypeNumber.SewerWater);
+	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) ||
+			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater) ||
+			isInTile(tileIndex, x, y, depth, TileTypeNumber.SewerWater);
 }
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
@@ -726,4 +761,8 @@ export function getTileHeight(
 
 export function isSewerTile(tileType: TileType) {
 	return tileType === TileType.SewerWater || tileType === TileType.Dirt;
+}
+
+export function isSwampTile(tileType: TileType) {
+	return tileType === TileType.SwampWater;
 }
