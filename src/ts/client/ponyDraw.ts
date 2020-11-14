@@ -303,6 +303,8 @@ function getWakeColor(swimType: SwimType) {
 			return getTileColor(TileType.SewerWater, Season.Summer);
 		case SwimType.Swamp:
 			return getTileColor(TileType.SwampWater, Season.Summer);
+		case SwimType.Radioactive:
+			return 0x1ad91aff;
 	}
 	return WHITE;
 }

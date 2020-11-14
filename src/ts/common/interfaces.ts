@@ -1779,6 +1779,7 @@ export interface DrawPonyOptions {
 export enum SwimType {
 	None,
 	Normal,
+	Radioactive,
 	Sewer,
 	Swamp,
 }

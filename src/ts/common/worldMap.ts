@@ -8,7 +8,7 @@ import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
 	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
 } from './region';
-import { splash, splashSewer, splashSwamp } from './entities';
+import { splash, splashSewer, splashSwamp, splashRadioactive } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile, isSwampTile } from '../client/tileUtils';
@@ -686,7 +686,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				if (sewerTile) {
 					waterSplash = splashSewer;
 				} else if (swampTile) {
-					waterSplash = splashSwamp;
+					waterSplash = map.type === MapType.Cave ? splashRadioactive : splashSwamp;
 				}
 
 				if (isFlyingDown(pony.animator.state)) {

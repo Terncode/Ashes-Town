@@ -8,7 +8,9 @@ import {
 import { hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
-import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight, boopSplashSewerLeft } from './entities';
+import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
+	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
+	boopSplashRadioactiveRight, boopSplashRadioactiveLeft } from './entities';
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
 } from './animationPlayer';
@@ -31,7 +33,8 @@ import {
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
 import {
-	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation, presentOpenAnimation
+	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation,
+	confettiShootAnimation, drunkAnimation, presentOpenAnimation
 } from '../client/spriteAnimations';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile } from './worldMap';
@@ -42,6 +45,7 @@ import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
+import { MapType } from './interfaces';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -226,17 +230,29 @@ export function invalidatePalettesForPony(pony: Pony) {
 	pony.discardBatch = true;
 }
 
+function getSplash(map: WorldMap, pony: Pony, right: boolean) {
+	const tile = getTile(map, pony.x, pony.y);
+	if (isSewerTile(tile)) {
+		return right ? boopSplashSewerRight : boopSplashSewerLeft;
+	} else if (isSwampTile(tile)) {
+		const isCave = map.type === MapType.Cave;
+		const splashRight = isCave ? boopSplashRadioactiveRight : boopSplashSwampRight;
+		const splashLeft = isCave ? boopSplashRadioactiveLeft : boopSplashSwampLeft;
+		return right ? splashRight : splashLeft;
+	}
+	return right ? boopSplashRight : boopSplashLeft;
+}
+
 export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 	doPonyAction(pony, DoAction.Boop);
 
 	if (pony.swimming && pony.lastBoopSplash < performance.now()) {
-		const tile = getTile(game.map, pony.x, pony.y);
 
 		if (isFacingRight(pony)) {
-			const splashRight = isSewerTile(tile) ? boopSplashSewerRight : isSwampTile(tile) ? boopSplashSewerRight : boopSplashRight;
+			const splashRight = getSplash(game.map, pony, true);
 			playEffect(game, pony, splashRight.type);
 		} else {
-			const splashLeft = isSewerTile(tile) ? boopSplashSewerLeft : isSwampTile(tile) ? boopSplashSewerLeft : boopSplashLeft;
+			const splashLeft = getSplash(game.map, pony, false);
 			playEffect(game, pony, splashLeft.type);
 		}
 
@@ -726,7 +742,12 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	if (isSewerTile(tile)) {
 		return SwimType.Sewer;
 	} else if (isSwampTile(tile)) {
-		return SwimType.Swamp;
+		if (map.type === MapType.Cave) {
+			return SwimType.Radioactive;
+		} else {
+			return SwimType.Swamp;
+		}
 	}
+
 	return SwimType.Normal;
 }

@@ -2576,6 +2576,12 @@ export const splashSwamp = registerMix(n('splash-swamp'),
 		palette: sprites.splash_palette_1_2.palette
 	}, 20, 25, 22, { repeat: false }),
 	mixOrder(50));
+export const splashRadioactive = registerMix(n('splash-radioactive'),
+	mixAnimation({
+		frames: [...sprites.splash_palette_1_3.frames, sprites.emptySprite2],
+		palette: sprites.splash_palette_1_3.palette
+	}, 20, 25, 22, { repeat: false }),
+	mixOrder(50));
 
 const boopSplashFrames = [
 	...repeat(3, sprites.emptySprite2),
@@ -2591,6 +2597,11 @@ const boopSplashSewerFrames = [
 const boopSplashSwampFrames = [
 	...repeat(3, sprites.emptySprite2),
 	...sprites.splash_boop_palette_1_2.frames,
+	sprites.emptySprite2,
+];
+const boopSplashRadioactiveFrames = [
+	...repeat(3, sprites.emptySprite2),
+	...sprites.splash_boop_palette_1_3.frames,
 	sprites.emptySprite2,
 ];
 
@@ -2637,6 +2648,19 @@ export const boopSplashSwampLeft = registerMix(n('boop-splash-swamp-left'),
 	mixAnimation({
 		frames: boopSplashSwampFrames,
 		palette: sprites.splash_boop_palette_1_2.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
+	mixOrder(51));
+export const boopSplashRadioactiveRight = registerMix(n('boop-splash-radioactive-right'),
+	mixAnimation({
+		frames: boopSplashRadioactiveFrames,
+		palette: sprites.splash_boop_palette_1_3.palette
+	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false }),
+	mixOrder(51));
+
+export const boopSplashRadioactiveLeft = registerMix(n('boop-splash-radioactive-left'),
+	mixAnimation({
+		frames: boopSplashRadioactiveFrames,
+		palette: sprites.splash_boop_palette_1_3.palette
 	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
 	mixOrder(51));
 
@@ -6792,12 +6816,11 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 	export const test4laundry = doodad(n('test4laundry'), sprites.testing4_laundry, 13, 41, 0, mixColliderRect(-26, -19, 55, 22));
 
 
-
 	/*export const test4poster1 = doodad(n('test4poster1'), sprites.poster1, 18, 65, 0,
 	mixFlags(EntityFlags.StaticY));
 	export const test4poster2 = doodad(n('test4poster2'), sprites.poster2, 18, 65, 0,
 	mixFlags(EntityFlags.StaticY));*/
-	
+
 	const colcol = mixColliderRect(-5, -11, 27, 14);
 	const colhor = mixColliderRect(-5, -11, 62, 14);
 	export const columnColumn1 = doodad(n('columnColumn1'), sprites.stone_wall_column1, 0, 67, 0, colcol, mixOrder(1));
