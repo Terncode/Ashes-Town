@@ -728,5 +728,5 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	} else if (isSwampTile(tile)) {
 		return SwimType.Swamp;
 	}
-	return SwimType.None;
+	return SwimType.Normal;
 }
