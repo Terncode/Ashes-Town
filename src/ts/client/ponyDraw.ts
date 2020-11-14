@@ -283,16 +283,19 @@ const zeroPoint = point(0, 0);
 const wakes = [
 	{ ox: 21, oy: 60, behind: sprites.pony_wake_4, front: sprites.pony_wake_3 },
 	{ ox: 24, oy: 60, behind: sprites.pony_wake_6, front: sprites.pony_wake_5 },
+	{ ox: 24, oy: 60, behind: sprites.pony_wake_10, front: sprites.pony_wake_9 },
+	{ ox: 18, oy: 51, behind: sprites.pony_wake_8, front: sprites.pony_wake_7 },
 	{ ox: 18, oy: 51, behind: sprites.pony_wake_2, front: sprites.pony_wake_1 },
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 2, 1, 0, 2, 2, 2, 0, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 2, 0, 1, 2, 2, 2, 2, 1, 1, 2];
+const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
 	return wakeIndices[tail];
 }
+
 
 function getWakeColor(swimType: SwimType) {
 	switch (swimType) {
