@@ -5233,6 +5233,8 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.bloodfloor2(152.8125, 58.417));
 	add(entities.bloodfloor3(152.375, 58.417));
 
+	add(entities.drownedChar1(102.46875, 155.75));
+
 	add(entities.tombstone3(144.5, 100.5));
 	add(entities.tombstone2(147, 100.5));
 	add(entities.tombstone5(149.5, 100.5));

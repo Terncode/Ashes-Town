@@ -2626,7 +2626,7 @@ export const boopSplashSewerLeft = registerMix(n('boop-splash-sewer-left'),
 	}, boopSlashFps, boopSlashDX, boopSlashDY, { repeat: false, flipped: true }),
 	mixOrder(51));
 
-	export const boopSplashSwampRight = registerMix(n('boop-splash-swamp-right'),
+export const boopSplashSwampRight = registerMix(n('boop-splash-swamp-right'),
 	mixAnimation({
 		frames: boopSplashSwampFrames,
 		palette: sprites.splash_boop_palette_1_2.palette
@@ -6281,11 +6281,11 @@ export const bed3Up = doodad(n('bed3Up'), sprites.bed_3up, 0, 18, 0, mixCollider
 export const bed3Left = doodad(n('bed3Left'), sprites.bed_3left, 32, 10, 0);
 export const bed3Right = doodad(n('bed3Right'), sprites.bed_3right, 32, 10, 0);
 
-export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 0, 21, 0, mixFlags(EntityFlags.StaticY),
-	mixColliders(...skewColliderNW(0, 0, 21, 24, cliffTall)));
+export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 0, 30, 0, mixFlags(EntityFlags.StaticY),
+	mixColliders(...skewColliderNE(-12, -20, 21, 24, cliffTall)));
 
-export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, 0, 21, 0, mixFlags(EntityFlags.StaticY),
-	mixColliders(...skewColliderNE(0, 0, 21, 24, cliffTall)));
+export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, 0, 30, 0, mixFlags(EntityFlags.StaticY),
+	mixColliders(...skewColliderNW(12, -20, 21, 24, cliffTall)));
 
 const electroboxCollider = mixColliderRect(-17, -22, 35, 22);
 
@@ -6656,7 +6656,7 @@ export const deadChar1 = doodad(n('deadChar1'), sprites.halloween2_dead1, 27, 25
 export const deadChar2 = doodad(n('deadChar2'), sprites.halloween2_dead2, 26, 23, 0, mixColliderRounded(-16, -10, 42, 14, 5));
 export const deadChar3 = doodad(n('deadChar3'), sprites.halloween4_dead3, 12, 13, 0, mixColliderRounded(-18, -10, 42, 14, 5));
 export const drownedChar1 = registerMix(n('drownedChar1'),
-	mixAnimation(sprites.drowned, 2, 4, 44), mixFlags(EntityFlags.StaticY));
+	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
 
 export const satana1 = doodad(n('satana1'), sprites.halloween2_satana1, 0, -6, 0);
 export const satana2 = doodad(n('satana2'), sprites.halloween2_satana2, 0, -6, 0);
