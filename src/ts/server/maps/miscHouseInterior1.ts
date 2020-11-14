@@ -40,7 +40,7 @@ export function createHouseInterior1(world: World): ServerMap {
 
 
 	add(entities.sofa2(3.2813, 8.25));
-	add(entities.tvSmallBack(3.375, 12.875));
+	add(entities.tvSmallBackNoCollider(3.375, 12.875));
 	add(entities.table1(3.3125, 12.375));
 	add(entities.floorlamp(5.09375, 8.625));
 	add(entities.tumba(9.25, 8.75));

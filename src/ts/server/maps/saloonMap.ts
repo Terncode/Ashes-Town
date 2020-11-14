@@ -55,71 +55,78 @@ export function updateMisc3MapSeason(world: World, map: ServerMap, holiday: Holi
 }
 
 export function createSaloonMap(world: World): ServerMap {
-	const map = createServerMap('saloon', MapType.Saloon, 4, 3, TileType.None, MapUsage.Public);
+	const map = createServerMap('saloon', MapType.Saloon, 5, 3, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(20, 22, 3, 1);
+	map.spawnArea = rect(28, 22, 3, 1);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('saloonMain', rect(20, 22, 3, 1));
+	map.spawns.set('saloonMain', rect(28, 22, 3, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
 //	add(entities.terminalOn (29.5, 43.09));
-	add(entities.poolcue (17.4375, 19.875)).interact = give(entities.poolcueheld.type);
-	add(entities.poolcueheld (8.96875, 21.125)).interact = give(entities.poolcueheld.type);
+	add(entities.poolcue (25.4375, 19.875)).interact = give(entities.poolcueheld.type);
+	add(entities.poolcueheld (16.96875, 21.125)).interact = give(entities.poolcueheld.type);
 
 	const topWall = 4;
 	const wallController = new WallController(world, map);
-	const tallWalls: {x: number, y: number}[] = [];
 	map.controllers.push(wallController);
 	wallController.isTall = (x, y) => {
-		return !!tallWalls.find(w => w.x === x && w.y === y);
+		if (x > 3 && x < map.width - 4 && ( y === 14 || y === 24)) {
+			return false;
+		}
+		return true;
 	};
-	tallWalls.push({x: 28, y: 24});
-		wallController.top = 4;
-		if (wallController.toggleWall) {
-			for (let x = 4; x < map.width - 4; x++) {
-				wallController.toggleWall(x, topWall, true, WallType.Saloon); //top
-
-				if (x !== 20 && x !== 21 && x !== 22) {
-					if (x === 4 || x === 27) {
-						add(entities.saloonWalls.wallCutL(4.5, 24.125));
-						add(entities.saloonWalls.wallCutR(27.5, 24.125));
-					}
-					wallController.toggleWall(x, map.height, true, WallType.Saloon); //bottom?
-				}
-
-				if (x !== 20 && x !== 21 && x !== 22) {
-					wallController.toggleWall(x, 14,  true, WallType.Saloon); //middle?
-				}
+	wallController.top = 4;
+	if (wallController.toggleWall) {
+		for (let x = 4; x < map.width - 4; x++) {
+			wallController.toggleWall(x, topWall, true, WallType.Saloon); //top
+	
+			if (x === 4) {
+				add(entities.saloonWalls.wallCutL(4.5, 24.125));
+				add(entities.saloonWalls.wallCutL(4.5, 14.125));
+				add(entities.saloonWalls.wallV(4, 14.5));
+				add(entities.saloonWalls.wallCorners[10](4, 23.125));
+				add(entities.saloonWalls.wallCorners[12](4, 24.125));
+				add(entities.saloonWalls.wallCorners[14](4, 14.125));
 			}
-
-			for (let y = topWall; y < map.height; y++) {
-				tallWalls.push({x: 4, y});
-				tallWalls.push({x: map.width - 4, y});
-				if (y === map.height - 1) {
-					add(entities.saloonWalls.wallCorners[12](4, 24.125));
-				}
-				wallController.toggleWall(4, y,  false, WallType.Saloon); //left
-				wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
+	
+			if (x === 35) {
+				add(entities.saloonWalls.wallCutR(35.5, 14.125));
+				add(entities.saloonWalls.wallCutR(35.5, 24.125));
+			}
+	
+			if (x !== 28 && x !== 29 && x !== 30) {
+				wallController.toggleWall(x, map.height, true, WallType.Saloon); //bottom?
+			}
+	
+			if (x !== 28 && x !== 29 && x !== 30) {
+				wallController.toggleWall(x, 14,  true, WallType.Saloon); //middle?
 			}
 		}
-
-		wallController.lockOuterWalls = true;
-		wallController.lockAllWalls = true;
-		tallWalls.length = 0;
-
-	/*	add(entities.saloonsofa2(22.09375, 5.792));
-		add(entities.saloonsofa3(22.09375, 8.875));
-		add(entities.saloonsofa2(22.09375, 8.92));
-		add(entities.saloonsofa3(22.09375, 12));
-		add(entities.saloonsofa2(22.09375, 12.042));
-		add(entities.saloonsofa3(22.09375, 15.125)); */
-
-		//aaaaaaaaaaaaaaaa
+	
+		for (let y = topWall; y < map.height; y++) {
+			wallController.toggleWall(4, y,  false, WallType.Saloon); //left
+			wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
+		}
+	//sklad
+		for (let y = topWall; y < 6; y++) {
+			wallController.toggleWall(10, y,  false, WallType.Saloon);
+		}
+		for (let y = 7; y < 8; y++) {
+			wallController.toggleWall(10, y,  false, WallType.Saloon);
+		}
+	
+		for (let x = 4; x < 10; x++) {
+			wallController.toggleWall(x, 8,  true, WallType.Saloon); //left
+		}
+	
+	}
+	wallController.lockOuterWalls = true;
+	wallController.lockAllWalls = true;
 
 		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
@@ -135,9 +142,9 @@ export function createSaloonMap(world: World): ServerMap {
 			};
 		};
 
-			addBarrel(12.8125, 4.167);
-			add(entities.beermug1Tall (13, 7)).interact = give(entities.beermug1.type);
-			add(entities.beermug1Tall (13.3125, 6.75)).interact = give(entities.beermug1.type);
+			addBarrel(20.8125, 4.167);
+			add(entities.beermug1Tall (21, 7)).interact = give(entities.beermug1.type);
+			add(entities.beermug1Tall (21.3125, 6.75)).interact = give(entities.beermug1.type);
 
 	const addInteract = (x: number, y: number) => {
 		const intractableRect = add(entities.salooninteractible(x, y));
@@ -252,22 +259,24 @@ export function createSaloonMap(world: World): ServerMap {
 			};
 		});
 	};
-	addInteractTall(6.5, 6.875);
-	addInteractTall(7.5, 6.95833333333333);
-	addInteractTall(8.5, 6.875);
-	addInteractTall(9.5, 6.79166666666667);
-	addInteractTall(10.5, 6.875);
-	addInteractTall(11.5, 6.79166666666667);
-	addInteractTall(12.5, 6.95833333333333);
+	addInteractTall(12.65625, 6.7917);
+	addInteractTall(13.65625, 6.875);
+	addInteractTall(14.65625, 6.875);
+	addInteractTall(15.65625, 6.959);
+	addInteractTall(16.65625, 6.875);
+	addInteractTall(17.65625, 6.7917);
+	addInteractTall(18.65625, 6.875);
+	addInteractTall(19.65625, 6.7917);
+	addInteractTall(20.65625, 6.959);
 	//addInteractTall(13.1875, 4.25);
 
 	//aaaaaaaaaaaaaaaaa
 
 	const saloonSofa = (x: number, y: number) => {
 		add(entities.saloonsofaback(x, y));
-		add(entities.saloonsofa5(x - 0.125, y - 2.20833333333333));
-		add(entities.saloontablesquare(x + 2.21875, y - 2.33333333333));
-		add(entities.saloonsofa4(x + 3.25, y - 2.20833333333333));
+		add(entities.saloonsofa5(x - 0.125, y - 2.209));
+		add(entities.saloontablesquare(x + 2.21875, y - 2.34));
+		add(entities.saloonsofa4(x + 3.25, y - 2.209));
 		add(entities.saloonsofaback(x + 4.28125, y));
 		addInteract(x + 1.78125, y - 2.25);
 		addInteract(x + 1.78125, y - 1.5);
@@ -276,11 +285,14 @@ export function createSaloonMap(world: World): ServerMap {
 		addInteract(x + 2.71875, y - 1.5);
 		addInteract(x + 2.71875, y - 0.75);
 	};
-	saloonSofa(15.15625, 6.5);
-	saloonSofa(23.28125, 6.5);
+	const beb = 6;
+	saloonSofa(23.15625, 6.5);
+	saloonSofa(31.28125, 6.5);
 	saloonSofa(4.21875, 13.25);
-	saloonSofa(13.21875, 13.25);
-	saloonSofa(23.28125, 16.5);
+	saloonSofa(4.21875 + beb, 13.25);
+	saloonSofa(4.21875 + beb*2, 13.25);
+	saloonSofa(4.21875 + beb*3, 13.25);
+	saloonSofa(31.28125, 16.5);
 
 	const saloonRounded = (x: number, y: number) => {
 		add(entities.saloontablerounded(x, y - 0.16666666667));
@@ -293,17 +305,19 @@ export function createSaloonMap(world: World): ServerMap {
 		addInteract(x, y - 0.125); //top
 		addInteract(x, y + 0.375); //bottom
 	};
-	saloonRounded(25.34375, 10);
-	saloonRounded(25.34375, 19.5);
-	saloonRounded(7.9375, 15.5);
-	saloonRounded(15.375, 15.5);
+	saloonRounded(33.34375, 10);
+	saloonRounded(33.34375, 19.5);
+	saloonRounded(8.375, 15.5);
+	saloonRounded(8.375, 20.5);
+	saloonRounded(15.9375, 15.5);
+	saloonRounded(23.375, 15.5);
 
 	//NPCs
 
 	addEntities(createNpc([
-		point(7, 5.375),
-		point(9.5, 5.375),
-		point(12, 5.375),
+		point(13, 5.375),
+		point(16.5, 5.375),
+		point(20, 5.375),
 	]));
 
 	//add(entities.lanternOnWall(13, 4.25));
@@ -312,80 +326,88 @@ export function createSaloonMap(world: World): ServerMap {
 	//add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
 	//add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
 
-	add(entities.saloonstool2(6.5, 6.75));
-	add(entities.saloonstool2(7.5, 6.75));
-	add(entities.saloonstool2(8.5, 6.75));
-	add(entities.saloonstool2(9.5, 6.75));
-	add(entities.saloonstool2(10.5, 6.75));
-	add(entities.saloonstool2(11.5, 6.75));
-	add(entities.saloonstool2(12.5, 6.75));
+	add(entities.saloonstool2(12.53125, 6.75));
+	add(entities.saloonstool2(13.53125, 6.75));
+	add(entities.saloonstool2(14.53125, 6.75));
+	add(entities.saloonstool2(15.53125, 6.75));
+	add(entities.saloonstool2(16.53125, 6.75));
+	add(entities.saloonstool2(17.53125, 6.75));
+	add(entities.saloonstool2(18.53125, 6.75));
+	add(entities.saloonstool2(19.53125, 6.75));
+	add(entities.saloonstool2(20.53125, 6.75));
 
-	add(entities.dartswall1(21, 4.209));
-	add(entities.jukeboxOn(22.53125, 4.625));
-	add(entities.saloongun(17.5, 4.209));
-	add(entities.saloonhorns(25.8125, 4.209));
-	add(entities.saloonpiano(11.5625, 14.875));
-	add(entities.saloonstool1(12.03125, 15));
+	add(entities.dartswall1(28.9375, 4.209));
+	add(entities.jukeboxOn(30.53125, 4.625));
+	add(entities.jukeboxOn(5, 8.5));
+	add(entities.saloongun(25.5, 4.209));
+	add(entities.saloonhorns(33.8125, 4.209));
+	add(entities.saloonpiano(19.5625, 14.875));
+	add(entities.saloonstool1(20.03125, 15));
 
 	add(entities.trashbin2a(4.5625, 14.75)).interact = (_, { pony }) => unholdItem(pony);
-	add(entities.safe1(4.6875, 4.75));
+	add(entities.safe1(10.6875, 4.75));
 
-	add(entities.pooltable(8, 19.5));
-	add(entities.pooltable(15.5, 19.5));
+	add(entities.pooltable(16, 19.5));
+	add(entities.pooltable(23.5, 19.5));
 
 	//pool colored testicles
-	add(entities.poolballx1agreen (6.59375, 20.625));
-	add(entities.poolballx1ared  (7.15625, 21.625));
-	add(entities.poolballx4apurple  (7.25, 20.375));
-	add(entities.poolballx4apink  (8.40625, 20.25));
-	add(entities.poolballx3bblack  (8.40625, 21.375));
-	add(entities.poolballx1byellow  (8.8125, 20.5));
+	add(entities.poolballx1agreen(14.59375, 20.625));
+	add(entities.poolballx1ared(15.15625, 21.625));
+	add(entities.poolballx4apurple(15.25, 20.375));
+	add(entities.poolballx4apink(16.40625, 20.25));
+	add(entities.poolballx3bblack(16.40625, 21.375));
+	add(entities.poolballx1byellow(16.8125, 20.5));
 
-	add(entities.poolballx3bblue  (13.875, 21));
-	add(entities.poolballx3bred  (14.15625, 20.125));
-	add(entities.poolballx3ayellow  (14.84375, 21.375));
-	add(entities.poolballx4bblack  (15.65625, 21));
-	add(entities.poolballx3apurple  (16, 20.375));
-	add(entities.poolballx1bamber  (16.71875, 20.125));
-	add(entities.poolballx2bpink  (16.8125, 21.75));
+	add(entities.poolballx3bblue(21.875, 21));
+	add(entities.poolballx3bred(22.15625, 20.125));
+	add(entities.poolballx3ayellow(22.84375, 21.375));
+	add(entities.poolballx4bblack(23.65625, 21));
+	add(entities.poolballx3apurple(24, 20.375));
+	add(entities.poolballx1bamber(24.71875, 20.125));
+	add(entities.poolballx2bpink(24.8125, 21.75));
 
 	//add(entities.jukeboxOn(22.75, 3.75));
 
-	add(entities.saloonstand1(8.71875, 6.75));
-	add(entities.saloonstand2(12.75, 4.17));
-	add(entities.salooncabinet1 (11.25, 4.67));
-	add(entities.salooncabinetdrinks1 (11.25, 4.67));
-	add(entities.salooncabinetdrinks2 (11.25, 4.67));
-	add(entities.cabinetglass2 (11.25, 4.67));
-	add(entities.salooncabinet1 (18.875, 14.625));
-	add(entities.salooncabinetdrinks1 (18.875, 14.625));
-	add(entities.salooncabinetdrinks2 (18.875, 14.625));
-	add(entities.cabinetglass2 (18.875, 14.625));
+	add(entities.saloonstand1(14.53125, 6.75));
+	add(entities.saloonstand2(20.75, 4.17));
+	add(entities.salooncabinet1 (19.6875, 4.67));
+	add(entities.salooncabinetdrinks1 (19.6875, 4.67));
+	add(entities.salooncabinetdrinks2 (19.6875, 4.67));
+	add(entities.cabinetglass2(19.6875, 4.67));
+	add(entities.salooncabinet1(26.875, 14.625));
+	add(entities.salooncabinetdrinks1(26.875, 14.625));
+	add(entities.salooncabinetdrinks2(26.875, 14.625));
+	add(entities.cabinetglass2(26.875, 14.625));
 
-	add(entities.collider3x1nofly(5.3125, 5.417));
-	add(entities.collider3x1nofly(8.25, 5.417));
-	add(entities.collider3x1nofly(11.1875, 5.417));
-	add(entities.collider3x1nofly(5.3125, 6.375));
-	add(entities.collider3x1nofly(8.25, 6.375));
-	add(entities.collider3x1nofly(11.1875, 6.375));
-	add(entities.collider1x3nofly(12.3125, 3));
-	add(entities.collider1x3nofly(13.1875, 3));
+	add(entities.saloonCabinetHigh(11.90625, 4.25));
+	add(entities.saloonCabinetHigh(18.09375, 4.25));
+	
+	add(entities.collider3x1nofly(11.21875, 5.417));
+	add(entities.collider3x1nofly(11.21875, 6.375));
+	add(entities.collider3x1nofly(13.3125, 5.417));
+	add(entities.collider3x1nofly(16.25, 5.417));
+	add(entities.collider3x1nofly(19.1875, 5.417));
+	add(entities.collider3x1nofly(13.3125, 6.375));
+	add(entities.collider3x1nofly(16.25, 6.375));
+	add(entities.collider3x1nofly(19.1875, 6.375));
+	add(entities.collider1x3nofly(20.3125, 3));
+	add(entities.collider1x3nofly(21.1875, 3));
 
-	add(entities.saloonShelfInteract(6.09375, 4.25));
-	const aa1 = 0.375;
-	add(entities.drinksshelf(6.21875, 4.167));
-	add(entities.drinksshelflower(6.21875, 4.167));
-	add(entities.collider3x1nofly(4.5, 3.5));
-	add(entities.collider3x1nofly(7.5, 3.5));
-	add(entities.bottle1Tall(8.84375 + aa1, 4.25));
-	add(entities.bottle1Tall(7.25 + aa1, 4.25));
-	add(entities.bottle1Tall(6 + aa1, 4.25));
-	add(entities.vodkaTall(6.25 + aa1, 4.209));
-	add(entities.vodkaTall(8.25 + aa1, 4.209));
-	add(entities.whiskey1Tall(5.53125 + aa1, 4.292));
-	add(entities.whiskey1Tall(7.5 + aa1, 4.292));
-	add(entities.whiskey1Tall(9.125 + aa1, 4.292));
-	add(entities.bottle2Tall(6.59375 + aa1, 4.25));
+	add(entities.saloonShelfInteract(14.09375, 4.25));
+	const aa1 = - 0.28125;
+	add(entities.drinksshelf(13.53125, 4.167));
+	add(entities.drinksshelflower(13.53125, 4.167));
+	add(entities.collider3x1nofly(12.5, 3.5));
+	add(entities.collider3x1nofly(15.5, 3.5));
+	add(entities.bottle1Tall(16.84375 + aa1, 4.25));
+	add(entities.bottle1Tall(15.25 + aa1, 4.25));
+	add(entities.bottle1Tall(14 + aa1, 4.25));
+	add(entities.vodkaTall(14.25 + aa1, 4.209));
+	add(entities.vodkaTall(16.25 + aa1, 4.209));
+	add(entities.whiskey1Tall(13.53125 + aa1, 4.292));
+	add(entities.whiskey1Tall(15.5 + aa1, 4.292));
+	add(entities.whiskey1Tall(17.03125, 4.292));
+	add(entities.bottle2Tall(14.59375 + aa1, 4.25));
 
 	//const alcohol = [
 	//	entities.bowlbottle1, entities.bowlbottle2, entities.bowldrapis1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlevergrain1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1, entities.bowllemonade1, entities.bowlmug1,
@@ -395,22 +417,40 @@ export function createSaloonMap(world: World): ServerMap {
 	//add(entities.collider3x1nofly(0.8125, 0.125)).interact = give(client.pony, sample(alcohol);
 	//add(entities.collider2x1nofly(3.8125, 1.125)).interact = giveAlcohol;
 
-	add(entities.bottle2Tall2(5.375 + aa1, 4.25));
-	add(entities.bottle1Tall2(5.6875 + aa1, 4.25));
-	add(entities.whiskey1Tall2(6.15625 + aa1, 4.292));
-	add(entities.sparkleCola1Tall2(6.8125 + aa1, 4.25));
-	add(entities.bottle1Tall2(7.71875 + aa1, 4.25));
-	add(entities.whiskey1Tall2(8.28125 + aa1, 4.292));
-	add(entities.vodkaTall2(8.53125 + aa1, 4.25));
-	add(entities.sparkleCola1Tall2(9.09375 + aa1, 4.25));
+	add(entities.bottle2Tall2(13.375 + aa1, 4.25));
+	add(entities.bottle1Tall2(13.6875 + aa1, 4.25));
+	add(entities.whiskey1Tall2(14.15625 + aa1, 4.292));
+	add(entities.sparkleCola1Tall2(14.8125 + aa1, 4.25));
+	add(entities.bottle1Tall2(15.71875 + aa1, 4.25));
+	add(entities.whiskey1Tall2(16.28125 + aa1, 4.292));
+	add(entities.vodkaTall2(16.53125 + aa1, 4.25));
+	add(entities.sparkleCola1Tall2(17.09375 + aa1, 4.25));
 
-	add(entities.trigger3x1(21.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
-
+	add(entities.trigger3x1(29.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
 	hvoid(2.875, 5.75, 22, false);
-	hvoid(28.125, 5.75, 22, false);
+	hvoid(36.125, 5.75, 22, false);
+
+	add(entities.crate2A(6.125, 4.625));
+	add(entities.crate1A(4.844, 7.75));
+	add(entities.crate1B(5.063, 4.958));
+	add(entities.crate1BTall(5.000, 7.875));
+	add(entities.crate1BTall2(8.8125, 8.0417));
+	add(entities.crate1ATall2(9.344, 5.125));
+	add(entities.crate1B(9.219, 5.083));
+	add(entities.crate1B(4.719, 6.083));
+	add(entities.crate1A(9.250, 7.584));
+	add(entities.crate1ATall(4.875, 6.625));
+	add(entities.crate3BSideTall(7.281, 7.625));
+	add(entities.crate3ASide(7.281, 7.625));
+	add(entities.crate1A(8.188, 7.709));
+
+	add(entities.crate3B(9.25, 5.75));
+	add(entities.crate3BTall(9.25, 5.75));
+
+	add(entities.collider2x1nofly(4.0625, 6.75));
 
 	map.controllers.push(new UpdateController(map));
 

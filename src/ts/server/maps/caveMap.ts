@@ -1080,7 +1080,7 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
 
 	add(entities.crate1A(37.0625, 23.25));
-	add(entities.crate1BHigh(37.28125, 23.625));
+	add(entities.crate1BTall(37.28125, 23.625));
 	add(entities.crateCover2Tall(37.28125, 23.625));
 	add(entities.crate1A(37.375, 24.25));
 	add(entities.crateCover3(37.375, 24.25));
