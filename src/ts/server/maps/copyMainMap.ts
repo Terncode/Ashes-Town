@@ -1851,6 +1851,12 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.bedBunk1Left(66, 18));
 	add(entities.bedBunk2Left(70, 18));
 
+	add(entities.cardboardbox(44, 72));
+	add(entities.saloonCabinetHigh(46, 72));
+	add(entities.test4table(50, 72));
+	add(entities.test4table2(54, 72));
+	add(entities.test4laundry(56, 72));
+
 	function addCart(x: number, y: number) {
 		lockTiles(map, x - 1, y - 1, 2, 2);
 		add(entities.cartBody(x, y));

@@ -49,7 +49,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 
 	add(entities.crate1A(41.094, 21.542));
-	add(entities.crate1BHigh(41.281, 21.625));
+	add(entities.crate1BTall(41.281, 21.625));
 	add(entities.crate1B(41.781, 20.458));
 	add(entities.crate1A(44.000, 24.292));
 	add(entities.crate3A(42.938, 24.000));

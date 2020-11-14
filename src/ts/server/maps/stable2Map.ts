@@ -698,7 +698,7 @@ const addStableDoor = (x: number, y: number) => {
 
 	//crates
 	add(entities.crate1A(36.25, 19.708333333333332));
-	add(entities.crate1AHigh(35.9375, 19.75));
+	add(entities.crate1ATall(35.9375, 19.75));
 	add(entities.crate1B(35.3125, 18.708333333333332));
 	add(entities.crate1B(36.40625, 18.583333333333332));
 
@@ -707,10 +707,10 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.collider2x1nofly(34.46875, 18.792));
 	//add(entities.crate1A(47.78125, 11.166666666666666));
 	//add(entities.crate1A(46.90625, 11.416666666666666));
-	//add(entities.crate1AHigh(47.15625, 11.458333333333334));
+	//add(entities.crate1ATall(47.15625, 11.458333333333334));
 	//add(entities.crate1B(46.4375, 11));
 	//add(entities.crate1A(51.1875, 17.25));
-	//add(entities.crate1AHigh(50.96875, 17.333333333333332));
+	//add(entities.crate1ATall(50.96875, 17.333333333333332));
 	//add(entities.crate1B(50.65625, 16.583333333333332));
 
 	//lockers
