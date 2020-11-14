@@ -806,8 +806,8 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stablemedicalstand1(5.71875, 40.084));
 	add(entities.stablemedicalstand2(6.03125, 38.0417));
 	add(entities.stablemedicalstand3(3.125, 40.084));
-	add(entities.medicalCabinet(16.34375, 38.125));
-	add(entities.cabinetglass1(16.34375, 38.17));
+	add(entities.medicalCabinet(16.46875, 38.5417));
+	add(entities.cabinetglass1(16.46875, 38.5417));
 	add(entities.radio1tall(6.3125, 38.125));
 	add(entities.terminal1leftTall(6.15625, 38.125));
 	add(entities.retrochairleftA(5.1875, 38.084));

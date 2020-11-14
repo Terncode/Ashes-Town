@@ -1468,7 +1468,7 @@ export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 25, 81, 0, mixC
 const medicalInteractive = mixInteract(-22, -32, 45, 38, 3);
 export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medical1, 26, 58, 0,
 	medicalInteractive,
-	mixColliderRect(-30, 0, 70, 12),
+	mixColliderRect(-30, -8, 66, 13),
 	mixInteractAction(InteractAction.GiveMedical));
 
 //export const medicalcabinet1 = doodad(n('medicalcabinet1'), sprites.cabinet_medical1, 26, 49, 0, mixColliderRect(-25, 0, 51, 12));
@@ -4540,7 +4540,7 @@ export const waterCrystal2 = registerMix(n('water-crystal-2'),
 	mixFlags(EntityFlags.StaticY));
 
 
-export const waterCrysta3 = registerMix(n('water-crystal-3'),
+export const waterCrystal3 = registerMix(n('water-crystal-3'),
 	mixAnimation(sprites.water_crystal_3, waterCrystalFPS, 5, 10, {
 		lightSprite: sprites.water_crystal_3_light,
 	}),
@@ -5238,7 +5238,7 @@ export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand
 export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60, 0);
-export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 39, 0);
+export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 39, 0, mixOrder(1));
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 54, 0, mixOrder(3));
 export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 54, 0, mixOrder(3));
 export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 62, 0);

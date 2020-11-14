@@ -19,7 +19,7 @@ import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 
-const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave.json'), 'utf8'));
+const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
@@ -685,10 +685,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterLightSmall(40.65625, 12.541666666666666));
 	add(entities.waterLightSmall(40.15625, 12.458333333333334));
 	add(entities.waterLight(48.75, 11.916666666666666));
-	add(entities.waterLight(9.9375, 27.833333333333332));
-	add(entities.waterLight(8, 27.083333333333332));
-	add(entities.waterLight(48.84375, 16.2916666666667));
-	add(entities.waterLight(49.875, 16.875));
 
 
 	// small crypt
@@ -905,8 +901,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.sandPileSmall(15.63, 49.88));
 	add(entities.sandPileTiny(16.31, 50.33));
 	add(entities.sandPileTinier(17.63, 41.58));
-	add(entities.sandPileSmall(7.19, 24.29));
-	add(entities.sandPileTiny(6.69, 24.79));
 
 	add(entities.sandPileMedium(6.19, 46.92));
 	add(entities.sandPileTiny(5.03, 47.25));
@@ -963,15 +957,23 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crystals3(12.41, 39.33));
 	add(entities.crystals6(11.31, 40.75));
 
+	add(entities.crystals1(6.375, 23.875));
+	add(entities.crystals2(30.46875, 4.25));
+	add(entities.crystals10(47.5625, 42.25));
+	add(entities.crystals6(27.5625, 50.875));
+	add(entities.crystals9(17.28125, 39.25));
+	add(entities.crystals7(17.1875, 49.75));
+	add(entities.crystals8(19.5, 41.875));
+	add(entities.crystals4(48.5, 20.875));
+
 	//water barrels
-	add(entities.barrelWakeCave(49.5625, 16.875));
+	add(entities.barrelWake(49.5625, 16.875));
 	add(entities.barrelWakeCave(47.75, 12.5));
 	add(entities.barrelWakeCave(29.5625, 7.625));
 	add(entities.barrelWakeCave(30.125, 6.625));
 	add(entities.barrelWakeCave(32.25, 9.375));
-	add(entities.barrelWakeCave(8.21875, 27));
-	add(entities.barrel(49.5625, 16.875));
-	addRadiationParticles(49.5625 - 0.5, 16.875 - 0.46);
+	add(entities.barrelWake(8.21875, 27));
+	add(entities.barrel2yellow(49.5625, 16.875));
 	add(entities.barrel(47.75, 12.5));
 	addRadiationParticles(47.75 - 0.5, 12.5 - 0.46);
 	add(entities.barrel(29.5625, 7.625));
@@ -980,8 +982,7 @@ export function createCaveMap(world: World): ServerMap {
 	addRadiationParticles(30.125 - 0.5, 6.625 - 0.46);
 	add(entities.barrel(32.25, 9.375));
 	addRadiationParticles(32.25 - 0.5, 9.375 - 0.46);
-	add(entities.barrel(8.21875, 27));
-	addRadiationParticles(8.21875 - 0.5, 27 - 0.46);
+	add(entities.barrel2blue(8.21875, 27));
 
 	//guardpost
 	add(entities.signStop (30.6875, 25.125));
@@ -1007,9 +1008,8 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.collider4x1nofly(aaaaaaaa));
 
 
-	add(entities.waterCrysta3(31.00, 7.29));
-	add(entities.waterCrysta3(46.72, 11.67));
-	add(entities.waterCrysta3(10.47, 27.54));
+	add(entities.waterCrystal3(31.00, 7.29));
+	add(entities.waterCrystal3(46.72, 11.67));
 
 	add(entities.stalactite3(7, 9));
 	add(entities.stalactite2(7.4375, 8.75));
@@ -1026,7 +1026,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite2(9.69, 20.79));
 	add(entities.stalactite1(10.06, 20.58));
 	add(entities.stalactite2(12.25, 25.79));
-	add(entities.stalactite1(11.91, 26.08));
+	add(entities.stalactite1(12.53125, 26.08));
 	add(entities.stalactite3(11.88, 25.71));
 	add(entities.stalactite3(22.72, 42.88));
 	add(entities.stalactite1(23.06, 42.71));

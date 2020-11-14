@@ -452,6 +452,10 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.collider2x1nofly(4.0625, 6.75));
 
+	add(entities.collider1x1nofly(9.71875, 6.584));
+	add(entities.collider1x1nofly(7.90625, 6.584));
+	add(entities.collider1x1nofly(8.4375, 5.25));
+
 	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {
