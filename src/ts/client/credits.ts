@@ -79,12 +79,6 @@ export const CREDITS: Credit[] = [
 		links: []
 	},
 	{
-		name: 'Bite me',
-		title: 'Moderator',
-		avatarIndex: 13,
-		links: []
-	},
-	{
 		name: 'Terncode',
 		title: 'Programmer',
 		avatarIndex: 7,
