@@ -1,3 +1,15 @@
+#### v1.17.4
+- Added 4 new front leg armor pieces
+- Added 3 new manes
+- Added shelter map
+- Added cardboard box and window shutters to house items
+- Updated Help page
+- Updated main map
+- Updated Saloon
+- Improved some sprites
+- Improved character water wakes
+- Fixed map errors 
+
 #### v1.17.3
 - Finished Halloween event
 - Added more edible items
