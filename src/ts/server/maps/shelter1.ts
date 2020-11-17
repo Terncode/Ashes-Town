@@ -17,7 +17,7 @@ import { createHoverVoid, createSignWithText } from '../controllerUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'shelter1.json'), 'utf8'));
 
 export function createShelter1(world: World): ServerMap {
-	const map = createServerMap('shelter1', MapType.Sewers, 3, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('shelter1', MapType.Stable, 3, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(7.09375, 5, 1, 1);
 	map.tilesLocked = true;
@@ -73,6 +73,7 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.shelterBunkBed2(19.8125, 4.75));
 	add(entities.shelterBunkBed2(19.8125, 8.375));
+	add(entities.powergenerator1(16.78125, 8.125));
 
 	add(entities.shelterNeon(5.53125, 4));
 	add(entities.shelterNeon(12.5, 4));
