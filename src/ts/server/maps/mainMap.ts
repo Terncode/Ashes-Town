@@ -523,15 +523,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	if (isWinter) {
 		addSnowpony(44, 57, 1);
 		addSnowpony(65, 64, 1);
-		addSnowpony(68, 65, 2);
+		addSnowpony(68.5, 65, 2);
 		addSnowpony(84, 56, 2);
 		addSnowpony(67, 82, 1);
 		addSnowpony(59, 87, 2);
-		addSnowpony(85.19, 152.67, 3);
-		addSnowpony(86.16, 153.04, 6);
+		addSnowpony(88.40625, 150, 3);
+		addSnowpony(87.4375, 132.875, 6);
 		addSnowpony(86.09, 122.83, 4);
 		addSnowpony(115.09, 109.13, 5);
-		addSnowpony(108.31, 128.29, 3);
+		addSnowpony(104.375, 115.625, 3);
 		addSnowpony(88.44, 104.71, 7);
 		addSnowpony(106, 86.13, 9);
 		addSnowpony(107.31, 86.67, 8);
@@ -547,48 +547,47 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(59.75, 119.79, 6);
 		addSnowpony(65.03, 156.46, 2);
 		addSnowpony(49.13, 148.38, 3);
-		addSnowpony(119.19, 149.96, 3);
+		addSnowpony(123.46875, 149.96, 3);
 		addSnowpony(136.06, 156, 7);
 		addSnowpony(141.22, 130.92, 5);
-		addSnowpony(116.06, 136.58, 2);
-		addSnowpony(147, 101.04, 4);
-		addSnowpony(138.91, 97.92, 3);
-		addSnowpony(125, 88.75, 2);
+		addSnowpony(99.875, 142, 2);
+		addSnowpony(127.03125, 110, 4);
+		addSnowpony(139.625, 100.75, 3);
+		addSnowpony(126.75, 83.125, 2);
 		addSnowpony(137.13, 67, 7);
 		addSnowpony(115.13, 65.88, 2);
-		addSnowpony(135.53, 44.33, 2);
+		addSnowpony(122.96875, 40.75, 2);
 		addSnowpony(153.34, 51, 5);
-		addSnowpony(156.78, 60.08, 3);
-		addSnowpony(116.88, 46.79, 8);
-		addSnowpony(123.56, 53.67, 3);
-		addSnowpony(100.56, 44.75, 4);
+		addSnowpony(156.78125, 77.75, 3);
+		addSnowpony(110.9375, 47, 8);
+		addSnowpony(141.40625, 55.375, 3);
 		addSnowpony(156.31, 124.88, 3);
 		addSnowpony(149, 150, 6);
 		addSnowpony(54.41, 132.83, 8);
 
 		addSnowpony(29.69, 67.63, 1);
-		addSnowpony(26.72, 44.42, 2);
-		addSnowpony(23.22, 26.04, 3);
-		addSnowpony(20.97, 27.21, 4);
-		addSnowpony(12.97, 14.71, 5);
-		addSnowpony(37.81, 28.21, 6);
-		addSnowpony(50.5, 7, 7);
+		addSnowpony(17.59375, 40.5, 2);
+		addSnowpony(32.4375, 27.75, 3);
+		addSnowpony(13.46875, 23.875, 4);
+		addSnowpony(18.1875, 6.125, 5);
+		addSnowpony(58.125, 22, 6);
+		addSnowpony(64.1875, 12.125, 7);
 		addSnowpony(81.78, 18, 8);
 		addSnowpony(80, 19, 1);
 		addSnowpony(84.25, 3.08, 2);
 		addSnowpony(97.19, 21.25, 3);
-		addSnowpony(86.47, 38.42, 4);
-		addSnowpony(122.47, 27.42, 5);
-		addSnowpony(133.44, 7.54, 6);
-		addSnowpony(130.31, 9.04, 7);
-		addSnowpony(143.41, 19.42, 8);
+		addSnowpony(89, 38.42, 4);
+		addSnowpony(141, 22.5, 5);
+		addSnowpony(141.875, 6.625, 6);
+		addSnowpony(126.84375, 35.125, 7);
+		addSnowpony(156.6875, 20.125, 8);
 		addSnowpony(20.63, 78.13, 1);
 		addSnowpony(25.25, 90.63, 2);
 		addSnowpony(27.56, 102.08, 3);
 		addSnowpony(22.19, 109.83, 4);
 		addSnowpony(5.72, 113.42, 5);
 		addSnowpony(2.19, 116.75, 6);
-		addSnowpony(13.75, 138.71, 7);
+		addSnowpony(12.65625, 135.5, 7);
 		addSnowpony(3, 150.63, 8);
 		addSnowpony(35.09, 151.63, 1);
 		addSnowpony(37.75, 123.75, 2);
@@ -742,6 +741,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileTinier(50.94, 13.33));
 		addSnowPile(entities.snowPileSmall(89.22, 2.71));
 	} else {
+		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch4(43.94, 116.83));
 		add(entities.cloverPatch4(51, 116.29));
 		add(entities.cloverPatch4(60.47, 117.92));
@@ -2974,7 +2974,7 @@ const addCampfireHam = (x: number, y: number) => {
 	};
 
 	add(entities.polebroken(37, 45));
-	add(entities.utilitywire4(50.844, 44.792));
+	add(entities.utilitywire4(50.844, 44.959));
 	add(entities.utilitypole(52, 45));
 	utilityPoleWire1(52, 45);
 	add(entities.powergenerator1(50.71875, 45.17));
@@ -2982,28 +2982,28 @@ const addCampfireHam = (x: number, y: number) => {
 	utilityPoleWire1(67, 45);
 	add(entities.utilitypole(82, 45));
 	utilityPoleWire2(82, 45);
-	add(entities.utilitywire3(84.90625, 44.75));
-	add(entities.utilitywire4(95.875, 44.792));
+	add(entities.utilitywire3(84.90625, 44.917));
+	add(entities.utilitywire4(95.875, 44.959));
 	add(entities.utilitypole(97, 45));
 	utilityPoleWire1(97, 45);
 	add(entities.utilitypole(112, 45));
 	utilityPoleWire1(112, 45);
 	add(entities.utilitypole(127, 45));
-	add(entities.utilitywire3(129.9375, 44.542));
+	add(entities.utilitywire3(129.9375, 44.917));
 	add(entities.polebroken(142, 45));
-	add(entities.utilitywire4(155.875, 44.792));
+	add(entities.utilitywire4(155.875, 44.959));
 	add(entities.utilitypole(157, 45));
 
 	add(entities.utilitypole(127, 15));
-	add(entities.utilitywire3(129.5, 14.2083333333333));
+	add(entities.utilitywire3(129.9375, 14.917));
 	add(entities.utilitypole(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
-	add(entities.utilitywireshadow3(126.1875, 44.6666666666667));
+	add(entities.utilitywireshadow3(126.1875, 44.67));
 	utilityPoleWireDown(126.219, 33.875, false);
 	utilityPoleWireDown(126.219, 26.375, true);
 	utilityPoleWireDown(126.219, 18.875, true);
 	utilityPoleWireDown(127.78125, 41.375, false);
-	add(entities.utilitywireshadow3(127.75, 44.6666666666667));
+	add(entities.utilitywireshadow3(127.75, 44.67));
 	utilityPoleWireDown(127.78125, 33.875, false);
 	utilityPoleWireDown(127.78125, 26.375, true);
 	utilityPoleWireDown(127.78125, 18.875, true);
@@ -3107,12 +3107,12 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.powergenerator1(26.8125, 67.625));
 	add(entities.utilitypole(28, 68));
-	add(entities.utilitywire4(26.84375, 67.0416666666667));
-	add(entities.utilitywire3(30.90625, 67.5416666666667));
+	add(entities.utilitywire4(26.84375, 67.34));
+	add(entities.utilitywire3(30.9375, 67.917));
 
 	add(entities.polebase(42, 71));
-	add(entities.polemega(42, 71.5));
-	add(entities.polelamp(42, 71.0416666666667));
+	add(entities.polemega(42, 71));
+	add(entities.polelamp(42, 71));
 
 	//guardpost
 	add(entities.guardpost1(98.21875, 4.75));
@@ -4838,7 +4838,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.largeLeafedBush4(144.09375, 137.46));
 	addEntities(entities.tree7(144.40625, 136.292, 0));
 	addTree(157.46875, 119.5, 4);
-	add(entities.cloverPatch3(153.9375, 122));
 	add(entities.largeLeafedBush1(156.71875, 120.417));
 	tent2blue(34.59375, 96.75, world, map);
 	add(entities.bedrollopen (34.09375, 93.75));
@@ -5069,7 +5068,7 @@ const addCampfireHam = (x: number, y: number) => {
 	//	point(99.85, 49.2),
 	//]));
 	add(entities.deadHanged1(97.09375, 45));
-	add(entities.deadHangedShadow(97.09375, 44.459));
+	add(entities.deadHangedShadow(97.09375, 44.625));
 	add(entities.deadHangedBlood(97.09375, 45));
 	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on its chest, \npossibly with its own blood.`, entities.deadHangedInteract));
 	add(entities.shells7(99.0625, 46.375));

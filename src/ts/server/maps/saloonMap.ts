@@ -275,7 +275,7 @@ export function createSaloonMap(world: World): ServerMap {
 	const saloonSofa = (x: number, y: number) => {
 		add(entities.saloonsofaback(x, y));
 		add(entities.saloonsofa5(x - 0.125, y - 2.209));
-		add(entities.saloontablesquare(x + 2.21875, y - 2.34));
+		add(entities.saloontablesquare(x + 2.21875, y - 2.3));
 		add(entities.saloonsofa4(x + 3.25, y - 2.209));
 		add(entities.saloonsofaback(x + 4.28125, y));
 		addInteract(x + 1.78125, y - 2.25);
