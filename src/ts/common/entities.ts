@@ -1537,24 +1537,29 @@ export const testobject6 = doodad(n('testobject6'), sprites.testlands_roundedtes
 
 
 //utility poles
-export const utilitypole = doodad(n('utilitypole'), sprites.utility_1, 31, 223, 0, mixColliderRounded(-7, -5, 15, 10, 4));
-export const polebase = doodad(n('polebase'), sprites.utility_base, 4, 142, 0, mixColliderRounded(-7, 0, 15, 10, 4));
+export const utilitypole = doodad(n('utilitypole'), sprites.utility_1, 31, 220, 0, mixColliderRounded(-7, -5, 15, 10, 4));
+export const polebase = doodad(n('polebase'), sprites.utility_base, 4, 145, 0, mixColliderRounded(-7, 0, 15, 10, 4));
 export const poleelecro = doodad(n('poleelecro'), sprites.utility_electro, 30, 142, 0);
-export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 125, 0, mixFlags(EntityFlags.Critter));
+export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 115, 0, mixFlags(EntityFlags.Critter));
 
 export const polelamp = registerMix(n('polelamp'),
-	mixDraw(sprites.utility_lamp, 7, 109, 0),
-	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 109),
+	mixDraw(sprites.utility_lamp, 7, 100, 0),
+	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 100),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
-	mixFlags(EntityFlags.OnOff));
+	mixFlags(EntityFlags.OnOff), mixOrder(1));
 
-export const polebroken = doodad(n('polebroken'), sprites.utility_broken, 31, 114, 0, mixColliderRounded(-29, -2, 53, 7, 4));
+export const polebroken = registerMix(n('polebroken'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.utility_broken, dx: 31, dy: 111, palette: 0 },
+	winter: { sprite: sprites.utility_broken, dx: 31, dy: 111, palette: 1 },
+}),
+mixColliderRounded(-29, -2, 53, 7, 4));
 
-export const utilitywire1 = doodad(n('utilitywire1'), sprites.wires_utility1, 215, 215, 0);
-export const utilitywire2 = doodad(n('utilitywire2'), sprites.wires_utility2, 215, 215, 0);
-export const utilitywire3 = doodad(n('utilitywire3'), sprites.wires_utility3, 69, 180, 0);
-export const utilitywire4 = doodad(n('utilitywire4'), sprites.wires_utility4, 11, 180, 0);
-export const utilitywiredown = doodad(n('utilitywiredown'), sprites.wires_utility_down, 1, 300, 0);
+export const utilitywire1 = doodad(n('utilitywire1'), sprites.wires_utility1, 215, 212, 0);
+export const utilitywire2 = doodad(n('utilitywire2'), sprites.wires_utility2, 215, 212, 0);
+export const utilitywire3 = doodad(n('utilitywire3'), sprites.wires_utility3, 69, 188, 0);
+export const utilitywire4 = doodad(n('utilitywire4'), sprites.wires_utility4, 11, 189, 0);
+export const utilitywiredown = doodad(n('utilitywiredown'), sprites.wires_utility_down, 1, 299, 0);
 export const utilitywiredownfix = doodad(n('utilitywiredownfix'), sprites.wires_utility_down, 1, 0, 0);
 
 
@@ -2051,7 +2056,7 @@ export const fence2 = registerMix(n('fence-2'),
 export const fence3 = registerMix(n('fence-3'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.fence_3, dx: 104, dy: 26, palette: 0 },
-		winter: { sprite: sprites.fence_winter_3, dx: 104, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_winter_3, dx: 104, dy: 24, palette: 0 },
 	}),
 	mixColliderRect(-102, -2, 204, 4, false),
 	mixMinimap(woodenFenceMinimapColor, rect(0, 0, 3, 1)));
@@ -2800,7 +2805,7 @@ export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 
 
 export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
 
-export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 95, 0, mixOrder(2));
+export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 100, 0, mixOrder(2));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 
@@ -4372,7 +4377,11 @@ export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewers_railNo, 1, 
 export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash2, 17, 0, 0);
 
-export const manhole = doodad(n('manhole'), sprites.manhole, 20, 3, 0, mixFlags(EntityFlags.StaticY));
+export const manhole = registerMix(n('manhole'), 
+	mixDrawSeasonal({
+		summer: { sprite: sprites.manhole, dx: 20, dy: 3, palette: 0 },
+		winter: { sprite: sprites.manhole, dx: 20, dy: 3, palette: 1 },
+	}), mixFlags(EntityFlags.StaticY));
 
 export const manholeLight = registerMix(n('manholeLight'),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
