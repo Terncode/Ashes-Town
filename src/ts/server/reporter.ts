@@ -59,6 +59,13 @@ export function create(server: ServerConfig, account?: ID, pony?: ID, originInfo
 		info(message: string, desc?: string) {
 			log('info', message, desc);
 		},
+		mod(message: string, desc?: string) {
+			log('mod', message, desc);
+
+			if (ignoreWarnings.indexOf(message) === -1) {
+				system(accountId, message);
+			}
+		},
 		warn(message: string, desc?: string) {
 			log('warning', message, desc);
 

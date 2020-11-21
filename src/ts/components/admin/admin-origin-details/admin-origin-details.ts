@@ -28,7 +28,7 @@ export class AdminOriginDetails implements OnInit {
 		if (this.model.connected && this.ip) {
 			this.model.getAccountsByOrigin(this.ip)
 				.then(accounts => this.accounts = accounts || []);
-			this.events = this.model.events
+			this.events = this.model.allEvents
 				.filter(e => e.origin && e.origin.ip === this.ip)
 				.slice(0, 20);
 		}

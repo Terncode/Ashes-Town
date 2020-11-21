@@ -35,6 +35,7 @@ export interface CreateAccountOptions extends SuspiciousCheckers {
 	reportPotentialDuplicates: boolean;
 	ip: string;
 	warn: (accountId: string | Types.ObjectId, message: string, desc?: string) => void;
+	mod: (accountId: string | Types.ObjectId, message: string, desc?: string) => void;
 }
 
 function getBanInfo(value: number | undefined): string | undefined {
@@ -109,7 +110,7 @@ async function checkNewAccount(account: IAccount, options: CreateAccountOptions)
 				const duplicate = await hasDuplicatesAtOrigin(account, options.ip);
 
 				if (duplicate) {
-					options.warn(account._id, `Potential duplicate`);
+					options.mod(account._id, `Potential duplicate`);
 				}
 			}
 		} catch (e) {

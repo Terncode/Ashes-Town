@@ -185,7 +185,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async report(accountId: string) {
-		create(this.server, accountId).info(`Reported by ${this.account.name}`);
+		create(this.server, accountId).mod(`Reported by ${this.account.name}`);
 	}
 	@Method({ promise: true })
 	async notifyUpdate(server: string) {

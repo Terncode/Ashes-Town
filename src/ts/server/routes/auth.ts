@@ -312,6 +312,7 @@ function createOptions(
 		canCreateAccounts: !!settings.canCreateAccounts,
 		reportPotentialDuplicates: !!settings.reportPotentialDuplicates,
 		warn: (accountId, message, desc) => create(server, accountId, undefined, origin).warn(message, desc),
+		mod: (accountId, message, desc) => create(server, accountId, undefined, origin).mod(message, desc),
 		...checkers,
 	};
 }

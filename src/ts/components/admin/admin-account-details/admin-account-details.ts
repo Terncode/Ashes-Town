@@ -579,7 +579,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.accountSubscription && this.accountSubscription.unsubscribe();
 			this.accountSubscription = this.id ? this.model.accounts.subscribe(this.id, a => this.setAccount(a)) : undefined;
 
-			this.events = this.model.events
+			this.events = this.model.allEvents
 				.filter(e => e.account === this.id)
 				.slice(0, 10);
 		}

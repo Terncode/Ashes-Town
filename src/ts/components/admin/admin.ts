@@ -5,7 +5,7 @@ import { PopoverConfig } from 'ngx-bootstrap/popover';
 import { hasRole } from '../../common/accountUtils';
 import { AdminModel } from '../services/adminModel';
 import {
-	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog
+	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment
 } from '../../client/icons';
 
 export function tooltipConfig() {
@@ -29,6 +29,7 @@ export class AdminApp {
 	readonly spinnerIcon = faSpinner;
 	readonly stateIcon = faSlidersH;
 	readonly eventsIcon = faExclamationCircle;
+	readonly modsIcon = faComment;
 	readonly accountsIcon = faUsers;
 	readonly poniesIcon = faHorseHead;
 	readonly originsIcon = faMapMarkerAlt;
@@ -50,8 +51,11 @@ export class AdminApp {
 	get clients() {
 		return this.model.state.gameServers.reduce((sum, s) => sum + s.online, 0);
 	}
-	get events() {
-		return this.model.events.length;
+	get otherEvents() {
+		return this.model.otherEvents.length;
+	}
+	get modsEvents() {
+		return this.model.modsEvents.length;
 	}
 	get accounts() {
 		return this.model.counts.accounts;

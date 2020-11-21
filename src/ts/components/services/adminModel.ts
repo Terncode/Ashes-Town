@@ -168,8 +168,14 @@ export class AdminModel {
 	get connected() {
 		return this.socket.isConnected;
 	}
-	get events() {
+	get allEvents() {
 		return this.liveEvents.items;
+	}
+	get modsEvents() {
+		return this.liveEvents.items.filter(e => e.type === 'mod');
+	}
+	get otherEvents() {
+		return this.liveEvents.items.filter(e => e.type !== 'mod');
 	}
 	get loaded() {
 		return this.liveEvents.finished;
@@ -433,8 +439,14 @@ export class AdminModel {
 			.then(() => this.updateTitle())
 			.catch(this.handleError);
 	}
-	cleanupDeletedEvents() {
-		if (remove(this.events, e => e.deleted).length) {
+	cleanupDeletedOtherEvents() {
+		if (remove(this.otherEvents, e => e.deleted).length) {
+			this.callUpdated('events', false);
+			this.updateTitle();
+		}
+	}
+	cleanupDeletedModEvents() {
+		if (remove(this.modsEvents, e => e.deleted).length) {
 			this.callUpdated('events', false);
 			this.updateTitle();
 		}
@@ -561,8 +573,12 @@ export class AdminModel {
 	}
 	updateTitle() {
 		const ponies = this.state.gameServers.reduce((sum, s) => sum + s.online, 0);
-		const count = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inred = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		const countOther = this.otherEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+		const inredOther = this.otherEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		const countMod = this.modsEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+		const inredMod = this.modsEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		const count = countOther + countMod;
+		const inred = inredOther + inredMod;
 		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
 		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
 	}

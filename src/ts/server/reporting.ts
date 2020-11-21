@@ -25,7 +25,7 @@ export const createReportSuspicious =
 				counter.remove(accountId);
 
 				if (!(isMuted(account) || shadowed)) {
-					reporter.warn('Suspicious messages', msg);
+					reporter.mod('Suspicious messages', msg);
 				}
 			}
 		};

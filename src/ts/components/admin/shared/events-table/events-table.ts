@@ -28,7 +28,7 @@ export class EventsTable {
 		this.removedEvent.emit(e);
 	}
 	removeAll(e: Event) {
-		this.model.events
+		this.model.allEvents
 			.filter(x => x.message === e.message)
 			.forEach(x => this.model.removeEvent(x._id));
 	}

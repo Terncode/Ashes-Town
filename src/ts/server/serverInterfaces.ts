@@ -29,6 +29,7 @@ export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; f
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
+	mod(message: string, desc?: string): void;
 	warn(message: string, desc?: string): void;
 	warnLog(message: string): void;
 	danger(message: string, desc?: string): void;

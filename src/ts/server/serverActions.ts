@@ -869,7 +869,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
 	private logModAction(client: IClient, title: string) {
-		client.reporter.system(`${title} by ${this.account.name}`);
+		client.reporter.mod(`${title} by ${this.account.name}`);
 	}
 	private getClientForModAction(entityId: number, action: string) {
 		if (!this.client.isMod) {
