@@ -5,7 +5,7 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import {
 	partyLeaderIcon, faUserPlus, faUserTimes, faCheck, faMicrophoneSlash, faEyeSlash, faStar, faUserMinus,
-	faUserCog, faComment
+	faUserCog, faComment, faGift, faShoppingBasket
 } from '../../../client/icons';
 import { DAY } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
@@ -32,7 +32,7 @@ export class PonyBox {
 	readonly addFriendIcon = faUserPlus;
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
-	readonly shopIcon = faGift;
+	readonly shopIcon = faShoppingBasket;
 	readonly npcFlag = EntityFlags.NPC;
 	isIgnored = isIgnored;
 	isFriend = isFriend;

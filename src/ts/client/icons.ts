@@ -119,6 +119,7 @@ export {
 	faChartPie,
 	faCalendar,
 	faLink,
+	faShoppingBasket,
 } from '../generated/fa-icons';
 
 import {
