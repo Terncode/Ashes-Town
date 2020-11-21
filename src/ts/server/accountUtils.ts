@@ -42,8 +42,9 @@ function getBanInfo(value: number | undefined): string | undefined {
 	return isActive(value) ? (value === -1 ? 'perma' : moment(value).fromNow(true)) : undefined;
 }
 
-export function getModInfo({ accountId, account, country }: IClient): ModInfo {
+export function getModInfo({ accountId, account, country }: IClient, includeId = false): ModInfo {
 	return {
+		id: includeId ? accountId : undefined,
 		shadow: getBanInfo(account.shadow),
 		mute: getBanInfo(account.mute),
 		note: account.note,

@@ -66,6 +66,8 @@ ng-template(#tooltip)
 			.dropdown-divider
 			a.dropdown-item(*ngFor="let t of timeouts" (click)="setShadow(t.value)")
 				| {{t.label}}
+	a.btn-group.dropdown.btn.btn-xs.btn-default(*ngIf="isAdmin" tooltip="Open in admin" [href]="openInAdminLink" target="_blank")
+		fa-icon([icon]="linkIcon")
 
 .pony-mod-age([title]="ageTitle")
 	| {{ageLabel}}

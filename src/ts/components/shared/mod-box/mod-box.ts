@@ -1,9 +1,10 @@
 import { Component, Input, OnDestroy } from '@angular/core';
 import { ModAction, Pony } from '../../../common/interfaces';
+import { isAdmin } from '../../../common/accountUtils';
 import { TIMEOUTS } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle } from '../../../client/icons';
+import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink } from '../../../client/icons';
 
 const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
 const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
@@ -19,12 +20,12 @@ export class ModBox implements OnDestroy {
 	readonly muteIcon = faMicrophoneSlash;
 	readonly hideIcon = faEyeSlash;
 	readonly moreIcon = faUserCog;
+	readonly linkIcon = faLink;
 	readonly dangerIcon = faExclamationCircle;
 	readonly timeouts = TIMEOUTS;
 	@Input() pony!: Pony;
 	isNoteOpen = false;
-	constructor(private model: Model, private game: PonyTownGame) {
-	}
+	constructor(private model: Model, private game: PonyTownGame) {}
 	get ageLabel() {
 		return ageLabels[this.modInfo && this.modInfo.age || 0];
 	}
@@ -69,6 +70,14 @@ export class ModBox implements OnDestroy {
 		if (this.modInfo) {
 			this.modInfo.note = value;
 		}
+	}
+	get isAdmin() {
+		return this.model.account && isAdmin(this.model.account) && this.modInfo && this.modInfo.id;
+	}
+	get openInAdminLink() {
+		const id = this.modInfo && this.modInfo.id;
+		const url = `/admin/accounts/${id}`;
+		return url;
 	}
 	ngOnDestroy() {
 		if (this.isNoteOpen) {

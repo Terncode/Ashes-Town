@@ -174,7 +174,9 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
-				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client) } : {};
+				const roles = this.client.account.roles;
+				const addId = includes(roles, 'superadmin') || includes(roles, 'admin');
+				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, addId) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 
 				if (hasFlag(flags, SelectFlags.FetchInfo)) {
