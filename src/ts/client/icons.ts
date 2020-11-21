@@ -118,6 +118,7 @@ export {
 	faMapMarkerAlt,
 	faChartPie,
 	faCalendar,
+	faLink,
 } from '../generated/fa-icons';
 
 import {
