@@ -131,8 +131,11 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const swampWaterPaletteIndex = isCave ? 3 : isAutumn ? 6 : 5;
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
 
-	const darkerGrassPaletteIndex = isAutumn ? 1 : 0;
-	const roadPaletteIndex = isAutumn ? 1 : 0;
+	const grass2Tiles = isWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
+	const grass2Palette = grass2Tiles.palettes[(isAutumn ? 1 : 0)];
+
+
+	const roadPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
 
 	const tiledfloorPaletteWhite = isAutumn ? 7 : 0;
 	const tiledfloorPaletteBlack = isAutumn ? 6 : 3;
@@ -221,8 +224,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		},
 		//grass2
 		{ // 17
-			sprites: sprites.grass2Tiles.sprites,
-			palette: paletteManager.addArray((sprites.grass2Tiles.palettes[darkerGrassPaletteIndex])),
+			sprites: grass2Tiles.sprites,
+			palette: paletteManager.addArray(grass2Palette),
 		},
 		{ // boat 18
 			sprites: sprites.waterTiles2.sprites,
