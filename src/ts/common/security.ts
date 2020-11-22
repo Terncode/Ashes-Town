@@ -9,14 +9,20 @@ import { parseColorFast } from './color';
 export const urlRegex = new RegExp(urlRegexTexts.join('|'), 'ui');
 export const ipRegex = new RegExp(ipRegexText, 'ui');
 
-function createRegExpFromList(list: string | undefined, wholeWords = false): RegExp | undefined {
+function createRegExpFromList(list: string | undefined, wholeWords = false, wordsInSentience = false): RegExp | undefined {
 	const lines = list && compact(list.split(/\r?\n/).map(x => x.trim()));
-
 	if (lines && lines.length) {
 		const combined = lines.map(escapeRegExp).join('|');
 
 		if (wholeWords) {
 			return new RegExp(`\\b(${combined})\\b`, 'ui');
+		} else if (wordsInSentience) {
+			const regExp = lines
+								.map(e => e.replace(/\s+/g, ' ').trim()) // remove spaces
+								.map(escapeRegExp) // escape reg
+								.map(s => s.split(' ').map(e => `(?=.*${e})`).join('')).join('|'); // warp with (?=.*word)
+			//return new RegExp(`\\b(${regExp})\\b`, 'ui');
+			return new RegExp(`${regExp}`, 'ui');
 		} else {
 			return new RegExp(combined, 'ui');
 		}
@@ -25,14 +31,14 @@ function createRegExpFromList(list: string | undefined, wholeWords = false): Reg
 	}
 }
 
-export const createCachedTest = (wholeWords = false) => {
+export const createCachedTest = (wholeWords = false, wordsInSentience = false) => {
 	let cachedList: string | undefined = undefined;
 	let cachedRegex: RegExp | undefined = undefined;
 
 	return (list: string | undefined, value: string) => {
 		if (cachedList !== list) {
 			cachedList = list;
-			cachedRegex = createRegExpFromList(list, wholeWords);
+			cachedRegex = createRegExpFromList(list, wholeWords, wordsInSentience);
 		}
 
 		return cachedRegex ? cachedRegex.test(value) : false;
@@ -41,6 +47,7 @@ export const createCachedTest = (wholeWords = false) => {
 
 export const createIsSuspiciousMessage = (general: GeneralSettings) => {
 	const test = createCachedTest();
+	const testWholeSentenceInstant = createCachedTest(false, true);
 	const testSafe = createCachedTest();
 	const testWhole = createCachedTest(true);
 	const testSafeInstant = createCachedTest();
@@ -48,6 +55,9 @@ export const createIsSuspiciousMessage = (general: GeneralSettings) => {
 
 	return (text: string, { filterSwears }: GameServerSettings): Suspicious => {
 		if (test(general.suspiciousMessages, text))
+			return Suspicious.Very;
+
+		if (testWholeSentenceInstant(general.suspiciousMessagesWordsInSentence, text))
 			return Suspicious.Very;
 
 		if (filterSwears) {

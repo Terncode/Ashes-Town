@@ -19,6 +19,7 @@ export class AdminOther implements OnInit, OnDestroy {
 		{ key: 'suspiciousNames', title: 'Suspicious pony names & emails to report', value: undefined },
 		{ key: 'suspiciousAuths', title: 'Suspicious auths to report', value: undefined },
 		{ key: 'suspiciousMessages', title: 'Suspicious messages to report (instant)', value: undefined },
+		{ key: 'suspiciousMessagesWordsInSentence', title: 'Suspicious messages to report (words in sentence instant)', value: undefined },
 		{ key: 'suspiciousSafeMessages', title: 'Suspicious messages to report (safe only) (5+)', value: undefined },
 		{ key: 'suspiciousSafeWholeMessages', title: 'Suspicious messages to report (safe only) (5+) (whole words)', value: undefined },
 		{ key: 'suspiciousSafeInstantMessages', title: 'Suspicious messages to report (safe only) (instant)', value: undefined },

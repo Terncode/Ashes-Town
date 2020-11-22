@@ -43,6 +43,7 @@ export interface GeneralSettings {
 	suspiciousNames?: string;
 	suspiciousPonies?: string;
 	suspiciousMessages?: string;
+	suspiciousMessagesWordsInSentence?: string;
 	suspiciousSafeMessages?: string;
 	suspiciousSafeWholeMessages?: string;
 	suspiciousSafeInstantMessages?: string;
