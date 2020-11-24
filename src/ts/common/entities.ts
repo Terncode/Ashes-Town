@@ -925,6 +925,9 @@ export const neonOff3 = registerMix(n('neonOff3'),
 export const neonOff2 = registerMix(n('neonOff2'),
 	mixDraw(sprites.neon_off3, 30, 78));
 
+export const neonSewers = registerMix(n('neonSewers'), mixDraw(sprites.neon_1, 14, 58), mixLightSprite(sprites.light_neon_1, WHITE, 13, 57), mixNeonLight, mixOrder(1));
+export const neonSewersOff = registerMix(n('neonSewersOff'), mixDraw(sprites.neon_off, 14, 58), mixOrder(1));
+
 const eggInteractive = mixInteract(-6, -6, 13, 13, 1.5);
 
 export const eggs = [
@@ -1407,15 +1410,15 @@ export const barrel1blue = doodad(n('barrel1blue'), sprites.barrel_1, 13, 38, 1,
 export const barrel1khaki = doodad(n('barrel1khaki'), sprites.barrel_1, 13, 38, 2, barrelCollider);
 export const barrel1yellow = doodad(n('barrel1yellow'), sprites.barrel_1, 13, 38, 3, barrelCollider);
 
-export const barrel1redTall = registerMix(n('barrel1redTall'), 	mixDrawShadowless(sprites.barrel_1, 13, 61, 0), mixOrder(1));
-export const barrel1blueTall = registerMix(n('barrel1blueTall'), 	mixDrawShadowless(sprites.barrel_1, 13, 61, 1), mixOrder(1));
-export const barrel1khakiTall = registerMix(n('barrel1khakiTall'), 	mixDrawShadowless(sprites.barrel_1, 13, 61, 2), mixOrder(1));
-export const barrel1yellowTall = registerMix(n('barrel1yellowTall'), 	mixDrawShadowless(sprites.barrel_1, 13, 61, 3), mixOrder(1));
+export const barrel1redTall = registerMix(n('barrel1redTall'), mixDrawShadowless(sprites.barrel_1, 13, 61, 0), mixOrder(1));
+export const barrel1blueTall = registerMix(n('barrel1blueTall'), mixDrawShadowless(sprites.barrel_1, 13, 61, 1), mixOrder(1));
+export const barrel1khakiTall = registerMix(n('barrel1khakiTall'), mixDrawShadowless(sprites.barrel_1, 13, 61, 2), mixOrder(1));
+export const barrel1yellowTall = registerMix(n('barrel1yellowTall'), mixDrawShadowless(sprites.barrel_1, 13, 61, 3), mixOrder(1));
 
-export const barrel2red = doodad(n('barrel2red'), sprites.barrel_2, 13, 38, 1, barrelCollider);
-export const barrel2blue = doodad(n('barrel2blue'), sprites.barrel_2, 13, 38, 2, barrelCollider);
-export const barrel2khaki = doodad(n('barrel2khaki'), sprites.barrel_2, 13, 38, 3, barrelCollider);
-export const barrel2yellow = doodad(n('barrel2yellow'), sprites.barrel_2, 13, 38, 4, barrelCollider);
+export const barrel2red = doodad(n('barrel2red'), sprites.barrel_2, 13, 38, 0, barrelCollider);
+export const barrel2blue = doodad(n('barrel2blue'), sprites.barrel_2, 13, 38, 1, barrelCollider);
+export const barrel2khaki = doodad(n('barrel2khaki'), sprites.barrel_2, 13, 38, 2, barrelCollider);
+export const barrel2yellow = doodad(n('barrel2yellow'), sprites.barrel_2, 13, 38, 3, barrelCollider);
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0);
@@ -4297,112 +4300,109 @@ export const sewersBorderHorizontal1 = doodad(n('sewersBorderHorizontal1'), spri
 export const sewersBorderHorizontal2 = doodad(n('sewersBorderHorizontal2'), sprites.sewers_borderhorizontal2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
 
 //sewers pipes
-export const sewerPipeExit = doodad(n('sewerPipeExit'), sprites.sewersyellow_exit1, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10));
+export const sewerPipeTL = doodad(n('sewerPipeTL'), sprites.sewerspipe_topleft, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(43, 0, 10, 66, false),
+	collider(0, 0, 10, 27, false),
+	collider(0, 43, 53, 24, false),
+), mixOrder(2));
+export const sewerPipeTR = doodad(n('sewerPipeTR'), sprites.sewerspipe_topright, -8, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(0, 0, 10, 66, false),
+	collider(43, 0, 10, 27, false),
+	collider(0, 43, 53, 24, false),
+), mixOrder(2));
 
-export const sewerPipeExitLocked = doodad(n('sewerPipeExitLocked'), sprites.sewersyellow_exit2, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10));
+export const sewerPipeH = doodad(n('sewerPipeH'), sprites.sewerspipe_horizontal, -1, -30, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(10, 24, 20, 5, false),
+	collider(10, 43, 20, 24, false),
+), mixOrder(2));
 
-export const sewerPipe3 = doodad(n('sewerPipe3'), sprites.sewersyellow_piece3, 0, 47, 0,
-	mixColliderRect(-8, -5, 60, 10), mixOrder(1));
+export const sewerPipeTLCol = doodad(n('sewerPipeTLCol'), sprites.sewerspipe_topright, 0, -5, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
-export const sewerPipe2 = doodad(n('sewerPipe2'), sprites.sewersyellow_piece2, -4, 41, 0,
-	mixColliderRect(-5, -5, 54, 10), mixOrder(2));
+export const sewerPipeVS = doodad(n('sewerPipeVS'), sprites.sewerspipe_verticalStart, -8, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(0, 0, 10, 48, false),
+	collider(43, 0, 10, 48, false),
+), mixOrder(1));
+export const sewerPipeV = doodad(n('sewerPipeV'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(0, 20, 10, 48, false),
+	collider(43, 20, 10, 48, false),
+), mixOrder(1));
 
-export const sewerPipe1a = doodad(n('sewerPipe1a'), sprites.sewersyellow_piece1a, -7, 58, 0,
-	mixColliderRect(0, -26, 44, 30), mixOrder(3));
+export const sewerPipeVNoL = doodad(n('sewerPipeVNoL'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliderRect(0, 0, 10, 48, false), mixOrder(1),  mixWalkableRect(10, 0, 43, 48, true));
 
-export const sewerPipe1b = doodad(n('sewerPipe1b'), sprites.sewersyellow_piece1b, -7, 58, 0,
-	mixColliderRect(0, -26, 44, 30), mixOrder(3));
+export const sewerPipeVEnd = doodad(n('sewerPipeVEnd'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliders(
+	collider(0, 0, 10, 48, false),
+	collider(43, 0, 10, 48, false),
+	collider(0, 30, 54, 41, false),
+), mixOrder(1));
 
-export const sewerPipe1water = doodad(n('sewerPipe1water'), sprites.sewersyellow_piece1water, -14, 28, 0, mixOrder(1),
-	mixColliderRect(6, 0, 30, 12), mixOrder(4));
+export const sewerPipeVT = doodad(n('sewerPipeVT'), sprites.sewerspipe_verticalThing, -17, 8, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+mixColliderRounded(17, 6, 19, 12, 4), mixOrder(2));
 
-export const sewerPipeAlt1a = doodad(n('sewerPipeAlt1a'), sprites.sewersyellow_alt1a, 23, 24, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1a2 = doodad(n('sewerPipeAlt1a2'), sprites.sewersyellow_alt1a, 23, 43, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1b = doodad(n('sewerPipeAlt1b'), sprites.sewersyellow_alt1b, 23, 24, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1c = doodad(n('sewerPipeAlt1c'), sprites.sewersyellow_alt1c, 23, 24, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1c2 = doodad(n('sewerPipeAlt1c2'), sprites.sewersyellow_alt1c, 23, 43, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt2a = doodad(n('sewerPipeAlt2a'), sprites.sewersyellow_alt2a, 19, 28, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt2b = doodad(n('sewerPipeAlt2b'), sprites.sewersyellow_alt2b, 19, 28, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt2c = doodad(n('sewerPipeAlt2c'), sprites.sewersyellow_alt2c, 19, 28, 0, mixFlags(EntityFlags.StaticY));
+export const sewerPipeBig = doodad(n('sewerPipeBig'), sprites.sewerspipe_bigpipe, 0, 15, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixColliderRect(0, 20, 46, 49), mixOrder(2));
 
-const sewerPipeVCollider = mixColliders(
-	collider(-20, 12, 4, 44),
-	collider(16, 12, 4, 44),
-);
+export const sewerPipeBigWater = doodad(n('sewerPipeBigWater'), sprites.sewersyellow_pipewater, -14, -31, 0, mixFlags(EntityFlags.StaticY), mixOrder(3));
 
-export const sewerPipeAlt1aW = doodad(n('sewerPipeAlt1aW'), sprites.sewersyellow_alt1a, 23, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
-export const sewerPipeAlt1aWTall1 = doodad(n('sewerPipeAlt1aWTall1'), sprites.sewersyellow_alt1a, 23, 30, 0, mixFlags(EntityFlags.StaticY));
-export const sewerPipeAlt1cW = doodad(n('sewerPipeAlt1cW'), sprites.sewersyellow_alt1c, 23, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
-export const sewerPipeAlt1bW = doodad(n('sewerPipeAlt1bW'), sprites.sewersyellow_alt1b, 23, -3, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
-	mixColliders(
-		collider(-20, -7, 36, 10),
-		collider(-20, 13, 36, 10),
-	));
+/*export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const sewerPipe = doodad(n('sewerPipe'), sprites.sewerspipe_, 0, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));*/
 
-export const sewerPipeAlt2aW = doodad(n('sewerPipeAlt2aW'), sprites.sewersyellow_alt2a, 19, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
-export const sewerPipeAlt2bW = doodad(n('sewerPipeAlt2bW'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
-export const sewerPipeAlt2bWnocol = doodad(n('sewerPipeAlt2bWnocol'), sprites.sewersyellow_alt2b, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
-export const sewerPipeAlt2cW = doodad(n('sewerPipeAlt2cW'), sprites.sewersyellow_alt2c, 15, -4, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), sewerPipeVCollider);
 
-export const sewerPipeAlt1cShadow = registerMix(n('sewerPipeAlt1cShadow'),
-	mixDrawShadow(sprites.sewersyellow_alt1cShadow, 0, -4));
-export const sewerPipeAlt1bShadow = registerMix(n('sewerPipeAlt1bShadow'),
-	mixDrawShadow(sprites.sewersyellow_alt1bShadow, 0, -4));
 
 //sewers extra
-
-export const sewerDarkTile = doodad(n('sewerDarkTile'), sprites. sewers_tile, 32, 0, 0,
-	mixColliders(
-		collider(-31, 0, 63, 48, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
 export const sewerUnderwall1 = doodad(n('sewerUnderwall1'), sprites. sewers_underwallLeft, 32, 0, 0,
-	mixColliderRect(-31, 0, 32, 48, true), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
 
 export const sewerUnderwall2 = doodad(n('sewerUnderwall2'), sprites. sewers_underwallMid, 32, 0, 0,
-	mixColliderRect(-31, 0, 32, 48, true), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
 
 export const sewerUnderwall3 = doodad(n('sewerUnderwall3'), sprites. sewers_underwallRight, 32, 0, 0,
-	mixColliderRect(-31, 0, 32, 48, true), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
 
-	export const sewerUnderwallSmall1 = doodad(n('sewerUnderwallSmall1'), sprites. sewers_underwallsmall1, 0, -8, 0, mixColliderRect(-1, 9, 25, 36), mixFlags(EntityFlags.StaticY));
-	export const sewerUnderwallSmall2 = doodad(n('sewerUnderwallSmall2'), sprites. sewers_underwallsmall2, 0, -8, 0, mixColliderRect(-1, 9, 25, 36), mixFlags(EntityFlags.StaticY), mixOrder(1));
-	export const sewerUnderwallSmall3 = doodad(n('sewerUnderwallSmall3'), sprites. sewers_underwallsmall3, 0, -8, 0, mixFlags(EntityFlags.StaticY));
+export const sewerUnderwallSmall1 = doodad(n('sewerUnderwallSmall1'), sprites. sewers_underwallsmall1, 0, -8, 0, mixColliderRect(-19, 5, 32, 40, false), mixFlags(EntityFlags.StaticY));
+export const sewerUnderwallSmall2 = doodad(n('sewerUnderwallSmall2'), sprites. sewers_underwallsmall2, 0, -8, 0, mixColliderRect(-1, 5, 25, 40, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewerUnderwallSmall3 = doodad(n('sewerUnderwallSmall3'), sprites. sewers_underwallsmall3, 0, -8, 0, mixFlags(EntityFlags.StaticY));
+export const sewerUnderwallSmall1Col = doodad(n('sewerUnderwallSmall1Col'), sprites. sewers_underwallsmall1, 0, -8, 0, mixColliderRect(-1, 5, 25, 40), mixFlags(EntityFlags.StaticY));
 
 export const sewerUnderwall1NoCollider = doodad(n('sewerUnderwall1NoCollider'), sprites. sewers_underwallLeft, 32, 0, 0, mixFlags(EntityFlags.StaticY));
 export const sewerUnderwall2NoCollider = doodad(n('sewerUnderwall2NoCollider'), sprites. sewers_underwallMid, 32, 0, 0, mixFlags(EntityFlags.StaticY));
 export const sewerUnderwall3NoCollider = doodad(n('sewerUnderwall3NoCollider'), sprites. sewers_underwallRight, 32, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewerDarkTileNoCollider = doodad(n('sewerDarkTileNoCollider'), sprites. sewers_tile, 32, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersWallLower = doodad(n('sewersWallLower'), sprites.sewers_walllower, 32, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersWallLower = doodad(n('sewersWallLower'), sprites.sewers_walllower, 32, 0, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-36, 0, 73, 24));
 export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprites.sewersbridge_1, 32, 0, 0,
 	mixColliders(
-		collider(-32, 0, 64, 10, true),
-		collider(-32, 30, 64, 10, true),
+		collider(-36, 0, 73, 7, false),
+		collider(-36, 30, 73, 35, false),
 	),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 	export const sewersBridgeHorizontalSmall = doodad(n('sewersBridgeHorizontalSmall'), {color: sprites.sewersbridge_1.color, shadow: sprites.sewersbridge_shadowsmall.shadow, palettes: sprites.sewersbridge_1.palettes}, 32, 0, 0,
 	mixColliders(
-		collider(-32, 0, 64, 10, true),
-		collider(-32, 30, 64, 26, true),
+		collider(-36, 0, 73, 7	, false),
+		collider(-36, 30, 73, 25, false),
 	),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 
 export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 32, 0, 0,
 	mixColliders(
-		collider(-50, 0, 16, 64, true),
-		collider(6, 0, 16, 64, true),
+		collider(-50, 0, 16, 67, false),
+		collider(6, 0, 16, 67, false),
 	),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
-export const sewersBridgeVerticalShorter = doodad(n('sewersBridgeVerticalShorter'), sprites.sewersbridge_2shorter, 32, 0, 0,
+export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), sprites.sewersbridge_2shorter, 32, 0, 0,
 	mixColliders(
-		collider(-50, 0, 16, 30, true),
-		collider(6, 0, 16, 30, true),
+		collider(-50, 0, 16, 30, false),
+		collider(6, 0, 16, 30, false),
 	),
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
@@ -4416,9 +4416,9 @@ export const sewersVoidThin = registerMix(n('sewersVoidThin'),
 	mixDraw(sprites.sewersother_voidthin, 0, 72),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY));
-export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY));
-export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY));
+export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
+export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
+export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
 export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewers_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
 export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
@@ -4728,40 +4728,54 @@ export const collider1x1SE = registerMix(n('collider1x1SE'),
 export const collider1x1SW = registerMix(n('collider1x1SW'),
 	mixColliders( ...taperColliderSW(0, 0, 32, 24, false)));
 
-export const colliderFence = registerMix(n('colliderFence'), mixColliderRect(-12, -3, 24, 6, woodenFenceTall));
-export const collider05 = registerMix(n('collider-05'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, false, true));
-export const collider05nofly = registerMix(n('collider-05nofly'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, true, true));
-export const collider05wide = registerMix(n('collider-05wide'), mixColliderRect(0, 0, 1 * tileWidth, 0.5 * tileHeight, false, true));
-export const collider3x05 = registerMix(n('collider-3x05'), mixColliderRect(0, 0, 3 * tileWidth, 0.5 * tileHeight, false, true));
-export const collider3x075 = registerMix(n('collider-3x075'), mixColliderRect(0, 0, 3 * tileWidth, 0.75 * tileHeight, false, true));
-export const collider1x1 = registerMix('collider-1x1', mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight));
-export const collider2x1 = registerMix('collider-2x1', mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight));
-export const collider3x1 = registerMix('collider-3x1', mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight));
-export const collider1x2 = registerMix('collider-1x2', mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight));
-export const collider1x3 = registerMix('collider-1x3', mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight));
-export const collider3x1nofly = registerMix(n('collider-3x1nofly'), mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight));
-export const collider3x2nofly = registerMix(n('collider-3x2nofly'), mixColliderRect(0, 0, 3 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 2 * tileHeight));
-export const collider2x2nofly = registerMix(n('collider-2x2nofly'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight));
-export const collider2x2 = registerMix(n('collider-2x2'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight));
-export const collider4x1nofly = registerMix(n('collider-4x1nofly'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight));
-export const collider4x1 = registerMix(n('collider-4x1'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight));
-export const collider2x4nofly = registerMix(n('collider-2x4nofly'), mixColliderRect(0, 0, 2 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight));
-export const collider1x4nofly = registerMix(n('collider-1x4nofly'), mixColliderRect(0, 0, 1 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 4 * tileHeight));
-export const collider1x3nofly = registerMix(n('collider-1x3nofly'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight));
-export const collider2x3nofly = registerMix(n('collider-2x3nofly'), mixColliderRect(0, 0, 2 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight));
-export const collider105x1nofly = registerMix(n('collider-105x1nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight));
-export const collider105x2nofly = registerMix(n('collider-105x2nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight));
-export const collider105x3nofly = registerMix(n('collider-105x3nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight));
+export const colliderFence = registerMix(n('colliderFence'), mixColliderRect(-12, -3, 24, 6, woodenFenceTall), mixFlags(EntityFlags.StaticY));
+export const collider05 = registerMix(n('collider-05'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, false, true), mixFlags(EntityFlags.StaticY))
+export const collider05nofly = registerMix(n('collider-05nofly'), mixColliderRect(0, 0, 0.5 * tileWidth, 0.5 * tileHeight, true, true), mixFlags(EntityFlags.StaticY))
+export const collider05wide = registerMix(n('collider-05wide'), mixColliderRect(0, 0, 1 * tileWidth, 0.5 * tileHeight, false, true), mixFlags(EntityFlags.StaticY))
+export const collider3x05 = registerMix(n('collider-3x05'), mixColliderRect(0, 0, 3 * tileWidth, 0.5 * tileHeight, false, true), mixFlags(EntityFlags.StaticY))
+export const collider3x075 = registerMix(n('collider-3x075'), mixColliderRect(0, 0, 3 * tileWidth, 0.75 * tileHeight, false, true), mixFlags(EntityFlags.StaticY))
+export const collider1x1 = registerMix('collider-1x1', mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x1 = registerMix('collider-2x1', mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider3x1 = registerMix('collider-3x1', mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x2 = registerMix('collider-1x2', mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x3 = registerMix('collider-1x3', mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider3x1nofly = registerMix(n('collider-3x1nofly'), mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider3x2nofly = registerMix(n('collider-3x2nofly'), mixColliderRect(0, 0, 3 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x2nofly = registerMix(n('collider-2x2nofly'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x2 = registerMix(n('collider-2x2'), mixColliderRect(0, 0, 2 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider4x1nofly = registerMix(n('collider-4x1nofly'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider4x1 = registerMix(n('collider-4x1'), mixColliderRect(0, 0, 4 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x4nofly = registerMix(n('collider-2x4nofly'), mixColliderRect(0, 0, 2 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x4 = registerMix(n('collider-2x4'), mixColliderRect(0, 0, 2 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x4nofly = registerMix(n('collider-1x4nofly'), mixColliderRect(0, 0, 1 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x4 = registerMix(n('collider-1x4'), mixColliderRect(0, 0, 1 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x3nofly = registerMix(n('collider-1x3nofly'), mixColliderRect(0, 0, 1 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x3nofly = registerMix(n('collider-2x3nofly'), mixColliderRect(0, 0, 2 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x1nofly = registerMix(n('collider-105x1nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x2nofly = registerMix(n('collider-105x2nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x3nofly = registerMix(n('collider-105x3nofly'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x1 = registerMix(n('collider-105x1'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x2 = registerMix(n('collider-105x2'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider105x3 = registerMix(n('collider-105x3'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
 export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, -1, 2 * tileWidth, 7, true, true), mixFlags(EntityFlags.StaticY));
-export const collider1x1nofly = registerMix(n('collider-1x1nofly'), mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight));
-export const collider2x1nofly = registerMix(n('collider-2x1nofly'), mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight));
-export const collider1x2nofly = registerMix(n('collider-1x2nofly'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight));
-export const collider3x1interactable = registerMix(n('collider-3x1interactable'), mixInteract(0, 0, 3 * tileWidth, 1 * tileHeight));
-export const collider2x1interactable = registerMix(n('collider-2x1interactable'), mixInteract(0, 0, 2 * tileWidth, 1 * tileHeight));
-export const collider3x3nofly = registerMix(n('collider-3x3nofly'), mixColliderRect(0, 0, 3 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 3 * tileHeight));
-export const collider4x3nofly = registerMix(n('collider-4x3nofly'), mixColliderRect(0, 0, 4 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 3 * tileHeight));
-export const collider4x4nofly = registerMix(n('collider-4x4nofly'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight));
-export const collider4x4 = registerMix(n('collider-4x4'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight));
+export const collider1x1nofly = registerMix(n('collider-1x1nofly'), mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x1nofly = registerMix(n('collider-2x1nofly'), mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider1x2nofly = registerMix(n('collider-1x2nofly'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider3x1interactable = registerMix(n('collider-3x1interactable'), mixInteract(0, 0, 3 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider2x1interactable = registerMix(n('collider-2x1interactable'), mixInteract(0, 0, 2 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider3x3nofly = registerMix(n('collider-3x3nofly'), mixColliderRect(0, 0, 3 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 3 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider4x3nofly = registerMix(n('collider-4x3nofly'), mixColliderRect(0, 0, 4 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider4x4nofly = registerMix(n('collider-4x4nofly'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider4x4 = registerMix(n('collider-4x4'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
+
+export const collider125x1nofly = registerMix(n('collider-125x1nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x2nofly = registerMix(n('collider-125x2nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x3nofly = registerMix(n('collider-125x3nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x4nofly = registerMix(n('collider-125x4nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x1 = registerMix(n('collider-125x1'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1.25 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x2 = registerMix(n('collider-125x2'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 1.25 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x3 = registerMix(n('collider-125x3'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, false, true), mixBounds(0, 0, 1.25 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY))
+export const collider125x4 = registerMix(n('collider-125x4'), mixColliderRect(0, 0, 1.5 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 1.25 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY))
 
 // trees
 
@@ -5684,7 +5698,7 @@ export const trashbin2b = doodad(n('trashsbin2b'), sprites.misc1_trashbin2, 9, 3
 	//graffiti
 export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 44, 0, mixOrder(1));
 export const graffitiA2 = doodad(n('graffitiA2'), sprites.graffiti_counting, 0, 34, 0, mixOrder(1));
-export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, 24, 0, mixOrder(1));
+export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, -12, 0, mixOrder(2));
 export const graffitiA4 = doodad(n('graffitiA4'), sprites.graffiti_bringiton, 0, 58, 0, mixOrder(1));
 export const graffitiA5 = doodad(n('graffitiA5'), sprites.graffiti_peacesign, 14, 36, 0, mixOrder(1));
 export const graffitiA6 = doodad(n('graffitiA6'), sprites.graffiti_slavery, 0, 40, 0, mixOrder(1));
@@ -6360,10 +6374,10 @@ export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 
 export const wallhole1 = doodad(n('wallhole1'), sprites.mainmapHouses3_wallhole1, 0, 31, 0, mixOrder(1));
 export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2, 0, 33, 0, mixOrder(1));
 
-export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, 40, 0, mixFlags(EntityFlags.StaticY));
-export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, 29, 0, mixFlags(EntityFlags.StaticY));
-export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0, 20, 100, true));
-export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0, 20, 100, true));
+export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, -10, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, -15, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1 - 21 - 24, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
+export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1 - 21 - 24, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
 export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0);
 export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
 export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);
@@ -6694,16 +6708,16 @@ export const radaway = collectable(n('radaway'), sprites.testing5_radaway, 0, mi
 export const jet = collectable(n('jet'), sprites.testing5_jet, 0, mixPickable(30, 42));
 export const buffout = collectable(n('buffout'), sprites.testing5_buffout, 0, mixPickable(30, 47));
 
-export const enum bubbletestAnim {
-	bubbletestFr = 0,
+export const enum sewerBubbleAnim {
+	sewerBubbleFr = 0,
 }
 
-const bubbletestFr = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 7, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13];
+const sewerBubbleFr = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 7, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13];
 
-export const bubbletest = registerMix(n('bubbletest'),
+export const sewerBubble = registerMix(n('bubbletest'),
 	mixAnimation(sprites.sewerbubble, 10, 0, 0, {
 	repeat: true,
-	animations: [bubbletestFr],
+	animations: [sewerBubbleFr],
 }));
 
 export const terminal2wall = doodad(n('terminal2wall'), sprites.terminal_wall, 0, 55, 0,
