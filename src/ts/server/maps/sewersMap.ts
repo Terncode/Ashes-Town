@@ -862,7 +862,7 @@ add(entities.collider1x1(24.4375, 45.17));
 add(entities.collider1x3(59.59375, 31.75));
 add(entities.collider1x1(74.65625, 45));
 add(entities.collider3x2nofly(37, 27.25));
-add(entities.collider1x2nofly(37, 27.25));
+add(entities.collider1x2nofly(40, 27.25));
 add(entities.collider4x1(79, 45));
 add(entities.collider2x1(83, 45));
 add(entities.collider2x1(77.5, 45));
