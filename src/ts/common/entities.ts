@@ -1160,13 +1160,13 @@ export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35
 export const spear = collectable(n('spear'), sprites.wepmel_spear, 0, mixPickable(25, 43));
 
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
-	mixPickable(24, 41),
-	mixLightSprite(sprites.light_nukasign, 0xff401dff, 32, 14),
+	mixPickable(25, 41),
+	mixLightSprite(sprites.light_nukasign, 0xff401dff, 33, 14),
 	mixLight(0xef0000fa, 27, 4, 130, 150));
 
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
-	mixPickable(24, 41),
-	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 32, 14),
+	mixPickable(25, 41),
+	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 33, 14),
 	mixLight(0xa65b98ff, 27, 4, 100, 120));
 
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0, mixPickable(26, 41));
@@ -4242,8 +4242,8 @@ export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersSide = doodad(n('sewersSide'), sprites.sewers_topside, 3, 66, 0,
-	mixColliderRounded(-3, -57, 5, 18, 0, true),
+export const sewersSide = doodad(n('sewersSide'), sprites.sewers_topside, 3, 90, 0,
+	mixColliderRounded(-3, -81, 5, 20, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const sewersSideTop = doodad(n('sewersSideTop'), sprites.sewers_topside2, 9, 66, 0,
