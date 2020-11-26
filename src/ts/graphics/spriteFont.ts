@@ -1,6 +1,6 @@
 import { Rect, Sprite, SpriteBatch, PaletteSpriteBatch, Palette, isPaletteSpriteBatch } from '../common/interfaces';
 import { WHITE } from '../common/colors';
-import { stringToCodesTemp, codesBuffer } from '../common/stringUtils';
+import { stringToCodesTemp, codesBuffer, replaceForeignCharacters } from '../common/stringUtils';
 import { createSprite } from '../client/spriteUtils';
 
 export const enum HAlign {
@@ -109,7 +109,7 @@ export function drawOutlinedText(
 	batch: Batch, text: string, font: SpriteFont, color: number, outlineColor: number, x: number, y: number,
 	options = defaultOptions
 ) {
-	const length = stringToCodesTemp(text);
+	const length = stringToCodesTemp(replaceForeignCharacters(text));
 
 	options.skipEmotes = true;
 

@@ -1,3 +1,4 @@
+import { foreignCharMap } from './forginCharaterMap';
 const lowercaseCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789_';
 const uppercaseCharacters = lowercaseCharacters + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const CARRIAGERETURN = '\r'.charCodeAt(0);
@@ -87,4 +88,32 @@ export function matcher(regex: RegExp) {
 
 export function isVisibleChar(code: number) {
 	return code !== CARRIAGERETURN && !(code >= 0xfe00 && code <= 0xfe0f);
+}
+
+export function replaceForeignChar(char: string) {
+	return foreignCharMap.get(char) || char;
+}
+
+export function replaceForeignCharacters(text: string) {
+	let newText = '';
+	for (let i = 0; i < text.length; i++) {
+		const charCode = text.charCodeAt(i);
+		if (isSurrogate(charCode)) {
+			const charNext = text.charCodeAt(i + 1);
+			if (isLowSurrogate(charNext)) {
+				const merged = `${text[i]}${text[i + 1]}`;
+				newText += replaceForeignChar(merged);
+			} else {
+				newText += replaceForeignChar(text[i]);
+			}
+			i++;
+		} else {
+			newText += replaceForeignChar(text[i]);
+		}
+	}
+	return newText;
+}
+if (!SERVER) {
+	(window as any).replaceForeignChar = replaceForeignChar;
+	(window as any).replaceForeignCharacters = replaceForeignCharacters;
 }
