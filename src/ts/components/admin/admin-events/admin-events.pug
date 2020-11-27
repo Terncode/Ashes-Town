@@ -35,8 +35,7 @@ ng-template(#duplicatesPopover)
 		[directionLinks]="false")
 
 events-table(
-	[events]="filteredOnPage" (showChat)="showChat($event)" (addChat)="addChat($event)"
-	(removedEvent)="removedEvent($event)")
+	[events]="filteredOnPage" (removedEvent)="removedEvent($event)")
 
 
 .admin-bottom-padding
