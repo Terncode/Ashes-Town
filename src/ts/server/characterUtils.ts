@@ -206,6 +206,11 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	if (isPonyFlying(client.pony) && !canFly(decompressPony(character.info || ''))) {
 		return saySystem(client, `Can't swap to that character in-flight`);
 	}
+	const characterState = getCharacterState(character, server.id, client.map);
+	if (characterState && isPonyFlying(client.pony) && isDrunk(characterState.drunk)) {
+		return saySystem(client, `Can't swap to drunk character in-flight`);
+	}
+
 
 	if (client.mintAlsDeathIncoming) {
 		delete client.mintAlsDeathIncoming;
