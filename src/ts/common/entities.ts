@@ -6807,6 +6807,10 @@ export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0
 export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
 export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
 
+export const snowflake1 = doodad(n('snowflake1'), mixAnimation(sprites.snow_snowflake1, 0, 72, 0));
+export const snowflake2 = doodad(n('snowflake2'), mixAnimation(sprites.snow_snowflake2, 0, 72, 0));
+export const snowflake3 = doodad(n('snowflake3'), mixAnimation(sprites.snow_snowflake3, 0, 72, 0));
+
 export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.halloween3_spritebothead, 11, 21, 0, mixColliderRect(-18, -10, 40, 11));
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween3_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
