@@ -17,7 +17,8 @@ import {
 	getCounter, holdToy, getCollectedToysCount, holdItem, playerBlush, exprLock,
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
-	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit, togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer
+	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, getInventoryStateCounters, InvItem
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -109,6 +110,7 @@ function parseWeather(value: string): Weather | undefined {
 		case 'radstorm': return Weather.RadStorm;
 		case 'fog': return Weather.Fog;
 		case 'autumnwind': return Weather.AutumnWind;
+		//case 'snow': return Weather.Snow;
 		default: return undefined;
 	}
 }
@@ -261,17 +263,12 @@ export function createCommands(world: World): Command[] {
 			const { collected, total } = getCollectedToysCount(client);
 			sayToOthers(client, `collected ${collected}/${total} toys`, toAnnouncementMessageType(type), target, settings);
 		}),
-		command(['listinventory', 'listinv', 'inventory', 'inv'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
+		command(['listinventory', 'listinv', 'inventory'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
+			const items = getInventoryStateCounters(client.account, true);
+			const stringItems = items.map(e => `${e.count} ${e.emoji}`).join('\n');
 			const invList = [
 				`You have:`,
-				`${getCounter(client, 'water')} 🚰`,
-				`${getCounter(client, 'beer1')} 🍺`,
-				`${getCounter(client, 'whiskey')} 🥃`,
-				`${getCounter(client, 'vodka')} 🍶`,
-				`${getCounter(client, 'evergrain')} ⚗️`,
-				`${getCounter(client, 'confetti')} 🎉`,
-				`${getCounter(client, 'gifts')} 🎁`,
-				`${getCounter(client, 'mintals')} 🍬`,
+				`${stringItems}`,
 			];
 			saySystem(client, invList.join('\n'));
 		}),
@@ -536,6 +533,28 @@ export function createCommands(world: World): Command[] {
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
 		}),
+		command(['get'], '/inv <item-name>', '', (_, client, message) => {
+			const items = getInventoryStateCounters(client.account, true);
+			const number = parseInt(message, 0);
+			let item: InvItem | undefined;
+			if (isNaN(number)) {
+				const msg = message.toLowerCase().replace(/-/g, '');
+				item = items.find(i => i.message.toLowerCase().replace(/-/g, '') === msg || includes(i.query, msg));
+			} else {
+				item = items[clamp(number, 0, items.length - 1)];
+			}
+			if (item) {
+				if (item.count) {
+					holdItem(client.pony, item.type);
+					saySystem(client, item.message);
+				} else {
+					saySystem(client, `You don\'t have any ${item.emoji}`);
+				}
+			} else {
+				saySystem(client, 'Inventory item does not exit');
+			}
+		}),
+
 //command(['afk'], 'AFK', '', ({ }, client, message) => {
 //	playerSleep(client.pony, message), holdItem(client.pony, getEntityType('apple'));
 //}),
@@ -719,6 +738,9 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			if (world.season !== Season.Autumn && weather === Weather.AutumnWind) {
 				throw new UserError('This weather cannot only be set in autumn');
 			}
+			// if (world.season !== Season.Winter && weather === Weather.Snow) {
+			// 	throw new UserError('This weather cannot only be set in Winter');
+			// }
 
 			if (weather === undefined) {
 				throw new UserError('invalid weather');
