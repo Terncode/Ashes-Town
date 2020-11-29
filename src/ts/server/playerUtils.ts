@@ -1243,8 +1243,8 @@ export function increaseDrunk(client: IClient, level?: number) {
 export function setDrunkAndState(client: IClient, drunkLevel: number) {
 	setDrunk(client.pony, drunkLevel);
 	applyDrunkExpression(client);
-	drunkAnimation(client);
 	client.drunkTimeout = getDrunkennessTime(drunkLevel);
+	drunkAnimation(client);
 }
 
 export function applyDrunkExpression(client: IClient) {
@@ -1600,20 +1600,28 @@ export function switchEdibles(client: IClient, reverse: boolean) {
 	}
 }
 
+export type InvItem = { count: number, type: number, message: string, emoji: string, query: string[]};
+export function getInventoryStateCounters(account: IAccount, empty = false) {
+	// Note: query keys should be lower case and without dash symbol.
+	const items: InvItem[] = [
+		{count: getStateCounter(account, 'water'),     type: entities.waterInv.type,      message: 'Purified Water', emoji: '🚰', query: ['water', 'h2o']},
+		{count: getStateCounter(account, 'beer1'),     type: entities.bottle1Inv.type,    message: 'Beer',           emoji: '🍺', query: ['beer']},
+		{count: getStateCounter(account, 'whiskey'),   type: entities.whiskey1Inv.type,   message: 'Whiskey',        emoji: '🥃', query: ['whiskey']},
+		{count: getStateCounter(account, 'vodka'),     type: entities.vodka1Inv.type,     message: 'Vodka',          emoji: '🍶', query: ['vodka']},
+		{count: getStateCounter(account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain',      emoji: '⚗️', query: ['evergrain']},
+		{count: getStateCounter(account, 'mintals'),   type: entities.candy1.type,        message: 'Mint-Als',       emoji: '🍬', query: ['mintalts']},
+		{count: getStateCounter(account, 'gifts'),     type: entities.gift2.type,         message: 'Present',        emoji: '🎁', query: ['gift', 'present']},
+		{count: getStateCounter(account, 'confetti'),  type: entities.confettiGun.type,   message: 'Confetti Gun',   emoji: '🎉', query: ['confetti', 'confgun']},
+	];
+	if (empty) {
+		return items;
+	}
+	return items.filter(i => !!i.count);
+}
+
+
 export function switchInventory(client: IClient) {
-	const items: {count: number, type: number, message: string}[] = [
-		{count: getStateCounter(client.account, 'water'), type: entities.waterInv.type, message: 'Purified Water'},
-		{count: getStateCounter(client.account, 'beer1'), type: entities.bottle1Inv.type, message: 'Beer'},
-		{count: getStateCounter(client.account, 'whiskey'), type: entities.whiskey1Inv.type, message: 'Whiskey'},
-		{count: getStateCounter(client.account, 'vodka'), type: entities.vodka1Inv.type, message: 'Vodka'},
-		{count: getStateCounter(client.account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain'},
-
-		{count: getStateCounter(client.account, 'mintals'), type: entities.candy1.type, message: 'Mint-Als'},
-		{count: getStateCounter(client.account, 'gifts'), type: entities.gift2.type, message: 'Present'},
-		{count: getStateCounter(client.account, 'confetti'), type: entities.confettiGun.type, message: 'Confetti Gun'},
-	].filter(i => !!i.count);
-
-
+	const items = getInventoryStateCounters(client.account);
 	const hold = (type: number, message: string) => {
 		holdItem(client.pony, type);
 		saySystem(client, message);
