@@ -103,17 +103,13 @@ export function replaceForeignCharacters(text: string) {
 			if (isLowSurrogate(charNext)) {
 				const merged = `${text[i]}${text[i + 1]}`;
 				newText += replaceForeignChar(merged);
+				i++;
 			} else {
 				newText += replaceForeignChar(text[i]);
 			}
-			i++;
 		} else {
 			newText += replaceForeignChar(text[i]);
 		}
 	}
 	return newText;
-}
-if (!SERVER) {
-	(window as any).replaceForeignChar = replaceForeignChar;
-	(window as any).replaceForeignCharacters = replaceForeignCharacters;
 }

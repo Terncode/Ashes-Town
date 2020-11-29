@@ -89,6 +89,8 @@ export function isValid2(c: number): boolean {
 function isInvalid(c: number): boolean {
 	return c === 0x1f595 // middle finger emoji
 		|| c === 0x00ad // soft hyphen
+		|| c === 0xE43 // ใ
+		|| c === 0xE36 // "ึ
 		;
 }
 
