@@ -1,6 +1,5 @@
 import { Component, Input, OnDestroy } from '@angular/core';
 import { ModAction, Pony } from '../../../common/interfaces';
-import { isAdmin } from '../../../common/accountUtils';
 import { TIMEOUTS } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
@@ -71,13 +70,8 @@ export class ModBox implements OnDestroy {
 			this.modInfo.note = value;
 		}
 	}
-	get isAdmin() {
-		return this.model.account && isAdmin(this.model.account) && this.modInfo && this.modInfo.id;
-	}
-	get openInAdminLink() {
-		const id = this.modInfo && this.modInfo.id;
-		const url = `/admin/accounts/${id}`;
-		return url;
+	get extra() {
+		return this.modInfo && this.modInfo.extra;
 	}
 	ngOnDestroy() {
 		if (this.isNoteOpen) {

@@ -908,7 +908,7 @@ export interface AccountCounters {
 }
 
 export interface ModInfo {
-	id?: string;
+	extra?: { button: string, url: string };
 	age?: number;
 	note?: string;
 	mute?: string;

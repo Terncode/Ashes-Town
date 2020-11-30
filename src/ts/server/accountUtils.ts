@@ -44,7 +44,7 @@ function getBanInfo(value: number | undefined): string | undefined {
 
 export function getModInfo({ accountId, account, country }: IClient, includeId = false): ModInfo {
 	return {
-		id: includeId ? accountId : undefined,
+		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${accountId}` } : undefined,
 		shadow: getBanInfo(account.shadow),
 		mute: getBanInfo(account.mute),
 		note: account.note,
