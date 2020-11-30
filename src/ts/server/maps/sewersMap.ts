@@ -1013,9 +1013,9 @@ bubble(56.53, 35.13);
 bubble(52.19, 34.67);
 bubble(42.50, 35.33);
 bubble(39.72, 34.88);
-bubble(36.31, 36.83);
+bubble(37.59375, 32);
 bubble(39.81, 29.13);
-bubble(33.28, 35.46);
+bubble(35, 37);
 
 	const ctrls = map.controllers;
 
