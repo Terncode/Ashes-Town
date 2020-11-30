@@ -677,12 +677,6 @@ export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
 export const wand = doodad(n('wand'), sprites.wand, 8, 9, 0, mixPickable(26, 48));
 export const screwdriver = doodad(n('screwdriver'), sprites.wepmel2_screwdriver, 8, 2, 0, mixPickable(26, 43));
 export const crowbar = doodad(n('crowbar'), sprites.wepmel_crowbar, 9, 2, 0, mixPickable(26, 41));
-//export const crowbar2 = doodad(n('crowbar2'), sprites.crowbar, 9, 8, 0, mixPickable(26, 47));
-//export const brush = doodad(n('brush'), sprites.brush, 12, 9, 0, mixPickable(26, 47));
-
-
-// export const brush = doodad(n('brush'), sprites, 16, 6, 0,
-// mixPickable(27, 42));
 
 export const placeEntitiesTool = hammer;
 export const placeCampfireTool = hammerCampfire;
@@ -1315,7 +1309,6 @@ export const melee = [
 	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: 'Bottle' },
 	{ type: combatKnife.type, text: 'Melee: Combat Knife', textMobile: 'Combat Knife' },
 	{ type: combatKnifeBlood.type, text: 'Melee: Combat Knife Blood', textMobile: 'Combat Knife Blood' },
-	{ type: crowbar.type, text: 'Melee: Crowbar', textMobile: 'Crowbar' },
 	{ type: katana.type, text: 'Melee: Katana', textMobile: 'Katana' },
 	{ type: knife.type, text: 'Melee: Knife', textMobile: 'Knife' },
 	{ type: spear.type, text: 'Melee: Spear', textMobile: 'Spear' },
@@ -4049,6 +4042,7 @@ export const chickenplate1 = doodad(n('chickenplate1'), sprites.food2_chicken1, 
 	mixInteract(-9, -9, 20, 16, 3));
 
 export const chicken1held = collectable(n('chicken1held'), sprites.food2_chicken1held, 0, mixPickable(26, 45), mixFlags(EntityFlags.Usable));
+export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(26, 45));
 export const soup1 = doodad(n('soup1'), sprites.food_soup1, 9, 1, 0);
 export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
@@ -6440,6 +6434,16 @@ export const antennaePart6Shad = registerMix(n('antennaePart6Shad'), mixDrawShad
 export const antennaePart7Shad = registerMix(n('antennaePart7Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 6), mixOrder(1));
 export const antennaePart8Shad = registerMix(n('antennaePart8Shad'), mixDrawShadow(sprites.antennae_partshadow, 19, ante1 + ante * 7), mixOrder(1));
 
+export const trashbottle1 = doodad(n('trashbottle1'), sprites.trash_bottle1, 7, 3, 0);
+export const trashbottle2 = doodad(n('trashbottle2'), sprites.trash_bottle2, 7, 3, 0);
+export const trashbottlebroken1 = doodad(n('trashbottlebroken1'), sprites.trash_bottlebroken1, 7, 4, 0);
+export const trashbottlebroken2 = doodad(n('trashbottlebroken2'), sprites.trash_bottlebroken2, 7, 6, 0);
+export const trashbottlebroken3 = doodad(n('trashbottlebroken3'), sprites.trash_bottlebroken3, 5, 6, 0);
+export const trashbottlebroken4 = doodad(n('trashbottlebroken4'), sprites.trash_bottlebroken4, 6, 6, 0);
+export const trashbottlebroken5 = doodad(n('trashbottlebroken5'), sprites.trash_bottlebroken5, 9, 4, 0);
+
+export const buildingToilet = doodad(n('buildingToilet'), sprites.mainmapHouses4_toilet, 23, 74, 0, mixColliderRect(-30, -2, 60, 23), mixCover(-27, -50, 54, 47));
+
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
 
 export const bed3Up = doodad(n('bed3Up'), sprites.bed_3up, 0, 18, 0, mixColliderRect(-5, -2, 74, 5));
@@ -6807,9 +6811,9 @@ export const tombstone5 = doodad(n('tombstone5'), sprites.tombstone_5, 17, 38, 0
 export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
 export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
 
-export const snowflake1 = doodad(n('snowflake1'), mixAnimation(sprites.snow_snowflake1, 0, 72, 0));
-export const snowflake2 = doodad(n('snowflake2'), mixAnimation(sprites.snow_snowflake2, 0, 72, 0));
-export const snowflake3 = doodad(n('snowflake3'), mixAnimation(sprites.snow_snowflake3, 0, 72, 0));
+export const snowflake1 = doodad(n('snowflake1'), sprites.snow_snowflake1, 0, 72, 0);
+export const snowflake2 = doodad(n('snowflake2'), sprites.snow_snowflake2, 0, 72, 0);
+export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 72, 0);
 
 export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.halloween3_spritebothead, 11, 21, 0, mixColliderRect(-18, -10, 40, 11));
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween3_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));

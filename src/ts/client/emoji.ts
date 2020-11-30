@@ -59,7 +59,7 @@ export const emojis: Emoji[] = [
 	['🍏', 'gapple', 'green_apple'],
 	['🍊', 'orange', 'tangerine'],
 	['🍐', 'pear'],
-	['🥭', 'mango'],
+	['🥭', 'mango', 'eee'],
 	['🥕', 'carrot'],
 	['🍇', 'grapes'],
 	['🍌', 'banana'],
@@ -131,12 +131,12 @@ export const emojis: Emoji[] = [
 
 	//characters
 	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],
-	['🐴', 'pony', 'earth', 'earthpony'],
-	['🦓', 'zebra', 'stripe', 'stripes'],
-	['🧛', 'batpony', 'fangs'],
+	['🐴', 'pony', 'earth', 'earthpony', 'nightly', 'nightlyh', 'sunb', 'sunberry'],
+	['🦓', 'zebra', 'stripe', 'zeeb', 'stripes', 'ramen', 'ramenoodles', 'makeba', 'suri'],
+	['🧛', 'batpony', 'fang', 'fangs'],
 	['🐦', 'griffon', 'gryphon'],
 	['🦗', 'changeling', 'bug'],
-	['🐔', 'wing', 'wings', 'pegasus'],
+	['🐔', 'wing', 'wings', 'pegasus', 'tern', 'terncode', 'zeleny', '3elehbly', '3elehbln'],
 
 	// animals
 	['🦋', 'butterfly'],

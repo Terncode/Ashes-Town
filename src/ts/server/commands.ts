@@ -263,7 +263,7 @@ export function createCommands(world: World): Command[] {
 			const { collected, total } = getCollectedToysCount(client);
 			sayToOthers(client, `collected ${collected}/${total} toys`, toAnnouncementMessageType(type), target, settings);
 		}),
-		command(['listinventory', 'listinv', 'inventory'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
+		command(['listinventory', 'listinv', 'inventory', 'inv'], '/listinventory - show what you have in your inventory', '', ({ }, client, _) => {
 			const items = getInventoryStateCounters(client.account, true);
 			const stringItems = items.map(e => `${e.count} ${e.emoji}`).join('\n');
 			const invList = [
@@ -533,7 +533,7 @@ export function createCommands(world: World): Command[] {
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
 		}),
-		command(['get'], '/inv <item-name>', '', (_, client, message) => {
+		command(['get'], '/get <item-name> - takes out an item from your inventory', '', (_, client, message) => {
 			const items = getInventoryStateCounters(client.account, true);
 			const number = parseInt(message, 0);
 			let item: InvItem | undefined;
@@ -567,24 +567,32 @@ switch (message) {
 	case 'apple': saySystem(client, 'Apple'); holdItem(client.pony, getEntityType('apple')); break;
 	case 'apple2': saySystem(client, 'Green apple'); holdItem(client.pony, getEntityType('apple-green')); break;
 	case 'orange': saySystem(client, 'Orange'); holdItem(client.pony, getEntityType('orange')); break;
-	case 'pear': saySystem(client, 'Pear'); holdItem(client.pony, getEntityType('pear')); break;
+	case 'pear': 
+	case 'makeba':
+		saySystem(client, 'Pear'); holdItem(client.pony, getEntityType('pear')); break;
 	case 'banana': saySystem(client, 'Banana'); holdItem(client.pony, getEntityType('banana')); break;
 	case 'mango': saySystem(client, 'Mango'); holdItem(client.pony, getEntityType('mango')); break;
-	case 'lemon': saySystem(client, 'Lemon'); holdItem(client.pony, getEntityType('lemon')); break;
+	case 'lemon': 
+	case 'ellie':
+		saySystem(client, 'Lemon'); holdItem(client.pony, getEntityType('lemon')); break;
 	case 'lime': saySystem(client, 'Lime'); holdItem(client.pony, getEntityType('lime')); break;
 	case 'muffin': saySystem(client, 'Muffin'); holdItem(client.pony, getEntityType('muffin1')); break;
 	case 'candycane': saySystem(client, 'Candycane'); holdItem(client.pony, getEntityType('candy-cane-1')); break;
 	case 'candycane2': saySystem(client, 'Candycane (2)'); holdItem(client.pony, getEntityType('candy-cane-2')); break;
 	case 'pizza': saySystem(client, 'Pizza'); holdItem(client.pony, getEntityType('pizzaHeld0')); break;
-	case 'teapot': saySystem(client, 'Teapot'); holdItem(client.pony, getEntityType('teapot1held')); break;
-	case 'mug': saySystem(client, 'Mug'); holdItem(client.pony, getEntityType('mug1')); break;
-	case 'mre': saySystem(client, 'MRE'); holdItem(client.pony, getEntityType('mre1')); break;
-	case 'condensedmilk': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
-	case 'sgushenka': saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
-	case 'chicken': saySystem(client, 'Chicken'); holdItem(client.pony, getEntityType('chicken1held')); break;
 	case 'pizza2': saySystem(client, 'Pizza (2)'); holdItem(client.pony, getEntityType('pizzaHeld1')); break;
 	case 'pizza3': saySystem(client, 'Pizza (3)'); holdItem(client.pony, getEntityType('pizzaHeld2')); break;
 	case 'pizzaspoiled': saySystem(client, 'Pizza (spoiled)'); holdItem(client.pony, getEntityType('pizzaHeld3')); break;
+	case 'teapot': saySystem(client, 'Teapot'); holdItem(client.pony, getEntityType('teapot1held')); break;
+	case 'mug': saySystem(client, 'Mug'); holdItem(client.pony, getEntityType('mug1')); break;
+	case 'mre': saySystem(client, 'MRE'); holdItem(client.pony, getEntityType('mre1')); break;
+	case 'condensedmilk': 
+	case 'sgushenka':
+		saySystem(client, 'Condensed milk'); holdItem(client.pony, getEntityType('sgushenka')); break;
+	case 'chicken':
+	case 'nightly':
+	case 'nightlyh':
+		saySystem(client, 'Chicken'); holdItem(client.pony, getEntityType('chicken1held')); break;
 	case 'carrot': saySystem(client, 'Carrot'); holdItem(client.pony, getEntityType('carrot-held')); break;
 	case 'grape': saySystem(client, 'Grape (green)'); holdItem(client.pony, getEntityType('grape-green')); break;
 	//case 'grapebranch': saySystem(client, 'Grape branch (green)'); holdItem(client.pony, getEntityType('grapes-green-1')); break;
@@ -603,7 +611,9 @@ switch (message) {
 	case 'knife2': saySystem(client, 'Combat Knife (2)'); holdItem(client.pony, getEntityType('combat-knife-blood')); break;
 	case 'crowbar': saySystem(client, 'Crowbar'); holdItem(client.pony, getEntityType('crowbar')); break;
 	case 'katana': saySystem(client, 'Katana'); holdItem(client.pony, getEntityType('katana')); break;
-	case 'kitchenknife': saySystem(client, 'Kitchen Knife'); holdItem(client.pony, getEntityType('knife')); break;
+	case 'kitchenknife':
+	case 'knife3':
+		saySystem(client, 'Kitchen Knife'); holdItem(client.pony, getEntityType('knife')); break;
 	case 'nukasign': saySystem(client, 'Nuka Sign'); holdItem(client.pony, getEntityType('nukaSign')); break;
 	case 'sparklesign': saySystem(client, 'Sparkle Sign'); holdItem(client.pony, getEntityType('sparkleSign')); break;
 	case 'stopsign': saySystem(client, 'Stop Sign'); holdItem(client.pony, getEntityType('stopsign')); break;
@@ -613,7 +623,9 @@ switch (message) {
 	case 'machete': saySystem(client, 'Machete (1)'); holdItem(client.pony, getEntityType('machetev1')); break;
 	case 'machete2': saySystem(client, 'Machete (2)'); holdItem(client.pony, getEntityType('machetev2')); break;
 	case 'cleaver': saySystem(client, 'Cleaver'); holdItem(client.pony, getEntityType('cleaver')); break;
-	case 'fireaxe': saySystem(client, 'Fireaxe'); holdItem(client.pony, getEntityType('fireaxe')); break;
+	case 'fireaxe': 
+	case 'ramenoodles':
+		saySystem(client, 'Fireaxe'); holdItem(client.pony, getEntityType('fireaxe')); break;
 	case 'board': saySystem(client, 'Board (1)'); holdItem(client.pony, getEntityType('board1')); break;
 	case 'board2': saySystem(client, 'Board (2)'); holdItem(client.pony, getEntityType('board2')); break;
 	case 'golfclub': saySystem(client, 'Golfclub'); holdItem(client.pony, getEntityType('golfclub')); break;
@@ -630,12 +642,20 @@ switch (message) {
 	//ranged weapons
 	case '9mm': saySystem(client, '9mm Pistol'); holdItem(client.pony, getEntityType('pistol9mm')); break;
 	case '9mmsmg': saySystem(client, '9mm SMG'); holdItem(client.pony, getEntityType('smg9mm')); break;
-	case '10mm': saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
+	case '10mm':
+	case 'zeleny':
+	case '3elehbly':
+	case '3elehbln':
+	saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
 	case '10mmsmg': saySystem(client, '10mm SMG'); holdItem(client.pony, getEntityType('smg10mm')); break;
 	case 'magnum': saySystem(client, '.44 Magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
 	case '127': saySystem(client, '12.7mm Pistol'); holdItem(client.pony, getEntityType('mmpistol127')); break;
-	case 'scrappistol': saySystem(client, 'Scrap Pistol'); holdItem(client.pony, getEntityType('diypistol')); break;
-	case 'scraprevolver': saySystem(client, 'Scrap Revolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
+	case 'scrappistol': 
+	case 'scrapgun':
+		saySystem(client, 'Scrap Pistol'); holdItem(client.pony, getEntityType('diypistol')); break;
+	case 'scraprevolver': 
+	case 'scrapgun2':
+		saySystem(client, 'Scrap Revolver'); holdItem(client.pony, getEntityType('diyrevolver')); break;
 	case 'laser': saySystem(client, 'Laser Raygun'); holdItem(client.pony, getEntityType('laserpistol')); break;
 	case 'plasma': saySystem(client, 'Plasma Blaster'); holdItem(client.pony, getEntityType('plasmapistol')); break;
 	case 'flaregun': saySystem(client, 'Flaregun'); holdItem(client.pony, getEntityType('flaregun')); break;
@@ -654,12 +674,17 @@ switch (message) {
 	case 'chemred': saySystem(client, 'Chemlight (Red)'); holdItem(client.pony, getEntityType('chemlightRed')); break;
 	case 'chemyellow': saySystem(client, 'Chemlight (Yellow)'); holdItem(client.pony, getEntityType('chemlightYellow')); break;
 	case 'cigar1': saySystem(client, 'Cigar (Fresh)'); holdItem(client.pony, getEntityType('cigar1')); break;
-	case 'cigar2': saySystem(client, 'Cigar (burning)'); holdItem(client.pony, getEntityType('cigar2')); break;
+	case 'cigar2':
+	case 'smoke':
+		saySystem(client, 'Cigar (burning)'); holdItem(client.pony, getEntityType('cigar2')); break;
 	case 'cigar3': saySystem(client, 'Cigar (smoked)'); holdItem(client.pony, getEntityType('cigar3')); break;
 	case 'extinguisher': saySystem(client, 'Extinguisher'); holdItem(client.pony, getEntityType('extinguisher1held')); break;
 	case 'blowtorch': saySystem(client, 'Blowtorch'); holdItem(client.pony, getEntityType('blowtorch')); break;
-	case 'tape': saySystem(client, 'Duct tape'); holdItem(client.pony, getEntityType('ducttape')); break;
-	case 'ducttape': saySystem(client, 'Duct tape'); holdItem(client.pony, getEntityType('ducttape')); break;
+	case 'tape':
+	case 'ducttape': 
+	case 'tern':
+	case 'terncode':
+		saySystem(client, 'Duct tape'); holdItem(client.pony, getEntityType('ducttape')); break;
 
 	//medical
 	case 'clipboard': saySystem(client, 'Clipboard'); holdItem(client.pony, getEntityType('clipboard-held')); break;
@@ -681,6 +706,9 @@ switch (message) {
 	case 'rose': saySystem(client, 'Rose'); holdItem(client.pony, getEntityType('rose')); break;
 	case 'letter': saySystem(client, 'Letter'); holdItem(client.pony, getEntityType('letter')); break;
 	case 'rope': saySystem(client, 'Rope'); holdItem(client.pony, getEntityType('rope')); break;
+
+	case 'bat': saySystem(client, 'Eee!'); holdItem(client.pony, getEntityType('mango')); break;
+	case 'eee': saySystem(client, 'Eee!'); holdItem(client.pony, getEntityType('mango')); break;
 
 	default: throw new UserError('invalid parameter');
 	}

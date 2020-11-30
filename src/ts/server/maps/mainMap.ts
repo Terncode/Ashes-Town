@@ -2499,6 +2499,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider1x1(57.5, 19.5));
 	add(entities.collider2x1nofly(52.03125, 19.25));
 
+	add(entities.buildingToilet(62.53125, 17.25));
+
 	add(entities.crate1A(58.25, 25.25));
 	add(entities.crateCover2(58.25, 25.25));
 	add(entities.crate1B(49.3125, 26.875));
@@ -4075,13 +4077,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.bench1(46.84, 31));
 	add(entities.bench1(30.03, 29.46));
 	add(entities.bench1(101.91, 8.25));
-	//add(entities.bench1(142.13, 11.54));
-	//add(entities.bench1(144.78125, 11.542));
-	add(entities.bench1(62, 16));
-	//add(entities.benchSeat(142, 15.88));
-	//add(entities.benchSeat(144.78, 15.83));
-	//add(entities.benchBack(142, 16.7917));
-	//add(entities.benchBack(144.78, 16.71));
 	add(entities.benchSeat(45.78, 36.42));
 	add(entities.benchBack(45.78, 37.33));
 	add(entities.bench1(155, 140.58));
@@ -5017,6 +5012,35 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.mmInbox1(126.28125, 22.375));
 
 	add(entities.lanternOn(130.1875, 15.5));
+
+	add(entities.trashbottlebroken1(27.031, 60.375));
+	add(entities.trashbottlebroken1(95.563, 59.125));
+	add(entities.trashbottlebroken2(94.531, 47.250));
+	add(entities.trashbottlebroken2(62.500, 39.125));
+	add(entities.trashbottlebroken3(36.594, 27.125));
+	add(entities.trashbottlebroken4(39.781, 46.250));
+	add(entities.trashbottlebroken5(67.594, 60.125));
+	add(entities.trashbottle2(81.625, 41.250));
+	add(entities.trashbottlebroken1(47.594, 73.125));
+	add(entities.trashbottlebroken2(47.313, 73.250));
+	add(entities.trashbottlebroken3(48.438, 99.125));
+	add(entities.trashbottlebroken4(97.563, 82.125));
+	add(entities.whiskey1(75.344, 48.750));
+	add(entities.trashbottlebroken5(60.594, 4.125));
+	add(entities.trashbottlebroken5(1.906, 151.750));
+	add(entities.trashbottlebroken3(17.938, 157.625));
+	add(entities.trashbottlebroken3(18.188, 26.875));
+	add(entities.trashbottlebroken1(122.813, 22.375));
+	add(entities.trashbottlebroken2(149.938, 100.625));
+	add(entities.trashbottlebroken2(70.719, 70.583));
+	add(entities.trashbottlebroken4(59.500, 80.125));
+	add(entities.bottle1(59.344, 80.375));
+	add(entities.trashbottle1(43.188, 62.250));
+	add(entities.trashbottle2(60.031, 80.125));
+	add(entities.bottle1(62.000, 18.250));
+	add(entities.trashbottlebroken1(98.969, 140.750));
+	add(entities.whiskey1(98.719, 140.875));
+	add(entities.trashbottlebroken2(92.906, 114.625));
 
 
 	//removed by water

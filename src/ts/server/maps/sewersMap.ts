@@ -705,7 +705,7 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	add(entities.sewersBed4(81.75, 41));
-	add(entities.bottle1(81.9375, 42));
+	add(entities.bottle2(81.9375, 41.125));
 
 	add(entities.sewersWallCornerLeft(39.3125, 73));
 	add(entities.sewersWall1(39.3125, 73));
@@ -941,6 +941,23 @@ add(entities.deadSpritebotHead(24.1875, 45.375));
 add(entities.screwdriver(22.9375, 45.75));
 add(entities.blowtorch(24.4375, 45.5));
 add(entities.bloodfloor3(21.84375, 44.917));
+
+
+add(entities.trashbottlebroken1(27.031, 60.375));
+add(entities.trashbottlebroken1(95.563, 59.125));
+add(entities.trashbottlebroken2(94.531, 47.250));
+add(entities.trashbottlebroken2(62.500, 39.125));
+add(entities.trashbottlebroken3(36.594, 27.125));
+add(entities.trashbottlebroken4(39.781, 46.250));
+add(entities.trashbottlebroken5(67.594, 60.125));
+add(entities.trashbottle2(81.625, 41.250));
+add(entities.trashbottlebroken1(47.594, 73.125));
+add(entities.trashbottlebroken2(47.313, 73.250));
+add(entities.trashbottlebroken3(48.438, 99.125));
+add(entities.trashbottlebroken4(97.563, 82.125));
+add(entities.whiskey1(75.344, 48.750));
+add(entities.trashbottlebroken5(60.594, 4.125));
+
 spawnGhoul({
 	points: [
 		point(64.15625, 61.875),
