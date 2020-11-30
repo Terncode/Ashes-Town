@@ -126,9 +126,9 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 4], //dreads1
 	[0, 4], //dreads2
 	[0, 3], //native
-	[0, 0],
-	[0, 0],
-	[0, 0],
+	[0, 3],
+	[1, 4],
+	[0, 2],
 ]);
 
 export const HEAD_ACCESSORY_OFFSETS = createPoints([
@@ -180,7 +180,7 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -2], //dreads1
 	[0, -2], //dreads2
 	[0, -3], //native
-	[0, 0],
-	[0, 0],
-	[0, 0],
+	[0, -4],
+	[0, -3],
+	[0, -5],
 ]);
