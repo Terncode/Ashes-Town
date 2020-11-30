@@ -1,3 +1,20 @@
+#### v1.17.5
+- Added Consume action button
+- Added <code>/get</code> command that gives you an item from your account inventory
+- Updated Help page
+- Improved how character names are displayed
+- Improved main and sewer maps
+- Improved some sprites
+- Fixed window shutters sprite being mispositioned
+FIX FIX FIX - Improved client/server performance? See commit for Nov 17 and choose which one applies and if it should be even mentioned
+- Overhauled sewers colliders, one can now fly across all water spaces
+- Fixed friend lists not loading in some cases
+- Fixed not being able to load game in some cases
+- Fixed being able to swap to drunk standing characters while flying
+- Fixed map errors
+- Removed crowbar from melee weapons box
+- Removed three blank back manes
+
 #### v1.17.4
 - Added 4 new front leg armor pieces
 - Added 3 new manes
