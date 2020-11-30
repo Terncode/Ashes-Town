@@ -129,6 +129,10 @@ const actionActions = [
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
 
+const actionCommandActions = [
+	commandButtonAction('Consume', '🥣'),
+];
+
 const houseActions = [
 	actionButtonAction('undo', 'Undo', 0, 'Z'),
 	actionButtonAction('redo', 'Redo', 0, 'Y'),
@@ -179,7 +183,6 @@ const commandActions = [
 	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
 	commandButtonAction('/drink', '🍺'),
-	commandButtonAction('/consume', '🥣'),
 	commandButtonAction('/removecampfire', '🔥'),
 	commandButtonAction('/listinventory', '💎'),
 ];
@@ -196,6 +199,10 @@ function getHouseAction(action: string) {
 	return houseActions.find(a => a.action === action);
 }
 
+function getActionCommandAction(command: string) {
+	return actionCommandActions.find(a => a.command === command);
+}
+
 function getHouseCommands(command: string) {
 	return houseCommands.find(a => a.command === command);
 }
@@ -205,7 +212,7 @@ function getCommandAction(command: string) {
 }
 
 export function createButtionActionActions() {
-	return [...actionActions, ...additionalActionsActions];
+	return [...actionActions, ...additionalActionsActions, ...actionCommandActions];
 }
 
 export function createButtionHouseActions() {
@@ -322,7 +329,7 @@ function deserializeAction(data: any): ButtonActionSlot {
 		if ('act' in data || 'action' in data) {
 			return { action: getActionAction(data.act || data.action) || getHouseAction(data.act || data.action)};
 		} else if ('cmd' in data || 'command' in data) {
-			return { action: getCommandAction(data.cmd || data.command) || getHouseCommands(data.cmd || data.command) };
+			return { action: getCommandAction(data.cmd || data.command) || getHouseCommands(data.cmd || data.command)  || getActionCommandAction(data.cmd || data.command)};
 		} else if ('exp' in data || 'expression' in data) {
 			const expression = decodeExpression(data.exp || data.expression | 0);
 			return { action: expressionButtonAction(expression) };
