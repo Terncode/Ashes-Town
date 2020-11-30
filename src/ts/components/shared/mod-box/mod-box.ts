@@ -4,6 +4,7 @@ import { TIMEOUTS } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink } from '../../../client/icons';
+import { StorageService } from '../../../components/services/storageService';
 
 const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
 const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
@@ -24,7 +25,7 @@ export class ModBox implements OnDestroy {
 	readonly timeouts = TIMEOUTS;
 	@Input() pony!: Pony;
 	isNoteOpen = false;
-	constructor(private model: Model, private game: PonyTownGame) {}
+	constructor(private model: Model, private game: PonyTownGame, private storage: StorageService) {}
 	get ageLabel() {
 		return ageLabels[this.modInfo && this.modInfo.age || 0];
 	}
@@ -71,7 +72,10 @@ export class ModBox implements OnDestroy {
 		}
 	}
 	get extra() {
-		return this.modInfo && this.modInfo.extra;
+		if (this.storage.getBoolean('4th-wall')) {
+			return this.modInfo && this.modInfo.extra;
+		}
+		return undefined;
 	}
 	ngOnDestroy() {
 		if (this.isNoteOpen) {

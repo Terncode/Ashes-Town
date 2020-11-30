@@ -7,6 +7,7 @@ import { AdminModel } from '../services/adminModel';
 import {
 	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment
 } from '../../client/icons';
+import { StorageService } from '../../components/services/storageService';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -35,7 +36,8 @@ export class AdminApp {
 	readonly originsIcon = faMapMarkerAlt;
 	readonly reportsIcon = faChartPie;
 	readonly otherIcon = faCog;
-	constructor(public model: AdminModel, private router: Router) {
+	constructor(public model: AdminModel, private router: Router, storage: StorageService) {
+		storage.setBoolean('4th-wall', true);
 	}
 	get loading() {
 		if (!this.model.initialized) {
