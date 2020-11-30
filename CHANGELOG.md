@@ -3,6 +3,7 @@
 - Added <code>/get</code> command that gives you an item from your account inventory
 - Updated Help page
 - Overhauled sewer map colliders (can now fly across all water areas)
+- Changed order of inventory items
 - Improved how character names are displayed
 - Improved main and sewer maps
 - Improved some sprites
