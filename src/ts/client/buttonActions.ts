@@ -130,7 +130,7 @@ const actionActions = [
 ];
 
 const actionCommandActions = [
-	commandButtonAction('Consume', '🥣'),
+	commandButtonAction('/consume', '🥣', 'Consume'),
 ];
 
 const houseActions = [
