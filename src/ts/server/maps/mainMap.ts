@@ -5013,19 +5013,10 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.lanternOn(130.1875, 15.5));
 
-	add(entities.trashbottlebroken1(27.031, 60.375));
 	add(entities.trashbottlebroken1(95.563, 59.125));
-	add(entities.trashbottlebroken2(94.531, 47.25));
 	add(entities.trashbottlebroken2(70.59375, 38.25));
-	add(entities.trashbottlebroken3(36.594, 27.125));
-	add(entities.trashbottlebroken4(39.781, 46.25));
-	add(entities.trashbottlebroken5(67.594, 60.125));
-	add(entities.trashbottle2(81.625, 41.250));
-	add(entities.trashbottlebroken1(47.594, 73.125));
-	add(entities.trashbottlebroken2(47.313, 73.250));
-	add(entities.trashbottlebroken3(48.438, 99.125));
-	add(entities.trashbottlebroken4(97.563, 82.125));
-	add(entities.whiskey1(75.344, 48.75));
+	add(entities.trashbottlebroken1(66.8125, 57.042));
+	add(entities.trashbottlebroken2(66.53125, 57.25));
 	add(entities.trashbottlebroken5(60.594, 4.125));
 	add(entities.trashbottlebroken5(1.906, 151.75));
 	add(entities.trashbottlebroken3(17.938, 157.625));
@@ -5037,7 +5028,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.bottle1(59.344, 80.375));
 	add(entities.trashbottle1(43.188, 62.250));
 	add(entities.trashbottle2(60.031, 80.125));
-	add(entities.bottle1(62.000, 18.250));
+	add(entities.bottle1(62.000, 18.25));
 	add(entities.trashbottlebroken1(98.969, 140.75));
 	add(entities.whiskey1(98.719, 140.875));
 	add(entities.trashbottlebroken2(92.906, 114.625));
