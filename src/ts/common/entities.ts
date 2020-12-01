@@ -1791,8 +1791,8 @@ export const rock2 = registerMix(n('rock2'),
 
 export const rock3 = registerMix(n('rock3'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.rock_3, dx: 4, dy: 8, palette: 0 },
-		winter: { sprite: sprites.rock_3, dx: 4, dy: 8, palette: 1 },
+		summer: { sprite: sprites.rock_3, dx: 6, dy: 6, palette: 0 },
+		winter: { sprite: sprites.rock_3, dx: 6, dy: 6, palette: 1 },
 	}));
 
 export const rock4 = registerMix(n('rock4'),
@@ -6985,6 +6985,12 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 	export const snowBarrel = doodad(n('snowBarrel'), sprites.snow_6, 9, 39, 0, mixOrder(1));
 	export const snowBench = doodad(n('snowBench'), sprites.snow_6, 0, 4, 0, mixOrder(1));
 	export const snowRock = doodad(n('snowRock'), sprites.snow_6, 8, 19, 0, mixOrder(1));
+
+	export const snowGraveyard1 = doodad(n('snowGraveyard1'), sprites.snow_7, 0, 71, 0, mixOrder(2));
+	export const snowGraveyard2 = doodad(n('snowGraveyard2'), sprites.snow_8, 0, 66, 0, mixOrder(2));
+	export const snowGraveyard3 = doodad(n('snowGraveyard3'), sprites.snow_9, -2, 68, 0, mixOrder(2));
+	export const snowTomb = doodad(n('snowTomb'), sprites.snow_9, 7, 21, 0, mixOrder(2));
+	export const snowStump = doodad(n('snowStump'), sprites.snow_9, 0, 15, 0, mixOrder(2));
 
 
 	export const saloonCabinetHigh = doodad(n('saloonCabinetHigh'), sprites.saloon_cabinet, 16, 63, 0, mixColliderRect(-22, -8, 45, 21));
