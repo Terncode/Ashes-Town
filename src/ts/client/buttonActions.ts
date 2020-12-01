@@ -590,7 +590,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 						state.draw && getDrawFuncByName(state.draw)(batch);
 						batch.drawSprite(sprites.icons_nom.color, WHITE, palette, 0, 0);
 					});
-					context.fillStyle = ACTION_COMMAND_BG;
+					context.fillStyle = ACTION_ACTION_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
 					context.scale(scale, scale);
 					context.drawImage(buffer, 0, 0);
