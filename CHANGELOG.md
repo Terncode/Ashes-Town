@@ -1,3 +1,12 @@
+#### v1.17.6
+- Improved some sprites
+- Fixed Consume button and its color
+- Fixed incorrectly displayed character names
+- Fixed hat and toy positioning for some manes
+- Fixed ear accessories being layered on top of one mane
+- Fixed excessive colors for one face pattern and face accessory
+- Fixed map errors
+
 #### v1.17.5
 - Added Consume action button
 - Added <code>/get</code> command that gives you an item from your account inventory
