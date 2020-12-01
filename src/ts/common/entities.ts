@@ -6438,7 +6438,7 @@ export const trashbottlebroken3 = doodad(n('trashbottlebroken3'), sprites.trash_
 export const trashbottlebroken4 = doodad(n('trashbottlebroken4'), sprites.trash_bottlebroken4, 6, 6, 0);
 export const trashbottlebroken5 = doodad(n('trashbottlebroken5'), sprites.trash_bottlebroken5, 9, 4, 0);
 
-export const buildingToilet = doodad(n('buildingToilet'), sprites.mainmapHouses4_toilet, 23, 74, 0, mixColliderRect(-33, -2, 66, 23), mixCover(-27, -50, 54, 47));
+export const buildingToilet = doodad(n('buildingToilet'), sprites.mainmapHouses4_toilet, 23, 74, 0, mixColliderRect(-30, -2, 65, 23), mixCover(-27, -50, 54, 47));
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
 

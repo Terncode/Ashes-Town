@@ -5,6 +5,7 @@
 - Fixed hat and toy positioning for some manes
 - Fixed ear accessories being layered on top of one mane
 - Fixed excessive colors for a face pattern and a headband
+- Fixed Kepler's waypoints
 - Fixed map errors
 
 #### v1.17.5
