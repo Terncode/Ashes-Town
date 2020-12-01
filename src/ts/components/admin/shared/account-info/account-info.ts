@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
-import { DAY, MINUTE, HOUR } from '../../../../common/constants';
+import { YEAR, DAY, MINUTE, HOUR } from '../../../../common/constants';
 import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, SupporterFlags, supporterFlags, BannedMuted, DuplicatesInfo
@@ -57,6 +57,7 @@ const alertExpires = [
 	{ name: '5d', length: 5 * DAY },
 	{ name: '7d', length: 7 * DAY },
 	{ name: '2w', length: 14 * DAY },
+	{ name: 'Inf', length: 999 * YEAR },
 ];
 
 @Component({
