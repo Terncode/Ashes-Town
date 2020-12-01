@@ -1784,15 +1784,15 @@ export const rock1 = registerMix(n('rock1'),
 
 export const rock2 = registerMix(n('rock2'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.rock_2, dx: 9, dy: 8, palette: 0 },
-		winter: { sprite: sprites.rock_2, dx: 9, dy: 8, palette: 1 },
+		summer: { sprite: sprites.rock_2, dx: 9, dy: 5, palette: 0 },
+		winter: { sprite: sprites.rock_2, dx: 9, dy: 5, palette: 1 },
 	}));
 
 
 export const rock3 = registerMix(n('rock3'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.rock_3, dx: 6, dy: 8, palette: 0 },
-		winter: { sprite: sprites.rock_3, dx: 6, dy: 8, palette: 1 },
+		summer: { sprite: sprites.rock_3, dx: 4, dy: 8, palette: 0 },
+		winter: { sprite: sprites.rock_3, dx: 4, dy: 8, palette: 1 },
 	}));
 
 export const rock4 = registerMix(n('rock4'),
