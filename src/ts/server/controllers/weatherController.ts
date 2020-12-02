@@ -94,7 +94,17 @@ export class WeatherController implements Controller {
 			},
 		],
 		autumn,
-		winter: [],
+		winter: BETA ? [
+			{
+				weather: Weather.Snow,
+				probability: 100,
+				times: {
+					minTime: 20,
+					maxTime: 30,
+				}
+			},
+
+		] : [],
 		halloween : [
 			...autumn,
 			{

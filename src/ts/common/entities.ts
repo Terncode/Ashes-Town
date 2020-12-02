@@ -2108,6 +2108,9 @@ export const RAIN_HEIGHT = 350;
 export const rain = registerMix(n('rain'),
 	mixAnimation(sprites.rain, 12, 16, 350, { color: rainColor }));
 
+export const snow = registerMix(n('snow'),
+	mixAnimation(sprites.snow, 4, 16, 256, { color: 0xffffffff }), mixFlags(EntityFlags.StaticY));
+
 export const raindrop = registerMix(n('raindrop'),
 	mixAnimation(sprites.raindrop, 12, 4, 0, { color: rainColor }));
 
