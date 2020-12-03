@@ -2,7 +2,7 @@ import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType
 } from './interfaces';
-import { hasFlag, distance, pushUniq, setFlag } from './utils';
+import { hasFlag, distance, pushUniq, setFlag, includes } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
 import { releasePony, isPony } from './pony';
 import { toScreenX, toScreenY } from './positionUtils';
@@ -11,8 +11,13 @@ import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
 import { PONY_TYPE, DRUNK_ANIMATION } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
-import { utilitypole, utilitywire1, utilitywire2, utilitywire3, utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1, utilitywireshadow2,
-	utilitywireshadow3, clover1, clover2, clover3, clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,  spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap } from './entities';
+import { utilitypole, utilitywire1, utilitywire2, utilitywire3,
+	utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1,
+	utilitywireshadow2,	utilitywireshadow3, clover1, clover2, clover3,
+	clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,
+	spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
+	campfire, campfireOff, campfireOn
+} from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
 
 export function releaseEntity(entity: Entity) {
@@ -305,25 +310,26 @@ const PLACE_FIRE_ENTITIES_IGNORE = [
 ];
 
 const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.None];
+const campfires = [campfire.type, campfireOff.type, campfireOn.type];
 export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Entity['type'][]) {
 	const placementRange = 10;
 
 	if (distance(campfirePoint, playerPos) > placementRange) return false;
 	const tile = getTile(map, campfirePoint.x, campfirePoint.y);
-	if (ignoreFilePlacementTiles.includes(tile)) {
+	if (includes(ignoreFilePlacementTiles, tile)) {
 		return false;
 	}
 	const distanceBetweenEntities = 0.5;
 	const filtered = entities.filter(e => {
 		if (e && e.options && (e.options.ownership === accountId)) return false;
-		if (weatherEntities && weatherEntities.includes(e.type)) return false;
+		if (weatherEntities && includes(weatherEntities, e.type)) return false;
 		if (isEntityInBounds(e, campfirePoint, distanceBetweenEntities)) {
-			return !PLACE_FIRE_ENTITIES_IGNORE.includes(e.type);
+			return !includes(PLACE_FIRE_ENTITIES_IGNORE, e.type);
 		}
 		return false;
 	});
 
-	let foundOwnerEntities = entities.filter(e => e && e.options && e.options.ownership && e.options.ownership !== accountId);
+	let foundOwnerEntities = entities.filter(e => e && ((e.options && e.options.ownership && e.options.ownership !== accountId) || includes(campfires, e.type)));
 
 	const distanceBetweenFires = 3;
 	for (const fireEntity of foundOwnerEntities) {
