@@ -1298,7 +1298,6 @@ const eatableType = [
 	entities.lime.type,
 	entities.lemon.type,
 	entities.mango.type,
-	entities.chicken1held.type,
 	entities.muffin1.type,
 	entities.mre1.type,
 	entities.orange.type,
@@ -1306,7 +1305,12 @@ const eatableType = [
 	entities.pear.type,
 	entities.banana.type,
 	entities.cookie.type,
+	entities.chicken1held.type,
 	entities.cookiePony.type,
+	entities.stick1meat1.type,
+	entities.stick2meat1.type,
+	entities.stick1meat2.type,
+	entities.stick2meat2.type,
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
 ];
@@ -1323,6 +1327,17 @@ export function eatHeldItem(client: IClient) {
 
 	sendAction(client.pony, Action.HoldPoof);
 	switch (options.hold) {
+		case entities.chicken1held.type:
+			holdItem(client.pony, entities.chicken1eaten.type);
+		break;
+		case entities.stick1meat1.type:
+		case entities.stick1meat2.type:
+			holdItem(client.pony, entities.stick1empty.type);
+		break;
+		case entities.stick2meat1.type:
+		case entities.stick2meat2.type:
+			holdItem(client.pony, entities.stick2empty.type);
+		break;
 		case entities.candy1.type:
 			let counter = getStateCounter(client.account, 'mintals');
 			counter = counter > 0 ? --counter : 0;
