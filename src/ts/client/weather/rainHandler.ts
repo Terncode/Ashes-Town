@@ -1,5 +1,5 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, pickEntityAroundPoint } from '../../common/worldMap';
-import { tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2, tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
+import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2, tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
 import { sampleSize, random, clamp, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, Point } from '../../common/interfaces';
@@ -37,7 +37,9 @@ const doNotSpawnRainDropletsOn = [
 	tent1topcut2.type,
 	tent1topcut3.type,
 	bridgeperila.type,
-	manhole.type
+	manhole.type,
+	caveEPlanks1.type,
+	caveEPlanks2.type,
 ];
 
 export class RainHandler implements WeatherHandler {
