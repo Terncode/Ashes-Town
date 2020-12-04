@@ -276,7 +276,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createLandMineTriggerZone();
 	};
 	createLandmine(40, 36);
-	add(createSignWithText(40.125, 34, 'Landmine', `Respawns in ~35 seconds after explosion`, entities.signDebug));
+
 
 const addInteract = (x: number, y: number) => {
 
@@ -447,6 +447,9 @@ add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)
 add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
 add(createSign(48, 22, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
 add(entities.flare1 (46, 22.25));
+
+add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
+add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = give(entities.torchHeldLit.type);
 
 
 const tower = (x: number, y: number) => {
