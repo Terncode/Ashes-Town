@@ -85,6 +85,8 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.neon3(16.8125, 11.25));
 	add(entities.neon3(4.8125, 11.25));
 
+	add(entities.collider1x1nofly(3.84375, 8.25));
+
 	placeInRow(3, 4, 18, 1, entities.shelterWallTop, world, map);
 	placeInRow(3, 4, 18, 1, entities.shelterWallSingle, world, map);
 

@@ -17,7 +17,7 @@ import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
-	ShopkeeperAnimation, landmineAnimation } from '../../common/entities';
+	TraderAnimation, landmineAnimation } from '../../common/entities';
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { sayToAll } from '../chat';
@@ -584,7 +584,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(59, 87, 2);
 		addSnowpony(88.40625, 150, 3);
 		addSnowpony(87.4375, 132.875, 6);
-		addSnowpony(86.09, 122.83, 4);
+		addSnowpony(77.9375, 124.125, 3);
 		addSnowpony(115.09, 109.13, 5);
 		addSnowpony(104.375, 115.625, 3);
 		addSnowpony(88.44, 104.71, 7);
@@ -1083,7 +1083,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(127.97, 4.67));
 		add(entities.deadPony(66, 61));
 		add(entities.lanternOnStatue(96.9375, 119.875));
-		add(entities.lanternShopkeeper(52.40625, 20.375));
+		add(entities.lanternTrader(52.40625, 20.375));
 		add(entities.rock2(50, 87));
 		add(entities.statuelunaFountain(96.46875, 118.584));
 
@@ -1853,13 +1853,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1red(98.31, 24.88));
 
 	//NPCs
-	const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.npcShopkeeper(x, y)) as NPC;
+	if (isWinter) {
+		const addNPCTrader = (x: number, y: number) => {
+		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
 		setEntityName(entity, 'Copper Caps');
 		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
 		entity.options = { npc: true, npcInteract: true };
 
-		const entityBlink = add(entities.npcShopkeeperBlink(x, y));
+		const entityBlink = add(entities.npcTraderBlink(x, y));
 
 		let delay = 5;
 		let blinkDelay = 5;
@@ -1871,7 +1872,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.boopY = -0.25;
 		entity.boop = () => {
 			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.Thinking, {}), 500);
+				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.NPC, {}), 500);
 				boopDelay = 5;
 			}
 		};
@@ -1884,24 +1885,77 @@ export function createMainMap(world: World): ServerMap {
 				const rand = Math.random();
 
 				if (rand < 0.5) {
-					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.System, {});
-					setEntityAnimation(entityBlink, ShopkeeperAnimation.Stand);
+					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.NPC, {});
+					setEntityAnimation(entityBlink, TraderAnimation.Stand);
 					delay = 12;
 				} else {
-					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.System, {});
-					setEntityAnimation(entityBlink, ShopkeeperAnimation.Stand);
+					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.NPC, {});
+					setEntityAnimation(entityBlink, TraderAnimation.Stand);
 					delay = 12;
 				}
 			}
 			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, ShopkeeperAnimation.Blink);
+				setEntityAnimation(entityBlink, TraderAnimation.Blink);
 				blinkDelay = random(4, 6, true);
 			}
 		};
 	};
 
 	addNPCTrader(52.90625, 19.417);
-	add(entities.npcShopkeeper2(52.125, 20.375));
+	add(entities.npcTrader2Winter(52.125, 20.375));
+} else {
+	const addNPCTrader = (x: number, y: number) => {
+		const entity = add(entities.npcTrader(x, y)) as NPC;
+		setEntityName(entity, 'Copper Caps');
+		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAMAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+		entity.options = { npc: true, npcInteract: true };
+
+		const entityBlink = add(entities.npcTraderBlink(x, y));
+
+		let delay = 5;
+		let blinkDelay = 5;
+		entity.interact = tradeInteract;
+
+		let boopDelay = 5;
+
+		entity.boopX = 0.25;
+		entity.boopY = -0.25;
+		entity.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.NPC, {}), 500);
+				boopDelay = 5;
+			}
+		};
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+			blinkDelay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.5) {
+					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.NPC, {});
+					setEntityAnimation(entityBlink, TraderAnimation.Stand);
+					delay = 12;
+				} else {
+					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.NPC, {});
+					setEntityAnimation(entityBlink, TraderAnimation.Stand);
+					delay = 12;
+				}
+			}
+			if (blinkDelay < 0) {
+				setEntityAnimation(entityBlink, TraderAnimation.Blink);
+				blinkDelay = random(4, 6, true);
+			}
+		};
+	};
+
+	addNPCTrader(52.90625, 19.417);
+	add(entities.npcTrader2(52.125, 20.375));
+}
+
+
 	add(entities.tumba3 (52.125, 20.375));
 	add(entities.graffitiShop(52.125, 20.375));
 
@@ -2430,7 +2484,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree(49.34375, 5.75, 2));
 	addEntities(entities.tree5(53.90625, 3.5, 2));
 	add(entities.tree2(55.6875, 8.125));
-	addEntities(entities.tree5(43.88, 6.79, 2));
 
 
 	addEntities(entities.tree5(62.53, 5.88, 0));
@@ -3771,12 +3824,13 @@ const addCampfireHam = (x: number, y: number) => {
 	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
 	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
 
-	const boxOfGunsTopright = add(entities.boxGuns(120.8125, 23));
-	setEntityName(boxOfGunsTopright, 'Box of guns!');
-	const boxOfMeleeTopright = add(entities.boxMelee(121.875, 23));
-	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
-	const boxOfExplosivesTopright = add(entities.boxExplosives(119.75, 23));
+	const boxOfExplosivesTopright = add(entities.boxExplosives(154.375, 20));
 	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
+	const boxOfGunsTopright = add(entities.boxGuns(155.4375, 20));
+	setEntityName(boxOfGunsTopright, 'Box of guns!');
+	const boxOfMeleeTopright = add(entities.boxMelee(156.5, 20));
+	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
+
 
 
 	const addHouseTeleport = (x: number, y: number) => {
@@ -5031,7 +5085,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.trashbottlebroken5(1.906, 151.75));
 	add(entities.trashbottlebroken3(17.938, 157.625));
 	add(entities.trashbottlebroken3(18.188, 26.875));
-	add(entities.trashbottlebroken1(122.813, 22.375));
+	add(entities.trashbottlebroken1(153.3125, 19.5));
 	add(entities.trashbottlebroken2(149.938, 100.625));
 	add(entities.trashbottlebroken2(70.719, 70.583));
 	add(entities.trashbottlebroken4(59.5, 80.125));
@@ -5134,7 +5188,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.deadHanged1(97.09375, 45));
 	add(entities.deadHangedShadow(97.09375, 44.625));
 	add(entities.deadHangedBlood(97.09375, 45));
-	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `Word "RAIDER" is written on its chest, \npossibly with its own blood.`, entities.deadHangedInteract));
+	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
@@ -5313,6 +5367,8 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.treeStump1(157.125, 110.625));
 	add(entities.treeStump1(158.75, 112));
 	add(entities.treeStump2(154.125, 111.25));
+
+	add(entities.clothesrack1(120.6875, 23.25));
 
 	function shelter(x: number, y: number) {
 		add(entities.shelterEntrance(x, y));
