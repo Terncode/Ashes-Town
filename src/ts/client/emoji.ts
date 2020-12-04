@@ -145,6 +145,11 @@ export const emojis: Emoji[] = [
 	['👻', 'ghost'],
 	['🐈', 'cat2'],
 
+	//jobs
+	['🔧', 'wrench', 'mech', 'mechanic'],
+	['⚕️', 'medic', 'cross', 'doc', 'doctor', 'nurse'],
+	['🛡️', 'shield', 'guard', 'security'],
+
 	// other
 	['™', 'tm'],
 	['♂', 'male'],
