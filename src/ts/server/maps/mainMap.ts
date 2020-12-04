@@ -3499,27 +3499,27 @@ const addCampfireHam = (x: number, y: number) => {
 	const gv2 = 1.75;
 	add(entities.columnColumn1(141.5, 98.125));
 	add(entities.columnColumn3(141.5 + gv1, 98.125));
-	add(entities.columnColumn2(141.5 + gv1*2, 98.125));
-	add(entities.columnColumn1(141.5 + gv1*3, 98.125));
-	add(entities.columnColumn3(141.5 + gv1*4, 98.125));
-	add(entities.columnColumn2(141.5 + gv1*5, 98.125));
+	add(entities.columnColumn2(141.5 + gv1 * 2, 98.125));
+	add(entities.columnColumn1(141.5 + gv1 * 3, 98.125));
+	add(entities.columnColumn3(141.5 + gv1 * 4, 98.125));
+	add(entities.columnColumn2(141.5 + gv1 * 5, 98.125));
 	add(entities.columnH1(142, 98.125));
 	add(entities.columnH1(142 + gv1, 98.125));
-	add(entities.columnH1(142 + gv1*2, 98.125));
-	add(entities.columnH2(142 + gv1*3, 98.125));
-	add(entities.columnH1(142 + gv1*4, 98.125));
+	add(entities.columnH1(142 + gv1 * 2, 98.125));
+	add(entities.columnH2(142 + gv1 * 3, 98.125));
+	add(entities.columnH1(142 + gv1 * 4, 98.125));
 
 	add(entities.columnColumn1(141.5, 108.625));
 	add(entities.columnColumn3(141.5 + gv1, 108.625));
-	add(entities.columnColumn2(141.5 + gv1*2, 108.625));
-	add(entities.columnColumn3(141.5 + gv1*3, 108.625));
-	add(entities.columnColumn2(141.5 + gv1*4, 108.625));
-	add(entities.columnColumn3(141.5 + gv1*5, 108.625));
+	add(entities.columnColumn2(141.5 + gv1 * 2, 108.625));
+	add(entities.columnColumn3(141.5 + gv1 * 3, 108.625));
+	add(entities.columnColumn2(141.5 + gv1 * 4, 108.625));
+	add(entities.columnColumn3(141.5 + gv1 * 5, 108.625));
 	add(entities.columnH2(142, 108.625));
 	add(entities.columnH1(142 + gv1, 108.625));
-	add(entities.columnH2(142 + gv1*2, 108.625));
-	add(entities.columnH2(142 + gv1*3, 108.625));
-	add(entities.columnH1(142 + gv1*4, 108.625));
+	add(entities.columnH2(142 + gv1 * 2, 108.625));
+	add(entities.columnH2(142 + gv1 * 3, 108.625));
+	add(entities.columnH1(142 + gv1 * 4, 108.625));
 
 	add(entities.columnHbase(141.5, 99.875));
 	add(entities.columnHbase(141.5, 100.75 + 0.875));
@@ -3535,15 +3535,15 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.columnColumn1(141.5, 99.875));
 	add(entities.columnColumn3(141.5, 99.875 + gv2));
-	add(entities.columnColumn3(141.5, 99.875 + gv2*3));
+	add(entities.columnColumn3(141.5, 99.875 + gv2 * 3));
 	add(entities.columnColumn1(141.5, 105.125));
 	add(entities.columnColumn3(141.5, 106.875));
 
-	add(entities.columnColumn3(141.5 + gv1*5, 99.875));
-	add(entities.columnColumn1(141.5 + gv1*5, 99.875 + gv2));
-	add(entities.columnColumn3(141.5 + gv1*5, 99.875 + gv2*2));
-	add(entities.columnColumn1(141.5 + gv1*5, 99.875 + gv2*3));
-	add(entities.columnColumn3(141.5 + gv1*5, 99.875 + gv2*4));
+	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875));
+	add(entities.columnColumn1(141.5 + gv1 * 5, 99.875 + gv2));
+	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875 + gv2 * 2));
+	add(entities.columnColumn1(141.5 + gv1 * 5, 99.875 + gv2 * 3));
+	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875 + gv2 * 4));
 
 
 	// forest path

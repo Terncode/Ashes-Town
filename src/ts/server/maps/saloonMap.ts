@@ -84,7 +84,7 @@ export function createSaloonMap(world: World): ServerMap {
 	if (wallController.toggleWall) {
 		for (let x = 4; x < map.width - 4; x++) {
 			wallController.toggleWall(x, topWall, true, WallType.Saloon); //top
-	
+
 			if (x === 4) {
 				add(entities.saloonWalls.wallCutL(4.5, 24.125));
 				add(entities.saloonWalls.wallCutL(4.5, 14.125));
@@ -93,21 +93,21 @@ export function createSaloonMap(world: World): ServerMap {
 				add(entities.saloonWalls.wallCorners[12](4, 24.125));
 				add(entities.saloonWalls.wallCorners[14](4, 14.125));
 			}
-	
+
 			if (x === 35) {
 				add(entities.saloonWalls.wallCutR(35.5, 14.125));
 				add(entities.saloonWalls.wallCutR(35.5, 24.125));
 			}
-	
+
 			if (x !== 28 && x !== 29 && x !== 30) {
 				wallController.toggleWall(x, map.height, true, WallType.Saloon); //bottom?
 			}
-	
+
 			if (x !== 28 && x !== 29 && x !== 30) {
 				wallController.toggleWall(x, 14,  true, WallType.Saloon); //middle?
 			}
 		}
-	
+
 		for (let y = topWall; y < map.height; y++) {
 			wallController.toggleWall(4, y,  false, WallType.Saloon); //left
 			wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
@@ -119,11 +119,11 @@ export function createSaloonMap(world: World): ServerMap {
 		for (let y = 7; y < 8; y++) {
 			wallController.toggleWall(10, y,  false, WallType.Saloon);
 		}
-	
+
 		for (let x = 4; x < 10; x++) {
 			wallController.toggleWall(x, 8,  true, WallType.Saloon); //left
 		}
-	
+
 	}
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
@@ -290,8 +290,8 @@ export function createSaloonMap(world: World): ServerMap {
 	saloonSofa(31.28125, 6.5);
 	saloonSofa(4.21875, 13.25);
 	saloonSofa(4.21875 + beb, 13.25);
-	saloonSofa(4.21875 + beb*2, 13.25);
-	saloonSofa(4.21875 + beb*3, 13.25);
+	saloonSofa(4.21875 + beb * 2, 13.25);
+	saloonSofa(4.21875 + beb * 3, 13.25);
 	saloonSofa(31.28125, 16.5);
 
 	const saloonRounded = (x: number, y: number) => {
@@ -381,7 +381,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.saloonCabinetHigh(11.90625, 4.25));
 	add(entities.saloonCabinetHigh(18.09375, 4.25));
-	
+
 	add(entities.collider3x1nofly(11.21875, 5.417));
 	add(entities.collider3x1nofly(11.21875, 6.375));
 	add(entities.collider3x1nofly(13.3125, 5.417));

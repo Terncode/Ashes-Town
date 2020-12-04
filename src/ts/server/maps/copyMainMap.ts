@@ -1961,13 +1961,15 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		return entity;
 	}
 
-	const testNpc = createTestSpeechDialogNPC([
-		point(61, 4),
-		point(58.02, 4),
-		point(58.02, 6.96),
-		point(61, 6.96),
-	]);
-	add(testNpc);
+	if (DEVELOPMENT) {
+		const testNpc = createTestSpeechDialogNPC([
+			point(61, 4),
+			point(58.02, 4),
+			point(58.02, 6.96),
+			point(61, 6.96),
+		]);
+		add(testNpc);
+	}
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
