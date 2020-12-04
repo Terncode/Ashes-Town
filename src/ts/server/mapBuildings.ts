@@ -371,13 +371,12 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 
 	add(entities.caveEPlanks1 (x, y + 0.875));
 	add(entities.caveEPlanks2 (x, y + 4));
-	add(entities.caveEDoors (x + 0.15625, y + 3.5));
 	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
 	add(entities.caveEShadInside (x + 0.1875, y + 3.875));
 
-	add(entities.caveEBar1 (x - 0.09375, y + 4.25));
+	add(entities.caveEBar1 (x - 0.09375, y + 3.92));
 	add(entities.caveEbarBot (x - 0.09375, y + 4.25));
-	add(entities.caveEBar1 (x + 2.4375, y + 4.25));
+	add(entities.caveEBar1 (x + 2.4375, y + 3.92));
 	add(entities.caveEbarBot (x + 2.4375, y + 4.25));
 
 	add(entities.caveEBar1 (x - 0.09375, y + 1.25));
@@ -395,6 +394,7 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 	add(entities.collider1x1NEnofly (x + 1.75, y + 3.25));
 
 	if (ins) {
+		add(entities.caveEDoors2 (x + 0.15625, y + 3.5));
 		add(entities.caveEX (x + 0.1875, y + 4));
 		add(entities.caveEShadX (x + 0.1875, y + 1));
 		add(entities.caveEX (x + 0.1875, y + 1));
@@ -410,7 +410,7 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 		add(entities.caveEFade2 (x + 2.4375, y + 1.25));
 		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, '', 'cave');
 	} else {
-		// 48, 80
+		add(entities.caveEDoors (x + 0.15625, y + 3.5));
 		add(entities.caveEXBottom (x + 0.1875, y + 1.4));
 		add(entities.caveEShadXBottom (x + 0.1875, y + 1.4));
 		add(entities.caveTopVert (x - 0.09375, y + 4.65));
