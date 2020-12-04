@@ -1857,7 +1857,7 @@ export function createMainMap(world: World): ServerMap {
 		const addNPCTrader = (x: number, y: number) => {
 		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
 		setEntityName(entity, 'Copper Caps');
-		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAMAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
 		entity.options = { npc: true, npcInteract: true };
 
 		const entityBlink = add(entities.npcTraderBlink(x, y));
