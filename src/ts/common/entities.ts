@@ -394,6 +394,7 @@ export const window1 = registerMix(n('window-1'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window1, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -406,6 +407,7 @@ export const window3a = registerMix(n('window-3a'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_3, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_3, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_3, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window3, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -414,6 +416,7 @@ export const window4a = registerMix(n('window-4a'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_4, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_4, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_4, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window4, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -422,6 +425,7 @@ export const window5a = registerMix(n('window-5a'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_5, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_5, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_5, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window5, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -430,6 +434,7 @@ export const window6a = registerMix(n('window-6a'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window6, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -438,6 +443,7 @@ export const window7a = registerMix(n('window-7a'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window7, 0xffffd2ff, 13, 52),
 	mixOrder(1));
@@ -842,7 +848,7 @@ export const lanternOnWall = registerMix(n('lantern-on-wall'),
 	mixAnimation(sprites.lantern, 12, 4, 37, { lightSprite: lanternLightSprite }),
 	mixLight(0x916a32ff, 0, 0, 384, 288));
 
-	export const lanternShopkeeper = registerMix(n('lantern-shopkeeper'),
+	export const lanternTrader = registerMix(n('lantern-trader'),
 	mixAnimation(sprites.lantern, 12, 4, 32, { lightSprite: lanternLightSprite }),
 	mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(1));
 
@@ -1515,10 +1521,16 @@ export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 
 
 export const kuler = doodad(n('kuler'), sprites.testing5_water, 11, 53, 0, mixColliderRect(-17, -12, 34, 16));
 
-export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 16, 64, 0);
-export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 16, 64, 0);
-export const housedoor3 = doodad(n('housedoor3'), sprites.housedoor_3, 16, 64, 0);
-export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 16, 64, 0);
+export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 16, 65, 0);
+export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 16, 65, 0);
+export const housedoor3 = doodad(n('housedoor3'), sprites.housedoor_3, 16, 65, 0);
+export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 16, 65, 0);
+export const housedoor1metal = doodad(n('housedoor1metal'), sprites.housedoor_1, 16, 65, 1);
+export const housedoor2metal = doodad(n('housedoor2metal'), sprites.housedoor_2, 16, 65, 1);
+export const housedoor3metal = doodad(n('housedoor3metal'), sprites.housedoor_3, 16, 65, 1);
+export const housedoor4metal = doodad(n('housedoor4metal'), sprites.housedoor_4, 16, 65, 1);
+export const housedoorV = doodad(n('housedoorV'), sprites.housedoor_vertical, 3, 87, 0);
+export const housedoorVmetal = doodad(n('housedoorVmetal'), sprites.housedoor_vertical, 3, 87, 1);
 
 export const testobject1 = doodad(n('testobject1'), sprites.testlands_roundedtesting, 0, 0, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -2825,28 +2837,36 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 
 export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const enum ShopkeeperAnimation {
+export const enum TraderAnimation {
 	Stand = 0,
 	Blink = 1,
 }
 
-const shopkeeperStand = [0];
-const shopkeeperBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
+const traderStand = [0];
+const traderBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
 
-export const npcShopkeeperBlink = registerMix(n('shopkeeperBlink'),
-	mixAnimation(sprites.npc_shopkeeper_blink, 39, 5, 18, {
+export const npcTraderBlink = registerMix(n('traderBlink'),
+	mixAnimation(sprites.npc_trader_blink, 39, 5, 18, {
 		repeat: false,
-		animations: [ shopkeeperStand, shopkeeperBlinking]
+		animations: [ traderStand, traderBlinking]
 	}),
 	mixOrder(2));
 
-export const npcShopkeeper = doodad(n('npcShopkeeper'), sprites.npc_shopkeeper, 14, 36, 0,
+	export const npcTrader = doodad(n('npcTrader'), sprites.npc_trader, 14, 36, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-16, -36, 32, 60, 3),
 	mixHardcodeChatBounds(-20, -40, 40, 50),
 	);
 
-export const npcShopkeeper2 = doodad(n('npcShopkeeper2'), sprites.npc_shopkeeper2, -19, 24, 0, mixOrder(1));
+export const npcTrader2 = doodad(n('npcTrader2'), sprites.npc_trader2, -19, 24, 0, mixOrder(1));
+
+export const npcTraderWinter = doodad(n('npcTraderWinter'), sprites.npc_traderWinter, 14, 36, 0,
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-16, -36, 32, 60, 3),
+	mixHardcodeChatBounds(-20, -40, 40, 50),
+	);
+
+export const npcTrader2Winter = doodad(n('npcTrader2Winter'), sprites.npc_trader2Winter, -19, 24, 0, mixOrder(1));
 
 export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 100, 0, mixOrder(2));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
@@ -3909,11 +3929,8 @@ export const radio1 = doodad(n('radio1'), sprites.misc2_radio1, 8, 14, 0,
 	mixColliderRect(-10, 2, 19, 4),
 	mixFlags(EntityFlags.StaticY));
 
-export const radio1tall = doodad(n('radio1tall'), sprites.misc2_radio1, 8, 34, 0,
-	mixFlags(EntityFlags.Critter));
-
-export const radio1tall2 = doodad(n('radio1tall2'), sprites.misc2_radio1, 8, 53, 0,
-	mixFlags(EntityFlags.Critter), mixOrder(1));
+export const radio1tall = doodad(n('radio1tall'), sprites.misc2_radio1, 8, 34, 0, mixFlags(EntityFlags.Critter));
+export const radio1tall2 = doodad(n('radio1tall2'), sprites.misc2_radio1, 8, 53, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
 
 export const nightstand1 = doodad(n('nightstand1'), sprites.nightstand1, 11, 22, 0, mixColliderRect(-14, -4, 29, 11), mixFlags(EntityFlags.StaticY));
 export const nightstand1side = doodad(n('nightstand1side'), sprites.nightstand1side, 11, 22, 0, mixColliderRect(-14, -4, 29, 11), mixFlags(EntityFlags.StaticY));
@@ -5331,7 +5348,7 @@ export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand
 export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60, 0);
-export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 39, 0, mixOrder(1));
+export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 38, 0, mixOrder(1));
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 54, 0, mixOrder(3));
 export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 54, 0, mixOrder(3));
 export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 62, 0);
@@ -5729,7 +5746,9 @@ export const metalshelf1 = doodad(n('metalshelf1'), sprites.locker_shelf, 0, 100
 export const broomstanding = doodad(n('broomstanding'), sprites.misc3_broomstanding, 6, 39, 0, mixColliderRounded(-10, -9, 22, 12, 4));
 export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
 
-//woodenWalls.
+export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
+export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
+export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 
 export interface ColorVariants {
 	variants: RandomVariants[];
@@ -5855,7 +5874,7 @@ export const placeableHouseEntities: Placable[] = [
 //	{ name: 'Fridge (medium, clean)', types: [fridge1clean.type] },
 //	{ name: 'Fridge (big, clean)', types: [fridge2clean.type] },
 	{ name: 'Water dispenser', types: [kuler.type] },
-	{ name: 'Wooden door (🪛)', types: [housedoor1.type] },
+	{ name: 'Door (🪛)', types: [housedoor1.type] },
 	{ name: 'Nightstand (🪛)', types: [nightstand1.type] },
 //	{ name: 'Nightstand (2)', types: [nightstand2.type] },
 	{ name: 'Radio', types: [radio1.type] },
@@ -5874,6 +5893,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'MRE box', types: [mrebox.type] },
 	{ name: 'Cardboard box', types: [cardboardbox.type] },
 	{ name: 'Shutters (🪛)', types: [shutters1.type] },
+	{ name: 'Target (🪛)', types: [target1.type] },
 ].sort((a, b) => a.name > b.name ? -1 : 1);
 
 export const placeableFireEntities: Placable[] = [
@@ -6109,6 +6129,12 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [housedoor2.type]},
 			{ randoms: [housedoor3.type]},
 			{ randoms: [housedoor4.type]},
+			{ randoms: [housedoorV.type]},
+			{ randoms: [housedoor1metal.type]},
+			{ randoms: [housedoor2metal.type]},
+			{ randoms: [housedoor3metal.type]},
+			{ randoms: [housedoor4metal.type]},
+			{ randoms: [housedoorVmetal.type]},
 		]
 	},
 	{
@@ -6290,6 +6316,13 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [shutters1.type]},
 			{ randoms: [shutters2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [target1.type]},
+			{ randoms: [target2.type]},
+			{ randoms: [target3.type]},
 		]
 	},
 ];
@@ -6639,6 +6672,7 @@ export const window8broken = registerMix(n('window8broken'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.window_broken, dx: 21, dy: 53, palette: 0 },
 	autumn: { sprite: sprites.window_broken, dx: 21, dy: 53, palette: 1 },
+	winter: { sprite: sprites.window_broken, dx: 21, dy: 53, palette: 2 },
 }),
 	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 7, 46),
 	mixOrder(1));
@@ -6647,6 +6681,7 @@ mixDrawSeasonal({
 	mixDrawSeasonal({
 		summer: { sprite: sprites.window_broken2, dx: 25, dy: 57, palette: 0 },
 		autumn: { sprite: sprites.window_broken2, dx: 25, dy: 57, palette: 1 },
+		winter: { sprite: sprites.window_broken2, dx: 25, dy: 57, palette: 2 },
 	}),
 	mixLightSprite(sprites.light_window_broken, 0xffffd2ff, 16, 50),
 	mixOrder(1));
@@ -6769,10 +6804,11 @@ export const towerlamp = doodad(n('towerlamp'), sprites.misc4_towerlamp, 16, 66,
 //cave elevator
 export const caveEDoor = doodad(n('caveEDoor'), sprites.elevatorcave_door, 0, -5, 0);
 export const caveEDoors = doodad(n('caveEDoors'), sprites.elevatorcave_doors, 0, 54, 0);
+export const caveEDoors2 = doodad(n('caveEDoors2'), sprites.elevatorcave_doors2, 0, 54, 0);
 export const caveEDoorRight = doodad(n('caveEDoorRight'), sprites.elevatorcave_doorsright, 0, 62, 0);
 export const caveEPlanks1 = doodad(n('caveEPlanks1'), sprites.elevatorcave_planks, 0, -5, 0);
 export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 136, 0, mixOrder(1));
-export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 88, 0);
+export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 80, 0);
 export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 176, 0);
 export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
 export const caveEFade1 = doodad(n('caveEFade1'), sprites.elevatorcave_fade, 0, 271 - 88, 0);
@@ -6789,10 +6825,6 @@ export const caveEShadInside = registerMix(n('caveEShadInside'), mixDrawShadow(s
 export const caveEShadBar1 = registerMix(n('caveEShadSBar1'), mixDrawShadow(sprites.elevatorcave_shadow_bar, 0, 88), mixOrder(2));
 export const caveEShadBar2 = registerMix(n('caveEShadSBar2'), mixDrawShadow(sprites.elevatorcave_shadow_bar, 0, 176), mixOrder(2));
 export const caveEShadX = registerMix(n('caveEShadX1'), mixDrawShadow(sprites.elevatorcave_shadow_x, 0, 164), mixOrder(4));
-
-export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
-export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
-export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 
 export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0, mixColliderRect(-37, -13, 71, 17));
 
@@ -6871,9 +6903,9 @@ export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sp
 export const halloweenWindow2 = registerMix(n('halloweenWindow2'), mixAnimation(sprites.halloween_windowspook, 12, 7, 50, { repeat: false, lightSprite: sprites.windowspook_light }), mixOrder(3));
 
 
-export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-51, -2, 100, 33));
-export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-51, -28, 100, 33));
-export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 62, 0, mixColliderRect(-51, -28, 100, 33));
+export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
+export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
+export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
 
 export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
 export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
@@ -7022,6 +7054,9 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 		winter: { sprite: sprites.shelter_shelterentrance, dx: 0, dy: -1, palette: 1 },
 	}),
 	mixFlags(EntityFlags.StaticY));
+
+	export const torchHeldUnlit = collectable(n('torchHeldUnlit'), sprites.misc6_torchheld, 0, mixPickable(24, 43));
+	export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 0, 384, 288));
 
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 	//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
