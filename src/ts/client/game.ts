@@ -41,12 +41,13 @@ import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
 	isPonyLying, isPonySitting, setPonyState, getInteractBounds, isFacingRight,
-	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk, isNpc
+	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
+	isNpc, getSaysTime
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
-import { attachDebugMethod, initFeatureFlags, updateRangeIndicator, initLogger, log, getSaysTime, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
+import { attachDebugMethod, initFeatureFlags, updateRangeIndicator, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';

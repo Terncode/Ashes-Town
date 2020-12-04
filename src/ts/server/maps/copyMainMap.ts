@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -17,7 +17,7 @@ import {
 	give, createWoodenFenceMaker, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, createBoxOfLanterns
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation } from '../../common/entities';
 import { holdItem, isGift, unholdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
@@ -25,13 +25,15 @@ import { toInt, hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll } from '../chat';
 import { SECOND, tileHeight } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import { TRADE_ITEMS, getStateCounter } from '../trade';
 import { spawnGhoul } from '../serverUtils';
+import { createSpeechDialogue } from '../dialogues';
+import { encryptInfo } from '../characterUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -1887,6 +1889,85 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		presenceTime: () => SECOND * 3,
 		reSpawnTime: () => random(SECOND * 1, SECOND * 3),
 	});
+
+	function createTestSpeechDialogNPC(waypoints: Point[]) {
+		const { x, y } = waypoints[0];
+		const entity = entities.pony(x, y) as NPC;
+		entity.wayPoints = waypoints;
+		entity.flags |= EntityFlags.NPC;
+		const npcSpeed = 2;
+		entity.encryptedInfoSafe = encryptInfo('IA7O5f8BAL////9iYbazmW3WvJHz5athHCGtilLl/5d6h1IGW6v/7s+rqaV7AJUAcAAIxAlYICGkAAwADXDAKzO8wJXkhgFV1VBAI+BJEkoJKsIYoDDPMgDKeAAAAN3QDd0A3dAO7g==');
+		entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
+		setEntityName(entity, '\u0054\u0065\u0072\u006e\u0063\u006f\u0064\u0065');
+
+		let waypoint = 0;
+		let sleepUntil = 0;
+		const dialogue = createSpeechDialogue({
+			speech: [
+
+				[
+					{message: '1. We\'re no strangers to love', type: MessageType.NPC},
+					{message: '2. You know the rules and so do I', type: MessageType.NPC},
+					{message: '3. A full commitment\'s what I\'m thinking of', type: MessageType.NPC},
+					{message: '4. You wouldn\'t get this from any other guy', type: MessageType.NPC },
+				],
+				[
+					{ message: '1. Never gonna give you up', type: MessageType.NPC},
+					{ message: '2. Never gonna let you down', type: MessageType.NPC},
+					{ message: '4. Never gonna run around and desert you', type: MessageType.NPC},
+					{ message: '5. Never gonna make you cry', type: MessageType.NPC},
+					{ message: '6. Never gonna say goodbye', type: MessageType.NPC},
+					{ message: '7. Never gonna tell a lie and hurt you', type: MessageType.NPC},
+				],
+			],
+			entity,
+			maxTime: 20,
+			minTime: 15,
+		});
+
+		entity.serverUpdate = (delta, now) => {
+			dialogue.update(delta);
+
+			if (sleepUntil > now)
+			return;
+
+			let { x, y } = waypoints[waypoint];
+			const reachedX = Math.abs(entity.x - x) < 0.2;
+			const reachedY = Math.abs(entity.y - y) < 0.2;
+
+			if (reachedX && reachedY) {
+				const rand = Math.random();
+				updateEntityVelocity(entity, 0, 0, now);
+
+				if (rand < 0.9) {
+					//updateEntityState(entity, EntityState.PonyLying);
+					sleepUntil = now + 2;
+				} else {
+					waypoint = (waypoint + 1) % waypoints.length;
+					updateEntityState(entity, EntityState.PonySitting);
+					sleepUntil = now + random(4, 6, true);
+				}
+			} else {
+				const vx = reachedX ? 0 : (x < entity.x ? -npcSpeed : npcSpeed);
+				const vy = reachedY ? 0 : (y < entity.y ? -npcSpeed : npcSpeed);
+
+				if (entity.vx !== vx || entity.vy !== vy) {
+					updateEntityVelocity(entity, vx, vy, now);
+					setEntityAnimation(entity, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
+				}
+			}
+		};
+
+		return entity;
+	}
+
+	const testNpc = createTestSpeechDialogNPC([
+		point(61, 4),
+		point(58.02, 4),
+		point(58.02, 6.96),
+		point(61, 6.96),
+	]);
+	add(testNpc);
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);

@@ -1,10 +1,9 @@
-import { clamp } from 'lodash';
 import {
 	SocialSite, SocialSiteInfo, Eye, Muzzle, Iris, ExpressionExtra, Expression, ServerInfo, ServerFeatureFlags,
 	AccountData, AccountDataFlags
 } from '../common/interfaces';
 import {
-	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, SAYS_TIME_MIN, SAYS_TIME_MAX, isChatlogRangeUnlimited, SUPPORTER_REWARDS,
+	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, SUPPORTER_REWARDS,
 	PAST_SUPPORTER_REWARDS
 } from '../common/constants';
 import { matcher, isSurrogate, fromSurrogate, isLowSurrogate } from '../common/stringUtils';
@@ -210,10 +209,6 @@ export function isSpamMessage(message: string, lastMessages: string[]): boolean 
 	} else {
 		return false;
 	}
-}
-
-export function getSaysTime(message: string): number {
-	return SAYS_TIME_MIN + clamp(message.length / SAY_MAX_LENGTH, 0, 1) * (SAYS_TIME_MAX - SAYS_TIME_MIN);
 }
 
 export function createExpression(

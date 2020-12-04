@@ -18,6 +18,7 @@ import { sayToAll } from '../chat';
 import * as ctrl from '../controllers';
 import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
+import { overmareDialogueFull, createRandomDialogue } from '../dialogues';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -63,35 +64,20 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
 
-			let delay = 5;
 			let blinkDelay = 5;
-			let boopDelay = 5;
+			const dialogues = createRandomDialogue({
+				...overmareDialogueFull,
+				entity,
+			});
 
 			entity.boopX = 0.25;
-			entity.boop = () => {
-				if (boopDelay < 0) {
-					setTimeout(() => sayToAll(entity, '>c<', '>c<', MessageType.Thinking, {}), 500);
-					boopDelay = 5;
-				}
-			};
 
 			entity.serverUpdate = delta => {
-				delay -= delta;
-				boopDelay -= delta;
 				blinkDelay -= delta;
 
-				if (delay < 0) {
-					const rand = Math.random();
-
-					if (rand < 0.5) {
-						sayToAll(entity, 'Have a happy Halloween!', 'Have a happy Halloween!', MessageType.System, {});
-						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-						delay = random(12, 16, true);
-					} else {
-						sayToAll(entity, 'Don\'t step on the landmines, or you might regret it...', 'Don\'t step on the landmines, or you might regret it...', MessageType.System, {});
-						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-						delay = random(12, 16, true);
-					}
+				const said = dialogues.update(delta);
+				if (said) {
+					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 				}
 
 				if (blinkDelay < 0) {

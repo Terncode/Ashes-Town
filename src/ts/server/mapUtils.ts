@@ -21,6 +21,7 @@ import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKitt
 import { encryptInfo } from './characterUtils';
 import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 import { rect } from '../common/rect';
+import { bartenderDialogueFull, createRandomDialogue } from './dialogues';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -548,6 +549,7 @@ export function createDogBright(waypoints: Point[]) {
 		const { x, y } = waypoints[waypoint];
 		const entity = entities.dogBright(x, y) as ServerEntity;
 		entity.wayPoints = waypoints;
+
 		const dog1SpeedWalk = 1.2;
 
 		let sleepUntil = 0;
@@ -620,11 +622,13 @@ export function createNpc(waypoints: Point[]) {
 
 	let waypoint = 0;
 	let sleepUntil = 0;
-	let delay = 5;
+	const dialogue = createRandomDialogue({
+		...bartenderDialogueFull,
+		entity,
+	});
 
-	entity.serverUpdate = (_delta, now) => {
-		delay -= _delta;
 
+	entity.serverUpdate = (delta, now) => {
 		if (sleepUntil > now)
 		return;
 
@@ -634,19 +638,7 @@ export function createNpc(waypoints: Point[]) {
 		const reachedX = Math.abs(entity.x - x) < 0.2;
 		const reachedY = Math.abs(entity.y - y) < 0.2;
 
-		if (delay < 0) {
-			const rand = Math.random();
-
-
-			if (rand < 0.5) {
-				sayToAll(entity, 'Welcome to the Chipped Hoof!', 'Welcome to the Chipped Hoof!', MessageType.NPC, {});
-				delay = 15;
-			} else {
-				sayToAll(entity, 'What can I get for you?', 'What can I get for you?', MessageType.NPC, {});
-				delay = 15;
-			}
-
-		}
+		dialogue.update(delta);
 
 		if (reachedX && reachedY) {
 			const rand = Math.random();

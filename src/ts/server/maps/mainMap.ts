@@ -34,6 +34,7 @@ import {
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
+import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../dialogues';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(mainMapData.tiles);
@@ -1862,38 +1863,21 @@ export function createMainMap(world: World): ServerMap {
 
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
-		let delay = 5;
 		let blinkDelay = 5;
 		entity.interact = tradeInteract;
 
-		let boopDelay = 5;
 
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
-		entity.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.NPC, {}), 500);
-				boopDelay = 5;
-			}
-		};
+		const dialogue = createRandomDialogue({
+			...traderDialogueFull,
+			entity
+		});
 
 		entity.serverUpdate = delta => {
-			delay -= delta;
+
 			blinkDelay -= delta;
-
-			if (delay < 0) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.NPC, {});
-					setEntityAnimation(entityBlink, TraderAnimation.Stand);
-					delay = 12;
-				} else {
-					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.NPC, {});
-					setEntityAnimation(entityBlink, TraderAnimation.Stand);
-					delay = 12;
-				}
-			}
+			dialogue.update(delta);
 			if (blinkDelay < 0) {
 				setEntityAnimation(entityBlink, TraderAnimation.Blink);
 				blinkDelay = random(4, 6, true);
@@ -1912,38 +1896,21 @@ export function createMainMap(world: World): ServerMap {
 
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
-		let delay = 5;
 		let blinkDelay = 5;
 		entity.interact = tradeInteract;
 
-		let boopDelay = 5;
-
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
-		entity.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, 'Excuse you?', 'Excuse you?', MessageType.NPC, {}), 500);
-				boopDelay = 5;
-			}
-		};
+
+		const dialogue = createRandomDialogue({
+			...traderDialogueFull,
+			entity
+		});
 
 		entity.serverUpdate = delta => {
-			delay -= delta;
 			blinkDelay -= delta;
 
-			if (delay < 0) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					sayToAll(entity, 'Hey you! Come over here!', 'Hey you! Come over here!', MessageType.NPC, {});
-					setEntityAnimation(entityBlink, TraderAnimation.Stand);
-					delay = 12;
-				} else {
-					sayToAll(entity, 'What ya lookin to buy?', 'What ya lookin to buy?', MessageType.NPC, {});
-					setEntityAnimation(entityBlink, TraderAnimation.Stand);
-					delay = 12;
-				}
-			}
+			dialogue.update(delta);
 			if (blinkDelay < 0) {
 				setEntityAnimation(entityBlink, TraderAnimation.Blink);
 				blinkDelay = random(4, 6, true);
@@ -1965,33 +1932,23 @@ export function createMainMap(world: World): ServerMap {
 		setEntityName(entity, 'Barker');
 		entity.options = { npc: true };
 
-		let delayBark = 4;
 		let headDelay = 4;
-		let boopDelay = 4;
 
 		entity.boopY = -0.125;
 		entity.boopX = -0.125;
-		entity.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(entity, '😵', '😵', MessageType.Thinking, {}), 0);
-				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
-				boopDelay = 9;
-				delayBark = 7;
-			}
-		};
+
+		const dialogue = createRandomDialogue({
+			...dogDialogueFull,
+			entity,
+		});
+
 
 		entity.serverUpdate = delta => {
-			delayBark -= delta;
-			boopDelay -= delta;
 			headDelay -= delta;
 
-			if (delayBark < 0) {
-				const rand = Math.random();
-				if (rand < 0.5) {
-					sayToAll(entity, 'Bark!', 'Bark!', MessageType.Thinking, {});
-					setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
-					delayBark = random(12, 16, true);
-				}
+			const said = dialogue.update(delta);
+			if (said) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
 			}
 
 			if (headDelay < 0) {

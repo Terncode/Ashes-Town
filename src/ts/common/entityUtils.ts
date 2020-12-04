@@ -2,14 +2,14 @@ import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType
 } from './interfaces';
-import { hasFlag, distance, pushUniq, setFlag, includes } from './utils';
+import { hasFlag, distance, pushUniq, setFlag, includes, clamp } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
 import { releasePony, isPony } from './pony';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
-import { PONY_TYPE, DRUNK_ANIMATION } from './constants';
+import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { utilitypole, utilitywire1, utilitywire2, utilitywire3,
 	utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1,
@@ -336,4 +336,8 @@ export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, ac
 		if (distance(campfirePoint, fireEntity) < distanceBetweenFires) return false;
 	}
 	return !filtered.length;
+}
+
+export function getSaysTime(message: string): number {
+	return SAYS_TIME_MIN + clamp(message.length / SAY_MAX_LENGTH, 0, 1) * (SAYS_TIME_MIN - SAYS_TIME_MIN);
 }

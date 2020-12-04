@@ -1,15 +1,188 @@
-const tCome = 'Hey you! Come over here!';
-const tBuy = 'What ya lookin to buy?';
-const tExcuse = 'Excuse  you?';
-const tSong = 'A nuclear winter, wonderland... 🎶';
-const tBrrr = 'Brrr...'; //think message
-const dBark = 'Bark!'; //think message
-const salWelcome = 'Welcome to the Chipped Hoof!';
-const salGet = 'What can I get for you?';
-const overLandmine = 'Don\'t step on the landmines, or you might regret it...';
-const overHalloween = 'Have a happy Halloween!';
-const overWelcome = 'Hello there, welcome to Stable 49!';
-const overHelp = 'Check our Help page to see all available commands!';
-const tiny1 = '>c<';
-const tiny2 = 'OcO';
-//t = trader, d = dog, sal = saloon, over = overmare
+import { MessageType } from '../common/interfaces';
+import { IClient } from '../server/serverInterfaces';
+import { getSaysTime } from '../common/entityUtils';
+import { random, sample } from 'lodash';
+import { sayToAll } from './chat';
+import { ServerEntity } from './serverInterfaces';
+
+export interface Dialogue {
+	message: string;
+	safeMessage?: string;
+	type: MessageType;
+}
+
+export interface DialogueOptions {
+	minTime: number;
+	maxTime: number;
+	entity: ServerEntity;
+	boop?: Dialogue[];
+	onBoop?: (client: IClient) => void;
+}
+
+type DialoguePreperation = Omit<RandomDialogueOptions, 'entity'>;
+export interface RandomDialogueOptions extends DialogueOptions {
+	dialogs: Dialogue[];
+}
+export interface SpeechDialogOptions extends DialogueOptions {
+	speech: Dialogue[][];
+}
+
+// Trader
+const traderDialogue: Dialogue[] = [
+	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
+	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
+	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
+	{ message: 'Brrrr...', type: MessageType.NPC },
+];
+const traderBoop: Dialogue[] = [
+	{message: 'Excuse you?', type: MessageType.NPC}
+];
+
+export const traderDialogueFull: DialoguePreperation = {
+	dialogs: traderDialogue,
+	boop: traderBoop,
+	minTime: 12,
+	maxTime: 16,
+};
+
+const dogDialogue: Dialogue[] = [
+	{ message: 'Bark!', type: MessageType.NPCThinking },
+];
+const dogBoop: Dialogue[] = [
+	{ message: '😵', type: MessageType.NPCThinking },
+];
+const overmareDialogue: Dialogue[] = [
+	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
+	//{ message: 'Have a happy Halloween!', type: MessageType.NPC },
+	{ message: 'Hello there, welcome to Stable 49!', type: MessageType.NPC },
+	{ message: 'Check our Help page to see all available commands!', type: MessageType.NPC }
+];
+
+const overmareBoop: Dialogue[] = [
+	{ message: '>c<', type: MessageType.NPCThinking }
+];
+
+const bartenderDialogue: Dialogue[] = [
+	{ message: 'Welcome to the Chipped Hoof!', type: MessageType.NPC },
+	{ message: 'What can I get for you?', type: MessageType.NPC },
+];
+
+export const tinyDialogue: Dialogue[] = [
+	{ message: '>c<', type: MessageType.NPC },
+	{ message: 'OcO', type: MessageType.NPC },
+];
+
+export const dogDialogueFull: DialoguePreperation = {
+	dialogs: dogDialogue,
+	boop: dogBoop,
+	minTime: 12,
+	maxTime: 16,
+};
+export const bartenderDialogueFull: DialoguePreperation = {
+	dialogs: bartenderDialogue,
+	minTime: 12,
+	maxTime: 16,
+};
+
+export const overmareDialogueFull: DialoguePreperation = {
+	dialogs: overmareDialogue,
+	boop: overmareBoop,
+	minTime: 12,
+	maxTime: 16,
+};
+
+interface DialogHandler {
+	update: (delta: number) => boolean;
+	reset: () => void;
+}
+
+export function createRandomDialogue(options: RandomDialogueOptions): DialogHandler {
+	let nextTime = random(options.minTime, options.maxTime);
+
+	const reset = () => {
+		nextTime = random(options.minTime, options.maxTime);
+	};
+
+	const boopFunction = (client: IClient) => {
+		let dialog = sample(options.boop!)!;
+		reset();
+		const safeMessage = dialog.safeMessage || dialog.message;
+		sayToAll(options.entity, dialog.message, safeMessage , MessageType.NPC, {});
+
+		if (options.onBoop) {
+			options.onBoop(client);
+		}
+	};
+
+	if (options.boop) {
+		options.entity.boop = boopFunction;
+	} else if (options.onBoop && options.boop) {
+		DEVELOPMENT && console.warn('option.onBoop is never going to be called because options.boop does not contain dialogs');
+	}
+
+	const update = (delta: number) => {
+		if (DEVELOPMENT && options.boop) {
+			if (options.entity.boop !== boopFunction) {
+				DEVELOPMENT && console.error(`entity.boop has been overwrriten. Use { options.onBoop = () => {} }`);
+			}
+		}
+		nextTime -= delta;
+		if (!options.dialogs.length) return false;
+		if (nextTime < 0) {
+			const dialog = sample(options.dialogs)!;
+
+			const safeMessage = dialog.safeMessage || dialog.message;
+			sayToAll(options.entity, dialog.message, safeMessage , MessageType.NPC, {});
+			nextTime = random(options.minTime, options.maxTime);
+			return true;
+		}
+		return false;
+	};
+	return { update, reset };
+}
+
+export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandler {
+	let nextTime = random(options.minTime, options.maxTime);
+	let activeSpeech: Dialogue[] = [...sample(options.speech)!];
+	let lastSpeech: (Dialogue[] | undefined) = undefined;
+
+	const getActiveSpeech = () => {
+		if (activeSpeech && activeSpeech.length) return activeSpeech;
+		let dialogue = sample(options.speech)!;
+		while (options.speech.length > 1 && dialogue === lastSpeech) {
+			dialogue = sample(options.speech)!;
+		}
+
+		lastSpeech = dialogue;
+
+
+		activeSpeech = [...dialogue];
+		return activeSpeech;
+	};
+
+	const update = (delta: number) => {
+		nextTime -= delta;
+		if (nextTime < 0) {
+			const dialogue = getActiveSpeech();
+			const say = dialogue.shift()!;
+
+			const safeMessage = say.safeMessage || say.message;
+			sayToAll(options.entity, say.message, safeMessage , MessageType.NPC, {});
+			if (dialogue.length) {
+				nextTime = getSaysTime(say.message);
+			} else {
+				nextTime = random(options.minTime, options.maxTime);
+				return true;
+			}
+		}
+		return false;
+	};
+
+	const reset = () => {
+		activeSpeech.length = 0;
+		getActiveSpeech();
+		nextTime = random(options.minTime, options.maxTime);
+	};
+
+	return { update, reset };
+}
