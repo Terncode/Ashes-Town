@@ -60,19 +60,19 @@ offsets(16, [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], /***/[0, 0], [0, 0],
 
 export const EAR_ACCESSORY_OFFSETS = createPoints([
 	[0, 0], // 0
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
-	[0, 0],
+	[0, 0], //bap
+	[0, -1], //bug
+	[0, -1], //bug2
+	[0, 0], //chicken
+	[0, 0], //mule
+	[0, 0], //pon
+	[0, 0], //bap
+	[0, 0], //pon2
+	[0, -1], //bug
+	[0, -1], //bug2
+	[0, 0], //chicken
+	[0, 0], //mule
+	[0, -1], //superchicken
 	//[0, 0],
 	//[0, 0], // 7
 ]);
@@ -129,6 +129,7 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3],
 	[1, 4],
 	[0, 2],
+	[0, 6], //short army
 ]);
 
 export const HEAD_ACCESSORY_OFFSETS = createPoints([
@@ -183,4 +184,5 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -4],
 	[0, -3],
 	[0, -5],
+	[0, -3], //short army
 ]);

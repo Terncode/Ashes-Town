@@ -921,6 +921,12 @@ const toys = [
 	{ type: 0, multiplier: 5 },
 	// halo
 	{ type: 0, multiplier: 5 },
+	// kepler NEED TO FIX MULTIPLIER
+	{ type: 0, multiplier: 55 },
+	{ type: 0, multiplier: 55 },
+	{ type: 0, multiplier: 55 },
+	// hanging cap
+	{ type: 0, multiplier: 55 },
 ];
 
 toys.forEach((toy, i) => toy.type = i + 1);

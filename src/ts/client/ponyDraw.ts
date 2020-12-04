@@ -221,9 +221,15 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(14, 0, [0xffd94fff, 0xeca242ff]),
 		// halo
 		set(15, 0, [0xffd94fff, 0xeca242ff]),
+		// kepler
+		set(18, 0, [0x424138ff, 0xffc018ff, 0x415474ff, 0xb3c16aff, 0x666161ff]),
+		set(19, 0, [0x424138ff, 0xffc018ff, 0x262626ff, 0xed8900ff]),
+		set(20, 0, [0x424138ff, 0xffc018ff, 0xff2626ff, 0xfefeffff]),
+		// hanging cap
+		set(21, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0xb889bfff, 0xf3b5fcff]),
 	];
 
-	if (DEVELOPMENT && toys.length > 33) {
+	if (DEVELOPMENT && toys.length > 37) {
 		console.error('too many toys', toys.length);
 	}
 }
@@ -680,17 +686,27 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.headAccessory !== undefined) {
 		switch (info.headAccessory.type) {
 			case 20:
-			case 21:
-			case 22:
+			case 47:
+				extraX = 0;
+				extraY = 3;
+			break;
 			case 23:
 			case 24:
 				extraX = 0;
 				extraY = 3;
 			break;
+			case 21:
+			case 22:
+				extraX = 0;
+				extraY = 4;
+			break;
 			case 25:
-			case 41:
 				extraX = 0;
 				extraY = 2;
+			break;
+			case 41:
+				extraX = 0;
+				extraY = 3;
 			break;
 			case 26:
 			case 27:
@@ -705,7 +721,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			break;
 			case 30:
 			case 32:
-				extraX = 0;
+				extraX = -1;
 				extraY = 5;
 			break;
 			case 31:
@@ -713,6 +729,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraY = 4;
 			break;
 			case 33:
+				extraX = -1;
+				extraY = 6;
+			break;
 			case 34:
 			case 42:
 			case 43:
@@ -729,7 +748,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 38:
 			case 39:
 				extraX = 0;
-				extraY = 5;
+				extraY = 4;
 			break;
 			case 40:
 				extraX = 0;
@@ -747,9 +766,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraX = -1;
 				extraY = 5;
 			break;
-			case 47:
-				extraX = 0;
-				extraY = 2;
 			case 48:
 			case 49:
 			case 50:
@@ -763,18 +779,26 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			break;
 			case 53:
 			case 54:
+				extraX = 0;
+				extraY = 6;
+			break;
 			case 58:
 				extraX = 0;
 				extraY = 5;
 			break;
 			case 55:
 			case 56:
-				extraX = 0;
+				extraX = -1;
 				extraY = 7;
 			break;
 			case 57:
 				extraX = 0;
 				extraY = 6;
+			break;
+			case 59:
+			case 60:
+				extraX = 0;
+				extraY = 3;
 			break;
 		}
 	}
