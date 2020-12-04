@@ -833,6 +833,8 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}, true),
 		command(['consume'], '/consume - consume held item', '', ({}, client) => {
 			const hold = client.pony.options!.hold || 0;
+			if (!hold) return saySystem(client, 'You aren\'t holding anything');
+
 			if (isDrink(hold)) {
 				drinkBeverage(client);
 				return;
