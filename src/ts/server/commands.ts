@@ -602,9 +602,16 @@ switch (message) {
 	case 'cookie2': saySystem(client, 'Cookie (2)'); holdItem(client.pony, getEntityType('cookie-pony')); break;
 
 	//melee weapons
-	case 'baseballbat3': saySystem(client, 'Baseball Bat (old)'); holdItem(client.pony, getEntityType('baseballbat')); break;
-	case 'baseballbat2': saySystem(client, 'Baseball Bat (2)'); holdItem(client.pony, getEntityType('baseballbat1')); break;
-	case 'baseballbat1': saySystem(client, 'Baseball Bat'); holdItem(client.pony, getEntityType('baseballbat2')); break;
+	case 'baseballbat3':
+	case 'bat3':
+		saySystem(client, 'Baseball Bat (old)'); holdItem(client.pony, getEntityType('baseballbat')); break;
+	case 'baseballbat2':
+	case 'bat2':
+		saySystem(client, 'Baseball Bat (2)'); holdItem(client.pony, getEntityType('baseballbat1')); break;
+	case 'baseballbat1':
+	case 'bat':
+	case 'bat1':
+		saySystem(client, 'Baseball Bat'); holdItem(client.pony, getEntityType('baseballbat2')); break;
 	case 'baton': saySystem(client, 'Baton'); holdItem(client.pony, getEntityType('baton')); break;
 	case 'bottle': saySystem(client, 'Bottle'); holdItem(client.pony, getEntityType('wep-bottle')); break;
 	case 'knife': saySystem(client, 'Combat Knife (1)'); holdItem(client.pony, getEntityType('combat-knife')); break;
@@ -646,7 +653,7 @@ switch (message) {
 	case 'zeleny':
 	case '3elehbly':
 	case '3elehbln':
-	saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
+		saySystem(client, '10mm Pistol'); holdItem(client.pony, getEntityType('pistol10mm')); break;
 	case '10mmsmg': saySystem(client, '10mm SMG'); holdItem(client.pony, getEntityType('smg10mm')); break;
 	case 'magnum': saySystem(client, '.44 Magnum'); holdItem(client.pony, getEntityType('magnum44')); break;
 	case '127': saySystem(client, '12.7mm Pistol'); holdItem(client.pony, getEntityType('mmpistol127')); break;
@@ -673,11 +680,18 @@ switch (message) {
 	case 'chemgreen': saySystem(client, 'Chemlight (Green)'); holdItem(client.pony, getEntityType('chemlightGreen')); break;
 	case 'chemred': saySystem(client, 'Chemlight (Red)'); holdItem(client.pony, getEntityType('chemlightRed')); break;
 	case 'chemyellow': saySystem(client, 'Chemlight (Yellow)'); holdItem(client.pony, getEntityType('chemlightYellow')); break;
-	case 'cigar1': saySystem(client, 'Cigar (Fresh)'); holdItem(client.pony, getEntityType('cigar1')); break;
+	case 'cigar1':
+	case 'cigar':
+	case 'cigarette':
+	case 'cigarette1':
+		saySystem(client, 'Cigar (Fresh)'); holdItem(client.pony, getEntityType('cigar1')); break;
 	case 'cigar2':
+	case 'cigarette2':
 	case 'smoke':
 		saySystem(client, 'Cigar (burning)'); holdItem(client.pony, getEntityType('cigar2')); break;
-	case 'cigar3': saySystem(client, 'Cigar (smoked)'); holdItem(client.pony, getEntityType('cigar3')); break;
+	case 'cigar3':
+	case 'cigarette3':
+		saySystem(client, 'Cigar (smoked)'); holdItem(client.pony, getEntityType('cigar3')); break;
 	case 'extinguisher': saySystem(client, 'Extinguisher'); holdItem(client.pony, getEntityType('extinguisher1held')); break;
 	case 'blowtorch': saySystem(client, 'Blowtorch'); holdItem(client.pony, getEntityType('blowtorch')); break;
 	case 'tape':
@@ -707,8 +721,9 @@ switch (message) {
 	case 'letter': saySystem(client, 'Letter'); holdItem(client.pony, getEntityType('letter')); break;
 	case 'rope': saySystem(client, 'Rope'); holdItem(client.pony, getEntityType('rope')); break;
 
-	case 'bat': saySystem(client, 'Eee!'); holdItem(client.pony, getEntityType('mango')); break;
-	case 'eee': saySystem(client, 'Eee!'); holdItem(client.pony, getEntityType('mango')); break;
+	case 'batpony':
+	case 'eee':
+		saySystem(client, 'Eee!'); holdItem(client.pony, getEntityType('mango')); break;
 
 	default: throw new UserError('invalid parameter');
 	}
@@ -732,7 +747,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 
 		//objectlimits
-		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
+		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'superadmin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');
 			}
@@ -748,7 +763,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				resetTiles(client.map, region);
 			}
 		}),
-		command(['season'], '/season <season> [<holiday>]', 'admin', ({ world }, _client, message) => {
+		command(['season'], '/season <season> [<holiday>]', 'superadmin', ({ world }, _client, message) => {
 			const [s = '', h = ''] = message.split(' ');
 			const season = parseSeason(s);
 			const holiday = parseHoliday(h);
