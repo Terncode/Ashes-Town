@@ -122,7 +122,7 @@ export class RainHandler implements WeatherHandler {
 			size = this.dropsPerRegions;
 		}
 
-		const regions = sampleSize(this.game.map.regions.filter(r => r), size) as Region[];
+		const regions = sampleSize(this.game.map.regions.filter(r => r) as Region[], size);
 		regions.forEach(region => {
 			const droplets = this.raindropSprites.get(region) || [];
 			const raindropCache = this.raindropCache.get(region) || [];

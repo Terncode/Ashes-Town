@@ -53,8 +53,8 @@ export const noop: () => void = require('lodash/noop');
 export const forOwn = require('lodash/forOwn');
 export const escapeRegExp: (string?: string) => string = require('lodash/escapeRegExp');
 export const escape: (string?: string) => string = require('lodash/escape');
-export const sample = require('lodash/sample');
-export const sampleSize = require('lodash/sampleSize');
+export const sample: <T = any[]>(collection: T[]) => T | undefined = require('lodash/sample');
+export const sampleSize: <T = any[]>(collection: T[], size: number) => T[] = require('lodash/sampleSize');
 export const findLastIndex:
 	<T>(array: List<T> | null | undefined, predicate?: ListIterateeCustom<T, boolean>, fromIndex?: number) => number =
 	require('lodash/findLastIndex');
@@ -80,7 +80,7 @@ export const dropRight: <T>(array: List<T> | null | undefined, n?: number) => T[
 export const padStart: (string?: string, length?: number, chars?: string) => string = require('lodash/padStart');
 export const fill = require('lodash/fill');
 export const includes = require('lodash/includes');
-export const random = require('lodash/random');
+export const random: (lower?: number, upper?: number, float?: boolean) => number = require('lodash/random');
 export const max: <T>(collection: List<T> | null | undefined) => T | undefined = require('lodash/max');
 export const uniqueId = require('lodash/uniqueId');
 export const startsWith: (string?: string, target?: string, position?: number) => boolean = require('lodash/startsWith');
