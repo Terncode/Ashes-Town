@@ -1,48 +1,54 @@
 import { getRegionGlobal, addEntity, removeEntity } from '../../common/worldMap';
-import { snow } from '../../common/entities';
-import { random } from '../../lodash';
+import { snowflake1, snowflake2, snowflake3 } from '../../common/entities';
+import { random, sample, clamp } from '../../lodash';
 import { PonyTownGame } from '../game';
-import { WeatherHandler, Entity, WeatherDetails } from '../../common/interfaces';
+import { WeatherHandler, Entity, WeatherDetails, Weather } from '../../common/interfaces';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
 
 interface GridData {
 	x: number;
 	y: number;
+	offsetX: number;
+	offsetY: number;
 	entity?: Entity;
+	lifeTime: number;
 }
 
 export class Snow implements WeatherHandler {
-	private readonly SNOW_WIDTH = toWorldX(128);
-	private readonly SNOW_HEIGHT = toWorldY(256);
-	private readonly HALF_SNOW_WIDTH = this.SNOW_WIDTH * 0.5;
-	private readonly HALF_SNOW_HEIGHT = this.SNOW_HEIGHT * 0.5;
-	private readonly TRANSITION_TIME = 0.04;
-	private offsetX = 0;
-	private offsetY = 0;
+	static readonly SNOW = [snowflake1, snowflake2, snowflake3];
+	private readonly Y_OFFSET = toWorldY(350);
+	private readonly TRANSITION_TIME = 0.01;
+	private readonly FALL_SPEED = 0.003;
 	private direction = 0;
 	private snowTransition = 0;
 	private gridData: GridData[] = [];
 	private mapWidth = 0;
 	private mapHeight = 0;
+	private snowRemoved = true;
+	private active = false;
+	private currentWeatherDetails: WeatherDetails | undefined = WeatherDetails.Medium;
 
 	constructor(private game: PonyTownGame) {
 		this.setDirection(random(0, 90));
 	}
 	update(delta: number, canDoTransition: boolean) {
+		this.active = canDoTransition;
 		const multiplayer = delta * this.TRANSITION_TIME;
 		if (canDoTransition) {
 			this.snowTransition += multiplayer;
 		} else if (this.snowTransition === 0) {
+			this.removeSnow();
 			return;
 		} else {
+			this.removeRandomSnow();
 			this.snowTransition -= multiplayer;
 		}
+		this.snowTransition = clamp(this.snowTransition, 0, 100);
+
 		if (this.weatherDetails === WeatherDetails.None) {
 			this.removeSnow();
-			//if (this.gridData.length) {
-			//	this.gridData = [];
-			//}
 		} else {
+			this.checkForSettingsUpdate();
 			if (this.map.height !== this.mapHeight && this.map.width !== this.mapWidth) {
 				this.mapHeight = this.map.height;
 				this.mapWidth = this.map.width;
@@ -50,9 +56,7 @@ export class Snow implements WeatherHandler {
 			}
 			this.updateSnow(delta);
 		}
-
 	}
-
 	remove() {
 		this.snowTransition = 0;
 		this.removeSnow();
@@ -60,66 +64,92 @@ export class Snow implements WeatherHandler {
 	create() {
 		this.snowTransition = 100;
 		this.generateSpriteGrid();
+		this.updateSnow(10);
 	}
-	generateSpriteGrid() {
+	private generateSpriteGrid() {
+		this.removeSnow();
 		const { width, height } = this.map;
 		let y = 0;
 		let x = 0;
+		let lifeTime = random(100, 200);
 
 		const gridData: GridData[] = [];
 		while (y < height) {
 			while (x < width) {
-				gridData.push({y, x});
-				x += this.SNOW_WIDTH;
+				gridData.push({y, x, lifeTime, offsetX: 0, offsetY: 0 });
+				x += toWorldX(this.getRandomDistance());
 			}
-			y += this.SNOW_HEIGHT;
+			y += toWorldY(this.getRandomDistance());
 			x = 0;
 		}
+		this.snowRemoved = true;
 		this.gridData = gridData;
-
 	}
 	private updateSnow(delta: number) {
 		if (!this.map.regions.length) {
 			return;
 		}
-		const multiplayer = delta * 0.004;
-		const { speedX, speedY } = this.calculateSpeed();
-		this.offsetX = (this.offsetX + (multiplayer * speedX)) % this.SNOW_WIDTH;
-		this.offsetY = (this.offsetY + (multiplayer * speedY)) % this.SNOW_HEIGHT;
+		const multiplayer = delta * this.FALL_SPEED;
 		this.updateDirection(delta);
+		const { speedX, speedY } = this.calculateSpeed();
 
 		for (let i = 0; i < this.gridData.length;  i++) {
-			const { x, y, entity} = this.gridData[i];
-			if (this.transition === 0) {
-				this.removeEntityFromGrid(i)
-				continue;
-			}
+			let { x, y, entity, offsetX, offsetY} = this.gridData[i];
+			this.gridData[i].offsetX = offsetX = (offsetX + (multiplayer * speedX));
+			this.gridData[i].offsetY = offsetY = (offsetY + (multiplayer * speedY));
 			const region = getRegionGlobal(this.map, x, y);
 			if (entity && region) {
-				entity.x = x + this.offsetX - this.HALF_SNOW_WIDTH;
-				entity.y = y + this.offsetY - this.HALF_SNOW_HEIGHT;
-				continue;
+				this.gridData[i].lifeTime -= delta;
+				if (this.gridData[i].lifeTime < 0) {
+					this.gridData[i].offsetX = random(-speedX, speedX, true);
+					this.gridData[i].offsetY = random(-speedY, speedY, true);
+					const sum = speedY + speedX;
+					this.gridData[i].lifeTime = random(sum * 500, sum * 1000);
+				} else {
+					entity.y = y + offsetY + this.Y_OFFSET;
+					entity.x = x + offsetX;
+				}
 			} else if (!entity && region) {
-				const entity = snow(x, y);
+				if (!this.active) continue;
+				if (this.transition !== 100) {
+					if (random(this.transition) > this.transition * 0.001)
+						continue;
+				}
+				const entity = sample(Snow.SNOW)!(x, y);
 				addEntity(this.map, entity);
-				//addEntityToRegion(region, entity, this.map);
-				entity.x = x + this.offsetX;
-				entity.y = y + this.offsetY;
+				this.snowRemoved = false;
+				entity.x = x + offsetX;
+				entity.y = y + offsetY;
 				this.gridData[i].entity = entity;
 			} else if (entity && !region) {
-
 				this.gridData[i].entity = undefined;
 			}
 		}
 	}
-
+	private removeRandomSnow() {
+		if (this.snowRemoved)
+			return;
+		const snowData = this.gridData.filter(e => e.entity);
+		if (!snowData.length) {
+			this.snowRemoved = true;
+			return;
+		}
+		const snowSample = sample(snowData)!;
+		const entity = snowSample.entity;
+		if (entity) {
+			removeEntity(this.map, entity);
+		}
+		snowSample.entity = undefined;
+	}
 	private removeSnow() {
+		if (this.snowRemoved) return;
 		for (let i = 0; i < this.gridData.length;  i++) {
 			this.removeEntityFromGrid(i);
 		}
+		this.snowRemoved = true;
 	}
 	private removeEntityFromGrid(index: number) {
-		const { entity} = this.gridData[index];
+		const { entity } = this.gridData[index];
 		if (entity) {
 			removeEntity(this.map, entity);
 		}
@@ -128,40 +158,17 @@ export class Snow implements WeatherHandler {
 	get transition() {
 		return this.snowTransition;
 	}
-	// private checkForSettingsUpdate() {
-	// 	if (this.mapWeather === Weather.Rain && this.currentWeatherDetails !== this.game.settings.browser.weatherDetails) {
-	// 		this.currentWeatherDetails = this.game.settings.browser.weatherDetails;
-	// 	}
-	// }
-
-	// private updateRegion(entity: Entity, region: Region) {
-	// 	const newRegion = getRegionGlobal(this.game.map, entity.x, entity.y);
-	// 	if (newRegion === region) {
-	// 		return region;
-	// 	}
-	// 	if (newRegion) {
-	// 		const entities = this.snowSprites.get(region) || [];
-	// 		removeItem(entities, entity);
-	// 		removeEntityFromRegion(region, entity, this.game.map);
-	// 		this.snowSprites.set(region, entities);
-
-	// 		const newEntities = this.snowSprites.get(newRegion) || [];
-	// 		pushUniq(newEntities, entity);
-	// 		addEntityToRegion(newRegion, entity, this.game.map);
-	// 		this.snowSprites.set(newRegion, newEntities);
-	// 	} else {
-	// 		this.removeEntity(entity, region);
-	// 	}
-	// 	return region;
-	// }
-	// private get mapWeather() {
-	// 	return this.game.map.state.weather;
-	// }
+	private checkForSettingsUpdate() {
+		if (this.map.state.weather === Weather.Snow && this.currentWeatherDetails !== this.game.settings.browser.weatherDetails) {
+			this.currentWeatherDetails = this.game.settings.browser.weatherDetails;
+			this.generateSpriteGrid();
+		}
+	}
 	private get map() {
 		return this.game.map;
 	}
 	private updateDirection(delta: number) {
-		const multiplayer = delta * 0.25;
+		const multiplayer = delta * 0.05;
 		this.setDirection(random(this.direction - multiplayer, this.direction + multiplayer));
 	}
 	private setDirection(direction: number) {
@@ -178,14 +185,6 @@ export class Snow implements WeatherHandler {
 		if (direction < 90) {
 			speedX = direction / 90;
 			speedY = 1 - (direction / 90);
-		} else if (direction < 180) {
-			direction = direction - 90;
-			speedX = 1 - (direction / 90);
-			speedY = -(direction / 90);
-		} else if (direction < 270) {
-			direction = direction - 180;
-			speedX = -(direction / 90);
-			speedY = -(1 - (direction / 90));
 		} else {
 			direction = direction - 270;
 			speedX = -(1 - direction / 90);
@@ -196,5 +195,19 @@ export class Snow implements WeatherHandler {
 	private get weatherDetails() {
 		return this.game.settings.browser.weatherDetails;
 	}
+	private getRandomDistance() {
+		switch (this.weatherDetails) {
+			case undefined:
+			case WeatherDetails.High:
+				return random(30, 35, true);
+			case WeatherDetails.Medium:
+				return random(35, 40, true);
+			case WeatherDetails.Minimal:
+				return random(40, 45, true);
+		}
+		if (DEVELOPMENT) {
+			throw new Error('Unknown settings');
+		}
+		return 100;
+	}
 }
-

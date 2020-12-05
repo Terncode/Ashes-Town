@@ -17,6 +17,7 @@ export const WEATHER_ENTITIES = [
 	entities.cloud.type,
 	entities.canada.type,
 	entities.canada2.type,
+	...Snow.SNOW.map(e => e.type)
 ];
 
 export class WeatherHandler {
@@ -75,23 +76,23 @@ export class WeatherHandler {
 			this.removeAllWeatherEffects();
 			if (!indoor) {
 				switch (this.mapWeather) {
-						case Weather.Rain:
-							this.rainHandler.create();
-							break;
-						case Weather.RadStorm:
-							this.radStorm.create();
-							break;
-						case Weather.Fog:
-							this.fog.create();
-							break;
-						case Weather.AutumnWind:
-							this.leafWind.create();
-							break;
-						case Weather.Snow:
-							this.snow.create();
-							break;
+					case Weather.Rain:
+						this.rainHandler.create();
+						break;
+					case Weather.RadStorm:
+						this.radStorm.create();
+						break;
+					case Weather.Fog:
+						this.fog.create();
+						break;
+					case Weather.AutumnWind:
+						this.leafWind.create();
+						break;
+					case Weather.Snow:
+						this.snow.create();
+						break;
 					default:
-					break;
+						break;
 				}
 				updateProps();
 				return;
@@ -113,6 +114,7 @@ export class WeatherHandler {
 		this.radStorm.remove();
 		this.fog.remove();
 		this.leafWind.remove();
+		this.snow.remove();
 	}
 	private isIndoor(mapType: MapType) {
 		switch (mapType) {

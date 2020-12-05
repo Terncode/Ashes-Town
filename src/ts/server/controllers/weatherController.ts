@@ -94,7 +94,7 @@ export class WeatherController implements Controller {
 			},
 		],
 		autumn,
-		winter: BETA ? [
+		winter: [
 			{
 				weather: Weather.Snow,
 				probability: 100,
@@ -104,7 +104,7 @@ export class WeatherController implements Controller {
 				}
 			},
 
-		] : [],
+		],
 		halloween : [
 			...autumn,
 			{
