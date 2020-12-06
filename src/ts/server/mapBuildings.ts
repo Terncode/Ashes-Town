@@ -370,7 +370,7 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	add(entities.caveEPlanks1 (x, y + 0.875));
-	add(entities.caveEPlanks2 (x, y + 4));
+	add(entities.caveEPlanks2 (x, y + 4.125));
 	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
 	add(entities.caveEShadInside (x + 0.1875, y + 3.875));
 

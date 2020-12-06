@@ -529,7 +529,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowGraveyard3(141.5, 101.625));
 		add(entities.snowTomb(144.5, 105.25));
 		add(entities.snowElevator1(76.71875, 28.75));
-		add(entities.snowElevator2(76.125, 28.75));
+		add(entities.snowElevator2(76.125, 28.875));
 		add(entities.snowBenchtable1(33.25, 15));
 		add(entities.snowBenchtable1(88, 64));
 		add(entities.snowBenchtable1(154.375, 154));
@@ -592,7 +592,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(106, 86.13, 9);
 		addSnowpony(107.31, 86.67, 8);
 		addSnowpony(87.88, 92.33, 5);
-		addSnowpony(107, 58.83, 1);
+		addSnowpony(108, 58.83, 1);
 		addSnowpony(85.09, 56.92, 1);
 		addSnowpony(83.38, 57.25, 6);
 		addSnowpony(66.03, 83.13, 7);
@@ -600,7 +600,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(69.41, 112, 1);
 		addSnowpony(67.84, 111.17, 4);
 		addSnowpony(49.1875, 144.25, 9);
-		addSnowpony(59.75, 119.79, 6);
+		addSnowpony(59.75, 120, 6);
 		addSnowpony(65.03, 156.46, 2);
 		addSnowpony(59.78125, 135.875, 3);
 		addSnowpony(123.46875, 149.96, 3);
@@ -629,7 +629,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(58.125, 22, 6);
 		addSnowpony(64.1875, 12.125, 7);
 		addSnowpony(107.3125, 4.125, 8);
-		addSnowpony(80, 19, 1);
+		addSnowpony(89, 12.5, 1);
 		addSnowpony(84.25, 3.08, 2);
 		addSnowpony(97.19, 21.25, 3);
 		addSnowpony(89, 39, 4);
@@ -666,7 +666,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileMedium(115.75, 97.75));
 		addSnowPile(entities.snowPileMedium(139.81, 84.792));
 		addSnowPile(entities.snowPileMedium(137.53, 98.79));
-		addSnowPile(entities.snowPileMedium(115, 45.79));
+		addSnowPile(entities.snowPileMedium(115, 46.75));
 		addSnowPile(entities.snowPileBig(157.78125, 133.5));
 		addSnowPile(entities.snowPileSmall(140.25, 144.0417));
 		addSnowPile(entities.snowPileSmall(98.3125, 141.25));
@@ -761,7 +761,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(70.21875, 20.125));
 		addSnowPile(entities.snowPileBig(99.3125, 21.5));
 		addSnowPile(entities.snowPileTiny(97.88, 22.29));
-		addSnowPile(entities.snowPileSmall(106.94, 42.13));
+		addSnowPile(entities.snowPileSmall(106.94, 43));
 		addSnowPile(entities.snowPileMedium(117.6875, 24.375));
 		addSnowPile(entities.snowPileSmall(118.625, 25));
 		addSnowPile(entities.snowPileMedium(142.375, 25.75));
@@ -772,7 +772,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(154.4375, 120.84));
 		addSnowPile(entities.snowPileSmall(148.59375, 155.875));
 		addSnowPile(entities.snowPileMedium(141.0625, 148.375));
-		addSnowPile(entities.snowPileMedium(60.38, 150.25));
+		addSnowPile(entities.snowPileMedium(59.40625, 147.5));
 		addSnowPile(entities.snowPileBig(36.41, 149.33));
 		addSnowPile(entities.snowPileMedium(37.31, 150.63));
 		addSnowPile(entities.snowPileMedium(15.65625, 141.625));
@@ -780,7 +780,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(1.53125, 154.5));
 		addSnowPile(entities.snowPileMedium(4.19, 113.96));
 		addSnowPile(entities.snowPileSmall(4.97, 115.08));
-		addSnowPile(entities.snowPileSmall(29.34, 102.83));
+		addSnowPile(entities.snowPileSmall(29.34, 103.25));
 		addSnowPile(entities.snowPileMedium(25.66, 89));
 		addSnowPile(entities.snowPileSmall(26.91, 89.88));
 
@@ -2211,8 +2211,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush1(117.75, 153.38));
 	add(entities.largeLeafedBush2(118.44, 152.58));
 	add(entities.largeLeafedBush1(132.91, 148.54));
-	add(entities.largeLeafedBush2(125.53, 144.92));
-	add(entities.largeLeafedBush1(124.72, 145));
+	add(entities.largeLeafedBush2(125.53, 145.4));
+	add(entities.largeLeafedBush1(124.72, 145.5));
 	add(entities.largeLeafedBush2(145.03, 144.92));
 	add(entities.largeLeafedBush1(118.06, 124.92));
 	add(entities.largeLeafedBush2(116.03, 94.42));
@@ -2296,7 +2296,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush4(95.78, 146.63));
 	add(entities.largeLeafedBush3(108.44, 148));
 	add(entities.largeLeafedBush4(93.25, 131.96));
-	add(entities.largeLeafedBush3(125.56, 145.83));
+	add(entities.largeLeafedBush3(125.56, 146.2));
 	add(entities.largeLeafedBush4(123.97, 139.04));
 	add(entities.largeLeafedBush3(120.59, 137.38));
 	add(entities.largeLeafedBush4(118.44, 153.63));
@@ -3649,7 +3649,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addEntities(entities.pine3(106.38, 148.58, 0));
 	addEntities(entities.pine4(115.94, 148.25, 0));
 	addEntities(entities.pine4(114.13, 157.92, 0));
-	addEntities(entities.pine5(104.25, 150, 0));
+	addEntities(entities.pine5(104.25, 151, 0));
 
 
 	addEntities(entities.tree5(112.96, 107.33, 1));
@@ -4414,7 +4414,6 @@ const addCampfireHam = (x: number, y: number) => {
 		point(119.28, 154.29),
 		point(121.28, 154.71),
 		point(123.44, 152.13),
-		point(123.34, 150.17),
 		point(126.38, 150.25),
 		point(131.81, 157.13),
 		point(139.19, 156.83),
@@ -4449,6 +4448,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(120.25, 82.5),
 		point(119.22, 87.17),
 		point(103, 85.25),
+		point(116, 85.25),
 		point(98.09, 78.04),
 		point(99.97, 75.92),
 		point(95.53, 76.25),
@@ -4519,7 +4519,6 @@ const addCampfireHam = (x: number, y: number) => {
 		point(64.53, 130.38),
 		point(62.81, 133.17),
 		point(67.31, 133.25),
-		point(69.09, 134.88),
 		point(64.97, 136.25),
 		point(67.03, 139.29),
 		point(64.94, 141.13),
@@ -4579,8 +4578,8 @@ const addCampfireHam = (x: number, y: number) => {
 		point(66.25, 127.21),
 		point(64.41, 128),
 		point(62.97, 128.46),
-		point(63.53, 130.92),
-		point(62.16, 131.96),
+		point(61, 130.92),
+		point(62.16, 133),
 		point(64.66, 133.42),
 		point(67.34, 134.13),
 		point(68.25, 134.83),
@@ -4737,13 +4736,13 @@ const addCampfireHam = (x: number, y: number) => {
 		point(99.56, 9.46),
 		point(98, 10.83),
 		point(97.72, 7.42),
-		point(95.28, 7.83),
+		point(94, 7.83),
 		point(95.06, 11.75),
 		point(94.84, 16.21),
 		point(96, 17.17),
 		point(98.66, 17.71),
 		point(99, 19.54),
-		point(97.06, 20.92),
+	
 		point(95, 20.63),
 		point(90.22, 21.67),
 		point(89.28, 24.21),
@@ -4800,7 +4799,6 @@ const addCampfireHam = (x: number, y: number) => {
 		point(24.16, 35.54),
 		point(13.625, 30),
 		point(11.15625, 24.375),
-		point(19.03125, 22),
 	]));
 
 	//goes around village
@@ -5332,7 +5330,7 @@ const addCampfireHam = (x: number, y: number) => {
 		lockTiles(map, x - 1, y - 1, 5, 4);
 	}
 	shelter(155.15625, 90.0417);
-	add(entities.trigger1x1(155.5625, 90.375)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
+	add(entities.triggerManhole(156.09375, 90.625)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
 
 	spawnGhoul({
 		points: [

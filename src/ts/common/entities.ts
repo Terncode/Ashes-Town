@@ -6804,7 +6804,7 @@ export const caveEDoors = doodad(n('caveEDoors'), sprites.elevatorcave_doors, 0,
 export const caveEDoors2 = doodad(n('caveEDoors2'), sprites.elevatorcave_doors2, 0, 54, 0);
 export const caveEDoorRight = doodad(n('caveEDoorRight'), sprites.elevatorcave_doorsright, 0, 62, 0);
 export const caveEPlanks1 = doodad(n('caveEPlanks1'), sprites.elevatorcave_planks, 0, -5, 0);
-export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 136, 0, mixOrder(1));
+export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 139, 0, mixOrder(1));
 export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 80, 0);
 export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 176, 0);
 export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
@@ -7001,7 +7001,7 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 
 
 	export const snowElevator1 = doodad(n('snowElevator1'), sprites.snow_1, 0, 125, 0, mixOrder(3));
-	export const snowElevator2 = doodad(n('snowElevator2'), sprites.snow_3, 0, 70, 0, mixOrder(3));
+	export const snowElevator2 = doodad(n('snowElevator2'), sprites.snow_3, 0, 73, 0, mixOrder(3));
 	export const snowTower1 = doodad(n('snowTower1'), sprites.snow_1, 0, 93, 0, mixOrder(3));
 	export const snowTower2 = doodad(n('snowTower2'), sprites.snow_3, 0, 63, 0, mixOrder(3));
 	export const snowTower3 = doodad(n('snowTower3'), sprites.snow_5, 0, 116, 0, mixOrder(3));
