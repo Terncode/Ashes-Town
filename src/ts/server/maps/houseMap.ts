@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
-import { createServerMap, setTile, MapData, saveMap } from '../serverMap';
+import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { getTile } from '../../common/worldMap';
@@ -22,9 +22,10 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {
-			setTile(map, x, 0, TileType.None);
-			setTile(map, x, 1, TileType.None);
-			setTile(map, x, 2, TileType.None);
+			for (const y of [0, 1, 2]) {
+				setTile(map, x, y, TileType.None);
+				lockTile(map, x, y);
+			}
 		}
 	}
 
