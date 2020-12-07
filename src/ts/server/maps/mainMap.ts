@@ -575,6 +575,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowRock(108, 156.2917));
 		add(entities.snowRock(46, 93));
 
+		add(entities.snowStatue(96.46875, 119.875));
+
+		add(entities.snowStump(129.0625, 99.875));
+		add(entities.snowStump(113.15625, 91.5));
+		add(entities.snowStump(102.21875, 91.75));
+		add(entities.snowStump(52.8125, 115.542));
+
 		add(entities.drownedChar1Winter(102.46875, 155.75));
 		addSnowpony(17.84375, 152.5, 6);
 		addSnowpony(44, 57, 1);
@@ -2136,7 +2143,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush2(37.72, 25.54));
 	add(entities.largeLeafedBush1(38.53, 25.17));
 	add(entities.largeLeafedBush3(50.25, 29.417));
-	add(entities.largeLeafedBush1(63, 31.46));
+	add(entities.largeLeafedBush3(63.3125, 31.125));
 	add(entities.largeLeafedBush2(62.19, 32.33));
 	add(entities.largeLeafedBush1(68.53, 28.79));
 	add(entities.largeLeafedBush2(66.25, 19.125));
@@ -2210,7 +2217,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush2(108, 147.17));
 	add(entities.largeLeafedBush1(117.75, 153.38));
 	add(entities.largeLeafedBush2(118.44, 152.58));
-	add(entities.largeLeafedBush1(132.91, 148.54));
+	add(entities.largeLeafedBush1(132.625, 149.5));
 	add(entities.largeLeafedBush2(125.53, 145.4));
 	add(entities.largeLeafedBush1(124.72, 145.5));
 	add(entities.largeLeafedBush2(145.03, 144.92));
@@ -2301,7 +2308,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(120.59, 137.38));
 	add(entities.largeLeafedBush4(118.44, 153.63));
 	add(entities.largeLeafedBush3(111.16, 152.63));
-	add(entities.largeLeafedBush4(133.06, 149.46));
+	add(entities.largeLeafedBush3(131.75, 149.25));
 	add(entities.largeLeafedBush3(144.16, 144.96));
 	add(entities.largeLeafedBush3(132.09, 135.33));
 	add(entities.largeLeafedBush4(138.16, 131.88));

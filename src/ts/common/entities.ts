@@ -4056,7 +4056,7 @@ export const chickenplate1 = doodad(n('chickenplate1'), sprites.food2_chicken1, 
 	mixInteract(-9, -9, 20, 16, 3));
 
 export const chicken1held = collectable(n('chicken1held'), sprites.food2_chicken1held, 0, mixPickable(26, 45), mixFlags(EntityFlags.Usable));
-export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(26, 45));
+export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(26, 48));
 export const soup1 = doodad(n('soup1'), sprites.food_soup1, 9, 1, 0);
 export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
@@ -4154,6 +4154,7 @@ export const edibles = [
 	{ type: appleGreen.type, text: 'Apple (green)', textMobile: 'Apple (green)' },
 	{ type: orange.type, text: 'Orange', textMobile: 'Orange' },
 	{ type: pear.type, text: 'Pear', textMobile: 'Pear' },
+	{ type: mango.type, text: 'Mango', textMobile: 'Mango' },
 	{ type: banana.type, text: 'Banana', textMobile: 'Banana' },
 	{ type: lemon.type, text: 'Lemon', textMobile: 'Lemon' },
 	{ type: lime.type, text: 'Lime', textMobile: 'Lime' },
@@ -7017,12 +7018,12 @@ export const shelterNeon = registerMix(n('shelterNeon'),
 	export const snowBarrel = doodad(n('snowBarrel'), sprites.snow_6, 9, 39, 0, mixOrder(1));
 	export const snowBench = doodad(n('snowBench'), sprites.snow_6, 0, 4, 0, mixOrder(1));
 	export const snowRock = doodad(n('snowRock'), sprites.snow_6, 8, 19, 0, mixOrder(1));
-
 	export const snowGraveyard1 = doodad(n('snowGraveyard1'), sprites.snow_7, 0, 71, 0, mixOrder(2));
 	export const snowGraveyard2 = doodad(n('snowGraveyard2'), sprites.snow_8, 0, 66, 0, mixOrder(2));
 	export const snowGraveyard3 = doodad(n('snowGraveyard3'), sprites.snow_9, -2, 68, 0, mixOrder(2));
 	export const snowTomb = doodad(n('snowTomb'), sprites.snow_9, 7, 21, 0, mixOrder(2));
-	export const snowStump = doodad(n('snowStump'), sprites.snow_9, 0, 15, 0, mixOrder(2));
+	export const snowStump = doodad(n('snowStump'), sprites.snow_9, 0, 13, 0, mixOrder(2));
+	export const snowStatue = doodad(n('snowStatue'), sprites.snow_statue, 25, 105, 0, mixOrder(2));
 
 
 	export const saloonCabinetHigh = doodad(n('saloonCabinetHigh'), sprites.saloon_cabinet, 16, 63, 0, mixColliderRect(-22, -8, 45, 21));
