@@ -16,6 +16,7 @@ export interface DialogueOptions {
 	maxTime: number;
 	entity: ServerEntity;
 	boop?: Dialogue[];
+	boopDelay?: number;
 	onBoop?: (client: IClient) => void;
 }
 
@@ -98,12 +99,14 @@ interface DialogHandler {
 
 export function createRandomDialogue(options: RandomDialogueOptions): DialogHandler {
 	let nextTime = random(options.minTime, options.maxTime);
-
+	let boopDelay = 0;
 	const reset = () => {
 		nextTime = random(options.minTime, options.maxTime);
 	};
 
 	const boopFunction = (client: IClient) => {
+		if (boopDelay > 0) return;
+		boopDelay = options.boopDelay || 0;
 		let dialog = sample(options.boop!)!;
 		reset();
 		const safeMessage = dialog.safeMessage || dialog.message;
@@ -126,6 +129,9 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 				DEVELOPMENT && console.error(`entity.boop has been overwrriten. Use { options.onBoop = () => {} }`);
 			}
 		}
+
+		boopDelay -= delta;
+		boopDelay = boopDelay < 0 ? 0 : boopDelay;
 		nextTime -= delta;
 		if (!options.dialogs.length) return false;
 		if (nextTime < 0) {

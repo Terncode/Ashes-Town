@@ -1947,8 +1947,12 @@ export function createMainMap(world: World): ServerMap {
 		const dialogue = createRandomDialogue({
 			...dogDialogueFull,
 			entity,
+			boopDelay: 10,
+			onBoop: () => {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
+				headDelay = 5;
+			}
 		});
-
 
 		entity.serverUpdate = delta => {
 			headDelay -= delta;
