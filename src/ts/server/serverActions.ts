@@ -824,8 +824,9 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		const permission = this.isAllowedType(type);
 		if (permission === ObjectPermission.Forbidden) {
+			const description = `ID: ${this.map.id || 'main'}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
 			return this.client.reporter.danger('Entity cannot be placed ' +
-				entities.getEntityTypeName(type));
+				entities.getEntityTypeName(type), description);
 		}
 
 		const tile = getTile(this.map, x, y);
@@ -843,9 +844,9 @@ export class ServerActions implements IServerActions, SocketServer {
 
 			const permission = this.isAllowedType(type);
 			if (permission === ObjectPermission.Forbidden) {
-
+				const description = `ID: ${this.map.id || 'main'}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
 				return this.client.reporter.danger('Entity cannot be placed ' +
-					entities.getEntityTypeName(type));
+					entities.getEntityTypeName(type), description);
 			}
 
 			if (permission === ObjectPermission.Allowed) {
