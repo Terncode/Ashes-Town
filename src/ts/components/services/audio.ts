@@ -65,19 +65,23 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			return [
 				'traveler',
 				'wastelands',
-				...(holiday === Holiday.None ? [
+				'shadows',
+				...(season !== Season.Winter ? [
 					'guardian',
 					'highpool',
 					'needles',
 					'quartz',
-					'shadows',
+				] : []),
+				...(season === Season.Winter ? [
+					'permafrost',
+					'polarium',
+					'reachingout',
 				] : []),
 				...(holiday === Holiday.Christmas ? [
 					'countdown',
-					'reachingout',
-					'winterland',
 					'opportunity',
 					'treat',
+					'winterland',
 				] : []),
 				...(holiday === Holiday.Halloween ? [
 					'ghost',
