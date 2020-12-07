@@ -4,6 +4,7 @@ import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, re
 import { snowflake1, snowflake2, snowflake3 } from '../../common/entities';
 import { clamp, random, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
+import { toWorldY } from '../../common/positionUtils';
 
 interface EntityLife {
 	entity: Entity;
@@ -12,6 +13,7 @@ interface EntityLife {
 
 export class Snow {
 	static readonly SNOW = [snowflake1, snowflake2, snowflake3];
+	private readonly Y_OFFSET = toWorldY(200);
 	private readonly TRANSITION_TIME = 0.008;
 	private readonly REGION_SAFE_OFFSET = 0.05;
 	private readonly MIN_SPEED = 0.002;
@@ -172,7 +174,7 @@ export class Snow {
 		if (!entities.includes(entity)) {
 			pushUniq(entities, entity);
 			addEntity(this.game.map, entity.entity);
-			//entity.entity.x += this.Y_OFFSET;
+			entity.entity.y += this.Y_OFFSET;
 			this.snowflakeMap.set(region, entities);
 		}
 	}
@@ -186,7 +188,7 @@ export class Snow {
 		}
 	}
 	private updateRegion(entity: EntityLife, region: Region) {
-		const newRegion = getRegionGlobal(this.game.map, entity.entity.x, entity.entity.y);
+		const newRegion = getRegionGlobal(this.game.map, entity.entity.x, entity.entity.y - this.Y_OFFSET);
 		if (newRegion === region) {
 			return region;
 		}
