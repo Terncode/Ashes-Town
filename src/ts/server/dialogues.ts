@@ -32,7 +32,7 @@ const traderDialogue: Dialogue[] = [
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
 	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	{ message: 'Brrrr...', type: MessageType.NPC },
+	{ message: 'Brrrr...', type: MessageType.Thinking },
 ];
 const traderBoop: Dialogue[] = [
 	{message: 'Excuse you?', type: MessageType.NPC}
@@ -49,7 +49,7 @@ const dogDialogue: Dialogue[] = [
 	{ message: 'Bark!', type: MessageType.NPCThinking },
 ];
 const dogBoop: Dialogue[] = [
-	{ message: '😵', type: MessageType.NPCThinking },
+	{ message: '😵', type: MessageType.Thinking },
 ];
 const overmareDialogue: Dialogue[] = [
 	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
@@ -59,7 +59,7 @@ const overmareDialogue: Dialogue[] = [
 ];
 
 const overmareBoop: Dialogue[] = [
-	{ message: '>c<', type: MessageType.NPCThinking }
+	{ message: '>c<', type: MessageType.Thinking }
 ];
 
 const bartenderDialogue: Dialogue[] = [
@@ -68,8 +68,8 @@ const bartenderDialogue: Dialogue[] = [
 ];
 
 export const tinyDialogue: Dialogue[] = [
-	{ message: '>c<', type: MessageType.NPC },
-	{ message: 'OcO', type: MessageType.NPC },
+	{ message: '>c<', type: MessageType.Thinking },
+	{ message: 'OcO', type: MessageType.Thinking },
 ];
 
 export const dogDialogueFull: DialoguePreperation = {
