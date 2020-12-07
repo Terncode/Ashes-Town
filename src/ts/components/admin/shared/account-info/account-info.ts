@@ -45,6 +45,9 @@ const predefinedAlerts = [
 ];
 
 const alertExpires = [
+	{ name: '5m', length: MINUTE },
+	{ name: '10m', length: MINUTE },
+	{ name: '30m', length: MINUTE },
 	{ name: '1h', length: HOUR },
 	{ name: '3h', length: 3 * HOUR },
 	{ name: '5h', length: 5 * HOUR },
