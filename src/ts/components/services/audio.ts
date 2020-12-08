@@ -60,6 +60,10 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				'saloon-honkytonkin',
 				'saloon-dixie',
 				'saloon-fivecardshuffle',
+				...(season === Season.Winter ? [
+					'jinglebellerock',
+					'nuclearwinterwonderland',
+				] : []),
 			];
 		default:
 			return [
