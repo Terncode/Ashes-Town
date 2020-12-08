@@ -147,8 +147,8 @@ export const emojis: Emoji[] = [
 
 	//jobs
 	['🔧', 'wrench', 'mech', 'mechanic'],
-	['⚕️', 'medic', 'cross', 'doc', 'doctor', 'nurse'],
-	['🛡️', 'shield', 'guard', 'security'],
+	['⚕', 'medic', 'cross', 'doc', 'doctor', 'nurse'],
+	['🛡', 'shield', 'guard', 'security'],
 
 	// other
 	['™', 'tm'],

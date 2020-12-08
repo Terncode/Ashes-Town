@@ -227,8 +227,7 @@ export const EMOJI = [
 	'🎉🎊👐🥐👀⚙🔪🔫💣🚰🍺🥃🍶⚗️ ',
 	'🌒🌓🌔🌖🌗🌘🌕🌑🌍🌎🌏🌙☄️  ',
 	'🐴🦄🦓🧛🐦🦗🐔         ',
-	'🔨🪛              ',
-	'🛡️⚕️🔧           ',
+	'🔨🪛🔧🛡⚕           ',
 ].map(lengthChecker(16)).join('');
 
 function isSurrogate(code: number) {
