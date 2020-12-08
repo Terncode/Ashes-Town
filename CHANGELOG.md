@@ -1,3 +1,21 @@
+#### v1.18.0
+- Added snow weather
+- Added 1 new mane
+- Added 1 new neck accessory
+- Added 3 new emojis
+- Added 2 new winter tracks to the main map
+- Added 2 new winter tracks to the saloon
+- Added ability to eat chicken and meat on sticks
+- Added item rejection message
+- Added new house items: <br>&nbsp;&nbsp;- targets<br>&nbsp;&nbsp;- vertical wooden doors<br>&nbsp;&nbsp;- horizontal/vertical metal doors
+- Updated Help page
+- Improved toy positioning with hats
+- Improved main and cave maps
+- Improved ear accessory positioning with some ears
+- Fixed one of the tails being detached when sitting while drunk
+- Fixed being able to place campfires too close to other campfires
+- Fixed map errors
+
 #### v1.17.6
 - Improved some sprites
 - Fixed Consume button and its color
