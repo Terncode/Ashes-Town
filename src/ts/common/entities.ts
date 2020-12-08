@@ -4056,7 +4056,7 @@ export const chickenplate1 = doodad(n('chickenplate1'), sprites.food2_chicken1, 
 	mixInteract(-9, -9, 20, 16, 3));
 
 export const chicken1held = collectable(n('chicken1held'), sprites.food2_chicken1held, 0, mixPickable(26, 45), mixFlags(EntityFlags.Usable));
-export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(26, 48));
+export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(29, 44));
 export const soup1 = doodad(n('soup1'), sprites.food_soup1, 9, 1, 0);
 export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
@@ -4074,10 +4074,10 @@ export const mre1 = collectable(n('mre1'), sprites.food3_mreheld, 0, mixPickable
 
 export const stick1empty = collectable(n('stick1empty'), sprites.meat_stick1empty, 0, mixPickable(24, 45));
 export const stick2empty = collectable(n('stick2empty'), sprites.meat_stick2empty, 0, mixPickable(26, 45));
-export const stick1meat1 = collectable(n('stick1meat1'), sprites.meat_stick1meat1, 0, mixPickable(24, 45));
-export const stick2meat1 = collectable(n('stick2meat1'), sprites.meat_stick2meat1, 0, mixPickable(25, 45));
-export const stick1meat2 = collectable(n('stick1meat2'), sprites.meat_stick1meat1, 1, mixPickable(24, 45));
-export const stick2meat2 = collectable(n('stick2meat2'), sprites.meat_stick2meat1, 1, mixPickable(25, 45));
+export const stick1meat1 = collectable(n('stick1meat1'), sprites.meat_stick1meat1, 0, mixPickable(24, 45), mixFlags(EntityFlags.Usable));
+export const stick2meat1 = collectable(n('stick2meat1'), sprites.meat_stick2meat1, 0, mixPickable(25, 45), mixFlags(EntityFlags.Usable));
+export const stick1meat2 = collectable(n('stick1meat2'), sprites.meat_stick1meat1, 1, mixPickable(24, 45), mixFlags(EntityFlags.Usable));
+export const stick2meat2 = collectable(n('stick2meat2'), sprites.meat_stick2meat1, 1, mixPickable(25, 45), mixFlags(EntityFlags.Usable));
 
 export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));
 export const pizzaHeld1 = collectable(n('pizzaHeld1'), sprites.food3_pizza1, 0, mixPickable(32, 55), mixFlags(EntityFlags.Usable));
@@ -5358,7 +5358,7 @@ export const saloonstool1 = doodad(n('saloonstool1'), sprites.saloon_stool1, 12,
 export const saloonstool2 = doodad(n('saloonstool2'), sprites.saloon_stool2, 12, 10, 0, mixFlags(EntityFlags.StaticY));
 export const saloontablerounded = doodad(n('saloontablerounded'), sprites.saloon_tableround, 23, 14, 0, mixColliderRounded(-26, 4, 52, 28, 5), mixFlags(EntityFlags.StaticY));
 export const saloontablesquare = doodad(n('saloontablesquare'), sprites.saloon_tablesquare, 28, 10, 0, mixColliderRect(-30, -1 , 61, 68), mixFlags(EntityFlags.StaticY));
-export const saloonpiano = doodad(n('saloonpiano'), sprites.saloon_piano, 25, 65, 0, mixColliderRect(-34, -20, 72, 21, true), mixFlags(EntityFlags.StaticY));
+export const saloonpiano = doodad(n('saloonpiano'), sprites.saloon_piano, 25, 65, 0, mixColliderRect(-34, -20, 84, 21, true), mixFlags(EntityFlags.StaticY));
 //yellow green black amber magenta purple red blue
 export const poolballx1ared = doodad(n('poolballx1ared'), sprites.pooltable_ball1a, 0, 25, 7);
 export const poolballx3bred = doodad(n('poolballx3bred'), sprites.pooltable_ball3b, 0, 25, 7);
