@@ -4308,7 +4308,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(69, 49.3125),
 		point(75, 48),
 		point(74.5, 45.5),
-		point(83.5, 46.5),
+		point(83.5, 47),
 		point(88.5, 48.3125),
 		point(91.75, 49.25),
 		point(90.5, 53.3125),
@@ -4716,7 +4716,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(56.09, 7.83),
 		point(57.91, 8),
 		point(60.94, 7.58),
-		point(62.13, 6),
+		point(62.13, 6.5),
 		point(63.09, 7.38),
 		point(65.15625, 7.5),
 		point(67.06, 11.17),
@@ -4836,7 +4836,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(116.84, 25.92),
 		point(117.34, 28.17),
 		point(120.56, 29.5),
-		point(122.09, 27.58),
+		point(122.09, 28.5),
 		point(124.81, 28.96),
 		point(129.16, 28.17),
 		point(133.72, 29.83),
@@ -5311,7 +5311,7 @@ const addCampfireHam = (x: number, y: number) => {
 	createLandmine(139.25, 4.875);
 	createLandmine(7.75, 144.583);
 	createLandmine(16.844, 131.958);
-	createLandmine(121.5, 27.75);
+	createLandmine(121.5, 26.625);
 	createLandmine(5.71875, 149.625);
 
 
