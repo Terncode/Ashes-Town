@@ -203,6 +203,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	permaHides: Set<string>;
 	lastSwap: number;
 	lastMapLoadOrSave: number;
+	cancelTransfer?: () => void;
 
 	// last state
 	safeX: number;

@@ -45,7 +45,22 @@
 								| Cancel
 							button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-1((click)="removeFriend()")
 								| Confirm remove
-
+					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!game.money")
+						fa-icon.mr-2.text-success(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
+						| Transfer caps{{isHoldingItem() && !isInRageForGiveItem() ? ' (too far away)' : ''}}
+						.money(*ngIf="!sendingConfirmTransaction && sendingMoney")
+							.money-dis {{moneyCount}}
+							div
+								button.money-btn.money-btn-add((click)="incrementDecrementMoney(1)") 1+
+								button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-1)") 1-
+								button.money-btn.money-btn-add((click)="incrementDecrementMoney(10)") 10+
+								button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-10)") 10-
+						button.money-btn.money-btn-l(*ngIf="!sendingConfirmTransaction && sendingMoney" (click)="pay()") Transfer
+						div(*ngIf="sendingConfirmTransaction && sendingMoney")
+							| Are you sure you want to transfer {{moneyCount}} caps
+							.money
+								button.money-btn.money-btn-a((click)="pay()") Yes
+								button.money-btn.money-btn-a((click)="sendingConfirmTransaction = false") No
 					div(*ngIf="canInviteToSupporterServers")
 						h6.dropdown-header Supporter options
 						button.dropdown-item((click)="inviteToSupporterServers()")

@@ -5,13 +5,13 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import {
 	partyLeaderIcon, faUserPlus, faUserTimes, faCheck, faMicrophoneSlash, faEyeSlash, faStar, faUserMinus,
-	faUserCog, faComment, faGift, faShoppingBasket
+	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave
 } from '../../../client/icons';
-import { DAY } from '../../../common/constants';
+import { DAY, GIVE_ITEM_RANGE, MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
-import { setFlag } from '../../../common/utils';
+import { setFlag, clamp } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
 import { interact } from '../../../client/playerActions';
 
@@ -33,13 +33,17 @@ export class PonyBox {
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
 	readonly shopIcon = faShoppingBasket;
+	readonly capsIcon = faMoneyBillWave;
 	readonly npcFlag = EntityFlags.NPC;
 	isIgnored = isIgnored;
 	isFriend = isFriend;
 	isNpc = isNpc;
 	removingFriend = false;
+	moneyCount = 1
 	private dateNow = Date.now();
 	private lastCheck = false;
+	sendingMoney = false;
+	sendingConfirmTransaction = false;
 	playerLastPos: {x: number, y: number, canShow: boolean} = {x: -1, y: -1, canShow: false};
 	@Input() pony?: Pony;
 	@Output() sendMessage = new EventEmitter<Entity>();
@@ -137,6 +141,24 @@ export class PonyBox {
 			interact(this.game, false);
 		} else {
 			this.game.showSystemMessage('NPC is out of range');
+		}
+	}
+	incrementDecrementMoney(value: number) {
+		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER; 
+		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
+	}
+	pay() {
+		if (!this.sendingConfirmTransaction) {
+			this.sendingConfirmTransaction = true;
+			return;
+		}
+
+		this.game.select(undefined);
+		const ponyId = this.pony && this.pony.id;
+		if (ponyId) {
+			this.game.send(server => {
+				server.playerAction(ponyId, PlayerAction.TransferMoney, this.moneyCount);
+			})
 		}
 	}
 }

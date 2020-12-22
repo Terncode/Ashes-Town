@@ -199,6 +199,7 @@ export function pickCap(client: IClient) {
 	let count = 0;
 	updateAccountState(client.account, state => state.caps = count = toInt(state.caps) + 1);
 	saySystem(client, `${count} 🍀`);
+	client.actionParam(-1, Action.MoneyUpdate, count);
 	holdItem(client.pony, entities.capPick.type);
 }
 

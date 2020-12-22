@@ -34,6 +34,7 @@ import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { MoneyTransferService } from './services/MoneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 
@@ -82,6 +83,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly notificationService: NotificationService,
 		private readonly partyService: PartyService,
 		private readonly supporterInvites: SupporterInvitesService,
+		private readonly moneyTransferService: MoneyTransferService,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
@@ -560,6 +562,10 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			case PlayerAction.RemoveFriend:
 				this.friends.remove(this.client, target);
+				break;
+			case PlayerAction.TransferMoney:
+				validateNumber(param as number, 'param');
+				this.moneyTransferService.moneyTransferMoney(this.client, target, param as number);
 				break;
 			default:
 				throw new Error(`Invalid player action (${playerActionNames[action]}) [${action}]`);

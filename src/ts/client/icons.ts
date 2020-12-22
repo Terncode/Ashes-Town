@@ -120,6 +120,7 @@ export {
 	faCalendar,
 	faLink,
 	faShoppingBasket,
+	faMoneyBillWave,
 } from '../generated/fa-icons';
 
 import {
