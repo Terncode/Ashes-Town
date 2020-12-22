@@ -423,7 +423,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async updateCounter(accountId: string, name: string, value: number) {
-		await updateCounter(accountId, name, value);
+		await updateCounter(this.server, accountId, name, value, this.account);
 	}
 	@Method({ promise: true })
 	async mergeAccounts(accountId: string, withId: string) {
