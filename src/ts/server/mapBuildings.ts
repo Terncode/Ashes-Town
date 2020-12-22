@@ -368,55 +368,48 @@ export const pierBridge = (x: number, y: number, pier: boolean, boat: boolean, w
 
 export const caveElevator = (x: number, y: number, ins: boolean, world: World, map: ServerMap)  => {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-
-	add(entities.caveEPlanks1 (x, y + 0.875));
-	add(entities.caveEPlanks2 (x, y + 4.125));
+	add(entities.caveEPlanks1 (x, y + 1));
+	add(entities.caveEPlanks2 (x, y + 3.725));
 	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
 	add(entities.caveEShadInside (x + 0.1875, y + 3.875));
-
 	add(entities.caveEBar1 (x - 0.09375, y + 3.92));
 	add(entities.caveEbarBot (x - 0.09375, y + 4.25));
 	add(entities.caveEBar1 (x + 2.4375, y + 3.92));
 	add(entities.caveEbarBot (x + 2.4375, y + 4.25));
-
 	add(entities.caveEBar1 (x - 0.09375, y + 1.25));
 	add(entities.caveEShadBar1 (x - 0.09375, y + 1.25));
 	add(entities.caveEBar1 (x + 2.4375, y + 1.25));
 	add(entities.caveEShadBar1 (x + 2.4375, y + 1.25));
-
-	//colliders
+	add(entities.caveEXBottom (x + 0.1875, y + 1));
+	add(entities.caveEShadXBottom (x + 0.1875, y + 1));
 	add(entities.collider1x1NWnofly(x + 0.53125, y + 3.25));
 	add(entities.collider1x3nofly (x - 0.71875, y + 1.375));
 	add(entities.collider1x3nofly (x + 2.46875, y + 1.375));
 	add(entities.collider4x1nofly (x - 0.71875, y + 1.375));
 	add(entities.collider3x2nofly (x - 0.21875, y + 1.625));
-
 	add(entities.collider1x1NEnofly (x + 1.75, y + 3.25));
-
 	if (ins) {
 		add(entities.caveEDoors2 (x + 0.15625, y + 3.5));
-		add(entities.caveEX (x + 0.1875, y + 4));
-		add(entities.caveEShadX (x + 0.1875, y + 1));
-		add(entities.caveEX (x + 0.1875, y + 1));
-		add(entities.caveEBar2 (x - 0.09375, y + 4.25));
+		add(entities.caveEX (x + 0.1875, y + 3.92));
+		add(entities.caveEX (x + 0.1875, y + 1.5));
+		add(entities.caveEShadX (x + 0.1875, y + 1.5));
+		add(entities.caveEBar2 (x - 0.09375, y + 1.5));
+		add(entities.caveEBar2 (x + 2.4375, y + 1.5));
+		add(entities.caveEShadBar2 (x - 0.09375, y + 1.5));
+		add(entities.caveEShadBar2 (x + 2.4375, y + 1.5));
+		add(entities.caveEFade2 (x - 0.09375, y + 1.84));
+		add(entities.caveEFade2 (x + 2.4375, y + 1.84));
+		add(entities.caveEBar2 (x - 0.09375, y + 3.92));
+		add(entities.caveEBar2 (x + 2.4375, y + 3.92));
 		add(entities.caveEFade1 (x - 0.09375, y + 4.25));
 		add(entities.caveEFade1 (x + 2.4375, y + 4.25));
-		add(entities.caveEBar2 (x + 2.4375, y + 4.25));
-		add(entities.caveEBar2 (x - 0.09375, y + 1.25));
-		add(entities.caveEFade2 (x - 0.09375, y + 1.25));
-		add(entities.caveEShadBar2 (x - 0.09375, y + 1.25));
-		add(entities.caveEShadBar2 (x + 2.4375, y + 1.25));
-		add(entities.caveEBar2 (x + 2.4375, y + 1.25));
-		add(entities.caveEFade2 (x + 2.4375, y + 1.25));
 		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, '', 'cave');
 	} else {
 		add(entities.caveEDoors (x + 0.15625, y + 3.5));
-		add(entities.caveEXBottom (x + 0.1875, y + 1.4));
-		add(entities.caveEShadXBottom (x + 0.1875, y + 1.4));
-		add(entities.caveTopVert (x - 0.09375, y + 4.65));
-		add(entities.caveTopVert (x + 2.4375, y + 4.65));
 		add(entities.caveTopHor (x - 0.21875, y + 4.4));
 		add(entities.caveTopHor (x - 0.21875, y + 7.275));
+		add(entities.caveTopVert (x - 0.09375, y + 4.65));
+		add(entities.caveTopVert (x + 2.4375, y + 4.65));
 		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, 'cave');
 	}
 };
@@ -478,4 +471,49 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 			add(entities.antennaeSide(x, y));
 			add(entities.antennaeSide(x + 1.25, y));
 		}
+	};
+
+
+	export const woodenbridge = (x: number, y: number, world: World, map: ServerMap)  => {
+		function add(entity: ServerEntity) {
+			return world.addEntity(entity, map);
+		}
+
+		const a = 1.334;
+		const b = 0.125;
+		add(entities.bridgeplanks(x, y - b));
+		add(entities.bridgeplanks(x, y - b + a));
+		add(entities.bridgeplanks(x, y - b + a * 2));
+		add(entities.bridgeplanks(x, y - b + a * 3));
+		add(entities.bridgeplanks(x, y - b + a * 4));
+		add(entities.bridgeplanks(x, y - b + a * 5));
+		add(entities.bridgeplanks(x, y - b + a * 6));
+		add(entities.bridgeplanksbottom(x, y + 9.209));
+
+		add(entities.bridgeperila(x - 0.3125, y + 0.0417));
+		add(entities.bridgebottomleft(x - 0.375, y - 0.25));
+		add(entities.bridgebottom(x - 0.3125, y + 8.917));
+		add(entities.bridgebottomright(x - 0.0625, y - 0.25));
+
+		add(entities.bridgeperila(x + 3.3125, y + 0.0417));
+		add(entities.bridgebottomleft(x + 3.25, y - 0.25));
+		add(entities.bridgebottom(x + 3.3125, y + 8.917));
+		add(entities.bridgebottomright(x + 3.5625, y - 0.25));
+
+		add(entities.bridge1hole3(x + 2.40625, y + 0.459));
+		add(entities.bridge1hole1(x + 0.25, y + 1.792));
+		add(entities.bridge1hole2(x + 1.125, y + 5.3));
+		add(entities.bridge1hole4(x + 2.5625, y + 4.542));
+		add(entities.bridge1hole4(x + 0.1875, y + 7.209));
+
+		add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
+		add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
+		add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
+		add(entities.collider2x3nofly(x - 1.21875, y + 7));
+
+		add(entities.collider2x3nofly(x + 2.5, y - 0.25));
+		add(entities.collider2x3nofly(x + 2.5, y + 2.75));
+		add(entities.collider2x3nofly(x + 2.5, y + 5.75));
+		add(entities.collider2x3nofly(x + 2.5, y + 7));
+
 	};

@@ -124,7 +124,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.window8broken(2.40625, 5.125));
 	add(entities.toilet1ruined(8.53125, 5.25));
 	add(entities.sink1ruined(7.15625, 5.375));
-	add(entities.radio1tall2(12.6875, 6.125));
+	add(entities.radio1Tall2(12.6875, 6.125));
 	add(entities.bowlplacedTall1(12.03125, 6));
 	add(entities.bowlplacedTall2(12.375, 12.875));
 

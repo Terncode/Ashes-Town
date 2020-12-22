@@ -227,7 +227,7 @@ export function createSaloonMap(world: World): ServerMap {
 		mapBowl(entities.lemonade1Tall1(x, y),  	entities.lemonade1held(x, y).type,  entities.bowllemonade1.type);
 		mapBowl(entities.evergrain1Tall(x, y),  	entities.evergrain1(x, y).type,     entities.bowlevergrain1.type);
 
-		mapBowl(entities.water1Tall(x, y),   	entities.water1(x, y).type,       entities.bowlwater1.type, true);
+		mapBowl(entities.water1Tall(x, y),   	entities.water1(x, y).type,       entities.bowlwater1.type);
 
 		mapBowl(entities.beermug1Tall1(x, y),   	entities.beermug1(x, y).type,       entities.beermug1.type, true);
 		mapBowl(entities.beermug2Tall1(x, y),   	entities.beermug2(x, y).type,       entities.beermug2.type, true);
@@ -309,7 +309,6 @@ export function createSaloonMap(world: World): ServerMap {
 	saloonRounded(33.34375, 19.5);
 	saloonRounded(8.375, 15.5);
 	saloonRounded(8.375, 20.5);
-	saloonRounded(15.9375, 15.5);
 	saloonRounded(23.375, 15.5);
 
 	//NPCs
@@ -455,6 +454,16 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(9.71875, 6.584));
 	add(entities.collider1x1nofly(7.90625, 6.584));
 	add(entities.collider1x1nofly(8.4375, 5.25));
+
+	//
+	if(world.holiday === Holiday.Christmas || world.holiday == Holiday.NewYears) {
+		add(entities.stablexmastree2(15.9375, 15.5));
+		add(entities.stablexmastreestump(16, 15.5));
+	} else { 
+		saloonRounded(15.9375, 15.5);
+	}
+	add(entities.radio1Tall3(27.375, 14.67));
+
 
 	map.controllers.push(new UpdateController(map));
 

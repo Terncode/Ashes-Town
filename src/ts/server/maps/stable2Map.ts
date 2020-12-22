@@ -8,8 +8,8 @@ import { TileType, MapType, ServerFlags, Holiday, MessageType } from '../../comm
 import { rect } from '../../common/rect';
 import { stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 import { createHoverVoid, give } from '../controllerUtils';
-import { teleportTo } from '../playerUtils';
-import { setEntityAnimation } from '../entityUtils';
+import { teleportTo, holdItem } from '../playerUtils';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
@@ -256,9 +256,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			point(9, 18.5),
 			point(8.5, 14),
 		]));
-		add(entities.neon1(23, 10.125));
+		add(entities.neon1Stable(22.5, 10));
 		add(entities.neon3(23.78125, 16));
-		add(entities.neon1(27.5, 10.125));
+		add(entities.neon1Stable(27.5, 10));
 		add(entities.neon2(31.0625, 16));
 	}
 
@@ -270,20 +270,20 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.confettiPile3(5.46875, 11.75));
 		add(entities.confetti2(10.84375, 13.666666666666666));
 		add(entities.confetti4(11.28125, 14.125));
-		add(entities.confetti4(14.46875, 13.916666666666666));
+		add(entities.confetti4(14.46875, 15));
 		add(entities.confettiPile1(8.34375, 10.5));
-		add(entities.confetti2(18.0625, 12.708333333333334));
+		add(entities.confetti2(18.0625, 16));
 		add(entities.confetti4(20.4375, 14.875));
-		add(entities.confetti1(30.71875, 15.125));
+		add(entities.confetti1(32.0625, 11.25));
 		add(entities.confetti3(30.75, 12.583333333333334));
 		add(entities.confettiPile3(28.84375, 13.458333333333334));
 		add(entities.confetti4(33.6875, 13.875));
-		add(entities.confetti4(48.125, 11.958333333333334));
+		add(entities.confetti4(47.375, 10.375));
 		add(entities.confetti4(4.75, 23.416666666666668));
-		add(entities.confettiPile3(5.5, 17.166666666666668));
+		add(entities.confettiPile3(8.15625, 15.625));
 		add(entities.confetti1(9.5625, 23.375));
 		add(entities.confetti4(9.28125, 18.208333333333332));
-		add(entities.confetti4(14.8125, 18.5));
+		add(entities.confetti4(14.8125, 20.25));
 		add(entities.confetti1(16.21875, 22.333333333333332));
 		add(entities.confetti3(30.4375, 16.583333333333332));
 		add(entities.confetti5(27.46875, 17.5));
@@ -319,7 +319,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.confetti3(39.78125, 33.583333333333336));
 		add(entities.confetti1(44.5625, 32.75));
 		add(entities.confetti4(47.90625, 39.75));
-		add(entities.confetti4(40.21875, 39.791666666666664));
+		add(entities.confetti4(39.75, 40.709));
 		add(entities.confetti4(48.71875, 33.291666666666664));
 		add(entities.confettiPile3(50.1875, 32.75));
 		add(entities.confetti1(5.125, 42.625));
@@ -334,8 +334,8 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.confetti3(30.21875, 41.541666666666664));
 		add(entities.confetti3(30.5625, 42.791666666666664));
 		add(entities.confetti5(30.65625, 40.583333333333336));
-		add(entities.confetti1(38.84375, 40.583333333333336));
-		add(entities.confetti3(35.59375, 42.166666666666664));
+		add(entities.confetti1(38.84375, 44));
+		add(entities.confetti3(35.59375, 42.75));
 		add(entities.confetti3(32.34375, 42.125));
 		add(entities.confetti1(46.71875, 40.666666666666664));
 		add(entities.confetti3(45.0625, 41.5));
@@ -572,7 +572,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stablecafestand3(3.125, 12.25));
 	add(entities.cafestandglass1(6.3125, 12.42));
 	add(entities.cafestandglass2(11.125, 10.084));
-	add(entities.radio1tall(6.3125, 12.46));
+	add(entities.radio1Tall(6.3125, 12.46));
 
 	add(entities.collider3x1nofly(5.40625, 12.375));
 	add(entities.collider3x1nofly(7.875, 12.375));
@@ -591,7 +591,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.mug1tall(13.65625, 9.8)).interact = give(entities.mug1.type);
 	add(entities.teapot1tall(13.65625, 9.09)).interact = give(entities.teapot1held.type);
 
-	add(entities.radio1tall(8.75, 4.25));
+	add(entities.radio1Tall(8.75, 4.25));
 
 	add(entities.stableWallArcKitchen(5.5, 10));
 	add(entities.stableWallArcKitchenDoors(5.5, 10));
@@ -626,9 +626,8 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.teapot1tall(9.03125, 4.375)).interact = give(entities.teapot1held.type);
 	add(entities.mug1tall(8.6875, 4.5)).interact = give(entities.mug1.type);
 
-	add(entities.neon1(5, 4.125));
-	add(entities.neon1(9, 4.125));
-	add(entities.neon1(13, 4.125));
+	add(entities.neon1Stable(6.5, 4));
+	add(entities.neon1Stable(11.5, 4));
 
 	add(entities.metalshelf1(3.125, 12.625));
 	add(entities.lemonade2Tall2(3.28125, 12.625)).interact = give(entities.lemonade2.type);
@@ -704,9 +703,9 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.terminalScan(30.90625, 38.0416666666667));
 	add(entities.terminalButtons(30.93755, 38.0416666666667));
 
-	add(entities.terminal1left(42.375, 38.042));
+	add(entities.terminal1leftStable(42.375, 38.042));
 	add(entities.table1metal(42.375, 38));
-	add(entities.terminal1left(51.375, 38.042));
+	add(entities.terminal1leftStable(51.375, 38.042));
 	add(entities.table1metal(51.375, 38));
 
 	//crates
@@ -756,7 +755,7 @@ const addStableDoor = (x: number, y: number) => {
 
 	add(entities.wallsweapons2(48.59375, 10)).interact = give(entities.baton.type);
 	add(entities.mane6shelf(42.65625, 16.042));
-	add(entities.radio1tall(41.3125, 16.125));
+	add(entities.radio1Tall(41.3125, 16.125));
 	add(entities.posterWoodenboardTallSecurity(42.9375, 16.042));
 	add(entities.cabinetoffice1tall(44.53125, 16.042));
 	add(entities.stableWallMiddleCenterBottom(44.875, 18.75));
@@ -821,7 +820,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stablemedicalstand3(3.125, 40.084));
 	add(entities.medicalCabinet(16.46875, 38.5417));
 	add(entities.cabinetglass1(16.46875, 38.5417));
-	add(entities.radio1tall(6.34375, 38.084));
+	add(entities.radio1Tall(6.34375, 38.084));
 	add(entities.terminal1leftTall(6.15625, 38.125));
 	add(entities.retrochairleftA(5.1875, 38.084));
 
@@ -895,31 +894,26 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.cage2newtop(30.75, 15.6666666666667));
 
 	//lights
-	add(entities.neon1(6, 10.125));
-	//add(entities.neon1(15, 10.125));
-	add(entities.neon1(16.5, 38.125));
-	add(entities.neon1(17, 32.041666666666664));
-	add(entities.neon1(23.5, 38.125));
-	add(entities.neon1(31.5, 38.125));
-	add(entities.neon1(37, 22.125));
-	//add(entities.neon1(38, 32.041666666666664));
-	add(entities.neon1(38.5, 38.125));
+	add(entities.neon1Stable(6.5, 10));
+	add(entities.neon1Stable(16.5, 38));
+	add(entities.neon1Stable(17, 32));
+	add(entities.neon1Stable(23.5, 38));
+	add(entities.neon1Stable(31.5, 38));
+	add(entities.neon1Stable(37, 22));
+	add(entities.neon1Stable(38.5, 38));
 
 	add(entities.neon2(38.0625, 11.042));
 	add(entities.neon3(42.8125, 11.042));
 
-	//add(entities.neon1(44, 22.125));
-	add(entities.neon1(47.5, 38.125));
-	//add(entities.neon1(49, 32.041666666666664));
-	add(entities.neon1(48.5625, 10.125));
-	//add(entities.neon1(6, 32.041666666666664));
-	add(entities.neon1(7, 22.125));
-	add(entities.neon1(5.5, 38.125));
-	add(entities.neon1(11.5, 38.125));
-	add(entities.neon1(15.5, 22.125));
+	add(entities.neon1Stable(47.5, 38));
+	add(entities.neon1Stable(48.5625, 10));
+	add(entities.neon1Stable(7, 22));
+	add(entities.neon1Stable(5.5, 38));
+	add(entities.neon1Stable(11.5, 38));
+	add(entities.neon1Stable(15.5, 22));
 	add(entities.neon2(14.0625, 42));
 	add(entities.neon2(35.0625, 43));
-	add(entities.neon2(38.0625, 16));
+	add(entities.neon2(38.0625, 18.5));
 	add(entities.neon2(4.0625, 16));
 	add(entities.neon2(4.0625, 43));
 	add(entities.neon2(44.0625, 43));
@@ -1019,8 +1013,23 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.sewersVoid(25.125, 31.75));
 	add(entities.sewersVoid(28.875, 31.75));
 
-	add(entities.kuler(46.375, 17.625));
-	add(entities.kuler(19, 10.625));
+
+	function kuler(x: number, y: number) {
+		const kuler = entities.kuler(x, y) as ServerEntity;
+		kuler.interact = (_, client ) => {
+			const options = client.pony.options; 
+		  
+			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
+			  holdItem(client.pony, entities.water2held.type)
+			}
+		   };
+		setEntityName(kuler, 'Water dispenser');
+		return kuler;
+	}
+
+	add(kuler(30.97, 49.63));
+	add(kuler(46.375, 17.625));
+	add(kuler(19, 10.625));
 
 	add(entities.vending1(50.21875, 22.125));
 	add(entities.vendingGlass(50.21875, 22.125));

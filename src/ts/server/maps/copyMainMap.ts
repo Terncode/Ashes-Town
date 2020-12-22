@@ -1873,6 +1873,22 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.cartWheel(22.875, 66.125));
 	add(entities.deadGoo(23, 63));
 
+	add(entities.barrel(54.000, 9.000));
+	add(entities.barrelburied1(54.000, 12.000));
+	add(entities.barrelburied1red(56.000, 12.000));
+	add(entities.barrelburied1blue(58.000, 12.000));
+	add(entities.barrelburied1khaki(62.000, 12.000));
+	add(entities.barrelburied1yellow(60.000, 12.000));
+	add(entities.barrelburied2(54.000, 14.000));
+	add(entities.barrelburied2red(56.000, 14.000));
+	add(entities.barrelburied2blue(58.000, 14.000));
+	add(entities.barrelburied2khaki(62.000, 14.000));
+	add(entities.barrelburied2yellow(60.000, 14.000));
+	add(entities.barrel1red(56.000, 9.000));
+	add(entities.barrel1blue(58.000, 9.000));
+	add(entities.barrel1khaki(62.000, 9.000));
+	add(entities.barrel1yellow(60.000, 9.000));
+
 	spawnGhoul({
 		points: [
 			point(71.47, 6.58),
