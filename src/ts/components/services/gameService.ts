@@ -105,7 +105,7 @@ export class GameService {
 		this.safelyLeft = false;
 
 		return this.model.join(server.id, ponyId)
-			.then(({ token, alert }) => {
+			.then(({ token, alert, money }) => {
 				if (!this.joining) {
 					return false;
 				}
@@ -125,7 +125,7 @@ export class GameService {
 						this.gameLoop.cancel();
 					}
 
-					this.game.startup(socket, this.model.isMod);
+					this.game.startup(socket, this.model.isMod, money || 0);
 					this.gameLoop = startGameLoop(this.game, e => this.handleGameError(e));
 
 					return this.gameLoop.started

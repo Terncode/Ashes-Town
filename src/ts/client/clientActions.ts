@@ -194,6 +194,9 @@ export class ClientActions implements SocketClient {
 			case Action.FriendsCRC:
 				this.game.nextFriendsCRC = 0;
 				break;
+			case Action.MoneyUpdate:
+				this.game.money = param;
+				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}

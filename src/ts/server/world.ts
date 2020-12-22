@@ -965,6 +965,8 @@ export class World {
 			|| oldAccount.ban !== newAccount.ban
 			|| oldAccount.shadow !== newAccount.shadow;
 
+		const money = client.account && client.account.state && client.account.state.caps ? client.account.state.caps : 0;
+		client.actionParam(-1, Action.MoneyUpdate, money)
 		if (shouldSendAcl) {
 			sendAcl(client);
 		}

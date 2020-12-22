@@ -83,6 +83,7 @@ import { TradeBox } from './trade-box/trade-box';
 import { ScreenEffects } from './screen-effects/screen-effects';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
+import { MoneyText } from './money-text/money-text';
 
 const declarations = [
 	ActionBar,
@@ -159,6 +160,7 @@ const declarations = [
 	HasFeature,
 	SaveActiveTab,
 	SiteNamePipe,
+	MoneyText,
 ];
 
 @NgModule({

@@ -152,7 +152,7 @@ export class TradeModal implements OnInit, OnDestroy {
 			try {
 				const result = await server.tradeItem(tradeItem.id, sell);
 				this.error = '';
-				this.tradeItemsData.caps = result.caps;
+				this.game.money = this.tradeItemsData.caps = result.caps;
 				if (result.tradeItem && result.tradeItem.have !== undefined) {
 					const foundItem = this.tradeItemsData.tradeItems.find(i => i.id === tradeItem.id);
 					if (foundItem) {
