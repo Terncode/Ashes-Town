@@ -894,6 +894,8 @@ const toys = [
 	{ type: 0, multiplier: 10 },
 	{ type: 0, multiplier: 5 },
 	{ type: 0, multiplier: 1 },
+	//FIX MULTIPLIER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	{ type: 0, multiplier: 1 }, //stable gift
 	// hanging thing
 	{ type: 0, multiplier: 20 }, // bell
 	{ type: 0, multiplier: 10 }, // mistletoe
@@ -921,12 +923,16 @@ const toys = [
 	{ type: 0, multiplier: 5 },
 	// halo
 	{ type: 0, multiplier: 5 },
-	// kepler NEED TO FIX MULTIPLIER
+	// kepler NEED TO FIX MULTIPLIER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 /*	{ type: 0, multiplier: 55 },
 	{ type: 0, multiplier: 55 },
 	{ type: 0, multiplier: 55 },
-	// hanging cap
-	{ type: 0, multiplier: 55 }, */
+	// hanging stuff
+	{ type: 0, multiplier: 55 }, //cap
+	{ type: 0, multiplier: 55 }, //landmine
+	{ type: 0, multiplier: 55 }, //grenade
+	{ type: 0, multiplier: 55 }, //raven
+	*/
 ];
 
 toys.forEach((toy, i) => toy.type = i + 1);
@@ -1081,7 +1087,8 @@ const drinkType = [
 	entities.sparklecola1.type,
 	entities.drinkpink1.type,
 	entities.drapis1.type,
-	entities.lemonade1held.type
+	entities.lemonade1held.type,
+	entities.water2held.type
 ];
 
 export function isDrink(type: number|undefined) {
@@ -1147,6 +1154,11 @@ export function drinkBeverage(client: IClient) {
 
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
+
+		case entities.water2held.type:
+		case entities.lemonade1held.type:
+			decreasesDrunk(client, 1);
+			return holdItem(client.pony, entities.emptyglassHeld.type);
 		case entities.lemonade2.type:
 		case entities.lemonade1held.type:
 		case entities.sparklecola1.type:
@@ -1306,6 +1318,8 @@ const eatableType = [
 	entities.banana.type,
 	entities.cookie.type,
 	entities.chicken1held.type,
+	entities.chicken1held2.type,
+	entities.chicken1held3.type,
 	entities.cookiePony.type,
 	entities.stick1meat1.type,
 	entities.stick2meat1.type,
@@ -1326,10 +1340,13 @@ export function eatHeldItem(client: IClient) {
 	}
 
 	sendAction(client.pony, Action.HoldPoof);
-	switch (options.hold) {
+	switch (options.hold) {	
 		case entities.chicken1held.type:
-			holdItem(client.pony, entities.chicken1eaten.type);
-		break;
+			return holdItem(client.pony, entities.chicken1held2.type);
+		case entities.chicken1held2.type:
+			return holdItem(client.pony, entities.chicken1held3.type);
+		case entities.chicken1held3.type:
+			return holdItem(client.pony, entities.chicken1eaten.type);
 		case entities.stick1meat1.type:
 		case entities.stick1meat2.type:
 			holdItem(client.pony, entities.stick1empty.type);

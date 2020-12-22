@@ -194,6 +194,7 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(6, 0, [0x7fc484ff, 0x4a79daff]),
 		set(6, 0, [0xd56a69ff, 0x62ab64ff]),
 		set(6, 0, [0xe586dfff, 0x9553c1ff]),
+		set(6, 0, [0x445b7eff, 0xc8b756ff]), //stable colored
 		// hanging thing
 		set(5, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0xffd94fff, 0xeca242ff]), // bell
 		set(7, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0xc0ccc4ff]), // mistletoe
@@ -225,8 +226,11 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(18, 0, [0x424138ff, 0xffc018ff, 0x415474ff, 0xb3c16aff, 0x666161ff]),
 		set(19, 0, [0x424138ff, 0xffc018ff, 0x262626ff, 0xed8900ff]),
 		set(20, 0, [0x424138ff, 0xffc018ff, 0xff2626ff, 0xfefeffff]),
-		// hanging cap
-		set(21, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0xb889bfff, 0xf3b5fcff]),
+		// stuff
+		set(21, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0xb889bfff, 0xf3b5fcff]), //cap
+		set(22, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x59685aff, 0xda8c2fff]), //landmine
+		set(23, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x9e9e9eff, 0x303030ff]), //grenade
+		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 	];
 
 	if (DEVELOPMENT && toys.length > 37) {
@@ -282,6 +286,10 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(31, 0, [0x693a35ff, 0x3f3f3fff, 0x3b4443ff, 0x424347ff]), //ppsh
 		set(32, 0, [0x53301fff, 0x322b23ff, 0x454442ff, 0x2f2f31ff, 0x2f3033ff]), //vampyr rifle
 		set(33, 0, [0x4e4e4eff, 0x3c3c3cff]), //shotty
+		set(34, 0, [0x35322dff, 0x36393cff, 0x747267ff, 0x636458ff, 0x2b2720ff]), //borzar
+		set(35, 0, [0x876339ff, 0x685a2fff]), //scrap
+		set(36, 0, [0x623727ff, 0x725a4eff, 0x252726ff]), //gun
+		set(37, 0, [0x3b3938ff, 0x6c3b25ff, 0x373737ff, 0x514642ff]), //bar
 	];
 }
 
