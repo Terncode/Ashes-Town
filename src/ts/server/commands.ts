@@ -3,7 +3,7 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, polemega, firefly, bat, spritebot, radio1tall, radio1, cloud, getEntityType, getEntityTypeName } from '../common/entities';
+import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
 import * as entities from '../common/entities';
 import { emojis } from '../client/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
@@ -742,7 +742,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
 		command(['announce'], '/announce - global announcement', 'admin', ({ }, client, message, _, __, settings) => {
-			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1tall.type)
+			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1Tall.type || e.type === radio1Tall3.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 		}),
 
