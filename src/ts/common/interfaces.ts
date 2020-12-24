@@ -92,6 +92,7 @@ export interface Palette {
 export interface JoinResponse {
 	token?: string;
 	alert?: string;
+	money?: number;
 }
 
 export interface PaletteManager {
@@ -792,6 +793,7 @@ export interface BrowserSettings {
 	disableFKeys?: boolean;
 	showStats?: boolean;
 	showFps?: boolean;
+	hideHud?: boolean;
 	powerSaving?: boolean;
 	scale?: number;
 	walkByDefault?: boolean;
@@ -961,6 +963,7 @@ export const enum PlayerAction {
 	InviteToSupporterServers,
 	AddFriend,
 	RemoveFriend,
+	TransferMoney,
 }
 
 export const enum ModAction {
@@ -1373,6 +1376,7 @@ export const enum Action {
 
 	HoldTool,
 	MoveEntity,
+	MoneyUpdate,
 }
 export enum HistoryActionResult {
 	Fail,

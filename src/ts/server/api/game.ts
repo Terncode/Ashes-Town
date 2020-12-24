@@ -95,10 +95,11 @@ export const createJoinGame =
 						desc: `(join) (account: ${accountId} pony: ${characterId})`
 					});
 				}
+				const money = account.state && account.state.caps ? account.state.caps : 0;
 
 				await addOrigin(account, origin);
 				const token = await join(server, account, character!);
-				return { token };
+				return { token, money };
 			} finally {
 				waiting.delete(accountId);
 			}

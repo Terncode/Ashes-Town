@@ -31,6 +31,7 @@ import { updateCharacterState } from './characterUtils';
 import { FriendsService } from './services/friends';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
+import { MoneyTransferService } from './services/MoneyTransferService';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -47,6 +48,7 @@ export function createServerActionsFactory(
 	const reportFriendLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Friend request limit`);
 	const notifications = new NotificationService();
 	const party = new PartyService(notifications, reportInviteLimitFunc);
+	const moneyTransfer = new MoneyTransferService(notifications, reportInviteLimitFunc);
 	const supporterInvites = new SupporterInvitesService(SupporterInvite, notifications, log);
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
@@ -111,8 +113,8 @@ export function createServerActionsFactory(
 		createClientAndPony(client, friendIds, hideIds, server, world, statesCounter);
 
 		return new ServerActions(
-			client, world, notifications, party, supporterInvites, getSettings, server, say, move, hiding, statesCounter,
-			accountService, ignorePlayer, findClientByEntityId, friends
+			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, getSettings, server, say, move, hiding, 
+			statesCounter, accountService, ignorePlayer, findClientByEntityId, friends
 		);
 	}
 

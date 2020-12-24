@@ -196,6 +196,7 @@ export class PonyTownGame implements Game {
 	onJoined = new Subject<void>();
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
+	onMoneyUpdate = new Subject<number>();
 	onTradeInterface = new Subject<TradeItemsData>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
@@ -282,6 +283,7 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+	money = 0;
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
@@ -985,7 +987,7 @@ export class PonyTownGame implements Game {
 		this.input.release();
 		this.releaseWebGL();
 	}
-	startup(socket: ClientSocketService, mod: boolean) {
+	startup(socket: ClientSocketService, mod: boolean, money: number) {
 		if (this.settings.account.actions) {
 			this.actions = deserializeActions(this.settings.account.actions);
 		} else {
@@ -1006,6 +1008,7 @@ export class PonyTownGame implements Game {
 		// this.audio.play();
 		this.mod = mod;
 		this.nextFriendsCRC = performance.now() + 5 * SECOND;
+		this.money = money;
 
 		if (DEVELOPMENT) {
 			initLogger(message => this.onMessage.next({

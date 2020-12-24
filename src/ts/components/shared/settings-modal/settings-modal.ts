@@ -10,7 +10,7 @@ import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
-import { effectsFullySupported, overrideEffectsFullySupportedVar } from '../../../client/data';
+import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
 
 const _effectsFullySupported = effectsFullySupported;
 
@@ -203,6 +203,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 		if (this.browser.ignoreUnsupported === undefined) {
 			this.browser.ignoreUnsupported = false;
+		}
+		if (this.browser.hideHud === undefined) {
+			this.browser.hideHud = isMobile ? true : false;
 		}
 	}
 	get screenEffect() {

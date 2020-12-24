@@ -1,0 +1,19 @@
+@import '../../../../styles/partials/variables';
+
+.money-text {
+	user-select: none;
+	position: fixed;
+	display: flex;
+	color: #00e000;
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 18pt;
+	text-shadow: 1px 1px 1px #000;
+	font-weight: bolder;
+    top: 30pt;
+	right: 5pt;
+	transition: opacity 0.25s;
+
+	span {
+		margin: 2pt 2pt 0 0;
+	}
+}

@@ -123,3 +123,42 @@
 	color: rgb(128, 128, 128);
 	cursor: not-allowed;
 }
+
+.money {
+	display: flex;
+}
+
+.money-dis {
+	display: inline;
+	width: 100%;
+}
+
+.money-btn {
+	border-radius: 2px;
+	padding: 2px;
+	margin: 2px;
+	transition: background-color 0.5s;
+	width: 30px;
+	text-align: center;
+	&:hover {
+		background-color: rgba(255, 255, 255, 0.25);
+	}
+}
+
+.money-btn-add {
+	border: 1px solid #ffaa3b;
+}
+.money-btn-rem {
+	border: 1px solid #c77305;
+}
+.money-btn-l {
+	border-radius: 2px;
+	border: 1px solid #c77305;
+    width: 100%;
+}
+
+.money-btn-a {
+	border-radius: 2px;
+	border: 1px solid #c77305;
+	width: 45%;
+}
