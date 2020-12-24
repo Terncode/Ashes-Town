@@ -793,6 +793,7 @@ export interface BrowserSettings {
 	disableFKeys?: boolean;
 	showStats?: boolean;
 	showFps?: boolean;
+	hideHud?: boolean;
 	powerSaving?: boolean;
 	scale?: number;
 	walkByDefault?: boolean;

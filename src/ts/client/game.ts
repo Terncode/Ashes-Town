@@ -196,6 +196,7 @@ export class PonyTownGame implements Game {
 	onJoined = new Subject<void>();
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
+	onMoneyUpdate = new Subject<number>();
 	onTradeInterface = new Subject<TradeItemsData>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];

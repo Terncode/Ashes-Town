@@ -78,6 +78,11 @@
 						[(checked)]="browser.showFps"
 						help="Show FPS counter")
 						| Show FPS
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.hideHud"
+						help="Hide caps head-up display")
+						| Hide Caps
 
 		tab(title="Chat" [icon]="chatIcon")
 			div(*tabContent)
