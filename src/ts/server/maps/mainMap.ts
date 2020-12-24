@@ -147,6 +147,76 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(64, 76);
 	addHollyDecoration(55, 76, true, false);*/
 
+	//trader dog
+	const addDogDark = (x: number, y: number) => {
+		const entity = add(entities.dogDark(x, y));
+		setEntityName(entity, 'Barker');
+		entity.options = { npc: true };
+
+		let headDelay = 4;
+
+		entity.boopY = -0.125;
+		entity.boopX = -0.125;
+
+		const dialogue = createRandomDialogue({
+			...dogDialogueFull,
+			entity,
+			boopDelay: 10,
+			onBoop: () => {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
+				headDelay = 5;
+			}
+		});
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			const said = dialogue.update(delta);
+			if (said) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
+			}
+
+			if (headDelay < 0) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
+				headDelay = random(12, 20, true);
+			}
+		};
+	};
+	const addDogDarkXmas = (x: number, y: number) => {
+		const entity = add(entities.dogDarkXmas(x, y));
+		setEntityName(entity, 'Barker');
+		entity.options = { npc: true };
+
+		let headDelay = 4;
+
+		entity.boopY = -0.125;
+		entity.boopX = -0.125;
+
+		const dialogue = createRandomDialogue({
+			...dogDialogueFull,
+			entity,
+			boopDelay: 10,
+			onBoop: () => {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
+				headDelay = 5;
+			}
+		});
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			const said = dialogue.update(delta);
+			if (said) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
+			}
+
+			if (headDelay < 0) {
+				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
+				headDelay = random(12, 20, true);
+			}
+		};
+	};
+
 	if (isAutumn) {
 		//add(entities.leafpileStickRed(151.19, 98.60));
 //		add(entities.leaves5(150.11, 99.15));
@@ -1092,7 +1162,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftPile2Boat(14.5625, 83.42));
+		add(entities.giftBig1(14.5625, 83.42));
+		add(entities.giftBig2(14.5625, 83.42));
+		add(entities.giftBig3(14.5625, 83.42));
 		add(entities.gift3(15.84375, 83.75));
 
 		add(entities.holly(32, 69.875));
@@ -1102,93 +1174,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		const xmasTreeY = 49.5, xmasTreeX = 40.25;
 		addXmasTree(14.75 + xmasTreeX, -25.5 + xmasTreeY);
-		/*add(entities.giftPilePine(14.75 + xmasTreeX, 25));
-		add(entities.giftPile6(12.88 + xmasTreeX, 25));
-		add(entities.giftPile1(16.5 + xmasTreeX, 25));
-
-		//add(entities.mistletoe(86.40, 83));
-		//add(entities.mistletoe(92, 93));
-		add(entities.giftPile4(43, 53));
-		add(entities.giftPileTree(81.10, 92));
-		add(entities.giftPile6(85, 54));
-
-		add(entities.giftPileTree(97.28, 64.38));
-		add(entities.giftPilePine(63.03, 98.38));
-		add(entities.giftPile6(61.03, 99.29));
-		add(entities.giftPile4(64.59, 114.71));
-		add(entities.giftPile2(57, 146.04));
-		add(entities.giftPile6(58.25, 147.67));
-		add(entities.giftPileTree(132.38, 149.08));
-		add(entities.giftPile5(134.03, 149.33));
-		add(entities.giftPile2(147.47, 126.58));
-		add(entities.giftPileTree(137.84, 115.21));
-		add(entities.giftPile4(134.41, 67.58));
-		add(entities.giftPilePine(154.81, 55.63));
-		add(entities.giftPile1(144.13, 45.54));
-		add(entities.giftPile3(132.66, 47.25));
-
-		
-		add(entities.giftPile1(51.31, 31.33));
-		add(entities.giftPile1(126.03, 12.08));
-		add(entities.giftPile6(96.97, 11.79));
-		add(entities.giftPile6(15.13, 32.08));
-		add(entities.giftPileTree(25.66, 59.29));
-		add(entities.giftPile6(16.03, 77.17));
-		add(entities.giftPile1(22.09, 105.88));
-		add(entities.giftPile3(24.25, 144.25));
-		add(entities.giftPile6(14.88, 155.13));
-
-		add(entities.holly(121, 145.17));
-		add(entities.holly(122.03, 145.17));
-		add(entities.holly(123, 145.13));
-		add(entities.holly(125, 145.13));
-		add(entities.holly(118, 140.17));
-		add(entities.holly(121.03, 140.13));
-		add(entities.holly(119.03, 140.21));
-		add(entities.holly(135, 144.17));
-		add(entities.holly(137.03, 144.17));
-		add(entities.holly(138.03, 144.17));
-		add(entities.holly(137, 140.13));
-		add(entities.holly(139, 140.13));
-		add(entities.holly(140, 140.04));
-		add(entities.holly(142, 140.13));
-		add(entities.holly(143, 144.58));
-		add(entities.holly(144.97, 144.63));
-		add(entities.holly(121, 100.13));
-		add(entities.holly(124, 100.13));
-		add(entities.holly(119.03, 100.13));
-		add(entities.holly(117.97, 100.13));
-		add(entities.holly(118.03, 105.21));
-		add(entities.holly(120, 105.17));
-		add(entities.holly(79, 147.21));
-		add(entities.holly(82.03, 147.17));
-		add(entities.holly(76.97, 147.21));
-		add(entities.holly(84, 147.17));
-		add(entities.holly(85.03, 147.17));
-		add(entities.holly(86, 147.08));
-		add(entities.holly(77.03, 136.17));
-		add(entities.holly(80.03, 136.13));
-		add(entities.holly(81, 136.17));
-		add(entities.holly(83, 137.17));
-		add(entities.holly(86, 137.17));
-		add(entities.holly(87, 137.08));
-		add(entities.holly(88, 137.17));
-		add(entities.holly(73.03, 100.88));
-		add(entities.holly(76.81, 100.88));
-		add(entities.holly(81.03, 97.04));
-		add(entities.holly(83.63, 100.67));
-		add(entities.holly(87.44, 100.71));
-		add(entities.holly(92.22, 96.08));
-		add(entities.holly(96.72, 100.58));
-		add(entities.holly(45, 53.13));
-		add(entities.holly(49.31, 53.13));
-
-		add(entities.giftPile3(120.69, 145.46));
-		add(entities.mistletoe(133.875, 149.46));
-		add(entities.mistletoe(132.06, 123.25));
-		add(entities.mistletoe(148.16, 114.54));
-		add(entities.giftPile2(76, 147.75));*/
-
 		add(entities.deadPonyXmas(66, 61));
 		add(entities.deadPonyXmas(87, 63));
 		add(entities.deadPonyXmas(56, 89.70));
@@ -1231,7 +1216,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPonyXmas(80.25, 4.75));
 		add(entities.deadPonyXmas(77.38, 18));
 		add(entities.deadPonyXmas(64.22, 5.63));
+
+		addDogDarkXmas(57.84375, 20);
 	} else {
+		addDogDark(57.84375, 20);
+
 		add(entities.deadPony(62.44, 131.25));
 		add(entities.skeleton2(59, 112.92));
 		add(entities.bloodfloor4(104.5, 149.8));
@@ -1266,7 +1255,25 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.eggBasket3(34.41 + 70, 33.92 + 53));
 		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
 		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
-
+	}
+	
+	if (isChristmas || isNewYears) {
+		add(entities.deadHanged1Xmas(97.09375, 45));
+		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `What in the goddamn...?`, entities.deadHangedInteract));
+		add(entities.toysLightRed(97.78125, 40.625));
+		add(entities.toysLightRed(97.46875, 38.167));
+		add(entities.toysLightRed(97.78125, 37.417));
+		add(entities.toysLightYellow(97.46875, 39));
+		add(entities.toysLightYellow(97.375, 37.709));
+		add(entities.toysLightBlue(97.53125, 40.792));
+		add(entities.toysLightBlue(97.65625, 39.34));
+		add(entities.toysLightBlue(97.625, 37.875));
+		add(entities.toysLightGreen(97.46875, 37.417));
+		add(entities.toysLightGreen(97.65625, 38.625));
+		add(entities.toysLightGreen(97.375, 40.584));
+	} else {
+		add(entities.deadHanged1(97.09375, 45));
+		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
 	}
 }
 
@@ -1714,19 +1721,21 @@ export function createMainMap(world: World): ServerMap {
 	const cargo = (x: number, y: number, red = true, door: number, tall = false, backdoor: number) => {
 		if (red === true && tall === false) {
 		add(entities.cargotopA(x, y));
-		add(entities.cargobottomA(x, y - 3.041));
+		add(entities.cargotopseethruA(x, y));
+		add(entities.cargobottomA(x, y - 3.75));
 		}
 		if (red === false && tall === false) {
 			add(entities.cargotopB(x, y));
-			add(entities.cargobottomB(x, y - 3.041));
+			add(entities.cargotopseethruB(x, y));
+			add(entities.cargobottomB(x, y - 3.75));
 		}
 		if (red === true && tall === true) {
 			add(entities.cargotopATall(x, y));
 			add(entities.cargobottomATall(x, y));
 			}
 		if (red === false && tall === true) {
-				add(entities.cargotopBTall(x, y));
-				add(entities.cargobottomBTall(x, y));
+			add(entities.cargotopBTall(x, y));
+			add(entities.cargobottomBTall(x, y));
 			}
 			//door 1 = no door, door 2 = closed doors, door 3 = open doors
 		if (door === 1 && red && !tall) {
@@ -1927,46 +1936,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.npcTrader2(52.125, 20.375));
 }
 
-
 	add(entities.tumba3 (52.125, 20.375));
 	add(entities.graffitiShop(52.125, 20.375));
-
-	//trader dog
-	const addDogDark = (x: number, y: number) => {
-		const entity = add(entities.dogDark(x, y));
-		setEntityName(entity, 'Barker');
-		entity.options = { npc: true };
-
-		let headDelay = 4;
-
-		entity.boopY = -0.125;
-		entity.boopX = -0.125;
-
-		const dialogue = createRandomDialogue({
-			...dogDialogueFull,
-			entity,
-			boopDelay: 10,
-			onBoop: () => {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
-				headDelay = 5;
-			}
-		});
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			const said = dialogue.update(delta);
-			if (said) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
-			}
-
-			if (headDelay < 0) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
-				headDelay = random(12, 20, true);
-			}
-		};
-	};
-	addDogDark(57.84375, 20);
 
 	if (BETA) {
 		add(entities.chemlightYellow (59.6875, 19));
@@ -3146,29 +3117,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.saloonLights(x + 1.905, y - 0.792));
 		add(entities.saloonLights(x + 3.407, y - 0.792));
 		add(entities.saloonLights(x + 5.185, y - 0.792));
-
-		const sRo1 = 31.71875;
-		const sRo2 = 0.50;
-		add(entities.buildingSaloonRoof(sRo1, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 2, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 3, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 4, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 5, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 6, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 7, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 8, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 9, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 10, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 11, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 12, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 13, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 14, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 15, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 16, sPos1));
-		add(entities.buildingSaloonRoof(sRo1 + sRo2 * 17, sPos1));
-		add(entities.buildingSaloonRoof(40.4375, sPos1));
-
+		placeInRow(31.71875, sPos1, 18, 0.50, entities.buildingSaloonRoof, world, map);
 		add(entities.buildingSaloonEntrance(38.28125, sPos1));
 		add(entities.buildingSaloonPiece5(39.63, sPos1));
 		add(entities.buildingSaloonPiece4(37.13, sPos1));
@@ -3179,7 +3128,7 @@ const addCampfireHam = (x: number, y: number) => {
 		add(entities.buildingSaloonWindow(34.28125, sPos1));
 		add(entities.buildingSaloonWindow(36.0625, sPos1));
 		add(entities.buildingSaloonRoofLeft(31.38, sPos1));
-		add(entities.buildingSaloonRoofRight(40.94, sPos1));
+		add(entities.buildingSaloonRoofRight(40.71875, sPos1));
 		add(entities.buildingSaloonSign(31.72, 70.042));
 
 		lockTile(map, x, y);
@@ -4891,6 +4840,9 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 
 	cargo(96.21875, 142.25, true, 1, false, 2);
+	add(entities.bed2Up(95.65625, 139.25));
+	add(entities.crate2A(96.71875, 139.75));
+	add(entities.mug1Tall2(96.90625, 139.75)).interact = give(entities.mug1.type);
 	house6(96.21875, 143.34, world, map);
 	house5(82.5, 154.375, world, map);
 	add(entities.lanternOn(91.125, 143.5));
@@ -5086,10 +5038,9 @@ const addCampfireHam = (x: number, y: number) => {
 	//	point(102.2, 46.5),
 	//	point(99.85, 49.2),
 	//]));
-	add(entities.deadHanged1(97.09375, 45));
 	add(entities.deadHangedShadow(97.09375, 44.625));
 	add(entities.deadHangedBlood(97.09375, 45));
-	add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
+	
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
@@ -5110,6 +5061,25 @@ const addCampfireHam = (x: number, y: number) => {
 
 	const addRavenSaloon = (x: number, y: number) => {
 		const entity = add(entities.ravenSaloon(x, y));
+		setEntityName(entity, 'Chirp');
+		entity.options = { npc: true };
+
+		let headDelay = 4;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				setEntityAnimation(entity, ravenAnimation.ravenTurn);
+				headDelay = random(12, 20, true);
+			} else {
+				setEntityAnimation(entity, ravenAnimation.ravenStatic);
+			}
+		};
+	};
+	addRavenSaloon(42.0625, 71.042);
+	const addRavenZ = (x: number, y: number) => {
+		const entity = add(entities.ravenZ(x, y));
 		setEntityName(entity, 'Dodo');
 		entity.options = { npc: true };
 
@@ -5126,7 +5096,7 @@ const addCampfireHam = (x: number, y: number) => {
 			}
 		};
 	};
-	addRavenSaloon(41.75, 71.042);
+	addRavenZ(146.90625, 15.84);
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 

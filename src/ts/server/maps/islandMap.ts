@@ -199,7 +199,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 //pier
 	pierBridge(37.34375, 31.209, false, true, world, map);
 	add(entities.triggerBoat(38.875, 38.875)).interact = (_, client) => goToMap(world, client, '', 'harbor');
-
+	add(entities.lanternOn(40.09375, 38.75));
 //island
 	addEntities(entities.tree(34.09375, 45.875, 0));
 	tent2blue(30.9375, 46, world, map);
@@ -233,9 +233,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	tent3(12.75, 29.25, world, map);
 	add(entities.bedrollopen(11.344, 26.833));
-	add(entities.mrebox(14.250, 28.125));
+	add(entities.mrebox(14, 28.125));
 	add(entities.mrebox(13.219, 27.792));
-	add(entities.mreboxTall(14.250, 28.125));
+	add(entities.mreboxTall(14, 28.125));
 	add(entities.lanternOn(13.594, 28.167));
 
 
@@ -350,7 +350,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.cartBodyBack(34.5, 23.75));
 	
 	addEntities(entities.tree4(33.656, 16.667, 0));
-	add(entities.tree2(39.313, 16.500));
+	add(entities.tree2(39.313, 16));
 	add(entities.tree3(37.375, 15.875));
 	add(entities.tree3(13.719, 16.667));
 
@@ -360,15 +360,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.rock3(14.438, 48.917));
 	add(entities.rock4(15.531, 49.792));
 
-	add(entities.tree2(35.156, 49.250));
+	add(entities.tree2(35.156, 49));
 	add(entities.rock1(25.094, 52.167));
 	add(entities.rock1(9.719, 17.708));
 	add(entities.rock1(40.188, 17.625));
-	add(entities.rock2(37.688, 15.500));
+	add(entities.rock2(37.688, 15));
 	add(entities.rock3(36.313, 45.667));
-	add(entities.rock3(39.000, 16.708));
+	add(entities.rock3(39, 16.708));
 	add(entities.rock4(41.188, 17.375));
-	add(entities.rock5(33.250, 46.625));
+	add(entities.rock5(33, 46.625));
 	add(entities.rock6(33.656, 47.042));
 	add(entities.largeLeafedBush1(14.719, 16.208));
 	add(entities.largeLeafedBush2(18.594, 45.958));
@@ -381,14 +381,14 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	addEntities(entities.tree(24.59375, 34.5, 0));
 	addEntities(entities.tree5(41.5, 31, 0));
-	addEntities(entities.pine(45.094, 20.250, 0));
+	addEntities(entities.pine(45.094, 20, 0));
 	addEntities(entities.pine(30.625, 35, 0));
 	addEntities(entities.pine3(25.906, 36.917, 0));
 	addEntities(entities.pine3(11.094, 19.042, 0));
 	addEntities(entities.pine3(19.813, 19.125, 0));
 	addEntities(entities.pine3(18.313, 51.042, 0));
 	addEntities(entities.pine3(27.844, 43.750, 0));
-	addEntities(entities.pine3(32.000, 34.000, 0));
+	addEntities(entities.pine3(32, 34, 0));
 	addEntities(entities.pine4(34.0625, 31.5, 0));
 	addEntities(entities.pine4(15.875, 47.5, 0));
 	addEntities(entities.pine4(17.46875, 25.417, 0));
@@ -404,19 +404,19 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.tree2(8.78125, 18.625));
 	add(entities.tree2(19.563, 25));
 	add(entities.tree2(20.688, 20.333));
-	add(entities.tree3(16.000, 26.667));
+	add(entities.tree3(16, 26.667));
 	add(entities.tree3(9.156, 36.042));
 	add(entities.tree3(30.750, 51.375));
 	add(entities.tree3(35.344, 46.625));
-	add(entities.tree3(45.000, 33.042));
+	add(entities.tree3(45, 33.042));
 	add(entities.tree3(44.094, 19.750));
 	addEntities(entities.tree4(43.313, 31.667, 0));
-	addEntities(entities.tree4(20.000, 51.833, 0));
+	addEntities(entities.tree4(20, 51.833, 0));
 	addEntities(entities.tree4(17.938, 34.833, 0));
-	addEntities(entities.tree4(32.313, 25.250, 0));
+	addEntities(entities.tree4(32.313, 25, 0));
 	addEntities(entities.tree5(24.156, 51.417, 0));
 	addEntities(entities.tree5(7.281, 31.042, 0));
-	addEntities(entities.tree5(24.063, 17.000, 0));
+	addEntities(entities.tree5(24.063, 17, 0));
 	addEntities(entities.tree5(28.125, 22.625, 0));
 	add(entities.tree2(27.28125, 23.5, 0));
 	add(entities.tree3(28.4375, 23.709));
@@ -427,12 +427,84 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.tree2(46.125, 22.625));
 	add(entities.tree2(48.531, 26.583));
 	add(entities.treeStump1(20.78125, 25.75));
-	add(entities.treeStump1(29.500, 33.000));
+	add(entities.treeStump1(29, 33));
 	add(entities.treeStump1(47.563, 23.833));
-	add(entities.treeStump1(36.688, 16.250));
+	add(entities.treeStump1(36.688, 16));
 	add(entities.treeStump1(21.063, 50.917));
 	add(entities.treeStump2(26.563, 33.750));
 	add(entities.treeStump2(14.219, 34.792));
+
+	add(entities.waterRock1(9.906, 39.083));
+add(entities.waterRock1(17.844, 24.417));
+add(entities.waterRock1(19.969, 14.417));
+add(entities.waterRock1(40.969, 15.333));
+add(entities.waterRock1(46.875, 33.083));
+add(entities.waterRock1(26.906, 53.042));
+add(entities.waterRock1(17.875, 44.667));
+add(entities.waterRock2(18.094, 52.917));
+add(entities.waterRock2(26.125, 43.125));
+add(entities.waterRock2(7.156, 36.083));
+add(entities.waterRock2(16.125, 19));
+add(entities.waterRock2(7.281, 18));
+add(entities.waterRock3(18.156, 19.958));
+add(entities.waterRock3(41, 15.375));
+add(entities.waterRock3(47.875, 21.375));
+add(entities.waterRock3(47.313, 32.708));
+add(entities.waterRock3(18.375, 36.750));
+add(entities.waterRock4(18.094, 36.917));
+add(entities.waterRock4(6.750, 36.417));
+add(entities.waterRock4(5.969, 34.083));
+add(entities.waterRock4(6.781, 18));
+add(entities.waterRock4(17.750, 20.125));
+add(entities.waterRock4(20.375, 14));
+add(entities.waterRock4(31.656, 15.417));
+add(entities.waterRock4(48.156, 21.167));
+add(entities.waterRock4(22.969, 44.375));
+add(entities.waterRock4(27.406, 53.167));
+add(entities.waterRock5(33.813, 52.042));
+add(entities.waterRock5(36, 32.958));
+add(entities.waterRock4(35.750, 33.208));
+add(entities.waterRock5(49.781, 29));
+add(entities.waterRock5(32.094, 15.375));
+add(entities.waterRock5(12.125, 15));
+add(entities.waterRock5(7.844, 23));
+add(entities.waterRock5(12.813, 19.958));
+add(entities.waterRock5(18.313, 53.333));
+add(entities.waterRock6(37.063, 49));
+add(entities.waterRock6(13.219, 19.833));
+add(entities.waterRock6(50.156, 29.292));
+add(entities.waterRock6(41.0625, 32.917));
+add(entities.waterRock10(40.6875, 33.042));
+add(entities.waterRock7(36.813, 48.958));
+add(entities.waterRock7(20.156, 23.208));
+add(entities.waterRock8(19.719, 23.417));
+add(entities.waterRock8(37.156, 32.833));
+add(entities.waterRock8(28.063, 38.083));
+add(entities.waterRock7(27.813, 37.958));
+add(entities.waterRock8(35.156, 14));
+add(entities.waterRock8(24.156, 15));
+add(entities.waterRock9(11.719, 15.583));
+add(entities.waterRock9(5.094, 21.583));
+add(entities.waterRock9(23.219, 37.125));
+add(entities.waterRock9(25.719, 43.458));
+add(entities.waterRock10(28.156, 37.792));
+add(entities.waterRock10(22.938, 36.875));
+add(entities.waterRock10(10.281, 39.167));
+add(entities.waterRock10(7.156, 36.625));
+add(entities.waterRock10(23.750, 15.375));
+add(entities.waterRock10(32.344, 15.042));
+add(entities.waterRock10(42.688, 16.542));
+add(entities.waterRock10(48.313, 21.583));
+add(entities.waterRock10(34.125, 51.833));
+add(entities.waterRock10(14, 50.917));
+add(entities.waterRock4(14, 51.042));
+add(entities.waterRock11(14.406, 51.292));
+add(entities.waterRock11(27, 52.750));
+add(entities.waterRock11(36.781, 44.292));
+add(entities.waterRock11(50.344, 28.875));
+add(entities.waterRock11(20.594, 14.458));
+add(entities.waterRock11(10.969, 20.875));
+add(entities.waterRock8(10.719, 21.083));
 
 	if (world.season === Season.Autumn) {
 		add(entities.leaves5(18.41, 21.46));
@@ -452,9 +524,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	}
 
 	if (world.season === Season.Winter) {
-		add(entities.snowpony1(23.500, 35.250));
+		add(entities.snowpony1(23, 35));
 		add(entities.snowpony2(9.875, 29.875));
-		add(entities.snowpony3(27.938, 17.500));
+		add(entities.snowpony3(27.938, 17));
 		add(entities.snowpony4(16.5625, 50.25));
 		add(entities.snowpony5(8.750, 20.458));
 		add(entities.snowpony6(28.875, 36.375));
@@ -472,6 +544,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.giftPile1(36.3125, 26.125));
 		add(entities.giftPile4(33.25, 19.875));
 		add(entities.giftPile5(21.1875, 26.375));
+		add(entities.gift3(36.875, 38.25));
 	}
 
 	addEntities(createRadroach([

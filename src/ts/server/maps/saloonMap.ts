@@ -457,8 +457,9 @@ export function createSaloonMap(world: World): ServerMap {
 
 	//
 	if(world.holiday === Holiday.Christmas || world.holiday == Holiday.NewYears) {
-		add(entities.stablexmastree2(15.9375, 15.5));
-		add(entities.stablexmastreestump(16, 15.5));
+		add(entities.stablexmastree2(15.9375, 15.875));
+		add(entities.stablexmastreestump(16, 15.875));
+		add(entities.giftPilePine(15.9375, 16.75));
 	} else { 
 		saloonRounded(15.9375, 15.5);
 	}
