@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, checkBasket, pickEgg, pickCap, createRadroach } from '../mapUtils';
+	pickCandy, checkBasket, pickEgg, pickCap, createRadroach, removeSeasonalObjects } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createBoxOfLanterns
@@ -19,7 +19,7 @@ import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
 	TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
-import { hasFlag, point } from '../../common/utils';
+import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
@@ -55,22 +55,6 @@ function tradeInteract(_: any, client: IClient) {
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',
 	});
-}
-
-function removeSeasonalObjects(world: World, map: ServerMap) {
-	const remove: ServerEntity[] = [];
-
-	for (const region of map.regions) {
-		for (const entity of region.entities) {
-			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
-				remove.push(entity);
-			}
-		}
-	}
-
-	for (const entity of remove) {
-		world.removeEntity(entity, map);
-	}
 }
 
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -1256,7 +1240,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
 		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
 	}
-	
+
 	if (isChristmas || isNewYears) {
 		add(entities.deadHanged1Xmas(97.09375, 45));
 		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `What in the goddamn...?`, entities.deadHangedInteract));
@@ -1277,7 +1261,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 }
 
-export function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
 
@@ -2806,7 +2790,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.toysLightYellow(x - 0.84375, y - 0.793));
 		add(entities.toysLightBlue(x, y - 0.5));
 		add(entities.toysLightBlue(x - 0.03125, y - 0.75));
-	}
+	};
 	toysLight(46.90625, 54.25);
 	//46.90625, 54.25
 
@@ -3767,7 +3751,6 @@ const addCampfireHam = (x: number, y: number) => {
 	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');
 
 
-
 	const addHouseTeleport = (x: number, y: number) => {
 		add(entities.mmWallLeft(x, y));
 		add(entities.mmWallMiddle2(x + 5.03125, y));
@@ -4718,7 +4701,7 @@ const addCampfireHam = (x: number, y: number) => {
 		point(96, 17.17),
 		point(98.66, 17.71),
 		point(99, 19.54),
-	
+
 		point(95, 20.63),
 		point(90.22, 21.67),
 		point(89.28, 24.21),
@@ -5040,7 +5023,7 @@ const addCampfireHam = (x: number, y: number) => {
 	//]));
 	add(entities.deadHangedShadow(97.09375, 44.625));
 	add(entities.deadHangedBlood(97.09375, 45));
-	
+
 	add(entities.shells7(99.0625, 46.375));
 	add(entities.combatKnifeBlood(104.125, 46.875));
 
@@ -5342,6 +5325,7 @@ const addCampfireHam = (x: number, y: number) => {
 	}));
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateMainMapSeason;
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
 		ctrls.push(new ctrl.FlyingCritterController(

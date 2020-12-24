@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType, Holiday, ServerFlags } from '../../common/interfaces';
+import { TileType, MapType, WallType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { random } from 'lodash';
@@ -29,7 +29,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 
 	function add(entity: ServerEntity) {
@@ -43,9 +43,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 }
 
-export function updateMisc2MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+export function updateMisc2MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, holiday);
+	addSeasonalObjects(world, map, season, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
@@ -196,7 +196,7 @@ const wallController = new WallController(world, map);
 		};
 		addSpookyWindow(10.3125, 3.125);
 
-	updateMisc2MapSeason(world, map, world.holiday);
-
+	updateMisc2MapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateMisc2MapSeason;
 	return map;
 }

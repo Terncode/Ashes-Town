@@ -3,7 +3,7 @@ import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { random } from 'lodash';
 import { rect } from '../../common/rect';
-import { TileType, MapType, Holiday, ServerFlags  } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
@@ -37,7 +37,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 
 	function add(entity: ServerEntity) {
@@ -54,9 +54,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 }
 
-export function updateSewersMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+function updateSewersMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, holiday);
+	addSeasonalObjects(world, map, season, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
@@ -640,7 +640,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	placeInRow(37.03125, 41, 23, 1, entities.sewersVoidThin, world, map);
 	placeInRow(63, 41, 4, 1, entities.sewersVoidThin, world, map);
-	placeInRow(25, 60, 10, 1, entities.sewersVoidThin, world, map);	
+	placeInRow(25, 60, 10, 1, entities.sewersVoidThin, world, map);
 
 	add(entities.sewersPlatform1(36, 44));
 	add(entities.sewersPlatform1(43, 44));
@@ -664,7 +664,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.ladderInteractible(35.5625, 32.75)).trigger = (_, client) => teleportTo(client, 36.25, 36);
 	add(entities.ladderInteractible(35.5625, 34.75)).trigger = (_, client) => teleportTo(client, 36, 32.75);
 
-	
+
 	/*add(entities.triggerPlatform(37, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y + 1.25);
 	add(entities.triggerPlatform(38, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y + 1.25);
 	add(entities.triggerPlatformLong(39, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y + 1.25);
@@ -672,7 +672,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.triggerPlatformLong(44, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y + 1.25);
 	add(entities.triggerPlatform(47, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y + 1.25);
 	add(entities.triggerPlatform(48, 49.625)).trigger = (_, client) => teleportTo(client, client.pony.x - 1, client.pony.y + 1.25);
-	
+
 	add(entities.triggerPlatform(37, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y - 1.25);
 	add(entities.triggerPlatform(38, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x + 1, client.pony.y - 1.25);
 	add(entities.triggerPlatformLong(39, 50.0417)).trigger = (_, client) => teleportTo(client, client.pony.x, client.pony.y - 1.25);
@@ -763,8 +763,6 @@ export function createSewersMap(world: World): ServerMap {
 	placeInRow(41.65625, 77.67, 3, 0.4375, entities.sewerUnderwallSmall1, world, map);
 	placeInRow(47.03125, 77.67, 14, 0.4375, entities.sewerUnderwallSmall1, world, map);
 
-
-	
 
 	add(entities.sewersLadder3(49.8125, 77.667));
 	add(entities.ladderInteractible(49.40625, 77.625)).trigger = (_, client) => teleportTo(client, 49.375, 80);
@@ -1025,7 +1023,8 @@ bubble(35, 37);
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.candy1], 1, pickCandy, undefined, undefined, randomPosition));
 
-	updateSewersMapSeason(world, map, world.holiday);
+	updateSewersMapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateSewersMapSeason;
 
 	return map;
 }

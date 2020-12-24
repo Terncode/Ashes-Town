@@ -2,11 +2,12 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
+import { World } from './world';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -144,6 +145,8 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
+
+	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
 
 export interface HistoryAction {

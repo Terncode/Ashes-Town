@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC } from './serverInterfaces';
 import { World } from './world';
-import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags } from '../common/interfaces';
+import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { getEntityType } from '../common/entities';
@@ -12,7 +12,7 @@ import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem, sayToAll } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, sendAction, updateEntityState } from './entityUtils';
 import { updateAccountState } from './accountUtils';
-import { toInt, includes } from '../common/utils';
+import { toInt, includes, hasFlag } from '../common/utils';
 import { holdItem } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
@@ -741,4 +741,21 @@ export function createNpcKILL(waypoints: Point[]) {
 	};
 
 	return [entity];
+}
+
+
+export function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+	}
 }

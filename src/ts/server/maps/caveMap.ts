@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -107,7 +107,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-export function updateCaveMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+export function updateCaveMapSeason(world: World, map: ServerMap, _season: Season,  holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, holiday);
 }
@@ -1418,7 +1418,8 @@ export function createCaveMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	updateCaveMapSeason(world, map, world.holiday);
+	updateCaveMapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateCaveMapSeason;
 
 	return map;
 }

@@ -812,7 +812,7 @@ if (DEVELOPMENT) {
 	}
 }
 
-export function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
 
@@ -1582,6 +1582,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	}));
 
 	updateCopyMainMapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateCopyMainMapSeason;
 
 	if (!DEVELOPMENT || DEVELOPMENT) {
 		ctrls.push(new ctrl.FlyingCritterController(

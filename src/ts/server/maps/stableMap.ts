@@ -5,7 +5,7 @@ import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, pickConfetti } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType, Holiday, ServerFlags } from '../../common/interfaces';
+import { TileType, MapType, MessageType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -38,7 +38,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 	const isNewYears = holiday === Holiday.NewYears;
 
@@ -152,9 +152,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 }
 
-export function updateStableMapSeason(world: World, map: ServerMap, holiday: Holiday) {
+export function updateStableMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, holiday);
+	addSeasonalObjects(world, map, season, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
@@ -470,7 +470,8 @@ addStableDoor(37.5, 35);
 		add(entities.extinguisher1wallmountGlass (29.53125, 28));
 
 
-	updateStableMapSeason(world, map, world.holiday);
+	updateStableMapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateStableMapSeason;
 
 	const hvoid = createHoverVoid(world, map);
 		//false = V, true = H

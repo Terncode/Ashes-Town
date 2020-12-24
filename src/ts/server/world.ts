@@ -45,22 +45,18 @@ import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createStableMap } from './maps/StableMap';
-import { createCopyMainMap, updateCopyMainMapSeason } from './maps/copyMainMap';
+import { createCopyMainMap } from './maps/copyMainMap';
 import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
-import { createHouseInterior2, updateMisc2MapSeason } from './maps/miscHouseInterior2';
-import { createHouseInterior3, updateMisc3MapSeason } from './maps/miscHouseInterior3';
+import { createHouseInterior2 } from './maps/miscHouseInterior2';
+import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createShelter1 } from './maps/shelter1';
 import { updateWorldPerfStats } from './worldPerfStats';
-import { createSewersMap, updateSewersMapSeason } from './maps/sewersMap';
+import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
-import { updateMainMapSeason } from './maps/mainMap';
-import { updateCaveMapSeason } from './maps/caveMap';
-import { updateStableMapSeason } from './maps/stableMap';
-import { updateStable2MapSeason } from './maps/stable2Map';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -195,14 +191,12 @@ export class World {
 		this.season = season;
 		this.holiday = holiday;
 		this.updateWorldState();
-		updateMainMapSeason(this, this.getMainMap(), season, holiday);
-		updateCopyMainMapSeason(this, this.getCopyMainMap(), season, holiday);
-		updateCaveMapSeason(this, this.getCaveMap(), holiday);
-		updateSewersMapSeason(this, this.getSewersMap(), holiday);
-		updateStableMapSeason(this, this.getStableMap(), holiday);
-		updateStable2MapSeason(this, this.getStable2Map(), holiday);
-		updateMisc2MapSeason(this, this.getMisc2Map(), holiday);
-		updateMisc3MapSeason(this, this.getMisc3Map(), holiday);
+		for (let i = 0; i < this.maps.length; i++) {
+			const map = this.maps[i];
+			if (map.updateMap) {
+				map.updateMap(this, map, season, holiday);
+			}
+		}
 	}
 	private updateWorldState() {
 		const state = this.getState();
@@ -966,7 +960,7 @@ export class World {
 			|| oldAccount.shadow !== newAccount.shadow;
 
 		const money = client.account && client.account.state && client.account.state.caps ? client.account.state.caps : 0;
-		client.actionParam(-1, Action.MoneyUpdate, money)
+		client.actionParam(-1, Action.MoneyUpdate, money);
 		if (shouldSendAcl) {
 			sendAcl(client);
 		}

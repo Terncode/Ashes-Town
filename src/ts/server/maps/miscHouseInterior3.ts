@@ -6,7 +6,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType, WallType, ServerFlags, Holiday } from '../../common/interfaces';
+import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give } from '../controllerUtils';
@@ -34,7 +34,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 
 	function add(entity: ServerEntity) {
@@ -48,9 +48,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 }
 
-export function updateMisc3MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+function updateMisc3MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, holiday);
+	addSeasonalObjects(world, map, season, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
@@ -183,7 +183,8 @@ export function createHouseInterior3(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	updateMisc3MapSeason(world, map, world.holiday);
+	updateMisc3MapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateMisc3MapSeason;
 
 	return map;
 }

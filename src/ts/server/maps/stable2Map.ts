@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, MessageType } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday, MessageType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 import { createHoverVoid, give } from '../controllerUtils';
@@ -37,7 +37,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 
-function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isNewYears = holiday === Holiday.NewYears;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isHalloween = holiday === Holiday.Halloween;
@@ -342,9 +342,9 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 }
 
-export function updateStable2MapSeason(world: World, map: ServerMap, holiday: Holiday) {
+function updateStable2MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, holiday);
+	addSeasonalObjects(world, map, season, holiday);
 
 	for (const controller of map.controllers) {
 		controller.initialize(world.now / 1000);
@@ -1017,12 +1017,11 @@ const addStableDoor = (x: number, y: number) => {
 	function kuler(x: number, y: number) {
 		const kuler = entities.kuler(x, y) as ServerEntity;
 		kuler.interact = (_, client ) => {
-			const options = client.pony.options; 
-		  
+			const options = client.pony.options;
 			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-			  holdItem(client.pony, entities.water2held.type)
+				holdItem(client.pony, entities.water2held.type);
 			}
-		   };
+		};
 		setEntityName(kuler, 'Water dispenser');
 		return kuler;
 	}
@@ -1092,7 +1091,8 @@ const addStableDoor = (x: number, y: number) => {
 		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
 		() => world.holiday === Holiday.NewYears));
 
-	updateStable2MapSeason(world, map, world.holiday);
+	updateStable2MapSeason(world, map, world.season, world.holiday);
+	map.updateMap = updateStable2MapSeason;
 
 	ctrls.push(new ctrl.UpdateController(map));
 
