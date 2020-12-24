@@ -368,7 +368,7 @@ export interface AccountState {
 	confetti?: number;
 	mintals?: number;
 	caps?: number;
-	toys?: number;
+	toys?: number | number[];
 	eggs?: number;
 	water?: number;
 	beer1?: number;

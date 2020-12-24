@@ -939,32 +939,77 @@ toys.forEach((toy, i) => toy.type = i + 1);
 
 const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
 
-function hasToyUnlocked(type: number, collectedToys: number) {
-	const index = toys.findIndex(t => t.type === type);
-	return hasFlag(collectedToys, 1 << index);
+const CHUNK_SIZE = 31;
+function convertToNewFormat(value: number[] | number | undefined): number[] {
+	if (!Array.isArray(value)) {
+		// If value is negative it means that number exceeded int32 limit.
+		// In this case we unlock first 32 toys for player.
+		if (value && value < 0) {
+			value = [2147483647, 1]; // Max int32 === 2147483647 ;
+		} else {
+			value = [toInt(value)];
+		}
+	}
+	return value;
 }
 
-function unlockToy(type: number, collectedToys: number) {
+function getToyChunk(type: number, chunks: number[]) {
 	const index = toys.findIndex(t => t.type === type);
-	return collectedToys | (1 << index);
+	const chunkIndex = Math.floor(index / CHUNK_SIZE);
+	const chunk = toInt(chunks[chunkIndex] || 0);
+	return {index, chunkIndex, chunk };
+}
+
+function hasToyUnlockedChunk(index: number, chunk: number) {
+	index = index % CHUNK_SIZE;
+	return hasFlag(chunk, 1 << index);
+}
+
+function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
+	collectedToys = convertToNewFormat(collectedToys);
+	const { index, chunk } = getToyChunk(type, collectedToys);
+	return hasToyUnlockedChunk(index, chunk);
+}
+
+function unlockToyChunk(index: number, chunk: number) {
+	index = index % CHUNK_SIZE;
+	return chunk | (1 << index);
+}
+
+function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
+	collectedToys = convertToNewFormat(collectedToys);
+	const { index, chunk, chunkIndex } = getToyChunk(type, collectedToys);
+	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
+	return collectedToys;
+}
+
+function getCollectedToysCountChunk(chunk: number, max: number) {
+	let collected = 0;
+
+	for (let i = 0, bit = 1; i < max; i++ , bit <<= 1) {
+		if (chunk & bit) {
+			collected++;
+		}
+	}
+	return collected;
 }
 
 export function getCollectedToysCount(client: IClient) {
-	const stateToys = toInt((client.account.state || {}).toys);
+	const stateToys = convertToNewFormat(client.account.state && client.account.state.toys);
 	const total = toys.length;
+	let len = total;
 	let collected = 0;
-
-	for (let i = 0, bit = 1; i < total; i++ , bit <<= 1) {
-		if (stateToys & bit) {
-			collected++;
-		}
+	for (let i = 0; i < stateToys.length; i++) {
+		len -= CHUNK_SIZE;
+		const totalChunk = len < 0 ? CHUNK_SIZE + len : CHUNK_SIZE;
+		collected += getCollectedToysCountChunk(stateToys[i], totalChunk);
 	}
 
 	return { collected, total };
 }
 
 export function getNextToyOrExtra(client: IClient) {
-	const collectedToys = toInt((client.account.state || {}).toys);
+	const collectedToys = client.account.state && client.account.state.toys;
 	const options = client.pony.options || {};
 	const extra = !!options.extra;
 	const toy = toInt(options.toy);
@@ -974,7 +1019,6 @@ export function getNextToyOrExtra(client: IClient) {
 	} else {
 		for (let i = toys.findIndex(t => t.type === toy) + 1; i < toys.length; i++) {
 			const type = toys[i].type;
-
 			if (hasToyUnlocked(type, collectedToys)) {
 				return { extra: false, toy: type };
 			}
@@ -1000,9 +1044,9 @@ export function openGift(client: IClient) {
 
 		const state = client.account.state || {};
 
-		if (!hasToyUnlocked(toyType, toInt(state.toys))) {
+		if (!hasToyUnlocked(toyType, state.toys)) {
 			updateAccountState(client.account, state => {
-				state.toys = unlockToy(toyType, toInt(state.toys));
+				state.toys = unlockToy(toyType, state.toys);
 			});
 		}
 	}
@@ -1340,7 +1384,7 @@ export function eatHeldItem(client: IClient) {
 	}
 
 	sendAction(client.pony, Action.HoldPoof);
-	switch (options.hold) {	
+	switch (options.hold) {
 		case entities.chicken1held.type:
 			return holdItem(client.pony, entities.chicken1held2.type);
 		case entities.chicken1held2.type:

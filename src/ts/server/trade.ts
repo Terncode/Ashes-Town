@@ -103,7 +103,14 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 }
 
 export function getStateCounter(account: IAccount, counterType: keyof AccountState) {
-	return account.state ? account.state[counterType] || 0 : 0;
+	if (account.state && account.state[counterType]) {
+		const value = account.state[counterType];
+		if (Array.isArray(value)) {
+			return value.reduce((p, c) => p + c, 0);
+		}
+		return value || 0;
+	}
+	return 0;
 }
 
 export function tradeItem(account: IAccount, item: ServerTradeItem): TradeInformation | undefined {

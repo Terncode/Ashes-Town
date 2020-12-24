@@ -221,7 +221,11 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	refreshDetails() {
 		function createCounter(key: string, value: any) {
 			if (key === 'toys') {
-				value = (value >>> 0).toString(2).padStart(32, '0');
+				if (Array.isArray(value)) {
+					value = value.map(v => (v >>> 0).toString(2).padStart(32, '0')).reverse().join('');
+				} else {
+					value = (value >>> 0).toString(2).padStart(32, '0');
+				}
 			}
 
 			return { key, value };
