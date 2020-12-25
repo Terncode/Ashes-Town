@@ -2045,6 +2045,7 @@ export interface DrawOptions {
 	tileGrid: boolean;
 	engine: Engine;
 	season: Season;
+	holiday: Holiday;
 	useDepthBuffer: boolean;
 	variant: Variant;
 	ghosting?: number;
@@ -2065,6 +2066,7 @@ export const defaultDrawOptions: DrawOptions = {
 	tileGrid: false,
 	engine: Engine.Default,
 	season: Season.Summer,
+	holiday: Holiday.None,
 	useDepthBuffer: true,
 	variant: Variant.Normal,
 	error: () => { },
@@ -2105,10 +2107,12 @@ export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & E
 
 export interface EntityWorldState {
 	season: Season;
+	holiday: Holiday;
 }
 
 export const defaultWorldState = {
 	season: Season.Summer,
+	holiday: Holiday.None,
 };
 
 export type CreateEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => Entity;

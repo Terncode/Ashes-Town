@@ -1384,6 +1384,7 @@ export class PonyTownGame implements Game {
 		drawOptions.shadowColor = shadowColor;
 		drawOptions.drawHidden = this.mod;
 		drawOptions.season = this.season;
+		drawOptions.holiday = this.holiday;
 		drawOptions.ghosting = ghosting || undefined;
 
 		if (DEVELOPMENT) {

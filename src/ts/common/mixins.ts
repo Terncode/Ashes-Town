@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Season, Variant,
+	Season, Variant, Holiday,
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -530,6 +530,11 @@ export interface MixDrawSeasonal {
 	autumn?: Partial<MixDraw>;
 	winter?: Partial<MixDraw>;
 	spring?: Partial<MixDraw>;
+
+	//Holidays
+	christmas?: Partial<MixDraw>;
+	halloween?: Partial<MixDraw>;
+	newYears?: Partial<MixDraw>;
 }
 
 function addBounds(bounds: Rect, setup: MixDraw) {
@@ -542,41 +547,69 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	const autumn = { ...summer, ...setup.autumn };
 	const winter = { ...summer, ...setup.winter };
 	const spring = { ...summer, ...setup.spring };
+	const christmas = { ...summer, ...setup.christmas };
+	const halloween = { ...summer, ...setup.halloween };
+	const newYears = { ...summer, ...setup.newYears };
 
 	addBounds(bounds, summer);
 	addBounds(bounds, autumn);
 	addBounds(bounds, winter);
 	addBounds(bounds, spring);
+	addBounds(bounds, christmas);
+	addBounds(bounds, halloween);
+	addBounds(bounds, newYears);
 
 	return (base, _, worldState) => {
 		base.bounds = bounds;
 
 		if (!SERVER || TESTS) {
 			let season = Season.Summer;
+			let holiday = Holiday.None;
 			let { sprite, dx, dy, palette: paletteIndex } = setup.summer;
 			let defaultPalette: Palette | undefined = undefined;
 			let palette: Palette | undefined = undefined;
 
-			const setupSeason = (newSeason: Season) => {
+			const setupSeason = (newSeason: Season, newHoliday: Holiday) => {
 				season = newSeason;
+				holiday = newHoliday;
 				let set: MixDraw;
 
-				switch (season) {
-					case Season.Summer:
-						set = summer;
+				let holidaySet = false;
+				switch (holiday) {
+					case Holiday.Christmas:
+						set = christmas;
+						holidaySet = true;
 						break;
-					case Season.Autumn:
-						set = autumn;
+					case Holiday.Halloween:
+						set = halloween;
+						holidaySet = true;
 						break;
-					case Season.Winter:
-						set = winter;
-						break;
-					case Season.Spring:
-						set = spring;
+					case Holiday.NewYears:
+						set = newYears;
+						holidaySet = true;
 						break;
 					default:
-						invalidEnum(season);
-						return;
+						set = summer;
+						break;
+				}
+				if (!holidaySet) {
+					switch (season) {
+						case Season.Summer:
+							set = summer;
+							break;
+						case Season.Autumn:
+							set = autumn;
+							break;
+						case Season.Winter:
+							set = winter;
+							break;
+						case Season.Spring:
+							set = spring;
+							break;
+						default:
+							invalidEnum(season);
+							return;
+					}
 				}
 
 				sprite = set.sprite;
@@ -597,7 +630,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 				palette && base.palettes.push(palette);
 			};
 
-			setupSeason(worldState.season);
+			setupSeason(worldState.season, worldState.holiday);
 
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 				const x = toScreenX(this.x + (this.ox || 0)) - dx;
@@ -616,8 +649,8 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 
 				batch.globalAlpha = 1;
 
-				if (season !== options.season) {
-					setupSeason(options.season);
+				if (season !== options.season || holiday !== options.holiday) {
+					setupSeason(options.season, options.holiday);
 				}
 			};
 		}
