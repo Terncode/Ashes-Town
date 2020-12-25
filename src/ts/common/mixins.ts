@@ -525,6 +525,17 @@ export interface MixDraw {
 	palette: number;
 }
 
+interface MixDrawHoliday extends Partial<MixDraw> {
+	season: Season;
+}
+
+interface MixDrawVar {
+	sprite: PaletteRenderable;
+	dx: number;
+	dy: number;
+	palette: number;
+}
+
 export interface MixDrawSeasonal {
 	summer: MixDraw;
 	autumn?: Partial<MixDraw>;
@@ -532,9 +543,9 @@ export interface MixDrawSeasonal {
 	spring?: Partial<MixDraw>;
 
 	//Holidays
-	christmas?: Partial<MixDraw>;
-	halloween?: Partial<MixDraw>;
-	newYears?: Partial<MixDraw>;
+	christmas?: MixDrawHoliday;
+	halloween?: MixDrawHoliday;
+	newYears?:  MixDrawHoliday;
 }
 
 function addBounds(bounds: Rect, setup: MixDraw) {
@@ -544,20 +555,47 @@ function addBounds(bounds: Rect, setup: MixDraw) {
 export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	const bounds = rect(0, 0, 0, 0);
 	const summer = setup.summer;
-	const autumn = { ...summer, ...setup.autumn };
-	const winter = { ...summer, ...setup.winter };
-	const spring = { ...summer, ...setup.spring };
-	const christmas = { ...summer, ...setup.christmas };
-	const halloween = { ...summer, ...setup.halloween };
-	const newYears = { ...summer, ...setup.newYears };
+	const autumn: MixDrawVar = { ...summer, ...setup.autumn };
+	const winter: MixDrawVar = { ...summer, ...setup.winter };
+	const spring: MixDrawVar = { ...summer, ...setup.spring };
 
 	addBounds(bounds, summer);
 	addBounds(bounds, autumn);
 	addBounds(bounds, winter);
 	addBounds(bounds, spring);
-	addBounds(bounds, christmas);
-	addBounds(bounds, halloween);
-	addBounds(bounds, newYears);
+
+	const parseSeason = (season: Season): MixDrawVar => {
+		switch (season) {
+			case Season.Summer:
+				return summer;
+			case Season.Autumn:
+				return autumn;
+			case Season.Winter:
+				return winter;
+			case Season.Spring:
+				return spring;
+			default:
+				invalidEnum(season);
+		}
+		return summer;
+	};
+
+	const setupHoliday = (setup?: MixDrawHoliday) => {
+		if (!setup)
+			return undefined;
+		const season = parseSeason(setup.season);
+		if (!season)
+			return undefined;
+
+		const result = { ...season, ...setup };
+		addBounds(bounds, result);
+		return result;
+	};
+
+
+	const christmas = setupHoliday(setup.christmas);
+	const halloween = setupHoliday(setup.halloween);
+	const newYears = setupHoliday(setup.newYears);
 
 	return (base, _, worldState) => {
 		base.bounds = bounds;
@@ -574,42 +612,19 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 				holiday = newHoliday;
 				let set: MixDraw;
 
-				let holidaySet = false;
 				switch (holiday) {
 					case Holiday.Christmas:
-						set = christmas;
-						holidaySet = true;
+						set = christmas || parseSeason(season);
 						break;
 					case Holiday.Halloween:
-						set = halloween;
-						holidaySet = true;
+						set = halloween || parseSeason(season);
 						break;
 					case Holiday.NewYears:
-						set = newYears;
-						holidaySet = true;
+						set = newYears || parseSeason(season);
 						break;
 					default:
-						set = summer;
+						set = parseSeason(season);
 						break;
-				}
-				if (!holidaySet) {
-					switch (season) {
-						case Season.Summer:
-							set = summer;
-							break;
-						case Season.Autumn:
-							set = autumn;
-							break;
-						case Season.Winter:
-							set = winter;
-							break;
-						case Season.Spring:
-							set = spring;
-							break;
-						default:
-							invalidEnum(season);
-							return;
-					}
 				}
 
 				sprite = set.sprite;

@@ -2,7 +2,7 @@ import { compact } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
 	Entity, Rect, ServerFlags, PaletteManager, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
-	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType,
+	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, Season,
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
 import { CLOUD_SHADOW_COLOR, WHITE } from './colors';
@@ -2214,8 +2214,8 @@ export const skullOld8 = registerMix(n('skull-8'),
 export const deadPony = registerMix(n('dead-pony'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.skull_skeletonStable, dx: 10, dy: 8, palette: 0 },
-	christmas: { sprite: sprites.skull_skeletonStable_xmas, dx: 10, dy: 15, palette: 0 },
-	newYears: { sprite: sprites.skull_skeletonStable_xmas, dx: 10, dy: 15, palette: 0 },
+	christmas: { season: Season.Winter, sprite: sprites.skull_skeletonStable_xmas, dx: 10, dy: 15, palette: 0 },
+	newYears: { season: Season.Winter, sprite: sprites.skull_skeletonStable_xmas, dx: 10, dy: 15, palette: 0 },
 }),
 	mixColliderRounded(-10, -2, 52, 8, 5));
 
@@ -2223,8 +2223,8 @@ export const cruxi1 = registerMix(n('cruxi1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_cruxi1, dx: 25, dy: 58, palette: 0 },
 		winter: { sprite: sprites.skull_cruxi1_winter, dx: 25, dy: 58, palette: 0 },
-		christmas: { sprite: sprites.skull_cruxi1_xmas, dx: 25, dy: 58, palette: 0 },
-		newYears: { sprite: sprites.skull_cruxi1_xmas, dx: 25, dy: 58, palette: 0 },
+		christmas: { season: Season.Winter, sprite: sprites.skull_cruxi1_xmas, dx: 25, dy: 58, palette: 0 },
+		newYears: { season: Season.Winter, sprite: sprites.skull_cruxi1_xmas, dx: 25, dy: 58, palette: 0 },
 	}),
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
