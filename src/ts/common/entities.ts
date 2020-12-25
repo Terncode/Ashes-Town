@@ -13,7 +13,7 @@ import {
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixWalkableRect, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
 	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds } from './mixins';
-import { times, repeat, flatten, hasFlag } from './utils';
+import { times, repeat, flatten, hasFlag, array } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
@@ -7130,22 +7130,26 @@ export const torchHeldUnlit = collectable(n('torchHeldUnlit'), sprites.misc6_tor
 export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 0, 384, 288));
 
 export const enum ravenAnimation {
-	ravenStatic = 0,
-	ravenTurn = 1,
+	ravenleft = 0,
+	ravenTurnRight,
+	ravenRight,
+	ravenTurnLeft,
 }
-const ravenStatic = [0];
-const ravenTurn = [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 1];
+const ravenleft = [0];
+const ravenTurnRight = [0, 1, 2, 3, ...array(10, 3)];
+const ravenRight = [3];
+const ravenTurnLeft = [3, 2, 1, 0, ...array(10, 0)];
 
 export const ravenZ = registerMix(n('ravenZ'),
 	mixAnimation(sprites.raven, 8, 9, 48, {
 	lightSprite: sprites.raven_light,
-	animations: [ravenStatic, ravenTurn]}),
+	animations: [ravenleft, ravenTurnRight, ravenRight, ravenTurnLeft]}),
 	mixFlags(EntityFlags.Critter), mixOrder(1));
 
 	export const ravenSaloon = registerMix(n('ravenSaloon'),
 	mixAnimation(sprites.raven, 8, 9, 164, {
 	lightSprite: sprites.raven_light,
-	animations: [ravenStatic, ravenTurn]}),
+	animations: [ravenleft, ravenTurnRight, ravenRight, ravenTurnLeft]}),
 	mixFlags(EntityFlags.Critter), mixOrder(1));
 
 export const lightsourceCrate1 = registerMix(n('lightsourceCrate1'),

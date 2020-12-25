@@ -5015,44 +5015,36 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.chipper(3.34375, 137.75));
 	add(entities.bloodchipper(4.125, 138.5));
 
-	const addRavenSaloon = (x: number, y: number) => {
-		const entity = add(entities.ravenSaloon(x, y));
-		setEntityName(entity, 'Chirp');
+	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
+		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
+		setEntityName(entity, name);
 		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
 
-		let headDelay = 4;
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
 
 		entity.serverUpdate = delta => {
 			headDelay -= delta;
 
 			if (headDelay < 0) {
-				setEntityAnimation(entity, ravenAnimation.ravenTurn);
-				headDelay = random(12, 20, true);
-			} else {
-				setEntityAnimation(entity, ravenAnimation.ravenStatic);
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
 			}
 		};
 	};
-	addRavenSaloon(42.0625, 71);
-	const addRavenZ = (x: number, y: number) => {
-		const entity = add(entities.ravenZ(x, y));
-		setEntityName(entity, 'Dodo');
-		entity.options = { npc: true };
-
-		let headDelay = 4;
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			if (headDelay < 0) {
-				setEntityAnimation(entity, ravenAnimation.ravenTurn);
-				headDelay = random(12, 20, true);
-			} else {
-				setEntityAnimation(entity, ravenAnimation.ravenStatic);
-			}
-		};
-	};
-	addRavenZ(146.90625, 15.84);
+	addRaven(42.0625, 71, 'Chirp');
+	addRaven(146.90625, 15.84, 'Dodo', true);
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
