@@ -272,9 +272,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isNewYears) {
-		add(entities.newYearBanner(16.5, 23));
+		add(entities.newYearBanner(36.34375, 22.042));
 
-		add(entities.confetti4(5.28125, 15.666666666666666));
+		add(entities.confetti4(9.21875, 10.25));
 		add(entities.confetti4(5.15625, 12));
 		add(entities.confettiPile3(5.46875, 11.75));
 		add(entities.confetti2(10.84375, 13.666666666666666));
@@ -296,7 +296,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti1(16.21875, 22.333333333333332));
 		add(entities.confetti3(30.4375, 16.583333333333332));
 		add(entities.confetti5(27.46875, 17.5));
-		add(entities.confetti1(36.03125, 23.208333333333332));
+		add(entities.confetti1(36.03125, 22.625));
 		add(entities.confetti2(32.625, 23.791666666666668));
 		add(entities.confetti3(38.46875, 22.958333333333332));
 		add(entities.confettiPile2(33.21875, 17.75));
@@ -314,7 +314,12 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti2(44.875, 28.083333333333332));
 		add(entities.confetti4(43.96875, 25.541666666666668));
 		add(entities.confetti1(7.53125, 33));
-		add(entities.confettiPile2(6.6875, 32.333333333333336));
+		add(entities.confettiPile2(4.78125, 32.875));
+		add(entities.confettiPile1(19.375, 11));
+		add(entities.confetti1(26.53125, 11));
+		add(entities.confetti2(28.8125, 19));
+		add(entities.confetti3(26.21875, 14));
+		add(entities.confetti3(24.625, 22.25));
 		add(entities.confetti3(12.65625, 32.833333333333336));
 		add(entities.confetti3(11.1875, 33.791666666666664));
 		add(entities.confetti3(10.90625, 32.791666666666664));
@@ -323,29 +328,32 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti3(23.40625, 33.333333333333336));
 		add(entities.confetti3(22.8125, 39.416666666666664));
 		add(entities.confetti1(28.125, 39.666666666666664));
-		add(entities.confettiPile1(25.40625, 32));
+		add(entities.confettiPile1(25.40625, 32.25));
 		add(entities.confetti2(33.15625, 32.791666666666664));
 		add(entities.confetti3(39.78125, 33.583333333333336));
 		add(entities.confetti1(44.5625, 32.75));
 		add(entities.confetti4(47.90625, 39.75));
 		add(entities.confetti4(39.75, 40.709));
 		add(entities.confetti4(48.71875, 33.291666666666664));
-		add(entities.confettiPile3(50.1875, 32.75));
+		add(entities.confettiPile3(50.6875, 34));
 		add(entities.confetti1(5.125, 42.625));
 		add(entities.confetti3(7.4375, 40.75));
 		add(entities.confetti3(4.5625, 41.875));
-		add(entities.confettiPile2(4.40625, 40.375));
+		add(entities.confettiPile2(4.4375, 39.5));
 		add(entities.confetti1(9.96875, 40.958333333333336));
 		add(entities.confetti3(17.1875, 41));
 		add(entities.confetti3(16.28125, 40.166666666666664));
 		add(entities.confettiPile2(21.65625, 41.208333333333336));
 		add(entities.confetti3(31.53125, 40.25));
-		add(entities.confetti3(30.21875, 41.541666666666664));
-		add(entities.confetti3(30.5625, 42.791666666666664));
+		add(entities.confetti3(28, 28.5625));
+		add(entities.confetti3(25.875, 44.875));
+		add(entities.confetti1(23.59375, 44.5));
+		add(entities.confetti2(31.21875, 44.75));
+		add(entities.confetti4(30.3125, 38.5));
 		add(entities.confetti5(30.65625, 40.583333333333336));
 		add(entities.confetti1(38.84375, 44));
 		add(entities.confetti3(35.59375, 42.75));
-		add(entities.confetti3(32.34375, 42.125));
+		add(entities.confetti3(33, 43.5));
 		add(entities.confetti1(46.71875, 40.666666666666664));
 		add(entities.confetti3(45.0625, 41.5));
 	}

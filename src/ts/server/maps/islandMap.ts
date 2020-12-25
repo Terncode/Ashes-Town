@@ -10,7 +10,7 @@ import {
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap, lockTile } from '../serverMap';
 import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { createAddLight, /*createSignWithText,*/ createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
+import { /*createAddLight, createSignWithText,*/ createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { getNextToyOrExtra /*, holdItem*/ } from '../playerUtils';
 //import { tileWidth, tileHeight } from '../../common/constants';
@@ -346,85 +346,17 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addEntities(entities.tree5(31.875, 51, 0));
 	add(entities.tree3(16.78125, 35.75, 0));
 
-
 	addEntities(entities.tree(8.46875, 29.25, 0));
 
 	addEntities(entities.tree5(45.71875, 30.875, 0));
 	add(entities.largeLeafedBush2(46.25, 31));
 	add(entities.largeLeafedBush4(45.34375, 31.5));
 
-
 	addEntities(entities.tree5(20.15625, 24.5, 1));
 
 	add(entities.treeStump1(13.90625, 34.5));
 
-	/*add(entities.waterRock1(28.56, 13.75));
-	add(entities.waterRock1(16.25, 20.88));
-	add(entities.waterRock1(38.9375, 32.25));
-	add(entities.waterRock1(41.96875, 18.5));
-	add(entities.waterRock2(40.22, 17.50));
-	add(entities.waterRock2(20.34, 15.75));
-	add(entities.waterRock2(15.41, 34.13));
-	add(entities.waterRock3(15.16, 34.67));
-	add(entities.waterRock3(20.88, 15.50));
-	add(entities.waterRock4(40.72, 17.29));
-	add(entities.waterRock4(28.22, 13.25));
-	add(entities.waterRock5(28.66, 13.17));
-	add(entities.waterRock5(16.84, 20.42));
-	add(entities.waterRock5(14.44, 30.50));
-	add(entities.waterRock5(25.96875, 34.125));
-	add(entities.waterRock5(36.63, 14.75));
-	add(entities.waterRock6(36.25, 14.54));
-	add(entities.waterRock6(14.84, 34.29));
-	add(entities.waterRock6(39.8125, 34.625));
-	add(entities.waterRock7(20.34, 15.25));
-	add(entities.waterRock7(23.96875, 36.25));
-	add(entities.waterRock8(14.13, 30.79));
-	add(entities.waterRock8(16.28, 20.21));
-	add(entities.waterRock9(36.78, 14.29));
-	add(entities.waterRock9(13.97, 30.33));
-	add(entities.waterRock10(14.50, 25.83));
-	add(entities.waterRock10(18.88, 40.75));
-	add(entities.waterRock11(25.37, 13.75));
-	add(entities.waterRock11(18.44, 40.58));
-	add(entities.waterRock11(15.41, 24.33));
-	add(entities.waterRock4(15.13, 23.96));
-	add(entities.waterRock11(35.38, 31.08));
-	add(entities.waterRock8(35.09, 30.71));
-	add(entities.waterRock3(34.03, 29.79));
-	add(entities.waterRock4(34.31, 29.67));
-	add(entities.waterRock4(24.50, 35.92));
-	add(entities.waterRock3(33.28125, 37.375));
-	add(entities.waterRock4(32.90625, 37));
-	add(entities.waterRock3(41.63 + 0.5, 29.38));
-	add(entities.waterRock5(41.84 + 0.5, 29.83));
-	add(entities.waterRock7(42.13 + 0.5, 29.42));
-	add(entities.waterRock8(42.19 + 0.5, 29.79));
-
-	add(entities.waterRock2(36.50, 38.63));
-	add(entities.waterRock3(36.13, 38.96));
-	add(entities.waterRock4(36.56, 39.13));
-
-	add(entities.waterRock7(22.66, 41.08));
-	add(entities.waterRock1(22.63, 40.83));
-	add(entities.waterRock5(23.13, 40.88));
-	add(entities.waterRock8(22.25, 40.92));
-
-	add(entities.waterRock1(5.34, 23.71));
-	add(entities.waterRock1(13.28, 14.33));
-	add(entities.waterRock1(11.19, 24.83));
-	add(entities.waterRock3(10.94, 25.21));
-	add(entities.waterRock3(6.31, 18.92));
-	add(entities.waterRock3(13.59, 14.71));
-	add(entities.waterRock5(13.84, 14.17));
-	add(entities.waterRock4(11.38, 25.13));
-	add(entities.waterRock6(6.41, 15.92));
-	add(entities.waterRock8(5.16, 23.13));
-	add(entities.waterRock10(6.06, 16.33));
-	add(entities.waterRock11(14.66, 20.75));*/
-
 	//add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
-
 
 	// topleft
 	addEntities(entities.tree(15.3125, 15.5, 2 + 8));
@@ -523,6 +455,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.treeStump1(21.063, 50.917));
 	add(entities.treeStump2(26.563, 33.750));
 	add(entities.treeStump2(14.219, 34.792));
+	add(entities.treeStump2(43.6875, 24.5));
 
 	add(entities.waterRock1(9.906, 39.083));
 	add(entities.waterRock1(17.844, 24.417));
@@ -598,47 +531,33 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 
 	addEntities(createRadroach([
-		point(23.19, 25.63),
-		point(19.75, 26.13),
-		point(18.44, 29.04),
-		point(19.88, 31.46),
-		point(19.94, 33.04),
-		point(22.88, 33.67),
-		point(23.69, 31.67),
-		point(25.09, 32.33),
-		point(26.16, 31.13),
-		point(27.59, 30.67),
-		point(31.75, 31.17),
-		point(32.81, 33.79),
-		point(34.03, 34.67),
-		point(34.69, 35.75),
-		point(36.03, 34.83),
-		point(34.94, 33.67),
-		point(33.63, 34.83),
-		point(32.22, 33.25),
-		point(32.31, 31.21),
-		point(29.78, 30.54),
-		point(29.25, 28),
-		point(32.47, 27.08),
-		point(32.91, 22.25),
-		point(33.34, 20.46),
-		point(34.66, 19.71),
-		point(33.88, 26.63),
-		point(35.28, 25.38),
-		point(36.59, 26.79),
-		point(37.41, 30.42),
-		point(40.31, 27.29),
-		point(42.38, 27.13),
-		point(41.44, 24.38),
-		point(37.78, 25),
-		point(36.06, 26.42),
-		point(35.34, 24.29),
-		point(33.13, 25.83),
-		point(30.06, 25.13),
-		point(27.78, 28.33),
-		point(26.5, 26.38),
-		point(24.44, 30.38),
-		point(24.5, 27.71),
+		point(19.97, 38.17),
+		point(22.13, 32.33),
+		point(28.63, 31.38),
+		point(32.44, 28.96),
+		point(34.59, 29.92),
+		point(39.22, 27.67),
+		point(43.38, 27.83),
+		point(46.75, 25.38),
+		point(44.28, 23),
+		point(43.72, 19.96),
+		point(39.97, 19.17),
+		point(31.13, 21.46),
+		point(31.09, 27.33),
+		point(28.69, 28.96),
+		point(23.88, 28),
+		point(24.06, 19.08),
+		point(21.19, 17.58),
+		point(21.91, 20.83),
+		point(22.94, 26.63),
+		point(19.97, 32.71),
+		point(19.56, 48.17),
+		point(19.56, 48.17),
+		point(28.94, 50.33),
+		point(34.09, 48.13),
+		point(30.72, 47.21),
+		point(25.56, 47.42),
+		point(21.78, 46.63),
 	]));
 
 	map.controllers.push(new LightController(world, map));
