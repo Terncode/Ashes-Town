@@ -49,7 +49,7 @@ function tradeInteract(_: any, client: IClient) {
 		{ tradeItems:
 			[
 			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+		/*	{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },*/
 			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
 			],
 			caps: getStateCounter(client.account, 'caps'),
@@ -72,9 +72,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return world.addEntity(entity, map);
 	}
 
-	function addEntities(entities: ServerEntity[]) {
+	/*function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
-	}
+	}*/
 
 	/*function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
@@ -925,31 +925,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.trees3[2](46, 77));
 	}
 
-	function addXmasTree(x: number, y: number) {
-		x -= 33;
-		y -= 24;
-		addEntities(entities.pine(x + 33, y + 24, 1));
-		add(entities.xmasLights(x + 33, y + 24));
-		add(entities.xmasLight(x + 33.22, y + 24.88));
-		add(entities.xmasLight(x + 33.59, y + 24.04));
-		add(entities.xmasLight(x + 32.28, y + 24.08));
-		add(entities.xmasLight(x + 31.84, y + 24.42));
-		add(entities.xmasLight(x + 30.97, y + 24));
-		add(entities.xmasLight(x + 32.31, y + 22.63));
-		add(entities.xmasLight(x + 31.63, y + 21.75));
-		add(entities.xmasLight(x + 32.75, y + 20.92));
-		add(entities.xmasLight(x + 32.19, y + 19));
-		add(entities.xmasLight(x + 32.75, y + 18.17));
-		add(entities.xmasLight(x + 33.38, y + 18.42));
-		add(entities.xmasLight(x + 33.38, y + 19.79));
-		add(entities.xmasLight(x + 33.94, y + 20.42));
-		add(entities.xmasLight(x + 33.63, y + 22.33));
-		add(entities.xmasLight(x + 34, y + 22.46));
-		add(entities.xmasLight(x + 34.38, y + 21.83));
-		add(entities.xmasLight(x + 35, y + 23.63));
-		add(entities.xmasLight(x + 34.56, y + 24.17));
-	}
-
 	const createEyes = (x: number, y: number) => {
 		const entity = add(entities.eyes(x, y));
 		let delay = 5;
@@ -1146,9 +1121,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1(14.5625, 83.42));
-		add(entities.giftBig2(14.5625, 83.42));
-		add(entities.giftBig3(14.5625, 83.42));
+		add(entities.giftBig1(12.625, 83.125));
+		add(entities.giftBig2(15.0625, 83.75));
+		add(entities.giftBig3(12.46875, 83.625));
 		add(entities.gift3(15.84375, 83.75));
 
 		add(entities.holly(32, 69.875));
@@ -1156,18 +1131,16 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.holly(37.5, 69.875));
 		add(entities.holly(40.625, 69.875));
 
-		const xmasTreeY = 49.5, xmasTreeX = 40.25;
-		addXmasTree(14.75 + xmasTreeX, -25.5 + xmasTreeY);
-		add(entities.deadPonyXmas(66, 61));
+		/*add(entities.deadPonyXmas(66, 61));
 		add(entities.deadPonyXmas(87, 63));
 		add(entities.deadPonyXmas(56, 89.70));
 		add(entities.deadPonyXmas(58.03, 112.92));
 		add(entities.deadPonyXmas(53.31, 99.88));
 
-		add(entities.deadPonyXmas(103.3, 150));
+		add(entities.deadPonyXmas(103.3, 150));*/
 		add(entities.bloodfloor4(104.5, 149.8));
 
-		add(entities.deadPonyXmas(62.44, 131.25));
+		/*add(entities.deadPonyXmas(62.44, 131.25));
 		add(entities.deadPonyXmas(86.63, 146.58));
 		add(entities.deadPonyXmas(58.69, 150.83));
 		add(entities.deadPonyXmas(123.78, 155.08));
@@ -1199,7 +1172,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		// hill above orchard
 		add(entities.deadPonyXmas(80.25, 4.75));
 		add(entities.deadPonyXmas(77.38, 18));
-		add(entities.deadPonyXmas(64.22, 5.63));
+		add(entities.deadPonyXmas(64.22, 5.63));*/
 
 		addDogDarkXmas(57.84375, 20);
 	} else {
@@ -5060,7 +5033,7 @@ const addCampfireHam = (x: number, y: number) => {
 			}
 		};
 	};
-	addRavenSaloon(42.0625, 71.042);
+	addRavenSaloon(42.0625, 71);
 	const addRavenZ = (x: number, y: number) => {
 		const entity = add(entities.ravenZ(x, y));
 		setEntityName(entity, 'Dodo');

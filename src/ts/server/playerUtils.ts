@@ -892,9 +892,7 @@ const toys = [
 	{ type: 0, multiplier: 20 },
 	{ type: 0, multiplier: 10 },
 	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 },
 	{ type: 0, multiplier: 1 },
-	//FIX MULTIPLIER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	{ type: 0, multiplier: 1 }, //stable gift
 	// hanging thing
 	{ type: 0, multiplier: 20 }, // bell
@@ -923,16 +921,14 @@ const toys = [
 	{ type: 0, multiplier: 5 },
 	// halo
 	{ type: 0, multiplier: 5 },
-	// kepler NEED TO FIX MULTIPLIER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-/*	{ type: 0, multiplier: 55 },
-	{ type: 0, multiplier: 55 },
-	{ type: 0, multiplier: 55 },
+	{ type: 0, multiplier: 1 }, //stablekitty
+	{ type: 0, multiplier: 1 }, //stablekitty halloween
+	{ type: 0, multiplier: 1 }, //stablekitty xmas
 	// hanging stuff
 	{ type: 0, multiplier: 55 }, //cap
-	{ type: 0, multiplier: 55 }, //landmine
-	{ type: 0, multiplier: 55 }, //grenade
-	{ type: 0, multiplier: 55 }, //raven
-	*/
+	{ type: 0, multiplier: 25 }, //landmine
+	{ type: 0, multiplier: 25 }, //grenade
+	{ type: 0, multiplier: 1 }, //raven
 ];
 
 toys.forEach((toy, i) => toy.type = i + 1);

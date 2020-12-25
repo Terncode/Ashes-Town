@@ -41,6 +41,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 	const isNewYears = holiday === Holiday.NewYears;
+	const isChristmas = holiday === Holiday.Christmas;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -138,17 +139,23 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addOvermare(30.125, 31);
 	}
 
+	if (isChristmas || isNewYears) {
+		add(entities.stablexmastree2(36.3125, 39.375));
+		add(entities.stablexmastreestump(36.34375, 39.25));
+		add(entities.giftPilePine(36.25, 40.25));
+	}
+
 	if (isNewYears) {
-		add(entities.confetti1 (32.65625, 29.083333333333332));
-		add(entities.confetti1 (35.6875, 30.166666666666668));
-		add(entities.confetti1 (19.59375, 37.833333333333336));
-		add(entities.confetti2 (17, 38.125));
-		add(entities.confetti2 (18.875, 35.833333333333336));
-		add(entities.confetti1 (24.875, 35.541666666666664));
-		add(entities.confetti1 (27.0625, 37.791666666666664));
-		add(entities.confetti1 (35.375, 38.541666666666664));
-		add(entities.confetti1 (33.28125, 37.166666666666664));
-		add(entities.confetti1 (37.65625, 36.541666666666664));
+		add(entities.confetti1(32.65625, 29.083333333333332));
+		add(entities.confetti1(35.6875, 30.166666666666668));
+		add(entities.confetti1(19.59375, 37.833333333333336));
+		add(entities.confetti2(17, 38.125));
+		add(entities.confetti2(18.875, 35.833333333333336));
+		add(entities.confetti1(24.875, 35.541666666666664));
+		add(entities.confetti1(27.0625, 37.791666666666664));
+		add(entities.confetti1(35.375, 38.541666666666664));
+		add(entities.confetti1(33.28125, 37.166666666666664));
+		add(entities.confetti1(37.65625, 36.541666666666664));
 	}
 }
 

@@ -18,7 +18,7 @@ type TradeInformation = {
 };
 
 type TradeItemNames =
-	'confettiGun' | 'gift' | 'mintals' |
+	'confettiGun' /*| 'gift' */| 'mintals' |
 	'water' | 'beer1' | 'whiskey' | 'vodka' | 'evergrain';
 
 
@@ -27,7 +27,7 @@ export const tradeItems: number[] = [];
 export const TRADE_ITEMS: Readonly<ServerTradeItems> = {
 	// Shop NPC
 	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 2, counterType: 'confetti', entityType: entities.confettiGun.type, emoji: '🎉' },
-	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 25, sellPrice: 10, counterType: 'gifts', entityType: entities.gift2.type, emoji: '🎁' },
+	//gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 25, sellPrice: 10, counterType: 'gifts', entityType: entities.gift2.type, emoji: '🎁' },
 	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 1, counterType: 'mintals', entityType: entities.candy1.type, emoji: '🍬' },
 
 	// Bar NPC

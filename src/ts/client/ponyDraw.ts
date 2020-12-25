@@ -192,7 +192,6 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(6, 0, [0xcf1717ff, 0xecd132ff]),
 		set(6, 0, [0xdfc588ff, 0xe7559bff]),
 		set(6, 0, [0x7fc484ff, 0x4a79daff]),
-		set(6, 0, [0xd56a69ff, 0x62ab64ff]),
 		set(6, 0, [0xe586dfff, 0x9553c1ff]),
 		set(6, 0, [0x445b7eff, 0xc8b756ff]), //stable colored
 		// hanging thing

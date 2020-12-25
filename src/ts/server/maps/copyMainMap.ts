@@ -393,7 +393,7 @@ function tradeInteract(_: any, client: IClient) {
 		{ tradeItems:
 			[
 			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
+			//{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
 			],
 			caps: getStateCounter(client.account, 'caps'),
 			message: 'Here is what I have for sale today!',

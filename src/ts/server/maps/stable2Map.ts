@@ -51,7 +51,28 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		return entities.map(add);
 	}
 
-	if (isChristmas) {
+	if (isChristmas || isNewYears) {
+		add(entities.gingerbreadhouseTall(23.5, 14.5));
+		add(entities.table1metal(23.5, 14.25));
+	} else {
+		add(entities.pizzabox1(23.5, 14.3));
+		add(entities.table1metal(23.5, 14.25));
+	}
+
+	if (isChristmas || isNewYears) {
+		add(entities.stablexmastree2(27.59375, 23.375));
+		add(entities.stablexmastreestump(27.625, 23.25));
+		add(entities.toysLightGreen(27.438, 19.708));
+		add(entities.toysLightGreen(27.219, 22.167));
+		add(entities.toysLightGreen(28.563, 23.417));
+		add(entities.toysLightYellow(28.281, 22.083));
+		add(entities.toysLightYellow(27.250, 23.625));
+		add(entities.toysLightYellow(27.781, 20.208));
+		add(entities.toysLightYellow(26.656, 22.250));
+		add(entities.toysLightRed(27.000, 21.250));
+		add(entities.toysLightRed(28.000, 22.458));
+		add(entities.toysLightBlue(26.563, 23.208));
+		add(entities.toysLightBlue(27.969, 21.292));
 		//stableKittyxmas
 		addEntities(createstableKittyXmas([
 			point(4.75, 14.5),
@@ -99,60 +120,50 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]));
 		//left column
 		add(entities.meshura2left(13.71875, 32.416666666666664));
-		add(entities.meshura1(13.96875, 32.083333333333336));
-		add(entities.meshura1(15, 32.083333333333336));
-		add(entities.meshura1(16, 32.083333333333336));
-		add(entities.meshura1(17, 32.083333333333336));
-		add(entities.meshura1(18, 32.083333333333336));
-		add(entities.meshura1(19, 32.083333333333336));
+		add(entities.meshura1(13.96875, 32));
+		add(entities.meshura1(15, 32));
+		add(entities.meshura1(16, 32));
+		add(entities.meshura1(17, 32));
+		add(entities.meshura1(18, 32));
+		add(entities.meshura1(19, 32));
 		add(entities.meshura2right(20.03125, 32.416666666666664));
 
 		//right column
 		add(entities.meshura2left(34.71875, 32.416666666666664));
-		add(entities.meshura1(34.96875, 32.083333333333336));
-		add(entities.meshura1(36, 32.083333333333336));
-		add(entities.meshura1(37, 32.083333333333336));
-		add(entities.meshura1(38, 32.083333333333336));
-		add(entities.meshura1(39, 32.083333333333336));
-		add(entities.meshura1(40, 32.083333333333336));
+		add(entities.meshura1(34.96875, 32));
+		add(entities.meshura1(36, 32));
+		add(entities.meshura1(37, 32));
+		add(entities.meshura1(38, 32));
+		add(entities.meshura1(39, 32));
+		add(entities.meshura1(40, 32));
 		add(entities.meshura2right(41.03125, 32.416666666666664));
 
 		//kitchen
-		add(entities.stableWallSide(3, 12.25));
-		add(entities.stableWallSide(26, 12.25));
-		add(entities.meshura1kitchen(3, 10.083333333333334));
-		add(entities.meshura1kitchen(4, 10.083333333333334));
-		add(entities.meshura1kitchen(5, 10.083333333333334));
-		add(entities.meshura1kitchen(6, 10.083333333333334));
-		add(entities.meshura1kitchen(7, 10.083333333333334));
-		add(entities.meshura1kitchen(8, 10.083333333333334));
-		add(entities.meshura1kitchen(9, 10.083333333333334));
-		add(entities.meshura1kitchen(10, 10.083333333333334));
-		add(entities.meshura1kitchen(11, 10.083333333333334));
-		add(entities.meshura1kitchen(12, 10.083333333333334));
-		add(entities.meshura1kitchen(13, 10.083333333333334));
-		add(entities.meshura1kitchen(14, 10.083333333333334));
-		add(entities.meshura1kitchen(15, 10.083333333333334));
-		add(entities.meshura1kitchen(16, 10.083333333333334));
-		add(entities.meshura1kitchen(17, 10.083333333333334));
-		add(entities.meshura1kitchen(18, 10.083333333333334));
-		add(entities.meshura1kitchen(19, 10.083333333333334));
-		add(entities.meshura1kitchen(20, 10.083333333333334));
-		add(entities.meshura1kitchen(21, 10.083333333333334));
-		add(entities.meshura1kitchen(22, 10.083333333333334));
-		add(entities.meshura1kitchen(23, 10.083333333333334));
-		add(entities.meshura1kitchen(24, 10.083333333333334));
-		add(entities.meshura1kitchen(25, 10.083333333333334));
-		add(entities.stablexmastree2(24.5, 11.25));
-		add(entities.stablexmastreestump(24.5, 11.208333333333334));
+		add(entities.meshura1kitchen(3, 10));
+		add(entities.meshura1kitchen(4, 10));
+		add(entities.meshura1kitchen(5, 10));
+		add(entities.meshura1kitchen(6, 10));
+		add(entities.meshura1kitchen(7, 10));
+		add(entities.meshura1kitchen(8, 10));
+		add(entities.meshura1kitchen(9, 10));
+		add(entities.meshura1kitchen(10, 10));
+		add(entities.meshura1kitchen(11, 10));
+		add(entities.meshura1kitchen(12, 10));
+		add(entities.meshura1kitchen(13, 10));
+		add(entities.meshura1kitchen(14, 10));
+		add(entities.meshura1kitchen(15, 10));
+		add(entities.meshura1kitchen(16, 10));
+		add(entities.meshura1kitchen(17, 10));
+		add(entities.meshura1kitchen(18, 10));
+		add(entities.meshura1kitchen(19, 10));
+		add(entities.meshura1kitchen(20, 10));
+		add(entities.meshura1kitchen(21, 10));
+		add(entities.meshura1kitchen(22, 10));
+		add(entities.meshura1kitchen(23, 10));
+		add(entities.meshura1kitchen(24, 10));
 
-		add(entities.gingerbreadhouseTall(23.75, 14.5));
-		add(entities.table1metal(23.75, 14.25));
 
-		add(entities.neonOff(23, 10.125));
-		add(entities.neonOff3(25.1875, 16));
-		add(entities.neonOff(27.5, 10.125));
-		add(entities.neonOff(34, 10.125));
+		add(entities.stableWallSideShort(3, 10.125));
 	}
 
 	if (isHalloween) {
@@ -211,7 +222,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jackoOn(24.75, 41.75));
 		add(entities.jackoStable3(46.375, 17.625));
 		add(entities.jackoSaloon2(5.5, 4.75));
-	} else {
+	}
+
+	if(!isChristmas || !isNewYears) {
 		addEntities(createstableKitty([
 			point(4.75, 14.5),
 			point(12.5, 14.125),
@@ -256,10 +269,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			point(9, 18.5),
 			point(8.5, 14),
 		]));
-		add(entities.neon1Stable(22.5, 10));
-		add(entities.neon3(23.78125, 16));
-		add(entities.neon1Stable(27.5, 10));
-		add(entities.neon2(31.0625, 16));
 	}
 
 	if (isNewYears) {
@@ -314,7 +323,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti3(23.40625, 33.333333333333336));
 		add(entities.confetti3(22.8125, 39.416666666666664));
 		add(entities.confetti1(28.125, 39.666666666666664));
-		add(entities.confettiPile1(25.40625, 32.083333333333336));
+		add(entities.confettiPile1(25.40625, 32));
 		add(entities.confetti2(33.15625, 32.791666666666664));
 		add(entities.confetti3(39.78125, 33.583333333333336));
 		add(entities.confetti1(44.5625, 32.75));
@@ -691,9 +700,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.bedRight(50.6875, 43.5));
 	add(entities.bedRight(50.6875, 45.5));
 
-	//kitchen tables for gingerbreadhouse or pizzabox
-	//add(entities.table1metal(23.75, 14.25));
-	add(entities.table1metal(23.5, 14.25));
+	
 
 	//terminals
 	add(entities.terminal(4.5, 22.042));
@@ -948,7 +955,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.croissant1(21.53125, 16.71));
 	add(entities.whiskey1(43.5, 46.75));
 
-	add(entities.pizzabox1(23.5, 14.3));
+
 
 	//posters
 	add(entities.posterPeaceTall(38, 32));
@@ -1099,6 +1106,11 @@ const addStableDoor = (x: number, y: number) => {
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
+
+	add(entities.neon1Stable(22.5, 10));
+	add(entities.neon3(23.78125, 16));
+	add(entities.neon1Stable(27.5, 10));
+	add(entities.neon2(31.0625, 16));
 
 	//walls
 	placeInRow(30.5, 10, 2, 3, entities.stableWallNoCover, world, map);

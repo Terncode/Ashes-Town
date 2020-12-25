@@ -45,9 +45,27 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 
 	if (isChristmas || isNewYears) {
-		add(entities.stablexmastree2(26.9375, 25.375));
-		add(entities.stablexmastreestump(27, 25.375));
-		add(entities.giftPilePine(26.84375, 26.125));
+		add(entities.pinexmas(27.09375, 26.875));
+		add(entities.pinexmasstump(27.1875, 25.625));
+		add(entities.xmasLight(25.031, 25.500));
+		add(entities.xmasLight(26.813, 22.458));
+		add(entities.xmasLight(26.344, 24.167));
+		add(entities.xmasLight(26.844, 19.667));
+		add(entities.xmasLight(25.719, 23.333));
+		add(entities.xmasLight(27.656, 23.917));
+		add(entities.xmasLight(27.500, 21.417));
+		add(entities.xmasLight(26.250, 21.083));
+		add(entities.xmasLight(27.219, 26.208));
+		add(entities.xmasLight(26.344, 25.667));
+		add(entities.xmasLight(25.844, 25.875));
+		add(entities.xmasLight(28.594, 25.750));
+		add(entities.xmasLight(28.031, 24.083));
+		add(entities.xmasLight(27.594, 25.625));
+		add(entities.xmasLight(27.469, 19.958));
+		add(entities.xmasLight(28.406, 23.542));
+		add(entities.xmasLight(29.125, 25.167));
+		add(entities.xmasLight(27.969, 22.167));
+		add(entities.giftPilePine(27.0625, 26.917));
 		add(entities.giftPile1(36.3125, 26.125));
 		add(entities.giftPile4(33.25, 19.875));
 		add(entities.giftPile5(21.1875, 26.375));
@@ -260,10 +278,13 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	};
 	setEntityName(itemSign, 'Item stash');*/
 
-	const addTorch = createAddLight(world, map, entities.torch);
+	/*const addTorch = createAddLight(world, map, entities.torch);
 
-	addTorch(25.00, 24.00);
+	addTorch(25.00, 24.00);*/
 
+	add(entities.lanternOn(27.0625, 16.625));
+	add(entities.lanternOn(17.78125, 47.5));
+	add(entities.lanternOn(33.03125, 46.875));
 
 //pier
 	pierBridge(37.34375, 31.209, false, true, world, map);

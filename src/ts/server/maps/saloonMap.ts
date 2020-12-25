@@ -11,6 +11,7 @@ import * as entities from '../../common/entities';
 import { give, createHoverVoid } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
+import { placeInRow } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
@@ -41,9 +42,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.stablexmastree2(15.9375, 15.875));
 		add(entities.stablexmastreestump(16, 15.875));
-		add(entities.giftPilePine(15.9375, 16.75));
+		add(entities.giftPilePine(15.84375, 16.75));
+		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, world, map);
+		add(entities.meshura2rightSaloon(10.03125, 8.125));
 	} else {
 		saloonRounded(add, remove, 15.9375, 15.5);
+	}
+	
+	if (isNewYears) {
+		add(entities.newYearBanner(7.875, 8.125));
 	}
 
 }
