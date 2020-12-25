@@ -1047,9 +1047,9 @@ export function openGift(client: IClient) {
 		}
 	}
 
-	if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
-		holdItem(client.pony, entities.gift2.type);
-	}
+	//if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
+	//	holdItem(client.pony, entities.gift2.type);
+	//}
 
 	if (client.account.state && client.account.state.gifts) {
 		let count = 0;
