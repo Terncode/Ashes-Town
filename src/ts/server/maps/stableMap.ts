@@ -5,7 +5,7 @@ import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, pickConfetti } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType, Holiday, ServerFlags, Season } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -14,7 +14,7 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { createHoverVoid } from '../controllerUtils';
 import { teleportTo } from '../playerUtils';
 //import { holdItem } from '../playerUtils';
-import { sayToAll } from '../chat';
+
 import * as ctrl from '../controllers';
 import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
@@ -35,6 +35,9 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 
 	for (const entity of remove) {
 		world.removeEntity(entity, map);
+		if (entity.serverUpdate) {
+			delete entity.serverUpdate;
+		}
 	}
 }
 
@@ -64,7 +67,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			entity.options = { npc : true };
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
-
 			let blinkDelay = 5;
 			const dialogues = createRandomDialogue({
 				...overmareDialogueFull,
@@ -99,35 +101,21 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
 
-			let delay = 5;
 			let blinkDelay = 5;
-			let boopDelay = 5;
 
 			entity.boopX = 0.25;
-			entity.boop = () => {
-				if (boopDelay < 0) {
-					setTimeout(() => sayToAll(entity, 'OcO', 'OcO', MessageType.Thinking, {}), 500);
-					boopDelay = 5;
-				}
-			};
+
+			const dialogues = createRandomDialogue({
+				...overmareDialogueFull,
+				entity,
+			});
 
 			entity.serverUpdate = delta => {
-				delay -= delta;
-				boopDelay -= delta;
 				blinkDelay -= delta;
 
-				if (delay < 0) {
-					const rand = Math.random();
-
-					if (rand < 0.5) {
-						sayToAll(entity, 'Hello there, welcome to Stable 49!', 'Hello there, welcome to Stable 49!', MessageType.System, {});
-						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-						delay = random(12, 16, true);
-					} else {
-						sayToAll(entity, 'Check our Help page to see all available commands!', 'Check our Help page to see all available commands!', MessageType.System, {});
-						setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-						delay = random(12, 16, true);
-					}
+				const said = dialogues.update(delta);
+				if (said) {
+					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
 				}
 
 				if (blinkDelay < 0) {
@@ -137,6 +125,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			};
 		};
 		addOvermare(30.125, 31);
+		if (isChristmas) {
+			add(entities.npcOvermareChristmasHat(30.125, 31));
+		}
 	}
 
 	if (isChristmas || isNewYears) {

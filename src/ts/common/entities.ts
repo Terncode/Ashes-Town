@@ -1371,7 +1371,7 @@ export const barrelburied1 = registerMix(n('barrelburied1'),
 mixDrawSeasonal({
 	summer: { sprite: sprites.barrel_buried2red, dx: 16, dy: -2, palette: 0 },
 	winter: { sprite: sprites.barrel_buried2redwinter, dx: 16, dy: -2, palette: 0 },
-}), 
+}),
 	mixLightSprite(sprites.light_barrelburied2, 0xffff00ff, 16, -2),
 	mixLight(barrelLight, 0, -12, 70, 32),
 	barrelColliderBuried2);
@@ -2878,6 +2878,7 @@ export const npcOvermareBlink = registerMix(n('overmareBlink'),
 	mixOrder(2));
 
 export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const npcOvermareChristmasHat = doodad(n('npcOvermareChristmasHat'), sprites.christmas_overmarechristmashat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const enum TraderAnimation {
 	Stand = 0,
@@ -5370,10 +5371,10 @@ export const buildingSaloonRoof = doodad(n('buildingSaloonRoof'),
 	sprites.building_saloon_roof, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const buildingSaloonRoofLeft = doodad(n('buildingSaloonRoofLeft'),
-	sprites.building_saloon_roof_left, 0, 176, 0, mixFlags(EntityFlags.StaticY| EntityFlags.SeeThrough));
+	sprites.building_saloon_roof_left, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const buildingSaloonRoofRight = doodad(n('buildingSaloonRoofRight'),
-	sprites.building_saloon_roof_right, 0, 176, 0, mixFlags(EntityFlags.StaticY| EntityFlags.SeeThrough));
+	sprites.building_saloon_roof_right, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const buildingSaloonPiece1 = doodad(n('buildingSaloonPiece1'),
 	sprites.building_saloon_piece1, 0, 77, 0, mixFlags(EntityFlags.StaticY));
