@@ -82,14 +82,12 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'reachingout',
 				] : []),
 				...(holiday === Holiday.Christmas ? [
-					'countdown',
-					'opportunity',
-					'treat',
-					'winterland',
+					'nuclear-winter',
+					'bittersweet-celebrations',
 				] : []),
 				...(holiday === Holiday.Halloween ? [
 					'ghost',
-					'yourlastnightmare',
+					'your last nightmare',
 					'eternal',
 				] : []),
 			];
