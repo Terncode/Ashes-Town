@@ -20,7 +20,7 @@ export interface DialogueOptions {
 	onBoop?: (client: IClient) => void;
 }
 
-type DialoguePreperation = Omit<RandomDialogueOptions, 'entity'>;
+type DialogueDesc = Omit<RandomDialogueOptions, 'entity'>;
 export interface RandomDialogueOptions extends DialogueOptions {
 	dialogs: Dialogue[];
 }
@@ -39,7 +39,7 @@ const traderBoop: Dialogue[] = [
 	{message: 'Excuse you?', type: MessageType.NPC}
 ];
 
-export const traderDialogueFull: DialoguePreperation = {
+export const traderDialogueFull: DialogueDesc = {
 	dialogs: traderDialogue,
 	boop: traderBoop,
 	minTime: 12,
@@ -55,6 +55,7 @@ const dogBoop: Dialogue[] = [
 const overmareDialogue: Dialogue[] = [
 	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
 	//{ message: 'Have a happy Halloween!', type: MessageType.NPC },
+	{ message: 'Have a happy hearts warming eve!', type: MessageType.NPC },
 	{ message: 'Hello there, welcome to Stable 49!', type: MessageType.NPC },
 	{ message: 'Check our Help page to see all available commands!', type: MessageType.NPC }
 ];
@@ -73,19 +74,19 @@ export const tinyDialogue: Dialogue[] = [
 	{ message: 'OcO', type: MessageType.Thinking },
 ];
 
-export const dogDialogueFull: DialoguePreperation = {
+export const dogDialogueFull: DialogueDesc = {
 	dialogs: dogDialogue,
 	boop: dogBoop,
 	minTime: 12,
 	maxTime: 16,
 };
-export const bartenderDialogueFull: DialoguePreperation = {
+export const bartenderDialogueFull: DialogueDesc = {
 	dialogs: bartenderDialogue,
 	minTime: 12,
 	maxTime: 16,
 };
 
-export const overmareDialogueFull: DialoguePreperation = {
+export const overmareDialogueFull: DialogueDesc = {
 	dialogs: overmareDialogue,
 	boop: overmareBoop,
 	minTime: 12,
