@@ -166,6 +166,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		};
 	};
+
 	const addDogDarkXmas = (x: number, y: number) => {
 		const entity = add(entities.dogDarkXmas(x, y));
 		setEntityName(entity, 'Barker');
@@ -197,6 +198,67 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			if (headDelay < 0) {
 				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
 				headDelay = random(12, 20, true);
+			}
+		};
+	};
+
+	//shop npc
+	const addNPCTraderWinter = (x: number, y: number) => {
+		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
+		setEntityName(entity, 'Copper Caps');
+		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+		entity.options = { npc: true, npcInteract: true };
+
+		const entityBlink = add(entities.npcTraderBlink(x, y));
+
+		let blinkDelay = 5;
+		entity.interact = tradeInteract;
+
+
+		entity.boopX = 0.25;
+		entity.boopY = -0.25;
+		const dialogue = createRandomDialogue({
+			...traderDialogueFull,
+			entity
+		});
+
+		entity.serverUpdate = delta => {
+
+			blinkDelay -= delta;
+			dialogue.update(delta);
+			if (blinkDelay < 0) {
+				setEntityAnimation(entityBlink, TraderAnimation.Blink);
+				blinkDelay = random(4, 6, true);
+			}
+		};
+	};
+
+	const addNPCTrader = (x: number, y: number) => {
+		const entity = add(entities.npcTrader(x, y)) as NPC;
+		setEntityName(entity, 'Copper Caps');
+		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
+		entity.options = { npc: true, npcInteract: true };
+
+		const entityBlink = add(entities.npcTraderBlink(x, y));
+
+		let blinkDelay = 5;
+		entity.interact = tradeInteract;
+
+		entity.boopX = 0.25;
+		entity.boopY = -0.25;
+
+		const dialogue = createRandomDialogue({
+			...traderDialogueFull,
+			entity
+		});
+
+		entity.serverUpdate = delta => {
+			blinkDelay -= delta;
+
+			dialogue.update(delta);
+			if (blinkDelay < 0) {
+				setEntityAnimation(entityBlink, TraderAnimation.Blink);
+				blinkDelay = random(4, 6, true);
 			}
 		};
 	};
@@ -566,6 +628,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
+		addNPCTraderWinter(52.90625, 19.417);
+		add(entities.npcTrader2Winter(52.125, 20.375));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
 		add(entities.snowGraveyard3(143.5, 98.125));
@@ -853,6 +917,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(87.90625, 4.125));
 		addSnowPile(entities.snowPileSmall(100.65625, 7.875));
 	} else {
+		addNPCTrader(52.90625, 19.417);
+		add(entities.npcTrader2(52.125, 20.375));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch4(43.94, 116.83));
@@ -1823,75 +1889,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel(99.41, 25.21));
 	addRadiationParticles(99.41 - 0.5, 25.21 - 0.46);
 	add(entities.barrel1red(98.31, 24.88));
-
-	//NPCs
-	if (isWinter) {
-		const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
-		setEntityName(entity, 'Copper Caps');
-		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
-		entity.options = { npc: true, npcInteract: true };
-
-		const entityBlink = add(entities.npcTraderBlink(x, y));
-
-		let blinkDelay = 5;
-		entity.interact = tradeInteract;
-
-
-		entity.boopX = 0.25;
-		entity.boopY = -0.25;
-		const dialogue = createRandomDialogue({
-			...traderDialogueFull,
-			entity
-		});
-
-		entity.serverUpdate = delta => {
-
-			blinkDelay -= delta;
-			dialogue.update(delta);
-			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, TraderAnimation.Blink);
-				blinkDelay = random(4, 6, true);
-			}
-		};
-	};
-
-	addNPCTrader(52.90625, 19.417);
-	add(entities.npcTrader2Winter(52.125, 20.375));
-} else {
-	const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.npcTrader(x, y)) as NPC;
-		setEntityName(entity, 'Copper Caps');
-		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
-		entity.options = { npc: true, npcInteract: true };
-
-		const entityBlink = add(entities.npcTraderBlink(x, y));
-
-		let blinkDelay = 5;
-		entity.interact = tradeInteract;
-
-		entity.boopX = 0.25;
-		entity.boopY = -0.25;
-
-		const dialogue = createRandomDialogue({
-			...traderDialogueFull,
-			entity
-		});
-
-		entity.serverUpdate = delta => {
-			blinkDelay -= delta;
-
-			dialogue.update(delta);
-			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, TraderAnimation.Blink);
-				blinkDelay = random(4, 6, true);
-			}
-		};
-	};
-
-	addNPCTrader(52.90625, 19.417);
-	add(entities.npcTrader2(52.125, 20.375));
-}
 
 	add(entities.tumba3 (52.125, 20.375));
 	add(entities.graffitiShop(52.125, 20.375));
