@@ -922,13 +922,13 @@ const toys = [
 	// halo
 	{ type: 0, multiplier: 5 },
 	//kepler
-	{ type: 0, multiplier: 1 }, //stablekitty
+	{ type: 0, multiplier: 5 }, //stablekitty
 	{ type: 0, multiplier: 1 }, //stablekitty halloween
 	{ type: 0, multiplier: 1 }, //stablekitty xmas
 	// hanging stuff
-	{ type: 0, multiplier: 55 }, //cap
-	{ type: 0, multiplier: 25 }, //landmine
-	{ type: 0, multiplier: 25 }, //grenade
+	{ type: 0, multiplier: 20 }, //cap
+	{ type: 0, multiplier: 10 }, //landmine
+	{ type: 0, multiplier: 10 }, //grenade
 	{ type: 0, multiplier: 1 }, //raven
 ];
 
