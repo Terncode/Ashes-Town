@@ -25,19 +25,19 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		case MapType.House:
 			return [
-				'atombombbaby',
+				'atom-bomb-baby',
 				'civilization',
-				'crazyhecallsme',
+				'crazy-he-callsme',
 				'easyliving',
 				'bigiron',
 				'happytimes',
-				'itsallover',
+				'its-all-over',
 				'maybe',
-				'orangecoloredsky',
-				'rightbehindyoubaby',
+				'orange-colored-sky',
+				'right-behind-you-baby',
 				'rocket69',
-				'endoftheworld',
-				'worldonfire',
+				'end-of-the-world',
+				'world-on-fire',
 			];
 		case MapType.Cave:
 			return [
@@ -61,8 +61,8 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				'saloon-dixie',
 				'saloon-fivecardshuffle',
 				...(season === Season.Winter ? [
-					'jinglebellerock',
-					'nuclearwinterwonderland',
+					'jinglebelle-rock',
+					'nuclear-winter-wonderland',
 				] : []),
 			];
 		default:
@@ -87,7 +87,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				] : []),
 				...(holiday === Holiday.Halloween ? [
 					'ghost',
-					'your last nightmare',
+					'your-last-nightmare',
 					'eternal',
 				] : []),
 			];
