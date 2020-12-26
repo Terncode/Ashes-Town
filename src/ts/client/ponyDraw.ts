@@ -232,7 +232,7 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 	];
 
-	if (DEVELOPMENT && toys.length > 37) {
+	if (DEVELOPMENT && toys.length > (39 + 1)) {
 		console.error('too many toys', toys.length);
 	}
 }

@@ -921,6 +921,7 @@ const toys = [
 	{ type: 0, multiplier: 5 },
 	// halo
 	{ type: 0, multiplier: 5 },
+	//kepler
 	{ type: 0, multiplier: 1 }, //stablekitty
 	{ type: 0, multiplier: 1 }, //stablekitty halloween
 	{ type: 0, multiplier: 1 }, //stablekitty xmas
