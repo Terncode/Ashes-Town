@@ -34,6 +34,9 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 
 	for (const entity of remove) {
 		world.removeEntity(entity, map);
+		if (entity.serverUpdate) {
+			delete entity.serverUpdate;
+		}
 	}
 }
 
@@ -50,6 +53,51 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
 	}
+
+	const catWaypoints = [
+		point(4.75, 14.5),
+		point(12.5, 14.125),
+		point(22, 14.75),
+		point(18.5, 14.75),
+		point(15.56, 20.83),
+		point(15.56, 23.83),
+		point(26.5, 24),
+		point(27.5, 17),
+		point(29, 24),
+		point(32, 27),
+		point(21, 26),
+		point(12, 27),
+		point(10, 34),
+		point(18.25, 33),
+		point(28, 34),
+		point(29.75, 38.5),
+		point(26, 39.25),
+		point(27.5, 40.5),
+		point(28, 47),
+		point(33, 44.25),
+		point(32.75, 40),
+		point(29.75, 39),
+		point(29.25, 37.5),
+		point(34, 30),
+		point(34.5, 34),
+		point(42, 33),
+		point(44, 36.5),
+		point(51, 33),
+		point(44, 33),
+		point(42, 25),
+		point(39.5, 22.25),
+		point(34.25, 24.1),
+		point(34.25, 16),
+		point(33.5, 13.25),
+		point(32, 15.25),
+		point(34.75, 22.25),
+		point(34, 26),
+		point(25, 22.25),
+		point(15.56, 22.33),
+		point(16, 20),
+		point(9, 18.5),
+		point(8.5, 14)
+	];
 
 	if (isChristmas || isNewYears) {
 		add(entities.gingerbreadhouseTall(23.5, 14.5));
@@ -74,50 +122,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.toysLightBlue(26.563, 23.208));
 		add(entities.toysLightBlue(27.969, 21.292));
 		//stableKittyxmas
-		addEntities(createstableKittyXmas([
-			point(4.75, 14.5),
-			point(12.5, 14.125),
-			point(22, 14.75),
-			point(18.5, 14.75),
-			point(15.56, 20.83),
-			point(15.56, 23.83),
-			point(26.5, 24),
-			point(27.5, 17),
-			point(29, 24),
-			point(32, 27),
-			point(21, 26),
-			point(12, 27),
-			point(10, 34),
-			point(18.25, 33),
-			point(28, 34),
-			point(29.75, 38.5),
-			point(26, 39.25),
-			point(27.5, 40.5),
-			point(28, 47),
-			point(33, 44.25),
-			point(32.75, 40),
-			point(29.75, 39),
-			point(29.25, 37.5),
-			point(34, 30),
-			point(34.5, 34),
-			point(42, 33),
-			point(44, 36.5),
-			point(51, 33),
-			point(44, 33),
-			point(42, 25),
-			point(39.5, 22.25),
-			point(34.25, 24.1),
-			point(34.25, 16),
-			point(33.5, 13.25),
-			point(32, 15.25),
-			point(34.75, 22.25),
-			point(34, 26),
-			point(25, 22.25),
-			point(15.56, 22.33),
-			point(16, 20),
-			point(9, 18.5),
-			point(8.5, 14),
-		]));
+		addEntities(createstableKittyXmas(catWaypoints));
 		//left column
 		add(entities.meshura2left(13.71875, 32.416666666666664));
 		add(entities.meshura1(13.96875, 32));
@@ -167,50 +172,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		addEntities(createstableKittyHalloween([
-			point(4.75, 14.5),
-			point(12.5, 14.125),
-			point(22, 14.75),
-			point(18.5, 14.75),
-			point(15.56, 20.83),
-			point(15.56, 23.83),
-			point(26.5, 24),
-			point(27.5, 17),
-			point(29, 24),
-			point(32, 27),
-			point(21, 26),
-			point(12, 27),
-			point(10, 34),
-			point(18.25, 33),
-			point(28, 34),
-			point(29.75, 38.5),
-			point(26, 39.25),
-			point(27.5, 40.5),
-			point(28, 47),
-			point(33, 44.25),
-			point(32.75, 40),
-			point(29.75, 39),
-			point(29.25, 37.5),
-			point(34, 30),
-			point(34.5, 34),
-			point(42, 33),
-			point(44, 36.5),
-			point(51, 33),
-			point(44, 33),
-			point(42, 25),
-			point(39.5, 22.25),
-			point(34.25, 24.1),
-			point(34.25, 16),
-			point(33.5, 13.25),
-			point(32, 15.25),
-			point(34.75, 22.25),
-			point(34, 26),
-			point(25, 22.25),
-			point(15.56, 22.33),
-			point(16, 20),
-			point(9, 18.5),
-			point(8.5, 14),
-		]));
+		addEntities(createstableKittyHalloween(catWaypoints));
 
 		add(entities.bloodFan(18.1875, 32));
 		add(entities.bloodStableDoor(26.875, 10));
@@ -224,51 +186,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jackoSaloon2(5.5, 4.75));
 	}
 
-	if(!isChristmas || !isNewYears) {
-		addEntities(createstableKitty([
-			point(4.75, 14.5),
-			point(12.5, 14.125),
-			point(22, 14.75),
-			point(18.5, 14.75),
-			point(15.56, 20.83),
-			point(15.56, 23.83),
-			point(26.5, 24),
-			point(27.5, 17),
-			point(29, 24),
-			point(32, 27),
-			point(21, 26),
-			point(12, 27),
-			point(10, 34),
-			point(18.25, 33),
-			point(28, 34),
-			point(29.75, 38.5),
-			point(26, 39.25),
-			point(27.5, 40.5),
-			point(28, 47),
-			point(33, 44.25),
-			point(32.75, 40),
-			point(29.75, 39),
-			point(29.25, 37.5),
-			point(34, 30),
-			point(34.5, 34),
-			point(42, 33),
-			point(44, 36.5),
-			point(51, 33),
-			point(44, 33),
-			point(42, 25),
-			point(39.5, 22.25),
-			point(34.25, 24.1),
-			point(34.25, 16),
-			point(33.5, 13.25),
-			point(32, 15.25),
-			point(34.75, 22.25),
-			point(34, 26),
-			point(25, 22.25),
-			point(15.56, 22.33),
-			point(16, 20),
-			point(9, 18.5),
-			point(8.5, 14),
-		]));
+	if (!isChristmas && !isNewYears) {
+		addEntities(createstableKitty(catWaypoints));
 	}
 
 	if (isNewYears) {
@@ -708,7 +627,6 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.bedRight(50.6875, 43.5));
 	add(entities.bedRight(50.6875, 45.5));
 
-	
 
 	//terminals
 	add(entities.terminal(4.5, 22.042));
@@ -962,8 +880,6 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.croissant1Tall(10.375, 12.459));
 	add(entities.croissant1(21.53125, 16.71));
 	add(entities.whiskey1(43.5, 46.75));
-
-
 
 	//posters
 	add(entities.posterPeaceTall(38, 32));
