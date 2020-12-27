@@ -134,7 +134,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
-	map.spawnArea = rect(38.1875, 36.875, 1.5, 0.5);
+	map.spawnArea = rect(38.1875, 35.875, 1.5, 0.5);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(38, 27, 2, 1));
 
