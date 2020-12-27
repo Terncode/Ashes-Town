@@ -1,3 +1,34 @@
+#### v1.18.1
+- Happy Hearth's Warming!
+- Added gifts to collect
+- Added 7 new toys
+- Added 4 new battle saddle guns
+- Added 1 new mouth-held gun
+- Added 2 new holiday tracks to the main map
+- Added caps HUD
+- Added ability to trade caps with other players
+- Added ability to get water from water dispensers
+- Added <code>/toy</code> command to change toy on your head (/toy 1)
+- Added various new sprites to all maps
+- Added raven NPCs to main map
+- Added being able to see through cargo crates and Saloon roof
+- Added holiday weapons
+- Redesigned the island map
+- Improved main and Stable maps
+- Improved sprites
+- Improved 1 mane
+- Improved gryphon beak expressions
+- Improved eating chicken
+- Improved the names of some songs
+- Updated the contributors list
+- Updated the help page commands list
+- Fixed not being able to eat cookies using interaction hotkey
+- Fixed buried barrel colors
+- Fixed not being able to walk on beds floating in water
+- Fixed various map errors
+- Removed ability to fly under house roofs and inside watch towers
+- Removed being able to buy or sell gifts from Copper Caps
+
 #### v1.18.0
 - Added snow weather
 - Added 1 new mane
