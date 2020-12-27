@@ -1114,16 +1114,17 @@ export const boxGuns = doodad(n('box-guns'), sprites.box_ranged, 16, 24, 0,
 	mixInteractAction(InteractAction.GiveGuns));
 
 export const guns = [
-	{ type: pistol9mm.type, text: 'Gun: 9mm Pistol', textMobile: '9mm Pistol' },
-	{ type: pistol10mm.type, text: 'Gun: 10mm Pistol', textMobile: '10mm Pistol' },
+	{ type: pistol9mm.type, text: 'Gun: 9mm pistol', textMobile: '9mm pistol' },
+	{ type: pistol10mm.type, text: 'Gun: 10mm pistol', textMobile: '10mm pistol' },
 	{ type: smg9mm.type, text: 'Gun: 9mm SMG', textMobile: '9mm SMG' },
 	{ type: smg10mm.type, text: 'Gun: 10mm SMG', textMobile: '10mm SMG' },
 	{ type: magnum44.type, text: 'Gun: .44 Magnum', textMobile: '.44 Magnum' },
-	{ type: mmpistol127.type, text: 'Gun: 12.7mm Pistol', textMobile: '12.7mm Pistol' },
-	{ type: diypistol.type, text: 'Gun: Scrap Pistol', textMobile: 'DIY Pistol' },
-	{ type: diyrevolver.type, text: 'Gun: Scrap Revolver', textMobile: 'DIY Revolver' },
-	{ type: laserpistol.type, text: 'Gun: Laser Raygun', textMobile: 'Laster Raygun' },
-	{ type: plasmapistol.type, text: 'Gun: Plasma Blaster', textMobile: 'Plasma Blaster' },
+	{ type: mmpistol127.type, text: 'Gun: 12.7mm pistol', textMobile: '12.7mm pistol' },
+	{ type: diypistol.type, text: 'Gun: Scrap pistol', textMobile: 'Scrap pistol' },
+	{ type: diyrevolver.type, text: 'Gun: Scrap revolver', textMobile: 'Scrap revolver' },
+	{ type: diyscrap.type, text: 'Gun: Scrap SMG', textMobile: 'Scrap SMG' },
+	{ type: laserpistol.type, text: 'Gun: Laser raygun', textMobile: 'Laser raygun' },
+	{ type: plasmapistol.type, text: 'Gun: Plasma blaster', textMobile: 'Plasma blaster' },
 	{ type: flaregun.type, text: 'Gun: Flaregun', textMobile: 'Flaregun' },
 ];
 
