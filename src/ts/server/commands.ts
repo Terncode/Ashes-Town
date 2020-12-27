@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, getInventoryStateCounters, InvItem
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, getInventoryStateCounters, InvItem, hasToyUnlocked, toys
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -927,7 +927,19 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			holdItem(client.pony, getEntityType(message));
 		}),
 		BETA && command(['toy'], '/toy <number> - hold toy', 'superadmin', ({ }, client, message) => {
-			holdToy(client.pony, parseInt(message, 10) | 0);
+			const type = clamp(parseInt(message, 10) || 0, 0, toys.length);
+			const collectedToys = client.account.state && client.account.state.toys;
+			if (type === 0) {
+				updateEntityOptions(client.pony, { extra: true, toy: 0 });
+				saySystem(client, 'Holding pony plush');
+			} else {
+				if (hasToyUnlocked(type, collectedToys)) {
+					updateEntityOptions(client.pony, { extra: false, toy: type });
+					saySystem(client, `Holding toy ${type}`);
+				} else {
+					saySystem(client, 'This toy isn\'t unlocked');
+				}
+			}
 		}),
 		BETA && command(['dc'], '/dc', 'superadmin', ({ }, client) => {
 			client.disconnect(true, false);

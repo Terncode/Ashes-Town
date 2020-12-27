@@ -878,7 +878,7 @@ export function unholdToy(entity: ServerEntity) {
 
 const giftTypes = [entities.gift2.type];
 
-const toys = [
+export const toys = [
 	// hat
 	{ type: 0, multiplier: 20 },
 	{ type: 0, multiplier: 10 },
@@ -962,7 +962,7 @@ function hasToyUnlockedChunk(index: number, chunk: number) {
 	return hasFlag(chunk, 1 << index);
 }
 
-function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
+export function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
 	collectedToys = convertToNewFormat(collectedToys);
 	const { index, chunk } = getToyChunk(type, collectedToys);
 	return hasToyUnlockedChunk(index, chunk);
