@@ -50,7 +50,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 	
 	if (isNewYears) {
-		add(entities.newYearBanner(7.875, 8.125));
+		add(entities.newYearBannerSaloon(7.84375, 8.125));
 	}
 
 }
