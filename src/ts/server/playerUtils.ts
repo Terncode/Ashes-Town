@@ -1683,13 +1683,13 @@ export type InvItem = { count: number, type: number, message: string, emoji: str
 export function getInventoryStateCounters(account: IAccount, empty = false) {
 	// Note: query keys should be lower case and without dash symbol.
 	const items: InvItem[] = [
+		{count: getStateCounter(account, 'gifts'),     type: entities.gift2.type,         message: 'Present',        emoji: '🎁', query: ['gift', 'present']},
 		{count: getStateCounter(account, 'water'),     type: entities.waterInv.type,      message: 'Purified Water', emoji: '🚰', query: ['water', 'h2o']},
 		{count: getStateCounter(account, 'beer1'),     type: entities.bottle1Inv.type,    message: 'Beer',           emoji: '🍺', query: ['beer']},
 		{count: getStateCounter(account, 'whiskey'),   type: entities.whiskey1Inv.type,   message: 'Whiskey',        emoji: '🥃', query: ['whiskey']},
 		{count: getStateCounter(account, 'vodka'),     type: entities.vodka1Inv.type,     message: 'Vodka',          emoji: '🍶', query: ['vodka', 'sunb', 'sunberry']},
 		{count: getStateCounter(account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain',      emoji: '⚗️', query: ['evergrain']},
 		{count: getStateCounter(account, 'mintals'),   type: entities.candy1.type,        message: 'Mint-Als',       emoji: '🍬', query: ['mintals', 'littlepip']},
-		{count: getStateCounter(account, 'gifts'),     type: entities.gift2.type,         message: 'Present',        emoji: '🎁', query: ['gift', 'present']},
 		{count: getStateCounter(account, 'confetti'),  type: entities.confettiGun.type,   message: 'Confetti Gun',   emoji: '🎉', query: ['confetti', 'confgun', 'confettigun', 'popper', 'partypopper']},
 	];
 	if (empty) {
