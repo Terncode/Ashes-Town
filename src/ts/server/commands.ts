@@ -926,7 +926,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		BETA && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
 			holdItem(client.pony, getEntityType(message));
 		}),
-		BETA && command(['toy'], '/toy <number> - hold toy', 'superadmin', ({ }, client, message) => {
+		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, toys.length);
 			const collectedToys = client.account.state && client.account.state.toys;
 			if (type === 0) {
