@@ -12,6 +12,7 @@ import { give, createHoverVoid } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 import { placeInRow } from '../mapBuildings';
+import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
@@ -40,13 +41,19 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isChristmas || isNewYears) {
+		const boxOfXmas = add(entities.crateXmasWeapons(4.8125, 9.25));
+		setEntityName(boxOfXmas, 'Box of holiday weapons!');
+
+
 		add(entities.stablexmastree2(15.9375, 15.875));
 		add(entities.stablexmastreestump(16, 15.875));
 		add(entities.giftPilePine(15.84375, 16.75));
 		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, world, map);
 		add(entities.meshura2rightSaloon(10.03125, 8.125));
+		add(entities.jukeboxOn(6.125, 8.5));
 	} else {
 		saloonRounded(add, remove, 15.9375, 15.5);
+		add(entities.jukeboxOn(5, 8.5));
 	}
 	
 	if (isNewYears) {
@@ -350,7 +357,6 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.dartswall1(28.9375, 4.209));
 	add(entities.jukeboxOn(30.53125, 4.625));
-	add(entities.jukeboxOn(5, 8.5));
 	add(entities.saloongun(25.5, 4.209));
 	add(entities.saloonhorns(33.8125, 4.209));
 	add(entities.saloonpiano(19.5625, 14.875));

@@ -1157,7 +1157,7 @@ export const combatKnife = doodad(n('combat-knife'), sprites.wepmel2_combat_knif
 export const combatKnifeBlood = doodad(n('combat-knife-blood'), sprites.wepmel_combatknifeblood, 9, 2, 0, mixPickable(27, 42));
 export const katana = doodad(n('katana'), sprites.wepmel_katana, 17, 3, 0, mixPickable(20, 40));
 export const knife = doodad(n('knife'), sprites.wepmel_knife, 9, 2, 0, mixPickable(23, 43));
-export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0, mixPickable(25, 41));
+export const knifeSpear = doodad(n('knife-spear'), sprites.wepmel_knifespear, 35, 2, 0, mixPickable(26, 41));
 export const spear = collectable(n('spear'), sprites.wepmel_spear, 0, mixPickable(25, 43));
 
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
@@ -1239,17 +1239,17 @@ export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0,
 export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0,
 	mixPickable(14, 40));
 export const xmascandystick1 = doodad(n('xmascandystick1'), sprites.wepmelxmas_candystick1, 0, 0, 0,
-	mixPickable(17, 40));
+	mixPickable(17, 41));
 export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_candystick2, 0, 0, 0,
-	mixPickable(17, 40));
+	mixPickable(17, 41));
 export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0,
 	mixPickable(10, 38));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0,
-	mixPickable(-10, 39));
+	mixPickable(-9, 39));
 export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0,
-	mixPickable(12, 35));
+	mixPickable(9, 36));
 export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,
-	mixPickable(-19, 30));
+	mixPickable(-10, 30));
 
 	export const newYearBanner = doodad(n('newYearBanner'), sprites.new_year_banner, 66, 66, 0, mixOrder(3));
 	export const newYearBannerSaloon = doodad(n('newYearBannerSaloon'), sprites.new_year_banner, 66, 53, 0, mixOrder(3));
@@ -1638,6 +1638,8 @@ export const crate3ASide = doodad(n('crate3ASide'), sprites.crate_3side, 9, 32, 
 export const crate3BSide = doodad(n('crate3BSide'), sprites.crate_3side, 9, 32, 1, mixColliderRect(-16, -25, 34, 24));
 export const crate3ASideTall = doodad(n('crate3ASideTall'), sprites.crate_3side, 9, 41, 0);
 export const crate3BSideTall = doodad(n('crate3BSideTall'), sprites.crate_3side, 9, 41, 1);
+
+export const crateXmasWeapons = doodad(n('crateXmasWeapons'), sprites.crate_bigopenxmas, 18, 61, 0, mixLightSprite(sprites.bigopenxmas_lights, WHITE, 18, 61), mixColliderRect(-15, -20, 30, 20), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5, mixInteractAction(InteractAction.GiveXmasweapons));
 
 export const crate2ATall = registerMix(n('crate-2aTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 0), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 export const crate2BTall = registerMix(n('crate-2bTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 1), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
