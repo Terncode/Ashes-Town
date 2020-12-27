@@ -55,7 +55,7 @@ const dogBoop: Dialogue[] = [
 const overmareDialogue: Dialogue[] = [
 	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
 	//{ message: 'Have a happy Halloween!', type: MessageType.NPC },
-	{ message: 'Have a happy hearts warming eve!', type: MessageType.NPC },
+	{ message: 'Have a nice Hearths Warming Eve!', type: MessageType.NPC },
 	{ message: 'Hello there, welcome to Stable 49!', type: MessageType.NPC },
 	{ message: 'Check our Help page to see all available commands!', type: MessageType.NPC }
 ];

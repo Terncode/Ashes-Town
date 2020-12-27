@@ -3268,8 +3268,8 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.barrelLightLeak1 (2.15625, 157.17));
 	addRadiationParticles(2.15625 - 0.5, 157.17 - 0.46);
 
-	add(entities.skull4 (15.8125, 152.791666666667));
-	add(entities.deadPony2 (11.375, 155.125));
+	add(entities.skull4(15.8125, 152.791666666667));
+	add(entities.deadPony2(8.9375, 157.75));
 
 	//cruxi
 	//add(entities.cruxi2(93.625, 95.5));
