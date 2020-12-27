@@ -1103,7 +1103,7 @@ export const laserpistol = collectable(n('laserpistol'), sprites.weprang_laser, 
 export const plasmapistol = collectable(n('plasmapistol'), sprites.weprang_plasma, 0, mixPickable(24, 42));
 export const pistol10mm = collectable(n('pistol10mm'), sprites.weprang_10mm, 0, mixPickable(25, 44));
 export const flaregun = collectable(n('flaregun'), sprites.weprang_flaregun, 0, mixPickable(26, 42));
-export const diyscrap = collectable(n('diyscrap'), sprites.weprang_scrap, 0, mixPickable(28, 41));
+export const diyscrap = collectable(n('diyscrap'), sprites.weprang_scrap, 0, mixPickable(24, 45));
 //Enegry weapons
 
 export const alienBlaster = collectable(n('alien-blaster'), sprites.weprang_alienblaster, 0, mixPickable(17, 44));
