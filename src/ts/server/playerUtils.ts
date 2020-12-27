@@ -881,60 +881,63 @@ const giftTypes = [entities.gift2.type];
 export const toys = [
 	// hat
 	{ type: 0, multiplier: 20 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 },
-	{ type: 0, multiplier: 1 }, // pink
+	{ type: 0, multiplier: 15 },
+	{ type: 0, multiplier: 15 },
+	{ type: 0, multiplier: 7 }, // pink
 	// snowpony
-	{ type: 0, multiplier: 20 },
+	{ type: 0, multiplier: 15 },
 	{ type: 0, multiplier: 10 }, // clothes
-	{ type: 0, multiplier: 1 }, // evil
+	{ type: 0, multiplier: 3 }, // evil
 	// gift
-	{ type: 0, multiplier: 20 },
 	{ type: 0, multiplier: 10 },
 	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 1 },
-	{ type: 0, multiplier: 1 }, //stable gift
+	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 5 }, //stable gift
 	// hanging thing
-	{ type: 0, multiplier: 20 }, // bell
-	{ type: 0, multiplier: 10 }, // mistletoe
-	{ type: 0, multiplier: 5 }, // cookie
-	{ type: 0, multiplier: 1 }, // spider
+	{ type: 0, multiplier: 15 }, // bell
+	{ type: 0, multiplier: 15 }, // mistletoe
+	{ type: 0, multiplier: 10 }, // cookie
+	{ type: 0, multiplier: 6 }, // spider
 	// teddy
-	{ type: 0, multiplier: 20 }, // brown
-	{ type: 0, multiplier: 10 }, // brown angel
-	{ type: 0, multiplier: 20 }, // black
-	{ type: 0, multiplier: 10 }, // black angel
-	{ type: 0, multiplier: 5 }, // brown clothes
-	{ type: 0, multiplier: 5 }, // black clothes
-	{ type: 0, multiplier: 1 }, // white santa
+	{ type: 0, multiplier: 12 }, // brown
+	{ type: 0, multiplier: 12 }, // brown angel
+	{ type: 0, multiplier: 12 }, // black
+	{ type: 0, multiplier: 12 }, // black angel
+	{ type: 0, multiplier: 10 }, // brown clothes
+	{ type: 0, multiplier: 10 }, // black clothes
+	{ type: 0, multiplier: 7 }, // white santa
 	// xmas tree
 	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 },
+	{ type: 0, multiplier: 10 },
 	// deer
-	{ type: 0, multiplier: 5 },
-	{ type: 0, multiplier: 1 }, // with clothes
+	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 5 }, // with clothes
 	// candy horns
-	{ type: 0, multiplier: 10 }, // one
-	{ type: 0, multiplier: 2 }, // two
-	{ type: 0, multiplier: 1 }, // two (alt)
+	{ type: 0, multiplier: 15 }, // one
+	{ type: 0, multiplier: 10 }, // two
+	{ type: 0, multiplier: 5 }, // two (alt)
 	// star
-	{ type: 0, multiplier: 5 },
+	{ type: 0, multiplier: 10 },
 	// halo
-	{ type: 0, multiplier: 5 },
+	{ type: 0, multiplier: 10 },
 	//kepler
-	{ type: 0, multiplier: 5 }, //stablekitty
+	{ type: 0, multiplier: 2 }, //stablekitty
 	{ type: 0, multiplier: 1 }, //stablekitty halloween
 	{ type: 0, multiplier: 1 }, //stablekitty xmas
 	// hanging stuff
-	{ type: 0, multiplier: 20 }, //cap
+	{ type: 0, multiplier: 15 }, //cap
 	{ type: 0, multiplier: 10 }, //landmine
 	{ type: 0, multiplier: 10 }, //grenade
 	{ type: 0, multiplier: 1 }, //raven
 ];
+//rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
+//super rare (1-2): all 3 keplers, raven
 
 toys.forEach((toy, i) => toy.type = i + 1);
 
 const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
+
 
 const CHUNK_SIZE = 31;
 function convertToNewFormat(value: number[] | number | undefined): number[] {
