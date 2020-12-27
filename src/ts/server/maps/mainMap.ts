@@ -2772,7 +2772,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lightsourceCrate1(46.65625, 54.75));
 	add(entities.lightsourceCrate2(45.875, 53.75));
 	add(entities.powergenerator1(45.375, 54.334));
-	add(entities.skeleton1(45.71875, 54.792));
+	add(entities.skeleton1(44.375, 54.75));
 
 	addEntities(entities.pine3(72.78, 64.13, 0));
 

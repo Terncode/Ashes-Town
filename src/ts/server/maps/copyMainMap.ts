@@ -457,7 +457,14 @@ addNPCRobot(52, 30);
 
 add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
 add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+
 add(createSign(56.5, 20, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
+add(entities.chemlightBlue(53.75, 21));
+add(entities.chemlightBlue(58.75, 26));
+add(entities.chemlightGreen(53.75, 26));
+add(entities.chemlightGreen(58.75, 21));
+
+
 add(entities.flare1 (46, 22.25));
 
 add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
@@ -535,17 +542,6 @@ add(entities.ammobox1brown (94.6875, 61));
 add(entities.ammobox1green (96.125, 61));
 
 add(entities.barrelburied2 (96.125, 67));
-
-
-if (world.featureFlags.test) {
-	add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
-	add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
-	//add(entities.flower3Pickable(60, 60)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
-	add(entities.apple(61, 61)).interact = (_, { pony }) => holdItem(pony, entities.apple.type);
-	add(entities.appleGreen2(61.3, 61.4)).interact = (_, { pony }) => holdItem(pony, entities.appleGreen2.type);
-	add(entities.orange(60.3, 61.2)).interact = (_, { pony }) => holdItem(pony, entities.orange.type);
-	add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
-}
 
 if (DEVELOPMENT) {
 
@@ -956,7 +952,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 		add(entities.triggerHouseDoor(51.71875, 65.75)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior1');
 		add(createSignWithText(54, 67.5, '[Enterable building]', 'Walk through the door', entities.sign));
-		add(createSignWithText(35.28125, 80.375, '[text]', 'Possible Stable rebranding', entities.sign));
 		add(entities.chemlightBlue(54.5, 67.5));
 		add(entities.chemlightGreen(53.3125, 66.75));
 		add(entities.chemlightBlue(53.15625, 67.75));
@@ -1258,7 +1253,7 @@ add(entities.terminal2wall(61, 39));
 	};
 	addDogDark(27, 55);
 
-	add(entities.kuler(19, 59));
+	add(entities.kuler(115, 54));
 
 	tent1brownshort(19, 15, world, map);
 
@@ -1435,7 +1430,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	add(entities.pipebomb (41, 70)).interact = give(entities.pipebomb.type);
 
-	add(entities.stablelamp(45.25, 80));
+	add(entities.stablelamp(39, 80));
 
 	add(entities.pistol9mm(99, 48)).interact = give(entities.pistol9mm.type);
 	add(entities.smg9mm(100, 48)).interact = give(entities.smg9mm.type);
@@ -1706,7 +1701,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.metalsheet1(m2 + m3 * 5, m1));
 	add(entities.metalsheetB(m2 + m3 * 6, m1));
 
-	const cw1 = 32;
+	const cw1 = 39;
 	const cw2 = 2.125;
 	add(entities.concretewallHstart(cw1, 97));
 	add(entities.concretewallH(cw1, 97));
@@ -1717,17 +1712,17 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.concretewallH(cw1 + cw2 * 5, 97));
 	add(entities.concretewallHend(cw1 + cw2 * 5, 97));
 
-	add(entities.graffitiA4(40, 97));
-	add(entities.graffitiA5(37, 97));
-	add(entities.graffitiA6(39, 97));
-	add(entities.graffitiA7(43, 97));
+	add(entities.graffitiA4(47, 97));
+	add(entities.graffitiA5(44, 97));
+	add(entities.graffitiA6(46, 97));
+	add(entities.graffitiA7(50, 97));
 
 	const cwv1 = 97;
 	const cwv2 = 1.416;
-	add(entities.concretewallV(32, cwv1));
-	add(entities.concretewallV(32, cwv1 - cwv2));
-	add(entities.concretewallV(32, cwv1 - cwv2 * 2));
-	add(entities.concretewallV(32, cwv1 - cwv2 * 3));
+	add(entities.concretewallV(cw1, cwv1));
+	add(entities.concretewallV(cw1, cwv1 - cwv2));
+	add(entities.concretewallV(cw1, cwv1 - cwv2 * 2));
+	add(entities.concretewallV(cw1, cwv1 - cwv2 * 3));
 
 	addEntities(entities.tree4(171.18, 100.04, 1));
 	addEntities(entities.tree7(175.18, 100.04, 1));
@@ -1781,16 +1776,16 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.chems (39, 70));
 
 	//caveeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-	caveElevator(40, 80, true, world, map);
+	caveElevator(43, 80, true, world, map);
 	caveElevator(48, 80, false, world, map);
 
 	antennae(73, 21, false, false, world, map);
 	antennae(75, 21, true, false, world, map);
 	antennae(77, 21, false, true, world, map);
 
-	add(entities.target1(33, 75));
-	add(entities.target2(35, 75));
-	add(entities.target3(37, 75));
+	add(entities.target1(125, 48));
+	add(entities.target2(126, 48));
+	add(entities.target3(127, 48));
 	add(entities.movecart(33, 78));
 	add(entities.movecart(37, 78));
 	add(entities.movecartBlood(37, 78));
@@ -1855,9 +1850,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	add(entities.towerlamp(95.59375, 51.084));
 
-	const grv1 = 55;
-	const grv2 = 55;
-	const	 grv3 = 2;
+	const grv1 = 117;
+	const grv2 = 75.75;
+	const grv3 = 2;
 	add(entities.tombstone1(grv1 + grv3 * 0, grv2));
 	add(entities.tombstone2(grv1 + grv3 * 1, grv2));
 	add(entities.tombstone3(grv1 + grv3 * 2, grv2));
@@ -1878,11 +1873,11 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		add(entities.cartBody(x, y));
 		add(entities.cartBodyBack(x, y - 0.625));
 	}
-	addCart(27, 65);
-	add(entities.cartCover1(27, 65));
-	add(entities.cartBodyBuried(22, 66));
-	add(entities.cartWheel(22.875, 66.125));
-	add(entities.deadGoo(23, 63));
+	addCart(114.75, 48);
+	add(entities.cartCover1(114, 48));
+	add(entities.cartBodyBuried(111, 48));
+	add(entities.cartWheel(112, 48.25));
+	add(entities.deadGoo(110, 47.5));
 
 	add(entities.barrel(54.000, 9.000));
 	add(entities.barrelburied1(54.000, 12.000));
