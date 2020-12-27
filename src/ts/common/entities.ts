@@ -4506,14 +4506,14 @@ export const manholeLight = registerMix(n('manholeLight'),
 	mixFlags(EntityFlags.OnOff));
 
 //beds
-export const bedLeft = doodad(n('bed-left'), sprites.bed_1left, 38, 10, 0);
-export const bedRight = doodad(n('bed-right'), sprites.bed_1right, 38, 10, 0);
-export const bedUp = doodad(n('bed-up'), sprites.bed_1up, 18, 10, 0);
-export const bedDown = doodad(n('bed-down'), sprites.bed_1down, 18, 10, 0);
-export const bed2Left	 = doodad(n('bed2Left'), sprites.bed_2left, 32, 10, 0);
-export const bed2Right	 = doodad(n('bed2Right'), sprites.bed_2right, 32, 10, 0);
-export const bed2Up = doodad(n('bed2Up'), sprites.bed_2up, 17, 18, 0, mixColliderRect(-22, -4, 45, 8));
-export const bed2Down = doodad(n('bed2Down'), sprites.bed_2down, 17, 8, 0, mixColliderRect(-22, 40, 45, 19));
+export const bedLeft = doodad(n('bed-left'), sprites.bed_1left, 38, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bedRight = doodad(n('bed-right'), sprites.bed_1right, 38, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bedUp = doodad(n('bed-up'), sprites.bed_1up, 18, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bedDown = doodad(n('bed-down'), sprites.bed_1down, 18, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bed2Left	 = doodad(n('bed2Left'), sprites.bed_2left, 32, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bed2Right	 = doodad(n('bed2Right'), sprites.bed_2right, 32, 10, 0, mixFlags(EntityFlags.BobbingWater));
+export const bed2Up = doodad(n('bed2Up'), sprites.bed_2up, 17, 18, 0, mixColliderRect(-22, -4, 45, 8), mixFlags(EntityFlags.BobbingWater));
+export const bed2Down = doodad(n('bed2Down'), sprites.bed_2down, 17, 8, 0, mixColliderRect(-22, 40, 45, 19), mixFlags(EntityFlags.BobbingWater));
 
 //hospital stuff
 export const hospitalbedRight = doodad(n('hospitalbed-right'), sprites.bed_hospital1, 38, 12, 0,
