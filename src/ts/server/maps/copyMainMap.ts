@@ -1331,15 +1331,15 @@ add(entities.terminal2wall(61, 39));
 	add(entities.woodpikes(55.28125, 33));
 	add(entities.woodpikes(58.5625, 33));
 
-const wewew3 = 61;
-	add(entities.window1(56 + wewew3, 75));
-	add(entities.window2a(58 + wewew3, 75));
-	add(entities.window3a(60 + wewew3, 75));
-	add(entities.window4a(62 + wewew3, 75));
-	add(entities.window5a(64 + wewew3, 75));
-	add(entities.window6a(66 + wewew3, 75));
-	add(entities.window7a(68 + wewew3, 75));
-	add(entities.window8broken(70 + wewew3, 75));
+const wewew3 = 56;
+	add(entities.window1(56 + wewew3, 74));
+	add(entities.window2a(58 + wewew3, 74));
+	add(entities.window3a(60 + wewew3, 74));
+	add(entities.window4a(62 + wewew3, 74));
+	add(entities.window5a(64 + wewew3, 74));
+	add(entities.window6a(66 + wewew3, 74));
+	add(entities.window7a(68 + wewew3, 74));
+	add(entities.window8broken(70 + wewew3, 74));
 
 	add(entities.benchtableTable(108, 70));
 	add(entities.benchtableTableSmaller(108, 72));
@@ -1487,13 +1487,13 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			s: [toHarbor, toPineForest],
 		}));
 
-		addEntities(createDirectionSign(54.38, 39.29, {
+/*		addEntities(createDirectionSign(54.38, 39.29, {
 			r: 1,
 			n: [toSpawn],
 			e: [toMines, toBridge, toLake],
 			s: [toTownCenter, toHarbor],
 		}));
-
+*/
 		addEntities(createDirectionSign(99.00, 40.15, {
 			n: [toMountains],
 			w: [toSpawn, toMines, toHarbor],
