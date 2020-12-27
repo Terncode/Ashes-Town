@@ -54,10 +54,17 @@ const dogBoop: Dialogue[] = [
 ];
 const overmareDialogue: Dialogue[] = [
 	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
-	//{ message: 'Have a happy Halloween!', type: MessageType.NPC },
-	{ message: 'Have a nice Hearths Warming Eve!', type: MessageType.NPC },
 	{ message: 'Hello there, welcome to Stable 49!', type: MessageType.NPC },
 	{ message: 'Check our Help page to see all available commands!', type: MessageType.NPC }
+];
+
+const overmareDialogueChristmas: Dialogue[] = [
+	...overmareDialogue,
+	{ message: 'Have a nice Hearths Warming Eve!', type: MessageType.NPC },
+];
+const overmareDialogueHalloween: Dialogue[] = [
+	...overmareDialogue,
+	{ message: 'Have a happy Halloween!', type: MessageType.NPC },
 ];
 
 const overmareBoop: Dialogue[] = [
@@ -91,6 +98,14 @@ export const overmareDialogueFull: DialogueDesc = {
 	boop: overmareBoop,
 	minTime: 12,
 	maxTime: 16,
+};
+export const overmareDialogueFullChristmas: DialogueDesc = {
+	...overmareDialogueFull,
+	dialogs: overmareDialogueChristmas,
+};
+export const overmareDialogueFullHalloween: DialogueDesc = {
+	...overmareDialogueFull,
+	dialogs: overmareDialogueHalloween,
 };
 
 interface DialogHandler {

@@ -18,7 +18,7 @@ import { teleportTo } from '../playerUtils';
 import * as ctrl from '../controllers';
 import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
-import { overmareDialogueFull, createRandomDialogue } from '../dialogues';
+import { overmareDialogueFull, createRandomDialogue, overmareDialogueFullChristmas, overmareDialogueFullHalloween } from '../dialogues';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -68,10 +68,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
 			let blinkDelay = 5;
-			const dialogues = createRandomDialogue({
-				...overmareDialogueFull,
-				entity,
-			});
+			const dialogues = createRandomDialogue({...overmareDialogueFullHalloween, entity});
 
 			entity.boopX = 0.25;
 
@@ -96,7 +93,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		const addOvermare = (x: number, y: number) => {
 			const entity = add(entities.npcOvermare(x, y) as NPC);
 			setEntityName(entity, 'Overmare');
-			entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+			if (isChristmas) {
+				entity.encryptedInfoSafe = encryptInfo('IA308/SEyWzxs9C3kMD/AAD///9AVXazwWqSkpLkKmTtqsi2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUEzRErBgDRDOCAQjigFZVYnABwhBQeJgBoDzMu8wq7wK3cCt3ACsA=');
+			} else {
+				entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+			}
 			entity.options = { npc : true };
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
@@ -105,10 +106,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 			entity.boopX = 0.25;
 
-			const dialogues = createRandomDialogue({
-				...overmareDialogueFull,
-				entity,
-			});
+			const dialogues = createRandomDialogue(isChristmas ? {...overmareDialogueFullChristmas, entity} : {...overmareDialogueFull, entity});
 
 			entity.serverUpdate = delta => {
 				blinkDelay -= delta;
