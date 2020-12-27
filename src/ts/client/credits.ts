@@ -255,6 +255,11 @@ export const ARTISTS: Contributors[] = [
 				title: 'Past team member',
 				links: ['https://twitter.com/makebazebra']
 			},
+			{
+				name: 'Ketsu',
+				title: 'Water dispenser glass idea',
+				links: ['https://vk.com/id243435522']
+			},
 		],
 	},
 ];
