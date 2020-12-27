@@ -927,7 +927,11 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			holdItem(client.pony, getEntityType(message));
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
-			const type = clamp(parseInt(message, 10) || 0, 0, toys.length);
+			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
+			if (type > toys.length) {
+				return saySystem(client, 'This toy doesn\'t exit');
+			}
+
 			const collectedToys = client.account.state && client.account.state.toys;
 			if (type === 0) {
 				updateEntityOptions(client.pony, { extra: true, toy: 0 });
