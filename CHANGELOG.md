@@ -20,6 +20,7 @@
 - Improved gryphon beak expressions
 - Improved eating chicken
 - Improved the names of some songs
+- Adjusted toy odds
 - Updated the contributors list
 - Updated the help page commands list
 - Fixed not being able to eat cookies using interaction hotkey
