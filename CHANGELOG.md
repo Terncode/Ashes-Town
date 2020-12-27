@@ -22,7 +22,7 @@
 - Improved the names of some songs
 - Adjusted toy odds
 - Updated the contributors list
-- Updated the help page commands list
+- Updated the Help page commands list
 - Fixed not being able to eat cookies using interaction hotkey
 - Fixed buried barrel colors
 - Fixed not being able to walk on beds floating in water
