@@ -445,7 +445,7 @@ mixDrawSeasonal({
 	autumn: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 1 },
 	winter: { sprite: sprites.window_6, dx: 21, dy: 53, palette: 2 },
 }),
-	mixLightSprite(sprites.light_window7, 0xffffd2ff, 13, 52),
+	mixLightSprite(sprites.light_window6, 0xffffd2ff, 13, 52),
 	mixOrder(1));
 
 export const picture1 = doodad(n('picture-1'), sprites.picture_1, 15, 54, 0);
@@ -2914,7 +2914,7 @@ export const npcTraderWinter = doodad(n('npcTraderWinter'), sprites.npc_traderWi
 
 export const npcTrader2Winter = doodad(n('npcTrader2Winter'), sprites.npc_trader2Winter, -19, 24, 0, mixOrder(1));
 
-export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 103, 0, mixOrder(2));
+export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 101, 0, mixOrder(2));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 
@@ -7172,6 +7172,9 @@ export const bloodchipper = doodad(n('bloodchipper'), sprites.bloodfloor_huge, 0
 export const pinexmas = doodad(n('pinexmas'), sprites.xmastree, 68, 179, 0, mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7), mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
 export const pinexmasstump = doodad(n('pinexmasstump'), sprites.xmastreestump, 17, 5, 0);
 
+
+
+export const testmap = doodad(n('testmap'), sprites.testlands_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 	//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
 	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

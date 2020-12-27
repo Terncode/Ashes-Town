@@ -358,15 +358,25 @@ add(entities.saloontablesquare(96.28125, 69.125));
 function CHEATER(_: any, client: IClient) {
 	if (client.account.state) {
 		let count = 0;
-		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) + 1));
+		updateAccountState(client.account, state => state.caps = count = Math.max(0, toInt(state.caps) + 100));
 		saySystem(client, `${count} 🍀`);
 	}
 }
-
+function CHEATER2(_: any, client: IClient) {
+	if (client.account.state) {
+		let count = 0;
+		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) + 100));
+		saySystem(client, `${count} 🎁`);
+	}
+}
 const addCHEATER = (x: number, y: number) => {
-	add(createSign(x, y, 'MONEY MACHINE GO BRRRRRRRRRR', CHEATER, entities.signDonate));
+	add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.signDonate));
 };
-addCHEATER(45, 27);
+const addCHEATER2 = (x: number, y: number) => {
+	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
+};
+addCHEATER(61.5, 22.5);
+addCHEATER2(61.5, 24.5);
 
 const tradesign = (x: number, y: number) => {
 	add(createSign(x, y, 'Trader', tradeInteract, entities.signDonate));
@@ -447,7 +457,7 @@ addNPCRobot(52, 30);
 
 add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
 add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
-add(createSign(48, 22, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
+add(createSign(56.5, 20, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
 add(entities.flare1 (46, 22.25));
 
 add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
@@ -503,8 +513,8 @@ tent2green(99, 68, world, map);
 tent2blue(104, 68, world, map);
 tent2brown(109, 68, world, map);
 
-add(entities.woodenfencediagonal1 (56, 20));
-add(entities.woodenfencediagonal2 (58, 20));
+add(entities.woodenfencediagonal1 (46, 13));
+add(entities.woodenfencediagonal2 (48, 13));
 
 add(entities.mrebox (93, 58)).interact = give(entities.mre1.type);
 

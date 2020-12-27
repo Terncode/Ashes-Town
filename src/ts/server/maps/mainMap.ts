@@ -1894,10 +1894,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.graffitiShop(52.125, 20.375));
 
 	if (BETA) {
-		add(entities.chemlightYellow (59.6875, 19));
-		add(entities.chemlightRed (62, 19.75));
-		add(entities.chemlightBlue (60.59375, 20.625));
-		add(createSign(61, 20, 'Map for testing', (_, client) => goToMap(world, client, 'secondmap'), entities.signDebug));
+		add(entities.collider3x1nofly(55.625, 27));
+		add(entities.collider2x1nofly(57.8125, 27));
+		caveElevator(56.34375, 26, false, world, map);
+		add(entities.testmap(57.6875, 30));
+		add(entities.ladderInteractible(57.59375, 29.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
 	}
 
 	//towers
