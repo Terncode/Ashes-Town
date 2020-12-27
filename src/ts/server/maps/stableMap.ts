@@ -125,15 +125,18 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			};
 		};
 		addOvermare(30.125, 31);
-		if (isChristmas) {
+		if (isChristmas || isNewYears) {
 			add(entities.npcOvermareChristmasHat(30.125, 31));
 		}
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.stablexmastree2(36.3125, 39.375));
-		add(entities.stablexmastreestump(36.34375, 39.25));
-		add(entities.giftPilePine(36.25, 40.25));
+		const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
+		setEntityName(boxOfXmas, 'Box of holiday weapons!');
+
+		add(entities.stablexmastree2(36.3125, 38.375));
+		add(entities.stablexmastreestump(36.34375, 38.25));
+		add(entities.giftPilePine(36.25, 39.25));
 	}
 
 	if (isNewYears) {
@@ -389,18 +392,18 @@ addStableDoor(37.5, 35);
 
 	add(entities.posterHardworkTall(22, 34.041666666666664));
 	add(entities.posterholderwork(22, 34.041666666666664));
-	add(entities.trashbin2b(29.625, 35.625));
+	add(entities.trashbin2b(40.46875, 35.625));
 
-	const boxOfGuns = add(entities.boxGuns(40, 37));
+	const boxOfGuns = add(entities.boxGuns(33.25, 44.5));
 		setEntityName(boxOfGuns, 'Box of guns!');
 
-	const boxOfMelee = add(entities.boxMelee(40, 38.5));
+	const boxOfMelee = add(entities.boxMelee(34.75, 44.5));
 		setEntityName(boxOfMelee, 'Box of melee weapons!');
 
-	const boxOfExplosives = add(entities.boxExplosives(40, 40));
+	const boxOfExplosives = add(entities.boxExplosives(36.25, 44.5));
 		setEntityName(boxOfExplosives, 'Box of explosives!');
 
-	const boxOfMisc = add(entities.boxMisc(40, 41.5));
+	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
 		setEntityName(boxOfMisc, 'Box of items!');
 
 	add(entities.neon1 (30.5, 28.125));
