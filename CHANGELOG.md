@@ -1,7 +1,7 @@
 #### v1.18.2
 - Fixed gift inventory not updating when trading
-- Fixed previously added mouth held guns not being switchable via the action button
-- Removed random water dispenser from the void in the second floor of the stable
+- Fixed previously added mouth held gun not being switchable via the action button
+- Fixed various map errors
 
 #### v1.18.1
 - Happy Hearth's Warming!
