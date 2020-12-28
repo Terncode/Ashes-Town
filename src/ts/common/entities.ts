@@ -1610,11 +1610,11 @@ const wireSprite2 = sprites.wires_utility2_shadow.shadow;
 const wireSprite3 = sprites.wires_utility_down_shadow.shadow;
 
 export const utilitywireshadow1 = registerMix(n('utilitywireshadow1'),
-	mixDrawShadow(sprites.wires_utility1_shadow, Math.floor(wireSprite1.w / 2), wireSprite1.h, CLOUD_SHADOW_COLOR),
+	mixDrawShadow(sprites.wires_utility1_shadow, Math.floor(wireSprite1.w / 2), wireSprite1.h - 1, CLOUD_SHADOW_COLOR),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
 export const utilitywireshadow2 = registerMix(n('utilitywireshadow2'),
-	mixDrawShadow(sprites.wires_utility2_shadow, Math.floor(wireSprite2.w / 2), wireSprite2.h, CLOUD_SHADOW_COLOR),
+	mixDrawShadow(sprites.wires_utility2_shadow, Math.floor(wireSprite2.w / 2), -18, CLOUD_SHADOW_COLOR),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
 export const utilitywireshadow3 = registerMix(n('utilitywireshadow3'),
