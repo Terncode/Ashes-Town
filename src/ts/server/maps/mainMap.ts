@@ -273,7 +273,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(68, 45));
 		add(entities.leaves3(61.20, 71));
 		add(entities.leaves3(40.4375, 47.125));
-		add(entities.leaves3(86, 47));
+		add(entities.leaves3(86, 47.25));
 		add(entities.leaves4(83, 64));
 		add(entities.leaves4(88, 58));
 		add(entities.leaves4(71, 47));
@@ -2884,8 +2884,6 @@ export function createMainMap(world: World): ServerMap {
 	//add(entities.bomb1(93, 135.8));
 	add(entities.bomb1(152.75, 38.9));
 
-	add(entities.bomb1(152.75, 38.9));
-
 	//skulls
 	add(entities.skullBuried1(64.47, 137.5));
 	add(entities.skull6(51.18, 135.5));
@@ -2994,7 +2992,7 @@ const addCampfireHam = (x: number, y: number) => {
 		const wY = 0.25;
 
 		add(entities.utilitywire1(x + wX, y + wY));
-		add(entities.utilitywireshadow1(x + wX + 0.1, y + wY + 0.6));
+		add(entities.utilitywireshadow1(x + wX, y + wY + 0.5));
 	};
 
 	const utilityPoleWire2 = (x: number, y: number) => {
@@ -3002,7 +3000,7 @@ const addCampfireHam = (x: number, y: number) => {
 		const wY = 0.25;
 
 		add(entities.utilitywire2(x + wX, y + wY));
-		add(entities.utilitywireshadow2(x + wX, y + wY + 0.342));
+		add(entities.utilitywireshadow2(x + wX, y + wY - 0.625));
 	};
 
 	add(entities.polebroken(37, 45));
@@ -3027,7 +3025,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.utilitypole(157, 45));
 
 	add(entities.utilitypole(127, 15));
-	add(entities.utilitywire3(129.96875, 14.667));
+	add(entities.utilitywire3(129.96875, 14.96));
 	add(entities.utilitypole(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
 	add(entities.utilitywireshadow3(126.1875, 44.792));
@@ -3324,7 +3322,7 @@ const addCampfireHam = (x: number, y: number) => {
 	addEntities(entities.tree4(97, 88, 0));
 	addEntities(entities.tree4(83, 96, 0));
 	addEntities(entities.tree4(84, 91, 1));
-	addEntities(entities.tree5(86, 46, 0));
+	addEntities(entities.tree5(86, 46.25, 0));
 	addEntities(entities.tree5(84, 55, 1));
 	addEntities(entities.tree5(63, 71.60, 1));
 	addEntities(entities.tree5(45, 76, 0));
