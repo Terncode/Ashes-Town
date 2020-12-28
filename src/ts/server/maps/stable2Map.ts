@@ -957,7 +957,7 @@ const addStableDoor = (x: number, y: number) => {
 		return kuler;
 	}
 
-	add(kuler(30.97, 49.63));
+	//add(kuler(30.97, 49.63));
 	add(kuler(46.375, 17.625));
 	add(kuler(19, 10.625));
 
