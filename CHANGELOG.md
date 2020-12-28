@@ -1,3 +1,8 @@
+#### v1.18.2
+- Fixed gift inventory not updating when trading
+- Fixed previously added mouth held gun not being switchable via the action button
+- Fixed various map errors
+
 #### v1.18.1
 - Happy Hearth's Warming!
 - Added gifts to collect
