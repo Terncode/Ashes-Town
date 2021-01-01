@@ -362,8 +362,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	addEntities(entities.tree5(20.15625, 24.5, 1));
 
-	add(entities.treeStump1(13.90625, 34.5));
-
 	//add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
 
 	// topleft
@@ -462,7 +460,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.treeStump1(36.688, 16));
 	add(entities.treeStump1(21.063, 50.917));
 	add(entities.treeStump2(26.563, 33.750));
-	add(entities.treeStump2(14.219, 34.792));
+	add(entities.treeStump2(14, 34.625));
 	add(entities.treeStump2(43.6875, 24.5));
 
 	add(entities.waterRock1(9.906, 39.083));

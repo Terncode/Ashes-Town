@@ -1168,7 +1168,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addanimatedskeleton(159.1, 120.2);
 
 	} else {
-		//halloween replacer qqqqq
 		add(entities.deadPony(42, 5.63));
 		add(entities.deadPony(159.1, 120.2));
 		add(entities.deadPony(146.72, 153.25));
@@ -3025,7 +3024,8 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.utilitypole(157, 45));
 
 	add(entities.utilitypole(127, 15));
-	add(entities.utilitywire3(129.96875, 14.96));
+	add(entities.utilitywireHouse(127.75, 15.584));
+	add(entities.utilitywireHouse2(127.78125, 14.459));
 	add(entities.utilitypole(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
 	add(entities.utilitywireshadow3(126.1875, 44.792));
@@ -3120,6 +3120,8 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.polebase(42, 71));
 	add(entities.polemega(42, 71));
+	add(entities.polemegashadow(41.46875, 70.5));
+
 	add(entities.polelamp(42, 71));
 
 	//guardpost
@@ -5295,6 +5297,9 @@ const addCampfireHam = (x: number, y: number) => {
 			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
+
+		map.controllers.push(add(entities.polelampshadow(41.8125, 70.792) => isDayTime(world.time)));
+
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));
