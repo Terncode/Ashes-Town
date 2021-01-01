@@ -108,11 +108,17 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (!this.selected) return false;
 		return this.selected.have;
 	}
+	get isSellPriceZero() {
+		return this.selected && this.selected.sellPrice <= 0 ? true : false;
+	}
+	get isBuyPriceZero() {
+		return this.selected && this.selected.buyPrice <= 0 ? true : false;
+	}
 	get buyClass() {
-		return this.canBuy ? 'btn-can-trade' : 'btn-cannot-trade';
+		return this.canBuy && !this.isBuyPriceZero ? 'btn-can-trade' : 'btn-cannot-trade';
 	}
 	get sellClass() {
-		return this.canSell ? 'btn-can-trade' : 'btn-cannot-trade';
+		return this.canSell && !this.isSellPriceZero ? 'btn-can-trade' : 'btn-cannot-trade';
 	}
 	selectFirstAvailableTrade() {
 		for (const trade of this.tradeItemsData.tradeItems) {

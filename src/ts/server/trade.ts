@@ -28,8 +28,8 @@ export const tradeItems: number[] = [];
 // know what you are doing because it will how counters are updated.
 export const TRADE_ITEMS: Readonly<ServerTradeItems> = {
 	// Shop NPC
-	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 5, sellPrice: 2, counterType: 'confetti', entityType: entities.confettiGun.type, emoji: '🎉' },
-	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 25, sellPrice: 10, counterType: 'gifts', entityType: entities.gift2.type, emoji: '🎁' },
+	confettiGun: { id: 'confetti-gun', name: '🎉 Confetti Gun', buyPrice: 1, sellPrice: 0, counterType: 'confetti', entityType: entities.confettiGun.type, emoji: '🎉' },
+	gift: { id: 'gift-2', name: '🎁 Gift', buyPrice: 5, sellPrice: 0, counterType: 'gifts', entityType: entities.gift2.type, emoji: '🎁' },
 	mintals: { id: 'candy1', name: '🍬 Mint-Als', buyPrice: 15, sellPrice: 1, counterType: 'mintals', entityType: entities.candy1.type, emoji: '🍬' },
 
 	// Bar NPC
@@ -82,6 +82,15 @@ export function trade(itemId: string, client: IClient, sell: boolean) {
 	if (!item) {
 		throw new Error(`Trade item was not found (${itemId})`);
 	}
+	if (sell && item.sellPrice <= 0) {
+		saySystem(client, `They are not accepting any trades for ${item.emoji} right now`);
+		return { caps: getStateCounter(account, 'caps') };
+	}
+	if (!sell && item.buyPrice <= 0) {
+		saySystem(client, `They don't have any ${item.emoji} right now`);
+		return { caps: getStateCounter(account, 'caps') };
+	}
+
 	const emoji = item.emoji ? `${item.emoji} ` : '';
 
 	let traded = sell ? reverseTradeItem(account, item) : tradeItem(account, item);

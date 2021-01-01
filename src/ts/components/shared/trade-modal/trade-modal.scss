@@ -4,7 +4,12 @@
 }
 
 .btn-cannot-trade{
-    color: lightgray;
     background: #1e211e;
     cursor: not-allowed;
+    border: 1px solid #4e594f;
+    color: #868785;
+    &:disabled{
+        border: 1px solid #868785;
+        color: #868785;
+    }
 }
