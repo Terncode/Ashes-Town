@@ -53,7 +53,8 @@ export function updateAccountCounter(accountId: string, counter: keyof AccountCo
 
 export async function updateCounter(server: ServerConfig, accountId: string, name: string, value: number, executor: IAccount) {
 	const account = await findAccount(accountId);
-	const state = account && account.state && account.state.caps ? account.state.caps : 0
+	const counterName = name as keyof AccountState;
+	const state = account && account.state && account.state[counterName] ? account.state[counterName] : 0;
 	await updateAccount(accountId, { [`state.${name}`]: value });
 	await accountChanged(accountId);
 	create(server, accountId, undefined, undefined).warn(`${executor.name} set ${name} counter from ${state} to ${value}`);

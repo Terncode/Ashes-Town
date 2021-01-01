@@ -49,7 +49,7 @@ function tradeInteract(_: any, client: IClient) {
 		{ tradeItems:
 			[
 			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-		/*	{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },*/
+			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
 			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
 			],
 			caps: getStateCounter(client.account, 'caps'),
@@ -5260,7 +5260,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Christmas));
+		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
