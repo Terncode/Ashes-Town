@@ -1,3 +1,11 @@
+#### v1.18.3
+- The changelog pop-up now properly shows all updates within a major version
+- Improved main map
+- Improved the campfire collider
+- Fixed various map errors
+- Fixed presents not spawning during New Years event
+- Fixed the Overmare having an incorrect hat for their icon
+
 #### v1.18.2
 - Fixed gift inventory not updating when trading
 - Fixed previously added mouth held gun not being switchable via the action button
