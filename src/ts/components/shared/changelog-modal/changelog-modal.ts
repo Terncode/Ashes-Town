@@ -1,9 +1,13 @@
 import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
 import { CHANGELOG } from '../../../generated/changelog';
 import { StorageService } from '../../services/storageService';
-import { version } from '../../../client/data';
 import { getUrl } from '../../../client/rev';
+import { SECOND } from '../../../common/constants';
 
+interface ChangeLog {
+	version: string;
+	changes: string[];
+}
 
 @Component({
 	selector: 'changelog-modal',
@@ -12,11 +16,23 @@ import { getUrl } from '../../../client/rev';
 export class ChangelogModal implements OnInit, OnDestroy {
 	@Output() notify = new EventEmitter();
 	@Output() close = new EventEmitter();
-	readonly version = version;
-	readonly changelog = CHANGELOG;
+	version = CHANGELOG[0].version;
+	changelogs: ChangeLog[] = [];
 	@ViewChild('image', { static: true }) image!: ElementRef<HTMLDivElement>;
 	constructor(private storageService: StorageService) {}
 	ngOnInit() {
+		const v = this.version.split('.');
+		const versionSeek = `${v[0]}.${v[1]}`;
+		this.changelogs = CHANGELOG.filter(c => c.version.includes(versionSeek)) as ChangeLog[];
+
+		//Fix changelog being automatically scrolled at the bottom
+		setTimeout(() => {
+			const modal = document.querySelector('modal-container');
+			if (modal) {
+				modal.scroll(0, 0);
+			}
+		}, SECOND);
+
 		try {
 			const gif = getUrl('images/update.gif');
 			const png = getUrl('images/update.png');
@@ -32,10 +48,6 @@ export class ChangelogModal implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.notify.emit();
 	}
-	get lastChangelog() {
-		return this.changelog[0];
-	}
-
 	continue() {
 		this.close.emit();
 		this.storageService.setItem('lastChangelog', CHANGELOG[0].version);

@@ -1,6 +1,6 @@
 .modal-header
 	h4#labelled-by-16.modal-title.d-flex.w-100 
-		| Welcome to v{{version}}!
+		| Welcome to {{version}}!
 		div.flex-grow-1
 		button.close((click)="continue()" aria-label="Close")
 			span.pr-sm-2(aria-hidden="true")
@@ -15,10 +15,10 @@
 	p Here is the list of changes:
 	ul
 
-	div
-		h4 {{lastChangelog.version}}
+	div(*ngFor="let c of changelogs")
+		h4 {{c.version}}
 		ul
-			li(*ngFor="let c of lastChangelog.changes" [innerHTML]="c")
+			li(*ngFor="let change of c.changes" [innerHTML]="change")
 
 	p.mb-0((click)="continue()") See the #[a(routerLink="/about" fragment="changelog") about page] for the full changelog.
 
