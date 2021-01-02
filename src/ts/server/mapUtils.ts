@@ -796,7 +796,6 @@ export function cycleEntity(description: {
 			if (updateController) {
 				updateController.addEntity(addedEntity);
 			}
-			console.log("replaced")
 		}
 	};
 	addedEntity.serverUpdate = serverUpdate;
