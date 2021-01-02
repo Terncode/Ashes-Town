@@ -745,7 +745,7 @@ export const jukeboxOn = registerMix(n('jukebox-on'),
 //campfire
 const campfireCollider = mixColliderRounded(-16, -1, 32, 22, 2, false);
 const campfireDX = 16;
-const campfireDY = 13;
+const campfireDY = 18;
 const campfireSprites = sprites.campfirefire;
 const campfireAnimOff = [0];
 const campfireAnimOn = campfireSprites.frames.map((_, i) => i).slice(1);
