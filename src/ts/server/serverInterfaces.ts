@@ -2,7 +2,7 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod
 } from '../common/interfaces';
 import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
@@ -360,4 +360,10 @@ export interface ObjectLimits {
 	supporter1: number;
 	supporter2: number;
 	supporter3: number;
+}
+
+export interface CreateEntityDescription {
+	entity: CreateEntityMethod;
+	x: number;
+	y: number;
 }

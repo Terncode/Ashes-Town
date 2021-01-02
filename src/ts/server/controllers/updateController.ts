@@ -1,3 +1,4 @@
+import { pushUniq, removeItem } from '../../common/utils';
 import { Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { timingStart, timingEnd } from '../timing';
 
@@ -24,5 +25,11 @@ export class UpdateController implements Controller {
 		}
 
 		timingEnd();
+	}
+	removeEntity(entity: ServerEntity) {
+		removeItem(this.updatables, entity);
+	}
+	addEntity(entity: ServerEntity) {
+		pushUniq(this.updatables, entity);
 	}
 }

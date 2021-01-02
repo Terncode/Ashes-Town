@@ -1,4 +1,4 @@
-import { ServerEntity, ServerMap, IClient, NPC } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
 import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
@@ -22,6 +22,7 @@ import { encryptInfo } from './characterUtils';
 import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 import { rect } from '../common/rect';
 import { bartenderDialogueFull, createRandomDialogue } from './dialogues';
+import { UpdateController } from './controllers';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -758,4 +759,45 @@ export function removeSeasonalObjects(world: World, map: ServerMap) {
 	for (const entity of remove) {
 		world.removeEntity(entity, map);
 	}
+}
+
+export function cycleEntity(description: {
+	entity: CreateEntityDescription,
+	otherEntity: CreateEntityDescription,
+	}, world: World, map: ServerMap, check: (delta: number, time: number) => boolean) {
+
+
+	if (description.entity.entity.type === description.otherEntity.entity.type) {
+		if (DEVELOPMENT) {
+			console.error('Cannot cycle between entity of the same type');
+		}
+		world.addEntity(description.entity.entity(description.entity.x, description.entity.y), map);
+		return;
+	}
+	const getCurrentEntity = (delta: number) => {
+		return check(delta, world.time) ? description.entity : description.otherEntity;
+	};
+
+	const entity = getCurrentEntity(0);
+	let updateController: UpdateController;
+	let addedEntity = world.addEntity(entity.entity(entity.x, entity.y), map);
+	const serverUpdate = (delta: number) => {
+		let target = getCurrentEntity(delta);
+		if (target.entity.type !== addedEntity.type) {
+			if (!updateController) {
+				updateController = world.controllers.find(e => e instanceof UpdateController) as UpdateController;
+			}
+			if (updateController) {
+				updateController.removeEntity(addedEntity);
+			}
+			world.removeEntity(addedEntity, map);
+			addedEntity = world.addEntity(target.entity(target.x, target.y), map);
+			addedEntity.serverUpdate = serverUpdate;
+			if (updateController) {
+				updateController.addEntity(addedEntity);
+			}
+			console.log("replaced")
+		}
+	};
+	addedEntity.serverUpdate = serverUpdate;
 }

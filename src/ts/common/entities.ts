@@ -207,6 +207,8 @@ export const pony = registerMix(n('pony'),
 export const npc = registerMix(n('npc'),
 	mixFlags(EntityFlags.Interactive));
 
+export const dummy = registerMix(n('dummy'));
+
 // triggers
 
 export const triggerDoor = registerMix(n('trigger-door'),
@@ -1588,10 +1590,13 @@ export const polemegashadow = registerMix(n('polemegashadow'), mixDrawShadow(spr
 export const polelampshadow = registerMix(n('polelampshadow'), mixDrawShadow(sprites.utility_lampshadow, 0, -8, CLOUD_SHADOW_COLOR), mixLightSprite(sprites.lampshadow_light, 0xffffffff, 0, -8), mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.OnOff));
 //aaaa
 export const polelamp = registerMix(n('polelamp'),
+	mixDraw(sprites.utility_lamp, 7, 100, 0), mixOrder(1));
+
+export const polelamplit = registerMix(n('polelamplit'),
 	mixDraw(sprites.utility_lamp, 7, 100, 0),
 	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 100),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
-	mixFlags(EntityFlags.OnOff), mixOrder(1));
+	mixOrder(1));
 
 export const polebroken = registerMix(n('polebroken'),
 mixDrawSeasonal({

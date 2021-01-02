@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, checkBasket, pickEgg, pickCap, createRadroach, removeSeasonalObjects } from '../mapUtils';
+	pickCandy, checkBasket, pickEgg, pickCap, createRadroach, removeSeasonalObjects, cycleEntity } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createBoxOfLanterns
@@ -3120,9 +3120,44 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.polebase(42, 71));
 	add(entities.polemega(42, 71));
-	add(entities.polemegashadow(41.46875, 70.5));
 
-	add(entities.polelamp(42, 71));
+	cycleEntity({
+		entity: {
+			entity: entities.polelamplit,
+			x: 42,
+			y: 71,
+		},
+		otherEntity: {
+			entity: entities.polelamp,
+			x: 42,
+			y: 71,
+		}
+	}, world, map, (_delta, time) => isNightTime(time));
+
+	cycleEntity({
+		entity: {
+			entity: entities.dummy,
+			x: 41.8125,
+			y: 70.792,
+		},
+		otherEntity: {
+			entity: entities.polelampshadow,
+			x: 41.8125,
+			y: 70.792,
+		}
+	}, world, map, (_delta, time) => isNightTime(time));
+	cycleEntity({
+		entity: {
+			entity: entities.dummy,
+			x: 41.46875,
+			y: 70.5,
+		},
+		otherEntity: {
+			entity: entities.polemegashadow,
+			x: 41.46875,
+			y: 70.5,
+		}
+	}, world, map, (_delta, time) => isNightTime(time));
 
 	//guardpost
 	add(entities.guardpost1(98.21875, 5.75));
@@ -5298,7 +5333,6 @@ const addCampfireHam = (x: number, y: number) => {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
 
-		map.controllers.push(add(entities.polelampshadow(41.8125, 70.792) => isDayTime(world.time)));
 
 
 	if (BETA) {
