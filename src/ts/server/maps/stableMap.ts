@@ -93,7 +93,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		const addOvermare = (x: number, y: number) => {
 			const entity = add(entities.npcOvermare(x, y) as NPC);
 			setEntityName(entity, 'Overmare');
-			if (isChristmas) {
+			if (isChristmas || isNewYears) {
 				entity.encryptedInfoSafe = encryptInfo('IA308/SEyWzxs9C3kMD/////AABAVXazwWqSkpLkKmTtqsi2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUEzRErBgDRDOCAQjhgFZmUnABwhBQeJgBoDzMu8wq7wK3cCt3ACsA=');
 			} else {
 				entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
