@@ -9,6 +9,7 @@
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
     "lint": "tslint -c tslint.json src/ts/**/*.ts",
     "dev": "gulp dev",
+    "dev-m": "gulp dev --max_old_space_size=8192",
     "dev-sprites": "gulp dev --sprites",
     "sw-generate": "workbox generateSW workbox-config.js",
     "sw-uglify": "uglifyjs build/sw.js -o build/sw.min.js",
@@ -47,7 +48,9 @@
     "check-cms": "node src/scripts/experiments/checkCms.js",
     "update-angular": "npm update @angular/common @angular/compiler @angular/core @angular/forms @angular/platform-browser @angular/platform-browser-dynamic @angular/router @angular/animations @angular/compiler-cli @angular/platform-server @angular/cdk --save",
     "latest-angular": "npm i @angular/common@latest @angular/compiler@latest @angular/core@latest @angular/forms@latest @angular/platform-browser@latest @angular/platform-browser-dynamic@latest @angular/router@latest @angular/animations@latest @angular/compiler-cli@latest @angular/platform-server@latest @angular/cdk@latest --save",
-    "update-fontawesome": "npm update @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-solid-svg-icons @fortawesome/angular-fontawesome --save"
+    "update-fontawesome": "npm update @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-solid-svg-icons @fortawesome/angular-fontawesome --save",
+    "lazy": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev\"",
+    "lazy-m": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev-m\""
   },
   "devDependencies": {},
   "dependencies": {
@@ -119,6 +122,7 @@
     "chalk": "^2.4.2",
     "clusterws-uws": "^0.4.6",
     "color-convert": "^2.0.1",
+    "concurrently": "^5.3.0",
     "connect-mongo": "^3.0.0",
     "cookie-parser": "^1.4.4",
     "core-js": "^3.2.1",
