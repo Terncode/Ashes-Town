@@ -14,6 +14,8 @@ div(*ngIf="open || !canClose")
 					fa-icon([icon]="searchIcon" [fixedWidth]="true" size="lg")
 			button.btn.btn-sm.btn-default.ml-1((click)="openLog()" title="Open log in plain text format")
 				fa-icon([icon]="fileIcon" [fixedWidth]="true" size="lg")
+			button.btn.btn-sm.btn-default.ml-1((click)="openLogs()" title="Open logs in plain text format")
+				fa-icon([icon]="fileIcon" [fixedWidth]="true" inverse="true" size="lg")
 			button.btn.btn-sm.ml-1(
 				[(ngModel)]="autoRefresh" btnCheckbox [btnHighlight]="autoRefresh" title="Auto-refresh every 10 seconds")
 				fa-icon.mr-1([icon]="syncIcon" [fixedWidth]="true" size="lg")

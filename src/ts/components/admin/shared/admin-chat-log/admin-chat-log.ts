@@ -5,8 +5,9 @@ import { Account } from '../../../../common/adminInterfaces';
 import { ChatDate, createChatDate, replaceSwears } from '../../../../common/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
-import { includes } from '../../../../common/utils';
+import { clamp, includes } from '../../../../common/utils';
 
+let fetchingLog = false;
 @Component({
 	selector: 'admin-chat-log',
 	templateUrl: 'admin-chat-log.pug',
@@ -17,6 +18,7 @@ export class AdminChatLog implements OnDestroy {
 	readonly spinnerIcon = faSpinner;
 	readonly syncIcon = faSync;
 	readonly fileIcon = faFileAlt;
+	readonly filesIcon = faFileAlt;
 	readonly closeIcon = faTimes;
 	readonly chevronLeftIcon = faChevronLeft;
 	readonly chevronRightIcon = faChevronRight;
@@ -122,6 +124,61 @@ export class AdminChatLog implements OnDestroy {
 	}
 	openLog() {
 		showTextInNewTab(`${this.date ? this.date.label : 'none'}\n\n${(this.chatRaw || '').replace(/\t/g, ' ')}`);
+	}
+	async openLogs() {
+		if (fetchingLog) {
+			return;
+		}
+		const MAX_DAYS = 364;
+		const DATE_FORMAT = 'MMMM Do YYYY';
+		const range = prompt(`How many days? (max ${MAX_DAYS}). Fetching large data can take a bit of time.`);
+		if (!range) {
+			return this.openLog();
+		}
+		const number = parseInt(range, 10);
+		if (isNaN(number)) {
+			return this.openLog();
+		}
+		const clampedNumber = clamp(number, 1, MAX_DAYS);
+		const date = this.date ? moment(this.date.label, DATE_FORMAT).toDate() : new Date();
+		let log = '';
+
+		const temp = document.title;
+		fetchingLog = true;
+		let accounts: string[] =  [];
+		if (this.account) {
+			accounts = [this.account._id, ...this.accounts.map(a => a._id)];
+		}
+
+		try {
+			for (let i = clampedNumber; i >= 0; i--) {
+				document.title = `${Math.round(100 - ((i / clampedNumber) * 100))}%`;
+				const targetDate = new Date(date);
+				targetDate.setDate(targetDate.getDate() - i);
+				const stringDate = moment(targetDate).format(DATE_FORMAT);
+				const isoDate = moment(targetDate).toISOString();
+				log += `${stringDate}\n\n`;
+				let result = { raw: ''};
+				if (this.account) {
+					result = await this.model.accountsFormattedChat(accounts, isoDate);
+				} else if (this.search) {
+					result = await this.model.searchFormattedChat(this.search, isoDate);
+				}
+				log += `${result.raw || 'No messages'}\n\n`;
+			}
+		} catch (error) {
+			console.error(error);
+			alert('Something went wrong!');
+		}
+		fetchingLog = false;
+		document.title = temp;
+		const text = (log || 'none').replace(/\t/g, ' ');
+		try { // Browser can prevent opening new tab if the text is too large in that case we output in console
+			showTextInNewTab(text);
+		} catch (error) {
+			alert('Unable to open in new tab! Data is available in console!');
+			console.log(text);
+		}
 	}
 	onDateChange() {
 		const date = new Date(this.datePicker);
