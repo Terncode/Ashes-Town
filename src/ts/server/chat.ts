@@ -19,6 +19,7 @@ import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
+import { getLocalizedString } from '../common/localization';
 
 function isLaugh(message: string): boolean {
 	return /(^| )(ha(ha)+|he(he)+|ja(ja)+|ха(ха)+|lol|rofl)$/i.test(message);
@@ -290,6 +291,8 @@ export function sayToEveryone(
 		isMutedOrShadowed(client) ||
 		client.accountSettings.ignorePublicChat
 	) {
+		saySystem(client, getLocalizedString(allChatsDisabledMessage, client));
+		saySystem(client, getLocalizedString(publicChatDisabledMessage, client));
 		sayTo(client, client.pony, message, type);
 	} else {
 		sayToAll(client.pony, message, censoredMessage, type, settings);
@@ -301,8 +304,10 @@ export function sayToOthers(
 ) {
 	if (isWhisper(type)) {
 		sayWhisper(client, message, message, type, target, settings);
+			saySystem(client, getLocalizedString(allChatsDisabledMessage, client));
 	} else if (isPartyMessage(type)) {
 		sayToParty(client, message, type);
+			saySystem(client, getLocalizedString(publicChatDisabledMessage, client));
 	} else {
 		sayToEveryone(client, message, message, type, settings);
 	}

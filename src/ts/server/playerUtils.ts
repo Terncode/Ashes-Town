@@ -41,7 +41,7 @@ import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
 import { WallController } from './controllers/wallController';
-import { getLocalizedString } from '../client/clientUtils';
+import { getLocalizedString, Language } from '../common/localization';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -100,6 +100,7 @@ export function createClient(
 	client.ip = origin && origin.ip || '';
 	client.country = origin && origin.country || '??';
 	client.userAgent = client.originalRequest && client.originalRequest.headers['user-agent'];
+	client.language = parseLanguage(client.originalRequest);
 
 	client.isMobile = isMobileUserAgent(client.userAgent);
 	client.accountId = account._id.toString();
@@ -1292,7 +1293,7 @@ export function increaseDrunk(client: IClient, level?: number) {
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
-			sayTo(client, client.pony, getLocalizedString(client, notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, getLocalizedString(notFeelingGood, client), MessageType.Thinking);
 		}
 	}
 
@@ -1421,7 +1422,7 @@ export function addMintAltEffect(client: IClient) {
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
-			sayTo(client, client.pony, getLocalizedString(client, notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, getLocalizedString(notFeelingGood, client), MessageType.Thinking);
 		}
 		mintAls = MAX_MINT_ALS_LEVEL;
 	}
@@ -1866,4 +1867,23 @@ export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = 
 		reason: leaveReasonString,
 		time: instant ? 1 : 5,
 	};
+}
+
+interface AcceptLanguageHeaders {
+	headers: {
+		'accept-language'?: string;
+	};
+}
+
+export function parseLanguage(req?: AcceptLanguageHeaders): Language | undefined {
+	if (!req || !req.headers['accept-language'] || typeof req.headers['accept-language'] !== 'string') {
+		return undefined;
+	}
+	const raw = req.headers['accept-language']; // eg: en-US,en;q=0.5
+	if (!raw) {
+		return undefined;
+	}
+	const lang = (raw.split(',')[0] || '');
+	const iso = lang.split('-')[0];
+	return { iso: iso.toUpperCase() , lang };
 }

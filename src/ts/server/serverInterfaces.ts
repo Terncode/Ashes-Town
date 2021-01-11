@@ -8,6 +8,7 @@ import { IAccount, ICharacter, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
+import { Language } from '../common/localization';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -165,6 +166,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// origin info
 	ip: string;
 	country: string;
+	language?: Language;
 	userAgent?: string;
 
 	// browser info
