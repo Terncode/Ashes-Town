@@ -39,7 +39,7 @@ export class PonyBox {
 	isFriend = isFriend;
 	isNpc = isNpc;
 	removingFriend = false;
-	moneyCount = 1
+	moneyCount = 1;
 	private dateNow = Date.now();
 	private lastCheck = false;
 	sendingMoney = false;
@@ -144,7 +144,7 @@ export class PonyBox {
 		}
 	}
 	incrementDecrementMoney(value: number) {
-		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER; 
+		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER;
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {
@@ -158,7 +158,7 @@ export class PonyBox {
 		if (ponyId) {
 			this.game.send(server => {
 				server.playerAction(ponyId, PlayerAction.TransferMoney, this.moneyCount);
-			})
+			});
 		}
 	}
 }
