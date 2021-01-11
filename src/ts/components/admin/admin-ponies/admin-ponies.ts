@@ -62,6 +62,7 @@ export class AdminPonies implements OnInit {
 		if (this.model.connected) {
 			this.fetchPonies(false);
 		}
+		query.orderBy = '-lastUsed';
 	}
 	refresh() {
 		this.fetchPonies(false);
