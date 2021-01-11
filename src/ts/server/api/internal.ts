@@ -47,6 +47,7 @@ function toAccountStatus(client: IClient | undefined, server: ServerConfig): Acc
 		y: Math.round(client.pony.y),
 		userAgent: client.userAgent,
 		incognito: client.incognito,
+		language: client.language,
 		duration: formatDuration(Date.now() - client.connectedTime),
 	} : { online: false };
 }

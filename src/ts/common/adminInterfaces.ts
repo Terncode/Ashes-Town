@@ -1,6 +1,7 @@
 import {
 	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription
 } from './interfaces';
+import { Language } from './localization';
 
 export const ITEM_LIMIT = 1000;
 
@@ -511,6 +512,7 @@ export interface AccountStatus {
 	x?: number;
 	y?: number;
 	userAgent?: string;
+	language?: Language;
 	duration?: string;
 }
 

@@ -2,6 +2,7 @@ import { Component, OnInit, Input, OnChanges } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { Account, AccountStatus as IAccountStatus } from '../../../../common/adminInterfaces';
 import { faUserSecret } from '../../../../client/icons';
+import { Language } from '../../../../common/localization';
 
 @Component({
 	selector: 'account-status',
@@ -24,5 +25,8 @@ export class AccountStatus implements OnInit, OnChanges {
 	refresh() {
 		this.model.getAccountStatus(this.account._id)
 			.then(status => this.status = status);
+	}
+	getLang(lang?: Language) {
+		return lang ? `[${lang.lang}]` : '';
 	}
 }
