@@ -1,1 +1,14 @@
 // @import 'partials/variables';
+
+
+.date-picker {
+	position: relative;
+}
+
+input[type="date"] {
+	&::-webkit-calendar-picker-indicator { 
+		border: 1px solid #4eb626;
+		background-color: #4eb626;
+		border-radius: 2px;
+	}
+}

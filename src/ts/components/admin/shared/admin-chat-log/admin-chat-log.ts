@@ -2,7 +2,7 @@ import { Component, Input, OnDestroy, ElementRef } from '@angular/core';
 import * as moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
 import { Account } from '../../../../common/adminInterfaces';
-import { ChatDate, createChatDate, createDateRange, replaceSwears } from '../../../../common/adminUtils';
+import { ChatDate, createChatDate, replaceSwears } from '../../../../common/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
 import { includes } from '../../../../common/utils';
@@ -20,18 +20,20 @@ export class AdminChatLog implements OnDestroy {
 	readonly closeIcon = faTimes;
 	readonly chevronLeftIcon = faChevronLeft;
 	readonly chevronRightIcon = faChevronRight;
+	readonly datePickerTogglerShown = false;
 	@Input() canClose = true;
 	accounts: Account[] = [];
 	search?: string;
 	open = false;
 	today: ChatDate = createChatDate(moment());
-	dates: ChatDate[] = [/*{ value: 'all', label: 'All' },*/ ...createDateRange(new Date(), 14)];
-	date?: ChatDate;
+	date?: ChatDate = createChatDate(moment());
+	datePicker = '2021-01-11';
 	chatRaw?: string;
 	loading = false;
 	private _account?: Account;
 	private refreshInterval?: any;
 	constructor(private model: AdminModel, private element: ElementRef) {
+		this.parseDate(new Date());
 	}
 	get autoRefresh() {
 		return !!this.refreshInterval;
@@ -84,6 +86,7 @@ export class AdminChatLog implements OnDestroy {
 	}
 	showDate(date: ChatDate) {
 		this.date = date;
+		this.parseDate(new Date(date.value));
 		this.refresh();
 	}
 	prev() {
@@ -93,7 +96,7 @@ export class AdminChatLog implements OnDestroy {
 		this.switchDate(1);
 	}
 	all() {
-		this.date = this.dates[0];
+		this.date = createChatDate(moment());
 		this.refresh();
 	}
 	close() {
@@ -119,6 +122,11 @@ export class AdminChatLog implements OnDestroy {
 	}
 	openLog() {
 		showTextInNewTab(`${this.date ? this.date.label : 'none'}\n\n${(this.chatRaw || '').replace(/\t/g, ' ')}`);
+	}
+	onDateChange() {
+		const date = new Date(this.datePicker);
+		const chatDate = createChatDate(moment(date));
+		this.showDate(chatDate);
 	}
 	private handleChat(promise: Promise<{ raw: string; html: HTMLElement[]; }>) {
 		this.loading = true;
@@ -175,6 +183,9 @@ export class AdminChatLog implements OnDestroy {
 		} else {
 			this.nodesToProcess = undefined;
 		}
+	}
+	private parseDate(date: Date) {
+		this.datePicker = moment(date).format('YYYY-MM-DD');
 	}
 	private nodesToProcess?: HTMLElement[];
 	private atNode = 0;

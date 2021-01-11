@@ -26,10 +26,7 @@ div(*ngIf="open || !canClose")
 			.btn-group.btn-group-sm.dropup.ml-1(dropdown)
 				button.btn.btn-sm.btn-default((click)="showDate(today)")
 					| Load todays chat
-				button.btn.btn-default.dropdown-toggle(dropdownToggle)
-				.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-					a.dropdown-item(*ngFor="let d of dates" (click)="showDate(d)")
-						| {{d.label}}
+				input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
 			button.btn.btn-sm.btn-default.ml-1(*ngIf="canClose" (click)="close()")
 				fa-icon([icon]="closeIcon" [fixedWidth]="true")
 	.mb-1(*ngIf="accounts.length")
