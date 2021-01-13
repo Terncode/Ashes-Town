@@ -96,3 +96,26 @@
 .ml-ban {
 	margin-left: 2px;	
 }
+
+.alert-expire {
+	width: 100%;
+	overflow-x: auto;
+
+	&::-webkit-scrollbar {
+		height: 6px;
+	}
+  
+  	&::-webkit-scrollbar-track {
+		background: transparent; 
+  	}
+   
+  	&::-webkit-scrollbar-thumb {
+		background: #65d639; 
+  	}
+  
+  	&::-webkit-scrollbar-thumb:hover {
+		background: #6be03d; 
+	  }
+	  scrollbar-color: #6be03d transparent;
+	  scrollbar-width: thin;
+}

@@ -37,8 +37,17 @@
 		background: $dev;
 	}
 
+	&.tag-admin {
+		background: $admin;
+	}
+	
 	&.tag-mod {
 		background: $mod;
+	}
+
+	&.tag-op {
+		background: $op;
+		color: #3b2f1a;
 	}
 
 	&.tag-sup1 {

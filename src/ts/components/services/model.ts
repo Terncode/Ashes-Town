@@ -6,11 +6,11 @@ import { Subject } from 'rxjs';
 import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
-	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer
+	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
 import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate } from '../../common/utils';
-import { isMod, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
+import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
 } from '../../common/errors';
@@ -35,17 +35,23 @@ export interface Friend extends FriendData {
 	actualName: string;
 }
 
+interface ModStatus {
+	mod: RoleState;
+	check: any;
+	editor: EntitiesEditorInfo;
+}
+
 const LIMIT_ERROR = 'Request limit reached, please wait';
 const noneSite: SocialSiteInfo = { id: '', name: 'none', url: '', icon: '', color: '#222' };
 const modStatus = {
-	mod: false,
+	mod: RoleState.None,
 	check: {} as any,
 	editor: {
 		names: [],
 		typeToName: [],
 		nameToTypes: [],
 	} as EntitiesEditorInfo,
-};
+} as ModStatus;
 
 function compareStrings(a: string | undefined, b: string | undefined) {
 	return (a || '').localeCompare(b || '');
@@ -190,7 +196,7 @@ export class Model {
 				this.errorReporter.configureUser({ id: account.id, username: account.name });
 
 				try {
-					modStatus.mod = isMod(account);
+					modStatus.mod = getModState(account);
 					modStatus.check = account.check;
 					modStatus.editor = account.editor || modStatus.editor;
 				} catch { }
@@ -265,7 +271,7 @@ export class Model {
 	get supporterInviteLimit() {
 		return this.account ? getSupporterInviteLimit(this.account) : 0;
 	}
-	get isMod() {
+	get mod() {
 		return modStatus.mod;
 	}
 	get modCheck() {

@@ -52,8 +52,8 @@ export class PonyBox {
 	get ignoredOrHidden() {
 		return this.pony && (isIgnored(this.pony) || isHidden(this.pony));
 	}
-	get isMod() {
-		return this.model.isMod;
+	get mod() {
+		return this.model.mod;
 	}
 	get canInviteToParty() {
 		return this.pony && (!this.game.party || (isPartyLeader(this.game) && !isPonyInParty(this.game.party, this.pony, true)));

@@ -43,7 +43,7 @@ code {
 	padding: 4px 6px;
 }
 
-.badge-dev, .badge-mod {
+.badge-dev, .badge-mod, .badge-op, .badge-admin {
 	text-transform: uppercase;
 }
 
@@ -59,8 +59,16 @@ code {
 	@include badge-variant($dev);
 }
 
+.badge-admin {
+	@include badge-variant($admin);
+}
+
 .badge-mod {
 	@include badge-variant($mod);
+}
+
+.badge-op {
+	@include badge-variant($op);
 }
 
 .badge-forbidden {
@@ -376,11 +384,5 @@ tabset.fixed-height {
 .popover.bottom {
 	.arrow::after {
 		border-bottom-color: $default;
-	}
-}
-.popover-content {
-	textarea {
-		border-bottom-color: $default !important;
-		color: #00fa00 !important;
 	}
 }

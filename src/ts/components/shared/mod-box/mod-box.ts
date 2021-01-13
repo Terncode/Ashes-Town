@@ -1,10 +1,12 @@
-import { Component, Input, OnDestroy } from '@angular/core';
-import { ModAction, Pony } from '../../../common/interfaces';
-import { TIMEOUTS } from '../../../common/constants';
+import { Component, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
+import { ModAction, Pony, RoleState } from '../../../common/interfaces';
+import { TIMEOUTS, ALERT_EXPIRES } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink } from '../../../client/icons';
+import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots } from '../../../client/icons';
 import { StorageService } from '../../../components/services/storageService';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import * as moment from 'moment';
 
 const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
 const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
@@ -15,17 +17,30 @@ const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult
 	styleUrls: ['mod-box.scss'],
 })
 export class ModBox implements OnDestroy {
+	private alertModalRef?: BsModalRef;
+	@ViewChild('alertModal', { static: true }) alertModal!: TemplateRef<any>;
 	readonly flagIcon = faFlag;
 	readonly noteIcon = faStickyNote;
 	readonly muteIcon = faMicrophoneSlash;
 	readonly hideIcon = faEyeSlash;
 	readonly moreIcon = faUserCog;
 	readonly linkIcon = faLink;
+	readonly alertIcon = faCommentDots;
 	readonly dangerIcon = faExclamationCircle;
 	readonly timeouts = TIMEOUTS;
+	readonly alertExpires = ALERT_EXPIRES;
+	alertExpiresSelected = ALERT_EXPIRES[2];
+	alertMessage = '';
+	reportMessage: string | undefined = undefined;
+	actionReason = new Map<string, string>();
 	@Input() pony!: Pony;
 	isNoteOpen = false;
-	constructor(private model: Model, private game: PonyTownGame, private storage: StorageService) {}
+	constructor(
+		private model: Model,
+		private game: PonyTownGame,
+		private storage: StorageService,
+		private modalService: BsModalService
+		) { }
 	get ageLabel() {
 		return ageLabels[this.modInfo && this.modInfo.age || 0];
 	}
@@ -39,7 +54,19 @@ export class ModBox implements OnDestroy {
 		return this.modInfo && this.modInfo.account;
 	}
 	get country() {
-		return this.modInfo && this.modInfo.country;
+		const country = this.modInfo && this.modInfo.country;
+		if (!country) {
+			if (this.hasModPermission) {
+				return '[??]';
+			} else {
+				return '';
+			}
+		}
+		return `[${country}]`;
+	}
+	get lang() {
+		const lang = this.modInfo && this.modInfo.language;
+		return lang ? `[${lang}]` : '';
 	}
 	get mute() {
 		return this.modInfo && this.modInfo.mute;
@@ -85,20 +112,105 @@ export class ModBox implements OnDestroy {
 	className(value: string) {
 		return value ? (value === 'perma' ? 'btn-danger' : 'btn-warning') : 'btn-default';
 	}
+	openReportInput(event: MouseEvent) {
+		event.stopPropagation();
+		if (this.reportMessage === undefined) {
+			this.reportMessage = '';
+		}
+	}
 	report() {
-		this.modAction(ModAction.Report);
+		if (this.reportMessage) {
+			this.modAction(ModAction.Report, 0, this.reportMessage);
+			this.reportMessage = undefined;
+			this.game.select(undefined);
+		}
 	}
 	setMute(value: number) {
 		this.modAction(ModAction.Mute, value);
 	}
 	setShadow(value: number) {
-		this.modAction(ModAction.Shadow, value);
+		if (this.hasModPermission) {
+			this.modAction(ModAction.Shadow, value);
+		}
 	}
 	blur() {
+		if (!this.hasModPermission) {
+			this.isNoteOpen = false;
+			return;
+		}
 		this.game.send(server => server.setNote(this.pony.id, this.modInfo && this.modInfo.note || ''));
 		this.isNoteOpen = false;
 	}
-	modAction(type: ModAction, param = 0) {
-		return this.game.send(server => server.otherAction(this.pony.id, type, param));
+	modActionButton(action: ModAction, param = 0) {
+		const act = this.check.actions.find((a: {action: ModAction}) => a.action === action);
+		const reason = this.getModActionReason(act.name);
+		this.modAction(act.action, param, reason);
+		this.actionReason.delete(act.name);
+		this.game.select(undefined);
+	}
+	modAction(type: ModAction, param: number = 0, reason: string = '') {
+		return this.game.send(server => server.otherAction(this.pony.id, type, param, reason));
+	}
+	get hasModPermission() {
+		return this.game.mod >= RoleState.Mod;
+	}
+	getModActionReason(action: string) {
+		return this.actionReason.get(action);
+	}
+	setModActionReason(action: string, reason: string) {
+		this.actionReason.set(action, reason);
+	}
+	actionInputUpdate(action: string, event: KeyboardEvent) {
+		const input = event.target as HTMLInputElement;
+		if (!input)
+			return;
+		this.setModActionReason(action, input.value);
+	}
+	setModActionInput(action: string) {
+		if (!this.actionReason.has(action)) {
+			this.actionReason.set(action, '');
+		}
+	}
+	removeAlert() {
+		this.game.send(server => server.setAlert(this.pony.id, '', 0));
+		this.cancelAlert();
+	}
+	get alert() {
+		const alert = this.modInfo && this.modInfo.alert;
+		return (alert && new Date(alert.expires).getTime() > Date.now()) ? alert : undefined;
+	}
+	setAlert() {
+		if (!this.modInfo)
+			return;
+		if (!this.modInfo.alert) {
+			this.modInfo.alert = {
+				expires: new Date().toISOString(),
+				message: '',
+			};
+		}
+
+		this.alertMessage = this.alertMessageRaw;
+		this.alertModalRef = this.modalService.show(this.alertModal, { ignoreBackdropClick: true });
+	}
+	cancelAlert() {
+		this.alertModalRef && this.alertModalRef.hide();
+		this.alertModalRef = undefined;
+	}
+	confirmAlert() {
+		if (!this.alertMessage) {
+			this.cancelAlert();
+			return;
+		}
+		this.game.send(server => server.setAlert(this.pony.id, this.alertMessage, this.alertExpiresSelected.length));
+		this.cancelAlert();
+	}
+	get alertTimeMessage() {
+		return moment(this.alertMessageExpires).fromNow(true).replace('seconds', 'secs') || '';
+	}
+	get alertMessageRaw() {
+		return (this.modInfo && this.modInfo.alert && this.modInfo.alert.message) || '';
+	}
+	get alertMessageExpires() {
+		return (this.modInfo && this.modInfo.alert && this.modInfo.alert.expires) || '';
 	}
 }

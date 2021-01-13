@@ -42,14 +42,26 @@ function getBanInfo(value: number | undefined): string | undefined {
 	return isActive(value) ? (value === -1 ? 'perma' : moment(value).fromNow(true)) : undefined;
 }
 
-export function getModInfo({ accountId, account, country }: IClient, includeId = false): ModInfo {
+export function getModInfo({ accountId, account, country, language }: IClient, includeCountryAndLang = true, includeId = false): ModInfo {
+	let vCountry: string | undefined = undefined;
+	let vLanguage: string | undefined = undefined;
+	if (includeCountryAndLang) {
+		vCountry = country;
+		vLanguage = language ? language.lang : undefined;
+	}
+
 	return {
 		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${accountId}` } : undefined,
 		shadow: getBanInfo(account.shadow),
 		mute: getBanInfo(account.mute),
 		note: account.note,
+		alert: account.alert && {
+			expires: account.alert.expires.toISOString(),
+			message: account.alert.message,
+		},
 		counters: account.counters || {},
-		country,
+		country: vCountry,
+		language: vLanguage,
 		account: `${account.name} [${accountId.substr(-3)}]`,
 	};
 }

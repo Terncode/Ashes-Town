@@ -3,6 +3,7 @@ import { WHITE, SHADOW_COLOR } from './colors';
 import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
 import { AccountState } from './adminInterfaces';
+import { Language } from './localization';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -918,6 +919,11 @@ export interface ModInfo {
 	shadow?: string;
 	account?: string;
 	country?: string;
+	alert?: {
+		expires: string;
+		message: string;
+	};
+	language?: Language['lang'];
 	counters?: AccountCounters;
 }
 
@@ -1466,8 +1472,9 @@ export interface IServerActions {
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
 	leaveParty(): void;
-	otherAction(entityId: number, action: ModAction, param: number): Promise<void>;
+	otherAction(entityId: number, action: ModAction, param: number, reason: string): Promise<void>;
 	setNote(entityId: number, text: string): Promise<void>;
+	setAlert(entityId: number, message: string, expiresIn: number): Promise<void>;
 	saveSettings(settings: AccountSettings): void;
 	changeWayPoints(): Promise<Point[][]>;
 	acceptNotification(id: number): void;
@@ -2209,4 +2216,11 @@ export interface MapLimits {
 	supporter1: number;
 	supporter2: number;
 	supporter3: number;
+}
+
+export enum RoleState {
+	None = 0,
+	Op,
+	Mod,
+	Admin
 }

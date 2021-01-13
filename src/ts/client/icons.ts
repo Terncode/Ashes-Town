@@ -121,6 +121,7 @@ export {
 	faLink,
 	faShoppingBasket,
 	faMoneyBillWave,
+	faCommentDots,
 } from '../generated/fa-icons';
 
 import {

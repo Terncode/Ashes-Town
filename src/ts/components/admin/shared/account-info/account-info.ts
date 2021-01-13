@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
-import { YEAR, DAY, MINUTE, HOUR } from '../../../../common/constants';
+import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
 import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, SupporterFlags, supporterFlags, BannedMuted, DuplicatesInfo
@@ -60,25 +60,6 @@ const predefinedAlerts = [
 	},
 ];
 
-const alertExpires = [
-	{ name: '5m', length: MINUTE },
-	{ name: '10m', length: MINUTE },
-	{ name: '30m', length: MINUTE },
-	{ name: '1h', length: HOUR },
-	{ name: '3h', length: 3 * HOUR },
-	{ name: '5h', length: 5 * HOUR },
-	{ name: '10h', length: 10 * HOUR },
-	{ name: '12h', length: 12 * HOUR },
-	{ name: '1d', length: DAY },
-	{ name: '2d', length: 2 * DAY },
-	{ name: '3d', length: 3 * DAY },
-	{ name: '4d', length: 4 * DAY },
-	{ name: '5d', length: 5 * DAY },
-	{ name: '7d', length: 7 * DAY },
-	{ name: '2w', length: 14 * DAY },
-	{ name: 'Inf', length: 999 * YEAR },
-];
-
 @Component({
 	selector: 'account-info',
 	templateUrl: 'account-info.pug',
@@ -101,8 +82,8 @@ export class AccountInfo implements OnInit, OnChanges {
 	readonly duplicatePermaIcon = faBan;
 	readonly teleportIcon = faMapMarkerAlt;
 	predefinedAlerts = predefinedAlerts;
-	alertExpires = alertExpires;
-	alertExpire = alertExpires[3];
+	alertExpires = ALERT_EXPIRES;
+	alertExpire = ALERT_EXPIRES[3];
 	alertMessage = '';
 	@Input() account!: Account;
 	@Input() extendedAuths = false;

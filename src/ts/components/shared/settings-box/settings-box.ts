@@ -80,11 +80,11 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get ambientVolumeIcon() {
 		return this.ambientVolume === 0 ? faVolumeOff : (this.ambientVolume < 50 ? faVolumeDown : faVolumeUp);
 	}
-	get isMod() {
-		return this.model.isMod;
+	get mod() {
+		return this.model.mod;
 	}
 	get hasInvites() {
-		return this.isMod; // TEMP
+		return this.mod; // TEMP
 	}
 	ngOnInit() {
 		this.game.onClock

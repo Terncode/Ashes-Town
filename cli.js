@@ -288,7 +288,7 @@ async function clearOrphanedIgnores() {
 }
 
 async function toggleRole(give, id, roles) {
-	if (typeof id === 'string' && id.length === 24 && ['superadmin', 'admin', 'mod', 'dev'].indexOf(roles) !== -1) {
+	if (typeof id === 'string' && id.length === 24 && ['superadmin', 'admin', 'mod', 'dev', 'op'].indexOf(roles) !== -1) {
 		if (give) {
 			await db.Account.updateOne({ _id: id }, { $addToSet: { roles } }).exec();
 		} else {

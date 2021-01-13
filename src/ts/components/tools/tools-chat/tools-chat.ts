@@ -5,7 +5,7 @@ import {
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import {
 	GRASS_COLOR, getMessageColor, OUTLINE_COLOR, MOD_COLOR, ADMIN_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR,
-	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR
+	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR, OPERATOR_COLOR
 } from '../../../common/colors';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { MessageType, FontPalettes, Palette } from '../../../common/interfaces';
@@ -79,8 +79,10 @@ export class ToolsChat implements AfterViewInit {
 	names = [
 		{ label: 'Regular name', color: WHITE, font: () => fontPal },
 		{ label: 'Party name', color: PARTY_COLOR, font: () => fontPal },
+		{ label: 'ADMINISTRATOR tag', color: ADMIN_COLOR, font: () => fontSmallPal },
 		{ label: 'MODERATOR tag', color: MOD_COLOR, font: () => fontSmallPal },
 		{ label: 'DEVELOPER tag', color: ADMIN_COLOR, font: () => fontSmallPal },
+		{ label: 'OPERATOR tag', color: OPERATOR_COLOR, font: () => fontSmallPal },
 		{ label: 'SUPPORTER tag', color: SUPPORTER_COLOR, font: () => fontSmallPal },
 		{ label: 'HIDDEN tag', color: ANNOUNCEMENT_COLOR, font: () => fontSmallPal },
 	];
@@ -116,13 +118,13 @@ export class ToolsChat implements AfterViewInit {
 			// ---
 
 			drawOutlinedText(
-				batch, '<SUPPORTER>', fontSmallPal, SUPPORTER_COLOR, OUTLINE_COLOR, 190, 120, { palette: palettes.smallFont.white });
+				batch, '<SUPPORTER>', fontSmallPal, SUPPORTER_COLOR, OUTLINE_COLOR, 190, 150, { palette: palettes.smallFont.white });
 
 			// names
 
-			drawNamePlate(batch, 'Some name 1', 220, 150, DrawNameFlags.None, palettes, 'sup1');
-			drawNamePlate(batch, 'Some name 2', 220, 175, DrawNameFlags.None, palettes, 'sup2');
-			drawNamePlate(batch, 'Some name 3', 220, 200, DrawNameFlags.None, palettes, 'sup3');
+			drawNamePlate(batch, 'Some name 1', 220, 175, DrawNameFlags.None, palettes, 'sup1');
+			drawNamePlate(batch, 'Some name 2', 220, 200, DrawNameFlags.None, palettes, 'sup2');
+			drawNamePlate(batch, 'Some name 3', 220, 225, DrawNameFlags.None, palettes, 'sup3');
 
 			// speech baloons
 
@@ -147,17 +149,17 @@ export class ToolsChat implements AfterViewInit {
 			}
 
 			const palette = mockPaletteManager.addArray(sprites.fontSupporter2Palette);
-			drawText(batch, 'Lorem 🍎 ipsum', fontPal, WHITE, 10, 150, { palette, emojiPalette });
+			drawText(batch, 'Lorem 🍎 ipsum', fontPal, WHITE, 10, 200, { palette, emojiPalette });
 
 			const palette1 = mockPaletteManager.addArray(sprites.fontSupporter1Palette);
-			drawText(batch, '<SUPPÓĄRTER>', fontSmallPal, WHITE, 20, 180, { palette: palette1 });
+			drawText(batch, '<SUPPÓĄRTER>', fontSmallPal, WHITE, 20, 220, { palette: palette1 });
 
 			const palette2 = mockPaletteManager.addArray(sprites.fontSupporter2Palette);
-			drawText(batch, '<SUPPÓĄRTER>', fontSmallPal, WHITE, 20, 195, { palette: palette2 });
+			drawText(batch, '<SUPPÓĄRTER>', fontSmallPal, WHITE, 20, 240, { palette: palette2 });
 
 			let palette3 = mockPaletteManager.add([TRANSPARENT, RED, BLUE, ORANGE, WHITE, PURPLE, BLACK, GREEN, CYAN, YELLOW]);
 			palette3 = mockPaletteManager.addArray(sprites.fontSupporter3Palette);
-			drawText(batch, '<SUPPÓĄ⚧RTER>', fontSmallPal, WHITE, 20, 210, { palette: palette3 });
+			drawText(batch, '<SUPPÓĄ⚧RTER>', fontSmallPal, WHITE, 20, 260, { palette: palette3 });
 		});
 
 		const canvas3 = drawCanvas(500, 400, sprites.paletteSpriteSheet, undefined, batch => {

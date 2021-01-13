@@ -1,14 +1,14 @@
 import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { random } from 'lodash';
-import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY } from '../../../common/constants';
+import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK } from '../../../common/constants';
 import { toPalette, mockPaletteManager, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { PonyTownGame, redrawActionButtons } from '../../../client/game';
 import { fromNow, setFlag, times } from '../../../common/utils';
 import { ChatLog } from '../../shared/chat-log/chat-log';
 import { randomString } from '../../../common/stringUtils';
-import { MessageType, Entity, EntityPlayerState } from '../../../common/interfaces';
+import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { SettingsService } from '../../services/settingsService';
 import { faHome, faStar, faLock, faHeart } from '../../../client/icons';
@@ -41,6 +41,11 @@ const tails = sprites.tails[0]!.slice();
 const labels = ['none', 'Long tail', 'Short tail', 'Short smooth tail', 'Long puffy tail', 'Long wavy tail'];
 tails.forEach((t, i) => t ? t[0].label = labels[i] : undefined);
 const colors = Object.values(colorNames);
+
+interface RoleDesc {
+	id: RoleState;
+	name: string;
+}
 
 @Component({
 	selector: 'tools-ui',
@@ -78,6 +83,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 	animationFrame: any;
 	virtualItems = times(1000, i => ({ value: i, name: `This is item ${i}`, color: colors[i % colors.length] }));
 	virtualItems2 = [{ name: 'An item 0' }];
+	mod = RoleState.None;
 	constructor(
 		private game: PonyTownGame,
 		private zone: NgZone,
@@ -85,6 +91,13 @@ export class ToolsUI implements OnInit, OnDestroy {
 		private modalService: BsModalService,
 		private model: Model,
 	) {
+		const m = () => {
+			return this.mod;
+		};
+		Object.defineProperty(this.game.model, 'mod' , {get() { return m(); }});
+		Object.defineProperty(this.game, 'mod' , {get() { return m(); }});
+		this.selected.modInfo = {};
+
 		this.selected.name = 'Offline Pony';
 		this.selected.site = {
 			id: '',
@@ -92,14 +105,6 @@ export class ToolsUI implements OnInit, OnDestroy {
 			provider: 'twitter',
 			url: 'https://twitter.com/offlinepony',
 		};
-		this.selected.tag = 'dev';
-		this.selected.modInfo = {
-			account: 'offline-pony [abc]',
-			country: 'PL',
-			counters: { swears: 5 },
-			age: 12,
-		};
-
 		game.player = {
 			id: 123,
 			name: 'Player pony',
@@ -240,5 +245,71 @@ export class ToolsUI implements OnInit, OnDestroy {
 	set expressionActionsColor(value) {
 		updateActionColor(colorToCSS(parseColor(value)));
 		this.game.actionsChanged = true;
+	}
+	get roles() {
+		return [
+			{ id: RoleState.None, name: 'None' },
+			{ id: RoleState.Op, name: 'Op' },
+			{ id: RoleState.Mod, name: 'Mod' },
+			{ id: RoleState.Admin, name: 'Admin' },
+		];
+	}
+	get selectedRole() {
+		switch (this.game.mod) {
+			case RoleState.None:
+				return 'None';
+			case RoleState.Op:
+				return 'Op';
+			case RoleState.Mod:
+				return 'Mod';
+			case RoleState.Admin:
+				return 'Admin';
+			default:
+				return 'Unknown';
+		}
+	}
+	toggleAlert() {
+		if (this.selected.modInfo) {
+			if (this.selected.modInfo.alert) {
+				this.selected.modInfo.alert = undefined;
+			} else {
+				this.selected.modInfo.alert = {
+					message: 'test',
+					expires: new Date(Date.now() + WEEK).toISOString(),
+				};
+			}
+		}
+	}
+
+	setRole(value: RoleDesc) {
+		this.mod = value.id;
+		if (this.mod === 0) {
+			this.selected.modInfo = {};
+		} else {
+			const ban = this.model.modCheck.actions.find((a: any) => a.action === ModAction.Ban);
+			ban.includeTimeouts = {
+				perma: true,
+			};
+			this.selected.modInfo = {
+				account: 'offline-pony [abc]',
+				country: 'PL',
+				language: 'pl',
+				counters: { swears: 5 },
+				age: 12,
+			};
+			if (this.mod <= 1) {
+				this.selected.modInfo.country = undefined;
+				this.selected.modInfo.language = undefined;
+				ban.includeTimeouts = {
+					perma: false,
+				};
+			}
+			if (this.mod > 2) {
+				this.selected.modInfo.extra = {
+					button: 'Open in new tab',
+					url: '',
+				};
+			}
+		}
 	}
 }

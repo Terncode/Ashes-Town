@@ -3,7 +3,7 @@ import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, MIN_CHATLOG_RANGE, MA
 import {
 	UpdateAccountData, AccountSettings, AccountData, ModAction, EntitiesEditorInfo, EntityNameTypes
 } from '../../common/interfaces';
-import { isMod } from '../../common/accountUtils';
+import { getModState } from '../../common/accountUtils';
 import { cleanName } from '../../client/clientUtils';
 import { toAccountData, toPonyObject, toSocialSite, toPonyObjectFields, toSocialSiteFields } from '../serverUtils';
 import {
@@ -52,9 +52,25 @@ const entitiesInfo: EntitiesEditorInfo = {
 	names: allEntities,
 };
 
-const actions = [
-	{ name: 'kick', action: ModAction.Kick },
-	{ name: 'ban', action: ModAction.Ban },
+interface ModActions {
+	name: string;
+	action: ModAction;
+	includeTimeouts?: {
+		perma: boolean;
+	};
+}
+
+const actions: ModActions[] = [
+		{
+			name: 'kick',
+			action: ModAction.Kick,
+		},
+		{ 	name: 'ban',
+			action: ModAction.Ban,
+			includeTimeouts: {
+			perma: true,
+		}
+	},
 ];
 
 export const modCheck = { hgf: { bvc: { wer: { ngf: {} } } }, actions };
@@ -156,11 +172,25 @@ export const createGetAccountData =
 			data.sites = auths.map(toSocialSite);
 			data.alert = getAccountAlertMessage(account);
 
-			if (isMod(account)) {
+			const mod = getModState(account);
+			if (mod) {
+				if (mod > 1) {
+					for (let i = 0; i < modCheck.actions.length; i++) {
+						if (modCheck.actions[i].includeTimeouts) {
+							modCheck.actions[i].includeTimeouts!.perma = true;
+						}
+					}
+				} else {
+					for (let i = 0; i < modCheck.actions.length; i++) {
+						if (modCheck.actions[i].includeTimeouts) {
+							modCheck.actions[i].includeTimeouts!.perma = false;
+						}
+					}
+				}
 				data.check = modCheck;
 			}
 
-			if (BETA && isMod(account)) {
+			if (BETA && mod) {
 				data.editor = entitiesInfo;
 			}
 

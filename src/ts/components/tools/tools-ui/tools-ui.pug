@@ -154,6 +154,7 @@ ng-template(#modal)
 								.btn-group.btn-group-sm
 									button.btn([btnHighlight]="isIgnored(selected)" (click)="toggleIgnored(selected)") ignore
 									button.btn([btnHighlight]="selected.modInfo.note" (click)="selected.modInfo.note = selected.modInfo.note ? '' : 'test'") note
+									button.btn([btnHighlight]="selected.modInfo.alert" (click)="toggleAlert()") alert
 									button.btn([btnHighlight]="isHidden(selected)" (click)="toggleHidden(selected)") hide
 									.btn-group.btn-group-sm.dropdown(dropdown)
 										button.btn.btn-default.dropdown-toggle(dropdownToggle) mute
@@ -171,6 +172,10 @@ ng-template(#modal)
 										button.btn.btn-default.dropdown-toggle(dropdownToggle) tag: {{selected.tag || 'none'}}
 										.dropdown-menu(*dropdownMenu)
 											a.dropdown-item(*ngFor="let tag of tags" (click)="selected.tag = tag") {{tag || 'none'}}
+									.btn-group.btn-group-sm.dropdown(dropdown)
+										button.btn.btn-default.dropdown-toggle(dropdownToggle) role: {{selectedRole}}
+										.dropdown-menu(*dropdownMenu)
+											a.dropdown-item(*ngFor="let role of roles" (click)="setRole(role)") {{ (role && role.name) || 'none'}}
 							.form-group
 								custom-checkbox([(checked)]="isFriend") is friend
 

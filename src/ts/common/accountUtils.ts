@@ -2,7 +2,7 @@ import {
 	BASE_CHARACTER_LIMIT, ADDITIONAL_CHARACTERS_SUPPORTER1, ADDITIONAL_CHARACTERS_SUPPORTER2,
 	ADDITIONAL_CHARACTERS_SUPPORTER3, ADDITIONAL_CHARACTERS_PAST_SUPPORTER
 } from './constants';
-import { AccountDataFlags } from './interfaces';
+import { AccountDataFlags, RoleState } from './interfaces';
 import { hasFlag } from './utils';
 
 export interface AccountRoles {
@@ -30,6 +30,18 @@ export function isMod(account: AccountRoles): boolean {
 export function isDev(account: AccountRoles): boolean {
 	return hasRole(account, 'dev');
 }
+
+export function getModState(account: AccountRoles): RoleState {
+	if (hasRole(account, 'admin')) {
+		return RoleState.Admin;
+	} else if (hasRole(account, 'mod')) {
+		return RoleState.Mod;
+	} else if (hasRole(account, 'op')) {
+		return RoleState.Op;
+	}
+	return RoleState.None;
+}
+
 
 export function meetsRequirement(account: AccountSupporter, require: string | undefined): boolean {
 	return !require || hasRole(account, require) || meetsSupporterRequirement(account, require);

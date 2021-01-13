@@ -125,7 +125,7 @@ export class GameService {
 						this.gameLoop.cancel();
 					}
 
-					this.game.startup(socket, this.model.isMod, money || 0);
+					this.game.startup(socket, this.model.mod, money || 0);
 					this.gameLoop = startGameLoop(this.game, e => this.handleGameError(e));
 
 					return this.gameLoop.started

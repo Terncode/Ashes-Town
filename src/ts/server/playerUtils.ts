@@ -21,7 +21,7 @@ import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './ser
 import { CounterService } from './services/counter';
 import { create } from './reporter';
 import { updateAccountState } from './accountUtils';
-import { isMod } from '../common/accountUtils';
+import { getModState } from '../common/accountUtils';
 import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
@@ -112,7 +112,7 @@ export function createClient(
 	client.friendsCRC = undefined;
 	client.accountSettings = { ...account.settings };
 	client.supporterLevel = supporterLevel(account);
-	client.isMod = isMod(account);
+	client.mod = getModState(account);
 
 	client.reporter = reporter;
 	client.account = account;
@@ -227,7 +227,7 @@ export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean
 		}
 	}
 	if (!client.mapUndo) {
-		if ((hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls) || (client.isMod && editor))) {
+		if ((hasFlag(map.flags, MapFlags.EditableEntities) && hasFlag(map.flags, MapFlags.EditableTiles) && hasFlag(map.flags, MapFlags.EditableWalls) || (client.mod && editor))) {
 			client.mapUndo = createMapUndoRedo();
 		}
 	}

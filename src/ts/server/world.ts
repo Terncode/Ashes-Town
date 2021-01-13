@@ -929,7 +929,7 @@ export class World {
 			this.updateClientAccount(client, account);
 
 			for (const c of this.clients) {
-				if (c.isMod && c.selected === client.pony) {
+				if (c.mod && c.selected === client.pony) {
 					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client) } });
 				}
 			}

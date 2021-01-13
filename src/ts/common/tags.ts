@@ -1,6 +1,6 @@
 import { CharacterTag, FontPalettes } from './interfaces';
 import { hasRole, AccountRoles } from './accountUtils';
-import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR } from './colors';
+import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR } from './colors';
 
 const placeholder = { id: '', tagClass: '', label: '' };
 const tags: { [key: string]: CharacterTag; } = {
@@ -11,10 +11,12 @@ const tags: { [key: string]: CharacterTag; } = {
 	'dev:music': { ...placeholder, name: 'dev musician', className: 'dev', color: DEV_COLOR },
 	'dev:RU': { ...placeholder, name: 'разработчик', className: 'dev', color: DEV_COLOR },
 	'dev:artRU': { ...placeholder, name: 'художник', className: 'dev', color: DEV_COLOR },
+	'admin': { ...placeholder, name: 'administrator', className: 'admin', color: ADMIN_COLOR },
 	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: SUPPORTER_COLOR },
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
 	'sup3': { ...placeholder, name: 'supporter', className: 'sup3', color: WHITE },
 	'hidden': { ...placeholder, name: 'hidden', className: 'hidden', color: ANNOUNCEMENT_COLOR },
+	'op': { ...placeholder, name: 'operator', className: 'op', color: OPERATOR_COLOR },
 	'npc': { ...placeholder, name: 'npc', className: 'npc', color: ANNOUNCEMENT_COLOR },
 };
 
@@ -44,10 +46,14 @@ export function getTagPalette(tag: CharacterTag, palettes: FontPalettes) {
 }
 
 export function canUseTag(account: AccountRoles, tag: string) {
-	if (tag === 'mod') {
+	if (tag === 'admin') {
+		return hasRole(account, 'admin') || hasRole(account, 'superadmin');
+	} else if (tag === 'mod') {
 		return hasRole(account, 'mod');
 	} else if (tag === 'dev' || /^dev:/.test(tag)) {
 		return hasRole(account, 'dev');
+	} else if (tag === 'op' ) {
+		return hasRole(account, 'op');
 	} else {
 		return false;
 	}

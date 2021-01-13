@@ -44,10 +44,10 @@ export class HasFeature implements AfterViewInit, OnDestroy {
 		}
 	}
 	private update() {
-		const show = this._alsoIf && (hasFeatureFlag(this._flag as any) || (this._orMod && this.model.isMod));
+		const show = this._alsoIf && (hasFeatureFlag(this._flag as any) || (this._orMod && this.model.mod));
 
 		if (this.showing !== show) {
-			this.showing = show;
+			this.showing = !!show;
 
 			if (show) {
 				this.ref = this.ref || this.viewContainer.createEmbeddedView(this.templateRef);

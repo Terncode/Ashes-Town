@@ -81,7 +81,7 @@ export class App implements OnInit, OnDestroy {
 		return this.model.account;
 	}
 	get isMod() {
-		return this.model.isMod;
+		return !!this.model.mod;
 	}
 	get notifications() {
 		return this.game.notifications;

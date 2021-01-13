@@ -143,6 +143,24 @@ export const TIMEOUTS = [
 	{ value: MONTH * 1, label: '1 month' },
 ];
 
+export const ALERT_EXPIRES = [
+	{ name: '5m', length: 5 * MINUTE },
+	{ name: '10m', length: 10 * MINUTE },
+	{ name: '30m', length: 30 * MINUTE },
+	{ name: '1h', length: HOUR },
+	{ name: '3h', length: 3 * HOUR },
+	{ name: '5h', length: 5 * HOUR },
+	{ name: '10h', length: 10 * HOUR },
+	{ name: '12h', length: 12 * HOUR },
+	{ name: '1d', length: DAY },
+	{ name: '2d', length: 2 * DAY },
+	{ name: '3d', length: 3 * DAY },
+	{ name: '4d', length: 4 * DAY },
+	{ name: '5d', length: 5 * DAY },
+	{ name: '7d', length: 7 * DAY },
+	{ name: '2w', length: 2 * WEEK },
+];
+
 export const MONTH_NAMES_EN = [
 	'January',
 	'February ',

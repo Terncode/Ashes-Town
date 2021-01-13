@@ -28,11 +28,65 @@
 }
 
 .pony-mod-note-editor {
-	color: #333;
+	color: $input-color;
 	background: none;
 	margin: -9px -14px;
 	width: 250px;
 	max-width: 250px;
 	max-height: 140px;
 	font-size: smaller;
+}
+.pony-mod-reason-editor {
+	color: $input-color;
+	background: none;
+	font-size: smaller;
+	margin-bottom: 2px;
+	border: 1px solid #3c8c1d;
+}
+
+.pony-mod-muted-text { 
+	color: #3c8c1d;
+	text-shadow:
+	-1px -1px 0 rgba(0, 0, 0, 0.15),  
+	 1px -1px 0 rgba(0, 0, 0, 0.15),
+	 -1px 1px 0 rgba(0, 0, 0, 0.15),
+	  1px 1px 0 rgba(0, 0, 0, 0.15),
+	  0 0 5px rgba(0, 0, 0, 1);
+}
+
+.pony-mod-button {
+	background-color: #40961f;
+	color: white;
+	outline: none;
+	border: none;
+	width: 100%;
+	margin-left: 2px;
+	padding: 0 2px 0 2px;
+	border-radius: 2px;
+	&:hover {
+		background-color: #56ac34;
+	}
+}
+
+.alert-expire {
+	width: 100%;
+	overflow-x: auto;
+
+	&::-webkit-scrollbar {
+		height: 6px;
+	}
+  
+  	&::-webkit-scrollbar-track {
+		background: transparent; 
+  	}
+   
+  	&::-webkit-scrollbar-thumb {
+		background: #65d639; 
+  	}
+  
+  	&::-webkit-scrollbar-thumb:hover {
+		background: #6be03d; 
+	  }
+	  scrollbar-color: #6be03d transparent;
+	  scrollbar-width: thin;
 }

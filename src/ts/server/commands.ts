@@ -68,9 +68,9 @@ function hasRoleNull(client: IClient, role: string) {
 	if (!role || hasRole(client.account, role))
 		return true;
 
-	return (role === 'sup1' && (client.supporterLevel >= 1 || client.isMod)) ||
-		(role === 'sup2' && (client.supporterLevel >= 2 || client.isMod)) ||
-		(role === 'sup3' && (client.supporterLevel >= 3 || client.isMod));
+	return (role === 'sup1' && (client.supporterLevel >= 1 || client.mod)) ||
+		(role === 'sup2' && (client.supporterLevel >= 2 || client.mod)) ||
+		(role === 'sup3' && (client.supporterLevel >= 3 || client.mod));
 }
 
 function command(names: string[], help: string, role: string, handler: CommandHandler, spam = false): Command {
@@ -798,14 +798,14 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 
 		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
-			if (!client.isMod && client.supporterLevel < 2) {
+			if (!client.mod && client.supporterLevel < 2) {
 				saySystem(client, 'invalid command');
 				return;
 			}
 			const weather = parseWeather(message);
 
 			if (client.party) {
-				if (!client.isMod && client.party.leader !== client) {
+				if (!client.mod && client.party.leader !== client) {
 					throw new UserError('Only the party leader can do this');
 				}
 			}

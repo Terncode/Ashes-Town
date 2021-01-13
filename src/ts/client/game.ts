@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, RoleState
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem
@@ -229,7 +229,7 @@ export class PonyTownGame implements Game {
 	headTurnedOverride?: boolean;
 	stateOverride?: EntityState;
 	actions = createDefaultButtonActions();
-	mod = false;
+	mod: RoleState = RoleState.None;
 	webgl?: WebGL;
 	actionsChanged = true;
 	debug: DebugFlags = {};
@@ -987,7 +987,7 @@ export class PonyTownGame implements Game {
 		this.input.release();
 		this.releaseWebGL();
 	}
-	startup(socket: ClientSocketService, mod: boolean, money: number) {
+	startup(socket: ClientSocketService, mod: RoleState, money: number) {
 		if (this.settings.account.actions) {
 			this.actions = deserializeActions(this.settings.account.actions);
 		} else {
@@ -1382,7 +1382,7 @@ export class PonyTownGame implements Game {
 		drawOptions.gameTime = this.time;
 		drawOptions.lightColor = lightColor;
 		drawOptions.shadowColor = shadowColor;
-		drawOptions.drawHidden = this.mod;
+		drawOptions.drawHidden = !!this.mod;
 		drawOptions.season = this.season;
 		drawOptions.holiday = this.holiday;
 		drawOptions.ghosting = ghosting || undefined;
@@ -1562,9 +1562,10 @@ export class PonyTownGame implements Game {
 
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, this.mod, palettes);
+				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes);
 			drawChat(
-				paletteBatch, this.map.entitiesWithChat, this.camera, this.mod, palettes, this.hidePublicChat);
+				paletteBatch, this.map.entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
+				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 		}
 
 		if (!this.isConnected) {

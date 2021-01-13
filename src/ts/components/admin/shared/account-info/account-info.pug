@@ -51,7 +51,7 @@ ng-template(#alertModal)
 			textarea.form-control([(ngModel)]="alertMessage" autofocus rows="4")
 		.form-group
 			label Expire in
-			.btn-group.ml-2(btnRadioGroup [(ngModel)]="alertExpire")
+			.btn-group.ml-2.alert-expire(btnRadioGroup [(ngModel)]="alertExpire")
 				button.btn.btn-sm.btn-default(*ngFor="let e of alertExpires" [btnRadio]="e" [btnHighlight]="alertExpire === e")
 					| {{e.name}}
 	.modal-footer.d-flex

@@ -2,12 +2,11 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, RoleState,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point } from '../common/utils';
-import { banMessage } from '../common/adminUtils';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
@@ -37,6 +36,9 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { MoneyTransferService } from './services/MoneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
+import { getLocalizedString, LocalizedText } from '../common/localization';
+import { hasRole } from '../common/accountUtils';
+import { banMessage } from '../common/adminUtils';
 
 interface AddedEntity {
 	name: string;
@@ -47,6 +49,10 @@ const enum ObjectPermission {
 	Allowed,
 	Forbidden,
 }
+
+const banMessageText: LocalizedText = {
+	text: 'You have been banned. Reason: %r',
+};
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -171,14 +177,13 @@ export class ServerActions implements IServerActions, SocketServer {
 			return;
 
 		const entity = entityId === 0 ? undefined : (this.world.getEntityById(entityId) || this.getEntityFromClients(entityId));
-		const mod = this.client.isMod;
+		const mod = this.client.mod;
 		this.client.selected = entity;
 
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
-				const roles = this.client.account.roles;
-				const addId = includes(roles, 'superadmin') || includes(roles, 'admin');
-				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, addId) } : {};
+				const addId = hasRole(this.client.account, 'admin') || hasRole(this.client.account, 'superadmin');
+				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client.mod >= RoleState.Mod, addId) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 
 				if (hasFlag(flags, SelectFlags.FetchInfo)) {
@@ -305,7 +310,7 @@ export class ServerActions implements IServerActions, SocketServer {
 						if (this.client.placedEntities.includes(entity)) {
 							removeItem(this.client.placedEntities, entity);
 							this.world.removeEntityFromSomeMap(entity);
-						} else if (this.client.isMod) {
+						} else if (this.client.mod) {
 							const ownership = entity.options.ownership;
 							const target = this.world.clients.find(c => c.accountId === ownership);
 							if (target) {
@@ -420,7 +425,7 @@ export class ServerActions implements IServerActions, SocketServer {
 								//this.client.reporter.danger('Tried to move entity on not allowed spot');
 							}
 							addMapEditCooldown(this.client, SECOND * 2, now);
-						} else if (this.client.isMod) {
+						} else if (this.client.mod) {
 							const ownership = entity.options.ownership;
 							const target = this.world.clients.find(c => c.accountId === ownership);
 							const entities = flatten(this.map.regions.map(r => r.entities));
@@ -582,38 +587,52 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.partyService.remove(this.client.party.leader, this.client);
 		}
 	}
-	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32] })
-	async otherAction(entityId: number, action: ModAction, param: number) {
+	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32, Bin.Str] })
+	async otherAction(entityId: number, action: ModAction, param: number, reason: string) {
 		validateNumber(entityId, 'entityId');
 		validateNumber(action, 'action');
 		validateNumber(param, 'param');
+		validateString(reason, 'reason');
 		this.updateLastAction();
 
 		const target = this.getClientForModAction(entityId, modActionNames[action]);
 
 		switch (action) {
 			case ModAction.Report:
-				await this.logModAction(target, 'Reported');
+				this.logModAction(target, 'Reported', reason);
+				saySystem(this.client, 'Reported');
 				break;
 			case ModAction.Mute:
-				await this.setBan(target, 'mute', param);
+				await this.setBan(target, 'mute', param, reason);
 				break;
 			case ModAction.Shadow:
-				await this.setBan(target, 'shadow', param);
+				await this.setBan(target, 'shadow', param, reason);
 				break;
 			case ModAction.Ban:
-				await this.setBan(target, 'ban', -1);
+				await this.setBan(target, 'ban', param, reason);
 				break;
 			case ModAction.Kick:
 				await this.world.kick(target, 'mod kick');
+				this.logModAction(target, 'Mod kick', reason);
 				break;
 			default:
 				throw new Error(`Invalid mod action (${action})`);
 		}
 	}
-	private setBan(target: IClient, field: 'mute' | 'shadow' | 'ban', value: number) {
+	private async setBan(target: IClient, field: 'mute' | 'shadow' | 'ban', value: number, reason?: string) {
+		if (this.client.mod === RoleState.Op && value === -1) {
+			throw new Error('Cannot set perma with op role');
+		}
+
+		if (field === 'ban' && reason) {
+			await this.accountService.update(target.accountId, { alert: {
+				message: getLocalizedString(banMessageText, target).replace('%r', reason),
+				expires: fromNow(value),
+			}});
+		}
+
 		const timeout = value > 0 ? Date.now() + value : value;
-		this.logModAction(target, banMessage(field, timeout));
+		this.logModAction(target, banMessage(field, timeout), reason);
 		return this.accountService.update(target.accountId, { [field]: timeout });
 	}
 	@Method({ promise: true, binary: [Bin.U32, Bin.Str] })
@@ -624,6 +643,24 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		const client = this.getClientForModAction(entityId, 'setNote');
 		await this.accountService.update(client.accountId, { note: text });
+	}
+	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.U32] })
+	async setAlert(entityId: number, message: string, expiresIn: number): Promise<void> {
+		validateNumber(entityId, 'entityId');
+		validateString(message, 'message', true);
+		validateNumber(expiresIn, 'expiresIn');
+		this.updateLastAction();
+
+		const client = this.getClientForModAction(entityId, 'setAlert');
+		if (!message) {
+			await this.accountService.update(client.accountId, { alert: undefined});
+		} else {
+			await this.accountService.update(client.accountId, { alert: {
+				message,
+				expires: fromNow(expiresIn),
+			}});
+		}
+
 	}
 	@Method({ rateLimit: '5/s', binary: [Bin.Obj] })
 	async saveSettings(settings: AccountSettings) {
@@ -649,7 +686,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	@Method({ promise: true, rateLimit: '5/s', binary: [Bin.Obj] })
 	async changeWayPoints() {
-		if (!this.client.isMod) {
+		if (!this.client.mod) {
 			this.client.reporter.danger('Client tried to obtain waypoints with lack of permissions');
 			return [[]];
 		}
@@ -725,7 +762,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	@Method({ binary: [Bin.Obj] })
 	editorAction(action: EditorAction) {
-		if (this.server.flags.editor && this.client.isMod) {
+		if (this.server.flags.editor && this.client.mod > 1) {
 			const added = editorAdded.get(this.client.accountId) || [];
 			editorAdded.set(this.client.accountId, added);
 
@@ -877,13 +914,21 @@ export class ServerActions implements IServerActions, SocketServer {
 	private isAllowedType(type: number): ObjectPermission {
 		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
-	private logModAction(client: IClient, title: string) {
-		client.reporter.mod(`${title} by ${this.account.name}`);
+	private logModAction(client: IClient, title: string, reason?: string) {
+		const details = reason ? ` Reason: ${reason.slice(0, 129)}` : '';
+		client.reporter.mod(`${title} by ${this.account.name}${details}`);
 	}
 	private getClientForModAction(entityId: number, action: string) {
-		if (!this.client.isMod) {
+		if (!this.client.mod) {
 			this.client.disconnect(true, true);
 			throw new Error(`Action not allowed (${action})`);
+		}
+		if (action === 'setNote' || action === 'Shadow') {
+			if (this.client.mod >= RoleState.Mod) {
+				// do nothing
+			} else {
+				throw new Error(`Missing permission to set ${action}`);
+			}
 		}
 
 		const client = this.world.getClientByEntityId(entityId);

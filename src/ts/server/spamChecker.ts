@@ -57,7 +57,7 @@ export const createSpamChecker =
 		}
 
 		return (client, message, settings) => {
-			if (client.isMod)
+			if (client.mod)
 				return;
 
 			if (message === '.')

@@ -68,7 +68,7 @@ export class EditorBox {
 		this.game.editor.tile = value;
 	}
 	get hasEditor() {
-		return this.model.isMod && this.showEditor;
+		return this.model.mod > 1 && this.showEditor;
 	}
 	get oneEntity() {
 		return this.editor.selectedEntities[0];

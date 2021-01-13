@@ -221,7 +221,7 @@ function sayToClient(
 				return false;
 			}
 
-			if (!client.isMod && isHiddenBy(client, entity.client)) {
+			if (!client.mod && isHiddenBy(client, entity.client)) {
 				return false;
 			}
 

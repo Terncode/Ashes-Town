@@ -1,6 +1,6 @@
 ng-template(#notePopover)
 	textarea.form-control.pony-mod-note-editor(
-		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()")
+		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()" [disabled]="!hasModPermission")
 
 ng-template(#tooltip)
 	.text-left.text-pre
@@ -13,6 +13,33 @@ ng-template(#tooltip)
 			span.ml-1 {{counters?.timeouts || 0}}
 		div {{note}}
 
+ng-template(#alertModal)
+	.modal-header.d-none.d-sm-block
+		h4.modal-title(labelledBy=".modal")
+			| Account Alert
+		.form-group
+			textarea.form-control([(ngModel)]="alertMessage" autofocus rows="4")
+		.form-group
+			label Expire in
+			.btn-group.ml-2.alert-expire(btnRadioGroup [(ngModel)]="alertExpiresSelected")
+				button.btn.btn-sm.btn-default(*ngFor="let e of alertExpires" [btnRadio]="e" [btnHighlight]="alertExpiresSelected === e" (click)="alertExpiresSelected = e")
+					| {{e.name}}
+	.modal-footer.d-flex
+		.flex-grow-1
+		button.btn.btn-outline-secondary((click)="cancelAlert()")
+			| Cancel
+		button.btn.btn-outline-secondary((click)="removeAlert()")
+			| Remove
+		button.btn.btn-outline-secondary.ml-2((click)="confirmAlert()")
+			| Set
+
+ng-template(#alertTooltip)
+	.text-left
+		small.text-muted
+			| expires in
+			span.ml-1() {{alertTimeMessage}}
+		div {{modInfo.alert.message}}
+
 .btn-group.btn-group-xs.btn-group-shadow(*ngIf="check?.hgf?.bvc?.wer?.ngf")
 	//- button.btn.btn-xs.btn-default((click)="report()" tooltip="Report")
 		fa-icon([icon]="flagIcon")
@@ -21,13 +48,36 @@ ng-template(#tooltip)
 		button.btn.btn-xs.btn-default(dropdownToggle)
 			fa-icon([icon]="moreIcon")
 		.dropdown-menu(*dropdownMenu)
-			a.dropdown-item((click)="report()")
-				fa-icon.mr-1([icon]="flagIcon" [fixedWidth]="true")
-				| Report
+			a.dropdown-item((click)="openReportInput($event)")
+				div(*ngIf="reportMessage !== undefined")
+					textarea.form-control.pony-mod-reason-editor([(ngModel)]="reportMessage" placeholder="Reason" maxlength="128")
+					button.pony-mod-button((click)="report()") Report
+				div(*ngIf="reportMessage === undefined")
+					fa-icon.mr-1([icon]="flagIcon" [fixedWidth]="true")
+					| Report
 			h6.dropdown-header Other options
-			a.dropdown-item(*ngFor="let a of check.actions" (click)="modAction(a.action)")
-				fa-icon.mr-1.text-danger([icon]="dangerIcon" [fixedWidth]="true")
-				| {{a.name}}
+			a.dropdown-item(*ngFor="let a of check.actions" (click)="$event.stopPropagation(); setModActionInput(a.name, '')")
+				div(*ngIf="getModActionReason(a.name) !== undefined")
+					textarea.form-control.pony-mod-reason-editor(
+						[value]="getModActionReason(a.name)" 
+						(keyup)="actionInputUpdate(a.name, $event)"
+						placeholder="Reason" 
+						maxlength="128")
+					button.pony-mod-button(*ngIf="!a.includeTimeouts" (click)="modActionButton(a.action)") {{a.name}}
+					.btn-group.dropdown.w-100(dropdown *ngIf="a.includeTimeouts")
+						button.pony-mod-button(dropdownToggle [ngClass]="className(mute)")  {{a.name}}
+						.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+							a.dropdown-item((click)="modActionButton(a.action, 0)")
+								| clear #[b mute]
+							a.dropdown-item(*ngIf="a.includeTimeouts.perma"  (click)="modActionButton(a.action, -1)")
+								| perma #[b mute]
+							.dropdown-divider
+							a.dropdown-item(*ngFor="let t of timeouts" (click)="modActionButton(a.action, t.value)")
+								| {{t.label}}
+					
+				div(*ngIf="getModActionReason(a.name) === undefined")
+					fa-icon.mr-1.text-danger([icon]="dangerIcon" [fixedWidth]="true")
+					| {{a.name}}
 
 	.btn-group(
 		[tooltip]="isNoteOpen ? null : tooltip" [isDisabled]="!note && !hasCounters"
@@ -49,13 +99,13 @@ ng-template(#tooltip)
 		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 			a.dropdown-item((click)="setMute(0)")
 				| clear #[b mute]
-			a.dropdown-item((click)="setMute(-1)")
+			a.dropdown-item(*ngIf="hasModPermission"  (click)="setMute(-1)")
 				| perma #[b mute]
 			.dropdown-divider
 			a.dropdown-item(*ngFor="let t of timeouts" (click)="setMute(t.value)")
 				| {{t.label}}
 
-	.btn-group.dropdown(dropdown [tooltip]="shadowTooltip")
+	.btn-group.dropdown(*ngIf="hasModPermission" dropdown [tooltip]="shadowTooltip")
 		button.btn.btn-xs(dropdownToggle [ngClass]="className(shadow)")
 			fa-icon([icon]="hideIcon")
 		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
@@ -66,6 +116,12 @@ ng-template(#tooltip)
 			.dropdown-divider
 			a.dropdown-item(*ngFor="let t of timeouts" (click)="setShadow(t.value)")
 				| {{t.label}}
+	button.btn.btn-xs( 
+		(click)="setAlert()"
+		placement="bottom"
+		[btnHighlight]="!!alertMessageRaw"
+		[tooltip]="alertMessageRaw ? alertTooltip : 'Alert'")
+		fa-icon([icon]="alertIcon")
 	a.btn-group.dropdown.btn.btn-xs.btn-default(*ngIf="extra" [tooltip]="extra.button" [href]="extra.url" target="_blank")
 		fa-icon([icon]="linkIcon")
 
@@ -74,4 +130,5 @@ ng-template(#tooltip)
 
 .pony-mod-account(*ngIf="account")
 	| {{account}}
-	span.text-smuted.ml-1 [{{country || '??'}}]
+	span.pony-mod-muted-text.ml-1 {{country}}
+	span.pony-mod-muted-text.ml-1 {{lang}}

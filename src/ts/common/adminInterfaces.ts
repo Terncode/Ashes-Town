@@ -5,7 +5,7 @@ import { Language } from './localization';
 
 export const ITEM_LIMIT = 1000;
 
-export const ROLES = ['superadmin', 'admin', 'mod', 'dev'];
+export const ROLES = ['superadmin', 'admin', 'mod', 'dev', 'op'];
 
 export const SERVER_LABELS: { [key: string]: string; } = {
 	'dev': 'badge-test',
@@ -604,6 +604,7 @@ export interface AccountUpdate extends BannedMuted {
 	age?: number;
 	name?: string;
 	note?: string;
+	alert?: AccountAlert;
 	flags?: number;
 	supporter?: number;
 }
