@@ -62,6 +62,13 @@ export class AdminEvents extends BaseTable<Event> implements OnInit, OnDestroy {
 	removeEvents(olderThan: number) {
 		const date = fromNow(-olderThan);
 		const oldEvents = this.items.filter(e => e.updatedAt.getTime() < date.getTime());
+		if (!oldEvents.length)
+			return;
+
+		const result = confirm(`Are you sure you want to delete ${oldEvents.length} admin events`);
+		if (!result)
+			return;
+
 		return Promise.all(oldEvents.map(e => this.model.removeEvent(e._id)));
 	}
 	toggleNotifications() {
