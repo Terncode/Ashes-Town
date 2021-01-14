@@ -624,8 +624,8 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.logModAction(target, 'Mod kick', reason);
 				break;
 			case ModAction.Freeze:
-				if (target.mod > 1) {
-					return saySystem(this.client, 'Cannot perform action on mod user');
+				if (target.mod > this.client.mod) {
+					return saySystem(this.client, 'Cannot perform action on user with higher role');
 				}
 				if (target.frozen) {
 					this.freezeService.unFreeze(this.client, target);

@@ -2228,5 +2228,6 @@ export enum RoleState {
 	None = 0,
 	Op,
 	Mod,
-	Admin
+	Admin,
+	SuperAdmin
 }

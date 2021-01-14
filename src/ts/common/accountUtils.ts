@@ -32,7 +32,9 @@ export function isDev(account: AccountRoles): boolean {
 }
 
 export function getModState(account: AccountRoles): RoleState {
-	if (hasRole(account, 'admin')) {
+	if (hasRole(account, 'superadmin')) {
+		return RoleState.SuperAdmin;
+	} else if (hasRole(account, 'admin')) {
 		return RoleState.Admin;
 	} else if (hasRole(account, 'mod')) {
 		return RoleState.Mod;
