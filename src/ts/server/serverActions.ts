@@ -33,7 +33,7 @@ import { setupCamera } from '../common/camera';
 import { swapCharacter, removeStateItem } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { MoneyTransferService } from './services/MoneyTransferService';
+import { MoneyTransferService } from './services/moneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 import { getLocalizedString, LocalizedText } from '../common/localization';

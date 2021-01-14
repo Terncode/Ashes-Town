@@ -19,7 +19,7 @@ export class MoneyTransferService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
 	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private currencyName = 'caps';
-	private counterName: keyof AccountState = 'caps'
+	private counterName: keyof AccountState = 'caps';
 
 	constructor(
 		private readonly notifications: NotificationService,
@@ -106,7 +106,7 @@ export class MoneyTransferService {
 		sender.cancelTransfer = undefined;
 		if (this.hasEnoughCaps(sender, amount)) {
 			let senderMoney = 0;
-			let receiverMoney = 0
+			let receiverMoney = 0;
 			updateAccountState(sender.account, state => state[this.counterName] = senderMoney = Math.max(0, toInt(state.caps) - amount));
 			updateAccountState(receiver.account, state => state[this.counterName] = receiverMoney = Math.max(0, toInt(state.caps) + amount));
 
@@ -154,7 +154,7 @@ export class MoneyTransferService {
 		clearTimeout(timer);
 	}
 
-	private hasEnoughCaps(client: IClient, amount: number): boolean {	
+	private hasEnoughCaps(client: IClient, amount: number): boolean {
 		if (amount > MAX_MONEY_TRANSFER) {
 			client.reporter.danger(`Tried to transfer more ${this.currencyName} that is allowed!`);
 			return false;
@@ -164,6 +164,6 @@ export class MoneyTransferService {
 			return false;
 		}
 		const moneyCount = getStateCounter(client.account, this.counterName);
-		return amount <= moneyCount
+		return amount <= moneyCount;
 	}
 }

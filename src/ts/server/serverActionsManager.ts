@@ -31,7 +31,7 @@ import { updateCharacterState } from './characterUtils';
 import { FriendsService } from './services/friends';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
-import { MoneyTransferService } from './services/MoneyTransferService';
+import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
 
 async function refreshSettings(account: IAccount) {
