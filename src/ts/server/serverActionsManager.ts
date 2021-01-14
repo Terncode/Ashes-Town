@@ -32,6 +32,7 @@ import { FriendsService } from './services/friends';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { MoneyTransferService } from './services/MoneyTransferService';
+import { FreezeService } from './services/freezeService';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -53,7 +54,9 @@ export function createServerActionsFactory(
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
-	world = new World(server, party, friends, hiding, notifications, getSettings, liveSettings, socketStats);
+	const ignorePlayer = createIgnorePlayer(updateAccount);
+	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
+	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats);
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
 	const swearsCounter = new CounterService<string>(2 * HOUR);
@@ -68,7 +71,6 @@ export function createServerActionsFactory(
 
 	try {
 		const hidingData = fs.readFileSync(hidingDataPath(server.id), 'utf8');
-
 		if (hidingData) {
 			hiding.deserialize(hidingData);
 		}
@@ -105,7 +107,6 @@ export function createServerActionsFactory(
 		world, runCommand, logChatMessage, checkSpam, reportSwears, reportForbidden, reportSuspicious, spamCommands,
 		Math.random, isSuspiciousMessage);
 	const move = createMove(teleportCounter);
-	const ignorePlayer = createIgnorePlayer(updateAccount);
 
 	async function createServerActions(client: ClientActions & SocketClient & ClientExtensions & IClient) {
 		const { account } = client.tokenData as TokenData;
@@ -113,7 +114,7 @@ export function createServerActionsFactory(
 		createClientAndPony(client, friendIds, hideIds, server, world, statesCounter);
 
 		return new ServerActions(
-			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, getSettings, server, say, move, hiding, 
+			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, freezeService, getSettings, server, say, move, hiding,
 			statesCounter, accountService, ignorePlayer, findClientByEntityId, friends
 		);
 	}

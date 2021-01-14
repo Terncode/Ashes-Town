@@ -121,6 +121,8 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.game.audio.ambientPlayer.playRandomTrack();
 	}
 	leave() {
+		if (this.game.frozen)
+			return;
 		this.gameService.leave('From settings dropdown');
 		this.dropdown.close();
 	}
@@ -131,6 +133,8 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.game.zoomIn();
 	}
 	unhideAllHiddenPlayers() {
+		if (this.game.frozen)
+			return;
 		this.game.send(server => server.action(Action.UnhideAllHiddenPlayers));
 		this.dropdown.close();
 	}

@@ -198,6 +198,9 @@ export class ClientActions implements SocketClient {
 				this.game.money = param;
 				this.game.onMoneyUpdate.next(this.game.money);
 				break;
+			case Action.Freeze:
+				this.game.frozen = param;
+				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}

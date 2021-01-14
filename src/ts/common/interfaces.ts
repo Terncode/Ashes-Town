@@ -923,6 +923,10 @@ export interface ModInfo {
 		expires: string;
 		message: string;
 	};
+	frozen?: {
+		id: string,
+		name: string,
+	};
 	language?: Language['lang'];
 	counters?: AccountCounters;
 }
@@ -979,6 +983,7 @@ export const enum ModAction {
 	Shadow,
 	Kick,
 	Ban,
+	Freeze,
 }
 
 export const enum LeaveReason {
@@ -1383,6 +1388,7 @@ export const enum Action {
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
+	Freeze
 }
 export enum HistoryActionResult {
 	Fail,

@@ -19,7 +19,7 @@ import { createCharacterState, interactWith, useHeldItem, setEntityExpression, g
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints } from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
@@ -37,8 +37,8 @@ import { MoneyTransferService } from './services/MoneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 import { getLocalizedString, LocalizedText } from '../common/localization';
-import { hasRole } from '../common/accountUtils';
 import { banMessage } from '../common/adminUtils';
+import { FreezeService } from './services/freezeService';
 
 interface AddedEntity {
 	name: string;
@@ -90,6 +90,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly partyService: PartyService,
 		private readonly supporterInvites: SupporterInvitesService,
 		private readonly moneyTransferService: MoneyTransferService,
+		private readonly freezeService: FreezeService,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
@@ -149,7 +150,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.states.add(this.client.characterId, state);
-
+		this.freezeService.clientDisconnected(this.client);
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
 			this.accountService.updateCharacterState(this.client.characterId, state),
@@ -182,8 +183,8 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
-				const addId = hasRole(this.client.account, 'admin') || hasRole(this.client.account, 'superadmin');
-				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client.mod >= RoleState.Mod, addId) } : {};
+
+				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client, this.freezeService) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 
 				if (hasFlag(flags, SelectFlags.FetchInfo)) {
@@ -228,6 +229,8 @@ export class ServerActions implements IServerActions, SocketServer {
 			case Action.KeepAlive:
 				break;
 			case Action.UnhideAllHiddenPlayers:
+				if (this.client.frozen)
+					return;
 				this.hiding.requestUnhideAll(this.client);
 				break;
 			default:
@@ -540,6 +543,8 @@ export class ServerActions implements IServerActions, SocketServer {
 		switch (action) {
 			case PlayerAction.Ignore:
 			case PlayerAction.Unignore:
+				if (this.client.frozen)
+					return;
 				this.ignorePlayer(this.client, target, action === PlayerAction.Ignore);
 				break;
 			case PlayerAction.InviteToParty:
@@ -552,6 +557,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.partyService.promoteLeader(this.client, target);
 				break;
 			case PlayerAction.HidePlayer:
+				if (this.client.frozen)
+					return;
+
 				const hideFor = toInt(param);
 				if (hideFor === 0) {
 					this.hiding.requestHide(this.client, target, 0);
@@ -614,6 +622,19 @@ export class ServerActions implements IServerActions, SocketServer {
 			case ModAction.Kick:
 				await this.world.kick(target, 'mod kick');
 				this.logModAction(target, 'Mod kick', reason);
+				break;
+			case ModAction.Freeze:
+				if (target.mod > 1) {
+					return saySystem(this.client, 'Cannot perform action on mod user');
+				}
+				if (target.frozen) {
+					this.freezeService.unFreeze(this.client, target);
+					this.logModAction(target, 'unfreeze', reason);
+				} else {
+					this.freezeService.freeze(this.client, target);
+					this.logModAction(target, 'Freeze', reason);
+				}
+
 				break;
 			default:
 				throw new Error(`Invalid mod action (${action})`);
@@ -752,6 +773,9 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(d, 'd');
 		validateNumber(e, 'e');
 		this.updateLastAction();
+		if (this.client.frozen) {
+			return fixPosition(this.client.pony, this.map, this.client.pony.x, this.client.pony.y, false);
+		}
 
 		this.moveFunc(this.client, Date.now(), a, b, c, d, e, this.getSettings());
 	}

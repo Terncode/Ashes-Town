@@ -173,7 +173,7 @@ export class HidingService {
 			this.log(systemMessage(requester.accountId, message));
 		}
 	}
-	private isHiddenInner(who: string, from: string): boolean {
+	isHiddenInner(who: string, from: string): boolean {
 		const hides = this.hides.get(who);
 		return hides !== undefined && hides.has(from);
 	}

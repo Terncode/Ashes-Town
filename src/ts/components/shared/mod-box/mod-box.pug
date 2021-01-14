@@ -105,7 +105,7 @@ ng-template(#alertTooltip)
 			a.dropdown-item(*ngFor="let t of timeouts" (click)="setMute(t.value)")
 				| {{t.label}}
 
-	.btn-group.dropdown(*ngIf="hasModPermission" dropdown [tooltip]="shadowTooltip")
+	.btn-group.dropdown(*ngIf="hasModPermission && !frozen" dropdown [tooltip]="shadowTooltip")
 		button.btn.btn-xs(dropdownToggle [ngClass]="className(shadow)")
 			fa-icon([icon]="hideIcon")
 		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
@@ -116,6 +116,14 @@ ng-template(#alertTooltip)
 			.dropdown-divider
 			a.dropdown-item(*ngFor="let t of timeouts" (click)="setShadow(t.value)")
 				| {{t.label}}
+
+	.btn-group.dropdown.btn-default(*ngIf="!shadow" dropdown [tooltip]="frozen ? 'frozen by ' + modInfo.frozen.name :'Freeze'")
+		button.btn.btn-xs(dropdownToggle [btnHighlight]="frozen")
+			fa-icon([icon]="freezeIcon")
+		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+			a.dropdown-item((click)="freezeUnfreeze()" [tooltip]="freezeToolTipInfo")
+				| {{ frozen ? "unfreeze" : "freeze"}}
+
 	button.btn.btn-xs( 
 		(click)="setAlert()"
 		placement="bottom"

@@ -197,6 +197,10 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		return;
 	}
 
+	if (client.frozen) {
+		saySystem(client, `You cannot swap character right now`);
+		return;
+	}
 	const character = await queryCharacter(query);
 
 	if (!character) {

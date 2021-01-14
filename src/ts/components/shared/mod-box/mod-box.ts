@@ -3,10 +3,11 @@ import { ModAction, Pony, RoleState } from '../../../common/interfaces';
 import { TIMEOUTS, ALERT_EXPIRES } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots } from '../../../client/icons';
+import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots, faClock } from '../../../client/icons';
 import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import * as moment from 'moment';
+import { isHidden } from '../../../common/entityUtils';
 
 const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
 const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
@@ -27,6 +28,7 @@ export class ModBox implements OnDestroy {
 	readonly linkIcon = faLink;
 	readonly alertIcon = faCommentDots;
 	readonly dangerIcon = faExclamationCircle;
+	readonly freezeIcon = faClock;
 	readonly timeouts = TIMEOUTS;
 	readonly alertExpires = ALERT_EXPIRES;
 	alertExpiresSelected = ALERT_EXPIRES[2];
@@ -133,6 +135,9 @@ export class ModBox implements OnDestroy {
 			this.modAction(ModAction.Shadow, value);
 		}
 	}
+	freezeUnfreeze() {
+		this.modAction(ModAction.Freeze);
+	}
 	blur() {
 		if (!this.hasModPermission) {
 			this.isNoteOpen = false;
@@ -212,5 +217,17 @@ export class ModBox implements OnDestroy {
 	}
 	get alertMessageExpires() {
 		return (this.modInfo && this.modInfo.alert && this.modInfo.alert.expires) || '';
+	}
+	get frozen() {
+		return !!(this.modInfo && this.modInfo.frozen);
+	}
+	get freezeToolTipInfo() {
+		if (isHidden(this.pony)) {
+			return 'This action will unhide the player!';
+		}
+		if (this.modInfo && this.model && this.model.account && this.modInfo.frozen && this.modInfo.frozen.id !== this.model.account.id) {
+			return 'The player is not frozen by you!';
+		}
+		return '';
 	}
 }

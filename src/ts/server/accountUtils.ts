@@ -2,11 +2,11 @@ import * as moment from 'moment';
 import { Types } from 'mongoose';
 import { uniq, truncate } from 'lodash';
 import { AccountState, AccountFlags, AuthBase } from '../common/adminInterfaces';
-import { Profile, ModInfo, AccountDataFlags } from '../common/interfaces';
+import { Profile, ModInfo, AccountDataFlags, RoleState } from '../common/interfaces';
 import { ACCOUNT_NAME_MAX_LENGTH, DAY } from '../common/constants';
 import { fromNow, includes, hasFlag } from '../common/utils';
 import {
-	isAdmin, getCharacterLimit as getCharacterLimitInternal, getSupporterInviteLimit as getSupporterInviteLimitInternal
+	isAdmin, getCharacterLimit as getCharacterLimitInternal, getSupporterInviteLimit as getSupporterInviteLimitInternal, hasRole
 } from '../common/accountUtils';
 import { cleanName } from '../client/clientUtils';
 import {
@@ -20,6 +20,7 @@ import { isActive, supporterLevel, isPastSupporter } from '../common/adminUtils'
 import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
 import { taskQueue } from './utils/taskQueue';
+import { FreezeService } from './services/freezeService';
 
 export interface SuspiciousCheckers {
 	isSuspiciousName(name: string): boolean;
@@ -42,27 +43,26 @@ function getBanInfo(value: number | undefined): string | undefined {
 	return isActive(value) ? (value === -1 ? 'perma' : moment(value).fromNow(true)) : undefined;
 }
 
-export function getModInfo({ accountId, account, country, language }: IClient, includeCountryAndLang = true, includeId = false): ModInfo {
-	let vCountry: string | undefined = undefined;
-	let vLanguage: string | undefined = undefined;
-	if (includeCountryAndLang) {
-		vCountry = country;
-		vLanguage = language ? language.lang : undefined;
-	}
+export function getModInfo(client: IClient, modClient: IClient, freezeService: FreezeService): ModInfo {
+	const includeCountryAndLang = modClient.mod >= RoleState.Mod;
+	const includeId = hasRole(modClient.account, 'admin') || hasRole(modClient.account, 'superadmin');
+	const country = includeCountryAndLang ? client.country : undefined;
+	const language = includeCountryAndLang && client.language ? client.language.lang : undefined;
 
 	return {
-		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${accountId}` } : undefined,
-		shadow: getBanInfo(account.shadow),
-		mute: getBanInfo(account.mute),
-		note: account.note,
-		alert: account.alert && {
-			expires: account.alert.expires.toISOString(),
-			message: account.alert.message,
+		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${client.accountId}` } : undefined,
+		shadow: getBanInfo(client.account.shadow),
+		mute: getBanInfo(client.account.mute),
+		note: client.account.note,
+		alert: client.account.alert && {
+			expires: client.account.alert.expires.toISOString(),
+			message: client.account.alert.message,
 		},
-		counters: account.counters || {},
-		country: vCountry,
-		language: vLanguage,
-		account: `${account.name} [${accountId.substr(-3)}]`,
+		frozen: freezeService.frozenBy(client),
+		counters: client.account.counters || {},
+		country,
+		language,
+		account: `${client.account.name} [${client.accountId.substr(-3)}]`,
 	};
 }
 

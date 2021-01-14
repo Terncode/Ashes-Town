@@ -57,6 +57,7 @@ import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
+import { FreezeService } from './services/freezeService';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -98,6 +99,7 @@ export class World {
 		private readonly partyService: PartyService,
 		private readonly friendsService: FriendsService,
 		public readonly hidingService: HidingService,
+		public readonly freezeService: FreezeService,
 		private readonly notifications: NotificationService,
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
@@ -347,10 +349,9 @@ export class World {
 		client.isSwitchingMap = false;
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
-
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true);
-
+		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id || 'main'}]`);
 	}
 	// main
@@ -821,7 +822,7 @@ export class World {
 				}
 			}
 		}
-
+		this.freezeService.clientConnectOrMapChange(client, true);
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {
@@ -930,7 +931,7 @@ export class World {
 
 			for (const c of this.clients) {
 				if (c.mod && c.selected === client.pony) {
-					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client) } });
+					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
 				}
 			}
 		}

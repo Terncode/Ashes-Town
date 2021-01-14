@@ -152,6 +152,7 @@ export function redrawActionButtons(force: boolean) {
 
 @Injectable({ providedIn: 'root' })
 export class PonyTownGame implements Game {
+	frozen = false;
 	hasDevEditing = DEVELOPMENT;
 	fallbackPonies = new Map<number, Pony>();
 	positions: { x: number; y: number; moved: boolean; }[] = [];
@@ -977,6 +978,7 @@ export class PonyTownGame implements Game {
 		this.notifications = [];
 		this.map = createWorldMap();
 		this.camera = createCamera();
+		this.frozen = false;
 
 		if (this.socket) {
 			this.socket.disconnect();
@@ -1075,7 +1077,7 @@ export class PonyTownGame implements Game {
 				input.disableArrows = true;
 			}
 
-			const canWalk = !this.input.isDisableWalking();
+			const canWalk = this.frozen ? false : !this.input.isDisableWalking();
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
 			const x = this.fullyLoaded && canWalk ? input.axisX : 0;

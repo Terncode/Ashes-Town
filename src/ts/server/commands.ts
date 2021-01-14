@@ -15,10 +15,10 @@ import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
 	getCounter, getCollectedToysCount, holdItem, playerBlush, exprLock,
-	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, makeSober, drinkBeverage,
+	setEntityExpression, execAction, teleportTo, openGift, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, getInventoryStateCounters, InvItem, hasToyUnlocked, toys
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, getInventoryStateCounters, InvItem, hasToyUnlocked, toys, clearEffects
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -275,6 +275,9 @@ export function createCommands(world: World): Command[] {
 
 		// other
 		command(['unstuck'], '/unstuck - respawn at spawn point', '', async ({ world }, client) => {
+			if (client.frozen)
+				return saySystem(client, 'This command won\'t help you in this situation');
+
 			if (isPrivateMap(client.map)) {
 				goToMap(world, client, '');
 			} else {
@@ -284,6 +287,9 @@ export function createCommands(world: World): Command[] {
 
 		}),
 		command(['leave'], '/leave - leave the game', '', ({ world }, client) => {
+			if (client.frozen)
+				return saySystem(client, 'You may not leave the game right now!');
+
 			world.kick(client, '/leave');
 		}),
 
@@ -895,6 +901,18 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		command(['throwerror'], '/throwerror <message> - throw test error', 'superadmin', (_, _client, message) => {
 			throw new Error(message || 'test');
 		}),
+		command(['unfreezeall'], '/unfreezeall - unfreezes all frozen clients', 'op', (context, client) => {
+			if (client.mod > 1) {
+				const result = context.world.freezeService.unfreezeAll(client);
+				if (result) {
+					saySystem(client, `Unfroze ${result}!`);
+				} else {
+					saySystem(client, `nothing to unfreeze!`);
+				}
+
+			}
+
+		}),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.regions.forEach(region => {
 				console.log(region.x, region.y, region.colliders.length);
@@ -991,31 +1009,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			const args = message.split(' ');
 			const effectLevel = parseInt(args[1], 10);
 			if (args[0].toLowerCase() === 'clear') {
-				makeSober(client.pony);
-				client.drunkTimeout = undefined;
-				drunkAnimation(client);
-
-				if (client.pony.options && client.pony.options.ghosting) { // TODO: move to playerUtils
-					updateEntityOptions(client.pony, { ghosting: undefined });
-					delete client.pony.options.ghosting;
-				}
-				if (client.pony.options && client.pony.options.shaking) { // TODO: move to playerUtils
-					updateEntityOptions(client.pony, { shaking: undefined });
-					delete client.pony.options.shaking;
-				}
-				if (client.pony.options && client.pony.options.rotating) { // TODO: move to playerUtils
-					updateEntityOptions(client.pony, { rotating: undefined });
-					delete client.pony.options.rotating;
-				}
-				if (client.pony.options && client.pony.options.blur) { // TODO: move to playerUtils
-					updateEntityOptions(client.pony, { blur: undefined });
-					delete client.pony.options.blur;
-				}
-				if (client.pony.options && client.pony.options.vignette) { // TODO: move to playerUtils
-					updateEntityOptions(client.pony, { vignette: undefined });
-					delete client.pony.options.vignette;
-				}
-
+				clearEffects(client);
 
 				saySystem(client, `Effects has been cleared!`);
 				return;

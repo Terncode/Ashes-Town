@@ -85,6 +85,8 @@ export class PonyBox {
 		this.playerAction(PlayerAction.PromotePartyLeader);
 	}
 	toggleIgnore() {
+		if (this.game.frozen)
+			return;
 		if (this.pony) {
 			const ignored = isIgnored(this.pony);
 			this.playerAction(ignored ? PlayerAction.Unignore : PlayerAction.Ignore);
@@ -92,6 +94,8 @@ export class PonyBox {
 		}
 	}
 	hidePlayer(days: number) {
+		if (this.game.frozen)
+			return;
 		this.playerAction(PlayerAction.HidePlayer, days * DAY);
 	}
 	addFriend() {

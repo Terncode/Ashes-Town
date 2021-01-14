@@ -190,6 +190,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	isMobile: boolean;
 	mod: RoleState;
 	shadowed: boolean;
+	frozen: boolean;
 	supporterLevel: number;
 	pony: ServerEntity;
 	regions: ServerRegion[];

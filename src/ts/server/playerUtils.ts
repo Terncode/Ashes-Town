@@ -124,6 +124,7 @@ export function createClient(
 	client.notifications = [];
 	client.regions = [];
 
+	client.frozen = false;
 	client.shadowed = isShadowed(account);
 	client.country = origin && origin.country || '??';
 
@@ -1886,4 +1887,32 @@ export function parseLanguage(req?: AcceptLanguageHeaders): Language | undefined
 	const lang = (raw.split(',')[0] || '');
 	const iso = lang.split('-')[0];
 	return { iso: iso.toUpperCase() , lang };
+}
+
+export function clearEffects(client: IClient) {
+	makeSober(client.pony);
+	client.mintAlsTimeout = undefined;
+	client.drunkTimeout = undefined;
+	drunkAnimation(client);
+
+	if (client.pony.options && client.pony.options.ghosting) {
+		updateEntityOptions(client.pony, { ghosting: undefined });
+		delete client.pony.options.ghosting;
+	}
+	if (client.pony.options && client.pony.options.shaking) {
+		updateEntityOptions(client.pony, { shaking: undefined });
+		delete client.pony.options.shaking;
+	}
+	if (client.pony.options && client.pony.options.rotating) {
+		updateEntityOptions(client.pony, { rotating: undefined });
+		delete client.pony.options.rotating;
+	}
+	if (client.pony.options && client.pony.options.blur) {
+		updateEntityOptions(client.pony, { blur: undefined });
+		delete client.pony.options.blur;
+	}
+	if (client.pony.options && client.pony.options.vignette) {
+		updateEntityOptions(client.pony, { vignette: undefined });
+		delete client.pony.options.vignette;
+	}
 }
