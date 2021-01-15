@@ -411,7 +411,7 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(20.3125, 3));
 	add(entities.collider1x3nofly(21.1875, 3));
 
-	add(entities.saloonShelfInteract(14.09375, 4.25));
+	add(entities.saloonShelfInteract(12.65625, 4.25));
 	const aa1 = - 0.28125;
 	add(entities.drinksshelf(13.53125, 4.167));
 	add(entities.drinksshelflower(13.53125, 4.167));
