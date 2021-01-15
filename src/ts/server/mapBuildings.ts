@@ -7,21 +7,23 @@ export const cargo = (x: number, y: number, red: boolean, door: number, tall: bo
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	if (red === true && tall === false) {
 	add(entities.cargotopA(x, y));
-	add(entities.cargobottomA(x, y - 3.041));
+	add(entities.cargotopseethruA(x, y));
+	add(entities.cargobottomA(x, y - 3.75));
 	}
 	if (red === false && tall === false) {
 		add(entities.cargotopB(x, y));
-		add(entities.cargobottomB(x, y - 3.041));
+		add(entities.cargotopseethruB(x, y));
+		add(entities.cargobottomB(x, y - 3.75));
 	}
 	if (red === true && tall === true) {
 		add(entities.cargotopATall(x, y));
 		add(entities.cargobottomATall(x, y));
 		}
 	if (red === false && tall === true) {
-			add(entities.cargotopBTall(x, y));
-			add(entities.cargobottomBTall(x, y));
-		}
-	//door 1 = no door, door 2 = closed doors, door 3 = open doors
+		add(entities.cargotopBTall(x, y));
+		add(entities.cargobottomBTall(x, y));
+	}
+		//door 1 = no door, door 2 = closed doors, door 3 = open doors
 	if (door === 1 && red && !tall) {
 		add(entities.cargonodoorleftA(x, y));
 		add(entities.cargonodoorrightA(x, y));
@@ -70,7 +72,6 @@ export const cargo = (x: number, y: number, red: boolean, door: number, tall: bo
 		add(entities.cargodoor2leftBTall(x, y));
 		add(entities.cargodoor2rightBTall(x, y));
 	}
-
 	if (red && !tall && backdoor === 2) {
 		add(entities.cargodoorleftA(x, y - 3.125));
 		add(entities.cargodoorrightA(x, y - 3.125));
@@ -373,9 +374,7 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
 	add(entities.caveEShadInside (x + 0.1875, y + 3.875));
 	add(entities.caveEBar1 (x - 0.09375, y + 3.92));
-	add(entities.caveEbarBot (x - 0.09375, y + 4.25));
 	add(entities.caveEBar1 (x + 2.4375, y + 3.92));
-	add(entities.caveEbarBot (x + 2.4375, y + 4.25));
 	add(entities.caveEBar1 (x - 0.09375, y + 1.25));
 	add(entities.caveEShadBar1 (x - 0.09375, y + 1.25));
 	add(entities.caveEBar1 (x + 2.4375, y + 1.25));
@@ -389,6 +388,8 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 	add(entities.collider3x2nofly (x - 0.21875, y + 1.625));
 	add(entities.collider1x1NEnofly (x + 1.75, y + 3.25));
 	if (ins) {
+		add(entities.caveEbarBot (x - 0.09375, y + 4.25));
+		add(entities.caveEbarBot (x + 2.4375, y + 4.25));
 		add(entities.caveEDoors2 (x + 0.15625, y + 3.5));
 		add(entities.caveEX (x + 0.1875, y + 3.92));
 		add(entities.caveEX (x + 0.1875, y + 1.5));
