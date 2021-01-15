@@ -318,6 +318,7 @@ export function createCommands(world: World): Command[] {
 		action(['laugh', 'lol', 'haha', 'хаха', 'jaja'], Action.Laugh),
 		action(['sneeze', 'achoo'], Action.Sneeze),
 		action(['excite', 'tada'], Action.Excite),
+		action(['nod'], Action.Nod),
 		action(['magic'], Action.Magic),
 		action(['kiss'], Action.Kiss),
 

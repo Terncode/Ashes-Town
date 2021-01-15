@@ -1061,6 +1061,7 @@ export const enum WallType {
 	Woodboard2 = 8,
 	Stable = 9,
 	Interior3 = 10,
+	Jail = 11,
 }
 
 export const enum TileType {
@@ -1167,6 +1168,7 @@ export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Stone, name: 'Stone' },
 	{ type: WallType.Interior, name: 'Plain' },
 	{ type: WallType.Interior2, name: 'Plain and red' },
+	{ type: WallType.Interior3, name: 'Plain and tiled' },
 	{ type: WallType.Woodboard, name: 'Wood (dark)' },
 	{ type: WallType.Woodboard2, name: 'Wood (light)' },
 	{ type: WallType.Stable, name: 'Stable' },
@@ -1365,6 +1367,7 @@ export const enum Action {
 	SwitchToChangeWallsTool,
 	SwitchToTileTool,
 	Excite,
+	Nod,
 	SwitchGun,
 	SwitchMelee,
 	SwitchMisc,
@@ -1392,7 +1395,7 @@ export const enum InfoFlags {
 }
 
 export function isExpressionAction(action: Action) {
-	return action === Action.Yawn || action === Action.Laugh || action === Action.Sneeze || action === Action.Excite;
+	return action === Action.Yawn || action === Action.Laugh || action === Action.Sneeze || action === Action.Excite || action === Action.Nod;
 }
 
 export interface EditorPlaceAction {

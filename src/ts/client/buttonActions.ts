@@ -11,7 +11,7 @@ import { PonyTownGame } from './game';
 import { boopAction, upAction, downAction, turnHeadAction, interact } from './playerActions';
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
 import { cloneDeep, hasFlag } from '../common/utils';
-import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite } from './ponyAnimations';
+import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod } from './ponyAnimations';
 import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
@@ -114,6 +114,7 @@ const actionActions = [
 	actionButtonAction('love', 'Love', Action.Love),
 	actionButtonAction('laugh', 'Laugh', Action.Laugh),
 	actionButtonAction('excite', 'Excite', Action.Excite),
+	actionButtonAction('nod', 'Nod', Action.Nod),
 	actionButtonAction('blush', 'Blush', Action.Blush),
 	actionButtonAction('cry', 'Cry', Action.Cry),
 	actionButtonAction('tears', 'Tears', Action.Tears),
@@ -740,6 +741,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							}
 							case 'excite': {
 								const state = { ...createState(), headAnimation: excite, headAnimationFrame: 3 };
+								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
+								break;
+							}
+							case 'nod': {
+								const state = { ...createState(), headAnimation: nod, headAnimationFrame: 3 };
 								drawPony(batch, actionPony, state, 17, 40, defaultDrawPonyOptions());
 								break;
 							}

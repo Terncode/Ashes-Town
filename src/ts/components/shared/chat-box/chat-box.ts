@@ -36,7 +36,7 @@ setupChatType(ChatType.PartyThink, 'party think');
 setupChatType(ChatType.OutOfCharacter, 'ooc');
 
 function isActionCommand(message: string) {
-	return /^\/(yawn|sneeze|excite|tada|achoo|laugh|lol|haha|хаха|jaja)/i.test(message);
+	return /^\/(yawn|sneeze|excite|tada|achoo|laugh|lol|haha|хаха|jaja|nod)/i.test(message);
 }
 
 @Component({
