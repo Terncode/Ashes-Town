@@ -629,12 +629,14 @@ const addStableDoor = (x: number, y: number) => {
 
 
 	//terminals
-	add(entities.terminal(4.5, 22.042));
+	/*add(entities.terminal(4.5, 22.042));
 	add(entities.terminalScan(4.59375, 22.042));
 	add(entities.terminalButtons(4.625, 22.042));
 	add(entities.terminalOn(30.8125, 38.0416666666667));
 	add(entities.terminalScan(30.90625, 38.0416666666667));
-	add(entities.terminalButtons(30.93755, 38.0416666666667));
+	add(entities.terminalButtons(30.93755, 38.0416666666667));*/
+	add(entities.terminalStableOnline(4.09375, 22));
+	add(entities.terminalStableOnline(41.09375, 38));
 
 	add(entities.terminal1leftStable(42.375, 38.042));
 	add(entities.table1metal(42.375, 38));
