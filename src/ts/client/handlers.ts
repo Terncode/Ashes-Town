@@ -26,7 +26,7 @@ import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
 import { updateEntityVelocity, getSaysTime } from '../common/entityUtils';
 import { decodePonyInfo } from '../common/compressPony';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite } from './ponyAnimations';
+import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from './ponyAnimations';
 import {
 	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
 	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList,
@@ -484,6 +484,11 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 			case Action.Excite:
 				if (!hasHeadAnimation(pony)) {
 					setHeadAnimation(pony, excite);
+				}
+				break;
+			case Action.Nod:
+				if (!hasHeadAnimation(pony)) {
+					setHeadAnimation(pony, nod);
 				}
 				break;
 			case Action.Kiss:

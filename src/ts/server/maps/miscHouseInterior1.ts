@@ -4,11 +4,10 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { WallController } from '../controllers';
+import { WallController, LightController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { LightController, UpdateController } from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 

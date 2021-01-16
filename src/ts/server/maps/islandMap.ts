@@ -228,10 +228,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const addHouseTeleport = (x: number, y: number) => {
 		add(entities.mmWallLeft(x, y));
+		add(entities.mmShadowWallLeft(x, y + 0.542));
 		add(entities.mmWallMiddle2(x + 5.03125, y));
+		add(entities.mmShadowWallMiddle(x + 5.03125, y + 0.542));
 		add(entities.mmWallRight(x + 6.4375, y));
+		add(entities.mmShadowWallRight(x + 6.4375, y + 0.542));
 		add(entities.mmWallMiddle1(x + 1.375, y));
+		add(entities.mmShadowWallMiddle(x + 1.375, y + 0.542));
 		add(entities.mmWallDoorway(x + 2.78125, y));
+		add(entities.mmShadowWallDoor(x + 2.78125, y + 0.542));
 		add(entities.mmPillar1(x + 0.59375, y + 0.125));
 		add(entities.mmPillar2(x + 5.125, y + 0.125));
 		add(entities.mmPillar3(x + 6.40625, y + 0.125));
@@ -242,6 +247,13 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		add(entities.mmWindowHouse(x + 1.09375, y));
 		add(entities.mmVines1(x + 5.65625, y));
 		add(entities.mmWindowLight(x + 1.9375, y));
+
+		add(entities.mmShadowLeft(35.21875, 26.167));
+		add(entities.mmShadow2(35.28125, 26.167));
+		add(entities.mmShadow2(35.34375, 26.167));
+		add(entities.mmShadow2(42.25, 26.167));
+		add(entities.mmShadow2(42.3125, 26.167));
+		add(entities.mmShadowRight(42.375, 26.167));
 
 		add(entities.collider3x3nofly(36.03125, 22.75));
 		add(entities.collider3x3nofly(39.03125, 22.75));

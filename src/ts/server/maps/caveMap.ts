@@ -929,9 +929,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.rock4Cave(13.46875, 27));
 	add(entities.rock3Cave(12.75, 27.375));
 	add(entities.rock1Cave(5.46875, 25.25));
-	add(entities.rock2Cave(25.21875, 20.75));
-	add(entities.rock2Cave(25.21875, 20.75));
-	add(entities.rock2Cave(25.21875, 20.75));
 
 	add(entities.caveCover(13.125, 11.625));
 	add(entities.caveCover(14.125, 11.625));

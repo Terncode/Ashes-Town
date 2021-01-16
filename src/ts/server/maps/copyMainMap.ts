@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -34,6 +34,7 @@ import { TRADE_ITEMS, getStateCounter } from '../trade';
 import { spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
+import { WallController } from '../controllers';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -409,6 +410,23 @@ function tradeInteract(_: any, client: IClient) {
 			message: 'Here is what I have for sale today!',
 	});
 }
+
+const wallController = new WallController(world, map);
+	map.controllers.push(wallController);
+	wallController.top = 6;
+
+	if (wallController.toggleWall) {
+		for (let x = 5; x < 9; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		for (let x = 9; x < 13; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
+		}
+		for (let x = 13; x < 17; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Jail);
+		}
+	}
+
 
 
 add(entities.roadblock1 (113, 53.25));
@@ -998,7 +1016,7 @@ add(entities.terminal1down(57, 39));
 add(entities.terminal1up(58, 39));
 add(entities.terminal1left(59, 39));
 add(entities.terminal1right(60, 39));
-add(entities.terminal2wall(61, 39));
+add(entities.terminalStableOnline(61, 39));
 
 	// bridge
 	add(plank()(110.7, 36.60));
