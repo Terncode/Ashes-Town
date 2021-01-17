@@ -17,7 +17,7 @@ export class BaseEventTable extends BaseTable<Event> implements OnInit, OnDestro
 	readonly trashIcon = faTrash;
 	readonly commentsIcon = faComments;
 	readonly syncIcon = faSync;
-	constructor(private eventType: EventTypes, protected model: AdminModel) {
+	constructor(private eventType: EventTypes, public model: AdminModel) {
 		super();
 	}
 	get status() {
