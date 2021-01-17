@@ -39,7 +39,7 @@ import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 import { getLocalizedString, LocalizedText } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
-import moment = require('moment');
+import * as moment from 'moment';
 
 interface AddedEntity {
 	name: string;
