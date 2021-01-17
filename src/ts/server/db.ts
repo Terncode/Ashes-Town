@@ -158,6 +158,7 @@ characterSchema.index({ updatedAt: 1 });
 characterSchema.index({ createdAt: 1 });
 
 const eventSchema = new Schema({
+	sourceAccount: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
 	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
 	pony: Schema.Types.ObjectId,
 	type: String,

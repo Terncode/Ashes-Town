@@ -25,7 +25,7 @@ export const createReportSuspicious =
 				counter.remove(accountId);
 
 				if (!(isMuted(account) || shadowed)) {
-					reporter.mod('Suspicious messages', msg);
+					reporter.mod.suspicious(msg);
 				}
 			}
 		};
@@ -52,7 +52,7 @@ export const createReportSwears =
 						if (timeout) {
 							reporter.system('Timed out for swearing', msg, !!settings.reportSwears);
 						} else if (!(isMuted(account) || shadowed)) {
-							reporter.warn('Swearing', msg);
+							reporter.mod.other('Swearing', msg);
 						}
 					}), reporter.error);
 			}
@@ -79,7 +79,7 @@ export const createReportForbidden =
 						handlePromise(timeoutAccount(accountId, fromNow(duration))
 							.then(() => reporter.system('Timed out for forbidden messages', msg)), reporter.error);
 					} else {
-						reporter.warn('Forbidden messages', msg);
+						reporter.mod.other('Forbidden messages', msg);
 					}
 				}
 			}
@@ -95,6 +95,6 @@ export const reportInviteLimit =
 					reporter.systemLog(message);
 
 					if (count % 10 === 0) {
-						reporter.warn(`${message} (${count})`);
+						reporter.mod.other(`${message} (${count})`);
 					}
 				}), reporter.error);

@@ -8,7 +8,7 @@ import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
@@ -39,6 +39,7 @@ import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 import { getLocalizedString, LocalizedText } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
+import moment = require('moment');
 
 interface AddedEntity {
 	name: string;
@@ -607,7 +608,7 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		switch (action) {
 			case ModAction.Report:
-				this.logModAction(target, 'Reported', reason);
+				target.reporter.mod.report(this.client.account, reason);
 				saySystem(this.client, 'Reported');
 				break;
 			case ModAction.Mute:
@@ -621,7 +622,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			case ModAction.Kick:
 				await this.world.kick(target, 'mod kick');
-				this.logModAction(target, 'Mod kick', reason);
+				this.logModAction(target, 'Kick', reason);
 				break;
 			case ModAction.Freeze:
 				if (target.mod > this.client.mod) {
@@ -629,7 +630,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				if (target.frozen) {
 					this.freezeService.unFreeze(this.client, target);
-					this.logModAction(target, 'unfreeze', reason);
+					this.logModAction(target, 'Unfreeze', reason);
 				} else {
 					this.freezeService.freeze(this.client, target);
 					this.logModAction(target, 'Freeze', reason);
@@ -644,16 +645,55 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.mod === RoleState.Op && value === -1) {
 			throw new Error('Cannot set perma with op role');
 		}
-
 		if (field === 'ban' && reason) {
-			await this.accountService.update(target.accountId, { alert: {
-				message: getLocalizedString(banMessageText, target).replace('%r', reason),
-				expires: fromNow(value),
-			}});
+			if (!value) {
+				await this.accountService.update(target.accountId, { alert: {
+					message: getLocalizedString(banMessageText, target).replace('%r', reason),
+					expires: value === -1 ? fromNow(999) : fromNow(value),
+				}});
+			}
 		}
 
 		const timeout = value > 0 ? Date.now() + value : value;
-		this.logModAction(target, banMessage(field, timeout), reason);
+		if (field === 'ban') {
+			if (value === -1) {
+				this.logModAction(target, 'Ban', `Perma ${reason}`);
+			} else if (!value) {
+				if (target.account.ban) {
+					this.logModAction(target, 'UnBan', reason);
+				}
+			} else {
+				this.logModAction(target, 'Ban', `${banMessage(field, timeout)} ${reason}`);
+			}
+		} else {
+			const time = () => moment.duration(timeout - Date.now()).humanize();
+			switch (field) {
+				case 'mute':
+					if (value === -1) {
+						this.logModAction(target, 'Mute', `Perma`);
+					} else if (!value) {
+						if (target.account.mute) {
+							this.logModAction(target, 'Unmute');
+						}
+					} else {
+						this.logModAction(target, 'Mute', `Duration: ${time()}`);
+					}
+					break;
+				case 'shadow':
+					if (value === -1) {
+						this.logModAction(target, 'Shadow', `Perma`);
+					} else if (!value) {
+						if (target.account.shadow) {
+							this.logModAction(target, 'Unshadow');
+						}
+					} else {
+						this.logModAction(target, 'Shadow', `Duration: ${time()}`);
+					}
+					break;
+				default:
+					break;
+			}
+		}
 		return this.accountService.update(target.accountId, { [field]: timeout });
 	}
 	@Method({ promise: true, binary: [Bin.U32, Bin.Str] })
@@ -663,7 +703,9 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.updateLastAction();
 
 		const client = this.getClientForModAction(entityId, 'setNote');
+		const changes = `OLD:\n${client.account.note}\nNEW:\n${text}`;
 		await this.accountService.update(client.accountId, { note: text });
+		this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId);
 	}
 	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.U32] })
 	async setAlert(entityId: number, message: string, expiresIn: number): Promise<void> {
@@ -671,11 +713,13 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateString(message, 'message', true);
 		validateNumber(expiresIn, 'expiresIn');
 		this.updateLastAction();
-
+		const timeout = expiresIn > 0 ? Date.now() + expiresIn : expiresIn;
 		const client = this.getClientForModAction(entityId, 'setAlert');
 		if (!message) {
+			this.client.reporter.mod.auditLog('Set alert', 'Alert clear', client.account, client.characterId);
 			await this.accountService.update(client.accountId, { alert: undefined});
 		} else {
+			this.client.reporter.mod.auditLog('Set alert', `Alert set: ${message}\n Duration: ${moment.duration(timeout - Date.now()).humanize()}`, client.account, client.characterId);
 			await this.accountService.update(client.accountId, { alert: {
 				message,
 				expires: fromNow(expiresIn),
@@ -938,9 +982,9 @@ export class ServerActions implements IServerActions, SocketServer {
 	private isAllowedType(type: number): ObjectPermission {
 		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
-	private logModAction(client: IClient, title: string, reason?: string) {
+	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
 		const details = reason ? ` Reason: ${reason.slice(0, 129)}` : '';
-		client.reporter.mod(`${title} by ${this.account.name}${details}`);
+		this.client.reporter.mod.auditLog(action, details, client.account, client.characterId);
 	}
 	private getClientForModAction(entityId: number, action: string) {
 		if (!this.client.mod) {

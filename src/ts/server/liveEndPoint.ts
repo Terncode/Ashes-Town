@@ -71,7 +71,6 @@ export function createLiveEndPoint<T extends Doc>(
 		const deletes = removedItems
 			.filter(x => x.updatedAt.getTime() > timestamp.getTime())
 			.map(x => x.id);
-
 		return { updates, deletes, base, more };
 	}
 
@@ -115,7 +114,6 @@ export function createLiveEndPoint<T extends Doc>(
 
 	function getAll(timestamp?: string): Promise<LiveResponse> {
 		const from = timestamp ? new Date(timestamp) : new Date(0);
-
 		return findItems(from)
 			.then(addTailItems)
 			.tap(({ items }) => {
@@ -128,7 +126,9 @@ export function createLiveEndPoint<T extends Doc>(
 					logger.error(e);
 				}
 			})
-			.then(({ items, more }) => encodeItems(items, from, more));
+			.then(({ items, more }) => {
+				return encodeItems(items, from, more);
+			});
 	}
 
 	function fixItems(items: T[]) {

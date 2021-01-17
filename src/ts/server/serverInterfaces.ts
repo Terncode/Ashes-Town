@@ -4,7 +4,7 @@ import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState
 } from '../common/interfaces';
-import { IAccount, ICharacter, UpdateAccount } from './db';
+import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
@@ -28,16 +28,30 @@ export interface EntityUpdate {
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
+export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Shadow' |
+	'Unshadow' | 'Freeze' | 'Unfreeze' | 'Mute' | 'Assign account' | 'Clear origins' | 'Clear origins for account' |
+	'Create pony' | 'Assign character' | 'Remove pony' | 'Remove ponies above limit' | 'Remove all ponies' | 'Assign auth' |
+	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
+	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove all origins for account' |
+	'Remove all origins for accounts' | 'Add origin' | 'Add email' | 'Remove email' |
+	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
+	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
+	'Timeout account';
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
-	mod(message: string, desc?: string): void;
 	warn(message: string, desc?: string): void;
 	warnLog(message: string): void;
 	danger(message: string, desc?: string): void;
 	error(error: Error, desc?: string): void;
 	system(message: string, desc?: string, logEvent?: boolean): void;
 	systemLog(message: string): void;
+	mod: {
+		suspicious(message: string, desc?: string): void;
+		report(reporter: IAccount, desc?: string): void;
+		other(message: string, desc?: string): void;
+		auditLog(type: AuditLogAction, desc?: string, account?: IAccount, pony?: ID): void;
+	};
 	setPony(pony: any): void;
 }
 

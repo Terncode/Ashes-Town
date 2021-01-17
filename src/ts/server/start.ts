@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import * as ctrl from './controllers';
 import { World } from './world';
 //import { goToMap } from './world';
-import { create } from './reporter';
+import { createReporter } from './reporter';
 import { logger } from './logger';
 import { SERVER_FPS } from '../common/constants';
 import { ServerConfig } from '../common/adminInterfaces';
@@ -105,7 +105,7 @@ export function start(world: World, server: ServerConfig) {
 	world.initialize(last);
 
 	if (!DEVELOPMENT) {
-		create(server).info(`Server started`);
+		createReporter(server).info(`Server started`);
 	}
 
 	setInterval(() => {
@@ -123,7 +123,7 @@ export function start(world: World, server: ServerConfig) {
 				world.sparseUpdate(now);
 			}
 		} catch (e) {
-			create(server).danger(e.message);
+			createReporter(server).danger(e.message);
 			logger.error(e);
 		}
 

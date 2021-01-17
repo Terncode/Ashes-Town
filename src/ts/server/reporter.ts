@@ -1,41 +1,40 @@
 import { Request } from 'express';
 import { truncate } from 'lodash';
-import { Reporter } from './serverInterfaces';
+import { AuditLogAction, Reporter } from './serverInterfaces';
 import { Event, IEvent, IOriginInfo, ID, IAccount } from './db';
-import { logger, system } from './logger';
+import * as Logger from './logger';
 import { ServerConfig } from '../common/adminInterfaces';
 import { getOrigin } from './originUtils';
 
 const maxDescLength = 300;
 
 /* istanbul ignore next */
-const createLogEvent =
-	(config: ServerConfig) =>
-		(
-			account: ID | undefined, pony: ID | undefined, originInfo: IOriginInfo | undefined, type: string,
-			message: string, desc?: string
+const createLogEvent = (config: ServerConfig) =>
+		async (
+			sourceAccount: ID | undefined, account: ID | undefined, pony: ID | undefined, originInfo: IOriginInfo | undefined, type: string,
+			message: string, desc?: string, stack = true, shouldTruncate = true
 		) => {
 			const server = config.id;
 
-			if (desc) {
+			if (desc && shouldTruncate) {
 				desc = truncate(desc, { length: maxDescLength });
 			}
 
 			const origin = originInfo && { ip: originInfo.ip, country: originInfo.country };
 
-			Event.findOne({ server, account, pony, type, message, origin }).exec()
-				.then(event => {
-					if (event) {
-						if (!event.desc || (event.desc.length < maxDescLength && desc && event.desc.indexOf(desc) === -1)) {
-							event.desc = `${event.desc || ''}\n${desc || ''}`.trim();
-						}
-
-						return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
-					} else {
-						return Event.create(<IEvent>{ server, account, pony, type, message, origin, desc });
+			try {
+				const event = stack && await Event.findOne({ server, account, pony, type, message, origin }).exec();
+				if (event) {
+					if (!event.desc || (event.desc.length < maxDescLength && desc && event.desc.indexOf(desc) === -1)) {
+						event.desc = `${event.desc || ''}\n${desc || ''}`.trim();
 					}
-				})
-				.catch(logger.error);
+					return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
+				} else {
+					return Event.create(<IEvent>{ server, account, sourceAccount, pony, type, message, origin, desc });
+				}
+			} catch (error) {
+				Logger.logger.error(error);
+			}
 
 			return null;
 		};
@@ -43,62 +42,73 @@ const createLogEvent =
 const ignoreWarnings = ['Suspicious message', 'Spam'];
 
 /* istanbul ignore next */
-export function create(server: ServerConfig, account?: ID, pony?: ID, originInfo?: IOriginInfo): Reporter {
+export function createReporter(server: ServerConfig, account?: ID, pony?: ID, originInfo?: IOriginInfo): Reporter {
 	const logEvent = createLogEvent(server);
 	const accountId = `${account}`;
 
-	function log(type: string, message: string, desc?: string) {
-		logEvent(account, pony, originInfo, type, message, desc);
+	const log = (type: string, message: string, desc?: string, stack = true, sourceAccount?: ID, truncate = true) => {
+		logEvent(sourceAccount, account, pony, originInfo, type, message, desc, stack, truncate);
 
 		if (DEVELOPMENT) {
-			logger.debug('[event]', `[${type}]`, message);
+			Logger.logger.debug('[event]', `[${type}]`, message);
 		}
-	}
-
-	return {
-		info(message: string, desc?: string) {
-			log('info', message, desc);
-		},
-		mod(message: string, desc?: string) {
-			log('mod', message, desc);
-
-			if (ignoreWarnings.indexOf(message) === -1) {
-				system(accountId, message);
-			}
-		},
-		warn(message: string, desc?: string) {
-			log('warning', message, desc);
-
-			if (ignoreWarnings.indexOf(message) === -1) {
-				system(accountId, message);
-			}
-		},
-		warnLog(message: string) {
-			logger.warn(message);
-		},
-		danger(message: string, desc?: string) {
-			log('danger', message, desc);
-			logger.error(message, desc || '');
-		},
-		error(error: Error, desc?: string) {
-			log('danger', error.message, desc);
-			logger.error(error, desc || '');
-		},
-		system(message: string, desc?: string, logEvent = true) {
-			if (logEvent) {
-				log('info', message, desc);
-			}
-
-			system(accountId, message);
-		},
-		systemLog(message: string) {
-			system(accountId, message);
-			DEVELOPMENT && logger.log(message);
-		},
-		setPony(newPony: any) {
-			pony = newPony;
-		},
 	};
+	const info = (message: string, desc?: string) => {
+		log('info', message, desc);
+	};
+	const warn = (message: string, desc?: string) => {
+		log('warning', message, desc);
+
+		if (ignoreWarnings.indexOf(message) === -1) {
+			Logger.system(accountId, message);
+		}
+	};
+	const warnLog = (message: string) => {
+		Logger.logger.warn(message);
+	};
+	const danger = (message: string, desc?: string) => {
+		log('danger', message, desc);
+		Logger.logger.error(message, desc || '');
+	};
+	const error = (error: Error, desc?: string) => {
+		log('danger', error.message, desc);
+		Logger.logger.error(error, desc || '');
+	};
+	const system = (message: string, desc?: string, logEvent = true) => {
+		if (logEvent) {
+			log('info', message, desc);
+		}
+
+		Logger.system(accountId, message);
+	},
+	systemLog = (message: string) => {
+		Logger.system(accountId, message);
+		DEVELOPMENT && Logger.logger.log(message);
+	},
+	setPony = (newPony: any) => {
+		pony = newPony;
+	};
+
+	const suspicious = (message: string) => {
+		log('Mod-Suspicious', 'Suspicious messages', message);
+	};
+	const report = (account: IAccount, desc?: string) => {
+		log('Mod-Report', `Report`, desc, false, account._id, false);
+	};
+	const other = (message: string, desc?: string) => {
+		log('Mod-Other', message, desc);
+	};
+	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID) => {
+		const actionAccountID = actionAccount ? actionAccount.id : undefined;
+		logEvent(account, actionAccountID, ponyID, originInfo, 'Mod-Audit', action, desc, false, false);
+		if (DEVELOPMENT) {
+			Logger.logger.debug('[event]', `[Mod-Audit]`, account);
+		}
+	};
+
+	return { info, warn, warnLog, danger, error, system, systemLog, setPony, mod: {
+		suspicious, report, other, auditLog
+	}};
 }
 
 /* istanbul ignore next */
@@ -106,5 +116,5 @@ export function createFromRequest(server: ServerConfig, req: Request, pony?: any
 	const user = req && req.user as IAccount | undefined;
 	const account = user ? user.id : undefined;
 	const origin = req ? getOrigin(req) : undefined;
-	return create(server, account, pony, origin);
+	return createReporter(server, account, pony, origin);
 }
