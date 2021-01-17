@@ -10,7 +10,7 @@ import {
 	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats
 } from '../common/adminInterfaces';
 import { ClientAdminActions, ClientUpdate } from '../client/clientAdminActions';
-import { TokenData } from './serverInterfaces';
+import { AuditLogAction, TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	IAccount, Account, ICharacter, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
@@ -30,7 +30,6 @@ import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
 import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden } from './internal';
-import { create } from './reporter';
 import { system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -38,6 +37,7 @@ import { getDuplicateEntries, getAllDuplicatesQuickInfo, getAllDuplicatesWithInf
 import { splitAccounts } from './api/merge';
 import { removeAuth, assignAuth } from './api/admin-auths';
 import { removeFriend, addFriend } from './accountUtils';
+import { createReporter } from './reporter';
 
 @Socket({
 	id: 'admin',
@@ -184,8 +184,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return await server.api.statsTable(stats);
 	}
 	@Method({ promise: true })
-	async report(accountId: string) {
-		create(this.server, accountId).mod(`Reported by ${this.account.name}`);
+	async report(accountId: string, reason: string) {
+		const account = await findAccount(accountId);
+		if (account) {
+			createReporter(this.server, this.account.id).mod.report(this.account, reason);
+		}
 	}
 	@Method({ promise: true })
 	async notifyUpdate(server: string) {
@@ -204,13 +207,15 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		await actionForAllServers(action, accountId);
 	}
 	@Method({ promise: true })
-	async kick(accountId: string) {
+	async kick(accountId: string, reason: string) {
 		await kickFromAllServers(accountId);
+		this.auditLog('Kick', reason, accountId);
 	}
 	@Method({ promise: true })
 	async kickAll(serverId: string) {
 		const server = getServer(serverId);
 		await server.api.kickAll();
+		this.auditLog('KickAll');
 	}
 	@Method({ promise: true })
 	async getChat(search: string, date: string, caseInsensitive: boolean) {
@@ -240,17 +245,24 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async assignAccount(endPoint: keyof EndPoints, id: string, account: string) {
-		return await this.endPoints[endPoint].assignAccount(id, account) as any;
+		const result = await this.endPoints[endPoint].assignAccount(id, account) as any;
+		this.auditLog('Assign account', `EndPoint: ${endPoint}, id:${id}`, account);
+		return result;
 	}
 	@Method({ promise: true })
 	async removeItem(endPoint: keyof EndPoints, id: string) {
-		return await this.endPoints[endPoint].removeItem(id) as any;
+		if (hasRole(this.account, 'superadmin')) {
+			return await this.endPoints[endPoint].removeItem(id) as any;
+		}
+		return new Error('Missing permissions!');
 	}
 	// events
 	@Method({ promise: true })
-	async removeEvent(id: string) {
-		await this.adminService.events.remove(id);
-		await this.endPoints.events.removedItem(id);
+	async removeEvent(id: string) { // unused
+		if (hasRole(this.account, 'superadmin')) {
+			await this.adminService.events.remove(id);
+			await this.endPoints.events.removedItem(id);
+		}
 	}
 	// origins
 	@Method({ promise: true })
@@ -267,6 +279,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			throw new Error('Not loaded yet');
 		} else {
 			await clearOrigins(this.adminService, count, andHigher, options);
+			this.auditLog('Clear origins', `count: ${count}\nandHigher:${andHigher}\noptions:${JSON.stringify(options, undefined, 2)}`);
 		}
 	}
 	@Method({ promise: true })
@@ -275,6 +288,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			throw new Error('Not loaded yet');
 		} else {
 			await clearOriginsForAccounts(this.adminService, accounts, options);
+			this.auditLog('Clear origins for account', `accounts:\n${accounts.join('\n')}\noptions:${JSON.stringify(options, undefined, 2)}`);
 		}
 	}
 	// ponies
@@ -308,24 +322,31 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async createPony(account: string, name: string, info: string) {
 		await createCharacter(account, name, info);
 		system(account, `Created character (${name}) ${this.by()}`);
+		this.auditLog('Create pony', `Name: ${name}\nInfo:\n${info}`, account);
 	}
 	@Method({ promise: true })
 	async assignPony(ponyId: string, accountId: string) {
 		await assignCharacter(ponyId, accountId);
+		this.auditLog('Assign character', `ponyID: ${ponyId}\nAccountsId: ${accountId}`, accountId, ponyId);
 	}
 	@Method({ promise: true })
 	async removePony(id: string) {
-		await removeCharacter(this.adminService, id);
+		const result = await removeCharacter(this.adminService, id);
+		this.auditLog('Remove pony',
+		`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
+		result && result.account.toString());
 	}
 	@Method({ promise: true })
 	async removePoniesAboveLimit(account: string) {
 		await removeCharactersAboveLimit(this.removedDocument, account);
 		system(account, `Removed ponies above limit ${this.by()}`);
+		this.auditLog('Remove ponies above limit', '', account);
 	}
 	@Method({ promise: true })
 	async removeAllPonies(account: string) {
 		await removeAllCharacters(this.removedDocument, account);
 		system(account, `Removed all ponies ${this.by()}`);
+		this.auditLog('Remove all ponies', '', account);
 	}
 	// auths
 	@Method({ promise: true })
@@ -353,11 +374,17 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async assignAuth(authId: string, accountId: string) {
-		await assignAuth(authId, accountId);
+		const auth = await assignAuth(authId, accountId);
+		if (auth) {
+			this.auditLog('Assign auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, accountId);
+		}
 	}
 	@Method({ promise: true })
 	async removeAuth(id: string) {
-		await removeAuth(this.adminService, id);
+		const auth = await removeAuth(this.adminService, id);
+		if (auth) {
+			this.auditLog('Remove auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, auth.account && auth.account.toString());
+		}
 	}
 	// accounts
 	@Method({ promise: true })
@@ -372,6 +399,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async createAccount(name: string): Promise<string> {
 		const account = await Account.create({ name });
 		system(account._id.toString(), `Created account ${this.by()}`);
+		this.auditLog('Create account', `Name: ${name}`, account._id.toString());
 		return account._id.toString();
 	}
 	@Method({ promise: true })
@@ -384,8 +412,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async setName(accountId: string, name: string) {
+		const account =  await findAccount(accountId);
+		const oldName = (account && account.name) || '';
 		await updateAccountSafe(accountId, { name });
 		system(accountId, `Updated name (${name}) ${this.by()}`);
+		this.auditLog('Set name', `${oldName} -> ${name}`, accountId);
 	}
 	@Method({ promise: true })
 	async setAge(accountId: string, age: number) {
@@ -397,42 +428,111 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		}
 
 		system(accountId, `Updated birth year (${age}) ${this.by()}`);
+		this.auditLog('Set age', `Updated birth year (${age})`, accountId);
 	}
 	@Method({ promise: true })
 	async setRole(accountId: string, role: string, set: boolean) {
 		await setRole(accountId, role, set, hasRole(this.account, 'superadmin'));
 		system(accountId, `${set ? 'Added' : 'Removed'} role (${role}) ${this.by()}`);
+		this.auditLog('Set role', `${set ? 'Added' : 'Removed'}: ${role}`, accountId);
 	}
 	@Method({ promise: true })
 	async updateAccount(accountId: string, update: AccountUpdate, message?: string) {
+		const account = await findAccount(accountId);
+		const note = account ? account.note : '';
+		const name = account ? account.name : '';
+		const shadow = account && account.shadow;
+		const ban = account && account.ban;
+		const mute = account && account.mute;
+		const flags = account && account.flags;
 		await updateAccountSafe(accountId, update);
 
 		if (message) {
 			system(accountId, `${message} ${this.by()}`);
 		}
+		if (update.note && note !== update.note) {
+			const changes = `OLD:\n${note}\nNEW:\n${update.note}`;
+			this.auditLog('Set note', changes, accountId);
+		}
+		if (update.alert !== undefined) {
+			this.auditLog('Set alert', `${JSON.stringify(update.alert, undefined, 2)}`, accountId);
+		}
+		if (update.ban !== undefined) {
+			if (update.ban === -1) {
+				this.auditLog('Ban', 'Perma', accountId);
+			} else if (update.ban) {
+				this.auditLog('Ban', moment.duration(update.ban - Date.now()).humanize(), accountId);
+			} else if (ban) {
+				this.auditLog('UnBan', undefined, accountId);
+			}
+		}
+		if (update.shadow !== undefined) {
+			if (update.shadow === -1) {
+				this.auditLog('Shadow', 'Perma', accountId);
+			} else if (update.shadow) {
+				this.auditLog('Shadow', moment.duration(update.shadow - Date.now()).humanize(), accountId);
+			} else if (shadow) {
+				this.auditLog('Unshadow', undefined, accountId);
+			}
+		}
+		if (update.mute !== undefined) {
+			if (update.mute === -1) {
+				this.auditLog('Mute', 'Perma', accountId);
+			} else if (update.mute) {
+				this.auditLog('Mute', moment.duration(update.mute - Date.now()).humanize(), accountId);
+			} else if (mute) {
+				this.auditLog('Unmute', undefined, accountId);
+			}
+		}
+		if (update.supporter !== undefined) {
+			this.auditLog('Supporter update', update.supporter.toString(), accountId);
+		}
+		if (update.name !== undefined) {
+			this.auditLog('Set name', `${name} -> ${update.name}`, accountId);
+		}
+		if (update.flags !== undefined) {
+			this.auditLog('Flags', `Old: ${flags || 'None'} New: ${update.flags}`, accountId);
+		}
+		if (update.age !== undefined) {
+			if (update.age === -1) {
+				this.auditLog('Set age', 'Reset', accountId);
+			} else {
+				this.auditLog('Set age', update.age.toString(), accountId);
+			}
+		}
+
 	}
 	@Method({ promise: true })
 	async timeoutAccount(accountId: string, timeout: number) {
 		const message = timeout ? `Timed out ${moment.duration(timeout).humanize()}` : 'Unmuted';
 		system(accountId, `${message} ${this.by()}`);
 		await timeoutAccount(accountId, fromNow(timeout | 0));
+		this.auditLog('Timeout account', message === 'Unmuted' ? undefined : message, accountId);
 	}
 	@Method({ promise: true })
 	async updateAccountCounter(accountId: string, name: keyof AccountCounters, value: number) {
+		const account = await findAccount(accountId);
+		const oldValue = (account && account.counters && account.counters[name]) || 0;
 		await updateAccountCounter(accountId, name, value);
+		this.auditLog('Counter update', `${name} ${oldValue} -> ${value}`, accountId);
 	}
 	@Method({ promise: true })
-	async updateCounter(accountId: string, name: string, value: number) {
-		await updateCounter(this.server, accountId, name, value, this.account);
+	async updateCounter(accountId: string, name: keyof AccountState, value: number) {
+		const account = await findAccount(accountId);
+		const oldValue = (account && account.state && account.state[name]) || 0;
+		await updateCounter(accountId, name, value);
+		this.auditLog('State counter update', `${name} ${oldValue} -> ${value}`, accountId);
 	}
 	@Method({ promise: true })
 	async mergeAccounts(accountId: string, withId: string) {
 		const server = getLoginServer('login');
 		await server.api.mergeAccounts(accountId, withId, this.by(), hasRole(this.account, 'superadmin'), true);
+		this.auditLog('Merge accounts', `${accountId} merged with ${withId}`, withId);
 	}
 	@Method({ promise: true })
 	async unmergeAccounts(accountId: string, mergeId: string | undefined, split: MergeAccountData, keep: MergeAccountData) {
 		await splitAccounts(accountId, mergeId, split, keep, this.by());
+		this.auditLog('Unmerge accounts', `${accountId} unmerged with ${mergeId}`, accountId);
 	}
 	@Method({ promise: true })
 	async getAccountStatus(accountId: string) {
@@ -453,30 +553,41 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async removeAccount(accountId: string) {
 		await removeAccount(this.adminService, accountId);
+		this.auditLog('Remove Account', `accountId: ${accountId}`);
 	}
 	@Method({ promise: true })
 	async setAlert(accountId: string, message: string, expiresIn: number) {
 		await setAccountAlert(accountId, message, fromNow(expiresIn));
-		system(accountId, `${expiresIn ? 'Set' : 'Unset'} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
+		const setType = expiresIn ? 'Set' : 'Unset';
+		system(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
+		if (setType === 'Set') {
+			this.auditLog('Set alert', `message: ${message}\n expires: ${formatDuration(expiresIn)}`, accountId);
+		} else {
+			this.auditLog('Clear alert', undefined, accountId);
+		}
 	}
 	// accounts - origins
 	@Method({ promise: true })
 	async removeAllOrigins(accountId: string) {
 		await removeAllOrigins(this.adminService, accountId);
+		this.auditLog('Remove all origins', undefined, accountId);
 	}
 	@Method({ promise: true })
 	async removeOriginsForAccount(accountId: string, ips: string[]) {
 		await removeOrigins(this.adminService, accountId, ips);
+		this.auditLog('Remove all origins for account', `ips:\n${ips.join('\n')}`, accountId);
 	}
 	@Method({ promise: true })
 	async removeOriginsForAccounts(origins: AccountOrigins[]) {
 		await Promise.all(origins.map(o => removeOrigins(this.adminService, o.accountId, o.ips)));
+		this.auditLog('Remove all origins for accounts', `origins:\n${JSON.stringify(origins, undefined, 2)}`);
 	}
 	@Method({ promise: true })
 	async addOriginToAccount(accountId: string, origin: OriginInfo) {
 		if (origin && origin.ip && origin.country) {
 			await addOrigin(accountId, origin);
 			system(accountId, `Added origin (${JSON.stringify(origin)}) ${this.by()}`);
+			this.auditLog('Add origin', `Added origin (${JSON.stringify(origin, undefined, 2)}`, accountId);
 		} else {
 			throw new Error('Invalid origin');
 		}
@@ -486,24 +597,29 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async addEmail(accountId: string, email: string) {
 		await addEmail(accountId, email);
 		system(accountId, `Added email (${email}) ${this.by()}`);
+		this.auditLog('Add email', email, accountId);
 	}
 	@Method({ promise: true })
 	async removeEmail(accountId: string, email: string) {
 		await removeEmail(accountId, email);
 		system(accountId, `Removed email (${email}) ${this.by()}`);
+		this.auditLog('Remove email', email, accountId);
 	}
 	// accounts - ignores
 	@Method({ promise: true })
 	async removeIgnore(accountId: string, ignore: string) {
 		await removeIgnore(accountId, ignore);
+		this.auditLog('Remove ignore', `ignoreId: ${ignore}`, accountId);
 	}
 	@Method({ promise: true })
 	async addIgnores(accountId: string, ignores: string[]) {
 		await addIgnores(accountId, ignores);
+		this.auditLog('Remove ignore', `ignores:\n${ignores.join('\n')}`, accountId);
 	}
 	@Method({ promise: true })
 	async setAccountState(accountId: string, state: AccountState) {
 		await setAccountState(accountId, state);
+		this.auditLog('Set state', `ignores:\n${JSON.stringify(state, undefined, 2)}`, accountId);
 	}
 	@Method({ promise: true })
 	async getIgnoresAndIgnoredBy(accountId: string): Promise<{ ignores: string[]; ignoredBy: string[]; }> {
@@ -526,10 +642,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async removeFriend(accountId: string, friendId: string) {
 		await removeFriend(accountId, friendId);
+		this.auditLog('Remove friend', `friendID: ${friendId}`, accountId);
 	}
 	@Method({ promise: true })
 	async addFriend(accountId: string, friendId: string) {
 		await addFriend(accountId, friendId);
+		this.auditLog('Add friend', `friendID: ${friendId}`, accountId);
 	}
 	// accounts - duplicates
 	@Method({ promise: true })
@@ -549,6 +667,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		await Account.updateOne(
 			{ _id: accountId },
 			{ $unset: { supporter: 1, supporterTier: 1, supporterDeclinedSince: 1 } }).exec();
+		this.auditLog('Reset supporter', undefined, accountId);
 	}
 	@Method({ promise: true })
 	async getTimings(serverId: string) {
@@ -569,6 +688,17 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async teleportTo(accountId: string) {
 		const adminAccountId = this.account._id.toString();
 		await forAllGameServers(server => server.api.teleportTo(adminAccountId, accountId));
+	}
+	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
+		let account: IAccount | undefined = undefined;
+		if (accountId) {
+			try {
+				account = await findAccount(accountId);
+			} catch (error) {
+				createReporter(this.server, this.account.id).error(error, `Unable get account ${accountId}`);
+			}
+		}
+		createReporter(this.server, this.account.id).mod.auditLog(action, desc, account, pony);
 	}
 	// utils
 	private by() {

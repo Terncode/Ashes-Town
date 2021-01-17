@@ -12,6 +12,7 @@ export class AccountInfoRemote implements OnDestroy {
 	@Input() popoverPlacement?: string;
 	@Input() showDuplicates = false;
 	@Input() basic = false;
+	@Input() basicClickable = false;
 	account?: Account;
 	private _accountId?: string;
 	private subscription?: Subscription;

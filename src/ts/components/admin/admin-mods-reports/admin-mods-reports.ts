@@ -1,0 +1,28 @@
+import { Component } from '@angular/core';
+import { faFilter } from '../../../client/icons';
+import { AdminModel } from '../../services/adminModel';
+import { BaseEventTable } from '../base-event-tab';
+import { Event } from '../../../common/adminInterfaces';
+
+@Component({
+	selector: 'admin-mods-reports',
+	templateUrl: 'admin-mods-reports.pug',
+})
+export class AdminModsReports extends BaseEventTable {
+	readonly filterIcon = faFilter;
+
+	constructor(model: AdminModel) {
+		super('Mod-Report', model);
+
+		this.filterItems = (items: Event[], search: string) => {
+			if (search.toLowerCase().startsWith('reporter:')) {
+				search = search.slice(9);
+				return items.filter(i => i.sourceAccount && i.sourceAccount === search);
+			} else if (search.toLowerCase().startsWith('reported:')) {
+				search = search.slice(9);
+				return items.filter(i => i.pony && i.pony.toString() === search);
+			}
+			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+		};
+	}
+}

@@ -9,5 +9,6 @@ import { emptyIcon } from '../../../client/icons';
 export class MenuItem {
 	@Input() route: any;
 	@Input() name?: string;
+	@Input() count?: number;
 	@Input() icon = emptyIcon;
 }

@@ -9,6 +9,7 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { ModalModule } from 'ngx-bootstrap/modal';
+import { Ng2OdometerModule } from 'ng2-odometer';
 
 import { SharedModule } from '../shared/shared.module';
 
@@ -42,7 +43,7 @@ import { UAInfo } from './shared/ua-info/ua-info';
 
 import { AdminState } from './admin-state/admin-state';
 import { AdminEvents } from './admin-events/admin-events';
-import { AdminMods } from './admin-mods/admin-mods';
+import { AdminModsSuspicious } from './admin-mods-suspicious/admin-mods-suspicious';
 import { AdminOther } from './admin-other/admin-other';
 import { AdminAccounts } from './admin-accounts/admin-accounts';
 import { AdminAccountDetails } from './admin-account-details/admin-account-details';
@@ -55,12 +56,26 @@ import { AdminSignIn } from './admin-sign-in/admin-sign-in';
 import { AdminApp } from './admin';
 
 import { ErrorReporter } from '../services/errorReporter';
+import { AdminModsTap } from './admin-mods-tab/admin-mods-tab';
+import { AdminModsReports } from './admin-mods-reports/admin-mods-reports';
+import { AdminModsOthers } from './admin-mods-others/admin-mods-others';
+import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 
 export const routes: Routes = [
 	{ path: '', component: AdminState },
 	{ path: 'sign-in', component: AdminSignIn },
 	{ path: 'events', component: AdminEvents },
-	{ path: 'mods', component: AdminMods },
+	{
+		path: 'mods',
+		component: AdminModsTap,
+		children: [
+			{ path: '', redirectTo: 'suspicious', pathMatch: 'full' },
+			{ path: 'suspicious', component: AdminModsSuspicious },
+			{ path: 'reports', component: AdminModsReports },
+			{ path: 'others', component: AdminModsOthers },
+			{ path: 'audit-log', component: AdminModsAuditLog },
+		],
+	},
 	{ path: 'accounts', component: AdminAccounts },
 	{ path: 'accounts/:id', component: AdminAccountDetails },
 	{ path: 'ponies', component: AdminPonies },
@@ -91,6 +106,7 @@ export const routes: Routes = [
 		SharedModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
+		Ng2OdometerModule.forRoot(),
 	],
 	declarations: [
 		KeysPipe,
@@ -121,7 +137,11 @@ export const routes: Routes = [
 		UAInfo,
 		AdminState,
 		AdminEvents,
-		AdminMods,
+		AdminModsSuspicious,
+		AdminModsReports,
+		AdminModsOthers,
+		AdminModsAuditLog,
+		AdminModsTap,
 		AdminOther,
 		AdminAccounts,
 		AdminAccountDetails,

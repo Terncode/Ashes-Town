@@ -84,6 +84,7 @@ import { ScreenEffects } from './screen-effects/screen-effects';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
+import { Ng2OdometerModule } from 'ng2-odometer';
 
 const declarations = [
 	ActionBar,
@@ -174,6 +175,7 @@ const declarations = [
 		ModalModule.forRoot(),
 		FontAwesomeModule,
 		DragDropModule,
+		Ng2OdometerModule.forRoot(),
 		// ScrollingModule,
 	],
 	declarations: declarations,

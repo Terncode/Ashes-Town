@@ -1,5 +1,10 @@
 @import './variables';
 
+* {
+	scrollbar-color: #6be03d transparent;
+	scrollbar-width: thin;
+}
+
 body {
 	overflow-y: scroll;
 }
@@ -13,24 +18,29 @@ b, strong, th {
 }
 
 ::-webkit-scrollbar {
-	width: 14px;
+	height: 8px;
+	width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-	background: $body-bg;
+	background: transparent;//$body-bg;
 }
 
 ::-webkit-scrollbar-thumb {
 	background: lighten($primary, 10%);
-	border-radius: 3px;
+	overflow-x: auto;
 
 	&:hover {
-		background: lighten($primary, 10%);
-	}
-
-	&:active {
 		background: lighten($primary, 20%);
 	}
+		
+	&:active {
+		background: lighten($primary, 30%);
+	}
+}
+
+::-webkit-scrollbar-corner {
+ 	background: transparent;
 }
 
 .table {
@@ -184,9 +194,13 @@ b, strong, th {
 	text-shadow: 0 0 3px black;
 }
 
-.badge-admin {
+.badge-admin-p {
 	margin-right: 3px;
-	color: inherit;
+}
+
+.badge-Mod-Suspicious, .badge-Mod-Report, .badge-Mod-Other, .badge-Mod-Audit  {
+	margin-right: 3px;
+	background-color: rgb(41, 74, 167);
 }
 
 // columns
@@ -196,8 +210,13 @@ b, strong, th {
 	white-space: nowrap;
 }
 
+.col-account-short {
+	width: 100px;
+	white-space: nowrap;
+}
+
 .col-account {
-	width: 370px;
+	max-width: 370px;
 	white-space: nowrap;
 }
 

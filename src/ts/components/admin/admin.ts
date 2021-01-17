@@ -36,9 +36,16 @@ export class AdminApp {
 	readonly originsIcon = faMapMarkerAlt;
 	readonly reportsIcon = faChartPie;
 	readonly otherIcon = faCog;
-	constructor(public model: AdminModel, private router: Router, storage: StorageService) {
+	constructor(public model: AdminModel, private router: Router, private storage: StorageService) {
 		storage.setBoolean('4th-wall', true);
 	}
+	@HostListener('window:keyup', ['$event'])
+	changeSettings(ev: KeyboardEvent) {
+		if (ev.key === 'F4') {
+			this.storage.setBoolean('animated-counters', !this.storage.getBoolean('animated-counters'));
+		}
+	}
+
 	get loading() {
 		if (!this.model.initialized) {
 			return 'Initializing';
@@ -53,11 +60,11 @@ export class AdminApp {
 	get clients() {
 		return this.model.state.gameServers.reduce((sum, s) => sum + s.online, 0);
 	}
-	get otherEvents() {
-		return this.model.otherEvents.length;
+	get eventsCount() {
+		return this.model.events.length;
 	}
-	get modsEvents() {
-		return this.model.modsEvents.length;
+	get modEventsCount() {
+		return this.model.modEventsCount;
 	}
 	get accounts() {
 		return this.model.counts.accounts;
@@ -78,4 +85,11 @@ export class AdminApp {
 	signOut() {
 		window.location.href = '/';
 	}
+	get animatedCounter() {
+		return !!this.storage.getBoolean('animated-counters');
+	}
+	getName(name: string, counter: number) {
+		return this.animatedCounter ? `${name} (${counter})` : name;
+	}
+
 }

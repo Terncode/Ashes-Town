@@ -1,6 +1,32 @@
+tr {
+	&:hover {
+		background-color: rgba(255, 255, 255, 0.05) !important;
+	}
+}
+
+
 .event-desc {
 	word-wrap: break-word;
 	max-width: 500px;
+	max-height: 200px;
+	overflow-y: auto;
+	&::-webkit-scrollbar {
+		width: 6px;
+	}
+  
+  	&::-webkit-scrollbar-track {
+		background: transparent; 
+  	}
+   
+  	&::-webkit-scrollbar-thumb {
+		background: #65d639; 
+  	}
+  
+  	&::-webkit-scrollbar-thumb:hover {
+		background: #6be03d; 
+	  }
+	scrollbar-color: #6be03d transparent;
+	scrollbar-width: thin;
 }
 
 .col-actions {

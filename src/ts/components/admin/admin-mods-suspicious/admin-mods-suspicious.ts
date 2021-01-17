@@ -1,0 +1,47 @@
+import { Component, ViewChild } from '@angular/core';
+import { Event, ChatEvent } from '../../../common/adminInterfaces';
+import { AdminModel } from '../../services/adminModel';
+import { AdminChatLog } from '../shared/admin-chat-log/admin-chat-log';
+import { faClone, faFilter } from '../../../client/icons';
+import { BaseEventTable } from '../base-event-tab';
+
+@Component({
+	selector: 'admin-mods-suspicious',
+	templateUrl: 'admin-mods-suspicious.pug',
+})
+export class AdminModsSuspicious extends BaseEventTable  {
+	readonly filterIcon = faFilter;
+
+	readonly duplicateIcon = faClone;
+	@ViewChild('chatLog', { static: true }) chatLog!: AdminChatLog;
+	private chatEvent?: Event;
+	constructor(model: AdminModel) {
+		super('Mod-Suspicious', model);
+
+		this.filterItems = (items: Event[], search: string) => {
+			if (search.toLowerCase().startsWith('account:')) {
+				search = search.slice(8);
+				return items.filter(i => i.account && i.account.toString() === search);
+			}
+			if (search.toLowerCase().startsWith('pony:')) {
+				search = search.slice(5);
+				return items.filter(i => i.pony && i.pony.toString() === search);
+			}
+			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+		};
+	}
+	showChat(e?: ChatEvent) {
+		this.chatEvent = e && e.event;
+		this.chatLog.show(e && e.account);
+	}
+	addChat(e: ChatEvent) {
+		if (e.account) {
+			this.chatLog.add(e.account);
+		}
+	}
+	removedEvent(e: Event) {
+		if (this.chatEvent === e) {
+			this.chatLog.close();
+		}
+	}
+}

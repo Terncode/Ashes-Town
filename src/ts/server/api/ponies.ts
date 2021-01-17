@@ -74,11 +74,15 @@ export async function removeCharacter(service: AdminService, characterId: string
 	if (!character)
 		return;
 
+	const info = character.info;
+	const name = character.name;
+	const account = character.account;
 	await kickFromAllServersByCharacter(characterId);
 	await character.remove();
 	await updateCharacterCount(character.account);
 	logRemovedCharacter(character);
 	service.ponies.removed(characterId);
+	return { info, name, account };
 }
 
 async function removeCharacters(character: ICharacter[], accountId: string, removedDocument: RemovedDocument) {

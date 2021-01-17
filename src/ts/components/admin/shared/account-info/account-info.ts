@@ -85,6 +85,8 @@ export class AccountInfo implements OnInit, OnChanges {
 	alertExpires = ALERT_EXPIRES;
 	alertExpire = ALERT_EXPIRES[3];
 	alertMessage = '';
+	reportMessage: string | undefined = undefined;
+	kickMessage: string | undefined = undefined;
 	@Input() account!: Account;
 	@Input() extendedAuths = false;
 	@Input() popoverPlacement?: string;
@@ -158,10 +160,14 @@ export class AccountInfo implements OnInit, OnChanges {
 		this.model.setAccountBanField(this.account._id, field, value);
 	}
 	kick() {
-		this.model.kick(this.account._id);
+		this.model.kick(this.account._id, this.kickMessage || '');
+		this.kickMessage = undefined;
 	}
-	report() {
-		this.model.report(this.account._id);
+	async report() {
+		if (this.reportMessage) {
+			await this.model.report(this.account._id, this.reportMessage);
+			this.reportMessage = undefined;
+		}
 	}
 	blur() {
 		this.model.setNote(this.account._id, this.note || '');

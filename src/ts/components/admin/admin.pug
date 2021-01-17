@@ -7,12 +7,12 @@
 				| {{loading}}...
 
 		menu-bar([loading]="model.loading" [account]="model.account" (signOut)="signOut()")
-			menu-item(route="/" name="State ({{clients}})" [icon]="stateIcon")
-			menu-item(route="/events" name="Events ({{otherEvents}})" [icon]="eventsIcon")
-			menu-item(route="/mods" name="Mods ({{modsEvents}})" [icon]="eventsIcon")
-			menu-item(route="/accounts" name="Accounts ({{accounts}})" [icon]="accountsIcon")
-			menu-item(route="/ponies" name="Ponies ({{ponies}})" [icon]="poniesIcon")
-			menu-item(route="/origins" name="Origins ({{origins}})" [icon]="originsIcon")
+			menu-item(route="/" [name]="getName('State', clients)" [count]="animatedCounter === true ? undefined : clients" [icon]="stateIcon")
+			menu-item(route="/events" [name]="getName('Events', eventsCount)" [count]="animatedCounter === true ? undefined : eventsCount" [icon]="eventsIcon")
+			menu-item(route="/mods" [name]="getName('Mods', modEventsCount)" [count]="animatedCounter === true ? undefined : modEventsCount" [icon]="eventsIcon")
+			menu-item(route="/accounts" [name]="getName('Accounts', accounts)" [count]="animatedCounter === true ? undefined : accounts" [icon]="accountsIcon")
+			menu-item(route="/ponies" [name]="getName('Ponies', ponies)" [count]="animatedCounter === true ? undefined : ponies" [icon]="poniesIcon")
+			menu-item(route="/origins" [name]="getName('Origins', origins)" [count]="animatedCounter === true ? undefined : origins" [icon]="originsIcon")
 			menu-item(route="/reports" name="Reports" *ngIf="isSuperadmin" [icon]="reportsIcon")
 			menu-item(route="/other" name="Other" *ngIf="isSuperadmin" [icon]="otherIcon")
 

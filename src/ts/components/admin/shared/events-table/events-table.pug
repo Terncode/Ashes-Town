@@ -3,22 +3,27 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 		tr
 			th.col-time created
 			th.col-time updated
+			th.col-account-short(*ngIf="showSourceAccount") {{ sourceAccountTableName }}
 			th message
 			th.col-account account
 			th.col-auth auths
 			th.col-pony pony
 			th.col-origin origin
-			th.col-actions actions
+			th.col-actions(*ngIf="shouldShowActions") actions
 	tbody
 		tr(*ngFor="let e of events" [class.deleted]="e.deleted")
 			td.col-time
 				time-field([time]="e.createdAt")
 			td.col-time
 				time-field(*ngIf="e.createdAt !== e.updatedAt" [time]="e.updatedAt")
+			td.col-account-short(*ngIf="showSourceAccount")
+				account-info-remote(#sourceInfo *ngIf="e.sourceAccount" [basicClickable]="true" [accountId]="e.sourceAccount")
 			td
-				span.badge.badge-admin([ngClass]="serverLabel(e)") {{e.server}}
-				span.badge.badge-admin([ngClass]="'badge-' + e.type") {{e.type}}
-				span.badge.badge-admin(*ngIf="e.count > 1" [ngClass]="e.count > 9 ? 'badge-danger' : 'badge-none'") {{e.count}}
+				span.badge.badge-admin-p([ngClass]="serverLabel(e)") {{e.server}}
+				span.badge.badge-admin-p(*ngIf="!noBadge" [ngClass]="'badge-' + e.type") {{e.type}}
+				span.badge.badge-admin-p(*ngIf="e.count > 1" [ngClass]="e.count > 9 ? 'badge-danger' : 'badge-none'")
+					ng2-odometer(*ngIf="animatedCounters"  [number]="e.count")
+					span(*ngIf="!animatedCounters") {{ e.count }}
 				b {{e.message}} 
 				a.text-muted(*ngIf="e.account" (click)="copyToNotes(e, accountInfo.account)" title="copy to account notes")
 					fa-icon([icon]="clipboardIcon")
@@ -34,16 +39,17 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 				pony-info-remote(*ngIf="e.pony" [ponyId]="e.pony")
 			td.col-origin
 				origin-info-remote([originIP]="e.origin?.ip")
-			td.col-actions.text-nowrap
-				button.btn.btn-xs.btn-danger.mr-1((click)="remove(e)" title="Remove event")
+			td.col-actions.text-nowrap(*ngIf="shouldShowActions")
+				button.btn.btn-xs.btn-danger.mr-1(*ngIf="model.isSuperAdmin" (click)="remove(e)" title="Remove event")
 					fa-icon([icon]="trashIcon")
-				.btn-group.dropdown(dropdown)
+				.btn-group.dropdown(*ngIf="shouldShowChatActions(e)" dropdown)
 					button.btn.btn-xs.btn-default(
+						*ngIf="shouldShowChatActions"
 						(click)="onShowChat($event, e, accountInfo.account)" [disabled]="!e.account" title="Show chat log")
 						fa-icon([icon]="commentIcon")
-					button.btn.btn-xs.btn-default.dropdown-toggle(dropdownToggle)
+					button.btn.btn-xs.btn-default.dropdown-toggle(*ngIf="shouldShowChatActions(e)" dropdownToggle)
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-						a.dropdown-item((click)="removeAll(e)")
+						a.dropdown-item(*ngIf="model.isSuperAdmin" (click)="removeAll(e)")
 							fa-icon.mr-1([icon]="trashIcon" [fixedWidth]="true")
 							| Remove all #[strong {{e.message}}]
 						a.dropdown-item((click)="onAddChat(e, accountInfo.account)")

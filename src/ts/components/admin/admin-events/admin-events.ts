@@ -1,34 +1,32 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { fromNow } from '../../../common/utils';
-import { Event } from '../../../common/adminInterfaces';
+import { Component } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
-import { BaseTable, BaseTableState } from '../base-table';
-import {
-	faBell, faSync, faClock, faTrash, faComments, faHdd, faMicrochip, faCertificate, faClone
-} from '../../../client/icons';
-
-let state: BaseTableState;
-
+import { faHdd, faMicrochip, faCertificate, faClone, faFilter } from '../../../client/icons';
+import { BaseEventTable } from '../base-event-tab';
+import { Event } from '../../../common/adminInterfaces';
 @Component({
 	selector: 'admin-events',
 	templateUrl: 'admin-events.pug',
 })
-export class AdminEvents extends BaseTable<Event> implements OnInit, OnDestroy {
-	readonly bellIcon = faBell;
-	readonly syncIcon = faSync;
-	readonly clockIcon = faClock;
-	readonly trashIcon = faTrash;
-	readonly commentsIcon = faComments;
+export class AdminEvents extends BaseEventTable {
+	readonly filterIcon = faFilter;
 	readonly hddIcon = faHdd;
 	readonly ramIcon = faMicrochip;
 	readonly certificateIcon = faCertificate;
 	readonly duplicateIcon = faClone;
-	constructor(private model: AdminModel) {
-		super();
-		Object.defineProperty(this, 'items', { get() { return this.model.otherEvents || []; }});
-	}
-	get status() {
-		return this.model.state.status;
+	constructor(model: AdminModel) {
+		super('events', model);
+
+		this.filterItems = (items: Event[], search: string) => {
+			if (search.toLowerCase().startsWith('account:')) {
+				search = search.slice(8);
+				return items.filter(i => i.account && i.account.toString() === search);
+			}
+			if (search.toLowerCase().startsWith('pony:')) {
+				search = search.slice(5);
+				return items.filter(i => i.pony && i.pony.toString() === search);
+			}
+			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+		};
 	}
 	get isLowDiskSpace() {
 		return this.model.isLowDiskSpace;
@@ -38,46 +36,5 @@ export class AdminEvents extends BaseTable<Event> implements OnInit, OnDestroy {
 	}
 	get isOldCertificate() {
 		return this.model.isOldCertificate;
-	}
-	get duplicateEntries() {
-		return this.model.duplicateEntries;
-	}
-	get notifications() {
-		return this.model.notifications;
-	}
-	ngOnInit() {
-		this.model.updated = () => this.updateItems();
-		this.setState(state);
-		this.updateItems();
-	}
-	ngOnDestroy() {
-		this.model.updated = () => { };
-	}
-	cleanupDeleted() {
-		this.model.cleanupDeletedOtherEvents();
-	}
-	refreshDuplicates() {
-		this.model.checkDuplicateEntries(true);
-	}
-	removeEvents(olderThan: number) {
-		const date = fromNow(-olderThan);
-		const oldEvents = this.items.filter(e => e.updatedAt.getTime() < date.getTime());
-		if (!oldEvents.length)
-			return;
-
-		const result = confirm(`Are you sure you want to delete ${oldEvents.length} admin events`);
-		if (!result)
-			return;
-
-		return Promise.all(oldEvents.map(e => this.model.removeEvent(e._id)));
-	}
-	toggleNotifications() {
-		this.model.toggleNotifications();
-	}
-	protected onChange() {
-		state = this.getState();
-	}
-	protected updatePage() {
-		super.updatePage();
 	}
 }

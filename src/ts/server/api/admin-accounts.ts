@@ -1,7 +1,7 @@
 import { noop, uniq, fromPairs } from 'lodash';
 import { AccountCounters, Dict } from '../../common/interfaces';
 import {
-	AccountUpdate, AccountState, FindAccountQuery, FindAccountResult, AdminCache, AdminCacheEntry, ServerConfig,
+	AccountUpdate, AccountState, FindAccountQuery, FindAccountResult, AdminCache, AdminCacheEntry,
 	Account as AccountInterface
 } from '../../common/adminInterfaces';
 import { checkIfNotAdmin } from '../accountUtils';
@@ -11,7 +11,7 @@ import { MINUTE } from '../../common/constants';
 import { fromNow, includes, arraysEqual } from '../../common/utils';
 import { isMuted, isShadowed, filterAccounts, emailName } from '../../common/adminUtils';
 import { AdminService } from '../services/adminService';
-import { create } from '../reporter';
+
 
 const banLogLimit = 10;
 
@@ -51,13 +51,9 @@ export function updateAccountCounter(accountId: string, counter: keyof AccountCo
 	return updateAccountAndNotify(accountId, { [`counters.${counter}`]: value });
 }
 
-export async function updateCounter(server: ServerConfig, accountId: string, name: string, value: number, executor: IAccount) {
-	const account = await findAccount(accountId);
-	const counterName = name as keyof AccountState;
-	const state = account && account.state && account.state[counterName] ? account.state[counterName] : 0;
+export async function updateCounter(accountId: string, name: string, value: number) {
 	await updateAccount(accountId, { [`state.${name}`]: value });
 	await accountChanged(accountId);
-	create(server, accountId, undefined, undefined).warn(`${executor.name} set ${name} counter from ${state} to ${value}`);
 }
 
 let logSwearing: () => void = noop;

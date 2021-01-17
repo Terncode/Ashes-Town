@@ -64,7 +64,7 @@ ng-template(#alertModal)
 //- component
 
 .account-info(*ngIf="account" [class.outdated]="isInactive")
-	span.badge.badge-admin.badge-duplicates.mr-1(
+	span.badge.badge-admin-p.badge-duplicates.mr-1(
 		*ngIf="showDuplicates && duplicates" title="Duplicates" [class.none]="duplicates.count === 0")
 		| {{duplicates.count}}
 		fa-icon.ml-1(*ngIf="duplicates.browserId" [icon]="duplicateBrowserIdIcon")
@@ -79,10 +79,10 @@ ng-template(#alertModal)
 		containerClass="tooltip-pre tooltip-account")
 		| {{account.name || '[none]'}} [{{account._id | slice:-3}}]
 
-	span.badge.badge-admin.badge-none(*ngFor="let r of roles" title="role")
+	span.badge.badge-admin-p.badge-none(*ngFor="let r of roles" title="role")
 		| {{r}}
 
-	//-span.badge.badge-admin.badge-primary([title]="account.birthdate | date:'yyyy-MM-dd'")
+	//-span.badge.badge-admin-p.badge-primary([title]="account.birthdate | date:'yyyy-MM-dd'")
 		| {{age}}
 
 	span.badge.badge-admin.badge-supporter(
@@ -94,16 +94,17 @@ ng-template(#alertModal)
 		| {{supporterLevelString}}
 
 
-	span.badge.badge-admin.badge-danger(*ngIf="account.ignoresCount" title="ignored by")
+	span.badge.badge-admin-p.badge-danger(*ngIf="account.ignoresCount" title="ignored by")
 		| {{account.ignoresCount}}
 
 	fa-icon.text-warning(*ngIf="isNew" [icon]="newIcon" [fixedWidth]="true" title="new account")
 
 	a.icon-button.cursor-pointer(
 		[class.pointer-none]="isNoteOpen"
+		
 		[popover]="notePopover"
 		[isOpen]="isNoteOpen"
-		[placement]="popoverPlacement || 'right'"
+		[placement]="popoverPlacement || 'bottom'"
 		(onShown)="isNoteOpen = true"
 		(onHidden)="isNoteOpen = false"
 		containerClass="popover-notes")
@@ -158,11 +159,20 @@ ng-template(#alertModal)
 	span.dropdown(dropdown)
 		a.icon-button.cursor-pointer.dropdown-toggle.no-arrow(dropdownToggle [tooltip]="alert ? alertTooltip : undefined")
 			fa-icon.text-muted([icon]="cogIcon" [fixedWidth]="true" [class.text-present]="alert")
-		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-			a.dropdown-item((click)="kick()")
-				| kick
-			a.dropdown-item((click)="report()")
-				| report
+		.dropdown-menu.dropdown-menu-right(*dropdownMenu style="left: 0; width: 200px;")
+			a.dropdown-item((click)="$event.stopPropagation()")
+				ng-template([ngIf]="kickMessage === undefined")
+					button.btn.btn-success.btn-sm((click)="kickMessage = ''")| Kick
+				ng-template([ngIf]="kickMessage !== undefined")
+					textarea(placeholder="Reason message" [(ngModel)]="kickMessage") 
+					button.btn.btn-success.btn-sm.ml-2.d-block.w-100((click)="kick()") Kick
+			a.dropdown-item((click)="$event.stopPropagation()")
+				ng-template([ngIf]="reportMessage === undefined")
+					button.btn.btn-success.btn-sm((click)="reportMessage = ''")| report
+				ng-template([ngIf]="reportMessage !== undefined")
+					textarea(placeholder="Reason" [(ngModel)]="reportMessage") 
+					button.btn.btn-success.btn-sm.ml-2.d-block.w-100((click)="report()") Report
+			
 			.dropdown-divider
 			a.dropdown-item((click)="removeAlert()")
 				| remove alert

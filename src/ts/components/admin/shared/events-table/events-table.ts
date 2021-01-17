@@ -3,6 +3,8 @@ import { Account, Event, SERVER_LABELS, ChatEvent } from '../../../../common/adm
 import { AdminModel } from '../../../services/adminModel';
 import { faLanguage, faTrash, faComment, faClipboard } from '../../../../client/icons';
 import { getTranslationUrl } from '../../../../common/adminUtils';
+import { Router } from '@angular/router';
+import { StorageService } from '../../../services/storageService';
 
 @Component({
 	selector: 'events-table',
@@ -15,10 +17,12 @@ export class EventsTable {
 	readonly trashIcon = faTrash;
 	readonly commentIcon = faComment;
 	@Input() events!: Event[];
+	@Input() noBadge!: boolean;
+	@Input() sourceAccountTableName = 'Source account';
 	@Output() showChat = new EventEmitter<ChatEvent>();
 	@Output() addChat = new EventEmitter<ChatEvent>();
 	@Output() removedEvent = new EventEmitter<Event>();
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private router: Router, private storage: StorageService) {
 	}
 	serverLabel(e: Event) {
 		return SERVER_LABELS[e.server] || 'badge-none';
@@ -28,7 +32,7 @@ export class EventsTable {
 		this.removedEvent.emit(e);
 	}
 	removeAll(e: Event) {
-		this.model.allEvents
+		this.model.events
 			.filter(x => x.message === e.message)
 			.forEach(x => this.model.removeEvent(x._id));
 	}
@@ -50,7 +54,25 @@ export class EventsTable {
 			this.showChat.emit({ event, account });
 		}
 	}
+	shouldShowChatActions(event: Event) {
+		return event.type === 'Mod-Suspicious';
+	}
+	get shouldShowActions()	{
+		return (this.events.length && this.model.isSuperAdmin) || this.events.find(e => e.type === 'Mod-Suspicious');
+	}
 	onAddChat(event: Event, account: Account | undefined) {
 		this.addChat.emit({ event, account });
+	}
+	goToAccount(event: MouseEvent, id: string) {
+		event.preventDefault();
+		if (id) {
+			this.router.navigate(['/accounts', id]);
+		}
+	}
+	get showSourceAccount() {
+		return !!this.events.find(e => e.sourceAccount);
+	}
+	get animatedCounters() {
+		return !this.storage.getBoolean('animated-counters');
 	}
 }

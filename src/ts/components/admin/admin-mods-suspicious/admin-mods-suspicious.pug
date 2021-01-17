@@ -1,0 +1,45 @@
+ng-template(#searchTooltip)
+	.text-left.help-tooltip
+		div: em search by:
+		div account:&lt;account_id&gt; #[em - account id]
+		div pony:&lt;pony_id&gt; #[em - pony id]
+
+ng-template(#duplicatesPopover)
+	div(*ngFor="let e of duplicateEntries")
+		| {{e}}
+
+.d-block.d-sm-flex.justify-content-between.align-items-center
+	.form-inline
+		.from-block.pb-4
+			input.form-control.form-control-sm.d-none.d-sm-inline-block(
+				type="search" placeholder="search" [(ngModel)]="search")
+			small.form-text.text-muted([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="position: absolute; width: 300px;")
+				fa-icon.mr-1([icon]="filterIcon")
+				| filters
+
+		button.btn.btn-sm.ml-1((click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
+			fa-icon([icon]="bellIcon" size="lg")
+		button.btn.btn-sm.btn-default.ml-1((click)="cleanupDeleted()" title="Cleanup deleted events")
+			fa-icon.mr-1([icon]="syncIcon" size="lg")
+			| clear
+		ng-template([ngIf]="model.isSuperAdmin")
+			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24)" title="Delete all older than 1 day")
+				fa-icon.mr-1([icon]="clockIcon" size="lg")
+				| 1day
+			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 3)" title="Delete all events")
+				fa-icon.mr-1([icon]="trashIcon" size="lg")
+				| all
+		button.btn.btn-sm.btn-default.ml-1((click)="showChat()" title="Show chatlog")
+			fa-icon.mr-1([icon]="commentsIcon" size="lg")
+
+	pagination(
+		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
+		[directionLinks]="false")
+
+events-table(
+	[events]="filteredOnPage" noBadge="true" (showChat)="showChat($event)" (addChat)="addChat($event)"
+	(removedEvent)="removedEvent($event)")
+
+admin-chat-log(#chatLog)
+
+.admin-bottom-padding

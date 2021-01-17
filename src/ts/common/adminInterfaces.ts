@@ -461,6 +461,7 @@ export interface CharacterBase<ID> extends TimestampsBase {
 }
 
 export interface EventBase<ID> extends TimestampsBase {
+	sourceAccount?: ID;
 	account?: ID;
 	pony?: ID;
 	type: string;
@@ -492,7 +493,7 @@ export interface HideRequestBase<ID> {
 }
 
 export const eventFields: (keyof Event)[] = [
-	'_id', 'updatedAt', 'createdAt', 'type', 'server', 'message', 'desc', 'count', 'origin', 'account', 'pony'
+	'_id', 'updatedAt', 'createdAt', 'type', 'server', 'message', 'desc', 'count', 'origin', 'account', 'pony', 'sourceAccount'
 ];
 
 // models
@@ -845,6 +846,8 @@ export function defaultWorldPerfStats() {
 export type ModelTypes =
 	'accounts' | 'auths' | 'origins' | 'ponies' | 'accountAuths' | 'accountOrigins' | 'accountPonies';
 
+export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other' | 'Mod-Audit';
+
 export interface IAdminServerActions {
 	// subscribing
 	subscribe(model: ModelTypes, id: string): void;
@@ -860,9 +863,9 @@ export interface IAdminServerActions {
 	notifyUpdate(serverId: string): Promise<void>;
 	shutdownServers(serverId: string): Promise<void>;
 	resetUpdating(serverId: string): Promise<void>;
-	report(accountId: string): Promise<void>;
+	report(accountId: string, reason: string): Promise<void>;
 	action(action: string, accountId: string): Promise<void>;
-	kick(accountId: string): Promise<void>;
+	kick(accountId: string, reason: string): Promise<void>;
 	kickAll(serverId: string): Promise<void>;
 	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
 	getChatForAccounts(accountIds: string[], date: string): Promise<string>;

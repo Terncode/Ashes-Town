@@ -1,14 +1,14 @@
 import { NgZone, Injectable } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { merge, remove, repeat, noop } from 'lodash';
+import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
-import { fromNow } from '../../common/utils';
-import { DAY, MINUTE } from '../../common/constants';
+import { fromNow, includes, pushUniq, removeItem } from '../../common/utils';
+import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters } from '../../common/interfaces';
 import {
 	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection } from './liveCollection';
@@ -20,21 +20,30 @@ import {
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
+import { hasRole } from '../../common/accountUtils';
 
 interface FindPoniesResult {
 	items: string[];
 	totalCount: number;
 }
+interface ModEvents {
+	'Mod-Suspicious': Event[];
+	'Mod-Report': Event[];
+	'Mod-Other': Event[];
+	'Mod-Audit': Event[];
+}
 
 const notification = window.Notification;
 
-function shouldNotify(e: Event) {
-	return !/^(Spam|Suspicious message|Invalid account|Invite limit reached|Timed out for (swearing|spamming))$/i
-		.test(e.message);
-}
-
+// function shouldNotify(e: Event) {
+// 	return !/^(Spam|Suspicious message|Invalid account|Invite limit reached|Timed out for (swearing|spamming))$/i
+// 		.test(e.message);
+//}
+export type EventTypes = 'events' | ModEventTypes;
+const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other', 'Mod-Audit'];
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
+
 	account?: AccountData;
 	counts: ItemCounts = {
 		accounts: 0,
@@ -64,6 +73,7 @@ export class AdminModel {
 	get loading(): boolean {
 		return !this.account;
 	}
+	canSendNotifications = false;
 	accountPromise!: Promise<AccountData>;
 	accounts: ModelSubscriber<Account>;
 	origins: ModelSubscriber<Origin>;
@@ -72,6 +82,14 @@ export class AdminModel {
 	accountAuths: ModelSubscriber<string[]>;
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
+	events: Event[] = [];
+	modEvents: ModEvents =  {
+		'Mod-Suspicious': [],
+		'Mod-Report': [],
+		'Mod-Other': [],
+		'Mod-Audit': [],
+	};
+
 	private liveEvents: LiveCollection<Event>;
 	private handleError = (error: Error) => {
 		console.error(error);
@@ -143,14 +161,45 @@ export class AdminModel {
 				all.forEach(e => {
 					e.descHTML = this.sanitizer.bypassSecurityTrustHtml(formatEventDesc(e.desc));
 				});
+				const notify: {message: string, desc: string}[] = [];
 
+				for (const event of added) {
+					switch (event.type) {
+						case 'Mod-Suspicious':
+						case 'Mod-Report':
+						case 'Mod-Other':
+						case 'Mod-Audit':
+							this.modEvents[event.type].unshift(event);
+							if (this.getNotifications(event.type)) {
+								notify.push({message: event.message, desc: event.desc});
+							}
+							break;
+						default:
+							this.events.unshift(event);
+							if (this.getNotifications('events')) {
+								notify.push({message: event.message, desc: event.desc});
+							}
+							break;
+					}
+				}
 				this.callUpdated('events', !!added);
 				this.updateTitle();
+				notify.forEach(e => {
+					this.notify(e.message, e.desc);
+				});
+				all.filter(e => e.count === 10).forEach(e => {
+					if (includes(modEvents, e.type)) {
+						if (this.getNotifications(e.type as ModEventTypes)) {
+							this.notify(e.message, e.desc);
+						}
+					} else {
+						if (this.getNotifications('events')) {
+							this.notify(e.message, e.desc);
+						}
+					}
+				});
 
-				if (this.notifications) {
-					added.filter(shouldNotify).forEach(e => this.notify(e.message, e.desc));
-					all.filter(e => e.count === 10).forEach(e => this.notify(e.message, e.desc));
-				}
+
 			},
 			onDelete: () => this.updateTitle(),
 		}, this.socket);
@@ -159,23 +208,30 @@ export class AdminModel {
 			this.initialize(true);
 		}
 	}
+	get modEventsCount() {
+		return this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Report'].length + this.modEvents['Mod-Other'].length;
+	}
 	get server() {
 		return this.socket.server;
 	}
-	get notifications() {
-		return this.storage.getItem('admin-notifications') === 'true';
+	get isSuperAdmin() {
+		return hasRole(this.account, 'superadmin');
+	}
+	getNotifications(type: EventTypes) {
+		const array = this.storage.getJSON<EventTypes[]>('admin-notifications', []);
+		return includes(array, type);
+	}
+	async setNotification(type: EventTypes, value: boolean) {
+		const array = this.storage.getJSON<EventTypes[]>('admin-notifications', []);
+		if (value) {
+			pushUniq(array, type);
+		} else {
+			removeItem(array, type);
+		}
+		this.storage.setJSON('admin-notifications', array);
 	}
 	get connected() {
 		return this.socket.isConnected;
-	}
-	get allEvents() {
-		return this.liveEvents.items;
-	}
-	get modsEvents() {
-		return this.liveEvents.items.filter(e => e.type === 'mod');
-	}
-	get otherEvents() {
-		return this.liveEvents.items.filter(e => e.type !== 'mod');
 	}
 	get loaded() {
 		return this.liveEvents.finished;
@@ -203,6 +259,9 @@ export class AdminModel {
 					}, 5 * 1000);
 				}
 			});
+			setTimeout(() => {
+				this.canSendNotifications = true;
+			}, SECOND * 5);
 	}
 	connectedToSocket() {
 		this.accounts.connected();
@@ -223,8 +282,9 @@ export class AdminModel {
 		this.running = false;
 		this.liveEvents.stop();
 	}
-	toggleNotifications() {
-		this.storage.setItem('admin-notifications', this.notifications ? 'false' : 'true');
+	toggleNotifications(type: EventTypes) {
+		const notification = this.getNotifications(type);
+		this.setNotification(type, !notification);
 	}
 	// other
 	getCounts() {
@@ -434,23 +494,79 @@ export class AdminModel {
 	// events
 	removeEvent(eventId: string) {
 		// return this.checkError(this.server.removeEvent(eventId))
+		const event = this.liveEvents.items.find(e => e._id === eventId);
+		const eventType = event && event.type;
+
 		return this.liveEvents.remove(eventId)
+			.then(() => {
+				if (includes(modEvents, eventType)) {
+					const event = this.modEvents[eventType as ModEventTypes].find(e => e._id === eventId);
+					if (event) {
+						removeItem(this.modEvents[eventType as ModEventTypes], event);
+					}
+				} else {
+					const event = this.events.find(e => e._id === eventId);
+					if (event) {
+						removeItem(this.events, event);
+					}
+				}
+			})
 			.then(() => this.callUpdated('events', false))
 			.then(() => this.updateTitle())
 			.catch(this.handleError);
 	}
-	cleanupDeletedOtherEvents() {
-		if (remove(this.otherEvents, e => e.deleted).length) {
+	cleanupDeleteEvents(type: EventTypes) {
+		const { events } = this.getEvent(type);
+
+		if (!events.length)
+			return;
+
+		if (remove(events, e => e.deleted).length) {
 			this.callUpdated('events', false);
 			this.updateTitle();
 		}
 	}
-	cleanupDeletedModEvents() {
-		if (remove(this.modsEvents, e => e.deleted).length) {
-			this.callUpdated('events', false);
-			this.updateTitle();
-		}
+	removeEvents(type: EventTypes, olderThan: number) {
+		const date = fromNow(-olderThan);
+		const { events, name } = this.getEvent(type);
+		const oldEvents = events.filter(e => e.updatedAt.getTime() < date.getTime());
+		if (!oldEvents.length)
+			return;
+
+		const result = confirm(`Are you sure you want to delete ${oldEvents.length} ${name} events.`);
+		if (!result)
+			return;
+
+		return Promise.all(oldEvents.map(e => this.removeEvent(e._id)));
 	}
+	getEvent(type: EventTypes) {
+		let events: Event[] = [];
+		let name = '';
+		switch (type) {
+			case 'Mod-Suspicious':
+				events = this.modEvents['Mod-Suspicious'];
+				name = 'Suspicious';
+				break;
+			case 'Mod-Other':
+				events = this.modEvents['Mod-Other'];
+				name = 'Other';
+				break;
+			case 'Mod-Report':
+				events = this.modEvents['Mod-Report'];
+				name = 'Report';
+				break;
+			case 'Mod-Audit':
+				events = this.modEvents['Mod-Audit'];
+				name = 'AuditLog';
+				break;
+			default:
+				events = this.events;
+				name = 'Server';
+				break;
+		}
+		return { name, events };
+	}
+
 	// state
 	updateSettings(settings: Partial<Settings>) {
 		return this.server.updateSettings(settings)
@@ -460,14 +576,14 @@ export class AdminModel {
 		return this.server.updateGameServerSettings(serverId, settings)
 			.then(() => this.updateState());
 	}
-	report(accountId: string) {
-		return this.checkError(this.server.report(accountId));
+	report(accountId: string, reason: string) {
+		return this.checkError(this.server.report(accountId, reason));
 	}
 	action(action: string, accountId: string) {
 		return this.checkError(this.server.action(action, accountId));
 	}
-	kick(accountId: string) {
-		return this.checkError(this.server.kick(accountId));
+	kick(accountId: string, reason: string) {
+		return this.checkError(this.server.kick(accountId, reason));
 	}
 	kickAll(serverId: string) {
 		return this.server.kickAll(serverId)
@@ -534,6 +650,15 @@ export class AdminModel {
 		return this.server.teleportTo(accountId)
 			.catch(this.handleError);
 	}
+	get allEvents() {
+		return [
+			...this.events,
+			...this.modEvents['Mod-Suspicious'],
+			...this.modEvents['Mod-Report'],
+			...this.modEvents['Mod-Other'],
+			...this.modEvents['Mod-Audit']
+		];
+	}
 	// helpers
 	get isLowDiskSpace() {
 		return parseInt(this.state.status.diskSpace || '0', 10) > 95;
@@ -573,17 +698,18 @@ export class AdminModel {
 	}
 	updateTitle() {
 		const ponies = this.state.gameServers.reduce((sum, s) => sum + s.online, 0);
-		const countOther = this.otherEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredOther = this.otherEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
-		const countMod = this.modsEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredMod = this.modsEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		const countOther = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+		const inredOther = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		const modEvents = flatten([this.modEvents['Mod-Suspicious'], this.modEvents['Mod-Report'], this.modEvents['Mod-Other']]);
+		const countMod = modEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+		const inredMod = modEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
 		const count = countOther + countMod;
 		const inred = inredOther + inredMod;
 		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
 		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
 	}
 	private notify(title: string, body: string) {
-		if (this.notifications && notification.permission === 'granted') {
+		if (this.canSendNotifications && notification.permission === 'granted') {
 			const n = new notification(title, {
 				body: body || '',
 				icon: getUrl('images/logo-120.png'),
@@ -624,5 +750,6 @@ export function decodeEvent(values: any[], base: BaseValues): Event {
 		origin: values[8],
 		account: values[9],
 		pony: values[10],
+		sourceAccount: values[11],
 	};
 }

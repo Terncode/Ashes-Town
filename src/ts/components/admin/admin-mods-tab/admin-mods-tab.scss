@@ -1,0 +1,21 @@
+@import 'partials/variables';
+
+
+.nav{
+    height: 25px;
+    margin: 5px;
+}
+
+
+.active{
+    background-color: $primary !important;
+    color: black !important;
+}
+
+.account-id {
+    color: #00ff00;
+    background-color: #222;
+    border-radius: 2px;
+    margin-right: 5px;
+    border: 1px solid #00ff00; 
+}
