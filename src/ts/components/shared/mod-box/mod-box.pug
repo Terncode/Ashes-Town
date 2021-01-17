@@ -71,9 +71,9 @@ ng-template(#alertTooltip)
 						button.pony-mod-button(dropdownToggle [ngClass]="className(mute)")  {{a.name}}
 						.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 							a.dropdown-item((click)="modActionButton(a.action, 0)")
-								| clear #[b mute]
+								| clear #[b {{a.name}}]
 							a.dropdown-item(*ngIf="a.includeTimeouts.perma"  (click)="modActionButton(a.action, -1)")
-								| perma #[b mute]
+								| perma #[b {{a.name}}]
 							.dropdown-divider
 							a.dropdown-item(*ngFor="let t of timeouts" (click)="modActionButton(a.action, t.value)")
 								| {{t.label}}
