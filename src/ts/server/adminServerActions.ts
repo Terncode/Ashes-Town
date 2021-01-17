@@ -332,9 +332,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async removePony(id: string) {
 		const result = await removeCharacter(this.adminService, id);
-		this.auditLog('Remove pony',
-		`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
-		result && result.account.toString());
+		if (result) {
+			this.auditLog('Remove pony',
+			`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
+			result && result.account.toString());
+		}
 	}
 	@Method({ promise: true })
 	async removePoniesAboveLimit(account: string) {
