@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { ModAction, Pony, RoleState } from '../../../common/interfaces';
-import { TIMEOUTS, ALERT_EXPIRES } from '../../../common/constants';
+import { TIMEOUTS, ALERT_EXPIRES, SECOND } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots, faClock } from '../../../client/icons';
@@ -8,6 +8,7 @@ import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import * as moment from 'moment';
 import { isHidden } from '../../../common/entityUtils';
+import { writeClipboard } from '../../../common/utils';
 
 const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
 const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
@@ -37,6 +38,8 @@ export class ModBox implements OnDestroy {
 	actionReason = new Map<string, string>();
 	@Input() pony!: Pony;
 	isNoteOpen = false;
+	accountIdHover = false;
+	copiedText =  '';
 	constructor(
 		private model: Model,
 		private game: PonyTownGame,
@@ -54,6 +57,9 @@ export class ModBox implements OnDestroy {
 	}
 	get account() {
 		return this.modInfo && this.modInfo.account;
+	}
+	get accountID() {
+		return this.modInfo && this.modInfo.id;
 	}
 	get country() {
 		const country = this.modInfo && this.modInfo.country;
@@ -229,5 +235,18 @@ export class ModBox implements OnDestroy {
 			return 'The player is not frozen by you!';
 		}
 		return '';
+	}
+	copyAccountID(text: string) {
+		if (this.copiedText)
+			return;
+		if (writeClipboard(text)) {
+			this.copiedText = 'Copied to clipboard';
+		} else {
+			this.copiedText = 'Failed to copy';
+		}
+		setTimeout(() => {
+			this.copiedText = '';
+		}, SECOND * 2);
+
 	}
 }

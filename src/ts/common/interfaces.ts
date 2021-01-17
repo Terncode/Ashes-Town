@@ -913,6 +913,7 @@ export interface AccountCounters {
 
 export interface ModInfo {
 	extra?: { button: string, url: string };
+	id?: string;
 	age?: number;
 	note?: string;
 	mute?: string;

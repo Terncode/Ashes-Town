@@ -1,3 +1,6 @@
+ng-template(#copiedToClipboard)
+	span {{copiedText}}
+
 ng-template(#notePopover)
 	textarea.form-control.pony-mod-note-editor(
 		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()" [disabled]="!hasModPermission")
@@ -138,5 +141,14 @@ ng-template(#alertTooltip)
 
 .pony-mod-account(*ngIf="account")
 	| {{account}}
+	span.clickable(*ngIf="!copiedText" 
+	(click)="copyAccountID(accountID)"
+	(mouseenter)="accountIdHover = true"
+	(mouseleave)="accountIdHover = false"
+	  [tooltip]="copiedText ? copiedToClipboard : undefined") [{{ accountIdHover ? accountID : accountID.substr(-3) }}]
+	span(*ngIf="copiedText" 
+		(mouseenter)="accountIdHover = true"
+		(mouseleave)="accountIdHover = false"
+		[tooltip]="copiedToClipboard") [{{ accountIdHover ? accountID : accountID.substr(-3) }}]
 	span.pony-mod-muted-text.ml-1 {{country}}
 	span.pony-mod-muted-text.ml-1 {{lang}}

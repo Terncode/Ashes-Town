@@ -62,7 +62,8 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 		counters: client.account.counters || {},
 		country,
 		language,
-		account: `${client.account.name} [${client.accountId.substr(-3)}]`,
+		id: client.accountId,
+		account: `${client.account.name}`,
 	};
 }
 

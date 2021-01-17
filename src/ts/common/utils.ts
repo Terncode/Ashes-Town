@@ -583,3 +583,19 @@ export function assignAndClean(target: {[key: string]: any}, source: {[key: stri
 export function toFixed(number: number, decimals: number) {
 	return parseFloat(number.toFixed(decimals));
 }
+
+// hacky way to write clipboard
+export function writeClipboard(text: string) {
+	const el = document.createElement('textarea');
+	el.value = text;
+	el.setAttribute('readonly', '');
+	el.style.position = 'absolute';
+	el.style.left = '-9999px';
+	el.style.bottom = '-9999px';
+	document.body.appendChild(el);
+	el.select();
+	el.setSelectionRange(0, text.length);
+	const result = document.execCommand('copy');
+	document.body.removeChild(el);
+	return result;
+}
