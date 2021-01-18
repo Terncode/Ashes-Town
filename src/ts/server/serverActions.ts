@@ -703,9 +703,11 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.updateLastAction();
 
 		const client = this.getClientForModAction(entityId, 'setNote');
-		const changes = `OLD:\n${client.account.note}\nNEW:\n${text}`;
-		await this.accountService.update(client.accountId, { note: text });
-		this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId);
+		if (client.account.note !== text) {
+			const changes = `OLD:\n${client.account.note ||  ''}\nNEW:\n${text || ''}`;
+			await this.accountService.update(client.accountId, { note: text });
+			this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId);
+		}
 	}
 	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.U32] })
 	async setAlert(entityId: number, message: string, expiresIn: number): Promise<void> {
