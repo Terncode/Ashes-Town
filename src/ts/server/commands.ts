@@ -528,6 +528,9 @@ export function createCommands(world: World): Command[] {
 			sayTo(client, client.pony, text, MessageType.Chat);
 		}),
 		command(['goto'], '/goto <id> [<instance>]', 'mod', ({ world }, client, message) => {
+			if (client.frozen) {
+				return saySystem(client, 'Command disabled');
+			}
 			const [id = '', instance] = message.split(' ');
 			const map = world.maps.find(map => map.id === id && map.instance === instance);
 
@@ -537,6 +540,9 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
+			if (client.frozen) {
+				return saySystem(client, 'This command has been blocked by extraterrestrial force');
+			}
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
 		}),
@@ -806,7 +812,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 
 		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
 			if (!client.mod && client.supporterLevel < 2) {
-				saySystem(client, 'invalid command');
+				saySystem(client, 'Invalid command');
 				return;
 			}
 			const weather = parseWeather(message);
@@ -903,16 +909,12 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			throw new Error(message || 'test');
 		}),
 		command(['unfreezeall'], '/unfreezeall - unfreezes all frozen clients', 'op', (context, client) => {
-			if (client.mod > 1) {
-				const result = context.world.freezeService.unfreezeAll(client);
-				if (result) {
-					saySystem(client, `Unfroze ${result}!`);
-				} else {
-					saySystem(client, `nothing to unfreeze!`);
-				}
-
+			const result = context.world.freezeService.unfreezeAll(client);
+			if (result) {
+				saySystem(client, `Unfroze ${result}!`);
+			} else {
+				saySystem(client, `nothing to unfreeze!`);
 			}
-
 		}),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.regions.forEach(region => {
