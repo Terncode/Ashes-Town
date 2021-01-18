@@ -126,6 +126,8 @@ ng-template(#alertTooltip)
 		.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 			a.dropdown-item((click)="freezeUnfreeze()" [tooltip]="freezeToolTipInfo")
 				| {{ frozen ? "unfreeze" : "freeze"}}
+			a.dropdown-item((click)="freezeUnfreeze(true)" [tooltip]="freezeToolTipInfo")
+				| {{ frozen ? "move" : "move and freeze"}}
 
 	button.btn.btn-xs( 
 		(click)="setAlert()"

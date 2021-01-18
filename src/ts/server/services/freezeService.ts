@@ -49,6 +49,7 @@ const TEMP_MESSAGE_TIMEOUT = 20 * SECOND;
 const USER_APPEARED_ON_DIFFERENT_MAP = 'Frozen user %name has appeared on different map! Would you like to teleport to them?';
 const USER_APPEARED_ON_THIS_MAP = 'Frozen user %name has appeared! Would you like to teleport to them?';
 const UNABLE_TO_UNFREEZE = 'Unable to unfreeze because it was not frozen by you!';
+const UNABLE_TO_MOVE = 'Unable to move because user was not frozen by you!';
 const AUTO_UNFREEZE = 'Auto unfroze user %name due to being offline.';
 const TARGET_NOT_FROZEN = 'Target is not frozen';
 const ALREADY_FROZEN = 'Target is already frozen.';
@@ -87,13 +88,11 @@ export class FreezeService {
 			}
 			this.clearTimeout(client.accountId);
 			this.freezeClient(client);
-			const modClient = this.getClient(frozen.frozenBy.id);
-			if (modClient) {
-				const message = YOU_HAVE_BEEN_FROZEN.replace('%name', modClient.accountName);
-				this.tempNotification(modClient, client, message);
-			}
 			const possessor = this.getClient(frozen.frozenBy.id);
 			if (possessor) {
+				const message = YOU_HAVE_BEEN_FROZEN.replace('%name', possessor.accountName);
+				this.tempNotification(possessor, client, message);
+
 				const differentMap = possessor.map !== client.map;
 				const dis = distance(client.pony, possessor.pony) > MAX_DISTANCE;
 
@@ -181,7 +180,7 @@ export class FreezeService {
 			}, MOD_OFFLINE_UNFREEZE_TIMEOUT);
 		}
 	}
-	async freeze(modClient: IClient, target: IClient): Promise<boolean> {
+	async freeze(modClient: IClient, target: IClient, useModCords = false): Promise<boolean> {
 		if (!modClient.mod)
 			throw new Error('Missing permissions');
 
@@ -236,7 +235,9 @@ export class FreezeService {
 
 
 		clearEffects(target);
-		this.spawnCage(frozen, target.map, isFacingRight(target.pony));
+		if (!useModCords) {
+			this.spawnCage(frozen, target.map, isFacingRight(target.pony));
+		}
 		this.frozenClients.set(target.accountId, frozen);
 		this.frozenClients.set(target.accountId, frozen);
 		const clientsArray = this.possessors.get(modClient.accountId) || [];
@@ -246,8 +247,41 @@ export class FreezeService {
 		const message = YOU_HAVE_BEEN_FROZEN.replace('%name', modClient.accountName);
 		this.tempNotification(modClient, target, message);
 		this.pushModInfoUpdate(target);
+		if (useModCords) {
+			this.moveToMod(frozen, modClient, target);
+		}
+
 		return true;
 	}
+	freezeMove(modClient: IClient, target: IClient) {
+		if (!modClient.mod)
+			throw new Error('Missing permissions');
+
+		if (!target.frozen) {
+			saySystem(modClient, TARGET_NOT_FROZEN);
+			return false;
+		}
+		if (target.isSwitchingMap) {
+			saySystem(modClient, SWITCHING_MAP);
+			return false;
+		}
+		if (target.shadowed) {
+			saySystem(modClient, TARGET_SHADOWED);
+			return false;
+		}
+		const frozen = this.frozenClients.get(target.accountId);
+		if (!frozen)
+			return false;
+
+		if (frozen.frozenBy.id !== modClient.accountId) {
+			saySystem(modClient, UNABLE_TO_MOVE);
+			return false;
+		}
+
+		this.moveToMod(frozen, modClient, target);
+		return true;
+	}
+
 	unFreeze(modClient: IClient, target: IClient): boolean {
 		if (!modClient.mod) {
 			throw new Error('Missing permissions');
@@ -290,12 +324,25 @@ export class FreezeService {
 		this.possessors.delete(modClient.accountId);
 		return len;
 	}
+	private moveToMod(frozen: FrozeState, modClient: IClient, target: IClient) {
+		frozen.y = modClient.pony.y;
+		frozen.x = modClient.pony.x;
+		frozen.map.id = modClient.map.id;
+		frozen.map.instance = modClient.map.instance;
+		if (modClient.map === target.map) {
+			teleportTo(target, modClient.pony.x, modClient.pony.y);
+			this.spawnCage(frozen, target.map, isFacingRight(target.pony));
+		} else {
+			this.getWorld().switchToMap(target, modClient.map, modClient.pony.x, modClient.pony.y);
+		}
+	}
+
 	private validateMap(frozen: FrozeState, clientFast?: IClient): MapStatus {
-		const client = clientFast ? clientFast : this.getWorld().clients.find(c => c.accountId === frozen.id);
+		const world = this.getWorld();
+		const client = clientFast ? clientFast : world.clients.find(c => c.accountId === frozen.id);
 		if (!client)
 			return MapStatus.ClientNotExist;
 
-		const world = this.getWorld();
 		const map = world.maps.find(map => map.id === frozen.map.id && map.instance === frozen.map.instance);
 		if (map) {
 			if (map !== client.map) {
@@ -320,6 +367,7 @@ export class FreezeService {
 	private spawnCage(frozeState: FrozeState, map: ServerMap, right: boolean) {
 		const entities: ServerEntity[] = [];
 		const world = this.getWorld();
+		this.deSpawnCage(frozeState);
 		let offset = right ? -OFFSET : OFFSET;
 		for (let i = 0; i < CAGE_ENTITIES.length; i++) {
 			let serverEntity: ServerEntity;
@@ -331,7 +379,6 @@ export class FreezeService {
 			entities.push(world.addEntity(serverEntity, map));
 		}
 
-		this.deSpawnCage(frozeState);
 		frozeState.entities = entities;
 	}
 	private deSpawnCage(frozeState: FrozeState) {

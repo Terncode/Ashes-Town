@@ -141,8 +141,8 @@ export class ModBox implements OnDestroy {
 			this.modAction(ModAction.Shadow, value);
 		}
 	}
-	freezeUnfreeze() {
-		this.modAction(ModAction.Freeze);
+	freezeUnfreeze(move: boolean) {
+		this.modAction(ModAction.Freeze, move ? 1 : 0);
 	}
 	blur() {
 		if (!this.hasModPermission) {

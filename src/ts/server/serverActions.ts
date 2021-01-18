@@ -629,10 +629,14 @@ export class ServerActions implements IServerActions, SocketServer {
 					return saySystem(this.client, 'Cannot perform action on user with higher role');
 				}
 				if (target.frozen) {
-					this.freezeService.unFreeze(this.client, target);
-					this.logModAction(target, 'Unfreeze', reason);
+					if (param === 1) {
+						this.freezeService.freezeMove(this.client, target);
+					} else {
+						this.freezeService.unFreeze(this.client, target);
+						this.logModAction(target, 'Unfreeze', reason);
+					}
 				} else {
-					this.freezeService.freeze(this.client, target);
+					this.freezeService.freeze(this.client, target, param === 1);
 					this.logModAction(target, 'Freeze', reason);
 				}
 
