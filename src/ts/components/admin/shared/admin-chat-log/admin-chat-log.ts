@@ -29,7 +29,7 @@ export class AdminChatLog implements OnDestroy {
 	open = false;
 	today: ChatDate = createChatDate(moment());
 	date?: ChatDate = createChatDate(moment());
-	datePicker = '2021-01-11';
+	datePicker =  moment().format('YYYY-MM-DD');
 	chatRaw?: string;
 	loading = false;
 	private _account?: Account;
