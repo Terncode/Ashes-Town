@@ -12,6 +12,7 @@ import { distance, pushUniq, removeItem } from '../../common/utils';
 import { getModInfo } from '../accountUtils';
 import { HidingService } from './hiding';
 import { HideRequest } from '../db';
+import { isFacingRight } from '../../common/entityUtils';
 
 interface FrozeState {
 	id: string;
@@ -41,6 +42,7 @@ const CAGE_ENTITIES: ((x: number, y: number) => ServerEntity)[] = [
 	(x, y) => cage2newtop(x, y + 0.3),
 	(x, y) => cage2new(x, y - 0.6),
 ];
+const OFFSET = 0.25;
 const AUTO_UNFREEZE_TIMEOUT = 10 * MINUTE;
 const MOD_OFFLINE_UNFREEZE_TIMEOUT = 1 * MINUTE;
 const TEMP_MESSAGE_TIMEOUT = 20 * SECOND;
@@ -130,7 +132,7 @@ export class FreezeService {
 					});
 				}
 			}
-			this.spawnCage(frozen, client.map);
+			this.spawnCage(frozen, client.map, isFacingRight(client.pony));
 		}
 		if (connect) {
 			const mod = this.possessors.get(client.accountId);
@@ -234,7 +236,7 @@ export class FreezeService {
 
 
 		clearEffects(target);
-		this.spawnCage(frozen, target.map);
+		this.spawnCage(frozen, target.map, isFacingRight(target.pony));
 		this.frozenClients.set(target.accountId, frozen);
 		this.frozenClients.set(target.accountId, frozen);
 		const clientsArray = this.possessors.get(modClient.accountId) || [];
@@ -315,15 +317,16 @@ export class FreezeService {
 		client.actionParam(-1, Action.Freeze, true);
 	}
 
-	private spawnCage(frozeState: FrozeState, map: ServerMap) {
+	private spawnCage(frozeState: FrozeState, map: ServerMap, right: boolean) {
 		const entities: ServerEntity[] = [];
 		const world = this.getWorld();
+		let offset = right ? -OFFSET : OFFSET;
 		for (let i = 0; i < CAGE_ENTITIES.length; i++) {
 			let serverEntity: ServerEntity;
 			if (i === 0) {
-				serverEntity = setEntityName(CAGE_ENTITIES[i](frozeState.x, frozeState.y), CAGE_MESSAGE.replace('%name', frozeState.frozenBy.name));
+				serverEntity = setEntityName(CAGE_ENTITIES[i](offset + frozeState.x, frozeState.y), CAGE_MESSAGE.replace('%name', frozeState.frozenBy.name));
 			} else {
-				serverEntity = CAGE_ENTITIES[i](frozeState.x, frozeState.y);
+				serverEntity = CAGE_ENTITIES[i](offset + frozeState.x, frozeState.y);
 			}
 			entities.push(world.addEntity(serverEntity, map));
 		}
