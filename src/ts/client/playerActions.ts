@@ -111,6 +111,8 @@ export function sitAction(player: Pony, game: PonyTownGame) {
 }
 
 export function standAction(player: Pony, game: PonyTownGame) {
+	if (game.frozen)
+		return;
 	if (canPonyStand(player, game.map) && game.send(server => server.action(Action.Stand))) {
 		if (isPonyDrunk(player)) {
 			player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
@@ -124,6 +126,8 @@ export function standAction(player: Pony, game: PonyTownGame) {
 }
 
 export function lieAction(player: Pony, game: PonyTownGame) {
+	if (game.frozen)
+		return;
 	if (canPonyLie(player, game.map) && game.send(server => server.action(Action.Lie))) {
 		player.state = setPonyState(player.state, EntityState.PonyLying);
 		game.stateOverride = EntityState.PonyLying;
@@ -132,6 +136,8 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 }
 
 export function flyAction(player: Pony, game: PonyTownGame) {
+	if (game.frozen)
+		return;
 	if (canPonyFlyUp(player, game.map) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;

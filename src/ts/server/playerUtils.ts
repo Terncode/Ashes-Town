@@ -1487,15 +1487,21 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			sneeze(client);
 			break;
 		case Action.Stand:
+			if (client.frozen)
+				return;
 			stand(client);
 			break;
 		case Action.Sit:
 			sit(client, settings);
 			break;
 		case Action.Lie:
+			if (client.frozen)
+				return;
 			lie(client);
 			break;
 		case Action.Fly:
+			if (client.frozen)
+				return;
 			fly(client);
 			break;
 		case Action.Drop:
