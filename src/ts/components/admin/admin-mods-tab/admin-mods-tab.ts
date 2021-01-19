@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { debounce } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
 import { StorageService } from '../../services/storageService';
 
@@ -11,15 +10,6 @@ import { StorageService } from '../../services/storageService';
 })
 export class AdminModsTap {
 	private _search = '';
-	private searchStatus: 'searching' | 'none' | 'notFound' = 'none';
-	private execSearch = debounce(async () => {
-		if (this._search.length !== 24) {
-			this.searchStatus = 'notFound';
-			return;
-		}
-		this.router.navigate(['accounts', this._search]);
-	}, 500);
-
 	constructor(public model: AdminModel, private storage: StorageService, private router: Router) {}
 
 	get suspiciousCount() {
@@ -40,22 +30,12 @@ export class AdminModsTap {
 	set search(value: string) {
 		if (this._search !== value) {
 			this._search = value;
-			this.execSearch();
+			if (this._search.length === 24 && /[0-9A-Fa-f]{6}/g.test(this._search)) {
+				this.router.navigate(['accounts', this._search]);
+			}
 		}
 	}
-
 	get search() {
 		return this._search;
 	}
-	get inputStyle() {
-		let defaultStyle: any = { width: 'auto'};
-		switch (this.searchStatus) {
-			case 'notFound':
-				defaultStyle.border = 'border: 1px solid red';
-			case 'searching':
-				defaultStyle.border = 'border: 1px solid white';
-		}
-		return defaultStyle;
-	}
-
 }
