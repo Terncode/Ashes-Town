@@ -11,7 +11,6 @@ import { SECOND } from '../../../common/constants';
 type AuditOptions = 'All' | 'Executer' | 'Account' | AuditLogAction;
 const auditLogActions: AuditOptions[] = [
 	'All',
-	'Executer',
 	'Account',
 	'Ban',
 	'UnBan' ,
@@ -73,8 +72,12 @@ export class AdminModsAuditLog extends BaseEventTable {
 	readonly filterIcon = faFilter;
 	readonly auditLogActions = auditLogActions;
 	public action: AuditOptions = 'All';
-	public searchAccount = '';
+	public _searchAccount = '';
+	public _executerAccount = '';
 	datePicker = moment().format('YYYY-MM-DD');
+	onInputChange = debounce(async () => {
+		this.updateItems();
+	}, 500);
 	onDateChange = debounce(async () => {
 		this.update();
 	}, 500);
@@ -83,12 +86,13 @@ export class AdminModsAuditLog extends BaseEventTable {
 		super('audit-log', model);
 
 		this.filterItems = (items: Event[], search: string) => {
+			if (this.executerAccount) {
+				items = items.filter(e => e.sourceAccount === this.executerAccount);
+			}
 			if (this.action === 'All') {
 				return items;
 			}
-			if (this.action === 'Executer') {
-				return items.filter(i => i.sourceAccount && i.sourceAccount === this.searchAccount);
-			}
+
 			if (this.action === 'Account') {
 				return items.filter(i => i.account && i.account === this.searchAccount);
 			}
@@ -117,7 +121,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 		this.search = this.action;
 	}
 	get showInput() {
-		return this.action === 'Executer' || this.action === 'Account';
+		return this.action === 'Account';
 	}
 	async update() {
 		this.model.auditLog.events = [];
@@ -125,6 +129,20 @@ export class AdminModsAuditLog extends BaseEventTable {
 		const date = new Date(this.datePicker);
 		await this.model.getAuditLog(date);
 		this.updateItems();
+	}
+	get executerAccount() {
+		return this._executerAccount;
+	}
+	set executerAccount(value: string) {
+		this._executerAccount = value;
+		this.onInputChange();
+	}
+	get searchAccount() {
+		return this._searchAccount;
+	}
+	set searchAccount(value: string) {
+		this._searchAccount = value;
+		this.onInputChange();
 	}
 	get lastLoaded() {
 		return this.model.auditLog.lastLoaded && `Last refresh ${moment(this.model.auditLog.lastLoaded).format('HH:MM:ss')}`;
