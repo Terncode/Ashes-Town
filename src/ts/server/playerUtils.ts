@@ -1899,7 +1899,6 @@ export function clearEffects(client: IClient) {
 	makeSober(client.pony);
 	client.mintAlsTimeout = undefined;
 	client.drunkTimeout = undefined;
-	drunkAnimation(client);
 
 	if (client.pony.options && client.pony.options.ghosting) {
 		updateEntityOptions(client.pony, { ghosting: undefined });
@@ -1921,6 +1920,8 @@ export function clearEffects(client: IClient) {
 		updateEntityOptions(client.pony, { vignette: undefined });
 		delete client.pony.options.vignette;
 	}
+	drunkAnimation(client);
+	applyDrunkExpression(client);
 }
 
 export function getOriginFromClient(client: IClient) {
