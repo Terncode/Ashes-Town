@@ -1,7 +1,7 @@
 .navbar-link(routerLinkActive="active" [routerLinkActiveOptions]="{ exact: route === '/' }")
 	a([routerLink]="route" tabindex linkCurrent)
 		.d-none.d-sm-inline {{name}} 
-			ng-template([ngIf]="count !== undefined")
+			span.number(*ngIf="count !== undefined")
 				| (
 				ng2-odometer([number]="count")
 				| )
