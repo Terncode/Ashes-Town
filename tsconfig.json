@@ -23,6 +23,7 @@
 	"exclude": [
 		"build",
 		"tools",
+		"audit-logs",
 		"src/scripts",
 		"node_modules"
 	]

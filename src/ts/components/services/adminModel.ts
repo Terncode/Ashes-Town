@@ -30,7 +30,6 @@ interface ModEvents {
 	'Mod-Suspicious': Event[];
 	'Mod-Report': Event[];
 	'Mod-Other': Event[];
-	'Mod-Audit': Event[];
 }
 
 const notification = window.Notification;
@@ -39,8 +38,16 @@ const notification = window.Notification;
 // 	return !/^(Spam|Suspicious message|Invalid account|Invite limit reached|Timed out for (swearing|spamming))$/i
 // 		.test(e.message);
 //}
-export type EventTypes = 'events' | ModEventTypes;
-const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other', 'Mod-Audit'];
+export type EventTypes = 'events' | 'audit-log' | ModEventTypes;
+const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
+
+
+interface AuditLog {
+	lastLoaded?: Date;
+	loadedDate?: Date;
+	events: Event[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
 
@@ -83,11 +90,13 @@ export class AdminModel {
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
 	events: Event[] = [];
+	auditLog: AuditLog = {
+		events: []
+	};
 	modEvents: ModEvents =  {
 		'Mod-Suspicious': [],
 		'Mod-Report': [],
 		'Mod-Other': [],
-		'Mod-Audit': [],
 	};
 
 	private liveEvents: LiveCollection<Event>;
@@ -168,7 +177,6 @@ export class AdminModel {
 						case 'Mod-Suspicious':
 						case 'Mod-Report':
 						case 'Mod-Other':
-						case 'Mod-Audit':
 							this.modEvents[event.type].unshift(event);
 							if (this.getNotifications(event.type)) {
 								notify.push({message: event.message, desc: event.desc});
@@ -217,11 +225,11 @@ export class AdminModel {
 	get isSuperAdmin() {
 		return hasRole(this.account, 'superadmin');
 	}
-	getNotifications(type: EventTypes) {
+	getNotifications(type: Omit<EventTypes, 'audit-log'>) {
 		const array = this.storage.getJSON<EventTypes[]>('admin-notifications', []);
 		return includes(array, type);
 	}
-	async setNotification(type: EventTypes, value: boolean) {
+	async setNotification(type: Omit<EventTypes, 'audit-log'>, value: boolean) {
 		const array = this.storage.getJSON<EventTypes[]>('admin-notifications', []);
 		if (value) {
 			pushUniq(array, type);
@@ -555,8 +563,8 @@ export class AdminModel {
 				events = this.modEvents['Mod-Report'];
 				name = 'Report';
 				break;
-			case 'Mod-Audit':
-				events = this.modEvents['Mod-Audit'];
+			case 'audit-log':
+				events = this.auditLog.events;
 				name = 'AuditLog';
 				break;
 			default:
@@ -567,6 +575,57 @@ export class AdminModel {
 		return { name, events };
 	}
 
+	async getAuditLog(date?: Date) {
+		date = date || new Date;
+		const dateString = date.toISOString();
+		const dataRaw = await this.server.getAuditLog(dateString);
+		const entries = Object.entries(dataRaw);
+		const events: Partial<Event>[] = [];
+		let event: Partial<Event> = {};
+
+		for (const [id, entry] of entries) {
+			const dataSplit = entry.split('\n');
+			for (const value of dataSplit) {
+				if (value.startsWith('Action:')) {
+					event.message = value.substr(7).trim();
+				} else if (value.startsWith('Time:')) {
+					const val = value.substr(5).trim();
+					event.createdAt = new Date(val);
+					event.updatedAt = new Date(val);
+				} else if (value.startsWith('Executer:')) {
+					event.sourceAccount = value.substr(9).trim();
+				} else if (value.startsWith('Account:')) {
+					event.account = value.substr(8).trim();
+				} else if (value.startsWith('Pony:')) {
+					event.pony = value.substr(5).trim();
+				} else if (value.startsWith('OriginInfo:')) {
+					const country = value.substr(11).trim();
+					if (country) {
+						const p = country.split('|');
+						const date = p[2].trim();
+						event.origin = {ip: p[0].trim(), country: p[1].trim(), last: date ? new Date(date) : undefined };
+					}
+				} else if (value.startsWith('Description:')) {
+					event.desc = value.substr(12).trim().replace(/\\n/g, '\n');
+					event.descHTML = this.sanitizer.bypassSecurityTrustHtml(formatEventDesc(event.desc));
+				} else {
+					if (JSON.stringify(event) !== '{}') {
+						event.server = id;
+						events.push(event);
+						event = {};
+					}
+				}
+			}
+		}
+		this.auditLog.lastLoaded = new Date();
+		this.auditLog.loadedDate = date;
+		this.auditLog.events = events.sort((a, b) => {
+			const dateFirst = (a.createdAt && a.createdAt.getTime()) || 0;
+			const dateSecond = (b.createdAt && b.createdAt.getTime()) || 0;
+			return dateFirst < dateSecond ? 1 : -1;
+		}) as Event[];
+		return events;
+	}
 	// state
 	updateSettings(settings: Partial<Settings>) {
 		return this.server.updateSettings(settings)
@@ -656,7 +715,6 @@ export class AdminModel {
 			...this.modEvents['Mod-Suspicious'],
 			...this.modEvents['Mod-Report'],
 			...this.modEvents['Mod-Other'],
-			...this.modEvents['Mod-Audit']
 		];
 	}
 	// helpers

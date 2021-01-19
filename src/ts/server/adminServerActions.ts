@@ -30,7 +30,7 @@ import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
 import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden } from './internal';
-import { system } from './logger';
+import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
 import { getDuplicateEntries, getAllDuplicatesQuickInfo, getAllDuplicatesWithInfo } from './api/duplicates';
@@ -216,6 +216,24 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const server = getServer(serverId);
 		await server.api.kickAll();
 		this.auditLog('KickAll');
+	}
+	@Method({ promise: true })
+	async getAuditLog(dateString: string) {
+		const date = dateString ? new Date(dateString) : new Date();
+		const ids: string[] = [];
+		let data: {[key: string]: string} = {};
+		forAllGameServers(action => ids.push(action.id));
+		for (const id of ids) {
+			try {
+				const d = await readAuditLog(id, date);
+				data[id] = d;
+			} catch (error) {
+				if (error && error.code !== 'ENOENT') {
+					console.error(error);
+				}
+			}
+		}
+		return data;
 	}
 	@Method({ promise: true })
 	async getChat(search: string, date: string, caseInsensitive: boolean) {

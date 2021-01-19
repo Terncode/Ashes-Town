@@ -3,8 +3,9 @@ import { truncate } from 'lodash';
 import { AuditLogAction, Reporter } from './serverInterfaces';
 import { Event, IEvent, IOriginInfo, ID, IAccount } from './db';
 import * as Logger from './logger';
-import { ServerConfig } from '../common/adminInterfaces';
+import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { getOrigin } from './originUtils';
+import { writeAuditLog } from './logger';
 
 const maxDescLength = 300;
 
@@ -98,9 +99,9 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	const other = (message: string, desc?: string) => {
 		log('Mod-Other', message, desc);
 	};
-	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID) => {
+	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID, originInfo?: OriginInfo) => {
 		const actionAccountID = actionAccount ? actionAccount.id : undefined;
-		logEvent(account, actionAccountID, ponyID, originInfo, 'Mod-Audit', action, desc, false, false);
+		writeAuditLog(server, action, account!.toString(), actionAccountID, ponyID && ponyID.toString(), originInfo, desc);
 		if (DEVELOPMENT) {
 			Logger.logger.debug('[event]', `[Mod-Audit]`, account);
 		}

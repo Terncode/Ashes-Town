@@ -40,7 +40,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 			td.col-origin
 				origin-info-remote([originIP]="e.origin?.ip")
 			td.col-actions.text-nowrap(*ngIf="shouldShowActions")
-				button.btn.btn-xs.btn-danger.mr-1(*ngIf="model.isSuperAdmin" (click)="remove(e)" title="Remove event")
+				button.btn.btn-xs.btn-danger.mr-1(*ngIf="model.isSuperAdmin && e._id" (click)="remove(e)" title="Remove event")
 					fa-icon([icon]="trashIcon")
 				.btn-group.dropdown(*ngIf="shouldShowChatActions(e)" dropdown)
 					button.btn.btn-xs.btn-default(

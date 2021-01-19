@@ -1,12 +1,23 @@
+
 import { console, dailyfile } from 'tracer';
 import chalk from 'chalk';
 import { ChatType, isPublicChat } from '../common/interfaces';
-import { IClient } from './serverInterfaces';
+import { AuditLogAction, IClient } from './serverInterfaces';
 import { getChatPrefix } from './commands';
 import { isMutedOrShadowed } from './playerUtils';
-import { ServerConfig } from '../common/adminInterfaces';
+import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { pathTo } from './paths';
 import { ID } from './db';
+import { appendFile, existsSync, mkdirSync, readFile } from 'fs';
+import * as moment from 'moment';
+
+//create audit-logs folder
+const auditLogsDirectory = 'audit-logs';
+const directoryPath = pathTo(auditLogsDirectory);
+if (!existsSync(directoryPath)) {
+	mkdirSync(directoryPath);
+}
+
 
 const { reset, gray, magenta, cyan, green, yellow, red } = chalk;
 
@@ -98,4 +109,74 @@ export function chat(
 		client.accountId, `[${server.id}][${client.map.id || 'main'}][${client.characterName}]${mod}`, `${prefix}${text}`);
 
 	log(message);
+}
+
+
+export function writeAuditLog(
+	server: ServerConfig,
+	action: AuditLogAction,
+	executerAccountId: string,
+	actionAccountId?: string,
+	ponyId?: string,
+	originInfo?: OriginInfo,
+	desc?: string) {
+	const date = new Date();
+	const fileName = getFileName(server, new Date);
+	const file = pathTo(auditLogsDirectory, fileName);
+	appendAuditLog(`Action: ${action}`, file);
+	appendAuditLog(`Time: ${date.toISOString()}`, file);
+	appendAuditLog(`Executer: ${executerAccountId}`, file);
+	appendAuditLog(`Account: ${actionAccountId || ''}`, file);
+	appendAuditLog(`Pony: ${ponyId || ''}`, file);
+	const origin = originInfo ? `${originInfo.ip} | ${originInfo.country} | ${(originInfo.last && originInfo.last.toISOString()) || ''}` : '';
+	appendAuditLog(`OriginInfo: ${origin}`, file);
+	appendAuditLog(`Description: ${desc || ''}`, file);
+	appendAuditLog(``, file);
+}
+
+export function readAuditLog(serverID: string, date: Date) {
+	return new Promise<string>((resolve, reject) => {
+		const fileName = getFileName({ id: serverID}, date);
+		const file = pathTo(auditLogsDirectory, fileName);
+		readFile(file, 'utf-8', (error, data) => {
+			if (error) {
+				reject(error);
+			} else {
+				resolve(data);
+			}
+		});
+	});
+}
+
+function getFileName(server: { id: string }, date: Date) {
+	return `${server.id}.${moment(date).format('YYYYMMDD')}.txt`;
+}
+
+let queue: string[][] = [];
+let writing = false;
+//lag free writer
+async function appendAuditLog(entry: string, file: string) {
+	entry = `${entry.replace(/\n/g, '\\n')}\n`;
+	queue.push([file, entry]);
+
+	if (writing)
+		return;
+
+	writing = true;
+	while (queue.length) {
+		const data = queue.shift()!;
+		await appendFilePromise(data[0], data[1]);
+	}
+	writing = false;
+}
+
+function appendFilePromise(file: string, entry: string) {
+	return new Promise<void>(resolve => {
+		appendFile(file, entry, (error) => {
+			if (error) {
+				log(error.message);
+			}
+			resolve();
+		});
+	});
 }

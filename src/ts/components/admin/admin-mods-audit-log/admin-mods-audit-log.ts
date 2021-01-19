@@ -4,6 +4,9 @@ import { AdminModel } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
 import { Event } from '../../../common/adminInterfaces';
 import { AuditLogAction } from '../../../server/serverInterfaces';
+import * as moment from 'moment';
+import { debounce } from 'lodash';
+import { SECOND } from '../../../common/constants';
 
 type AuditOptions = 'All' | 'Executer' | 'Account' | AuditLogAction;
 const auditLogActions: AuditOptions[] = [
@@ -61,18 +64,23 @@ const auditLogActions: AuditOptions[] = [
 	'Set alert',
 	'Timeout account',
 ];
-
 @Component({
 	selector: 'admin-mods-audit-log',
 	templateUrl: 'admin-mods-audit-log.pug',
+	styleUrls: ['admin-mods-audit-log.scss'],
 })
 export class AdminModsAuditLog extends BaseEventTable {
 	readonly filterIcon = faFilter;
 	readonly auditLogActions = auditLogActions;
 	public action: AuditOptions = 'All';
 	public searchAccount = '';
+	datePicker = moment().format('YYYY-MM-DD');
+	onDateChange = debounce(async () => {
+		this.update();
+	}, 500);
+
 	constructor(model: AdminModel) {
-		super('Mod-Audit', model);
+		super('audit-log', model);
 
 		this.filterItems = (items: Event[], search: string) => {
 			if (this.action === 'All') {
@@ -88,10 +96,40 @@ export class AdminModsAuditLog extends BaseEventTable {
 			return items.filter(i => i.message && i.message.toLowerCase() === search.toLowerCase());
 		};
 	}
+	ngOnInit() {
+		const TIME = SECOND * 10;
+		const init = () => {
+			if (this.model.auditLog.lastLoaded && this.model.auditLog.lastLoaded.getTime() + TIME > Date.now())
+				return;
+			if (this.model.initialized) {
+				this.update();
+			} else {
+				setTimeout(() => {
+					init();
+				}, SECOND * 1);
+			}
+		};
+		init();
+		super.ngOnInit();
+	}
+
 	inputChange() {
 		this.search = this.action;
 	}
 	get showInput() {
 		return this.action === 'Executer' || this.action === 'Account';
+	}
+	async update() {
+		this.model.auditLog.events = [];
+		this.updateItems();
+		const date = new Date(this.datePicker);
+		await this.model.getAuditLog(date);
+		this.updateItems();
+	}
+	get lastLoaded() {
+		return this.model.auditLog.lastLoaded && `Last refresh ${moment(this.model.auditLog.lastLoaded).format('HH:MM:ss')}`;
+	}
+	get loadedDate() {
+		return this.model.auditLog.loadedDate && moment(this.model.auditLog.loadedDate).format('MMMM Do YYYY');
 	}
 }

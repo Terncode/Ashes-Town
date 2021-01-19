@@ -846,7 +846,7 @@ export function defaultWorldPerfStats() {
 export type ModelTypes =
 	'accounts' | 'auths' | 'origins' | 'ponies' | 'accountAuths' | 'accountOrigins' | 'accountPonies';
 
-export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other' | 'Mod-Audit';
+export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
 
 export interface IAdminServerActions {
 	// subscribing
@@ -867,6 +867,7 @@ export interface IAdminServerActions {
 	action(action: string, accountId: string): Promise<void>;
 	kick(accountId: string, reason: string): Promise<void>;
 	kickAll(serverId: string): Promise<void>;
+	getAuditLog(dateString: string): Promise<{[key: string]: string}>;
 	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
 	getChatForAccounts(accountIds: string[], date: string): Promise<string>;
 	getRequestStats(): Promise<LoginStats>;

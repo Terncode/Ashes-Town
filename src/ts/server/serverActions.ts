@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -710,7 +710,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (client.account.note !== text) {
 			const changes = `OLD:\n${client.account.note ||  ''}\nNEW:\n${text || ''}`;
 			await this.accountService.update(client.accountId, { note: text });
-			this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId);
+			this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId, getOriginFromClient(client));
 		}
 	}
 	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.U32] })
@@ -722,10 +722,12 @@ export class ServerActions implements IServerActions, SocketServer {
 		const timeout = expiresIn > 0 ? Date.now() + expiresIn : expiresIn;
 		const client = this.getClientForModAction(entityId, 'setAlert');
 		if (!message) {
-			this.client.reporter.mod.auditLog('Set alert', 'Alert clear', client.account, client.characterId);
+			this.client.reporter.mod.auditLog('Set alert', 'Alert clear', client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: undefined});
 		} else {
-			this.client.reporter.mod.auditLog('Set alert', `Alert set: ${message}\n Duration: ${moment.duration(timeout - Date.now()).humanize()}`, client.account, client.characterId);
+			this.client.reporter.mod.auditLog('Set alert',
+			`Alert set: ${message}\n Duration: ${moment.duration(timeout - Date.now()).humanize()}`,
+			client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: {
 				message,
 				expires: fromNow(expiresIn),
@@ -990,7 +992,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
 		const details = reason ? ` Reason: ${reason.slice(0, 129)}` : '';
-		this.client.reporter.mod.auditLog(action, details, client.account, client.characterId);
+		this.client.reporter.mod.auditLog(action, details, client.account, client.characterId, getOriginFromClient(client));
 	}
 	private getClientForModAction(entityId: number, action: string) {
 		if (!this.client.mod) {

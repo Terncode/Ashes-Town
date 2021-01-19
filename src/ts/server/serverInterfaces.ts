@@ -5,7 +5,7 @@ import {
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
-import { AccountUpdate, CharacterState, GameServerSettings, Suspicious } from '../common/adminInterfaces';
+import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { Language } from '../common/localization';
@@ -50,7 +50,7 @@ export interface Reporter {
 		suspicious(message: string, desc?: string): void;
 		report(reporter: IAccount, desc?: string): void;
 		other(message: string, desc?: string): void;
-		auditLog(type: AuditLogAction, desc?: string, account?: IAccount, pony?: ID): void;
+		auditLog(type: AuditLogAction, desc?: string, account?: IAccount, pony?: ID, originInfo?: OriginInfo): void;
 	};
 	setPony(pony: any): void;
 }

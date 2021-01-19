@@ -1922,3 +1922,7 @@ export function clearEffects(client: IClient) {
 		delete client.pony.options.vignette;
 	}
 }
+
+export function getOriginFromClient(client: IClient) {
+	return client.originalRequest && getOriginFromHTTP(client.originalRequest);
+}
