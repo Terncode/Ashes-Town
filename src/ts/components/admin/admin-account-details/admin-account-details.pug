@@ -11,7 +11,8 @@ div(*ngIf="account")
 			.mb-2
 				account-info([account]="account" popoverPlacement="right")
 			.mb-2
-				code.text-muted {{account._id}}
+				code.text-muted(*ngIf="copyToolTip" [tooltip]="copyToolTip" ) {{account._id}}
+				code.text-muted(*ngIf="!copyToolTip" (click)="copyAccountId(account._id)" style="cursor: pointer;") {{account._id}}
 			.mb-2
 				div
 					span.text-muted created:

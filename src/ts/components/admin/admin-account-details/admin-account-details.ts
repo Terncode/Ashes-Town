@@ -13,9 +13,10 @@ import {
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem, writeClipboard } from '../../../common/utils';
 import { Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
+import { SECOND } from '../../../common/constants';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -84,6 +85,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	hiddenLimit = defaultLimit;
 	permaHiddenByLimit = defaultLimit;
 	permaHiddenLimit = defaultLimit;
+	copyToolTip = '';
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -609,5 +611,14 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.permaHiddenLimit = defaultLimit;
 			(window as any).$account = account;
 		}
+	}
+	copyAccountId(id: string) {
+		if (this.copyToolTip)
+			return;
+		const result = writeClipboard(id);
+		this.copyToolTip = result ? 'Copied to clipboard' : 'Failed to copy';
+		setTimeout(() => {
+			this.copyToolTip = '';
+		}, result ? SECOND * 2 : SECOND * 30);
 	}
 }
