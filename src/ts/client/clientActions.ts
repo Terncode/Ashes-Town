@@ -183,12 +183,15 @@ export class ClientActions implements SocketClient {
 
 		this.game.send(server => server.fixedPosition());
 	}
-	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj] })
-	actionParam(id: number, action: Action, param: any) {
+	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str] })
+	actionParam(id: number, action: Action, param: any, string?: string) {
 		switch (action) {
 			case Action.ACL:
 				if (id === this.game.playerId && param) {
 					setAclCookie(param);
+				}
+				if (string) {
+					this.model.accountAlert = string;
 				}
 				break;
 			case Action.FriendsCRC:

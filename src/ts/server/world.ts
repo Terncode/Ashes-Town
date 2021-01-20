@@ -996,7 +996,9 @@ export class World {
 // account creation lock
 function sendAcl(client: IClient) {
 	const acl = isMutedOrShadowed(client) ? fromNow(12 * HOUR) : new Date(0);
-	client.actionParam(client.pony.id, Action.ACL, acl.toISOString());
+	const alert = client.account.alert;
+	client.actionParam(client.pony.id, Action.ACL, acl.toISOString(), alert && alert.message);
+	console.log(alert && alert.message)
 }
 
 function updateNotification(): ServerNotification {
