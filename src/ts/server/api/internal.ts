@@ -69,12 +69,22 @@ export const createHiddenStats =
 
 export const createTeleportTo =
 	(world: World) =>
-		async (adminAccountId: string, targetAccountId: string) => {
+		async (adminAccountId: string, targetAccountId: string, them: boolean) => {
 			const admin = findClientByAccountId(world, adminAccountId);
 			const target = findClientByAccountId(world, targetAccountId);
 
 			if (admin && target && admin.map === target.map) {
-				teleportTo(admin, target.pony.x, target.pony.y);
+				if (them) {
+					teleportTo(target, admin.pony.x, admin.pony.y);
+				} else {
+					teleportTo(admin, target.pony.x, target.pony.y);
+				}
+			} else if (admin && target) {
+				if (them) {
+					world.switchToMap(target, admin.map, admin.pony.x, admin.pony.y);
+				} else {
+					world.switchToMap(admin, target.map, target.pony.x, target.pony.y);
+				}
 			}
 		};
 

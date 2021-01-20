@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo } from './playerUtils';
 import { allEntities } from './api/account';
 import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
@@ -607,6 +607,18 @@ export class ServerActions implements IServerActions, SocketServer {
 		param += param2;
 
 		const target = this.getClientForModAction(entityId, modActionNames[action]);
+		const isSwitchingMap = () => {
+			if (target.isSwitchingMap) {
+				saySystem(this.client, 'Target is switching map!');
+				return true;
+			}
+
+			if (this.client.isSwitchingMap) {
+				saySystem(this.client, 'You are switching map!');
+				return true;
+			}
+			return false;
+		};
 
 		switch (action) {
 			case ModAction.Report:
@@ -642,6 +654,32 @@ export class ServerActions implements IServerActions, SocketServer {
 					this.logModAction(target, 'Freeze', reason);
 				}
 
+				break;
+			case ModAction.tpMe:
+				if (this.client.frozen)
+					return saySystem(this.client, 'You are frozen!');
+
+				if (isSwitchingMap())
+					return;
+
+				if (this.client.map === target.map) {
+					teleportTo(target, this.client.pony.x, this.client.pony.y);
+				} else {
+					this.world.switchToMap(target, this.client.map, this.client.pony.x, this.client.pony.y);
+				}
+				break;
+			case ModAction.tpThem:
+				if (target.frozen)
+					return saySystem(this.client, 'Cannot move frozen target!');
+
+				if (isSwitchingMap())
+					return;
+
+				if (this.client.map === target.map) {
+					teleportTo(this.client, target.pony.x, target.pony.y);
+				} else {
+					this.world.switchToMap(this.client, target.map, target.pony.x, target.pony.y);
+				}
 				break;
 			default:
 				throw new Error(`Invalid mod action (${action})`);

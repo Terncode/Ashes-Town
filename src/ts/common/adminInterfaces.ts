@@ -135,7 +135,7 @@ export interface InternalApi extends InternalCommonApi {
 	getTimings(): Promise<any[]>;
 	setTimingEnabled(isEnabled: boolean): Promise<void>;
 	getWorldPerfStats(): Promise<any>;
-	teleportTo(adminAccountId: string, targetAccountId: string): Promise<void>;
+	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
 }
 
 export interface InternalLoginApi extends InternalCommonApi {
@@ -945,5 +945,5 @@ export interface IAdminServerActions {
 	getTimings(serverId: string): Promise<any[]>;
 	setTimingEnabled(serverId: string, isEnabled: boolean): Promise<void>;
 	getWorldPerfStats(serverId: string): Promise<any>;
-	teleportTo(accountId: string): Promise<void>;
+	teleportTo(accountId: string, them: boolean): Promise<void>;
 }

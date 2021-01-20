@@ -985,6 +985,8 @@ export const enum ModAction {
 	Kick,
 	Ban,
 	Freeze,
+	tpThem,
+	tpMe,
 }
 
 export const enum LeaveReason {

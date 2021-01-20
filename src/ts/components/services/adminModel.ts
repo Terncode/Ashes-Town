@@ -706,7 +706,11 @@ export class AdminModel {
 			.catch(this.handleError);
 	}
 	teleportTo(accountId: string) {
-		return this.server.teleportTo(accountId)
+		return this.server.teleportTo(accountId, false)
+			.catch(this.handleError);
+	}
+	teleportThem(accountId: string) {
+		return this.server.teleportTo(accountId, true)
 			.catch(this.handleError);
 	}
 	get allEvents() {

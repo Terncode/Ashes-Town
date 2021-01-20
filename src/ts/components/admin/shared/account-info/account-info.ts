@@ -11,7 +11,7 @@ import { AdminModel } from '../../../services/adminModel';
 import { AccountCounters } from '../../../../common/interfaces';
 import {
 	faCog, faMinus, faPlus, faCheck, faFlag, faStickyNote, faCertificate, faIdBadge, faEnvelope, faFont,
-	faClock, faBan, faMapMarkerAlt
+	faClock, faBan, faMapMarkerAlt, faLocationArrow
 } from '../../../../client/icons';
 
 const EMPTY_ROLES: string[] = [];
@@ -81,6 +81,7 @@ export class AccountInfo implements OnInit, OnChanges {
 	readonly duplicateNameIcon = faFont;
 	readonly duplicatePermaIcon = faBan;
 	readonly teleportIcon = faMapMarkerAlt;
+	readonly teleportIcon2 = faLocationArrow;
 	predefinedAlerts = predefinedAlerts;
 	alertExpires = ALERT_EXPIRES;
 	alertExpire = ALERT_EXPIRES[3];
@@ -228,6 +229,9 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	teleportTo() {
 		this.model.teleportTo(this.account._id);
+	}
+	teleportThem() {
+		this.model.teleportThem(this.account._id);
 	}
 	// supporters
 	get hasSupporterInfo() {

@@ -181,6 +181,8 @@ ng-template(#alertModal)
 
 	a.icon-button.cursor-pointer(title="Teleport to" (click)="teleportTo()")
 		fa-icon.text-muted([icon]="teleportIcon" [fixedWidth]="true")
+	a.icon-button.cursor-pointer(title="Teleport them" (click)="teleportThem()")
+		fa-icon.text-muted([icon]="teleportIcon2" [fixedWidth]="true")
 
 	ban-icon((toggle)="toggleBan('mute', $event)" [value]="account.mute" type="mute")
 	ban-icon.ml-ban((toggle)="toggleBan('shadow', $event)" [value]="account.shadow" type="shadow")

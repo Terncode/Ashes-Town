@@ -705,9 +705,9 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return server.api.getWorldPerfStats();
 	}
 	@Method({ promise: true })
-	async teleportTo(accountId: string) {
+	async teleportTo(accountId: string, them: boolean) {
 		const adminAccountId = this.account._id.toString();
-		await forAllGameServers(server => server.api.teleportTo(adminAccountId, accountId));
+		await forAllGameServers(server => server.api.teleportTo(adminAccountId, accountId, them));
 	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;

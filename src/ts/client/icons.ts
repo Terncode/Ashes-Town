@@ -116,12 +116,14 @@ export {
 	faDatabase,
 	faHorseHead,
 	faMapMarkerAlt,
+	faLocationArrow,
 	faChartPie,
 	faCalendar,
 	faLink,
 	faShoppingBasket,
 	faMoneyBillWave,
 	faCommentDots,
+	faAlignJustify,
 } from '../generated/fa-icons';
 
 import {

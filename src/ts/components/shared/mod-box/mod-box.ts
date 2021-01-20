@@ -3,7 +3,8 @@ import { ModAction, Pony, RoleState } from '../../../common/interfaces';
 import { TIMEOUTS, ALERT_EXPIRES, SECOND, WEEK } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots, faClock } from '../../../client/icons';
+import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash,
+	faUserCog, faExclamationCircle, faLink, faCommentDots, faAlignJustify } from '../../../client/icons';
 import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import * as moment from 'moment';
@@ -29,7 +30,7 @@ export class ModBox implements OnDestroy {
 	readonly linkIcon = faLink;
 	readonly alertIcon = faCommentDots;
 	readonly dangerIcon = faExclamationCircle;
-	readonly freezeIcon = faClock;
+	readonly freezeIcon = faAlignJustify;
 	readonly timeoutsMod = TIMEOUTS;
 	readonly timeoutsOp = TIMEOUTS.filter(e => e.value <= WEEK);
 	readonly alertExpires = ALERT_EXPIRES;
@@ -290,5 +291,11 @@ export class ModBox implements OnDestroy {
 		}
 		return {};
 	}
+	tpMe() {
+		this.modAction(ModAction.tpMe);
+	}
+	tpThem() {
+		this.modAction(ModAction.tpThem);
 
+	}
 }
