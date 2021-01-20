@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, RoleState,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, WEEK } from '../common/constants';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, WEEK, YEAR } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -654,13 +654,11 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.mod === RoleState.Op && value > WEEK) {
 			throw new Error('Cannot set more than one week with op role');
 		}
-		if (field === 'ban' && reason) {
-			if (!value) {
-				await this.accountService.update(target.accountId, { alert: {
-					message: getLocalizedString(banMessageText, target).replace('%r', reason),
-					expires: value === -1 ? fromNow(999) : fromNow(value),
-				}});
-			}
+		if (field === 'ban' && reason && value) {
+			await this.accountService.update(target.accountId, { alert: {
+				message: getLocalizedString(banMessageText, target).replace('%r', reason),
+				expires: value === -1 ? fromNow(YEAR * 10) : fromNow(value),
+			}});
 		}
 
 		const timeout = value > 0 ? Date.now() + value : value;
