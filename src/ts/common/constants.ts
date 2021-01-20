@@ -125,19 +125,10 @@ export const WATER_SURFACE_DEPTH = 2;
 export const MAX_MONEY_TRANSFER = 100;
 
 export const TIMEOUTS = [
-	{ value: MINUTE * 5, label: '5 minutes' },
 	{ value: MINUTE * 10, label: '10 minutes' },
 	{ value: MINUTE * 30, label: '30 minutes' },
 	{ value: HOUR * 1, label: '1 hour' },
-	{ value: HOUR * 3, label: '3 hours' },
-	{ value: HOUR * 5, label: '5 hours' },
-	{ value: HOUR * 10, label: '10 hours' },
-	{ value: HOUR * 12, label: '12 hours' },
 	{ value: DAY * 1, label: '1 day' },
-	{ value: DAY * 2, label: '2 days' },
-	{ value: DAY * 3, label: '3 days' },
-	{ value: DAY * 4, label: '4 days' },
-	{ value: DAY * 5, label: '5 days' },
 	{ value: WEEK * 1, label: '1 week' },
 	{ value: WEEK * 2, label: '2 weeks' },
 	{ value: MONTH * 1, label: '1 month' },

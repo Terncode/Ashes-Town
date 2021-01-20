@@ -1,6 +1,6 @@
-import { Component, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { ModAction, Pony, RoleState } from '../../../common/interfaces';
-import { TIMEOUTS, ALERT_EXPIRES, SECOND } from '../../../common/constants';
+import { TIMEOUTS, ALERT_EXPIRES, SECOND, WEEK } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash, faUserCog, faExclamationCircle, faLink, faCommentDots, faClock } from '../../../client/icons';
@@ -30,7 +30,8 @@ export class ModBox implements OnDestroy {
 	readonly alertIcon = faCommentDots;
 	readonly dangerIcon = faExclamationCircle;
 	readonly freezeIcon = faClock;
-	readonly timeouts = TIMEOUTS;
+	readonly timeoutsMod = TIMEOUTS;
+	readonly timeoutsOp = TIMEOUTS.filter(e => e.value <= WEEK);
 	readonly alertExpires = ALERT_EXPIRES;
 	alertExpiresSelected = ALERT_EXPIRES[2];
 	alertMessage = '';
@@ -40,12 +41,26 @@ export class ModBox implements OnDestroy {
 	isNoteOpen = false;
 	accountIdHover = false;
 	copiedText =  '';
+	shift = false;
 	constructor(
 		private model: Model,
 		private game: PonyTownGame,
 		private storage: StorageService,
 		private modalService: BsModalService
 		) { }
+
+	@HostListener('window:keydown', ['$event'])
+	keydown(event: KeyboardEvent) {
+		if (event && event.key.toLowerCase() === 'shift') {
+			this.shift = true;
+		}
+	}
+	@HostListener('window:keyup', ['$event'])
+	keyup(event: KeyboardEvent) {
+		if (event && event.key.toLowerCase() === 'shift') {
+			this.shift = false;
+		}
+	}
 	get ageLabel() {
 		return ageLabels[this.modInfo && this.modInfo.age || 0];
 	}
@@ -160,7 +175,13 @@ export class ModBox implements OnDestroy {
 		this.game.select(undefined);
 	}
 	modAction(type: ModAction, param: number = 0, reason: string = '') {
-		return this.game.send(server => server.otherAction(this.pony.id, type, param, reason));
+		const maxI32 = 2147483647;
+		let param2 = 0;
+		if (param > maxI32) {
+			param2 = param - maxI32;
+			param = maxI32;
+		}
+		return this.game.send(server => server.otherAction(this.pony.id, type, param, param2, reason));
 	}
 	get hasModPermission() {
 		return this.game.mod >= RoleState.Mod;
@@ -178,6 +199,14 @@ export class ModBox implements OnDestroy {
 		this.setModActionReason(action, input.value);
 	}
 	setModActionInput(action: string) {
+		if (this.shift) {
+			const foundAction = (this.check.actions as any).find((a: any) => a.name === action);
+			if (foundAction && !foundAction.includeTimeouts && this.game.mod > RoleState.Op) {
+				this.modAction(foundAction.action);
+				return;
+			}
+		}
+
 		if (!this.actionReason.has(action)) {
 			this.actionReason.set(action, '');
 		}
@@ -247,6 +276,19 @@ export class ModBox implements OnDestroy {
 		setTimeout(() => {
 			this.copiedText = '';
 		}, SECOND * 2);
-
 	}
+	get timeouts() {
+		if (this.game.mod > RoleState.Op) {
+			return this.timeoutsMod;
+		}
+		return this.timeoutsOp;
+	}
+
+	quickActionStyle(action: any) {
+		if (this.shift && action && !action.includeTimeouts && this.game.mod > RoleState.Op) {
+			return { 'background-color' : 'rgba(255, 0, 0, 0.25)', color: 'white'};
+		}
+		return {};
+	}
+
 }

@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, RoleState,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND } from '../common/constants';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, WEEK } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -596,13 +596,15 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.partyService.remove(this.client.party.leader, this.client);
 		}
 	}
-	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32, Bin.Str] })
-	async otherAction(entityId: number, action: ModAction, param: number, reason: string) {
+	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32, Bin.I32, Bin.Str] })
+	async otherAction(entityId: number, action: ModAction, param: number, param2: number, reason: string) {
 		validateNumber(entityId, 'entityId');
 		validateNumber(action, 'action');
 		validateNumber(param, 'param');
+		validateNumber(param2, 'param2');
 		validateString(reason, 'reason');
 		this.updateLastAction();
+		param += param2;
 
 		const target = this.getClientForModAction(entityId, modActionNames[action]);
 
@@ -648,6 +650,9 @@ export class ServerActions implements IServerActions, SocketServer {
 	private async setBan(target: IClient, field: 'mute' | 'shadow' | 'ban', value: number, reason?: string) {
 		if (this.client.mod === RoleState.Op && value === -1) {
 			throw new Error('Cannot set perma with op role');
+		}
+		if (this.client.mod === RoleState.Op && value > WEEK) {
+			throw new Error('Cannot set more than one week with op role');
 		}
 		if (field === 'ban' && reason) {
 			if (!value) {

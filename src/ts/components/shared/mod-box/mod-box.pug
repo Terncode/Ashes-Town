@@ -59,7 +59,7 @@ ng-template(#alertTooltip)
 					fa-icon.mr-1([icon]="flagIcon" [fixedWidth]="true")
 					| Report
 			h6.dropdown-header Other options
-			a.dropdown-item(*ngFor="let a of check.actions" (click)="$event.stopPropagation(); setModActionInput(a.name, '')")
+			a.dropdown-item(*ngFor="let a of check.actions" (click)="$event.stopPropagation(); setModActionInput(a.name, '')" [ngStyle]="quickActionStyle(a)")
 				div(*ngIf="getModActionReason(a.name) !== undefined")
 					textarea.form-control.pony-mod-reason-editor(
 						[value]="getModActionReason(a.name)" 
