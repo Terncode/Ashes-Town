@@ -40,7 +40,7 @@ import { createServerActionsFactory } from './serverActionsManager';
 import { init, createRemovedDocument } from './internal';
 import {
 	pollServers, pollDiskSpace, pollCertificateExpirationDate, startBansCleanup, pollMemoryUsage,
-	startMergesCleanup, startStrayAuthsCleanup, startClearOldIgnores, startCollectingUsersVisitedCount,
+	/*startMergesCleanup,*/ startStrayAuthsCleanup, startClearOldIgnores, startCollectingUsersVisitedCount,
 	startSupporterInvitesCleanup, startPotentialDuplicatesCleanup, startAccountAlertsCleanup,
 	startClearTo10Origns, startClearVeryOldOrigns
 } from './polling';
@@ -387,7 +387,7 @@ reloadSettings().then(() => {
 	if (args.admin && !args.nocleanup) {
 		startStrayAuthsCleanup(removedDocument);
 		startClearOldIgnores();
-		startMergesCleanup();
+		//startMergesCleanup();
 		startBansCleanup();
 		startCollectingUsersVisitedCount();
 		startSupporterInvitesCleanup();
