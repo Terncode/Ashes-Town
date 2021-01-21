@@ -219,13 +219,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getAuditLog(dateString: string) {
-		const date = dateString ? new Date(dateString) : new Date();
 		const ids: string[] = [];
 		let data: {[key: string]: string} = {};
 		forAllGameServers(action => ids.push(action.id));
 		for (const id of ids) {
 			try {
-				const d = await readAuditLog(id, date);
+				const d = await readAuditLog(id, dateString);
 				data[id] = d;
 			} catch (error) {
 				if (error && error.code !== 'ENOENT') {

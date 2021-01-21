@@ -134,7 +134,7 @@ export function writeAuditLog(
 	appendAuditLog(``, file);
 }
 
-export function readAuditLog(serverID: string, date: Date) {
+export function readAuditLog(serverID: string, date: string) {
 	return new Promise<string>((resolve, reject) => {
 		const fileName = getFileName({ id: serverID}, date);
 		const file = pathTo(auditLogsDirectory, fileName);
@@ -148,7 +148,7 @@ export function readAuditLog(serverID: string, date: Date) {
 	});
 }
 
-function getFileName(server: { id: string }, date: Date) {
+function getFileName(server: { id: string }, date: Date | string) {
 	return `${server.id}.${moment(date).format('YYYYMMDD')}.txt`;
 }
 
