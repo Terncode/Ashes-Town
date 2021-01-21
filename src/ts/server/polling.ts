@@ -37,13 +37,13 @@ async function cleanupBans() {
 	logPerformance(`[async] cleanupBans (${Date.now() - start}ms)`);
 }
 
-async function cleanupMerges() {
-	const start = Date.now();
-	const date = fromNow(-30 * DAY);
-	await updateAccounts({ merges: { $exists: true, $not: { $size: 0 } } }, { $pull: { merges: { date: { $lt: date } } } });
-	await updateAccounts({ merges: { $exists: true, $size: 0 } }, { $unset: { merges: 1 } });
-	logPerformance(`[async] cleanupMerges (${Date.now() - start}ms)`);
-}
+// async function cleanupMerges() {
+// 	const start = Date.now();
+// 	const date = fromNow(-30 * DAY);
+// 	await updateAccounts({ merges: { $exists: true, $not: { $size: 0 } } }, { $pull: { merges: { date: { $lt: date } } } });
+// 	await updateAccounts({ merges: { $exists: true, $size: 0 } }, { $unset: { merges: 1 } });
+// 	logPerformance(`[async] cleanupMerges (${Date.now() - start}ms)`);
+// }
 
 async function cleanupAccountAlerts() {
 	const start = Date.now();
@@ -129,7 +129,7 @@ export const pollCertificateExpirationDate = () => pollImmediate(() =>
 	getCertificateExpirationDate().then(value => serverStatus.certificateExpiration = value), HOUR);
 
 export const startBansCleanup = () => poll(cleanupBans, DAY + 10 * MINUTE);
-export const startMergesCleanup = () => poll(cleanupMerges, DAY + 15 * MINUTE);
+//export const startMergesCleanup = () => poll(cleanupMerges, DAY + 15 * MINUTE);
 export const startStrayAuthsCleanup = (removedDocument: RemovedDocument) =>
 	poll(cleanupStrayAuths(removedDocument), DAY + 35 * MINUTE);
 export const startClearOldIgnores = () => poll(clearOldIgnores, DAY + 20 * MINUTE);
