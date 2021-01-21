@@ -6,6 +6,7 @@ import { ChatDate, createChatDate, replaceSwears } from '../../../../common/admi
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
 import { clamp, includes } from '../../../../common/utils';
+import { debounce } from 'lodash';
 
 let fetchingLog = false;
 @Component({
@@ -180,11 +181,11 @@ export class AdminChatLog implements OnDestroy {
 			console.log(text);
 		}
 	}
-	onDateChange() {
+	onDateChange = debounce(() => {
 		const date = new Date(this.datePicker);
 		const chatDate = createChatDate(moment(date));
 		this.showDate(chatDate);
-	}
+	}, 500);
 	private handleChat(promise: Promise<{ raw: string; html: HTMLElement[]; }>) {
 		this.loading = true;
 
