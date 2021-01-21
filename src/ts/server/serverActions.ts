@@ -663,9 +663,9 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 
 				if (this.client.map === target.map) {
-					teleportTo(target, this.client.pony.x, this.client.pony.y);
+					teleportTo(this.client, target.pony.x, target.pony.y);
 				} else {
-					this.world.switchToMap(target, this.client.map, this.client.pony.x, this.client.pony.y);
+					this.world.switchToMap(this.client, target.map, target.pony.x, target.pony.y);
 				}
 				break;
 			case ModAction.tpThem:
@@ -676,9 +676,9 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 
 				if (this.client.map === target.map) {
-					teleportTo(this.client, target.pony.x, target.pony.y);
+					teleportTo(target, this.client.pony.x, this.client.pony.y);
 				} else {
-					this.world.switchToMap(this.client, target.map, target.pony.x, target.pony.y);
+					this.world.switchToMap(target, this.client.map, this.client.pony.x, this.client.pony.y);
 				}
 				break;
 			default:

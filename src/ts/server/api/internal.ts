@@ -72,17 +72,32 @@ export const createTeleportTo =
 		async (adminAccountId: string, targetAccountId: string, them: boolean) => {
 			const admin = findClientByAccountId(world, adminAccountId);
 			const target = findClientByAccountId(world, targetAccountId);
-
+			if (them && target && target.frozen)
+				return;
+			if (!them && admin && admin.frozen)
+				return;
 			if (admin && target && admin.map === target.map) {
 				if (them) {
+					if (target.frozen)
+						return;
+
 					teleportTo(target, admin.pony.x, admin.pony.y);
 				} else {
+					if (admin.frozen)
+						return;
+
 					teleportTo(admin, target.pony.x, target.pony.y);
 				}
 			} else if (admin && target) {
 				if (them) {
+					if (target.frozen)
+						return;
+
 					world.switchToMap(target, admin.map, admin.pony.x, admin.pony.y);
 				} else {
+					if (admin.frozen)
+						return;
+
 					world.switchToMap(admin, target.map, target.pony.x, target.pony.y);
 				}
 			}
