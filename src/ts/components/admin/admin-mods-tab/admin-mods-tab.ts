@@ -24,9 +24,6 @@ export class AdminModsTap {
 	get animatedCounters() {
 		return !this.storage.getBoolean('animated-counters');
 	}
-	get showInput() {
-		return window.innerWidth > window.innerHeight;
-	}
 	set search(value: string) {
 		if (this._search !== value) {
 			this._search = value;

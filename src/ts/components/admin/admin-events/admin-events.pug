@@ -7,12 +7,13 @@ ng-template(#searchTooltip)
 .d-block.d-sm-flex.justify-content-between.align-items-center
 	.form-inline
 		.from-block.pb-4
-			input.form-control.form-control-sm.d-none.d-sm-inline-block(
+			input.form-control(
 				type="search" placeholder="search" [(ngModel)]="search")
 			small.form-text.text-muted([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="position: absolute; width: 300px;")
 				fa-icon.mr-1([icon]="filterIcon")
 				| filters
 
+	div.w-100
 		button.btn.btn-sm.ml-1((click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
 			fa-icon([icon]="bellIcon" size="lg")
 		button.btn.btn-sm.btn-default.ml-1((click)="cleanupDeleted()" title="Cleanup deleted events")

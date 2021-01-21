@@ -9,7 +9,7 @@ ng-template(#searchTooltip)
 				option(*ngFor="let a of auditLogActions" [ngValue]="a") {{a}}
 
 		.from-block()
-			input.form-control.form-control-sm.d-none.d-sm-inline-block.mr-2(
+			input.form-control.mr-2(
 				type="search" placeholder="Executer id" [(ngModel)]="executerAccount")
 		.from-block(*ngIf="showInput")
 			input.form-control.form-control-sm.d-none.d-sm-inline-block(
