@@ -21,6 +21,7 @@ import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
+import * as moment from 'moment';
 
 interface FindPoniesResult {
 	items: string[];
@@ -575,9 +576,8 @@ export class AdminModel {
 		return { name, events };
 	}
 
-	async getAuditLog(date?: Date) {
-		date = date || new Date;
-		const dateString = date.toISOString();
+	async getAuditLog(date?: string) {
+		const dateString = date || moment().toISOString();
 		const dataRaw = await this.server.getAuditLog(dateString);
 		const entries = Object.entries(dataRaw);
 		const events: Partial<Event>[] = [];
@@ -617,8 +617,8 @@ export class AdminModel {
 				}
 			}
 		}
-		this.auditLog.lastLoaded = new Date();
-		this.auditLog.loadedDate = date;
+		this.auditLog.lastLoaded = moment().toDate();
+		this.auditLog.loadedDate = moment(date).toDate();
 		this.auditLog.events = events.sort((a, b) => {
 			const dateFirst = (a.createdAt && a.createdAt.getTime()) || 0;
 			const dateSecond = (b.createdAt && b.createdAt.getTime()) || 0;
@@ -653,7 +653,7 @@ export class AdminModel {
 		return search ? this.server.getChat(search, date, caseInsensitive) : Promise.resolve('');
 	}
 	getChatForAccounts(accountIds: string[], date?: string) {
-		date = date || (new Date()).toISOString();
+		date = date || moment(date).toISOString();
 		return accountIds.length ? this.server.getChatForAccounts(accountIds, date) : Promise.resolve('');
 	}
 	searchFormattedChat(search: string, date?: string) {

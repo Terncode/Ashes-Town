@@ -126,7 +126,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 	async update() {
 		this.model.auditLog.events = [];
 		this.updateItems();
-		const date = new Date(this.datePicker);
+		const date = moment(this.datePicker).toISOString();
 		await this.model.getAuditLog(date);
 		this.updateItems();
 	}
