@@ -2,7 +2,7 @@ import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, Subscription } from '../common/interfaces';
 import { HOUR } from '../common/constants';
-import { fromNow, removeItem, formatDuration } from '../common/utils';
+import { fromNow, removeItem, formatDuration, pushUniq } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
 	Settings, UpdateOrigin, AccountUpdate, OriginInfo, AccountOrigins, IAdminServerActions, FindPonyQuery,
@@ -24,7 +24,7 @@ import {
 import {
 	getAdminState, getChat, kickFromAllServers, notifyUpdate, clearSessions, actionForAllServers, updateOrigin,
 	getChatForAccounts, shutdownServers, resetUpdating, getUserCounts, getAccountDetails,
-	EndPoints, getOtherStats, updateGameServerSettings, updateServerSettings, forAllGameServers,
+	EndPoints, getOtherStats, updateGameServerSettings, updateServerSettings, forAllGameServers, forAllLoginServers,
 } from './api/admin';
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
@@ -221,7 +221,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async getAuditLog(dateString: string) {
 		const ids: string[] = [];
 		let data: {[key: string]: string} = {};
-		forAllGameServers(action => ids.push(action.id));
+		forAllLoginServers(action => pushUniq(ids, action.id));
+		forAllGameServers(action => pushUniq(ids, action.id));
 		for (const id of ids) {
 			try {
 				const d = await readAuditLog(id, dateString);

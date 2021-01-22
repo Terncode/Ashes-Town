@@ -49,7 +49,7 @@ export function getAdminState(): AdminState {
 	};
 }
 
-async function forAllLoginServers(
+export async function forAllLoginServers(
 	action: (server: InternalLoginServerState) => any, filter = (_: InternalLoginServerState) => true
 ) {
 	await Promise.all(loginServers.filter(filter).map(action));
