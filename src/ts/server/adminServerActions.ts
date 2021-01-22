@@ -471,7 +471,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			system(accountId, `${message} ${this.by()}`);
 		}
 		if (update.note && note !== update.note) {
-			const changes = `OLD:\n${note}\nNEW:\n${update.note}`;
+			const changes = `OLD:\n${note || ''}\nNEW:\n${update.note || ''}`;
 			this.auditLog('Set note', changes, accountId);
 		}
 		if (update.alert !== undefined) {
