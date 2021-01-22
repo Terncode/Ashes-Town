@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, RoleState,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, WEEK, YEAR } from '../common/constants';
+import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -695,8 +695,8 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.mod === RoleState.Op && value === -1) {
 			throw new Error('Cannot set perma with op role');
 		}
-		if (this.client.mod === RoleState.Op && value > WEEK) {
-			throw new Error('Cannot set more than one week with op role');
+		if (this.client.mod === RoleState.Op && value > DAY) {
+			throw new Error('Cannot set more than one day with op role');
 		}
 		if (field === 'ban' && reason && value) {
 			await this.accountService.update(target.accountId, { alert: {

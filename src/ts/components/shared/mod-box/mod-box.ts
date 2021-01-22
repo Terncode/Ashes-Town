@@ -1,6 +1,6 @@
 import { Component, HostListener, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { ModAction, Pony, RoleState } from '../../../common/interfaces';
-import { TIMEOUTS, ALERT_EXPIRES, SECOND, WEEK } from '../../../common/constants';
+import { TIMEOUTS, ALERT_EXPIRES, SECOND, DAY } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash,
@@ -32,7 +32,7 @@ export class ModBox implements OnDestroy {
 	readonly dangerIcon = faExclamationCircle;
 	readonly freezeIcon = faAlignJustify;
 	readonly timeoutsMod = TIMEOUTS;
-	readonly timeoutsOp = TIMEOUTS.filter(e => e.value <= WEEK);
+	readonly timeoutsOp = TIMEOUTS.filter(e => e.value <= DAY);
 	readonly alertExpires = ALERT_EXPIRES;
 	alertExpiresSelected = ALERT_EXPIRES[2];
 	alertMessage = '';
