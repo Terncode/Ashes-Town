@@ -279,12 +279,14 @@ export class ModBox implements OnDestroy {
 		}, SECOND * 2);
 	}
 	get timeouts() {
-		if (this.game.mod > RoleState.Op) {
+		if (this.mod) {
 			return this.timeoutsMod;
 		}
 		return this.timeoutsOp;
 	}
-
+	get mod() {
+		return this.game.mod > RoleState.Op;
+	}
 	quickActionStyle(action: any) {
 		if (this.shift && action && !action.includeTimeouts && this.game.mod > RoleState.Op) {
 			return { 'background-color' : 'rgba(255, 0, 0, 0.25)', color: 'white'};

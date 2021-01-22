@@ -128,9 +128,9 @@ ng-template(#alertTooltip)
 				| {{ frozen ? "unfreeze" : "freeze"}}
 			a.dropdown-item((click)="freezeUnfreeze(true)" [tooltip]="freezeToolTipInfo")
 				| {{ frozen ? "move" : "move and freeze"}}
-			a.dropdown-item(*ngIf="!frozen" (click)="tpThem()" [tooltip]="'Teleport them to you'")
+			a.dropdown-item(*ngIf="mod && !frozen" (click)="tpThem()" [tooltip]="'Teleport them to you'")
 				| TP them
-			a.dropdown-item((click)="tpMe()" [tooltip]="'Teleport you to them'")
+			a.dropdown-item(*ngIf="mod" (click)="tpMe()" [tooltip]="'Teleport you to them'")
 				| TP me
 
 	button.btn.btn-xs( 

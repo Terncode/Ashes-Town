@@ -656,6 +656,9 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				break;
 			case ModAction.tpMe:
+				if (this.client.mod <= RoleState.Op) {
+					throw new Error('Missing permissions');
+				}
 				if (this.client.frozen)
 					return saySystem(this.client, 'You are frozen!');
 
@@ -669,6 +672,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				break;
 			case ModAction.tpThem:
+				if (this.client.mod <= RoleState.Op) {
+					throw new Error('Missing permissions');
+				}
 				if (target.frozen)
 					return saySystem(this.client, 'Cannot move frozen target!');
 
