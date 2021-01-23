@@ -66,12 +66,12 @@ export function actionForAllServers(action: string, accountId: string) {
 	return forAllGameServers(s => s.api.action(action, accountId));
 }
 
-export function kickFromAllServers(accountId: string) {
-	return forAllGameServers(s => s.api.kick(accountId, undefined));
+export function kickFromAllServers(accountId: string, reason?: string) {
+	return forAllGameServers(s => s.api.kick(accountId, undefined, reason));
 }
 
-export function kickFromAllServersByCharacter(characterId: string) {
-	return forAllGameServers(s => s.api.kick(undefined, characterId));
+export function kickFromAllServersByCharacter(characterId: string, reason?: string) {
+	return forAllGameServers(s => s.api.kick(undefined, characterId, reason));
 }
 
 function createFilter(id: string) {

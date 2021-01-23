@@ -189,6 +189,8 @@ export class GameService {
 			this.leftMessage = 'You died from drinking way more than necessary!';
 		} else if (reason === LeaveReason.MintAlsOverdose) {
 			this.leftMessage = 'You died from a Mint-als overdose!';
+		} else if (reason === LeaveReason.Custom) {
+			// do nothing
 		} else {
 			this.leftMessage = undefined;
 		}

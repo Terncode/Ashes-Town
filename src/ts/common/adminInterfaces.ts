@@ -122,7 +122,7 @@ export interface InternalApi extends InternalCommonApi {
 	statsTable(stats: Stats): Promise<StatsTable>;
 	action(action: string, accountId: string): Promise<void>;
 	join(accountId: string, ponyId: string): Promise<string>;
-	kick(accountId: string | undefined, characterId: string | undefined): Promise<boolean>;
+	kick(accountId: string | undefined, characterId: string | undefined, string?: string): Promise<boolean>;
 	kickAll(): Promise<void>;
 	accountChanged(accountId: string): Promise<void>;
 	accountMerged(accountId: string, mergeId: string): Promise<void>;

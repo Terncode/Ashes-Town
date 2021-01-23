@@ -995,6 +995,8 @@ export const enum LeaveReason {
 	LandMine,
 	AlcoholOverdose,
 	MintAlsOverdose,
+
+	Custom,
 }
 
 export interface TileUpdate {
@@ -1394,7 +1396,8 @@ export const enum Action {
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
-	Freeze
+	Freeze,
+	KickReason
 }
 export enum HistoryActionResult {
 	Fail,

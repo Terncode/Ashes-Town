@@ -635,7 +635,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				await this.setBan(target, 'ban', param, reason);
 				break;
 			case ModAction.Kick:
-				await this.world.kick(target, 'mod kick');
+				await this.world.kick(target, 'mod kick', LeaveReason.Custom, undefined, reason);
 				this.logModAction(target, 'Kick', reason);
 				break;
 			case ModAction.Freeze:

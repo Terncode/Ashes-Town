@@ -208,7 +208,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async kick(accountId: string, reason: string) {
-		await kickFromAllServers(accountId);
+		await kickFromAllServers(accountId, reason);
 		this.auditLog('Kick', reason, accountId);
 	}
 	@Method({ promise: true })

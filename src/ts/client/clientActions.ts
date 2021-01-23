@@ -212,6 +212,9 @@ export class ClientActions implements SocketClient {
 			case Action.Freeze:
 				this.game.frozen = param;
 				break;
+			case Action.KickReason:
+				this.gameService.leftMessage = string;
+				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}

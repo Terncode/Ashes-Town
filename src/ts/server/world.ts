@@ -890,8 +890,11 @@ export class World {
 	resetToSpawn(client: IClient) {
 		Object.assign(client.pony, randomPoint(client.map.spawnArea));
 	}
-	kick(client: IClient | undefined, leaveReason = 'kicked', reason = LeaveReason.None, force = false) {
+	kick(client: IClient | undefined, leaveReason = 'kicked', reason = LeaveReason.None, force = false, reasonString?: string) {
 		if (client) {
+			if (!includes(this.joinQueue, client)) {
+				client.actionParam(-1, Action.KickReason, undefined, reasonString);
+			}
 			removeItem(this.joinQueue, client);
 			this.notifications.rejectAll(client);
 			this.leaveClient(client);
@@ -916,11 +919,13 @@ export class World {
 		this.joinQueue.slice().forEach(c => c.disconnect());
 		this.joinQueue = [];
 	}
-	kickByAccount(accountId: string) {
-		return this.kick(findClientByAccountId(this, accountId), 'kickByAccount');
+	kickByAccount(accountId: string, reason?: string) {
+		const action = reason ? LeaveReason.Custom : undefined;
+		return this.kick(findClientByAccountId(this, accountId), 'kickByAccount', action, undefined, reason);
 	}
-	kickByCharacter(characterId: string) {
-		return this.kick(findClientByCharacterId(this, characterId), 'kickByCharacter');
+	kickByCharacter(characterId: string, reason?: string) {
+		const action = reason ? LeaveReason.Custom : undefined;
+		return this.kick(findClientByCharacterId(this, characterId), 'kickByCharacter', action, undefined, reason);
 	}
 	accountUpdated(account: IAccount) {
 		const accountId = account._id.toString();

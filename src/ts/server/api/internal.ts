@@ -229,12 +229,18 @@ export const createAction =
 
 export const createKick =
 	(world: World, { clearTokensForAccount }: TokenService) =>
-		async (accountId: string | undefined, characterId: string | undefined) => {
+		async (accountId: string | undefined, characterId: string | undefined, reason?: string) => {
 			if (accountId) {
-				clearTokensForAccount(accountId);
-				return world.kickByAccount(accountId);
+				if (reason) {
+					setTimeout(() => {
+						clearTokensForAccount(accountId);
+					});
+				} else {
+					clearTokensForAccount(accountId);
+				}
+				return world.kickByAccount(accountId, reason);
 			} else if (characterId) {
-				return world.kickByCharacter(characterId);
+				return world.kickByCharacter(characterId, reason);
 			} else {
 				return false;
 			}
