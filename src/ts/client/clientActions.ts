@@ -5,7 +5,7 @@ import {
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, TradeItemsData
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
-import { isPony } from '../common/pony';
+import { createPony, isPony } from '../common/pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
@@ -21,6 +21,8 @@ import {
 } from './handlers';
 import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
+import { mockPaletteManager } from '../common/ponyInfo';
+import { defaultPalette } from '../generated/sprites';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -226,11 +228,13 @@ export class ClientActions implements SocketClient {
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
-	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8] })
-	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags) {
+	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
+	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: string) {
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
-		const pony = (entityId && findPonyById(this.game.map, entityId)) || defaultCharacter;
-
+		const createOrUseDefaultCharacter = () => {
+			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo, mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+		};
+		const pony = (entityId && findPonyById(this.game.map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
 

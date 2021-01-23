@@ -31,7 +31,7 @@ export class NotificationService {
 			notification.id = getId(client.notifications);
 			client.notifications.push(notification);
 			const { id, entityId = 0, name, message, note = '', flags = 0 } = notification;
-			client.addNotification(id, entityId, name, message, note, flags);
+			client.addNotification(id, entityId, name, message, note, flags, notification.ponyInfo); // TODO: Optimize
 			return notification.id;
 		}
 	}

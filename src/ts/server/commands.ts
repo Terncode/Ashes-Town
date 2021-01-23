@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -757,9 +757,32 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 // admin
 
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
-		command(['announce'], '/announce - global announcement', 'admin', ({ }, client, message, _, __, settings) => {
+		command(['announce'], '/announce - global announcement', 'admin', ({ world, notifications }, client, message, _, __, settings) => {
+			if (!message)
+				return saySystem(client, 'Please provie a message!');
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1Tall.type || e.type === radio1Tall3.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
+
+			const templateObject = {
+				id: 0,
+				sender: client,
+				name: '',
+				ponyInfo: client.pony.info,
+				entityId: client.pony.id,
+				message,
+				flags: NotificationFlags.Ok,
+			};
+
+			for (let i = 0; i < world.clients.length; i++) {
+				const reciver = world.clients[i];
+				const id = notifications.addNotification(reciver, {
+					...templateObject,
+					accept : () => {
+						notifications.removeNotification(reciver, id);
+					},
+				});
+			}
+
 		}),
 
 		//objectlimits

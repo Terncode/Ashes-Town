@@ -59,6 +59,7 @@ export interface ServerNotification {
 	id: number;
 	name: string;
 	message: string;
+	ponyInfo?: string;
 	note?: string;
 	flags?: NotificationFlags;
 	entityId?: number;
