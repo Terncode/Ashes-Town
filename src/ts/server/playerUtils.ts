@@ -1337,8 +1337,8 @@ export function applyDrunkExpression(client: IClient) {
 }
 
 
-const MINT_ALS_MIN_TIME = 400; // 20 seconds
-const MINT_ALS_MAX_TIME = 600; // 40 seconds
+const MINT_ALS_MIN_TIME = 400 * 5; // 100 seconds
+const MINT_ALS_MAX_TIME = 600 * 5; // 200 seconds
 
 const eatableType = [
 	entities.pizzaHeld0.type,
