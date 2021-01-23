@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { Point, Rect, Entity, Dict, Holiday, Season } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
-
+import * as moment from 'moment';
 // enum
 
 export function invalidEnum(value: never) {
@@ -598,4 +598,15 @@ export function writeClipboard(text: string) {
 	const result = document.execCommand('copy');
 	document.body.removeChild(el);
 	return result;
+}
+
+export function getTimer(time: string): string | undefined {
+	if (!time || new Date(time).toString() === 'Invalid Date') {
+		return time;
+	}
+	if ((new Date().getTime()) > (new Date(time).getTime())) {
+		return '';
+	}
+
+	return `Expires ${moment(time).fromNow()}`;
 }

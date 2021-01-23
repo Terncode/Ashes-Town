@@ -4,7 +4,7 @@ import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, TradeItemsData
 } from '../common/interfaces';
-import { hasFlag, findById } from '../common/utils';
+import { hasFlag, findById, getTimer } from '../common/utils';
 import { isPony } from '../common/pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
@@ -183,15 +183,23 @@ export class ClientActions implements SocketClient {
 
 		this.game.send(server => server.fixedPosition());
 	}
-	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str] })
-	actionParam(id: number, action: Action, param: any, string?: string) {
+	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
+	actionParam(id: number, action: Action, param: any, string?: string, banTimer?: string) {
 		switch (action) {
 			case Action.ACL:
 				if (id === this.game.playerId && param) {
 					setAclCookie(param);
 				}
+				if (banTimer) {
+					this.model.banTimer = banTimer;
+				}
 				if (string) {
-					this.model.accountAlert = string;
+					let timer = '';
+					if (banTimer !== undefined) {
+						const r = getTimer(banTimer);
+						timer += r ? `\n${getTimer(banTimer)}` : '';
+					}
+					this.model.accountAlert = string + timer;
 				}
 				break;
 			case Action.FriendsCRC:

@@ -5,6 +5,7 @@ import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces';
 import { stand } from '../../../client/ponyAnimations';
 import { urlRegexTexts } from '../../../common/filterUtils';
+import { getTimer } from '../../../common/utils';
 
 @Component({
 	selector: 'home',
@@ -27,8 +28,13 @@ export class Home {
 	get authError() {
 		const string = this.model.authError;
 		if (string) {
+			let timer = '';
+			if (this.model.banTimer !== undefined) {
+				const r = getTimer(this.model.banTimer);
+				timer += r ? `\n${getTimer(this.model.banTimer)}` : '';
+			}
 			if (this.lastReg[0] === string) {
-				return this.lastReg[1];
+				return this.lastReg[1] + timer;
 			}
 			const matches = string.match(this.regExp);
 			if (matches) {
@@ -37,10 +43,10 @@ export class Home {
 					newString = newString .replace(match, `<a target="_blank" href="${match}">${match}</a>`);
 				}
 				this.lastReg = [string, newString];
-				return newString ;
+				return newString + timer;
 			}
 		}
-		return this.model.authError;
+		return string;
 	}
 	get accountAlert() {
 		return this.model.accountAlert;

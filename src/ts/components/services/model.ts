@@ -133,6 +133,7 @@ export class Model {
 	accountChanged = new Subject<void>();
 	protectionErrors = new Subject<void>();
 	authError?: string;
+	banTimer?: string;
 	accountAlert?: string;
 	warningAlert?: string;
 	mergedAccount = false;

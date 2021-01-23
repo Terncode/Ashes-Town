@@ -130,10 +130,13 @@ export class App implements OnInit, OnDestroy {
 			}));
 		}
 
-		this.activatedRoute.queryParams.subscribe(({ error, merged, alert }) => {
+		this.activatedRoute.queryParams.subscribe(({ error, merged, alert, banTimer }) => {
 			this.model.authError = error;
 			this.model.accountAlert = alert;
 			this.model.mergedAccount = !!merged;
+			if (banTimer) {
+				this.model.banTimer = banTimer;
+			}
 		});
 
 		this.subscriptions.push(this.model.protectionErrors.subscribe(() => {

@@ -997,8 +997,8 @@ export class World {
 function sendAcl(client: IClient) {
 	const acl = isMutedOrShadowed(client) ? fromNow(12 * HOUR) : new Date(0);
 	const alert = client.account.alert;
-	client.actionParam(client.pony.id, Action.ACL, acl.toISOString(), alert && alert.message);
-	console.log(alert && alert.message)
+	const banTimer = client.account.ban ? client.account.ban === -1 ? undefined : (new Date(client.account.ban)).toISOString() : '';
+	client.actionParam(client.pony.id, Action.ACL, acl.toISOString(), alert && alert.message, banTimer);
 }
 
 function updateNotification(): ServerNotification {

@@ -135,7 +135,11 @@ async function loginUser(server: ServerConfig, req: Request, res: Response, acco
 
 	if (isBanned(account)) {
 		// const message = isTemporarilyBanned(account) ? `Account locked()` : 'Account locked';
-		throw new UserError(`Account locked.\nAccount ID: ${account.id}\nFor ban appeals please go to https://appeals.ashes.town/`, undefined, getAccountAlertMessage(account));
+		throw new UserError(`Account locked.\nAccount ID: ${account.id}\nFor ban appeals please go to https://appeals.ashes.town/`,
+		 undefined,
+		  getAccountAlertMessage(account),
+		  account.ban ? account.ban === -1 ? undefined : (new Date(account.ban)).toISOString() : ''
+		  );
 	}
 
 	await logIn(req, account);
@@ -168,6 +172,9 @@ function handleErrorAndRedirect(
 
 		if (e.userInfo) {
 			url += `&alert=${encodeURIComponent(e.userInfo)}`;
+		}
+		if (e.banTimer) {
+			url += `&banTimer=${encodeURIComponent(e.banTimer)}`;
 		}
 	} else {
 		reportError(server, `Auth error: ${message}`, e, req);

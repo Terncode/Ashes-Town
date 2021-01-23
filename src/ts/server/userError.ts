@@ -14,7 +14,7 @@ export interface UserErrorInfo {
 
 export class UserError extends Error {
 	//static name: string;
-	constructor(public message: string, public info?: UserErrorInfo, public userInfo?: string) {
+	constructor(public message: string, public info?: UserErrorInfo, public userInfo?: string, public banTimer?: string) {
 		super(message);
 		Object.defineProperty(this, 'name', { value: 'UserError' });
 		Error.captureStackTrace(this, UserError);

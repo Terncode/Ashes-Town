@@ -8,7 +8,7 @@
 		| Your account has been flagged for creating multiple accounts.
 		| Creating more accounts may result in a permanent ban.
 
-.form-group(*ngIf="accountAlert")
+.form-group(*ngIf="accountAlert" style="white-space: pre-line;")
 	.alert.alert-warning(role="alert")
 		| {{accountAlert}}
 
