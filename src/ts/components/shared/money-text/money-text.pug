@@ -1,4 +1,5 @@
 .money-text([ngStyle]="style") 
-	span {{ game.money }} 
+	span 
+		ng2-odometer([number]="game.money") 
 	div(#moneyEmoji)
 	

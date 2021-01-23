@@ -9,9 +9,9 @@ import { SettingsService } from '../../../components/services/settingsService';
 	templateUrl: 'money-text.pug',
 	styleUrls: ['money-text.scss'],
 })
-export class MoneyText implements OnInit, OnDestroy{
+export class MoneyText implements OnInit, OnDestroy {
 	@ViewChild('moneyEmoji', { static: true }) moneyText!: ElementRef<HTMLHeadElement>;
-	private SHOW_TIME = SECOND * 5;  
+	private SHOW_TIME = SECOND * 5;
 	private onJoin?: Subscription;
 	private onMoney?: Subscription;
 	private lastUpdated = Date.now();
@@ -31,10 +31,10 @@ export class MoneyText implements OnInit, OnDestroy{
 		this.onMoney!.unsubscribe();
 	}
 	get element() {
-		return this.moneyText.nativeElement
+		return this.moneyText.nativeElement;
 	}
 	get style() {
-		if(!(this.game.socket && this.game.socket.isConnected)) {
+		if (!(this.game.socket && this.game.socket.isConnected)) {
 			return { opacity: 0 };
 		}
 		if (this.lastUpdated + this.SHOW_TIME > Date.now()) {
