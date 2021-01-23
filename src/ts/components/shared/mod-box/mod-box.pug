@@ -3,7 +3,7 @@ ng-template(#copiedToClipboard)
 
 ng-template(#notePopover)
 	textarea.form-control.pony-mod-note-editor(
-		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()" [disabled]="!hasModPermission")
+		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()" [readonly]="!hasModPermission")
 
 ng-template(#tooltip)
 	.text-left.text-pre
