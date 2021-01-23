@@ -21,8 +21,8 @@ ng-template(#alertModal)
 		h4.modal-title(labelledBy=".modal")
 			| Account Alert
 		.form-group
-			textarea.form-control([(ngModel)]="alertMessage" autofocus rows="4")
-		.form-group
+			textarea.form-control([(ngModel)]="alertMessage" autofocus rows="4" [readonly]="!mod")
+		.form-group(*ngIf="mod")
 			label Expire in
 			.btn-group.ml-2.alert-expire(btnRadioGroup [(ngModel)]="alertExpiresSelected")
 				button.btn.btn-sm.btn-default(*ngFor="let e of alertExpires" [btnRadio]="e" [btnHighlight]="alertExpiresSelected === e" (click)="alertExpiresSelected = e")
@@ -31,9 +31,9 @@ ng-template(#alertModal)
 		.flex-grow-1
 		button.btn.btn-outline-secondary((click)="cancelAlert()")
 			| Cancel
-		button.btn.btn-outline-secondary((click)="removeAlert()")
+		button.btn.btn-outline-secondary(*ngIf="mod" (click)="removeAlert()")
 			| Remove
-		button.btn.btn-outline-secondary.ml-2((click)="confirmAlert()")
+		button.btn.btn-outline-secondary.ml-2(*ngIf="mod" (click)="confirmAlert()")
 			| Set
 
 ng-template(#alertTooltip)

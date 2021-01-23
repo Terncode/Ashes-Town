@@ -1046,7 +1046,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.disconnect(true, true);
 			throw new Error(`Action not allowed (${action})`);
 		}
-		if (action === 'setNote' || action === 'Shadow') {
+		if (action === 'setNote' || action === 'Shadow' || action === 'setAlert') {
 			if (this.client.mod >= RoleState.Mod) {
 				// do nothing
 			} else {
