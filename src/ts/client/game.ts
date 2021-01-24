@@ -1961,8 +1961,10 @@ export class PonyTownGame implements Game {
 					const low = this.disableLighting ? ' LOW' : '';
 					const extraStats = this.extraStats;
 					const palSize = ` pal ${this.paletteManager.textureSize}`;
+					const x = this.player && Math.round(this.player.x) || 0;
+					const y = this.player && Math.round(this.player.y) || 0;
 					value = `${extraStats}${engine} ${fps} fps ${sent}/${recv} kb/s ${ponies} ` +
-						`ponies ${extra}${gl2}${low}${palSize}`.trim();
+						`ponies ${extra}${gl2}${low}${palSize}, cords: (x:${x} y:${y})`.trim();
 				}
 
 				if (value !== this.statsTextValue) {
