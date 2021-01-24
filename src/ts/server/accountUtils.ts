@@ -1,7 +1,7 @@
 import * as moment from 'moment';
 import { Types } from 'mongoose';
 import { uniq, truncate } from 'lodash';
-import { AccountState, AccountFlags, AuthBase } from '../common/adminInterfaces';
+import { AccountState, AccountFlags, AuthBase, ServerConfig } from '../common/adminInterfaces';
 import { Profile, ModInfo, AccountDataFlags, RoleState } from '../common/interfaces';
 import { ACCOUNT_NAME_MAX_LENGTH, DAY } from '../common/constants';
 import { fromNow, includes, hasFlag } from '../common/utils';
@@ -11,7 +11,7 @@ import {
 import { cleanName } from '../client/clientUtils';
 import {
 	IAccount, IAuth, Account, ID, characterCount as getCharacterCount, findAccount, queryAccount, updateAccount,
-	FriendRequest, IFriendRequest
+	FriendRequest, IFriendRequest, findAuthByOpenId
 } from './db';
 import { assignAuth } from './authUtils';
 import { UserError } from './userError';
@@ -21,6 +21,7 @@ import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
 import { taskQueue } from './utils/taskQueue';
 import { FreezeService } from './services/freezeService';
+import { createReporter } from './reporter';
 
 export interface SuspiciousCheckers {
 	isSuspiciousName(name: string): boolean;
@@ -89,6 +90,10 @@ function createNewAccount(profile: Profile, options: CreateAccountOptions) {
 		throw new UserError(
 			'Cannot create new account using suspended social site account', { log: 'account creation blocked by suspended' });
 	} else {
+		if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
+			throw new UserError(
+				'Cannot create new account! Your discord account is too young!', { log: 'Account creation because discord is too new' });
+		}
 		return new Account();
 	}
 }
@@ -261,4 +266,38 @@ export function getSupporterInviteLimit(account: IAccount) {
 		flags: isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0,
 		supporter: supporterLevel(account),
 	});
+}
+
+export function isDiscordAccountNew(profile: Profile) {
+	if (profile.provider === 'discord') {
+		const now = moment();
+		const creation = moment(discordSnowflakeToDate(profile.id).toISOString());
+		const duration = moment.duration(now.diff(creation));
+		const months = duration.asMonths();
+		if (months < 4) {
+			return true;
+		}
+	}
+	return false;
+}
+
+// https://discord.com/developers/docs/reference#snowflakes
+export function discordSnowflakeToDate(snowflake: string) {
+	const EPOCH = 1420070400000;
+	return new Date(parseInt(snowflake, 10) / 0x400000 + EPOCH);
+}
+
+export async function logYoungDiscordAccount(server: ServerConfig, profile: Profile, user: IAccount| undefined) {
+	let auth = await findAuthByOpenId(profile.id, profile.provider);
+	const details = [
+		`ID: ${profile.id}`,
+		`username: ${[profile.username]}`,
+		`emails: ${[profile.emails]}`,
+	].join('\n');
+
+	const userID = (auth && auth.account) || (user && user._id.toString());
+	const message = userID ? 'Signin with too young discord' : 'Tried to create an account with too young discord';
+	if (userID) {
+		createReporter(server, userID, undefined, undefined).mod.other('Discord signin',  `${message}:\n${details}`);
+	}
 }

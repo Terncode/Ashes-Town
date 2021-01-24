@@ -7,7 +7,7 @@ import { fromNow, hasFlag, includes } from '../../common/utils';
 import { BannedMuted, Settings, ServerConfig, AccountFlags, ServerLiveSettings } from '../../common/adminInterfaces';
 import { Account, IAccount, Origin, IOrigin } from '../db';
 import { limit, auth as authRequest, wrap } from '../requestUtils';
-import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers, getAccountAlertMessage } from '../accountUtils';
+import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers, getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
 import { createFromRequest, createReporter } from '../reporter';
 import { logger, logServer, system } from '../logger';
 import { providers, getProfile } from '../oauth';
@@ -270,6 +270,12 @@ export function authRoutes(
 
 		use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
 			const profile = getProfile(id, oauthProfile);
+			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
+				logYoungDiscordAccount(server, profile, req.user as IAccount);
+
+				// callback(new UserError('This discord account is too new', {log: 'account signin blocked because discord is too new'}), null);
+				// return;
+			}
 
 			signInOrSignUp(req, profile)
 				.then(account => {
