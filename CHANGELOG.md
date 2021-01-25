@@ -1,3 +1,18 @@
+#### v1.18.4
+- Added <code>/nod</code> command and action button
+- Added coordinates to statistics (enable in settings)
+- Added tiled wall type for house building
+- Added shadows to houses on main map and island
+- Enabled Discord as a sign-up option
+- Increased the effects duration of Mint-als
+- Improved statistics design/placement
+- Improved in-game caps counter
+- Improved the small bridge
+- Improved exterior design of the Saloon and cave elevator a tad
+- Updated the Stable terminal design
+- Fixed interaction area of Saloon shelves
+- Fixed watch tower teleports
+
 #### v1.18.3
 - The changelog pop-up now properly shows all updates within a major version
 - Improved main map
