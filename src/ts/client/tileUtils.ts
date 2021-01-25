@@ -719,8 +719,7 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 
 export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
 	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.SewerWater);
+			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater);
 }
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
