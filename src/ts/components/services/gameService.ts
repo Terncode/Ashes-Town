@@ -189,6 +189,8 @@ export class GameService {
 			this.leftMessage = 'You died from drinking way more than necessary!';
 		} else if (reason === LeaveReason.MintAlsOverdose) {
 			this.leftMessage = 'You died from a Mint-als overdose!';
+		} else if (reason === LeaveReason.Outbounds) {
+			this.leftMessage = 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.';
 		} else {
 			this.leftMessage = undefined;
 		}

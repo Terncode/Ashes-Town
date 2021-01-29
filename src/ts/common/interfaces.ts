@@ -993,6 +993,7 @@ export const enum LeaveReason {
 	LandMine,
 	AlcoholOverdose,
 	MintAlsOverdose,
+	Outbounds,
 }
 
 export interface TileUpdate {
@@ -1073,7 +1074,7 @@ export const enum WallType {
 	Woodboard2 = 8,
 	Stable = 9,
 	Interior3 = 10,
-	Jail = 11,
+	Rusty = 11,
 }
 
 export const enum TileType {
@@ -1104,6 +1105,8 @@ export const enum TileType {
 	Asphalt = 24,
 	Asphalt2 = 25,
 	SwampWater = 26,
+	TiledFloor2Green = 27,
+	TiledFloor2Yellow = 28,
 
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
@@ -1113,7 +1116,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow',
 ];
 
 export interface PlaceableTiles {
