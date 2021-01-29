@@ -7,6 +7,10 @@
 		tab(title="Game" [icon]="gameIcon")
 			div(*tabContent)
 				.form-group
+					label Preferred language
+					select.form-control(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
+						option(*ngFor="let a of languages" [ngValue]="a") {{a.fullName}}
+				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignorePartyInvites"
 						help="Useful when other players bother you with unwanted party invites (does not apply to friends)")

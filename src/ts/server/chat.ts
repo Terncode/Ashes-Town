@@ -19,7 +19,17 @@ import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
-import { getLocalizedString } from '../common/localization';
+import { DefinedLocalization } from '../common/localization';
+
+const allChatsDisabledMessage = DefinedLocalization.define({
+	default: `You have all chats disabled in the game settings, other players will not see your messages`,
+	ru: `У вас отключены все чаты в настройках игры, другие игроки не могут видеть ваши сообщения`
+});
+
+const publicChatDisabledMessage = DefinedLocalization.define({
+	default: `You have public chat disabled in the game settings, other players will not see your public messages`,
+	ru: `У вас отключён публичный чат в настройках игры, другие игроки не могут видеть ваши публичные сообщения`
+});
 
 function isLaugh(message: string): boolean {
 	return /(^| )(ha(ha)+|he(he)+|ja(ja)+|ха(ха)+|lol|rofl)$/i.test(message);
@@ -291,8 +301,8 @@ export function sayToEveryone(
 		isMutedOrShadowed(client) ||
 		client.accountSettings.ignorePublicChat
 	) {
-		saySystem(client, getLocalizedString(allChatsDisabledMessage, client));
-		saySystem(client, getLocalizedString(publicChatDisabledMessage, client));
+		saySystem(client, client.localization.get(allChatsDisabledMessage));
+		saySystem(client, client.localization.get(publicChatDisabledMessage));
 		sayTo(client, client.pony, message, type);
 	} else {
 		sayToAll(client.pony, message, censoredMessage, type, settings);
@@ -304,10 +314,10 @@ export function sayToOthers(
 ) {
 	if (isWhisper(type)) {
 		sayWhisper(client, message, message, type, target, settings);
-			saySystem(client, getLocalizedString(allChatsDisabledMessage, client));
+			saySystem(client, client.localization.get(allChatsDisabledMessage));
 	} else if (isPartyMessage(type)) {
 		sayToParty(client, message, type);
-			saySystem(client, getLocalizedString(publicChatDisabledMessage, client));
+			saySystem(client, client.localization.get(publicChatDisabledMessage));
 	} else {
 		sayToEveryone(client, message, message, type, settings);
 	}

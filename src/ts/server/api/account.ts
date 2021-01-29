@@ -154,6 +154,10 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 		if (settings.expressionLock !== undefined) {
 			fixed.expressionLock = !!settings.expressionLock;
 		}
+
+		if (settings.language !== undefined) {
+			fixed.language = settings.language;
+		}
 	}
 
 	return fixed;
@@ -171,6 +175,7 @@ export const createGetAccountData =
 			data.ponies = ponies.map(toPonyObject) as any;
 			data.sites = auths.map(toSocialSite);
 			data.alert = getAccountAlertMessage(account);
+			data.language = account.language;
 
 			const mod = getModState(account);
 			if (mod) {

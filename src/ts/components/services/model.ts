@@ -26,6 +26,7 @@ import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../com
 import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
 import { Placable } from '../../common/entities';
+import { definedLocalization } from '../../client/gameUtils';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -208,6 +209,9 @@ export class Model {
 				}
 
 				this.account = account;
+				if (this.account.language) {
+					definedLocalization.setLang(this.account.language);
+				}
 				this.sites = [noneSite, ...(account.sites || []).map(toSocialSiteInfo)];
 				this.ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
 				this.friends = undefined;

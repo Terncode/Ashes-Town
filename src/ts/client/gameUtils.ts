@@ -1,6 +1,7 @@
 import { Notification } from '../common/interfaces';
 import { PonyTownGame } from './game';
-import { removeById } from '../common/utils';
+import { attachDebugMethod, removeById } from '../common/utils';
+import { DefinedLocalization } from '../common/localization';
 
 export function addNotification({ notifications }: PonyTownGame, notification: Notification) {
 	const open = notifications.length === 0;
@@ -46,4 +47,9 @@ export function markGameAsLoaded(game: PonyTownGame) {
 
 export function isSelected(game: PonyTownGame, id: number) {
 	return game.selected && game.selected.id === id;
+}
+
+export const definedLocalization = new DefinedLocalization();
+if (DEVELOPMENT) {
+	attachDebugMethod('definedLocalization', definedLocalization);
 }

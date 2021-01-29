@@ -36,7 +36,7 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
-import { getLocalizedString, LocalizedText } from '../common/localization';
+import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
@@ -51,9 +51,9 @@ const enum ObjectPermission {
 	Forbidden,
 }
 
-const banMessageText: LocalizedText = {
-	text: 'You have been banned. Reason: %r',
-};
+const banMessageText = DefinedLocalization.define({
+	default: 'You have been banned. Reason: %r',
+});
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -700,7 +700,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 		if (field === 'ban' && reason && value) {
 			await this.accountService.update(target.accountId, { alert: {
-				message: getLocalizedString(banMessageText, target).replace('%r', reason),
+				message: target.localization.get(banMessageText).replace('%r', reason),
 				expires: value === -1 ? fromNow(YEAR * 10) : fromNow(value),
 			}});
 		}
@@ -788,6 +788,11 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		const wasHidden = !!this.client.accountSettings.hidden;
 		await this.accountService.updateSettings(this.account, settings);
+		const lang = this.account.settings && this.account.settings.language;
+		if (this.client.accountSettings.language !== lang) {
+			this.client.localization.setLang(lang);
+		}
+
 		this.client.accountSettings = { ...this.account.settings };
 		this.client.reporter.systemLog(`Saved settings`);
 		const isHidden = !!this.client.accountSettings.hidden;

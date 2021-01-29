@@ -1,6 +1,18 @@
 import { Component } from '@angular/core';
 import { discordLink } from '../../../client/data';
+import { definedLocalization } from '../../../client/gameUtils';
 import { GENERAL_RULES, RU_GENERAL_RULES } from '../../../common/constants';
+
+
+const generalRules = definedLocalization.define({
+	default: 'General rules',
+	ru: 'Основные правила',
+});
+
+const rules = definedLocalization.define({
+	default: GENERAL_RULES.join('\n'),
+	ru: RU_GENERAL_RULES.join('\n'),
+});
 
 @Component({
 	selector: 'play-notice',
@@ -8,6 +20,10 @@ import { GENERAL_RULES, RU_GENERAL_RULES } from '../../../common/constants';
 })
 export class PlayNotice {
 	readonly discordLink = discordLink;
-	readonly rules = GENERAL_RULES;
-	readonly ruRules = RU_GENERAL_RULES;
+	get generalRules() {
+		return definedLocalization.get(generalRules);
+	}
+	get rules() {
+		return definedLocalization.get(rules).split('\n');
+	}
 }

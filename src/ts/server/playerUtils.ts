@@ -41,7 +41,13 @@ import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
 import { getStateCounter } from './trade';
 import { WallController } from './controllers/wallController';
-import { getLocalizedString, Language } from '../common/localization';
+import { Language, DefinedLocalization } from '../common/localization';
+
+const notFeelingGood = DefinedLocalization.define({
+	default: 'I don\'t feel so good...',
+	ru: 'Что-то мне нехорошо...',
+});
+
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -113,6 +119,7 @@ export function createClient(
 	client.accountSettings = { ...account.settings };
 	client.supporterLevel = supporterLevel(account);
 	client.mod = getModState(account);
+	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
 	client.reporter = reporter;
 	client.account = account;
@@ -1277,12 +1284,6 @@ export function decreasesDrunk(client: IClient, level = 1) {
 	drunkAnimation(client);
 }
 
-
-const notFeelingGood = {
-	text: 'I don\'t feel so good...',
-	textRu: 'Что-то мне нехорошо...',
-};
-
 export function increaseDrunk(client: IClient, level?: number) {
 	if (level === undefined || level <= 0) return makeSober(client.pony);
 	let drunkLevel = getDrunkenness(client);
@@ -1294,7 +1295,7 @@ export function increaseDrunk(client: IClient, level?: number) {
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
-			sayTo(client, client.pony, getLocalizedString(notFeelingGood, client), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
 		}
 	}
 
@@ -1423,7 +1424,7 @@ export function addMintAltEffect(client: IClient) {
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
-			sayTo(client, client.pony, getLocalizedString(notFeelingGood, client), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
 		}
 		mintAls = MAX_MINT_ALS_LEVEL;
 	}

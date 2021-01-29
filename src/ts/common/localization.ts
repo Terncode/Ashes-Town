@@ -4,16 +4,18 @@ export interface Language {
 }
 
 export interface LocalizedText {
-	text: string;
-	textRu?: string;
+	default: string;
+	ru?: string;
+	pt?: string;
+	sp?: string;
+	[key: string]: string | undefined;
 }
 
 export const spanishSpeaking = ['AR', 'ES', 'MX', 'CO', 'PE', 'VE', 'CL', 'EC', 'GT', 'CU',
-	'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PR', 'PA', 'UY', 'GQ'];
+	'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PR', 'PA', 'UY', 'GQ'].map(e => e.toLowerCase());
 
-export const portugueseSpeaking = ['BR', 'PT', 'AO', 'MZ', 'GW', 'TL', 'CV', 'ST'];
-
-export const russianSpeaking = ['RU', 'UA', 'BY', 'KZ', 'KG', 'MD', 'UZ', 'TJ', 'TM'];
+export const portugueseSpeaking = ['BR', 'PT', 'AO', 'MZ', 'GW', 'TL', 'CV', 'ST'].map(e => e.toLowerCase());
+export const russianSpeaking = ['RU', 'UA', 'BY', 'KZ', 'KG', 'MD', 'UZ', 'TJ', 'TM'].map(e => e.toLowerCase());
 								//'ru', 'uk', 'be', 'kk', 'mo', 'ky', 'uz', 'tg']?
 
 export function isSpanishSpeaking(lang: string) {
@@ -48,21 +50,100 @@ export interface ClientLang {
 	country: string;
 }
 
-export function getLocalizedString(source: LocalizedText, clientLang?: ClientLang) {
-	let lang = 'EN';
-	if (clientLang) {
-		if (clientLang.language) {
-			lang = clientLang.language.iso;
+interface Lang {
+	short: string;
+	full: string;
+}
+
+const defined: LocalizedText[] = [];
+export class DefinedLocalization {
+	private lang?: Lang;
+
+	constructor(lang?: ClientLang | string) {
+		if (typeof lang === 'object') {
+			this.lang = this.getClientLang(lang);
+		} else if (typeof lang === 'string') {
+			this.setLang(lang);
 		} else {
-			lang = clientLang.country.toUpperCase();
+			this.setLang(undefined);
 		}
-	} else if (!SERVER && window && window.navigator && typeof window.navigator.language === 'string') {
-		lang = (window.navigator.language.split('-')[0] || 'EN').toUpperCase();
+	}
+	define(locale: LocalizedText) {
+		return DefinedLocalization.define(locale);
+	}
+	static define(locale: LocalizedText) {
+		const entries = Object.entries(locale);
+
+		const definedPartial: Partial<LocalizedText> = {};
+		for (const [key, text] of entries) {
+			if (text) {
+				definedPartial[key.toLowerCase()] = text;
+			}
+		}
+		const index = defined.push(definedPartial as LocalizedText);
+		return index - 1;
+	}
+	get defined() {
+		return defined;
 	}
 
-	if (source.textRu && isRussianSpeaking(lang)) {
-		return source.textRu;
-	}
+	get(index: number) {
+		const object = defined[index];
+		if (!object) {
+			if (DEVELOPMENT) {
+				console.error(`Missing localization index ${index}`);
+			}
+			return '';
+		}
 
-	return source.text;
+		const key = this.lang;
+
+		if (!key)
+			return object.default;
+
+		return object[key.full] || object[key.short] || object.default;
+	}
+	setLang(fullLang?: string) { // eg en-US
+		if (!fullLang) {
+			if (!SERVER && typeof window !== 'undefined' && window.navigator && window.navigator.language) {
+				this.lang = this.getLangObject(window.navigator.language);
+			} else {
+				this.lang = undefined;
+			}
+			return;
+		}
+		fullLang = fullLang.toLowerCase();
+		this.lang = this.getLangObject(fullLang);
+	}
+	private getClientLang(clientLang: ClientLang): Lang {
+		if (SERVER) {
+			if (clientLang.language && clientLang.language.lang) {
+				return this.getLangObject(clientLang.language.lang);
+			} else {
+				return this.getLangObject(clientLang.country);
+			}
+		}
+		return {
+			full: 'en',
+			short: 'en',
+		};
+	}
+	private getLangObject(fullLang?: string) {
+		fullLang = fullLang ? fullLang.toLowerCase() : 'en';
+		const lang: Lang = {
+			full: fullLang,
+			short: fullLang.split('-')[0]
+		};
+		if (isRussianSpeaking(lang.short)) {
+			lang.full = 'ru';
+			lang.short = 'ru';
+		} else if (isPortugueseSpeaking(lang.short)) {
+			lang.full = 'pt';
+			lang.short = 'pt';
+		} else if (isSpanishSpeaking(lang.short)) {
+			lang.full = 'sp';
+			lang.short = 'sp';
+		}
+		return lang;
+	}
 }

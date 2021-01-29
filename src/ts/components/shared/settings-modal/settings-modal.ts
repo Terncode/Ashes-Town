@@ -14,6 +14,11 @@ import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } fro
 
 const _effectsFullySupported = effectsFullySupported;
 
+interface Lang {
+	fullName: string;
+	short: string | undefined;
+}
+
 @Component({
 	selector: 'settings-modal',
 	templateUrl: 'settings-modal.pug',
@@ -33,6 +38,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
 	readonly effectFullySupported = _effectsFullySupported;
+	readonly languages: Lang[] = [
+		{ fullName: 'Default', short: undefined },
+		{ fullName: 'English', short: 'en' },
+		{ fullName: 'Russian', short: 'ru' },
+	];
+	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
 	account: AccountSettings = {};
 	browser: BrowserSettings = {};
@@ -117,6 +128,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.browserBackup = cloneDeep(this.settingsService.browser);
 		this.account = this.settingsService.account;
 		this.browser = this.settingsService.browser;
+		this.language = this.languages.find(l => l.short === this.account.language) || this.languages[0];
 		this.setupDefaults();
 		this.subscription = this.game.onLeft.subscribe(() => this.cancel());
 	}
@@ -185,7 +197,19 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.account.filterWords === undefined) {
 			this.account.filterWords = '';
 		}
-
+		if (this.account.language === undefined) {
+			if (typeof window !== undefined && window.navigator && window.navigator.language) {
+				const lang = window.navigator.language.toLowerCase().split('-')[0];
+				const foundLang = this.languages.find(e => e.short === lang);
+				if (foundLang) {
+					this.language = foundLang;
+				} else {
+					this.language = this.languages[0];
+				}
+			} else {
+				this.language = this.languages[0];
+			}
+		}
 		if (this.browser.graphicsQuality === undefined) {
 			this.browser.graphicsQuality = this.maxGraphicsQualityValue;
 		}
@@ -226,5 +250,8 @@ export class SettingsModal implements OnInit, OnDestroy {
 			Object.assign(this.account, { ...account, actions });
 			Object.assign(this.browser, browser);
 		}
+	}
+	langChange() {
+		this.account.language = this.language.short;
 	}
 }

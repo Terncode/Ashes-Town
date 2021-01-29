@@ -8,7 +8,7 @@ import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
-import { Language } from '../common/localization';
+import { DefinedLocalization, Language } from '../common/localization';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -202,6 +202,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	characterName: string;
 	character: ICharacter;
 
+	localization: DefinedLocalization;
 	isMobile: boolean;
 	mod: RoleState;
 	shadowed: boolean;

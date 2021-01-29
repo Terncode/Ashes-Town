@@ -762,6 +762,7 @@ export interface AccountSettings {
 	chatlogRange?: number;
 	actions?: string;
 	hidden?: boolean;
+	language?: string;
 }
 
 export const enum GraphicsQuality {
@@ -896,6 +897,7 @@ export interface AccountData extends AccountDataExtra {
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
+	language?: string;
 }
 
 export interface UpdateAccountData {

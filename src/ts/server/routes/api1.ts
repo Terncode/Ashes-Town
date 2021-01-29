@@ -7,7 +7,19 @@ import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { includes } from '../../common/utils';
 import { AccountData } from '../../common/interfaces';
 import { parseLanguage } from '../playerUtils';
-import { getLocalizedString, LocalizedText } from '../../common/localization';
+import { DefinedLocalization } from '../../common/localization';
+
+const source = DefinedLocalization.define({
+	default: [
+		`You are using unauthorized app! This app cannot be trusted and it might show you unwanted advertisements.`,
+		`Please consider using browser.`,
+	].join('\n'),
+	ru: [
+		`Вы используете постороннее приложение для игры! Данному приложению нельзя доверять, и оно может показывать нежелательную рекламу.`,
+		`Пожалуйста, используйте браузер.`
+	].join('\n'),
+});
+
 
 const blockApps: string[] = [
 	'io.cdjiefptservers'
@@ -68,20 +80,10 @@ export default function (server: ServerConfig, settings: Settings) {
 				} else {
 				const data = accountData as AccountData;
 				const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
-					const source: LocalizedText = {
-						text: [
-							`You are using unauthorized app! This app cannot be trusted and it might show you unwanted advertisements.`,
-							`Please consider using browser.`,
-						].join('\n'),
-						textRu: [
-							`Вы используете постороннее приложение для игры! Данному приложению нельзя доверять, и оно может показывать нежелательную рекламу.`,
-							`Пожалуйста, используйте браузер.`
-						].join('\n'),
-					};
-					data.warningAlert = getLocalizedString(source, {language, country: 'US'});
+					const definedLocalization = new DefinedLocalization({ language, country: 'US' });
+					data.warningAlert = definedLocalization.get(source);
 				}
 				handleJSON(server, req, res, accountData);
-
 			});
 		} else {
 			handleJSON(server, req, res, handleAccountRequest(account, userAgent, browserId));

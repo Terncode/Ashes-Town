@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { AccountSettings, BrowserSettings } from '../../common/interfaces';
 import { StorageService } from './storageService';
 import { Model } from './model';
+import { definedLocalization } from '../../client/gameUtils';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
@@ -22,6 +23,8 @@ export class SettingsService {
 		this.save = save;
 	}
 	saveAccountSettings(settings: AccountSettings) {
+		definedLocalization.setLang(settings.language);
+
 		if (this.model.account) {
 			this.model.account.settings = settings;
 		}
