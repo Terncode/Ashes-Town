@@ -888,6 +888,14 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
 			});
 		}),
+
+//saves json map file to server maps instead of store
+		DEVELOPMENT && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
+			execWithFileName(client, message, async fileName => {
+				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
+			});
+		}),
+
 		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'superadmin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveMapToFileBinaryAlt(client.map, pathTo('store', `${fileName}.json`)));
 		}),
