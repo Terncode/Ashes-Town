@@ -3,7 +3,7 @@ import { remove, compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow } from '../common/utils';
+import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -107,6 +107,8 @@ export class World {
 	) {
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
 		// this.mapPools.set('house', createPool(10, () => createHouseMap(this, true), resetHouseMap));
+
+		attachDebugMethod('world', this);
 
 		partyService.partyChanged.subscribe(client => {
 			if (client.isConnected && client.map.usage === MapUsage.Party) {

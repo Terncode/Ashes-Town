@@ -401,13 +401,6 @@ export function unregisterServiceWorker() {
 }
 
 /* istanbul ignore next */
-export function attachDebugMethod(name: string, method: any) {
-	if (typeof window !== 'undefined') {
-		(window as any)[name] = method;
-	}
-}
-
-/* istanbul ignore next */
 export function updateRangeIndicator(range: number | undefined, { player, scale, camera }: PonyTownGame) {
 	const e = document.getElementById('range-indicator')!;
 

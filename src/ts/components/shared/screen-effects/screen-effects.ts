@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { removeAllNodes } from '../../../client/htmlUtils';
-import { attachDebugMethod } from '../../../client/clientUtils';
 import {  GraphicsQuality, NotificationFlags } from '../../../common/interfaces';
 import { clamp, random } from '../../../lodash';
 import { MAX_DRUNK, OFFLINE_PONY, SECOND, WHISKEY_SHOT_PONY } from '../../../common/constants';
@@ -12,6 +11,7 @@ import { mockPaletteManager } from '../../../common/ponyInfo';
 import { defaultPalette } from '../../../generated/sprites';
 import { StorageService } from '../../services/storageService';
 import { effectsFullySupported } from '../../../client/data';
+import { attachDebugMethod } from '../../../common/utils';
 
 @Component({
 	selector: 'screen-effects',

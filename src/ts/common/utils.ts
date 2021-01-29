@@ -610,3 +610,18 @@ export function getTimer(time: string): string | undefined {
 
 	return `Expires ${moment(time).fromNow()}`;
 }
+
+/* istanbul ignore next */
+export function attachDebugMethod(name: string, method: any) {
+	if (DEVELOPMENT) {
+		if (SERVER) {
+			if (typeof global !== 'undefined') {
+				(global as any)[name] = method;
+			}
+		} else {
+			if (typeof window !== 'undefined') {
+				(window as any)[name] = method;
+			}
+		}
+	}
+}
