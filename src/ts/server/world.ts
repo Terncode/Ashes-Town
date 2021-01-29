@@ -50,6 +50,7 @@ import { createSaloonMap } from './maps/SaloonMap';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
 import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
+import { createJailMap } from './maps/jailMap';
 import { createShelter1 } from './maps/shelter1';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
@@ -299,6 +300,10 @@ export class World {
 
 	getMisc3Map() {
 		return this.maps.find(v => v.id === 'mischouseinterior3')!;
+	}
+
+	getJailMap() {
+		return this.maps.find(v => v.id === 'jailMap')!;
 	}
 
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
@@ -1088,6 +1093,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			case 'shelter1':
 				map = createShelter1(world);
+				break;
+			case 'jailMap':
+				map = createJailMap(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);

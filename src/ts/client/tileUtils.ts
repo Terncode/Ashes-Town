@@ -96,6 +96,8 @@ export const enum TileTypeNumber {
 	SwampWater2 = 26,
 	SwampWater3 = 27,
 	SwampWater4 = 28,
+	TiledFloor2Green = 29,
+	TiledFloor2Yellow = 30,
 }
 
 const waterFrames: number[] = [
@@ -141,6 +143,9 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const tiledfloorPaletteBlack = isAutumn ? 6 : 3;
 	const tiledfloorPaletteRed = isAutumn ? 4 : 1;
 	const tiledfloorPaletteBlue = isAutumn ? 5 : 2;
+
+	const tiledfloor2PaletteGreen = 0;
+	const tiledfloor2PaletteYellow = 1;
 
 	// indexes equal to TileTypeNumber values
 	return [
@@ -270,6 +275,14 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // swamp water frame 28
 			sprites: sprites.waterTiles4.sprites,
 			palette: paletteManager.addArray(swampWaterPalette),
+		},
+		{ // tiledfloor2 green
+			sprites: sprites.tiledfloor2.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledfloor2PaletteGreen]),
+		},
+		{ // tiledfloor2 yellow
+			sprites: sprites.tiledfloor2.sprites,
+			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledfloor2PaletteYellow]),
 		},
 	];
 }
@@ -516,6 +529,10 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.Grass;
 		case TileType.SwampWater:
 			return TileTypeNumber.SwampWater;
+		case TileType.TiledFloor2Green:
+			return TileTypeNumber.TiledFloor2Green;
+		case TileType.TiledFloor2Yellow:
+			return TileTypeNumber.TiledFloor2Yellow;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

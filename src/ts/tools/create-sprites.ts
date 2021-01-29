@@ -1101,7 +1101,7 @@ function createWalls(result: Result, rootPath: string) {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
 
-	createWall(result, 'wall_jail', openPsd(path.join(rootPath, 'jail.psd')), {
+	createWall(result, 'wall_rusty', openPsd(path.join(rootPath, 'rusty.psd')), {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
 }
@@ -1212,6 +1212,8 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'sewerTiles', file: 'dirt-stone-sewers.png', space: 1, alts: [] },
 		{ name: 'sewerWater', file: 'sewer-water.png', space: 1, alts: [] },
 		{ name: 'asphaltTiles', file: 'worldconcrete.png', space: 1, alts: ['worldconcrete2.png'] },
+		{ name: 'tiledfloor2', file: 'tiled-floor-2-green.png', space: 1, 
+			alts: ['tiled-floor-2-yellow.png'] },
 	];
 
 	types.forEach(({ name, file, alts, space }) => {
