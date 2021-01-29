@@ -300,7 +300,7 @@ export function createStable2Map(world: World): ServerMap {
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 //stable door
-const addStableDoor = (x: number, y: number) => {
+const addStableDoor = (x: number, y: number, medical: boolean) => {
 	const door = add(entities.stableDoor(x, y));
 	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.125));
 	const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
@@ -310,9 +310,18 @@ const addStableDoor = (x: number, y: number) => {
 	const alarm = add(entities.stableDoorAlarm(x, y));
 	const bottom = add(entities.stableDoorBottom(x, y - 0.5));
 	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
-	const wall = add(entities.stableWallDoor(x, y));
 	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
 	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
+
+	let wall:ServerEntity;
+	if (medical) {
+		wall = add(entities.stableWallDoorMedical(x, y));
+	} else { 
+		wall = add(entities.stableWallDoor(x, y));
+	} 
+
+
+
 	remove(bottom);
 	remove(bottomTransp);
 	remove(terminalOff);
@@ -394,14 +403,14 @@ const addStableDoor = (x: number, y: number) => {
 		}
 	};
 };
-	addStableDoor(32.5, 22);
-	addStableDoor(39.5, 22);
-	addStableDoor(8.5, 38);
-	addStableDoor(27.5, 38);
-	addStableDoor(38.5, 38);
-	addStableDoor(47.5, 38);
-	addStableDoor(39.5, 16);
-	addStableDoor(49.5, 17);
+	addStableDoor(32.5, 22, false);
+	addStableDoor(39.5, 22, false);
+	addStableDoor(8.5, 38, true);
+	addStableDoor(27.5, 38, false);
+	addStableDoor(38.5, 38, false);
+	addStableDoor(47.5, 38, false);
+	addStableDoor(39.5, 16, false);
+	addStableDoor(49.5, 17, false);
 
 	add(entities.collider3x1nofly(26.03125, 9.125));
 
@@ -562,8 +571,8 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.teapot1tall(9.03125, 4.375)).interact = give(entities.teapot1held.type);
 	add(entities.mug1tall(8.6875, 4.5)).interact = give(entities.mug1.type);
 
-	add(entities.neon1Stable(6.5, 4));
-	add(entities.neon1Stable(11.5, 4));
+	add(entities.neonStable1(6.5, 4));
+	add(entities.neonStable1(11.5, 4));
 
 	add(entities.metalshelf1(3.125, 12.625));
 	add(entities.lemonade2Tall2(3.28125, 12.625)).interact = give(entities.lemonade2.type);
@@ -636,7 +645,9 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.terminalScan(30.90625, 38.0416666666667));
 	add(entities.terminalButtons(30.93755, 38.0416666666667));*/
 	add(entities.terminalStableOnline(4.09375, 22));
-	add(entities.terminalStableOnline(41.09375, 38));
+	add(entities.terminalStableOnline(30.09375, 38));
+	add(entities.terminalStableOnline(40.09375, 38));
+	add(entities.terminalStableOffline(49.09375, 38));
 
 	add(entities.terminal1leftStable(42.375, 38.042));
 	add(entities.table1metal(42.375, 38));
@@ -694,7 +705,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.posterWoodenboardTallSecurity(42.9375, 16.042));
 	add(entities.cabinetoffice1tall(44.53125, 16.042));
 	add(entities.stableWallMiddleCenterBottom(44.875, 18.75));
-	add(entities.stableWallMiddleCenterBottom(12.875, 42.75));
+	add(entities.stableWallMiddleCenterBottomMedical(12.875, 42.75));
 
 	add(entities.cctvscreen(46.0625, 10.042));
 	add(entities.cctvscreenscan(46.15625, 10.084));
@@ -773,11 +784,10 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.extinguisher1wallmountGlass(35.53125, 32));
 
 	//intercoms
-	add(entities.intercom(17.46875, 32));
 	add(entities.intercom(46.5, 22));
 	add(entities.intercom(22.5, 10));
-	add(entities.intercom(40.5, 38));
-	add(entities.intercom(49.5, 38));
+	add(entities.intercom(41.5, 38));
+	add(entities.intercom(50.5, 38));
 
 	//cctvs
 	add(entities.cctv2(7.125, 10));
@@ -788,7 +798,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.cctv1(20.21875, 38));
 	add(entities.cctvMoving(17.1875, 10));
 	add(entities.cctv2(3.3125, 22));
-	add(entities.cctvMoving(16.1875, 32));
+	add(entities.cctvMoving(19.1875, 32));
 	add(entities.cctv2(26.1875, 38));
 	add(entities.cctv2(37.34375, 16));
 	add(entities.cctv1(43.75, 12));
@@ -807,11 +817,11 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.ventFanOff(50.5, 32));
 
 	//pipe
-	add(entities.pipe(16.625, 10.125));
-	add(entities.pipe(34.3125, 10.125));
-	add(entities.pipe(29.34375, 32.041666666666664));
-	add(entities.pipe(3.4375, 32.041666666666664));
-	add(entities.pipe(25.78125, 38.208333333333336));
+	add(entities.pipe(16.625, 10));
+	add(entities.pipe(34.3125, 10));
+	add(entities.pipe(29.34375, 32));
+	add(entities.pipe(3.4375, 32));
+	add(entities.pipe(25.5625, 38));
 
 	add(entities.stableWorkbench(31.125, 11));
 
@@ -829,33 +839,34 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.cage2newtop(30.75, 15.6666666666667));
 
 	//lights
-	add(entities.neon1Stable(6.5, 10));
-	add(entities.neon1Stable(16.5, 38));
-	add(entities.neon1Stable(17, 32));
-	add(entities.neon1Stable(23.5, 38));
-	add(entities.neon1Stable(31.5, 38));
-	add(entities.neon1Stable(37, 22));
-	add(entities.neon1Stable(38.5, 38));
+	add(entities.neonStable1(6.5, 10));
+	add(entities.neonStable1(16.5, 38));
+	add(entities.neonStable1(27.5, 38));
+	add(entities.neonStable1(36.5, 22));
+	add(entities.neonStable1(38.5, 38));
 
-	add(entities.neon2(38.0625, 11.042));
-	add(entities.neon3(42.8125, 11.042));
+	add(entities.neonStable1(24.5, 38));
+	add(entities.neonStable1(24.5, 38));
 
-	add(entities.neon1Stable(47.5, 38));
-	add(entities.neon1Stable(48.5625, 10));
-	add(entities.neon1Stable(7, 22));
-	add(entities.neon1Stable(5.5, 38));
-	add(entities.neon1Stable(11.5, 38));
-	add(entities.neon1Stable(15.5, 22));
-	add(entities.neon2(14.0625, 42));
-	add(entities.neon2(35.0625, 43));
-	add(entities.neon2(38.0625, 18.5));
-	add(entities.neon2(4.0625, 16));
-	add(entities.neon2(4.0625, 43));
-	add(entities.neon2(44.0625, 43));
-	add(entities.neon3(11.78125, 42));
-	add(entities.neon3(19.78125, 43));
-	add(entities.neon3(41.78125, 43));
-	add(entities.neon3(50.78125, 43));
+	add(entities.neonStable2(21.21875, 43));
+	add(entities.neonStable3(33.75, 43));
+
+	add(entities.neonStable1(47.5, 38));
+	add(entities.neonStable1(48.5625, 10));
+	add(entities.neonStable1(6.5, 22));
+	add(entities.neonStable1(5.5, 38));
+	add(entities.neonStable1(11.5, 38));
+	add(entities.neonStable1(15.5, 22));
+	add(entities.neonStable2(13.21875, 42));
+	add(entities.neonStable2(34.21875, 43));
+	add(entities.neonStable2(37.21875, 18.5));
+	add(entities.neonStable2(3.21875, 16));
+	add(entities.neonStable2(3.21875, 43));
+	add(entities.neonStable2(43.21875, 43));
+	add(entities.neonStable3(12.75, 42));
+	add(entities.neonStable3(20.75, 43));
+	add(entities.neonStable3(42.75, 43));
+	add(entities.neonStable3(51.75, 43));
 
 	//food
 	add(entities.bowl1(5.125, 16.75));
@@ -884,14 +895,14 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.whiskey1(43.5, 46.75));
 
 	//posters
-	add(entities.posterPeaceTall(38, 32));
-	add(entities.posterholder(38, 32));
+	add(entities.posterPeaceTall(17, 32));
+	add(entities.posterholder(17, 32));
 
 	add(entities.posterVictoryTall(32.78125, 10));
 
 
-	add(entities.posterPinkieTall(6, 32));
-	add(entities.posterholder(6, 32));
+	add(entities.posterPinkieTall(49, 32));
+	add(entities.posterholder(49, 32));
 
 	add(entities.posterHardworkTall(17.5, 22));
 	add(entities.posterholderwork(17.5, 22));
@@ -902,11 +913,11 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.posterVictory2Tall(46.90625, 17));
 
 
-	add(entities.posterTwilightTall(49, 32));
-	add(entities.posterholder(49, 32));
+	add(entities.posterTwilightTall(6, 32));
+	add(entities.posterholder(6, 32));
 
-	add(entities.posterSafeTall(44, 22));
-	add(entities.posterholderSafe(44, 22));
+	add(entities.posterSafeTall(38, 32));
+	add(entities.posterholderSafe(38, 32));
 
 	//signs
 	add(entities.stabletec(19.5, 10.041666666666666));
@@ -1012,7 +1023,7 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.elevatorFloor(41.50, 1.75));
 	add(entities.elevatorlamp(41.50, 4));
 	add(entities.cctv1(39.25, 4));
-	add(entities.pipe(27, 4.08));
+	add(entities.pipe(27, 4));
 	add(entities.ventFanOff(31.50, 4));
 	add(entities.ventFanOff(34.50, 4));
 	add(entities.triggerHouseDoor(41.5, 2.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
@@ -1033,10 +1044,10 @@ const addStableDoor = (x: number, y: number) => {
 		addSpawnPointIndicators(world, map);
 	}
 
-	add(entities.neon1Stable(22.5, 10));
-	add(entities.neon3(23.78125, 16));
-	add(entities.neon1Stable(27.5, 10));
-	add(entities.neon2(31.0625, 16));
+	add(entities.neonStable1(22.5, 10));
+	add(entities.neonStable3(24.75, 16));
+	add(entities.neonStable1(27.5, 10));
+	add(entities.neonStable2(30.21875, 16));
 
 	//walls
 	placeInRow(30.5, 10, 2, 3, entities.stableWallNoCover, world, map);
@@ -1060,8 +1071,12 @@ const addStableDoor = (x: number, y: number) => {
 
 	placeInRow(42.5, 22, 3, 3, entities.stableWall, world, map);
 
-	placeInRow(11.5, 38, 5, 3, entities.stableWall, world, map);
+	placeInRow(11.5, 38, 3, 3, entities.stableWallMedical, world, map);
 
+	add(entities.stableWallSingleMedical(19.5, 38));
+	add(entities.stableWallSingleMedical(20.5, 38));
+	add(entities.stableWall(22.5, 38));
+	add(entities.stableWallSingle(24.5, 38));
 
 	add(entities.stableWindowBig(10, 22));
 	add(entities.stableWindowBig(21, 22));
@@ -1099,8 +1114,8 @@ const addStableDoor = (x: number, y: number) => {
 	add(entities.stableWallSingle(30.5, 22));
 	add(entities.stableWall(36.5, 22));
 
-	add(entities.stableWall(4.5, 38));
-	add(entities.stableWallSingle(6.5, 38));
+	add(entities.stableWallMedical(4.5, 38));
+	add(entities.stableWallSingleMedical(6.5, 38));
 	add(entities.stableWallSingle(25.5, 38));
 	add(entities.stableWall(50.5, 38));
 
@@ -1139,18 +1154,18 @@ const addStableDoor = (x: number, y: number) => {
 	placeInColumn(34, 43, 2, 2, entities.stableWallSide, world, map);
 	placeInColumn(43, 43, 2, 2, entities.stableWallSide, world, map);
 
-	placeInRow(5.5, 47, 3, 3, entities.stableWallHalf, world, map);
-	placeInRow(15.5, 47, 2, 3, entities.stableWallHalf, world, map);
+	placeInRow(5.5, 47, 3, 3, entities.stableWallHalfMedical, world, map);
+	placeInRow(15.5, 47, 2, 3, entities.stableWallHalfMedical, world, map);
 	placeInRow(23.5, 47, 4, 3, entities.stableWallHalf, world, map);
 	placeInRow(36.5, 47, 5, 3, entities.stableWallHalf, world, map);
-	add(entities.stableWallHalfLeft(3.5, 47));
-	add(entities.stableWallHalfLeft(13.5, 47));
+	add(entities.stableWallHalfLeftMedical(3.5, 47));
+	add(entities.stableWallHalfLeftMedical(13.5, 47));
 	add(entities.stableWallHalfLeft(21.5, 47));
 	add(entities.stableWallHalfLeft(34.5, 47));
 	add(entities.stableWallHalfLeft(43.5, 47));
 
-	add(entities.stableWallHalfRight(12.5, 47));
-	add(entities.stableWallHalfRight(20.5, 47));
+	add(entities.stableWallHalfRightMedical(12.5, 47));
+	add(entities.stableWallHalfRightMedical(20.5, 47));
 	add(entities.stableWallHalfRight(33.5, 47));
 	add(entities.stableWallHalfRight(42.5, 47));
 	add(entities.stableWallHalfRight(51.5, 47));
