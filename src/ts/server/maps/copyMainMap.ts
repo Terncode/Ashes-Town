@@ -423,7 +423,7 @@ const wallController = new WallController(world, map);
 			wallController.toggleWall(x, 6, true, WallType.Interior3);
 		}
 		for (let x = 13; x < 17; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Jail);
+			wallController.toggleWall(x, 6, true, WallType.Rusty);
 		}
 	}
 
@@ -473,8 +473,13 @@ const addNPCRobot = (x: number, y: number) => {
 addNPCRobot(52, 30);
 
 
-add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
-add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
+add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+add(entities.flare1 (41, 22.25));
+
+add(createSignWithText(48.5, 24.5, 'Jail', `Jail`, entities.sewerSign));
+add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
+
 
 add(createSign(56.5, 20, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
 add(entities.chemlightBlue(53.75, 21));
@@ -482,8 +487,6 @@ add(entities.chemlightBlue(58.75, 26));
 add(entities.chemlightGreen(53.75, 26));
 add(entities.chemlightGreen(58.75, 21));
 
-
-add(entities.flare1 (46, 22.25));
 
 add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
 add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = give(entities.torchHeldLit.type);
