@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { removeAllNodes } from '../../../client/htmlUtils';
-import {  GraphicsQuality, NotificationFlags } from '../../../common/interfaces';
+import {  GraphicsQuality, NotificationFlags, Subscription } from '../../../common/interfaces';
 import { clamp, random } from '../../../lodash';
 import { MAX_DRUNK, OFFLINE_PONY, SECOND, WHISKEY_SHOT_PONY } from '../../../common/constants';
 import { isPonyDrunk } from '../../../common/entityUtils';
@@ -72,6 +72,8 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	private now = 0;
 
 	private destroyed = false;
+
+	private onFrame: Subscription | undefined = undefined;
 
 	private xy = {
 		x: 0,
@@ -169,6 +171,7 @@ export class ScreenEffects implements OnInit, OnDestroy {
 
 	ngOnInit() {
 		DEVELOPMENT && attachDebugMethod('effect', this);
+		this.onFrame = this.game.onFrame.subscribe(this.effectLoop);
 		this.now = performance.now();
 		removeAllNodes(this.drunkEffectSvg);
 		this.drunkEffectSvg.append(this.drunkEffect);
@@ -181,7 +184,9 @@ export class ScreenEffects implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy() {
-		this.destroyed = true;
+		if (this.onFrame) {
+			this.onFrame.unsubscribe();
+		}
 	}
 
 	effectLoop = () => {
@@ -224,8 +229,6 @@ export class ScreenEffects implements OnInit, OnDestroy {
 			this.game.input.invert(!!drunk);
 			this.instantlyDisable();
 		}
-
-		requestAnimationFrame(this.effectLoop);
 	}
 
 	doEffects(delta: number) {
