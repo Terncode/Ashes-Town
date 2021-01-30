@@ -122,6 +122,7 @@ export const horizontalMuzzles = createMap<Muzzle>([
 
 const horizontalEyes = [
 	[Eye.Neutral, `'`, '.', '0', '°', 'o', 'O', 'e', 'g', '9', '6', 'd', 'b'],
+	[Eye.Neutral3, 'f'],
 	[Eye.Neutral4, '='],
 	[Eye.Closed, '-', 'v', 'V', 'u', 'U', 'y', 'Y'],
 	[Eye.ClosedHappy, 'n'],

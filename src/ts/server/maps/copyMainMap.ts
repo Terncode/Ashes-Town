@@ -100,7 +100,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
-	const isAutumn = season === Season.Autumn;
+	//const isAutumn = season === Season.Autumn;
 	//const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
@@ -423,187 +423,183 @@ const wallController = new WallController(world, map);
 			wallController.toggleWall(x, 6, true, WallType.Interior3);
 		}
 		for (let x = 13; x < 17; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Jail);
+			wallController.toggleWall(x, 6, true, WallType.Rusty);
 		}
 	}
 
+	add(entities.roadblock1 (113, 53.25));
+	add(entities.poolcue (117.25, 52)).interact = give(entities.poolcueheld.type);
+	add(entities.dartswall1 (117, 51));
+	add(entities.pooltable (114, 50));
 
+	const addNPCRobot = (x: number, y: number) => {
+		const entity = add(entities.npcRobot(x, y));
+		add(entities.npcRobotVisor(x, y));
+		add(entities.npcRobotGreen(x, y));
+		add(entities.npcRobotRed(x, y));
+		add(entities.npcShadow(x, y));
+		let delay = 5;
+		let boopDelay = 5;
 
-add(entities.roadblock1 (113, 53.25));
-add(entities.poolcue (117.25, 52)).interact = give(entities.poolcueheld.type);
-add(entities.dartswall1 (117, 51));
-add(entities.pooltable (114, 50));
-
-const addNPCRobot = (x: number, y: number) => {
-	const entity = add(entities.npcRobot(x, y));
-	add(entities.npcRobotVisor(x, y));
-	add(entities.npcRobotGreen(x, y));
-	add(entities.npcRobotRed(x, y));
-	add(entities.npcShadow(x, y));
-	let delay = 5;
-	let boopDelay = 5;
-
-	entity.boopX = -0.3;
-	entity.boop = () => {
-		if (boopDelay < 0) {
-			setTimeout(() => sayToAll(entity, 'Just what do you think you are doing, Dave?', 'dave', MessageType.Supporter1, {}), 500);
-			boopDelay = random(5, 10, true);
-		}
-	};
-
-	entity.serverUpdate = delta => {
-		delay -= delta;
-		boopDelay -= delta;
-
-		if (delay < 0) {
-			const rand = Math.random();
-
-			if (rand < 0.1) {
-				sayToAll(entity, 'Move along, please.', 'HELLO', MessageType.System, {});
-				delay = random(2, 4, true);
-			} else if (rand < 0.2) {
-				sayToAll(entity, 'Protect and serve.', 'GREETING', MessageType.System, {});
-				delay = random(2, 4, true);
-			} else {
-				delay = random(1, 3, true);
+		entity.boopX = -0.3;
+		entity.boop = () => {
+			if (boopDelay < 0) {
+				setTimeout(() => sayToAll(entity, 'Just what do you think you are doing, Dave?', 'dave', MessageType.Supporter1, {}), 500);
+				boopDelay = random(5, 10, true);
 			}
-		}
+		};
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+			boopDelay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.1) {
+					sayToAll(entity, 'Move along, please.', 'HELLO', MessageType.System, {});
+					delay = random(2, 4, true);
+				} else if (rand < 0.2) {
+					sayToAll(entity, 'Protect and serve.', 'GREETING', MessageType.System, {});
+					delay = random(2, 4, true);
+				} else {
+					delay = random(1, 3, true);
+				}
+			}
+		};
 	};
-};
-addNPCRobot(52, 30);
+	addNPCRobot(52, 30);
 
 
-add(createSign(46, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
-add(createSign(47, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+	add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
+	add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+	add(entities.flare1 (41, 22.25));
 
-add(createSign(56.5, 20, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
-add(entities.chemlightBlue(53.75, 21));
-add(entities.chemlightBlue(58.75, 26));
-add(entities.chemlightGreen(53.75, 26));
-add(entities.chemlightGreen(58.75, 21));
+	add(createSignWithText(48.5, 24.5, 'Jail', `Jail`, entities.sewerSign));
+	add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
 
 
-add(entities.flare1 (46, 22.25));
-
-add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
-add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = give(entities.torchHeldLit.type);
-
-
-const tower = (x: number, y: number) => {
-add(entities.tower (x, y));
-add(entities.tower2roof (x - 0.02, y - 3.44));
-add(entities.tower3floor (x - 0.08, y - 6.03));
-add(entities.tower4overlay (x + 0.16, y - 3.45));
-add(entities.collider3x1nofly (x - 1.9375, y - 6.5));
-add(entities.collider1x3nofly (x - 1.9375, y - 6.5));
-add(entities.collider1x3nofly (x + 1.0625, y - 6.5));
-add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
-add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
-add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
-};
-add(entities.towerladder (93.78125, 54.625));
-//add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
-//add(createLadder(65.15625, 31.75, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
-add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
-
-map.spawns.set('tower1up', rect(65.625, 30.625, 1, 1));
-map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));
-tower(94.5, 54.5);
-
-const wew = 94.78125;
-const waw = 0.28125;
-add(entities.metalsheetA(94.75, 56.0625));
-add(entities.metalsheet1(wew, 54.875));
-add(entities.metalsheet1(wew + waw, 54.875));
-add(entities.metalsheet1(wew + waw * 2, 54.875));
-add(entities.metalsheet1(wew + waw * 3, 54.875));
-add(entities.metalsheet1(wew + waw * 4, 54.875));
-add(entities.metalsheet1(wew + waw * 5, 54.875));
-add(entities.metalsheetB(wew + waw * 6, 54.875));
-add(entities.collider1x1nofly(67.4375, 54));
+	add(createSign(56.5, 20, 'Return to main map', (_, client) => goToMap(world, client, '', 'spawn')));
+	add(entities.chemlightBlue(53.75, 21));
+	add(entities.chemlightBlue(58.75, 26));
+	add(entities.chemlightGreen(53.75, 26));
+	add(entities.chemlightGreen(58.75, 21));
 
 
-add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleportTo(client, 93.515625, 55.5);
-add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
+	add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = give(entities.torchHeldUnlit.type);
+	add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = give(entities.torchHeldLit.type);
 
 
-tent1greenlong(99, 55, world, map);
-tent1bluelong(104, 55, world, map);
-tent1brownlong(109, 55, world, map);
-tent1greenshort(99, 61, world, map);
-tent1blueshort(104, 61, world, map);
-tent1brownshort(109, 61, world, map);
+	const tower = (x: number, y: number) => {
+	add(entities.tower (x, y));
+	add(entities.tower2roof (x - 0.02, y - 3.44));
+	add(entities.tower3floor (x - 0.08, y - 6.03));
+	add(entities.tower4overlay (x + 0.16, y - 3.45));
+	add(entities.collider3x1nofly (x - 1.9375, y - 6.5));
+	add(entities.collider1x3nofly (x - 1.9375, y - 6.5));
+	add(entities.collider1x3nofly (x + 1.0625, y - 6.5));
+	add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
+	add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
+	add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
+	};
+	add(entities.towerladder (93.78125, 54.625));
+	//add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
+	//add(createLadder(65.15625, 31.75, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
+	add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
 
-tent2green(99, 68, world, map);
-tent2blue(104, 68, world, map);
-tent2brown(109, 68, world, map);
+	map.spawns.set('tower1up', rect(65.625, 30.625, 1, 1));
+	map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));
+	tower(94.5, 54.5);
 
-add(entities.woodenfencediagonal1 (46, 13));
-add(entities.woodenfencediagonal2 (48, 13));
-
-add(entities.mrebox (93, 58)).interact = give(entities.mre1.type);
-
-
-add(entities.mrebox (94.5, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxTall (94.5, 58)).interact = give(entities.mre1.type);
-
-add(entities.mrebox (96, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxTall (96, 58)).interact = give(entities.mre1.type);
-add(entities.mreboxTall2 (96, 58)).interact = give(entities.mre1.type);
-
-add(entities.ammobox1556white (96.125, 61));
-add(entities.ammobox1556whiteTall2 (96.125, 61));
-add(entities.ammobox1greenTall2 (96.125, 61));
-add(entities.ammobox1greenTall (96.125, 61));
-add(entities.ammobox1green (93.25, 61));
-add(entities.ammobox1brown (94.6875, 61));
-add(entities.ammobox1green (96.125, 61));
-
-add(entities.barrelburied2 (96.125, 67));
-
-if (DEVELOPMENT) {
-
-	//add(entities.winebarrel1(57.5, 120));
-	//add(entities.winebarrel2(60, 120));
-
-	const boxOfTests = add(entities.boxTests(66, 125));
-	setEntityName(boxOfTests, 'Box of misc!');
-
-	add(entities.particlesRadiation2(64, 133));
-
-	add(entities.bed2Left(100, 70));
-	add(entities.bed2Right(100, 72));
-	add(entities.bed2Up(102, 70));
-	add(entities.bed2Down(103.75, 70));
-	add(entities.bed3Left(83, 47));
-	add(entities.bed3Right(89, 47));
-	add(entities.bed3Up(85, 47));
-
-	add(entities.tenttop(70, 27));
-	add(entities.tentbottom(67.8125, 24.917));
-
-	//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
-
-	add(entities.testobject1(73, 33));
-	add(entities.testobject2(75, 33));
-	add(entities.testobject3(77, 33));
-	add(entities.testobject4(79, 33));
-	add(entities.testobject5(81, 33));
-	add(entities.testobject6(83, 33));
-
-	add(entities.lighttest1(72, 37));
-	add(entities.lighttest2(75, 37));
-	add(entities.lighttest3(78, 37));
-	add(entities.lighttest4(81, 37));
-	add(entities.lighttest5(84, 37));
-
-	add(entities.posterholder(93.5, 65));
-	add(entities.posterholderwork(95.5, 65));
-
-}
+	const wew = 94.78125;
+	const waw = 0.28125;
+	add(entities.metalsheetA(94.75, 56.0625));
+	add(entities.metalsheet1(wew, 54.875));
+	add(entities.metalsheet1(wew + waw, 54.875));
+	add(entities.metalsheet1(wew + waw * 2, 54.875));
+	add(entities.metalsheet1(wew + waw * 3, 54.875));
+	add(entities.metalsheet1(wew + waw * 4, 54.875));
+	add(entities.metalsheet1(wew + waw * 5, 54.875));
+	add(entities.metalsheetB(wew + waw * 6, 54.875));
+	add(entities.collider1x1nofly(67.4375, 54));
 
 
-	if (isAutumn) {
+	add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleportTo(client, 93.515625, 55.5);
+	add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
+
+
+	tent1greenlong(99, 55, world, map);
+	tent1bluelong(104, 55, world, map);
+	tent1brownlong(109, 55, world, map);
+	tent1greenshort(99, 61, world, map);
+	tent1blueshort(104, 61, world, map);
+	tent1brownshort(109, 61, world, map);
+
+	tent2green(99, 68, world, map);
+	tent2blue(104, 68, world, map);
+	tent2brown(109, 68, world, map);
+
+	add(entities.woodenfencediagonal1 (46, 13));
+	add(entities.woodenfencediagonal2 (48, 13));
+
+	add(entities.mrebox (93, 58)).interact = give(entities.mre1.type);
+
+
+	add(entities.mrebox (94.5, 58)).interact = give(entities.mre1.type);
+	add(entities.mreboxTall (94.5, 58)).interact = give(entities.mre1.type);
+
+	add(entities.mrebox (96, 58)).interact = give(entities.mre1.type);
+	add(entities.mreboxTall (96, 58)).interact = give(entities.mre1.type);
+	add(entities.mreboxTall2 (96, 58)).interact = give(entities.mre1.type);
+
+	add(entities.ammobox1556white (96.125, 61));
+	add(entities.ammobox1556whiteTall2 (96.125, 61));
+	add(entities.ammobox1greenTall2 (96.125, 61));
+	add(entities.ammobox1greenTall (96.125, 61));
+	add(entities.ammobox1green (93.25, 61));
+	add(entities.ammobox1brown (94.6875, 61));
+	add(entities.ammobox1green (96.125, 61));
+
+	add(entities.barrelburied2 (96.125, 67));
+
+	if (DEVELOPMENT) {
+
+		//add(entities.winebarrel1(57.5, 120));
+		//add(entities.winebarrel2(60, 120));
+
+		const boxOfTests = add(entities.boxTests(66, 125));
+		setEntityName(boxOfTests, 'Box of misc!');
+
+		add(entities.particlesRadiation2(64, 133));
+
+		add(entities.bed2Left(100, 70));
+		add(entities.bed2Right(100, 72));
+		add(entities.bed2Up(102, 70));
+		add(entities.bed2Down(103.75, 70));
+		add(entities.bed3Left(83, 47));
+		add(entities.bed3Right(89, 47));
+		add(entities.bed3Up(85, 47));
+
+		add(entities.tenttop(70, 27));
+		add(entities.tentbottom(67.8125, 24.917));
+
+		//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
+
+		add(entities.testobject1(73, 33));
+		add(entities.testobject2(75, 33));
+		add(entities.testobject3(77, 33));
+		add(entities.testobject4(79, 33));
+		add(entities.testobject5(81, 33));
+		add(entities.testobject6(83, 33));
+
+		add(entities.lighttest1(72, 37));
+		add(entities.lighttest2(75, 37));
+		add(entities.lighttest3(78, 37));
+		add(entities.lighttest4(81, 37));
+		add(entities.lighttest5(84, 37));
+
+		add(entities.posterholder(93.5, 65));
+		add(entities.posterholderwork(95.5, 65));
 
 	}
 

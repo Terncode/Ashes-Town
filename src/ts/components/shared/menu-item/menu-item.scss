@@ -4,17 +4,19 @@
 	border-top: solid $navbar-link-border transparent;
 	margin-top: -$navbar-link-border;
 	margin-right: 5px;
+	border: 1px solid #0c5804;
+	border-radius: 7%;
 
 	&.active {
 		text-decoration: none;
-		border-top-color: $navbar-dark-active-color;
-		border-right-color: $navbar-dark-active-color;
+		border: 1px solid #54bb2d;
+		background-color: rgba(84, 187, 45, 0.2);
 	}
 
 	&:hover, &:active, &:link {
 		text-decoration: none;
-		border-top-color: $navbar-dark-active-color;
-		border-right-color: $navbar-dark-active-color;
+		background-color: rgba(84, 187, 45, 0.5);
+		border: 1px solid #54bb2d;
 	}
 
 	> a {

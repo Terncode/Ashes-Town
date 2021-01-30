@@ -272,13 +272,11 @@ addStableDoor(37.5, 35);
 	//stable door open
 	add(entities.stableWallDoor(27.5, 43));
 	add(entities.stableDoorBottom(27.5, 42.5));
-	add(entities.terminalDoorOff(26.3125, 43.042));
+	add(entities.terminalDoorOff(26.3125, 43));
 
 	//stable entrace stabledoor room vault
 
-	add(entities.terminalOn(29.5, 43.042));
-	add(entities.terminalScan(29.59375, 43.084));
-	add(entities.terminalButtons(29.625, 43.084));
+	add(entities.terminalStableOnline(29.09375, 43));
 
 	add(entities.benchMetal(21.5, 43.5));
 	add(entities.benchMetal(21.5, 46.5));
@@ -335,10 +333,10 @@ addStableDoor(37.5, 35);
 	add(entities.vaultdoorInside (24.4375, 59));
 	add(entities.stableWallMiddleSideLeft(21, 58.125));
 	add(entities.stableWallMiddleSideRight(32, 58.125));
-	add(entities.neon3(30.8125, 47));
-	add(entities.neon2(22.0625, 47));
-	add(entities.neon3(30.8125, 54));
-	add(entities.neon2(22.0625, 54));
+	add(entities.neonStable3(31.75, 47));
+	add(entities.neonStable2(21.21875, 47));
+	add(entities.neonStable3(31.75, 54));
+	add(entities.neonStable2(21.21875, 54));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
@@ -404,29 +402,29 @@ addStableDoor(37.5, 35);
 	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
 		setEntityName(boxOfMisc, 'Box of items!');
 
-	add(entities.neon1 (30.5, 28.125));
-	add(entities.neon1 (33.5, 28.125));
-	add(entities.neon1 (36.5, 28.125));
-	add(entities.neon1 (16, 36.125));
-	add(entities.neon1 (24.5, 34.125));
-	add(entities.neon1 (33, 35.041666666666664));
-	add(entities.neon2(16.0625, 41.041666666666664));
+	add(entities.neonStable1(30.5, 28.125));
+	add(entities.neonStable1(33.5, 28.125));
+	add(entities.neonStable1(36.5, 28.125));
+	add(entities.neonStable1(16, 36.125));
+	add(entities.neonStable1(24.5, 34.125));
+	add(entities.neonStable1(33, 35));
+	add(entities.neonStable2(15.21875, 41));
 
-	add(entities.neon2(33.0625, 43.625));
-	add(entities.neon3(39.78125, 39.25));
+	add(entities.neonStable2(32.21875, 43.625));
+	add(entities.neonStable3(40.75, 39.25));
 
-	add(entities.cctv1 (39.28125, 35.083333333333336));
-	add(entities.cctvMoving (26.03125, 43.042));
-	add(entities.cctv2 (15.34375, 36.041666666666664));
+	add(entities.cctv1(39.28125, 35));
+	add(entities.cctvMoving(26.03125, 43.042));
+	add(entities.cctv2(15.34375, 36));
 
 	add(entities.locker1metal(28.375, 34.5));
 	add(entities.locker1metal(26.84375, 34.5));
 	add(entities.locker2metal(27.59375, 34.5));
 
-	add(entities.benchMetal2 (24.46875, 34));
-	add(entities.benchMetal2 (33.46875, 28));
+	add(entities.benchMetal2(24.46875, 34));
+	add(entities.benchMetal2(33.46875, 28));
 
-	add(entities.ventFanOn (39.5, 31.042));
+	add(entities.ventFanOn(39.5, 31.042));
 
 	add(entities.terminal1left(37.375, 28.25));
 	add(entities.terminal1left(37.375, 29.2917));
@@ -442,7 +440,7 @@ addStableDoor(37.5, 35);
 	//neon lights
 
 	//elevator
-	add(entities.elevatorFloor (19.5, 31.75));
+	add(entities.elevatorFloor(19.5, 31.75));
 	add(entities.elevatorTop(19.5, 33.6666666666667));
 
 	//door

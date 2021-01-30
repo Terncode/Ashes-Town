@@ -55,7 +55,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		saloonRounded(add, remove, 15.9375, 15.5);
 		add(entities.jukeboxOn(5, 8.5));
 	}
-	
+
 	if (isNewYears) {
 		add(entities.newYearBannerSaloon(7.84375, 8.125));
 	}
@@ -365,24 +365,25 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.trashbin2a(4.5625, 14.75)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.safe1(10.6875, 4.75));
 
-	add(entities.pooltable(16, 19.5));
-	add(entities.pooltable(23.5, 19.5));
+	add(entities.pooltable(16, 19.25));
+	add(entities.pooltable(23.5, 19.25));
 
 	//pool colored testicles
-	add(entities.poolballx1agreen(14.59375, 20.625));
-	add(entities.poolballx1ared(15.15625, 21.625));
-	add(entities.poolballx4apurple(15.25, 20.375));
-	add(entities.poolballx4apink(16.40625, 20.25));
-	add(entities.poolballx3bblack(16.40625, 21.375));
-	add(entities.poolballx1byellow(16.8125, 20.5));
+	add(entities.poolball3Bblue(21.875, 20.125));
+	add(entities.poolball3Bred(22.15625, 19.3));
+	add(entities.poolball4Bblack(23.65625, 20.125));
+	add(entities.poolball3Ayellow(22.84375, 20.5));
+	add(entities.poolball1Bbrightred(24.8125, 20.875));
+	add(entities.poolball3Apurple(24, 19.5));
+	add(entities.poolball1Bamber(24.71875, 19.25));
 
-	add(entities.poolballx3bblue(21.875, 21));
-	add(entities.poolballx3bred(22.15625, 20.125));
-	add(entities.poolballx3ayellow(22.84375, 21.375));
-	add(entities.poolballx4bblack(23.65625, 21));
-	add(entities.poolballx3apurple(24, 20.375));
-	add(entities.poolballx1bamber(24.71875, 20.125));
-	add(entities.poolballx2bpink(24.8125, 21.75));
+	add(entities.poolball1Ared(15.15625, 20.75));
+	add(entities.poolball1Agreen(14.59375, 19.75));
+	add(entities.poolball4Apurple(15.25, 19.5));
+	add(entities.poolball4Abrightred(16.40625, 19.375));
+	add(entities.poolball1Byellow(16.8125, 19.625));
+	add(entities.poolball3Bblack(16.40625, 20.5));
+
 
 	//add(entities.jukeboxOn(22.75, 3.75));
 
