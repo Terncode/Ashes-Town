@@ -22,6 +22,8 @@ const backLegAccessories = sprites.backLegAccessories[1] as ColorExtraSets;
 const frontLegExtraAccessories = sprites.frontLegExtraAccessories[1] as ColorExtraSets;
 const frontLegArmorAccessories = sprites.frontLegArmorAccessories[1] as ColorExtraSets;
 const bottomFrontLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as ColorExtraSets;
+const backLegArmorAccessories = sprites.frontLegArmorAccessories[1] as ColorExtraSets;
+const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as ColorExtraSets;
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
 const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
@@ -93,17 +95,23 @@ export function createBasePony(): PonyInfo {
 		frontLegExtraAccessory: spriteSet(0, false, '04ff04'),
 		frontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
 		bottomFrontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
+		backLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
+		bottomBackLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
 		frontLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		backLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		frontLegExtraAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		frontLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		bottomFrontLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
+		backLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
+		bottomBackLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
 		lockBackLegAccessory: true,
 		unlockFrontLegAccessory: false,
 		unlockBackLegAccessory: false,
 		unlockFrontLegExtraAccessory: false,
 		unlockFrontLegArmorAccessory: false,
 		unlockBottomFrontLegArmorAccessory: false,
+		unlockBackLegArmorAccessory: false,
+		unlockBottomBackLegArmorAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
 		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
@@ -563,6 +571,10 @@ export function toPaletteGeneric<T>(
 			info.frontLegArmorAccessory, frontLegArmorAccessories),
 		bottomFrontLegArmorAccessory: toSet(
 			info.bottomFrontLegArmorAccessory, bottomFrontLegArmorAccessories),
+		backLegArmorAccessory: toSet(
+			info.backLegArmorAccessory, backLegArmorAccessories),
+		bottomBackLegArmorAccessory: toSet(
+			info.bottomBackLegArmorAccessory, bottomBackLegArmorAccessories),
 		frontLegAccessoryRight: toSet(
 			info.unlockFrontLegAccessory ? info.frontLegAccessoryRight : info.frontLegAccessory, frontLegAccessories),
 		backLegAccessoryRight: toSet(
@@ -575,12 +587,18 @@ export function toPaletteGeneric<T>(
 			info.unlockFrontLegArmorAccessory ? info.frontLegArmorAccessoryRight : info.frontLegArmorAccessory, frontLegArmorAccessories),
 		bottomFrontLegArmorAccessoryRight: toSet(
 			info.unlockBottomFrontLegArmorAccessory ? info.bottomFrontLegArmorAccessoryRight : info.bottomFrontLegArmorAccessory, bottomFrontLegArmorAccessories),
+		backLegArmorAccessoryRight: toSet(
+			info.unlockBackLegArmorAccessory ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backLegArmorAccessories),
+		bottomBackLegArmorAccessoryRight: toSet(
+			info.unlockBottomBackLegArmorAccessory ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, bottomBackLegArmorAccessories),
 		lockBackLegAccessory: info.lockBackLegAccessory,
 		unlockFrontLegAccessory: info.unlockFrontLegAccessory,
 		unlockBackLegAccessory: info.unlockBackLegAccessory,
 		unlockFrontLegExtraAccessory: info.unlockFrontLegExtraAccessory,
 		unlockFrontLegArmorAccessory: info.unlockFrontLegArmorAccessory,
 		unlockBottomFrontLegArmorAccessory: info.unlockBottomFrontLegArmorAccessory,
+		unlockBackLegArmorAccessory: info.unlockBackLegArmorAccessory,
+		unlockBottomBackLegArmorAccessory: info.unlockBottomBackLegArmorAccessory,
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
 		waistBattleAccessory: toSet(info.waistBattleAccessory, sprites.waistBattleAccessories[1]),

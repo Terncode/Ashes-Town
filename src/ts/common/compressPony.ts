@@ -172,6 +172,18 @@ const setFields: SetDefinition[] = [
 		sets: sprites.bottomFrontLegArmorAccessories[1]!,
 		omit: info => !info.unlockBottomFrontLegArmorAccessory,
 	},
+	{ name: 'backLegArmorAccessory', sets: sprites.backLegArmorAccessories[1]! },
+	{
+		name: 'backLegArmorAccessoryRight',
+		sets: sprites.backLegArmorAccessories[1]!,
+		omit: info => !info.unlockBackLegArmorAccessory,
+	},
+	{ name: 'bottomBackLegArmorAccessory', sets: sprites.bottomBackLegArmorAccessories[1]! },
+	{
+		name: 'bottomBackLegArmorAccessoryRight',
+		sets: sprites.bottomBackLegArmorAccessories[1]!,
+		omit: info => !info.unlockBottomBackLegArmorAccessory,
+	},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -195,6 +207,8 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'darkenLockedOutlines', omit: info => !info.freeOutlines },
 	{ name: 'unlockFrontLegArmorAccessory' },
 	{ name: 'unlockBottomFrontLegArmorAccessory' },
+	{ name: 'unlockBackLegArmorAccessory' },
+	{ name: 'unlockBottomBackLegArmorAccessory' },
 ];
 
 const numberFields: FieldDefinition<number>[] = [

@@ -454,3 +454,32 @@ page-loader(*ngIf="!playing")
 										label="Front leg bottom armor accessory (right)"
 										[set]="info.bottomFrontLegArmorAccessoryRight" [sets]="bottomFrontLegArmorAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
+								.row.form-group
+									label.col-sm-4.col-form-label Use the same accessory
+									.col-sm-8.text-muted.pt-1
+										.mb-2
+											custom-checkbox([(checked)]="lockBackLegArmorAccessory")
+												| for both back legs top
+										.mb-2
+											custom-checkbox([(checked)]="lockBottomBackLegArmorAccessory")
+												| for both back legs bottom
+								set-selection(
+									[label]="info.lockBackLegArmorAccessories ? 'Back leg top armor accessory' : 'Back leg top armor accessory (left)'"
+									[set]="info.backLegArmorAccessory" [sets]="backLegArmorAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockBackLegArmorAccessory")
+									set-selection(
+										label="Back leg top armor accessory (right)"
+										[set]="info.backLegArmorAccessoryRight" [sets]="backLegArmorAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")
+								set-selection(
+									[label]="info.lockBottomBackLegArmorAccessories ? 'Back leg bottom armor accessory' : 'Back leg bottom armor accessory (left)'"
+									[set]="info.bottomBackLegArmorAccessory" [sets]="bottomBackLegArmorAccessories" [darken]="darken"
+									[nonLockable]="true" (change)="changed()")
+								hr
+								div(*ngIf="info.unlockBottomBackLegArmorAccessory")
+									set-selection(
+										label="Back leg bottom armor accessory (right)"
+										[set]="info.bottomBackLegArmorAccessoryRight" [sets]="bottomBackLegArmorAccessories" [darken]="darken"
+										[nonLockable]="true" (change)="changed()")

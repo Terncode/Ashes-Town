@@ -1568,6 +1568,10 @@ export interface PonyInfoBase<T, SET> {
 	bottomFrontLegArmorAccessory: SET | undefined;
 	frontLegAccessoryRight: SET | undefined;
 	backLegAccessoryRight: SET | undefined;
+	backLegArmorAccessoryRight: SET | undefined;
+	bottomBackLegArmorAccessoryRight: SET | undefined;
+	backLegArmorAccessory: SET | undefined;
+	bottomBackLegArmorAccessory: SET | undefined;
 	frontLegExtraAccessoryRight: SET | undefined;
 	frontLegArmorAccessoryRight: SET | undefined;
 	bottomFrontLegArmorAccessoryRight: SET | undefined;
@@ -1577,6 +1581,8 @@ export interface PonyInfoBase<T, SET> {
 	unlockFrontLegExtraAccessory: boolean | undefined;
 	unlockFrontLegArmorAccessory: boolean | undefined;
 	unlockBottomFrontLegArmorAccessory: boolean | undefined;
+	unlockBackLegArmorAccessory: boolean | undefined;
+	unlockBottomBackLegArmorAccessory: boolean | undefined;
 	backAccessory: SET | undefined;
 	waistAccessory: SET | undefined;
 	waistBattleAccessory: SET | undefined;

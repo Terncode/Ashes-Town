@@ -355,6 +355,18 @@ export const sheets: (Sheet | Spacer)[] = [
 	},
 	{
 		...backLegsSheet,
+		name: 'back legs - armor',
+		file: 'back-legs-accessories-armor',
+		fieldName: 'backLegArmorAccessory',
+		layers: [
+			{ ...bodyLayer, backLeg: false },
+			backLegLayer,
+			{ name: 'top', set: 'backLegArmorAccessories', backLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'bottom', set: 'bottomBackLegArmorAccessories', fieldName: 'bottomBackLegArmorAccessory', backLeg: true, setup: pony => pony.coatFill = BLACK },
+		],
+	},
+	{
+		...backLegsSheet,
 		name: 'back legs - sleeves',
 		file: 'back-legs-sleeves',
 		fieldName: 'backAccessory',
