@@ -145,7 +145,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 		this.onInputChange();
 	}
 	get lastLoaded() {
-		return this.model.auditLog.lastLoaded && `Last refresh ${moment(this.model.auditLog.lastLoaded).format('HH:MM:ss')}`;
+		return this.model.auditLog.lastLoaded && `Last refresh ${moment(this.model.auditLog.lastLoaded).format('HH:mm:ss')}`;
 	}
 	get loadedDate() {
 		return this.model.auditLog.loadedDate && moment(this.model.auditLog.loadedDate).format('MMMM Do YYYY');
