@@ -103,7 +103,7 @@ export class DefinedLocalization {
 
 		return object[key.full] || object[key.short] || object.default;
 	}
-	setLang(fullLang?: string) { // eg en-US
+	setLang(fullLang?: string | null) { // eg en-US
 		if (!fullLang) {
 			if (!SERVER && typeof window !== 'undefined' && window.navigator && window.navigator.language) {
 				this.lang = this.getLangObject(window.navigator.language);
@@ -145,5 +145,8 @@ export class DefinedLocalization {
 			lang.short = 'sp';
 		}
 		return lang;
+	}
+	get currentLang() {
+		return this.lang;
 	}
 }

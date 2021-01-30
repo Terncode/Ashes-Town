@@ -11,13 +11,15 @@ import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
 import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
+import * as lang from '../../../client/localizationStrings/langSettingsModal';
+import { definedLocalization } from '../../../client/gameUtils';
 
 
 const _effectsFullySupported = effectsFullySupported;
 
 interface Lang {
 	fullName: string;
-	short: string | undefined;
+	short: string | null;
 }
 
 @Component({
@@ -26,6 +28,7 @@ interface Lang {
 	styleUrls: ['settings-modal.scss'],
 })
 export class SettingsModal implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;
 	readonly maxGraphicsQuality: number;
@@ -40,7 +43,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly importIcon = faUpload;
 	readonly effectFullySupported = _effectsFullySupported;
 	readonly languages: Lang[] = [
-		{ fullName: 'Default', short: undefined },
+		{ fullName: 'Auto', short: null },
 		{ fullName: 'English', short: 'en' },
 		{ fullName: 'Russian', short: 'ru' },
 	];
@@ -89,33 +92,33 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	get chatlogRangeText() {
 		const range = this.account.chatlogRange;
-		return isChatlogRangeUnlimited(range) ? 'entire screen' : `${range} tiles`;
+		return isChatlogRangeUnlimited(range) ? this.getLang(lang.lEntireScreen) : `${range} ${this.getLang(lang.lTiles)}`;
 	}
 	get graphicsQualityText() {
 		if (!this.game.webgl || (this.browser.graphicsQuality === undefined)) {
-			return 'Undefined';
+			return this.getLang(lang.lUndefined);
 		}
 
 		if (this.game.webgl.failedFBO || (this.browser.graphicsQuality === GraphicsQuality.Low)) {
-			return 'Low';
+			return this.getLang(lang.lLow);
 		}
 		else if (this.game.webgl.failedDepthBuffer || (this.browser.graphicsQuality === GraphicsQuality.Medium)) {
-			return 'Medium';
+			return this.getLang(lang.lMedium);
 		}
 		else {
-			return 'High';
+			return this.getLang(lang.lHight);
 		}
 	}
 	get weatherDetailsText() {
 		switch (this.browser.weatherDetails) {
 			case WeatherDetails.High:
-				return 'High';
+				return this.getLang(lang.lHight);
 			case WeatherDetails.Medium:
-				return 'Medium';
+				return this.getLang(lang.lMedium);
 			case WeatherDetails.Minimal:
-				return 'Minimal';
+				return this.getLang(lang.lMinimal);
 			default:
-				return 'None';
+				return this.getLang(lang.lNone);
 		}
 	}
 	get unsupported() {
@@ -200,17 +203,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.account.filterWords = '';
 		}
 		if (this.account.language === undefined) {
-			if (typeof window !== undefined && window.navigator && window.navigator.language) {
-				const lang = window.navigator.language.toLowerCase().split('-')[0];
-				const foundLang = this.languages.find(e => e.short === lang);
-				if (foundLang) {
-					this.language = foundLang;
-				} else {
-					this.language = this.languages[0];
-				}
-			} else {
-				this.language = this.languages[0];
-			}
+			this.language = this.languages[0];
 		}
 		if (this.browser.graphicsQuality === undefined) {
 			this.browser.graphicsQuality = this.maxGraphicsQualityValue;
@@ -235,7 +228,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 	}
 	get screenEffect() {
-		return `Drunk effect and other drugs effect${this.effectFullySupported ? '' : '. Your browser does not support all screen effects!'}`;
+		return this.effectFullySupported ? this.getLang(lang.lScreenEffectHelp) : this.getLang(lang.lScreenEffectNotSupportedHelp);
 	}
 
 	export() {
@@ -255,5 +248,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	langChange() {
 		this.account.language = this.language.short;
+		definedLocalization.setLang(this.language.short);
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

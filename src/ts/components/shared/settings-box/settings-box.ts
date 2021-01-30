@@ -12,6 +12,9 @@ import {
 } from '../../../client/icons';
 import { SettingsService } from '../../services/settingsService';
 import { Audio } from '../../services/audio';
+import * as lang from '../../../client/localizationStrings/langSettingsBox';
+import { definedLocalization } from '../../../client/gameUtils';
+
 
 @Component({
 	selector: 'settings-box',
@@ -19,6 +22,7 @@ import { Audio } from '../../services/audio';
 	styleUrls: ['settings-box.scss'],
 })
 export class SettingsBox implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly cogIcon = faCog;
 	readonly searchIcon = faSearch;
 	readonly signOutIcon = faSignOutAlt;
@@ -157,5 +161,8 @@ export class SettingsBox implements OnInit, OnDestroy {
 			this.openModal(this.invitesModal);
 			this.dropdown.close();
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

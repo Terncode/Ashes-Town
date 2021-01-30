@@ -762,7 +762,7 @@ export interface AccountSettings {
 	chatlogRange?: number;
 	actions?: string;
 	hidden?: boolean;
-	language?: string;
+	language?: string | null;
 }
 
 export const enum GraphicsQuality {
