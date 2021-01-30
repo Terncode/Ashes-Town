@@ -8,16 +8,17 @@
 		fa-icon.resize-icon([icon]="resizeIcon")
 		.chat-log-tabs
 			a.link-plain.chat-log-tab(#localTab tabindex (click)="switchTab('local')")
-				| Local
+				| {{getLang(lang.lLocal)}}
 			a.link-plain.chat-log-tab(#friendsTab tabindex (click)="switchTab('friends')")
 				| Friends
+				| {{getLang(lang.lPersonal)}}
 			a.link-plain.chat-log-tab(#partyTab tabindex (click)="switchTab('party')")
-				| Party
+				| {{getLang(lang.lParty)}}
 			a.link-plain.chat-log-tab(#whisperTab tabindex (click)="switchTab('whisper')")
-				| Whisper
+				| {{getLang(lang.lWhisper)}}
 			a.link-plain.chat-log-tab.chat-log-filter-tab([style.background-color]="filterColor" (click)="focus()")
 				fa-icon.search-icon([icon]="searchIcon")
-				input.chat-log-filter(#filterInput type="text" (keyup.enter)="(unFocus())" (keyup.esc)="(unFocus())" [placeholder]="'Filter'" (keyup)="filterChat()")
+				input.chat-log-filter(#filterInput type="text" (keyup.enter)="(unFocus())" (keyup.esc)="(unFocus())" [placeholder]="getLang(lang.lFilter)" (keyup)="filterChat()")
 		.chat-log-scroll-outer()
 			.chat-log-scroll-inner(#scroll)
 				.chat-log-scroll-inner-inner(#lines)

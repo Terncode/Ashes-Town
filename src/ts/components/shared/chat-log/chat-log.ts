@@ -15,6 +15,8 @@ import { findEntityById } from '../../../common/worldMap';
 import { colorToRGBA, rgb2hsl, HSL, hsl2CSS } from '../../../common/color';
 import * as moment from 'moment';
 import { isMobile } from '../../../client/data';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langChatLog';
 
 interface IndexEntryUser {
 	id: number;
@@ -214,6 +216,7 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	readonly toBottomIcon = faArrowDown;
 	readonly resizeIcon = faCaretUp;
 	readonly searchIcon = faSearch;
+	readonly lang = lang;
 	@ViewChild('chatLog', { static: true }) chatLog!: ElementRef;
 	@ViewChild('scroll', { static: true }) scroll!: ElementRef;
 	@ViewChild('lines', { static: true }) lines!: ElementRef;
@@ -769,6 +772,9 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		if (this.shouldScrollToEnd) {
 			this.scrollToEnd();
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 	private setUnread(value: number) {
 		if (this.unread !== value) {
