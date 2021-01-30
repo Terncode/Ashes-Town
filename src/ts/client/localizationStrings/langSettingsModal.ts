@@ -205,7 +205,7 @@ export const lTalkManipulation = definedLocalization.define({
 	//ru: 'Обсуждение манипуляции',
 });
 export const lTalkManipulationHelp = definedLocalization.define({
-	default: 'Talk manipulation',
+	default: 'This will change your messages if you are drunk or have other effects on you',
 	//ru: 'Это изменит ваши сообщения, если вы пьяны или окажете на вас другое воздействие.',
 });
 
