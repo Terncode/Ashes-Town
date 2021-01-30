@@ -13,6 +13,7 @@ import { getModInfo } from '../accountUtils';
 import { HidingService } from './hiding';
 import { HideRequest } from '../db';
 import { isFacingRight } from '../../common/entityUtils';
+import { hasRole } from '../../common/accountUtils';
 
 interface FrozeState {
 	id: string;
@@ -292,7 +293,7 @@ export class FreezeService {
 			return false;
 		}
 
-		if (froze.frozenBy.id !== modClient.accountId) {
+		if (froze.frozenBy.id !== modClient.accountId && !hasRole(modClient.account, 'superadmin')) {
 			saySystem(modClient, UNABLE_TO_UNFREEZE);
 			return false;
 		}
