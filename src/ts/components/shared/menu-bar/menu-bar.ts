@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, ViewChild, TemplateRef } from '@angular/core';
 import { AccountData, OAuthProvider } from '../../../common/interfaces';
 import { signUpProviders, signInProviders } from '../../../client/data';
 import { getProviderIcon } from '../sign-in-box/sign-in-box';
@@ -7,6 +7,7 @@ import { Model } from '../../services/model';
 import { supporterClass, supporterTitle, isSupporterOrPastSupporter } from '../../../client/clientUtils';
 import { SettingsService } from '../../services/settingsService';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'menu-bar',
@@ -22,13 +23,15 @@ export class MenuBar {
 	readonly alertIcon = faExclamationCircle;
 	readonly cogIcon = faCog;
 	readonly statusIcon = faCircle;
+	modalRef?: BsModalRef;
 	@Input() logo = false;
 	@Input() loading = false;
 	@Input() loadingError = false;
 	@Input() account?: AccountData;
 	@Output() signOut = new EventEmitter();
 	@Output() signIn = new EventEmitter<OAuthProvider>();
-	constructor(private model: Model, private settings: SettingsService) {
+	@ViewChild('settingsModal', { static: true }) settingsModal!: TemplateRef<any>;
+	constructor(private model: Model, private settings: SettingsService, private modalService: BsModalService) {
 	}
 	get hasSupporterIcon() {
 		return isSupporterOrPastSupporter(this.account);
@@ -57,5 +60,8 @@ export class MenuBar {
 	setStatus(status: string) {
 		this.settings.account.hidden = status === 'invisible';
 		this.settings.saveAccountSettings(this.settings.account);
+	}
+	openGameSettings() {
+		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true });
 	}
 }

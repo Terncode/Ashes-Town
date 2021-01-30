@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
@@ -11,6 +11,7 @@ import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
 import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
+
 
 const _effectsFullySupported = effectsFullySupported;
 
@@ -45,6 +46,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	];
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
+	@Input() hideGraphicSettings = false;
 	account: AccountSettings = {};
 	browser: BrowserSettings = {};
 	accountBackup: AccountSettings = {};

@@ -1,3 +1,7 @@
+ng-template(#settingsModal)
+	.box
+		settings-modal((close)="modalRef.hide()" hideGraphicSettings="true" [focusTrap]="true" (keydown)="$event.stopPropagation()")
+
 nav.navbar.navbar-expand.justify-content-end(role="navigation")
 	.d-none.d-md-block
 		a.pixelart.logo(*ngIf="logo" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }")
@@ -36,6 +40,8 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 					a.dropdown-item(routerLink="/account" (click)="dropdown.close()" tabindex)
 						| Account settings
 						fa-icon.text-danger.ml-1(*ngIf="showAccountAlert" [icon]="alertIcon" aria-hidden="true")
+					a.dropdown-item((click)="openGameSettings(); dropdown.close()" )
+						| Game settings
 					.dropdown-divider
 					button.dropdown-item((click)="signOut.emit(); dropdown.close()")
 						| Sign out
