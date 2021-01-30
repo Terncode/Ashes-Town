@@ -306,7 +306,7 @@ export const cage2new = doodad(n('cage2-new'), sprites.cage_2new, 15, 1, 0,
 	mixColliders(
 		collider(-14, 0, 29, 8),
 		collider(-14, 18, 29, 8),
-	));
+	), mixFlags(EntityFlags.WalkableWater));
 
 export const cage2newtop = doodad(n('cage2-newtop'), sprites.cage_2newtop, 15, 55, 0);
 
