@@ -45,9 +45,9 @@ const doNotSpawnRainDropletsOn = [
 ];
 
 export class RainHandler implements WeatherHandler {
-	private readonly MAX_RAINDROPS = 10;
+	private readonly MAX_RAINDROPS = 40;
 	private readonly TRANSITION_TIME = 0.04;
-	private readonly RAINDROP_FRAMERATE = 5;
+	private readonly RAINDROP_FRAMERATE = 4;
 	private readonly REGION_SAFE_OFFSET = 0.05;
 
 	private raindropSpawnable = new Map<Region, Uint8Array>();
@@ -228,11 +228,11 @@ export class RainHandler implements WeatherHandler {
 	private get dropsPerRegions() {
 		switch (this.weatherDetails) {
 			case WeatherDetails.High:
-				return 50;
-			case WeatherDetails.Medium:
 				return 25;
+			case WeatherDetails.Medium:
+				return 15;
 			case WeatherDetails.Minimal:
-				return 3;
+				return 2;
 			default:
 				return 0;
 		}
@@ -252,7 +252,6 @@ export class RainHandler implements WeatherHandler {
 		let array = this.raindropSpawnable.get(region);
 		if (regenerate || !array) {
 			array = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
-			//array.fill(1);
 			const entities = this.game.map.entities.filter(e => includes(doNotSpawnRainDropletsOn, e.type));
 			array.fill(1);
 			if (entities.length) {
