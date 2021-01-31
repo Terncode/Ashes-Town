@@ -11,8 +11,13 @@ import { DefinedLocalization } from '../../common/localization';
 
 const source = DefinedLocalization.define({
 	default: [
-		`You are using unauthorized app! This app cannot be trusted and it might show you unwanted advertisements.`,
-		`Please consider using browser.`,
+		`Warning! You are using an unauthorized app!`,
+		`This app cannot be trusted, may track your activity,`,
+		`have malicious code, and show you unwanted advertisements`,
+		`that prevent you from playing comfortably.`,
+		`Please notice that access to this app may be restricted`,
+		`in the future. Please use your browser for`,
+		`a better playing experience instead.`,
 	].join('\n'),
 	ru: [
 		`Вы используете постороннее приложение для игры! Данному приложению нельзя доверять, и оно может показывать нежелательную рекламу.`,
