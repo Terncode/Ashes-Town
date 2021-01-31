@@ -2198,6 +2198,7 @@ export interface DebugFlags {
 	cover?: boolean;
 	interact?: boolean;
 	trigger?: boolean;
+	showGraph?: boolean;
 }
 
 export const enum UpdateFlags {

@@ -625,3 +625,42 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
+
+export class FixLengthArray<I = any> {
+	private array: I[] = [];
+	constructor(private _length: number, preFill?: I) {
+		if (preFill !== undefined) {
+			for (let i = 0; i < _length; i++) {
+				this.push(preFill);
+			}
+		}
+	}
+
+	push(...items: I[]) {
+		this.array.push.apply(this.array, items);
+		while (this.array.length > this._length) {
+			this.array.shift();
+		}
+
+		return this.array.length - 1;
+	}
+	unshift(...items: I[]) {
+		this.array.unshift.apply(this.array, items);
+		while (this.array.length > this._length) {
+			this.array.pop();
+		}
+		return this.array.length - 1;
+	}
+	index(i: number) {
+		return this.array[i];
+	}
+	get length() {
+		return this.array.length;
+	}
+	set length(value: number) {
+		this.array.length = value;
+	}
+	setMaxLength(value: number) {
+		this._length = value;
+	}
+}

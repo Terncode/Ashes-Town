@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, RoleState
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod
+	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, FixLengthArray
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
@@ -19,7 +19,7 @@ import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
+import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW, YELLOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
@@ -234,6 +234,9 @@ export class PonyTownGame implements Game {
 	webgl?: WebGL;
 	actionsChanged = true;
 	debug: DebugFlags = {};
+	debugObj = DEVELOPMENT ? {
+		fpsHistory: new FixLengthArray(64, 0)
+	} : undefined;
 	weatherHandler = new WeatherHandler(this);
 	whisperTo: Entity | FakeEntity | undefined = undefined;
 	findEntityFromChatLog: (id: number) => FakeEntity | undefined = () => undefined;
@@ -331,6 +334,7 @@ export class PonyTownGame implements Game {
 		if (DEVELOPMENT) {
 			attachDebugMethod('setScale', (x: number) => this.setScale(x));
 			attachDebugMethod('game', this);
+
 		}
 	}
 	get isConnected() {
@@ -791,6 +795,9 @@ export class PonyTownGame implements Game {
 				let loseContext: WEBGL_lose_context | null = null;
 
 				this.input.onPressed(Key.F8, () => toggleWalls());
+				this.input.onPressed(Key.KEY_N, () => {
+					this.debug.showGraph = !this.debug.showGraph;
+				});
 
 				this.input.onPressed(Key.F9, () => {
 					if (loseContext) {
@@ -1312,6 +1319,10 @@ export class PonyTownGame implements Game {
 			this.drawFps = this.frames * 1000 / (now - this.lastFps);
 			this.frames = 0;
 			this.lastFps = now;
+			if (DEVELOPMENT) {
+				this.debugObj!.fpsHistory.push(this.drawFps);
+			}
+
 		}
 
 
@@ -1693,7 +1704,6 @@ export class PonyTownGame implements Game {
 					drawText(spriteBatch, this.timingsText, fontMono, WHITE, 2, 30);
 				}
 			}
-
 			if (BETA && showHelp) {
 				let y = 25;
 
@@ -1718,6 +1728,21 @@ export class PonyTownGame implements Game {
 
 			spriteBatch.restore();
 			spriteBatch.end();
+
+			if (DEVELOPMENT && this.debug.showGraph) {
+				spriteBatch.begin();
+				const fpsHistory = this.debugObj!.fpsHistory;
+				const MAX_WIDTH = this.camera.w > 250 ? 250 : this.camera.w;
+				const MAX_FPS = 240;
+				for (let i = 1; i < fpsHistory.length; i++) {
+					const preX = Math.round(((i - 1) || 0) / fpsHistory.length * MAX_WIDTH);
+					const x =    Math.round(i / fpsHistory.length * MAX_WIDTH);
+					const y =    MAX_FPS - Math.round(fpsHistory.index(i));
+					const preY = MAX_FPS - Math.round(fpsHistory.index(i - 1)) || 0;
+					spriteBatch.drawLine(YELLOW, preX, preY, x, y);
+				}
+				spriteBatch.end();
+			}
 
 			if (DEVELOPMENT && showPalette) {
 				const paletteTexture = this.paletteManager.texture!;
