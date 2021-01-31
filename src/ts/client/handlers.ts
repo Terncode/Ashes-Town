@@ -763,6 +763,7 @@ export function subscribeRegion(game: PonyTownGame, data: Uint8Array) {
 	for (const update of updates) {
 		handleAddEntity(game, region, update, initial);
 	}
+	game.weatherHandler.addNewRegion(region);
 }
 
 export function filterEntityName({ settings, worldFlags }: PonyTownGame, name: string | undefined, nameBad: boolean) {

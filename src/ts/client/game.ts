@@ -757,7 +757,7 @@ export class PonyTownGame implements Game {
 						this.showSystemMessage('Showing water and walkable bounds');
 					} else {
 						this.drawOptions.showHeightmap = true;
-						this.showSystemMessage('Showing water bounds');
+						this.showSystemMessage('Showing water bounds and rain droplets unspwanable area');
 					}
 				});
 				addDebugShortcut(3, 'show collision map', () => {
@@ -1492,6 +1492,7 @@ export class PonyTownGame implements Game {
 			}
 			gl.viewport(0, 0, width, height);
 			this.drawMap(this.webgl, this.map, this.viewMatrix, mapDrawingColor, drawOptions);
+
 			gl.depthMask(false);
 			TIMING && timeEnd();
 
@@ -1806,6 +1807,9 @@ export class PonyTownGame implements Game {
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
 				paletteBatch, map, this.camera, this.player, options, this.tileSets, this.editor.selectedEntities);
+			if (DEVELOPMENT && this.drawOptions.showHeightmap) {
+				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.map, this.camera);
+			}
 			paletteBatch.end();
 
 			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.drawOptions, this.time);

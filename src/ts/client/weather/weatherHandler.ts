@@ -32,7 +32,6 @@ export class WeatherHandler {
 	private flashHandler: FlashHandler;
 	private leafWind: Wind;
 	private snow: Snow;
-
 	constructor(private game: PonyTownGame) {
 		this.lightHandler = new LightHandler(game);
 		this.flashHandler = new FlashHandler(game, this.lightHandler);
@@ -102,12 +101,14 @@ export class WeatherHandler {
 		}
 		updateProps();
 	}
-	removeWeatherEffectFromRegion(region: Region) {
-		this.rainHandler.removeEffectFromRegion(region);
-
-	}
 	updateLight(lightData: LightData) {
 		this.lightHandler.setLightData(lightData);
+	}
+	addNewRegion(region: Region) {
+		this.rainHandler.addNewRegion(region);
+	}
+	removeOldRegion(region: Region) {
+		this.rainHandler.removeOldRegion(region);
 	}
 	private removeAllWeatherEffects() {
 		this.rainHandler.remove();

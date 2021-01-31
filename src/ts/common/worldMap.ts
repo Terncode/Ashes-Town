@@ -152,7 +152,7 @@ export function removeRegions(map: WorldMap, coords: number[], weatherHandler: W
 				releaseEntity(entity);
 				map.entitiesById.delete(entity.id);
 			}
-			weatherHandler.removeWeatherEffectFromRegion(region);
+			weatherHandler.removeOldRegion(region);
 		}
 
 		map.regions[index] = undefined;
@@ -624,7 +624,7 @@ export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number,
 	if (tile === TileType.SewerWater)
 		return true;
 
-	return (tile === TileType.Water|| tile === TileType.SwampWater ||
+	return (tile === TileType.Water || tile === TileType.SwampWater ||
 		considerWalkableAsWater && tile === TileType.WalkableWater)
 			&& isInWater(getTileIndex(map, x, y), x, y, depth);
 }
@@ -836,6 +836,21 @@ export function getRegionBoundsCords(region: Region) {
 	const yMin = region.y * REGION_SIZE;
 	const yMax = yMin + REGION_SIZE;
 	return {xMin, xMax, yMin, yMax};
+}
+
+export function getRegionsAroundRegion(region: Region, map: WorldMap, ) {
+	const regions = [];
+	for (let x = -1; x < 2; x++) {
+		for (let y = -1; y < 2; y++) {
+			const xr = region.x + x;
+			const yr = region.y + y;
+			const foundRegion = map.regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
+			if (foundRegion) {
+				regions.push(foundRegion);
+			}
+		}
+	}
+	return regions;
 }
 
 export function pickAnyPoints(points: Point[][], rect: Rect) {
