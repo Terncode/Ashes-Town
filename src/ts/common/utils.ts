@@ -627,7 +627,7 @@ export function attachDebugMethod(name: string, method: any) {
 }
 
 export class FixLengthArray<I = any> {
-	private array: I[] = [];
+	protected array: I[] = [];
 	constructor(private _length: number, preFill?: I) {
 		if (preFill !== undefined) {
 			for (let i = 0; i < _length; i++) {
@@ -662,5 +662,29 @@ export class FixLengthArray<I = any> {
 	}
 	setMaxLength(value: number) {
 		this._length = value;
+	}
+}
+export class DebugArray extends FixLengthArray<number> {
+	private _max = 0;
+	constructor(size: number, preFill = 0) {
+		super(size, preFill);
+	}
+
+	getAvg(): number {
+		return this.array.reduce((a, b) => a + b, 0) / this.length;
+	}
+	push(...items: number[]) {
+		items.forEach(e => {
+			if (this._max < e) {
+				this._max = e;
+			}
+		});
+		return super.push.apply(this, items);
+	}
+	resetMax() {
+		this._max = Math.max.apply(null, this.array);
+	}
+	get max() {
+		return this._max;
 	}
 }

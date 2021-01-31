@@ -13,8 +13,11 @@ import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../co
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
-import { hasFlag } from '../common/utils';
+import { DebugArray, hasFlag } from '../common/utils';
 import { fog, rain } from '../common/entities';
+import { PonyTownGame } from './game';
+import { font } from './fonts';
+import { drawOutlinedText } from '../graphics/spriteFont';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -388,4 +391,47 @@ export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony
 	for (let i = 0; i <= map.regionsX; i++) {
 		batch.drawRect(GRAY, x + rw * i, y, 1, height);
 	}
+}
+
+
+export function drawDebugGraph(game: PonyTownGame) {
+	const spriteBatch = game.webgl!.spriteBatch;
+	spriteBatch.begin();
+	const MAX_WIDTH = game.camera.w > 250 ? 250 : game.camera.w;
+	const MAX_HEIGHT = game.camera.h > 200 ? 200 : game.camera.h;
+	const offsetX = 10;
+	const offsetY = 50;
+	const padding = 5;
+	spriteBatch.drawRect(0x000000bb, offsetX, offsetY, MAX_WIDTH, MAX_HEIGHT);
+	const startX = offsetX + padding;
+	const startY = offsetY + padding;
+	//const endX = MAX_WIDTH - (padding * 2);
+	//const endY = MAX_HEIGHT - (padding * 2);
+	//spriteBatch.drawRect(0x000000bb, startX, startY, endX, endY);
+	const height = MAX_HEIGHT - (padding * 2);
+	const width = MAX_WIDTH - (padding * 2);
+	const drawArray = (debugArray: DebugArray, color: number) => {
+		const max = debugArray.max;
+		for (let i = 1; i < debugArray.length; i++) {
+			const preX = startX + Math.round(((i - 1) || 0) / debugArray.length * width);
+			const x =    startX + Math.round(i / debugArray.length * width);
+			const y =    startY + height - Math.round((debugArray.index(i) / max || 0) * height);
+			const preY = startY + height - Math.round((debugArray.index(i - 1) / max || 0) * height);
+			spriteBatch.drawLine(color, preX, preY, x, y);
+		}
+	};
+	const debug = game.debugObj!;
+	drawArray(debug.entities, 0x0000ff9a); // Blue
+	drawArray(debug.drawEntities, 0xffa5009a); // Orange
+	drawArray(debug.lightEntities, 0xffff009a); // Yellow
+	drawArray(debug.fpsHistory, 0xffffff9a); // White
+	const textX = startX + padding;
+	const textY = startY + height + (padding * 2);
+
+	drawOutlinedText(spriteBatch, 'Blue: Total entities', font, WHITE, BLACK, textX, textY);
+	drawOutlinedText(spriteBatch, 'Orange: Drawn entities', font, WHITE, BLACK, textX, textY + 10);
+	drawOutlinedText(spriteBatch, 'Yellow: Light entities', font, WHITE, BLACK, textX, textY + 20);
+	drawOutlinedText(spriteBatch, 'White: FPS', font, WHITE, BLACK, textX, textY + 30);
+
+	spriteBatch.end();
 }

@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, RoleState
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, FixLengthArray
+	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
@@ -19,7 +19,7 @@ import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW, YELLOW } from '../common/colors';
+import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
@@ -49,7 +49,7 @@ import { createDefaultButtonActions, useAction, deserializeActions } from './but
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, updateRangeIndicator, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions } from './draw';
+import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact,
@@ -235,7 +235,10 @@ export class PonyTownGame implements Game {
 	actionsChanged = true;
 	debug: DebugFlags = {};
 	debugObj = DEVELOPMENT ? {
-		fpsHistory: new FixLengthArray(64, 0)
+		fpsHistory: new DebugArray(64),
+		entities: new DebugArray(64),
+		lightEntities: new DebugArray(64),
+		drawEntities: new DebugArray(64),
 	} : undefined;
 	weatherHandler = new WeatherHandler(this);
 	whisperTo: Entity | FakeEntity | undefined = undefined;
@@ -1321,8 +1324,10 @@ export class PonyTownGame implements Game {
 			this.lastFps = now;
 			if (DEVELOPMENT) {
 				this.debugObj!.fpsHistory.push(this.drawFps);
+				this.debugObj!.drawEntities.push(this.entitiesDrawn);
+				this.debugObj!.entities.push(this.map.entities.length);
+				this.debugObj!.lightEntities.push(this.map.entitiesLight.length);
 			}
-
 		}
 
 
@@ -1680,9 +1685,10 @@ export class PonyTownGame implements Game {
 		const showFPS = !!this.settings.browser.showFps;
 		const showHelp = BETA && this.input.isPressed(Key.F1);
 		const showPalette = DEVELOPMENT && this.debug.showPalette;
+		const showGraph = DEVELOPMENT && this.debug.showGraph;
 		const showAdditionalStats = false;
 
-		if (showFPS || showHelp || showPalette || showAdditionalStats) {
+		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph) {
 			// 1 to 1 pixel scale drawing
 			TIMING && timeStart('showFps');
 			const scale = 2;
@@ -1730,18 +1736,7 @@ export class PonyTownGame implements Game {
 			spriteBatch.end();
 
 			if (DEVELOPMENT && this.debug.showGraph) {
-				spriteBatch.begin();
-				const fpsHistory = this.debugObj!.fpsHistory;
-				const MAX_WIDTH = this.camera.w > 250 ? 250 : this.camera.w;
-				const MAX_FPS = 240;
-				for (let i = 1; i < fpsHistory.length; i++) {
-					const preX = Math.round(((i - 1) || 0) / fpsHistory.length * MAX_WIDTH);
-					const x =    Math.round(i / fpsHistory.length * MAX_WIDTH);
-					const y =    MAX_FPS - Math.round(fpsHistory.index(i));
-					const preY = MAX_FPS - Math.round(fpsHistory.index(i - 1)) || 0;
-					spriteBatch.drawLine(YELLOW, preX, preY, x, y);
-				}
-				spriteBatch.end();
+				drawDebugGraph(this);
 			}
 
 			if (DEVELOPMENT && showPalette) {
