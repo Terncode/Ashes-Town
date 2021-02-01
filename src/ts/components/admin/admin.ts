@@ -91,5 +91,10 @@ export class AdminApp {
 	getName(name: string, counter: number) {
 		return this.animatedCounter ? `${name} (${counter})` : name;
 	}
-
+	get serverTime() {
+		if (this.model.serverTime) {
+			return this.model.serverTime.format('MMMM Do YYYY HH:mm');
+		}
+		return '';
+	}
 }

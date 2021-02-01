@@ -709,6 +709,14 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const adminAccountId = this.account._id.toString();
 		await forAllGameServers(server => server.api.teleportTo(adminAccountId, accountId, them));
 	}
+	@Method({ promise: true })
+	async getServerTime() {
+		const formatString = 'HH:mm:ss DD:MM:YY';
+		return {
+			time: moment().format(formatString),
+			formatString,
+		};
+	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;
 		if (accountId) {

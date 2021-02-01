@@ -5,6 +5,8 @@
 			div(*ngIf="loading")
 				fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
 				| {{loading}}...
+			div(*ngIf="!loading && serverTime")
+				| {{serverTime}}
 
 		menu-bar([loading]="model.loading" [account]="model.account" (signOut)="signOut()")
 			menu-item(route="/" [name]="getName('State', clients)" [count]="animatedCounter === true ? undefined : clients" [icon]="stateIcon")
