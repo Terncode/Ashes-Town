@@ -35,9 +35,7 @@ export class AdminChatLog implements OnDestroy {
 	loading = false;
 	private _account?: Account;
 	private refreshInterval?: any;
-	constructor(private model: AdminModel, private element: ElementRef) {
-		this.parseDate(new Date());
-	}
+	constructor(private model: AdminModel, private element: ElementRef) {}
 	get autoRefresh() {
 		return !!this.refreshInterval;
 	}
@@ -89,7 +87,6 @@ export class AdminChatLog implements OnDestroy {
 	}
 	showDate(date: ChatDate) {
 		this.date = date;
-		this.parseDate(new Date(date.value));
 		this.refresh();
 	}
 	prev() {
@@ -182,8 +179,7 @@ export class AdminChatLog implements OnDestroy {
 		}
 	}
 	onDateChange = debounce(() => {
-		const date = new Date(this.datePicker);
-		const chatDate = createChatDate(moment(date));
+		const chatDate = createChatDate(moment(this.datePicker));
 		this.showDate(chatDate);
 	}, 500);
 	private handleChat(promise: Promise<{ raw: string; html: HTMLElement[]; }>) {
@@ -241,9 +237,6 @@ export class AdminChatLog implements OnDestroy {
 		} else {
 			this.nodesToProcess = undefined;
 		}
-	}
-	private parseDate(date: Date) {
-		this.datePicker = moment(date).format('YYYY-MM-DD');
 	}
 	private nodesToProcess?: HTMLElement[];
 	private atNode = 0;

@@ -161,7 +161,7 @@ export interface ChatDate {
 
 export function createChatDate(date: moment.Moment): ChatDate {
 	return {
-		value: date.toISOString(),
+		value: date.format('YYYY-MM-DD'),
 		label: date.format('MMMM Do YYYY'),
 	};
 }
