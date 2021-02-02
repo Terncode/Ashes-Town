@@ -84,6 +84,9 @@ export function updateClientCharacter(client: IClient, character: ICharacter) {
 	client.character = character;
 	client.characterId = client.character._id.toString();
 	client.characterName = replaceEmojis(client.character.name);
+	if (client.reporter) {
+		client.reporter.setPony(client.characterId);
+	}
 }
 
 function isMobileUserAgent(userAgent?: string) {
