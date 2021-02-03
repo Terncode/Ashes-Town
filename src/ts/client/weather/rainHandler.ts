@@ -83,7 +83,7 @@ export class RainHandler implements WeatherHandler {
 		if (this.rainTransition > 50 && this.weatherDetails !== WeatherDetails.None) {
 			this.addRainEffects();
 			this.removeExpiredRaindropsFromEachRegion(delta *  .019);
-			
+
 		} else if (this.rainTransition < 50 || this.weatherDetails === WeatherDetails.None ) {
 			this.removeRain();
 		}
