@@ -209,7 +209,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async kick(accountId: string, reason: string) {
 		await kickFromAllServers(accountId, reason);
-		this.auditLog('Kick', reason, accountId);
+		this.auditLog('Kick', `Reason: ${reason}`, accountId);
 	}
 	@Method({ promise: true })
 	async kickAll(serverId: string) {
@@ -581,7 +581,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const setType = expiresIn ? 'Set' : 'Unset';
 		system(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
 		if (setType === 'Set') {
-			this.auditLog('Set alert', `message: ${message}\n expires: ${formatDuration(expiresIn)}`, accountId);
+			this.auditLog('Set alert', `message: ${message}\nexpires: ${formatDuration(expiresIn)}`, accountId);
 		} else {
 			this.auditLog('Clear alert', undefined, accountId);
 		}

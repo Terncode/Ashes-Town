@@ -773,7 +773,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			await this.accountService.update(client.accountId, { alert: undefined});
 		} else {
 			this.client.reporter.mod.auditLog('Set alert',
-			`Alert set: ${message}\n Duration: ${moment.duration(timeout - Date.now()).humanize()}`,
+			`message: ${message}\nexpires: ${moment.duration(timeout - Date.now()).humanize()}`,
 			client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: {
 				message,
@@ -1043,7 +1043,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
 	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
-		const details = reason ? ` Reason: ${reason.slice(0, 129)}` : '';
+		const details = reason ? `Reason: ${reason.slice(0, 129)}` : '';
 		this.client.reporter.mod.auditLog(action, details, client.account, client.characterId, getOriginFromClient(client));
 	}
 	private getClientForModAction(entityId: number, action: string) {
