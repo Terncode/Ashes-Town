@@ -21,6 +21,9 @@ export class AdminModsReports extends BaseEventTable {
 			} else if (search.toLowerCase().startsWith('reported:')) {
 				search = search.slice(9);
 				return items.filter(i => i.pony && i.pony.toString() === search);
+			} else if (search.toLowerCase().startsWith('server:')) {
+				search = search.slice(7);
+				return items.filter(i => i.server && i.server.toLowerCase() === search.toLowerCase());
 			}
 			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
 		};

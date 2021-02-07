@@ -22,10 +22,12 @@ export class AdminModsSuspicious extends BaseEventTable  {
 			if (search.toLowerCase().startsWith('account:')) {
 				search = search.slice(8);
 				return items.filter(i => i.account && i.account.toString() === search);
-			}
-			if (search.toLowerCase().startsWith('pony:')) {
+			} else if (search.toLowerCase().startsWith('pony:')) {
 				search = search.slice(5);
 				return items.filter(i => i.pony && i.pony.toString() === search);
+			} else if (search.toLowerCase().startsWith('server:')) {
+				search = search.slice(7);
+				return items.filter(i => i.server && i.server.toLowerCase() === search.toLowerCase());
 			}
 			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
 		};
