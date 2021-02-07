@@ -443,6 +443,9 @@ export class PonyTownGame implements Game {
 			if (this.selected) {
 				this.selected.selected = false;
 			}
+			if (this.mod && this.selected) {
+				this.selected.ex = false;
+			}
 
 			this.selected = pony;
 
