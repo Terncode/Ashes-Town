@@ -269,10 +269,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async removeItem(endPoint: keyof EndPoints, id: string) {
-		if (hasRole(this.account, 'superadmin')) {
-			return await this.endPoints[endPoint].removeItem(id) as any;
-		}
-		return new Error('Missing permissions!');
+		return await this.endPoints[endPoint].removeItem(id) as any;
 	}
 	// events
 	@Method({ promise: true })
