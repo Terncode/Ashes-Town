@@ -62,7 +62,7 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 		frozen: freezeService.frozenBy(client),
 		counters: client.account.counters || {},
 		country,
-		language,
+		language: (client.account.settings && client.account.settings.language) ||  language,
 		id: client.accountId,
 		account: `${client.account.name}`,
 	};
