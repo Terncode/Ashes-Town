@@ -917,6 +917,7 @@ export interface ModInfo {
 	extra?: { button: string, url: string };
 	id?: string;
 	age?: number;
+	ageLock?: number;
 	note?: string;
 	mute?: string;
 	shadow?: string;

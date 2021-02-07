@@ -49,6 +49,8 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 	const includeId = hasRole(modClient.account, 'admin') || hasRole(modClient.account, 'superadmin');
 	const country = includeCountryAndLang ? client.country : undefined;
 	const language = includeCountryAndLang && client.language ? client.language.lang : undefined;
+	const age = (client.account.birthdate && moment().diff(client.account.birthdate, 'years'));
+	const ageLocked = client.account.birthyear && (new Date().getFullYear() - client.account.birthyear);
 
 	return {
 		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${client.accountId}` } : undefined,
@@ -62,6 +64,8 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 		frozen: freezeService.frozenBy(client),
 		counters: client.account.counters || {},
 		country,
+		age: age,
+		ageLock: ageLocked,
 		language: (client.account.settings && client.account.settings.language) ||  language,
 		id: client.accountId,
 		account: `${client.account.name}`,

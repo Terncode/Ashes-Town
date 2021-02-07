@@ -11,9 +11,6 @@ import * as moment from 'moment';
 import { isHidden } from '../../../common/entityUtils';
 import { writeClipboard } from '../../../common/utils';
 
-const ageLabels = ['', 'M', 'A', '', '', '[M]', '[A]'];
-const ageTitles = ['Not set', 'Minor', 'Adult', '', '', 'Minor (locked)', 'Adult (locked)'];
-
 @Component({
 	selector: 'mod-box',
 	templateUrl: 'mod-box.pug',
@@ -62,11 +59,11 @@ export class ModBox implements OnDestroy {
 			this.shift = false;
 		}
 	}
-	get ageLabel() {
-		return ageLabels[this.modInfo && this.modInfo.age || 0];
+	get age() {
+		return (this.modInfo && this.modInfo.age);
 	}
-	get ageTitle() {
-		return ageTitles[this.modInfo && this.modInfo.age || 0];
+	get ageLock() {
+		return (this.modInfo && this.modInfo.ageLock);
 	}
 	get modInfo() {
 		return this.pony.modInfo;

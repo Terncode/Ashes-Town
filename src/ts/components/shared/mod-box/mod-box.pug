@@ -151,10 +151,13 @@ ng-template(#alertTooltip)
 	(click)="copyAccountID(accountID)"
 	(mouseenter)="accountIdHover = true"
 	(mouseleave)="accountIdHover = false"
-	  [tooltip]="copiedText ? copiedToClipboard : undefined") [{{ accountIdHover ? accountID : accountID.substr(-3) }}]
+	  [tooltip]="copiedText ? copiedToClipboard : ''") [{{ accountIdHover ? accountID : accountID.substr(-3) }}]
 	span(*ngIf="copiedText" 
 		(mouseenter)="accountIdHover = true"
 		(mouseleave)="accountIdHover = false"
 		[tooltip]="copiedToClipboard") [{{ accountIdHover ? accountID : accountID.substr(-3) }}]
-	span.pony-mod-muted-text.ml-1 {{country}}
-	span.pony-mod-muted-text.ml-1 {{lang}}
+	span.ml-1(*ngIf="age && !ageLock" [tooltip]="'Age'") ({{age}})
+	span.ml-1(*ngIf="age && ageLock" [tooltip]="'Age'")
+		|(#[span( class="text-strike") {{age}}] {{ageLock}})
+	span.pony-mod-muted-text.ml-1([tooltip]="'Country'") {{country}}
+	span.pony-mod-muted-text.ml-1([tooltip]="'Preferred language'") {{lang}}
