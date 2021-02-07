@@ -18,13 +18,15 @@
 }
 
 .pony-mod-age {
-	position: absolute;
-	left: -25px;
-	width: 20px;
 	text-align: center;
 	font-weight: bold;
 	color: $primary;
-	text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+	text-shadow:
+	-1px -1px 0 rgba(0, 0, 0, 0.15),
+	 1px -1px 0 rgba(0, 0, 0, 0.15),
+	 -1px 1px 0 rgba(0, 0, 0, 0.15),
+	  1px 1px 0 rgba(0, 0, 0, 0.15),
+	  0 0 5px rgba(0, 0, 0, 1);
 }
 
 .pony-mod-note-editor {
