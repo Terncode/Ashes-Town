@@ -237,10 +237,9 @@ export function createFilter(search: string): (account: Account) => boolean {
 	function prefixWithNumber(prefix: string, action: (count: number) => (account: Account) => boolean) {
 		return prefixWith(prefix, phrase => action(+phrase));
 	}
-
+	const year = new Date().getFullYear();
 	const exactMatch = (phrase: string) => (account: Account) => account.nameLower === phrase;
 	const isOld = (max: number) => (account: Account) => !account.lastVisit || account.lastVisit.getTime() < max;
-
 	return prefixWithRegex('name:', regex => account => regex.test(account.name))
 		|| prefixWithRegex('note:', regex => account => regex.test(account.note))
 		|| prefixWithRegex('email:', regex => account => !!account.emails && account.emails.some(e => regex.test(e)))
@@ -252,6 +251,16 @@ export function createFilter(search: string): (account: Account) => boolean {
 		|| prefixWithNumber('ponies:', count => account => account.characterCount >= count)
 		|| prefixWithNumber('auths:', count => account => !!account.auths && account.auths.length >= count)
 		|| prefixWithNumber('old:', days => isOld(fromNow(-days * DAY).getTime()))
+		|| prefixWithNumber('age:', age => account => {
+			if (account.birthyear) {
+				const accountAgeLocked = account.birthyear && (year - account.birthyear);
+				return accountAgeLocked === age;
+			} else if (account.birthdate) {
+				const accountAge = (account.birthdate && moment().diff(account.birthdate, 'years'));
+				return accountAge === age;
+			}
+			return false;
+		})
 		|| prefixWithNumber('spam:', count => account => !!account.counters && account.counters.spam! >= count)
 		|| prefixWithNumber('swearing:', count => account => !!account.counters && account.counters.swears! >= count)
 		|| prefixWithNumber('timeouts:', count => account => !!account.counters && account.counters.timeouts! >= count)
