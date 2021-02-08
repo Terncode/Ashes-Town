@@ -3659,7 +3659,7 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 7, 68, 0,
 
 //stable decals
 
-export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 55, mixOrder(1));
+export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 52, 0, mixOrder(1));
 
 //ashesxmas
 export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(2));
@@ -3918,6 +3918,9 @@ export const vaultdoorOutside = doodad(n('vaultdooroutside'), sprites.vaultdoor_
 export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0x0cff00ff, 0, 0, 50, 50));
 export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
 
+
+export const stableWallDoorArc = doodad(n('stableWallDoorArc'), sprites.stable_walldoorArc, 31, 65, 0, mixFlags(EntityFlags.StaticY));
+
 export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stable_walldoor, 48, 72, 0,
 	mixColliders(
 		collider(-36, 0, 10, 0, true),
@@ -3925,6 +3928,7 @@ export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stable_walldo
 		collider(-26, 0, 0, 5, true),
 		collider(-44, -5, 0, 5, true),
 	),
+	mixCover(-48, -72, 0, 0),
 	mixInteract(-47, -38, 17, 19, 2),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
