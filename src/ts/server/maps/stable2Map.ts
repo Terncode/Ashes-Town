@@ -290,7 +290,7 @@ function updateStable2MapSeason(world: World, map: ServerMap, season: Season, ho
 export function createStable2Map(world: World): ServerMap {
 	const map = createServerMap('stable2', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(25, 33, 5, 4);
+	map.spawnArea = rect(25, 33, 5, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
@@ -312,6 +312,7 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
 	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
 	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
+	add(entities.stableWallDoorArc(x, y));
 
 	let wall: ServerEntity;
 	if (medical) {

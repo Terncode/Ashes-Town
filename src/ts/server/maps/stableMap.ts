@@ -186,6 +186,8 @@ const addStableDoor = (x: number, y: number) => {
 	const wall = add(entities.stableWallDoor(x, y));
 	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
 	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
+	add(entities.stableWallDoorArc(x, y));
+
 	remove(bottom);
 	remove(bottomTransp);
 	remove(terminalOff);
@@ -271,6 +273,7 @@ addStableDoor(37.5, 35);
 
 	//stable door open
 	add(entities.stableWallDoor(27.5, 43));
+	add(entities.stableWallDoorArc(27.5, 43));
 	add(entities.stableDoorBottom(27.5, 42.5));
 	add(entities.terminalDoorOff(26.3125, 43));
 
@@ -405,11 +408,10 @@ addStableDoor(37.5, 35);
 	add(entities.neonStable1(30.5, 28));
 	add(entities.neonStable1(33.5, 28));
 	add(entities.neonStable1(36.5, 28));
-	add(entities.neonStable1(16, 36));
 	add(entities.neonStable1(24.5, 34));
 	add(entities.neonStable1(31.5, 35));
 	add(entities.neonStable1(34.5, 35));
-	add(entities.neonStable2(15.21875, 41));
+	add(entities.neonStable2(15.21875, 39));
 
 	add(entities.neonStable2(32.21875, 43.625));
 	add(entities.neonStable3(40.75, 39.25));
