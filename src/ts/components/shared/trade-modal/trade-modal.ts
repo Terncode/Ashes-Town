@@ -34,7 +34,7 @@ export class TradeModal implements OnInit, OnDestroy {
 	}
 
 	generateList() {
-		const nodes = element('div', 'trade-modal', createHtmlNodes('🍀 ', 2));
+		const nodes = element('div', 'trade-modal', createHtmlNodes(`${this.tradeItemsData.caps}🍀 `, 2));
 		removeAllNodes(this.capsText);
 		this.capsText.appendChild(nodes);
 

@@ -58,7 +58,7 @@ export class EventsTable {
 		return event.type === 'Mod-Suspicious';
 	}
 	get shouldShowActions()	{
-		return (this.events.length && (this.model.isSuperAdmin && this.events.find(e => e._id))) || this.events.find(e => e.type === 'Mod-Suspicious');
+		return (this.events.length || this.events.find(e => e.type === 'Mod-Suspicious'));
 	}
 	onAddChat(event: Event, account: Account | undefined) {
 		this.addChat.emit({ event, account });

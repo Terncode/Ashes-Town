@@ -8,7 +8,7 @@
 	white-space: nowrap;
 	color: white;
 	text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
-	max-width: 200px;
+	max-width: 250px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 
@@ -18,13 +18,15 @@
 }
 
 .pony-mod-age {
-	position: absolute;
-	left: -25px;
-	width: 20px;
 	text-align: center;
 	font-weight: bold;
 	color: $primary;
-	text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+	text-shadow:
+	-1px -1px 0 rgba(0, 0, 0, 0.15),
+	 1px -1px 0 rgba(0, 0, 0, 0.15),
+	 -1px 1px 0 rgba(0, 0, 0, 0.15),
+	  1px 1px 0 rgba(0, 0, 0, 0.15),
+	  0 0 5px rgba(0, 0, 0, 1);
 }
 
 .pony-mod-note-editor {
@@ -44,10 +46,10 @@
 	border: 1px solid #3c8c1d;
 }
 
-.pony-mod-muted-text { 
+.pony-mod-muted-text {
 	color: #3c8c1d;
 	text-shadow:
-	-1px -1px 0 rgba(0, 0, 0, 0.15),  
+	-1px -1px 0 rgba(0, 0, 0, 0.15),
 	 1px -1px 0 rgba(0, 0, 0, 0.15),
 	 -1px 1px 0 rgba(0, 0, 0, 0.15),
 	  1px 1px 0 rgba(0, 0, 0, 0.15),
@@ -75,20 +77,24 @@
 	&::-webkit-scrollbar {
 		height: 6px;
 	}
-  
+
   	&::-webkit-scrollbar-track {
-		background: transparent; 
+		background: transparent;
   	}
-   
+
   	&::-webkit-scrollbar-thumb {
-		background: #65d639; 
+		background: #65d639;
   	}
-  
+
   	&::-webkit-scrollbar-thumb:hover {
-		background: #6be03d; 
+		background: #6be03d;
 	  }
 	  scrollbar-color: #6be03d transparent;
 	  scrollbar-width: thin;
+}
+
+.text-strike {
+	text-decoration: line-through;
 }
 
 .clickable {

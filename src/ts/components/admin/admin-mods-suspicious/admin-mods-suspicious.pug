@@ -3,7 +3,8 @@ ng-template(#searchTooltip)
 		div: em search by:
 		div account:&lt;account_id&gt; #[em - account id]
 		div pony:&lt;pony_id&gt; #[em - pony id]
-
+		div server:&lt;server&gt; #[em - server]
+		
 ng-template(#duplicatesPopover)
 	div(*ngFor="let e of duplicateEntries")
 		| {{e}}

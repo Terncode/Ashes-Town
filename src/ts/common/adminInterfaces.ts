@@ -947,4 +947,5 @@ export interface IAdminServerActions {
 	setTimingEnabled(serverId: string, isEnabled: boolean): Promise<void>;
 	getWorldPerfStats(serverId: string): Promise<any>;
 	teleportTo(accountId: string, them: boolean): Promise<void>;
+	getServerTime(): Promise<{time: string, formatString: string }>;
 }

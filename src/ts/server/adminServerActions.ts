@@ -209,7 +209,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async kick(accountId: string, reason: string) {
 		await kickFromAllServers(accountId, reason);
-		this.auditLog('Kick', reason, accountId);
+		this.auditLog('Kick', `Reason: ${reason}`, accountId);
 	}
 	@Method({ promise: true })
 	async kickAll(serverId: string) {
@@ -269,10 +269,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async removeItem(endPoint: keyof EndPoints, id: string) {
-		if (hasRole(this.account, 'superadmin')) {
-			return await this.endPoints[endPoint].removeItem(id) as any;
-		}
-		return new Error('Missing permissions!');
+		return await this.endPoints[endPoint].removeItem(id) as any;
 	}
 	// events
 	@Method({ promise: true })
@@ -581,7 +578,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const setType = expiresIn ? 'Set' : 'Unset';
 		system(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
 		if (setType === 'Set') {
-			this.auditLog('Set alert', `message: ${message}\n expires: ${formatDuration(expiresIn)}`, accountId);
+			this.auditLog('Set alert', `message: ${message}\nexpires: ${formatDuration(expiresIn)}`, accountId);
 		} else {
 			this.auditLog('Clear alert', undefined, accountId);
 		}
@@ -708,6 +705,14 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async teleportTo(accountId: string, them: boolean) {
 		const adminAccountId = this.account._id.toString();
 		await forAllGameServers(server => server.api.teleportTo(adminAccountId, accountId, them));
+	}
+	@Method({ promise: true })
+	async getServerTime() {
+		const formatString = 'HH:mm:ss DD:MM:YY';
+		return {
+			time: moment().format(formatString),
+			formatString,
+		};
 	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;

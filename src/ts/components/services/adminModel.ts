@@ -51,7 +51,7 @@ interface AuditLog {
 
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
-
+	serverTime?: moment.Moment;
 	account?: AccountData;
 	counts: ItemCounts = {
 		accounts: 0,
@@ -271,7 +271,14 @@ export class AdminModel {
 			setTimeout(() => {
 				this.canSendNotifications = true;
 			}, SECOND * 5);
-	}
+
+			const checkDate = async  () => {
+				await this.setServerDate();
+				setTimeout(checkDate, MINUTE);
+			};
+			checkDate();
+
+		}
 	connectedToSocket() {
 		this.accounts.connected();
 		this.origins.connected();
@@ -499,6 +506,17 @@ export class AdminModel {
 	}
 	clearSessions(accountId: string) {
 		return this.checkError(this.server.clearSessions(accountId));
+	}
+	getServerTime() {
+		return this.checkError(this.server.getServerTime());
+	}
+	private async setServerDate() {
+		if (this.socket.isConnected) {
+			const date = await this.getServerTime();
+			if (date) {
+				this.serverTime = moment(date.time, date.formatString);
+			}
+		}
 	}
 	// events
 	removeEvent(eventId: string) {
