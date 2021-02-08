@@ -3,7 +3,7 @@ import { World } from './world';
 import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { getEntityType } from '../common/entities';
+import { getEntityType, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
@@ -13,7 +13,7 @@ import { sayTo, saySystem, sayToAll } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, sendAction, updateEntityState } from './entityUtils';
 import { updateAccountState } from './accountUtils';
 import { toInt, includes, hasFlag } from '../common/utils';
-import { holdItem } from './playerUtils';
+import { holdItem, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
@@ -799,4 +799,132 @@ export function cycleEntity(description: {
 		}
 	};
 	addedEntity.serverUpdate = serverUpdate;
+}
+
+function decreaseNegativeSafe(number: number, delta: number) {
+	if (number === 0)
+		return 0;
+	const result = number - delta;
+	return result < 0 ? 0 : result;
+}
+
+export function createStableDoor(x: number, y: number, medical: boolean, world: World, map: ServerMap) {
+	const DOOR_CLOSING_TIME = 1;
+	const DOOR_OPEN_TIME = 5; // also includes time of door being opened
+	const door = world.addEntity(entities.stableDoor(x, y), map);
+	const alarm = world.addEntity(entities.stableDoorAlarm(x, y), map);
+	const bottomTransp = world.addEntity(entities.stableDoorBottomTransp(x, y - 0.5), map);
+	let bottom: ServerEntity | undefined;
+	let collider: ServerEntity | undefined;
+	let terminal: ServerEntity | undefined;
+	let light: ServerEntity | undefined;
+	let light2: ServerEntity | undefined;
+	let closed = true;
+	let doorTimer = 0;
+
+	const wallEntity = medical ? entities.stableWallDoorMedical : entities.stableWallDoor;
+	const wall = world.addEntity(wallEntity(x, y), map);
+	wall.boopX = -1;
+
+	const kickTrigger = (_: ServerEntity, client: IClient) => {
+		world.kick(client, 'unstuck');
+	};
+
+	world.addEntity(entities.triggerStableDoorTall(x - 1.0625, y - 0.18), map).trigger = kickTrigger;
+	world.addEntity(entities.triggerStableDoor(x + 1.15, y - 0.15), map).trigger = kickTrigger;
+	world.addEntity(entities.triggerStableDoor(x - 2.15, y - 0.15), map).trigger = kickTrigger;
+
+	setEntityAnimation(door, stableDoorAnimation.Closed);
+	world.addEntity(entities.stableWallDoorArc(x, y), map);
+
+	const toggleLights = (on: boolean) => {
+		light && world.removeEntity(light, map);
+		light2 && world.removeEntity(light2, map);
+		light = light2 = undefined;
+		if (on) {
+			light = world.addEntity(entities.stableDoorLight(x - 1.1875, y - 1.25), map);
+			light2 = world.addEntity(entities.stableDoorLightRed(x + 1.25, y - 2.625), map);
+		}
+	};
+	const toggleTerminal = (on: boolean) => {
+		terminal && world.removeEntity(terminal, map);
+		const entity = on ? entities.terminalDoorOn : entities.terminalDoorOff;
+		terminal = world.addEntity(entity(x - 1.1875, y), map);
+	};
+
+	const toggleCollider = (on: boolean) => {
+		if (collider) {
+			world.removeEntity(collider, map);
+			collider = undefined;
+		}
+		if (on) {
+			collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
+			collider.trigger = (_, client) => {
+				const offset = 0.03;
+				if (client.pony.y < y + offset) {
+					teleportTo(client, client.pony.x, y - 0.2);
+				} else {
+					teleportTo(client, client.pony.x, y + 0.2);
+				}
+			};
+		}
+	};
+
+	const toggleDoorBottom = (on: boolean) => {
+		bottom && world.removeEntity(bottom, map);
+		bottom = undefined;
+		if (on) {
+			bottom = world.addEntity(entities.stableDoorBottom(bottomTransp.x, bottomTransp.y), map);
+		}
+	};
+	toggleTerminal(false);
+	toggleCollider(true);
+
+	const openDoor = () => {
+		if (!closed || doorTimer)
+			return;
+		toggleLights(true);
+		toggleTerminal(true);
+		toggleCollider(false);
+		toggleDoorBottom(true);
+		setEntityAnimation(door, stableDoorAnimation.Opening);
+		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+		doorTimer = DOOR_OPEN_TIME;
+		closed = false;
+	};
+
+	const closeDoor = () => {
+		if (closed || doorTimer)
+			return;
+		toggleTerminal(false);
+		setEntityAnimation(door, stableDoorAnimation.Closing);
+		doorTimer = DOOR_CLOSING_TIME;
+		closed = true;
+	};
+	const onFullyClosedDoor = () => {
+		setEntityAnimation(door, stableDoorAnimation.Closed);
+		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
+		toggleCollider(true);
+		toggleLights(false);
+		toggleDoorBottom(false);
+	};
+
+	wall.interact = wall.boop = () => {
+		if (closed && !doorTimer) {
+			openDoor();
+		}
+	};
+
+	door.serverUpdate = delta => {
+		if (doorTimer) {
+			doorTimer = decreaseNegativeSafe(doorTimer, delta);
+			if (!doorTimer) {
+				if (!closed) {
+					closeDoor();
+				} else {
+					onFullyClosedDoor();
+				}
+			}
+		}
+	};
 }
