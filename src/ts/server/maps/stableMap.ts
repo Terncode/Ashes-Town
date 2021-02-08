@@ -63,7 +63,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		const addOvermare = (x: number, y: number) => {
 			const entity = add(entities.npcOvermare(x, y) as NPC);
 			setEntityName(entity, 'Overmare');
-			entity.encryptedInfoSafe = encryptInfo('IA/08/SEymvxs8+4kL9JSEnsYwD/tQA7OztAVXWzwWqSk5LkKmPtqse2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUdESsGZRIIBCEFgrPBOAEhCChNXANH3MM3eDP/gz/4Azg=');
+			entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
 			entity.options = { npc : true };
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
 			add(entities.npcShadow(x, y));
@@ -94,7 +94,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			const entity = add(entities.npcOvermare(x, y) as NPC);
 			setEntityName(entity, 'Overmare');
 			if (isChristmas || isNewYears) {
-				entity.encryptedInfoSafe = encryptInfo('IA308/SEyWzxs9C3kMD/////AABAVXazwWqSkpLkKmTtqsi2SpeMJ48bIEIxAlYAJ+AAYABphcGiTxUEzRErBgDRDOCAQjhgFZmUnABwhBQeJgBoDzMu8wq7wK3cCt3ACsA=');
+				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiioBjoSk38AqBkK4IQWC2Nb8wOe+AHRjADoxgADoA=');
 			} else {
 				entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
 			}
@@ -354,7 +354,7 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallSingleNoCover(15.5, 36));
 	add(entities.stableWallSingleNoCover(22.5, 34));
 	add(entities.stableWallSingleNoCover(17.5, 34));
-	add(entities.stableWallSingleNoCover(21.5, 34));
+	add(entities.stableWallSingleNoCover(18.5, 34));
 	add(entities.stableWallSingleNoCover(16.5, 36));
 	add(entities.stableWallMiddleSideRight(17, 36));
 	add(entities.stableWallNoCover(24.5, 34));
@@ -386,8 +386,8 @@ addStableDoor(37.5, 35);
 	add(entities.posterSafeTall(24.96875, 43));
 	add(entities.posterholderSafe(24.96875, 43));
 
-	add(entities.posterHardworkTall(22, 34.041666666666664));
-	add(entities.posterholderwork(22, 34.041666666666664));
+	add(entities.posterHardworkTall(22.5, 34));
+	add(entities.posterholderwork(22.5, 34));
 	add(entities.trashbin2b(40.46875, 35.625));
 
 	const boxOfGuns = add(entities.boxGuns(33.25, 44.5));
@@ -402,12 +402,13 @@ addStableDoor(37.5, 35);
 	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
 		setEntityName(boxOfMisc, 'Box of items!');
 
-	add(entities.neonStable1(30.5, 28.125));
-	add(entities.neonStable1(33.5, 28.125));
-	add(entities.neonStable1(36.5, 28.125));
-	add(entities.neonStable1(16, 36.125));
-	add(entities.neonStable1(24.5, 34.125));
-	add(entities.neonStable1(33, 35));
+	add(entities.neonStable1(30.5, 28));
+	add(entities.neonStable1(33.5, 28));
+	add(entities.neonStable1(36.5, 28));
+	add(entities.neonStable1(16, 36));
+	add(entities.neonStable1(24.5, 34));
+	add(entities.neonStable1(31.5, 35));
+	add(entities.neonStable1(34.5, 35));
 	add(entities.neonStable2(15.21875, 41));
 
 	add(entities.neonStable2(32.21875, 43.625));
@@ -422,33 +423,28 @@ addStableDoor(37.5, 35);
 	add(entities.locker2metal(27.59375, 34.5));
 
 	add(entities.benchMetal2(24.46875, 34));
-	add(entities.benchMetal2(33.46875, 28));
+
 
 	add(entities.ventFanOn(39.5, 31.042));
-
-	add(entities.terminal1left(37.375, 28.25));
-	add(entities.terminal1left(37.375, 29.2917));
-	add(entities.table1metal(37.375, 28.25));
-	add(entities.table1metal(37.375, 29.25));
 
 	add(entities.trigger3x1(26, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
 
 	//signs
-	add(entities.stabletec(24.5, 34.083333333333336));
-	add(entities.stabletec(33.5, 28.083333333333332));
+	add(entities.stabletec(24.5, 34));
+	add(entities.stabletec(33.5, 28));
 
 	//neon lights
 
 	//elevator
-	add(entities.elevatorFloor(19.5, 31.75));
-	add(entities.elevatorTop(19.5, 33.6666666666667));
+	add(entities.elevatorFloor(20.5, 31.75));
+	add(entities.elevatorTop(20.5, 33.6666666666667));
 
 	//door
-	const stableElevator = add(entities.stableElevatorOpen(19.5, 34));
-	add(entities.stableElevatorShadow(18.96875, 33.875));
-	add(entities.elevatorlamp(19.5, 34));
+	const stableElevator = add(entities.stableElevatorOpen(20.5, 34));
+	add(entities.stableElevatorShadow(19.96875, 33.875));
+	add(entities.elevatorlamp(20.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
-	add(entities.triggerHouseDoor(19.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
+	add(entities.triggerHouseDoor(20.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 	//pipes
 	add(entities.pipe(17.4375, 34.125));
@@ -459,12 +455,29 @@ addStableDoor(37.5, 35);
 	//xmas pile
 	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
 		//setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
+//overmare room
+add(entities.overmareWorkplaceStatuette(33.4375, 30.375));
+add(entities.overmareWorkplace(33.4375, 30.375));
+add(entities.stellar1metal(29.875, 28.625));
+add(entities.extinguisher1wallmount (31.5, 28));
+add(entities.extinguisher1wallmountGlass (31.5, 28));
+
+add(entities.cabinetoffice1tall(36.21875, 28.209));
+add(entities.locker1metal(36.84375, 28.625));
+add(entities.locker2metal(37.46875, 28.625));
+add(entities.benchMetal(40.53125, 31.75));
+
+add(entities.table1metal(29.625, 29.625));
+add(entities.table1metal(29.625, 30.625));
+add(entities.terminal1right(29.625, 29.67));
+add(entities.terminal1right(29.625, 30.67));
 
 
-		add(entities.extinguisher1wallmount (16.4375, 36));
-		add(entities.extinguisher1wallmount (29.53125, 28));
-		add(entities.extinguisher1wallmountGlass (16.4375, 36));
-		add(entities.extinguisher1wallmountGlass (29.53125, 28));
+
+
+add(entities.extinguisher1wallmount (16.4375, 36));
+add(entities.extinguisher1wallmountGlass (16.4375, 36));
+
 
 
 	updateStableMapSeason(world, map, world.season, world.holiday);
@@ -479,8 +492,6 @@ addStableDoor(37.5, 35);
 	hvoid(38.125, 28.5, 3, false);
 	hvoid(27.875, 28.875, 6, false);
 	hvoid(41.125, 31.25, 18, false);
-
-	add(entities.stellar1metal(30.96875, 28.67));
 
 	add(entities.vending1(22.21875, 43.125));
 	add(entities.vendingGlass(22.21875, 43.125));

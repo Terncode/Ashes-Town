@@ -1521,7 +1521,7 @@ export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medic
 
 //export const medicalcabinet1 = doodad(n('medicalcabinet1'), sprites.cabinet_medical1, 26, 49, 0, mixColliderRect(-25, 0, 51, 12));
 
-export const cabinetoffice1tall = doodad(n('cabinetoffice1tall'), sprites.locker_cabinet1, 10, 44, 0, mixColliderRect(-9, 2, 19, 8));
+export const cabinetoffice1tall = doodad(n('cabinetoffice1tall'), sprites.locker_cabinet1, 10, 44, 0, mixColliderRect(-9, 2, 19, 10));
 
 export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 9, 0, mixColliderRect(-18, 4, 37, 23));
 export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
@@ -2395,7 +2395,7 @@ export const gift3 = doodad(n('gift-3'), sprites.gift_2, giftOffsetX, giftOffset
 // confetti gun
 
 const confettiInteractive = mixInteract(-9, -15, 18, 20, 1.5);
-const confettiPickable = mixPickable(25, 41);
+const confettiPickable = mixPickable(26, 41);
 
 export const confettiGun = doodad(n('confetti-gun-1'), sprites.gun_confetti, 3, 0, 0,
 	confettiInteractive,
@@ -3659,7 +3659,7 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 7, 68, 0,
 
 //stable decals
 
-export const stabletec = decalOffset(n('stabletec'), sprites.stabletec, 39, 57);
+export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 55, mixOrder(1));
 
 //ashesxmas
 export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(2));
@@ -3764,7 +3764,7 @@ export const stableWallHalfLeftMedical = doodad(n('stableWallHalfLeftMedical'), 
 export const stableWallHalfRightMedical = doodad(n('stableWallHalfRightMedical'), sprites.stable_wallhalfright, 16, 72, 2,
 	mixColliderRounded(-12, 0, 32, 0, 0, true), mixOrder(1));
 export const stableWallMiddleCenterBottomMedical = doodad(n('stableWallMiddleCenterBottomMedical'), sprites.stable_wallmiddlecenterbottom, 0, 72, 2, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2));
-export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stable_walldoor, 48, 72, 1,
+export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stable_walldoormedical, 48, 72, 0,
 	mixColliders(
 		collider(-36, 0, 10, 0, true),
 		collider(33, 0, 10, 0, true),
@@ -4070,49 +4070,49 @@ export const intercom = doodad(n('intercom'), sprites.intercom, 6, 38, 0,
 
 //posters
 export const posterPeace = doodad(n('poster-peace'), sprites.poster_peace, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterPeaceTall = doodad(n('poster-peace-tall'), sprites.poster_peace, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterHardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 14, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterHardworkTall = doodad(n('poster-hardwork-tall'), sprites.poster_hardwork, 14, 61, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterPinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterPinkieTall = doodad(n('poster-pinkie-Tall'), sprites.poster_pinkie, 18, 63, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterSafe = doodad(n('poster-safe'), sprites.poster_safe, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterSafeTall = doodad(n('poster-safe-Tall'), sprites.poster_safe, 18, 63, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterTwilight = doodad(n('poster-twilight'), sprites.poster_twilight, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterTwilightTall = doodad(n('poster-twilight-Tall'), sprites.poster_twilight, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictory = doodad(n('poster-victory'), sprites.poster_victory, 0, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictoryTall = doodad(n('poster-victory-tall'), sprites.poster_victory, 18, 55, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictory2 = doodad(n('poster-victory2'), sprites.poster_victory2, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictory2Tall = doodad(n('poster-victory2-Tall'), sprites.poster_victory2, 18, 65, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterWoodenboard = doodad(n('poster-woodenboard'), sprites.poster_woodenboard, 18, 0, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterWoodenboardTall = doodad(n('poster-woodenboard-Tall'), sprites.poster_woodenboard, 18, 55, 0,
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
@@ -4123,13 +4123,13 @@ export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-S
 	mixCover(-22, -57, 0, 0));
 
 export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 68, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(1), mixLight(0xffffff20, 0, 40, 109, 107));
+	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
 
 export const posterholderSafe = doodad(n('posterholderSafe'), sprites.misc3_posterholder, 22, 68, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 65), mixOrder(1), mixLight(0xffffff20, 0, 40, 109, 107));
+	mixLightSprite(sprites.posterholder, WHITE, 5, 65), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
 
 export const posterholderwork = doodad(n('posterholderwork'), sprites.misc3_posterholderwork, 18, 66, 0,
-	mixLightSprite(sprites.posterholderwork, WHITE, 4, 61), mixOrder(1), mixLight(0xffffff20, 0, 40, 101, 105));
+	mixLightSprite(sprites.posterholderwork, WHITE, 4, 61), mixOrder(2), mixLight(0xffffff20, 0, 40, 101, 105));
 
 //medical items
 export const syringered = collectable(n('syringe-red'), sprites.syringe_red, 0, mixPickable(29, 43));
@@ -7385,8 +7385,8 @@ export const neonRusty3off = registerMix(n('neonRusty3off'),
 	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(1));
 
 export const neonStable1 = registerMix(n('neonStable1'),
-	mixDraw(sprites.neon_stable1, 14, 70),
-	mixLightSprite(sprites.rusty1_light, WHITE, 14, 70),
+	mixDraw(sprites.neon_stable1, 14, 67),
+	mixLightSprite(sprites.rusty1_light, WHITE, 14, 67),
 	mixLight(WHITE, 0, -25, 500, 500), mixOrder(2));
 export const neonStable2 = registerMix(n('neonStable2'),
 	mixDraw(sprites.neon_stable2, 3, 81),
@@ -7397,6 +7397,8 @@ export const neonStable3 = registerMix(n('neonStable3'),
 	mixLightSprite(sprites.rusty3_light, WHITE, 2, 80),
 	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
 
+export const overmareWorkplace = doodad(n('overmareWorkplace'), sprites.overmaretable, 40, 60, 0, mixColliderRounded(-50, -65, 104, 68, 2));
+export const overmareWorkplaceStatuette = doodad(n('overmareWorkplaceStatuette'), sprites.worstpony, 31, 45, 0, mixInteract(-30, -45, 10, 15, 2), mixOrder(1));
 // =================================================================================
 // Leave this code always at the bottom of this file
 
