@@ -259,6 +259,7 @@ export const triggerStableDoorTall = registerMix(n('trigger-stable-door-tall'),
 export const triggerStableDoorTall2 = registerMix(n('trigger-stable-door-tall2'),
 	mixTrigger(-3, -12, 6, 12, true));
 
+//TODO: remove triggerStableDoorDoor1
 export const triggerStableDoorDoor1 = registerMix(n('triggerStableDoorDoor1'),
 	mixTrigger(-31, -4, 67, 3, true), mixFlags(EntityFlags.StaticY));
 export const triggerStableDoorDoor2 = registerMix(n('triggerStableDoorDoor2'),
@@ -4904,7 +4905,7 @@ export const collider105x3nofly = registerMix(n('collider-105x3nofly'), mixColli
 export const collider105x1 = registerMix(n('collider-105x1'), mixColliderRect(0, 0, 1.5 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider105x2 = registerMix(n('collider-105x2'), mixColliderRect(0, 0, 1.5 * tileWidth, 2 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider105x3 = registerMix(n('collider-105x3'), mixColliderRect(0, 0, 1.5 * tileWidth, 3 * tileHeight, false, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY));
-export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, -1, 2 * tileWidth, 7, true, true), mixFlags(EntityFlags.StaticY));
+export const colliderStableDoor = registerMix(n('collider-stable-door'), mixColliderRect(0, -1, 2 * tileWidth, 7, true, true), mixFlags(EntityFlags.StaticY), mixTrigger(0, -1, 2 * tileWidth, 7, true));
 export const collider1x1nofly = registerMix(n('collider-1x1nofly'), mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider2x1nofly = registerMix(n('collider-2x1nofly'), mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider1x2nofly = registerMix(n('collider-1x2nofly'), mixColliderRect(0, 0, 1 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY));

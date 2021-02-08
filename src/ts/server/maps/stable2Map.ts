@@ -2,11 +2,11 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
+import { stableDoorAnimation } from '../../common/entities';
 import { createHoverVoid, give } from '../controllerUtils';
 import { teleportTo, holdItem } from '../playerUtils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
@@ -299,117 +299,14 @@ export function createStable2Map(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-//stable door
-const addStableDoor = (x: number, y: number, medical: boolean) => {
-	const door = add(entities.stableDoor(x, y));
-	const collider = add(entities.colliderStableDoor(x - 0.875, y - 0.125));
-	const light = add(entities.stableDoorLight(x - 1.1875, y - 1.25));
-	const light2 = add(entities.stableDoorLightRed(x + 1.25, y - 2.625));
-	const terminalOn = add(entities.terminalDoorOn(x - 1.1875, y));
-	const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y));
-	const alarm = add(entities.stableDoorAlarm(x, y));
-	const bottom = add(entities.stableDoorBottom(x, y - 0.5));
-	const bottomTransp = add(entities.stableDoorBottomTransp(x, y - 0.5));
-	const triggermove1 = add(entities.triggerStableDoorDoor1(x, y));
-	const triggermove2 = add(entities.triggerStableDoorDoor2(x, y));
-	add(entities.stableWallDoorArc(x, y));
-
-	let wall: ServerEntity;
-	if (medical) {
-		wall = add(entities.stableWallDoorMedical(x, y));
-	} else {
-		wall = add(entities.stableWallDoor(x, y));
-	}
-
-	remove(bottom);
-	remove(bottomTransp);
-	remove(terminalOff);
-	remove(terminalOn);
-
-	add(entities.triggerStableDoorTall(x - 1.0625, y - 0.18)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x + 1.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.triggerStableDoor(x - 2.15, y - 0.15)).trigger = (_, client) => world.kick(client, 'unstuck');
-
-	let boopDelay = 5;
-	let closeDelay = 3;
-	let lightDelay = 0;
-	let closed = true;
-
-	wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
-	wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
-	wall.boop = () => {
-		if (closed && boopDelay < 0) {
-			setEntityAnimation(door, stableDoorAnimation.Opening);
-			remove(collider);
-			remove(triggermove1);
-			remove(triggermove2);
-			add(terminalOn);
-			remove(terminalOff);
-			add(light);
-			add(light2);
-			add(bottom);
-			remove(bottomTransp);
-			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
-			lightDelay = 4;
-			closeDelay = 3;
-			closed = false;
-			boopDelay = 5;
-		}
-	};
-	wall.interact = () => {
-		if (closed && boopDelay < 0) {
-			setEntityAnimation(door, stableDoorAnimation.Opening);
-			remove(collider);
-			remove(triggermove1);
-			remove(triggermove2);
-			add(terminalOn);
-			remove(terminalOff);
-			add(light);
-			add(light2);
-			add(bottom);
-			remove(bottomTransp);
-			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
-			lightDelay = 4;
-			closeDelay = 3;
-			closed = false;
-			boopDelay = 5;
-		}
-	};
-
-	door.serverUpdate = delta => {
-		closeDelay -= delta;
-		boopDelay -= delta;
-		lightDelay -= delta;
-
-		if (!closed && closeDelay < 0) {
-			closed = true;
-			add(collider);
-			add(triggermove1).trigger = (_, client) => teleportTo(client, x, y - 0.35);
-			add(triggermove2).trigger = (_, client) => teleportTo(client, x, y + 0.25);
-			setEntityAnimation(door, stableDoorAnimation.Closing);
-			closeDelay = 5;
-		}
-		if (lightDelay < 0) {
-			remove(light);
-			remove(light2);
-			remove(bottom);
-			add(bottomTransp);
-			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
-			add(terminalOff);
-			remove(terminalOn);
-			setEntityAnimation(door, stableDoorAnimation.Closed);
-			lightDelay = Infinity;
-		}
-	};
-};
-	addStableDoor(32.5, 22, false);
-	addStableDoor(39.5, 22, false);
-	addStableDoor(8.5, 38, true);
-	addStableDoor(27.5, 38, false);
-	addStableDoor(38.5, 38, false);
-	addStableDoor(47.5, 38, false);
-	addStableDoor(39.5, 16, false);
-	addStableDoor(49.5, 17, false);
+	createStableDoor(32.5, 22, false, world, map);
+	createStableDoor(39.5, 22, false, world, map);
+	createStableDoor(8.5, 38, true, world, map);
+	createStableDoor(27.5, 38, false, world, map);
+	createStableDoor(38.5, 38, false, world, map);
+	createStableDoor(47.5, 38, false, world, map);
+	createStableDoor(39.5, 16, false, world, map);
+	createStableDoor(49.5, 17, false, world, map);
 
 	add(entities.collider3x1nofly(26.03125, 9.125));
 
@@ -424,7 +321,7 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
 		remove(terminalOn);
 		remove(light);
-
+		add(entities.stableWallDoorArc(x, y));
 		let boopDelay = 5;
 		let activated = false;
 
@@ -493,16 +390,6 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.stableKittyDoor2(29.65625, 37.7916666666667));
 
 	add(entities.stableWallArc(15.5, 22));
-
-	//doorbotoms
-	add(entities.stableDoorBottom(32.5, 21.5));
-	add(entities.stableDoorBottom(39.5, 21.5));
-	add(entities.stableDoorBottom(39.5, 15.5));
-	add(entities.stableDoorBottom(49.5, 16.5));
-	add(entities.stableDoorBottom(8.5, 37.5));
-	add(entities.stableDoorBottom(27.5, 37.5));
-	add(entities.stableDoorBottom(38.5, 37.5));
-	add(entities.stableDoorBottom(47.5, 37.5));
 
 	//corridor benches
 	add(entities.benchMetal2(48.9375, 32));
