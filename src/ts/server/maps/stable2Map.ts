@@ -1000,6 +1000,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSingle(30.5, 22));
 	add(entities.stableWall(36.5, 22));
 
+	add(entities.stableWall(41.5, 38));
+
 	add(entities.stableWallMedical(4.5, 38));
 	add(entities.stableWallSingleMedical(6.5, 38));
 	add(entities.stableWallSingle(25.5, 38));
@@ -1007,6 +1009,27 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWall(31.5, 38));
 	add(entities.stableWallSingle(33.5, 38));
+
+	add(entities.stableWindowLeft(7, 22));
+	add(entities.stableWindow1(8, 22));
+	add(entities.stableWindow2(9, 22));
+	add(entities.stableWindow1(10, 22));
+	add(entities.stableWindow1(11, 22));
+	add(entities.stableWindowRight(12, 22));
+	add(entities.stableWindowLeft(18, 22));
+	add(entities.stableWindow2(19, 22));
+	add(entities.stableWindow1(20, 22));
+	add(entities.stableWindow2(21, 22));
+	add(entities.stableWindow1(22, 22));
+	add(entities.stableWindowRight(23, 22));
+
+	add(entities.stableWindowLeft(34, 38));
+	add(entities.stableWindow1(35, 38));
+	add(entities.stableWindowRight(36, 38));
+
+	add(entities.stableWindowLeft(43, 38));
+	add(entities.stableWindow2(44, 38));
+	add(entities.stableWindowRight(45, 38));
 
 
 	placeInColumn(3, 4, 46, 1, entities.stableWallSideShort, world, map);
