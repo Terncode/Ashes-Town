@@ -670,12 +670,11 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	//add(entities.crate1B(50.65625, 16.583333333333332));
 
 	//lockers
-	add(entities.locker1metal(21.625, 38.5));
-	add(entities.locker1metal(22.28125, 38.5));
-	add(entities.locker1metal(22.9375, 38.5));
-	add(entities.locker1metal(23.59375, 38.5));
-	add(entities.locker2metal(24.25, 38.5));
-	add(entities.locker2metal(24.90625, 38.5));
+	add(entities.locker2metal(22.34375, 38.5));
+	add(entities.locker2metal(23, 38.5));
+	add(entities.locker1metal(23.65625, 38.5));
+	add(entities.locker1metal(24.3125, 38.5));
+	add(entities.locker2metal(24.96875, 38.5));
 
 	add(entities.locker2metal(32.03125, 38.5));
 	add(entities.locker1metal(32.6875, 38.5));
@@ -775,14 +774,16 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.extinguisher1wallmount(12.5, 10)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(6.5, 10)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(35.53125, 32)).interact = give(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmount(46.5, 22)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmountGlass(6.5, 22));
 	add(entities.extinguisher1wallmountGlass(37.5625, 16));
 	add(entities.extinguisher1wallmountGlass(12.5, 10));
 	add(entities.extinguisher1wallmountGlass(6.5, 10));
 	add(entities.extinguisher1wallmountGlass(35.53125, 32));
+	add(entities.extinguisher1wallmountGlass(46.5, 22));
 
 	//intercoms
-	add(entities.intercom(46.5, 22));
+	add(entities.intercom(42.5, 22));
 	add(entities.intercom(22.5, 10));
 	add(entities.intercom(41.5, 38));
 	add(entities.intercom(50.5, 38));
@@ -819,7 +820,7 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.pipe(34.3125, 10));
 	add(entities.pipe(29.34375, 32));
 	add(entities.pipe(3.4375, 32));
-	add(entities.pipe(25.5625, 38));
+	add(entities.pipe(21.5, 38));
 
 	add(entities.stableWorkbench(31.125, 11));
 
@@ -837,19 +838,19 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.cage2newtop(30.75, 15.6666666666667));
 
 	//lights
+	add(entities.neonStable1(46.5, 22));
 	add(entities.neonStable1(6.5, 10));
 	add(entities.neonStable1(16.5, 38));
-	add(entities.neonStable1(27.5, 38));
+	add(entities.neonStable1(29.5, 38));
 	add(entities.neonStable1(36.5, 22));
-	add(entities.neonStable1(38.5, 38));
+	add(entities.neonStable1(35.5, 38));
+	add(entities.neonStable1(44.5, 38));
 
-	add(entities.neonStable1(24.5, 38));
-	add(entities.neonStable1(24.5, 38));
+	add(entities.neonStable1(25.5, 38));
 
 	add(entities.neonStable2(21.21875, 43));
 	add(entities.neonStable3(33.75, 43));
 
-	add(entities.neonStable1(47.5, 38));
 	add(entities.neonStable1(48.5625, 10));
 	add(entities.neonStable1(6.5, 22));
 	add(entities.neonStable1(5.5, 38));
@@ -918,8 +919,8 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.posterholderSafe(38, 32));
 
 	//signs
-	add(entities.stabletec(19.5, 10.041666666666666));
-	add(entities.stabletec(36, 22.041666666666666));
+	add(entities.stabletec(19.5, 10));
+	add(entities.stabletec(36.5, 22));
 
 
 	//trash bin
