@@ -1078,8 +1078,7 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 	add(entities.stableWall(22.5, 38));
 	add(entities.stableWallSingle(24.5, 38));
 
-	add(entities.stableWindowBig(10, 22));
-	add(entities.stableWindowBig(21, 22));
+
 
 	add(entities.stableWallSingle(3.5, 10));
 	add(entities.stableWall(11.5, 10));
@@ -1121,9 +1120,7 @@ const addStableDoor = (x: number, y: number, medical: boolean) => {
 
 	add(entities.stableWall(31.5, 38));
 	add(entities.stableWallSingle(33.5, 38));
-	add(entities.stableWindow(35.5, 38));
-	add(entities.stableWall(41.5, 38));
-	add(entities.stableWindow(44.5, 38));
+
 
 	placeInColumn(3, 4, 46, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(52, 10, 40, 1, entities.stableWallSideShort, world, map);

@@ -2877,13 +2877,17 @@ export const terminalButtons = registerMix(n('terminalButtons'),
 
 // NPC
 
-export const npcOvermare = doodad(n('overmare'), sprites.npc_overmare, 20, 47, 0,
-	mixFlags(EntityFlags.Interactive),
+export const npcOvermare = doodad(n('overmare'), sprites.npc_overmare, 40, 27, 0, mixColliderRounded(-52, -2, 106, 49, 6));
+
+export const npcOvermareInteract = registerMix(n('npcOvermareInteract'),
+	mixFlags(EntityFlags.Interactive),  mixInteract(-17, -44, 35, 44),
 	base => {
-		base.interactRange = 10,
+		//base.interactRange = 10,
 		base.chatY = -1.7;
 		base.chatX = -0.3;
-	}, mixOrder(1));
+	});
+
+export const overmareWorkplaceStatuette = registerMix(n('overmareWorkplaceStatuette'), mixInteract(-5, 0, 10, 15, 2));
 
 export const enum OvermareAnimation {
 	Stand = 0,
@@ -2894,14 +2898,14 @@ const overmareStand = [0];
 const overmareBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
 
 export const npcOvermareBlink = registerMix(n('overmareBlink'),
-	mixAnimation(sprites.npc_overmare_blink, 39, -1, 35, {
+	mixAnimation(sprites.npc_overmare_blink, 39, 6, 15, {
 		repeat: false,
 		animations: [ overmareStand, overmareBlinking]
 	}),
-	mixOrder(2));
+	mixOrder(1));
 
-export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const npcOvermareChristmasHat = doodad(n('npcOvermareChristmasHat'), sprites.christmas_overmarechristmashat, 16, 53, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 9, 47, 0, mixFlags(EntityFlags.StaticY));
+export const npcOvermareChristmasHat = doodad(n('npcOvermareChristmasHat'), sprites.christmas_overmarechristmashat, 9, 47, 0, mixFlags(EntityFlags.StaticY));
 
 export const enum TraderAnimation {
 	Stand = 0,
@@ -3653,13 +3657,13 @@ export const caveCover = registerMix(n('cave-cover'),
 
 //pipe
 
-export const pipe = doodad(n('pipe'), sprites.pipe, 7, 68, 0,
-	mixColliderRounded(-5, 1, 10, 5, 4),
+export const pipe = doodad(n('pipe'), sprites.pipe, 7, 65, 0,
+	mixColliderRounded(-5, 4, 10, 5, 4),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 //stable decals
 
-export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 52, 0, mixOrder(1));
+export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 53, 0, mixOrder(1));
 
 //ashesxmas
 export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(2));
@@ -3757,7 +3761,7 @@ export const stableWallMedical = doodad(n('stableWallMedical'), sprites.stable_w
 	mixCover(-48, -72, 0, 0),
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-	export const stableWallHalfMedical = doodad(n('stableWallHalfMedical'), sprites.stable_wallhalf, 48, 18, 2,
+export const stableWallHalfMedical = doodad(n('stableWallHalfMedical'), sprites.stable_wallhalf, 48, 18, 2,
 	mixColliderRounded(-48, 0, 96, 0, 0, true));
 export const stableWallHalfLeftMedical = doodad(n('stableWallHalfLeftMedical'), sprites.stable_wallhalfleft, 16, 72, 2,
 	mixColliderRounded(-16, 0, 32, 0, 0, true), mixOrder(1));
@@ -3833,22 +3837,18 @@ export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.st
 	mixColliderRect(-36, 0, 72, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const stableWindow = doodad(n('stable-window'), sprites.stable_window, 48, 72, 0,
-	mixCover(-48, -72, 0, 0),
-	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+
+const stableWindowCover =  mixCover(0, -72, 0, 0);
+const stableWindowCol =  mixColliderRect(0, 0, 32, 0, true);
+const stableWindowFlag =  mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough);
+export const stableWindowLeft = doodad(n('stableWindowLeft'), sprites.stable_window_left, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag);
+export const stableWindowRight = doodad(n('stableWindowRight'), sprites.stable_window_right, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag);
+export const stableWindow1 = doodad(n('stableWindow1'), sprites.stable_window1, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag);
+export const stableWindow2 = doodad(n('stableWindow2'), sprites.stable_window2, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag);
 
 export const halo_stableWindowBlood = doodad(n('halo-stable-window-blood'), sprites.halloween_window, 48, 72, 0,
 	mixCover(-48, -72, 0, 0),
 	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
-export const stableWindowBig = doodad(n('stable-window-big'), sprites.stable_window_big, 96, 72, 0,
-	mixCover(-96, -72, 0, 0),
-	mixColliders(
-		collider(-96, 0, 96, 0, true),
-		collider(0, 0, 96, 0, true),
-	),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableWallSecurity = doodad(n('stable-wall-security'), sprites.stable_wall, 48, 72, 1,
@@ -7389,8 +7389,8 @@ export const neonRusty3off = registerMix(n('neonRusty3off'),
 	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(1));
 
 export const neonStable1 = registerMix(n('neonStable1'),
-	mixDraw(sprites.neon_stable1, 14, 67),
-	mixLightSprite(sprites.rusty1_light, WHITE, 14, 67),
+	mixDraw(sprites.neon_stable1, 14, 68),
+	mixLightSprite(sprites.rusty1_light, WHITE, 14, 68),
 	mixLight(WHITE, 0, -25, 500, 500), mixOrder(2));
 export const neonStable2 = registerMix(n('neonStable2'),
 	mixDraw(sprites.neon_stable2, 3, 81),
@@ -7400,9 +7400,6 @@ export const neonStable3 = registerMix(n('neonStable3'),
 	mixDraw(sprites.neon_stable3, 2, 81),
 	mixLightSprite(sprites.rusty3_light, WHITE, 2, 80),
 	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
-
-export const overmareWorkplace = doodad(n('overmareWorkplace'), sprites.overmaretable, 40, 60, 0, mixColliderRounded(-50, -65, 104, 68, 2));
-export const overmareWorkplaceStatuette = doodad(n('overmareWorkplaceStatuette'), sprites.worstpony, 31, 45, 0, mixInteract(-30, -45, 10, 15, 2), mixOrder(1));
 // =================================================================================
 // Leave this code always at the bottom of this file
 

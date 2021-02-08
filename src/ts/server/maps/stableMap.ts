@@ -11,7 +11,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation, stableDoorAnimation, stableDoorAlarmAnimation } from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
-import { createHoverVoid } from '../controllerUtils';
+import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { teleportTo } from '../playerUtils';
 //import { holdItem } from '../playerUtils';
 
@@ -57,56 +57,28 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.bloodfloor3(29.4375, 28.2083));
 
 		add(entities.jackoOn(25.3125, 34.042));
-		add(entities.jackoStable1(31.15625, 28.67));
+		add(entities.jackoStable1(30.15625, 28.67));
+	}
 
-		//Overmare
 		const addOvermare = (x: number, y: number) => {
-			const entity = add(entities.npcOvermare(x, y) as NPC);
-			setEntityName(entity, 'Overmare');
-			entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
-			entity.options = { npc : true };
-			const entityBlink = add(entities.npcOvermareBlink(x, y));
-			add(entities.npcShadow(x, y));
-			let blinkDelay = 5;
-			const dialogues = createRandomDialogue({...overmareDialogueFullHalloween, entity});
-
-			entity.boopX = 0.25;
-
-			entity.serverUpdate = delta => {
-				blinkDelay -= delta;
-
-				const said = dialogues.update(delta);
-				if (said) {
-					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-				}
-
-				if (blinkDelay < 0) {
-					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
-					blinkDelay = random(4, 6, true);
-				}
-			};
-		};
-		addOvermare(30.125, 31);
-		add(entities.npcOvermareHalloweenHat(30.125, 31));
-	} else {
-		//Overmare
-		const addOvermare = (x: number, y: number) => {
-			const entity = add(entities.npcOvermare(x, y) as NPC);
+			add(entities.npcOvermare(x, y));
+			const entity = add(entities.npcOvermareInteract(x, y + 0.625) as NPC);
 			setEntityName(entity, 'Overmare');
 			if (isChristmas || isNewYears) {
-				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiioBjoSk38AqBkK4IQWC2Nb8wOe+AHRjADoxgADoA=');
+				add(entities.npcOvermareChristmasHat(x, y));
+				entity.encryptedInfoSafe = encryptInfo('IBP08/SEymvxs8+4kL/8/PzkAC9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYRwwBTGMX5OAB4RRUBCVLWj+AVBCmcEILBrnv+YIRjIEJzkCE5yACEg=');
+			} else if (isHalloween) {
+				add(entities.npcOvermareHalloweenHat(x, y));
+				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
 			} else {
-				entity.encryptedInfoSafe = encryptInfo('DAv08/SEyWzxs9C3kMBAVXazwWqSkpLkKmTtqsi2SpeMJ482QIRiBVgCfgAYAHMXBol5UEzRE2GANEM4QEBcAKEQoKzwDQFd3VZhEzQRd0EXdAEU');
+				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiioBjoSk38AqBkK4IQWC2Nb8wOe+AHRjADoxgADoA=');
 			}
 			entity.options = { npc : true };
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
-			add(entities.npcShadow(x, y));
 
 			let blinkDelay = 5;
 
-			entity.boopX = 0.25;
-
-			const dialogues = createRandomDialogue(isChristmas ? {...overmareDialogueFullChristmas, entity} : {...overmareDialogueFull, entity});
+			const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity} : isChristmas ? {...overmareDialogueFullChristmas, entity} : {...overmareDialogueFull, entity});
 
 			entity.serverUpdate = delta => {
 				blinkDelay -= delta;
@@ -122,11 +94,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 				}
 			};
 		};
-		addOvermare(30.125, 31);
-		if (isChristmas || isNewYears) {
-			add(entities.npcOvermareChristmasHat(30.125, 31));
-		}
-	}
+		addOvermare(33.4375, 28.75);
+
 
 	if (isChristmas || isNewYears) {
 		const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
@@ -167,7 +136,7 @@ export function createStableMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor1', rect(19, 34.5, 1, 1));
+	map.spawns.set('stableFloor1', rect(20, 34.5, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
@@ -269,7 +238,7 @@ const addStableDoor = (x: number, y: number) => {
 		}
 	};
 };
-addStableDoor(37.5, 35);
+addStableDoor(38.5, 35);
 
 	//stable door open
 	add(entities.stableWallDoor(27.5, 43));
@@ -279,6 +248,7 @@ addStableDoor(37.5, 35);
 
 	//stable entrace stabledoor room vault
 
+	add(entities.terminalStableOnline(18.09375, 34));
 	add(entities.terminalStableOnline(29.09375, 43));
 
 	add(entities.benchMetal(21.5, 43.5));
@@ -368,8 +338,6 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallMiddleCenterBottom (28.875, 36.5));
 	add(entities.stableWallMiddleSideLeft(29, 35));
 	add(entities.stableWallMiddleSideRight(29, 34));
-	add(entities.stableWallSingle (39.5, 35));
-	add(entities.stableWindowBig (33, 35));
 	add(entities.stableWallSingle (40.5, 35));
 	add(entities.stableWallMiddleSideRight(41, 35));
 	add(entities.stableWallMiddleSideLeft(15, 43));
@@ -382,6 +350,7 @@ addStableDoor(37.5, 35);
 	add(entities.stableWallMiddleSideLeft(32, 45));
 	add(entities.stableWallHalfRight(40.5, 45));
 	add(entities.stableWallMiddleSideRight(41, 45));
+	
 
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
@@ -405,20 +374,15 @@ addStableDoor(37.5, 35);
 	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
 		setEntityName(boxOfMisc, 'Box of items!');
 
-	add(entities.neonStable1(30.5, 28));
-	add(entities.neonStable1(33.5, 28));
-	add(entities.neonStable1(36.5, 28));
 	add(entities.neonStable1(24.5, 34));
-	add(entities.neonStable1(31.5, 35));
-	add(entities.neonStable1(34.5, 35));
 	add(entities.neonStable2(15.21875, 39));
 
 	add(entities.neonStable2(32.21875, 43.625));
 	add(entities.neonStable3(40.75, 39.25));
 
-	add(entities.cctv1(39.28125, 35));
-	add(entities.cctvMoving(26.03125, 43.042));
-	add(entities.cctv2(15.34375, 36));
+	add(entities.cctv1(40.1875, 35));
+	add(entities.cctvMoving(26.03125, 43));
+	add(entities.cctv2(17.34375, 34));
 
 	add(entities.locker1metal(28.375, 34.5));
 	add(entities.locker1metal(26.84375, 34.5));
@@ -427,7 +391,7 @@ addStableDoor(37.5, 35);
 	add(entities.benchMetal2(24.46875, 34));
 
 
-	add(entities.ventFanOn(39.5, 31.042));
+	add(entities.ventFanOn(39.5, 31));
 
 	add(entities.trigger3x1(26, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
 
@@ -449,8 +413,8 @@ addStableDoor(37.5, 35);
 	add(entities.triggerHouseDoor(20.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
 	//pipes
-	add(entities.pipe(17.4375, 34.125));
-	add(entities.pipe(40.4375, 31.125));
+	add(entities.pipe(15.53125, 36));
+	add(entities.pipe(40.4375, 31));
 
 	//vending
 
@@ -458,15 +422,27 @@ addStableDoor(37.5, 35);
 	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
 		//setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
 //overmare room
-add(entities.overmareWorkplaceStatuette(33.4375, 30.375));
-add(entities.overmareWorkplace(33.4375, 30.375));
+add(entities.neonStable1(31.5, 35));
+add(entities.neonStable1(35.5, 35));
+add(entities.stableWindowLeft(30, 35));
+add(entities.stableWindow1(31, 35));
+add(entities.stableWindow2(32, 35));
+add(entities.stableWindow1(33, 35));
+add(entities.stableWindow1(34, 35));
+add(entities.stableWindow2(35, 35));
+add(entities.stableWindowRight(36, 35));
+
+add(entities.neonStable1(30.5, 28));
+add(entities.neonStable1(36.5, 28));
+
+add(createSignWithText(32.65625, 28.625, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 add(entities.stellar1metal(29.875, 28.625));
 add(entities.extinguisher1wallmount (31.5, 28));
 add(entities.extinguisher1wallmountGlass (31.5, 28));
 
-add(entities.cabinetoffice1tall(36.21875, 28.209));
-add(entities.locker1metal(36.84375, 28.625));
-add(entities.locker2metal(37.46875, 28.625));
+add(entities.cabinetoffice1tall(36.21875, 28.125));
+add(entities.locker1metal(36.84375, 28.542));
+add(entities.locker2metal(37.46875, 28.542));
 add(entities.benchMetal(40.53125, 31.75));
 
 add(entities.table1metal(29.625, 29.625));

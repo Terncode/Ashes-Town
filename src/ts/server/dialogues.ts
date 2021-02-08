@@ -67,9 +67,9 @@ const overmareDialogueHalloween: Dialogue[] = [
 	{ message: 'Have a happy Halloween!', type: MessageType.NPC },
 ];
 
-const overmareBoop: Dialogue[] = [
+/*const overmareBoop: Dialogue[] = [
 	{ message: '>c<', type: MessageType.Thinking }
-];
+];*/
 
 const bartenderDialogue: Dialogue[] = [
 	{ message: 'Welcome to the Chipped Hoof!', type: MessageType.NPC },
@@ -95,7 +95,7 @@ export const bartenderDialogueFull: DialogueDesc = {
 
 export const overmareDialogueFull: DialogueDesc = {
 	dialogs: overmareDialogue,
-	boop: overmareBoop,
+	//boop: overmareBoop,
 	minTime: 12,
 	maxTime: 16,
 };
