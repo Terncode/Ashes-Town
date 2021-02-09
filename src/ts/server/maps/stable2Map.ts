@@ -317,7 +317,7 @@ export function createStable2Map(world: World): ServerMap {
 		const terminalOn = add(entities.terminalDoorDenied(x - 1.1875, y));
 		const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y));
 		add(entities.stableDoorAlarm(x, y));
-		const wall = add(entities.stableWallDoor(x, y));
+		const wall = add(entities.stableWallDoorNoCover(x, y));
 		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
 		remove(terminalOn);
 		remove(light);
