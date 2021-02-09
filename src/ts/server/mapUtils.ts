@@ -897,6 +897,7 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 		if (closed || doorTimer)
 			return;
 		toggleTerminal(false);
+		toggleCollider(true);
 		setEntityAnimation(door, stableDoorAnimation.Closing);
 		doorTimer = DOOR_CLOSING_TIME;
 		closed = true;
@@ -904,7 +905,6 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 	const onFullyClosedDoor = () => {
 		setEntityAnimation(door, stableDoorAnimation.Closed);
 		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
-		toggleCollider(true);
 		toggleLights(false);
 		toggleDoorBottom(false);
 	};
