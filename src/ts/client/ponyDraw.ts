@@ -624,13 +624,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
 	}
 
-	// close legs front armor bottom back
-	if (draw(options, NoDraw.BackLeg)) {
-		drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
-	}
-
-
-
 	// chest accessory
 	if (isChestAccessoryInFront && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
@@ -642,6 +635,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
+	}
+
+	// close legs front armor bottom back
+	if (draw(options, NoDraw.BackLeg)) {
+		drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
 	// close legs back sleeves (2)
