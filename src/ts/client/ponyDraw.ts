@@ -604,6 +604,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
+	// close legs front extra
+	if (draw(options, NoDraw.FrontLeg)) {
+		drawSet(batch, at(sprites.frontLegExtraAccessories, frame.frontLeg), flipped ? info.frontLegExtraAccessoryRight : info.frontLegExtraAccessory, frontX, frontY, WHITE);
+	}
+
 	// close legs front armor top
 	if (draw(options, NoDraw.FrontLeg)) {
 		drawSet(batch, at(sprites.frontLegArmorAccessories, frame.frontLeg), flipped ? info.frontLegArmorAccessoryRight : info.frontLegArmorAccessory, frontX, frontY, WHITE);
@@ -624,10 +629,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
-	// close legs front extra
-	if (draw(options, NoDraw.FrontLeg)) {
-		drawSet(batch, at(sprites.frontLegExtraAccessories, frame.frontLeg), flipped ? info.frontLegExtraAccessoryRight : info.frontLegExtraAccessory, frontX, frontY, WHITE);
-	}
+
 
 	// chest accessory
 	if (isChestAccessoryInFront && draw(options, NoDraw.Front)) {
