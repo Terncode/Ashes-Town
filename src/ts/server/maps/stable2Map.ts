@@ -685,11 +685,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cctv1(20.21875, 38));
 	add(entities.cctvMoving(17.1875, 10));
 	add(entities.cctv2(3.3125, 22));
-	add(entities.cctvMoving(19.1875, 32));
+	add(entities.cctvMoving(19.15625, 32));
 	add(entities.cctv2(26.1875, 38));
-	add(entities.cctv2(37.34375, 16));
+	add(entities.cctv2(37.40625, 16));
 	add(entities.cctv1(43.75, 12));
-
 	add(entities.cctv2(45.40625, 17));
 	add(entities.cctv1(51.15625, 17));
 
@@ -909,7 +908,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.elevatorTop(41.50, 4));
 	add(entities.elevatorFloor(41.50, 1.75));
 	add(entities.elevatorlamp(41.50, 4));
-	add(entities.cctv1(39.25, 4));
+	add(entities.cctv1(39.21875, 4));
 	add(entities.pipe(27, 4));
 	add(entities.ventFanOff(31.50, 4));
 	add(entities.ventFanOff(34.50, 4));
