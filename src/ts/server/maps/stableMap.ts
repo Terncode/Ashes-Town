@@ -11,7 +11,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation} from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
-import { createHoverVoid, createSignWithText } from '../controllerUtils';
+import { createHoverVoid, createSignWithText, give } from '../controllerUtils';
 //import { teleportTo, holdItem } from '../playerUtils';
 
 import * as ctrl from '../controllers';
@@ -131,7 +131,7 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(24.75, 53, 2.15, 2);
+	map.spawnArea = rect(24.25, 52.75, 2.15, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
@@ -157,47 +157,27 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(31.5, 43.5));
 	add(entities.benchMetal(31.5, 46.5));
 
-	add(entities.erTopTop(24.53125, 48.92));
-	add(entities.erTopTop(27, 48.92));
-	add(entities.erDerp1 (21.125, 50.375));
-	add(entities.erDerp2 (31.78125, 50.375));
-	add(entities.erWallLeft(24.53125, 51.125));
-	add(entities.erWallRight(26.96875, 51.125));
-	add(entities.erStairs (24.6875, 48.875));
-	add(entities.erTop(21.125, 50.25));
-	add(entities.erTop(21.625, 50.25));
-	add(entities.erTop(22.125, 50.25));
-	add(entities.erTop(22.625, 50.25));
-	add(entities.erTop(23.125, 50.25));
-	add(entities.erTop(23.625, 50.25));
-	add(entities.erTop(24.125, 50.25));
-	add(entities.erTop(27.125, 50.25));
-	add(entities.erTop(27.625, 50.25));
-	add(entities.erTop(28.125, 50.25));
-	add(entities.erTop(28.625, 50.25));
-	add(entities.erTop(29.125, 50.25));
-	add(entities.erTop(29.625, 50.25));
-	add(entities.erTop(30.125, 50.25));
-	add(entities.erTop(30.625, 50.25));
-	add(entities.erTop(31.125, 50.25));
-	add(entities.erTop(31.625, 50.25));
-	add(entities.erWallMiddle(21.125, 51.125));
-	add(entities.erWallMiddle(21.625, 51.125));
-	add(entities.erWallMiddle(22.125, 51.125));
-	add(entities.erWallMiddle(22.625, 51.125));
-	add(entities.erWallMiddle(23.125, 51.125));
-	add(entities.erWallMiddle(23.625, 51.125));
-	add(entities.erWallMiddle(24.125, 51.125));
-	add(entities.erWallMiddle(27.125, 51.125));
-	add(entities.erWallMiddle(27.625, 51.125));
-	add(entities.erWallMiddle(28.125, 51.125));
-	add(entities.erWallMiddle(28.625, 51.125));
-	add(entities.erWallMiddle(29.125, 51.125));
-	add(entities.erWallMiddle(29.625, 51.125));
-	add(entities.erWallMiddle(30.125, 51.125));
-	add(entities.erWallMiddle(30.625, 51.125));
-	add(entities.erWallMiddle(31.125, 51.125));
-	add(entities.erWallMiddle(31.625, 51.125));
+	add(entities.erDerp1 (21.125, 50.46));
+	add(entities.erDerp2 (31.78125, 50.46));
+	add(entities.erWallLeft(23.53125, 49));
+	add(entities.erThingy(23.5625, 50.46));
+	add(entities.erWallRight(26.96875, 49));
+	add(entities.erStairs(23.6875, 48.875));
+	add(entities.erWallMiddle(21.125, 50.46));
+	add(entities.erWallMiddle(21.625, 50.46));
+	add(entities.erWallMiddle(22.125, 50.46));
+	add(entities.erWallMiddle(22.625, 50.46));
+	add(entities.erWallMiddle(23.125, 50.46));
+	add(entities.erWallMiddle(27.125, 50.46));
+	add(entities.erWallMiddle(27.625, 50.46));
+	add(entities.erWallMiddle(28.125, 50.46));
+	add(entities.erWallMiddle(28.625, 50.46));
+	add(entities.erWallMiddle(29.125, 50.46));
+	add(entities.erWallMiddle(29.625, 50.46));
+	add(entities.erWallMiddle(30.125, 50.46));
+	add(entities.erWallMiddle(30.625, 50.46));
+	add(entities.erWallMiddle(31.125, 50.46));
+	add(entities.erWallMiddle(31.625, 50.46));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
@@ -294,7 +274,7 @@ export function createStableMap(world: World): ServerMap {
 
 	add(entities.ventFanOn(39.5, 31));
 
-	add(entities.trigger3x1(26, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
+	add(entities.trigger3x1(25.34375, 55)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
 
 	//signs
 	add(entities.stabletec(24.5, 34));
@@ -338,7 +318,7 @@ add(entities.neonStable1(36.5, 28));
 
 add(createSignWithText(32.65625, 28.625, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 add(entities.stellar1metal(29.875, 28.625));
-add(entities.extinguisher1wallmount (31.5, 28));
+add(entities.extinguisher1wallmount (31.5, 28)).interact = give(entities.extinguisher1held.type);
 add(entities.extinguisher1wallmountGlass (31.5, 28));
 
 add(entities.cabinetoffice1tall(36.21875, 28.125));
@@ -354,7 +334,7 @@ add(entities.terminal1right(29.625, 30.67));
 
 
 
-add(entities.extinguisher1wallmount (16.4375, 36));
+add(entities.extinguisher1wallmount (16.4375, 36)).interact = give(entities.extinguisher1held.type);
 add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 

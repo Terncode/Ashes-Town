@@ -1158,7 +1158,7 @@ export const guns = [
 //Explosive weapons
 
 export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0,
-	mixPickable(21, 42));
+	mixPickable(21, 43));
 
 export const grenade = doodad(n('grenade2'), sprites.wepexp_grenade2, 3, 3, 0,
 	mixPickable(24, 41));
@@ -1190,15 +1190,15 @@ export const spear = collectable(n('spear'), sprites.wepmel_spear, 0, mixPickabl
 
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
 	mixPickable(25, 41),
-	mixLightSprite(sprites.light_nukasign, 0xff401dff, 33, 14),
-	mixLight(0xef0000fa, 27, 4, 130, 150));
+	mixLightSprite(sprites.light_nukasign, 0xff401dff, 35, 16),
+	mixLight(0xef0000fa, 27, 9, 130, 150));
 
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
 	mixPickable(25, 41),
-	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 33, 14),
-	mixLight(0xa65b98ff, 27, 4, 100, 120));
+	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 35, 16),
+	mixLight(0xa65b98ff, 27, 9, 100, 120));
 
-export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0, mixPickable(26, 41));
+export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0, mixPickable(26, 42));
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0, mixPickable(27, 41));
 export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0, mixPickable(23, 42));
 export const machetev2 = doodad(n('machetev2'), sprites.wepmel_machetev2, 13, 1, 0, mixPickable(24, 42));
@@ -3889,21 +3889,15 @@ export const terminalDoorOff = doodad(n('terminal-door-off'),
 	sprites.terminal_door_off, 9, 38, 0, mixOrder(3));
 
 //entranceroom entrance room vault
-export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entranceroom_middle, 0, 22),
-	mixColliderRect(0, -23, 16, 25, true, true));
+export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entranceroom_middle, 0, 24), mixColliderRect(0, -7, 16, 29, true, true));
+export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 24), mixColliderRect(-12, -2, 35, 59, true, true));
+export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 24), mixColliderRect(-19, -2, 35, 59, true, true));
+export const erThingy = registerMix(n('erThingy'), mixDraw(sprites.entranceroom_thingy, 0, 24, 0), mixOrder(1));
 
-export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 53),
-	mixColliderRect(-12, -54, 28, 56, true, true));
-
-export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 53),
-	mixColliderRect(-11, -54, 28, 56, true, true));
-
-export const erTop = registerMix(n('erTop'), mixDraw(sprites.entranceroom_top, 0, 21, 0));
-export const erDerp1 = registerMix(n('erDerp1'), mixDraw(sprites.entranceroom_derp, 0, 25, 0));
-export const erDerp2 = registerMix(n('erDerp2'), mixDraw(sprites.entranceroom_derp2, 0, 25, 0));
+export const erDerp1 = registerMix(n('erDerp1'), mixDraw(sprites.entranceroom_derp, 0, 25, 0), mixOrder(1));
+export const erDerp2 = registerMix(n('erDerp2'), mixDraw(sprites.entranceroom_derp2, 0, 25, 0), mixOrder(1));
 export const erStairs = registerMix(n('erStairs'), mixDraw(sprites.entranceroom_stairs, 0, -1, 0));
-export const erTopTop = registerMix(n('erTopTop'), mixDraw(sprites.entranceroom_toptop, 0, 24, 0),
-	mixColliderRect(-12, -9, 28, 11, true, true));
+
 
 export const erPanel = registerMix(n('erPanel'), mixDraw(sprites.entranceroom_table, 12, 28, 0),
 	mixColliderRounded(-18, 2, 38, 8, 5, true));
