@@ -1347,8 +1347,8 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
 	map.spawns.set('cave', rect(76, 29.5, 2, 1));
 	map.spawns.set('house', rect(131, 16.5, 2, 0.75));
-	map.spawns.set('mischouseinterior2exit', rect(146.5, 140, 2, 1));
-	map.spawns.set('mischouseinterior3exit', rect(87, 145, 1, 1));
+	map.spawns.set('mischouseinterior2exit', rect(146.75, 140, 1, 1));
+	map.spawns.set('mischouseinterior3exit', rect(87, 144, 1, 1));
 	map.spawns.set('shelter', rect(155.25, 89, 2, 1));
 
 	map.spawns.set('lake', rect(134, 72, 2, 1));
@@ -1373,7 +1373,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('saloon', rect(37.5, 71, 2.75, 1));
 	map.spawns.set('guardpost', rect(94, 5, 1, 1));
 	map.spawns.set('tents', rect(119, 95, 2, 1));
-	map.spawns.set('river', rect(87, 146, 1, 1));
+	map.spawns.set('river', rect(90, 146, 1, 1));
 	map.spawns.set('grip', rect(94, 42, 1, 1));
 
 	map.spawns.set('manhole1', rect(51.25, 30.5, 2, 1.25));
@@ -5297,6 +5297,12 @@ mmWallRight(124.5625, 22.25);
 		presenceTime: () => SECOND * 1.75,
 		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
 	});
+	//tpfixes
+	add(entities.trigger3x1(132, 16.375));
+	add(entities.trigger15x1(87.375, 144));
+	add(entities.trigger15x1(147.125, 140));
+	add(entities.trigger3x1(77, 29.5));
+	add(entities.trigger3x2(38.875, 70.125));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

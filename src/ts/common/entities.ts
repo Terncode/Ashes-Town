@@ -229,6 +229,16 @@ export const trigger1x1 = registerMix(n('trigger-1x1'),
 export const trigger3x1 = registerMix(n('trigger-3x1'),
 	mixTrigger(-48, 0, 96, 24, true));
 
+	
+export const trigger3x2 = registerMix(n('trigger-3x2'),
+	mixTrigger(-48, 0, 96, 48, true));
+
+export const trigger15x1 = registerMix(n('trigger-15x1'),
+	mixTrigger(-24, 0, 56, 24, true));
+
+export const trigger2x1 = registerMix(n('trigger-2x1'),
+	mixTrigger(-32, 0, 64, 24, true));
+
 export const trigger2x2 = registerMix(n('trigger-2x2'),
 	mixTrigger(-32, -24, 64, 48, true));
 
