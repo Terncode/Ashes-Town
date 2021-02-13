@@ -4310,7 +4310,7 @@ export const alcohol = [
 //mainmap
 //houses
 export const mmWallLeft = registerMix(n('mmWallLeft'), mixDraw(sprites.mainmapHouses_wallleft, 0, 49, 0), mixColliderRounded(0, -48, 33, 50, 0, true));
-export const mmWallRight = registerMix(n('mmWallRight'), mixDraw(sprites.mainmapHouses_wallright, 0, 49, 0), mixColliderRounded(-2, -48, 15, 50, 0, true));
+export const mmWallRight = registerMix(n('mmWallRight'), mixDraw(sprites.mainmapHouses_wallright, 0, 49, 0), mixColliderRounded(-2, -48, 22, 50, 0, true));
 export const mmWallDoorway = registerMix(n('mmWallDoorway'), mixDraw(sprites.mainmapHouses_walldoor, 0, 49, 0), mixColliderRounded(6, -10, 54, 12, 0, true));
 export const mmWallMiddle1 = registerMix(n('mmWallMiddle1'), mixDraw(sprites.mainmapHouses_wallmiddle1, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
 export const mmWallMiddle2 = registerMix(n('mmWallMiddle2'), mixDraw(sprites.mainmapHouses_wallmiddle2, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
@@ -5629,7 +5629,7 @@ mixDrawSeasonal({
 }));
 
 export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
-	mixColliderRect(-8, -3, 34, 14));
+	mixColliderRounded(-8, -1, 34, 14, 4));
 
 export const lamppostLeft = doodad(n('lamppostLeft'), sprites.lamppost_left, 0, 111, 0);
 export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 0, 111, 0);

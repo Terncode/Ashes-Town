@@ -2333,12 +2333,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mrebox(50.28125, 17.959)).interact = give(entities.mre1.type);
 	add(entities.mreboxTall(50.28125, 17.959)).interact = give(entities.mre1.type);
 	add(entities.mreboxTall2(50.28125, 17.959)).interact = give(entities.mre1.type);
-	addWoodenFence(39, 22, 7, false, true, true);
+	addWoodenFence(39, 24, 5, false, false, true);
 	addWoodenFence(39, 29, 11, true);
 	addWoodenFence(50, 26, 4, false, false, true);
 	addWoodenFence(50, 26, 3, true);
 	addWoodenFence(56, 26, 3, true);
-	addWoodenFence(59, 16, 10, false, true, true);
+	addWoodenFence(59, 17, 9, false, false, true);
 	add(entities.tradePost(53, 26));
 	add(entities.tradePostShadow(53.125, 25.75));
 	add(entities.dogHouse(56.75, 18.875));
@@ -3756,11 +3756,11 @@ mmWallDoorway(x + 2.78125, y);
 		add(entities.collider3x3nofly(128.71875, 12));
 		add(entities.collider3x3nofly(131.3125, 12));
 
-		add(entities.collider1x1nofly(128, 11));
-		add(entities.collider3x1nofly(129, 11));
-		add(entities.collider3x1nofly(132, 11));
-		add(entities.collider1x3nofly(127.6875, 11));
-		add(entities.collider1x3nofly(134.3125, 11));
+		add(entities.collider1x1nofly(128, 11.125));
+		add(entities.collider3x1nofly(129, 11.125));
+		add(entities.collider3x1nofly(132, 11.125));
+		add(entities.collider1x3nofly(127.6875, 11.125));
+		add(entities.collider1x3nofly(134.3125, 11.125));
 
 		lockTile(map, x, y);
 		lockTile(map, x + 1, y);
