@@ -35,9 +35,9 @@ interface PageOptions {
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
 		return fs.readdirSync(path.join(dir, sub))
-			.filter(file => /\.(js|css|png)$/.test(file))
+			.filter(file => /\.(js|css|png|gif)$/.test(file))
 			.map(file => ({
-				name: file.replace(/-[a-f0-9]{10}\.(js|css|png)$/, '.$1'),
+				name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
 				path: path.join(dir, sub, file),
 				url: `${urlBase}/${sub}/${file}`,
 			}));
@@ -78,7 +78,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 	const template = compileFile(pathTo('views', 'index.pug'));
 	const inlineStyle = fs.readFileSync(getRevPath('style-inline.css'), 'utf8');
-	const loadingImage = fs.readFileSync(getRevPath('logo-gray.png'));
+	const loadingImage = fs.readFileSync(getRevPath('loading.gif'));
 	const oauthProviders = providers.map(toOAuthProvider);
 
 	function encodeSocketOptions(options: ClientOptions | undefined): string {
@@ -102,7 +102,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			discordLink: config.discordLink,
 			email: config.contactEmail,
 			logo: `${config.host}${getRevImageURL('logo-120.png')}`,
-			loadingImage: `data:image/png;base64,${loadingImage.toString('base64')}`,
+			loadingImage: `data:image/gif;base64,${loadingImage.toString('base64')}`,
 			version,
 			description,
 			base,
