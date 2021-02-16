@@ -963,8 +963,39 @@ export const neonOff3 = registerMix(n('neonOff3'),
 export const neonOff2 = registerMix(n('neonOff2'),
 	mixDraw(sprites.neon_off3, 30, 78));
 
-export const neonSewers = registerMix(n('neonSewers'), mixDraw(sprites.neon_1, 14, 58), mixLightSprite(sprites.light_neon_1, WHITE, 13, 57), mixNeonLight, mixOrder(1));
-export const neonSewersOff = registerMix(n('neonSewersOff'), mixDraw(sprites.neon_off, 14, 58), mixOrder(1));
+export const neonRusty1 = registerMix(n('neonRusty1'),
+	mixDraw(sprites.neon_rusty1, 10, 63),
+	mixLightSprite(sprites.rusty1_light, 0xc3a85aff, 10, 63),
+	mixLight(0xc3a85aff, -3, -25, 500, 500), mixOrder(2));
+export const neonRusty2 = registerMix(n('neonRusty2'),
+	mixDraw(sprites.neon_rusty2, 3, 81),
+	mixLightSprite(sprites.rusty2_light, 0xc3a85aff, 3, 81),
+	mixLight(0xc3a85aff, -42, 0, 300, 500), mixOrder(2));
+export const neonRusty3 = registerMix(n('neonRusty3'),
+	mixDraw(sprites.neon_rusty3, 2, 81),
+	mixLightSprite(sprites.rusty3_light, 0xc3a85aff, 2, 81),
+	mixLight(0xc3a85aff, 37, 0, 300, 500), mixOrder(2));
+
+export const neonRusty1off = registerMix(n('neonRusty1off'),
+	mixDraw(sprites.neon_rusty1, 10, 63), mixOrder(2));
+export const neonRusty2off = registerMix(n('neonRusty2off'),
+	mixDraw(sprites.neon_rusty2, -2, 81), mixOrder(2));
+export const neonRusty3off = registerMix(n('neonRusty3off'),
+	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(2));
+
+export const neonStable1 = registerMix(n('neonStable1'),
+	mixDraw(sprites.neon_stable1, 14, 68),
+	mixLightSprite(sprites.rusty1_light, WHITE, 14, 68),
+	mixLight(WHITE, 0, -25, 500, 500), mixOrder(2));
+export const neonStable2 = registerMix(n('neonStable2'),
+	mixDraw(sprites.neon_stable2, 3, 81),
+	mixLightSprite(sprites.rusty2_light, WHITE, 3, 80),
+	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
+export const neonStable3 = registerMix(n('neonStable3'),
+	mixDraw(sprites.neon_stable3, 2, 81),
+	mixLightSprite(sprites.rusty3_light, WHITE, 2, 80),
+	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
+
 
 const eggInteractive = mixInteract(-6, -6, 13, 13, 1.5);
 
@@ -2310,11 +2341,11 @@ export const skeleton1Right = doodad(n('skeleton1Right'), sprites.skull_skeleton
 	mixColliderRounded(0, -2, 52, 8, 5));
 
 //blood
-export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0, mixOrder(1));
-export const bloodwall2 = doodad(n('blood-wall-2'), sprites.bloodwall_2, 0, 43, 0, mixOrder(1));
-export const bloodwall3 = doodad(n('blood-wall-3'), sprites.bloodwall_3, 0, 18, 0, mixOrder(1));
-export const bloodwall4 = doodad(n('blood-wall-4'), sprites.bloodwall_4, 0, 12, 0, mixOrder(1));
-export const bloodwall5 = doodad(n('blood-wall-5'), sprites.bloodwall_5, 0, 30, 0, mixOrder(1));
+export const bloodwall1 = doodad(n('blood-wall-1'), sprites.bloodwall_1, 0, 5, 0, mixOrder(2));
+export const bloodwall2 = doodad(n('blood-wall-2'), sprites.bloodwall_2, 0, 43, 0, mixOrder(2));
+export const bloodwall3 = doodad(n('blood-wall-3'), sprites.bloodwall_3, 0, 18, 0, mixOrder(2));
+export const bloodwall4 = doodad(n('blood-wall-4'), sprites.bloodwall_4, 0, 12, 0, mixOrder(2));
+export const bloodwall5 = doodad(n('blood-wall-5'), sprites.bloodwall_5, 0, 30, 0, mixOrder(2));
 
 export const bloodfloor1 = doodad(n('blood-floor-1'), sprites.bloodfloor_1, 0, -1, 0);
 export const bloodfloor2 = doodad(n('blood-floor-2'), sprites.bloodfloor_2, 0, -1, 0);
@@ -4378,39 +4409,50 @@ export const mmPillar3 = doodad(n('mmPillar3'), sprites.mainmapHouses_pillar3, 4
 
 //sewers
 
-export const sewersWall1 = doodad(n('sewersWall1'), sprites.sewers_wall1, 48, 66, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
+export const sewersWall1 = doodad(n('sewersWall1'), sprites.sewers_wall1, 0, 72, 0,
+	mixColliderRect(0, -4, 32, 6,  true),
+	mixFlags(EntityFlags.StaticY));
+export const sewersWall3 = doodad(n('sewersWall3'), sprites.sewers_wall3, 0, 72, 0,
+	mixColliderRect(0, -4, 96, 6, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersWall2 = doodad(n('sewersWall2'), sprites.sewers_wall2, 48, 66, 0,
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
+export const sewersWallCracks1 = doodad(n('sewersWallCracks1'), sprites.sewers_wallcracks1, -57, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallCracks2 = doodad(n('sewersWallCracks2'), sprites.sewers_wallcracks2, -56, 41, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallCracks3 = doodad(n('sewersWallCracks3'), sprites.sewers_wallcracks3, -44, 67, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallCracks4 = doodad(n('sewersWallCracks4'), sprites.sewers_wallcracks4, -32, 27, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallCracks5 = doodad(n('sewersWallCracks5'), sprites.sewers_wallcracks5, -81, 36, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallCracks6 = doodad(n('sewersWallCracks6'), sprites.sewers_wallcracks6, -3, 34, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+
+export const sewersWallBrick1 = doodad(n('sewersWallBrick1'), sprites.sewers_wallbrick1, -11, 12, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallBrick2 = doodad(n('sewersWallBrick2'), sprites.sewers_wallbrick2, -61, 60, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallBrick3 = doodad(n('sewersWallBrick3'), sprites.sewers_wallbrick3, -55, 25, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallBrick4 = doodad(n('sewersWallBrick4'), sprites.sewers_wallbrick4, -12, 55, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+
+
+export const sewersSide = doodad(n('sewersSide'), sprites.sewers_topside1, 0, 108, 0, mixColliderRect(-6, -108, 18, 26));
+export const sewersSideNoCol = doodad(n('sewersSideNoCol'), sprites.sewers_topside1, 0, 108, 0);
+
+export const sewersTop1 = doodad(n('sewersTop1'), sprites.sewers_toptop1, 0, 78, 0, mixColliderRect(0, -76, 32, 6));
+export const sewersTop3 = doodad(n('sewersTop3'), sprites.sewers_toptop3, 0, 78, 0, mixColliderRect(0, -76, 96, 6));
+
+export const sewersSideTopLower = doodad(n('sewersSideTopLower'), sprites.sewers_toptop3, 9, 54, 0, mixFlags(EntityFlags.StaticY));
+
+export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 6, 84, 0,
+	mixColliderRounded(-12, -80, 18, 82, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersSide = doodad(n('sewersSide'), sprites.sewers_topside, 3, 90, 0,
-	mixColliderRounded(-3, -81, 5, 20, 0, true),
+export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 0, 84, 0,
+	mixColliderRounded(-6, -80, 18, 82, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-	export const sewersSideNoCol = doodad(n('sewersSideNoCol'), sprites.sewers_topside, 3, 90, 0, mixFlags(EntityFlags.StaticY));
-
-export const sewersSideTop = doodad(n('sewersSideTop'), sprites.sewers_topside2, 9, 66, 0,
-	//mixColliderRounded(-3, -57, 6, 18, 0, true),
+	export const sewersWallCornerRight2 = doodad(n('sewersWallCornerRight2'), sprites.sewers_wallcornerright, 0, 84, 0,
+	mixColliderRounded(-6, -70, 18, 70, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersSideTopLower = doodad(n('sewersSideTopLower'), sprites.sewers_topside2, 9, 54, 0, mixFlags(EntityFlags.StaticY));
+export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladder, 13, 58, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const sewersLadder4 = doodad(n('sewersLadder4'), sprites.sewersyellow_ladder, 13, 22, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 
-export const sewersWallCornerLeft = doodad(n('sewersWallCornerLeft'), sprites.sewers_wallcornerleft, 48, 66, 0,
-	mixColliderRounded(-48, -66, 6, 66, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const sewersWallCornerRight = doodad(n('sewersWallCornerRight'), sprites.sewers_wallcornerright, 50, 66, 0,
-	mixColliderRounded(-41, -66, 6, 66, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladder, 13, 54, 0, mixFlags(EntityFlags.StaticY));
-export const sewersLadder4 = doodad(n('sewersLadder4'), sprites.sewersyellow_ladder, 13, 13, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-
-export const sewersWallArc = doodad(n('sewersWallArc'), sprites.sewers_arc, 16, 49, 0, mixOrder(1));
-export const sewersWallArcShadow = registerMix(n('sewersWallArcShadow'), mixDrawShadow(sprites.sewers_arcshadow, 15, 48, 0), mixOrder(2));
+export const sewersWallArc = doodad(n('sewersWallArc'), sprites.sewersother_arc, 16, 58, 0, mixOrder(2));
 
 export const sewerSign = doodad(n('sewerSign'), sprites.sewersyellow_sign, 9, 32, 0, mixOrder(1));
 
@@ -4423,12 +4465,10 @@ export const sewerDrenagefloorRight = doodad(n('sewerDrenagefloorRight'), sprite
 
 //sewers tops
 
-export const sewersCorner1 = doodad(n('sewersCorner1'), sprites.sewers_corner1, 6, 66, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersCorner2 = doodad(n('sewersCorner2'), sprites.sewers_corner2, 6, 66, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersCorner1a = doodad(n('sewersCorner1a'), sprites.sewers_corner1, 6, 72, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersCorner2a = doodad(n('sewersCorner2a'), sprites.sewers_corner2, 6, 72, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersCorner3 = doodad(n('sewersCorner3'), sprites.sewers_corner3, 6, 66, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersCorner4 = doodad(n('sewersCorner4'), sprites.sewers_corner4, 6, 66, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersCorner1 = doodad(n('sewersCorner1'), sprites.sewers_corner4, 0, 96, 0, mixOrder(1), mixFlags(EntityFlags.StaticY), mixColliderRect(-6, -94, 18, 8));
+export const sewersCorner2 = doodad(n('sewersCorner2'), sprites.sewers_corner3, 12, 96, 0, mixOrder(1), mixFlags(EntityFlags.StaticY), mixColliderRect(-12, -94, 18, 8));
+export const sewersCorner3 = doodad(n('sewersCorner3'), sprites.sewers_corner2, 0, 84, 0, mixOrder(1), mixFlags(EntityFlags.StaticY), mixColliderRect(-6, -80, 18, 10));
+export const sewersCorner4 = doodad(n('sewersCorner4'), sprites.sewers_corner1, 12, 84, 0, mixOrder(1), mixFlags(EntityFlags.StaticY), mixColliderRect(-12, -80, 18, 10));
 
 export const sewersCornerT1 = doodad(n('sewersCornerT1'), sprites.sewers_cornerT1, 6, 66, 0, mixFlags(EntityFlags.StaticY));
 export const sewersCornerT2 = doodad(n('sewersCornerT2'), sprites.sewers_cornerT2, 6, 66, 0, mixFlags(EntityFlags.StaticY));
@@ -4438,14 +4478,14 @@ export const sewersCornerTcenter = doodad(n('sewersCornerTcenter'), sprites.sewe
 
 //sewers borders
 
-export const sewersBorder1 = doodad(n('sewersBorder1'), sprites.sewers_border1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorder2 = doodad(n('sewersBorder2'), sprites.sewers_border2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorder3 = doodad(n('sewersBorder3'), sprites.sewers_border3, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorder4 = doodad(n('sewersBorder4'), sprites.sewers_border4, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorder5 = doodad(n('sewersBorder5'), sprites.sewers_border5, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorder6 = doodad(n('sewersBorder6'), sprites.sewers_border6, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorderHorizontal1 = doodad(n('sewersBorderHorizontal1'), sprites.sewers_borderhorizontal1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersBorderHorizontal2 = doodad(n('sewersBorderHorizontal2'), sprites.sewers_borderhorizontal2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder1 = doodad(n('sewersBorder1'), sprites.sewersother_border1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder2 = doodad(n('sewersBorder2'), sprites.sewersother_border2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder3 = doodad(n('sewersBorder3'), sprites.sewersother_border3, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder4 = doodad(n('sewersBorder4'), sprites.sewersother_border4, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder5 = doodad(n('sewersBorder5'), sprites.sewersother_border5, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorder6 = doodad(n('sewersBorder6'), sprites.sewersother_border6, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorderHorizontal1 = doodad(n('sewersBorderHorizontal1'), sprites.sewersother_borderhorizontal1, 0, 0, 0, mixFlags(EntityFlags.StaticY));
+export const sewersBorderHorizontal2 = doodad(n('sewersBorderHorizontal2'), sprites.sewersother_borderhorizontal2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
 
 //sewers pipes
 export const sewerPipeTL = doodad(n('sewerPipeTL'), sprites.sewerspipe_topleft, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
@@ -4515,18 +4555,29 @@ export const sewerUnderwall2 = doodad(n('sewerUnderwall2'), sprites. sewers_unde
 export const sewerUnderwall3 = doodad(n('sewerUnderwall3'), sprites. sewers_underwallRight, 32, 0, 0,
 	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
 
-export const sewerUnderwallSmall1 = doodad(n('sewerUnderwallSmall1'), sprites. sewers_underwallsmall1, 0, -8, 0, mixColliderRect(-19, 5, 32, 40, false), mixFlags(EntityFlags.StaticY));
-export const sewerUnderwallSmall2 = doodad(n('sewerUnderwallSmall2'), sprites. sewers_underwallsmall2, 0, -8, 0, mixColliderRect(-1, 5, 25, 40, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const sewerUnderwallSmall3 = doodad(n('sewerUnderwallSmall3'), sprites. sewers_underwallsmall3, 0, -8, 0, mixFlags(EntityFlags.StaticY));
-export const sewerUnderwallSmall1Col = doodad(n('sewerUnderwallSmall1Col'), sprites. sewers_underwallsmall1, 0, -8, 0, mixColliderRect(-1, 5, 25, 40), mixFlags(EntityFlags.StaticY));
+export const sewerUnderwallSmall1A = doodad(n('sewerUnderwallSmall1A'), sprites. sewers_underwallsmall1, 0, -24, 0, mixColliderRect(0, 22, 32, 36, false), mixFlags(EntityFlags.StaticY));
+export const sewerUnderwallSmall1B = doodad(n('sewerUnderwallSmall1B'), sprites. sewers_underwallsmall1, 0, -23, 0, mixColliderRect(0, 20, 32, 36, false), mixFlags(EntityFlags.StaticY));
+
+
+export const sewerUnderwallSmall2A = doodad(n('sewerUnderwallSmall2A'), sprites. sewers_underwallsmall2, 0, -24, 0, mixColliderRect(0, 22, 32, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewerUnderwallSmall2B = doodad(n('sewerUnderwallSmall2B'), sprites. sewers_underwallsmall2, 0, -23, 0, mixColliderRect(0, 20, 32, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+export const sewerUnderwallLeftA = doodad(n('sewerUnderwallLeftA'), sprites. sewers_underwallsmallleftlong, 0, -24, 0, mixColliderRect(-10, 22, 42, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewerUnderwallLeftB = doodad(n('sewerUnderwallLeftB'), sprites. sewers_underwallsmallleft, 6, -23, 0, mixColliderRect(-12, 20, 20, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewerUnderwallRightA = doodad(n('sewerUnderwallRightA'), sprites. sewers_underwallsmallrightlong, 0, -24, 0, mixColliderRect(0, 22, 42, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewerUnderwallRightB = doodad(n('sewerUnderwallRightB'), sprites. sewers_underwallsmallright, 0, -23, 0, mixColliderRect(0, 20, 32, 36, false), mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const sewerUnderwall1NoCollider = doodad(n('sewerUnderwall1NoCollider'), sprites. sewers_underwallLeft, 32, 0, 0, mixFlags(EntityFlags.StaticY));
 export const sewerUnderwall2NoCollider = doodad(n('sewerUnderwall2NoCollider'), sprites. sewers_underwallMid, 32, 0, 0, mixFlags(EntityFlags.StaticY));
 export const sewerUnderwall3NoCollider = doodad(n('sewerUnderwall3NoCollider'), sprites. sewers_underwallRight, 32, 0, 0, mixFlags(EntityFlags.StaticY));
-export const sewersWallLower = doodad(n('sewersWallLower'), sprites.sewers_walllower, 32, 0, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-36, -2, 73, 24));
-export const sewersWallLowerBorder = doodad(n('sewersWallLowerBorder'), sprites.sewers_walllowerborder, 0, 48, 0, mixFlags(EntityFlags.StaticY));
-export const sewersWallLower2 = doodad(n('sewersWallLower2'), sprites.sewers_walllower, 32, 48, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-33, -20, 65, 24));
-export const sewersLowerShadow2 = doodad(n('sewersLowerShadow2'), sprites.sewersother_wallShadow, 32, 52, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersWallLower = doodad(n('sewersWallLower'), sprites.sewerswalllower_walllower, 0, 0, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-4, -2, 73, 24, false));
+
+export const sewersWallLower2 = doodad(n('sewersWallLower2'), sprites.sewerswalllower_walllower, 0, 42, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-12, 0, 88, 10));
+export const sewersWallLowerLeft = doodad(n('sewersWallLowerLeft'), sprites.sewerswalllower_walllowerleft, 6, 42, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-12, -38, 12, 35));
+export const sewersWallLowerRight = doodad(n('sewersWallLowerRight'), sprites.sewerswalllower_walllowerright, 0, 42, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(0, -38, 12, 35));
+
+export const sewersWallLower3 = doodad(n('sewersWallLower3'), sprites.sewerswalllower_walllower, 0, 0, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-4, -2, 73, 52, false));
+
 export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprites.sewersbridge_1, 32, 0, 0,
 	mixColliders(
 		collider(-36, 0, 73, 7, false),
@@ -4545,31 +4596,24 @@ export const sewersBridgeHorizontalSmall = doodad(n('sewersBridgeHorizontalSmall
 export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 32, 0, 0,
 	mixColliders(
 		collider(-50, 0, 16, 67, false),
-		collider(6, 0, 16, 67, false),
+		collider(8, 0, 16, 67, false),
 	),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), sprites.sewersbridge_2shorter, 32, 0, 0,
 	mixColliders(
 		collider(-50, 0, 16, 30, false),
-		collider(6, 0, 16, 30, false),
+		collider(8, 0, 16, 30, false),
 	),
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
-export const sewersLowerShadow = doodad(n('sewersLowerShadow'), sprites.sewersother_wallShadow, 32, 4, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const sewersVoid = registerMix(n('sewersVoid'),
-	mixDraw(sprites.tile_none, 0, 90),
-	mixFlags(EntityFlags.StaticY));
+export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.tile_none, 0, 90), mixFlags(EntityFlags.StaticY));
 
-export const sewersVoidThin = registerMix(n('sewersVoidThin'),
-	mixDraw(sprites.sewersother_voidthin, 0, 72),
-	mixFlags(EntityFlags.StaticY));
-
-export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewers_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
-export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewers_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
-export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewers_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
-export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewers_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
+export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
+export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewersother_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
+export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersother_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
 export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash2, 17, 0, 0);
@@ -4896,6 +4940,7 @@ export const collider05nofly = registerMix(n('collider-05nofly'), mixColliderRec
 export const collider05wide = registerMix(n('collider-05wide'), mixColliderRect(0, 0, 1 * tileWidth, 0.5 * tileHeight, false, true), mixFlags(EntityFlags.StaticY));
 export const collider3x05 = registerMix(n('collider-3x05'), mixColliderRect(0, 0, 3 * tileWidth, 0.5 * tileHeight, false, true), mixFlags(EntityFlags.StaticY));
 export const collider3x075 = registerMix(n('collider-3x075'), mixColliderRect(0, 0, 3 * tileWidth, 0.75 * tileHeight, false, true), mixFlags(EntityFlags.StaticY));
+export const collider3xThin = registerMix(n('collider3xThin'), mixColliderRect(0, 0, 3 * tileWidth, 8, false, true), mixFlags(EntityFlags.StaticY));
 export const collider1x1 = registerMix('collider-1x1', mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 1 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider2x1 = registerMix('collider-2x1', mixColliderRect(0, 0, 2 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 2 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider3x1 = registerMix('collider-3x1', mixColliderRect(0, 0, 3 * tileWidth, 1 * tileHeight, false, true), mixBounds(0, 0, 3 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
@@ -5926,18 +5971,18 @@ export const trashbin2b = doodad(n('trashsbin2b'), sprites.misc1_trashbin2, 9, 3
 	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 17, 20, 1));
 
 	//graffiti
-export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 44, 0, mixOrder(1));
-export const graffitiA2 = doodad(n('graffitiA2'), sprites.graffiti_counting, 0, 34, 0, mixOrder(1));
-export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, -12, 0, mixOrder(2));
-export const graffitiA4 = doodad(n('graffitiA4'), sprites.graffiti_bringiton, 0, 58, 0, mixOrder(1));
-export const graffitiA5 = doodad(n('graffitiA5'), sprites.graffiti_peacesign, 14, 36, 0, mixOrder(1));
-export const graffitiA6 = doodad(n('graffitiA6'), sprites.graffiti_slavery, 0, 40, 0, mixOrder(1));
-export const graffitiA7 = doodad(n('graffitiA7'), sprites.graffiti_hero, 0, 23, 0, mixOrder(1));
-export const graffitiA8 = doodad(n('graffitiA8'), sprites.graffiti_33, 14, 44, 0, mixOrder(1));
-export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51, 101, 0, mixOrder(1));
-export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(1));
-export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(1));
-export const graffitiToys = doodad(n('graffitiToys'), sprites.graffiti_toys, 5, 19, 0, mixOrder(1));
+export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 44, 0, mixOrder(5));
+export const graffitiA2 = doodad(n('graffitiA2'), sprites.graffiti_counting, 0, 34, 0, mixOrder(5));
+export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, -12, 0, mixOrder(5));
+export const graffitiA4 = doodad(n('graffitiA4'), sprites.graffiti_bringiton, 0, 58, 0, mixOrder(5));
+export const graffitiA5 = doodad(n('graffitiA5'), sprites.graffiti_peacesign, 14, 36, 0, mixOrder(5));
+export const graffitiA6 = doodad(n('graffitiA6'), sprites.graffiti_slavery, 0, 40, 0, mixOrder(5));
+export const graffitiA7 = doodad(n('graffitiA7'), sprites.graffiti_hero, 0, 23, 0, mixOrder(5));
+export const graffitiA8 = doodad(n('graffitiA8'), sprites.graffiti_33, 14, 44, 0, mixOrder(5));
+export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51, 101, 0, mixOrder(5));
+export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(5));
+export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(5));
+export const graffitiToys = doodad(n('graffitiToys'), sprites.graffiti_toys, 5, 19, 0, mixOrder(5));
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
@@ -7068,7 +7113,7 @@ export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbrok
 export const shelterStellar = doodad(n('shelterStellar'), sprites.locker_stellar, 22, 64, 1, mixColliderRect(-30, -11, 62, 14));
 export const shelterTable = doodad(n('shelterTable'), sprites.table_1metal, 14, 9, 1, mixColliderRect(-18, 4, 37, 23));
 export const shelterTableBig = doodad(n('shelterTableBig'), sprites.table_2metal, 24, 10, 1, mixColliderRect(-27, 0, 56, 49));
-export const shelterLadder = doodad(n('shelterLadder'), sprites.sewersyellow_ladder, 13, 54, 1);
+export const shelterLadder = doodad(n('shelterLadder'), sprites.shelter_ladder, 13, 54, 0);
 
 export const shelterWallTop = doodad(n('shelterWallTop'), sprites.shelter_wallTop, 0, 65, 0);
 export const shelterWallTopDown = doodad(n('shelterWallTopDown'), sprites.shelter_wallTopDown, 0, 65, 0);
@@ -7326,7 +7371,7 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
-export const superlight = doodad( n('superlight'), sprites.holly, 0, 0, 0, mixLight(0xffffffff, 0, 0, 2222, 2222));
+export const superlight = doodad( n('superlight'), sprites.holly, 0, 0, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
 // Robot NPC
 export const npcRobot = doodad(n('npcRobot'), sprites.npc_robot, 15, 36, 0, mixOrder(2));
 const npcRobotVisorFrames = [0, 1, 2, 1];
@@ -7382,39 +7427,6 @@ export const jailWindow = doodad(n('jailWindow'), sprites.jail_window, -2, 55, 0
 export const jailBarsWallUnder = doodad(n('jailBarsWallUnder'), sprites.jail_barswallunder, 0, -6, 0);
 export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.jail_barswalllongunder, 0, -6, 0);
 
-
-export const neonRusty1 = registerMix(n('neonRusty1'),
-	mixDraw(sprites.neon_rusty1, 10, 59),
-	mixLightSprite(sprites.rusty1_light, 0xc3a85aff, 10, 59),
-	mixLight(0xc3a85aff, -3, -25, 500, 500), mixOrder(1));
-export const neonRusty2 = registerMix(n('neonRusty2'),
-	mixDraw(sprites.neon_rusty2, 3, 81),
-	mixLightSprite(sprites.rusty2_light, 0xc3a85aff, 3, 81),
-	mixLight(0xc3a85aff, -42, 0, 300, 500), mixOrder(1));
-export const neonRusty3 = registerMix(n('neonRusty3'),
-	mixDraw(sprites.neon_rusty3, 2, 81),
-	mixLightSprite(sprites.rusty3_light, 0xc3a85aff, 2, 81),
-	mixLight(0xc3a85aff, 37, 0, 300, 500), mixOrder(1));
-
-export const neonRusty1off = registerMix(n('neonRusty1off'),
-	mixDraw(sprites.neon_rusty1, 10, 59), mixOrder(1));
-export const neonRusty2off = registerMix(n('neonRusty2off'),
-	mixDraw(sprites.neon_rusty2, -2, 81), mixOrder(1));
-export const neonRusty3off = registerMix(n('neonRusty3off'),
-	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(1));
-
-export const neonStable1 = registerMix(n('neonStable1'),
-	mixDraw(sprites.neon_stable1, 14, 68),
-	mixLightSprite(sprites.rusty1_light, WHITE, 14, 68),
-	mixLight(WHITE, 0, -25, 500, 500), mixOrder(2));
-export const neonStable2 = registerMix(n('neonStable2'),
-	mixDraw(sprites.neon_stable2, 3, 81),
-	mixLightSprite(sprites.rusty2_light, WHITE, 3, 80),
-	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
-export const neonStable3 = registerMix(n('neonStable3'),
-	mixDraw(sprites.neon_stable3, 2, 81),
-	mixLightSprite(sprites.rusty3_light, WHITE, 2, 80),
-	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
 // =================================================================================
 // Leave this code always at the bottom of this file
 
