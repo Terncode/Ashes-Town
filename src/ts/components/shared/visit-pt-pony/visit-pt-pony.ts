@@ -21,7 +21,7 @@ const EXCITED: Expression = {
 	muzzle: Muzzle.SmileOpen,
 };
 
-const OvermareVISITPT = 'IBH08/SEymvxs8+4kL9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiioBjoSk38AqBkK4IQWC2Nb8wOe+AHRjADoxgADoA=';
+const OvermareVISITPT = 'IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==';
 
 @Component({
 	selector: 'visit-pt-pony',

@@ -65,12 +65,12 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			setEntityName(entity, 'Overmare');
 			if (isChristmas || isNewYears) {
 				add(entities.npcOvermareChristmasHat(x, y));
-				entity.encryptedInfoSafe = encryptInfo('IBP08/SEymvxs8+4kL/8/PzkAC9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYRwwBTGMX5OAB4RRUBCVLWj+AVBCmcEILBrnv+YIRjIEJzkCE5yACEg=');
+				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7Ozs0TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiisClsa3+AVFjuCEFg+EY/MEpzoCVa0BKtaABKg');
 			} else if (isHalloween) {
 				add(entities.npcOvermareHalloweenHat(x, y));
-				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
+				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
 			} else {
-				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL9AVXVGU3SKpMZsaGazwWo3LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiioBjoSk38AqBkK4IQWC2Nb8wOe+AHRjADoxgADoA=');
+				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==');
 			}
 			entity.options = { npc : true };
 			const entityBlink = add(entities.npcOvermareBlink(x, y));
