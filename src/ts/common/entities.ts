@@ -964,8 +964,8 @@ export const neonOff2 = registerMix(n('neonOff2'),
 	mixDraw(sprites.neon_off3, 30, 78));
 
 export const neonRusty1 = registerMix(n('neonRusty1'),
-	mixDraw(sprites.neon_rusty1, 10, 63),
-	mixLightSprite(sprites.rusty1_light, 0xc3a85aff, 10, 63),
+	mixDraw(sprites.neon_rusty1, 3, 63),
+	mixLightSprite(sprites.rusty1_light, 0xc3a85aff, 3, 63),
 	mixLight(0xc3a85aff, -3, -25, 500, 500), mixOrder(2));
 export const neonRusty2 = registerMix(n('neonRusty2'),
 	mixDraw(sprites.neon_rusty2, 3, 81),
@@ -977,7 +977,7 @@ export const neonRusty3 = registerMix(n('neonRusty3'),
 	mixLight(0xc3a85aff, 37, 0, 300, 500), mixOrder(2));
 
 export const neonRusty1off = registerMix(n('neonRusty1off'),
-	mixDraw(sprites.neon_rusty1, 10, 63), mixOrder(2));
+	mixDraw(sprites.neon_rusty1, 3, 63), mixOrder(2));
 export const neonRusty2off = registerMix(n('neonRusty2off'),
 	mixDraw(sprites.neon_rusty2, -2, 81), mixOrder(2));
 export const neonRusty3off = registerMix(n('neonRusty3off'),
@@ -4454,7 +4454,7 @@ export const sewersLadder4 = doodad(n('sewersLadder4'), sprites.sewersyellow_lad
 
 export const sewersWallArc = doodad(n('sewersWallArc'), sprites.sewersother_arc, 16, 58, 0, mixOrder(2));
 
-export const sewerSign = doodad(n('sewerSign'), sprites.sewersyellow_sign, 9, 32, 0, mixOrder(1));
+export const sewerSign = doodad(n('sewerSign'), sprites.sewersyellow_sign, 9, 32, 0, mixOrder(2));
 
 export const sewerDrenagefloor = doodad(n('sewerDrenagefloor'), sprites.sewers_drenagefloor, 0, -1, 0);
 export const sewerDrenagefloor1 = doodad(n('sewerDrenagefloor1'), sprites.sewers_drenagefloor1, 0, -1, 0);

@@ -542,13 +542,13 @@ add(entities.collider1x1(78.5, 12.875));
 	add(entities.sewersTrash2(60.59, 10.17));
 
 	//lights
-	add(entities.neonRusty1(53.78125, 27));
-	add(entities.neonRusty1(35, 27));
+	add(entities.neonRusty1(53.59375, 27));
+	add(entities.neonRusty1(34.5625, 27));
 	add(entities.neonRusty1off(40, 41));
 	add(entities.neonRusty1(74, 41));
 	add(entities.neonRusty1(94, 41));
 	add(entities.neonRusty1(84, 41));
-	add(entities.neonRusty1(89, 81));
+	add(entities.neonRusty1(84.59375, 81));
 	add(entities.neonRusty1(65, 91));
 	add(entities.neonRusty1(44, 99));
 	add(entities.neonRusty1(31, 60));
@@ -775,7 +775,7 @@ add(entities.collider1x1(78.5, 12.875));
 	add(entities.lanternOn(63.15625, 41.25));
 
 	add(entities.neonRusty1off(45, 27));
-	add(entities.neonRusty1(51.5, 41));
+	add(entities.neonRusty1(51, 41));
 	add(entities.neonRusty1off(28.8125, 45));
 	add(entities.neonRusty2(22.28125, 63.25));
 	add(entities.neonRusty3off(38, 87));
@@ -935,12 +935,12 @@ add(entities.collider1x1(78.5, 12.875));
 	add(entities.sewersBed5(50.9375, 85.375));
 	add(entities.sewersBed4(50.21875, 86.625));
 
-	add(entities.neonRusty1(50.75, 71));
-	add(entities.neonRusty1(57.875, 73));
-	add(entities.neonRusty1off(66.5, 73));
+	add(entities.neonRusty1(50.25, 71));
+	add(entities.neonRusty1(58, 73));
+	add(entities.neonRusty1off(66, 73));
 	add(entities.neonRusty2(42.28125, 85));
 	add(entities.neonRusty3(52.6875, 85));
-	add(entities.neonRusty1(44, 69));
+	add(entities.neonRusty1(43.5, 69));
 
 	add(entities.sewersBridgeVerticalShort(51.9375, 50.7084));
 
@@ -1138,7 +1138,7 @@ add(entities.collider1x1(78.5, 12.875));
 	add(entities.neonRusty1(77, 11));
 	add(entities.neonRusty1(84, 11));
 	add(entities.neonRusty1(91, 11));
-	add(entities.neonRusty1(96, 6));
+	add(entities.neonRusty1(95.75, 6));
 
 	add(entities.sewersBed1(93.625, 14.125));
 	add(entities.sewersBed3(95.34375, 6.125));
@@ -1352,8 +1352,8 @@ add(entities.collider1x1(78.5, 12.875));
 	map.spawns.set('qq', rect(95, 10, 1, 1));
 	map.spawns.set('ww', rect(48, 75, 1, 1));
 
-	add(entities.triggerHouseDoor(85.09375, 81)).trigger = (_, client) => teleportTo(client, 54, 28.5);
-	add(entities.triggerHouseDoor(54, 27)).trigger = (_, client) => teleportTo(client, 82, 82.5);
+	add(entities.triggerLadder(85, 81)).trigger = (_, client) => teleportTo(client, 54, 28.5);
+	add(entities.triggerLadder(54, 27)).trigger = (_, client) => teleportTo(client, 85, 82.5);
 
 	const ctrls = map.controllers;
 
