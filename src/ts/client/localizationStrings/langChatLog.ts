@@ -5,25 +5,25 @@ import { definedLocalization } from '../gameUtils';
 
 export const lLocal = definedLocalization.define({
 	default: 'Local',
-	//ru: 'Местный',
+	ru: 'Рядом',
 });
 
 export const lPersonal = definedLocalization.define({
 	default: 'Personal',
-	//ru: 'Личное',
+	ru: 'Личные',
 });
 
 export const lParty = definedLocalization.define({
 	default: 'Party',
-	//ru: 'Партия',
+	ru: 'Пати',
 });
 
 export const lWhisper = definedLocalization.define({
 	default: 'Whisper',
-	//ru: 'Шепотом',
+	ru: 'Шёпот',
 });
 
 export const lFilter = definedLocalization.define({
-	default: 'Filter',
-	//ru: 'Фильтр',
+	default: 'Search',
+	ru: 'Поиск',
 });

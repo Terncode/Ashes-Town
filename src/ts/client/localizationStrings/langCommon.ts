@@ -2,37 +2,37 @@ import { definedLocalization } from '../gameUtils';
 
 export const lCancel = definedLocalization.define({
 	default: 'Cancel',
-	//ru: 'Отмена',
+	ru: 'Отмена',
 });
 export const lOk = definedLocalization.define({
-	default: 'Ok',
-	//ru: 'ок',
+	default: 'OK',
+	ru: 'ОК',
 });
 export const lReset = definedLocalization.define({
 	default: 'Reset',
-	//ru: 'Сброс настроек',
+	ru: 'Сброс настроек',
 });
 export const lNone = definedLocalization.define({
 	default: 'None',
-	//ru: 'Никто',
+	ru: 'Нет',
 });
 export const lMinimal = definedLocalization.define({
 	default: 'Minimal',
-	//ru: 'Минимальный',
+	ru: 'Минимум',
 });
 export const lLow = definedLocalization.define({
 	default: 'Low',
-	//ru: 'Низкий',
+	ru: 'Низко',
 });
 export const lMedium = definedLocalization.define({
 	default: 'Medium',
-	//ru: 'Средняя',
+	ru: 'Средне',
 });
 export const lHigh = definedLocalization.define({
 	default: 'High',
-	//ru: 'Высоко',
+	ru: 'Высоко',
 });
 export const lUndefined = definedLocalization.define({
 	default: 'Undefined',
-	//ru: 'неопределенный',
+	ru: 'Неопределенно',
 });

@@ -45,7 +45,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly languages: Lang[] = [
 		{ fullName: 'Auto', short: null },
 		{ fullName: 'English', short: 'en' },
-		{ fullName: 'Russian', short: 'ru' },
+		{ fullName: 'Русский', short: 'ru' },
 	];
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();

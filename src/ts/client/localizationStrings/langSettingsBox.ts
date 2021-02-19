@@ -6,42 +6,42 @@ import { lSettings as langSettings } from './langSettingsModal';
 
 export const lScale = definedLocalization.define({
 	default: 'Scale',
-	//ru: 'Масштаб',
+	ru: 'Масштаб',
 });
 
 export const lPlaying = definedLocalization.define({
 	default: 'Playing',
-	//ru: 'играющий',
+	ru: 'Играет',
 });
 
 export const lMusicVolume = definedLocalization.define({
 	default: 'Music volume',
-	//ru: 'громкость музыки',
+	ru: 'Громкость музыки',
 });
 
 export const lAmbientVolume = definedLocalization.define({
 	default: 'Ambient volume',
-	//ru: 'окружающий объем',
+	ru: 'Громкость окружения',
 });
 
 export const lUnhidePlayersTemporary = definedLocalization.define({
 	default: 'Unhide players (temporary)',
-	//ru: 'Показать игроков (временно)',
+	ru: 'Отменить временные хайды',
 });
 
 export const lDisableUI = definedLocalization.define({
 	default: 'Disable UI (F6)',
-	//ru: 'Отключить использование интерфейса',
+	ru: 'Отключить интерфейс (F6)',
 });
 
 export const lSettings = langSettings;
 
 export const lActions = definedLocalization.define({
 	default: 'Actions',
-	//ru: 'Действия',
+	ru: 'Действия',
 });
 
 export const lLeave = definedLocalization.define({
 	default: 'Leave',
-	//ru: 'Уехать',
+	ru: 'Выход',
 });
