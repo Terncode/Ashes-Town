@@ -17,7 +17,11 @@ $pressed-box-shadow: 0 0 7px rgba(0, 0, 0, 1) !important;
 	}
 
 	&.empty {
-		visibility: hidden;
+		cursor: default;
+		button {
+			visibility: hidden;
+		}
+		//visibility: hidden;
 	}
 }
 
