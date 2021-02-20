@@ -981,7 +981,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
 			if (type > toys.length) {
-				return saySystem(client, 'This toy doesn\'t exit');
+				return saySystem(client, 'This toy doesn\'t exist');
 			}
 
 			const collectedToys = client.account.state && client.account.state.toys;
