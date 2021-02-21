@@ -36,3 +36,27 @@ export const lUndefined = definedLocalization.define({
 	default: 'Undefined',
 	ru: 'Неопределенно',
 });
+export const lOnline = definedLocalization.define({
+	default: 'Online',
+	// ru: '',
+});
+export const lOffline = definedLocalization.define({
+	default: 'Offline',
+	// ru: '',
+});
+export const lConfirmRemove = definedLocalization.define({
+	default: 'Confirm remove',
+	// ru: '',
+});
+export const lRemove = definedLocalization.define({
+	default: 'Remove',
+	// ru: '',
+});
+export const lLoading = definedLocalization.define({
+	default: 'Loading...',
+	// ru: '',
+});
+export const lSwap = definedLocalization.define({
+	default: 'Swap',
+	//ru: '',
+});

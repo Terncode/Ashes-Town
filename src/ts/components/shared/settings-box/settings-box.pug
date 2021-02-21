@@ -12,7 +12,7 @@ ng-template(#actionsModal)
 
 .settings-box.unselectable
 	.dropdown(#dropdown="ag-dropdown" dropdown autoClose="outsideClick" [hookToCanvas]="true")
-		button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Settings")
+		button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" [title]="getLang(lang.lSettings)")
 			fa-icon([icon]="cogIcon" [fixedWidth]="true")
 		.dropdown-menu.dropdown-menu-right.settings-box-menu(*dropdownMenu)
 			.dropdown-header.d-flex.justify-content-between.mb-1

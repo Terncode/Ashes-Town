@@ -5,6 +5,8 @@ import { PonyTownGame } from '../../../client/game';
 import { PlayerAction, Action } from '../../../common/interfaces';
 import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
+import * as lang from './../../../client/localizationStrings/langFriendsBox';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'friends-box',
@@ -12,6 +14,7 @@ import { SettingsService } from '../../services/settingsService';
 	styleUrls: ['friends-box.scss'],
 })
 export class FriendsBox {
+	readonly lang = lang;
 	readonly friendsIcon = faUserFriends;
 	readonly cogIcon = faCog;
 	readonly addToPartyIcon = faUserPlus;
@@ -57,5 +60,8 @@ export class FriendsBox {
 	setStatus(status: string) {
 		this.settings.account.hidden = status === 'invisible';
 		this.settings.saveAccountSettings(this.settings.account);
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

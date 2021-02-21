@@ -1,24 +1,24 @@
 .friends-box.dropdown(
 	dropdown autoClose="outsideClick" (isOpenChange)="toggle()" [hookToCanvas]="true" [focusOnOpen]="false"
 	[preventAutoCloseOnOutlet]="true")
-	button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Friends")
+	button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" [title]="getLang(lang.lFriends)")
 		fa-icon([icon]="friendsIcon" [fixedWidth]="true")
 	.friends-dropdown-menu.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 		.friends-list-header.list-unstyled
 			.dropdown-header.d-flex
-				.flex-grow-1 Friends
+				.flex-grow-1 {{getLang(lang.lFriends)}}
 				.dropdown(dropdown)
 					button.dropdown-toggle.no-arrow(dropdownToggle)
-						span.text-success(*ngIf="!hidden") online
-						span.text-muted(*ngIf="hidden") offline
+						span.text-success(*ngIf="!hidden") {{getLang(lang.lOnline).toLowerCase()}}
+						span.text-muted(*ngIf="hidden") {{getLang(lang.lOffline).toLowerCase()}}
 						fa-icon.ml-2([icon]="cogIcon")
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 						button.dropdown-item((click)="setStatus('online')")
 							fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
-							| Online
+							| {{getLang(lang.lOnline)}}
 						button.dropdown-item((click)="setStatus('invisible')")
 							fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
-							| Show as Offline
+							| {{getLang(lang.lShowAsOffline)}}
 		.friends-list(*ngIf="friends && friends.length; else noFriends")
 			//- [itemSize]="42")
 			.friends-item(
@@ -34,22 +34,22 @@
 					.flex-grow-1.friends-item-details
 						.friends-item-name {{f.actualName}}&#160;
 						.friends-item-more
-							.text-success.float-right.ml-2(*ngIf="f.online") online
-							.text-muted.float-right.ml-2(*ngIf="!f.online") offline
+							.text-success.float-right.ml-2(*ngIf="f.online") {{getLang(lang.lOnline)}}
+							.text-muted.float-right.ml-2(*ngIf="!f.online") {{getLang(lang.lOffline)}}
 							.text-muted.friends-item-account {{f.accountName}}
 				.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
 					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
-						| Cancel
+						| {{getLang(lang.lCancel)}}
 					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
-						| Confirm remove
+						| {{getLang(lang.lConfirmRemove)}}
 				//- span.badge.badge-none.friends-item-server PG
 				.options-dropdown-menu.dropdown-menu(*dropdownMenu)
-					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") Send whisper
-					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") Invite to party
+					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") {{getLang(lang.lSendWhisper)}}
+					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") {{getLang(lang.lInviteToParty)}}
 					.dropdown-divider
-					button.dropdown-item((click)="remove(f)") Remove
+					button.dropdown-item((click)="remove(f)") {{getLang(lang.lRemove)}}
 		ng-template(#noFriends)
 			.text-center.text-muted.p-2(*ngIf="friends")
-				| select a player and use #[fa-icon([icon]="userOptionsIcon")] menu to add them to your friends
+				| {{getLang(lang.lSelectPlayer1)}} #[fa-icon([icon]="userOptionsIcon")] {{getLang(lang.lSelectPlayer2)}}
 			.text-center.text-muted.p-2(*ngIf="!friends")
-				| Loading...
+				| {{getLang(lang.lLoading)}}

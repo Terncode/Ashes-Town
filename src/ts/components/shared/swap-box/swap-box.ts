@@ -6,6 +6,8 @@ import { faClock, faExchangeAlt } from '../../../client/icons';
 import { toPalette, mockPaletteManager } from '../../../common/ponyInfo';
 import { Model } from '../../services/model';
 // import { SWAP_TIMEOUT, SECOND } from '../../../common/constants';
+import * as lang from '../../../client/localizationStrings/langCommon';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'swap-box',
@@ -13,6 +15,7 @@ import { Model } from '../../services/model';
 	styleUrls: ['swap-box.scss'],
 })
 export class SwapBox {
+	readonly lang = lang;
 	readonly swapIcon = faExchangeAlt;
 	readonly timerIcon = faClock;
 	previewInfo: any;
@@ -39,5 +42,8 @@ export class SwapBox {
 	preview(pony: PonyObject | undefined) {
 		const info = pony && pony.ponyInfo;
 		this.previewInfo = info && toPalette(info, mockPaletteManager);
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
