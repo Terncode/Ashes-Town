@@ -897,7 +897,6 @@ export interface AccountData extends AccountDataExtra {
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
-	language?: string;
 }
 
 export interface UpdateAccountData {

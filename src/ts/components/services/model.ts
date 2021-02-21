@@ -209,8 +209,8 @@ export class Model {
 				}
 
 				this.account = account;
-				if (this.account.language) {
-					definedLocalization.setLang(this.account.language);
+				if (this.account.settings.language) {
+					definedLocalization.setLang(this.account.settings.language);
 				}
 				this.sites = [noneSite, ...(account.sites || []).map(toSocialSiteInfo)];
 				this.ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
