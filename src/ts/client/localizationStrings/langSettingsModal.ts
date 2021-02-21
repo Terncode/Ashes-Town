@@ -63,14 +63,6 @@ export const lPreferWalkingToRunningHelp = definedLocalization.define({
 	default: 'Uses walking speed by default and run when pressing shift key',
 	ru: 'По умолчанию будет использоваться ходьба, а бег включается при нажатии клавиши Shift',
 });
-export const lDisableTapToLook = definedLocalization.define({
-	default: 'Disable tap to look',
-	ru: 'Отключить изменения положения глаз путём кликов',
-});
-export const lDisableTapToLookHelp = definedLocalization.define({
-	default: 'Disables the tap to look feature',
-	ru: 'Отключить функцию изменения положения глаз путём кликов',
-});
 export const lFixForConstantSprinting = definedLocalization.define({
 	default: 'Fix for constant sprinting',
 	ru: 'Исправление постоянного спринта',
