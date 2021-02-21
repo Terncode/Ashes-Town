@@ -80,6 +80,15 @@ export class DefinedLocalization {
 				definedPartial[key.toLowerCase()] = text;
 			}
 		}
+		if (DEVELOPMENT) {
+			if (!definedPartial.default) {
+				throw new Error('Trying to add missing localization!');
+			}
+			if (defined.find(e => e.default === definedPartial.default)) {
+				console.warn(`Localization "${definedPartial.default}" already exist!`);
+			}
+		}
+
 		const index = defined.push(definedPartial as LocalizedText);
 		return index - 1;
 	}
