@@ -19,6 +19,8 @@ import { isPony } from '../../common/pony';
 import { findEntityById } from '../../common/worldMap';
 import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
+import * as lang from '../../client/localizationStrings/langApp';
+import { definedLocalization } from '../../client/gameUtils';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -42,6 +44,7 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('announcerText', { static: true }) announcerText!: ElementRef;
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
+	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();
 	readonly emailIcon = faEnvelope;
@@ -212,5 +215,8 @@ export class App implements OnInit, OnDestroy {
 	}
 	get disabledUI() {
 		return this.settingsService.browser.disableUI;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
