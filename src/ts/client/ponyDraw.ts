@@ -479,6 +479,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const frontBehindY = behindY + frontLegOffset.y + frame.frontFarLegY;
 	const backBehindX = behindX + backLegOffset.x + frame.backFarLegX;
 	const backBehindY = behindY + backLegOffset.y + frame.backFarLegY;
+	const wearsPants = info.backAccessory && info.backAccessory.type === 5;
 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
@@ -548,7 +549,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackAccessory) && hasTailAccessory) {
 		drawSet(batch, backAccessories[body], info.backAccessory, x + backOffset.x, y + backOffset.y, WHITE);
 	}
-
 	// body
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.BodyOnly)) {
 		drawSet(batch, sprites.body[body], info.body, x, y, WHITE);
@@ -568,12 +568,22 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
+	if (!wearsPants) { // TODO move in single function?
+		// close legs front armor top back
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
+		}
+		// close legs front armor bottom back
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+		}
+	}
+
 
 	// back accessory
 	if (draw(options, NoDraw.BackAccessory) && !hasTailAccessory) {
 		drawSet(batch, backAccessories[body], info.backAccessory, x + backOffset.x, y + backOffset.y, WHITE);
 	}
-
 	// close leg back sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasBackSleeves) {
 		drawSet(batch, at(sprites.backLegSleeves, frame.backLeg), info.backLegSleeves, backX, backY, WHITE);
@@ -619,9 +629,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.bottomFrontLegArmorAccessories, frame.frontLeg), flipped ? info.bottomFrontLegArmorAccessoryRight : info.bottomFrontLegArmorAccessory, frontX, frontY, WHITE);
 	}
 
-	// close legs front armor top back
-	if (draw(options, NoDraw.BackLeg)) {
-		drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
+	if (wearsPants) {
+		// close legs front armor top back
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
+		}
 	}
 
 	// chest accessory
@@ -636,10 +648,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
-
-	// close legs front armor bottom back
-	if (draw(options, NoDraw.BackLeg)) {
-		drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+	if (wearsPants) {
+		// close legs front armor bottom back
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+		}
 	}
 
 	// close legs back sleeves (2)
@@ -878,7 +891,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (hasHatAccessory) {
 		drawSet(batch, sprites.horns, info.horn, 0, 0, WHITE);
 	}
-
 	batch.restore();
 
 	if (useOtherDrawMethod) {
