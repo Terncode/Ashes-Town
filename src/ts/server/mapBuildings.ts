@@ -2,6 +2,7 @@ import * as entities from '../common/entities';
 import { ServerEntity, ServerMap } from './serverInterfaces';
 import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
+import { lockTile } from './serverMap';
 
 export const cargo = (x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, world: World, map: ServerMap) => {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
@@ -517,4 +518,56 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 		add(entities.collider2x3nofly(x + 2.5, y + 5.75));
 		add(entities.collider2x3nofly(x + 2.5, y + 7));
 
+	};
+
+	export const partyhouse = (x: number, y: number, world: World, map: ServerMap) => {
+		function add(entity: ServerEntity) {
+			return world.addEntity(entity, map);
+		}
+
+		add(entities.mmPillar1(x + 0.59375, y + 0.125));
+		add(entities.mmPillar2(x + 4.9375, y + 0.125));
+		add(entities.mmPillar3(x + 6.40625, y + 0.125));
+		add(entities.mmTruba(x + 0.34375, y + 1));
+		add(entities.mmVines1(x + 5.65625 , y));
+		add(entities.mmWindowLight(x + 1.9375, y));
+		add(entities.mmWindow3On(x + 1.18755, y));
+
+		add(entities.mmRoofLeft(x, y + 0.5));
+		placeInRow(x, y + 0.5, 7, 1, entities.mmRoofMiddle, world, map);
+		add(entities.mmRoofRight(x + 7, y + 0.5));
+
+		add(entities.mmWallLeft(x, y));
+		add(entities.mmWallMiddle2(x, y));
+		add(entities.mmWallMiddle1(x + 1, y));
+		add(entities.mmWallMiddle3(x + 2, y));
+		add(entities.mmWallDoorway(x + 3, y));
+		add(entities.mmWallMiddle1(x + 5, y));
+		add(entities.mmWallMiddle2(x + 6, y));
+		add(entities.mmWallRight(x + 7, y));
+
+		add(entities.mmShadowLeft(x, y + 0.5));
+		add(entities.mmShadow(x, y + 0.5));
+		add(entities.mmShadow(x + 1, y + 0.5));
+		add(entities.mmShadow(x + 2, y + 0.5));
+		add(entities.mmShadow(x + 3, y + 0.5));
+		add(entities.mmShadow(x + 4, y + 0.5));
+		add(entities.mmShadow(x + 5, y + 0.5));
+		add(entities.mmShadow(x + 6, y + 0.5));
+		add(entities.mmShadowRight(x + 7, y + 0.5));
+
+		lockTile(map, x, y);
+		lockTile(map, x + 1, y);
+		lockTile(map, x + 2, y);
+		lockTile(map, x + 3, y);
+		lockTile(map, x + 4, y);
+		lockTile(map, x + 5, y);
+		lockTile(map, x + 6, y);
+		lockTile(map, x, y - 1);
+		lockTile(map, x + 1, y - 1);
+		lockTile(map, x + 2, y - 1);
+		lockTile(map, x + 3, y - 1);
+		lockTile(map, x + 4, y - 1);
+		lockTile(map, x + 5, y - 1);
+		lockTile(map, x + 6, y - 1);
 	};

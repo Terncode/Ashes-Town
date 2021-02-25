@@ -1125,7 +1125,7 @@ export const directionSignDownsRight = times(5, i => registerMix(n(`direction-si
 // box
 
 const boxCollider = mixColliderRect(-17, -22, 35, 22);
-const boxInteractive = mixInteract(-16, -32, 32, 36, 4);
+const boxInteractive = mixInteract(-16, -26, 32, 30, 4);
 //const boxInteractiveClose = mixInteract(-16, -32, 32, 36, 3);
 const boxPickable = mixPickable(32, 72);
 const boxParts = [boxCollider, boxInteractive, boxPickable];
@@ -4105,12 +4105,12 @@ export const ovenside = doodad(n('ovenside'), sprites.kitchenstuff_ovenside, 6, 
 	mixColliderRect(-30, -7, 18, 21, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 42, 0,
+export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 43, 0,
 	mixColliderRect(-19, 2, 34, 6),
-	mixInteract(-10, -41, 19, 30, 3),
+	mixInteract(-11, -42, 20, 32, 3),
 	mixOrder(1));
 
-export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 35, 0,
+export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 34, 0,
 	mixOrder(2));
 
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.heldmisc1_extinguisherheld, 0, mixPickable(29, 46));
@@ -4350,48 +4350,51 @@ export const alcohol = [
 
 //mainmap
 //houses
-export const mmWallLeft = registerMix(n('mmWallLeft'), mixDraw(sprites.mainmapHouses_wallleft, 0, 49, 0), mixColliderRounded(0, -48, 33, 50, 0, true));
-export const mmWallRight = registerMix(n('mmWallRight'), mixDraw(sprites.mainmapHouses_wallright, 0, 49, 0), mixColliderRounded(-2, -48, 22, 50, 0, true));
-export const mmWallDoorway = registerMix(n('mmWallDoorway'), mixDraw(sprites.mainmapHouses_walldoor, 0, 49, 0), mixColliderRounded(6, -10, 54, 12, 0, true));
-export const mmWallMiddle1 = registerMix(n('mmWallMiddle1'), mixDraw(sprites.mainmapHouses_wallmiddle1, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
-export const mmWallMiddle2 = registerMix(n('mmWallMiddle2'), mixDraw(sprites.mainmapHouses_wallmiddle2, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
-export const mmWallMiddle3 = registerMix(n('mmWallMiddle3'), mixDraw(sprites.mainmapHouses_wallmiddle3, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
-export const mmWallMiddle4 = registerMix(n('mmWallMiddle4'), mixDraw(sprites.mainmapHouses_wallmiddle4, 0, 49, 0), mixColliderRounded(6, -10, 36, 12, 0, true));
+export const mmWallLeft = doodad(n('mmWallLeft'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-21, -115, 24, 117, 0, true));
+export const mmWallRight = doodad(n('mmWallRight'), sprites.mainmapHouses_wallright, 0, 49, 0, mixColliderRounded(-4, -115, 24, 117, 0, true));
+export const mmWallDoorway = doodad(n('mmWallDoorway'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115, 48, 117, 0, true));
+export const mmWallMiddle1 = doodad(n('mmWallMiddle1'), sprites.mainmapHouses_wallmiddle1, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
+export const mmWallMiddle2 = doodad(n('mmWallMiddle2'), sprites.mainmapHouses_wallmiddle2, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
+export const mmWallMiddle3 = doodad(n('mmWallMiddle3'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 
-export const mmRoofLeft = registerMix(n('mmRoofLeft'), mixDraw(sprites.mainmapHouses_roofleft, 0, 171, 0), mixColliderRect(0, -102, 50, 100), modifyCollidersToNoneFlyable());
-export const mmRoofRight = registerMix(n('mmRoofRight'), mixDraw(sprites.mainmapHouses_roofright, 0, 171, 0), mixColliderRect(0, -102, 18, 100), modifyCollidersToNoneFlyable());
-export const mmRoofMiddle = registerMix(n('mmRoofMiddle'), mixDraw(sprites.mainmapHouses_roofmiddle, 0, 171, 0), mixColliderRect(-12, -102, 48, 100), modifyCollidersToNoneFlyable());
-//, mixCover(1, -182, 84, 74));
+export const mmRoofLeft = doodad(n('mmRoofLeft'), sprites.mainmapHouses_roofleft, 18, 170, 0, mixColliderRect(-33, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());
+export const mmRoofRight = doodad(n('mmRoofRight'), sprites.mainmapHouses_roofright, 0, 170, 0, mixColliderRect(0, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());
+export const mmRoofMiddle = doodad(n('mmRoofMiddle'), sprites.mainmapHouses_roofmiddle, 0, 170, 0, mixColliderRect(0, -24, 32, 26, true, true), modifyCollidersToNoneFlyable());
 
-export const mmTruba = registerMix(n('mmTruba'), mixDraw(sprites.mainmapHouses_truba, 0, 139, 0), mixOrder(1));
-export const mmWindow = registerMix(n('mmWindow'), mixDraw(sprites.mainmapHouses_windownormal, 0, 49, 0), mixOrder(1));
-export const mmWindowHouse = registerMix(n('mmWindowHouse'), mixDraw(sprites.mainmapHouses_windownormal, 0, 49, 0), mixOrder(1)/*, mixLightSprite(sprites.light_house, WHITE, -1, 49)*/);
+export const mmShadow = registerMix(n('mmShadow'), mixDrawShadow(sprites.mainmapHouses_shadowMiddle, 0, 65));
+export const mmShadowLeft = registerMix(n('mmShadowLeft'), mixDrawShadow(sprites.mainmapHouses_shadowLeft, 15, 65));
+export const mmShadowRight = registerMix(n('mmShadowRight'), mixDrawShadow(sprites.mainmapHouses_shadowRight, 0, 65));
+
+
+export const mmRoofVerticalMiddle = doodad(n('mmRoofVerticalMiddle'), sprites.mainmapHouses_roofVerticalMiddle, 0, 89, 0);
+
+export const mmRoofVerticalUp = doodad(n('mmRoofVerticalUp'), sprites.mainmapHouses_roofVerticalUp, 0, 88, 0, mixColliderRect(-5, -22, 66, 28, true, false));
+export const mmRoofVerticalUp2 = doodad(n('mmRoofVerticalUp2'), sprites.mainmapHouses_roofVerticalUp2, -3, 84, 0, mixColliderRect(-2, -22, 70, 28, true, false));
+
+export const mmRoofVerticalDown = doodad(n('mmRoofVerticalDown'), sprites.mainmapHouses_roofVerticalDown, 0, 89, 0, mixColliderRect(-17, -24, 96, 26, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
+export const mmRoofVerticalDown2 = doodad(n('mmRoofVerticalDown2'), sprites.mainmapHouses_roofVerticalDown2, -3, 89, 0, mixColliderRect(15, -24, 66, 26, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
+
+export const mmTruba = doodad(n('mmTruba'), sprites.mainmapHouses_truba, 0, 139, 0, mixOrder(1));
+export const mmWindow1 = doodad(n('mmWindow1'), sprites.mainmapHouses_window1, 0, 49, 0, mixOrder(1));
+export const mmWindow2 = doodad(n('mmWindow2'), sprites.mainmapHouses_window2, 0, 49, 0, mixOrder(1));
+export const mmWindow3 = doodad(n('mmWindow3'), sprites.mainmapHouses_window3, 0, 49, 0, mixOrder(1));
+export const mmWindow3On = doodad(n('mmWindow3On'), sprites.mainmapHouses_window3, 0, 49, 0, mixLightSprite(sprites.light_house, 0x434e47ff, -1, 49), mixOrder(1));
 export const mmWindowLight = registerMix(n('mmWindowLight'), mixLight(0x414d4620, 0, 40, 160, 92), mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const mmWindowBroken = registerMix(n('mmWindowBroken'), mixDraw(sprites.mainmapHouses_windowbroken, 0, 49, 0), mixOrder(2));
+export const mmWindowBroken1 = doodad(n('mmWindowBroken1'), sprites.mainmapHouses_windowbroken1, 3, 49, 0, mixOrder(2));
+export const mmWindowBroken2 = doodad(n('mmWindowBroken2'), sprites.mainmapHouses_windowbroken2, 3, 49, 0, mixOrder(2));
+export const mmWindowBroken3 = doodad(n('mmWindowBroken3'), sprites.mainmapHouses_windowbroken3, 3, 49, 0, mixOrder(2));
 
 
-export const mmDoor = registerMix(n('mmDoor'), mixDraw(sprites.mainmapHouses_door, 0, 48, 0), mixOrder(1));
-export const mmBoards1 = registerMix(n('mmBoards1'), mixDraw(sprites.mainmapHouses_boards1, 0, 45, 0), mixOrder(3));
-export const mmBoards2 = registerMix(n('mmBoards2'), mixDraw(sprites.mainmapHouses_boards2, 0, 45, 0), mixOrder(3));
+export const mmDoor = doodad(n('mmDoor'), sprites.mainmapHouses_door, 16, 47, 0, mixOrder(1));
 export const mmBoards3 = doodad(n('mmBoards3'), sprites.wood_boardsMm, 1, 46, 0, mixOrder(3));
-export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 1, 46, 1, mixOrder(3));
+export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 2, 46, 1, mixOrder(3));
 
-export const mmBanner = registerMix(n('mmBanner'), mixDraw(sprites.mainmapHouses_banner1, 0, 67, 0));
-export const mmRoofhole = registerMix(n('mmRoofhole'), mixDraw(sprites.mainmapHouses_roofhole, 0, 105, 0), mixOrder(1));
-export const mmVines1 = registerMix(n('mmVines1'), mixDraw(sprites.mainmapHouses_vines1, 0, 58, 0), mixOrder(3));
-export const mmVines2 = registerMix(n('mmVines2'), mixDraw(sprites.mainmapHouses_vines2, 0, 62, 0), mixOrder(3));
-export const mmVines1Tall = registerMix(n('mmVines1Tall'), mixDraw(sprites.mainmapHouses_vines1, 0, 69, 0), mixOrder(3));
-export const mmVines2Tall = registerMix(n('mmVines2Tall'), mixDraw(sprites.mainmapHouses_vines2, 0, 65, 0), mixOrder(3));
-
-export const mmShadow1 = registerMix(n('mmShadow1'), mixDrawShadow(sprites.mainmapHouses_shadow1, 0, 62));
-export const mmShadow2 = registerMix(n('mmShadow2'), mixDrawShadow(sprites.mainmapHouses_shadow2, 0, 62));
-export const mmShadowLeft = registerMix(n('mmShadowLeft'), mixDrawShadow(sprites.mainmapHouses_shadowleft, 0, 64));
-export const mmShadowRight = registerMix(n('mmShadowRight'), mixDrawShadow(sprites.mainmapHouses_shadowright, 0, 64));
-
-export const mmShadowWallLeft = registerMix(n('mmShadowWallLeft'), mixDrawShadow(sprites.mainmapHouses_shadowtop_wallleft, 0, 62));
-export const mmShadowWallRight = registerMix(n('mmShadowWallRight'), mixDrawShadow(sprites.mainmapHouses_shadowtop_wallright, 0, 62));
-export const mmShadowWallMiddle = registerMix(n('mmShadowWallMiddle'), mixDrawShadow(sprites.mainmapHouses_shadowtop_wallmiddle, 0, 62));
-export const mmShadowWallDoor = registerMix(n('mmShadowWallDoor'), mixDrawShadow(sprites.mainmapHouses_shadowtop_walldoor, 0, 62));
+export const mmBanner = doodad(n('mmBanner'), sprites.mainmapHouses_banner1, 0, 67, 0);
+export const mmRoofhole = doodad(n('mmRoofhole'), sprites.mainmapHouses_roofhole, 0, 105, 0, mixOrder(1));
+export const mmVines1 = doodad(n('mmVines1'), sprites.mainmapHouses_vines1, 0, 58, 0, mixOrder(3));
+export const mmVines2 = doodad(n('mmVines2'), sprites.mainmapHouses_vines2, 0, 62, 0, mixOrder(3));
+export const mmVines1Tall = doodad(n('mmVines1Tall'), sprites.mainmapHouses_vines1, 0, 69, 0, mixOrder(3));
+export const mmVines2Tall = doodad(n('mmVines2Tall'), sprites.mainmapHouses_vines2, 0, 65, 0, mixOrder(3));
 
 export const mmWallCracks1 = registerMix(n('mmWallCracks1'), mixDraw(sprites.mainmapHouses_crack1, 0, 11, 0), mixOrder(1));
 export const mmWallCracks2 = registerMix(n('mmWallCracks2'), mixDraw(sprites.mainmapHouses_crack2, 0, 10, 0), mixOrder(1));
@@ -5158,7 +5161,7 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 0, {
 	]
 });
 
-export const [pine4] = createTree(n('pine4'), 41, 95, 0, {
+export const [pine4] = createTree(n('pine4'), 41, 104, 0, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
 	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),

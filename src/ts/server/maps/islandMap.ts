@@ -7,7 +7,7 @@ import { World, goToMap } from '../world';
 import {
 	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects
 } from '../mapUtils';
-import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap, lockTile } from '../serverMap';
+import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { /*createAddLight, createSignWithText,*/ createWoodenFenceMaker, createBoxOfLanterns } from '../controllerUtils';
@@ -18,7 +18,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { placeInRow, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -226,61 +226,8 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const boxOfExplosives = add(entities.boxExplosives(34.03125, 19.75));
 	setEntityName(boxOfExplosives, 'Box of explosives!');
 
-	const addHouseTeleport = (x: number, y: number) => {
-		add(entities.mmWallLeft(x, y));
-		add(entities.mmShadowWallLeft(x, y + 0.542));
-		add(entities.mmWallMiddle2(x + 5.03125, y));
-		add(entities.mmShadowWallMiddle(x + 5.03125, y + 0.542));
-		add(entities.mmWallRight(x + 6.4375, y));
-		add(entities.mmShadowWallRight(x + 6.4375, y + 0.542));
-		add(entities.mmWallMiddle1(x + 1.375, y));
-		add(entities.mmShadowWallMiddle(x + 1.375, y + 0.542));
-		add(entities.mmWallDoorway(x + 2.78125, y));
-		add(entities.mmShadowWallDoor(x + 2.78125, y + 0.542));
-		add(entities.mmPillar1(x + 0.59375, y + 0.125));
-		add(entities.mmPillar2(x + 5.125, y + 0.125));
-		add(entities.mmPillar3(x + 6.40625, y + 0.125));
-		add(entities.mmRoofLeft(35.125, 26.167));
-		placeInRow(35.96875, 26.167, 8, 0.75, entities.mmRoofMiddle, world, map);
-		add(entities.mmRoofRight(41.96875, 26.167));
-		add(entities.mmTruba(x + 0.34375, y + 1));
-		add(entities.mmWindowHouse(x + 1.09375, y));
-		add(entities.mmVines1(x + 5.65625, y));
-		add(entities.mmWindowLight(x + 1.9375, y));
-
-		add(entities.mmShadowLeft(35.21875, 26.167));
-		add(entities.mmShadow2(35.28125, 26.167));
-		add(entities.mmShadow2(35.34375, 26.167));
-		add(entities.mmShadow2(42.25, 26.167));
-		add(entities.mmShadow2(42.3125, 26.167));
-		add(entities.mmShadowRight(42.375, 26.167));
-
-		add(entities.collider3x3nofly(36.03125, 22.75));
-		add(entities.collider3x3nofly(39.03125, 22.75));
-
-		add(entities.collider1x1nofly(35.625, 21.709));
-		add(entities.collider3x1nofly(36.625, 21.709));
-		add(entities.collider3x1nofly(39.625, 21.709));
-		add(entities.collider1x3nofly(35.03125, 21.709));
-		add(entities.collider1x3nofly(41.65625, 21.709));
-
-		lockTile(map, x, y);
-		lockTile(map, x + 1, y);
-		lockTile(map, x + 2, y);
-		lockTile(map, x + 3, y);
-		lockTile(map, x + 4, y);
-		lockTile(map, x + 5, y);
-		lockTile(map, x + 6, y);
-		lockTile(map, x, y - 1);
-		lockTile(map, x + 1, y - 1);
-		lockTile(map, x + 2, y - 1);
-		lockTile(map, x + 3, y - 1);
-		lockTile(map, x + 4, y - 1);
-		lockTile(map, x + 5, y - 1);
-		lockTile(map, x + 6, y - 1);
-	};
-	addHouseTeleport(35.40625, 25.625);
-	add(entities.triggerHouseDoor(39.21875, 25.75)).trigger = (_, client) => goToMap(world, client, 'house');
+	partyhouse(35.40625, 25.625, world, map);
+	add(entities.triggerHouseDoor(39.40625, 25.75)).trigger = (_, client) => goToMap(world, client, 'house');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
 
