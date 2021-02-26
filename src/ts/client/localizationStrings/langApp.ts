@@ -5,33 +5,33 @@ import { definedLocalization } from '../gameUtils';
 
 export const lHome = definedLocalization.define({
 	default: 'Home',
-	//ru: ''
+	ru: 'Главная'
 });
 export const lHelp = definedLocalization.define({
 	default: 'Help',
-	//ru: ''
+	ru: 'Помощь'
 });
 export const lAbout = definedLocalization.define({
 	default: 'About',
-	//ru: ''
+	ru: 'Инфо'
 });
 export const lContributors = definedLocalization.define({
 	default: 'Contributors',
-	//ru: ''
+	ru: 'Контрибьютеры'
 });
 export const lCharacters = definedLocalization.define({
 	default: 'Characters',
-	//ru: ''
+	ru: 'Персонажи'
 });
 export const lVersion = definedLocalization.define({
 	default: 'Version',
-	//ru: ''
+	ru: 'Версия'
 });
 export const lPrivacyPolicy = definedLocalization.define({
-	default: 'privacy policy',
-	//ru: ''
+	default: 'Privacy policy',
+	ru: 'Политика конфиденциальности'
 });
 export const lTermsOfService = definedLocalization.define({
 	default: 'Terms of service',
-	//ru: 'Условия использования(English)'
+	ru: 'Условия использования'
 });

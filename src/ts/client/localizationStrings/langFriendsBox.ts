@@ -14,29 +14,29 @@ export const lLoading = lang.lLoading;
 
 export const lSendWhisper = definedLocalization.define({
 	default: 'Send whisper',
-	//ru: '',
+	ru: 'Отправить шёпот',
 });
 export const lInviteToParty = definedLocalization.define({
 	default: 'Invite to party',
-	//ru: '',
+	ru: 'Пригласить в пати',
 });
 export const lShowAsOffline = definedLocalization.define({
 	default: 'Show as offline',
-	//ru: '',
+	ru: 'Отображать как "не в сети"',
 });
 export const lFriends = definedLocalization.define({
 	default: 'Friends',
-	//ru: '',
+	ru: 'Друзья',
 });
 
 //     lSelectPlayer1                        lSelectPlayer2
 // select a player and use {{ ICON }} menu to add them to your friends
 export const lSelectPlayer1 = definedLocalization.define({
 	default: 'select a player and use',
-	//ru: '',
+	ru: 'Выберите игрока и нажмите на',
 });
 
 export const lSelectPlayer2 = definedLocalization.define({
 	default: 'menu to add them to your friends',
-	//ru: ' ',
+	ru: 'чтобы добавить их в друзья',
 });

@@ -42,21 +42,21 @@ export const lOnline = definedLocalization.define({
 });
 export const lOffline = definedLocalization.define({
 	default: 'Offline',
-	// ru: '',
+	ru: 'Не в сети',
 });
 export const lConfirmRemove = definedLocalization.define({
 	default: 'Confirm remove',
-	// ru: '',
+	ru: 'Подтвердить удаление',
 });
 export const lRemove = definedLocalization.define({
 	default: 'Remove',
-	// ru: '',
+	ru: 'Удалить',
 });
 export const lLoading = definedLocalization.define({
 	default: 'Loading...',
-	// ru: '',
+	ru: 'Загрузка...',
 });
 export const lSwap = definedLocalization.define({
 	default: 'Swap',
-	//ru: '',
+	ru: 'Сменить',
 });
