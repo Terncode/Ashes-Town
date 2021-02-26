@@ -1321,10 +1321,10 @@ add(entities.terminalStableOnline(61, 39));
 	add(entities.mmWallRight(126.40625, 171.75));
 	add(entities.mmRoofRight(114.59375, 172.08333333333334));
 	add(entities.mmRoofRight(126.65625, 172.29166666666666));
-	add(entities.mmWindow(119.0625, 171.79166666666666));
-	add(entities.mmWindow(124.3125, 171.79166666666666));
-	add(entities.mmWindow(121.6875, 171.79166666666666));
-	add(entities.mmWindowBroken(124.40625, 171.83333333333334));
+	add(entities.mmWindow1(119.0625, 171.79166666666666));
+	add(entities.mmWindow1(124.3125, 171.79166666666666));
+	add(entities.mmWindow1(121.6875, 171.79166666666666));
+	add(entities.mmWindowBroken1(124.40625, 171.83333333333334));
 
 	//military base
 	add(entities.fencemetalleft(31, 50.875));
