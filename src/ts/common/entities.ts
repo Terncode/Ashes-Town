@@ -1321,8 +1321,14 @@ export const cigar2 = registerMix(n('cigar2'),
 export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
 	mixPickable(25, 41));
 
-export const heldMedkit = doodad(n('heldMedkit'), sprites.heldmisc1_heldMedkit, 0, 0, 0,
-	mixPickable(27, 41));
+//export const heldMedkit = doodad(n('heldMedkit'), sprites.misc6_medkitHeld, 0, 0, 0, mixPickable(26, 41));
+export const heldMedkit1 = doodad(n('heldMedkit1'), sprites.misc6_medkitHeld1, 0, 0, 0, mixPickable(26, 41));
+export const medkitGround1 = doodad(n('medkitGround1'), sprites.misc6_medkitGround1, 7, 2, 0, 	base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -2, 15, 16));
+export const medkitWall1 = doodad(n('medkitWall1'), sprites.misc6_medkitWall1, 7, 37, 0, base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -36, 15, 16), mixOrder(1));
+
+export const heldMedkit2 = doodad(n('heldMedkit2'), sprites.misc6_medkitHeld2, 0, 0, 0, mixPickable(26, 41));
+export const medkitGround2 = doodad(n('medkitGround2'), sprites.misc6_medkitGround2, 7, 2, 0, 	base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -2, 15, 16));
+export const medkitWall2 = doodad(n('medkitWall2'), sprites.misc6_medkitWall2, 7, 37, 0, base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -36, 15, 16), mixOrder(1));
 
 //chemlight
 export const chemlightBlue = doodad(n('chemlightBlue'), sprites.chemlight_blue, 0, 0, 0,
@@ -1518,6 +1524,11 @@ export const benchBackH2 = doodad(n('bench-back-h2'), sprites.bench_backh2, 6, 8
 export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixColliderRect(-18, 4, 37, 23));
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
+
+export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 14, 9, 0, mixColliderRect(-18, 4, 58, 23));
+export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 24, 10, 0, mixColliderRect(-27, 0, 56+42, 49));
+export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 23+24));
+export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 56, 49+47));
 
 export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
 export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
@@ -5396,7 +5407,7 @@ export const misc = [
 	{ type: chemlightGreen.type, text: 'Misc: Chem Light Green', textMobile: 'Chem Light Green' },
 	{ type: chemlightRed.type, text: 'Misc: Chem Light Red', textMobile: 'Chem Light Red' },
 	{ type: chemlightYellow.type, text: 'Misc: Chem Light Yellow', textMobile: 'Chem Light Yellow' },
-	{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
+	//{ type: heldMedkit.type, text: 'Misc: Medkit', textMobile: 'Medkit' },
 ];
 
 export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 24, 0,
@@ -7280,7 +7291,7 @@ export const testmap = doodad(n('testmap'), sprites.testlands_testmap, 44, 124, 
 	//export const tiletransp10 = doodad(n('tiletransp10'), sprites.testlands_tiletransp10, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 
 export const torchHeldUnlit = collectable(n('torchHeldUnlit'), sprites.misc6_torchheld, 0, mixPickable(24, 43));
-export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 0, 384, 288));
+export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 10, 384, 288));
 
 export const utilityshadownight = registerMix(n('utilityshadownight'), mixDrawShadow(sprites.utility_nightshadow, 0, -6), mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
 
@@ -7325,8 +7336,9 @@ export const chems = doodad(n('chems'), sprites.chems, 16, 66, 0);
 export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0, mixColliderRect(-37, -13, 71, 17));
 export const movecartBlood = doodad(n('movecartBlood'), sprites.misc4_cartblood, 10, 25, 0, mixOrder(1));
 
-export const stake1 = doodad(n('stake1'), sprites.wood_stake, 0, 23, 0, mixOrder(1));
-export const stakeBarbed = doodad(n('stakeBarbed'), sprites.misc4_barber, -4, 22, 0, mixOrder(1));
+export const barberPole = doodad(n('barberPole'), sprites.wood_barberPole, 2, 23, 0, mixOrder(1), mixColliderRect(-6, -4, 13, 9));
+export const barberWireH = doodad(n('barberWireH'), sprites.misc4_barberH, 48, 21, 0, mixColliderRect(-48, -4, 96, 9));
+export const barberWireV = doodad(n('barberWireV'), sprites.misc4_barberV, 1, 16, 0, mixColliderRect(-6, -4, 13, 69), mixOrder(2));
 
 export const buildingCafe = doodad(n('buildingCafe'), sprites.building_cafe, 124, 208, 0);
 export const buildingCafeNaves = doodad(n('buildingCafeNaves'), sprites.building_cafe_naves, 102, 98, 0, mixOrder(1));
@@ -7375,6 +7387,8 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
 export const superlight = doodad( n('superlight'), sprites.holly, 0, 0, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
+
+export const sickle = collectable(n('sickle'), sprites.wepmel2_serp, 0, mixPickable(26, 45));
 // Robot NPC
 export const npcRobot = doodad(n('npcRobot'), sprites.npc_robot, 15, 36, 0, mixOrder(2));
 const npcRobotVisorFrames = [0, 1, 2, 1];
@@ -7429,6 +7443,14 @@ export const jailWindow = doodad(n('jailWindow'), sprites.jail_window, -2, 55, 0
 
 export const jailBarsWallUnder = doodad(n('jailBarsWallUnder'), sprites.jail_barswallunder, 0, -6, 0);
 export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.jail_barswalllongunder, 0, -6, 0);
+
+export const farmhouseShadow = registerMix(n('farmhouseShadow'), mixDrawShadow(sprites.farmhouse_shadow, 84, 156), mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
+export const farmhouseFront = doodad(n('farmhouseFront'), sprites.farmhouse_front, 79, 146, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseRoof1 = doodad(n('farmhouseRoof1'), sprites.farmhouse_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseRoof2 = doodad(n('farmhouseRoof2'), sprites.farmhouse_roof2, 91, 164, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseRoof3 = doodad(n('farmhouseRoof3'), sprites.farmhouse_roof3, 91, 137, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseRoof4 = doodad(n('farmhouseRoof4'), sprites.farmhouse_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseRoof5 = doodad(n('farmhouseRoof5'), sprites.farmhouse_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
