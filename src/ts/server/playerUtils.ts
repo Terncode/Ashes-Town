@@ -620,6 +620,22 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					}
 					break;
 				}
+				case InteractAction.GiveMedkit1: {
+					if (client.pony.options!.hold === entities.heldMedkit1.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.heldMedkit1.type);
+					}
+					break;
+				}
+				case InteractAction.GiveMedkit2: {
+					if (client.pony.options!.hold === entities.heldMedkit2.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.heldMedkit2.type);
+					}
+					break;
+				}
 
 				case InteractAction.GiveCookie1: {
 					const hold = client.pony.options!.hold;

@@ -691,7 +691,7 @@ switch (message) {
 	//misc
 	case 'flare': saySystem(client, 'Flare(1)'); holdItem(client.pony, getEntityType('flare1')); break;
 	case 'flare2': saySystem(client, 'Flare (2)'); holdItem(client.pony, getEntityType('flare2')); break;
-	case 'medkit': saySystem(client, 'Medkit'); holdItem(client.pony, getEntityType('heldMedkit')); break;
+	//case 'medkit': saySystem(client, 'Medkit'); holdItem(client.pony, getEntityType('heldMedkit')); break;
 	case 'chemblue': saySystem(client, 'Chemlight (Blue)'); holdItem(client.pony, getEntityType('chemlightBlue')); break;
 	case 'chemgreen': saySystem(client, 'Chemlight (Green)'); holdItem(client.pony, getEntityType('chemlightGreen')); break;
 	case 'chemred': saySystem(client, 'Chemlight (Red)'); holdItem(client.pony, getEntityType('chemlightRed')); break;
