@@ -198,3 +198,13 @@ export function createParkFenceMaker(world: World, map: ServerMap) {
 			entities.parkFenceBeamV1,
 		]);
 }
+
+export function createBarberedFence(world: World, map: ServerMap) {
+	return createFenceMaker(world, map, 3, [
+		entities.barberPole,
+	], [
+			entities.barberWireH,
+		], [
+			entities.barberWireV,
+		]);
+}
