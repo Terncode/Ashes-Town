@@ -779,6 +779,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraY = 6;
 			break;
 			case 35:
+			case 61:
 				extraX = 0;
 				extraY = 5;
 				inFront = false;
