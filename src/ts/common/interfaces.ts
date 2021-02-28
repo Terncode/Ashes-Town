@@ -1115,6 +1115,7 @@ export const enum TileType {
 	SwampWater = 26,
 	TiledFloor2Green = 27,
 	TiledFloor2Yellow = 28,
+	RoadSeamlessTiles = 29,
 
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
@@ -1124,7 +1125,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad',
 ];
 
 export interface PlaceableTiles {
@@ -1734,7 +1735,8 @@ export interface HeadAnimationFrame {
 export const enum HeadAnimationProperties {
 	None = 0,
 	DontIncreaseEyeOpenness = 1,
-	DontDecreaseMouthOpenness = 2
+	//DontDecreaseMouthOpenness = 2,
+	//DontChangeMouth = 3
 }
 
 export interface HeadAnimation {
@@ -1881,7 +1883,7 @@ export const enum Muzzle {
 	Smile = 0,
 	Frown = 1,
 	Neutral = 2,
-	Scrunch = 3,
+	Scrunch = 3, //
 	Blep = 4,
 	SmileOpen = 5,
 	Flat = 6,
@@ -1945,6 +1947,48 @@ export function getMuzzleOpenness(muzzle: Muzzle) {
 			return 0;
 	}
 }
+
+/*export function getMuzzleNonOpenness(muzzle: Muzzle) {
+	switch (muzzle) {
+		case Muzzle.Smile: //0
+		case Muzzle.Scrunch: //3
+		case Muzzle.Blep: //4
+		case Muzzle.SmileOpen: //10
+		case Muzzle.SmileTeeth: //14
+		case Muzzle.SmileOpen2: //19
+		case Muzzle.SmileOpen3: //21
+		case Muzzle.SmilePant: //23
+			return 0;
+	//neutrals
+		case Muzzle.Frown: //1
+		case Muzzle.Neutral: //2
+		case Muzzle.FrownOpen: //12
+		case Muzzle.NeutralOpen2: //13
+		case Muzzle.FrownTeeth: //15
+		case Muzzle.NeutralTeeth: //16
+		case Muzzle.Oh: //18
+		case Muzzle.NeutralOpen3: //22
+		case Muzzle.NeutralPant: //24
+			return 2;
+	//normal
+		case Muzzle.Flat: //5
+		case Muzzle.FlatBlep: //9
+			return 5;
+		case Muzzle.Concerned: //6
+		case Muzzle.ConcernedOpen: //11
+		case Muzzle.ConcernedTeeth: //17
+		case Muzzle.ConcernedOpen2: //20
+		case Muzzle.ConcernedOpen3: //25
+			return 6;
+		case Muzzle.Kiss: //7
+			return 7;
+		case Muzzle.Kiss2: //8
+			return 8;
+		default:
+			console.error('unregistered muzzle in getMuzzleNonOpenness');
+			return 0;
+	}
+}*/
 
 export const enum Eye {
 	None = 0,

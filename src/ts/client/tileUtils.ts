@@ -98,6 +98,7 @@ export const enum TileTypeNumber {
 	SwampWater4 = 28,
 	TiledFloor2Green = 29,
 	TiledFloor2Yellow = 30,
+	RoadSeamlessTiles = 31,
 }
 
 const waterFrames: number[] = [
@@ -257,8 +258,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 			palette: paletteManager.addArray(sprites.asphaltTiles.palettes[0]),
 		},
 		{ // asphalt 24
-			sprites: sprites.asphaltTiles.sprites,
-			palette: paletteManager.addArray(sprites.asphaltTiles.palettes[1]),
+			sprites: sprites.asphalt2Tiles.sprites,
+			palette: paletteManager.addArray(sprites.asphalt2Tiles.palettes[0]),
 		},
 		{ // swamp water 25
 			sprites: sprites.waterTiles1.sprites,
@@ -283,6 +284,10 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // tiledfloor2 yellow
 			sprites: sprites.tiledfloor2.sprites,
 			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledfloor2PaletteYellow]),
+		},
+		{ // 31
+			sprites: sprites.RoadSeamlessTiles.sprites,
+			palette: paletteManager.addArray(sprites.RoadSeamlessTiles.palettes[0]),
 		},
 	];
 }
@@ -533,6 +538,8 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.TiledFloor2Green;
 		case TileType.TiledFloor2Yellow:
 			return TileTypeNumber.TiledFloor2Yellow;
+		case TileType.RoadSeamlessTiles:
+			return TileTypeNumber.RoadSeamlessTiles;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

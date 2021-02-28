@@ -187,7 +187,6 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.Grass2:
 			return 0x080808ff;
 		case TileType.Road:
-			return 0x111111ff;
 		case TileType.TiledFloor:
 			return 0x111111ff;
 		case TileType.TiledFloorRed:
@@ -211,6 +210,8 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.TiledFloor2Green:
 		case TileType.TiledFloor2Yellow:
 			return 0x080808ff; //fix
+		case TileType.RoadSeamlessTiles:
+			return 0x000000ff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

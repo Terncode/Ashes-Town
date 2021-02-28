@@ -1211,9 +1211,11 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'stableTiles', file: 'dirt-stone-stable.png', space: 1, alts: [] },
 		{ name: 'sewerTiles', file: 'dirt-stone-sewers.png', space: 1, alts: [] },
 		{ name: 'sewerWater', file: 'sewer-water.png', space: 1, alts: [] },
-		{ name: 'asphaltTiles', file: 'worldconcrete.png', space: 1, alts: ['worldconcrete2.png'] },
+		{ name: 'asphaltTiles', file: 'worldconcrete.png', space: 1, alts: [] },
+		{ name: 'asphalt2Tiles', file: 'worldconcrete2.png', space: 1, alts: [] },
 		{ name: 'tiledfloor2', file: 'tiled-floor-2-green.png', space: 1, 
 			alts: ['tiled-floor-2-yellow.png'] },
+		{ name: 'RoadSeamlessTiles', file: 'RoadSeamless.png', space: 1, alts: [] },
 	];
 
 	types.forEach(({ name, file, alts, space }) => {
