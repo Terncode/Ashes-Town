@@ -2004,7 +2004,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 
 
-	add(entities.mmRoofLeft(154, 160));
+	/*add(entities.mmRoofLeft(154, 160));
 	add(entities.mmRoofMiddle(154, 160));
 	add(entities.mmRoofMiddle(155, 160));
 	add(entities.mmRoofMiddle(156, 160));
@@ -2039,14 +2039,14 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.mmRoofMiddle(154, 167));
 
 	add(entities.mmRoofMiddle(158, 167));
-	add(entities.mmRoofRight(159, 167));
+	add(entities.mmRoofRight(159, 167));*/
 	
-	add(entities.table1(145, 164));
-	add(entities.table1long(147, 166));
-	add(entities.table1wide(143, 164));
-	add(entities.table2(155, 164));
-	add(entities.table2long(157, 166));
-	add(entities.table2wide(153, 164));
+	add(entities.table1(22, 63));
+	add(entities.table1long(24, 66));
+	add(entities.table1wide(28, 68));
+	add(entities.table2(26, 66));
+	add(entities.table2long(28, 63));
+	add(entities.table2wide(24, 63));
 
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);

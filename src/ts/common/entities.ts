@@ -1525,10 +1525,10 @@ export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixCollide
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
 
-export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 14, 9, 0, mixColliderRect(-18, 4, 58, 23));
-export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 24, 10, 0, mixColliderRect(-27, 0, 56+42, 49));
-export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 23+24));
-export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 56, 49+47));
+export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 24, 9, 0, mixColliderRect(-18, 4, 58, 23));
+export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 10, 0, mixColliderRect(-27, 0, 98, 49));
+export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 47));
+export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 56, 96));
 
 export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
 export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
