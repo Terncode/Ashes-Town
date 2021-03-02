@@ -3754,17 +3754,13 @@ export const smallxmaspine1 = doodad(n('smallxmaspine1'), sprites.smallxmaspines
 
 //stable
 
-export const stablemedicalsofa1 = doodad(n('stable-medicalsofa1'), sprites.stable_medicalsofa1, 63, 26, 0,
-	mixColliders(
-		collider(-62, 0, 96, 2, true),
-		collider(-62, 1, 16, 24, true),
-		collider(25, 0, 6, 80, true),
-	));
+export const stablemedicalsofa1 = doodad(n('stable-medicalsofa1'), sprites.stable_medicalsofa1, -6, 19, 0, mixColliderRect(10, -4, 30, 10));
 
-export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stable_medicalsofa2, 17, 111, 0,
-	mixColliders(
-		collider(-13, -10, 25, 14, true),
-	));
+export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stable_medicalsofa2, 0, 118, 0, 
+mixColliders(
+	collider(10, -4, 30, 10),
+	collider(0, -100, 22, 100, true, true)
+));
 
 
 //stands
@@ -4050,7 +4046,7 @@ export const elevatorlamp = registerMix(n('elevatorlamp'),
 
 export const stableWallSide = doodad(n('stable-wall-side'), sprites.stable_wall_side, 4, 72 + 48, 0, mixColliderRounded(-8, -72 - 48, 16, 72, 0, true), mixOrder(1));
 export const stableWallSideBehind = doodad(n('stable-wall-behind'), sprites.stable_wall_side, 4, 72, 0, mixColliderRounded(-8, -72, 16, 72, 0, true), mixOrder(1));
-export const stableWallSideBehindNoCollider = doodad(n('stable-wall-behind-no-collider'), sprites.stable_wall_side, 4, 72, 0, mixOrder(-1));
+export const stableWallSideBehindNoCollider = doodad(n('stable-wall-behind-no-collider'), sprites.stable_wall_side, 4, 72, 0, mixOrder(-1),  mixColliderRounded(-8, -48, 16, 50, 0, true));
 export const stableWallSideNoCollider = doodad(n('stable-wall-side-no-collider'), sprites.stable_wall_side, 4, 72 + 48, 0, mixOrder(1));
 export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.stable_wall_side_short, 4, 24 + 48, 0, mixColliderRounded(-8, -24 - 48, 16, 24, 0, true), mixOrder(1));
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 48, 80, 0, mixOrder(1));
@@ -4669,8 +4665,8 @@ export const hospitalbedLeft = doodad(n('hospitalbed-left'), sprites.bed_hospita
 	),
 	mixFlags(EntityFlags.StaticY));
 
-export const posterHospitalxray = doodad(n('poster-hospitalxray'), sprites.misc1_xray1, 26, 54, 0,
-	mixFlags(EntityFlags.StaticY));
+export const posterHospitalxray1 = doodad(n('posterHospitalxray1'), sprites.misc1_xray1, 28, 54, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const posterHospitalxray2 = doodad(n('posterHospitalxray2'), sprites.misc1_xray2, 28, 54, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const ivstand1 = doodad(n('ivstand1'), sprites.misc1_ivstand1, 8, 56, 0, mixColliderRounded(-5, 0, 11, 5, 3, false));
 export const ivstand2 = doodad(n('ivstand2'), sprites.misc1_ivstand2, 8, 56, 0, mixColliderRounded(-5, 0, 11, 5, 3, false));
