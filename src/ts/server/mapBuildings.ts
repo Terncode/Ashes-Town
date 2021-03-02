@@ -571,3 +571,17 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 		lockTile(map, x + 5, y - 1);
 		lockTile(map, x + 6, y - 1);
 	};
+
+
+	export const farmhouse = (x: number, y: number, world: World, map: ServerMap) => {
+		function add(entity: ServerEntity) {
+			return world.addEntity(entity, map);
+		}
+		add(entities.farmhouseFront(x, y));
+		add(entities.farmhouseShadow(x, y + 0.5));
+		add(entities.farmhouseRoof1(x, y - 6));
+		add(entities.farmhouseRoof2(x, y - 3));
+		add(entities.farmhouseRoof3(x, y - 2));
+		add(entities.farmhouseRoof4(x, y));
+		add(entities.farmhouseRoof5(x, y));
+	};

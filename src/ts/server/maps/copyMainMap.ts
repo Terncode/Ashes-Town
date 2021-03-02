@@ -11,7 +11,7 @@ import {
 	pickCandy, checkBasket, pickEgg, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	antennae, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -498,13 +498,7 @@ const wallController = new WallController(world, map);
 	add(entities.chemlightGreen(58.75, 21));
 
 
-	add(entities.farmhouseFront(53, 66));
-	add(entities.farmhouseShadow(53, 66.5));
-	add(entities.farmhouseRoof1(53, 60));
-	add(entities.farmhouseRoof2(53, 63));
-	add(entities.farmhouseRoof3(53, 64));
-	add(entities.farmhouseRoof4(53, 66));
-	add(entities.farmhouseRoof5(53, 66));
+	farmhouse(53, 66, world, map);
 
 	add(entities.collider3x3nofly(49.5, 60.5));
 	add(entities.collider3x3nofly(52.5, 60.5));
@@ -2046,7 +2040,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.table1wide(28, 68));
 	add(entities.table2(26, 66));
 	add(entities.table2long(28, 63));
-	add(entities.table2wide(24, 63));
+	add(entities.table2wide(25, 63));
 
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
