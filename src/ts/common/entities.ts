@@ -4122,7 +4122,7 @@ export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass
 
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.heldmisc1_extinguisherheld, 0, mixPickable(29, 46));
 
-export const intercom = doodad(n('intercom'), sprites.intercom, 6, 38, 0,
+export const intercom = doodad(n('intercom'), sprites.intercom, 6, 35, 0,
 	mixFlags(EntityFlags.Critter | EntityFlags.StaticY), mixOrder(1));
 
 //posters
@@ -6955,7 +6955,7 @@ export const terminalStableOnline = registerMix(n('terminalStableOnline'),
 	mixAnimation(sprites.terminalOnline, 6, 0, 51, {
 		repeat: true,
 		lightSprite: sprites.terminalOnline_light
-	}), mixColliderRect(-7, -6, 37, 14), mixOrder(1));
+	}), mixColliderRect(-4, 0, 32, 9), mixOrder(1));
 
 export const enum landmineExplosionAnim {
 	landmineExplosion1 = 0,

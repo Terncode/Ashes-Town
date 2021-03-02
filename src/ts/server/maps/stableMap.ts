@@ -409,6 +409,10 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	add(entities.stableWallSideNoCollider(32, 45));
 	add(entities.stableWallSideNoCollider(32, 47));
 
+	//medkits
+	add(entities.medkitWall1(35.46875, 28));
+	add(entities.medkitWall1(30.46875, 43));
+
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(

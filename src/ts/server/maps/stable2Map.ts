@@ -629,7 +629,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.ivstand2nocollider(11.9375, 38.5));
 	add(entities.posterHospitalxray1(13.5, 38));
 	add(entities.posterHospitalxray2(18.5, 38));
-	add(entities.posterWoodenboardTall(5.09375, 38.1));
+	add(entities.posterWoodenboardTall(5.09375, 38));
 	add(entities.cabinetoffice1tall(3.4375, 38.1));
 	add(entities.cabinetoffice1tall(4.09375, 38.1));
 	add(entities.stablemedicalstand1(5.71875, 40.084));
@@ -648,19 +648,26 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.extinguisher1wallmount(12.5, 10)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(6.5, 10)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(35.53125, 32)).interact = give(entities.extinguisher1held.type);
-	add(entities.extinguisher1wallmount(46.5, 22)).interact = give(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmountGlass(6.5, 22));
 	add(entities.extinguisher1wallmountGlass(37.5625, 16));
 	add(entities.extinguisher1wallmountGlass(12.5, 10));
 	add(entities.extinguisher1wallmountGlass(6.5, 10));
 	add(entities.extinguisher1wallmountGlass(35.53125, 32));
-	add(entities.extinguisher1wallmountGlass(46.5, 22));
 
 	//intercoms
+	add(entities.intercom(15.5, 32));
 	add(entities.intercom(42.5, 22));
-	add(entities.intercom(22.5, 10));
-	add(entities.intercom(41.5, 38));
-	add(entities.intercom(50.5, 38));
+	add(entities.intercom(21.5, 10));
+
+	//medkits
+	add(entities.medkitWall1(39.46875, 32));
+	add(entities.medkitWall1(46.46875, 22));
+	add(entities.medkitWall1(51.46875, 17));
+	add(entities.medkitWall1(22.46875, 10));
+	add(entities.medkitWall1(10.40625, 38));
+	add(entities.medkitWall1(41.46875, 38));
+	add(entities.medkitWall1(50.46875, 38));
+	add(entities.medkitWall1(29.40625, 10));
 
 	//cctvs
 	add(entities.cctv2(7.125, 10));
