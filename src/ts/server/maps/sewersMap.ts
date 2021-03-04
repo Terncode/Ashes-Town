@@ -182,7 +182,6 @@ export function createSewersMap(world: World): ServerMap {
 	wall3(73, 81);
 	wall3(79, 81);
 	wall3(76, 81);
-	wall3(82, 81);
 	wall3(85, 81);
 	wall3(88, 81);
 	wall3(91, 81);
@@ -213,7 +212,6 @@ export function createSewersMap(world: World): ServerMap {
 	wall3(24, 45);
 	wall3(57, 27);
 	wall3(54, 27);
-	wall3(51, 27);
 	wall3(48, 27);
 	wall3(45, 27);
 	wall3(42, 27);
@@ -452,13 +450,11 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash2(60.59, 10.17));
 
 	//lights
-	add(entities.neonRusty1(53.59375, 27));
-	add(entities.neonRusty1(34.5625, 27));
+	add(entities.neonRusty1(34.5, 27));
 	add(entities.neonRusty1off(40, 41));
-	add(entities.neonRusty1(74, 41));
-	add(entities.neonRusty1(94, 41));
-	add(entities.neonRusty1(84, 41));
-	add(entities.neonRusty1(84.59375, 81));
+	add(entities.neonRusty1(71, 41));
+	add(entities.neonRusty1(82, 41));
+	add(entities.neonRusty1(93, 41));
 	add(entities.neonRusty1(65, 91));
 	add(entities.neonRusty1(44, 99));
 	add(entities.neonRusty1(31, 60));
@@ -487,8 +483,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-top');
 
 
-
-	add(entities.sewersWallArc(53.6875, 27));
 	add(entities.graffitiA2(81, 41));
 
 
@@ -592,20 +586,20 @@ export function createSewersMap(world: World): ServerMap {
 	addLowerTile(94, 45, 2, false);
 	addLowerTile(95, 45, 2, false);
 
-	add(entities.sewersBridgeHorizontal(26, 45.75));
-	add(entities.sewersBridgeHorizontal(28, 45.75));
-	add(entities.sewersBridgeHorizontal(30, 45.75));
-	add(entities.sewersBridgeHorizontal(32, 45.75));
+	add(entities.sewersBridgeHorizontal(26, 46));
+	add(entities.sewersBridgeHorizontal(28, 46));
+	add(entities.sewersBridgeHorizontal(30, 46));
+	add(entities.sewersBridgeHorizontal(32, 46));
 
-	add(entities.sewersBridgeVertical(61.91, 34.083333333333336));
-	add(entities.sewersBridgeVertical(61.91, 36.375));
+	add(entities.sewersBridgeVertical(62, 34));
+	add(entities.sewersBridgeVertical(62, 36.34));
 
 	add(entities.caveCover(54.5, 39));
 
-	add(entities.sewersBridgeVertical(34.6875, 33.042));
-	add(entities.sewersBridgeVertical(34.6875, 35.34));
-	add(entities.sewersBridgeHorizontal(38, 29.5));
-	add(entities.sewersBridgeHorizontal(40, 29.5));
+	add(entities.sewersBridgeVertical(35, 33));
+	add(entities.sewersBridgeVertical(35, 35.34));
+	add(entities.sewersBridgeHorizontal(38, 29));
+	add(entities.sewersBridgeHorizontal(40, 29));
 
 	add(entities.sewersBridgeHorizontal(54, 42));
 	add(entities.sewersBridgeHorizontal(56, 42));
@@ -614,7 +608,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBridgeHorizontal(67, 42));
 	add(entities.sewersBridgeHorizontal(69, 42));
 
-	add(entities.sewersBridgeVertical(51.938, 48.0417));
+	add(entities.sewersBridgeVertical(52, 48.0417));
 
 	add(entities.sewersRail3(59.1875, 31.8));
 	add(entities.sewersRail2(42, 31.8));
@@ -658,9 +652,9 @@ export function createSewersMap(world: World): ServerMap {
 
 
 
-	add(entities.sewersBridgeHorizontal(41, 56.75));
-	add(entities.sewersBridgeHorizontal(43, 56.75));
-	add(entities.sewersBridgeHorizontal(45, 56.75));
+	add(entities.sewersBridgeHorizontal(41, 57));
+	add(entities.sewersBridgeHorizontal(43, 57));
+	add(entities.sewersBridgeHorizontal(45, 57));
 
 
 	//Spawn bottomleft
@@ -669,7 +663,6 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	//Spawn bottomright
-	add(entities.sewersWallArc(84.6875, 81));
 	add(entities.graffitiA1(75, 81));
 
 	add(entities.sewersLadder(91, 81));
@@ -682,7 +675,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.neonRusty1off(45, 27));
 	add(entities.neonRusty1(51, 41));
-	add(entities.neonRusty1off(28.8125, 45));
+	add(entities.neonRusty1off(28, 45));
 	add(entities.neonRusty2(22.28125, 63.25));
 	add(entities.neonRusty3off(38, 87));
 	add(entities.neonRusty2off(35.125, 102));
@@ -746,6 +739,8 @@ export function createSewersMap(world: World): ServerMap {
 	hvoid(63, 40.75, 4, true);
 	hvoid(41, 91.75, 13, true);
 	hvoid(54, 80.75, 15, true);
+
+	add(entities.sewersVoid(60, 53.5));
 
 	add(entities.sewersPlatform1(36, 44));
 	add(entities.sewersPlatform1(43, 44));
@@ -814,8 +809,8 @@ export function createSewersMap(world: World): ServerMap {
 
 
 
-	add(entities.sewersBridgeHorizontalSmall(44, 74.75));
-	add(entities.sewersBridgeHorizontalSmall(46, 74.75));
+	add(entities.sewersBridgeHorizontal(44, 75));
+	add(entities.sewersBridgeHorizontal(46, 75));
 
 
 
@@ -826,21 +821,21 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBed5(50.9375, 85.375));
 	add(entities.sewersBed4(50.21875, 86.625));
 
-	add(entities.neonRusty1(50.25, 71));
+	add(entities.neonRusty1(50.5, 71));
 	add(entities.neonRusty1(58, 73));
 	add(entities.neonRusty1off(66, 73));
 	add(entities.neonRusty2(42.28125, 85));
 	add(entities.neonRusty3(52.6875, 85));
 	add(entities.neonRusty1(43.5, 69));
 
-	add(entities.sewersBridgeVerticalShort(51.9375, 50.7084));
+	add(entities.sewersBridgeVerticalShort(52, 50.7084));
 
 
 	//borders
 	add(entities.collider125x4(24.25, 48));
 	add(entities.collider125x4(24.25, 52));
 	add(entities.collider125x2(24.25, 56));
-	add(entities.collider125x3(36.5, 26.834));
+
 	add(entities.collider125x4(36.5, 31.375));
 
 	add(entities.collider125x4(62.5, 28.84));
@@ -851,7 +846,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider125x1(62.5, 35.5));
 	add(entities.collider125x4(52.5, 44));
 	add(entities.collider125x3(52.5, 47.375));
-	add(entities.collider125x4(49.1875, 43.709));
+	add(entities.collider125x4(49.1875, 43.46));
 	add(entities.collider125x3(49.1875, 47.375));
 	add(entities.collider4x1(45.78125, 55.5834));
 	add(entities.collider125x1(49.1875, 51.75));
@@ -861,11 +856,10 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider125x4(72.4375, 47));
 	add(entities.collider125x4(72.4375, 51));
 	add(entities.collider125x4(72.4375, 55));
-	add(entities.collider125x4(94.0625, 44.709));
+	add(entities.collider125x4(94.0625, 44.46));
 	add(entities.collider125x4(94.0625, 47.25));
 	add(entities.collider125x4(94.0625, 51.25));
 	add(entities.collider125x4(94.0625, 55));
-	add(entities.collider125x2(40.0625, 27.5));
 	add(entities.collider125x3(40.0625, 31.375));
 	add(entities.collider125x1(45.0625, 55.584));
 	add(entities.collider1x1(42.71875, 77));
@@ -874,22 +868,22 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider125x2(69.0625, 44.34));
 	add(entities.collider125x4(69.0625, 46.625));
 	add(entities.collider125x3(69.0625, 50));
-	add(entities.collider4x1(35, 55.584));
-	add(entities.collider2x1(38.5625, 55.584));
+	add(entities.collider4x1(35.125, 55.584));
+	add(entities.collider2x1(39, 55.584));
 	add(entities.collider05wide(35.625, 37.75));
-	add(entities.collider125x3(63.46875, 43.209));
+	add(entities.collider125x3(63.5, 43.209));
 	add(entities.collider1x1(34.5625, 57.0417));
 	add(entities.collider125x3(35.3125, 47.375));
 	add(entities.collider1x1(34.75, 49.375));
 	add(entities.collider125x3(32, 47.375));
-	add(entities.collider1x2(24.25, 46.834));
+	add(entities.collider1x2(24.25, 46.96));
 	add(entities.collider125x4(58.0625, 43.4584));
-	add(entities.collider125x3(72.4375, 44.709));
+	add(entities.collider125x3(72.4375, 44.46));
 	add(entities.collider125x3(69.0625, 43.334));
 	add(entities.collider125x4(69.0625, 46.667));
 	add(entities.collider125x3(69.0625, 50));
 	add(entities.collider1x1(24.25, 45.17));
-	add(entities.collider1x3(59.59375, 31.75));
+	add(entities.collider1x3(59.59375, 31.5));
 	add(entities.collider1x1(74.65625, 45));
 	add(entities.collider4x1(79, 45));
 	add(entities.collider2x1(83, 45));
@@ -908,7 +902,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider3xThin(40, 72.875));
 	add(entities.collider1x1(45.5625, 56));
 	add(entities.collider125x2(35.3125, 45.625));
-	add(entities.collider1x1(35.3125, 43.709));
+	add(entities.collider1x1(35.3125, 43.46));
 	add(entities.collider1x1(35.3125, 44.25));
 	add(entities.collider1x1(36, 44));
 	add(entities.collider1x1(46.3125, 77));
@@ -1095,13 +1089,13 @@ export function createSewersMap(world: World): ServerMap {
 		point(97.16, 42.01),
 		point(90.26, 41.45),
 		point(83.77, 44.06),
-		point(71.24, 42.94),
+		point(71.24, 42.5),
 		point(63.4, 42.56),
 		point(62.59, 44.04),
 		point(61.87, 39.84),
 		point(61.06, 42.15),
-		point(58.09, 43.03),
-		point(50.99, 42.91),
+		point(58.09, 42.5),
+		point(50.99, 42.6),
 		point(52.38, 46.91),
 		point(50.86, 46.19),
 		point(52.36, 41.81),
@@ -1116,7 +1110,7 @@ export function createSewersMap(world: World): ServerMap {
 			point(51.78125, 99),
 			point(42.9375, 57.875),
 			point(41.875, 41),
-			point(51.4375, 28),
+			point(57, 30),
 			point(55.71875, 42.375),
 		],
 		map,
@@ -1167,6 +1161,67 @@ export function createSewersMap(world: World): ServerMap {
 	bubble(37.59375, 32);
 	bubble(39.81, 29.13);
 	bubble(35, 37);
+
+	//teleport arcs
+	add(entities.sewersVoidTall(50, 25));
+	add(entities.sewersVoidTall(51, 25));
+	add(entities.sewersVoidTall(52, 25));
+	add(entities.sewersVoidTall(53, 25));
+	add(entities.sewersVoidTall(54, 25));
+	add(entities.sewersVoidTall(50, 26));
+	add(entities.sewersVoidTall(51, 26));
+	add(entities.sewersVoidTall(52, 26));
+	add(entities.sewersVoidTall(53, 26));
+	add(entities.sewersVoidTall(54, 26));
+	add(entities.sewersVoidTall(50, 27));
+	add(entities.sewersVoidTall(51, 27));
+	add(entities.sewersVoidTall(52, 27));
+	add(entities.sewersVoidTall(53, 27));
+	add(entities.sewersVoidTall(54, 27));
+
+	add(entities.sewersVoidTall(81, 79));
+	add(entities.sewersVoidTall(82, 79));
+	add(entities.sewersVoidTall(83, 79));
+	add(entities.sewersVoidTall(84, 79));
+	add(entities.sewersVoidTall(85, 79));
+	add(entities.sewersVoidTall(81, 80));
+	add(entities.sewersVoidTall(82, 80));
+	add(entities.sewersVoidTall(83, 80));
+	add(entities.sewersVoidTall(84, 80));
+	add(entities.sewersVoidTall(85, 80));
+	add(entities.sewersVoidTall(81, 81));
+	add(entities.sewersVoidTall(82, 81));
+	add(entities.sewersVoidTall(83, 81));
+	add(entities.sewersVoidTall(84, 81));
+	add(entities.sewersVoidTall(85, 81));
+
+	add(entities.sewersFade(51, 27));
+	add(entities.sewersFade(52, 27));
+	add(entities.sewersFade(53, 27));
+	add(entities.sewersFade(82, 81));
+	add(entities.sewersFade(83, 81));
+	add(entities.sewersFade(84, 81));
+
+	add(entities.sewersArc(51, 27));
+	add(entities.sewersArc(52, 27));
+	add(entities.sewersArc(53, 27));
+	add(entities.sewersArc(82, 81));
+	add(entities.sewersArc(83, 81));
+	add(entities.sewersArc(84, 81));
+
+	add(entities.neonRusty1(52, 27));
+	add(entities.neonRusty1(83, 81));
+
+	add(entities.collider3x1nofly(82, 78));
+	add(entities.collider3x1nofly(51, 24));
+
+	add(entities.sewersWallCornerRight(51, 27));
+	add(entities.sewersWallCornerLeft(54, 27));
+	add(entities.sewersWallCornerRight(82, 81));
+	add(entities.sewersWallCornerLeft(85, 81));
+
+	add(entities.trigger3x1(83.5, 78.5)).trigger = (_, client) => teleportTo(client, 52.5, 28.5);
+	add(entities.trigger3x1(52.5, 24.5)).trigger = (_, client) => teleportTo(client, 83.5, 82.5);
 
 	//wasd
 	//hvoid(67, 27.75, 3, false);
@@ -1303,8 +1358,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerUnderwallSmall1B(87, 10));
 
 
-	add(entities.sewersBridgeHorizontalSmall(80, 13.75));
-	add(entities.sewersBridgeHorizontalSmall(82, 13.75));
+	add(entities.sewersBridgeHorizontal(80, 13.75));
+	add(entities.sewersBridgeHorizontal(82, 13.75));
 	add(entities.sewersLadder3(76.46875, 15.67));
 	add(entities.ladderInteractible(76.0625, 15.625)).trigger = (_, client) => teleportTo(client, 76.4375, 18);
 	add(entities.ladderInteractible(76.0625, 16.875)).trigger = (_, client) => teleportTo(client, 76.4375, 15.375);
@@ -1373,9 +1428,6 @@ export function createSewersMap(world: World): ServerMap {
 
 	map.spawns.set('qq', rect(95, 10, 1, 1));
 	map.spawns.set('ww', rect(48, 75, 1, 1));
-
-	add(entities.triggerLadder(85, 81)).trigger = (_, client) => teleportTo(client, 54, 28.5);
-	add(entities.triggerLadder(54, 27)).trigger = (_, client) => teleportTo(client, 85, 82.5);
 
 	const ctrls = map.controllers;
 
