@@ -1322,12 +1322,12 @@ export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
 
 //export const heldMedkit = doodad(n('heldMedkit'), sprites.misc6_medkitHeld, 0, 0, 0, mixPickable(26, 41));
 export const heldMedkit1 = doodad(n('heldMedkit1'), sprites.misc6_medkitHeld1, 0, 0, 0, mixPickable(26, 41));
-export const medkitGround1 = doodad(n('medkitGround1'), sprites.misc6_medkitGround1, 7, 2, 0, 	base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -2, 15, 16));
-export const medkitWall1 = doodad(n('medkitWall1'), sprites.misc6_medkitWall1, 7, 37, 0, base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -36, 15, 16), mixOrder(1));
+export const medkitGround1 = doodad(n('medkitGround1'), sprites.misc6_medkitGround1, 7, 2, 0, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -2, 15, 16, 1));
+export const medkitWall1 = doodad(n('medkitWall1'), sprites.misc6_medkitWall1, 7, 38, 0, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -37, 15, 16, 1), mixOrder(1));
 
 export const heldMedkit2 = doodad(n('heldMedkit2'), sprites.misc6_medkitHeld2, 0, 0, 0, mixPickable(26, 41));
-export const medkitGround2 = doodad(n('medkitGround2'), sprites.misc6_medkitGround2, 7, 2, 0, 	base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -2, 15, 16));
-export const medkitWall2 = doodad(n('medkitWall2'), sprites.misc6_medkitWall2, 7, 37, 0, base => base.interactRange = 2, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -36, 15, 16), mixOrder(1));
+export const medkitGround2 = doodad(n('medkitGround2'), sprites.misc6_medkitGround2, 7, 2, 0, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -2, 15, 16, 1));
+export const medkitWall2 = doodad(n('medkitWall2'), sprites.misc6_medkitWall2, 7, 38, 0, mixInteractAction(InteractAction.GiveMedkit2), mixInteract(-7, -37, 15, 16, 1), mixOrder(1));
 
 //chemlight
 export const chemlightBlue = doodad(n('chemlightBlue'), sprites.chemlight_blue, 0, 0, 0,
@@ -4111,12 +4111,12 @@ export const ovenside = doodad(n('ovenside'), sprites.kitchenstuff_ovenside, 6, 
 	mixColliderRect(-30, -7, 18, 21, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 43, 0,
+export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 45, 0,
 	mixColliderRect(-19, 2, 34, 6),
-	mixInteract(-11, -42, 20, 32, 3),
+	mixInteract(-11, -39, 20, 27, 2),
 	mixOrder(1));
 
-export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 34, 0,
+export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 36, 0,
 	mixOrder(2));
 
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.heldmisc1_extinguisherheld, 0, mixPickable(29, 46));
@@ -6944,7 +6944,7 @@ export const sewerBubble = registerMix(n('bubbletest'),
 	animations: [sewerBubbleFr],
 }));
 
-export const terminalStableOffline = doodad(n('terminalStableOffline'), sprites.terminal2_terminalOffline, 0, 51, 0, mixColliderRect(-7, -6, 37, 14), mixOrder(1));
+export const terminalStableOffline = doodad(n('terminalStableOffline'), sprites.terminal2_terminalOffline, 0, 51, 0, mixColliderRect(-4, 0, 32, 9), mixOrder(1));
 export const terminalStableOnline = registerMix(n('terminalStableOnline'),
 	mixAnimation(sprites.terminalOnline, 6, 0, 51, {
 		repeat: true,

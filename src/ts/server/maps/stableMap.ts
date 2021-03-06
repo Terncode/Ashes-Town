@@ -142,15 +142,15 @@ export function createStableMap(world: World): ServerMap {
 	createStableDoor(38.5, 35, false, world, map);
 
 	//stable door open
-	add(entities.stableWallDoor(27.5, 43));
-	add(entities.stableWallDoorArc(27.5, 43));
-	add(entities.stableDoorBottom(27.5, 42.5));
-	add(entities.terminalDoorOff(26.3125, 43));
+	add(entities.stableWallDoor(25.5, 43));
+	add(entities.stableWallDoorArc(25.5, 43));
+	add(entities.stableDoorBottom(25.5, 42.5));
+	add(entities.terminalDoorOff(24.3125, 43));
 
 	//stable entrace stabledoor room vault
 
 	add(entities.terminalStableOnline(18.09375, 34));
-	add(entities.terminalStableOnline(29.09375, 43));
+	add(entities.terminalStableOnline(27.09375, 43));
 
 	add(entities.benchMetal(21.5, 43.5));
 	add(entities.benchMetal(21.5, 46.5));
@@ -236,8 +236,8 @@ export function createStableMap(world: World): ServerMap {
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
 
-	add(entities.posterSafeTall(24.96875, 43));
-	add(entities.posterholderSafe(24.96875, 43));
+	add(entities.posterSafeTall(22.96875, 43));
+	add(entities.posterholderSafe(22.96875, 43));
 
 	add(entities.posterHardworkTall(22.5, 34));
 	add(entities.posterholderwork(22.5, 34));
@@ -262,12 +262,12 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.neonStable3(40.75, 39.25));
 
 	add(entities.cctv1(40.1875, 35));
-	add(entities.cctvMoving(26.03125, 43));
+	add(entities.cctvMoving(24.03125, 43));
 	add(entities.cctv2(17.34375, 34));
 
-	add(entities.locker1metal(28.375, 34.5));
-	add(entities.locker1metal(26.84375, 34.5));
-	add(entities.locker2metal(27.59375, 34.5));
+	add(entities.locker1metal(30.0625, 43.5));
+	add(entities.locker1metal(30.6875, 43.5));
+	add(entities.locker2metal(31.3125, 43.5));
 
 	add(entities.benchMetal2(24.46875, 34));
 
@@ -296,8 +296,6 @@ export function createStableMap(world: World): ServerMap {
 	//pipes
 	add(entities.pipe(15.53125, 36));
 	add(entities.pipe(40.4375, 31));
-
-	//vending
 
 	//xmas pile
 	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
@@ -352,18 +350,18 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	hvoid(27.875, 28.875, 6, false);
 	hvoid(41.125, 31.25, 18, false);
 
-	add(entities.vending1(22.21875, 43.125));
-	add(entities.vendingGlass(22.21875, 43.125));
+	add(entities.vending1(27.25, 34.125));
+	add(entities.vendingGlass(27.25, 34.125));
 
-	add(entities.vendingEmpty1(22.4375, 43.125));
-	add(entities.vendingEmpty1(22.6875, 43.125));
-	add(entities.vendingCola(22.9375, 43.125));
-	add(entities.vendingEmpty2(22.4375, 43.125));
-	add(entities.vendingEmpty2(22.6875, 43.125));
-	add(entities.vendingEmpty2(22.9375, 43.125));
-	add(entities.vendingLemon(22.4375, 43.125));
-	add(entities.vendingEmpty3(22.6875, 43.125));
-	add(entities.vendingLemon(22.9375, 43.125));
+	add(entities.vendingEmpty1(27.46875, 34.125));
+	add(entities.vendingEmpty1(27.71875, 34.125));
+	add(entities.vendingCola(27.96875, 34.125));
+	add(entities.vendingEmpty2(27.46875, 34.125));
+	add(entities.vendingEmpty2(27.71875, 34.125));
+	add(entities.vendingEmpty2(27.96875, 34.125));
+	add(entities.vendingLemon(27.46875, 34.125));
+	add(entities.vendingEmpty3(27.71875, 34.125));
+	add(entities.vendingLemon(27.96875, 34.125));
 
 	placeInRow(18.5, 34, 4, 3, entities.stableWallTop, world, map);
 	placeInRow(16.5, 43, 5, 3, entities.stableWallTop, world, map);
@@ -395,8 +393,8 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	add(entities.stableWallSideBehind(17, 36));
 	add(entities.stableWall(22.5, 43));
 	add(entities.stableWall(30.5, 43));
-	add(entities.stableWallSingle(24.5, 43));
-	add(entities.stableWallSingle(25.5, 43));
+	add(entities.stableWallSingle(27.5, 43));
+	add(entities.stableWallSingle(28.5, 43));
 	add(entities.stableWallSingle(21.5, 58));
 	add(entities.stableWallSingle(22.5, 58));
 	add(entities.stableWallSingle(30.5, 58));
@@ -411,7 +409,8 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	//medkits
 	add(entities.medkitWall1(35.46875, 28));
-	add(entities.medkitWall1(30.46875, 43));
+	add(entities.medkitWall1(28.46875, 43));
+	add(entities.medkitWall1(26.46875, 34));
 
 	const ctrls = map.controllers;
 

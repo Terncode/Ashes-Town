@@ -871,7 +871,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.routePole(28.46875, 10.875));
 	add(entities.routePole(26.53125, 10.875));
 	add(entities.routePole(28.46875, 10.5));
-	add(entities.triggerManhole(25.625, 8.5)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
 
 	map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
 
