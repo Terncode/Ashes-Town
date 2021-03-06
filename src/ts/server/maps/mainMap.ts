@@ -2856,7 +2856,6 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.benchSeat(52.5, 137));
 	add(entities.benchSeat(52.5, 140.5));
 
-	addCampfire(67, 105);
 	addCampfire(84.5, 85);
 	addCampfire(76, 52);
 	addCampfire(39.75, 35);
@@ -5194,6 +5193,90 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.treeStump2(154.125, 111.25));
 
 	add(entities.clothesrack1(120.6875, 23.25));
+
+	//snowpatches
+	add(entities.snowpatch1(47, 64));
+	add(entities.snowpatch1(63, 115));
+	add(entities.snowpatch1(70, 143));
+	add(entities.snowpatch1(135, 107));
+	add(entities.snowpatch1(152, 147));
+	add(entities.snowpatch2(110, 146));
+	add(entities.snowpatch2(134, 114));
+	add(entities.snowpatch2(150, 72));
+	add(entities.snowpatch2(136, 33));
+	add(entities.snowpatch2(120, 42));
+	add(entities.snowpatch2(99, 33));
+	add(entities.snowpatch2(23, 40));
+	add(entities.snowpatch3(22, 59));
+	add(entities.snowpatch3(20, 109));
+	add(entities.snowpatch3(45, 153));
+	add(entities.snowpatch3(92, 133));
+	add(entities.snowpatch3(125, 95));
+	add(entities.snowpatch4a(151, 81));
+	add(entities.snowpatch4b(151, 83));
+	add(entities.snowpatch4b(39, 98));
+	add(entities.snowpatch4a(39, 96));
+	add(entities.snowpatch4a(45, 45));
+	add(entities.snowpatch4b(45, 47));
+	add(entities.snowpatch5(64, 30));
+	add(entities.snowpatch5(42, 66));
+	add(entities.snowpatch5(30, 79));
+	add(entities.snowpatch5(5, 117));
+	add(entities.snowpatch5(88, 132));
+	add(entities.snowpatch5(152, 133));
+	add(entities.snowpatch5(153, 101));
+	add(entities.snowpatch5(150, 64));
+	add(entities.snowpatch5(116, 40));
+	add(entities.snowpatch5(130, 2));
+	add(entities.snowpatch5(88, 45));
+	add(entities.snowpatch5(8, 13));
+	add(entities.snowpatch5(36, 12));
+	add(entities.snowpatch5(71, 13));
+	add(entities.snowpatch5(97, 16));
+	add(entities.snowpatch6a(73, 49));
+	add(entities.snowpatch6b(72, 51));
+	add(entities.snowpatch6a(121, 153));
+	add(entities.snowpatch6b(120, 155));
+	add(entities.snowpatch7a(62, 98));
+	add(entities.snowpatch7b(62, 100));
+	add(entities.snowpatch7c(63, 102));
+	add(entities.snowpatch7c(33, 130));
+	add(entities.snowpatch7b(32, 128));
+	add(entities.snowpatch7a(32, 126));
+	add(entities.snowpatch7a(76, 14));
+	add(entities.snowpatch7b(76, 16));
+	add(entities.snowpatch7c(77, 18));
+	add(entities.snowpatch8a(82, 82));
+	add(entities.snowpatch8b(82, 84));
+	add(entities.snowpatch8b(144, 153));
+	add(entities.snowpatch8a(144, 151));
+	add(entities.snowpatch8a(24, 142));
+	add(entities.snowpatch8b(24, 144));
+	add(entities.snowpatch8b(41, 79));
+	add(entities.snowpatch8a(41, 77));
+	add(entities.snowpatch8a(26, 14));
+	add(entities.snowpatch8b(26, 16));
+	add(entities.snowpatch9a(48, 104));
+	add(entities.snowpatch9b(48, 106));
+	add(entities.snowpatch9b(99, 78));
+	add(entities.snowpatch9a(99, 76));
+	add(entities.snowpatch9a(130, 46));
+	add(entities.snowpatch9b(130, 48));
+	add(entities.snowpatch9b(115, 121));
+	add(entities.snowpatch9a(115, 119));
+	add(entities.snowpatch10a(48, 85));
+	add(entities.snowpatch10b(48, 88));
+	add(entities.snowpatch10c(48, 90));
+	add(entities.snowpatch10c(50, 125));
+	add(entities.snowpatch10b(50, 123));
+	add(entities.snowpatch10a(50, 120));
+	add(entities.snowpatch10a(115, 89));
+	add(entities.snowpatch10b(115, 92));
+	add(entities.snowpatch10c(115, 94));
+	add(entities.snowpatch10c(140, 93));
+	add(entities.snowpatch10b(140, 91));
+	add(entities.snowpatch10a(140, 88));
+
 
 	function shelter(x: number, y: number) {
 		add(entities.shelterEntrance(x, y));

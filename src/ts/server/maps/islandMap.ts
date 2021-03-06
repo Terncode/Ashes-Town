@@ -525,6 +525,10 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		point(21.78, 46.63),
 	]));
 
+	//snowpatches
+	add(entities.snowpatch3(44, 24));
+	add(entities.snowpatch5(10, 33));
+
 	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));
 

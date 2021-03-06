@@ -7435,23 +7435,25 @@ export const farmhouseRoof3 = doodad(n('farmhouseRoof3'), sprites.farmhouse_roof
 export const farmhouseRoof4 = doodad(n('farmhouseRoof4'), sprites.farmhouse_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
 export const farmhouseRoof5 = doodad(n('farmhouseRoof5'), sprites.farmhouse_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
 
-/*export const snowpatchIn1 = doodad(n('snowpatchIn1'), sprites.snowpatch_inner1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchIn2 = doodad(n('snowpatchIn2'), sprites.snowpatch_inner2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchIn3 = doodad(n('snowpatchIn3'), sprites.snowpatch_inner3, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchIn4 = doodad(n('snowpatchIn4'), sprites.snowpatch_inner4, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchOut1 = doodad(n('snowpatchOut1'), sprites.snowpatch_out1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchOut2 = doodad(n('snowpatchOut2'), sprites.snowpatch_out2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchOut3 = doodad(n('snowpatchOut3'), sprites.snowpatch_out3, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchOut4 = doodad(n('snowpatchOut4'), sprites.snowpatch_out4, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchHor1 = doodad(n('snowpatchHor1'), sprites.snowpatch_hor1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchHor2 = doodad(n('snowpatchHor2'), sprites.snowpatch_hor2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchVer1 = doodad(n('snowpatchVer1'), sprites.snowpatch_ver1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchVer2 = doodad(n('snowpatchVer2'), sprites.snowpatch_ver2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchPlain1 = doodad(n('snowpatchPlain1'), sprites.snowpatch_plain1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchPlain2 = doodad(n('snowpatchPlain2'), sprites.snowpatch_plain2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchPlain3 = doodad(n('snowpatchPlain3'), sprites.snowpatch_plain3, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-export const snowpatchPlain4 = doodad(n('snowpatchPlain4'), sprites.snowpatch_plain4, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
-*/
+export const snowpatch1 = doodad(n('snowpatch1'), sprites.snowpatch_1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch2 = doodad(n('snowpatch2'), sprites.snowpatch_2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch3 = doodad(n('snowpatch3'), sprites.snowpatch_3, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch4a = doodad(n('snowpatch4a'), sprites.snowpatch_4a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch4b = doodad(n('snowpatch4b'), sprites.snowpatch_4b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch5 = doodad(n('snowpatch5'), sprites.snowpatch_5, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch6a = doodad(n('snowpatch6a'), sprites.snowpatch_6a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch6b = doodad(n('snowpatch6b'), sprites.snowpatch_6b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch7a = doodad(n('snowpatch7a'), sprites.snowpatch_7a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch7b = doodad(n('snowpatch7b'), sprites.snowpatch_7b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch7c = doodad(n('snowpatch7c'), sprites.snowpatch_7c, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch8a = doodad(n('snowpatch8a'), sprites.snowpatch_8a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch8b = doodad(n('snowpatch8b'), sprites.snowpatch_8b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch9a = doodad(n('snowpatch9a'), sprites.snowpatch_9a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch9b = doodad(n('snowpatch9b'), sprites.snowpatch_9b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch10a = doodad(n('snowpatch10a'), sprites.snowpatch_10a, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch10b = doodad(n('snowpatch10b'), sprites.snowpatch_10b, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const snowpatch10c = doodad(n('snowpatch10c'), sprites.snowpatch_10c, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 
