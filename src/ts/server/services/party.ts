@@ -102,8 +102,9 @@ export class PartyService {
 			removeItem(party.clients, client);
 			client.party = undefined;
 
-			if (party.leader === client && party.clients[0]) {
-				party.leader = party.clients[0];
+			const newLeader = party.clients.find(c => c !== client && !c.offline) || party.clients[0];
+			if (party.leader === client && newLeader) {
+				party.leader = newLeader;
 			}
 
 			client.updateParty(undefined);
