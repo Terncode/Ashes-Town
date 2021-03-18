@@ -14,6 +14,7 @@ import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tile
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { DebugArray, hasFlag } from '../common/utils';
+import { hasFeatureFlag } from './clientUtils';
 import { fog, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
@@ -174,7 +175,7 @@ export function drawMap(
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 
-	if (BETA || TOOLS) {
+	if (BETA || TOOLS || hasFeatureFlag('editor')) {
 		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
 	}
 
@@ -182,7 +183,7 @@ export function drawMap(
 		drawDebugHelpers(batch, map.entities, options);
 	}
 
-	if (BETA) {
+	if (BETA || hasFeatureFlag('editor')) {
 		for (const entity of selectedEntities) {
 			const bounds = getAnyBounds(entity);
 			drawBoundsOutline(batch, entity, bounds, SELECTED_ENTITY_BOUNDS, 2);

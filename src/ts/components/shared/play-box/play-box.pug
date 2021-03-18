@@ -61,11 +61,6 @@
 					strong {{s.name}}
 				.text-muted.text-wrap {{s.desc}}
 
-.form-group.text-left.text-muted.server-alert(*ngIf="!model.isUnder13 && server?.alert === '18+'")
-	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
-	| By playing on this server you confirm that you are over 18 years old and you take no issue
-	| with seeing adult topics.
-
 .form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'EN'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you take no issue with seeing adult topics, intense violence, or drugs.
@@ -91,6 +86,12 @@
 	| You are under the age of 13 and therefore we cannot give you access to the game until you are older.
 	| Please research COPPA laws and talk to your parents if you have questions. If this was done by
 	| mistake, please contact a staff member.
+
+.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'event'")
+	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
+	| Event server: A place where organized events are held. These can be run either by official staff
+	| or via an event organizer. Please look at the Discord for information on the event taking place.
+	| You agree to all normal rules as well as rules made by the organizer.
 
 .form-group(*ngIf="!model.isUnder13 && server?.offline && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")

@@ -657,7 +657,7 @@ export class PonyTownGame implements Game {
 			// 	this.debugShortcuts.sort();
 			// };
 
-			if (BETA) {
+			if (BETA || hasFeatureFlag('editor')) {
 				// editor
 				this.input.onPressed(Key.BACKSPACE, () => {
 					if (this.mod) {
