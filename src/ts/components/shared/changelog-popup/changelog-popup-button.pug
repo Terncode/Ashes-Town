@@ -6,4 +6,4 @@ div
 
 ng-template(#changelogModal)
 	.box
-		changelog-modal((close)="modalRef.hide()" [focusTrap]="true" (keydown)="$event.stopPropagation()")
+		changelog-modal((close)="modalRef.hide()" (keydown)="$event.stopPropagation()")
