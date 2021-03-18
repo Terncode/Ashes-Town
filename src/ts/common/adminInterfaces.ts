@@ -5,7 +5,7 @@ import { Language } from './localization';
 
 export const ITEM_LIMIT = 1000;
 
-export const ROLES = ['superadmin', 'admin', 'mod', 'dev', 'op'];
+export const ROLES = ['superadmin', 'admin', 'mod', 'dev', 'op', 'eventee'];
 
 export const SERVER_LABELS: { [key: string]: string; } = {
 	'dev': 'badge-test',
