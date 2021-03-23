@@ -750,6 +750,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		case 'banhammer': saySystem(client, 'Banhammer'); holdItem(client.pony, getEntityType('banhammer')); break;
 		case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
 		case 'sprtbot': saySystem(client, 'Beep-boop'); holdItem(client.pony, getEntityType('spritebotAdmin')); break;
+		case 'puppy': saySystem(client, 'Smiles!'); holdItem(client.pony, getEntityType('pinkAdmin')); break;
 		default: throw new UserError('invalid parameter');
 	}
 }),
@@ -759,7 +760,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
 		command(['announce'], '/announce - global announcement', 'admin', ({ world, notifications }, client, message, _, __, settings) => {
 			if (!message)
-				return saySystem(client, 'Please provie a message!');
+				return saySystem(client, 'Please provide a message!');
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === polemega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1Tall.type || e.type === radio1Tall3.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 
@@ -923,6 +924,10 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
 			});
+		}),
+		DEVELOPMENT && command(['ww'], '/ww <file name> - load map from file', 'superadmin', ({ world }, client, message) => {
+			execWithFileName(client, message, fileName =>
+				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
 
 		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'superadmin', (_, client, message) => {
