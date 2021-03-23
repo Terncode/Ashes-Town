@@ -208,3 +208,18 @@ export function createBarberedFence(world: World, map: ServerMap) {
 			entities.barberWireV,
 		]);
 }
+
+export function createWhiteFence(world: World, map: ServerMap) {
+	return createFenceMaker(world, map, 0.25, [
+		...repeat(2, entities.woodenfence2),
+		...repeat(2, entities.woodenfence3),
+		...repeat(2, entities.woodenfence4),
+		...repeat(2, entities.woodenfencebroken1),
+		...repeat(2, entities.woodenfencebroken2),
+		entities.woodenfence1,
+	], [
+			entities.woodenfencegap,
+		], [
+			entities.woodenfence1,
+		]);
+	}

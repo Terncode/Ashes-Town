@@ -218,6 +218,17 @@ export const tent3 = (x: number, y: number, world: World, map: ServerMap) => {
 	add(entities.tent3pikes6(x + 0.5625, y + 0.792));
 };
 
+export const house2 = (x: number, y: number, world: World, map: ServerMap) => {
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	add(entities.mm2base(x, y));
+	add(entities.collider3x3nofly(x - 0.46875, y - 3.875));
+	add(entities.collider3x3nofly(x + 2.53125, y - 3.875));
+	add(entities.collider3x3nofly(x + 4.4375, y - 3.875));
+	add(entities.collider3x1nofly(x - 0.46875, y - 0.875));
+	add(entities.collider3x1nofly(x + 2.53125, y - 0.875));
+	add(entities.collider3x1nofly(x + 4.4375, y - 0.875));
+};
+
 export const house3 = (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, world: World, map: ServerMap) => {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
@@ -274,6 +285,23 @@ export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
 	add(entities.collider2x1nofly(x - 2.03125, y - 0.875));
 	add(entities.collider1x1nofly(x - 0.90625, y - 0.875));
 	add(entities.collider05nofly(x + 0.84375, y - 0.125));
+};
+
+export const house7 = (x: number, y: number, world: World, map: ServerMap) => {
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	add(entities.mainmapHouse7base(x, y));
+	add(entities.collider4x4nofly(x - 2.1875, y - 3.5));
+	add(entities.collider4x4nofly(x + 1.4375, y - 3.5));
+};
+
+export const barracks = (x: number, y: number, world: World, map: ServerMap) => {
+	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	add(entities.barracks1(x, y - 1.5));
+	add(entities.barracks2(x, y));
+	add(entities.collider4x4nofly(x - 3.125, y - 5.375));
+	add(entities.collider4x2nofly(x - 3.125, y - 1.375));
+	add(entities.collider2x4nofly(x + 0.875, y - 5.375));
+	add(entities.collider2x2nofly(x + 0.875, y - 1.375));
 };
 
 export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod,  world: World, map: ServerMap) {
@@ -584,4 +612,14 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 		add(entities.farmhouseRoof3(x, y - 2));
 		add(entities.farmhouseRoof4(x, y));
 		add(entities.farmhouseRoof5(x, y));
+	};
+
+	export const grave = (x: number, y: number, crossdown: boolean, world: World, map: ServerMap) => {
+		const add = (entity: ServerEntity) => world.addEntity(entity, map);
+		add(entities.grave(x, y));
+		if(crossdown) {
+			add(entities.graveCross2(x - 0.0625, y + 1.625));
+		} else {
+			add(entities.graveCross(x, y + 0.25));
+		}
 	};

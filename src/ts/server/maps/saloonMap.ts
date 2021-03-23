@@ -361,6 +361,7 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.saloonhorns(33.8125, 4.209));
 	add(entities.saloonpiano(19.5625, 14.875));
 	add(entities.saloonstool1(20.03125, 15));
+	add(entities.posterSaloon(8, 8.125));
 
 	add(entities.trashbin2a(4.5625, 14.75)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.safe1(10.6875, 4.75));

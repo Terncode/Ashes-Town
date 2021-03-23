@@ -1,5 +1,5 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, getAnyBounds, getRegionsAroundRegion } from '../../common/worldMap';
-import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2, tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffSbEntrance, cliffSb, cliffSW, cliffSE, cliffS3, cliffS2, cliffS1, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
+import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2, tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1, cliffWallDiag2, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, PaletteSpriteBatch, Camera } from '../../common/interfaces';
@@ -16,13 +16,11 @@ type Raindrop = {
 };
 
 const doNotSpawnRainDropletsOn = [
-	cliffS1.type,
-	cliffS2.type,
-	cliffS3.type,
-	cliffSE.type,
-	cliffSW.type,
-	cliffSb.type,
-	cliffSbEntrance.type,
+	cliffWall1.type,
+	cliffWall2.type,
+	cliffWall3.type,
+	cliffWallDiag1.type,
+	cliffWallDiag2.type,
 	tower4overlay.type,
 	bench1.type,
 	tent3top.type,
