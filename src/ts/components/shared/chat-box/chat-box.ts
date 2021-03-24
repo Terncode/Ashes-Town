@@ -1,7 +1,7 @@
 import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces';
-import { SAY_MAX_LENGTH, MAX_DRUNK } from '../../../common/constants';
+import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
 import { Key } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { cleanMessage, isSpamMessage } from '../../../client/clientUtils';
@@ -59,7 +59,11 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	isOpen = false;
 	message: string | undefined = '';
 	chatType = ChatType.Say;
+	chatTypeTyping = ChatType.StartTyping;
 	btnEmoji = emojis[0].names[0];
+	private readonly TYPING_DELAY = SECOND * 2;
+	private lastTypeSent = 0;
+	private justSent = false;
 	private pasted = false;
 	private lastMessages: string[] = [];
 	private state: AutocompleteState = {};
@@ -245,6 +249,22 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 					this.changeChatType(e, ChatType.Whisper);
 				}
 			}
+		} else if (this.message && !this.message.startsWith('/')) {
+			const now = Date.now();
+			this.justSent = false;
+			if (this.lastTypeSent + this.TYPING_DELAY < now) {
+				if (this.chatTypeTyping === ChatType.StartTypingWhisper) {
+					if (this.game.whisperTo) {
+						const entityId = this.game.whisperTo && this.game.whisperTo.id;
+						if (entityId) {
+							this.game.send(server => server.say(entityId, '', this.chatTypeTyping));
+						}
+					}
+				} else {
+					this.game.send(server => server.say(0, '', this.chatTypeTyping));
+				}
+				this.lastTypeSent = now;
+			}
 		}
 	}
 	private say(message: string, chatType: ChatType, entityId: number): boolean {
@@ -314,11 +334,18 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 
 		if (message.toLowerCase().startsWith('/shrug')) {
 			var rawMessage = message.substring(6);
-			return !!this.game.send(server =>
-				server.say(entityId, ((rawMessage !== '') ? rawMessage + ' ' : '') + `¯\\_(ツ)_/¯`,
-				chatType));
+			return !!this.game.send(server => {
+				this.justSent = true;
+				this.lastTypeSent = 0;
+				return server.say(entityId, ((rawMessage !== '') ? rawMessage + ' ' : '') + `¯\\_(ツ)_/¯`,
+				chatType);
+			});
 		} else {
-			return !!this.game.send(server => server.say(entityId, message, chatType));
+			return !!this.game.send(server => {
+				this.justSent = true;
+				this.lastTypeSent = 0;
+				return server.say(entityId, message, chatType);
+			});
 		}
 	}
 	private changeChatType(e: KeyboardEvent, chatType: ChatType) {
@@ -347,7 +374,8 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			this.chatBox.nativeElement.hidden = false;
 		}
 
-		this.chatType = isValidChatType(this.chatType, this.game) ? this.chatType : ChatType.Say;
+		const validChat = isValidChatType(this.chatType, this.game) ;
+		this.chatType = validChat ? this.chatType : ChatType.Say;
 		this.updateChatType();
 		this.input.focus();
 	}
@@ -359,6 +387,10 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			this.chatBox.nativeElement.hidden = true;
 			this.message = '';
 			this.pasted = false;
+			const now = Date.now();
+			if (!this.justSent && this.lastTypeSent + this.TYPING_DELAY > now) {
+				this.game.send(server => server.say(0, '', ChatType.StopTyping));
+			}
 		}
 	}
 	toggle() {
@@ -393,6 +425,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			this.chatType = ChatType.OutOfCharacter;
 			this.open();
 		}
+		this.chatTypeTyping = chatTypeToTyping(this.chatType);
 	}
 	private currentTypeClass = '';
 	private currentTypePrefix = '';
@@ -434,6 +467,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const padding = 35 + 13 + Math.ceil(width);
 			(this.inputElement.nativeElement as HTMLElement).style.paddingLeft = `${padding}px`;
 		}
+		this.chatTypeTyping = chatTypeToTyping(this.chatType);
 	}
 }
 
@@ -470,10 +504,44 @@ function isValidChatType(type: ChatType, game: PonyTownGame) {
 		case ChatType.Supporter3:
 			return supporter >= 3;
 		case ChatType.Dismiss:
+		case ChatType.StartTyping:
+		case ChatType.StartTypingThink:
+		case ChatType.StartTypingParty:
+		case ChatType.StartTypingPartyThinking:
+		case ChatType.StartTypingWhisper:
+		case ChatType.StartTypingOutOfCharacter:
+		case ChatType.StopTyping:
+		case ChatType.StartTypingSupporter:
+		case ChatType.StartTypingSupporter1:
+		case ChatType.StartTypingSupporter2:
+		case ChatType.StartTypingSupporter3:
 			return false;
 		default:
 			return invalidEnumReturn(type, false);
 	}
+}
+
+function chatTypeToTyping(type: ChatType): ChatType {
+	switch (type) {
+		case ChatType.Think:
+			return ChatType.StartTypingThink;
+		case ChatType.Whisper:
+			return ChatType.StartTypingWhisper;
+		case ChatType.OutOfCharacter:
+			return ChatType.StartTypingOutOfCharacter;
+		case ChatType.Party:
+			return ChatType.StartTypingParty;
+		case ChatType.PartyThink:
+			return ChatType.StartTypingPartyThinking;
+		case ChatType.Supporter:
+		case ChatType.Supporter1:
+			return ChatType.StartTypingSupporter1;
+		case ChatType.Supporter2:
+			return ChatType.StartTypingSupporter2;
+		case ChatType.Supporter3:
+			return ChatType.StartTypingSupporter3;
+	}
+	return ChatType.StartTyping;
 }
 
 function getChatTypes(game: PonyTownGame) {

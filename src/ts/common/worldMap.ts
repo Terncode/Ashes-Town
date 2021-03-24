@@ -741,6 +741,9 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				map.entitiesWithChat.splice(i, 1);
 			}
 		}
+		if (says.typingTime !== undefined) {
+			says.typingTime += delta * 2;
+		}
 	}
 
 	TIMING && timeEnd();

@@ -2,7 +2,7 @@ import { repeat } from 'lodash';
 import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/security';
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
-	toMessageType, isWhisper, isWhisperTo
+	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping
 } from '../common/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
@@ -14,7 +14,7 @@ import { World } from './world';
 import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction, getDrunkenness, exprLock } from './playerUtils';
 import { Suspicious, GameServerSettings } from '../common/adminInterfaces';
 import { isFriend } from './services/friends';
-import { invalidEnumReturn } from '../common/utils';
+import { distance, invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
@@ -89,6 +89,34 @@ function getMessageType(client: IClient, type: ChatType) {
 			return MessageType.Whisper;
 		case ChatType.OutOfCharacter:
 			return MessageType.OutOfCharacter;
+		case ChatType.StartTyping:
+			return MessageType.StartTyping;
+		case ChatType.StartTypingOutOfCharacter:
+			return MessageType.StartTypingOutOfCharacter;
+		case ChatType.StartTypingParty:
+			return MessageType.StartTypingParty;
+		case ChatType.StartTypingPartyThinking:
+			return MessageType.StartTypingPartyThinking;
+		case ChatType.StartTypingThink:
+			return MessageType.StartTypingThink;
+		case ChatType.StartTypingSupporter:
+			case ChatType.Supporter:
+				switch (client.supporterLevel) {
+					case 1: return MessageType.StartTypingSupporter1;
+					case 2: return MessageType.StartTypingSupporter2;
+					case 3: return MessageType.StartTypingSupporter3;
+					default: return MessageType.StartTyping;
+				}
+		case ChatType.StartTypingSupporter1:
+			return client.supporterLevel >= 1 ? MessageType.StartTypingSupporter1 : MessageType.StartTyping;
+		case ChatType.StartTypingSupporter2:
+			return client.supporterLevel >= 2 ? MessageType.StartTypingSupporter2 : MessageType.StartTyping;
+		case ChatType.StartTypingSupporter3:
+			return client.supporterLevel >= 3 ? MessageType.StartTypingSupporter3 : MessageType.StartTyping;
+		case ChatType.StartTypingWhisper:
+			return MessageType.StartTypingWhisper;
+		case ChatType.StopTyping:
+			return MessageType.StopTyping;
 		default:
 			return invalidEnumReturn(type, MessageType.Chat);
 	}
@@ -107,6 +135,46 @@ export const createSay =
 		random: () => number, isSuspiciousMessage: IsSuspiciousMessage,
 	) =>
 		(client: IClient, text: string, chatType: ChatType, target: IClient | undefined, settings: GameServerSettings) => {
+
+			if (isPublicTyping(chatType)) {
+				const messageType = getMessageType(client, chatType);
+				sayToEveryone(client, '', '', messageType, settings);
+				return;
+			}
+			if (isPartyTyping(chatType)) {
+				const think = ChatType.StartTypingPartyThinking === chatType;
+				sayToParty(client, '', think ? MessageType.StartTypingPartyThinking : MessageType.StartTypingParty);
+				return;
+			}
+			if (isWhisperTyping(chatType) && target !== undefined) {
+				if (!(target === undefined || target.shadowed || isHiddenBy(client, target))) {
+					const sameMap = client.map.id === target.map.id && client.map.instance === target.map.instance;
+					if (!sameMap)
+						return;
+
+					const friend = isFriend(client, target);
+
+					if (!friend && client.accountSettings.ignoreNonFriendWhispers) {
+						// do nothing
+					} else if (!friend && target.accountSettings.ignoreNonFriendWhispers) {
+						// do nothing
+					} else {
+						sayTo(client, client.pony, '', MessageType.StartTypingWhisper);
+
+						if (!isMutedOrShadowed(target)) {
+							sayTo(target, client.pony, '', MessageType.StartTypingWhisper);
+						}
+					}
+					return;
+				}
+
+				const friends = isFriend(client, target);
+				if (friends && distance(client.pony, target.pony) < 20) {
+					sayWhisper(client, '', '', MessageType.StartTypingWhisper, target, settings);
+				}
+				return;
+			}
+
 			text = cleanMessage(text);
 
 			const { command, args, type } = parseCommand(text, chatType);

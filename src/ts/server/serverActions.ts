@@ -157,7 +157,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.accountService.updateCharacterState(this.client.characterId, state),
 		]);
 	}
-	@Method({ rateLimit: '2/s', binary: [Bin.U32, Bin.Str, Bin.U8] })
+	@Method({ rateLimit: '3/s', binary: [Bin.U32, Bin.Str, Bin.U8] })
 	say(entityId: number, text: string, chatType: ChatType) {
 		validateNumber(entityId, 'entityId');
 		validateString(text, 'text');

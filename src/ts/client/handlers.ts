@@ -4,7 +4,7 @@ import { decodeString } from 'ag-sockets/dist/utf8';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
-	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo
+	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, isTypingMessage
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq } from '../common/utils';
 import { isChatVisible } from '../common/camera';
@@ -715,6 +715,25 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 	if (type === MessageType.Dismiss || message === '.') {
 		if (!entity.fake && entity.says) {
 			dismissSays(entity.says);
+		}
+	} else if (type === MessageType.StopTyping) {
+		if (!entity.fake && entity.says && entity.says.type && isTypingMessage(entity.says.type)) {
+			dismissSays(entity.says);
+		}
+	} else if (isTypingMessage(type)) {
+		if (!game.settings.browser.showTypingBubble)
+			return;
+		if (!entity.fake) {
+			const saysType = entity.says && entity.says.type;
+			const time = 3;
+
+			if (saysType === undefined || (isTypingMessage(saysType) && saysType !== saysType)) {
+				addChatBubble(game.map, entity, { message, type, total : time, timer: time, typingTime: 0, created: Date.now() });
+			} else if (entity.says && isTypingMessage(saysType)) {
+				if (entity.says.type === saysType) {
+					entity.says.timer = entity.says.total! * 0.9; // extend time by skipping popup animation
+				}
+			}
 		}
 	} else {
 		const bubbleEntity = isWhisperTo(type) ? game.player : entity;

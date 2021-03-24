@@ -223,6 +223,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.ignoreUnsupported === undefined) {
 			this.browser.ignoreUnsupported = false;
 		}
+		if (this.browser.showTypingBubble === undefined) {
+			this.browser.showTypingBubble = true;
+		}
 		if (this.browser.hideHud === undefined) {
 			this.browser.hideHud = isMobile ? true : false;
 		}

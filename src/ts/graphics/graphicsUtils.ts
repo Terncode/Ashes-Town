@@ -1,7 +1,7 @@
 import {
 	Says, Rect, SpriteBatch, Sprite, SpriteBorder, MessageType, Entity, Point, Pony, SpriteBatchCommons,
 	PaletteSpriteBatch, Palette, isPartyMessage, PartyInfo, Camera, CommonPalettes, FontPalettes, PaletteManager,
-	isWhisperTo, isWhisper, isThinking, isPublicMessage
+	isWhisperTo, isWhisper, isThinking, isPublicMessage, isTypingMessage
 } from '../common/interfaces';
 import { clamp, contains, intersect, toInt, hasFlag } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
@@ -75,7 +75,7 @@ function getMessagePalette(type: MessageType, palettes: FontPalettes) {
 }
 
 export function drawBaloon(
-	batch: PaletteSpriteBatch, { message, type = MessageType.Chat, timer = 1, total = 10 }: Says,
+	batch: PaletteSpriteBatch, { message, type = MessageType.Chat, timer = 1, total = 10, typingTime }: Says,
 	x: number, y: number, bounds: Rect, palettes: CommonPalettes
 ) {
 	if (!fontPal)
@@ -112,8 +112,9 @@ export function drawBaloon(
 			palette: palette || palettes.mainFont.white,
 			emojiPalette: palettes.mainFont.emoji,
 		};
-
-		if (isThinking(type)) {
+		if (isTypingMessage(type)) {
+			drawTypingBaloon(batch, color, options, x, y, alpha, nippleX, type, typingTime || 0);
+		} else if (isThinking(type)) {
 			drawThinkingBaloon(batch, message, color, options, x, y, w, h, alpha, nippleX);
 		} else if (isWhisper(type) || isWhisperTo(type)) {
 			drawWhisperBaloon(batch, message, color, options, x, y, w, h, alpha, nippleX);
@@ -121,6 +122,25 @@ export function drawBaloon(
 			drawSpeechBaloon(batch, message, color, options, x, y, w, h, alpha, nippleX);
 		}
 	}
+}
+
+const textAnimation = ['▫▫▫', '▪▫▫', '▫▪▫', '▫▫▪'];
+export function drawTypingBaloon(
+	batch: PaletteSpriteBatch, color: number, options: TextOptions, x: number, y: number,
+	alpha: number, nippleX: number, type: MessageType, typingTime: number
+) {
+
+	const w = 14;
+	const h = 7;
+	const text = textAnimation[Math.round(typingTime) % (textAnimation.length)];
+	if (type === MessageType.StartTypingPartyThinking || type === MessageType.StartTypingThink) {
+		drawThinkingBaloon(batch, text, color, options, x, y, w, h, alpha, nippleX);
+	} else if (type === MessageType.StartTypingWhisper) {
+		drawWhisperBaloon(batch, text, color, options, x, y, w, h, alpha, nippleX);
+	} else {
+		drawSpeechBaloon(batch, text, color, options, x, y, w, h, alpha, nippleX);
+	}
+
 }
 
 export function drawSpeechBaloon(

@@ -266,6 +266,17 @@ export const enum MessageType {
 	OutOfCharacter = 17,
 	NPC = 18,
 	NPCThinking = 19,
+
+	StartTyping = 20,
+	StartTypingThink = 21,
+	StartTypingParty = 22,
+	StartTypingSupporter1 = 23,
+	StartTypingSupporter2 = 24,
+	StartTypingSupporter3 = 25,
+	StartTypingPartyThinking = 26,
+	StartTypingWhisper = 27,
+	StartTypingOutOfCharacter = 28,
+	StopTyping = 29,
 }
 
 export function toMessageType(type: MessageType) {
@@ -323,6 +334,23 @@ export function isPublicMessage(type: MessageType) {
 		type === MessageType.OutOfCharacter;
 }
 
+export function isTypingMessage(type: MessageType) {
+	switch (type) {
+		case MessageType.StartTyping:
+		case MessageType.StartTypingThink:
+		case MessageType.StartTypingParty:
+		case MessageType.StartTypingPartyThinking:
+		case MessageType.StartTypingSupporter1:
+		case MessageType.StartTypingSupporter2:
+		case MessageType.StartTypingSupporter3:
+		case MessageType.StartTypingWhisper:
+		case MessageType.StartTypingOutOfCharacter:
+			return true;
+	}
+	return false;
+}
+
+
 export function isNonIgnorableMessage(type: MessageType) {
 	return isModOrAdminMessage(type) ||
 		isPartyMessage(type) ||
@@ -347,6 +375,18 @@ export const enum ChatType {
 	Dismiss = 8,
 	Whisper = 9,
 	OutOfCharacter = 10,
+
+	StartTyping = 11,
+	StartTypingThink = 12,
+	StartTypingParty = 13,
+	StartTypingSupporter = 14,
+	StartTypingSupporter1 = 15,
+	StartTypingSupporter2 = 16,
+	StartTypingSupporter3 = 17,
+	StartTypingPartyThinking = 18,
+	StartTypingWhisper = 19,
+	StartTypingOutOfCharacter = 20,
+	StopTyping = 21,
 }
 
 export function isPartyChat(type: ChatType | undefined) {
@@ -360,6 +400,50 @@ export function isPublicChat(type: ChatType) {
 		type !== ChatType.Whisper;
 }
 
+export function isPartyTyping(type: ChatType) {
+	switch (type) {
+		case ChatType.StartTypingParty:
+		case ChatType.StartTypingPartyThinking:
+			return true;
+	}
+	return false;
+}
+export function isWhisperTyping(type: ChatType) {
+	return type === ChatType.StartTypingWhisper;
+}
+
+export function isPublicTyping(type: ChatType) {
+	switch (type) {
+		case ChatType.StartTyping:
+		case ChatType.StartTypingThink:
+		case ChatType.StartTypingSupporter:
+		case ChatType.StartTypingSupporter1:
+		case ChatType.StartTypingSupporter2:
+		case ChatType.StartTypingSupporter3:
+		case ChatType.StartTypingOutOfCharacter:
+		case ChatType.StopTyping:
+			return true;
+	}
+	return false;
+}
+
+export function isTyping(type: ChatType) {
+	switch (type) {
+		case ChatType.StartTyping:
+		case ChatType.StartTypingThink:
+		case ChatType.StartTypingParty:
+		case ChatType.StartTypingPartyThinking:
+		case ChatType.StartTypingSupporter:
+		case ChatType.StartTypingSupporter1:
+		case ChatType.StartTypingSupporter2:
+		case ChatType.StartTypingSupporter3:
+		case ChatType.StartTypingWhisper:
+		case ChatType.StartTypingOutOfCharacter:
+		case ChatType.StopTyping:
+			return true;
+	}
+	return false;
+}
 export interface Point {
 	x: number;
 	y: number;
@@ -452,6 +536,7 @@ export interface Says {
 	type?: MessageType;
 	timer?: number;
 	total?: number;
+	typingTime?: number;
 }
 
 export interface PaletteRenderable {
@@ -804,6 +889,7 @@ export interface BrowserSettings {
 	isDesktop?: boolean;
 	brightNight?: boolean;
 	disableUI?: boolean;
+	showTypingBubble?: boolean;
 	timestamp?: '24' | '12';
 }
 

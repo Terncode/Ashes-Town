@@ -107,9 +107,22 @@ export function getMessageColor(type: MessageType): number {
 		case MessageType.WhisperAnnouncement:
 		case MessageType.WhisperToAnnouncement:
 			return ANNOUNCEMENT_COLOR;
-		case MessageType.Dismiss: return TRANSPARENT;
+
 		case MessageType.OutOfCharacter:
 			return OUT_OF_CHARACTER_COLOR;
+		case MessageType.Dismiss: return TRANSPARENT;
+		case MessageType.StopTyping: return TRANSPARENT;
+
+		case MessageType.StartTyping: return WHITE;
+		case MessageType.StartTypingParty: return PARTY_COLOR;
+		case MessageType.StartTypingPartyThinking: return PARTY_THINKING_COLOR;
+		case MessageType.StartTypingSupporter1: return SUPPORTER1_COLOR;
+		case MessageType.StartTypingSupporter2: return SUPPORTER2_COLOR;
+		case MessageType.StartTypingSupporter3: return SUPPORTER3_COLOR;
+
+		case MessageType.StartTypingOutOfCharacter: return OUT_OF_CHARACTER_COLOR;
+		case MessageType.StartTypingThink: return THINKING_COLOR;
+		case MessageType.StartTypingWhisper: return WHISPER_COLOR;
 		default:
 			return invalidEnumReturn(type, WHITE);
 	}
