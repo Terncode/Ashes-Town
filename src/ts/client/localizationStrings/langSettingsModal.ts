@@ -200,6 +200,14 @@ export const lTalkManipulationHelp = definedLocalization.define({
 	default: 'This will change your messages if you are drunk or have other effects on you',
 	ru: 'Эта функция будет изменять ваши сообщения если вы находитесь в опьянении',
 });
+export const lShowTypingBubble = definedLocalization.define({
+	default: 'Show typing bubble',
+	ru: 'Показать пузырек при вводе текста',
+});
+export const lShowTypingBubbleHelp = definedLocalization.define({
+	default: 'Displays typing bubble when you are type a message.',
+	ru: 'Отображает пузырек при вводе сообщения.',
+});
 
 export const lTimestamp = definedLocalization.define({
 	default: 'Timestamp',

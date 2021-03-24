@@ -112,6 +112,11 @@
 						[(checked)]="browser.talkManipulation"
 						[help]="getLang(lang.lTalkManipulationHelp)")
 						| {{getLang(lang.lTalkManipulation)}}
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.showTypingBubble"
+						[help]="getLang(lang.lShowTypingBubbleHelp)")
+						| {{getLang(lang.lShowTypingBubble)}}
 						
 				.form-group
 					label#chatlog-opacity-label {{getLang(lang.lTimestamp)}}
