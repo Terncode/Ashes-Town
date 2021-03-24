@@ -12,6 +12,7 @@ import {
 	AccountBase, MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
+import { convertToysToNewFormat } from '../playerUtils';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -64,13 +65,25 @@ function dumpData(account: IAccount, friends: string[], hides: MergeHideData[]):
 	};
 }
 
+function mergeToys(a: number[] | number | undefined, b: number[] | number | undefined) {
+	a = convertToysToNewFormat(a);
+	b = convertToysToNewFormat(b);
+	const len =  a > b ? a.length : b.length;
+	for (let i = 0; i < len; i++) {
+		let value = a[i] || 0;
+		let value2 = b[i] || 0;
+		a[i] = value | value2;
+	}
+	return a;
+}
+
 function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 	if (a && b) {
 		return {
 			...b,
 			...a,
 			caps: toInt(a.caps) + toInt(b.caps),
-			toys: toInt(a.toys) | toInt(b.toys),
+			toys: mergeToys(a.toys, b.toys),
 		};
 	} else {
 		return a || b;

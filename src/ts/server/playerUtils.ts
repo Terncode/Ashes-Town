@@ -929,7 +929,7 @@ toys.forEach((toy, i) => toy.type = i + 1);
 // const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
 
 const CHUNK_SIZE = 31;
-function convertToNewFormat(value: number[] | number | undefined): number[] {
+export function convertToysToNewFormat(value: number[] | number | undefined): number[] {
 	if (!Array.isArray(value)) {
 		// If value is negative it means that number exceeded int32 limit.
 		// In this case we unlock first 32 toys for player.
@@ -955,7 +955,7 @@ function hasToyUnlockedChunk(index: number, chunk: number) {
 }
 
 export function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
-	collectedToys = convertToNewFormat(collectedToys);
+	collectedToys = convertToysToNewFormat(collectedToys);
 	const { index, chunk } = getToyChunk(type, collectedToys);
 	return hasToyUnlockedChunk(index, chunk);
 }
@@ -966,7 +966,7 @@ function unlockToyChunk(index: number, chunk: number) {
 }
 
 export function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
-	collectedToys = convertToNewFormat(collectedToys);
+	collectedToys = convertToysToNewFormat(collectedToys);
 	const { index, chunk, chunkIndex } = getToyChunk(type, collectedToys);
 	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
 	return collectedToys;
@@ -984,7 +984,7 @@ function getCollectedToysCountChunk(chunk: number, max: number) {
 }
 
 export function getCollectedToysCount(client: IClient) {
-	const stateToys = convertToNewFormat(client.account.state && client.account.state.toys);
+	const stateToys = convertToysToNewFormat(client.account.state && client.account.state.toys);
 	const total = toys.length;
 	let len = total;
 	let collected = 0;
