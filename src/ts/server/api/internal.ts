@@ -275,7 +275,6 @@ export const createShutdownServer =
 
 			if (live.shutdown) {
 				world.kickAll();
-				await world.inventories.storeAll();
 				saveHidingData(world.hidingService, world.server.id);
 			}
 		};

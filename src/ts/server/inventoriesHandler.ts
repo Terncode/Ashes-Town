@@ -119,17 +119,6 @@ export class InventoriesHandler {
 		createReporter(this.world.server, accountId).error(new Error('Unable to obtain client inventory'));
 		return InventoriesHandler.emptyInventoryObject();
 	}
-	async storeAll() {
-		const keys = Object.keys(this.inventoryMap);
-		for (let i = 0; i < keys.length; i++) {
-			try {
-				await this.updateAccount(keys[i], { inventory: this.inventoryMap[i].inventory});
-				delete this.inventoryMap[keys[i]];
-			} catch (error) {
-				createReporter(this.world.server, keys[i]).error(new Error('Unable to save inventory'));
-			}
-		}
-	}
 	async storeInventoryDebounce(accountId: string) {
 		if (!this.inventoryMap[accountId])
 			return;
