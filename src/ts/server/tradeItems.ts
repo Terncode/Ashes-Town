@@ -83,7 +83,7 @@ export const miscWeapons: TradeDescription[] = [
 	// { id: inv.invCrystalLantern.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	{ id: inv.invPickaxe.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 
-	{ id: inv.invMedkit.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	//{ id: inv.invMedkit.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
 	{ id: inv.invFlare.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
 	{ id: inv.invFlare2.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
 	//{ id: inv.invExtinguisher.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
