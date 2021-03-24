@@ -59,6 +59,8 @@ import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
+import { getCorrectedClientInventory } from './inventoryServerUtils';
+import { InventoriesHandler } from './inventoriesHandler';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -88,6 +90,7 @@ export class World {
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
+	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
 	private offlineClients: IClient[] = [];
@@ -106,6 +109,7 @@ export class World {
 		private readonly liveSettings: ServerLiveSettings,
 		private readonly socketStats: SocketStats,
 	) {
+		this.inventories = new InventoriesHandler(this);
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
 		// this.mapPools.set('house', createPool(10, () => createHouseMap(this, true), resetHouseMap));
 
@@ -245,6 +249,11 @@ export class World {
 
 		if (entity.region) {
 			removed = removeFromRegion(entity, entity.region, map);
+		}
+
+		if (entity.despawnTimeout) {
+			clearTimeout(entity.despawnTimeout);
+			entity.despawnTimeout = undefined;
 		}
 
 		this.entityById.delete(entity.id);
@@ -763,6 +772,15 @@ export class World {
 
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
+
+		const updateClientInv = async () => {
+			const inv = await getCorrectedClientInventory(client);
+			if (!client.offline) {
+				client.updateInventory(inv);
+			}
+		};
+		updateClientInv();
+
 
 		if (BETA) {
 			timingStart('minimap');

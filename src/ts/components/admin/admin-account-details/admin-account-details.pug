@@ -43,6 +43,58 @@ div(*ngIf="account")
 								| set to #[b {{age}}]yo
 
 			.d-flex.justify-content-between.align-items-start
+				h5 Inventory
+				div
+					button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
+						fa-icon([icon]="syncIcon" [fixedWidth]="true")
+			.mb-2(*ngIf="inventory")
+				button.btn.btn-success.btn-sm.m-1(*ngIf="!addInventory" (click)="addInventoryItem()") Add 
+				div.d-flex.border.m-2(*ngIf="addInventory")
+					action-button.m-1(
+						[action]="getItemButton(addInventory)"
+						[damage]="addInventory && addInventory.damage"
+						[maxDurability]="getMaxDurability(addInventory)"
+					)
+					.form-inline
+						select.form-control.mr-2(placeholder="inventoryItem" [(ngModel)]="selectedItem" (change)="selectInvItemChange()")
+							option(*ngFor="let inv of inventories" [ngValue]="inv")  {{ inv.id }}
+						input( 
+								#quantityInput
+								*ngIf="!selectedItem.maxDurability"
+								type="number"
+								min=1
+								[max]="selectedItem.maxQuantity"
+								(input)="addItemQuantityChange(quantityInput.value)"
+								[value]="addInventory.quantity"
+						)
+						input(
+								#durabilityInput
+								*ngIf="selectedItem.maxDurability"
+								type="number"
+								min=1
+								[max]="selectedItem.maxDurability"
+								(input)="addItemDamageChange(durabilityInput.value)"
+								[value]="addInventory.damage"	
+							 )
+						button.btn.btn-success.m-2.btn-sm.m-1(*ngIf="canAddItem" (click)="addInventoryItem()") Add
+				button.btn.btn-danger.btn-sm.m-1(*ngIf="removeInventory === undefined" (click)="removeInventoryItem()") Remove 
+				div.d-flex.border.m-2(*ngIf="removeInventory !== undefined")
+					action-button.m-1(
+						[action]="getItemButton(inventory.items[removeInventory])"
+						[damage]="inventory.items[removeInventory] && inventory.items[removeInventory].damage"
+						[maxDurability]="getMaxDurability(inventory.items[removeInventory])"
+					)
+					button.btn.btn-danger.btn-sm.m-1((click)="removeInventoryItem(undefined, true)" [title]="removeInventory") Remove 
+				.d-flex.flex-wrap.border.m-2
+					action-button.m-1(
+						*ngFor="let item of inventory.items; let i = index;"
+						[action]="removeInventory !== i && getItemButton(item)"
+						[damage]="item && item.damage"
+						(use)="removeInventory !== undefined && removeInventoryItem(i)"
+						[maxDurability]="getMaxDurability(item)"
+					)
+
+			.d-flex.justify-content-between.align-items-start
 				h5 Counters
 				div
 					button.btn.btn-xs.btn-default.ml-1((click)="refreshDetails()" title="Refresh account details")

@@ -15,7 +15,7 @@ import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { DebugArray, hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
-import { fog, rain } from '../common/entities';
+import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
@@ -44,6 +44,8 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 					playerDrawn = true;
 				}
 				entitiesDrawn++;
+			} else if (!options.renderItems && entity.type === item.type) {
+				// ignore
 			} else if (entity.draw !== undefined && (entity.type === fog.type || entity.type === rain.type)) {
 				batch.depth = -batch.depth;
 				entity.draw(batch, options);

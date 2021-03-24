@@ -84,9 +84,11 @@ export class DefinedLocalization {
 			if (!definedPartial.default) {
 				throw new Error('Trying to add missing localization!');
 			}
-			if (defined.find(e => e.default === definedPartial.default)) {
-				console.warn(`Localization "${definedPartial.default}" already exist!`);
-			}
+		}
+		const found = defined.find(e => e.default === definedPartial.default);
+		if (found) {
+			return defined.indexOf(found);
+			// console.warn(`Localization "${definedPartial.default}" already exist!`);
 		}
 
 		const index = defined.push(definedPartial as LocalizedText);

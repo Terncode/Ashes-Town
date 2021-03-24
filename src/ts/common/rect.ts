@@ -1,4 +1,4 @@
-import { Rect, Point } from './interfaces';
+import { Rect, Point, Sprite } from './interfaces';
 import { intersect } from './utils';
 
 export function rect(x: number, y: number, w: number, h: number): Rect {
@@ -47,4 +47,22 @@ export function addRects(a: Rect, b: Rect): Rect {
 		w: Math.max(a.x + a.w, b.x + b.w) - x,
 		h: Math.max(a.y + a.h, b.y + b.h) - y,
 	};
+}
+
+export function addRectSprite(rect: Rect, sprite: Sprite | undefined) {
+	if (sprite && sprite.w && sprite.h) {
+		if (rect.w === 0 || rect.h === 0) {
+			rect.x = sprite.ox;
+			rect.y = sprite.oy;
+			rect.w = sprite.w;
+			rect.h = sprite.h;
+		} else {
+			const x = Math.min(rect.x, sprite.ox);
+			const y = Math.min(rect.y, sprite.oy);
+			rect.w = Math.max(rect.x + rect.w, sprite.ox + sprite.w) - x;
+			rect.h = Math.max(rect.y + rect.h, sprite.oy + sprite.h) - y;
+			rect.x = x;
+			rect.y = y;
+		}
+	}
 }

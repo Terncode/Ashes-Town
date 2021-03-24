@@ -1,0 +1,34 @@
+:host {
+	pointer-events: none;
+	display: flex;
+	align-items: flex-end;
+	flex-direction: row;
+}
+
+.game-button{
+	pointer-events: auto;
+	margin: 8px 9px 8px 50px;
+	transition: transform 0.5s ease; // to turn the button
+}
+
+.all-bars-container{
+	height: 82px; // put the height of the first bar
+	width: 100%;
+	pointer-events: none;
+	overflow: hidden;
+
+}
+
+.all-bars-animated {
+	transition: height 0.5s ease; // to increase and decrease according to the height of the bar
+	// First Bar
+	& > :first-child{
+		transition: margin-top 0.5s ease; // to adjust the position of the current bar, the first bar is responsible for raising all bars
+	}
+}
+
+// Test Bars
+.bar{
+	height: 49px;
+	line-height: 49px;
+}

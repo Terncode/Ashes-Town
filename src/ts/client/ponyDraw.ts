@@ -22,6 +22,7 @@ import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS 
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
 import { darkenForOutline } from '../common/ponyInfo';
 import { nightvisionAdmin } from '../common/entities';
+import { addRectSprite, rect } from '../common/rect';
 
 type Batch = PaletteSpriteBatch;
 type Info = Readonly<PalettePonyInfo>;
@@ -1235,6 +1236,62 @@ function drawTypePattern(
 
 			if (patternSprite.extra !== undefined && extraPalette !== undefined) {
 				batch.drawSprite(patternSprite.extra, WHITE, extraPalette, x, y);
+			}
+		}
+	}
+}
+
+export function drawToy(batch: PaletteSpriteBatch, toyIndex: number, bufferSize: number) {
+	const toy = att(toys, toyIndex);
+
+	if (toy) {
+		const accessories = [sprites.extraAccessories, sprites.extraAccessoriesBehind];
+		for (const accessory of accessories) {
+			const patterns = att(accessory, toy.type);
+			if (patterns !== undefined) {
+				const patternSprite = at(patterns, toy.pattern);
+
+				if (patternSprite !== undefined) {
+					const bounds = rect(0, 0, 0, 0);
+					addRectSprite(bounds, patternSprite.color);
+					addRectSprite(bounds, patternSprite.extra);
+
+					if (patternSprite.colorMany) {
+						patternSprite.colorMany.forEach(c => addRectSprite(bounds, c));
+					}
+
+					const offset = point(0, 0);
+					switch (toyIndex) {
+						case 13:
+						case 14:
+						case 15:
+						case 16:
+						case 36:
+						case 37:
+							offset.x = 7;
+						break;
+						case 38:
+							offset.x = 7;
+							offset.y = 1;
+						break;
+							case 39:
+							offset.x = 2;
+							offset.y = 5;
+						break;
+
+					}
+
+					const x = Math.round((bufferSize - bounds.w) / 2 - bounds.x) + offset.x;
+					const y = Math.round((bufferSize - bounds.h) / 2 - bounds.y) + offset.y;
+
+					if (patternSprite.colorMany) {
+						for (const color of patternSprite.colorMany) {
+							batch.drawSprite(color, WHITE, toy.palette, x, y);
+						}
+					} else {
+						batch.drawSprite(patternSprite.color, WHITE, toy.palette, x, y);
+					}
+				}
 			}
 		}
 	}

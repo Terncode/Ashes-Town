@@ -158,6 +158,12 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 		if (settings.language !== undefined) {
 			fixed.language = settings.language;
 		}
+		if (settings.disableInvItemPickups !== undefined) {
+			fixed.disableInvItemPickups = !!settings.disableInvItemPickups;
+		}
+		if (settings.disableInvItemRendering !== undefined) {
+			fixed.disableInvItemRendering = !!settings.disableInvItemRendering;
+		}
 	}
 
 	return fixed;

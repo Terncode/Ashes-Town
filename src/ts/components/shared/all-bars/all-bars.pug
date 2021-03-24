@@ -1,0 +1,9 @@
+button.game-button.mb-2(
+		(click)="incrementPositionIn(1)" title="Toggle bars" [class.fa-rotate-180]="rotateButton"
+		[disabled]="editingActions ? true : null"
+	)
+	fa-icon([icon]="upIcon" [fixedWidth]="true")
+
+.all-bars-container(#barsContainer [ngClass]="barsStyle")
+	action-bar#action-bar([editable]="editingActions")
+	inventory#inventory

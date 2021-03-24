@@ -108,3 +108,20 @@ canvas {
 	right: 0;
 	border-radius: 4px;
 }
+
+.damage {
+	pointer-events: none;
+	position: absolute;
+	bottom: 1px;
+	font-size: 9px;
+	width: 90%;
+	height: 5px;
+	background-color: rgba(0, 0, 0, 0.5);
+	border-radius: 2px;
+	border: solid 1px rgba(0, 0, 0, 0.75);
+}
+.damage-bar {
+	width: 90%;
+	height: 100%;
+	border-radius: 2px;
+}

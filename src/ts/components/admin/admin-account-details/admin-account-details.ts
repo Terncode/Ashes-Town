@@ -13,10 +13,14 @@ import {
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, writeClipboard } from '../../../common/utils';
-import { Subscription } from '../../../common/interfaces';
+import { flagsToString, includes, flatten, removeItem, writeClipboard, clamp } from '../../../common/utils';
+import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { SECOND } from '../../../common/constants';
+import { InventoryItem, InventoryObject } from '../../../common/interfaces';
+import { canAddItemToInventory, inventoryItems } from '../../../common/inventory';
+import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
+import { actionButtons } from '../../../client/game';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -67,6 +71,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	support?: SupporterChange[];
 	rawData?: string;
 	invites?: SupporterInvite[];
+	inventory?: InventoryObject;
 	auths: string[] = [];
 	origins: OriginInfoBase[] = [];
 	counters: { key: string; value: any; }[] = [];
@@ -86,6 +91,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	permaHiddenByLimit = defaultLimit;
 	permaHiddenLimit = defaultLimit;
 	copyToolTip = '';
+	inventories: CreateInventoryItem[] = [];
+	addInventory?: InventoryItem;
+	removeInventory?: number;
+	selectedItem?: CreateInventoryItem;
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -156,6 +165,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.ponyNames = [];
 		this.banLog = undefined;
 		this.merges = undefined;
+		this.inventory = undefined;
 		this.support = undefined;
 		this.invites = undefined;
 		this.accountObject = undefined;
@@ -285,6 +295,96 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.model.removeFriend(this.id, friendId)
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
+	}
+	get canAddItem() {
+		if (this.addInventory && this.inventory) {
+			return canAddItemToInventory(this.addInventory, this.inventory);
+		}
+		return false;
+	}
+	fetchInventory() {
+		if (this.account) {
+			this.model.getAccountInventory(this.account._id).then(inv => {
+				this.model.loadAndInitSpriteSheets().then(() => {
+					this.addInventory = undefined;
+					this.removeInventory = undefined;
+					this.inventory = inv;
+					if (!this.inventories.length) {
+						inventoryItems.forEach(item => {
+							this.inventories.push(item);
+						});
+					}
+					this.redrawActions();
+				});
+			});
+		}
+	}
+	addItemQuantityChange(number: string) {
+		const shouldBeNumber = parseInt(number, 10);
+		if (isNaN(shouldBeNumber) || this.addInventory!.damage !== undefined) {
+			this.addInventory!.quantity = 1;
+		} else {
+			this.addInventory!.quantity = clamp(shouldBeNumber, 1, this.selectedItem!.maxQuantity!);
+		}
+	}
+	addItemDamageChange(number: string) {
+		const shouldBeNumber = parseInt(number, 10);
+
+		if (isNaN(shouldBeNumber)) {
+			this.addInventory!.damage = 0;
+		} else {
+			this.addInventory!.damage = clamp(shouldBeNumber, 0, this.selectedItem!.maxDurability!);
+		}
+		this.addInventory!.quantity = 1;
+	}
+	addInventoryItem() {
+		if (this.account && this.addInventory) {
+			const item = this.addInventory;
+			this.model.addItemToAccountInventory(this.account._id, item.id, item.quantity, item.damage).then(inventory => {
+				this.addInventory = undefined;
+				this.removeInventory = undefined;
+				this.inventory = inventory;
+				this.redrawActions();
+			});
+		} else {
+			this.selectedItem = this.inventories[0];
+			this.addInventory = this.selectedItem(1);
+		}
+		this.redrawActions();
+	}
+	removeInventoryItem(index?: number, remove?: boolean) {
+		if (remove) {
+			if (this.account && this.removeInventory !== undefined) {
+				const item = this.inventory!.items[this.removeInventory]!;
+				this.model.removeItemFromInventory(this.account._id, this.removeInventory, item.id, item.quantity, item.damage).then(inventory => {
+					this.addInventory = undefined;
+					this.removeInventory = undefined;
+					this.inventory = inventory;
+					this.redrawActions();
+				});
+			}
+		} else {
+			this.removeInventory = index || 0;
+		}
+
+		this.redrawActions();
+	}
+	selectInvItemChange() {
+		this.addInventory = this.selectedItem!(this.addInventory!.quantity, this.addInventory!.damage);
+		this.redrawActions();
+	}
+	redrawActions() {
+		setTimeout(() => {
+			actionButtons.forEach((a) => {
+				a.draw();
+			});
+		});
+	}
+	getItemButton(inventoryItem?: InventoryItem) {
+		return getItemButton(inventoryItem);
+	}
+	getMaxDurability(inventoryItem?: InventoryItem) {
+		return getMaxDurability(inventoryItem);
 	}
 	canToggleRole(role: string) {
 		return role !== 'superadmin' && hasRole(this.model.account, 'superadmin');

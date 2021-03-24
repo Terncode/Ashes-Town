@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, TradeItemsData, Point, ServerFlags, Action, RoleState
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -71,6 +71,7 @@ import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
+import { holdableMap } from '../common/inventory';
 
 interface Minimap {
 	width: number;
@@ -190,6 +191,7 @@ export class PonyTownGame implements Game {
 	shadowColor = SHADOW_COLOR;
 	onChat = new Subject<void>();
 	onToggleChat = new Subject<void>();
+	onToggleBars = new Subject<{relative?: boolean, number: number}>();
 	onSearch = new Subject<void>();
 	onCommand = new Subject<void>();
 	onCancel = () => false;
@@ -198,12 +200,13 @@ export class PonyTownGame implements Game {
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
-	onTradeInterface = new Subject<TradeItemsData>();
+	onTradeInterface = new Subject<TradeData | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
 	lastWhisperFrom: { entityId: number; accountId?: string; } | undefined = undefined;
 	onPonyAddOrUpdate = new Subject<Pony>();
 	onActionsUpdate = new Subject<void>();
+	onInventoryUpdate = new Subject<InventoryObject>();
 
 	onPartyUpdate = new Subject<void>();
 	announcements = new Subject<string>();
@@ -290,6 +293,9 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+	inventory: InventoryObject = {
+		items: [],
+	};
 	money = 0;
 	mapEditing: MapEditing;
 	placeEntity = 0;
@@ -501,6 +507,14 @@ export class PonyTownGame implements Game {
 
 			this.input.onReleased(Key.KEY_O, () => this.zoomOut());
 			this.input.onReleased(Key.KEY_P, () => this.zoomIn());
+			this.input.onReleased(Key.KEY_Q, () => {
+				if (DEVELOPMENT && this.input.isPressed(Key.CTRL)) {
+					return this.send(server => server.leave());
+				}
+
+				const value = this.input.isPressed(Key.SHIFT) ? { relative: true, number: 1}  : { relative: true, number: -1 };
+				this.onToggleBars.next(value);
+			});
 			this.input.onReleased(Key.GAMEPAD_BUTTON_Y, () => this.changeScale());
 
 			this.input.onPressed(Key.ENTER, () => this.onChat.next());
@@ -575,24 +589,26 @@ export class PonyTownGame implements Game {
 				}
 			});
 			// building tools
-			this.input.onReleased(Key.KEY_Q, () => {
-				if (DEVELOPMENT && this.input.isPressed(Key.CTRL)) {
-					return this.send(server => server.leave());
-				}
+			this.input.onReleased(Key.KEY_J, () => {
+				if (holdableMap.has(this.player!.hold))
+						return;
+
 				if (this.player!.hold !== changeTileTool.type) {
-					this.send(server => server.action(Action.SwitchToTileTool));
-					this.showSystemMessage('Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type');
+						this.send(server => server.action(Action.SwitchToTileTool));
+						this.showSystemMessage('Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type');
 				} else {
-					this.send(server => server.action(Action.Drop));
+					this.send(server => server.action(Action.Remove));
 				}
 			});
 			this.input.onReleased(Key.KEY_F, () => {
+				if (holdableMap.has(this.player!.hold))
+					return;
 				if (this.player!.hold !== placeEntitiesTool.type) {
 					if (this.player!.hold !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
 						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects');
 					} else {
-						this.send(server => server.action(Action.Drop));
+						this.send(server => server.action(Action.Remove));
 					}
 				}
 				if (this.player!.hold === placeEntitiesTool.type) {
@@ -601,33 +617,41 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
+				if (holdableMap.has(this.player!.hold))
+					return;
 				if (this.player!.hold !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
 					this.showSystemMessage('Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section');
 				} else {
-					this.send(server => server.action(Action.Drop));
+					this.send(server => server.action(Action.Remove));
 				}
 			});
 			this.input.onReleased(Key.KEY_V, () => {
+				if (holdableMap.has(this.player!.hold))
+					return;
 				if (this.player!.hold !== moveEntitiesTool.type) {
 					if (this.player!.hold !== cloneEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
 						this.showSystemMessage('Crowbar: move object');
 					} else {
-						this.send(server => server.action(Action.Drop));
+						this.send(server => server.action(Action.Remove));
 					}
 				}
 				if (this.player!.hold === moveEntitiesTool.type) {
+					if (holdableMap.has(this.player!.hold))
+						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch type');
 				}
 			});
 			this.input.onReleased(Key.KEY_G, () => {
+				if (holdableMap.has(this.player!.hold))
+					return;
 				if (this.player!.hold !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
 					this.showSystemMessage('Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects');
 				} else {
-					this.send(server => server.action(Action.Drop));
+					this.send(server => server.action(Action.Remove));
 			[
 				Key.KEY_1, Key.KEY_2, Key.KEY_3, Key.KEY_4, Key.KEY_5, Key.KEY_6,
 				Key.KEY_7, Key.KEY_8, Key.KEY_9, Key.KEY_0, Key.DASH, Key.EQUALS,
@@ -1406,6 +1430,7 @@ export class PonyTownGame implements Game {
 		drawOptions.drawHidden = !!this.mod;
 		drawOptions.season = this.season;
 		drawOptions.holiday = this.holiday;
+		drawOptions.renderItems = !this.settings.account.disableInvItemRendering;
 		drawOptions.ghosting = ghosting || undefined;
 
 		if (DEVELOPMENT) {

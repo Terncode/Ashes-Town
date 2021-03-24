@@ -9,7 +9,7 @@ import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
-import { createBoxOfLanterns, give } from '../controllerUtils';
+import { createBoxOfLanterns, createCoolDownGive } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation } from '../entityUtils';
@@ -847,10 +847,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.mineRailsSW(18.5, 42));
 
 	add(entities.mineCart(49, 40));
-	add(entities.crystalsCartPile(49, 40)).interact = give(entities.crystalHeld.type);
+	add(entities.crystalsCartPile(49, 40)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);
 
 	add(entities.mineCart(31.5, 46));
-	add(entities.crystalsCartPile(31.5, 46)).interact = give(entities.crystalHeld.type);
+	add(entities.crystalsCartPile(31.5, 46)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);
 
 	add(entities.mineRailsEndRight(50.5, 40.5));
 	railsH(38, 40, 9);
@@ -877,7 +877,7 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.mineRailsSWE(27.5, 46));
 	//railsV(27, 55, 9);
 
-	add(entities.ropeRack(31, 25.17)).interact = give(entities.rope.type);
+	add(entities.ropeRack(31, 25.17)).interact = createCoolDownGive(entities.rope.type, MINUTE * 2);
 
 	add(entities.lanternOnTable(37.375, 24.96));
 	add(entities.lanternOn(22.50, 38.33));
@@ -1086,7 +1086,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.barrel(34.625, 32.625));
 	addRadiationParticles(34.625 - 0.5, 32.625 - 0.46);
 
-	//add(entities.toolboxFull(34.28, 22.96)).interact = give(entities.pickaxe.type);
+	//add(entities.toolboxFull(34.28, 22.96)).interact = createCoolDownGive(entities.pickaxe.type);
 
 	add(entities.crate1A(37.0625, 23.25));
 	add(entities.crate1BTall(37.28125, 23.625));
@@ -1098,7 +1098,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.table3(37, 32.75));
 	add(entities.table3(38.9375, 32.75));
 
-	add(entities.ropeRack(34.31, 39.91)).interact = give(entities.rope.type);
+	add(entities.ropeRack(34.31, 39.91)).interact = createCoolDownGive(entities.rope.type, MINUTE * 2);
 	add(entities.crate1A(34.22, 43.38));
 	add(entities.crateCover2(34.22, 43.38));
 	add(entities.crate1A(33.91, 44.50));

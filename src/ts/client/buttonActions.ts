@@ -1,8 +1,8 @@
 import { compact } from 'lodash';
 import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
-	ColorShadow, Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
-	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties
+	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
+	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
@@ -15,23 +15,24 @@ import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss
 import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
-	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, ACTION_ITEM_BG, blushColor, ENTITY_ITEM_BG, TRANSPARENT, RED
+	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, blushColor, ENTITY_ITEM_BG, TRANSPARENT, RED
 } from '../common/colors';
 import { resizeCanvasWithRatio, getPixelRatio, disableImageSmoothing } from './canvasUtils';
 import { drawCanvas, ContextSpriteBatch } from '../graphics/contextSpriteBatch';
 import { defaultPonyState, defaultDrawPonyOptions } from './ponyHelpers';
-import { drawHead, drawPony } from './ponyDraw';
+import { drawHead, drawPony, drawToy } from './ponyDraw';
 import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
-import { rect, addRects, centerPoint } from '../common/rect';
+import { rect, centerPoint, addRects } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../client/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from '../common/pony';
 import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
-import { fakePaletteManager } from '../common/mixins';
+import { createPalette, fakePaletteManager } from '../common/mixins';
 import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
+import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -95,12 +96,19 @@ export function actionButtonAction(action: string, title: string, sendAction = A
 	return { type: 'action', action, title, sendAction, key };
 }
 
-export function itemButtonAction(icon: ColorShadow, count?: number): ItemButtonAction {
-	return { type: 'item', icon, count };
+export function itemButtonAction(icon: DrawableInstructions, id: string, count?: number, title?: string): ItemButtonAction {
+	return { type: 'item', icon, count, title, id};
 }
 
-export function entityButtonAction(entity: string): EntityButtonAction {
-	return { type: 'entity', entity, title: entity };
+export function entityButtonAction(entity: string | number, title?: string): EntityButtonAction {
+	if (!title && typeof entity === 'string') {
+			title = entity;
+	}
+	return { type: 'entity', entity, title };
+}
+
+export function toyButtonAction(name: string, index: number): ToyButtonAction {
+	return { type : 'toy', index, name};
 }
 
 const actionActions = [
@@ -122,11 +130,7 @@ const actionActions = [
 	actionButtonAction('drop', 'Drop item', Action.Drop),
 	actionButtonAction('drop-toy', 'Drop toy', Action.DropToy),
 	actionButtonAction('magic', 'Magic', Action.Magic),
-	actionButtonAction('switch-gun', 'Switch gun to hold', Action.SwitchGun),
-	actionButtonAction('switch-melee', 'Switch melee weapon to hold', Action.SwitchMelee),
-	actionButtonAction('switch-misc', 'Switch misc item to hold', Action.SwitchMisc),
 	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
-	actionButtonAction('switch-inventory', 'Switch inventory item to hold', Action.SwitchInventory),
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
 
@@ -175,17 +179,10 @@ const houseCommands = [
 
 const commandActions = [
 	commandButtonAction('/roll', '🎲'),
-	commandButtonAction('/gifts', '🎁'),
-	commandButtonAction('/confetti', '🎉'),
-	commandButtonAction('/mintals', '🍬'),
 	commandButtonAction('/caps', '🍀'),
-	commandButtonAction('/toys', '🎅'),
-	commandButtonAction('/eggs', '🥚'),
-	commandButtonAction('/open', '👐'),
 	commandButtonAction('/pop', '🎊'),
 	commandButtonAction('/drink', '🍺'),
 	commandButtonAction('/removecampfire', '🔥'),
-	commandButtonAction('/listinventory', '💎'),
 ];
 
 const additionalActionsActions = [
@@ -242,9 +239,6 @@ export function createDefaultButtonActions(): ButtonActionSlot[] {
 		{ action: expressionButtonAction(createExpression(Eye.Neutral2, Eye.Neutral2, Muzzle.Flat, Iris.Right, Iris.Left)) },
 		{ action: getCommandAction('/roll') },
 		//{ action: itemButtonAction(sprites.flower_2, 14) },
-		{ action: itemButtonAction(sprites.apple_1, 5) },
-		{ action: itemButtonAction(sprites.pumpkin_default) },
-		{ action: itemButtonAction(sprites.tree_1, 2) },
 		{
 			action: expressionButtonAction(
 				createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Flat, Iris.Shocked, Iris.Shocked, ExpressionExtra.Tears))
@@ -347,6 +341,14 @@ function deserializeAction(data: any): ButtonActionSlot {
 const lastCommandCalls: { [key: string]: number; } = {};
 
 export function useAction(game: PonyTownGame, action: ButtonAction | undefined) {
+	const isHoldingInv = () => {
+		const holding = !!holdableMap.has(game.player!.hold);
+		if (holding) {
+			game.showSystemMessage('You have to remove item from your mouth to use this action');
+		}
+		return holding;
+	};
+
 	if (action) {
 		switch (action.type) {
 			case 'expression':
@@ -378,69 +380,81 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							break;
 						}
 						case 'next-tool': {
-							game.send(s => s.action(Action.SwitchTool));
+							if	(!isHoldingInv())
+								game.send(s => s.action(Action.SwitchTool));
 							break;
 						}
 						case 'next-object': {
-							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
-								game.send(s => s.action(Action.SwitchToPlaceTool));
+							if (!isHoldingInv()) {
+								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+										game.send(s => s.action(Action.SwitchToPlaceTool));
+								}
+								game.mapEditing.changePlaceEntity(false);
 							}
-							game.mapEditing.changePlaceEntity(false);
 							break;
 						}
 						case 'previous-object': {
-							if (game.player && game.player.hold !== placeEntitiesTool.type ) {
-								game.send(s => s.action(Action.SwitchToPlaceTool));
+							if (!isHoldingInv()) {
+								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+									game.send(s => s.action(Action.SwitchToPlaceTool));
+								}
+								game.mapEditing.changePlaceEntity(true);
 							}
-							game.mapEditing.changePlaceEntity(true);
 							break;
 						}
 						case 'paint-object': {
-							game.send(s => s.action(Action.SwitchToColorEntitiesTool));
+							if (!isHoldingInv())
+								game.send(s => s.action(Action.SwitchToColorEntitiesTool));
 							break;
 						}
 						case 'move-object': {
-							game.send(s => s.action(Action.SwitchToMoveEntitiesTool));
+							if (!isHoldingInv())
+								game.send(s => s.action(Action.SwitchToMoveEntitiesTool));
 							break;
 						}
 						case 'clone-object': {
-							game.send(s => s.action(Action.SwitchToCloneEntitiesTool));
+							if (!isHoldingInv())
+								game.send(s => s.action(Action.SwitchToCloneEntitiesTool));
 							break;
 						}
 						case 'remove-object': {
-							game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
+							if (!isHoldingInv())
+								game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
 							break;
 						}
 						case 'next-tile': {
-							if (game.player && game.player.hold !== changeTileTool.type ) {
-								game.send(s => s.action(Action.SwitchToTileTool));
+							if (!isHoldingInv()) {
+								if (game.player && game.player.hold !== changeTileTool.type) {
+									game.send(s => s.action(Action.SwitchToTileTool));
+								}
+								game.mapEditing.changePlaceTile(false);
 							}
-							game.mapEditing.changePlaceTile(false);
 							break;
 						}
 						case 'previous-tile': {
-							if (game.player && game.player.hold !== changeTileTool.type ) {
+							if (game.player && game.player.hold !== changeTileTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToTileTool));
 							}
 							game.mapEditing.changePlaceTile(true);
 							break;
 						}
 						case 'next-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type ) {
+							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(true);
 							break;
 						}
 						case 'previous-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type ) {
+							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(false);
 							break;
 						}
 						case 'change-wall': {
-							game.send(s => s.action(Action.ToggleTallWalls));
+							if (!isHoldingInv())
+								game.send(s => s.action(Action.ToggleTallWalls));
 							break;
 						}
 						case 'interact': {
@@ -463,7 +477,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 				}
 				break;
 			case 'entity':
-				if (BETA) {
+				if (BETA && typeof action.entity === 'string') {
 					game.editor.type = action.entity;
 				}
 				break;
@@ -971,31 +985,65 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				context.drawImage(buffer, 0, 0);
 				break;
 			}
+
+			case 'toy': {
+				const buffer = drawCanvasCached(`toy:${action.index}`, batch => {
+					drawToy(batch, action.index, bufferSize);
+				});
+				context.scale(scale, scale);
+				context.drawImage(buffer, 0, 0);
+				break;
+			}
 			case 'item': {
-				const buffer = drawCanvas(bufferSize, bufferSize, sprites.paletteSpriteSheet, undefined, batch => {
-					const palette = mockPaletteManager.addArray(action.icon.palettes![0]);
-					const sprite = action.icon.color;
-					batch.drawSprite(sprite, WHITE, palette,
-						Math.round((15 - sprite.w) / 2), Math.round((15 - sprite.h) / 2) + 1);
+				const buffer = drawCanvasCached(`item:${action.id}`, batch => {
+					if (action.icon) {
+						const getX = (sprite: sprites.Sprite, offset = 0) => Math.round((15 -  ((sprite && sprite.w) || 0)) / 2) + offset;
+						const getY = (sprite: sprites.Sprite, offset = 0) => Math.round((15 -  ((sprite && sprite.h) || 0)) / 2) + offset;
+
+						if (action.icon.spriteAnimated) {
+							const animated = action.icon.spriteAnimated;
+							const palette = createPalette(animated.palette);
+							const sprite = animated.frames[0];
+							const x = getX(sprite, action.icon.offset && action.icon.offset.x);
+							const y = getY(sprite, action.icon.offset && action.icon.offset.y);
+							batch.drawSprite(action.icon.spriteAnimated.frames[0], WHITE, palette, x, y);
+						} if (action.icon.sprite) {
+								const sprite = action.icon.sprite.color || sprites.missing_texture.color;
+								const x = getX(sprite, action.icon.offset && action.icon.offset.x);
+								const y = getY(sprite, action.icon.offset && action.icon.offset.y);
+								const palettes = action.icon.sprite.palettes!;
+								const selectedPalette = action.icon.palletIndex ? palettes[action.icon.palletIndex] : palettes[0];
+								const palette = mockPaletteManager.addArray(selectedPalette || palettes![0]);
+								batch.drawSprite(sprite, WHITE, palette, x, y);
+							}
+					}
 				});
 
-				context.fillStyle = ACTION_ITEM_BG;
-				context.fillRect(0, 0, canvas.width, canvas.height);
+				//context.fillStyle = ACTION_ITEM_BG;
+				//context.fillRect(0, 0, canvas.width, canvas.height);
 				context.scale(scale, scale);
 				context.drawImage(buffer, -0.5, -0.5);
 				break;
 			}
 			case 'entity': {
-				if (BETA) {
-					const types = getEntityTypesFromName(action.entity) || [];
+
+				let types: number[] = [];
+				if (BETA && typeof action.entity === 'string') {
+					types = getEntityTypesFromName(action.entity) || [];
+				} else if (typeof action.entity === 'number') {
+					types = [action.entity];
+				}
+				if (!types.length)
+					break;
+
 					const size = bufferSize * scale;
 					const entities = types.map(type => createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, game));
 					// createAnEntity(type, 0, toWorldX(size / 2 - 2), toWorldY(size * 0.75), {}, mockPaletteManager));
 
 					const bounds = compact(entities.map(e => e.bounds)).reduce(addRects, rect(0, 0, 0, 0));
 					const center = centerPoint(bounds);
-
 					const buffer = drawCanvas(size, size, sprites.paletteSpriteSheet, undefined, batch => {
+					//const buffer = drawCanvasCached(`entity:${types.join('|')}`, batch => {
 						for (const entity of entities) {
 							if (entity.draw) {
 								entity.x += toWorldX(size / 2 - 2 - center.x);
@@ -1005,10 +1053,10 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 						}
 					});
 
-					context.fillStyle = ENTITY_ITEM_BG;
-					context.fillRect(0, 0, canvas.width, canvas.height);
-					context.drawImage(buffer, 0, 0);
-				}
+				context.fillStyle = ENTITY_ITEM_BG;
+				context.fillRect(0, 0, canvas.width, canvas.height);
+				context.drawImage(buffer, 0, 0);
+
 				break;
 			}
 		}
@@ -1092,4 +1140,18 @@ function getDownDrawFunc(game: PonyTownGame) {
 	}
 
 	return 'lieDisabled';
+}
+
+export function getItemButton(inventoryItem?: InventoryItem): ItemButtonAction {
+	if (!inventoryItem) return { type: 'item', id: 'none' };
+	const icon = getInventoryIcon(inventoryItem);
+	if (icon) return itemButtonAction(icon, inventoryItem.id, inventoryItem.quantity);
+
+	return itemButtonAction({sprite: sprites.missing_texture}, 'missing_texture', inventoryItem.quantity);
+}
+export function getMaxDurability(inventoryItem?: InventoryItem) {
+	if (!inventoryItem) return undefined;
+	const item = getInventoryItemById(inventoryItem.id);
+	if (!item) return undefined;
+	return item.maxDurability;
 }

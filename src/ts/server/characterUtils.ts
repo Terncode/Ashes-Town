@@ -20,9 +20,8 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, unholdItem, setDrunkAndState, addMintAltEffect } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { tradeItems } from './trade';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -248,7 +247,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	}
 
 	options.expr = encodeExpression(undefined);
-	removeStateItem(client.pony, options);
+
 
 	client.pony.state &= ~EntityState.Magic;
 
@@ -272,12 +271,4 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 	client.reporter.systemLog(`Swapped to "${client.characterName}"`);
 	client.lastSwap = Date.now();
-}
-
-export function removeStateItem(pony: ServerEntity, options?: PonyOptions) {
-	const opt = options || pony.options;
-	if (opt === undefined) return;
-	if (opt.hold && tradeItems.includes(opt.hold)) {
-		unholdItem(pony);
-	}
 }

@@ -1,3 +1,5 @@
+@import '../../../../styles/partials/variables';
+
 .btn-can-trade{
     background: #434843;
     color: white;
@@ -12,4 +14,67 @@
         border: 1px solid #868785;
         color: #868785;
     }
+}
+
+.list-group {
+    max-height: 310px;
+    overflow: auto;
+
+
+    &::-webkit-scrollbar {
+        width: 10px;
+      }
+      
+
+    &::-webkit-scrollbar-track {
+      background: #373b37; 
+      border-radius: 2px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #868785; 
+        border-radius: 2px;
+    }
+      
+    &::-webkit-scrollbar-thumb:hover {
+        background: #555; 
+    }
+}
+
+.trade-modal {
+    .pixelart {
+        margin: 0 2px 5px 5px;
+    }
+}
+
+.can-trade {
+    cursor: pointer;
+    background-color: #373b37;
+
+    .text-muted-t {
+        color: text-muted
+    }
+}
+
+.cannot-trade {
+    cursor: not-allowed;
+    color: darken($text-muted, 15%);
+    background-color: #1e211e;
+
+    b {
+        text-decoration: line-through;
+    }
+
+    .pixelart {
+        filter: grayscale(50%);
+    }
+
+    .text-muted-t {
+        color: darken($text-muted, 15%);
+    }
+}
+
+.trade-selected {
+    background: #434843;
+    color: white;
 }

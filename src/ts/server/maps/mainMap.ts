@@ -8,11 +8,12 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, checkBasket, pickEgg, pickCap, createRadroach, removeSeasonalObjects, cycleEntity } from '../mapUtils';
+	pickCandy, pickCap, createRadroach, removeSeasonalObjects, cycleEntity } from '../mapUtils';
 import {
-	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText
+	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
+	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, Interact } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
@@ -20,20 +21,22 @@ import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
-import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
+import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { TRADE_ITEMS, getStateCounter } from '../trade';
 import {
 	placeInRow, partyhouse, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../dialogues';
+import { createTrade, openClientTrade } from '../trade';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscWeapons, foodItemTrade } from '../tradeItems';
+import { definedLocalization } from '../../client/gameUtils';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'qwe1.json'), 'utf8'));
@@ -44,19 +47,33 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 }*/
 
 
-function tradeInteract(_: any, client: IClient) {
-	client.openTradeInterface(
-		{ tradeItems:
-			[
-			{ ...TRADE_ITEMS.confettiGun, have: getStateCounter(client.account, 'confetti') },
-			{ ...TRADE_ITEMS.gift, have: getStateCounter(client.account, 'gifts') },
-			{ ...TRADE_ITEMS.mintals, have: getStateCounter(client.account, 'mintals') },
-			],
-			caps: getStateCounter(client.account, 'caps'),
-			message: 'Here is what I have for sale today!',
-	});
-}
+const traderLocation = point(52.90625, 19.417);
+const traderRef = createTrade(traderLocation.x, traderLocation.y);
+const traderMessage = definedLocalization.define({
+	default: 'Here is what I have for sale today!'
+	//ru: ''
+});
 
+
+const updateTrade = () => {
+	const trades = traderRef.trader.trades;
+	const t0 = meleeWeaponsTrade.filter(e => e.id !== (trades[0] && trades[0].id));
+	const t1 = rangedWeaponsTrade.filter(e => e.id !== (trades[1] && trades[1].id));
+	const t2 = explosiveWeapons.filter(e => e.id !== (trades[2] && trades[2].id));
+	const t3 = miscWeapons.filter(e => e.id !== (trades[3] && trades[3].id));
+	const t4 = foodItemTrade.filter(e => e.id !== (trades[4] && trades[4].id));
+	const newTrades = [sample(t0)!, sample(t1)!, sample(t2)!, sample(t3)!, sample(t4)!];
+	traderRef.updateTrades(newTrades, traderMessage);
+};
+setInterval(() => {
+	updateTrade();
+}, DAY);
+updateTrade();
+
+
+const traderInteract: Interact = (_: any, client: IClient) => {
+	openClientTrade(client, traderRef.trader);
+};
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
@@ -212,8 +229,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
 		let blinkDelay = 5;
-		entity.interact = tradeInteract;
 
+		entity.interact = traderInteract;
 
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
@@ -242,7 +259,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
 		let blinkDelay = 5;
-		entity.interact = tradeInteract;
+		entity.interact = traderInteract;
 
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
@@ -1223,7 +1240,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(103.3, 150));
 
 	if (isEaster) {
-		const giveBasket = give(entities.basket.type);
+		const giveBasket = createCoolDownGive(entities.basket.type, MINUTE * 2);
 
 		// spot 1
 		add(entities.basketBin(73, 74)).interact = giveBasket;
@@ -1358,7 +1375,7 @@ export function createMainMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	const giveLantern = give(entities.lanternOn.type);
+	const giveLantern = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
 
 	const isWinter = world.season === Season.Winter;
 	const isHalloween = world.holiday === Holiday.Halloween;
@@ -1878,7 +1895,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined (124, 93.5));
 	add(entities.benchtableBenchRuined2 (124, 90.75));
 	add(entities.skull2(125.375, 93.875));
-	add(entities.sparkleCola1Tall (125, 93)).interact = give(entities.sparklecola1.type);
+	add(entities.sparkleCola1Tall (125, 93)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
 	add(entities.bowl2Tall (123.21875, 93));
 
 	add(entities.benchtableTableRuined (154, 154));
@@ -2023,10 +2040,6 @@ export function createMainMap(world: World): ServerMap {
 	add(shortPlank()(112.5625, 38.58));
 	add(entities.plankShadow(111.46, 38));
 	add(entities.pierLeg(111.46, 38));*/
-
-
-
-
 
 	add(entities.collider3x05(110.15625, 36.5));
 	add(entities.collider3x05(110.03125, 39.042));
@@ -2267,7 +2280,6 @@ export function createMainMap(world: World): ServerMap {
 	/*tent1blueshort(41.84375, 25.375, world, map);
 
 	tent1greenlong(49.5, 19.5, world, map);
-
 	add(entities.collider1x1(57.5, 19.5));
 	add(entities.collider2x1nofly(52.03125, 19.25));
 
@@ -2292,9 +2304,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bed2Right(122.22, 148.17));
 	add(entities.table1(119.13, 147.042));
 	add(entities.table1(120, 147.042));
-	add(entities.syringered(120, 147.13)).interact = give(entities.syringered.type);
-	add(entities.potiongreen(118.97, 147.29)).interact = give(entities.potiongreen.type);
-	add(entities.potionmagenta(119.34, 147.084)).interact = give(entities.potionmagenta.type);
+	add(entities.syringered(120, 147.13)).interact = createCoolDownGive(entities.syringered.type, MINUTE * 2);
+	add(entities.potiongreen(118.97, 147.29)).interact = createCoolDownGive(entities.potiongreen.type, MINUTE * 2);
+	add(entities.potionmagenta(119.34, 147.084)).interact = createCoolDownGive(entities.potionmagenta.type, MINUTE * 2);
 	add(entities.ivstand2(122.91, 148.04));
 
 
@@ -2549,7 +2561,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 
 
-	add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
+	//add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	//manholes for sewers
 	const tmX = 0.094;
 	const tmY = 0.292;
@@ -3565,7 +3577,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.treeStump1(70, 62.5));
 
-	add(createSign(77.06, 60.16, 'Rose sign', give(entities.rose.type, `Here's your rose!`), entities.sign));
+	//add(createSign(77.06, 60.16, 'Rose sign', give(entities.rose.type, `Here's your rose!`), entities.sign));
 
 
 	add(entities.ammobox1greenTall(50.5, 133.5));
@@ -4563,7 +4575,7 @@ const addCampfireHam = (x: number, y: number) => {
 	cargo(96.21875, 142.25, true, 1, false, 2, world, map);
 	add(entities.bed2Up(95.65625, 139.25));
 	add(entities.crate2A(96.71875, 139.75));
-	add(entities.mug1Tall2(96.90625, 139.75)).interact = give(entities.mug1.type);
+	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
 	house6(96.21875, 143.34, world, map);
 	house5(82.5, 154.375, world, map);
 	add(entities.lanternOn(91.125, 143.5));
@@ -5158,9 +5170,9 @@ const addCampfireHam = (x: number, y: number) => {
 		world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
 		() => world.holiday === Holiday.Halloween, 0.1));
 
-	ctrls.push(new ctrl.CollectableController(
-		world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
-		() => world.holiday === Holiday.Easter));
+	// ctrls.push(new ctrl.CollectableController(
+	// 	world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
+	// 	() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, undefined, undefined, 0.1));

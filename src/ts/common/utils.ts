@@ -688,3 +688,36 @@ export class DebugArray extends FixLengthArray<number> {
 		return this._max;
 	}
 }
+
+export class SelfCleaningStringSet {
+	private object: {[key: string]: NodeJS.Timeout} = {};
+	constructor(private time = 1000) {}
+
+	add(value: string) {
+		this.delete(value);
+		this.object[value] = setTimeout(() => {
+			this.delete(value);
+		}, this.time);
+
+		return this;
+	}
+	has(value: string) {
+		return !!this.object[value];
+	}
+	clear() {
+		const keys = Object.keys(this.object);
+		for (let i = 0; i < keys.length; i++) {
+			clearTimeout(this.object[keys[i]]);
+			delete this.object[keys[i]];
+		}
+	}
+	delete(value: string) {
+		if (this.object[value]) {
+			clearTimeout(this.object[value]);
+			delete this.object[value];
+		}
+	}
+	get size() {
+		return Object.keys(this.object).length;
+	}
+}

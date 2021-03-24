@@ -1,13 +1,13 @@
 import {
 	Component, Input, AfterViewInit, ViewChild, ElementRef, NgZone, DoCheck, IterableDiffers, IterableDiffer, OnChanges
 } from '@angular/core';
-import { Rect, Sprite, ColorExtra, Palette } from '../../../common/interfaces';
+import { ColorExtra, Palette } from '../../../common/interfaces';
 import { parseColor, colorToCSS } from '../../../common/color';
 import { mockPaletteManager, toColorList, getColorsFromSet } from '../../../common/ponyInfo';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, resizeCanvas } from '../../../client/canvasUtils';
 import { WHITE } from '../../../common/colors';
-import { rect } from '../../../common/rect';
+import { addRectSprite, rect } from '../../../common/rect';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { faTimes } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -127,11 +127,11 @@ export class SpriteBox implements AfterViewInit, OnChanges, DoCheck {
 
 			if (this.center) {
 				const bounds = rect(0, 0, 0, 0);
-				addRect(bounds, sprite.color);
-				addRect(bounds, sprite.extra);
+				addRectSprite(bounds, sprite.color);
+				addRectSprite(bounds, sprite.extra);
 
 				if (sprite.colorMany) {
-					sprite.colorMany.forEach(c => addRect(bounds, c));
+					sprite.colorMany.forEach(c => addRectSprite(bounds, c));
 				}
 
 				x = Math.round((bufferSize - bounds.w) / 2 - bounds.x);
@@ -164,23 +164,5 @@ export class SpriteBox implements AfterViewInit, OnChanges, DoCheck {
 		}
 
 		context.restore();
-	}
-}
-
-function addRect(rect: Rect, sprite: Sprite | undefined) {
-	if (sprite && sprite.w && sprite.h) {
-		if (rect.w === 0 || rect.h === 0) {
-			rect.x = sprite.ox;
-			rect.y = sprite.oy;
-			rect.w = sprite.w;
-			rect.h = sprite.h;
-		} else {
-			const x = Math.min(rect.x, sprite.ox);
-			const y = Math.min(rect.y, sprite.oy);
-			rect.w = Math.max(rect.x + rect.w, sprite.ox + sprite.w) - x;
-			rect.h = Math.max(rect.y + rect.h, sprite.oy + sprite.h) - y;
-			rect.x = x;
-			rect.y = y;
-		}
 	}
 }

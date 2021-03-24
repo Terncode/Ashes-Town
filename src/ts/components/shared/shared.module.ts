@@ -50,6 +50,8 @@ import { KbdKey } from './kbd-key/kbd-key';
 import { PlayBox } from './play-box/play-box';
 import { ChatBox } from './chat-box/chat-box';
 import { ChatLog } from './chat-log/chat-log';
+import { Inventory } from './inventory/inventory';
+import { AllBars } from './all-bars/all-bars';
 import { SwapBox } from './swap-box/swap-box';
 import { SiteLinks } from './site-links/site-links';
 import { NotificationItem } from './notification/notification-item';
@@ -139,7 +141,9 @@ const declarations = [
 	PageLoader,
 	ChatBox,
 	ChatLog,
+	Inventory,
 	SiteLinks,
+	AllBars,
 	NotificationItem,
 	NotificationList,
 	...dropdownDirectives,

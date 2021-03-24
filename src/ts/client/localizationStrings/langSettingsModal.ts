@@ -315,3 +315,19 @@ export const lDisableDoubleClickToLookHelp = definedLocalization.define({
 	default: 'Disables double click/tap changing eye direction [F9]',
 	ru: 'Отключает изменение направления глаз при двойном нажатии [F9]',
 });
+export const lDisableInvItemPickups = definedLocalization.define({
+	default: 'Disable item pickups',
+	//ru: '',
+});
+export const lDisableInvItemPickupsHelp = definedLocalization.define({
+	default: 'Enableds/Disables inventory item pickups',
+	//ru: '',
+});
+export const lDisableInvItemRendering = definedLocalization.define({
+	default: 'Disable item rendering',
+	//ru: '',
+});
+export const lDisableInvItemRenderingHelp = definedLocalization.define({
+	default: 'Enables/Disables inventory item rendering',
+	//ru: '',
+});

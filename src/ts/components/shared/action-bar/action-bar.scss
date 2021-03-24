@@ -3,6 +3,10 @@
 :host {
 	display: block;
 	pointer-events: none;
+	// all bars
+	height: 82px;
+	display: flex;
+	align-items: flex-end;
 }
 
 .action-bar {
@@ -12,6 +16,7 @@
 	padding-right: 5px;
 	max-width: calc(100vw - 50px);
 	display: flex;
+		//max-width: calc(100vw - 50px);  //all bars
 	flex-direction: row;
 
 	&.is-mobile {
@@ -51,13 +56,14 @@
 		display: block;
 		background: #111;
 		position: absolute;
-		left: 0;
+		//left: 0; //all bars
 		top: 0;
-		right: 0;
+		//right: 0; //all bars
 		padding: 1px;
 		margin-top: 5px;
 		text-align: center;
 		color: $text-muted;
+		width: 100%; //all bars
 	}
 }
 

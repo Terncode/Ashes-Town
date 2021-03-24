@@ -2,8 +2,8 @@ import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
-import { AccountState } from './adminInterfaces';
 import { Language } from './localization';
+import { AnimatedRenderable } from './mixins';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -570,21 +570,11 @@ export const enum InteractAction {
 	GiveSpoiledPizza,
 	GiveBottle,
 	GiveFruits,
-	GiveGuns,
-	GiveMisc,
 	GiveCookie1,
 	GiveCookie2,
-	GiveBaton,
-	GiveMelee,
-	GiveExplosives,
 	GiveEdibles,
 	GiveAlcohol,
 	GivePizza,
-	GiveMedical,
-	GiveTestsss,
-	GiveXmasweapons,
-	GiveMedkit1,
-	GiveMedkit2,
 }
 
 export interface EntityPart {
@@ -707,6 +697,7 @@ export interface Entity extends EntityPart {
 	children?: Entity[];
 	spawn?: Rect;
 	npc?: boolean;
+	items?: InventoryItem[];
 }
 
 export interface FakeEntity {
@@ -850,6 +841,8 @@ export interface AccountSettings {
 	actions?: string;
 	hidden?: boolean;
 	language?: string | null;
+	disableInvItemPickups?: boolean;
+	disableInvItemRendering?: boolean;
 }
 
 export const enum GraphicsQuality {
@@ -954,23 +947,30 @@ export interface FriendStatusData {
 	nameBad?: boolean;
 }
 
-export interface TradeItemsData {
-	tradeItems: TradeItem[];
-	message?: string;
-	caps: number;
+export enum TradeType {
+	None,
+	Inventory,
+	Toy,
+	Custom,
 }
-export interface TradeItem {
-	id: string;
-	name: string;
-	buyPrice: number;
-	sellPrice: number;
+
+export interface DetailedTrade extends Trade {
 	have?: number;
 }
 
-export interface ServerTradeItem extends TradeItem {
-	counterType: keyof AccountState;
-	entityType: number;
-	emoji?: string;
+export interface Trade {
+	type: TradeType;
+	buyPrice?: number;
+	sellPrice?: number;
+	id: string;
+	entity?: number;
+	name?: string;
+}
+
+export interface TradeData {
+	id: number;
+	trades: DetailedTrade[];
+	message?: string;
 }
 
 export interface AccountData extends AccountDataExtra {
@@ -985,6 +985,10 @@ export interface AccountData extends AccountDataExtra {
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
+}
+
+export interface InventoryObject {
+	items: (InventoryItem | null)[];
 }
 
 export interface UpdateAccountData {
@@ -1415,22 +1419,90 @@ export interface HouseButtonAction {
 
 export interface ItemButtonAction {
 	type: 'item';
-	icon: ColorExtra;
+	id: string;
+	icon?: DrawableInstructions;
 	count?: number;
+	title?: string;
+}
+
+export interface DrawableInstructions {
+	sprite?: PaletteRenderable;
+	spriteAnimated?: AnimatedRenderable;
+	palletIndex?: number;
+	offset?: {
+		x?: number,
+		y?: number,
+	};
+}
+
+export interface InventoryItemServer extends InventoryItem {
+	entityMethod?: CreateEntityMethod;
+	holdableType?: number[];
+	canDropOnPublicMap: boolean;
+}
+
+export const enum InvAction {
+	None = 0,
+	Hold,
+	Drop,
+	//Heal,
+	//Quest,
+	//IDK,
 }
 
 export interface EntityButtonAction {
 	type: 'entity';
-	entity: string;
+	entity: string | number;
 	title?: string;
+}
+export interface ToyButtonAction {
+	type: 'toy';
+	index: number;
+	name: string;
 }
 
 export type ButtonAction = CommonButtonAction &
-	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction);
+	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction | ToyButtonAction);
+
+export interface ActionDrag {
+	x: number;
+	y: number;
+	done: boolean;
+	rightClick: boolean;
+	wasRightClick: boolean;
+}
 
 export interface ButtonActionSlot {
 	action: ButtonAction | undefined;
 }
+
+export interface CreateInventoryItem extends InvItemDes {
+	(quantity: number, damaged?: number): InventoryItem;
+}
+
+export interface InvItemDes {
+	id: string;
+	invAction: InvAction;
+	flags?: InventoryItemFlags;
+	maxQuantity?: number;
+	holdableType?: number[];
+	maxDurability?: number;
+	displayedName?: number;
+	icon?: DrawableInstructions;
+}
+
+export interface InventoryItem {
+	id: string;
+	quantity: number;
+	damage?: number;
+}
+
+export enum InventoryItemFlags {
+	None = 0,
+	CannotDropOnPublicMap = 1,
+	Salable = 2,
+}
+
 
 export const enum Action {
 	None = 0,
@@ -1450,6 +1522,7 @@ export const enum Action {
 	ConfettiShoot,
 	Sleep,
 	Drop,
+	Remove,
 	DropToy,
 	Blush,
 	Cry,
@@ -1478,13 +1551,7 @@ export const enum Action {
 	SwitchToTileTool,
 	Excite,
 	Nod,
-	SwitchGun,
-	SwitchMelee,
-	SwitchMisc,
-	SwitchExplosives,
 	SwitchEdibles,
-	SwitchMedical,
-	SwitchInventory,
 	ToggleTallWalls,
 
 	HoldTool,
@@ -1577,6 +1644,10 @@ export interface IServerActions {
 	actionParam3(action: Action, param: any): void;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
+	inventoryItemUse(InventoryItemPos: number): void;
+	inventoryItemRemove(InventoryItemPos: number, amount: number): Promise<boolean>;
+	inventoryItemDrop(InventoryItemPos: number, amount: number): Promise<boolean>;
+	inventoryChange(inventoryObject: InventoryObject): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
@@ -1599,7 +1670,7 @@ export interface IServerActions {
 	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }>;
+	tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void>;
 }
 
 // Pony
@@ -2214,6 +2285,7 @@ export interface DrawOptions {
 	useDepthBuffer: boolean;
 	variant: Variant;
 	ghosting?: number;
+	renderItems: boolean;
 	error: (message: string) => void;
 }
 
@@ -2234,6 +2306,7 @@ export const defaultDrawOptions: DrawOptions = {
 	holiday: Holiday.None,
 	useDepthBuffer: true,
 	variant: Variant.Normal,
+	renderItems: true,
 	error: () => { },
 };
 
@@ -2267,7 +2340,17 @@ export interface EntityDescriptor {
 	create: CreateEntity;
 }
 
-export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | {};
+export interface Flying {
+	start: Point;
+	end: Point;
+}
+
+export interface ItemsOptions {
+	items: InventoryItem[];
+	flying?: Flying;
+}
+
+export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | {};
 export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity;
 
 export interface EntityWorldState {
@@ -2383,4 +2466,10 @@ export enum RoleState {
 	Mod,
 	Admin,
 	SuperAdmin
+}
+
+export interface InventoryItemDB {
+	id: number;
+	quantity: number;
+	damage?: number;
 }

@@ -11,13 +11,14 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { OvermareAnimation} from '../../common/entities';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
-import { createHoverVoid, createSignWithText, give } from '../controllerUtils';
+import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 //import { teleportTo, holdItem } from '../playerUtils';
 
 import * as ctrl from '../controllers';
 import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
 import { overmareDialogueFull, createRandomDialogue, overmareDialogueFullChristmas, overmareDialogueFullHalloween } from '../dialogues';
+import { MINUTE } from '../../common/constants';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -316,7 +317,7 @@ add(entities.neonStable1(36.5, 28));
 
 add(createSignWithText(32.65625, 28.625, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 add(entities.stellar1metal(29.875, 28.625));
-add(entities.extinguisher1wallmount (31.5, 28)).interact = give(entities.extinguisher1held.type);
+add(entities.extinguisher1wallmount (31.5, 28)).interact = createCoolDownGive(entities.extinguisher1held.type, MINUTE * 2);
 add(entities.extinguisher1wallmountGlass (31.5, 28));
 
 add(entities.cabinetoffice1tall(36.21875, 28.125));
@@ -332,7 +333,7 @@ add(entities.terminal1right(29.625, 30.67));
 
 
 
-add(entities.extinguisher1wallmount (16.4375, 36)).interact = give(entities.extinguisher1held.type);
+add(entities.extinguisher1wallmount (16.4375, 36)).interact = createCoolDownGive(entities.extinguisher1held.type, MINUTE * 2);
 add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 

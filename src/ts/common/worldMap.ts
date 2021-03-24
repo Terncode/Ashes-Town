@@ -8,7 +8,7 @@ import {
 	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
 	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
 } from './region';
-import { splash, splashSewer, splashSwamp, splashRadioactive } from './entities';
+import { splash, splashSewer, splashSwamp, splashRadioactive, item } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile, isSwampTile } from '../client/tileUtils';
@@ -23,6 +23,8 @@ import { playEffect } from '../client/handlers';
 import { isFlyingDown } from '../client/ponyStates';
 import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
+import { canPickup } from '../client/clientUtils';
+import { canAddItemToInventory } from './inventory';
 
 
 const defaultMapInfo: MapInfo = {
@@ -581,9 +583,28 @@ export function updateEntitiesCoverLifted(map: WorldMap, player: Entity, hideObj
 }
 
 export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTownGame) {
+	const canItem = (entity: Entity) => {
+		if (entity.type === item.type) {
+			if (!canPickup(game.settings)) {
+				return false;
+			}
+			const items = entity.items;
+			if (!items)
+				return false;
+			for (let i = 0; i < items.length; i++) {
+				const canAdd = canAddItemToInventory(items[i], game.inventory);
+				if (canAdd) {
+					return true;
+				}
+			}
+			return false;
+		}
+		return true;
+	};
+
 	for (const e of map.entitiesTriggers) {
 		const on = (e.triggerTall || isPonyOnTheGround(player)) &&
-			containsPoint(e.x, e.y, e.triggerBounds!, player.x, player.y);
+			containsPoint(e.x, e.y, e.triggerBounds!, player.x, player.y) && canItem(e);
 
 		if (e.triggerOn !== on) {
 			if (on) {

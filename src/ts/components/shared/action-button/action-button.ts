@@ -3,7 +3,6 @@ import { ButtonAction } from '../../../common/interfaces';
 import { PonyTownGame, actionButtons } from '../../../client/game';
 import { drawAction } from '../../../client/buttonActions';
 import { removeItem } from '../../../common/utils';
-
 @Component({
 	selector: 'action-button',
 	templateUrl: 'action-button.pug',
@@ -19,7 +18,10 @@ export class ActionButton {
 	@Input() active = false;
 	@Input() shadow = true;
 	@Input() shortcut = '';
+	@Input() damage = 0;
+	@Input() maxDurability = 0;
 	@Output() use = new EventEmitter<ButtonAction>();
+
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	dirty = true;
 	private state: any = {};
@@ -42,5 +44,24 @@ export class ActionButton {
 	draw() {
 		drawAction(this.canvas.nativeElement, this.action, this.state, this.game);
 		this.dirty = false;
+	}
+	isRightClick(event: MouseEvent) {
+		return event.button === 2;
+	}
+	get renderDamage() {
+		return !!(this.damage && this.maxDurability);
+	}
+	get damagePercentage() {
+		return (this.damage / this.maxDurability);
+	}
+	get damageStyle() {
+		const percentage = this.damagePercentage;
+		const r = Math.round(255 - percentage * 255);
+		const g = Math.round(percentage * 255);
+
+		return {
+			width: `${Math.round(percentage * 100)}%`,
+			backgroundColor: `rgb(${r}, ${g}, 64)`,
+		};
 	}
 }

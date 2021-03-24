@@ -55,7 +55,7 @@ export function fixCollision<T>(entity: Entity, map: IMap<T>) {
 	return false;
 }
 
-function isPonyColliding<T extends Region | undefined>(x: number, y: number, map: IMap<T>, flying: boolean): boolean {
+export function isPonyColliding<T extends Region | undefined>(x: number, y: number, map: IMap<T>, flying: boolean): boolean {
 	if (isOutsideMap(x, y, map)) {
 		return true;
 	}

@@ -22,6 +22,9 @@ import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
+import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
+
+let initializedSprites = false;
 
 interface FindPoniesResult {
 	items: string[];
@@ -410,6 +413,15 @@ export class AdminModel {
 	getAccountAround(accountId: string) {
 		return this.checkError(this.server.getAccountAround(accountId));
 	}
+	getAccountInventory(accountId: string) {
+		return this.checkError(this.server.getAccountInventory(accountId));
+	}
+	addItemToAccountInventory(accountId: string, itemId: string, quantity: number, damage?: number) {
+		return this.checkError(this.server.addItemIntoInventory(accountId, itemId, quantity, damage));
+	}
+	removeItemFromInventory(accountId: string, pos: number, itemId: string, quantity: number, damage?: number) {
+		return this.checkError(this.server.removeItemFromInventory(accountId, pos, itemId, quantity, damage));
+	}
 	getAccountHidden(accountId: string) {
 		return this.checkError(this.server.getAccountHidden(accountId));
 	}
@@ -730,6 +742,17 @@ export class AdminModel {
 	teleportThem(accountId: string) {
 		return this.server.teleportTo(accountId, true)
 			.catch(this.handleError);
+	}
+	async loadAndInitSpriteSheets() {
+		return new Promise<void>(resolve => {
+			if (initializedSprites) {
+				resolve();
+			}
+			loadAndInitSpriteSheets().then(() => {
+				initializedSprites = true;
+				resolve();
+			});
+		});
 	}
 	get allEvents() {
 		return [

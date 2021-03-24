@@ -112,6 +112,7 @@ const accountSchema = new Schema({
 	// NOTE: use account.markModified('settings') if changed nested field
 	settings: { type: Schema.Types.Mixed, default: () => ({}) },
 	counters: { type: Schema.Types.Mixed, default: () => ({}) },
+	inventory: {type: Schema.Types.Mixed },
 	supporter: Number,
 	supporterLog: [logEntry],
 	supporterTotal: Number,

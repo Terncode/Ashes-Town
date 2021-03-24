@@ -1,6 +1,9 @@
 button.action-button(
-	(click)="click()" [class.active]="active" [class.no-shadow]="!shadow" [title]="action && action.title || ''")
+	(click)="click()" 
+	[class.active]="active" [class.no-shadow]="!shadow" [title]="action && action.title || ''")
 	canvas(#canvas width="29" height="29")
 	.shortcut {{shortcut}}
-	.count(*ngIf="action && action.type === 'item'") {{action.count}}
-	.cover(cdkDragHandle)
+	.count(*ngIf="action && action.type === 'item' && !renderDamage") {{action.count}}
+	.damage(*ngIf="renderDamage")
+		.damage-bar([ngStyle]="damageStyle")
+	.cover

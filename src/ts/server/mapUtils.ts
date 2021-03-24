@@ -19,10 +19,12 @@ import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { encryptInfo } from './characterUtils';
-import { convertToClientTrade, getStateCounter, TRADE_ITEMS } from './trade';
 import { rect } from '../common/rect';
 import { bartenderDialogueFull, createRandomDialogue } from './dialogues';
 import { UpdateController } from './controllers';
+import { createTrade, openClientTrade } from './trade';
+import * as inv from '../common/inventory';
+import { addItemToInventory } from './inventoryServerUtils';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -176,24 +178,33 @@ const patchTypes = [
 const eggBasketTypes = entities.eggBaskets.map(b => b.type);
 
 export function pickCandy(client: IClient) {
-	let count = 0;
-	updateAccountState(client.account, state => state.mintals = count = toInt(state.mintals) + 1);
-	saySystem(client, `${count} 🍬`);
-	holdItem(client.pony, entities.candy1.type);
+	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const added = addItemToInventory(inv.invMintAlts(1), inventory);
+	if (added) {
+		client.inventoriesHandler.storeInventory(client.accountId, inventory);
+		return true;
+	}
+	return false;
 }
 
 export function pickGift(client: IClient) {
-	let count = 0;
-	updateAccountState(client.account, state => state.gifts = count = toInt(state.gifts) + 1);
-	saySystem(client, `${count} 🎁`);
-	holdItem(client.pony, entities.gift2.type);
+	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const added = addItemToInventory(inv.invGift(1), inventory);
+	if (added) {
+		client.inventoriesHandler.storeInventory(client.accountId, inventory);
+		return true;
+	}
+	return false;
 }
 
 export function pickConfetti(client: IClient) {
-	let count = 0;
-	updateAccountState(client.account, state => state.confetti = count = toInt(state.confetti) + 1);
-	saySystem(client, `${count} 🎉`);
-	holdItem(client.pony, entities.confettiGun.type);
+	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const added = addItemToInventory(inv.invConfetti(1), inventory);
+	if (added) {
+		client.inventoriesHandler.storeInventory(client.accountId, inventory);
+		return true;
+	}
+	return false;
 }
 
 export function pickCap(client: IClient) {
@@ -202,25 +213,27 @@ export function pickCap(client: IClient) {
 	saySystem(client, `${count} 🍀`);
 	client.actionParam(-1, Action.MoneyUpdate, count);
 	holdItem(client.pony, entities.capPick.type);
+	return true;
 }
 
-export function pickEgg(client: IClient) {
-	let count = 0;
-	updateAccountState(client.account, state => state.eggs = count = toInt(state.eggs) + 1);
-	saySystem(client, `${count} 🥚`);
+// export function pickEgg(client: IClient) {
+// 	let count = 0;
+// 	updateAccountState(client.account, state => state.eggs = count = toInt(state.eggs) + 1);
+// 	saySystem(client, `${count} 🥚`);
 
-	if (Math.random() < 0.05) {
-		const options = client.pony.options as PonyOptions;
-		const basketIndex = eggBasketTypes.indexOf(options.hold || 0);
+// 	if (Math.random() < 0.05) {
+// 		const options = client.pony.options as PonyOptions;
+// 		const basketIndex = eggBasketTypes.indexOf(options.hold || 0);
 
-		if (basketIndex >= 0 && basketIndex < (eggBasketTypes.length - 1)) {
-			holdItem(client.pony, eggBasketTypes[basketIndex + 1]);
-		}
-	}
-}
+// 		if (basketIndex >= 0 && basketIndex < (eggBasketTypes.length - 1)) {
+// 			holdItem(client.pony, eggBasketTypes[basketIndex + 1]);
+// 		}
+// 	}
+// }
 
 export function pickEntity(client: IClient, entity: ServerEntity) {
 	holdItem(client.pony, entity.type);
+	return true;
 }
 
 export function checkLantern(client: IClient) {
@@ -599,6 +612,15 @@ export function createDogBright(waypoints: Point[]) {
 
 export function createNpc(waypoints: Point[]) {
 	const { x, y } = waypoints[0];
+	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
+	traderMethods.updateTrades([
+		{ id: inv.invWaterPurchasable.id,  sellPrice: { max: 3 }, buyPrice: { max: 7 }},
+		{ id: inv.invBeerPurchasable.id,  sellPrice: { max: 2 }, buyPrice: { max: 5 }},
+		{ id: inv.invBeer2Purchasable.id,  sellPrice: { max: 2 }, buyPrice: { max: 5 }},
+		{ id: inv.invWhiskeyPurchasable.id,  sellPrice: { max: 6 }, buyPrice: { max: 15 }},
+		{ id: inv.invVodkaPurchasable.id,  sellPrice: { max: 6 }, buyPrice: { max: 15 }},
+		{ id: inv.invEvergrainPurchasable.id,  sellPrice: { max: 10 }, buyPrice: { max: 25 }},
+	], 'What drink would ya like to buy?');
 	const entity = entities.pony(x, y) as NPC;
 	entity.wayPoints = waypoints;
 	entity.flags |= EntityFlags.NPC;
@@ -606,21 +628,7 @@ export function createNpc(waypoints: Point[]) {
 	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
 	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
 	setEntityName(entity, 'Whiskey Shot');
-
-	entity.interact = (_, client) => {
-		client.openTradeInterface(
-			{ tradeItems:
-				[
-					convertToClientTrade(TRADE_ITEMS.water, getStateCounter(client.account, 'water')),
-					convertToClientTrade(TRADE_ITEMS.beer1, getStateCounter(client.account, 'beer1')),
-					convertToClientTrade(TRADE_ITEMS.whiskey, getStateCounter(client.account, 'whiskey')),
-					convertToClientTrade(TRADE_ITEMS.vodka, getStateCounter(client.account, 'vodka')),
-					convertToClientTrade(TRADE_ITEMS.evergrain, getStateCounter(client.account, 'evergrain'))
-				],
-				caps: getStateCounter(client.account, 'caps'),
-				message: 'What drink would ya like to buy?',
-		});
-	};
+	entity.interact = (_, client) => openClientTrade(client, traderMethods.trader);
 
 	let waypoint = 0;
 	let sleepUntil = 0;

@@ -77,6 +77,10 @@ export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
 
+export const INVENTORY_SIZE = 12;
+export const INV_DEFAULT_STACK = 1;
+export const INV_DESPAWN_TIME = 2 * MINUTE;
+
 export const LATEST_CHARACTER_LIMIT = 10;
 export const BASE_CHARACTER_LIMIT = 1000;
 export const ADDITIONAL_CHARACTERS_SUPPORTER1 = 200;

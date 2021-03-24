@@ -1,0 +1,12 @@
+a.btn.btn-default(routerLink="/")
+	fa-icon([icon]="homeIcon")
+
+.d-flex.flex-wrap(*ngIf="ready")
+	div.m-2(*ngFor="let item of inventoryItems; index as i")
+		action-button(
+			[action]="getItemButton(item)"
+			[damage]="item.damage"
+			[maxDurability]="item.maxDurability"
+			)
+		span {{item.id}}
+	

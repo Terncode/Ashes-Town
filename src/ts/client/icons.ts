@@ -119,6 +119,7 @@ export {
 	faLocationArrow,
 	faChartPie,
 	faCalendar,
+	faSortUp,
 	faLink,
 	faShoppingBasket,
 	faMoneyBillWave,

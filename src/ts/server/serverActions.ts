@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, TradeItem, WallType, ServerFlags, RoleState,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
 } from '../common/interfaces';
 import { CharacterState, ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -30,7 +30,7 @@ import { updateRegion, getExpectedRegion } from './regionUtils';
 import { findEntities, isMapEditCooled, addMapEditCooldown, clearCoolDown, moveEntity } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
-import { swapCharacter, removeStateItem } from './characterUtils';
+import { swapCharacter } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { MoneyTransferService } from './services/moneyTransferService';
@@ -40,6 +40,7 @@ import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory } from './inventoryServerUtils';
 
 interface AddedEntity {
 	name: string;
@@ -120,7 +121,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.placedEntities = [];
 
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
-		removeStateItem(this.client.pony);
+		this.world.inventories.clientJoin(this.client);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
 			setTimeout(() => this.world.joinClientToQueue(this.client), 5000);
@@ -130,7 +131,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	async disconnected() {
 		const state = createCharacterState(this.pony, this.client.map);
-		removeStateItem(this.client.pony);
+
 		const duration = Date.now() - this.client.connectedTime;
 		const leaveReason = this.client.leaveReason || 'disconnected';
 
@@ -155,6 +156,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
 			this.accountService.updateCharacterState(this.client.characterId, state),
+			this.world.inventories.clientLeave(this.client)
 		]);
 	}
 	@Method({ rateLimit: '3/s', binary: [Bin.U32, Bin.Str, Bin.U8] })
@@ -496,6 +498,29 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 		}
 	}
+	@Method({ rateLimit: '2/s', binary: [Bin.U16] })
+	inventoryItemUse(inventoryItemPos: number) {
+		validateNumber(inventoryItemPos, 'InventoryItemPos');
+		inventoryItemUse(this.client, inventoryItemPos);
+	}
+	@Method({ rateLimit: '2/s',  binary: [Bin.U16, Bin.U8] })
+	async inventoryItemRemove(inventoryItemPos: number, amount: number) {
+		validateNumber(inventoryItemPos, 'InventoryItemPos');
+		validateNumber(amount, 'amount');
+		return invItemRemove(this.client, inventoryItemPos, amount);
+	}
+	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8] })
+	async inventoryItemDrop(inventoryItemPos: number, amount: number) {
+		validateNumber(inventoryItemPos, 'InventoryItemPos');
+		validateNumber(amount, 'amount');
+		return invItemDrop(this.client, inventoryItemPos, this.world, amount);
+	}
+	@Method({ rateLimit: '2/s', binary: [Bin.Obj] })
+	inventoryChange(inventoryObject: InventoryObject) {
+		validateObject(inventoryObject, 'inventoryObject');
+		validateArray(inventoryObject.items, 'inventoryObject.items');
+		verifyAndUpdateInventory(this.client, inventoryObject);
+	}
 	@Method({ promise: true, rateLimit: '1/s', binary: [] })
 	async getInvites(): Promise<SupporterInvite[]> {
 		return [
@@ -504,11 +529,14 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
 	}
-	@Method({ promise: true, binary: [Bin.Str, Bin.Bool] })
-	async tradeItem(itemId: string, sell: boolean): Promise<{ tradeItem?: TradeItem, caps: number }> {
-		validateString(itemId, 'itemName');
-		validateBoolean(sell, 'sell');
-		return trade(itemId, this.client, sell);
+	@Method({ promise: true, binary: [Bin.Obj] })
+	async tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void> {
+		validateObject(obj, 'obj');
+		validateNumber(obj.tradeId, 'obj.tradeId');
+		validateString(obj.id, 'obj.id');
+		validateNumber(obj.price, 'obj.price');
+		validateBoolean(obj.sell, 'obj.sell');
+		return trade(this.client, obj.tradeId, obj.id, obj.price, obj.sell);
 	}
 	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
 	expression(expression: number) {
@@ -1102,6 +1130,18 @@ function validateString(value: string, fieldName: string, allowNull = false) {
 function validateBoolean(value: boolean, fieldName: string) {
 	if (typeof value !== 'boolean') {
 		throw new Error(`Not a boolean (${fieldName})`);
+	}
+}
+
+function validateObject(value: any, fieldName: string) {
+	if (typeof value !== 'object') {
+		throw new Error(`Not an object (${fieldName})`);
+	}
+}
+
+function validateArray(value: any[], fieldName: string) {
+	if (typeof value !== 'object' || !Array.isArray(value)) {
+		throw new Error(`Not an array (${fieldName})`);
 	}
 }
 

@@ -1,5 +1,5 @@
 import {
-	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription
+	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject
 } from './interfaces';
 import { Language } from './localization';
 
@@ -135,6 +135,7 @@ export interface InternalApi extends InternalCommonApi {
 	getTimings(): Promise<any[]>;
 	setTimingEnabled(isEnabled: boolean): Promise<void>;
 	getWorldPerfStats(): Promise<any>;
+	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
 }
 
@@ -365,17 +366,8 @@ export const supporterFlags = [
 
 // NOTE: also update mergeStates (merge.ts)
 export interface AccountState {
-	gifts?: number;
-	confetti?: number;
-	mintals?: number;
 	caps?: number;
 	toys?: number | number[];
-	eggs?: number;
-	water?: number;
-	beer1?: number;
-	whiskey?: number;
-	vodka?: number;
-	evergrain?: number;
 }
 
 export interface AccountAlert {
@@ -391,6 +383,7 @@ export interface AccountBase<ID> extends TimestampsBase, BannedMuted {
 	roles: string[];
 	origins: OriginInfoBase[];
 	settings?: AccountSettings;
+	inventory?: InventoryObject;
 	note: string;
 	noteUpdated?: Date;
 	lastVisit: Date;
@@ -940,6 +933,9 @@ export interface IAdminServerActions {
 	getAllDuplicatesQuickInfo(accountId: string): Promise<DuplicatesInfo>;
 	getAllDuplicates(accountId: string): Promise<DuplicateResult[]>;
 	getDuplicateEntries(force: boolean): Promise<string[]>;
+	getAccountInventory(accountId: string): Promise<InventoryObject>;
+	addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
+	removeItemFromInventory(accountId: string, itemPos: number, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
 	clearSessions(accountId: string): Promise<void>;
 	// other
 	getTimings(serverId: string): Promise<any[]>;

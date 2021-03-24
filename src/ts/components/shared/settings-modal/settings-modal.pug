@@ -177,6 +177,16 @@
 						| {{getLang(lang.lDisableFunctionKeys)}}
 						[help]="getLang(lang.lDisableDoubleClickToLookHelp)")
 						| {{getLang(lang.lDisableDoubleClickToLook)}}
+				.form-group
+					custom-checkbox(
+						[(checked)]="account.disableInvItemRendering"
+						[help]="getLang(lang.lDisableInvItemRenderingHelp)")
+						| {{getLang(lang.lDisableInvItemRendering)}}
+				.form-group(*ngIf="!account.disableInvItemRendering")
+					custom-checkbox(
+						[(checked)]="account.disableInvItemPickups"
+						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
+						| {{getLang(lang.lDisableInvItemPickups)}}
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")

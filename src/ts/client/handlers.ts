@@ -1,15 +1,16 @@
-import { compact, escapeRegExp, repeat } from 'lodash';
+import { compact, escapeRegExp, repeat, random } from 'lodash';
 import { createBinaryReader, readUint8, readUint32, readUint16 } from 'ag-sockets/dist/browser';
 import { decodeString } from 'ag-sockets/dist/utf8';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
-	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, isTypingMessage
+	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
+	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage
 } from '../common/interfaces';
-import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq } from '../common/utils';
+import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, worldToRegionX, worldToRegionY } from '../common/region';
-import { createAnEntity, poof, poof2 } from '../common/entities';
+import { createAnEntity, item, poof, poof2 } from '../common/entities';
 import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden } from '../common/entityUtils';
 import {
 	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
@@ -36,6 +37,12 @@ import { compareFriends } from '../components/services/model';
 import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
+import { getInventoryItemById } from '../common/inventory';
+import { createPalette, getRenderableBounds } from '../common/mixins';
+import * as sprites from '../generated/sprites';
+import { WHITE } from '../common/colors';
+import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
+
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
@@ -282,6 +289,124 @@ function createPonyEntity(
 	}
 
 	return pony;
+}
+
+interface InventoryItemPalette extends CreateInventoryItem {
+	palette?: Palette;
+	timeOffset?: number;
+}
+
+function createItemEntity(options: any, id: number, x: number, y: number): Entity {
+	const maxTime = 1500;
+	const halfTime = maxTime * 0.5;
+	const items = options.items as InventoryItem[];
+	const inventoryItems: InventoryItemPalette[] = [];
+	const maxItem = 3;
+	const maxIteration = items.length < maxItem ? items.length : maxItem;
+	const fraction = (100 / maxItem);
+	const randomized = random(0, fraction * maxTime);
+	for (let i = 0; i < maxIteration; i++) {
+		const createInventoryItem = getInventoryItemById(items[i].id)! as InventoryItemPalette;
+		createInventoryItem.timeOffset = (maxTime * (100 / maxItem) * i) + randomized;
+		inventoryItems.push(createInventoryItem);
+	}
+	const entity = item(x, y);
+	entity.items = items;
+	entity.id = id;
+	entity.bounds = getRenderableBounds(sprites.missing_texture, 0, 0);
+	if (!SERVER || TESTS) {
+		const defaultPalette = createPalette(sprites.defaultPalette);
+		for (const item of inventoryItems) {
+			let sprite = item.icon && item.icon.sprite;
+			const spriteAnimated = item.icon && item.icon.spriteAnimated;
+			if (spriteAnimated) {
+				const palette = createPalette(spriteAnimated.palette);
+				item.palette = palette;
+			} else {
+				sprite = sprite || sprites.missing_texture;
+				const palette = createPalette(att(sprite.palettes, (item.icon && item.icon.palletIndex) || 0));
+				entity.palettes = [];
+				defaultPalette && entity.palettes.push(defaultPalette);
+				palette && entity.palettes.push(palette);
+				item.palette = palette;
+			}
+		}
+
+		let actualTime: undefined | number;
+		let timeCalculated = 0;
+		const maxThrowTime = 350;
+
+		const flaying: undefined | Flying = options.flying && options.flying;
+		entity.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
+			//const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * ( 2 * t - 2) * ( 2 * t - 2) + 1;
+			//const easeInOutQuart = (t: number) => t < .5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t;
+			//const easeInOutQuint = (t: number) => t < .5 ? 16 * t * t * t * t * t : 1 + 16 * (--t) * t * t * t * t;
+			const easeOut = (t: number) => -1 + (4 - 2 * t) * t;
+			const easeInOutQuad = (t: number) => t < .5 ? 2 * t * t : easeOut(t);
+			const maxY = 3;
+
+			if (actualTime && timeCalculated !== maxThrowTime) {
+				timeCalculated = clamp(timeCalculated + (options.gameTime - actualTime), 0, maxThrowTime);
+			}
+
+			const calculateThrow = (percentage: number, start: number, end: number) => {
+				if (percentage === 1)
+					return end;
+				percentage = easeOut(percentage);
+				if (start > end) {
+					return start - (percentage * (start - end));
+				} else {
+					return start + (percentage * (end - start));
+				}
+			};
+
+			const currentX = flaying ? calculateThrow(timeCalculated / maxThrowTime, flaying.start.x, flaying.end.x) : this.x;
+			const currentY = flaying ? calculateThrow(timeCalculated / maxThrowTime, flaying.start.y, flaying.end.y)  : this.y;
+			const x = toScreenX(currentX + (this.ox || 0));
+			const y = toScreenYWithZ(currentY + (this.oy || 0), this.z + (this.oz || 0));
+
+			actualTime = options.gameTime;
+
+			// TODO: Fix shadow
+			// batch.drawSprite(sprites.item_shadow.shadow, options.shadowColor, defaultPalette, x - 1, y + maxY + 2);
+
+			const opacity = 1 - 0.6 * (this.coverLifting || 0);
+			batch.globalAlpha = opacity;
+			for (let i = maxIteration - 1; i >= 0; i--) {
+				const currentTime = (options.gameTime + inventoryItems[i].timeOffset!) % maxTime;
+				let dy = 0;
+				const fraction = currentTime % halfTime;
+				dy = easeInOutQuad(fraction / halfTime) * maxY;
+				if (currentTime > halfTime) {
+					dy = maxY - dy;
+				}
+
+				const xOffset = 4;
+				let color = sprites.missing_texture.color;
+				const icon = inventoryItems[i].icon;
+				if (icon) {
+					if (icon.sprite && icon.sprite.color) {
+						color = icon.sprite.color;
+					} else if (icon.spriteAnimated && icon.spriteAnimated.frames[0]) {
+						color = icon.spriteAnimated!.frames[0];
+					}
+				}
+				let dx = 0;
+				if (i === 1) {
+					dx += xOffset;
+				} else if (i === 2) {
+					dx -= xOffset;
+				}
+				if (i !== 0) {
+					dy += 2;
+				}
+
+				batch.drawSprite(color, WHITE, inventoryItems[i].palette, x + dx, y - dy);
+			}
+			batch.globalAlpha = 1;
+		};
+	}
+	return entity;
 }
 
 function updateEntityStateInternal(game: PonyTownGame, entity: Entity, state: EntityState) {
@@ -813,6 +938,9 @@ function createEntityOrPony(
 		}
 
 		return entity;
+	} else if (type === item.type) {
+		const item = createItemEntity(options, id, x, y);
+		return item;
 	} else {
 		const entity = createAnEntity(type, id, x, y, options, game.paletteManager, game);
 

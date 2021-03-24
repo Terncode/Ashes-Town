@@ -83,17 +83,27 @@ $chat-pad: 5px;
 #chat-box {
 	position: fixed;
 	left: $chat-pad;
-	bottom: $chat-pad;
+	bottom: $chat-pad; // all bars
 	right: $chat-pad;
 	height: 0;
 }
 
 #chat-log {
-	position: fixed;
+	width: 100%;
+	position: absolute;
 	left: $chat-pad;
+	//bottom: $chat-pad + 42px; // all bars
 	bottom: $chat-pad + 42px;
 	right: $chat-pad;
 	height: 0;
+}
+
+#all-bars{
+	width: 100%;
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	//max-width: calc(100vw - 46px); // bar next to the chat-button
 }
 
 #action-bar {

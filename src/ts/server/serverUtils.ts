@@ -2,15 +2,16 @@ import * as fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
 import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
-import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces';
+import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState, Action } from '../common/interfaces';
 import { IAccount, ICharacter, IAuth } from './db';
-import { TokenService, TokenData, ServerEntity, ServerMap } from './serverInterfaces';
-import { AccountFlags, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
+import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
+import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
 import { supporterLevel, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
 import { halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
+import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -192,4 +193,29 @@ export function spawnGhoul(args: {
 		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
 	};
 	createRandomTrigger();
+}
+
+export function getCapsCounterClient(client: IClient) {
+	return getCapsCounter(client.account);
+}
+export function getCapsCounter(account: IAccount) {
+	return getStateCounter(account, 'caps');
+}
+export function setCapsCounterClient(client: IClient, value: number) {
+	setCapsCounter(client.account, value);
+	client.actionParam(-1, Action.MoneyUpdate, value);
+}
+export function setCapsCounter(account: IAccount, value: number) {
+	updateAccountState(account, state => state.caps = value);
+}
+
+export function getStateCounter(account: IAccount, counterType: keyof AccountState) {
+	if (account.state && account.state[counterType]) {
+		const value = account.state[counterType];
+		if (Array.isArray(value)) {
+			return value.reduce((p, c) => p + c, 0);
+		}
+		return value || 0;
+	}
+	return 0;
 }

@@ -34,6 +34,7 @@ import { ToolsCollisions } from './tools-collisions/tools-collisions';
 import { ToolsMap } from './tools-map/tools-map';
 import { ToolsIndex } from './tools-index/tools-index';
 import { ToolsApp } from './tools';
+import { ToolsInventory } from './tools-inventory/tools-inventory';
 
 export const routes: Routes = [
 	{ path: '', component: ToolsIndex },
@@ -45,6 +46,7 @@ export const routes: Routes = [
 	{ path: 'animation', component: ToolsAnimation },
 	{ path: 'chat', component: ToolsChat },
 	{ path: 'expressions', component: ToolsExpressions },
+	{ path: 'inventory', component: ToolsInventory },
 	{ path: 'entity', component: ToolsEntity },
 	{ path: 'palette', component: ToolsPalette },
 	{ path: 'perf', component: ToolsPerf },
@@ -74,6 +76,7 @@ export const routes: Routes = [
 		ToolsOffset,
 		ToolsXY,
 		ToolsExpressions,
+		ToolsInventory,
 		ToolsAnimation,
 		ToolsChat,
 		ToolsVariants,

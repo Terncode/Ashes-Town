@@ -7,9 +7,8 @@ import { updateAccountState  } from '../accountUtils';
 import { NotificationService } from './notification';
 import { NotificationFlags, Action } from '../../common/interfaces';
 import { isFriend } from './friends';
-import { AccountState } from '../../common/adminInterfaces';
-import { getStateCounter } from '../trade';
 import { toInt } from '../../common/utils';
+import { getCapsCounter } from '../serverUtils';
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
@@ -19,7 +18,6 @@ export class MoneyTransferService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
 	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private currencyName = 'caps';
-	private counterName: keyof AccountState = 'caps';
 
 	constructor(
 		private readonly notifications: NotificationService,
@@ -107,8 +105,8 @@ export class MoneyTransferService {
 		if (this.hasEnoughCaps(sender, amount)) {
 			let senderMoney = 0;
 			let receiverMoney = 0;
-			updateAccountState(sender.account, state => state[this.counterName] = senderMoney = Math.max(0, toInt(state.caps) - amount));
-			updateAccountState(receiver.account, state => state[this.counterName] = receiverMoney = Math.max(0, toInt(state.caps) + amount));
+			updateAccountState(sender.account, state => state.caps = senderMoney = Math.max(0, toInt(state.caps) - amount));
+			updateAccountState(receiver.account, state => state.caps = receiverMoney = Math.max(0, toInt(state.caps) + amount));
 
 			saySystem(sender, `Transferred ${amount} ${this.currencyName}`);
 			saySystem(receiver, `Transferred ${amount} ${this.currencyName}`);
@@ -163,7 +161,7 @@ export class MoneyTransferService {
 			client.reporter.danger(`Tried to transfer less ${this.currencyName} that is allowed!`);
 			return false;
 		}
-		const moneyCount = getStateCounter(client.account, this.counterName);
+		const moneyCount = getCapsCounter(client.account);
 		return amount <= moneyCount;
 	}
 }

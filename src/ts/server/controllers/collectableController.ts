@@ -18,7 +18,7 @@ export class CollectableController implements Controller {
 		private map: ServerMap,
 		private ctors: CreateEntityMethod[],
 		public limit: number,
-		private pick: (client: IClient, entity: ServerEntity) => void,
+		private pick: (client: IClient, entity: ServerEntity) => boolean,
 		private check: (client: IClient) => boolean = () => true,
 		private tries = 1,
 		private position = randomPosition,
@@ -66,10 +66,12 @@ export class CollectableController implements Controller {
 			if (client.shadowed) {
 				pushRemoveEntityToClient(client, entity);
 			} else {
-				remove(this.items, e => e === entity);
-				this.world.removeEntity(entity, this.map);
-				this.generateItem();
-				this.pick(client, entity);
+				const result = this.pick(client, entity);
+				if (result) {
+					remove(this.items, e => e === entity);
+					this.world.removeEntity(entity, this.map);
+					this.generateItem();
+				}
 			}
 		}
 	}

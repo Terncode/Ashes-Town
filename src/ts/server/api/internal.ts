@@ -20,6 +20,7 @@ import { toPairs, groupBy } from 'lodash';
 import { getSizeOfMap } from '../serverMap';
 import { teleportTo } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
+import { InventoryObject } from '../../common/interfaces';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>
@@ -274,9 +275,28 @@ export const createShutdownServer =
 
 			if (live.shutdown) {
 				world.kickAll();
+				await world.inventories.storeAll();
 				saveHidingData(world.hidingService, world.server.id);
 			}
 		};
+
+		export const createInventoryModifier =
+		(world: World) =>
+	async (accountId: string, modify: boolean, inventory?: InventoryObject) => {
+		if (modify) {
+			if (inventory) {
+				world.inventories.storeInventory(accountId, inventory);
+				const client = findClientByAccountId(world, accountId);
+				if (client) {
+					const updateInv = await world.inventories.getClientInventory(client);
+					client.updateInventory(updateInv);
+				}
+			}
+			return undefined;
+		} else {
+			return world.inventories.getAccountInventory(accountId);
+		}
+};
 
 /* istanbul ignore next */
 export function createInternalApi(
@@ -301,6 +321,7 @@ export function createInternalApi(
 		cancelUpdate: createCancelUpdate(liveSettings),
 		shutdownServer: createShutdownServer(world, live),
 		accountHidden: createHiddenStats(hiding),
+		inventoryModifier: createInventoryModifier(world),
 		getTimings: async () => timingEntries(),
 		setTimingEnabled: async (isEnabled: boolean) => setTimingEnabled(isEnabled),
 		getWorldPerfStats: async () => getWorldPerfStats(),

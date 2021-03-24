@@ -1,0 +1,77 @@
+:host{
+	height: 49px;
+	width: 100%;
+	display: flex;
+	justify-content: safe center;
+}
+
+.inventory{
+	display: flex;
+
+	// making the "justify-content:center" work (without this there are problems with overflow cutting elements)
+	&::before, &::after {
+		content:'';
+		flex:1;
+	}
+
+	padding: 7px 0;
+
+	overflow: hidden;
+
+	&.is-mobile {
+		overflow-x: scroll;
+		overflow-y: hidden;	
+		pointer-events: auto;
+	}
+}
+
+action-button{
+	padding: 3px 6px;
+	box-sizing: content-box;
+	pointer-events: auto;
+
+	.is-mobile & {
+		margin-left: 4px;
+		margin-right: 4px;
+	}
+
+}
+
+action-button button{
+	background: rgba(0,0,0,.3);
+}
+
+action-button.empty{
+	visibility: visible;
+}
+
+.mock {
+	pointer-events: none;
+	touch-action: none;
+	position: fixed;
+	z-index: 10;
+}
+.inv-ani {
+	transition: transform 0.1s;
+	transition-timing-function: ease-in-out;
+}
+
+.trash-icon-div {
+	touch-action: none;
+	pointer-events: none;
+	position: fixed;
+	text-align: center;
+	bottom: 2px;
+	right: 20px;
+	width: 30px;
+	height: 30px;
+	margin: 10px;
+	z-index: 4;
+}
+.trash-icon {
+	color: red;
+	padding-top: 5px;
+	height: 35px;
+	background-color: rgba(0, 0, 0, 0.3);
+	border-radius: 4px;	
+}

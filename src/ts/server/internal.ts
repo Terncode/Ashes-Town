@@ -7,7 +7,7 @@ import { isMod } from '../common/accountUtils';
 import { findById, flatten, delay } from '../common/utils';
 import { config, args, gameServers } from './config';
 import { logger } from './logger';
-import { IAccount, ICharacter, findAccountSafe, findHideIds, findHideIdsRev } from './db';
+import { IAccount, ICharacter, findAccountSafe, findHideIds, findHideIdsRev, Account, updateAccount } from './db';
 import { createAccountChanged } from './api/internal';
 import { TokenService } from './serverInterfaces';
 import { World } from './world';
@@ -15,6 +15,8 @@ import { InternalAdminApi } from './api/internal-admin';
 import { EndPoints } from './api/admin';
 import { UserError } from './userError';
 import { AdminService } from './services/adminService';
+import { InventoryObject } from '../common/interfaces';
+import { InventoriesHandler } from './inventoriesHandler';
 // import { taskQueue } from './utils/taskQueue';
 
 export const serverStatus: ServerStatus = {
@@ -168,6 +170,40 @@ export async function accountHidden(accountId: string): Promise<HidingStats> {
 		permaHidden,
 		permaHiddenBy,
 	};
+}
+export async function getAccountInventory(accountId: string): Promise<InventoryObject> {
+	const onlineServers = servers.filter(s => !s.state.dead);
+	for (const server of onlineServers) {
+		try {
+			const accountStatus = await server.api.accountStatus(accountId);
+			if (accountStatus.online) {
+					const inv = await server.api.inventoryModifier(accountId, false) as InventoryObject;
+					return inv;
+			}
+		} catch (error) {
+			// ignored
+		}
+	}
+	const account = await Account.findById(accountId);
+	return account && account.inventory ? account.inventory : InventoriesHandler.emptyInventoryObject();
+}
+export async function setAccountInventory(accountId: string, inventoryObject: InventoryObject): Promise<void> {
+	const onlineServers = servers.filter(s => !s.state.dead);
+	let wasModified = false;
+	for (const server of onlineServers) {
+		try {
+			const accountStatus = await server.api.accountStatus(accountId);
+			if (accountStatus.online) {
+				await server.api.inventoryModifier(accountId, true, inventoryObject) as InventoryObject;
+				wasModified = true;
+			}
+		} catch (error) {
+			// ignored
+		}
+	}
+	if (!wasModified) {
+		await updateAccount(accountId, { inventory: inventoryObject});
+	}
 }
 
 export type RemovedDocument = ReturnType<typeof createRemovedDocument>;

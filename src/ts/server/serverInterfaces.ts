@@ -2,13 +2,15 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState
+	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
+import { InventoriesHandler } from './inventoriesHandler';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -28,7 +30,7 @@ export interface EntityUpdate {
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
-export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Shadow' |
+export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory update' | 'Shadow' |
 	'Unshadow' | 'Freeze' | 'Unfreeze' | 'Mute' | 'Assign account' | 'Clear origins' | 'Clear origins for account' |
 	'Create pony' | 'Assign character' | 'Remove pony' | 'Remove ponies above limit' | 'Remove all ponies' | 'Assign auth' |
 	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
@@ -217,6 +219,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	offline?: boolean;
 	offlineAt?: Date;
 	selected?: ServerEntity;
+	inventoriesHandler: InventoriesHandler;
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;
@@ -329,6 +332,10 @@ export interface ServerEntity extends Entity {
 
 	spawn?: Rect;
 	wayPoints?: Point[];
+
+	despawnTimeout?: NodeJS.Timeout;
+
+
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
 }
@@ -385,4 +392,21 @@ export interface CreateEntityDescription {
 	entity: CreateEntityMethod;
 	x: number;
 	y: number;
+}
+
+export interface ITradeEvent {
+	trade: Trade;
+	client: IClient;
+	preventDefault: () => void;
+	preventedDefault: boolean;
+	sell: boolean;
+}
+
+export interface ActiveTrader {
+	id: number;
+	x: number;
+	y: number;
+	trades: Trade[];
+	message?: number | string;
+	onTrade?: (event: ITradeEvent) => void;
 }

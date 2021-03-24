@@ -1,0 +1,153 @@
+import  * as inv from '../common/inventory';
+
+const tradeItems = new Map<string, TradeDescription>();
+
+export interface	TradeDescription	{
+		id:	string;	//	inventory	id
+		sellPrice:	{
+			percentage?:	number;
+			min?:	number;
+			max?:	number;
+		};
+		buyPrice: {
+			min?:	number;
+			max:	number;
+		};
+}
+
+export const meleeWeaponsTrade: TradeDescription[] = [
+	{ id: inv.invKnife.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invKnife2.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invRazor.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invCleaver.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invBoard.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invWrench.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} },
+	// { id: inv.invPoolcue.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 5} }, // available in saloon
+
+	{ id: inv.invBat.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invBat2.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invBat3.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invBaton.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invKitchenKnife.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet2.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invMachete2.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invBoard2.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan2.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSledgeHammer.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+
+	{ id: inv.invFireAxe.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGolfclub.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invHockeyStick.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invKatana.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invMachete.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invRipper.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+
+	{ id: inv.invNukaSign.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invSparkleSign.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invStopSign.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 30, max: 50} },
+];
+export const rangedWeaponsTrade: TradeDescription[] = [
+	{ id: inv.invDiyPistol.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiyRevolver.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiySmg.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+
+	{ id: inv.inv10mmPistol.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+	// { id: inv.inv10mmSmg.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv127mmPistol.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+	// { id: inv.inv9mmPistol.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+	// { id: inv.inv9mmSmg.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+	// { id: inv.inv44magnum.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 8} },
+
+	{ id: inv.invLaserPistol.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 8, max: 12} },
+	{ id: inv.invPlasmaPistol.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 8, max: 12} },
+	{ id: inv.invFlareGun.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 8, max: 12} },
+];
+export const explosiveWeapons: TradeDescription[] = [
+	{ id: inv.invMolotov.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invDynamite.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGrenade.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
+];
+export const miscWeapons: TradeDescription[] = [
+	{ id: inv.invCigar1.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	{ id: inv.invCigar2.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	{ id: inv.invCigar3.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invDuckTape.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invBlowtorch.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invRose.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invLetter.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invRope.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invLantern.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCrystal.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCrystalLantern.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	{ id: inv.invPickaxe.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+
+	{ id: inv.invMedkit.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invFlare.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invFlare2.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	//{ id: inv.invExtinguisher.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invClipboard.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	//{ id: inv.invSyringeRed.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invSyringeOrange.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invSyringeBlue.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invSyringeGreen.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 8} },
+
+	{ id: inv.invChemRed.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invChemGreen.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invChemYellow.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invChemBlue.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invPotionRed.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invPotionPurple.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPotionMagenta.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invPotionOrange.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPotionGreen.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+];
+export const foodItemTrade: TradeDescription[] = [
+	// { id: inv.invApple.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invAppleGreen.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invOrange.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invBanana.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invPear.id,          sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invMango.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invLemon.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invLime.id,  	       sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCarrot.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCookie.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCookie2.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCandyCane.id,     sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invCandyCane2.id,    sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invPizzaSpoiled.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+	// { id: inv.invMuffin.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
+
+	{ id: inv.invGrape.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	// { id: inv.invChicken.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invTeapot.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	// { id: inv.invCondensedMilk.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+	// { id: inv.invMug.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 3, max: 5} },
+
+	// { id: inv.invMre.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPizza.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPizza2.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
+];
+
+export const allTrades: TradeDescription[] = [
+	...meleeWeaponsTrade,
+	...rangedWeaponsTrade,
+	...explosiveWeapons,
+	...miscWeapons,
+	...foodItemTrade,
+];
+
+for (const tradeDescription of allTrades) {
+	if (tradeItems.get(tradeDescription.id)) {
+		console.warn(`already existing trade item ${tradeDescription.id}`);
+	}
+	tradeItems.set(tradeDescription.id, tradeDescription);
+}
+
+export function getTradeEntity(type: number): TradeDescription | undefined {
+	const invItem = inv.holdableMap.get(type);
+	return invItem && tradeItems.get(invItem.id);
+}

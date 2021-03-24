@@ -2,8 +2,20 @@
 	div.m-2.row
 			h5.modal-title.mr-auto(labelledBy=".modal")
 				| {{tradeMessage}}
-			h3.modal-title(#caps)
-	div.list-group(#tradeItems)
+			h3.modal-title()
+				ng2-odometer([number]="money")
+				emote-box([emote]="moneyEmoji")
+	div.list-group(#list)
+		div.list-group-item.d-flex( *ngFor="let trade of tradeData.trades" (click)="selectItem(trade)" [ngClass]="tradeClass(trade)")
+			div.d-flex.justify-content-between.w-100
+				div.d-flex.align-items-center
+					action-button.mr-2(*ngIf="isInventoryTrade(trade)" [action]="getInvButton(trade)")
+					action-button.mr-2(*ngIf="isToyTrade(trade)" [action]="getToyButton(trade)")
+					action-button.mr-2(*ngIf="!isInventoryTrade(trade) && !isToyTrade(trade) && trade.entity" [action]="getEntityButton(trade)")
+					b {{getName(trade)}} 
+					span.text-muted-t.ml-1(*ngIf="trade.buyPrice") ({{ trade.buyPrice }}#[emote-box([emote]="moneyEmoji")])
+				span(*ngIf="have(trade)") ({{getLang(lang.lHave)}}: {{ have(trade) }})
+				
 
 	.alert.alert-danger.mt-3.mb-0(*ngIf="error")
 		| {{error}}
@@ -11,7 +23,9 @@
 
 .modal-footer.d-flex
 	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4(#buyButton [ngClass]="buyClass" (click)="buy()" [disabled]="!canBuy" [hidden]="!selected") 
-		button.btn.btn-outline-secondary(#sellButton [ngClass]="sellClass" (click)="sell()" [disabled]="!canSell" [hidden]="!selected") 
+		button.btn.btn-outline-secondary.mr-4(*ngIf="!isSellPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)") 
+			| {{getLang(lang.lBuy)}} (-{{ selectedBuyPrice }} #[emote-box([emote]="moneyEmoji")])
+		button.btn.btn-outline-secondary(*ngIf="!isBuyPriceZero" [ngClass]="sellClass" (click)="sell()" [disabled]="!(selected && canSell)") 
+			| {{getLang(lang.lSell)}} (+{{ selectedSellPrice }} #[emote-box([emote]="moneyEmoji")])
 	button.btn.btn-outline-secondary((click)="close.emit()")
-		| Close
+		| {{getLang(lang.lClose)}}

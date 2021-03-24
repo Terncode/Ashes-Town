@@ -1,9 +1,12 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
-import { TradeItemsData, TradeItem } from '../../../common/interfaces';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { createHtmlNodes, removeAllNodes, element, textNode } from '../../../client/htmlUtils';
+import { DetailedTrade, EntityButtonAction, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
+import { canAddItemToInventory, countItemInInventory, getInventoryItemById } from '../../../common/inventory';
+import * as lang from '../../../client/localizationStrings/langTradeModal';
+import { definedLocalization } from '../../../client/gameUtils';
+import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
 
 @Component({
 	selector: 'trade-modal',
@@ -11,108 +14,105 @@ import { createHtmlNodes, removeAllNodes, element, textNode } from '../../../cli
 	templateUrl: 'trade-modal.pug',
 })
 export class TradeModal implements OnInit, OnDestroy {
-
+	readonly lang = lang;
+	readonly moneyEmoji = '🍀';
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	@ViewChild('caps', { static: true }) caps!: ElementRef<HTMLHeadElement>;
-	@ViewChild('buyButton', { static: true }) buyButton!: ElementRef<HTMLHeadElement>;
-	@ViewChild('sellButton', { static: true }) sellButton!: ElementRef<HTMLHeadElement>;
-	@ViewChild('tradeItems', { static: true }) tradeItemsList!: ElementRef<HTMLDivElement>;
-	public selected?: TradeItem;
-	public error = '';
-	public tradeItemsData: TradeItemsData = { tradeItems: [], caps: 0 };
-	private subscription?: Subscription;
+	@ViewChild('list', { static: true }) list!: ElementRef<HTMLDivElement>;
+	private haveCache = new Map<string, number>();
+	private canAdd = new Map<string, boolean>();
+	selected?: DetailedTrade;
+	error = '';
+	tradeData: TradeData = { trades: [], id: -1 };
+	private subscriptions: Subscription[] = [];
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
-		this.tradeItemsData = this.modalService.config.initialState as TradeItemsData;
-		this.subscription = this.game.onLeft.subscribe(() => this.close.emit());
+		this.tradeData = this.modalService.config.initialState as TradeData;
+		const hasInventoryItem = !!this.tradeData.trades.find(t => this.isInventoryTrade(t));
+		if (hasInventoryItem) {
+			this.game.onToggleBars.next({relative: false, number: 1});
+		}
+		//console.log(this.tradeData.trades[0].type)
+		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
+		this.subscriptions.push(this.game.onInventoryUpdate.subscribe(() => {
+			this.clearCache();
+		}));
 		this.selectFirstAvailableTrade();
 
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
 	}
-
-	generateList() {
-		const nodes = element('div', 'trade-modal', createHtmlNodes(`${this.tradeItemsData.caps}🍀 `, 2));
-		removeAllNodes(this.capsText);
-		this.capsText.appendChild(nodes);
-
-		removeAllNodes(this.sellBtn);
-		removeAllNodes(this.buyBtn);
-
-		const buttonEmojiSize = 2;
-
-		const buyText = this.selected ? `Buy (-${this.selected.buyPrice}🍀)` : 'Buy';
-		this.buyBtn.appendChild(element('div', `trade-modal`, createHtmlNodes(buyText, buttonEmojiSize)));
-
-		const sellText = this.selected ? `Sell (+${this.selected.sellPrice}🍀)` : 'Sell';
-		this.sellBtn.appendChild(element('div', `trade-modal`, createHtmlNodes(sellText, buttonEmojiSize)));
-
-
-		removeAllNodes(this.tradeList);
-		for (const tradeItem of this.tradeItemsData.tradeItems) {
-			const tradeButton = this.generateButton(tradeItem);
-			this.tradeList.appendChild(tradeButton);
-		}
-	}
-	generateButton(tradeItem: TradeItem) {
-		const canTrade = this.canTrade(tradeItem);
-		const haveText = tradeItem.have !== undefined ? textNode(`(have: ${tradeItem.have})`) : undefined;
-		const selected = tradeItem === this.selected ? 'trade-selected ' : '';
-
-		const buttonElements: (HTMLElement | Text)[] = [
-			element('div', 'd-flex align-items-center', [
-				element('b', undefined, createHtmlNodes(tradeItem.name, 2)),
-				element('span', 'text-muted-t ml-1', createHtmlNodes(`(${tradeItem.buyPrice}🍀)`, 1.5)),
-			])
-		];
-		if (haveText) {
-			buttonElements.push(haveText);
-		}
-
-		return element('div', `trade-modal list-group-item ${selected}${canTrade ? 'can-trade' : 'cannot-trade'}`, [
-			element('div', 'd-flex justify-content-between', buttonElements)
-		], undefined, { click: () => this.selectItem(tradeItem) });
-	}
-	canTrade(tradeItem: TradeItem) {
-		return this.tradeItemsData.caps >= tradeItem.buyPrice || tradeItem.have;
+	canTrade(trade: DetailedTrade) {
+		const ok = trade.buyPrice && trade.buyPrice < this.game.money;
+		const ok2 = trade.sellPrice && this.have(trade);
+		return ok || ok2;
 	}
 	ngOnDestroy() {
-		this.subscription && this.subscription.unsubscribe();
+		for (const sub of this.subscriptions) {
+			sub.unsubscribe();
+		}
 		this.notify.emit();
 	}
-	getColor(tradeItem: TradeItem) {
-		return tradeItem.buyPrice > this.tradeItemsData.caps ? 'cannot-trade' : 'can-trade';
+	getColor(tradeItem: DetailedTrade) {
+		if (!tradeItem.buyPrice) return 'cannot-trade';
+		return tradeItem.buyPrice > this.money ? 'cannot-trade' : 'can-trade';
+	}
+	tradeClass(trade: DetailedTrade) {
+		return this.selected === trade ? 'trade-selected' : this.getColor(trade);
+	}
+	have(trade: DetailedTrade) {
+		if (trade.type === TradeType.Inventory) {
+			const c = this.haveCache.get(trade.id);
+			if (c === undefined) {
+				const count = countItemInInventory(trade.id, this.game.inventory);
+				this.haveCache.set(trade.id, count);
+			} else {
+				return c;
+			}
+		}
+		return trade.have || 0;
 	}
 	get tradeMessage() {
-		return this.tradeItemsData.message || 'Trade';
-	}
-	get capsText() {
-		return this.caps.nativeElement;
-	}
-	get tradeList() {
-		return this.tradeItemsList.nativeElement;
-	}
-	get sellBtn() {
-		return this.sellButton.nativeElement;
-	}
-	get buyBtn() {
-		return this.buyButton.nativeElement;
+		return this.tradeData.message || 'Trade';
 	}
 	get canBuy() {
-		if (!this.selected) return false;
-		return this.tradeItemsData.caps >= this.selected.buyPrice;
+		if (!this.selected || !this.selected.buyPrice) return false;
+		if (this.game.money < this.selected.buyPrice) {
+			return false;
+		}
+		if (this.isInventoryTrade(this.selected)) {
+			const exist = this.canAdd.get(this.selected.id);
+			if (exist === undefined) {
+				const emptySpace = this.game.inventory.items.filter(i => !i).length;
+				if (emptySpace) {
+					this.canAdd.set(this.selected.id, true);
+					return true;
+				}
+				const item = getInventoryItemById(this.selected.id)!;
+				const value = canAddItemToInventory(item(1)!, this.game.inventory);
+				this.canAdd.set(this.selected.id, value);
+			}
+			return exist;
+		}
+
+		return this.money >= this.selected.buyPrice;
 	}
 	get canSell() {
 		if (!this.selected) return false;
-		return this.selected.have;
+		if (this.isInventoryTrade(this.selected)) {
+			return !!this.have(this.selected);
+		}
+
+		if (!this.selected.sellPrice)
+			return false;
+		return !!this.have(this.selected);
 	}
 	get isSellPriceZero() {
-		return this.selected && this.selected.sellPrice <= 0 ? true : false;
+		return this.selected && (this.selected.sellPrice || 0) <= 0 ? true : false;
 	}
 	get isBuyPriceZero() {
-		return this.selected && this.selected.buyPrice <= 0 ? true : false;
+		return this.selected && (this.selected.buyPrice || 0) <= 0 ? true : false;
 	}
 	get buyClass() {
 		return this.canBuy && !this.isBuyPriceZero ? 'btn-can-trade' : 'btn-cannot-trade';
@@ -121,59 +121,89 @@ export class TradeModal implements OnInit, OnDestroy {
 		return this.canSell && !this.isSellPriceZero ? 'btn-can-trade' : 'btn-cannot-trade';
 	}
 	selectFirstAvailableTrade() {
-		for (const trade of this.tradeItemsData.tradeItems) {
+		for (const trade of this.tradeData.trades) {
 			if (this.canTrade(trade)) {
 				return this.selectItem(trade);
 			}
 		}
 		this.selected = undefined;
-		this.generateList();
 	}
-	selectItem (tradeItem: TradeItem) {
+	selectItem (tradeItem: DetailedTrade) {
 		if (!this.canTrade(tradeItem)) return;
 		this.selected = tradeItem;
-		this.generateList();
 	}
 	buy() {
 		if (!this.selected) return;
-		const tradeItem = this.selected;
-
-		if (this.tradeItemsData.caps >= tradeItem.buyPrice) {
-			this.trade(tradeItem, false);
+		if (this.canBuy) {
+			this.trade(this.selected, false);
 		}
 	}
 	sell() {
 		if (!this.selected) return;
-		const tradeItem = this.selected;
 
-		if (tradeItem.have) {
-			this.trade(tradeItem, true);
+		if (this.canSell) {
+			this.trade(this.selected, true);
 		}
 	}
-	trade(tradeItem: TradeItem, sell: boolean) {
+	async trade(trade: DetailedTrade, sell: boolean) {
 		if ((!this.game.socket || !this.game.socket.isConnected)) {
 			return this.close.emit();
 		}
-		this.game.send(async server => {
-			try {
-				const result = await server.tradeItem(tradeItem.id, sell);
-				this.error = '';
-				this.game.money = this.tradeItemsData.caps = result.caps;
-				if (result.tradeItem && result.tradeItem.have !== undefined) {
-					const foundItem = this.tradeItemsData.tradeItems.find(i => i.id === tradeItem.id);
-					if (foundItem) {
-						foundItem.have = result.tradeItem.have;
-						if (!this.canTrade(foundItem)) {
-							this.selectFirstAvailableTrade();
-						} else {
-							this.generateList();
-						}
-					}
-				}
+		try {
+			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
+			await this.game.socket.server.tradeItem({
+				tradeId: this.tradeData.id,
+				id: trade.id,
+				price,
+				sell
+			});
+				this.haveCache.clear();
+				this.canAdd.clear();
 			} catch (error) {
 				DEVELOPMENT && console.error(error);
 				this.error = 'Trade failed';
 			}
-		});
+	}
+	getInvButton(trade: DetailedTrade): ItemButtonAction {
+		const inv = getInventoryItemById(trade.id)!;
+		return getItemButton(inv(1));
+	}
+	getName(trade: DetailedTrade) {
+		if (this.isInventoryTrade(trade)) {
+			const item = getInventoryItemById(trade.id);
+			if (!item)
+				return 'Unknown';
+			return definedLocalization.get(item.displayedName!);
+		}
+		return trade.name || 'Unknown';
+	}
+	getToyButton(trade: DetailedTrade): ToyButtonAction {
+		return toyButtonAction(trade.name!, trade.entity!);
+	}
+	getEntityButton(trade: DetailedTrade): EntityButtonAction {
+		return entityButtonAction(trade.entity!, trade.name);
+	}
+	isInventoryTrade(trade: DetailedTrade) {
+		return trade.type === TradeType.Inventory;
+	}
+	isToyTrade(trade: DetailedTrade) {
+		return trade.type === TradeType.Toy;
+	}
+	clearCache() {
+		this.canAdd.clear();
+		this.haveCache.clear();
+	}
+	get selectedBuyPrice() {
+		return this.selected ? this.selected.buyPrice : 0;
+	}
+	get selectedSellPrice() {
+		return this.selected ? this.selected.sellPrice : 0;
+	}
+	get money() {
+		return this.game.money;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
+

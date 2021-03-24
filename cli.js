@@ -303,6 +303,161 @@ async function toggleRole(give, id, roles) {
 	process.exit();
 }
 
+async function convertInv() {
+	console.log(`Running convert inventory script...`)
+	const invItems = require('./src/scripts/common/inventory');
+	const invUtils = require('./src/scripts/server/inventoryServerUtils');
+	const invHandlers = require('./src/scripts/server/InventoriesHandler');
+
+	// [inventory item, price(in case it cannot convert to inventory)]
+	const prices = {
+		confetti:  [invItems.invConfetti, 0],
+		gifts:     [invItems.invGift, 3],
+		mintals:   [invItems.invMintAlts, 1],
+		water:     [invItems.invWaterPurchasable, 3],
+		beer1:     [invItems.invBeer1Purchasable, 2],
+		whiskey:   [invItems.invWhiskeyPurchasable, 6],
+		vodka:     [invItems.invVodkaPurchasable, 6],
+		evergrain: [invItems.invEvergrainPurchasable, 10],
+	} 
+	const keys = Object.keys(prices);
+
+	let updating = 0;
+	let totalUpdates = 0;
+	let done = false;
+
+	iterate(db.Account.find({ state: { $exists: true } }, '_id state'), async doc => {
+		if (doc.state) {
+			oldState = JSON.parse(JSON.stringify(doc.state));
+
+			const addCaps = (number) => {
+				if (!doc.state.caps) {
+					doc.state.caps = 0
+				}
+				doc.state.caps += number;
+			}
+
+			let userInventory = invHandlers.InventoriesHandler.emptyInventoryObject();
+			for (let i = 0; i < keys.length; i++) {
+				const key = keys[i];
+
+				if (typeof doc.state[key] === 'string') {
+					doc.state[key] = parseInt(doc.state[key], 10);
+				}
+
+				if (doc.state[key] && typeof doc.state[key] === 'number') {
+					const price = prices[key][1];
+					
+					if (prices[key][0]) {
+						let inventoryItemsToAdd = [];
+						let counter = doc.state[key];
+						const maxQuantity = prices[key][0].maxQuantity;
+						while (counter > 0) {
+							let value = 0
+							if (counter < maxQuantity) {
+								value = counter;
+								counter = 0;
+							} else {
+								value = maxQuantity;
+								counter -= maxQuantity;
+							}
+							inventoryItemsToAdd.push(prices[key][0](value));
+						}
+			
+						for (let j = 0; j < inventoryItemsToAdd.length; j++) {
+							const selectedInvItem = inventoryItemsToAdd[j];
+
+							while (selectedInvItem.quantity > 0) {
+								const added = invUtils.addItemToInventory(selectedInvItem, userInventory);
+
+								if (!added) {
+									if (selectedInvItem.quantity > 0) {
+										const addPrice = Math.round(price * selectedInvItem.quantity);
+										selectedInvItem.quantity = 0;
+										addCaps(addPrice);
+									}
+								}
+							}
+						}
+
+					} else {
+						addCaps(price);
+					}
+				} 
+				if (doc.state[key] !== undefined) {
+					doc.state[key] = null;
+					delete doc.state[key];
+				}
+			}
+			const update = {inventory: userInventory, state: doc.state};
+		
+			updating++;
+			totalUpdates++;
+			try {
+				await db.Account.updateOne({ _id: doc._id }, update).exec();
+			} catch (error) {
+				console.error(error || `Unable to update ${_id}`);
+			} finally {
+				updating--;
+				if (done && updating === 0) {
+					console.info(`Updated ${totalUpdates} accounts`);
+					process.exit(0);
+				}
+			}
+		}
+	}, () => {
+		console.log(`Done iterating...`);
+		if (totalUpdates === 0) {
+			console.log(`Nothing changed...`);
+			process.exit();
+		} else {
+			done = true;
+		}
+	});
+}
+
+
+function removeInvItem(itemId) {
+	let removed = 0;
+	let updating = 0;
+	let done = false;
+	console.log('Starting iteration');
+	iterate(db.Account.find({}, '_id inventory'), async doc => {
+		if (doc && doc.inventory && doc.inventory.items) {
+			const inventory = doc.inventory
+			let updated = false;
+			for (let i = 0; i < doc.inventory.items.length; i++) {
+				if (doc.inventory.items[i] && doc.inventory.items[i].id === itemId) {
+					removed += doc.inventory.items[i].quantity; 
+					doc.inventory.items[i] = undefined;
+					updated = true;
+				} 
+			}
+			if (updated) {
+				updating++;
+				try {
+					await db.Account.updateOne({ _id: doc._id }, { inventory }).exec();
+					updating--;
+					if (updating === 0 && done) {
+						console.log(`Removed ${removed} ${itemId}`);
+						process.exit();
+					}
+				} catch (error) {
+					console.error(error || `Unable to update ${_id}`)
+				}
+			}
+		}
+	}, () => {
+		console.log(`Done iterating...`);
+		if (updating === 0) {
+			console.log(`Nothing changed...`);
+			process.exit();
+		} else {
+			done = true;
+		}
+	});
+}
+
 if (argv.settingsstats) {
 	settingsStats();
 } else if (argv.shift) {
@@ -313,6 +468,10 @@ if (argv.settingsstats) {
 	toggleRole(true, argv.addrole[0], argv.addrole[1]);
 } else if (argv.removerole) {
 	toggleRole(false, argv.removerole[0], argv.removerole[1]);
+} else if (argv.convertinv) {
+	convertInv();
+} else if (argv.removeinvitem) {
+	removeInvItem(argv.removeinvitem);
 } else {
 	console.log('invalid arg');
 	process.exit();

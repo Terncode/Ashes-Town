@@ -1,14 +1,65 @@
 import { sample } from 'lodash';
 import { ServerEntity, IClient, ServerMap, Interact } from './serverInterfaces';
 import { unholdItem, holdItem } from './playerUtils';
-import { sayTo } from './chat';
+import { saySystem, sayTo } from './chat';
 import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState } from '../common/interfaces';
 import { World } from './world';
 import * as entities from '../common/entities';
 import { setEntityName, updateEntityState } from './entityUtils';
-import { hasFlag, repeat } from '../common/utils';
+import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
+import { getTradeEntity } from './tradeItems';
+import { holdableMap } from '../common/inventory';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { MINUTE } from '../common/constants';
+
+function checkIfTrade(type: number) {
+	const trade = getTradeEntity(type);
+	const createInventoryItem = holdableMap.get(type);
+	if (createInventoryItem && createInventoryItem.maxQuantity! > 1) {
+		throw new Error(`Cannot create give on inv item "${createInventoryItem.id}" because it is stackable.`);
+	}
+	if (trade) {
+		const name = entities.getEntityTypeName(type) || type;
+		throw new Error(`Entity "${name}" cannot be added to interact because it is listed in trade "${trade.id}"!`);
+	}
+}
 
 export function give(type: number, message?: string) {
+	checkIfTrade(type);
+	return giveBypassTrade(type, message);
+}
+
+export function createCoolDownGive(type: number, coolDown: number, message?: string) {
+	const users = new SelfCleaningStringSet(coolDown);
+	checkIfTrade(type);
+
+	return (e: ServerEntity, client: IClient) => {
+		if (client.pony.options && client.pony.options.hold === type) {
+			unholdItem(client.pony);
+			users.delete(client.accountId);
+		} else {
+			if (users.has(client.accountId)) {
+				saySystem(client, client.localization.get(lPickupCoolDownMessage));
+				return;
+			}
+			if (client.pony.options && client.pony.options.hold) {
+				const createInventoryItem = holdableMap.get(client.pony.options.hold);
+				if (createInventoryItem) {
+					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					return;
+				}
+			}
+
+			if (message) {
+				sayTo(client, e, message, MessageType.Announcement);
+			}
+			users.add(client.accountId);
+			holdItem(client.pony, type);
+		}
+	};
+}
+
+export function giveBypassTrade(type: number, message?: string) {
 	return (e: ServerEntity, client: IClient) => {
 		if (client.pony.options && client.pony.options.hold === type) {
 			unholdItem(client.pony);
@@ -16,7 +67,6 @@ export function give(type: number, message?: string) {
 			if (message) {
 				sayTo(client, e, message, MessageType.Announcement);
 			}
-
 			holdItem(client.pony, type);
 		}
 	};
@@ -24,7 +74,7 @@ export function give(type: number, message?: string) {
 
 export function createBoxOfLanterns(x: number, y: number) {
 	const boxOfLanterns = entities.boxLanterns(x, y) as ServerEntity;
-	boxOfLanterns.interact = give(entities.lanternOn.type);
+	boxOfLanterns.interact = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
 	setEntityName(boxOfLanterns, 'Box of lanterns');
 	return boxOfLanterns;
 }

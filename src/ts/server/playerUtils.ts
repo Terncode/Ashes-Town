@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
 import { handlePromiseDefault } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, array, flatten, containsPointWitBorder, distanceXY, setFlag, invalidEnum
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -20,7 +20,6 @@ import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
 import { CounterService } from './services/counter';
 import { createReporter } from './reporter';
-import { updateAccountState } from './accountUtils';
 import { getModState } from '../common/accountUtils';
 import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
@@ -36,12 +35,15 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools, guns, melee, misc, explosives, edibles } from '../common/entities';
+import { grapePurple, grapeGreen, tools,  melee, misc, explosives, edibles } from '../common/entities';
 import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
-import { getStateCounter } from './trade';
 import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
+import { InventoriesHandler } from './inventoriesHandler';
+import { getTradeEntity } from './tradeItems';
+import { holdableMap } from '../common/inventory';
+import { handleItemDrop } from './inventoryServerUtils';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
@@ -76,7 +78,7 @@ export function createClientAndPony(
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);
-	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin);
+	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.inventories as any);
 	centerCameraOn(client.camera, pony);
 }
 
@@ -102,7 +104,7 @@ function isMobileUserAgent(userAgent?: string) {
 
 export function createClient(
 	client: IClient, account: IAccount, friends: string[], hides: string[], character: ICharacter, pony: ServerEntity,
-	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined
+	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler
 ): IClient {
 	updateClientCharacter(client, character);
 
@@ -124,6 +126,7 @@ export function createClient(
 	client.mod = getModState(account);
 	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
+	client.inventoriesHandler = inventoriesHandler;
 	client.reporter = reporter;
 	client.account = account;
 	client.character = character;
@@ -504,18 +507,20 @@ export function exprLock(client: IClient) {
 	return !!lock;
 }
 
-const fruitTypes = entities.fruits.map(f => f.type);
-const vendingTypes = entities.vendingItems.map(f => f.type);
-const gunTypes = entities.guns.map(f => f.type);
-const meleeTypes = entities.melee.map(f => f.type);
-const explosivesTypes = entities.explosives.map(f => f.type);
-const miscTypes = entities.misc.map(f => f.type);
-const ediblesTypes = entities.edibles.map(f => f.type);
-const alcoholTypes = entities.alcohol.map(f => f.type);
-const medicalTypes = entities.medicalCabinetItems.map(f => f.type);
-const pizzaTypes = entities.pizzaItems.map(f => f.type);
-const testsssTypes = entities.testsss.map(f => f.type);
-const xmasweaponsTypes = entities.xmasweapons.map(f => f.type);
+function filterTradeItems(type: number, name: string ) {
+	const tradeEntity = getTradeEntity(type);
+	if (tradeEntity) {
+		throw new Error(`Trade item appeared in array ${entities.getEntityTypeName(type)}:${type} ${name}`);
+		return false;
+	}
+	return true;
+}
+
+const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
+const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
+const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
+const alcoholTypes = entities.alcohol.map(f => f.type).filter(e => filterTradeItems(e, 'alcoholTypes'));
+const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -531,6 +536,7 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					`(bounds: ${target.x} ${target.y} ${JSON.stringify(target.triggerBounds)} point: ${pony.x} ${pony.y})`);
 			}
 		} else if (target.interactAction) {
+
 			switch (target.interactAction) {
 				case InteractAction.Toolbox: {
 					switchTool(client, false);
@@ -562,26 +568,6 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, fruitTypes[index % fruitTypes.length]);
 					break;
 				}
-				case InteractAction.GiveGuns: {
-					const index = gunTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, gunTypes[index % gunTypes.length]);
-					break;
-				}
-				case InteractAction.GiveMelee: {
-					const index = meleeTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, meleeTypes[index % meleeTypes.length]);
-					break;
-				}
-				case InteractAction.GiveExplosives: {
-					const index = explosivesTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, explosivesTypes[index % explosivesTypes.length]);
-					break;
-				}
-				case InteractAction.GiveMisc: {
-					const index = miscTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, miscTypes[index % miscTypes.length]);
-					break;
-				}
 				case InteractAction.GiveEdibles: {
 					const index = ediblesTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, ediblesTypes[index % ediblesTypes.length]);
@@ -592,51 +578,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
-				case InteractAction.GiveMedical: {
-					const index = medicalTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, medicalTypes[index % medicalTypes.length]);
-					break;
-				}
 				case InteractAction.GivePizza: {
 					const index = pizzaTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, pizzaTypes[index % pizzaTypes.length]);
 					break;
 				}
-				case InteractAction.GiveTestsss: {
-					const index = testsssTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, testsssTypes[index % testsssTypes.length]);
-					break;
-				}
-				case InteractAction.GiveXmasweapons: {
-					const index = xmasweaponsTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, xmasweaponsTypes[index % xmasweaponsTypes.length]);
-					break;
-				}
-				case InteractAction.GiveBaton: {
-					if (client.pony.options!.hold === entities.baton.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.baton.type);
-					}
-					break;
-				}
-				case InteractAction.GiveMedkit1: {
-					if (client.pony.options!.hold === entities.heldMedkit1.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.heldMedkit1.type);
-					}
-					break;
-				}
-				case InteractAction.GiveMedkit2: {
-					if (client.pony.options!.hold === entities.heldMedkit2.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.heldMedkit2.type);
-					}
-					break;
-				}
-
 				case InteractAction.GiveCookie1: {
 					const hold = client.pony.options!.hold;
 					let cookie = hold;
@@ -669,9 +615,9 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 export function useHeldItem(client: IClient) {
 	const hold = client.pony.options!.hold || 0;
 
-	if (isGift(hold)) {
-		openGift(client);
-	}
+	// if (isGift(hold)) {
+	// 	openGift(client);
+	// }
 
 	if (isConfettiGun(hold)) {
 		shootConfetti(client);
@@ -964,8 +910,7 @@ export const toys = [
 
 toys.forEach((toy, i) => toy.type = i + 1);
 
-const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
-
+// const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
 
 const CHUNK_SIZE = 31;
 function convertToNewFormat(value: number[] | number | undefined): number[] {
@@ -1004,7 +949,7 @@ function unlockToyChunk(index: number, chunk: number) {
 	return chunk | (1 << index);
 }
 
-function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
+export function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
 	collectedToys = convertToNewFormat(collectedToys);
 	const { index, chunk, chunkIndex } = getToyChunk(type, collectedToys);
 	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
@@ -1056,40 +1001,40 @@ export function getNextToyOrExtra(client: IClient) {
 	}
 }
 
-export function openGift(client: IClient) {
-	const options = client.pony.options || {};
+export function openGift(_client: IClient) {
+	//const options = client.pony.options || {};
 
-	if (isGift(options.hold)) {
-		let toyType = 0;
+	// if (isGift(options.hold)) {
+	// 	let toyType = 0;
 
-		do {
-			toyType = sample(toyTypes)!;
-		} while (toyType === options.toy);
+	// 	do {
+	// 		toyType = sample(toyTypes)!;
+	// 	} while (toyType === options.toy);
 
-		sendAction(client.pony, Action.PresentPoof);
-		unholdItem(client.pony);
-		setTimeout(() => holdToy(client.pony, toyType), 200);
+	// 	sendAction(client.pony, Action.PresentPoof);
+	// 	unholdItem(client.pony);
+	// 	setTimeout(() => holdToy(client.pony, toyType), 200);
 
-		const state = client.account.state || {};
+	// 	const state = client.account.state || {};
 
-		if (!hasToyUnlocked(toyType, state.toys)) {
-			updateAccountState(client.account, state => {
-				state.toys = unlockToy(toyType, state.toys);
-			});
-		}
-	}
+	// 	if (!hasToyUnlocked(toyType, state.toys)) {
+	// 		updateAccountState(client.account, state => {
+	// 			state.toys = unlockToy(toyType, state.toys);
+	// 		});
+	// 	}
+	// }
 
 	//if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
 	//	holdItem(client.pony, entities.gift2.type);
 	//}
 
-	if (client.account.state && client.account.state.gifts) {
-		let count = 0;
-		const { collected, total } = getCollectedToysCount(client);
+	// if (client.account.state && client.account.state.gifts) {
+	// 	let count = 0;
+	// 	const { collected, total } = getCollectedToysCount(client);
 		
-		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
-		saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
-	}
+	// 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
+	// 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
+	// }
 }
 
 export function isGift(type: number | undefined) {
@@ -1100,39 +1045,25 @@ export function isGift(type: number | undefined) {
 
 const confettiGun = [entities.confettiGun.type];
 
-export function getCollectedConfettiCount(client: IClient) {
-	const stateConfetti = toInt((client.account.state || {}).confetti);
-	let collected = 0;
+// export function getCollectedConfettiCount(client: IClient) {
+// 	const stateConfetti = toInt((client.account.state || {}).confetti);
+// 	let collected = 0;
 
-	for (let i = 0, bit = 1; i < collected; i++ , bit <<= 1) {
-		if (stateConfetti & bit) {
-			collected++;
-		}
-	}
+// 	for (let i = 0, bit = 1; i < collected; i++ , bit <<= 1) {
+// 		if (stateConfetti & bit) {
+// 			collected++;
+// 		}
+// 	}
 
-	return { collected };
-}
+// 	return { collected };
+// }
 
 export function shootConfetti(client: IClient) {
 	const options = client.pony.options || {};
-	const confettiCount = getStateCounter(client.account, 'confetti');
 
 	if (isConfettiGun(options.hold)) {
 		sendAction(client.pony, Action.ConfettiShoot);
 		unholdItem(client.pony);
-	} else if (confettiCount > 1) {
-		holdItem(client.pony, entities.confettiGun.type);
-		return;
-	}
-
-	if (confettiCount > 1) {
-		holdItem(client.pony, entities.confettiGun.type);
-	}
-
-	if (confettiCount) {
-		let count = 0;
-		updateAccountState(client.account, state => state.confetti = count = Math.max(0, toInt(state.confetti) - 1));
-		saySystem(client, `${count} 🎉`);
 	}
 }
 
@@ -1176,11 +1107,6 @@ export function drinkBeverage(client: IClient) {
 	switch (options.hold) {
 		case entities.evergrain1.type:
 		case entities.evergrain1Inv.type: // "fake" inventory
-			if (options.hold === entities.evergrain1Inv.type) {
-				let counter = getStateCounter(client.account, 'evergrain');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.evergrain = counter);
-			}
 			increaseDrunk(client, 5);
 			return unholdItem(client.pony);
 		case entities.vodka1.type:
@@ -1190,40 +1116,17 @@ export function drinkBeverage(client: IClient) {
 		case entities.whiskey1Inv.type: // "fake" inventory
 		case entities.whiskey1Tall2.type:
 		case entities.whiskey1Tall.type:
-			if (options.hold === entities.whiskey1Inv.type) {
-				let counter = getStateCounter(client.account, 'whiskey');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.whiskey = counter);
-			}
-			if (options.hold === entities.vodka1Inv.type) {
-				let counter = getStateCounter(client.account, 'vodka');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.vodka = counter);
-			}
-
 			increaseDrunk(client, 3);
 			return unholdItem(client.pony);
 		case entities.bottle2Tall.type:
 		case entities.bottle2Tall2.type:
 		case entities.bottle2.type:
 		case entities.bottle1.type:
-		case entities.bottle1Inv.type: // "fake" inventory
-			if (options.hold === entities.bottle1Inv.type) {
-				let counter = getStateCounter(client.account, 'beer1');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.beer1 = counter);
-			}
-
+		case entities.bottle1Inv.type:
 			increaseDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.water1.type:
 		case entities.waterInv.type: // "fake" inventory
-			if (options.hold === entities.waterInv.type) {
-				let counter = getStateCounter(client.account, 'water');
-				counter = counter > 0 ? --counter : 0;
-				updateAccountState(client.account, state => state.water = counter);
-			}
-
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
 
@@ -1422,9 +1325,6 @@ export function eatHeldItem(client: IClient) {
 			holdItem(client.pony, entities.stick2empty.type);
 		break;
 		case entities.candy1.type:
-			let counter = getStateCounter(client.account, 'mintals');
-			counter = counter > 0 ? --counter : 0;
-			updateAccountState(client.account, state => state.mintals = counter);
 			addMintAltEffect(client);
 			unholdItem(client.pony);
 		break;
@@ -1495,7 +1395,7 @@ export async function reloadFriends(client: IClient) {
 	client.actionParam(0, Action.FriendsCRC, undefined);
 }
 
-export function execAction(client: IClient, action: Action, settings: GameServerSettings) {
+export function execAction(client: IClient, action: Action, settings: GameServerSettings, world?: World) {
 	switch (action) {
 		case Action.Boop:
 			boop(client, Date.now());
@@ -1525,6 +1425,27 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			fly(client);
 			break;
 		case Action.Drop:
+			if (!world)
+				return;
+			if (client.pony.options && client.pony.options.hold) {
+				const inv = holdableMap.get(client.pony.options.hold);
+				if (inv) {
+					if (client.accountSettings.disableInvItemPickups || client.accountSettings.disableInvItemRendering) {
+						saySystem(client, 'You need to enabled item drops to execute this action');
+					} else {
+						const result = handleItemDrop(client, inv(1), world);
+						if (result) {
+							unholdItem(client.pony);
+						}
+					}
+				} else {
+					saySystem(client, 'You cannot drop this item. Use /remove if you want to remove it');
+				}
+			} else {
+				saySystem(client, 'You are not holding anything');
+			}
+			break;
+		case Action.Remove:
 			unholdItem(client.pony);
 			break;
 		case Action.Sleep:
@@ -1561,18 +1482,6 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchToolRev:
 			switchTool(client, true);
 			break;
-		case Action.SwitchGun:
-			switchGun(client, false);
-			break;
-		case Action.SwitchMelee:
-			switchMelee(client, false);
-			break;
-		case Action.SwitchMisc:
-			switchMisc(client, false);
-			break;
-		case Action.SwitchExplosives:
-			switchExplosives(client, false);
-			break;
 		case Action.SwitchEdibles:
 			switchEdibles(client, false);
 			break;
@@ -1596,9 +1505,6 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 			break;
 		case Action.SwitchToChangeWallsTool:
 			holdItem(client.pony, entities.changeWallsTool.type);
-			break;
-		case Action.SwitchInventory:
-			switchInventory(client);
 			break;
 		case Action.ToggleTallWalls:
 			toggleWallMode(client);
@@ -1625,22 +1531,6 @@ export function switchTool(client: IClient, reverse: boolean) {
 		const tool = tools[newIndex];
 		holdItem(client.pony, tool.type);
 		const text = (client.isMobile && tool.textMobile) ? tool.textMobile : tool.text;
-		saySystem(client, text);
-	}
-}
-
-export function switchGun(client: IClient, reverse: boolean) {
-	const hold = client.pony.options!.hold || 0;
-	const index = guns.findIndex(t => t.type === hold);
-	const unholdIndex = reverse ? 0 : guns.length - 1;
-
-	if (index === unholdIndex) {
-		unholdItem(client.pony);
-	} else {
-		const newIndex = reverse ? (index === -1 ? guns.length - 1 : index - 1) : ((index + 1) % guns.length);
-		const gun = guns[newIndex];
-		holdItem(client.pony, gun.type);
-		const text = (client.isMobile && gun.textMobile) ? gun.textMobile : gun.text;
 		saySystem(client, text);
 	}
 }
@@ -1707,50 +1597,6 @@ export function switchEdibles(client: IClient, reverse: boolean) {
 		holdItem(client.pony, wepEdibles.type);
 		const text = (client.isMobile && wepEdibles.textMobile) ? wepEdibles.textMobile : wepEdibles.text;
 		saySystem(client, text);
-	}
-}
-
-export type InvItem = { count: number, type: number, message: string, emoji: string, query: string[]};
-export function getInventoryStateCounters(account: IAccount, empty = false) {
-	// Note: query keys should be lower case and without dash symbol.
-	const items: InvItem[] = [
-		{count: getStateCounter(account, 'gifts'),     type: entities.gift2.type,         message: 'Present',        emoji: '🎁', query: ['gift', 'present']},
-		{count: getStateCounter(account, 'water'),     type: entities.waterInv.type,      message: 'Purified Water', emoji: '🚰', query: ['water', 'h2o']},
-		{count: getStateCounter(account, 'beer1'),     type: entities.bottle1Inv.type,    message: 'Beer',           emoji: '🍺', query: ['beer']},
-		{count: getStateCounter(account, 'whiskey'),   type: entities.whiskey1Inv.type,   message: 'Whiskey',        emoji: '🥃', query: ['whiskey']},
-		{count: getStateCounter(account, 'vodka'),     type: entities.vodka1Inv.type,     message: 'Vodka',          emoji: '🍶', query: ['vodka', 'sunb', 'sunberry']},
-		{count: getStateCounter(account, 'evergrain'), type: entities.evergrain1Inv.type, message: 'Evergrain',      emoji: '⚗️', query: ['evergrain']},
-		{count: getStateCounter(account, 'mintals'),   type: entities.candy1.type,        message: 'Mint-Als',       emoji: '🍬', query: ['mintals', 'littlepip']},
-		{count: getStateCounter(account, 'confetti'),  type: entities.confettiGun.type,   message: 'Confetti Gun',   emoji: '🎉', query: ['confetti', 'confgun', 'confettigun', 'popper', 'partypopper']},
-	];
-	if (empty) {
-		return items;
-	}
-	return items.filter(i => !!i.count);
-}
-
-
-export function switchInventory(client: IClient) {
-	const items = getInventoryStateCounters(client.account);
-	const hold = (type: number, message: string) => {
-		holdItem(client.pony, type);
-		saySystem(client, message);
-	};
-
-	const foundItem = items.find(i => i.type === client.pony.options!.hold);
-	let index = 0;
-
-	if (foundItem) {
-		index = items.indexOf(foundItem) + 1;
-		if (index === items.length) {
-			index = 0;
-		}
-	}
-
-	if (items[index]) {
-		hold(items[index].type, items[index].message);
-	} else {
-		saySystem(client, 'You don\'t currently have any inventory items!');
 	}
 }
 

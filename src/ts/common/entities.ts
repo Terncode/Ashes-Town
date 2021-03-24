@@ -626,6 +626,7 @@ export const plankShadowShort = registerMix(n('plank-shadow-short'),
 	mixOrder(-1));
 
 // pickables
+export const item = registerMix(n('item'), mixTrigger(-5, -5, 20, 20, false));
 
 const applePickable = mixPickable(29, 47);
 export const apple = collectable(n('apple'), sprites.apple_1, 0, applePickable, mixFlags(EntityFlags.Usable));
@@ -1199,20 +1200,19 @@ export const alienBlaster = collectable(n('alien-blaster'), sprites.weprang_alie
 export const enegryRifle = collectable(n('energy-rifle'), sprites.weprang_energyrifle, 0, mixPickable(18, 44));
 
 export const boxGuns = doodad(n('box-guns'), sprites.box_ranged, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveGuns));
+	...boxParts);
 
 export const guns = [
 	{ type: pistol9mm.type, text: 'Gun: 9mm pistol', textMobile: '9mm pistol' },
-	{ type: pistol10mm.type, text: 'Gun: 10mm pistol', textMobile: '10mm pistol' },
+	//{ type: pistol10mm.type, text: 'Gun: 10mm pistol', textMobile: '10mm pistol' },
 	{ type: smg9mm.type, text: 'Gun: 9mm SMG', textMobile: '9mm SMG' },
 	{ type: smg10mm.type, text: 'Gun: 10mm SMG', textMobile: '10mm SMG' },
 	{ type: magnum44.type, text: 'Gun: .44 Magnum', textMobile: '.44 Magnum' },
-	{ type: mmpistol127.type, text: 'Gun: 12.7mm pistol', textMobile: '12.7mm pistol' },
-	{ type: diypistol.type, text: 'Gun: Scrap pistol', textMobile: 'Scrap pistol' },
-	{ type: diyrevolver.type, text: 'Gun: Scrap revolver', textMobile: 'Scrap revolver' },
-	{ type: diyscrap.type, text: 'Gun: Scrap SMG', textMobile: 'Scrap SMG' },
-	{ type: laserpistol.type, text: 'Gun: Laser raygun', textMobile: 'Laser raygun' },
+	//{ type: mmpistol127.type, text: 'Gun: 12.7mm pistol', textMobile: '12.7mm pistol' },
+	//{ type: diypistol.type, text: 'Gun: Scrap pistol', textMobile: 'Scrap pistol' },
+	//{ type: diyrevolver.type, text: 'Gun: Scrap revolver', textMobile: 'Scrap revolver' },
+	//{ type: diyscrap.type, text: 'Gun: Scrap SMG', textMobile: 'Scrap SMG' },
+	//{ type: laserpistol.type, text: 'Gun: Laser raygun', textMobile: 'Laser raygun' },
 	{ type: plasmapistol.type, text: 'Gun: Plasma blaster', textMobile: 'Plasma blaster' },
 	{ type: flaregun.type, text: 'Gun: Flaregun', textMobile: 'Flaregun' },
 ];
@@ -1235,8 +1235,7 @@ export const explosives = [
 ];
 
 export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveExplosives));
+	...boxParts);
 
 //Melee Weapons
 
@@ -1370,8 +1369,7 @@ export const chemlightYellow = doodad(n('chemlightYellow'), sprites.chemlight_ye
 
 
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveMelee));
+	...boxParts);
 
 	//flare
 const flareLightSprite: AnimatedRenderable1 = {
@@ -1590,8 +1588,7 @@ export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 25, 81, 0, mixC
 const medicalInteractive = mixInteract(-22, -32, 45, 38, 3);
 export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medical1, 26, 58, 0,
 	medicalInteractive,
-	mixColliderRect(-30, -8, 66, 13),
-	mixInteractAction(InteractAction.GiveMedical));
+	mixColliderRect(-30, -8, 66, 13));
 
 //export const medicalcabinet1 = doodad(n('medicalcabinet1'), sprites.cabinet_medical1, 26, 49, 0, mixColliderRect(-25, 0, 51, 12));
 
@@ -1736,7 +1733,7 @@ export const crate3BSide = doodad(n('crate3BSide'), sprites.crate_3side, 9, 32, 
 export const crate3ASideTall = registerMix(n('crate3ASideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 0), mixOrder(1));
 export const crate3BSideTall = registerMix(n('crate3BSideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 1), mixOrder(1));
 
-export const crateXmasWeapons = doodad(n('crateXmasWeapons'), sprites.crate_bigopenxmas, 18, 61, 0, mixLightSprite(sprites.bigopenxmas_lights, WHITE, 18, 61), mixColliderRect(-15, -20, 30, 20), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5, mixInteractAction(InteractAction.GiveXmasweapons));
+export const crateXmasWeapons = doodad(n('crateXmasWeapons'), sprites.crate_bigopenxmas, 18, 61, 0, mixLightSprite(sprites.bigopenxmas_lights, WHITE, 18, 61), mixColliderRect(-15, -20, 30, 20), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
 
 export const crate2ATall = registerMix(n('crate-2aTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 0), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
 export const crate2BTall = registerMix(n('crate-2bTall'), mixDrawShadowless(sprites.crate_2, 15, 31, 1), mixColliderRect(-14, -14, 29, 14), mixOrder(1));
@@ -4693,7 +4690,6 @@ export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapo
 	mixFlags(EntityFlags.StaticY),
 	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
-	mixInteractAction(InteractAction.GiveGuns),
 	mixOrder(1));
 
 
@@ -4701,7 +4697,6 @@ export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapo
 	mixFlags(EntityFlags.StaticY),
 	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
-	mixInteractAction(InteractAction.GiveBaton),
 	mixOrder(1));
 
 //electronics
@@ -5355,8 +5350,19 @@ export const placeableMapEntities: { type: number; name: string; }[] = [
 ];
 
 export const fruits = [
-	apple, apple2, appleGreen, appleGreen2, orange, pear, banana,
-	lemon, lime, carrotHeld, mango, grapesGreen[0], grapesPurple[0],
+	//apple,
+	//apple2,
+	//appleGreen,
+	//appleGreen2,
+	orange,
+	//pear,
+	banana,
+	//lemon,
+	//lime,
+	//carrotHeld,
+	//mango,
+	grapesGreen[0],
+	grapesPurple[0],
 ];
 
 export const vendingItems = [
@@ -5409,8 +5415,7 @@ export const tools = [
 export const candies1Types = [candyCane1, candyCane2, cookie, cookiePony].map(e => e.type);
 export const candies2Types = [cookie, cookiePony].map(e => e.type);
 export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveMisc));
+	...boxParts);
 
 export const misc = [
 	{ type: flare1.type, text: 'Melee: Flare (1)', textMobile: 'Flare (1)' },
@@ -5426,24 +5431,22 @@ export const misc = [
 ];
 
 export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveTestsss));
+	...boxParts);
 
 
 export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.giftpile_2, 30, 27, 0,
 	mixColliderRect(-28, -12, 57, 31),
-	mixInteract(-16, -32, 32, 36, 4),
-	mixInteractAction(InteractAction.GiveXmasweapons));
+	mixInteract(-16, -32, 32, 36, 4));
 
-export const xmasweapons = [
-	{ type: baseballbatxmas.type, text: 'Baseball Bat', textMobile: 'Baseball bat' },
-	{ type: xmasgolfclub.type, text: 'Golfclub', textMobile: 'Golfclub' },
-	{ type: xmasknifeSpear.type, text: 'Knife-Spear', textMobile: 'Knife-Spear' },
-	{ type: xmashockeystick.type, text: 'Hockeystick', textMobile: 'Hockeystick' },
-	{ type: xmasstopsign.type, text: 'Stopsign', textMobile: 'Stopsign' },
-	{ type: xmascandystick1.type, text: 'Candystick (1)', textMobile: 'Candystick (1)' },
-	{ type: xmascandystick2.type, text: 'Candystick (2)', textMobile: 'Candystick (2)' },
-];
+// export const xmasweapons = [
+// 	{ type: baseballbatxmas.type, text: 'Baseball Bat', textMobile: 'Baseball bat' },
+// 	{ type: xmasgolfclub.type, text: 'Golfclub', textMobile: 'Golfclub' },
+// 	{ type: xmasknifeSpear.type, text: 'Knife-Spear', textMobile: 'Knife-Spear' },
+// 	{ type: xmashockeystick.type, text: 'Hockeystick', textMobile: 'Hockeystick' },
+// 	{ type: xmasstopsign.type, text: 'Stopsign', textMobile: 'Stopsign' },
+// 	{ type: xmascandystick1.type, text: 'Candystick (1)', textMobile: 'Candystick (1)' },
+// 	{ type: xmascandystick2.type, text: 'Candystick (2)', textMobile: 'Candystick (2)' },
+// ];
 
 if (DEVELOPMENT) {
 	if (pony.type !== PONY_TYPE) {
@@ -7377,16 +7380,16 @@ export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0,
 export const testingGreenblade1 = collectable(n('testingGreenblade1'), sprites.testing_greenblade1, 0, mixPickable(21, 43));
 export const testingGreenblade2 = collectable(n('testingGreenblade2'), sprites.testing_greenblade2, 0, mixPickable(21, 43));
 
-export const testsss = [
-	{ type: electro1.type, text: 'text', textMobile: '10mm' },
-	{ type: electro1a.type, text: 'text', textMobile: '10mm' },
-	{ type: electro1b.type, text: 'text', textMobile: '10mm' },
-	{ type: electro2.type, text: 'text', textMobile: '10mm' },
-	{ type: electroblade.type, text: 'text', textMobile: '10mm' },
-	{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
-	{ type: testingGreenblade1.type, text: 'text', textMobile: '10mm' },
-	{ type: testingGreenblade2.type, text: 'text', textMobile: '10mm' },
-];
+// export const testsss = [
+// 	{ type: electro1.type, text: 'text', textMobile: '10mm' },
+// 	{ type: electro1a.type, text: 'text', textMobile: '10mm' },
+// 	{ type: electro1b.type, text: 'text', textMobile: '10mm' },
+// 	{ type: electro2.type, text: 'text', textMobile: '10mm' },
+// 	{ type: electroblade.type, text: 'text', textMobile: '10mm' },
+// 	{ type: protonaxe.type, text: 'text', textMobile: '10mm' },
+// 	{ type: testingGreenblade1.type, text: 'text', textMobile: '10mm' },
+// 	{ type: testingGreenblade2.type, text: 'text', textMobile: '10mm' },
+// ];
 
 export const test4table = doodad(n('test4table'), sprites.testing4_table, 33, 45, 0, mixColliderRect(-42, -28, 82, 32));
 export const test4table2 = doodad(n('test4table2'), sprites.testing4_table2, 17, 34, 0, mixColliderRect(-26, -19, 55, 22));

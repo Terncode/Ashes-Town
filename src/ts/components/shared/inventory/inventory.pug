@@ -1,0 +1,28 @@
+action-button.mock(
+	*ngIf="drag" 
+	[action]="getItemButton(-1, drag.item)"
+	[maxDurability]="getMaxDurability(item)"
+	[ngStyle]="drag.style"
+)
+.trash-icon-div(#trashIconRef [ngStyle]="removePosStyle")
+	.trash-icon(*ngIf="drag" [ngStyle]="removeStyle")
+		fa-icon([icon]="trashIcon" [fixedWidth]="true")
+
+.inventory(
+		[class.is-mobile]="mobile"
+		#scroller (mousewheel)="scroll($event)" (wheel)="scroll($event)" (scroll)="true"
+	)
+	action-button.inv-ani(
+		*ngFor="let item of items; index as i;"
+		[ngStyle]="getStyle(i)"
+		[action]="getItemButton(i, item)"
+		[damage]="item && item.damage"
+		[maxDurability]="getMaxDurability(item)"
+		(mousedown)="mouseDown($event, i)"
+		(touchstart)="touchStart($event, i)"
+		(touchend)="touchEnd($event, i)"
+		(contextmenu)="$event.preventDefault()"
+		[tooltip]="getItemName(item)"
+		(use)="useAction(i)"
+		(drag)="dragging($event, item, i)"
+	)

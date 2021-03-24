@@ -12,6 +12,7 @@ import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag } from '../common/utils';
+import { SettingsService } from '../components/services/settingsService';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -502,4 +503,9 @@ export function supporterRewards(account: AccountData | undefined) {
 	} else {
 		return SUPPORTER_REWARDS[0];
 	}
+}
+
+export function canPickup(storage: SettingsService) {
+	const ac = storage.account;
+	return !ac.disableInvItemPickups && !ac.disableInvItemRendering;
 }

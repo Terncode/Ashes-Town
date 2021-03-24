@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, TradeItemsData
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -287,8 +287,8 @@ export class ClientActions implements SocketClient {
 		handleEntityInfo(this.game, id, name, crc, nameBad);
 	}
 	@Method({ binary: [Bin.Obj] })
-	openTradeInterface(tradeItemsData: TradeItemsData) {
-		this.game.onTradeInterface.next(tradeItemsData);
+	openTradeInterface(trade: TradeData | undefined) {
+		this.game.onTradeInterface.next(trade);
 		this.game.releaseKeys();
 	}
 	@Method({ binary: [Bin.Obj] })
@@ -298,6 +298,12 @@ export class ClientActions implements SocketClient {
 			const list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(3)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
 			console.log(`ENTITIES:\n${list}`);
 		}
+	}
+	@Method({ binary: [Bin.Obj] })
+	updateInventory(inventory: InventoryObject) {
+		this.game.inventory = inventory;
+		this.game.onInventoryUpdate.next(inventory);
+		DEVELOPMENT && console.log('Inventory updated');
 	}
 	@Method({ binary: [Bin.Obj] })
 	testPositions(data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {
