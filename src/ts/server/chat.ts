@@ -2,7 +2,7 @@ import { repeat } from 'lodash';
 import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/security';
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
-	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping
+	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage
 } from '../common/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
@@ -365,10 +365,8 @@ export function sayToAll(
 export function sayToEveryone(
 	client: IClient, message: string, censoredMessage: string, type: MessageType, settings: GameServerSettings
 ) {
-	if (
-		isMutedOrShadowed(client) ||
-		client.accountSettings.ignorePublicChat
-	) {
+
+	if (client.accountSettings.ignoreAllChats && !isTypingMessage(type)) {
 		saySystem(client, client.localization.get(allChatsDisabledMessage));
 		saySystem(client, client.localization.get(publicChatDisabledMessage));
 		sayTo(client, client.pony, message, type);
