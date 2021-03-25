@@ -199,7 +199,7 @@ export function pickUpEntity(client: IClient, entity: number) {
 }
 
 export function pickCandy(client: IClient) {
-	return pickUpEntity(client, entities.candy.type);
+	return pickUpEntity(client, entities.candy1.type);
 }
 
 export function pickGift(client: IClient) {
