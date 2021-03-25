@@ -1,4 +1,5 @@
 :host{
+	//touch-action: none;
 	height: 49px;
 	width: 100%;
 	display: flex;
@@ -26,6 +27,7 @@
 }
 
 action-button{
+	touch-action: pan-x;
 	padding: 3px 6px;
 	box-sizing: content-box;
 	pointer-events: auto;

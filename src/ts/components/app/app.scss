@@ -100,7 +100,7 @@ $chat-pad: 5px;
 
 #all-bars{
 	width: 100%;
-	position: absolute;
+	position: fixed;
 	bottom: 0;
 	right: 0;
 	//max-width: calc(100vw - 46px); // bar next to the chat-button

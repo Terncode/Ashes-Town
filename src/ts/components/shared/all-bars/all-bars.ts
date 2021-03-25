@@ -40,6 +40,7 @@ export class AllBars implements OnInit, OnDestroy  {
 	}
 	ngOnInit() {
 		this.barsContainer.nativeElement.disabled = true;
+
 		this.frame = requestAnimationFrame(() => {
 			this.updateSizes();
 			this.barsContainer.nativeElement.disabled = false;

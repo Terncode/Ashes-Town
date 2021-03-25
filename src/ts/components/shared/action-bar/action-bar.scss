@@ -63,7 +63,8 @@
 		margin-top: 5px;
 		text-align: center;
 		color: $text-muted;
-		width: 100%; //all bars
+		width: calc(100vw - 95px); //all bars
+		z-index: 50;
 	}
 }
 

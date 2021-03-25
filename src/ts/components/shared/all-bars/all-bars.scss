@@ -13,7 +13,8 @@
 
 .all-bars-container{
 	height: 82px; // put the height of the first bar
-	width: 100%;
+	left: 90px;
+	width: calc(100vw - 90px);
 	pointer-events: none;
 	overflow: hidden;
 
