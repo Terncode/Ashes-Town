@@ -46,8 +46,9 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
 
+const copperCapsPos = point(38.375, 41.6);
 
-const traderLocation = point(52.90625, 19.417);
+const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
 const traderRef = createTrade(traderLocation.x, traderLocation.y);
 const traderMessage = definedLocalization.define({
 	default: 'Here is what I have for sale today!'
@@ -645,7 +646,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
-		addNPCTraderWinter(38.375, 41.6);
+		addNPCTraderWinter(copperCapsPos.x, copperCapsPos.y);
 		add(entities.npcTrader2Winter(37.65625, 42.5));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
@@ -900,7 +901,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
 	} else {
-		addNPCTrader(38.375, 41.6);
+		addNPCTrader(copperCapsPos.x, copperCapsPos.y);
 		add(entities.npcTrader2(37.65625, 42.5));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
