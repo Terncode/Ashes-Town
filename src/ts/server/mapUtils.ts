@@ -177,34 +177,37 @@ const patchTypes = [
 
 const eggBasketTypes = entities.eggBaskets.map(b => b.type);
 
-export function pickCandy(client: IClient) {
+export function pickUpEntity(client: IClient, entity: number) {
+	const hold = client.pony.options && client.pony.options.hold;
 	const inventory = client.inventoriesHandler.getClientInventory(client);
-	const added = addItemToInventory(inv.invMintAlts(1), inventory);
-	if (added) {
-		client.inventoriesHandler.storeInventory(client.accountId, inventory);
-		return true;
+	if (hold) {
+		const invItemHold = inv.holdableMap.get(hold);
+		if (invItemHold) {
+			const added = addItemToInventory(invItemHold(1), inventory);
+			if (!added) {
+				saySystem(client, 'Full Inventory and mouth');
+				return false;
+			}
+			holdItem(client.pony, entity);
+			client.inventoriesHandler.storeInventoryClient(client, inventory);
+			client.updateInventory(inventory);
+			return true;
+		}
 	}
-	return false;
+	holdItem(client.pony, entity);
+	return true;
+}
+
+export function pickCandy(client: IClient) {
+	return pickUpEntity(client, entities.candy.type);
 }
 
 export function pickGift(client: IClient) {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
-	const added = addItemToInventory(inv.invGift(1), inventory);
-	if (added) {
-		client.inventoriesHandler.storeInventory(client.accountId, inventory);
-		return true;
-	}
-	return false;
+	return pickUpEntity(client, entities.gift2.type);
 }
 
 export function pickConfetti(client: IClient) {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
-	const added = addItemToInventory(inv.invConfetti(1), inventory);
-	if (added) {
-		client.inventoriesHandler.storeInventory(client.accountId, inventory);
-		return true;
-	}
-	return false;
+	return pickUpEntity(client, entities.confetti1.type);
 }
 
 export function pickCap(client: IClient) {
@@ -232,8 +235,7 @@ export function pickCap(client: IClient) {
 // }
 
 export function pickEntity(client: IClient, entity: ServerEntity) {
-	holdItem(client.pony, entity.type);
-	return true;
+	return pickUpEntity(client, entity.type);
 }
 
 export function checkLantern(client: IClient) {
