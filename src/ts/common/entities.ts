@@ -3527,7 +3527,7 @@ export const cliffSbEntrance = cliff(n('cliff-sb-entrance'), sprites.cliffs_gras
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
 const cliffNWColliders = mixColliders(...skewColliderNW(0, -8, 16, 42, cliffTall));
-const cliffNEColliders = mixColliders(...skewColliderNE(-22, -8, 16, 42, cliffTall));
+const cliffNEColliders = mixColliders(...skewColliderNE(-22-16-4-2-2+6, -8+3, 16-4, 30, cliffTall));
 
 const cliffColliderTrimLeftBot = mixColliders(
 	collider(-16, 0, 16, 17, cliffTall),
@@ -5499,16 +5499,18 @@ export const cavemushrooms3 = doodad(n('cavemushrooms3'),
 
 //guardpost
 //export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
-export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
+export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(1),
 	mixColliders(
-		collider(-42, -3, 90, 10, true),
-		collider(-42, -51, 90, 10, true),
-		collider(-42, -42, 22, 40, true),
+		collider(-42, 2, 90, 7, true),
+		collider(-42, -54, 90, 7, true),
+		collider(-42, -44, 22, 40, true),
 	));
 //export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
-export const guardpost2 = doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
-export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 23, 55, 0);
+export const guardpost2 = doodad(n('guardpost2'), sprites.guardpost_guardpost2, 29, 66, 0);
+export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 26, 56, 0);
 export const guardpostBlock = doodad(n('guardpostBlock'), sprites.guardpost_guardpostblock, 8, 33, 0, mixColliderRect(-12, -13, 140, 20, true, true));
+export const guardpostWall1 = doodad(n('guardpostWall1'), sprites.guardpost_wall1, 34, 114, 0);
+export const guardpostWall2 = doodad(n('guardpostWall2'), sprites.guardpost_wall2, -34, 114, 0);
 
 //saloon
 export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba0080, 0, 0, 100, 200));
@@ -7239,8 +7241,8 @@ export const snowBenchtable2 = doodad(n('snowBenchtable2'), sprites.snow_3, 0, 1
 export const snowSaloon1 = doodad(n('snowSaloon1'), sprites.snow_5, 0, 164, 0, mixOrder(3));
 export const snowSaloon2 = doodad(n('snowSaloon2'), sprites.snow_3, 0, 98, 0, mixOrder(3));
 export const snowSaloon3 = doodad(n('snowSaloon3'), sprites.snow_4, 0, 136, 0, mixOrder(3));
-export const snowGuardpost1 = doodad(n('snowGuardpost1'), sprites.snow_5, 0, 115, 0, mixOrder(1));
-export const snowGuardpost2 = doodad(n('snowGuardpost2'), sprites.snow_6, 0, 91, 0, mixOrder(1));
+export const snowGuardpost1 = doodad(n('snowGuardpost1'), sprites.snow_5, 0, 115, 0, mixOrder(2));
+export const snowGuardpost2 = doodad(n('snowGuardpost2'), sprites.snow_6, 0, 91, 0, mixOrder(2));
 export const snowRoadblock = doodad(n('snowRoadblock'), sprites.snow_2, 0, 17, 0, mixOrder(1));
 export const snowBarrel = doodad(n('snowBarrel'), sprites.snow_6, 9, 39, 0, mixOrder(1));
 export const snowBench = doodad(n('snowBench'), sprites.snow_6, 0, 4, 0, mixOrder(1));
