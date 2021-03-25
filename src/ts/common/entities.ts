@@ -368,13 +368,14 @@ mixColliders (
 ));
 // 	collider(-4, -10, 26, 20),
 //	collider(66, -10, 10, 20)
-export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0);
+export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0, mixColliderRect(-43, -10, 44, 20, true, true));
 export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -2, 110, 0, mixColliderRect(-4, -8, 24, 14, true, true));
 export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 110 - 44, 0);
 export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 110 - 44, 0);
 export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1	, 56, 0);
 export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -1, 186, 0, mixColliderRect(-16, -84, 49, 108, true, true));
-export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 110+24+24+14, 0, mixColliderRect(-16, -84, 49, 108, true, true));
+export const fencemetalwireCave = doodad(n('fencemetalwireCave'), sprites.metalfence_wire, -1, 186, 0);
+export const fencemetalwireoffmap = doodad(n('fencemetalwireoffmap'), sprites.metalfence_wire, -1, 172, 0, mixColliderRect(-16, -84, 49, 108, true, true));
 export const fencemetalwireoffmap2 = doodad(n('fencemetalwireoffmap2'), sprites.metalfence_wire, -1, 66, 0, mixColliderRect(-16, -84, 49, 84, true, true));
 export const fencemetalstickoffmap = doodad(n('fencemetalstickoffmap'), sprites.metalfence_stick, -2, 70, 0);
 
@@ -3012,7 +3013,11 @@ export const npcTraderWinter = doodad(n('npcTraderWinter'), sprites.npc_traderWi
 
 export const npcTrader2Winter = doodad(n('npcTrader2Winter'), sprites.npc_trader2Winter, -19, 24, 0, mixOrder(1));
 
-export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 101, 0, mixOrder(2));
+export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 101, 0, mixOrder(2),
+mixColliders(
+	collider(-10, -3, 20, 6),
+	collider(86, -3, 20, 6),
+));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 

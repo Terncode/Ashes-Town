@@ -994,13 +994,13 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.barrel2blue(8.21875, 27));
 
 	//guardpost
-	add(entities.signStop (30.6875, 25.125));
-	add(entities.signArea (19.03125, 21.75));
-	add(entities.fencemetalwire (17.25, 22.292));
-	add(entities.fencemetalwire (17.25, 24.417));
+	add(entities.signStop(30.6875, 25.125));
+	add(entities.signArea(19.03125, 21.75));
+	add(entities.fencemetalwireCave(17.25, 25.417));
+	add(entities.fencemetalwireCave(17.25, 27.375));
 	add(entities.fencemetalstickShort(17.25, 20.5));
-	add(entities.fencemetalstickShort (17.25, 21.459));
-	add(entities.fencemetalstickShort (17.25, 23.542));
+	add(entities.fencemetalstickShort(17.25, 21.459));
+	add(entities.fencemetalstickShort(17.25, 23.542));
 	add(entities.fencemetalstickCave(17.25, 26.084));
 	add(entities.fencemetalstickCaveDoor(16.1875, 21.84));
 	add(entities.collider4x1nofly(15.5, 20.5));

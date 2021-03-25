@@ -1343,7 +1343,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('barrels', rect(96, 26, 2, 3));
 
-	map.spawns.set('trade', rect(46, 43, 2, 2));
+	map.spawns.set('trade', rect(37, 44, 2, 2));
 	map.spawns.set('village', rect(140, 21, 2, 2));
 	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
 	map.spawns.set('park', rect(90, 119, 2, 4));
@@ -1729,7 +1729,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine5(73.59375, 24.042, 0));
 	addEntities(entities.pine5(71.65625, 22, 0));
 	addEntities(entities.pine5(97.78125, 26.583, 0));
-	addEntities(entities.pine5(112.21875, 25.292, 0));
+	addEntities(entities.pine5(112.25, 25.292, 0));
 	addEntities(entities.pine5(109.5625, 3.792, 0));
 	add(entities.tree2(110.6875, 4.667, 0));
 	addEntities(entities.pine5(100.5, 16.625, 0));
@@ -3100,7 +3100,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.fencemetalcenter2(105, fmet2));
 	add(entities.fencemetalright(107.4375, fmet2));
 
-	add(entities.pizzalyingspoiled(102.125, 10));
+	add(entities.pizzalyingspoiled(64.09375, 3.042));
 
 	add(entities.collider3x1nofly(92, 0));
 	add(entities.collider3x1nofly(92, 1));
@@ -3118,7 +3118,7 @@ const addCampfireHam = (x: number, y: number) => {
 	tower(84.28125, 13.5);
 	add(entities.towerladder2(85.75, 12.375));
 	add(entities.towerlamp(84.03125, 10.1));
-	add(entities.ladderInteractible(85.53125, 12.375)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
+	add(entities.ladderInteractible(85.53125, 11.625)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
 	add(entities.ladderInteractible(84.9375, 8)).trigger = (_, client) => teleportTo(client, 87, 12.75);
 
 	add(entities.ammobox1556yellow(83.3125, 14.25));
