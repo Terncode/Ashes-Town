@@ -161,7 +161,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 	client.updateInventory(client.inventoriesHandler.getClientInventory(client));
 }
 
-export async function inventoryStoreHoldableItem(client: IClient) {
+export function inventoryStoreHoldableItem(client: IClient) {
 	if (client.pony.options && client.pony.options.hold !== undefined) {
 		const createItem = getItemFromHoldable(client.pony.options.hold);
 		if (createItem === undefined) {

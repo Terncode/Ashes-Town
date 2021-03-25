@@ -44,9 +44,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		setTimeout(() => this.notify.emit(), 250);
 	}
 	canTrade(trade: DetailedTrade) {
-		const ok = trade.buyPrice && trade.buyPrice < this.game.money;
-		const ok2 = trade.sellPrice && this.have(trade);
-		return ok || ok2;
+		return this.canBuyTrade(trade) || this.canSellTrade(trade);
 	}
 	ngOnDestroy() {
 		for (const sub of this.subscriptions) {
@@ -54,9 +52,8 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 		this.notify.emit();
 	}
-	getColor(tradeItem: DetailedTrade) {
-		if (!tradeItem.buyPrice) return 'cannot-trade';
-		return tradeItem.buyPrice > this.money ? 'cannot-trade' : 'can-trade';
+	getColor(trade: DetailedTrade) {
+		return this.canTrade(trade) ? 'can-trade' : 'cannot-trade';
 	}
 	tradeClass(trade: DetailedTrade) {
 		return this.selected === trade ? 'trade-selected' : this.getColor(trade);
@@ -67,6 +64,7 @@ export class TradeModal implements OnInit, OnDestroy {
 			if (c === undefined) {
 				const count = countItemInInventory(trade.id, this.game.inventory);
 				this.haveCache.set(trade.id, count);
+				return count;
 			} else {
 				return c;
 			}
@@ -76,37 +74,42 @@ export class TradeModal implements OnInit, OnDestroy {
 	get tradeMessage() {
 		return this.tradeData.message || 'Trade';
 	}
-	get canBuy() {
-		if (!this.selected || !this.selected.buyPrice) return false;
-		if (this.game.money < this.selected.buyPrice) {
+	canBuyTrade(trade: DetailedTrade) {
+		if (!trade.buyPrice)
+			return false;
+
+		if (this.game.money < trade.buyPrice) {
 			return false;
 		}
-		if (this.isInventoryTrade(this.selected)) {
-			const exist = this.canAdd.get(this.selected.id);
+		if (this.isInventoryTrade(trade)) {
+			const exist = this.canAdd.get(trade.id);
 			if (exist === undefined) {
 				const emptySpace = this.game.inventory.items.filter(i => !i).length;
 				if (emptySpace) {
-					this.canAdd.set(this.selected.id, true);
+					this.canAdd.set(trade.id, true);
 					return true;
 				}
-				const item = getInventoryItemById(this.selected.id)!;
+				const item = getInventoryItemById(trade.id)!;
 				const value = canAddItemToInventory(item(1)!, this.game.inventory);
-				this.canAdd.set(this.selected.id, value);
+				this.canAdd.set(trade.id, value);
 			}
 			return exist;
 		}
 
-		return this.money >= this.selected.buyPrice;
+		return this.money >= trade.buyPrice;
+	}
+
+	canSellTrade(trade: DetailedTrade) {
+		return !!this.have(trade);
+	}
+
+	get canBuy() {
+		if (!this.selected) return false;
+		return this.canBuyTrade(this.selected);
 	}
 	get canSell() {
 		if (!this.selected) return false;
-		if (this.isInventoryTrade(this.selected)) {
-			return !!this.have(this.selected);
-		}
-
-		if (!this.selected.sellPrice)
-			return false;
-		return !!this.have(this.selected);
+		return this.canSellTrade(this.selected);
 	}
 	get isSellPriceZero() {
 		return this.selected && (this.selected.sellPrice || 0) <= 0 ? true : false;
@@ -128,9 +131,9 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 		this.selected = undefined;
 	}
-	selectItem (tradeItem: DetailedTrade) {
-		if (!this.canTrade(tradeItem)) return;
-		this.selected = tradeItem;
+	selectItem(trade: DetailedTrade) {
+		if (!this.canTrade(trade)) return;
+		this.selected = trade;
 	}
 	buy() {
 		if (!this.selected) return;
@@ -159,6 +162,9 @@ export class TradeModal implements OnInit, OnDestroy {
 			});
 				this.haveCache.clear();
 				this.canAdd.clear();
+				if (this.selected && !this.canTrade(this.selected)) {
+					this.selectFirstAvailableTrade();
+				}
 			} catch (error) {
 				DEVELOPMENT && console.error(error);
 				this.error = 'Trade failed';
