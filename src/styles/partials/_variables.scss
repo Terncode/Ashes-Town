@@ -97,7 +97,7 @@ $inverse-color: #444;
 $dark-bg: #212420;
 
 // links
-$link-color: #dadada;
+$link-color: #54bb2d;
 $link-hover-color: lighten($link-color, 30%);
 
 // fonts
@@ -124,11 +124,11 @@ $alert-danger-bg: #cf6461;
 // navs
 $nav-tabs-border-color: $border-color;
 $nav-tabs-link-hover-border-color: transparent;
-$nav-tabs-link-active-border-color: $border-color;
-$nav-tabs-link-active-color: #eee;
+$nav-tabs-link-active-border-color: #58be33;
+$nav-tabs-link-active-color: #58be33;
 
 // navbar
-$nav-link-hover-bg: fade-out(#000, 0.7);
+$nav-link-hover-bg: rgba(84, 187, 45, 0.5);
 
 // components
 $border-radius-base: 3px;
