@@ -485,6 +485,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.graffitiA2(81, 41));
 
+	add(entities.graffitiPayne(75, 81));
 
 	add(entities.skeleton1(42, 27.25));
 	add(entities.bloodwall3(42.1875, 27));
@@ -663,7 +664,7 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	//Spawn bottomright
-	add(entities.graffitiA1(75, 81));
+	add(entities.graffitiA1(65, 41));
 
 	add(entities.sewersLadder(91, 81));
 	add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-bottomright');

@@ -6004,7 +6004,7 @@ export const trashbin2b = doodad(n('trashsbin2b'), sprites.misc1_trashbin2, 9, 3
 	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 17, 20, 1));
 
 	//graffiti
-export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 44, 0, mixOrder(5));
+export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 34, 0, mixOrder(5));
 export const graffitiA2 = doodad(n('graffitiA2'), sprites.graffiti_counting, 0, 34, 0, mixOrder(5));
 export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, -12, 0, mixOrder(5));
 export const graffitiA4 = doodad(n('graffitiA4'), sprites.graffiti_bringiton, 0, 58, 0, mixOrder(5));
@@ -6016,6 +6016,7 @@ export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51
 export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(5));
 export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(5));
 export const graffitiToys = doodad(n('graffitiToys'), sprites.graffiti_toys, 5, 19, 0, mixOrder(5));
+export const graffitiPayne = doodad(n('graffitiPayne'), sprites.graffiti_payne, 5, 50, 0, mixOrder(5));
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
@@ -6640,6 +6641,7 @@ export const moveOnlyEntities: Entity['type'][] = [
 
 export const mm2base = doodad(n('mm2base'), sprites.mainmapHouses2_base, 0, 159, 0);
 export const mm2base2 = doodad(n('mm2base2'), sprites.mainmapHouses2_base, 0, 159, 1);
+export const mm2door = doodad(n('mm2door'), sprites.mainmapHouses2_door, 14, 41, 0, mixOrder(1));
 export const mm2broke1 = doodad(n('mm2broke1'), sprites.mainmapHouses2_broke1, 0, 65, 0, mixOrder(1));
 export const mm2broke2 = doodad(n('mm2broke2'), sprites.mainmapHouses2_broke2, 0, 65, 0, mixOrder(1));
 export const mm2broke3 = doodad(n('mm2broke3'), sprites.mainmapHouses2_broke3, 0, 65, 0, mixOrder(1));
@@ -6655,10 +6657,12 @@ export const mainmapHouse3roof3 = doodad(n('mainmapHouse3roof3'), sprites.mainma
 export const mainmapHouse3sheet1 = doodad(n('mainmapHouse3sheet1'), sprites.mainmapHouses3_1sheet1, 32, 62, 0, mixOrder(1));
 export const mainmapHouse3sheet2 = doodad(n('mainmapHouse3sheet2'), sprites.mainmapHouses3_1sheet2, -72, 41, 0, mixOrder(1));
 export const mainmapHouse4base = doodad(n('mainmapHouse4base'), sprites.mainmapHouses3_2base, 48, 137, 0);
+export const mainmapHouse4door = doodad(n('mainmapHouse4door'), sprites.mainmapHouses3_2door, 18, 52, 0, mixOrder(1));
 export const mainmapHouse5base = doodad(n('mainmapHouse5base'), sprites.mainmapHouses3_3base, 48, 122, 0);
 export const mainmapHouse5roof = doodad(n('mainmapHouse5roof'), sprites.mainmapHouses3_3roof, 48, 189, 0, mixOrder(1));
 export const mainmapHouse6front = doodad(n('mainmapHouse6front'), sprites.mainmapHouses3_4front, 48, 121, 0, mixCover(-48, -114, 89, 76), mixOrder(1));
 export const mainmapHouse7base = doodad(n('mainmapHouse7base'), sprites.mainmapHouses3_5base, 48, 158, 0);
+export const mainmapHouse7roof = doodad(n('mainmapHouse7roof'), sprites.mainmapHouses3_5roof, 44, 97, 0, mixOrder(-1), mixColliderRect(-52, -23, 103, 21), modifyCollidersToNoneFlyable());
 
 export const blowtorch = doodad(n('blowtorch'), sprites.misc3_blowtorch, 14, 4, 0, mixPickable(29, 44), mixInteract(-13, -4, 22, 7, 2));
 export const blowtorchTall = doodad(n('blowtorchTall'), sprites.misc3_blowtorch, 14, 16, 0, mixPickable(26, 44), mixInteract(-13, -16, 22, 7, 2));
@@ -6716,9 +6720,9 @@ export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0
 export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
 export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);
 export const sewersBed4 = doodad(n('sewersBed4'), sprites.misc3_cardb4, 0, -1, 0);
-export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc3_cardb5	, 0, -1, 0);
-export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc3_cardb6	, 0, -1, 0);
-export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc3_cardb7	, 0, -1, 0);
+export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc3_cardb5, 0, -1, 0);
+export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc3_cardb6, 0, -1, 0);
+export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc3_cardb7, 0, -1, 0);
 
 export const sewersPlatformHole1 = doodad(n('sewersPlatformHole1'), sprites.sewers_platformhole1, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersPlatformHole2 = doodad(n('sewersPlatformHole2'), sprites.sewers_platformhole2, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -7242,7 +7246,6 @@ export const snowGraveyard3 = doodad(n('snowGraveyard3'), sprites.snow_9, -2, 68
 export const snowTomb = doodad(n('snowTomb'), sprites.snow_9, 7, 21, 0, mixOrder(2));
 export const snowStump = doodad(n('snowStump'), sprites.snow_9, 0, 13, 0, mixOrder(2));
 export const snowStatue = doodad(n('snowStatue'), sprites.snow_statue, 25, 105, 0, mixOrder(2));
-
 
 export const saloonCabinetHigh = doodad(n('saloonCabinetHigh'), sprites.saloon_cabinet, 16, 63, 0, mixColliderRect(-22, -8, 45, 21));
 

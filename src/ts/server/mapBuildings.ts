@@ -290,8 +290,8 @@ export const house6 = (x: number, y: number, world: World, map: ServerMap) => {
 export const house7 = (x: number, y: number, world: World, map: ServerMap) => {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.mainmapHouse7base(x, y));
-	add(entities.collider4x4nofly(x - 2.1875, y - 3.5));
-	add(entities.collider4x4nofly(x + 1.4375, y - 3.5));
+	add(entities.collider4x4nofly(x - 2.1875, y - 3.75));
+	add(entities.collider4x4nofly(x + 1.4375, y - 3.75));
 };
 
 export const barracks = (x: number, y: number, world: World, map: ServerMap) => {

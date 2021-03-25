@@ -14,7 +14,7 @@ import {
 	antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
-	createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
+	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, createBoxOfLanterns, giveBypassTrade, give
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
@@ -732,7 +732,7 @@ const wallController = new WallController(world, map);
 	add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
 
 	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
-	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, '', 'spawn');
+	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, '', 'test');
 
 
 	add(entities.chemlightBlue(53.75, 21));
@@ -1170,9 +1170,12 @@ export function createCopyMainMap(world: World): ServerMap {
 	const addWoodenFence = createWoodenFenceMaker(world, map);
 	const addStoneWall = createStoneWallFenceMaker(world, map);
 	const addWire = createBarberedFence(world, map);
+	const addWhiteFence = createWhiteFence(world, map);
 
 	addWire(25.5, 77, 5);
 	addWire(25.5, 77, 2, false, true);
+	addWhiteFence(27, 78, 4);
+	addWhiteFence(27, 78, 4, false, true);
 
 	function add(entity: ServerEntity) {
 		if (entity.x < 0 || entity.x > map.width || entity.y < 0 || entity.y > map.height) {
