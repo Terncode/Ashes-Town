@@ -637,9 +637,9 @@ const createCustomTrader = (x: number, y: number) => {
 	entities.forEach(e => add(e));
 };
 
-createInventoryTrader(45, 39);
-createCustomTrader(48, 39);
-createToyTrader(51, 39);
+createInventoryTrader(42, 29);
+createCustomTrader(45, 29);
+createToyTrader(48, 29);
 
 // function donateCaps(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.caps) {
