@@ -111,7 +111,15 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (this.fullInv === undefined) {
 			for (const trade of this.tradeData.trades) {
 				if (this.isInventoryTrade(trade)) {
-					const result = this.canBuyTrade(trade) || this.canSellTrade(trade);
+					const emptySpace = this.game.inventory.items.filter(i => !i).length;
+					if (emptySpace) {
+						this.fullInv = false;
+						return false;
+					}
+					const item = getInventoryItemById(trade.id)!;
+					const value = canAddItemToInventory(item(1)!, this.game.inventory);
+
+					const result = value || this.canSellTrade(trade);
 					if (result) {
 						this.fullInv = false;
 						return false;
