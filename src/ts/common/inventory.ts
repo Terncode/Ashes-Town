@@ -105,11 +105,6 @@ export function getMaxQuantity(item: InventoryItem): number {
 	const createItemMethod = getInventoryItemById(item.id);
 	return (createItemMethod && createItemMethod.maxQuantity) || INV_DEFAULT_STACK;
 }
-export function getInventoryIcon(item: InventoryItem) {
-	const createItemMethod = inventoryItems.get(item.id);
-	if (!createItemMethod) throw new Error('Item does not exist!');
-	return createItemMethod.icon as DrawableInstructions;
-}
 
 export function hasItemInInventory(item: InventoryItem, inventory: InventoryObject) {
 	return !!inventory.items.find(i => i && i.id === item.id && i.damage === i.damage);
@@ -1059,9 +1054,80 @@ export const invVodkaPurchasable = describeInventoryItem('vodka_purchasable', { 
 export const invEvergrainPurchasable = describeInventoryItem('evergrain_purchasable', { default: 'Evergrain', /*ru: ''*/}, {
 	holdableType: [entities.evergrain1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 64,
+	maxQuantity: 1,
 	icon: {
 		sprite: sprites.drinks2_everclear,
+	}
+});
+
+export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { default: 'Stick', /*ru: ''*/}, {
+	holdableType: [entities.stick1empty.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick1empty,
+		offset: {
+			x: 5,
+		}
+	}
+});
+export const invMeatStick2Empty = describeInventoryItem('meat_stick_empty_2', { default: 'Stick', /*ru: ''*/}, {
+	holdableType: [entities.stick2empty.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick2empty,
+		offset: {
+			x: 5,
+		}
+	}
+});
+
+export const invMeatStick1Meat = describeInventoryItem('meat_on_stick_1_1', { default: 'Meat on stick', /*ru: ''*/}, {
+	holdableType: [entities.stick1meat1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick1meat1,
+		offset: {
+			x: 5,
+		}
+	}
+});
+export const invMeatStick1Meat2 = describeInventoryItem('meat_on_stick_1_2', { default: 'Meat on stick', /*ru: ''*/}, {
+	holdableType: [entities.stick1meat2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick1meat1,
+		palletIndex: 1,
+		offset: {
+			x: 5,
+		}
+	}
+});
+
+export const invMeatStick2Meat = describeInventoryItem('meat_on_stick_2_1', { default: 'Meat on stick', /*ru: ''*/}, {
+	holdableType: [entities.stick2meat1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick2meat1,
+		offset: {
+			x: 5,
+		}
+	}
+});
+export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { default: 'Meat on stick', /*ru: ''*/}, {
+	holdableType: [entities.stick2meat2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.meat_stick2meat1,
+		palletIndex: 1,
+		offset: {
+			x: 5,
+		}
 	}
 });
 
