@@ -96,7 +96,7 @@ export function removeOneFromInventoryByBehind(client: IClient, itemId: string):
 }
 
 // Remove none existing items from inventory
-export function getCorrectedClientInventory(client: IClient) {
+export function correctedClientInventory(client: IClient) {
 	const inventory = client.inventory.get();
 	if (inventory) {
 		let corrected = false;

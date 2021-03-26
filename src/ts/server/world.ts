@@ -60,6 +60,7 @@ import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
+import { correctedClientInventory } from './inventoryServerUtils';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -772,6 +773,8 @@ export class World {
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
 
+		this.inventories.clientJoin(client);
+		correctedClientInventory(client);
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 
