@@ -223,6 +223,10 @@ export interface IClient extends ClientActions, ClientExtensions {
 		save: (inventory: InventoryObject) => boolean,
 		sync: () => void,
 	};
+	money: {
+		get: () => number,
+		set: (value: number) => void,
+	};
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;

@@ -59,7 +59,6 @@ import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
-import { getCorrectedClientInventory } from './inventoryServerUtils';
 import { InventoriesHandler } from './inventoriesHandler';
 
 interface MapSwitch {
@@ -773,13 +772,8 @@ export class World {
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
 
-		const updateClientInv = async () => {
-			const inv = await getCorrectedClientInventory(client);
-			if (!client.offline) {
-				client.syncInventory(inv);
-			}
-		};
-		updateClientInv();
+		client.inventory.sync();
+		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 
 
 		if (BETA) {

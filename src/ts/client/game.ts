@@ -1026,7 +1026,7 @@ export class PonyTownGame implements Game {
 		this.input.release();
 		this.releaseWebGL();
 	}
-	startup(socket: ClientSocketService, mod: RoleState, money: number) {
+	startup(socket: ClientSocketService, mod: RoleState) {
 		if (this.settings.account.actions) {
 			this.actions = deserializeActions(this.settings.account.actions);
 		} else {
@@ -1047,7 +1047,6 @@ export class PonyTownGame implements Game {
 		// this.audio.play();
 		this.mod = mod;
 		this.nextFriendsCRC = performance.now() + 5 * SECOND;
-		this.money = money;
 
 		if (DEVELOPMENT) {
 			initLogger(message => this.onMessage.next({

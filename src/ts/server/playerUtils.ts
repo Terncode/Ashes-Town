@@ -4,7 +4,7 @@ import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } 
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
-import { handlePromiseDefault } from './serverUtils';
+import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
 	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
 } from '../common/utils';
@@ -126,13 +126,14 @@ export function createClient(
 	client.mod = getModState(account);
 	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
-	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.reporter = reporter;
 	client.account = account;
 	client.character = character;
 	client.pony = pony;
 	client.map = defaultMap;
 	client.isSwitchingMap = false;
+	client.inventory = createClientInventory(client, inventoriesHandler);
+	client.money = createMoneyHandler(client);
 
 	client.notifications = [];
 	client.regions = [];
@@ -1818,5 +1819,15 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(inv);
 		}
+	};
+}
+
+export function createMoneyHandler(client: IClient): IClient['money'] {
+	return {
+		get: () => getCapsCounterClient(client),
+		set: (value: number) => {
+			setCapsCounterClient(client, value);
+			client.actionParam(-1, Action.MoneyUpdate, value);
+		},
 	};
 }

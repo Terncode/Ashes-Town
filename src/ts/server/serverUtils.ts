@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
 import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
-import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState, Action } from '../common/interfaces';
+import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces';
 import { IAccount, ICharacter, IAuth } from './db';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
@@ -203,7 +203,6 @@ export function getCapsCounter(account: IAccount) {
 }
 export function setCapsCounterClient(client: IClient, value: number) {
 	setCapsCounter(client.account, value);
-	client.actionParam(-1, Action.MoneyUpdate, value);
 }
 export function setCapsCounter(account: IAccount, value: number) {
 	updateAccountState(account, state => state.caps = value);

@@ -6,7 +6,6 @@ import { saySystem } from './chat';
 import { TradeDescription } from './tradeItems';
 import { random } from 'lodash';
 import { definedLocalization } from '../client/gameUtils';
-import { getCapsCounter, getCapsCounterClient, setCapsCounterClient } from './serverUtils';
 import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inventoryServerUtils';
 import { getInventoryItemById } from '../common/inventory';
 
@@ -143,14 +142,14 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 				const removed = removeOneFromInventoryByBehind(client, trade.id);
 				if (removed) {
 					client.inventory.sync();
-					const newCapsValue = getCapsCounterClient(client) + trade.sellPrice;
-					setCapsCounterClient(client, newCapsValue);
+					const newCapsValue = client.money.get() + trade.sellPrice;
+					client.money.set(newCapsValue);
 				}
 			} else if (!trader.onTrade) {
 				client.reporter.error(new Error, 'Custom trade was not handled!');
 			} else {
-				const newCapsValue = getCapsCounterClient(client) + trade.sellPrice;
-				setCapsCounterClient(client, newCapsValue);
+				const newCapsValue = client.money.get() + trade.sellPrice;
+				client.money.set(newCapsValue);
 			}
 		}
 	} else {
@@ -166,7 +165,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 					return;
 				}
 			}
-			const caps = getCapsCounter(client.account);
+			const caps = client.money.get();
 			if (trade.buyPrice > caps) {
 				return saySystem(client, client.localization.get(notEnoughCaps));
 			}
@@ -179,12 +178,12 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 				const added = addItemToInventoryClient(client, item);
 				if (added) {
 					client.inventory.sync();
-					setCapsCounterClient(client, getCapsCounterClient(client) - trade.buyPrice);
+					client.money.set(client.money.get() - trade.buyPrice);
 				}
 			} else if (!trader.onTrade) {
 				client.reporter.error(new Error, 'Custom trade was not handled!');
 			} else {
-				setCapsCounterClient(client, getCapsCounterClient(client) - trade.buyPrice);
+				client.money.set(client.money.get() - trade.buyPrice);
 			}
 		}
 	}

@@ -93,7 +93,6 @@ export interface Palette {
 export interface JoinResponse {
 	token?: string;
 	alert?: string;
-	money?: number;
 }
 
 export interface PaletteManager {
