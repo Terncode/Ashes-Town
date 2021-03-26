@@ -22,3 +22,8 @@ export const lHave = definedLocalization.define({
 	default: 'Have',
 	// ru: '',
 });
+
+export const lInventoryFull = definedLocalization.define({
+	default: 'Inventory full',
+	// ru: '',
+});

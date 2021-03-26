@@ -17,6 +17,8 @@
 				span(*ngIf="have(trade)") ({{getLang(lang.lHave)}}: {{ have(trade) }})
 				
 
+	.alert.alert-warning.mt-3.mb-0(*ngIf="isInventoryFull()")
+		| {{getLang(lang.lInventoryFull)}}
 	.alert.alert-danger.mt-3.mb-0(*ngIf="error")
 		| {{error}}
 

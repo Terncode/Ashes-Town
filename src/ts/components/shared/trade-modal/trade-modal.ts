@@ -24,6 +24,7 @@ export class TradeModal implements OnInit, OnDestroy {
 	selected?: DetailedTrade;
 	error = '';
 	tradeData: TradeData = { trades: [], id: -1 };
+	private fullInv: boolean | undefined;
 	private subscriptions: Subscription[] = [];
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
@@ -101,6 +102,25 @@ export class TradeModal implements OnInit, OnDestroy {
 
 	canSellTrade(trade: DetailedTrade) {
 		return !!this.have(trade);
+	}
+	isInventoryFull() {
+		if (this.fullInv !== undefined) {
+			return this.fullInv;
+		}
+
+		if (this.fullInv === undefined) {
+			for (const trade of this.tradeData.trades) {
+				if (this.isInventoryTrade(trade)) {
+					const result = this.canBuyTrade(trade) || this.canSellTrade(trade);
+					if (result) {
+						this.fullInv = false;
+						return false;
+					}
+				}
+			}
+		}
+		this.fullInv = true;
+		return true;
 	}
 
 	get canBuy() {
@@ -198,6 +218,7 @@ export class TradeModal implements OnInit, OnDestroy {
 	clearCache() {
 		this.canAdd.clear();
 		this.haveCache.clear();
+		this.fullInv = undefined;
 	}
 	get selectedBuyPrice() {
 		return this.selected ? this.selected.buyPrice : 0;
