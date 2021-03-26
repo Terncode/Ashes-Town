@@ -537,7 +537,7 @@ export const invPan = describeInventoryItem('pan', { default: 'Pan', /*ru: ''*/}
 		offset: {	x: 4 }
 	}
 });
-export const invPan2 = describeInventoryItem('pan2', { default: 'Machete', /*ru: ''*/}, {
+export const invPan2 = describeInventoryItem('pan2', { default: 'Pan', /*ru: ''*/}, {
 	holdableType: [entities.pan2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
