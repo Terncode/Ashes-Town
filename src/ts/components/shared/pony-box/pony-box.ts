@@ -13,7 +13,6 @@ import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
-import { interact } from '../../../client/playerActions';
 
 @Component({
 	selector: 'pony-box',
@@ -141,8 +140,9 @@ export class PonyBox {
 		return this.lastCheck;
 	}
 	interact() {
-		if (this.canShowShopIcon) {
-			interact(this.game, false);
+		if (this.canShowShopIcon && this.game.selected) {
+			const selected = this.game.selected;
+			this.game.send(server => server.interact(selected.id, false));
 		} else {
 			this.game.showSystemMessage('NPC is out of range');
 		}
