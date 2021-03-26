@@ -32,16 +32,17 @@ import {
 	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
 	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList,
 } from '../common/worldMap';
-import { isSelected } from './gameUtils';
+import { definedLocalization, isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
 import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
 import { getInventoryItemById } from '../common/inventory';
-import { createPalette, getRenderableBounds } from '../common/mixins';
+import { createPalette } from '../common/mixins';
 import * as sprites from '../generated/sprites';
 import { WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
+import { rect } from '../common/rect';
 
 
 function log(message: string) {
@@ -311,9 +312,20 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 		inventoryItems.push(createInventoryItem);
 	}
 	const entity = item(x, y);
+
+	const names = items.map(i => {
+		const foundItem = getInventoryItemById(i.id);
+		if (foundItem) {
+			const name = definedLocalization.get(foundItem.displayedName!) || 0;
+			return `${i.quantity}x ${name}`;
+		}
+		return `${i.quantity}x ?`;
+	}).join('\n');
+
+	entity.name = names;
 	entity.items = items;
 	entity.id = id;
-	entity.bounds = getRenderableBounds(sprites.missing_texture, 0, 0);
+	entity.bounds = rect(-7, -7, 21, 21);
 	if (!SERVER || TESTS) {
 		const defaultPalette = createPalette(sprites.defaultPalette);
 		for (const item of inventoryItems) {
