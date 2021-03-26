@@ -379,16 +379,14 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 
 			actualTime = options.gameTime;
 
-			// TODO: Fix shadow
-			// batch.drawSprite(sprites.item_shadow.shadow, options.shadowColor, defaultPalette, x - 1, y + maxY + 2);
-
 			const opacity = 1 - 0.6 * (this.coverLifting || 0);
 			batch.globalAlpha = opacity;
 			for (let i = maxIteration - 1; i >= 0; i--) {
 				const currentTime = (options.gameTime + inventoryItems[i].timeOffset!) % maxTime;
 				let dy = 0;
 				const fraction = currentTime % halfTime;
-				dy = easeInOutQuad(fraction / halfTime) * maxY;
+				const eio = easeInOutQuad(fraction / halfTime);
+				dy = eio * maxY;
 				if (currentTime > halfTime) {
 					dy = maxY - dy;
 				}
@@ -403,6 +401,7 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 						color = icon.spriteAnimated!.frames[0];
 					}
 				}
+
 				let dx = 0;
 				if (i === 1) {
 					dx += xOffset;
@@ -412,6 +411,17 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				if (i !== 0) {
 					dy += 2;
 				}
+
+				const originalShadowColor = options.shadowColor * 0.75;
+
+				let shadowColor = eio * (originalShadowColor);
+				if (currentTime / maxTime > 0.5) {
+					shadowColor = originalShadowColor - shadowColor;
+				}
+
+				shadowColor = clamp(options.shadowColor - shadowColor, 0, 100);
+				const yy = i === 0 ? y : y - 2;
+				batch.drawSprite(color, shadowColor, inventoryItems[i].palette, x + dx, yy + 1);
 
 				batch.drawSprite(color, WHITE, inventoryItems[i].palette, x + dx, y - dy);
 			}
