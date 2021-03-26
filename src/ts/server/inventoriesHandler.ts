@@ -1,6 +1,6 @@
 import { INVENTORY_SIZE, SECOND } from '../common/constants';
 import { InventoryObject } from '../common/interfaces';
-import { /* cloneDeep, */ repeat } from '../common/utils';
+import { /* cloneDeep, */ attachDebugMethod, repeat } from '../common/utils';
 import { updateAccount } from './db';
 import { createReporter } from './reporter';
 import { IClient } from './serverInterfaces';
@@ -32,9 +32,7 @@ export class InventoriesHandler {
 	private inventoryMap: InventoryMap = {};
 
 	constructor(private world: World) {
-		if (DEVELOPMENT) {
-			(global as any).inventoryDBHandler = this;
-		}
+		attachDebugMethod('InventoriesHandler', this);
 	}
 	public static emptyInventoryObject(): InventoryObject {
 		const items = repeat(INVENTORY_SIZE, null);
@@ -46,6 +44,7 @@ export class InventoriesHandler {
 		if (this.inventoryMap[client.accountId])
 			return;
 		const inventory = client.account.inventory ? client.account.inventory : InventoriesHandler.emptyInventoryObject();
+
 		this.inventoryMap[client.accountId] = {
 			inventory,
 			saving: false,
