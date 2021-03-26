@@ -142,7 +142,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 			if (trade.type === TradeType.Inventory) {
 				const removed = removeOneFromInventoryByBehind(client, trade.id);
 				if (removed) {
-					client.updateInventory(client.inventoriesHandler.getClientInventory(client));
+					client.inventory.sync();
 					const newCapsValue = getCapsCounterClient(client) + trade.sellPrice;
 					setCapsCounterClient(client, newCapsValue);
 				}
@@ -178,7 +178,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 				const item = createItem(1);
 				const added = addItemToInventoryClient(client, item);
 				if (added) {
-					client.updateInventory(client.inventoriesHandler.getClientInventory(client));
+					client.inventory.sync();
 					setCapsCounterClient(client, getCapsCounterClient(client) - trade.buyPrice);
 				}
 			} else if (!trader.onTrade) {

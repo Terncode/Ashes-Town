@@ -62,32 +62,32 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 	return false;
 }
 export function addItemToInventoryClient(client: IClient, inventoryItem: InventoryItem) {
-	const inv = client.inventoriesHandler.getClientInventory(client);
+	const inv = client.inventory.get();
 	const added = addItemToInventory(inventoryItem, inv);
 	if (added) {
-		return client.inventoriesHandler.storeInventoryClient(client, inv);
+		return client.inventory.save(inv);
 	}
 	return added;
 }
 
 export function removeOneFromInventoryByPosition(client: IClient, position: number): boolean  {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const inventory = client.inventory.get();
 
 	const existingItem = inventory.items[position];
 	if (!existingItem) return false;
 
 	existingItem.quantity--;
 	removeNegativeItem(inventory, existingItem);
-	client.inventoriesHandler.storeInventoryClient(client, inventory);
+	client.inventory.save(inventory);
 	return true;
 }
 export function removeOneFromInventoryByBehind(client: IClient, itemId: string): boolean {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const inventory = client.inventory.get();
 	for (let i = inventory.items.length; i >= 0; i--) {
 		if (inventory.items[i] && inventory.items[i]!.id === itemId && !inventory.items[i]!.damage) {
 			inventory.items[i]!.quantity--;
 			removeNegativeItem(inventory, inventory.items[i]!);
-			const stored = client.inventoriesHandler.storeInventoryClient(client, inventory);
+			const stored = client.inventory.save(inventory);
 			return stored;
 		}
 	}
@@ -97,7 +97,7 @@ export function removeOneFromInventoryByBehind(client: IClient, itemId: string):
 
 // Remove none existing items from inventory
 export function getCorrectedClientInventory(client: IClient) {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const inventory = client.inventory.get();
 	if (inventory) {
 		let corrected = false;
 		for (let i = 0; i < inventory.items.length; i++) {
@@ -107,7 +107,7 @@ export function getCorrectedClientInventory(client: IClient) {
 			}
 		}
 		if (corrected) {
-			client.inventoriesHandler.storeInventoryClient(client, inventory);
+			client.inventory.save(inventory);
 		}
 	}
 	return inventory;
@@ -115,7 +115,7 @@ export function getCorrectedClientInventory(client: IClient) {
 
 
 export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
-	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const inventory = client.inventory.get();
 	const item = inventory.items[inventoryItemPos];
 	if (!item) {
 		return revertInventoryAndReport(client, `ID: ${client.accountId} tried to use missing inv item on pos ${inventoryItemPos}`);
@@ -142,14 +142,14 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				if (!added) {
 					return saySystem(client, mouthNotEmpty);
 				}
-				client.inventoriesHandler.storeInventoryClient(client, inventory);
+				client.inventory.save(inventory);
 			}
 
 			if (!holdable || !holdable[0]) {
 				logger.error(`Unknown holdable item ID:${createItemMethod.id}`);
 			} else {
 				removeOneFromInventoryByPosition(client, inventoryItemPos);
-				client.inventoriesHandler.storeInventoryClient(client, inventory);
+				client.inventory.save(inventory);
 				holdItem(client.pony, holdable[0]);
 			}
 
@@ -158,7 +158,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 			DEVELOPMENT && console.error('Unknown action for inventory');
 			break;
 	}
-	client.updateInventory(client.inventoriesHandler.getClientInventory(client));
+	client.inventory.sync();
 }
 
 export function inventoryStoreHoldableItem(client: IClient) {
@@ -168,11 +168,11 @@ export function inventoryStoreHoldableItem(client: IClient) {
 			return saySystem(client, 'You cannot store this item');
 		}
 		const item = createItem(1);
-		const inv = client.inventoriesHandler.getClientInventory(client);
+		const inv = client.inventory.get();
 		if (addItemToInventory(item, inv)) {
 			unholdItem(client.pony);
-			client.inventoriesHandler.storeInventoryClient(client, inv);
-			client.updateInventory(inv);
+			client.inventory.save(inv);
+			client.syncInventory(inv);
 		} else {
 			return saySystem(client, 'Inventory full');
 		}
@@ -182,7 +182,7 @@ export function inventoryStoreHoldableItem(client: IClient) {
 }
 
 export function inventoryItemRemove(client: IClient, inventoryItemPos: number, amount = 1) {
-	const inventoryItems = client.inventoriesHandler.getClientInventory(client);
+	const inventoryItems = client.inventory.get();
 	const item = inventoryItems.items[inventoryItemPos];
 	if (!item) {
 		revertInventoryAndReport(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
@@ -192,9 +192,8 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	if (!object) {
 		inventoryItems.items[inventoryItemPos] = null;
 		client.reporter.error(new Error(`Declaration for item ID: ${item.id} does not exist`));
-		client.inventoriesHandler.storeInventoryClient(client, inventoryItems);
-		const newInv = client.inventoriesHandler.getClientInventory(client);
-		client.updateInventory(newInv);
+		client.inventory.save(inventoryItems);
+		client.inventory.sync();
 		return false;
 	}
 	if (item.quantity < amount) {
@@ -204,8 +203,8 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	item.quantity -= amount;
 
 	removeNegativeItem(inventoryItems, item);
-	client.inventoriesHandler.storeInventoryClient(client, inventoryItems);
-	client.updateInventory(client.inventoriesHandler.getClientInventory(client));
+	client.inventory.save(inventoryItems);
+	client.inventory.sync();
 	return true;
 }
 
@@ -215,7 +214,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 		return false;
 	}
 
-	const inventoryItems = client.inventoriesHandler.getClientInventory(client);
+	const inventoryItems = client.inventory.get();
 	const invItem = inventoryItems.items[inventoryItemPos];
 	if (!invItem) {
 		revertInventoryAndReport(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
@@ -227,8 +226,8 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	if (!createItemMethod) {
 		inventoryItems.items[inventoryItemPos] = null;
 		client.reporter.error(new Error(`Declaration for item ID: ${invItem.id} does not exist`));
-		client.inventoriesHandler.storeInventoryClient(client, inventoryItems);
-		client.updateInventory(inventoryItems);
+		client.inventory.save(inventoryItems);
+		client.inventory.sync();
 		return false;
 	}
 	if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPublicMap) && client.map.usage === MapUsage.Public) {
@@ -243,7 +242,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	const result = handleItemDrop(client, invItem, world, amount);
 	if (result) {
 		removeNegativeItem(inventoryItems, invItem);
-		client.inventoriesHandler.storeInventoryClient(client, inventoryItems);
+		client.inventory.save(inventoryItems);
 		return true;
 	}
 	return false;
@@ -346,9 +345,8 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 				addMethodToEntity(entity);
 				world.addEntity(entity, map);
 			}
-			world.inventories.storeInventoryClient(clientInteract, clientInteractInventory);
-			const inventory = world.inventories.getClientInventory(clientInteract);
-			clientInteract.updateInventory(inventory);
+			clientInteract.inventory.save(clientInteractInventory);
+			clientInteract.inventory.sync();
 		};
 	};
 
@@ -368,7 +366,7 @@ type Counter = {id: string, quantity: number };
 
 // TODO: check inventory properties in case a client would send some unknown properties
 export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: InventoryObject) {
-	const inventoryObjectOld = client.inventoriesHandler.getClientInventory(client);
+	const inventoryObjectOld = client.inventory.get();
 	const counterOldItems: Counter[] = [];
 	const counterNewItems: Counter[] = [];
 
@@ -425,12 +423,11 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 			return revertInventoryAndReport(client, `had increased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
 		}
 	}
-	client.inventoriesHandler.storeInventoryClient(client, inventoryObjectNew);
-	//client.updateInventory(client.inventoriesHandler.getClientInventory(client));
+	client.inventory.save(inventoryObjectNew);
+	// client.inventory.sync(); // no need to sync since client should hand it
 }
 
 function revertInventoryAndReport(client: IClient, errorMessage: string) {
 	client.reporter.danger(errorMessage);
-	const actualInv = client.inventoriesHandler.getClientInventory(client);
-	client.updateInventory(actualInv);
+	client.inventory.sync();
 }

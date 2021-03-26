@@ -179,7 +179,7 @@ const eggBasketTypes = entities.eggBaskets.map(b => b.type);
 
 export function pickUpEntity(client: IClient, entity: number) {
 	const hold = client.pony.options && client.pony.options.hold;
-	const inventory = client.inventoriesHandler.getClientInventory(client);
+	const inventory = client.inventory.get();
 	if (hold) {
 		const invItemHold = inv.holdableMap.get(hold);
 		if (invItemHold) {
@@ -189,8 +189,8 @@ export function pickUpEntity(client: IClient, entity: number) {
 				return false;
 			}
 			holdItem(client.pony, entity);
-			client.inventoriesHandler.storeInventoryClient(client, inventory);
-			client.updateInventory(inventory);
+			client.inventory.save(inventory);
+			client.inventory.sync();
 			return true;
 		}
 	}

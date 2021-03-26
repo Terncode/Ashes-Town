@@ -776,7 +776,7 @@ export class World {
 		const updateClientInv = async () => {
 			const inv = await getCorrectedClientInventory(client);
 			if (!client.offline) {
-				client.updateInventory(inv);
+				client.syncInventory(inv);
 			}
 		};
 		updateClientInv();

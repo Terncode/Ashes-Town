@@ -300,7 +300,7 @@ export class ClientActions implements SocketClient {
 		}
 	}
 	@Method({ binary: [Bin.Obj] })
-	updateInventory(inventory: InventoryObject) {
+	syncInventory(inventory: InventoryObject) {
 		this.game.inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');

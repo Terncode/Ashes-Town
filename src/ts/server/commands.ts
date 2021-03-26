@@ -1027,8 +1027,8 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				}
 			}
 
-			client.inventoriesHandler.storeInventoryClient(client, inventory);
-			client.updateInventory(inventory);
+			client.inventory.save(inventory);
+			client.inventory.sync();
 			saySystem(client, 'Items have been added to your inventory');
 		}),
 

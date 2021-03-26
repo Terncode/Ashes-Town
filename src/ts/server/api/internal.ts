@@ -288,7 +288,7 @@ export const createShutdownServer =
 				const client = findClientByAccountId(world, accountId);
 				if (client) {
 					const updateInv = await world.inventories.getClientInventory(client);
-					client.updateInventory(updateInv);
+					client.syncInventory(updateInv);
 				}
 			}
 			return undefined;

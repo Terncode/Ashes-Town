@@ -3,14 +3,13 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
-import { InventoriesHandler } from './inventoriesHandler';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -219,7 +218,11 @@ export interface IClient extends ClientActions, ClientExtensions {
 	offline?: boolean;
 	offlineAt?: Date;
 	selected?: ServerEntity;
-	inventoriesHandler: InventoriesHandler;
+	inventory: {
+		get: () => InventoryObject,
+		save: (inventory: InventoryObject) => boolean,
+		sync: () => void,
+	};
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;
