@@ -106,6 +106,19 @@ export function getMaxQuantity(item: InventoryItem): number {
 	return (createItemMethod && createItemMethod.maxQuantity) || INV_DEFAULT_STACK;
 }
 
+export function getInventoryIcon(item: InventoryItem): DrawableInstructions {
+	const createItemMethod = inventoryItems.get(item.id);
+	if (!createItemMethod) {
+		if (DEVELOPMENT) {
+			console.error(`Item ${item.id} does not exist!`);
+		}
+		return {
+			sprite: sprites.missing_texture,
+		};
+	}
+	return createItemMethod.icon as DrawableInstructions;
+}
+
 export function hasItemInInventory(item: InventoryItem, inventory: InventoryObject) {
 	return !!inventory.items.find(i => i && i.id === item.id && i.damage === i.damage);
 }
