@@ -248,7 +248,7 @@ small.form-text {
 
 .nav-link {
 	color: #409023;
-
+	border: 1px solid rgba(0, 0, 0, 0);
 	&:hover {
 		background: $nav-link-hover-bg;
 		border: 1px solid #54bb2d;
