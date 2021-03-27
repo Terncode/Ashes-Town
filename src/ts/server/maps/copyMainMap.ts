@@ -385,7 +385,7 @@ addCHEATER(61.5, 22.5);
 
 const createInventoryTrader = (x: number, y: number) => {
 	const trader = createTrade(x, y);
-	const msg = 'All possible inventory trades, Prices regenerate every 1 minute';
+	const msg = 'All possible inventory trades, Prices regenerate every minute';
 	setInterval(() => {
 		trader.updateTrades(allTrades, msg);
 	}, MINUTE);
