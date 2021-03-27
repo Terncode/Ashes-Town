@@ -108,6 +108,7 @@ export class TradeModal implements OnInit, OnDestroy {
 			return this.fullInv;
 		}
 
+
 		if (this.fullInv === undefined) {
 			for (const trade of this.tradeData.trades) {
 				if (this.isInventoryTrade(trade)) {
@@ -124,6 +125,9 @@ export class TradeModal implements OnInit, OnDestroy {
 						this.fullInv = false;
 						return false;
 					}
+				} else {
+					this.fullInv = false;
+					return false;
 				}
 			}
 		}
