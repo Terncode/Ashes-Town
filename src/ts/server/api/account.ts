@@ -31,7 +31,8 @@ const exclude = [
 
 export const allEntities = Object.keys(entities)
 	.filter(key => typeof (entities as any)[key] === 'function')
-	.filter(key => !includes(exclude, key));
+	.filter(key => !includes(exclude, key))
+	.filter(key => !key || (entities as any)[key].type !== entities.item.type);
 
 function getEntityNamesToTypes() {
 	const result: EntityNameTypes[] = [];
