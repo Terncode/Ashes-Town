@@ -3222,18 +3222,18 @@ export const enum DogDarkAnimation {
 	const dog2head = [0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 5, 7, 8, 9, 10, 0];
 	const dog2pat = [11, 12, 14, 15];
 
+	const dogDarkCollider = mixColliderRounded(-3, -2, 18, 4, 5);
+
 export const dogDark = registerMix(n('dogDark'), mixOrder(-1),
 		mixAnimation(sprites.dogDark, 14, 11, 35, {
 			repeat: false,
 			animations: [dog2idle, dog2head, dog2pat],
-			lightSprite: sprites.dogDark,
-	}));
+	}), dogDarkCollider);
 
 export const dogDarkXmas = registerMix(n('dogDarkXmas'), mixOrder(-1),
 		mixAnimation(sprites.dogDarkXmas, 14, 11, 35, {
 			repeat: false,
 			animations: [dog2idle, dog2head, dog2pat],
-			lightSprite: sprites.dogDark,
 	}));
 
 // eyes
@@ -7505,6 +7505,7 @@ export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gun
 
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
+export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
