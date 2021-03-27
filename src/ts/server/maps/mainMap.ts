@@ -1410,28 +1410,32 @@ export function createMainMap(world: World): ServerMap {
 		const entity = add(entities.campfiresticksham(x + 0.03125, y));
 		entity.boopX = -0.25;
 		entity.boopY =  0.4;
-		entity.boop = (client) => {
-			if (client.pony.options!.hold === entities.stick1empty.type) {
+
+		const holdMeat = (client: IClient) => {
+			const hold = client.pony.options && client.pony.options.hold;
+			if (!hold)
+				return;
+
+			if (hold === entities.stick1empty.type) {
 				holdItem(client.pony, entities.stick1meat1.type);
-			} else if	(client.pony.options!.hold === entities.stick2empty.type) {
+			} else if	(hold === entities.stick2empty.type) {
 				holdItem(client.pony, entities.stick2meat1.type);
 			}
-
-			entity.interact = (_, client) => {
-				if (client.pony.options!.hold === entities.stick1empty.type) {
-					holdItem(client.pony, entities.stick1meat1.type);
-				} else if	(client.pony.options!.hold === entities.stick2empty.type) {
-					holdItem(client.pony, entities.stick2meat1.type);
-				}
-			};
 		};
+
+		entity.boop = holdMeat;
+		entity.interact = (_, c) => holdMeat(c);
 	};
 	const addCampfire = (x: number, y: number) => {
-		add(entities.campfire(x - 0.03125, y - 0.75)).interact = (_, client) => {
-			if (client.pony.options!.hold === entities.stick1meat1.type) {
+		const campFire = add(entities.campfire(x - 0.03125, y - 0.75));
+
+		campFire.interact = (_, client) => {
+			const hold = client.pony.options && client.pony.options.hold;
+			if (!hold)
+				return;
+			if (hold === entities.stick1meat1.type) {
 				holdItem(client.pony, entities.stick1meat2.type);
-			} else if
-			(client.pony.options!.hold === entities.stick2meat1.type) {
+			} else if	(hold === entities.stick2meat1.type) {
 				holdItem(client.pony, entities.stick2meat2.type);
 			}
 		};
