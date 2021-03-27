@@ -294,7 +294,7 @@ export const invPizza3 = describeInventoryItem('pizza3', { default: 'Pizza', /*r
 		sprite: sprites.food3_pizza2,
 	}
 });
-export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza spoiled', /*ru: ''*/}, {
+export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza (spoiled)', /*ru: ''*/}, {
 	holdableType: [entities.pizzaHeld3.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
@@ -319,7 +319,7 @@ export const invGrape = describeInventoryItem('grape_green', { default: 'Grape g
 		palletIndex: 1,
 	}
 });
-export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape purple', /*ru: ''*/}, {
+export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape (purple)', /*ru: ''*/}, {
 	holdableType: [entities.grapePurple.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
@@ -375,7 +375,7 @@ export const invMug = describeInventoryItem('mug', { default: 'Mug', /*ru: ''*/}
 		sprite: sprites.food2_mug1,
 	}
 });
-export const invMre = describeInventoryItem('mre', { default: 'Mre', /*ru: ''*/}, {
+export const invMRE = describeInventoryItem('mre', { default: 'MRE', /*ru: ''*/}, {
 	holdableType: [entities.mre1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -430,7 +430,7 @@ export const invBoard = describeInventoryItem('board', { default: 'Board', /*ru:
 		offset: {	x: 7 }
 	}
 });
-export const invBoard2 = describeInventoryItem('board2', { default: 'Board', /*ru: ''*/}, {
+export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nails)', /*ru: ''*/}, {
 	holdableType: [entities.board2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -474,7 +474,7 @@ export const invBat2 = describeInventoryItem('bat2', { default: 'Bat', /*ru: ''*
 		offset: {	x: 4 },
 	}
 });
-export const invBat3 = describeInventoryItem('bat3', { default: 'Bat', /*ru: ''*/}, {
+export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', /*ru: ''*/}, {
 	holdableType: [entities.baseballbat2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -581,7 +581,7 @@ export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf c
 		offset: {	x: 8 }
 	}
 });
-export const invHockeyStick = describeInventoryItem('hockey_stick', { default: 'Hokey stick', /*ru: ''*/}, {
+export const invHockeyStick = describeInventoryItem('hockey_stick', { default: 'Hockey stick', /*ru: ''*/}, {
 	holdableType: [entities.hockeystick.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -590,7 +590,7 @@ export const invHockeyStick = describeInventoryItem('hockey_stick', { default: '
 		offset: {	x: 8 }
 	}
 });
-export const invKatana = describeInventoryItem('katana', { default: 'Kataana', /*ru: ''*/}, {
+export const invKatana = describeInventoryItem('katana', { default: 'Katana', /*ru: ''*/}, {
 	holdableType: [entities.katana.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -612,8 +612,8 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_nukasign,
-		offset: {	x: 24 }
+		sprite: sprites.wepmel_nukasignSmall,
+		offset: {	x: 11 }
 	}
 });
 export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: 'Sparkle sign', /*ru: ''*/}, {
@@ -621,8 +621,8 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_sparklesign,
-		offset: {	x: 24 }
+		sprite: sprites.wepmel_sparklesignSmall,
+		offset: {	x: 11 }
 	}
 });
 export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop sign', /*ru: ''*/}, {
@@ -630,8 +630,8 @@ export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop s
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_stopsign,
-		offset: {	x: 20 }
+		sprite: sprites.wepmel_stopsignSmall,
+		offset: {	x: 10 }
 	}
 });
 // Ranged weapons
@@ -651,7 +651,7 @@ export const invDiyRevolver = describeInventoryItem('diy_revolver', { default: '
 		sprite: sprites.weprang_diyrevolver,
 	}
 });
-export const invDiySmg = describeInventoryItem('diy_smg', { default: 'Scrap smg', /*ru: ''*/}, {
+export const invDiySmg = describeInventoryItem('diy_smg', { default: 'Scrap SMG', /*ru: ''*/}, {
 	holdableType: [entities.diyscrap.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -667,7 +667,7 @@ export const inv10mmPistol = describeInventoryItem('10mm_pistol', { default: '10
 		sprite: sprites.weprang_10mm,
 	}
 });
-export const inv10mmSmg = describeInventoryItem('10mm_smg', { default: '10mm smg', /*ru: ''*/}, {
+export const inv10mmSmg = describeInventoryItem('10mm_smg', { default: '10mm SMG', /*ru: ''*/}, {
 	holdableType: [entities.smg10mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -691,7 +691,7 @@ export const inv9mmPistol = describeInventoryItem('9mm_pistol', { default: '9mm 
 		sprite: sprites.weprang_9mm,
 	}
 });
-export const inv9mmSmg = describeInventoryItem('9mm_smg', { default: '9mm smg', /*ru: ''*/}, {
+export const inv9mmSmg = describeInventoryItem('9mm_smg', { default: '9mm SMG', /*ru: ''*/}, {
 	holdableType: [entities.smg9mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -707,7 +707,7 @@ export const inv44magnum = describeInventoryItem('magnum44', { default: 'Magnum'
 		sprite: sprites.weprang_44magnum,
 	}
 });
-export const invLaserPistol = describeInventoryItem('laser_pistol', { default: 'Laser pistol', /*ru: ''*/}, {
+export const invLaserPistol = describeInventoryItem('laser_pistol', { default: 'Laser blaster', /*ru: ''*/}, {
 	holdableType: [entities.laserpistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -715,7 +715,7 @@ export const invLaserPistol = describeInventoryItem('laser_pistol', { default: '
 		sprite: sprites.weprang_laser,
 	}
 });
-export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma pistol', /*ru: ''*/}, {
+export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma raygun', /*ru: ''*/}, {
 	holdableType: [entities.plasmapistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -723,7 +723,7 @@ export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default:
 		sprite: sprites.weprang_plasma,
 	}
 });
-export const invFlareGun = describeInventoryItem('flare_gun', { default: 'Plasma pistol', /*ru: ''*/}, {
+export const invFlareGun = describeInventoryItem('flare_gun', { default: 'Flare gun', /*ru: ''*/}, {
 	holdableType: [entities.flaregun.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -782,7 +782,7 @@ export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', /*r
 		sprite: sprites.cigar3,
 	}
 });
-export const invDuckTape = describeInventoryItem('duck_tape', { default: 'Duck Tape', /*ru: ''*/}, {
+export const invDuctTape = describeInventoryItem('duct_tape', { default: 'Duct tape', /*ru: ''*/}, {
 	holdableType: [entities.ducttape.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -838,7 +838,7 @@ export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal',
 		sprite: sprites.crystals_held,
 	}
 });
-export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: 'Crystal Lantern', /*ru: ''*/}, {
+export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: 'Crystal lantern', /*ru: ''*/}, {
 	holdableType: [entities.crystalLantern.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -894,7 +894,7 @@ export const invClipboard = describeInventoryItem('clipboard', { default: 'Clipb
 		sprite: sprites.clipboardheld,
 	}
 });
-export const invSyringeRed = describeInventoryItem('syringe_red', { default: 'Syringe Red', /*ru: ''*/}, {
+export const invSyringeRed = describeInventoryItem('syringe_red', { default: 'Syringe (red)', /*ru: ''*/}, {
 	holdableType: [entities.syringered.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -902,7 +902,7 @@ export const invSyringeRed = describeInventoryItem('syringe_red', { default: 'Sy
 		sprite: sprites.syringe_red,
 	}
 });
-export const invSyringeOrange = describeInventoryItem('syringe_orange', { default: 'Syringe Orange', /*ru: ''*/}, {
+export const invSyringeOrange = describeInventoryItem('syringe_orange', { default: 'Syringe (orange)', /*ru: ''*/}, {
 	holdableType: [entities.syringeorange.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -910,7 +910,7 @@ export const invSyringeOrange = describeInventoryItem('syringe_orange', { defaul
 		sprite: sprites.syringe_orange,
 	}
 });
-export const invSyringeBlue = describeInventoryItem('syringe_blue', { default: 'Syringe Blue', /*ru: ''*/}, {
+export const invSyringeBlue = describeInventoryItem('syringe_blue', { default: 'Syringe (blue)', /*ru: ''*/}, {
 	holdableType: [entities.syringeblue.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -918,7 +918,7 @@ export const invSyringeBlue = describeInventoryItem('syringe_blue', { default: '
 		sprite: sprites.syringe_blue,
 	}
 });
-export const invSyringeGreen = describeInventoryItem('syringe_green', { default: 'Syringe Green', /*ru: ''*/}, {
+export const invSyringeGreen = describeInventoryItem('syringe_green', { default: 'Syringe (green)', /*ru: ''*/}, {
 	holdableType: [entities.syringegreen.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -926,7 +926,7 @@ export const invSyringeGreen = describeInventoryItem('syringe_green', { default:
 		sprite: sprites.syringe_green,
 	}
 });
-export const invChemRed = describeInventoryItem('chem_red', { default: 'Chem red', /*ru: ''*/}, {
+export const invChemRed = describeInventoryItem('chem_red', { default: 'Chem (red)', /*ru: ''*/}, {
 	holdableType: [entities.chemlightRed.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -934,7 +934,7 @@ export const invChemRed = describeInventoryItem('chem_red', { default: 'Chem red
 		sprite: sprites.chemlight_red,
 	}
 });
-export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chem green', /*ru: ''*/}, {
+export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chemlight (green)', /*ru: ''*/}, {
 	holdableType: [entities.chemlightGreen.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -942,7 +942,7 @@ export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chem
 		sprite: sprites.chemlight_green,
 	}
 });
-export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Chem yellow', /*ru: ''*/}, {
+export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Chemlight (yellow)', /*ru: ''*/}, {
 	holdableType: [entities.chemlightYellow.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -950,7 +950,7 @@ export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Ch
 		sprite: sprites.chemlight_yellow,
 	}
 });
-export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chem blue', /*ru: ''*/}, {
+export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemlight (blue)', /*ru: ''*/}, {
 	holdableType: [entities.chemlightBlue.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -958,7 +958,7 @@ export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chem b
 		sprite: sprites.chemlight_blue,
 	}
 });
-export const invPotionRed = describeInventoryItem('potion_red', { default: 'Potion red', /*ru: ''*/}, {
+export const invPotionRed = describeInventoryItem('potion_red', { default: 'Potion (red)', /*ru: ''*/}, {
 	holdableType: [entities.potionred.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -966,7 +966,7 @@ export const invPotionRed = describeInventoryItem('potion_red', { default: 'Poti
 		sprite: sprites.potions_red,
 	}
 });
-export const invPotionPurple = describeInventoryItem('potion_purple', { default: 'Potion purple', /*ru: ''*/}, {
+export const invPotionPurple = describeInventoryItem('potion_purple', { default: 'Potion (purple)', /*ru: ''*/}, {
 	holdableType: [entities.potionpurple.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -974,7 +974,7 @@ export const invPotionPurple = describeInventoryItem('potion_purple', { default:
 		sprite: sprites.potions_purple,
 	}
 });
-export const invPotionMagenta = describeInventoryItem('potion_magenta', { default: 'Potion magenta', /*ru: ''*/}, {
+export const invPotionMagenta = describeInventoryItem('potion_magenta', { default: 'Potion (magenta)', /*ru: ''*/}, {
 	holdableType: [entities.potionmagenta.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -982,7 +982,7 @@ export const invPotionMagenta = describeInventoryItem('potion_magenta', { defaul
 		sprite: sprites.potions_magenta,
 	}
 });
-export const invPotionOrange = describeInventoryItem('potion_orange', { default: 'Potion orange', /*ru: ''*/}, {
+export const invPotionOrange = describeInventoryItem('potion_orange', { default: 'Potion (orange)', /*ru: ''*/}, {
 	holdableType: [entities.potionorange.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -990,7 +990,7 @@ export const invPotionOrange = describeInventoryItem('potion_orange', { default:
 		sprite: sprites.potions_orange,
 	}
 });
-export const invPotionGreen = describeInventoryItem('potion_green', { default: 'Potion green', /*ru: ''*/}, {
+export const invPotionGreen = describeInventoryItem('potion_green', { default: 'Potion (green)', /*ru: ''*/}, {
 	holdableType: [entities.potiongreen.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
