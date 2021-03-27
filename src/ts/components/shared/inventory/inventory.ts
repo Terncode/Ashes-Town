@@ -283,6 +283,7 @@ export class Inventory implements OnInit, OnDestroy {
 			if (!item || !item.quantity) {
 				if (index === this.drag.index) {
 					this.items[index] = this.drag.item;
+					this.change();
 				} else if (item) {
 					item.quantity += this.drag.item.quantity;
 					this.removeDrag();
