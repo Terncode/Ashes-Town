@@ -675,7 +675,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowBench(86.78125, 64.5));
 		add(entities.snowTower3(5.375, 10.42));
 		add(entities.snowTower4(4.4375, 10.42));
-		
+
 		add(entities.snowTower3(135.375, 65.2917));
 
 		add(entities.snowSaloon1(39.28125, 69.875));
@@ -1428,19 +1428,18 @@ export function createMainMap(world: World): ServerMap {
 		(code & 0b01) && add(entities.cliffDecalR(x, y + 1));
 		(code & 0b10) && add(entities.cliffDecalR(x, y + 2));
 	}
-	
 
 	function cliffWall1(x: number, y: number) {
 		add(entities.cliffWall1(x, y));
-		cliffDecals(x,y);
+		cliffDecals(x, y);
 	}
 	function cliffWall2(x: number, y: number) {
 		add(entities.cliffWall2(x, y));
-		cliffDecals(x,y);
+		cliffDecals(x, y);
 	}
 	function cliffWall3(x: number, y: number) {
 		add(entities.cliffWall3(x, y));
-		cliffDecals(x,y);
+		cliffDecals(x, y);
 	}
 	function cliffWall(x: number, y: number, h: number) {
 		cliffWall1(x, y);
@@ -1449,12 +1448,12 @@ export function createMainMap(world: World): ServerMap {
 		}
 		cliffWall3(x + h - 1, y);
 	}
-	function cliffVerLeft(x: number, y: number, h:number) {
+	function cliffVerLeft(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer1(x, y + i));
 			}
 	}
-	function cliffVerRight(x: number, y: number, h:number) {
+	function cliffVerRight(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer2(x, y + i));
 		}
@@ -1533,7 +1532,7 @@ export function createMainMap(world: World): ServerMap {
 	cliffWallDiagR(54, 9);
 	cliffWallDiagR(34, 37);
 	cliffWallDiagL(40, 36);
-	cliffWall(53, 35, 5)
+	cliffWall(53, 35, 5);
 	cliffWall(97, 28, 7);
 	cliffWall(105, 27, 6);
 	cliffWall(18, 7, 7);
@@ -2722,7 +2721,7 @@ export function createMainMap(world: World): ServerMap {
 	//add(entities.grave(156.2, 47));
 
 	grave(30, 155, false, world, map);
-	grave(31.5, 155,false,  world, map);
+	grave(31.5, 155, false,  world, map);
 	grave(33, 155, false, world, map);
 	grave(95.6, 82, false, world, map);
 	grave(156.2, 47, false, world, map);
@@ -3066,7 +3065,7 @@ const addCampfireHam = (x: number, y: number) => {
 
 	add(entities.crate2B(96.71875, 8.75));
 	add(entities.crate3ATall(96.71875, 8.75));
-	
+
 	add(entities.skeleton1(105.3125, 14.875));
 	add(entities.guardpost1(96.21875, 18.75));
 	add(entities.guardpost2(96.25, 16.125));
@@ -4689,7 +4688,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.mmRoofRight(156, 15.5));
 	add(entities.mmRoofRight(156, 33));
 
-	const mmWall = (x: number, y: number, type:number) => {
+	const mmWall = (x: number, y: number, type: number) => {
 		add(entities.mmShadow(x, y + 0.5));
 		if (type === 1) {
 			add(entities.mmWallMiddle1(x, y));
@@ -4698,24 +4697,23 @@ const addCampfireHam = (x: number, y: number) => {
 		} else {
 			add(entities.mmWallMiddle3(x, y));
 		}
-	}
+	};
 
 	const mmWallLeft = (x: number, y: number) => {
 		add(entities.mmWallLeft(x, y));
 		add(entities.mmShadowLeft(x, y + 0.5));
-	}
+	};
 
 	const mmWallRight = (x: number, y: number) => {
 		add(entities.mmWallRight(x, y));
 		add(entities.mmShadowRight(x, y + 0.5));
-	}
+	};
 
 	const mmDoorway = (x: number, y: number) => {
 		add(entities.mmWallDoorway(x, y));
 		add(entities.mmShadow(x, y + 0.5));
 		add(entities.mmShadow(x + 1, y + 0.5));
-	}
-
+	};
 
 	placeInRow(138, 15.5, 6, 1, entities.mmRoofMiddle, world, map);
 	placeInRow(147, 15.5, 9, 1, entities.mmRoofMiddle, world, map);
@@ -5256,7 +5254,7 @@ const addCampfireHam = (x: number, y: number) => {
 	add(entities.trigger15x1(147.125, 140));
 	add(entities.trigger4x4(72, 31.5));
 	add(entities.trigger1x4(76, 31.5));
-	add(entities.trigger3x2(38.875, 70.125));        
+	add(entities.trigger3x2(38.875, 70.125));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
@@ -5312,7 +5310,6 @@ const addCampfireHam = (x: number, y: number) => {
 			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
-
 
 
 	if (BETA) {

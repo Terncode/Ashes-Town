@@ -1216,7 +1216,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	fence1a(56.9375, 64.625);*/
 
 
-
 		const ch1 = 20;
 		const ch2 = 83;
 		const ch3 = 7;
@@ -2241,7 +2240,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(testNpc);
 
 
-
 	/*add(entities.mmRoofLeft(154, 160));
 	add(entities.mmRoofMiddle(154, 160));
 	add(entities.mmRoofMiddle(155, 160));
@@ -2278,7 +2276,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	add(entities.mmRoofMiddle(158, 167));
 	add(entities.mmRoofRight(159, 167));*/
-	
+
 	add(entities.table1(22, 63));
 	add(entities.table1long(24, 66));
 	add(entities.table1wide(28, 68));
