@@ -922,6 +922,12 @@ export class PonyTownGame implements Game {
 		}
 	}
 	joined() {
+		if (this.settings.browser.showTypingBubble === undefined) {
+			// disabling default on mobile because balloons  could cause performance decrease on mobile
+			this.settings.browser.showTypingBubble = !isMobile;
+			this.settings.saveBrowserSettings();
+		}
+
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
 		this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
