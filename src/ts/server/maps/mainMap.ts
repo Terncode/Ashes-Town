@@ -2193,10 +2193,10 @@ export function createMainMap(world: World): ServerMap {
 	add(plank()(110.63, 38.58));
 	add(shortPlank()(112.5625, 38.58));
 	add(entities.plankShadow(111.46, 38));
-	add(entities.pierLeg(111.46, 38));*/
+	add(entities.pierLeg(111.46, 38));
 
 	add(entities.collider3x05(110.15625, 36.5));
-	add(entities.collider3x05(110.03125, 39.042));
+	add(entities.collider3x05(110.03125, 39.042));*/
 
 	add(entities.pierMetal(6.0625, 77.209));
 
