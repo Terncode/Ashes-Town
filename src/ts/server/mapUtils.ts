@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags } from '../common/interfaces';
+import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { getEntityType, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -25,6 +25,9 @@ import { UpdateController } from './controllers';
 import { createTrade, openClientTrade } from './trade';
 import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
+import { DefinedLocalization } from '../common/localization';
+import { TradeDescription } from './tradeItems';
+
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -937,4 +940,30 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 			}
 		}
 	};
+}
+
+const lVendingMachine = DefinedLocalization.define({
+	default: 'Vending machine',
+});
+
+export function createVendingMachine(x: number, y: number, world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
+	const add = (entity: Entity) => world.addEntity(entity, map);
+
+	const vending = add(entities.vending1(x, y));
+	add(entities.vendingGlass(x, y));
+
+	let xOffsets = [0.21875, 0.46875, 0.71875];
+	if (items) {
+		for (let i = 0; i < items.length; i++) {
+			const xx = xOffsets[i % xOffsets.length];
+			add(items[i](x + xx, y));
+		}
+	}
+
+	if (tradeDescription) {
+		const traderMethods = createTrade(x, y);
+		traderMethods.updateTrades(tradeDescription, lVendingMachine);
+
+		vending.interact = (_, c) => openClientTrade(c, traderMethods.trader);
+	}
 }

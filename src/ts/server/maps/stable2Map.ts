@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -16,6 +16,7 @@ import { point, hasFlag } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { placeInRow, placeInColumn } from '../mapBuildings';
 import { MINUTE } from '../../common/constants';
+import { vendingMachineTradeItems } from '../tradeItems';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -855,17 +856,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(kuler(46.375, 17.625));
 	add(kuler(19, 10.625));
 
-	add(entities.vending1(50.21875, 22.125));
-	add(entities.vendingGlass(50.21875, 22.125));
-	add(entities.vendingCola(50.4375, 22.125));
-	add(entities.vendingCola(50.6875, 22.125));
-	add(entities.vendingEmpty1(50.9375, 22.125));
-	add(entities.vendingPink(50.4375, 22.125));
-	add(entities.vendingPink(50.6875, 22.125));
-	add(entities.vendingPink(50.9375, 22.125));
-	add(entities.vendingEmpty3(50.4375, 22.125));
-	add(entities.vendingLemon(50.6875, 22.125));
-	add(entities.vendingLemon(50.9375, 22.125));
+	createVendingMachine(50.21875, 22.125, world, map, [
+		entities.vendingCola,
+		entities.vendingCola,
+		entities.vendingEmpty1,
+		entities.vendingPink,
+		entities.vendingPink,
+		entities.vendingPink,
+		entities.vendingEmpty3,
+		entities.vendingLemon,
+		entities.vendingLemon,
+	], vendingMachineTradeItems);
 
 	if (BETA) {
 	add(entities.triggerHouseDoor(27.5, 10.625)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);

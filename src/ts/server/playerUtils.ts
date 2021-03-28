@@ -623,7 +623,13 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					}
 					break;
 				}
+				case InteractAction.GiveEdibles:
+				case InteractAction.GiveLantern:
+				case InteractAction.GiveFruits:
+				case InteractAction.GivePizza:
+				break;
 				default:
+
 					invalidEnum(target.interactAction);
 			}
 		}
@@ -1157,6 +1163,11 @@ export function drinkBeverage(client: IClient) {
 		case entities.sparklecola1.type:
 		case entities.drinkpink1.type:
 		case entities.drapis1.type:
+		case entities.lemonade2Inv.type:
+		case entities.lemonade1heldInv.type:
+		case entities.sparklecola1Inv.type:
+		case entities.drinkpink1Inv.type:
+		case entities.drapis1Inv.type:
 			decreasesDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.beermug2.type:

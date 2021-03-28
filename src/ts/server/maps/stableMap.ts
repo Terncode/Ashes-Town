@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 import { random } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti, createStableDoor } from '../mapUtils';
+import { addSpawnPointIndicators, pickConfetti, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
@@ -19,6 +19,7 @@ import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
 import { overmareDialogueFull, createRandomDialogue, overmareDialogueFullChristmas, overmareDialogueFullHalloween } from '../dialogues';
 import { MINUTE } from '../../common/constants';
+import { vendingMachineTradeItems } from '../tradeItems';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -351,18 +352,18 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	hvoid(27.875, 28.875, 6, false);
 	hvoid(41.125, 31.25, 18, false);
 
-	add(entities.vending1(27.25, 34.125));
-	add(entities.vendingGlass(27.25, 34.125));
+	createVendingMachine(27.25, 34.125, world, map, [
+		entities.vendingEmpty1,
+		entities.vendingEmpty1,
+		entities.vendingCola,
+		entities.vendingEmpty2,
+		entities.vendingEmpty2,
+		entities.vendingEmpty2,
+		entities.vendingLemon,
+		entities.vendingEmpty3,
+		entities.vendingLemon,
+	], vendingMachineTradeItems);
 
-	add(entities.vendingEmpty1(27.46875, 34.125));
-	add(entities.vendingEmpty1(27.71875, 34.125));
-	add(entities.vendingCola(27.96875, 34.125));
-	add(entities.vendingEmpty2(27.46875, 34.125));
-	add(entities.vendingEmpty2(27.71875, 34.125));
-	add(entities.vendingEmpty2(27.96875, 34.125));
-	add(entities.vendingLemon(27.46875, 34.125));
-	add(entities.vendingEmpty3(27.71875, 34.125));
-	add(entities.vendingLemon(27.96875, 34.125));
 
 	placeInRow(18.5, 34, 4, 3, entities.stableWallTop, world, map);
 	placeInRow(16.5, 43, 5, 3, entities.stableWallTop, world, map);

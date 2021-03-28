@@ -132,12 +132,20 @@ export const foodItemTrade: TradeDescription[] = [
 	// { id: inv.invPizza2.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
 ];
 
+export const vendingMachineTradeItems: TradeDescription[] = [
+	{ id: inv.invSparkleColaPurchasable.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invDrinkPink.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invLemonadePurchasable.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+];
+
 export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,
 	...rangedWeaponsTrade,
 	...explosiveWeapons,
 	...miscWeapons,
 	...foodItemTrade,
+
+	...vendingMachineTradeItems
 ];
 
 for (const tradeDescription of allTrades) {

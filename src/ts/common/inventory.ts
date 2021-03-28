@@ -1143,6 +1143,70 @@ export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { d
 		}
 	}
 });
+export const invSparkleColaPurchasable = describeInventoryItem('sparklecola1_purchasable', { default: 'Sparkle cola', /*ru: ''*/}, {
+	holdableType: [entities.sparklecola1Inv.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 64,
+	icon: {
+		sprite: sprites.drinks_sparklecola1,
+	}
+});
+export const invDrinkPinkPurchasable = describeInventoryItem('drinkpink1_purchasable', { default: 'Drink pink', /*ru: ''*/}, {
+	holdableType: [entities.drinkpink1Inv.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 64,
+	icon: {
+		sprite: sprites.drinks_pink1,
+	}
+});
+export const invLemonadePurchasable = describeInventoryItem('lemonade2_purchasable', { default: 'Lemonade', /*ru: ''*/}, {
+	holdableType: [entities.lemonade2Inv.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 64,
+	icon: {
+		sprite: sprites.drinks_lemonade2,
+	}
+});
+export const invDrapisPurchasable = describeInventoryItem('darpis_purchasable', { default: 'Darpis', /*ru: ''*/}, {
+	holdableType: [entities.drapis1Inv.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 64,
+	icon: {
+		sprite: sprites.drinks_beer1,
+	}
+});
+export const invSparkleCola = describeInventoryItem('sparklecola1', { default: 'Sparkle cola', /*ru: ''*/}, {
+	holdableType: [entities.sparklecola1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.drinks_sparklecola1,
+	}
+});
+export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Drink pink', /*ru: ''*/}, {
+	holdableType: [entities.drinkpink1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.drinks_pink1,
+	}
+});
+export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemonade', /*ru: ''*/}, {
+	holdableType: [entities.lemonade2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.drinks_lemonade2,
+	}
+});
+export const invDrapis = describeInventoryItem('darpis', { default: 'Darpis', /*ru: ''*/}, {
+	holdableType: [entities.drapis1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.drinks_beer1,
+	}
+});
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
