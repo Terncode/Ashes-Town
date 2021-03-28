@@ -35,7 +35,7 @@ import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
 import { createTrade, openClientTrade } from '../trade';
-import { allTrades } from '../tradeItems';
+import { allTrades, foodItemTrade } from '../tradeItems';
 import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 
@@ -637,9 +637,24 @@ const createCustomTrader = (x: number, y: number) => {
 	entities.forEach(e => add(e));
 };
 
+const createFoodTrader = (x: number, y: number) => {
+	const trader = createTrade(x, y);
+	const msg = 'Foods';
+
+	trader.updateTrades(foodItemTrade, msg);
+
+	const entities = createTradeNpc(x, y,
+		'The food dealer', 'IAjMxz3/AACyi1ZCMSWRkZG3rGhSOgAE/wR7AJUAIAAMxAm4AJ+AAYABqAA4IBggEE8LBEVCcAECKAiNAAMBhXCEAIAA',
+			client => openClientTrade(client, trader.trader));
+
+	entities.forEach(e => add(e));
+};
+
+
 createInventoryTrader(42, 29);
 createCustomTrader(45, 29);
 createToyTrader(48, 29);
+createFoodTrader(51, 29);
 
 // function donateCaps(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.caps) {

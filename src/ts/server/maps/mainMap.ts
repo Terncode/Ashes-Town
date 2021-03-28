@@ -35,7 +35,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscWeapons, foodItemTrade } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscWeapons } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -62,8 +62,7 @@ const updateTrade = () => {
 	const t1 = rangedWeaponsTrade.filter(e => e.id !== (trades[1] && trades[1].id));
 	const t2 = explosiveWeapons.filter(e => e.id !== (trades[2] && trades[2].id));
 	const t3 = miscWeapons.filter(e => e.id !== (trades[3] && trades[3].id));
-	const t4 = foodItemTrade.filter(e => e.id !== (trades[4] && trades[4].id));
-	const newTrades = [sample(t0)!, sample(t1)!, sample(t2)!, sample(t3)!, sample(t4)!];
+	const newTrades = [sample(t0)!, sample(t1)!, sample(t2)!, sample(t3)!];
 	traderRef.updateTrades(newTrades, traderMessage);
 };
 setInterval(() => {
