@@ -579,7 +579,6 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					}
 					break;
 				}
-				
 				case InteractAction.GiveAlcohol: {
 					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
@@ -623,13 +622,9 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					}
 					break;
 				}
-				case InteractAction.GiveEdibles:
-				case InteractAction.GiveLantern:
 				case InteractAction.GiveFruits:
-				case InteractAction.GivePizza:
 				break;
 				default:
-
 					invalidEnum(target.interactAction);
 			}
 		}

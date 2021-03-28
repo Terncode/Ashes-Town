@@ -1157,8 +1157,7 @@ export const box = doodad(n('box'), sprites.box_empty, 16, 26, 0,
 	...boxParts);
 
 export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveLantern));
+	...boxParts);
 
 export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 26, 0,
 	...boxParts,
@@ -1611,23 +1610,19 @@ export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sinkruined, 14
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -41, 29, 45, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-14, -41, 29, 45, 2));
 
 export const fridge1clean = doodad(n('fridge1clean'), sprites.fridge_mediumclean, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -41, 29, 45, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-14, -41, 29, 45, 2));
 
 export const fridge2 = doodad(n('fridge2'), sprites.fridge_hugeold, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-17, -50, 34, 54, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-17, -50, 34, 54, 2));
 
 export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-17, -50, 34, 54, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-17, -50, 34, 54, 2));
 
 export const kuler = doodad(n('kuler'), sprites.kuler, 11, 53, 0, mixColliderRect(-17, -12, 34, 16), mixInteract(-10, -53, 20, 54, 1));
 
@@ -3805,13 +3800,11 @@ export const stablecafestand3 = doodad(n('stable-cafestand3'), sprites.stands_ca
 
 export const cafestandglass1 = doodad(n('cafestandglass1'), sprites.glass_cafestandglass1, 5, 15, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-6, -12, 122, 24, 2),
-	mixInteractAction(InteractAction.GiveEdibles), mixOrder(1));
+	mixInteract(-6, -12, 122, 24, 2), mixOrder(1));
 
 export const cafestandglass2 = doodad(n('cafestandglass2'), sprites.glass_cafestandglass2, 1, 23, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-1, -22, 16, 48, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-1, -22, 16, 48, 2));
 
 export const stablemedicalstand1 = doodad(n('stable-medicalstand1'), sprites.stands_medicalstand1, 32, 33, 0,
 	mixColliders(
@@ -4285,8 +4278,7 @@ export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.food3_pizza3, 0, 
 export const pizzabox1 = doodad(n('pizzabox1'), sprites.food3_pizzabox1, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-15, -11, 31, 16, 2),
-	mixInteractAction(InteractAction.GivePizza));
+	mixInteract(-15, -11, 31, 16, 2));
 
 export const pizzabox2 = doodad(n('pizzabox2'), sprites.food3_pizzabox2, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
