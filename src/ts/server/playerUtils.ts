@@ -517,11 +517,11 @@ function filterTradeItems(type: number, name: string ) {
 	return true;
 }
 
-const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
-const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
-const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
+//const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
+//const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
+//const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
 const alcoholTypes = entities.alcohol.map(f => f.type).filter(e => filterTradeItems(e, 'alcoholTypes'));
-const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
+//const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -543,19 +543,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					switchTool(client, false);
 					break;
 				}
-				case InteractAction.GiveLantern: {
+				/*case InteractAction.GiveLantern: {
 					if (client.pony.options!.hold === entities.lanternOn.type) {
 						unholdItem(pony);
 					} else {
 						holdItem(pony, entities.lanternOn.type);
-					}
-					break;
-				}
-				case InteractAction.GiveSpoiledPizza: {
-					if (client.pony.options!.hold === entities.pizzaHeld3.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.pizzaHeld3.type);
 					}
 					break;
 				}
@@ -574,14 +566,23 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					holdItem(client.pony, ediblesTypes[index % ediblesTypes.length]);
 					break;
 				}
-				case InteractAction.GiveAlcohol: {
-					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
-					break;
-				}
 				case InteractAction.GivePizza: {
 					const index = pizzaTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, pizzaTypes[index % pizzaTypes.length]);
+					break;
+				}*/
+				case InteractAction.GiveSpoiledPizza: {
+					if (client.pony.options!.hold === entities.pizzaHeld3.type) {
+						unholdItem(pony);
+					} else {
+						holdItem(pony, entities.pizzaHeld3.type);
+					}
+					break;
+				}
+				
+				case InteractAction.GiveAlcohol: {
+					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {

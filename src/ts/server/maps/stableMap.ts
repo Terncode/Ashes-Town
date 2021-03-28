@@ -98,8 +98,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 
 	if (isChristmas || isNewYears) {
-		const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
-		setEntityName(boxOfXmas, 'Box of holiday weapons!');
+		//const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
+		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
 
 		add(entities.stablexmastree2(36.3125, 38.375));
 		add(entities.stablexmastreestump(36.34375, 38.25));

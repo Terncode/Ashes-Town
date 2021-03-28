@@ -1376,7 +1376,7 @@ export function createMainMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	const giveLantern = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
+	//const giveLantern = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
 
 	const isWinter = world.season === Season.Winter;
 	const isHalloween = world.holiday === Holiday.Halloween;
@@ -2052,7 +2052,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined (124, 93.5));
 	add(entities.benchtableBenchRuined2 (124, 90.75));
 	add(entities.skull2(125.375, 93.875));
-	add(entities.sparkleCola1Tall (125, 93)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
+	add(entities.sparkleCola1Tall (125, 93));
 	add(entities.bowl2Tall (123.21875, 93));
 
 	add(entities.benchtableTableRuined (154, 154));
@@ -2533,7 +2533,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOn(29.84, 105.04));
 	add(entities.lanternOn(24.34, 108.92));
 	add(entities.lanternOn(29.59, 109.92));
-	add(entities.boxLanterns(31.72, 134)).interact = giveLantern;
+	//add(entities.boxLanterns(31.72, 134)).interact = giveLantern;
 	add(entities.treeStump1(23.09, 145.67));
 	add(entities.treeStump2(30.78, 132.92));
 	add(entities.treeStump1(35.31, 143.04));
@@ -3495,7 +3495,7 @@ export function createMainMap(world: World): ServerMap {
 
 
 	// forest path
-	add(entities.boxLanterns(124.53, 112.67)).interact = giveLantern;
+	//add(entities.boxLanterns(124.53, 112.67)).interact = giveLantern;
 
 
 	addWoodenFence(132, 108, 6, false);
@@ -3651,7 +3651,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock3(118.06, 49.20));
 	add(entities.rock2(104.56, 47.65));
 
-	add(entities.boxLanterns(113.45, 95.16)).interact = giveLantern;
+	//add(entities.boxLanterns(113.45, 95.16)).interact = giveLantern;
 	add(entities.box(105.90, 88.81));
 	add(entities.lanternOn(125, 88.375));
 	add(entities.lanternOn(105.98, 89.17));
@@ -3698,8 +3698,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOn(66.75, 62));
 	add(entities.lanternOn(67.7, 62.8));
 	add(entities.lanternOn(69.5, 62.2));
-	add(entities.boxLanterns(67.6, 62.6)).interact = giveLantern;
-	add(entities.boxLanterns(66.5, 63.3)).interact = giveLantern;
+	//add(entities.boxLanterns(67.6, 62.6)).interact = giveLantern;
+	//add(entities.boxLanterns(66.5, 63.3)).interact = giveLantern;
 
 	add(entities.treeStump1(70, 62.5));
 

@@ -9,8 +9,8 @@ import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
-import { createBoxOfLanterns, createCoolDownGive } from '../controllerUtils';
-import { holdItem } from '../playerUtils';
+import { /*createBoxOfLanterns, */createCoolDownGive } from '../controllerUtils';
+//import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation } from '../entityUtils';
 import { animatedskeletonAnimation, ParticleRadiationAnimation } from '../../common/entities';
@@ -765,13 +765,13 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.box(32.03, 49.13));
 
-	add(createBoxOfLanterns(30.97, 49.63)).interact = (_, client) => {
+	/*add(createBoxOfLanterns(30.97, 49.63)).interact = (_, client) => {
 		if (client.pony.options!.hold === entities.crystalHeld.type) {
 			holdItem(client.pony, entities.crystalLantern.type);
 		} else {
 			holdItem(client.pony, entities.lanternOn.type);
 		}
-	};
+	};*/
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
@@ -807,7 +807,7 @@ export function createCaveMap(world: World): ServerMap {
 	};
 
 	// top rooms
-	add(createBoxOfLanterns(15.3125, 10.625));
+	//add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.vending2(17.4375, 10.375));
 	add(entities.vendingEmpty1(17.65625, 10.375));
 	add(entities.vendingEmpty1(17.90625, 10.375));
@@ -848,6 +848,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.mineCart(49, 40));
 	add(entities.crystalsCartPile(49, 40)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);
+	
 
 	add(entities.mineCart(31.5, 46));
 	add(entities.crystalsCartPile(31.5, 46)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);

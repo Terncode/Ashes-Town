@@ -447,7 +447,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.kitchencabinet1(13.40625, 4.09));
 	add(entities.kitchencabinet2(14.375, 4.09));
 	add(entities.bowl2Tall(13.4375, 4.25));
-	add(entities.knifeTall(4, 4.59)).interact = createCoolDownGive(entities.knife.type, MINUTE * 2);
+	add(entities.knifeTall(4, 4.59));
 
 	add(entities.table1metal(11.65625, 8.75));
 	add(entities.table1metal(12.5625, 8.75));
@@ -461,9 +461,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStable1(11.5, 4));
 
 	add(entities.metalshelf1(3.125, 12.625));
-	add(entities.lemonade2Tall2(3.28125, 12.625)).interact = createCoolDownGive(entities.lemonade2.type, MINUTE * 2);
+	add(entities.lemonade2Tall2(3.28125, 12.625));
 	add(entities.drapis1Tall2(3.25, 12.625));
-	add(entities.sparkleCola1Tall2(3.28125, 12.625)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
+	add(entities.sparkleCola1Tall2(3.28125, 12.625));
 	add(entities.evergrain1Tall2(3.25, 12.625));
 	add(entities.collider1x3nofly(3, 10));
 	add(entities.benchMetal(14.5, 11.125));
@@ -650,7 +650,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.extinguisher1wallmount(12.5, 10)).interact = extinguisherGive;
 	add(entities.extinguisher1wallmount(6.5, 10)).interact = extinguisherGive;
 	add(entities.extinguisher1wallmount(35.53125, 32)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmount(46.5, 22)).interact = extinguisherGive;
 	add(entities.extinguisher1wallmountGlass(6.5, 22));
 	add(entities.extinguisher1wallmountGlass(37.5625, 16));
 	add(entities.extinguisher1wallmountGlass(12.5, 10));
@@ -754,24 +753,24 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bowl1(5.125, 16.75));
 	add(entities.bowl2(15.625, 12.375));
 	add(entities.soup1(5.9375, 16.875));
-	add(entities.muffin1(12.34375, 16.25)).interact = createCoolDownGive(entities.muffin1.type, MINUTE * 2);
-	add(entities.muffin1(3.875, 12.2917)).interact = createCoolDownGive(entities.muffin1.type, MINUTE * 2);
+	add(entities.muffin1(12.34375, 16.25));
+	add(entities.muffin1(3.875, 12.2917));
 	add(entities.lemonade1(12.5, 16.042));
 	add(entities.bowl4(12.40625, 17.25));
 	add(entities.pie1(21.5, 11.666666666666666));
 	add(entities.salad1(22.46875, 11.1));
-	add(entities.banana(11.5, 16.625)).interact = createCoolDownGive(entities.banana.type, MINUTE * 2);
-	add(entities.chickenplate1(22.40625, 16.17)).interact = createCoolDownGive(entities.chicken1held.type, MINUTE * 2);
+	add(entities.banana(11.5, 16.625));
+	add(entities.chickenplate1(22.40625, 16.17));
 	add(entities.mug1(22.625, 11.67)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
 	add(entities.cookies1Tall(16.5, 11.292)).interact = createCoolDownGive(entities.cookie.type, MINUTE * 2);
-	add(entities.sparklecola1(5.34375, 16.25)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
-	add(entities.sparklecola1(5.625, 16.875)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
-	add(entities.sparklecola1(16.25, 11.46)).interact = createCoolDownGive(entities.sparklecola1.type, MINUTE * 2);
+	add(entities.sparklecola1(5.34375, 16.25));
+	add(entities.sparklecola1(5.625, 16.875));
+	add(entities.sparklecola1(16.25, 11.46));
 	add(entities.whiskey1(21.625, 12.042));
 	add(entities.bottle1(15.875, 11.875));
 	add(entities.bottle2(22.1875, 16.71));
-	add(entities.apple(22.21875, 11.042)).interact = createCoolDownGive(entities.apple.type, MINUTE * 2);
-	add(entities.orange(21.6875, 17.25)).interact = createCoolDownGive(entities.orange.type, MINUTE * 2);
+	add(entities.apple(22.21875, 11.042));
+	add(entities.orange(21.6875, 17.25));
 	add(entities.croissant1Tall(10.375, 12.459));
 	add(entities.croissant1(21.53125, 16.71));
 	add(entities.whiskey1(43.5, 46.75));

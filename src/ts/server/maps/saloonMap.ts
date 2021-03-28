@@ -12,7 +12,7 @@ import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 import { placeInRow } from '../mapBuildings';
-import { setEntityName } from '../entityUtils';
+//import { setEntityName } from '../entityUtils';
 import { MINUTE } from '../../common/constants';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
@@ -42,8 +42,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isChristmas || isNewYears) {
-		const boxOfXmas = add(entities.crateXmasWeapons(4.8125, 9.25));
-		setEntityName(boxOfXmas, 'Box of holiday weapons!');
+		//const boxOfXmas = add(entities.crateXmasWeapons(4.8125, 9.25));
+		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
 
 
 		add(entities.stablexmastree2(15.9375, 15.875));
