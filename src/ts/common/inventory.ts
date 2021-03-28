@@ -1067,7 +1067,7 @@ export const invVodkaPurchasable = describeInventoryItem('vodka_purchasable', { 
 export const invEvergrainPurchasable = describeInventoryItem('evergrain_purchasable', { default: 'Evergrain', /*ru: ''*/}, {
 	holdableType: [entities.evergrain1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks2_everclear,
 	}
