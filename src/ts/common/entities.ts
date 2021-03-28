@@ -1157,12 +1157,12 @@ export const box = doodad(n('box'), sprites.box_empty, 16, 26, 0,
 	...boxParts);
 
 export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 24, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveLantern));
+	...boxParts/*,
+	mixInteractAction(InteractAction.GiveLantern)*/);
 
 export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 26, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveFruits));
+	...boxParts/*,
+	mixInteractAction(InteractAction.GiveFruits)*/);
 
 const toolboxParts = [
 	mixColliderRect(-15, -10, 30, 10),
@@ -1611,23 +1611,23 @@ export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sinkruined, 14
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -41, 29, 45, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-14, -41, 29, 45, 2)/*,
+	mixInteractAction(InteractAction.GiveEdibles)*/);
 
 export const fridge1clean = doodad(n('fridge1clean'), sprites.fridge_mediumclean, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, -41, 29, 45, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-14, -41, 29, 45, 2)/*,
+	mixInteractAction(InteractAction.GiveEdibles)*/);
 
 export const fridge2 = doodad(n('fridge2'), sprites.fridge_hugeold, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-17, -50, 34, 54, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-17, -50, 34, 54, 2)/*,
+	mixInteractAction(InteractAction.GiveEdibles)*/);
 
 export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 18, 61, 0, mixColliderRect(-21, -8, 42, 14),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-17, -50, 34, 54, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-17, -50, 34, 54, 2)/*,
+	mixInteractAction(InteractAction.GiveEdibles)*/);
 
 export const kuler = doodad(n('kuler'), sprites.kuler, 11, 53, 0, mixColliderRect(-17, -12, 34, 16), mixInteract(-10, -53, 20, 54, 1));
 
@@ -2526,11 +2526,11 @@ export const vending = doodad(n('vending'), sprites.vending_2, 14, 63, 0,
 	...vendingParts);
 
 export const vendingSparkle = doodad(n('vending-sparkle'), sprites.vending_1, 14, 63, 0,
-	...vendingParts,
-	mixInteractAction(InteractAction.GiveBottle));
+	...vendingParts/*,
+	mixInteractAction(InteractAction.GiveBottle)*/);
 
 export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2), mixInteractAction(InteractAction.GiveBottle));
+	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2)/*, mixInteractAction(InteractAction.GiveBottle)*/);
 
 export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
 	mixColliderRect(-9, -2, 69, 27));
@@ -3797,12 +3797,12 @@ export const stablecafestand3 = doodad(n('stable-cafestand3'), sprites.stands_ca
 export const cafestandglass1 = doodad(n('cafestandglass1'), sprites.glass_cafestandglass1, 5, 15, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-6, -12, 122, 24, 2),
-	mixInteractAction(InteractAction.GiveEdibles), mixOrder(1));
+	/*mixInteractAction(InteractAction.GiveEdibles),*/ mixOrder(1));
 
 export const cafestandglass2 = doodad(n('cafestandglass2'), sprites.glass_cafestandglass2, 1, 23, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-1, -22, 16, 48, 2),
-	mixInteractAction(InteractAction.GiveEdibles));
+	mixInteract(-1, -22, 16, 48, 2)/*,
+	mixInteractAction(InteractAction.GiveEdibles)*/);
 
 export const stablemedicalstand1 = doodad(n('stable-medicalstand1'), sprites.stands_medicalstand1, 32, 33, 0,
 	mixColliders(
@@ -4276,8 +4276,8 @@ export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.food3_pizza3, 0, 
 export const pizzabox1 = doodad(n('pizzabox1'), sprites.food3_pizzabox1, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-15, -11, 31, 16, 2),
-	mixInteractAction(InteractAction.GivePizza));
+	mixInteract(-15, -11, 31, 16, 2)/*,
+	mixInteractAction(InteractAction.GivePizza)*/);
 
 export const pizzabox2 = doodad(n('pizzabox2'), sprites.food3_pizzabox2, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
@@ -5501,8 +5501,8 @@ export const cavemushrooms3 = doodad(n('cavemushrooms3'),
 //export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
 export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(1),
 	mixColliders(
-		collider(-42, 2, 90, 7, true),
-		collider(-42, -54, 90, 7, true),
+		collider(-42, -1, 90, 6, true),
+		collider(-42, -60, 90, 6, true),
 		collider(-42, -44, 22, 40, true),
 	));
 //export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
@@ -7506,6 +7506,15 @@ export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gun
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
 export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
+
+export const thingy1 = doodad(n('thingy1'), sprites.misc7_thing1, 9, 67, 0);
+export const thingy2 = doodad(n('thingy2'), sprites.misc7_thing2, 9, 67, 0);
+export const thingy3 = doodad(n('thingy3'), sprites.misc7_thing3, 9, 68, 0);
+export const thingy4 = doodad(n('thingy4'), sprites.misc7_thing4, 9, 68, 0);
+export const thingy5 = doodad(n('thingy5'), sprites.misc7_thing5, 9, 67, 0);
+
+export const batha1 = doodad(n('batha1'), sprites.misc3_bath, 9, 67, 0);
+export const batha2 = doodad(n('batha2'), sprites.misc3_bathruined, 9, 67, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
