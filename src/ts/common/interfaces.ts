@@ -565,14 +565,16 @@ export interface Walkable {
 export const enum InteractAction {
 	None,
 	Toolbox,
-	GiveLantern,
+	//GiveLantern,
 	GiveSpoiledPizza,
 	GiveFruits,
+	//GiveBottle,
+
 	GiveCookie1,
 	GiveCookie2,
-	GiveEdibles,
+	//GiveEdibles,
 	GiveAlcohol,
-	GivePizza,
+	//GivePizza,
 	GiveMedkit1,
 	GiveMedkit2,
 }
