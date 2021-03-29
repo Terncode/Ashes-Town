@@ -1024,7 +1024,7 @@ export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-al
 		sprite: sprites.candy1,
 	}
 });
-export const invWaterPurchasable = describeInventoryItem('water_purchasable', { default: 'Water', /*ru: ''*/}, {
+export const invWater = describeInventoryItem('water', { default: 'Water', /*ru: ''*/}, {
 	holdableType: [entities.waterInv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1032,7 +1032,7 @@ export const invWaterPurchasable = describeInventoryItem('water_purchasable', { 
 		sprite: sprites.drinks2_water,
 	}
 });
-export const invBeerPurchasable = describeInventoryItem('beer_purchasable', { default: 'Beer', /*ru: ''*/}, {
+export const invBeer = describeInventoryItem('beer', { default: 'Beer', /*ru: ''*/}, {
 	holdableType: [entities.bottle1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1040,7 +1040,7 @@ export const invBeerPurchasable = describeInventoryItem('beer_purchasable', { de
 		sprite: sprites.drinks_green1,
 	}
 });
-export const invBeer2Purchasable = describeInventoryItem('beer2_purchasable', { default: 'Beer', /*ru: ''*/}, {
+export const invBeer2 = describeInventoryItem('beer2', { default: 'Beer', /*ru: ''*/}, {
 	holdableType: [entities.bottle2Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1048,7 +1048,7 @@ export const invBeer2Purchasable = describeInventoryItem('beer2_purchasable', { 
 		sprite: sprites.drinks_brown1,
 	}
 });
-export const invWhiskeyPurchasable = describeInventoryItem('whiskey_purchasable', { default: 'Whiskey', /*ru: ''*/}, {
+export const invWhiskey = describeInventoryItem('whiskey', { default: 'Whiskey', /*ru: ''*/}, {
 	holdableType: [entities.whiskey1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1056,7 +1056,7 @@ export const invWhiskeyPurchasable = describeInventoryItem('whiskey_purchasable'
 		sprite: sprites.drinks_whiskey1,
 	}
 });
-export const invVodkaPurchasable = describeInventoryItem('vodka_purchasable', { default: 'Vodka', /*ru: ''*/}, {
+export const invVodka = describeInventoryItem('vodka', { default: 'Vodka', /*ru: ''*/}, {
 	holdableType: [entities.vodka1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1064,7 +1064,7 @@ export const invVodkaPurchasable = describeInventoryItem('vodka_purchasable', { 
 		sprite: sprites.drinks_vodka1,
 	}
 });
-export const invEvergrainPurchasable = describeInventoryItem('evergrain_purchasable', { default: 'Evergrain', /*ru: ''*/}, {
+export const invEvergrain = describeInventoryItem('evergrain', { default: 'Evergrain', /*ru: ''*/}, {
 	holdableType: [entities.evergrain1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1143,7 +1143,7 @@ export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { d
 		}
 	}
 });
-export const invSparkleColaPurchasable = describeInventoryItem('sparklecola1_purchasable', { default: 'Sparkle cola', /*ru: ''*/}, {
+export const invSparkleCola = describeInventoryItem('sparklecola1', { default: 'Sparkle cola', /*ru: ''*/}, {
 	holdableType: [entities.sparklecola1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1151,7 +1151,7 @@ export const invSparkleColaPurchasable = describeInventoryItem('sparklecola1_pur
 		sprite: sprites.drinks_sparklecola1,
 	}
 });
-export const invDrinkPinkPurchasable = describeInventoryItem('drinkpink1_purchasable', { default: 'Drink pink', /*ru: ''*/}, {
+export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Drink pink', /*ru: ''*/}, {
 	holdableType: [entities.drinkpink1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1159,7 +1159,7 @@ export const invDrinkPinkPurchasable = describeInventoryItem('drinkpink1_purchas
 		sprite: sprites.drinks_pink1,
 	}
 });
-export const invLemonadePurchasable = describeInventoryItem('lemonade2_purchasable', { default: 'Lemonade', /*ru: ''*/}, {
+export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemonade', /*ru: ''*/}, {
 	holdableType: [entities.lemonade2Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1167,42 +1167,10 @@ export const invLemonadePurchasable = describeInventoryItem('lemonade2_purchasab
 		sprite: sprites.drinks_lemonade2,
 	}
 });
-export const invDrapisPurchasable = describeInventoryItem('darpis_purchasable', { default: 'Darpis', /*ru: ''*/}, {
+export const invDrapis = describeInventoryItem('darpis', { default: 'Darpis', /*ru: ''*/}, {
 	holdableType: [entities.drapis1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
-	icon: {
-		sprite: sprites.drinks_beer1,
-	}
-});
-export const invSparkleCola = describeInventoryItem('sparklecola1', { default: 'Sparkle cola', /*ru: ''*/}, {
-	holdableType: [entities.sparklecola1.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.drinks_sparklecola1,
-	}
-});
-export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Drink pink', /*ru: ''*/}, {
-	holdableType: [entities.drinkpink1.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.drinks_pink1,
-	}
-});
-export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemonade', /*ru: ''*/}, {
-	holdableType: [entities.lemonade2.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.drinks_lemonade2,
-	}
-});
-export const invDrapis = describeInventoryItem('darpis', { default: 'Darpis', /*ru: ''*/}, {
-	holdableType: [entities.drapis1.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
 	icon: {
 		sprite: sprites.drinks_beer1,
 	}

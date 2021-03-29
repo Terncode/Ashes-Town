@@ -130,9 +130,9 @@ export const foodItemTrade: TradeDescription[] = [
 ];
 
 export const vendingMachineTradeItems: TradeDescription[] = [
-	{ id: inv.invSparkleColaPurchasable.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invSparkleCola.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 	{ id: inv.invDrinkPink.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
-	{ id: inv.invLemonadePurchasable.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invLemonade.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 ];
 
 export const fixPriceTradeItems: TradeDescription[] = [
