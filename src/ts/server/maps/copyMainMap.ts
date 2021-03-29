@@ -15,7 +15,7 @@ import {
 } from '../mapBuildings';
 import {
 	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
-	boopLight, createBoxOfLanterns, giveBypassTrade, give
+	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
@@ -1240,7 +1240,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 
-	add(createBoxOfLanterns(79.84, 29.00));
+	//add(createBoxOfLanterns(79.84, 29.00));
 
 	add(entities.tree5Stump(78.53, 30.04));
 

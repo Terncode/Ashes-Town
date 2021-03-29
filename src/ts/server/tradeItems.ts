@@ -76,7 +76,6 @@ export const miscWeapons: TradeDescription[] = [
 	// { id: inv.invDuctTape.id,       sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invBlowtorch.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invRose.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
-	// { id: inv.invLetter.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invRope.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invLantern.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invCrystal.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
@@ -136,6 +135,12 @@ export const vendingMachineTradeItems: TradeDescription[] = [
 	{ id: inv.invLemonadePurchasable.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 ];
 
+export const fixPriceTradeItems: TradeDescription[] = [
+	{ id: inv.invLantern.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 3 } },
+];
+
+export const lanternTradeItem = fixPriceTradeItems[0];
+
 export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,
 	...rangedWeaponsTrade,
@@ -143,7 +148,8 @@ export const allTrades: TradeDescription[] = [
 	...miscWeapons,
 	...foodItemTrade,
 
-	...vendingMachineTradeItems
+	...vendingMachineTradeItems,
+	...fixPriceTradeItems
 ];
 
 for (const tradeDescription of allTrades) {

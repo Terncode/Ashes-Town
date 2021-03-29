@@ -10,7 +10,6 @@ import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
-import { MINUTE } from '../common/constants';
 
 function checkIfTrade(type: number) {
 	const trade = getTradeEntity(type);
@@ -80,12 +79,12 @@ export function giveBypassTrade(type: number, message?: string) {
 	};
 }
 
-export function createBoxOfLanterns(x: number, y: number) {
-	const boxOfLanterns = entities.boxLanterns(x, y) as ServerEntity;
-	boxOfLanterns.interact = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
-	setEntityName(boxOfLanterns, 'Box of lanterns');
-	return boxOfLanterns;
-}
+// export function createBoxOfLanterns(x: number, y: number) {
+// 	const boxOfLanterns = entities.boxLanterns(x, y) as ServerEntity;
+// 	boxOfLanterns.interact = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
+// 	setEntityName(boxOfLanterns, 'Box of lanterns');
+// 	return boxOfLanterns;
+// }
 
 export function createSign(x: number, y: number, name: string, interact: Interact, create = entities.sign) {
 	const entity = create(x, y) as ServerEntity;
