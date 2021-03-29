@@ -166,7 +166,7 @@ export function getItemFromHoldable(entityType: CreateEntityMethod['type']): Cre
 export const invApple = describeInventoryItem('apple', { default: 'Apple', /*ru: '' */}, {
 	holdableType: [entities.apple.type, entities.apple2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.apple_1,
 	}
@@ -191,7 +191,7 @@ export const invOrange = describeInventoryItem('orange', { default: 'Orange', /*
 export const invBanana = describeInventoryItem('banana', { default: 'Banana', /*ru: ''*/}, {
 	holdableType: [entities.banana.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.banana,
 	}
