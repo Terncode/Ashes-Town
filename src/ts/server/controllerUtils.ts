@@ -29,11 +29,16 @@ export function give(type: number, message?: string) {
 	return giveBypassTrade(type, message);
 }
 
+const coolDownCache = new Map<number, (serverEntity: ServerEntity, client: IClient) => void>();
 export function createCoolDownGive(type: number, coolDown: number, message?: string) {
+	const fn = coolDownCache.get(type);
+	if (fn)
+		return fn;
+
 	const users = new SelfCleaningStringSet(coolDown);
 	checkIfTrade(type);
 
-	return (e: ServerEntity, client: IClient) => {
+	const method = (e: ServerEntity, client: IClient) => {
 		if (client.pony.options && client.pony.options.hold === type) {
 			unholdItem(client.pony);
 			users.delete(client.accountId);
@@ -57,6 +62,9 @@ export function createCoolDownGive(type: number, coolDown: number, message?: str
 			holdItem(client.pony, type);
 		}
 	};
+
+	coolDownCache.set(type, method);
+	return method;
 }
 
 export function giveBypassTrade(type: number, message?: string) {
