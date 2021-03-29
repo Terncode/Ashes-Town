@@ -425,7 +425,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			this.chatType = ChatType.OutOfCharacter;
 			this.open();
 		}
-		this.chatTypeTyping = chatTypeToTyping(this.chatType);
+		this.chatTypeTyping = chatTypeToTyping(this.chatType, this.game);
 	}
 	private currentTypeClass = '';
 	private currentTypePrefix = '';
@@ -467,7 +467,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const padding = 35 + 13 + Math.ceil(width);
 			(this.inputElement.nativeElement as HTMLElement).style.paddingLeft = `${padding}px`;
 		}
-		this.chatTypeTyping = chatTypeToTyping(this.chatType);
+		this.chatTypeTyping = chatTypeToTyping(this.chatType, this.game);
 	}
 }
 
@@ -521,7 +521,7 @@ function isValidChatType(type: ChatType, game: PonyTownGame) {
 	}
 }
 
-function chatTypeToTyping(type: ChatType): ChatType {
+function chatTypeToTyping(type: ChatType, game: PonyTownGame): ChatType {
 	switch (type) {
 		case ChatType.Think:
 			return ChatType.StartTypingThink;
@@ -533,7 +533,19 @@ function chatTypeToTyping(type: ChatType): ChatType {
 			return ChatType.StartTypingParty;
 		case ChatType.PartyThink:
 			return ChatType.StartTypingPartyThinking;
-		case ChatType.Supporter:
+		case ChatType.Supporter: {
+			switch (game.model.supporter) {
+				case 1:
+					return ChatType.StartTypingSupporter1;
+				case 2:
+					return ChatType.StartTypingSupporter2;
+				case 3:
+					return ChatType.StartTypingSupporter3;
+				default:
+					break;
+			}
+			return ChatType.StartTyping;
+		}
 		case ChatType.Supporter1:
 			return ChatType.StartTypingSupporter1;
 		case ChatType.Supporter2:
