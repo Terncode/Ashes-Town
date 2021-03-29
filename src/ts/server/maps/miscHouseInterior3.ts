@@ -15,7 +15,6 @@ import { LightController, UpdateController } from '../controllers';
 //import { holdItem, unholdItem } from '../playerUtils';
 import { random } from 'lodash';
 import { hasFlag } from '../../common/utils';
-import { MINUTE } from '../../common/constants';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouseinterior3.json'), 'utf8'));
 
@@ -146,7 +145,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.oven(10.6875, 5.25));
 	add(entities.kitchensink1(11.65625, 5.25));
 	add(entities.kitchencabinet2(12.59375, 5.25));
-	add(entities.pan2(11.063, 5.375)).interact = createCoolDownGive(entities.pan2.type, MINUTE * 2);
+	add(entities.pan2(11.063, 5.375)).interact = createCoolDownGive(entities.pan2.type);
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 

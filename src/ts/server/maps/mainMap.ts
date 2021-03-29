@@ -1241,7 +1241,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(103.3, 150));
 
 	if (isEaster) {
-		const giveBasket = createCoolDownGive(entities.basket.type, MINUTE * 2);
+		const giveBasket = createCoolDownGive(entities.basket.type);
 
 		// spot 1
 		add(entities.basketBin(73, 74)).interact = giveBasket;
@@ -2459,9 +2459,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bed2Right(122.22, 148.17));
 	add(entities.table1(119.13, 147.042));
 	add(entities.table1(120, 147.042));
-	add(entities.syringered(120, 147.13)).interact = createCoolDownGive(entities.syringered.type, MINUTE * 2);
-	add(entities.potiongreen(118.97, 147.29)).interact = createCoolDownGive(entities.potiongreen.type, MINUTE * 2);
-	add(entities.potionmagenta(119.34, 147.084)).interact = createCoolDownGive(entities.potionmagenta.type, MINUTE * 2);
+	add(entities.syringered(120, 147.13)).interact = createCoolDownGive(entities.syringered.type);
+	add(entities.potiongreen(118.97, 147.29)).interact = createCoolDownGive(entities.potiongreen.type);
+	add(entities.potionmagenta(119.34, 147.084)).interact = createCoolDownGive(entities.potionmagenta.type);
 	add(entities.ivstand2(122.91, 148.04));
 
 
@@ -4619,7 +4619,7 @@ export function createMainMap(world: World): ServerMap {
 	cargo(96.21875, 142.25, true, 1, false, 2, world, map);
 	add(entities.bed2Up(95.65625, 139.25));
 	add(entities.crate2A(96.71875, 139.75));
-	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
+	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type);
 	house6(96.21875, 143.34, world, map);
 	house5(82.5, 154.375, world, map);
 	add(entities.lanternOn(91.125, 143.5));

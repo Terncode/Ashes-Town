@@ -13,7 +13,6 @@ import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 import { placeInRow } from '../mapBuildings';
 //import { setEntityName } from '../entityUtils';
-import { MINUTE } from '../../common/constants';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
@@ -212,8 +211,8 @@ export function createSaloonMap(world: World): ServerMap {
 	const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
 //	add(entities.terminalOn (29.5, 43.09));
-	add(entities.poolcue (25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type, MINUTE * 2);
-	add(entities.poolcueheld (16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type, MINUTE * 2);
+	add(entities.poolcue (25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
+	add(entities.poolcueheld (16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type);
 
 	const topWall = 4;
 	const wallController = new WallController(world, map);

@@ -847,11 +847,11 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.mineRailsSW(18.5, 42));
 
 	add(entities.mineCart(49, 40));
-	add(entities.crystalsCartPile(49, 40)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);
+	add(entities.crystalsCartPile(49, 40)).interact = createCoolDownGive(entities.crystalHeld.type);
 	
 
 	add(entities.mineCart(31.5, 46));
-	add(entities.crystalsCartPile(31.5, 46)).interact = createCoolDownGive(entities.crystalHeld.type, MINUTE * 2);
+	add(entities.crystalsCartPile(31.5, 46)).interact = createCoolDownGive(entities.crystalHeld.type);
 
 	add(entities.mineRailsEndRight(50.5, 40.5));
 	railsH(38, 40, 9);
@@ -878,7 +878,7 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.mineRailsSWE(27.5, 46));
 	//railsV(27, 55, 9);
 
-	add(entities.ropeRack(31, 25.17)).interact = createCoolDownGive(entities.rope.type, MINUTE * 2);
+	add(entities.ropeRack(31, 25.17)).interact = createCoolDownGive(entities.rope.type);
 
 	add(entities.lanternOnTable(37.375, 24.96));
 	add(entities.lanternOn(22.50, 38.33));
@@ -1099,7 +1099,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.table3(37, 32.75));
 	add(entities.table3(38.9375, 32.75));
 
-	add(entities.ropeRack(34.31, 39.91)).interact = createCoolDownGive(entities.rope.type, MINUTE * 2);
+	add(entities.ropeRack(34.31, 39.91)).interact = createCoolDownGive(entities.rope.type);
 	add(entities.crate1A(34.22, 43.38));
 	add(entities.crateCover2(34.22, 43.38));
 	add(entities.crate1A(33.91, 44.50));

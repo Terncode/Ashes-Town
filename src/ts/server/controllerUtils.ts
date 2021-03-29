@@ -10,6 +10,7 @@ import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { FREE_ITEMS_COOLDOWN } from '../common/constants';
 
 function checkIfTrade(type: number) {
 	const trade = getTradeEntity(type);
@@ -29,12 +30,12 @@ export function give(type: number, message?: string) {
 }
 
 const coolDownCache = new Map<number, (serverEntity: ServerEntity, client: IClient) => void>();
-export function createCoolDownGive(type: number, coolDown: number, message?: string) {
+export function createCoolDownGive(type: number, message?: string) {
 	const fn = coolDownCache.get(type);
 	if (fn)
 		return fn;
 
-	const users = new SelfCleaningStringSet(coolDown);
+	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
 	checkIfTrade(type);
 
 	const method = (e: ServerEntity, client: IClient) => {

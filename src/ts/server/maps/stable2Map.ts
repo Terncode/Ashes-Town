@@ -15,7 +15,6 @@ import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { placeInRow, placeInColumn } from '../mapBuildings';
-import { MINUTE } from '../../common/constants';
 import { vendingMachineTradeItems } from '../tradeItems';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
@@ -415,13 +414,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.collider1x3nofly(11.125, 9.84));
 
 	//kitchen
-	add(entities.mug1tall(13.21875, 9.21)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.mug1tall(13.34375, 9.375)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.mug1tall(13.75, 9.46)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.mug1tall(13.53125, 9.55)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.mug1tall(13.25, 9.71)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.mug1tall(13.65625, 9.8)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.teapot1tall(13.65625, 9.09)).interact = createCoolDownGive(entities.teapot1held.type, MINUTE * 2);
+	add(entities.mug1tall(13.21875, 9.21)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall(13.34375, 9.375)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall(13.75, 9.46)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall(13.53125, 9.55)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall(13.25, 9.71)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall(13.65625, 9.8)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.teapot1tall(13.65625, 9.09)).interact = createCoolDownGive(entities.teapot1held.type);
 
 	add(entities.radio1Tall(8.75, 4.25));
 
@@ -440,9 +439,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.oven(11.40625, 4.09));
 	add(entities.oven(12.40625, 4.09));
 	add(entities.ovenside(9.6875, 4.2));
-	add(entities.pan1(10.03125, 4.125)).interact = createCoolDownGive(entities.pan2.type, MINUTE * 2);
-	add(entities.pan1(12.5625, 4.17)).interact = createCoolDownGive(entities.pan2.type, MINUTE * 2);
-	add(entities.pan2(11.25, 4.542)).interact = createCoolDownGive(entities.pan2.type, MINUTE * 2);
+	add(entities.pan1(10.03125, 4.125)).interact = createCoolDownGive(entities.pan2.type);
+	add(entities.pan1(12.5625, 4.17)).interact = createCoolDownGive(entities.pan2.type);
+	add(entities.pan2(11.25, 4.542)).interact = createCoolDownGive(entities.pan2.type);
 	add(entities.benchMetal(14.5, 5.375));
 
 	add(entities.kitchencabinet1(13.40625, 4.09));
@@ -455,8 +454,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(13.46875, 8.75));
 	add(entities.table1metal(14.375, 8.75));
 
-	add(entities.teapot1tall(9.03125, 4.375)).interact = createCoolDownGive(entities.teapot1held.type, MINUTE * 2);
-	add(entities.mug1tall(8.6875, 4.5)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
+	add(entities.teapot1tall(9.03125, 4.375)).interact = createCoolDownGive(entities.teapot1held.type);
+	add(entities.mug1tall(8.6875, 4.5)).interact = createCoolDownGive(entities.mug1.type);
 
 	add(entities.neonStable1(6.5, 4));
 	add(entities.neonStable1(11.5, 4));
@@ -571,7 +570,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(41.5625, 12));
 	add(entities.stableWallMiddleCenterBottomNoColliderSecurity(43.90625, 12));
 
-	add(entities.wallsweapons2(48.59375, 10)).interact = createCoolDownGive(entities.baton.type, MINUTE * 2);
+	add(entities.wallsweapons2(48.59375, 10)).interact = createCoolDownGive(entities.baton.type);
 	add(entities.mane6shelf(42.65625, 16.042));
 	add(entities.radio1Tall(41.3125, 16.125));
 	add(entities.posterWoodenboardTallSecurity(42.9375, 16.042));
@@ -645,7 +644,7 @@ export function createStable2Map(world: World): ServerMap {
 
 
 	//extinguishers
-	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type, MINUTE * 2);
+	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(6.5, 22)).interact = extinguisherGive;
 	add(entities.extinguisher1wallmount(37.5625, 16)).interact = extinguisherGive;
 	add(entities.extinguisher1wallmount(12.5, 10)).interact = extinguisherGive;
@@ -708,8 +707,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWorkbench(31.125, 11));
 
 	add(entities.stellar1metal(35.625, 10.625));
-	add(entities.ducttapeTall1 (35.25, 10.625)).interact = createCoolDownGive(entities.ducttape.type, MINUTE * 2);
-	add(entities.blowtorchTall (35.875, 10.75)).interact = createCoolDownGive(entities.blowtorch.type, MINUTE * 2);
+	add(entities.ducttapeTall1 (35.25, 10.625)).interact = createCoolDownGive(entities.ducttape.type);
+	add(entities.blowtorchTall (35.875, 10.75)).interact = createCoolDownGive(entities.blowtorch.type);
 	add(entities.bucketwater (32.5625, 10.5));
 	add(entities.broomstanding (32.28125, 10.125));
 	//cages
@@ -762,8 +761,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.salad1(22.46875, 11.1));
 	add(entities.banana(11.5, 16.625));
 	add(entities.chickenplate1(22.40625, 16.17));
-	add(entities.mug1(22.625, 11.67)).interact = createCoolDownGive(entities.mug1.type, MINUTE * 2);
-	add(entities.cookies1Tall(16.5, 11.292)).interact = createCoolDownGive(entities.cookie.type, MINUTE * 2);
+	add(entities.mug1(22.625, 11.67)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.cookies1Tall(16.5, 11.292)).interact = createCoolDownGive(entities.cookie.type);
 	add(entities.sparklecola1(5.34375, 16.25));
 	add(entities.sparklecola1(5.625, 16.875));
 	add(entities.sparklecola1(16.25, 11.46));

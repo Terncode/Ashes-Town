@@ -81,6 +81,8 @@ export const INVENTORY_SIZE = 12;
 export const INV_DEFAULT_STACK = 1;
 export const INV_DESPAWN_TIME = 2 * MINUTE;
 
+export const FREE_ITEMS_COOLDOWN = 2 * MINUTE;
+
 export const LATEST_CHARACTER_LIMIT = 10;
 export const BASE_CHARACTER_LIMIT = 1000;
 export const ADDITIONAL_CHARACTERS_SUPPORTER1 = 200;
