@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { emojis } from '../../../client/emoji';
 import { getUrl } from '../../../client/rev';
-import { CREDITS, OGCONTRIBUTORS, Credit } from '../../../client/credits';
+import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR } from '../../../client/credits';
 import { CHANGELOG } from '../../../generated/changelog';
 import { SUPPORTER_REWARDS_LIST } from '../../../common/constants';
 import { discordLink, contactEmail } from '../../../client/data';
@@ -15,6 +15,14 @@ function toCredit(credit: Credit) {
 	};
 }
 
+function toGameStaff(gamestaff: GameStaff) {
+	return {
+		...gamestaff,
+		background: `url(${getUrl('images/avatars.jpg')})`,
+		position: `${(gamestaff.avatarIndex % 4) * -82}px ${Math.floor(gamestaff.avatarIndex / 4) * -82}px`,
+	};
+}
+
 @Component({
 	selector: 'about',
 	templateUrl: 'about.pug',
@@ -24,6 +32,8 @@ export class About {
 	readonly title = document.title;
 	readonly emotes = emojis;
 	readonly credits = CREDITS.map(toCredit);
+	readonly gamestaff = GAMESTAFF.map(toGameStaff);
+	readonly gameoperator = GAMEOPERATOR;
 	readonly OGcontributors = OGCONTRIBUTORS;
 	readonly changelog = CHANGELOG;
 	readonly rewards = SUPPORTER_REWARDS_LIST;

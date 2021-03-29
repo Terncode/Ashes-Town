@@ -36,8 +36,36 @@ h1(focusTitle) About
 							.text-muted {{c.title}}
 							site-links([links]="c.links")
 
+		div(*ngIf="gamestaff.length")
+			h2 Game Staff
+
+			.mb-4
+				.row.team-members
+					.col-md-6(*ngFor="let c of gamestaff")
+						.team-member
+							.team-avatar.float-left(
+								[style.background-image]="c.background"
+								[style.background-position]="c.position"
+								style="background-size: 328px 410px")
+							b.text-truncate.sno {{c.name}}
+							.text-muted {{c.title}}
+							site-links([links]="c.links") 
+
 				small.text-muted
 					em avatars by #[a.text-muted(href="https://twitter.com/crimmharmony") CrimmHarmony]
+			
+			h2 Game Operators
+
+			.mb-4
+				.row.team-members
+					.col-md-6(*ngFor="let c of gameoperator")
+						.team-member
+							strong {{c.name}}
+							span(*ngIf="c.links")
+								|  - 
+								site-links([links]="c.links")
+							br
+
 		hr
 		
 		h2 Original PonyTown Contributors

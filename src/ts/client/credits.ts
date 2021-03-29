@@ -5,6 +5,18 @@ export interface Credit {
 	links: string[];
 }
 
+export interface GameStaff {
+	name: string;
+	title: string;
+	avatarIndex: number;
+	links?: string[];
+}
+
+export interface GameOperator {
+	name: string;
+	links?: string[];
+}
+
 export interface Contributor {
 	name: string;
 	title?: string;
@@ -49,36 +61,6 @@ export const CREDITS: Credit[] = [
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
-		name: 'Sunberry',
-		title: 'Human Resources / Moderator',
-		avatarIndex: 5,
-		links: []
-	},
-	{
-		name: 'Business Dealer',
-		title: 'Public Relations / Moderator',
-		avatarIndex: 12,
-		links: []
-	},
-	{
-		name: 'Qualityboo',
-		title: 'Public Relations / Moderator',
-		avatarIndex: 8,
-		links: []
-	},
-	{
-		name: 'Fox',
-		title: 'Moderator',
-		avatarIndex: 1,
-		links: []
-	},
-	{
-		name: 'That Peaceful Person',
-		title: 'Moderator',
-		avatarIndex: 9,
-		links: []
-	},
-	{
 		name: 'Terncode',
 		title: 'Programmer',
 		avatarIndex: 7,
@@ -96,6 +78,52 @@ export const CREDITS: Credit[] = [
 		avatarIndex: 2	,
 		links: ['https://soundcloud.com/luka_mynt']
 	}
+];
+
+// Game Staff
+export const GAMESTAFF: GameStaff[] = [
+	{
+		name: 'Sunberry',
+		title: 'Human Resources / Head Admin',
+		avatarIndex: 5,
+		links: []
+	},
+	{
+		name: 'Business Dealer',
+		title: 'Public Relations / Admin',
+		avatarIndex: 12,
+		links: []
+	},
+	{
+		name: 'Qualityboo',
+		title: 'Public Relations / Admin',
+		avatarIndex: 8,
+		links: []
+	},
+	{
+		name: 'That Peaceful Person',
+		title: 'Admin',
+		avatarIndex: 9,
+		links: []
+	},
+	{
+		name: 'Fox',
+		title: 'Moderator',
+		avatarIndex: 1,
+		links: []
+	},
+
+];
+
+export const GAMEOPERATOR: GameOperator[] = [
+	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
+	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`]  },
+	{ name: 'Shyclone' }, 
+	{ name: 'Starfire' },
+	{ name: 'DuskieMoo' },
+	{ name: 'Mellia' },
+	{ name: 'nertle' },
+	{ name: 'Polterghost' }, 
 ];
 
 export const OGCONTRIBUTORS: OGContributors[] = [
