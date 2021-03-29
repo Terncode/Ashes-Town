@@ -107,7 +107,7 @@ export const GAMESTAFF: GameStaff[] = [
 		links: []
 	},
 	{
-		name: 'Fox',
+		name: 'Yakira Kimyra',
 		title: 'Moderator',
 		avatarIndex: 1,
 		links: []
@@ -117,9 +117,9 @@ export const GAMESTAFF: GameStaff[] = [
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
-	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`]  },
+	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' }, 
-	{ name: 'Starfire' },
+	{ name: 'Starfire', links: [`https://twitter.com/Vavalonian_Jeep`] },
 	{ name: 'DuskieMoo' },
 	{ name: 'Mellia' },
 	{ name: 'nertle' },
