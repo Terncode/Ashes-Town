@@ -1646,9 +1646,8 @@ export interface IServerActions {
 	actionParam3(action: Action, param: any): void;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
-	inventoryItemUse(InventoryItemPos: number): void;
-	inventoryItemRemove(InventoryItemPos: number, amount: number): Promise<boolean>;
-	inventoryItemDrop(InventoryItemPos: number, amount: number): Promise<boolean>;
+	inventoryItemUse(inventoryItemPos: number): void;
+	inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean): Promise<boolean>;
 	inventoryChange(inventoryObject: InventoryObject): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;

@@ -503,17 +503,16 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(inventoryItemPos, 'InventoryItemPos');
 		inventoryItemUse(this.client, inventoryItemPos);
 	}
-	@Method({ rateLimit: '2/s',  binary: [Bin.U16, Bin.U8] })
-	async inventoryItemRemove(inventoryItemPos: number, amount: number) {
+	@Method({ rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
+	async inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean) {
 		validateNumber(inventoryItemPos, 'InventoryItemPos');
 		validateNumber(amount, 'amount');
-		return invItemRemove(this.client, inventoryItemPos, amount);
-	}
-	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8] })
-	async inventoryItemDrop(inventoryItemPos: number, amount: number) {
-		validateNumber(inventoryItemPos, 'InventoryItemPos');
-		validateNumber(amount, 'amount');
-		return invItemDrop(this.client, inventoryItemPos, this.world, amount);
+		validateBoolean(drop, 'drop');
+		if (drop) {
+			return invItemDrop(this.client, inventoryItemPos, this.world, amount);
+		} else {
+			return invItemRemove(this.client, inventoryItemPos, amount);
+		}
 	}
 	@Method({ rateLimit: '2/s', binary: [Bin.Obj] })
 	inventoryChange(inventoryObject: InventoryObject) {

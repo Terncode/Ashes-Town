@@ -251,7 +251,7 @@ export class Inventory implements OnInit, OnDestroy {
 							return;
 						const droppingAmount = this.drag.item.quantity;
 						this.dropping = true;
-						const result = await this.dropAction(this.isInTrash, this.drag.index, oneDrop ? 1 : droppingAmount);
+						const result = await this.dropAction(!this.isInTrash, this.drag.index, oneDrop ? 1 : droppingAmount);
 						this.dropping = false;
 						if (!result)
 							return;
@@ -326,17 +326,12 @@ export class Inventory implements OnInit, OnDestroy {
 		this.drag = undefined;
 		this.scroller.nativeElement.style.overflow = '';
 	}
-	async dropAction(remove: boolean, pos: number, amount = 1) {
+	async dropAction(drop: boolean, pos: number, amount = 1) {
 		const socket = this.game.socket;
 		if (socket) {
 			try {
-				if (remove) {
-					const result = await socket.server.inventoryItemRemove(pos, amount);
-					return result;
-				} else {
-					const result = await socket.server.inventoryItemDrop(pos, amount);
-					return result;
-				}
+				const result = await socket.server.inventoryItemRemove(pos, amount, drop);
+				return result;
 			} catch (error) {
 				DEVELOPMENT && console.error(error);
 			}
