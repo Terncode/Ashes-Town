@@ -85,7 +85,7 @@ export const lGraphicsQuality = definedLocalization.define({
 
 export const lWeatherDetails = definedLocalization.define({
 	default: 'Weather details',
-	ru: 'Деталиация погоды',
+	ru: 'Детализация погоды',
 });
 
 export const lGraphicOnlyAvailableInGame = definedLocalization.define({
@@ -317,17 +317,17 @@ export const lDisableDoubleClickToLookHelp = definedLocalization.define({
 });
 export const lDisableInvItemPickups = definedLocalization.define({
 	default: 'Disable item pickups',
-	//ru: '',
+	ru: 'Отключить поднятие предметов',
 });
 export const lDisableInvItemPickupsHelp = definedLocalization.define({
-	default: 'Enableds/Disables inventory item pickups',
-	//ru: '',
+	default: 'Enableds/Disables dropped inventory item pickups',
+	ru: 'Включает/выключает возможность подбора предметов инвентаря с земли',
 });
 export const lDisableInvItemRendering = definedLocalization.define({
 	default: 'Disable item rendering',
-	//ru: '',
+	ru: 'Отключить отображение предметов',
 });
 export const lDisableInvItemRenderingHelp = definedLocalization.define({
-	default: 'Enables/Disables inventory item rendering',
-	//ru: '',
+	default: 'Enables/Disables dropped inventory items rendering',
+	ru: 'Включает/выключает отображение выброшенных на землю предметов инвентаря',
 });
