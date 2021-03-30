@@ -311,20 +311,20 @@ export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', /*
 	}
 });
 export const invGrape = describeInventoryItem('grape_green', { default: 'Grape green', /*ru: ''*/}, {
-	holdableType: [entities.grapeGreen.type],
+	holdableType: [entities.grapesGreen[0].type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.grapes_one,
+		sprite: sprites.grapes_1,
 		palletIndex: 1,
 	}
 });
 export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape (purple)', /*ru: ''*/}, {
-	holdableType: [entities.grapePurple.type],
+	holdableType: [entities.grapesPurple[0].type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.grapes_one,
+		sprite: sprites.grapes_1,
 	}
 });
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', /*ru: ''*/}, {
