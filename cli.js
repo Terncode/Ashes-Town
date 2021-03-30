@@ -314,11 +314,12 @@ async function convertInv() {
 		confetti:  [invItems.invConfetti, 0],
 		gifts:     [invItems.invGift, 3],
 		mintals:   [invItems.invMintAlts, 1],
-		water:     [invItems.invWaterPurchasable, 3],
-		beer1:     [invItems.invBeer1Purchasable, 2],
-		whiskey:   [invItems.invWhiskeyPurchasable, 6],
-		vodka:     [invItems.invVodkaPurchasable, 6],
-		evergrain: [invItems.invEvergrainPurchasable, 10],
+		water:     [invItems.invWater, 3],
+		beer1:     [invItems.invBeer, 2],
+		beer2:     [invItems.invBeer2, 2],
+		whiskey:   [invItems.invWhiskey, 6],
+		vodka:     [invItems.invVodka, 6],
+		evergrain: [invItems.invEvergrain, 10],
 	} 
 	const keys = Object.keys(prices);
 
