@@ -379,6 +379,12 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 		for (let i = 0; i < inventoryObject.items.length; i++) {
 			if (!inventoryObject.items[i]) continue;
 			if (counter.find(j => j && j.id === inventoryObject.items[i]!.id)) continue;
+			const keys = Object.keys(inventoryObject.items[i]!);
+			if	(keys.length > 2) {
+				error = `Incorrectly sent inventory update: ${JSON.stringify(inventoryObject.items[i])}.`;
+				return;
+			}
+
 			const items = inventoryObject.items.filter(j => j && j.id === inventoryObject.items[i]!.id);
 			let count = 0;
 			for (let j = 0; j < items.length; j++) {
