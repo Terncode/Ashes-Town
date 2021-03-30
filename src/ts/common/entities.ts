@@ -1160,8 +1160,7 @@ export const boxLanterns = doodad(n('box-lanterns'), sprites.box_lanterns, 16, 2
 	...boxParts);
 
 export const boxFruits = doodad(n('box-fruits'), sprites.box_fruits, 16, 26, 0,
-	...boxParts,
-	mixInteractAction(InteractAction.GiveFruits));
+	...boxParts);
 
 const toolboxParts = [
 	mixColliderRect(-15, -10, 30, 10),

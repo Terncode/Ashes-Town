@@ -297,7 +297,7 @@ export const invPizza3 = describeInventoryItem('pizza3', { default: 'Pizza', /*r
 export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza (spoiled)', /*ru: ''*/}, {
 	holdableType: [entities.pizzaHeld3.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 16,
+	maxQuantity: 1,
 	icon: {
 		sprite: sprites.food3_pizza3,
 	}
@@ -858,11 +858,19 @@ export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe',
 	}
 });
 export const invMedkit = describeInventoryItem('medkit', { default: 'Medkit', /*ru: ''*/}, {
-	holdableType: [],
+	holdableType: [entities.heldMedkit1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.heldmisc1_heldMedkit,
+		sprite: sprites.misc6_medkitHeld1,
+	}
+});
+export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', /*ru: ''*/}, {
+	holdableType: [entities.heldMedkit2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.misc6_medkitHeld2,
 	}
 });
 export const invFlare = describeInventoryItem('flare', { default: 'Flare', /*ru: ''*/}, {

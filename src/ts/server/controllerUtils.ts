@@ -12,7 +12,7 @@ import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
 
-function checkIfTrade(type: number) {
+export function validateItem(type: number) {
 	const trade = getTradeEntity(type);
 	const createInventoryItem = holdableMap.get(type);
 	if (createInventoryItem && createInventoryItem.maxQuantity! > 1) {
@@ -22,10 +22,11 @@ function checkIfTrade(type: number) {
 		const name = entities.getEntityTypeName(type) || type;
 		throw new Error(`Entity "${name}" cannot be added to interact because it is listed in trade "${trade.id}"!`);
 	}
+	return type;
 }
 
 export function give(type: number, message?: string) {
-	checkIfTrade(type);
+	validateItem(type);
 	return giveBypassTrade(type, message);
 }
 
@@ -36,7 +37,7 @@ export function createCoolDownGive(type: number, message?: string) {
 		return fn;
 
 	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
-	checkIfTrade(type);
+	validateItem(type);
 
 	const method = (e: ServerEntity, client: IClient) => {
 		if (client.pony.options && client.pony.options.hold === type) {

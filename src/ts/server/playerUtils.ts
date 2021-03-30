@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -44,6 +44,8 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { validateItem } from './controllerUtils';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
@@ -521,7 +523,89 @@ function filterTradeItems(type: number, name: string ) {
 //const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
 const alcoholTypes = entities.alcohol.map(f => f.type).filter(e => filterTradeItems(e, 'alcoholTypes'));
+const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
+const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
 //const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
+
+function createFreeItemGive() {
+	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
+		const clientHolding = (client.pony.options &&  client.pony.options.hold);
+		if (hold) {
+			users.delete(client.accountId);
+			callback(hold);
+		} else {
+			if (users.has(client.accountId)) {
+				saySystem(client, client.localization.get(lPickupCoolDownMessage));
+				return;
+			}
+			if (!hold) {
+				if (clientHolding) {
+					const createInventoryItem = holdableMap.get(clientHolding);
+					if (createInventoryItem) {
+						saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+						return;
+					}
+				}
+			}
+
+			users.add(client.accountId);
+			callback(hold);
+		}
+	};
+}
+function createFreeItemGiveRotating() {
+	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
+		const shouldReturn = () => {
+			if (users.has(client.accountId)) {
+				saySystem(client, client.localization.get(lPickupCoolDownMessage));
+				return true;
+			}
+			return false;
+		};
+		const exeCallback = () => {
+			users.add(client.accountId);
+			callback(hold);
+		};
+
+		const clientHolding = (client.pony.options &&  client.pony.options.hold);
+		if (clientHolding) {
+			if (clientHolding && !hold) {
+				if (shouldReturn())
+					return;
+			}
+			if (!hold) {
+				const createInventoryItem = holdableMap.get(clientHolding);
+				if (createInventoryItem) {
+					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					return;
+				}
+			}
+
+			exeCallback();
+		} else {
+			if (shouldReturn())
+				return;
+
+			exeCallback();
+		}
+	};
+}
+
+
+const giveSpoiledPizza = createFreeItemGive();
+const giveCookie1 = createFreeItemGiveRotating();
+const giveCookie2 = createFreeItemGiveRotating();
+//const giveAlcohol = createFreeItemGiveRotating();
+const giveMedkit1 = createFreeItemGive();
+const giveMedkit2 = createFreeItemGive();
+
+
+const medkit1 = validateItem(entities.heldMedkit1.type);
+const medkit2 = validateItem(entities.heldMedkit2.type);
+const pizzaSpoiled = validateItem(entities.pizzaHeld3.type);
+
 
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
@@ -538,92 +622,79 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 			}
 		} else if (target.interactAction) {
 
+			const hold = client.pony.options && client.pony.options.hold;
 			switch (target.interactAction) {
 				case InteractAction.Toolbox: {
 					switchTool(client, false);
 					break;
 				}
-				/*case InteractAction.GiveLantern: {
-					if (client.pony.options!.hold === entities.lanternOn.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.lanternOn.type);
-					}
-					break;
-				}
-				case InteractAction.GiveBottle: {
-					const index = vendingTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, vendingTypes[index % vendingTypes.length]);
-					break;
-				}
-				case InteractAction.GiveFruits: {
-					const index = fruitTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, fruitTypes[index % fruitTypes.length]);
-					break;
-				}
-				case InteractAction.GiveEdibles: {
-					const index = ediblesTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, ediblesTypes[index % ediblesTypes.length]);
-					break;
-				}
-				case InteractAction.GivePizza: {
-					const index = pizzaTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, pizzaTypes[index % pizzaTypes.length]);
-					break;
-				}*/
 				case InteractAction.GiveSpoiledPizza: {
-					if (client.pony.options!.hold === entities.pizzaHeld3.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.pizzaHeld3.type);
-					}
+					giveSpoiledPizza(client, hold === pizzaSpoiled, (isHolding) => {
+						if (isHolding) {
+							unholdItem(pony);
+						} else {
+							holdItem(pony, pizzaSpoiled);
+						}
+					});
 					break;
 				}
 				case InteractAction.GiveAlcohol: {
+					// Not needed because we don't have drinks item in inventory
+					// const isHoldingAlcohol = !!candies1TypesFiltered.find(e => e === hold);
+					// giveAlcohol(client, isHoldingAlcohol, () => {
+					// })
+
 					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
-					const hold = client.pony.options!.hold;
-					let cookie = hold;
+					const isHoldingCookie = !!candies1TypesFiltered.find(e => e === hold);
+					giveCookie1(client, isHoldingCookie, () => {
+						const hold = client.pony.options!.hold;
+						let cookie = hold;
 
-					while (hold === cookie) {
-						cookie = sample(entities.candies1Types)!;
-					}
-
-					holdItem(client.pony, cookie!);
+						while (hold === cookie) {
+							cookie = sample(candies1TypesFiltered)!;
+						}
+						holdItem(client.pony, cookie!);
+					});
 					break;
 				}
 				case InteractAction.GiveCookie2: {
-					const hold = client.pony.options!.hold;
-					let cookie = hold;
+					const isHoldingCookie = !!candies2TypesFiltered.find(e => e === hold);
+					giveCookie2(client, isHoldingCookie, () => {
+						const hold = client.pony.options!.hold;
+						let cookie = hold;
 
-					while (hold === cookie) {
-						cookie = sample(entities.candies2Types)!;
-					}
+						while (hold === cookie) {
+							cookie = sample(candies2TypesFiltered)!;
+						}
 
-					holdItem(client.pony, cookie!);
+						holdItem(client.pony, cookie!);
+					});
 					break;
 				}
 				case InteractAction.GiveMedkit1: {
-					if (client.pony.options!.hold === entities.heldMedkit1.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.heldMedkit1.type);
-					}
+					giveMedkit1(client, hold === medkit1, (isHolding) => {
+						if (isHolding) {
+							unholdItem(pony);
+						} else {
+							holdItem(pony, medkit1);
+						}
+					});
 					break;
 				}
 				case InteractAction.GiveMedkit2: {
-					if (client.pony.options!.hold === entities.heldMedkit2.type) {
-						unholdItem(pony);
-					} else {
-						holdItem(pony, entities.heldMedkit2.type);
-					}
+					giveMedkit2(client, hold === medkit2, (isHolding) => {
+						if (isHolding) {
+							unholdItem(pony);
+						} else {
+							holdItem(pony, medkit2);
+						}
+					});
 					break;
 				}
-				case InteractAction.GiveFruits:
-				break;
 				default:
 					invalidEnum(target.interactAction);
 			}
