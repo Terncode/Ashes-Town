@@ -237,7 +237,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Suri Moon',
-				title: 'Past team member',
+				title: 'Past team member (artist)',
 				links: ['https://twitter.com/SuriTheMoon/']
 			},
 			{ 
@@ -266,7 +266,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Electron',
-				title: 'Past team member',
+				title: 'Past team member (artist)',
 				links: ['https://twitter.com/FR_Electron49']
 			},
 			{
@@ -280,13 +280,18 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Makeba',
-				title: 'Past team member',
+				title: 'Past team member (artist)',
 				links: ['https://twitter.com/makebazebra']
 			},
 			{
 				name: 'Ketsu',
 				title: 'Water dispenser glass idea',
 				links: ['https://vk.com/id243435522']
+			},
+			{
+				name: 'Pixel Rose',
+				title: 'Tiled floor inside the sewers',
+				links: ['https://vk.com/pixelrosestudio', 'https://twitter.com/pixelroseartist']
 			},
 		],
 	},
