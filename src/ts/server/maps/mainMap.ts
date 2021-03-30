@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
+	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
@@ -51,8 +51,8 @@ const copperCapsPos = point(38.375, 41.6);
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
 const traderRef = createTrade(traderLocation.x, traderLocation.y);
 const traderMessage = definedLocalization.define({
-	default: 'Here is what I have for sale today!'
-	//ru: ''
+	default: 'Here is what I have for sale today!',
+	ru: 'Во, глянь, чё у меня есть сёдня!'
 });
 
 
@@ -2104,23 +2104,9 @@ export function createMainMap(world: World): ServerMap {
 		map.spawns.set('test', rect(47, 70, 2.75, 1));
 	}
 
-	//towers
-	const tower = (x: number, y: number) => {
-		add(entities.tower (x, y));
-		add(entities.tower2roof(x - 0.02, y - 3.44));
-		add(entities.tower3floor(x - 0.08, y - 6.03));
-		add(entities.tower4overlay(x + 0.16, y - 3.45));
-		add(entities.collider3x1nofly(x - 1.9375, y - 6.5));
-		add(entities.collider1x3nofly(x - 1.9375, y - 6.5));
-		add(entities.collider1x3nofly(x + 1.0625, y - 6.5));
-		add(entities.collider1x3nofly(x - 1.5625, y - 6.5));
-		add(entities.collider1x3nofly(x + 0.6875, y - 6.5));
-		add(entities.collider4x4nofly(x - 1.9375, y - 3.75));
-	};
-
 	const qs1 = 39.4375;
 	const qs2 = 8.125;
-	tower(45 - qs1, 22 - qs2);
+	tower(45 - qs1, 22 - qs2, false, world, map);
 	add(entities.towerladder(45.15625 - qs1, 22.125 - qs2));
 	add(entities.metalsheetA(43.375 - qs1, 22.125 - qs2));
 	add(entities.metalsheet1(43.40625 - qs1, 22.125 - qs2));
@@ -2133,9 +2119,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.towerbarber(43.625 - qs1, 20.542 - qs2));
 
 
-	tower(135.625, 68.75);
+	tower(135.625, 68.75, true, world, map);
 	add(entities.towerladder(134.6875, 68.875));
-	add(entities.towerbarber(134.25, 67.5));
 	add(entities.metalsheetA(135.625, 68.875));
 	add(entities.metalsheet1(135.65625, 68.875));
 	add(entities.metalsheet1(135.9375, 68.875));
@@ -2482,7 +2467,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(117.53, 32.25, 2));
 	addEntities(entities.pine(141.28, 37.29, 0));
 	addEntities(entities.pine(135.19, 34.88, 0));
-	addEntities(entities.pine(144, 10, 0));
+	addEntities(entities.pine(144.84375, 9.5, 0));
 
 	addEntities(entities.tree(146.53125, 35.875, 0));
 	addEntities(entities.tree5(153.9375, 34, 0));
@@ -3148,7 +3133,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hedgehog(90, 28.5));
 	add(entities.hedgehog(87.75, 21.5));
 
-	tower(84.28125, 13.5);
+	tower(84.28125, 13.5, false, world, map);
 	add(entities.towerladder2(85.75, 12.375));
 	add(entities.towerlamp(84.03125, 10.1));
 	add(entities.ladderInteractible(85.53125, 11.625)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
@@ -5191,7 +5176,7 @@ export function createMainMap(world: World): ServerMap {
 			point(15, 107),
 			point(20, 139),
 			point(45, 108.5),
-			point(85.1875, 134),
+			point(92, 135),
 			point(147.4375, 86),
 			point(137.03125, 41),
 			point(132, 7),

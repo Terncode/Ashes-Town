@@ -623,3 +623,21 @@ export const caveElevator = (x: number, y: number, ins: boolean, world: World, m
 			add(entities.graveCross(x, y + 0.25));
 		}
 	};
+
+	export const tower = (x: number, y: number, metal: boolean, world: World, map: ServerMap) => {
+		const add = (entity: ServerEntity) => world.addEntity(entity, map);
+		add(entities.tower (x, y));
+		add(entities.tower3floor(x - 0.08, y - 6.03));
+		add(entities.tower4overlay(x + 0.16, y - 3.45));
+		add(entities.collider3x1nofly(x - 1.9375, y - 6.5));
+		add(entities.collider1x3nofly(x - 1.9375, y - 6.5));
+		add(entities.collider1x3nofly(x + 1.0625, y - 6.5));
+		add(entities.collider1x3nofly(x - 1.5625, y - 6.5));
+		add(entities.collider1x3nofly(x + 0.6875, y - 6.5));
+		add(entities.collider4x4nofly(x - 1.9375, y - 3.75));
+		if(metal) {
+			add(entities.tower2roofMetal(x - 0.02, y - 3.44));
+		} else {
+			add(entities.tower2roof(x - 0.02, y - 3.44));
+		}
+	};
