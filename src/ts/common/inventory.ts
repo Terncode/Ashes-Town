@@ -852,6 +852,9 @@ export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.pickaxe,
+		offset: {
+			x: 3,
+		}
 	}
 });
 export const invMedkit = describeInventoryItem('medkit', { default: 'Medkit', /*ru: ''*/}, {
