@@ -18,5 +18,5 @@
 
 button.game-button.chat-open-button(
 	(click)="toggle()" (mousedown)="$event.preventDefault()" [disabled]="disabled" title="Toggle chat"
-	aria-label="Toggle message")
+	aria-label="Toggle message" [hidden]="buttonHidden")
 	fa-icon([icon]="commentIcon" [fixedWidth]="true")

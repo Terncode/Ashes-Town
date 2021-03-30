@@ -69,6 +69,8 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	private state: AutocompleteState = {};
 	private subscriptions: Subscription[];
 	private _disabled = false;
+	@Input() isHidden = false;
+
 	constructor(private game: PonyTownGame, zone: NgZone) {
 		this.subscriptions = [
 			this.game.onChat.subscribe(() => zone.run(() => this.chat(undefined))),
@@ -468,6 +470,13 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			(this.inputElement.nativeElement as HTMLElement).style.paddingLeft = `${padding}px`;
 		}
 		this.chatTypeTyping = chatTypeToTyping(this.chatType, this.game);
+	}
+	get buttonHidden() {
+		if (this.isOpen)
+			return false;
+		if (this.isHidden)
+			return true;
+		return false;
 	}
 }
 
