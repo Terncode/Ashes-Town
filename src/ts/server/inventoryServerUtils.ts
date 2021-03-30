@@ -1,5 +1,5 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
-import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying } from '../common/interfaces';
+import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
 import { INVENTORY_SIZE, INV_DESPAWN_TIME } from '../common/constants';
@@ -9,7 +9,7 @@ import { holdItem, unholdItem } from './playerUtils';
 import { distance, hasFlag, point } from '../common/utils';
 import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
-import { getRegionGlobal } from '../common/worldMap';
+import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isPonyColliding } from '../common/collision';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
@@ -248,14 +248,16 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	return false;
 }
 
-export function handleItemDrop(client: IClient, invItem: InventoryItem, world: World, amount = 1) {
+export function handleItemDrop(client: IClient, invItem: InventoryItem, world: World,  amount = 1) {
 	const { x, y } = client.pony;
 	const offset = 1;
 	const facingRight = isFacingRight(client.pony);
 	let xx = facingRight ? x + offset : x - offset;
 	const maxIteration = 5;
 	for (let i = 0; i < maxIteration; i++) {
-		const colliding = isPonyColliding(xx, y, client.map, false);
+		const tile = getTile(client.map, x, y);
+		const isDisallowedTile = tile === TileType.WalkableWater || tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water;
+		const colliding = isDisallowedTile || isPonyColliding(xx, y, client.map, false);
 		if (colliding) {
 			if (facingRight) {
 				xx -= 0.1;
