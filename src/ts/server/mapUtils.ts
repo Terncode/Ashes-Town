@@ -702,10 +702,10 @@ export function createNpcGuard(waypoints: Point[]) {
 
 	const dialogue = createRandomDialogue({
 		dialogs: [
-			{message: 'AAAAAAAA', type: MessageType.NPC},
-			{message: 'Rare message', type: MessageType.NPC, rare: 10},
-			{message: 'Even more rare message', type: MessageType.NPC, rare: 50},
-			{message: 'very rare message', type: MessageType.NPC, rare: 100},
+			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
+			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
+			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
+			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
 		],
 		entity,
 		minTime: 15,
@@ -729,38 +729,13 @@ export function createNpcGuard(waypoints: Point[]) {
 			headTurned = 666;
 		}
 
-
-		// if (talk < 0) {
-		// 	sayToAll(entity, 'AAAAAAAAAAAAAAA', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', MessageType.NPC, {});
-		// 	sendAction(entity, Action.Yawn);
-		// 	talk = random(15, 20, true);
-		// }
-		/*if (talk < 0) {
-			sayToAll(entity, 'You talk the talk. Do you walk the walk?', 'You talk the talk. Do you walk the walk?', MessageType.NPC, {});
-			sendAction(entity, Action.Yawn);
-			talk = random(15, 20, true);
-		} else {
-			sayToAll(entity, 'If we\'re lucky, we do what\'s necessary, then we die.', 'If we\'re lucky, we do what\'s necessary, then we die.', MessageType.NPC, {});
-			talk = random(15, 20, true);
-		}
-		if (talk < 1) {
-			sayToAll(entity, 'I\'m not stuck down here with you. You\'re stuck down here with me.', 'I\'m not stuck down here with you. You\'re stuck down here with me.', MessageType.NPC, {});
-			talk = random(15, 20, true);
-		} else {
-			//should be most rare reply
-			sayToAll(entity, 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', MessageType.NPC, {});
-			talk = random(15, 20, true);
-		}*/
-
 		if (sleepUntil > now)
 		return;
 
 		let { x, y } = waypoints[waypoint];
 
-
 		const reachedX = Math.abs(entity.x - x) < 0.2;
 		const reachedY = Math.abs(entity.y - y) < 0.2;
-
 
 		if (reachedX && reachedY) {
 			const rand = Math.random();
