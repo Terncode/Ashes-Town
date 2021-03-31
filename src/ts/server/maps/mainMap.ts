@@ -33,7 +33,7 @@ import {
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
-import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../dialogues';
+import { dogDialogueFull, traderDialogueFull, createRandomDialogue, createSpeechDialogue } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
@@ -2002,6 +2002,35 @@ export function createMainMap(world: World): ServerMap {
 
 		const npc = entities[0] as NPC;
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
+
+
+		const dialogue = createSpeechDialogue({
+			speech: [
+
+				[
+					{message: '1. We\'re no strangers to love', type: MessageType.NPC},
+					{message: '2. You know the rules and so do I', type: MessageType.NPC},
+					{message: '3. A full commitment\'s what I\'m thinking of', type: MessageType.NPC},
+					{message: '4. You wouldn\'t get this from any other guy', type: MessageType.NPC },
+				],
+				[
+					{ message: '1. Never gonna give you up', type: MessageType.NPC},
+					{ message: '2. Never gonna let you down', type: MessageType.NPC},
+					{ message: '4. Never gonna run around and desert you', type: MessageType.NPC},
+					{ message: '5. Never gonna make you cry', type: MessageType.NPC},
+					{ message: '6. Never gonna say goodbye', type: MessageType.NPC},
+					{ message: '7. Never gonna tell a lie and hurt you', type: MessageType.NPC},
+				],
+			],
+			entity: npc,
+			maxTime: 30, // seconds
+			minTime: 10, //
+		});
+
+		npc.serverUpdate = (delta) => {
+			dialogue.update(delta);
+		};
+
 		//entities.holdItem(entity, getEntityType('cigar2'));
 	};
 	createGunsTrader(gunsTraderPos.x, gunsTraderPos.y);
