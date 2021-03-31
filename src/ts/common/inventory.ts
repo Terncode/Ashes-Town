@@ -270,15 +270,7 @@ export const invCandyCane2 = describeInventoryItem('candy_cane2', { default: 'Ca
 		sprite: sprites.candy_cane_2,
 	}
 });
-export const invPizza = describeInventoryItem('pizza', { default: 'Pizza', ru: 'Пицца'}, {
-	holdableType: [entities.pizzaHeld0.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 16,
-	icon: {
-		sprite: sprites.pizza,
-	}
-});
-export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru: 'Пицца'}, {
+export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru: 'Пицца'}, {
 	holdableType: [entities.pizzaHeld1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
@@ -286,7 +278,7 @@ export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru:
 		sprite: sprites.food3_pizza1,
 	}
 });
-export const invPizza3 = describeInventoryItem('pizza3', { default: 'Pizza', ru: 'Пицца'}, {
+export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru: 'Пицца'}, {
 	holdableType: [entities.pizzaHeld2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,

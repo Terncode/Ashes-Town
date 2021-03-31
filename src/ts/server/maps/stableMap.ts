@@ -244,7 +244,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.posterholderwork(22.5, 34));
 	add(entities.trashbin2b(40.46875, 35.625));
 
-	const boxOfGuns = add(entities.boxGuns(33.25, 44.5));
+	/*const boxOfGuns = add(entities.boxGuns(33.25, 44.5));
 		setEntityName(boxOfGuns, 'Box of guns!');
 
 	const boxOfMelee = add(entities.boxMelee(34.75, 44.5));
@@ -254,7 +254,7 @@ export function createStableMap(world: World): ServerMap {
 		setEntityName(boxOfExplosives, 'Box of explosives!');
 
 	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
-		setEntityName(boxOfMisc, 'Box of items!');
+		setEntityName(boxOfMisc, 'Box of items!');*/
 
 	add(entities.neonStable1(24.5, 34));
 	add(entities.neonStable2(15.21875, 39));

@@ -1330,12 +1330,12 @@ export const newYearBannerSaloon = doodad(n('newYearBannerSaloon'), sprites.new_
 
 //misc items
 export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0,
-	mixPickable(24, 41));
+	mixPickable(24, 41), mixFlags(EntityFlags.Usable));
 
 export const cigar2 = registerMix(n('cigar2'),
 	mixAnimation(sprites.cigar2, 5, 0, 0),
 	mixPickable(24, 41),
-	mixLightSprite(sprites.light_pixel, 0x656565ff, 0, 0));
+	mixLightSprite(sprites.light_pixel, 0x656565ff, 0, 0), mixFlags(EntityFlags.Usable));
 
 export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0,
 	mixPickable(25, 41));
@@ -4318,6 +4318,7 @@ export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 1
 export const teapot1 = doodad(n('teapot1'), sprites.food_teapot1, 6, 10, 0);
 export const teapot1tall = doodad(n('teapot1tall'), sprites.food_teapot1, 6, 25, 0, mixInteract(-6, -25, 13, 15, 4), mixOrder(1));
 export const teapot1held = collectable(n('teapot1held'), sprites.food_teapot1held, 0, mixPickable(28, 51));
+export const teapot1heldFree = collectable(n('teapot1heldFree'), sprites.food_teapot1held, 0, mixPickable(28, 51));
 export const flowerpot1 = doodad(n('flowerpot1'), sprites.flowerpot1, 5, 19, 0);
 export const flowerpot1tall = doodad(n('flowerpot1-tall'), sprites.flowerpot1, 5, 75, 0, mixOrder(1));
 export const flowerpot1tall2 = doodad(n('flowerpot1tall2'), sprites.flowerpot1, 5, 31, 0, mixOrder(1));

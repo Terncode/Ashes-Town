@@ -3,12 +3,12 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, createRadroach, removeSeasonalObjects, cycleEntity } from '../mapUtils';
+	pickCandy, pickCap, createRadroach, removeSeasonalObjects, cycleEntity, createNpcGuard } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -37,6 +37,7 @@ import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../di
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscWeapons, lanternTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
+import { setPonyState } from '../../common/entityUtils';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -75,6 +76,7 @@ updateTrade();
 const traderInteract: Interact = (_: any, client: IClient) => {
 	openClientTrade(client, traderRef.trader);
 };
+
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
@@ -1958,6 +1960,35 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(17.0625, 12.625));
 	antennae(25.75, 13.75, true, false, world, map);
 	add(entities.bench1(25.5, 21.125));
+	const createGunsTrader = (x: number, y: number) => {
+		const trader = createTrade(x, y);
+		const msg = 'i have commited war crimes in serbia';
+		//const weaponsTrade = [meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons];
+		trader.updateTrades(meleeWeaponsTrade, msg);
+	
+		const entities = createTradeNpc(x, y,
+			'name', 'IBJ3aE+mfABlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+				client => openClientTrade(client, trader.trader));
+	
+		entities.forEach(e => add(e));
+	
+		const npc = entities[0] as NPC;
+		npc.state = setPonyState(npc.state, EntityState.PonySitting);
+		//entities.holdItem(entity, getEntityType('cigar2'));
+	};
+	createGunsTrader(22.5, 14.875);
+
+	addEntities(createNpcGuard([
+		point(26.19, 16.69),
+		point(26.38, 19.48),
+		point(20.52, 18.6),
+		point(24.67, 23.1),
+		point(18.94, 22.79),
+		point(21.17, 22.77),
+		point(23.38, 20.04),
+		point(19.89, 19.38),
+		point(17.88, 16.75),
+	]));
 
 	add(entities.ammobox1green(26.25, 14.875));
 	add(entities.ammobox1greenTall(26.25, 14.875));
@@ -4846,11 +4877,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cageBroken1(101.28125, 44.75));
 	add(entities.cageBroken2(99.46875, 46));
 
-	//addEntities(createNpcKILL([
-	//	point(98.3, 46),
-	//	point(102.2, 46.5),
-	//	point(99.85, 49.2),
-	//]));
 	add(entities.deadHangedShadow(97.09375, 44.625));
 	add(entities.deadHangedBlood(97.09375, 45));
 
@@ -5260,4 +5286,15 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	return map;
+}
+
+export function createTradeNpc(x: number, y: number, name: string, info: string, interact: (client: IClient) => void) {
+	const entity = entities.pony(x, y) as NPC;
+	entity.flags |= EntityFlags.NPC;
+	entity.encryptedInfoSafe = encryptInfo(info);
+	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
+	setEntityName(entity, name);
+	entity.interact = (_, client) => interact(client);
+	const collider = entities.npcCollider(x, y);
+	return [entity, collider];
 }

@@ -3,7 +3,7 @@ import { World } from './world';
 import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { getEntityType, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
+import { /*getEntityType, */stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
@@ -683,26 +683,63 @@ export function createNpc(waypoints: Point[]) {
 }
 
 
-export function createNpcKILL(waypoints: Point[]) {
+export function createNpcGuard(waypoints: Point[]) {
 	const { x, y } = waypoints[0];
 	const entity = entities.pony(x, y) as NPC;
 	entity.wayPoints = waypoints;
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
-	entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
+	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
+	entity.encryptedInfoSafe = encryptInfo('IBw7S1dWOzBPXGiZgUaepK6kscusvd+SoLycpLTF0erEz+To8P8sOEBwhZQ7WnO4zdwpJiNGPzkpKSmToKlrdn5xg49mfY6RXQBEODRZT0FnS0M6NC57IJUEMAAdggEAA5oAJ+CACTQmLXDAGOhKsA4M62TwECZDCRroYCkhAB4WQBAUQkjKWF9OEAYBIilbQAgHLciAJjMEBNbIQSS4hgCQAA==');
 	//entity.options = { npc: true, npcInteract: false, npcInteractBounds: rect(-20, -50, 50, 100) };
 	entity.options = { npc: true };
-	setEntityName(entity, 'Death Grip');
-	holdItem(entity, getEntityType('combat-knife-blood'));
+	setEntityName(entity, 'birb that guars pone');
+	//holdItem(entity, getEntityType('combat-knife-blood'));
 
 	let waypoint = 0;
 	let sleepUntil = 0;
-	let delay = 5;
+	let talk = 5;
 	let headTurn = 5;
+	let headTurned = 666;
 
 	entity.serverUpdate = (_delta, now) => {
-		delay -= _delta;
+		talk -= _delta;
 		headTurn -= _delta;
+		headTurned -= _delta;
+
+		if (headTurn < 0) {
+			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
+			headTurn = 666;
+			headTurned = random(1, 4, true);
+		}
+		if (headTurned < 0) {
+			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
+			headTurn = random(5, 10, true);
+			headTurned = 666;
+		}
+
+
+		if (talk < 0) {
+			sayToAll(entity, 'AAAAAAAAAAAAAAA', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', MessageType.NPC, {});
+			sendAction(entity, Action.Yawn);
+			talk = random(15, 20, true);
+		}
+		/*if (talk < 0) {
+			sayToAll(entity, 'You talk the talk. Do you walk the walk?', 'You talk the talk. Do you walk the walk?', MessageType.NPC, {});
+			sendAction(entity, Action.Yawn);
+			talk = random(15, 20, true);
+		} else {
+			sayToAll(entity, 'If we\'re lucky, we do what\'s necessary, then we die.', 'If we\'re lucky, we do what\'s necessary, then we die.', MessageType.NPC, {});
+			talk = random(15, 20, true);
+		} 
+		if (talk < 1) {
+			sayToAll(entity, 'I\'m not stuck down here with you. You\'re stuck down here with me.', 'I\'m not stuck down here with you. You\'re stuck down here with me.', MessageType.NPC, {});
+			talk = random(15, 20, true);
+		} else {
+			//should be most rare reply
+			sayToAll(entity, 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', MessageType.NPC, {});
+			talk = random(15, 20, true);
+		}*/
 
 		if (sleepUntil > now)
 		return;
@@ -713,25 +750,6 @@ export function createNpcKILL(waypoints: Point[]) {
 		const reachedX = Math.abs(entity.x - x) < 0.2;
 		const reachedY = Math.abs(entity.y - y) < 0.2;
 
-		if (delay < 0) {
-			const rand = Math.random();
-
-			if (rand < 0.5) {
-				sayToAll(entity, 'Hahaha!', 'Hahaha!', MessageType.NPC, {});
-				sendAction(entity, Action.Laugh);
-				delay = 10;
-			} else {
-				sayToAll(entity, 'Get fucked.', 'Get owned.', MessageType.NPC, {});
-				sendAction(entity, Action.Yawn);
-				delay = 15;
-			}
-
-		}
-
-		if (headTurn < 0) {
-			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
-			headTurn = 5 * Math.random() + 4;
-		}
 
 		if (reachedX && reachedY) {
 			const rand = Math.random();
