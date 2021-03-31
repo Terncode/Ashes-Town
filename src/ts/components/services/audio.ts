@@ -35,7 +35,6 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		case MapType.Cave:
 			return [
-				'cave-cochise',
 				'cave-maze',
 				'cave-ranger',
 				'cave-tunnel',
