@@ -126,7 +126,6 @@ const icons = cb => {
 };
 
 const seededRandomVars = cb => {
-	console.log("randominzing seeeds")
 	const code = [
 		`export const DEFINED_RANDOM_SEED = ${_.random(100, 999)};`,
 		`export const DEFINED_RANDOM_SEED2 = ${_.random(100, 999)};`,
