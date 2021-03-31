@@ -1525,12 +1525,16 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.cliffVer2(x, y + i));
 		}
 	}
-	function cliffSideLeft(x: number, y: number, h: number) {
+	function cliffSideLeft(x: number, y: number, h: number, flat?: boolean) {
 		add(entities.cliffSideLeft1(x, y));
 		for (let i = 0; i < (h - 2); i++) {
 			add(entities.cliffSideLeft2(x, y + 1 + i));
 		}
-		add(entities.cliffSideLeft3(x, y + h - 1));
+		if (flat) {
+			add(entities.cliffSideLeft2(x, y + h - 1));
+		} else {
+			add(entities.cliffSideLeft3(x, y + h - 1));
+		}
 	}
 	function cliffSideRight(x: number, y: number, h: number) {
 		add(entities.cliffSideRight1(x, y));
@@ -1640,8 +1644,8 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideLeft(46, 33, 5);
 	cliffSideLeft(59, 32, 5);
 	cliffSideLeft(115, 20, 8);
-	cliffSideLeft(114, 17, 2);
-	cliffSideLeft(111, 6, 9);
+	cliffSideLeft(114, 17, 2, true);
+	cliffSideLeft(111, 6, 9, true);
 	cliffSideLeft(115, 2, 5);
 	cliffSideLeft(116, 0, 4);
 	cliffSideLeft(90, 21, 4);
@@ -1652,7 +1656,7 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideLeft(43, 19, 6);
 	cliffSideLeft(54, 10, 11);
 	cliffSideLeft(56, 3, 8);
-	cliffSideLeft(55, 0, 2);
+	cliffSideLeft(55, 0, 2, true);
 	cliffSideLeft(68, 27, 5);
 	cliffSideLeft(34, 38, 5);
 
