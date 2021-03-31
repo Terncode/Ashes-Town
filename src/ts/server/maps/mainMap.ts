@@ -1994,13 +1994,13 @@ export function createMainMap(world: World): ServerMap {
 	antennae(25.75, 13.75, true, false, world, map);
 	add(entities.bench1(25.5, 21.125));
 	const createGunsTrader = (x: number, y: number) => {
-		const entities = createTradeNpc(x, y,
+		const entity = createTradeNpc(x, y,
 			'name', 'IBJ3aE+mfABlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
 				client => openClientTrade(client, gunsTraderRef.trader));
 
-		entities.forEach(e => add(e));
+				entity.forEach(e => add(e));
 
-		const npc = entities[0] as NPC;
+		const npc = entity[0] as NPC;
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
 
 
@@ -2030,8 +2030,8 @@ export function createMainMap(world: World): ServerMap {
 		npc.serverUpdate = (delta) => {
 			dialogue.update(delta);
 		};
-
-		//entities.holdItem(entity, getEntityType('cigar2'));
+		
+		holdItem(npc, entities.cigar2.type);
 	};
 	createGunsTrader(gunsTraderPos.x, gunsTraderPos.y);
 
