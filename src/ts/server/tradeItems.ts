@@ -102,6 +102,8 @@ export const miscItems: TradeDescription[] = [
 	// { id: inv.invPotionGreen.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
 ];
 export const foodItemTrade: TradeDescription[] = [
+	{ id: inv.invGrape.id,         sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
+	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
 	{ id: inv.invApple.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invAppleGreen.id,    sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invOrange.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
@@ -117,8 +119,8 @@ export const foodItemTrade: TradeDescription[] = [
 	// { id: inv.invCandyCane2.id,    sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	//{ id: inv.invPizzaSpoiled.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invMuffin.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
-	{ id: inv.invGrape.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
-	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
+	{ id: inv.invGrapes.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
+	{ id: inv.invGrapes2.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invChicken.id,       sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invTeapot.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invCondensedMilk.id, sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },

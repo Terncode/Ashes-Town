@@ -658,8 +658,8 @@ export const carrotHeld = doodad(n('carrot-held'), sprites.carrot_hold, 8, 4, ca
 
 const grapesPickable = mixPickable(31, 56);
 
-export const grapePurple = collectable(n('grape-purple'), sprites.grapes_one, 0, mixPickable(29, 43));
-export const grapeGreen = collectable(n('grape-green'), sprites.grapes_one, 1, mixPickable(29, 43));
+export const grapePurple = collectable(n('grape-purple'), sprites.grapes_one, 0, mixPickable(29, 43), mixFlags(EntityFlags.Usable));
+export const grapeGreen = collectable(n('grape-green'), sprites.grapes_one, 1, mixPickable(29, 43), mixFlags(EntityFlags.Usable));
 
 function grapes(name: string, sprite: ColorShadow, palette: number) {
 	return doodad(name, sprite, 5, 15, palette, collectableInteractive, grapesPickable, mixFlags(EntityFlags.Usable));
