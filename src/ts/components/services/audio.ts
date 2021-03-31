@@ -94,6 +94,9 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 				...(weather === Weather.None ? [
 					`main-ambience`,
 				] : []),
+				...(weather === Weather.Snow ? [
+					`main-ambience`,
+				] : []),
 				...(weather === Weather.AutumnWind ? [
 					'lightbreeze',
 				] : []),
@@ -129,6 +132,9 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 		default:
 			return [
 				...(weather === Weather.None ? [
+					`main-ambience`,
+				] : []),
+				...(weather === Weather.Snow ? [
 					`main-ambience`,
 				] : []),
 				...(weather === Weather.AutumnWind ? [
