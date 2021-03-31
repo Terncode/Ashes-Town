@@ -1669,7 +1669,7 @@ export function createMainMap(world: World): ServerMap {
 	cliffVerRight(9, 5, 2);
 	cliffVerRight(8, 8, 6);
 	cliffVerRight(42, 19, 3);
-	cliffVerRight(45, 34, 1);
+	cliffVerRight(45, 33, 2);
 	cliffVerRight(58, 32, 2);
 	//trees
 	addEntities(entities.tree5(79.875, 4.125, 0));
