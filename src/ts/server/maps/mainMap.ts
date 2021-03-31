@@ -13,7 +13,7 @@ import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, Interact } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
@@ -35,7 +35,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, createRandomDialogue } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscWeapons, lanternTradeItem } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 
@@ -50,32 +50,55 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 const copperCapsPos = point(38.375, 41.6);
 
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
-const traderRef = createTrade(traderLocation.x, traderLocation.y);
+const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
 const traderMessage = definedLocalization.define({
 	default: 'Here is what I have for sale today!',
 	ru: 'Во, глянь, чё у меня есть сёдня!'
 });
 
+function updateTradesCopperCaps() {
+	const trades = traderCooperCapsRef.trader.trades;
+	const generated: TradeDescription[] = [];
+	const availableTrades: TradeDescription[] = miscItems
+																									.filter(e => !trades.find(t => t.id === e.id))
+																									.sort(() => Math.random() > 0.5 ? 1 : -1) ;
+	const maxTrades = 5;
+	const len = availableTrades.length > maxTrades ? maxTrades : availableTrades.length;
+	for (let i = 0; i < len; i++) {
+		generated.push(availableTrades.pop()!);
+	}
 
-const updateTrade = () => {
-	const trades = traderRef.trader.trades;
+	const newTrades = [...generated, lanternTradeItem];
+	traderCooperCapsRef.updateTrades(newTrades, traderMessage);
+}
+
+const gunsTraderPos = point(22.5, 14.875);
+const gunsTraderMessage = definedLocalization.define({
+	default: 'I have committed war crimes in serbia',
+	//ru: ''
+});
+
+
+const gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y);
+
+function updateGunsTrades() {
+	const trades = gunsTraderRef.trader.trades;
 	const t0 = meleeWeaponsTrade.filter(e => e.id !== (trades[0] && trades[0].id));
 	const t1 = rangedWeaponsTrade.filter(e => e.id !== (trades[1] && trades[1].id));
 	const t2 = explosiveWeapons.filter(e => e.id !== (trades[2] && trades[2].id));
-	const t3 = miscWeapons.filter(e => e.id !== (trades[3] && trades[3].id));
 
-	const newTrades = [sample(t0)!, sample(t1)!, sample(t2)!, sample(t3)!, lanternTradeItem];
-	traderRef.updateTrades(newTrades, traderMessage);
-};
+	gunsTraderRef.updateTrades([sample(t0)!, sample(t1)!, sample(t2)!], gunsTraderMessage);
+}
+
+function regenerateTrades() {
+	updateTradesCopperCaps();
+	updateGunsTrades();
+}
+
 setInterval(() => {
-	updateTrade();
+	regenerateTrades();
 }, DAY);
-updateTrade();
-
-
-const traderInteract: Interact = (_: any, client: IClient) => {
-	openClientTrade(client, traderRef.trader);
-};
+regenerateTrades();
 
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
@@ -233,7 +256,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		let blinkDelay = 5;
 
-		entity.interact = traderInteract;
+		entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
 
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
@@ -262,7 +285,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
 		let blinkDelay = 5;
-		entity.interact = traderInteract;
+		entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
 
 		entity.boopX = 0.25;
 		entity.boopY = -0.25;
@@ -1502,16 +1525,12 @@ export function createMainMap(world: World): ServerMap {
 			add(entities.cliffVer2(x, y + i));
 		}
 	}
-	function cliffSideLeft(x: number, y: number, h: number, flat?: boolean) {
+	function cliffSideLeft(x: number, y: number, h: number) {
 		add(entities.cliffSideLeft1(x, y));
 		for (let i = 0; i < (h - 2); i++) {
 			add(entities.cliffSideLeft2(x, y + 1 + i));
 		}
-		if (flat) {
-			add(entities.cliffSideLeft2(x, y + h - 1));
-		} else {
-			add(entities.cliffSideLeft3(x, y + h - 1));
-		}
+		add(entities.cliffSideLeft3(x, y + h - 1));
 	}
 	function cliffSideRight(x: number, y: number, h: number) {
 		add(entities.cliffSideRight1(x, y));
@@ -1621,8 +1640,8 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideLeft(46, 33, 5);
 	cliffSideLeft(59, 32, 5);
 	cliffSideLeft(115, 20, 8);
-	cliffSideLeft(114, 17, 2, true);
-	cliffSideLeft(111, 6, 9, true);
+	cliffSideLeft(114, 17, 2);
+	cliffSideLeft(111, 6, 9);
 	cliffSideLeft(115, 2, 5);
 	cliffSideLeft(116, 0, 4);
 	cliffSideLeft(90, 21, 4);
@@ -1633,7 +1652,7 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideLeft(43, 19, 6);
 	cliffSideLeft(54, 10, 11);
 	cliffSideLeft(56, 3, 8);
-	cliffSideLeft(55, 0, 2, true);
+	cliffSideLeft(55, 0, 2);
 	cliffSideLeft(68, 27, 5);
 	cliffSideLeft(34, 38, 5);
 
@@ -1961,22 +1980,17 @@ export function createMainMap(world: World): ServerMap {
 	antennae(25.75, 13.75, true, false, world, map);
 	add(entities.bench1(25.5, 21.125));
 	const createGunsTrader = (x: number, y: number) => {
-		const trader = createTrade(x, y);
-		const msg = 'i have commited war crimes in serbia';
-		//const weaponsTrade = [meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons];
-		trader.updateTrades(meleeWeaponsTrade, msg);
-	
 		const entities = createTradeNpc(x, y,
 			'name', 'IBJ3aE+mfABlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
-				client => openClientTrade(client, trader.trader));
-	
+				client => openClientTrade(client, gunsTraderRef.trader));
+
 		entities.forEach(e => add(e));
-	
+
 		const npc = entities[0] as NPC;
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
 		//entities.holdItem(entity, getEntityType('cigar2'));
 	};
-	createGunsTrader(22.5, 14.875);
+	createGunsTrader(gunsTraderPos.x, gunsTraderPos.y);
 
 	addEntities(createNpcGuard([
 		point(26.19, 16.69),

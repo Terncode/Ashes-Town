@@ -69,7 +69,7 @@ export const explosiveWeapons: TradeDescription[] = [
 	{ id: inv.invDynamite.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
 	{ id: inv.invGrenade.id,  sellPrice: { percentage: 0.7 }, buyPrice: {min: 10, max: 20} },
 ];
-export const miscWeapons: TradeDescription[] = [
+export const miscItems: TradeDescription[] = [
 	{ id: inv.invCigar1.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	//{ id: inv.invCigar2.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	//{ id: inv.invCigar3.id,         sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
@@ -77,7 +77,6 @@ export const miscWeapons: TradeDescription[] = [
 	// { id: inv.invBlowtorch.id,      sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invRose.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invRope.id,           sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
-	// { id: inv.invLantern.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invCrystal.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invCrystalLantern.id, sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
 	{ id: inv.invPickaxe.id,        sellPrice: { percentage: 0.7 }, buyPrice: {min: 1, max: 3} },
@@ -145,7 +144,7 @@ export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,
 	...rangedWeaponsTrade,
 	...explosiveWeapons,
-	...miscWeapons,
+	...miscItems,
 	...foodItemTrade,
 
 	...vendingMachineTradeItems,
