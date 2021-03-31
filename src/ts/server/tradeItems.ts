@@ -129,7 +129,14 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invPizza1.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza2.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 10} },
 ];
-
+export const alcoholTradeItems: TradeDescription[] = [
+	{ id: inv.invWater.id,  sellPrice: { max: 0 }, buyPrice: { max: 1 }},
+	{ id: inv.invBeer.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 5 }},
+	{ id: inv.invBeer2.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 5 }},
+	{ id: inv.invWhiskey.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 15 }},
+	{ id: inv.invVodka.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 15 }},
+	{ id: inv.invEvergrain.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 25 }},
+];
 export const vendingMachineTradeItems: TradeDescription[] = [
 	{ id: inv.invWater.id, sellPrice: { max: 0 }, buyPrice: { max: 1} },
 	{ id: inv.invSparkleCola.id, sellPrice: { max: 0 }, buyPrice: { max: 3} },
