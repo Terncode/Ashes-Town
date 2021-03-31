@@ -40,7 +40,7 @@ import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory } from './inventoryServerUtils';
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
 
 interface AddedEntity {
 	name: string;
@@ -501,7 +501,12 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: '2/s', binary: [Bin.U16] })
 	inventoryItemUse(inventoryItemPos: number) {
 		validateNumber(inventoryItemPos, 'InventoryItemPos');
-		inventoryItemUse(this.client, inventoryItemPos);
+		if (this.client.inventory.get().items[inventoryItemPos]) {
+			inventoryItemUse(this.client, inventoryItemPos);
+		} else if (this.client.pony.options && this.client.pony.options.hold) {
+			inventoryStoreHoldableItem(this.client, inventoryItemPos);
+		}
+
 	}
 	@Method({ rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
 	async inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean) {

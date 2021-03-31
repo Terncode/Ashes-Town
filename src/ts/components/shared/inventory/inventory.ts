@@ -3,7 +3,7 @@ import { PonyTownGame } from '../../../client/game';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { InventoryItem, InventoryObject, ItemButtonAction, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod, clamp, point } from '../../../common/utils';
-import { getInventoryItemById, getMaxQuantity } from '../../../common/inventory';
+import { getInventoryItemById, getItemFromHoldable, getMaxQuantity } from '../../../common/inventory';
 import { isMobile } from '../../../client/data';
 import { SECOND } from '../../../common/constants';
 import { SettingsService } from '../../services/settingsService';
@@ -382,6 +382,11 @@ export class Inventory implements OnInit, OnDestroy {
 		this.clickTimeout = setTimeout(() => {
 			if (this.drag) {
 				this.stopDrag(index);
+			} else if (!this.items[index]) {
+				const storable = this.game.player && getItemFromHoldable(this.game.player.hold);
+				if (storable) {
+					this.game.send(s => s.inventoryItemUse(index));
+				}
 			} else if (this.items[index]) {
 				this.game.send(s => s.inventoryItemUse(index));
 			}

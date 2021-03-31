@@ -161,7 +161,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 	client.inventory.sync();
 }
 
-export function inventoryStoreHoldableItem(client: IClient) {
+export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 	if (client.pony.options && client.pony.options.hold !== undefined) {
 		const createItem = getItemFromHoldable(client.pony.options.hold);
 		if (createItem === undefined) {
@@ -169,6 +169,19 @@ export function inventoryStoreHoldableItem(client: IClient) {
 		}
 		const item = createItem(1);
 		const inv = client.inventory.get();
+		if (index !== undefined) {
+			if (inv.items[index]) {
+				client.syncInventory(inv);
+				return;
+			}
+			unholdItem(client.pony);
+			inv.items[index] = item;
+			client.inventory.save(inv);
+			client.syncInventory(inv);
+			return;
+		}
+
+
 		if (addItemToInventory(item, inv)) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);

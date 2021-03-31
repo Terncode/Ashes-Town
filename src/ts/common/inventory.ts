@@ -157,9 +157,7 @@ export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: I
 	return false;
 }
 
-// This function can only be used on server it checks for holdable type
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {
-	if (!SERVER) return undefined;
 	return holdableMap.get(entityType);
 }
 // Food
