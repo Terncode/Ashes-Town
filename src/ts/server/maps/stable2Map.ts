@@ -1,10 +1,10 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, IClient, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, MessageType, Season } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityFlags, EntityState } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
@@ -15,7 +15,11 @@ import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { placeInRow, placeInColumn } from '../mapBuildings';
-import { vendingMachineTradeItems } from '../tradeItems';
+import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
+import { setPonyState } from '../../common/entityUtils';
+import { encryptInfo } from '../characterUtils';
+import { createTrade, openClientTrade } from '../trade';
+
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -367,6 +371,23 @@ export function createStable2Map(world: World): ServerMap {
 	addExtraTrigger(40.53125, 15.85);
 	addExtraTrigger(7.40625, 38.25);
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
+
+	//trader
+	const createFoodTrader = (x: number, y: number) => {
+		const trader = createTrade(x, y);
+		const msg = 'Feeling hungry?';
+		trader.updateTrades(foodItemTrade, msg);
+	
+		const entities = createTradeNpc(x, y,
+			'Muffin Time', 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==',
+				client => openClientTrade(client, trader.trader));
+	
+		entities.forEach(e => add(e));
+
+		const npc = entities[0] as NPC;
+		npc.state = setPonyState(npc.state, EntityState.FacingRight);
+	};
+	createFoodTrader(8.15625, 11.92);
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
@@ -1212,4 +1233,15 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallShadowSmall(9, 31.5));
 
 	return map;
+}
+
+export function createTradeNpc(x: number, y: number, name: string, info: string, interact: (client: IClient) => void) {
+	const entity = entities.pony(x, y) as NPC;
+	entity.flags |= EntityFlags.NPC;
+	entity.encryptedInfoSafe = encryptInfo(info);
+	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
+	setEntityName(entity, name);
+	entity.interact = (_, client) => interact(client);
+	const collider = entities.npcCollider(x, y);
+	return [entity, collider];
 }
