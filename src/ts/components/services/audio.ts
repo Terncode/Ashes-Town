@@ -35,6 +35,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		case MapType.Cave:
 			return [
+				'cave-cochise',
 				'cave-maze',
 				'cave-ranger',
 				'cave-tunnel',
@@ -91,7 +92,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 		case MapType.Island:
 			return [
 				...(weather === Weather.None ? [
-					`main-ambiance`,
+					`main-ambience`,
 				] : []),
 				...(weather === Weather.AutumnWind ? [
 					'lightbreeze',
@@ -108,16 +109,16 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 
 		case MapType.Cave:
 			return [
-				'cave-ambiance',
+				'cave-ambience',
 			];
 		case MapType.Stable:
 			return [
-				'stable-ambiance',
+				'stable-ambience',
 			];
 		case MapType.Sewers:
 			return [
-				'sewers-ambiance',
-				'sewers-ambiance2',
+				'sewers-ambience',
+				'sewers-ambience2',
 			];
 		case MapType.Saloon:
 			return [
@@ -128,7 +129,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 		default:
 			return [
 				...(weather === Weather.None ? [
-					`main-ambiance`,
+					`main-ambience`,
 				] : []),
 				...(weather === Weather.AutumnWind ? [
 					'lightbreeze',
