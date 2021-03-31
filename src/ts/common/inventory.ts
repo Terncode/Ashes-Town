@@ -183,7 +183,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 export const invOrange = describeInventoryItem('orange', { default: 'Orange', ru: 'Апельсин'}, {
 	holdableType: [entities.orange.type, entities.orange2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.orange_2,
 	}
