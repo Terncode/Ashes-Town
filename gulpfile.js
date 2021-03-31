@@ -125,6 +125,19 @@ const icons = cb => {
 	fs.writeFile('src/ts/generated/fa-icons.ts', lintCode(code), 'utf8', cb);
 };
 
+const seededRandomVars = cb => {
+	console.log("randominzing seeeds")
+	const code = [
+		`export const DEFINED_RANDOM_SEED = ${_.random(100, 999)};`,
+		`export const DEFINED_RANDOM_SEED2 = ${_.random(100, 999)};`,
+		`export const DEFINED_RANDOM_SEED3 = ${_.random(100, 999)};`,
+		`export const DEFINED_RANDOM_SEED4 = ${_.random(100, 999)};`,
+		`export const DEFINED_RANDOM_SEED5 = ${_.random(100, 999)};`,
+	].join('\n')
+
+	fs.writeFile('src/ts/generated/seededRandom.ts', lintCode(code), 'utf8', cb);
+}
+
 const shaders = cb => {
 	function getShaderCode(filePath) {
 		return fs.readFileSync(filePath, 'utf8')
@@ -283,7 +296,7 @@ const webpackAdmin = npmScript('webpack-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev);
-const common = gulp.series(manifest, hash, rollbar, changelog, icons, shaders, assets, sassTasks);
+const common = gulp.series(manifest, hash, rollbar, changelog, icons, shaders, assets, sassTasks, seededRandomVars);
 const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {

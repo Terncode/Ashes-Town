@@ -38,6 +38,8 @@ import { createTrade, openClientTrade } from '../trade';
 import { allTrades, foodItemTrade } from '../tradeItems';
 import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
+import { SeededMath } from '../seededMath';
+import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -101,6 +103,9 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 		world.removeEntity(entity, map);
 	}
 }
+
+const a = new SeededMath(DEFINED_RANDOM_SEED);
+const b = new SeededMath(DEFINED_RANDOM_SEED);
 
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
@@ -741,6 +746,13 @@ const wallController = new WallController(world, map);
 
 	add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
 	add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
+	add(createSign(51, 38, 'Seeded random test', (_, client) => {
+		const randomOne = a.randomInteger(10, 200) ;
+		const randomTwo = b.randomInteger(10, 200) ;
+		const workingMessage = randomOne === randomTwo ? ': seeded randomizer is working!' : ': seeded randomizer is NOT working!';
+		saySystem(client, `Seeded random ${DEFINED_RANDOM_SEED} ? ${randomOne} === ${randomTwo} ${workingMessage}`);
+	}));
+
 	add(entities.flare1 (41, 22.25));
 
 	add(createSignWithText(48.5, 24.5, 'Jail', `Jail`, entities.sewerSign));

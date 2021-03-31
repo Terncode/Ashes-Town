@@ -4,10 +4,11 @@ import { distance } from '../common/utils';
 
 import { saySystem } from './chat';
 import { TradeDescription } from './tradeItems';
-import { random } from 'lodash';
 import { definedLocalization } from '../client/gameUtils';
 import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inventoryServerUtils';
 import { getInventoryItemById } from '../common/inventory';
+import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
+import { SeededMath } from './seededMath';
 
 let tradeId = 0;
 export interface TraderMethods {
@@ -27,18 +28,20 @@ export function createTrade(x: number, y: number) {
 	traders.push(trader);
 	return {
 		trader,
-		updateTrades: (tradeItems: TradeDescription[], message?: number | string) => updateTradersTrades(trader, tradeItems, message),
+		updateTrades: (tradeItems: TradeDescription[], message?: number | string, seededMath?: SeededMath) => updateTradersTrades(trader, tradeItems, message, seededMath),
 	};
 }
 
-function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[], message?: number | string) {
+const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED5);
+function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[], message?: number | string, seededMath?: SeededMath) {
+	const math = seededMath || seededRandomizer;
 	const trades: Trade[] = [];
 	for (let i = 0; i < tradeItems.length; i++) {
 		const sellPriceDes = tradeItems[i].sellPrice;
 		const buyPriceDes = tradeItems[i].buyPrice;
-		const buyPrice = buyPriceDes.min ? random(buyPriceDes.min, buyPriceDes.max) : buyPriceDes.max;
+		const buyPrice = buyPriceDes.min ? math.randomInteger(buyPriceDes.min, buyPriceDes.max) : buyPriceDes.max;
 		let sellPrice = Math.round(
-			(sellPriceDes.percentage ? buyPrice * sellPriceDes.percentage : sellPriceDes.min ? random(sellPriceDes.min, sellPriceDes.max || 0) : sellPriceDes.max) || 0
+			(sellPriceDes.percentage ? buyPrice * sellPriceDes.percentage : sellPriceDes.min ? math.randomInteger(sellPriceDes.min, sellPriceDes.max || 0) : sellPriceDes.max) || 0
 		);
 		if (sellPrice > buyPrice) {
 			sellPrice = buyPrice;

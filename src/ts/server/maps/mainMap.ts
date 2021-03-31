@@ -38,6 +38,8 @@ import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
+import { SeededMath } from '../seededMath';
+import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -46,6 +48,9 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
+
+const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
+
 
 const copperCapsPos = point(38.375, 41.6);
 
@@ -61,7 +66,7 @@ function updateTradesCopperCaps() {
 	const generated: TradeDescription[] = [];
 	const availableTrades: TradeDescription[] = miscItems
 																									.filter(e => !trades.find(t => t.id === e.id))
-																									.sort(() => Math.random() > 0.5 ? 1 : -1) ;
+																									.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1) ;
 	const maxTrades = 5;
 	const len = availableTrades.length > maxTrades ? maxTrades : availableTrades.length;
 	for (let i = 0; i < len; i++) {
@@ -87,7 +92,7 @@ function updateGunsTrades() {
 	const t1 = rangedWeaponsTrade.filter(e => e.id !== (trades[1] && trades[1].id));
 	const t2 = explosiveWeapons.filter(e => e.id !== (trades[2] && trades[2].id));
 
-	gunsTraderRef.updateTrades([sample(t0)!, sample(t1)!, sample(t2)!], gunsTraderMessage);
+	gunsTraderRef.updateTrades([seededRandomizer.sample(t0)!, seededRandomizer.sample(t1)!, seededRandomizer.sample(t2)!], gunsTraderMessage);
 }
 
 function regenerateTrades() {
