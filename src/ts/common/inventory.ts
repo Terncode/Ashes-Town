@@ -825,7 +825,7 @@ export const invRope = describeInventoryItem('rope', { default: 'Rope', ru: 'В�
 export const invLantern = describeInventoryItem('lantern', { default: 'Lantern', ru: 'Фонарь'}, {
 	holdableType: [entities.lanternOn.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		spriteAnimated: sprites.lantern,
 	}
