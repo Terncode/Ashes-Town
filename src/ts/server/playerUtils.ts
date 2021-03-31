@@ -1384,6 +1384,8 @@ const eatableType = [
 	entities.chicken1held.type,
 	entities.chicken1held2.type,
 	entities.chicken1held3.type,
+	entities.cigar1.type,
+	entities.cigar2.type,
 	entities.cookiePony.type,
 	entities.stick1meat1.type,
 	entities.stick2meat1.type,
@@ -1405,6 +1407,10 @@ export function eatHeldItem(client: IClient) {
 
 	sendAction(client.pony, Action.HoldPoof);
 	switch (options.hold) {
+		case entities.cigar1.type:
+			return holdItem(client.pony, entities.cigar2.type);
+		case entities.cigar2.type:
+			return holdItem(client.pony, entities.cigar3.type);
 		case entities.chicken1held.type:
 			return holdItem(client.pony, entities.chicken1held2.type);
 		case entities.chicken1held2.type:

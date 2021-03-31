@@ -441,7 +441,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mug1tall(13.53125, 9.55)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1tall(13.25, 9.71)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1tall(13.65625, 9.8)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.teapot1tall(13.65625, 9.09)).interact = createCoolDownGive(entities.teapot1held.type);
+	add(entities.teapot1tall(13.65625, 9.09)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 
 	add(entities.radio1Tall(8.75, 4.25));
 
@@ -475,7 +475,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(13.46875, 8.75));
 	add(entities.table1metal(14.375, 8.75));
 
-	add(entities.teapot1tall(9.03125, 4.375)).interact = createCoolDownGive(entities.teapot1held.type);
+	add(entities.teapot1tall(9.03125, 4.375)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.mug1tall(8.6875, 4.5)).interact = createCoolDownGive(entities.mug1.type);
 
 	add(entities.neonStable1(6.5, 4));

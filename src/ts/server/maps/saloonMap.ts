@@ -341,9 +341,9 @@ export function createSaloonMap(world: World): ServerMap {
 
 	//add(entities.lanternOnWall(13, 4.25));
 
-	//add(entities.teapot1tall (13.34375, 4.167)).interact = give(entities.teapot1held.type);
-	//add(entities.mug1tall (12.9375, 4.292)).interact = give(entities.mug1.type);
-	//add(entities.mug1tall (13.1875, 4.625)).interact = give(entities.mug1.type);
+	add(entities.teapot1tall (13.34375, 4.167)).interact = createCoolDownGive(entities.teapot1heldFree.type);
+	add(entities.mug1tall (12.9375, 4.292)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1tall (13.1875, 4.625)).interact = createCoolDownGive(entities.mug1.type);
 
 	add(entities.saloonstool2(12.53125, 6.75));
 	add(entities.saloonstool2(13.53125, 6.75));
