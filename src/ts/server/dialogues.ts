@@ -9,6 +9,7 @@ export interface Dialogue {
 	message: string;
 	safeMessage?: string;
 	type: MessageType;
+	rare?: number;
 }
 
 export interface DialogueOptions {
@@ -116,6 +117,7 @@ interface DialogHandler {
 export function createRandomDialogue(options: RandomDialogueOptions): DialogHandler {
 	let nextTime = random(options.minTime, options.maxTime);
 	let boopDelay = 0;
+	let rareDialogueCooldown = 0;
 	const reset = () => {
 		nextTime = random(options.minTime, options.maxTime);
 	};
@@ -151,7 +153,16 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 		nextTime -= delta;
 		if (!options.dialogs.length) return false;
 		if (nextTime < 0) {
-			const dialog = sample(options.dialogs)!;
+			let dialog = sample(options.dialogs.filter(e => !e.rare)) || sample(options.dialogs)!;
+			const rareDialogs = options.dialogs.filter(e => e.rare);
+			if (rareDialogs.length && --rareDialogueCooldown < 0) {
+				const rareDialog = sample(rareDialogs)!;
+				const selectedRateDialog = rareDialog.rare! === random(0, rareDialog.rare!) ? rareDialog : undefined;
+				if (selectedRateDialog) {
+					dialog = selectedRateDialog;
+					rareDialogueCooldown = random(2, 10);
+				}
+			}
 
 			const safeMessage = dialog.safeMessage || dialog.message;
 			sayToAll(options.entity, dialog.message, safeMessage , MessageType.NPC, {});
@@ -170,6 +181,7 @@ export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandle
 
 	const getActiveSpeech = () => {
 		if (activeSpeech && activeSpeech.length) return activeSpeech;
+
 		let dialogue = sample(options.speech)!;
 		while (options.speech.length > 1 && dialogue === lastSpeech) {
 			dialogue = sample(options.speech)!;

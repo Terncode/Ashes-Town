@@ -1,16 +1,16 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Action, Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { /*getEntityType, */stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
+import { /*getEntityType, */ stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
-import { sayTo, saySystem, sayToAll } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, sendAction, updateEntityState } from './entityUtils';
+import { sayTo, saySystem } from './chat';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, updateEntityState } from './entityUtils';
 import { includes, hasFlag } from '../common/utils';
 import { holdItem, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
@@ -26,7 +26,6 @@ import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
-
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -698,14 +697,26 @@ export function createNpcGuard(waypoints: Point[]) {
 
 	let waypoint = 0;
 	let sleepUntil = 0;
-	let talk = 5;
 	let headTurn = 5;
 	let headTurned = 666;
 
-	entity.serverUpdate = (_delta, now) => {
-		talk -= _delta;
-		headTurn -= _delta;
-		headTurned -= _delta;
+	const dialogue = createRandomDialogue({
+		dialogs: [
+			{message: 'AAAAAAAA', type: MessageType.NPC},
+			{message: 'Rare message', type: MessageType.NPC, rare: 10},
+			{message: 'Even more rare message', type: MessageType.NPC, rare: 50},
+			{message: 'very rare message', type: MessageType.NPC, rare: 100},
+		],
+		entity,
+		minTime: 15,
+		maxTime: 20,
+	});
+
+
+	entity.serverUpdate = (delta, now) => {
+		dialogue.update(delta);
+		headTurn -= delta;
+		headTurned -= delta;
 
 		if (headTurn < 0) {
 			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
@@ -719,11 +730,11 @@ export function createNpcGuard(waypoints: Point[]) {
 		}
 
 
-		if (talk < 0) {
-			sayToAll(entity, 'AAAAAAAAAAAAAAA', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', MessageType.NPC, {});
-			sendAction(entity, Action.Yawn);
-			talk = random(15, 20, true);
-		}
+		// if (talk < 0) {
+		// 	sayToAll(entity, 'AAAAAAAAAAAAAAA', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', MessageType.NPC, {});
+		// 	sendAction(entity, Action.Yawn);
+		// 	talk = random(15, 20, true);
+		// }
 		/*if (talk < 0) {
 			sayToAll(entity, 'You talk the talk. Do you walk the walk?', 'You talk the talk. Do you walk the walk?', MessageType.NPC, {});
 			sendAction(entity, Action.Yawn);
@@ -731,7 +742,7 @@ export function createNpcGuard(waypoints: Point[]) {
 		} else {
 			sayToAll(entity, 'If we\'re lucky, we do what\'s necessary, then we die.', 'If we\'re lucky, we do what\'s necessary, then we die.', MessageType.NPC, {});
 			talk = random(15, 20, true);
-		} 
+		}
 		if (talk < 1) {
 			sayToAll(entity, 'I\'m not stuck down here with you. You\'re stuck down here with me.', 'I\'m not stuck down here with you. You\'re stuck down here with me.', MessageType.NPC, {});
 			talk = random(15, 20, true);
