@@ -74,7 +74,7 @@ function updateTradesCopperCaps() {
 	}
 
 	const newTrades = [...generated, lanternTradeItem];
-	traderCooperCapsRef.updateTrades(newTrades, traderMessage);
+	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
 const gunsTraderPos = point(22.5, 14.875);
@@ -88,11 +88,16 @@ const gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y);
 
 function updateGunsTrades() {
 	const trades = gunsTraderRef.trader.trades;
-	const t0 = meleeWeaponsTrade.filter(e => e.id !== (trades[0] && trades[0].id));
-	const t1 = rangedWeaponsTrade.filter(e => e.id !== (trades[1] && trades[1].id));
-	const t2 = explosiveWeapons.filter(e => e.id !== (trades[2] && trades[2].id));
+	const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+	const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+	const explosive = explosiveWeapons
+														.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
+														.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+	melee.length = 2;
+	ranged.length = 4;
+	explosive.length = 2;
 
-	gunsTraderRef.updateTrades([seededRandomizer.sample(t0)!, seededRandomizer.sample(t1)!, seededRandomizer.sample(t2)!], gunsTraderMessage);
+	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], gunsTraderMessage, seededRandomizer);
 }
 
 function regenerateTrades() {
