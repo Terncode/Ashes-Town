@@ -3451,7 +3451,7 @@ export const largeLeafedBush4 = registerMix(n('large-leafed-bush-4'),
 
 const cliffTall = false;
 //const cliffCollider = mixColliderRect(-16, 0, 32, 24, cliffTall);
-const cliffColliderTop = mixColliderRect(-16, 0, 32, 8, cliffTall);
+const cliffColliderTop = mixColliderRect(-16, 0, 32, 1, cliffTall);
 const cliffColliderLeft = mixColliderRect(-18, 0, 6, 24, cliffTall);
 const cliffColliderRight = mixColliderRect(12, 0, 6, 24, cliffTall);
 const cliffColliderTrimLeft = mixColliderRect(-16, 0, 16, 24, cliffTall);
@@ -3521,7 +3521,7 @@ export const cliffSbEntrance = cliff(n('cliff-sb-entrance'), sprites.cliffs_gras
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
 const cliffNWColliders = mixColliders(...skewColliderNW(0, -8, 16, 42, cliffTall));
-const cliffNEColliders = mixColliders(...skewColliderNE(-22-16-4-2-2+6, -8+3, 16-4, 30, cliffTall));
+const cliffNEColliders = mixColliders(...skewColliderNE(-22, 0, 22, 24, cliffTall));
 
 const cliffColliderTrimLeftBot = mixColliders(
 	collider(-16, 0, 16, 17, cliffTall),
