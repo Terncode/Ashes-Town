@@ -1164,6 +1164,10 @@ export function isConfettiGun(type: number | undefined) {
 const drinkType = [
 	entities.water1.type,
 	entities.waterInv.type,
+	entities.sparklecola1Inv.type,
+	entities.drapis1Inv.type,
+	entities.lemonade2Inv.type,
+	entities.drinkpink1Inv.type,
 	entities.bottle1.type,
 	entities.bottle2.type,
 	entities.vodka1.type,
@@ -1234,6 +1238,7 @@ export function drinkBeverage(client: IClient) {
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
 		case entities.drapis1Inv.type:
+		case entities.waterInv.type:
 			decreasesDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.beermug2.type:
