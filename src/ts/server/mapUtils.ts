@@ -11,8 +11,7 @@ import { generateRegionCollider, generateRegionWalkableMap } from '../common/reg
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem, sayToAll } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, sendAction, updateEntityState } from './entityUtils';
-import { updateAccountState } from './accountUtils';
-import { toInt, includes, hasFlag } from '../common/utils';
+import { includes, hasFlag } from '../common/utils';
 import { holdItem, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
@@ -214,11 +213,13 @@ export function pickConfetti(client: IClient) {
 }
 
 export function pickCap(client: IClient) {
-	let count = 0;
-	updateAccountState(client.account, state => state.caps = count = toInt(state.caps) + 1);
+	let count = client.money.get();
+	count++;
 	saySystem(client, `${count} 🍀`);
-	client.actionParam(-1, Action.MoneyUpdate, count);
-	holdItem(client.pony, entities.capPick.type);
+	client.money.set(count);
+	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
+		holdItem(client.pony, entities.capPick.type);
+	}
 	return true;
 }
 
