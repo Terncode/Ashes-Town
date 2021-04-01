@@ -10,7 +10,7 @@ import { encodeExpression, decodeExpression } from '../common/encoders/expressio
 import { PonyTownGame } from './game';
 import { boopAction, upAction, downAction, turnHeadAction, interact } from './playerActions';
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
-import { cloneDeep, hasFlag } from '../common/utils';
+import { cloneDeep, hasFlag, pushUniq } from '../common/utils';
 import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod } from './ponyAnimations';
 import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
 import {
@@ -41,6 +41,7 @@ const headX = -26;
 const headY = -30;
 const headlessBoopFrame = { ...cloneDeep(boop.frames[7]), head: 0 };
 const headlessBoop: BodyAnimation = { name: '', loop: false, fps: 1, frames: [headlessBoopFrame], disableHeadTurnFrames: 0 };
+const itemCache: string[] = [];
 
 function createPony(coatColor: string, wings = false, horn = false) {
 	const info = createDefaultPony();
@@ -522,6 +523,13 @@ function drawCanvasCached(key: string, action: (batch: ContextSpriteBatch) => vo
 	return canvas;
 }
 
+export function clearItemCache() {
+	for (const string of itemCache) {
+		canvasCache.delete(string);
+	}
+	itemCache.length = 0;
+}
+
 export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | undefined, state: any, game: PonyTownGame) {
 	if (resizeCanvasWithRatio(canvas, CANVAS_SIZE, CANVAS_SIZE)) {
 		state.action = 0;
@@ -995,7 +1003,9 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				break;
 			}
 			case 'item': {
-				const buffer = drawCanvasCached(`item:${action.id}`, batch => {
+				const itemCacheString = `item:${action.id}`;
+				const buffer = drawCanvasCached(itemCacheString, batch => {
+					pushUniq(itemCache, itemCacheString);
 					if (action.icon) {
 						const getX = (sprite: sprites.Sprite, offset = 0) => Math.round((15 -  ((sprite && sprite.w) || 0)) / 2) + offset;
 						const getY = (sprite: sprites.Sprite, offset = 0) => Math.round((15 -  ((sprite && sprite.h) || 0)) / 2) + offset;

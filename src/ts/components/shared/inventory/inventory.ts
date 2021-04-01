@@ -1,6 +1,6 @@
 import { Component, ViewChild, ElementRef, OnDestroy, OnInit, HostListener } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
+import { clearItemCache, getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { InventoryItem, InventoryObject, ItemButtonAction, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod, clamp, point } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, getMaxQuantity } from '../../../common/inventory';
@@ -10,6 +10,7 @@ import { SettingsService } from '../../services/settingsService';
 import { canPickup } from '../../../client/clientUtils';
 import { definedLocalization } from '../../../client/gameUtils';
 import { faTrash } from '../../../generated/fa-icons';
+import { debounce } from 'lodash';
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
@@ -51,6 +52,9 @@ export class Inventory implements OnInit, OnDestroy {
 		rightClickEmulate: NodeJS.Timeout,
 	};
 	private clickTimeout: NodeJS.Timeout | undefined;
+	private clearItemCache = debounce(() => {
+		clearItemCache();
+	}, SECOND * 5);
 	drag: InventoryItemDraggable | undefined;
 	inventory: InventoryObject;
 	private dropping = false;
@@ -61,7 +65,7 @@ export class Inventory implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.inventory = this.game.inventory;
 		this.inventorySubscription = this.game.onInventoryUpdate.subscribe(inv => {
-
+			this.clearItemCache();
 			for (let i = 0; i < inv.items.length; i++) {
 				const check1 = inv.items[i] && !this.inventory.items[i];
 				const check2 = inv.items[i] && this.inventory.items[i] && this.inventory.items[i]!.quantity < inv.items[i]!.quantity;

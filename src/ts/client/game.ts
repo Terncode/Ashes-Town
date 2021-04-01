@@ -45,7 +45,7 @@ import {
 	isNpc, getSaysTime
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
-import { createDefaultButtonActions, useAction, deserializeActions } from './buttonActions';
+import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, updateRangeIndicator, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
@@ -932,6 +932,7 @@ export class PonyTownGame implements Game {
 		this.onJoined.next();
 		this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
 		this.audio.playOrSwitchToRandomTrackAll();
+		clearItemCache();
 	}
 	togglePixelRatio() {
 		pixelRatioEnabled = !pixelRatioEnabled;
