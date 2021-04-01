@@ -1389,6 +1389,8 @@ const eatableType = [
 	entities.chicken1held.type,
 	entities.chicken1held2.type,
 	entities.chicken1held3.type,
+	entities.cigar1.type,
+	entities.cigar2.type,
 	entities.cookiePony.type,
 	entities.stick1meat1.type,
 	entities.stick2meat1.type,

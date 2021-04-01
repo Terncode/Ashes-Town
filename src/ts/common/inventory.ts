@@ -359,7 +359,7 @@ export const invChicken3 = describeInventoryItem('chicken3', { default: 'Chicken
 	}
 });
 export const invTeapot = describeInventoryItem('teapot', { default: 'Teapot', ru: 'Чайник'}, {
-	holdableType: [entities.teapot1.type],
+	holdableType: [entities.teapot1held.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -781,7 +781,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 		spriteAnimated: sprites.cigar2,
 	}
 });
-export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Сигарета'}, {
+export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
