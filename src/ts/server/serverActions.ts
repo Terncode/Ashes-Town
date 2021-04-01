@@ -240,7 +240,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (this.client.isSwitchingMap)
 					return;
 
-				execAction(this.client, action, this.getSettings());
+				execAction(this.client, action, this.getSettings(), this.world);
 				break;
 		}
 	}
