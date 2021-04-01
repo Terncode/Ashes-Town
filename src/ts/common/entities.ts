@@ -6183,6 +6183,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Cardboard box', types: [cardboardbox.type] },
 	{ name: 'Shutters (🪛)', types: [shutters1.type] },
 	{ name: 'Target (🪛)', types: [target1.type] },
+	{ name: 'Medkit (🪛)', types: [medkitWall1.type] },
 ].sort((a, b) => a.name > b.name ? -1 : 1);
 
 export const placeableFireEntities: Placable[] = [
@@ -6465,12 +6466,16 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [table1.type]},
 			{ randoms: [table1metal.type]},
+			{ randoms: [table1long.type]},
+			{ randoms: [table1wide.type]},
 		]
 	},
 	{
 		variants: [
 			{ randoms: [table2.type]},
 			{ randoms: [table2metal.type]},
+			{ randoms: [table2long.type]},
+			{ randoms: [table2wide.type]},
 		]
 	},
 	{
@@ -6620,6 +6625,14 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [target1.type]},
 			{ randoms: [target2.type]},
 			{ randoms: [target3.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [medkitWall1.type]},
+			{ randoms: [medkitWall2.type]},
+			{ randoms: [medkitGround1.type]},
+			{ randoms: [medkitGround2.type]},
 		]
 	},
 ];
@@ -7507,6 +7520,10 @@ export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gun
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
 export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
+
+//export const erTech1 = doodad(n('erTech1'), sprites.misc7_stableTech1, 0, 68, 0);
+//export const erTech2 = doodad(n('erTech2'), sprites.misc7_stableTech2, 0, 68, 0);
+//export const erTech3 = doodad(n('erTech3'), sprites.misc7_stableTech3, 0, 68, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
