@@ -382,7 +382,7 @@ async function convertInv() {
 						}
 
 					} else {
-						addCaps(price);
+						addCaps(price * doc.state[key]);
 					}
 				} 
 				if (doc.state[key] !== undefined) {
