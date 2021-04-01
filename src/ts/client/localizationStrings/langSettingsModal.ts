@@ -205,7 +205,7 @@ export const lShowTypingBubble = definedLocalization.define({
 	ru: 'Показать пузырек при вводе текста',
 });
 export const lShowTypingBubbleHelp = definedLocalization.define({
-	default: 'Displays typing bubble when you are type a message.',
+	default: 'Displays typing bubble when you are typing a message.',
 	ru: 'Отображает пузырек при вводе сообщения.',
 });
 
