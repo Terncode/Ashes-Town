@@ -1629,16 +1629,16 @@ export const housedoor1 = doodad(n('housedoor1'), sprites.housedoor_1, 16, 65, 0
 export const housedoor2 = doodad(n('housedoor2'), sprites.housedoor_2, 16, 65, 0);
 export const housedoor3 = doodad(n('housedoor3'), sprites.housedoor_3, 16, 65, 0);
 export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 16, 65, 0);
-export const housedoor5 = doodad(n('housedoor5'), sprites.housedoor_4, 16, 65, 0);
-export const housedoor6 = doodad(n('housedoor6'), sprites.housedoor_4, 16, 65, 0);
-export const housedoor7 = doodad(n('housedoor7'), sprites.housedoor_4, 16, 65, 0);
+export const housedoor5 = doodad(n('housedoor5'), sprites.housedoor_5, 16, 65, 0);
+export const housedoor6 = doodad(n('housedoor6'), sprites.housedoor_6, 16, 65, 0);
+export const housedoor7 = doodad(n('housedoor7'), sprites.housedoor_7, 16, 65, 0);
 export const housedoor1metal = doodad(n('housedoor1metal'), sprites.housedoor_1, 16, 65, 1);
 export const housedoor2metal = doodad(n('housedoor2metal'), sprites.housedoor_2, 16, 65, 1);
 export const housedoor3metal = doodad(n('housedoor3metal'), sprites.housedoor_3, 16, 65, 1);
 export const housedoor4metal = doodad(n('housedoor4metal'), sprites.housedoor_4, 16, 65, 1);
-export const housedoor5metal = doodad(n('housedoor5metal'), sprites.housedoor_4, 16, 65, 1);
-export const housedoor6metal = doodad(n('housedoor6metal'), sprites.housedoor_4, 16, 65, 1);
-export const housedoor7metal = doodad(n('housedoor7metal'), sprites.housedoor_4, 16, 65, 1);
+export const housedoor5metal = doodad(n('housedoor5metal'), sprites.housedoor_5, 16, 65, 1);
+export const housedoor6metal = doodad(n('housedoor6metal'), sprites.housedoor_6, 16, 65, 1);
+export const housedoor7metal = doodad(n('housedoor7metal'), sprites.housedoor_7, 16, 65, 1);
 export const housedoorV = doodad(n('housedoorV'), sprites.housedoor_vertical, 3, 87, 0);
 export const housedoorVmetal = doodad(n('housedoorVmetal'), sprites.housedoor_vertical, 3, 87, 1);
 
@@ -6428,8 +6428,8 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [housedoor3metal.type]},
 			{ randoms: [housedoor4metal.type]},
 			{ randoms: [housedoor5metal.type]},
-			{ randoms: [housedoor6metal.type]},
-			{ randoms: [housedoor7metal.type]},
+			//{ randoms: [housedoor6metal.type]},
+			//{ randoms: [housedoor7metal.type]},
 			{ randoms: [housedoorVmetal.type]},
 		]
 	},
