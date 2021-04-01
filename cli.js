@@ -312,14 +312,14 @@ async function convertInv() {
 	// [inventory item, price(in case it cannot convert to inventory)]
 	const prices = {
 		evergrain: [invItems.invEvergrain, 10],
-		mintals:   [invItems.invMintAlts, 1],
+		mintals:   [undefined, 1],
 		whiskey:   [invItems.invWhiskey, 6],
 		vodka:     [invItems.invVodka, 6],
 		water:     [invItems.invWater, 3],
 		beer1:     [invItems.invBeer, 2],
 		beer2:     [invItems.invBeer2, 2],
-		confetti:  [invItems.invConfetti, 0],
-		gifts:     [invItems.invGift, 3],
+		confetti:  [undefined, 0],
+		gifts:     [undefined, 3],
 	} 
 	const keys = Object.keys(prices);
 
