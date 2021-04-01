@@ -372,10 +372,13 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	placeInColumn(41, 31, 14, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(29, 28, 9, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(15, 36, 10, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(21, 46, 13, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(32, 46, 13, 1, entities.stableWallSideShort, world, map);
+	placeInColumn(21, 48, 4, 3, entities.stableWallSide, world, map);
+	placeInColumn(32, 50, 3, 3, entities.stableWallSide, world, map);
 	placeInColumn(38, 28, 3, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(17, 34, 2, 1, entities.stableWallSideShort, world, map);
+	add(entities.stableWallSideShort(21, 58));
+	add(entities.stableWallSideShort(31, 58));
+	add(entities.stableWallSideShort(32, 58));
 
 	add(entities.stableWallTopRight(38, 28));
 	add(entities.stableWallTopRight(41, 31));
@@ -423,6 +426,20 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
+		add(entities.stableWallMiddleTop(17, 43));
+		placeInColumn(17, 45.5, 4, 3, entities.stableWallSide, world, map);
+
+		add(entities.stableWallHalfLeft(17.5, 52.5));
+		add(entities.stableWallHalf(19.5, 52.5));	
+		add(entities.stableWallHalfRight(20.5, 52.5));
+
+		add(entities.stableWallMiddleSideLeft(17, 52.5));
+		add(entities.stableWallMiddleSideRight(21, 52.5));
+
+		add(entities.erTech1(17.21875, 45));
+		add(entities.erTech2(17.21875, 47.5));
+		add(entities.erTech3(31.15625, 45.625));
+		add(entities.retrochairleftA(19, 49));
 	}
 
 	return map;

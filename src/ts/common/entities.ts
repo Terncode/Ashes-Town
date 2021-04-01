@@ -7521,9 +7521,9 @@ export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 7
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
 export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
 
-//export const erTech1 = doodad(n('erTech1'), sprites.misc7_stableTech1, 0, 68, 0);
-//export const erTech2 = doodad(n('erTech2'), sprites.misc7_stableTech2, 0, 68, 0);
-//export const erTech3 = doodad(n('erTech3'), sprites.misc7_stableTech3, 0, 68, 0);
+export const erTech1 = doodad(n('erTech1'), sprites.misc7_stableTech1, 0, 68, 0);
+export const erTech2 = doodad(n('erTech2'), sprites.misc7_stableTech2, 0, 68, 0);
+export const erTech3 = doodad(n('erTech3'), sprites.misc7_stableTech3, 0, 68, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
