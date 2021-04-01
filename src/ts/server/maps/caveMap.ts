@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity, IClient, NPC } from '../serverInterf
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season, EntityFlags, Trade, TradeData, TradeType, EntityState, LeaveReason } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season, EntityFlags, Trade, TradeData, TradeType, EntityState, LeaveReason, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -24,6 +24,8 @@ import { saySystem } from '../chat';
 import { toys, hasToyUnlocked, unlockToy, killPlayer } from '../playerUtils';
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
+import { createSpeechDialogue } from '../dialogues';
+//import { definedLocalization } from '../../client/gameUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -556,64 +558,63 @@ export function createCaveMap(world: World): ServerMap {
 
 	caveSWSection(30, 31, 2);
 
-	//qqqqqq
-	//caveLeftWithTrim = -0.5, 0
-	//caveS1 = +0.5, +1
-	//caveSW = +0.5, -2
-
+//	const toyTraderMessage = definedLocalization.define({
+//		default: 'Ya tired of collecting gifts?',
+//		ru: 'Не надоело носиться за подарками?'
+//	});
 	const createToyTrader = (x: number, y: number) => {
 		const traderMethods = createTrade(x, y);
 		const msg = 'Ya tired of collecting gifts?';
 		traderMethods.trader.message = msg;
 	
 		const trades: Trade[] = traderMethods.trader.trades = [
-			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hat pink' },
+			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'Hearth\'s Warming hat (red)'},
+			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'Hearth\'s Warming hat (green)'},
+			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'Hearth\'s Warming hat (blue)'},
+			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hearth\'s Warming hat (pink)' },
 	
 			// snowpony
 			{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
-			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony clothes' }, // clothes
-			{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony evil' }, // evil
+			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony (clothes)' }, // clothes
+			{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony (evil)' }, // evil
 			// gift
-			{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Stable gift' },
+			{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Gift ' },
+			{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Gift' },
+			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Gift' },
+			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Gift' },
+			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Gift (Stable-Tec)' },
 	
 			// hanging thing
-			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'bell' },
-			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'MistelToe' },
+			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'Bell' },
+			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'Mistletoe' },
 			{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
 			{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
 	
-			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy brown' },
-			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy brown angel' },
-			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy black' },
-			{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy black angel' },
-			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy brown clothes' },
-			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy black clothes' },
-			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy white santa' },
+			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy (brown)' },
+			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy (brown, angel)' },
+			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy (black)' },
+			{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy (black, angel)' },
+			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy (brown, clothes)' },
+			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy (black, clothes)' },
+			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy (white, clothes)' },
 	
-			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'XmasTree' },
-			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'XmasTree' },
+			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'Hearth\'s Warming tree' },
+			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'Hearth\'s Warming tree' },
 	
 			{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
-			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer with clothes' },
+			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer (clothes)' },
 	
-			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy horn' },
-			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy horns' },
-			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy horns' },
+			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy cane' },
+			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy canes' },
+			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy canes' },
 	
 			{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
 	
 			{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
 	
 			{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
-			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty Halloween' },
-			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty xmas' },
+			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty (Nightmare Night)' },
+			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty (Hearth\'s Warming)' },
 	
 			{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
 			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
@@ -660,7 +661,6 @@ export function createCaveMap(world: World): ServerMap {
 				id: traderMethods.trader.id,
 				trades: filteredToys,
 			};
-	
 			tradeData.message = msg;
 			client.openTradeInterface(tradeData);
 		};
@@ -695,6 +695,52 @@ export function createCaveMap(world: World): ServerMap {
 
 		const npc = entities[0] as NPC;
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
+
+		const dialogue = createSpeechDialogue({
+			speech: [
+				[
+					{message: 'muny', type: MessageType.NPC, rare: 75},
+				],
+				[
+					{message: 'heh', type: MessageType.NPC, rare: 100},
+				],
+				[
+					{ message: 'You don\'t have to buy all forty, you know.', type: MessageType.NPC},
+					{ message: 'Oh no, did I say forty?', type: MessageType.Thinking},
+					{ message: 'You can\'t get forty because there is no forty.', type: MessageType.NPC},
+					{ message: 'I assure you.', type: MessageType.NPC},
+				],
+				[
+					{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
+				],
+				[
+					{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
+					{ message: 'They used to work in the pastbut I pulled out all the explosives.', type: MessageType.NPC},
+					{ message: 'I mean, I may have forgotten to do so once...', type: MessageType.NPC},
+					{ message: 'Or twice... or...', type: MessageType.NPC},
+				],
+				[
+					{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC},
+					{ message: 'She said that you can say "slash toy number" outloud.', type: MessageType.NPC},
+					{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC},
+				],
+				[
+					{ message: 'No refunds.', type: MessageType.NPC},
+				],
+				[
+					{ message: 'ACCESS DENIED', type: MessageType.Supporter1},
+					{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
+					{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
+				],
+			],
+			entity: npc,
+			maxTime: 45, // seconds
+			minTime: 20, //
+		});
+
+		npc.serverUpdate = (delta) => {
+			dialogue.update(delta);
+		};
 	};
 
 
@@ -950,7 +996,7 @@ export function createCaveMap(world: World): ServerMap {
 	// top rooms
 	//add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.vendingToyTrader(18.28125, 13.375));
-	createToyTrader(18.71875, 12.9);
+	createToyTrader(18.78125, 12.9);
 	add(entities.collider1x1nofly(16.75, 12.7));
 	add(entities.collider1x1nofly(20.40625, 12.7));
 

@@ -79,8 +79,8 @@ function updateTradesCopperCaps() {
 
 const gunsTraderPos = point(22.5, 14.875);
 const gunsTraderMessage = definedLocalization.define({
-	default: 'I have committed war crimes in serbia',
-	//ru: ''
+	default: 'There\'s no such thing as "too many guns".',
+	ru: 'Пушек много не бывает.'
 });
 
 
@@ -1995,7 +1995,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bench1(25.5, 21.125));
 	const createGunsTrader = (x: number, y: number) => {
 		const entity = createTradeNpc(x, y,
-			'name', 'IBJ3aE+mfABlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+			'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
 				client => openClientTrade(client, gunsTraderRef.trader));
 
 				entity.forEach(e => add(e));
@@ -2006,25 +2006,33 @@ export function createMainMap(world: World): ServerMap {
 
 		const dialogue = createSpeechDialogue({
 			speech: [
-
 				[
-					{message: '1. We\'re no strangers to love', type: MessageType.NPC},
-					{message: '2. You know the rules and so do I', type: MessageType.NPC},
-					{message: '3. A full commitment\'s what I\'m thinking of', type: MessageType.NPC},
-					{message: '4. You wouldn\'t get this from any other guy', type: MessageType.NPC },
+					{message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
+					{message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
+					{message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
+				],
+				[	{message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
+					{message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
 				],
 				[
-					{ message: '1. Never gonna give you up', type: MessageType.NPC},
-					{ message: '2. Never gonna let you down', type: MessageType.NPC},
-					{ message: '4. Never gonna run around and desert you', type: MessageType.NPC},
-					{ message: '5. Never gonna make you cry', type: MessageType.NPC},
-					{ message: '6. Never gonna say goodbye', type: MessageType.NPC},
-					{ message: '7. Never gonna tell a lie and hurt you', type: MessageType.NPC},
+					{message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
+					{message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
+					{message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
+				],
+				[
+					{ message: 'Gas masks don\'t protect you from smoke.', type: MessageType.NPC },
+				],
+				[
+					{ message: 'You can\'t expect Lightbringer to do all the work.', type: MessageType.NPC, rare:50},
+				],
+				
+				[
+					{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare:75},
 				],
 			],
 			entity: npc,
-			maxTime: 30, // seconds
-			minTime: 10, //
+			maxTime: 50, // seconds
+			minTime: 20, //
 		});
 
 		npc.serverUpdate = (delta) => {

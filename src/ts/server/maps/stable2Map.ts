@@ -19,6 +19,8 @@ import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
 import { encryptInfo } from '../characterUtils';
 import { createTrade, openClientTrade } from '../trade';
+import { createSpeechDialogue } from '../dialogues';
+import { definedLocalization } from '../../client/gameUtils';
 
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
@@ -373,10 +375,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
 
 	//trader
+	const foodTraderMessage = definedLocalization.define({
+		default: 'Feeling hungry?',
+		ru: 'Как насчёт подкрепиться?'
+	});
 	const createFoodTrader = (x: number, y: number) => {
 		const trader = createTrade(x, y);
-		const msg = 'Feeling hungry?';
-		trader.updateTrades(foodItemTrade, msg);
+		trader.updateTrades(foodItemTrade, foodTraderMessage);
 	
 		const entities = createTradeNpc(x, y,
 			'Muffin Time', 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==',
@@ -386,6 +391,39 @@ export function createStable2Map(world: World): ServerMap {
 
 		const npc = entities[0] as NPC;
 		npc.state = setPonyState(npc.state, EntityState.FacingRight);
+
+		const dialogue = createSpeechDialogue({
+			speech: [
+
+				[
+					{message: 'Who wants a muffin?', type: MessageType.NPC},
+				],
+				[
+					{ message: 'I baked you a pie. Oh colt, what flavour? Pie, pie, pie! 🎵', type: MessageType.NPC, rare:50},
+				],
+				[
+					{ message: 'We have pineapple pizza!', type: MessageType.NPC, rare:10},
+				],
+				[
+					{ message: 'Wheat, cocoa beans, wheat. Bam, a cookie!', type: MessageType.NPC, rare:75},
+				],
+				[
+					{ message: '"MRE" stands for "Meal Ready-to-Eat".', type: MessageType.NPC, rare:10},
+				],
+				[
+					{ message: 'We have a contest on who can eat the most cookies.', type: MessageType.NPC, rare:75},
+					{ message: 'For a long time, the record was 36.', type: MessageType.NPC},
+					{ message: 'But since recently, the record is now 37.', type: MessageType.NPC},
+				],
+			],
+			entity: npc,
+			maxTime: 10, // seconds
+			minTime: 5, //
+		});
+
+		npc.serverUpdate = (delta) => {
+			dialogue.update(delta);
+		};
 	};
 	createFoodTrader(8.15625, 11.92);
 

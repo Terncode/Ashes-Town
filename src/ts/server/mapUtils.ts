@@ -689,10 +689,10 @@ export function createNpcGuard(waypoints: Point[]) {
 	entity.flags |= EntityFlags.NPC;
 	const npcSpeed = 2;
 	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
-	entity.encryptedInfoSafe = encryptInfo('IBw7S1dWOzBPXGiZgUaepK6kscusvd+SoLycpLTF0erEz+To8P8sOEBwhZQ7WnO4zdwpJiNGPzkpKSmToKlrdn5xg49mfY6RXQBEODRZT0FnS0M6NC57IJUEMAAdggEAA5oAJ+CACTQmLXDAGOhKsA4M62TwECZDCRroYCkhAB4WQBAUQkjKWF9OEAYBIilbQAgHLciAJjMEBNbIQSS4hgCQAA==');
+	entity.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
 	//entity.options = { npc: true, npcInteract: false, npcInteractBounds: rect(-20, -50, 50, 100) };
 	entity.options = { npc: true };
-	setEntityName(entity, 'birb that guars pone');
+	setEntityName(entity, 'Sihayhamo');
 	//holdItem(entity, getEntityType('combat-knife-blood'));
 
 	let waypoint = 0;
@@ -702,14 +702,16 @@ export function createNpcGuard(waypoints: Point[]) {
 
 	const dialogue = createRandomDialogue({
 		dialogs: [
+			{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
 			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
 			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
 			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
-			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive. It\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
+			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
+			{message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
 		],
 		entity,
-		minTime: 15,
-		maxTime: 20,
+		minTime: 30,
+		maxTime: 60,
 	});
 
 
@@ -725,7 +727,7 @@ export function createNpcGuard(waypoints: Point[]) {
 		}
 		if (headTurned < 0) {
 			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
-			headTurn = random(5, 10, true);
+			headTurn = random(10, 30, true);
 			headTurned = 666;
 		}
 
