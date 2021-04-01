@@ -5,5 +5,5 @@ button.game-button.mb-2(
 	fa-icon([icon]="upIcon" [fixedWidth]="true")
 
 .all-bars-container(#barsContainer [ngClass]="barsStyle")
-	action-bar#action-bar([editable]="editingActions")
+	action-bar#action-bar([editable]="editingActions" [blurred]="blurred")
 	inventory#inventory

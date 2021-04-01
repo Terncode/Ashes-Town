@@ -29,13 +29,13 @@
 		filter: blur(3px);
 	}
 
-	// &.is-blurred:not(.is-mobile) > :nth-child(-n+11) {
-	// 	filter: blur(3px);
-	// }
+	&.is-blurred:not(.is-mobile) > :nth-child(-n+10) {
+		filter: blur(3px);
+	}
 
-	// &.is-blurred.is-mobile > :nth-child(-n+9) {
-	// 	filter: blur(3px);
-	// }
+	&.is-blurred.is-mobile > :nth-child(-n+8) {
+		filter: blur(3px);
+	}
 
 	&.has-scroller {
 		padding-top: 25px;

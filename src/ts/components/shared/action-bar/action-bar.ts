@@ -52,7 +52,7 @@ export class ActionBar {
 	}
 	get blurCount() {
 		const boxWidth = isMobile ? 50 : 40;
-		const width = 450 + this.scroller.nativeElement.scrollLeft;
+		const width = 400 + this.scroller.nativeElement.scrollLeft;
 		return Math.floor(width / boxWidth);
 	}
 	use(action: ButtonAction | undefined) {

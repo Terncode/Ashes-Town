@@ -1,5 +1,5 @@
 import { Subscription } from 'rxjs';
-import { Component, ViewChild, ElementRef, OnInit, OnDestroy } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnInit, OnDestroy, Input } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { faSortUp } from '../../../client/icons';
 import { StorageService } from '../../services/storageService';
@@ -17,6 +17,7 @@ export class AllBars implements OnInit, OnDestroy  {
 	private subscriptions: Subscription[];
 	private ready = false;
 	private frame: number | undefined;
+	@Input() blurred = false;
 	barsHeights: number[] = [];
 	barsHeightsSum: number[] = [];
 	actualBar = 0;
