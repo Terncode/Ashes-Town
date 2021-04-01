@@ -178,15 +178,27 @@ export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandle
 	let nextTime = random(options.minTime, options.maxTime);
 	let activeSpeech: Dialogue[] = [...sample(options.speech)!];
 	let lastSpeech: (Dialogue[] | undefined) = undefined;
+	let rareDialogueCooldown = 0;
 
 	const getActiveSpeech = () => {
 		if (activeSpeech && activeSpeech.length) return activeSpeech;
 
+		const rareDialogs = options.speech.filter(e => e.find(d => d.rare));
 		let dialogue = sample(options.speech)!;
 		while (options.speech.length > 1 && dialogue === lastSpeech) {
 			dialogue = sample(options.speech)!;
 		}
+		if (rareDialogs.length && --rareDialogueCooldown < 0) {
+			const rareDialog = sample(rareDialogs)!;
+			const oneRareDialog = rareDialog.find(d => d.rare);
 
+			const	selectedRateDialog = oneRareDialog && oneRareDialog.rare! === random(0, oneRareDialog.rare!) ? rareDialog : undefined;
+
+			if (selectedRateDialog) {
+				dialogue = rareDialog;
+				rareDialogueCooldown = random(2, 10);
+			}
+		}
 		lastSpeech = dialogue;
 
 
