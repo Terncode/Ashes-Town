@@ -508,7 +508,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 
 	}
-	@Method({ rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
+	@Method({ promise: true, rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
 	async inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean) {
 		validateNumber(inventoryItemPos, 'InventoryItemPos');
 		validateNumber(amount, 'amount');
