@@ -644,6 +644,11 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					// giveAlcohol(client, isHoldingAlcohol, () => {
 					// })
 
+					const hold = client.pony.options && client.pony.options.hold || 0;
+					const invItem = holdableMap.get(hold);
+					if (invItem)
+						return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+
 					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
 					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;

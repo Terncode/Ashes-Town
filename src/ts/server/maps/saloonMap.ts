@@ -12,6 +12,9 @@ import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
 import { placeInRow } from '../mapBuildings';
+import { holdableMap } from '../../common/inventory';
+import { saySystem } from '../chat';
+import { lYouHaveToDropItemBef } from '../langServer';
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
@@ -93,7 +96,11 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 	mapBowl(entities.beermug3(x, y),       entities.beermug3.type, true);
 
 	intractableRect.interact = (_, client) => {
-		const hold = client.pony.options!.hold || 0;
+		const hold = client.pony.options && client.pony.options.hold || 0;
+		const invItem = holdableMap.get(hold);
+		if (invItem)
+			return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
 		if (drinkToPlace) {
@@ -112,6 +119,10 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 
 	entityTypeMap.forEach(drink => {
 		drink.interact = (_, client) => {
+			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
+			if (invItem)
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+
 			remove(drink);
 			holdItem(client.pony, drink.type);
 			add(intractableRect);
@@ -150,7 +161,11 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 	mapBowl(entities.beermug3Tall1(x, y),   	entities.beermug3(x, y).type,       entities.beermug3.type, true);
 
 	intractableTallRect.interact = (_, client) => {
-		const hold = client.pony.options!.hold || 0;
+		const hold = client.pony.options && client.pony.options.hold || 0;
+		const invItem = holdableMap.get(hold);
+		if (invItem)
+			return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
 		if (drinkToPlace) {
@@ -169,6 +184,10 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 
 	entityTypeMap.forEach(drink => {
 		drink[0].interact = (_, client) => {
+			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
+			if (invItem)
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+
 			remove(drink[0]);
 			holdItem(client.pony, drink[1]);
 			add(intractableTallRect);

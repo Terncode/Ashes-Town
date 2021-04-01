@@ -70,6 +70,14 @@ export function createCoolDownGive(type: number, message?: string) {
 
 export function giveBypassTrade(type: number, message?: string) {
 	return (e: ServerEntity, client: IClient) => {
+		if (client.pony.options && client.pony.options.hold) {
+			const createInventoryItem = holdableMap.get(client.pony.options.hold);
+			if (createInventoryItem) {
+				saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				return;
+			}
+		}
+
 		if (client.pony.options && client.pony.options.hold === type) {
 			unholdItem(client.pony);
 		} else {
