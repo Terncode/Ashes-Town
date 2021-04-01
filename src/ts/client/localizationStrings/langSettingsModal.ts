@@ -202,11 +202,11 @@ export const lTalkManipulationHelp = definedLocalization.define({
 });
 export const lShowTypingBubble = definedLocalization.define({
 	default: 'Show typing bubble',
-	ru: 'Показать пузырек при вводе текста',
+	ru: 'Отображать индикатор набора текста',
 });
 export const lShowTypingBubbleHelp = definedLocalization.define({
 	default: 'Displays typing bubble when you are typing a message.',
-	ru: 'Отображает пузырек при вводе сообщения.',
+	ru: 'Отображает индикатор набора сообщения над вашем персонажем когда вы печатаете.',
 });
 
 export const lTimestamp = definedLocalization.define({
