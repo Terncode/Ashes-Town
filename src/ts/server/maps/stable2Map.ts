@@ -417,8 +417,8 @@ export function createStable2Map(world: World): ServerMap {
 				],
 			],
 			entity: npc,
-			maxTime: 10, // seconds
-			minTime: 5, //
+			maxTime: 50, // seconds
+			minTime: 20, //
 		});
 
 		npc.serverUpdate = (delta) => {
