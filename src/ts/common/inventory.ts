@@ -1094,7 +1094,7 @@ export const invEvergrain = describeInventoryItem('evergrain', { default: 'Everg
 export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick1empty.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.meat_stick1empty,
 		offset: {
@@ -1105,7 +1105,7 @@ export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { d
 export const invMeatStick2Empty = describeInventoryItem('meat_stick_empty_2', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick2empty.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.meat_stick2empty,
 		offset: {
@@ -1117,7 +1117,7 @@ export const invMeatStick2Empty = describeInventoryItem('meat_stick_empty_2', { 
 export const invMeatStick1Meat = describeInventoryItem('meat_on_stick_1_1', { default: 'Meat on stick', ru: 'Шашлык'}, {
 	holdableType: [entities.stick1meat1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.meat_stick1meat1,
 		offset: {
@@ -1128,7 +1128,7 @@ export const invMeatStick1Meat = describeInventoryItem('meat_on_stick_1_1', { de
 export const invMeatStick1Meat2 = describeInventoryItem('meat_on_stick_1_2', { default: 'Meat on stick', ru: 'Шашлык'}, {
 	holdableType: [entities.stick1meat2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.meat_stick1meat1,
 		palletIndex: 1,
@@ -1141,7 +1141,7 @@ export const invMeatStick1Meat2 = describeInventoryItem('meat_on_stick_1_2', { d
 export const invMeatStick2Meat = describeInventoryItem('meat_on_stick_2_1', { default: 'Meat on stick', ru: 'Шашлык'}, {
 	holdableType: [entities.stick2meat1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.meat_stick2meat1,
 		offset: {
@@ -1152,7 +1152,7 @@ export const invMeatStick2Meat = describeInventoryItem('meat_on_stick_2_1', { de
 export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { default: 'Meat on stick', ru: 'Шашлык'}, {
 	holdableType: [entities.stick2meat2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.meat_stick2meat1,
 		palletIndex: 1,
