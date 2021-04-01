@@ -201,7 +201,7 @@ export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandle
 			const say = dialogue.shift()!;
 
 			const safeMessage = say.safeMessage || say.message;
-			sayToAll(options.entity, say.message, safeMessage , MessageType.NPC, {});
+			sayToAll(options.entity, say.message, safeMessage , say.type, {});
 			if (dialogue.length) {
 				nextTime = getSaysTime(say.message);
 			} else {
