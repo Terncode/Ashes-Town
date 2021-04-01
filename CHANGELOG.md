@@ -1,3 +1,69 @@
+#### v1.19.0 Added inventory system
+- Added inventory system
+- Added inventory system related settings
+- Added being able to drop items on the ground
+- Added typing indicator balloon
+- Added new trading system with rolling trades
+- Added gun, toy and food trader NPCs
+- Added being able to buy drinks from vending machines
+- Added Russian language localization
+- Added games settings to the main menu
+- Added 4 new manes
+- Added 1 new front legs armor piece
+- Added back legs armor
+- Added 4 new back legs armor pieces
+- Added short pants sleeves
+- Added long and short torn pants sleeves
+- Added long and short torn chest sleeves
+- Added patterns to bandaged legs accessory
+- Added extra colors to one of the body patterns
+- Added 2 new island music tracks
+- Added 1 new ambient track for the main and island maps
+- Added 1 new ambient track for the sewers
+- Added interior ambience tracks to party house and Saloon
+- Added 4 doors, medkits, bigger wooden tables house items
+- Added ability to smoke cigars
+- Added ability to see through most buildings when you stand behind them
+- Overhauled sewers design
+- Updated game logo and icon
+- Updated rules
+- Updated UI
+- Updated Stable and main map
+- Updated Contributors page
+- Updated About page
+- Updated Help page
+- Fixed grapes not being edible
+- Fixed sprite positioning for one of the pine trees
+- Fix actions bar being unscrollable in some cases
+- Fixed Mint-Als emoji not working
+- Fixed being able to put campfires inside teleport areas
+- Fixed missile launcher battle saddle weapon have incorrect color when sitting
+- Fixed radroach waypoints
+- Fixed some of the manes being on top of eyelashes
+- Fixed some spelling errors on some track names
+- Fixed caps counter not showing up when interacting with a trader
+- Fixed map errors
+- Fixed other minor bugs
+- Improved Saloon
+- Improved Stable doors
+- Improved picking up caps
+- Improved zebra rifle battle saddle weapon sprite
+- Improved shield and confetti emojis
+- Improved confetti gun animation
+- Improved sprites
+- Improved medkit accessory design
+- Improved bandaged legs accessory
+- Improved layering order of front legs armor and Pipbucks
+- Removed old island winter tracks
+- Removed switch held object actions
+- Removed <code>/give</code> command
+- Removed item crates
+- Spelling is magic
+- Optimized client performance
+- Optimized server performance
+
+
+
 #### v1.18.4
 - Added <code>/nod</code> command and action button
 - Added coordinates to statistics (enable in settings)
