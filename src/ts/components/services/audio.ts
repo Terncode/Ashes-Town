@@ -108,7 +108,9 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 				] : []),
 			];
 		case MapType.House:
-			return [];
+			return [
+				`inside-ambience`,
+			];
 
 		case MapType.Cave:
 			return [
@@ -125,6 +127,9 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 			];
 		case MapType.Saloon:
 			return [
+				...(weather !== Weather.Rain ? [
+					'inside-ambience',
+				] : []),
 				...(weather === Weather.Rain ? [
 					'muffled-rain',
 				] : [])
