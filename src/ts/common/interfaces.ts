@@ -1547,7 +1547,6 @@ export const enum Action {
 	SwitchToTileTool,
 	Excite,
 	Nod,
-	SwitchEdibles,
 	ToggleTallWalls,
 
 	HoldTool,

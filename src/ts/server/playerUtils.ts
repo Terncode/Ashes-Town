@@ -35,7 +35,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools,  melee, misc, explosives, edibles } from '../common/entities';
+import { grapePurple, grapeGreen, tools/*, melee, misc, explosives, edibles*/ } from '../common/entities';
 import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
 import { WallController } from './controllers/wallController';
@@ -1595,9 +1595,6 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.SwitchToolRev:
 			switchTool(client, true);
 			break;
-		case Action.SwitchEdibles:
-			switchEdibles(client, false);
-			break;
 		case Action.SwitchToPlaceTool:
 			holdItem(client.pony, entities.placeEntitiesTool.type);
 			break;
@@ -1648,23 +1645,8 @@ export function switchTool(client: IClient, reverse: boolean) {
 	}
 }
 
-export function switchMelee(client: IClient, reverse: boolean) {
-	const hold = client.pony.options!.hold || 0;
-	const index = melee.findIndex(t => t.type === hold);
-	const unholdIndex = reverse ? 0 : melee.length - 1;
 
-	if (index === unholdIndex) {
-		unholdItem(client.pony);
-	} else {
-		const newIndex = reverse ? (index === -1 ? melee.length - 1 : index - 1) : ((index + 1) % melee.length);
-		const wepMelee = melee[newIndex];
-		holdItem(client.pony, wepMelee.type);
-		const text = (client.isMobile && wepMelee.textMobile) ? wepMelee.textMobile : wepMelee.text;
-		saySystem(client, text);
-	}
-}
-
-export function switchMisc(client: IClient, reverse: boolean) {
+/*export function switchMisc(client: IClient, reverse: boolean) {
 	const hold = client.pony.options!.hold || 0;
 	const index = misc.findIndex(t => t.type === hold);
 	const unholdIndex = reverse ? 0 : misc.length - 1;
@@ -1678,40 +1660,7 @@ export function switchMisc(client: IClient, reverse: boolean) {
 		const text = (client.isMobile && wepMisc.textMobile) ? wepMisc.textMobile : wepMisc.text;
 		saySystem(client, text);
 	}
-}
-
-export function switchExplosives(client: IClient, reverse: boolean) {
-	const hold = client.pony.options!.hold || 0;
-	const index = explosives.findIndex(t => t.type === hold);
-	const unholdIndex = reverse ? 0 : explosives.length - 1;
-
-	if (index === unholdIndex) {
-		unholdItem(client.pony);
-	} else {
-		const newIndex = reverse ? (index === -1 ? explosives.length - 1 : index - 1) : ((index + 1) % explosives.length);
-		const wepExplosives = explosives[newIndex];
-		holdItem(client.pony, wepExplosives.type);
-		const text = (client.isMobile && wepExplosives.textMobile) ? wepExplosives.textMobile : wepExplosives.text;
-		saySystem(client, text);
-	}
-}
-
-
-export function switchEdibles(client: IClient, reverse: boolean) {
-	const hold = client.pony.options!.hold || 0;
-	const index = edibles.findIndex(t => t.type === hold);
-	const unholdIndex = reverse ? 0 : edibles.length - 1;
-
-	if (index === unholdIndex) {
-		unholdItem(client.pony);
-	} else {
-		const newIndex = reverse ? (index === -1 ? edibles.length - 1 : index - 1) : ((index + 1) % edibles.length);
-		const wepEdibles = edibles[newIndex];
-		holdItem(client.pony, wepEdibles.type);
-		const text = (client.isMobile && wepEdibles.textMobile) ? wepEdibles.textMobile : wepEdibles.text;
-		saySystem(client, text);
-	}
-}
+}*/
 
 // function canGetItem({ pony, account }: IClient, counterType: keyof AccountState, entityType: number) {
 // 	return (pony.options!.hold !== entityType || pony.options!.hold === undefined)  && getStateCounter(account, counterType);
