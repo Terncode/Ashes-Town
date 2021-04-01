@@ -131,7 +131,6 @@ const actionActions = [
 	actionButtonAction('drop', 'Drop item', Action.Drop),
 	actionButtonAction('drop-toy', 'Drop toy', Action.DropToy),
 	actionButtonAction('magic', 'Magic', Action.Magic),
-	actionButtonAction('switch-edibles', 'Switch edible item to hold', Action.SwitchEdibles),
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
 
