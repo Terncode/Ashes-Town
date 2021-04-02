@@ -147,6 +147,10 @@ export const vendingMachineTradeItems: TradeDescription[] = [
 	{ id: inv.invDrapis.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 ];
 
+export const drugTradeItems: TradeDescription[] = [
+	{ id: inv.invMintAlts.id,  sellPrice: { max: 0 }, buyPrice: { max: 15 } },
+];
+
 export const fixPriceTradeItems: TradeDescription[] = [
 	{ id: inv.invLantern.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 3 } },
 ];
@@ -159,6 +163,7 @@ export const allTrades: TradeDescription[] = [
 	...explosiveWeapons,
 	...miscItems,
 	...foodItemTrade,
+	...drugTradeItems,
 
 	...vendingMachineTradeItems,
 	...fixPriceTradeItems
