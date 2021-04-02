@@ -10,7 +10,7 @@ import { hasFlag, randomPoint, bitmask, last, computeCRC } from '../common/utils
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { pony as ponyEntity, getEntityType } from '../common/entities';
+import { pony as ponyEntity, getEntityType, fence1 } from '../common/entities';
 import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
@@ -102,10 +102,9 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 
 export function cleanupPonyOptions({ options }: ServerEntity) {
 	if (options) {
-		if (!options.hold) {
+		if (!options.hold || options.hold === fence1.type) {
 			delete options.hold;
 		}
-
 		if (!options.extra) {
 			delete options.extra;
 		}
@@ -244,6 +243,10 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 
 	if (!options.mintAls) {
 		options.mintAls = undefined;
+	}
+
+	if (options && options.hold === fence1.type) {
+		delete options.hold;
 	}
 
 	options.expr = encodeExpression(undefined);

@@ -881,7 +881,7 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 	}
 });
 export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: 'Файер'}, {
-	holdableType: [entities.fence1.type],
+	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
