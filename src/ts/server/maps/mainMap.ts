@@ -2044,8 +2044,8 @@ export function createMainMap(world: World): ServerMap {
 	createGunsTrader(gunsTraderPos.x, gunsTraderPos.y);
 
 	addEntities(createNpcGuard([
-		point(26.19, 16.69),
-		point(26.38, 19.48),
+		point(24.5, 16.6),
+		point(25, 19),
 		point(20.52, 18.6),
 		point(24.67, 23.1),
 		point(18.94, 22.79),
