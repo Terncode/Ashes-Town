@@ -2054,6 +2054,13 @@ export function createMainMap(world: World): ServerMap {
 		point(19.89, 19.38),
 		point(17.88, 16.75),
 	]));
+	add(entities.trigger4x4(16.5, 15.75));
+	add(entities.trigger4x4(20.5, 15.75));
+	add(entities.trigger4x4(16.5, 19.75));
+	add(entities.trigger4x4(20.5, 19.75));
+	add(entities.trigger3x3(26, 20.75));
+	add(entities.trigger3x3(26, 17.75));
+	add(entities.trigger3x3(26, 14.75));
 
 	add(entities.ammobox1green(26.25, 14.875));
 	add(entities.ammobox1greenTall(26.25, 14.875));
