@@ -75,7 +75,7 @@ export function createSewersMap(world: World): ServerMap {
 	map.spawnArea = rect(map.width / 2 - 0.5, map.height / 2 + 1, 0, 0);
 	map.spawns.set('entrance1', rect(47.025, 27.9, 1, 1));
 	map.spawns.set('entrance-top', rect(60.75, 7.75, 1.5, 1));
-	map.spawns.set('entrance-left', rect(27.91, 61.25, 2, 1.5));
+	map.spawns.set('entrance-left', rect(27.91, 61.25, 2, 1));
 	map.spawns.set('entrance-bottomleft', rect(41, 100, 2, 1.5));
 	map.spawns.set('entrance-bottomright', rect(90, 82, 2, 1.5));
 	map.spawns.set('entrance-topright', rect(96, 42, 1, 1));
