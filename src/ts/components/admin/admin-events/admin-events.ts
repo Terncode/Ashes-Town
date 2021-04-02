@@ -25,7 +25,10 @@ export class AdminEvents extends BaseEventTable {
 				search = search.slice(5);
 				return items.filter(i => i.pony && i.pony.toString() === search);
 			}
-			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+			if (search) {
+				return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+			}
+			return items;
 		};
 	}
 	get isLowDiskSpace() {
