@@ -10,7 +10,7 @@ import { hasFlag, randomPoint, bitmask, last, computeCRC } from '../common/utils
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { pony as ponyEntity, getEntityType, fence1 } from '../common/entities';
+import { pony as ponyEntity, getEntityType } from '../common/entities';
 import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
@@ -20,7 +20,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -102,7 +102,7 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 
 export function cleanupPonyOptions({ options }: ServerEntity) {
 	if (options) {
-		if (!options.hold || options.hold === fence1.type) {
+		if (!options.hold) {
 			delete options.hold;
 		}
 		if (!options.extra) {
@@ -221,7 +221,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
-
+	removeTheFence(client);
 	const state = createCharacterState(client.pony, client.map);
 	updateCharacterState(client.characterId, server.id, state)
 		.catch(logger.error);
@@ -244,11 +244,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 	if (!options.mintAls) {
 		options.mintAls = undefined;
 	}
-
-	if (options && options.hold === fence1.type) {
-		delete options.hold;
-	}
-
+	removeTheFence(client, true);
 	options.expr = encodeExpression(undefined);
 
 
