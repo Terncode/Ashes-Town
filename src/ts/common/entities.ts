@@ -2402,8 +2402,28 @@ export const cloverPatch5 = decal(n('clovers-5'), sprites.clover_patch5);
 export const cloverPatch6 = decal(n('clovers-6'), sprites.clover_patch6);
 export const cloverPatch7 = decal(n('clovers-7'), sprites.clover_patch7);
 
-export const cap = decal(n('cap'), sprites.cap_cap, 0,
-	mixInteract(-7, -3, 15, 15, 1.5));
+
+//
+const capFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5 ];
+const capMedkitFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7 ];
+
+export const cap = registerMix(n('cap'), mixFlags(EntityFlags.StaticY), mixInteract(-7, -3, 15, 15, 1.5),
+	mixAnimation(sprites.cap_cap, 18, 4, 0, {
+		animations: [capFrames],
+		lightSprite: sprites.cap_light
+	}), mixLight(0xb482bc40, 0, -5, 36, 36));
+
+export const capPurse = registerMix(n('capPurse'), mixFlags(EntityFlags.StaticY), mixInteract(-10, -2, 21, 17, 1.5),
+	mixAnimation(sprites.cap_purse, 18, 10, 0, {
+		animations: [capFrames],
+		lightSprite: sprites.cappurse_light
+	}), mixLight(0xb482bc80, 0, -5, 50, 36));
+
+export const capMedkit = registerMix(n('capMedkit'), mixFlags(EntityFlags.StaticY), mixInteract(-12, -5, 25, 18, 1.5),
+	mixAnimation(sprites.cap_medkit, 18, 11, 4, {
+		animations: [capMedkitFrames],
+		lightSprite: sprites.capmedkit_light
+	}), mixLight(0xb482bc00, -2, -4, 76, 56));
 
 export const capPick = doodad(n('cap-pick'), sprites.cap_mouth, 5, 0, 0,
 	mixPickable(29, 39));

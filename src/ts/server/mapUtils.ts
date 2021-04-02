@@ -221,6 +221,28 @@ export function pickCap(client: IClient) {
 	}
 	return true;
 }
+export function pickCapPurse(client: IClient) {
+	let count = client.money.get();
+	const randomval = random(3, 5, false);
+	count+=randomval;
+	saySystem(client, `${count} 🍀`);
+	client.money.set(count);
+	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
+		holdItem(client.pony, entities.capPick.type);
+	}
+	return true;
+}
+export function pickCapMedkit(client: IClient) {
+	let count = client.money.get();
+	const randomval = random(5, 12, false);
+	count+=randomval;
+	saySystem(client, `${count} 🍀`);
+	client.money.set(count);
+	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
+		holdItem(client.pony, entities.capPick.type);
+	}
+	return true;
+}
 
 // export function pickEgg(client: IClient) {
 // 	let count = 0;
