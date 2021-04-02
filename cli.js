@@ -312,7 +312,7 @@ async function convertInv() {
 	// [inventory item, price(in case it cannot convert to inventory)]
 	const prices = {
 		evergrain: [invItems.invEvergrain, 10],
-		mintals:   [invItems.invMintAlts, 1],
+		mintals:   [undefined, 1],
 		whiskey:   [invItems.invWhiskey, 6],
 		vodka:     [invItems.invVodka, 6],
 		water:     [invItems.invWater, 3],
