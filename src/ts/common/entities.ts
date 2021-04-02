@@ -2941,32 +2941,9 @@ export const terminalButtons = registerMix(n('terminalButtons'),
 
 // NPC
 
-export const npcOvermare = doodad(n('overmare'), sprites.npc_overmare, 40, 27, 0, mixColliderRounded(-52, -2, 106, 49, 6));
-
-export const npcOvermareInteract = registerMix(n('npcOvermareInteract'),
-	mixFlags(EntityFlags.Interactive),  mixInteract(-17, -44, 35, 44),
-	base => {
-		//base.interactRange = 10,
-		base.chatY = -1.7;
-		base.chatX = -0.3;
-	});
-
+export const npcOvermareTable = doodad(n('overmareTable'), sprites.npc_overmareTable, 43, 33, 0, mixColliderRounded(-50, -20, 106, 49, 6), mixOrder(1));
+export const npcOvermareChair = doodad(n('npcOvermareChair'), sprites.npc_overmareChair, 14, 27, 0, mixOrder(-1));
 export const overmareWorkplaceStatuette = registerMix(n('overmareWorkplaceStatuette'), mixInteract(-5, 0, 10, 15, 2));
-
-export const enum OvermareAnimation {
-	Stand = 0,
-	Blink = 1,
-}
-
-const overmareStand = [0];
-const overmareBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
-
-export const npcOvermareBlink = registerMix(n('overmareBlink'),
-	mixAnimation(sprites.npc_overmare_blink, 39, 6, 15, {
-		repeat: false,
-		animations: [ overmareStand, overmareBlinking]
-	}),
-	mixOrder(1));
 
 export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 9, 47, 0, mixFlags(EntityFlags.StaticY));
 export const npcOvermareChristmasHat = doodad(n('npcOvermareChristmasHat'), sprites.christmas_overmarechristmashat, 9, 47, 0, mixFlags(EntityFlags.StaticY));

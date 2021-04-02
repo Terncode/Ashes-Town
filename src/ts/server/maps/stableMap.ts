@@ -1,24 +1,21 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { random } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, pickConfetti, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, Season, EntityState } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { OvermareAnimation} from '../../common/entities';
-import { setEntityName, setEntityAnimation } from '../entityUtils';
+import { setEntityName } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
-//import { teleportTo, holdItem } from '../playerUtils';
-
 import * as ctrl from '../controllers';
 import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
-import { overmareDialogueFull, createRandomDialogue, overmareDialogueFullChristmas, overmareDialogueFullHalloween } from '../dialogues';
 import { vendingMachineTradeItems } from '../tradeItems';
+import { setPonyState } from '../../common/entityUtils';
+import { createRandomDialogue, overmareDialogueFullHalloween, overmareDialogueFullChristmas, overmareDialogueFull } from '../dialogues';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -61,8 +58,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 		const addOvermare = (x: number, y: number) => {
-			add(entities.npcOvermare(x, y));
-			const entity = add(entities.npcOvermareInteract(x, y + 0.625) as NPC);
+			const entity = add(entities.pony(x, y)) as NPC;
+			entity.state = setPonyState(entity.state, EntityState.FacingRight);
+			entity.state = setPonyState(entity.state, EntityState.PonySitting);
 			setEntityName(entity, 'Overmare');
 			if (isChristmas || isNewYears) {
 				add(entities.npcOvermareChristmasHat(x, y));
@@ -74,28 +72,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==');
 			}
 			entity.options = { npc : true };
-			const entityBlink = add(entities.npcOvermareBlink(x, y));
-
-			let blinkDelay = 5;
-
 			const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity} : isChristmas ? {...overmareDialogueFullChristmas, entity} : {...overmareDialogueFull, entity});
-
 			entity.serverUpdate = delta => {
-				blinkDelay -= delta;
-
-				const said = dialogues.update(delta);
-				if (said) {
-					setEntityAnimation(entityBlink, OvermareAnimation.Stand);
-				}
-
-				if (blinkDelay < 0) {
-					setEntityAnimation(entityBlink, OvermareAnimation.Blink);
-					blinkDelay = random(4, 6, true);
-				}
-			};
+				dialogues.update(delta);
+			  };
 		};
-		addOvermare(33.4375, 28.75);
-
+		addOvermare(33.5625, 29.67);
+		add(entities.npcOvermareTable(33.5625, 29.75));
+		add(entities.npcOvermareChair(33.21875, 29.34));
+		add(createSignWithText(32.6875, 28.92, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 
 	if (isChristmas || isNewYears) {
 		//const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
@@ -315,7 +300,6 @@ add(entities.stableWindowRight(36, 35));
 add(entities.neonStable1(30.5, 28));
 add(entities.neonStable1(36.5, 28));
 
-add(createSignWithText(32.65625, 28.625, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 add(entities.stellar1metal(29.875, 28.625));
 add(entities.extinguisher1wallmount (31.5, 28)).interact = createCoolDownGive(entities.extinguisher1held.type);
 add(entities.extinguisher1wallmountGlass (31.5, 28));
@@ -331,11 +315,8 @@ add(entities.terminal1right(29.625, 29.67));
 add(entities.terminal1right(29.625, 30.67));
 
 
-
-
 add(entities.extinguisher1wallmount (16.4375, 36)).interact = createCoolDownGive(entities.extinguisher1held.type);
 add(entities.extinguisher1wallmountGlass (16.4375, 36));
-
 
 
 	updateStableMapSeason(world, map, world.season, world.holiday);
