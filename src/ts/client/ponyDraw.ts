@@ -480,7 +480,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const frontBehindY = behindY + frontLegOffset.y + frame.frontFarLegY;
 	const backBehindX = behindX + backLegOffset.x + frame.backFarLegX;
 	const backBehindY = behindY + backLegOffset.y + frame.backFarLegY;
-	const wearsPants = info.backAccessory && info.backAccessory.type === 5;
+	const wearsPants = info.backAccessory && info.backAccessory.type === 5 || info.backAccessory && info.backAccessory.type === 6;
 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
