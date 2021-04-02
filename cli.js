@@ -303,11 +303,8 @@ async function toggleRole(give, id, roles) {
 	process.exit();
 }
 
-async function convertInv() {
-	console.log(`Running convert inventory script...`)
+function invPrices() {
 	const invItems = require('./src/scripts/common/inventory');
-	const invUtils = require('./src/scripts/server/inventoryServerUtils');
-	const invHandlers = require('./src/scripts/server/InventoriesHandler');
 
 	// [inventory item, price(in case it cannot convert to inventory)]
 	const prices = {
@@ -321,6 +318,16 @@ async function convertInv() {
 		confetti:  [undefined, 0],
 		gifts:     [undefined, 3],
 	} 
+	return prices;
+}
+
+async function convertInv() {
+	console.log(`Running convert inventory script...`)
+	const invUtils = require('./src/scripts/server/inventoryServerUtils');
+	const invHandlers = require('./src/scripts/server/InventoriesHandler');
+
+	// [inventory item, price(in case it cannot convert to inventory)]
+	const prices = invPrices();
 	const keys = Object.keys(prices);
 
 	let updating = 0;
@@ -417,6 +424,100 @@ async function convertInv() {
 	});
 }
 
+const capsDumpFile = 'capsDump.json';
+function failedCapsUpdateScrapper() {
+	console.log(`Scraping caps from accounts`);
+	// no types in js file
+	// { _id : caps++; } 
+	const capsData = {};
+
+	let totalCaps = 0;
+
+	const prices = invPrices();
+	const keys = Object.keys(prices);
+
+	iterate(db.Account.find({ state: { $exists: true } }, '_id state'), async doc => {
+		if (doc.state) {
+			oldState = JSON.parse(JSON.stringify(doc.state));
+
+			const addCaps = (number) => {
+				totalCaps += number;
+				const id = doc._id;
+				if (!capsData[id]) {
+					capsData[id] = 0
+				}
+				capsData[id] += number;
+			}
+
+			for (let i = 0; i < keys.length; i++) {
+				const key = keys[i];
+
+			
+
+				if (typeof doc.state[key] === 'string') {
+					doc.state[key] = parseInt(doc.state[key], 10);
+				}
+
+				if (doc.state[key] && typeof doc.state[key] === 'number') {
+					const price = prices[key][1];
+					
+					if (!prices[key][0]) {
+						const capsToAdd = price * doc.state[key];
+
+						if (capsToAdd > 0) { // only add if caps is not 0 to make file as small as possible 
+							addCaps(capsToAdd);
+						}
+					}
+				} 
+				if (doc.state[key] !== undefined) {
+					doc.state[key] = null;
+					delete doc.state[key];
+				}
+			}
+		}
+	}, () => {
+		const fs = require('fs');
+		fs.writeFileSync(capsDumpFile, JSON.stringify(capsData), 'utf-8');
+		console.log(`Scraped accounts ${Object.keys(capsData).length}. Total caps ${totalCaps}`);
+		process.exit();
+	});
+}
+
+async function sueBank() {
+	console.log(`Updating caps`);
+	const object = require(`./${capsDumpFile}`);
+	const keys = Object.keys(object);
+	for (const id of keys) {
+		const caps = object[id];
+
+		try {
+			const doc = await db.Account.findOne({ _id: id});
+			if(!doc) {
+				throw new Error(`Unable to find account ${id}`)
+			}
+			
+			if (!doc.state) {
+				doc.state = {}
+			}
+
+			if (!doc.state.caps) {
+				doc.state.caps = 0;
+			}
+			doc.state.caps += caps;
+
+			const update = { state: doc.state };
+	
+			await db.Account.updateOne({ _id: doc._id }, update).exec();
+			
+		} catch (error) {
+			console.error(`An error occurred on account ${id} should add ${caps} Caps but failed`, error);
+		}
+	}
+
+	fs.renameSync(capsDumpFile, `${capsDumpFile}.used`, 'utf-8');
+	process.exit();
+}
+
 
 function removeInvItem(itemId) {
 	let removed = 0;
@@ -471,6 +572,10 @@ if (argv.settingsstats) {
 	toggleRole(false, argv.removerole[0], argv.removerole[1]);
 } else if (argv.convertinv) {
 	convertInv();
+} else if (argv.capsscraper) {
+	failedCapsUpdateScrapper();
+} else if (argv.suebank) {
+	sueBank();
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
 } else {
