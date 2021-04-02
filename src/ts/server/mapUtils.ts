@@ -25,7 +25,7 @@ import { createTrade, openClientTrade } from './trade';
 import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
-import { TradeDescription } from './tradeItems';
+import { alcoholTradeItems, TradeDescription } from './tradeItems';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -640,14 +640,7 @@ export function createDogBright(waypoints: Point[]) {
 export function createNpc(waypoints: Point[]) {
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
-	traderMethods.updateTrades([
-		{ id: inv.invWater.id,  sellPrice: { max: 3 }, buyPrice: { max: 7 }},
-		{ id: inv.invBeer.id,  sellPrice: { max: 2 }, buyPrice: { max: 5 }},
-		{ id: inv.invBeer2.id,  sellPrice: { max: 2 }, buyPrice: { max: 5 }},
-		{ id: inv.invWhiskey.id,  sellPrice: { max: 6 }, buyPrice: { max: 15 }},
-		{ id: inv.invVodka.id,  sellPrice: { max: 6 }, buyPrice: { max: 15 }},
-		{ id: inv.invEvergrain.id,  sellPrice: { max: 10 }, buyPrice: { max: 25 }},
-	], 'What drink would ya like to buy?');
+	traderMethods.updateTrades(alcoholTradeItems, 'What drink would ya like to buy?');
 	const entity = entities.pony(x, y) as NPC;
 	entity.wayPoints = waypoints;
 	entity.flags |= EntityFlags.NPC;

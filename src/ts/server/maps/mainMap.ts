@@ -35,7 +35,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, createRandomDialogue, createSpeechDialogue } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -73,7 +73,7 @@ function updateTradesCopperCaps() {
 		generated.push(availableTrades.pop()!);
 	}
 
-	const newTrades = [...generated, lanternTradeItem];
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem];
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 

@@ -104,8 +104,6 @@ export const miscItems: TradeDescription[] = [
 	// { id: inv.invPotionGreen.id,   sellPrice: { percentage: 0.7 }, buyPrice: {min: 5, max: 10} },
 ];
 export const foodItemTrade: TradeDescription[] = [
-	{ id: inv.invGrape.id,         sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
-	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
 	{ id: inv.invApple.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invAppleGreen.id,    sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invOrange.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
@@ -123,6 +121,8 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invMuffin.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 3} },
 	{ id: inv.invGrapes.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invGrapes2.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
+	{ id: inv.invGrape.id,         sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
+	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
 	{ id: inv.invChicken.id,       sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invTeapot.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
 	{ id: inv.invCondensedMilk.id, sellPrice: { percentage: 0.7 }, buyPrice: { max: 5} },
@@ -131,20 +131,21 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invPizza1.id,         sellPrice: { percentage: 0.7 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza2.id,        sellPrice: { percentage: 0.7 }, buyPrice: { max: 10} },
 ];
-export const alcoholTradeItems: TradeDescription[] = [
-	{ id: inv.invWater.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 5 }},
-	{ id: inv.invBeer.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 3 }},
-	{ id: inv.invBeer2.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 3 }},
-	{ id: inv.invWhiskey.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 15 }},
-	{ id: inv.invVodka.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 15 }},
-	{ id: inv.invEvergrain.id,  sellPrice: { max: 0.7 }, buyPrice: { max: 25 }},
-];
 export const vendingMachineTradeItems: TradeDescription[] = [
 	{ id: inv.invWater.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 	{ id: inv.invSparkleCola.id, sellPrice: { max: 0 }, buyPrice: { max: 3} },
 	{ id: inv.invLemonade.id, sellPrice: { max: 0 }, buyPrice: { max: 3} },
 	{ id: inv.invDrinkPink.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 	{ id: inv.invDrapis.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+];
+
+export const alcoholTradeItems: TradeDescription[] = [
+	vendingMachineTradeItems[0],
+	{ id: inv.invBeer.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 3 }},
+	{ id: inv.invBeer2.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 3 }},
+	{ id: inv.invWhiskey.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 15 }},
+	{ id: inv.invVodka.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 15 }},
+	{ id: inv.invEvergrain.id,  sellPrice: { percentage: 0.7 }, buyPrice: { max: 25 }},
 ];
 
 export const drugTradeItems: TradeDescription[] = [
@@ -156,6 +157,7 @@ export const fixPriceTradeItems: TradeDescription[] = [
 ];
 
 export const lanternTradeItem = fixPriceTradeItems[0];
+export const mintAltsTradeItem = drugTradeItems[0];
 
 export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,
@@ -164,16 +166,21 @@ export const allTrades: TradeDescription[] = [
 	...miscItems,
 	...foodItemTrade,
 	...drugTradeItems,
+	...alcoholTradeItems,
 
 	...vendingMachineTradeItems,
 	...fixPriceTradeItems
 ];
 
 for (const tradeDescription of allTrades) {
-	if (tradeItems.get(tradeDescription.id)) {
-		console.warn(`already existing trade item ${tradeDescription.id}`);
+	const existingTrade = tradeItems.get(tradeDescription.id);
+	if (existingTrade && existingTrade !== tradeDescription) {
+		if (DEVELOPMENT) {
+			console.warn(`already existing trade item ${tradeDescription.id}!`);
+		}
+	} else {
+		tradeItems.set(tradeDescription.id, tradeDescription);
 	}
-	tradeItems.set(tradeDescription.id, tradeDescription);
 }
 
 export function getTradeEntity(type: number): TradeDescription | undefined {
