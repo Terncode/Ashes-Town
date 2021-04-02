@@ -149,7 +149,7 @@ export const alcoholTradeItems: TradeDescription[] = [
 ];
 
 export const drugTradeItems: TradeDescription[] = [
-	{ id: inv.invMintAlts.id,  sellPrice: { max: 0 }, buyPrice: { max: 15 } },
+	{ id: inv.invMintAlts.id,  sellPrice: { max: 1 }, buyPrice: { max: 5 } },
 ];
 
 export const fixPriceTradeItems: TradeDescription[] = [
