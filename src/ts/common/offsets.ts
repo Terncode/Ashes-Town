@@ -130,9 +130,9 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[1, 4],
 	[0, 2],
 	[0, 6], //short army
-	[0, 0], //new
-	[0, 0], //new
-	[0, 0], //new
+	[0, 3], //new
+	[0, 2], //new
+	[0, 1], //new
 	[0, 0], //new
 	//bigger x = more right, bigger y = more down
 ]);
@@ -190,8 +190,8 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -3],
 	[0, -5],
 	[0, -3], //short army
-	[0, 0], //new
-	[0, 0], //new
-	[0, 0], //new
-	[0, 0], //new
+	[0, -4], //new
+	[0, -5], //new
+	[0, -6], //new
+	[0, -6], //new
 ]);
