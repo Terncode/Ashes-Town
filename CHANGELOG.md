@@ -2,7 +2,7 @@
 - <code>Any caps that were lost during the inventory conversion should now be added back to your account!</code>
 - Added pants with pockets
 - Added rare cap bundle drops
-- Added highlights to collectable caps
+- Added highlights to collectible caps
 - Added Mint-Als as a buyable item to Copper Caps
 - Fixed drop action button
 - Fixed client not being in sync with server when dropping an inventory item
