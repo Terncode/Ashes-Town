@@ -6,7 +6,11 @@ const { decompressPony } = require('./src/scripts/common/compressPony');
 const ponyInfo = require('./src/scripts/common/ponyInfo');
 const db = require('./src/scripts/server/db');
 const config = require('./src/scripts/server/config').config;
-const argv = require('yargs').option('addrole', { type: 'array' }).option('removerole', { type: 'array' }).argv;
+const { isConditionalExpression } = require('typescript');
+const argv = require('yargs')
+							.option('addrole', { type: 'array' })
+							.option('removerole', { type: 'array' })
+							.option('removeheld', { type: 'array'}).argv;
 
 mongoose.connect(config.db, {
 	reconnectTries: Number.MAX_VALUE,
@@ -518,6 +522,128 @@ async function sueBank() {
 	process.exit();
 }
 
+async function removeHeldItem(entityName, capsRefund) {
+	if (!entityName) {
+		console.error('Specify item!')
+		process.exit(1);
+	}
+	const refundMoney = typeof capsRefund === 'number' ? capsRefund : undefined; 
+
+	const entities = require('./src/scripts/common/entities');
+	const entity = entities.getEntityType(entityName);
+	if (!entity) {
+		console.error(`Entity "${entityName}" does not exist`)
+		process.exit(1);
+	}
+
+	db.Character.countDocuments({ state: { $exists: true } }, (err, total) => {
+		let migrated = 0;
+		let updating = 0;
+		let done = false;
+
+		if (err) {
+			console.error(err);
+			process.exit();
+		}
+
+		console.log('started', total);
+		const capsToUpdate = {};
+
+		const refoundAccounts = async () => {
+			let totalAccountsUpdate = 0;
+			let totalCaps = 0;
+			const accountsIds = Object.keys(capsToUpdate); 
+			console.log(`Refunding ${accountsIds.length} accounts`);
+			for (const id of accountsIds) {
+				try {
+					const dbAccount = await db.Account.findOne({ _id: id});
+					if (!dbAccount) {
+						throw new Error('Account does not exist!');
+					}
+
+					if (dbAccount && dbAccount.state && dbAccount.state.caps && typeof dbAccount.state.caps === 'number') {
+						totalCaps += capsToUpdate[id];
+						totalAccountsUpdate++;
+						dbAccount.state.caps += capsToUpdate[id];
+						await db.Account.updateOne({ _id: dbAccount._id }, {state: dbAccount.state}).exec();
+					}
+				} catch (error) {
+					console.error(error);
+				}
+			}
+			console.log(`Done refund ${totalCaps} caps to ${totalAccountsUpdate} accounts`);
+			process.exit(0);
+		} 
+
+		iterate(db.Character.find({ state: { $exists: true } }, '_id account name state'), doc => {
+			const state = doc.state; 
+			const keys = Object.keys(state)
+			const account = doc.account.toString();
+			let shouldUpdate = false
+
+			for (const key of keys) {
+				if (state[key] && state[key].hold === entityName) {
+					delete state[key].hold;
+
+					if (refundMoney) {
+						if (!capsToUpdate[account]) {
+							capsToUpdate[account] = 0;
+						}
+						capsToUpdate[account] += refundMoney;
+					}
+					shouldUpdate = true;
+				}
+			}
+			updating++;
+			if (!shouldUpdate) {
+				migrated++;
+				updating--;
+				if ((migrated % 10000) === 0) {
+					console.log('progress', migrated, 'of', total);
+				}
+
+				if (done && updating === 0) {
+					if (!refundMoney)	{
+						console.log('All done')
+						process.exit(0);
+					} else {
+						refoundAccounts();
+					}
+				}
+				return;
+			} 
+		
+			db.Character.updateOne({ _id: doc._id }, { state }, e => {
+				migrated++;
+				updating--;
+
+				if (e) {
+					console.error(e);
+				}
+
+				if ((migrated % 10000) === 0) {
+					console.log('progress', migrated, 'of', total);
+				}
+
+				if (done && updating === 0) {
+					if (!refundMoney)	{
+						console.log('All done')
+						process.exit(0);
+					} else {
+						refoundAccounts();
+					}
+				}
+			});
+		}, () => {
+			done = true;
+			console.log('done iterating');
+			if (updating === 0) {
+				refoundAccounts();
+			}
+		});
+	});
+}
+
 
 function removeInvItem(itemId) {
 	let removed = 0;
@@ -576,6 +702,8 @@ if (argv.settingsstats) {
 	failedCapsUpdateScrapper();
 } else if (argv.suebank) {
 	sueBank();
+} else if (argv.removeheld) {
+	removeHeldItem(argv.removeheld[0], argv.removeheld[1]);
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
 } else {
