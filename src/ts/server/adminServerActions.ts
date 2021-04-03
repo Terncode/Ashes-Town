@@ -710,7 +710,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			}
 		}
 		await setAccountInventory(accountId, inv);
-		this.auditLog('Inventory update', `Added ${itemId}(${quantity})${(damage || '') && `with damage ${damage}`}`);
+		this.auditLog('Inventory update', `Added ${itemId}(${quantity})${(damage || '') && `with damage ${damage}`}`, accountId);
 		return inv;
 	}
 	@Method({ promise: true })
