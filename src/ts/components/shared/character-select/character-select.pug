@@ -18,7 +18,7 @@
 			button.btn.btn-default.dropdown-toggle.br-0(
 				[ngClass]="removeButton ? 'btn-no-round' : 'btn-no-round-left'"
 				[disabled]="!hasPonies || joining" dropdownToggle aria-label="Select character")
-			character-list.dropdown-menu(
+			character-list.custom-small-scroll.dropdown-menu(
 				*dropdownMenu (close)="dropdown.close()" (selectCharacter)="select($event)" (newCharacter)="createNew()"
 				(previewCharacter)="preview.emit($event)" [canNew]="!newButton && canNew")
 

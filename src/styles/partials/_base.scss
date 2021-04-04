@@ -75,3 +75,47 @@ html, body {
 		text-decoration: none;
 	}
 }
+
+.custom-small-scroll {
+	scrollbar-color: #6be03d transparent;
+	scrollbar-width: thin;
+
+	::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent; 
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #00fa00; 
+		border-radius: 2px;
+	}
+  
+	::-webkit-scrollbar-thumb:hover {
+		background: #5fff5f; 
+	}
+}
+
+.custom-big-scroll {
+	scrollbar-color: #00fa00 transparent;
+	scrollbar-width: auto;
+
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent; 
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #00fa00; 
+		border-radius: 2px;
+	}
+  
+	::-webkit-scrollbar-thumb:hover {
+		background: #5fff5f; 
+	}
+}

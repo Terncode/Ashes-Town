@@ -58,11 +58,15 @@
 		> button {
 			opacity: 0.6;
 		}
+		.text-muted {
+			opacity: 0.5;
+		} 
 	}
 
 	&:hover {
 		background: $dropdown-link-hover-bg;
-		color: $dropdown-link-hover-color;
+		color: inherit;
+		//color: $dropdown-link-hover-color;
 	}
 }
 
