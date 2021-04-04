@@ -210,7 +210,7 @@ export const invMango = describeInventoryItem('mango', { default: 'Mango', ru: '
 		sprite: sprites.mango,
 	}
 });
-export const invLemon = describeInventoryItem('lemon', { default: 'Lemon', ru: 'Лемон'}, {
+export const invLemon = describeInventoryItem('lemon', { default: 'Lemon', ru: 'Лимон'}, {
 	holdableType: [entities.lemon.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
