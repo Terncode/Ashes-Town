@@ -260,7 +260,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
 		setEntityName(entity, 'Copper Caps');
 		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
-		entity.options = { npc: true, npcInteract: true };
+		entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
 
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
@@ -290,7 +290,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const entity = add(entities.npcTrader(x, y)) as NPC;
 		setEntityName(entity, 'Copper Caps');
 		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
-		entity.options = { npc: true, npcInteract: true };
+		entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
 
 		const entityBlink = add(entities.npcTraderBlink(x, y));
 
