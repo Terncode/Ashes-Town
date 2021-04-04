@@ -1220,6 +1220,7 @@ export function drinkBeverage(client: IClient) {
 		case entities.bottle2Tall.type:
 		case entities.bottle2Tall2.type:
 		case entities.bottle2.type:
+		case entities.bottle2Inv.type:
 		case entities.bottle1.type:
 		case entities.bottle1Inv.type:
 			increaseDrunk(client, 1);
