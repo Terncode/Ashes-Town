@@ -354,11 +354,10 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	placeInColumn(29, 28, 9, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(15, 36, 10, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(21, 48, 4, 3, entities.stableWallSide, world, map);
-	placeInColumn(32, 50, 3, 3, entities.stableWallSide, world, map);
+	placeInColumn(32, 48, 4, 3, entities.stableWallSide, world, map);
 	placeInColumn(38, 28, 3, 1, entities.stableWallSideShort, world, map);
 	placeInColumn(17, 34, 2, 1, entities.stableWallSideShort, world, map);
 	add(entities.stableWallSideShort(21, 58));
-	add(entities.stableWallSideShort(31, 58));
 	add(entities.stableWallSideShort(32, 58));
 
 	add(entities.stableWallTopRight(38, 28));
@@ -405,8 +404,10 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	ctrls.push(new ctrl.UpdateController(map));
 
-	if (DEVELOPMENT) {
+	if(DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
+	}
+	/*if (DEVELOPMENT) {}
 		add(entities.stableWallMiddleTop(17, 43));
 		placeInColumn(17, 45.5, 4, 3, entities.stableWallSide, world, map);
 
@@ -421,7 +422,7 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 		add(entities.erTech2(17.21875, 47.5));
 		add(entities.erTech3(31.15625, 45.625));
 		add(entities.retrochairleftA(19, 49));
-	}
+	}*/
 
 	return map;
 }
