@@ -177,7 +177,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 			unholdItem(client.pony);
 			inv.items[index] = item;
 			client.inventory.save(inv);
-			client.syncInventory(inv);
+			client.inventory.sync();
 			return;
 		}
 
@@ -185,7 +185,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 		if (addItemToInventory(item, inv)) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);
-			client.syncInventory(inv);
+			client.inventory.sync();
 		} else {
 			return saySystem(client, 'Inventory full');
 		}
@@ -211,6 +211,7 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	}
 	if (item.quantity < amount) {
 		client.reporter.warn('Tried to remove more items that exist in inventory');
+		client.inventory.sync();
 		return false;
 	}
 	item.quantity -= amount;
@@ -445,7 +446,7 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 		}
 	}
 	client.inventory.save(inventoryObjectNew);
-	// client.inventory.sync(); // no need to sync since client should hand it
+	client.inventory.sync(); // no need to sync since client should hand it
 }
 
 function revertInventoryAndReport(client: IClient, errorMessage: string) {

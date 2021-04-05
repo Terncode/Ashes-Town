@@ -17,7 +17,8 @@ interface Cancelable {
 }
 interface InventoryUpdate {
 	inventory: InventoryObject;
-	saving: boolean;
+	forceSave: boolean;
+	autoSave: boolean;
 	using: boolean;
 	debounceSave: (() => Promise<void>) & Cancelable;
 }
@@ -47,8 +48,9 @@ export class InventoriesHandler {
 
 		this.inventoryMap[client.accountId] = {
 			inventory,
-			saving: false,
+			forceSave: false,
 			using: false,
+			autoSave: false,
 			debounceSave: debounce(() => this.storeInventoryDebounce(client.accountId), this.saveTime)
 		};
 		return this.getClientInventory(client);
@@ -62,7 +64,7 @@ export class InventoriesHandler {
 	storeInventory(accountId: string, inventory: InventoryObject): boolean {
 		const existingInventory = this.inventoryMap[accountId];
 		if (existingInventory) {
-			if (existingInventory.saving)
+			if (existingInventory.forceSave)
 				return false;
 
 			existingInventory.inventory = inventory;
@@ -71,8 +73,9 @@ export class InventoriesHandler {
 		} else {
 			this.inventoryMap[accountId] = {
 				inventory,
-				saving: false,
+				forceSave: false,
 				using: false,
+				autoSave: false,
 				debounceSave: debounce(() => this.storeInventoryDebounce(accountId), this.saveTime),
 			};
 			createReporter(this.world.server, accountId).error(new Error('Client ref does not exist'));
@@ -82,12 +85,16 @@ export class InventoriesHandler {
 	private async forceSaveInventoryByAccountId(accountId: string): Promise<boolean> {
 		const obj = this.inventoryMap[accountId];
 		if (obj) {
-			if (obj.saving) {
+			if (obj.forceSave) {
 				return false;
 			}
-			obj.saving = true;
+			obj.forceSave = true;
 			obj.using = false;
 			obj.debounceSave.cancel();
+			if (obj.autoSave) {
+				return false;
+			}
+
 			try {
 				await this.updateAccount(accountId, { inventory: obj.inventory});
 			} catch (error) {
@@ -96,7 +103,7 @@ export class InventoriesHandler {
 					this.forceSaveInventoryByAccountId(accountId);
 				}, SECOND * 10);
 			}
-			obj.saving = false;
+			obj.forceSave = false;
 			if (!obj.using) {
 				delete this.inventoryMap[accountId];
 			}
@@ -125,7 +132,13 @@ export class InventoriesHandler {
 		const obj = this.inventoryMap[accountId]!;
 
 		try {
+			obj.autoSave = true;
 			await this.updateAccount(accountId, { inventory: obj.inventory});
+			obj.autoSave = false;
+			if (obj.forceSave && !obj.using) {
+					delete this.inventoryMap[accountId];
+					return;
+			}
 		} catch (error) {
 			createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');
 			obj.debounceSave();
