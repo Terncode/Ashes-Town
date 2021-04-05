@@ -15,6 +15,9 @@ export class AdminModsReports extends BaseEventTable {
 		super('Mod-Report', model);
 
 		this.filterItems = (items: Event[], search: string) => {
+			if (!search)
+				return items;
+
 			if (search.toLowerCase().startsWith('reporter:')) {
 				search = search.slice(9);
 				return items.filter(i => i.sourceAccount && i.sourceAccount === search);
@@ -25,7 +28,7 @@ export class AdminModsReports extends BaseEventTable {
 				search = search.slice(7);
 				return items.filter(i => i.server && i.server.toLowerCase() === search.toLowerCase());
 			}
-			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
 	}
 }

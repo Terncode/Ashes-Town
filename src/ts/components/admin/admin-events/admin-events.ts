@@ -17,6 +17,10 @@ export class AdminEvents extends BaseEventTable {
 		super('events', model);
 
 		this.filterItems = (items: Event[], search: string) => {
+			if (!search) {
+					return items;
+			}
+
 			if (search.toLowerCase().startsWith('account:')) {
 				search = search.slice(8);
 				return items.filter(i => i.account && i.account.toString() === search);
@@ -25,10 +29,8 @@ export class AdminEvents extends BaseEventTable {
 				search = search.slice(5);
 				return items.filter(i => i.pony && i.pony.toString() === search);
 			}
-			if (search) {
-				return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
-			}
-			return items;
+
+			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
 	}
 	get isLowDiskSpace() {

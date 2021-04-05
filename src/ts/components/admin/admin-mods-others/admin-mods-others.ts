@@ -15,7 +15,10 @@ export class AdminModsOthers extends BaseEventTable {
 		super('Mod-Other', model);
 
 		this.filterItems = (items: Event[], search: string) => {
-			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
+			if (!search)
+				return items;
+
+			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
 	}
 	get duplicateEntries() {

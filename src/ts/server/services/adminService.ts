@@ -5,7 +5,7 @@ import * as db from '../db';
 import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow } from '../../common/utils';
 import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName
+	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName, ServerConfig
 } from '../../common/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
@@ -15,6 +15,7 @@ import { logger, logPerformance } from '../logger';
 import { ObservableList } from './observableList';
 import { HOUR } from '../../common/constants';
 import { getLoginServer } from '../internal';
+import { createReporter } from '../reporter';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	const existingAuth = account.auths!.find(a => a._id === auth._id);
@@ -373,6 +374,7 @@ export class AdminService {
 	async mergePotentialDuplicates() {
 		const start = Date.now();
 		const duplicateFilter = this.duplicateFilter;
+		const reporter = createReporter({ id: 'login' } as ServerConfig).mod;
 
 		while (this.accountsForPotentialDuplicatesCheck.length) {
 			const popedAccount = this.accountsForPotentialDuplicatesCheck.pop()!;
@@ -392,6 +394,7 @@ export class AdminService {
 					const withId = accountIsOlder ? account._id : duplicate._id;
 					logPerformance(`mergePotentialDuplicates (${Date.now() - start}ms) [yes]`);
 					await server.api.mergeAccounts(accountId, withId, `by server`, false, true);
+					reporter.other('Auto Merge', `${accountId} merged with ${withId}`);
 					return accountId;
 				}
 			}
