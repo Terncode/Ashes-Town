@@ -1,12 +1,13 @@
 import { MessageType } from '../common/interfaces';
 import { IClient } from '../server/serverInterfaces';
-import { getSaysTime } from '../common/entityUtils';
+import { getSaysTime, getSaysTimeNumber } from '../common/entityUtils';
 import { random, sample } from 'lodash';
-import { sayToAll } from './chat';
+import { sayToAll, sayToAllInLocale } from './chat';
 import { ServerEntity } from './serverInterfaces';
+import { DefinedLocalization } from '../common/localization';
 
 export interface Dialogue {
-	message: string;
+	message: string | number;
 	safeMessage?: string;
 	type: MessageType;
 	rare?: number;
@@ -32,6 +33,7 @@ export interface SpeechDialogOptions extends DialogueOptions {
 
 // Trader
 const traderDialogue: Dialogue[] = [
+	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
 	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
@@ -211,8 +213,14 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 		boopDelay = options.boopDelay || 0;
 		let dialog = sample(options.boop!)!;
 		reset();
-		const safeMessage = dialog.safeMessage || dialog.message;
-		sayToAll(options.entity, dialog.message, safeMessage , MessageType.NPC, {});
+		if (typeof dialog.message === 'number') {
+			const safeMessage = (dialog.safeMessage || dialog.message) as number;
+			sayToAllInLocale(options.entity, dialog.message, safeMessage , dialog.type, {});
+		} else {
+			const safeMessage = (dialog.safeMessage || dialog.message) as string;
+			sayToAll(options.entity, dialog.message, safeMessage , dialog.type, {});
+		}
+
 
 		if (options.onBoop) {
 			options.onBoop(client);
@@ -248,8 +256,14 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 				}
 			}
 
-			const safeMessage = dialog.safeMessage || dialog.message;
-			sayToAll(options.entity, dialog.message, safeMessage , MessageType.NPC, {});
+			if (typeof dialog.message === 'number') {
+				const safeMessage = (dialog.safeMessage || dialog.message) as number;
+				sayToAllInLocale(options.entity, dialog.message, safeMessage , dialog.type, {});
+			} else {
+				const safeMessage = (dialog.safeMessage || dialog.message) as string;
+				sayToAll(options.entity, dialog.message, safeMessage , dialog.type, {});
+			}
+
 			nextTime = random(options.minTime, options.maxTime);
 			return true;
 		}
@@ -295,10 +309,21 @@ export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandle
 			const dialogue = getActiveSpeech();
 			const say = dialogue.shift()!;
 
-			const safeMessage = say.safeMessage || say.message;
-			sayToAll(options.entity, say.message, safeMessage , say.type, {});
+			if (typeof say.message === 'number') {
+				const safeMessage = (say.safeMessage || say.message) as number;
+				sayToAllInLocale(options.entity, say.message, safeMessage , say.type, {});
+			} else {
+				const safeMessage = say.safeMessage || say.message;
+				sayToAll(options.entity, say.message, safeMessage , say.type, {});
+			}
+
 			if (dialogue.length) {
-				nextTime = getSaysTime(say.message);
+				if (typeof say.message === 'number') {
+					const longestMessage = DefinedLocalization.getDefinitions(say.message).sort((a, b) => a.length < b.length ? 1 : -1)[0];
+					nextTime = getSaysTimeNumber(longestMessage.length);
+				} else {
+					nextTime = getSaysTime(say.message);
+				}
 			} else {
 				nextTime = random(options.minTime, options.maxTime);
 				return true;

@@ -390,22 +390,14 @@ export function sayToOthers(
 }
 
 export function sayToAllInLocale(
-	client: IClient, message: number, censoredMessage: number, type: MessageType, settings: GameServerSettings
+	entity: ServerEntity, message: number, censoredMessage: number, type: MessageType, settings: GameServerSettings
 ) {
-	if (client.accountSettings.ignoreAllChats && !isTypingMessage(type)) {
-		saySystem(client, client.localization.get(allChatsDisabledMessage));
-	}
-	else if (client.accountSettings.ignorePublicChat && !isTypingMessage(type)) {
-		saySystem(client, client.localization.get(publicChatDisabledMessage));
-	}
-	else if (isMutedOrShadowed(client)) {
-		sayTo(client, client.pony, client.localization.get(message), type);
-	}
-	else {
-		sayToAll(client.pony, client.localization.get(message), client.localization.get(censoredMessage), type, settings);
+	if (entity.region) {
+		for (const client of entity.region.clients) {
+			sayToClient(client, entity, client.localization.get(message), client.localization.get(censoredMessage), type, settings);
+		}
 	}
 }
-
 export const sayToClientTest = sayToClient;
 export const sayToPartyTest = sayToParty;
 export const sayWhisperTest = sayWhisper;

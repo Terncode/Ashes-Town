@@ -97,7 +97,6 @@ export class DefinedLocalization {
 	get defined() {
 		return defined;
 	}
-
 	get(index: number) {
 		const object = defined[index];
 		if (!object) {
@@ -114,6 +113,20 @@ export class DefinedLocalization {
 
 		return object[key.full] || object[key.short] || object.default;
 	}
+	static getDefinitions(index: number): string[] {
+		const object = defined[index];
+		if (!object) {
+			if (DEVELOPMENT) {
+				console.error(`Missing localization index ${index}`);
+			}
+			return [''];
+		}
+		return Object.values(object) as string[];
+	}
+	getDefinitions(index: number) {
+		return DefinedLocalization.getDefinitions(index);
+	}
+
 	setLang(fullLang?: string | null) { // eg en-US
 		if (!fullLang) {
 			if (!SERVER && typeof window !== 'undefined' && window.navigator && window.navigator.language) {

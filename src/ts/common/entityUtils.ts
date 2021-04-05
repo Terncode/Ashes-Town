@@ -339,5 +339,8 @@ export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, ac
 }
 
 export function getSaysTime(message: string): number {
-	return SAYS_TIME_MIN + clamp(message.length / SAY_MAX_LENGTH, 0, 1) * (SAYS_TIME_MIN - SAYS_TIME_MIN);
+	return getSaysTimeNumber(message.length);
+}
+export function getSaysTimeNumber(length: number): number {
+	return SAYS_TIME_MIN + clamp(length / SAY_MAX_LENGTH, 0, 1) * (SAYS_TIME_MIN - SAYS_TIME_MIN);
 }
