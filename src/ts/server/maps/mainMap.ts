@@ -3,12 +3,12 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpcGuard } from '../mapUtils';
+	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -22,7 +22,7 @@ import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUt
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -33,7 +33,7 @@ import {
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
-import { dogDialogueFull, traderDialogueFull, createRandomDialogue, createSpeechDialogue } from '../dialogues';
+import { dogDialogueFull, traderDialogueFull, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
@@ -51,7 +51,7 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 
 const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
 
-
+// Copper caps
 const copperCapsPos = point(38.375, 41.6);
 
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
@@ -77,6 +77,61 @@ function updateTradesCopperCaps() {
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
+function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEntity) {
+	const { x, y } = copperCapsPos;
+	const entity = winter ? add(entities.npcTraderWinter(x, y)) as NPC : add(entities.npcTrader(x, y)) as NPC;
+	setEntityName(entity, 'Copper Caps');
+	if (winter) {
+		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+	} else {
+		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
+	}
+
+	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
+
+	const entityBlink = add(entities.npcTraderBlink(x, y));
+
+	let blinkDelay = 5;
+
+	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
+
+	const dialogue = createRandomDialogue({
+		...traderDialogueFull,
+		entity
+	});
+
+	entity.serverUpdate = delta => {
+		blinkDelay -= delta;
+		dialogue.update(delta);
+		if (blinkDelay < 0) {
+			setEntityAnimation(entityBlink, TraderAnimation.Blink);
+			blinkDelay = random(4, 6, true);
+		}
+	};
+}
+
+// Nitro express
+
+function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
+	const { x, y } = gunsTraderPos;
+	const npc = createNpc(x, y,
+		'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+		add, true, client => openClientTrade(client, gunsTraderRef.trader));
+
+	npc.state = setPonyState(npc.state, EntityState.PonySitting);
+
+	const dialogue = createSpeechDialogue({
+		...nitroExpressDialogues,
+		entity: npc,
+	});
+
+	npc.serverUpdate = (delta) => {
+		dialogue.update(delta);
+	};
+	holdItem(npc, entities.cigar2.type);
+}
+
+// Nitro express
 const gunsTraderPos = point(22.5, 14.875);
 const gunsTraderMessage = definedLocalization.define({
 	default: 'There\'s no such thing as "too many guns".',
@@ -99,6 +154,82 @@ function updateGunsTrades() {
 
 	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], gunsTraderMessage, seededRandomizer);
 }
+
+// Sihayhamo
+
+export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => ServerEntity) {
+	const { x, y } = waypoints[0];
+
+	const info = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
+	const npc = createNpc(x, y, 'Sihayhamo', info, add);
+
+	npc.wayPoints = waypoints;
+
+	npc.flags |= EntityFlags.NPC;
+	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
+	npc.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
+	npc.options = { npc: true };
+	const npcSpeed = 2;
+	//holdItem(entity, getEntityType('combat-knife-blood'));
+
+	let waypoint = 0;
+	let sleepUntil = 0;
+	let headTurn = 5;
+	let headTurned = 666;
+
+	const dialogue = createRandomDialogue({
+		...sihayhamoDialogues,
+		entity: npc,
+	});
+
+
+	npc.serverUpdate = (delta, now) => {
+		dialogue.update(delta);
+		headTurn -= delta;
+		headTurned -= delta;
+
+		if (headTurn < 0) {
+			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
+			headTurn = 666;
+			headTurned = random(1, 4);
+		}
+		if (headTurned < 0) {
+			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
+			headTurn = random(10, 30);
+			headTurned = 666;
+		}
+
+		if (sleepUntil > now)
+		return;
+
+		let { x, y } = waypoints[waypoint];
+
+		const reachedX = Math.abs(npc.x - x) < 0.2;
+		const reachedY = Math.abs(npc.y - y) < 0.2;
+
+		if (reachedX && reachedY) {
+			const rand = Math.random();
+			updateEntityVelocity(npc, 0, 0, now);
+
+			if (rand < 0.9) {
+				//updateEntityState(entity, EntityState.PonyLying);
+				sleepUntil = now + 2;
+			} else {
+				waypoint = (waypoint + 1) % waypoints.length;
+				sleepUntil = now + random(4, 6, true);
+			}
+		} else {
+			const vx = reachedX ? 0 : (x < npc.x ? -npcSpeed : npcSpeed);
+			const vy = reachedY ? 0 : (y < npc.y ? -npcSpeed : npcSpeed);
+
+			if (npc.vx !== vx || npc.vy !== vy) {
+				updateEntityVelocity(npc, vx, vy, now);
+				setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
+			}
+		}
+	};
+}
+
 
 function regenerateTrades() {
 	updateTradesCopperCaps();
@@ -251,67 +382,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			if (headDelay < 0) {
 				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
 				headDelay = random(12, 20, true);
-			}
-		};
-	};
-
-	//shop npc
-	const addNPCTraderWinter = (x: number, y: number) => {
-		const entity = add(entities.npcTraderWinter(x, y)) as NPC;
-		setEntityName(entity, 'Copper Caps');
-		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
-		entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
-
-		const entityBlink = add(entities.npcTraderBlink(x, y));
-
-		let blinkDelay = 5;
-
-		entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
-
-		entity.boopX = 0.25;
-		entity.boopY = -0.25;
-		const dialogue = createRandomDialogue({
-			...traderDialogueFull,
-			entity
-		});
-
-		entity.serverUpdate = delta => {
-
-			blinkDelay -= delta;
-			dialogue.update(delta);
-			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, TraderAnimation.Blink);
-				blinkDelay = random(4, 6, true);
-			}
-		};
-	};
-
-	const addNPCTrader = (x: number, y: number) => {
-		const entity = add(entities.npcTrader(x, y)) as NPC;
-		setEntityName(entity, 'Copper Caps');
-		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
-		entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
-
-		const entityBlink = add(entities.npcTraderBlink(x, y));
-
-		let blinkDelay = 5;
-		entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
-
-		entity.boopX = 0.25;
-		entity.boopY = -0.25;
-
-		const dialogue = createRandomDialogue({
-			...traderDialogueFull,
-			entity
-		});
-
-		entity.serverUpdate = delta => {
-			blinkDelay -= delta;
-
-			dialogue.update(delta);
-			if (blinkDelay < 0) {
-				setEntityAnimation(entityBlink, TraderAnimation.Blink);
-				blinkDelay = random(4, 6, true);
 			}
 		};
 	};
@@ -681,7 +751,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
-		addNPCTraderWinter(copperCapsPos.x, copperCapsPos.y);
+		addNPCTrader(isWinter, add);
 		add(entities.npcTrader2Winter(37.59375, 42.5));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
@@ -936,7 +1006,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
 	} else {
-		addNPCTrader(copperCapsPos.x, copperCapsPos.y);
+		addNPCTrader(isWinter, add);
 		add(entities.npcTrader2(37.59375, 42.5));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
@@ -1993,57 +2063,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(17.0625, 12.625));
 	antennae(25.75, 13.75, true, false, world, map);
 	add(entities.bench1(25.5, 21.125));
-	const createGunsTrader = (x: number, y: number) => {
-		const entity = createTradeNpc(x, y,
-			'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
-				client => openClientTrade(client, gunsTraderRef.trader));
 
-				entity.forEach(e => add(e));
+	createGunsTrader(add);
 
-		const npc = entity[0] as NPC;
-		npc.state = setPonyState(npc.state, EntityState.PonySitting);
-
-
-		const dialogue = createSpeechDialogue({
-			speech: [
-				[
-					{message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
-					{message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
-					{message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
-				],
-				[	{message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
-					{message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
-				],
-				[
-					{message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
-					{message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
-					{message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
-				],
-				[
-					{ message: 'Gas masks don\'t protect you from smoke.', type: MessageType.NPC },
-				],
-				[
-					{ message: 'You can\'t expect Lightbringer to do all the work.', type: MessageType.NPC, rare:50},
-				],
-				
-				[
-					{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare:75},
-				],
-			],
-			entity: npc,
-			maxTime: 50, // seconds
-			minTime: 20, //
-		});
-
-		npc.serverUpdate = (delta) => {
-			dialogue.update(delta);
-		};
-		
-		holdItem(npc, entities.cigar2.type);
-	};
-	createGunsTrader(gunsTraderPos.x, gunsTraderPos.y);
-
-	addEntities(createNpcGuard([
+	createNpcGuard([
 		point(24.5, 16.6),
 		point(25, 19),
 		point(20.52, 18.6),
@@ -2053,7 +2076,7 @@ export function createMainMap(world: World): ServerMap {
 		point(23.38, 20.04),
 		point(19.89, 19.38),
 		point(17.88, 16.75),
-	]));
+	], add);
 	add(entities.trigger4x4(16.5, 15.75));
 	add(entities.trigger4x4(20.5, 15.75));
 	add(entities.trigger4x4(16.5, 19.75));
@@ -5369,15 +5392,4 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	return map;
-}
-
-export function createTradeNpc(x: number, y: number, name: string, info: string, interact: (client: IClient) => void) {
-	const entity = entities.pony(x, y) as NPC;
-	entity.flags |= EntityFlags.NPC;
-	entity.encryptedInfoSafe = encryptInfo(info);
-	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
-	setEntityName(entity, name);
-	entity.interact = (_, client) => interact(client);
-	const collider = entities.npcCollider(x, y);
-	return [entity, collider];
 }

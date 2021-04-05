@@ -1,33 +1,37 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity, IClient, NPC } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createBloatSprite } from '../mapUtils';
+import { addSpawnPointIndicators, createBloatSprite, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season, EntityFlags, Trade, TradeData, TradeType, EntityState, LeaveReason, MessageType } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
-import { /*createBoxOfLanterns, */createCoolDownGive } from '../controllerUtils';
+import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { setEntityAnimation, updateEntityOptions } from '../entityUtils';
 import { animatedskeletonAnimation, ParticleRadiationAnimation } from '../../common/entities';
 import { random } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 import { updateAccountState } from '../accountUtils';
-import { encryptInfo } from '../characterUtils';
 import { saySystem } from '../chat';
 import { toys, hasToyUnlocked, unlockToy, killPlayer } from '../playerUtils';
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
-import { createSpeechDialogue } from '../dialogues';
+import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
 //import { definedLocalization } from '../../client/gameUtils';
-
+import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
+
+const toyTraderMessage = DefinedLocalization.define({
+	default: 'Ya tired of collecting gifts?',
+	ru: 'Не надоело носиться за подарками?'
+});
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
@@ -558,21 +562,17 @@ export function createCaveMap(world: World): ServerMap {
 
 	caveSWSection(30, 31, 2);
 
-//	const toyTraderMessage = definedLocalization.define({
-//		default: 'Ya tired of collecting gifts?',
-//		ru: 'Не надоело носиться за подарками?'
-//	});
 	const createToyTrader = (x: number, y: number) => {
 		const traderMethods = createTrade(x, y);
-		const msg = 'Ya tired of collecting gifts?';
+		const msg = toyTraderMessage;
 		traderMethods.trader.message = msg;
-	
+
 		const trades: Trade[] = traderMethods.trader.trades = [
 			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'Hearth\'s Warming hat (red)'},
 			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'Hearth\'s Warming hat (green)'},
 			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'Hearth\'s Warming hat (blue)'},
 			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hearth\'s Warming hat (pink)' },
-	
+
 			// snowpony
 			{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
 			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony (clothes)' }, // clothes
@@ -583,13 +583,13 @@ export function createCaveMap(world: World): ServerMap {
 			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Gift' },
 			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Gift' },
 			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Gift (Stable-Tec)' },
-	
+
 			// hanging thing
 			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'Bell' },
 			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'Mistletoe' },
 			{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
 			{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
-	
+
 			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy (brown)' },
 			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy (brown, angel)' },
 			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy (black)' },
@@ -597,25 +597,25 @@ export function createCaveMap(world: World): ServerMap {
 			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy (brown, clothes)' },
 			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy (black, clothes)' },
 			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy (white, clothes)' },
-	
+
 			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'Hearth\'s Warming tree' },
 			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'Hearth\'s Warming tree' },
-	
+
 			{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
 			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer (clothes)' },
-	
+
 			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy cane' },
 			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy canes' },
 			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy canes' },
-	
+
 			{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
-	
+
 			{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
-	
+
 			{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
 			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty (Nightmare Night)' },
 			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty (Hearth\'s Warming)' },
-	
+
 			{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
 			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
 			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
@@ -624,7 +624,7 @@ export function createCaveMap(world: World): ServerMap {
 		if (trades.length !== toys.length) {
 			throw new Error('Incorrectly specified toys');
 		}
-	
+
 		// auto generate prices
 		const priceMultiplayer = 12;
 		const basePrice = 2;
@@ -635,7 +635,7 @@ export function createCaveMap(world: World): ServerMap {
 				trades[i].buyPrice = Math.round((m * priceMultiplayer) + basePrice);
 			}
 		}
-	
+
 		// set types
 		for (let i = 0; i < trades.length; i++) {
 			if (toys[i]) {
@@ -648,23 +648,23 @@ export function createCaveMap(world: World): ServerMap {
 				trades[i].name = `${i + 1}: ${trades[i].name}`;
 			}
 		}
-	
+
 		const interactMethod = (client: IClient) => {
 			const collectedToys = client.account.state && client.account.state.toys;
 			const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
-	
+
 			if (!filteredToys.length) {
 				return saySystem(client, `You have unlocked all the toys!`);
 			}
-	
+
 			const tradeData: TradeData = {
 				id: traderMethods.trader.id,
 				trades: filteredToys,
 			};
-			tradeData.message = msg;
+			tradeData.message = client.localization.get(toyTraderMessage);
 			client.openTradeInterface(tradeData);
 		};
-	
+
 		traderMethods.trader.onTrade = (event) => {
 			if (event.sell)
 				return;
@@ -682,61 +682,16 @@ export function createCaveMap(world: World): ServerMap {
 					state.toys = unlockToy(index, state.toys);
 				});
 				saySystem(client, `Bought ${event.trade.name || ''}`);
+				updateEntityOptions(client.pony, { extra: false, toy: index });
 				interactMethod(client);
 			}
 		};
-	
-		const entities = createTradeNpc(x, y,
-			'Ping-Pong', 'IBPXqeMApf9wZc2novU3meSYV7UAZt9WSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacuTAJKhEAACGEApIAJ+AAYABulIMkchCDlhgSEGOaFApjhpDAISpbAjBQa58IVAg9MIPQxQCIve+IAYDY2UgAEIJJvA',
-				interactMethod
-			);
-	
-		entities.forEach(e => add(e));
 
-		const npc = entities[0] as NPC;
+		const info = 'IBPXqeMApf9wZc2novU3meSYV7UAZt9WSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacuTAJKhEAACGEApIAJ+AAYABulIMkchCDlhgSEGOaFApjhpDAISpbAjBQa58IVAg9MIPQxQCIve+IAYDY2UgAEIJJvA';
+		const npc = createNpc(x, y, 'Ping-Pong', info, add, false, interactMethod);
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
 
-		const dialogue = createSpeechDialogue({
-			speech: [
-				[
-					{message: 'muny', type: MessageType.NPC, rare: 75},
-				],
-				[
-					{message: 'heh', type: MessageType.NPC, rare: 100},
-				],
-				[
-					{ message: 'You don\'t have to buy all forty, you know.', type: MessageType.NPC},
-					{ message: 'Oh no, did I say forty?', type: MessageType.Thinking},
-					{ message: 'You can\'t get forty because there is no forty.', type: MessageType.NPC},
-					{ message: 'I assure you.', type: MessageType.NPC},
-				],
-				[
-					{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
-				],
-				[
-					{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
-					{ message: 'They used to work in the pastbut I pulled out all the explosives.', type: MessageType.NPC},
-					{ message: 'I mean, I may have forgotten to do so once...', type: MessageType.NPC},
-					{ message: 'Or twice... or...', type: MessageType.NPC},
-				],
-				[
-					{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC},
-					{ message: 'She said that you can say "slash toy number" outloud.', type: MessageType.NPC},
-					{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC},
-				],
-				[
-					{ message: 'No refunds.', type: MessageType.NPC},
-				],
-				[
-					{ message: 'ACCESS DENIED', type: MessageType.Supporter1},
-					{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
-					{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
-				],
-			],
-			entity: npc,
-			maxTime: 45, // seconds
-			minTime: 20, //
-		});
+		const dialogue = createSpeechDialogue({ ...pingPongDialogues, entity: npc});
 
 		npc.serverUpdate = (delta) => {
 			dialogue.update(delta);
@@ -1018,10 +973,10 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.trigger3x3(19.28125, 10.125)).trigger = (_, client) => {
 		killPlayer(client, LeaveReason.Outbounds, true);
-	}
+	};
 	add(entities.trigger3x3(21.34375, 10.125)).trigger = (_, client) => {
 		killPlayer(client, LeaveReason.Outbounds, true);
-	}
+	};
 
 	add(entities.powergenerator1(22.15625, 14.125));
 	add(entities.crate1A(20.34375, 13.25));
@@ -1093,7 +1048,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.mineCart(49, 40));
 	add(entities.crystalsCartPile(49, 40)).interact = createCoolDownGive(entities.crystalHeld.type);
-	
+
 
 	add(entities.mineCart(31.5, 46));
 	add(entities.crystalsCartPile(31.5, 46)).interact = createCoolDownGive(entities.crystalHeld.type);
@@ -1666,14 +1621,4 @@ export function createCaveMap(world: World): ServerMap {
 	map.updateMap = updateCaveMapSeason;
 
 	return map;
-}
-
-export function createTradeNpc(x: number, y: number, name: string, info: string, interact: (client: IClient) => void) {
-	const entity = entities.pony(x, y) as NPC;
-	entity.flags |= EntityFlags.NPC;
-	entity.encryptedInfoSafe = encryptInfo(info);
-	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
-	setEntityName(entity, name);
-	entity.interact = (_, client) => interact(client);
-	return [entity];
 }

@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityState, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { /*getEntityType, */ stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -10,7 +10,7 @@ import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, updateEntityState } from './entityUtils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
 import { includes, hasFlag } from '../common/utils';
 import { holdItem, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
@@ -19,13 +19,12 @@ import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { encryptInfo } from './characterUtils';
 import { rect } from '../common/rect';
-import { bartenderDialogueFull, createRandomDialogue } from './dialogues';
 import { UpdateController } from './controllers';
 import { createTrade, openClientTrade } from './trade';
 import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
-import { alcoholTradeItems, TradeDescription } from './tradeItems';
+import { TradeDescription } from './tradeItems';
 
 export const worldForTemplates: any = {
 	featureFlags: {},
@@ -224,7 +223,7 @@ export function pickCap(client: IClient) {
 export function pickCapPurse(client: IClient) {
 	let count = client.money.get();
 	const randomval = random(3, 5, false);
-	count+=randomval;
+	count += randomval;
 	saySystem(client, `${count} 🍀`);
 	client.money.set(count);
 	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
@@ -235,7 +234,7 @@ export function pickCapPurse(client: IClient) {
 export function pickCapMedkit(client: IClient) {
 	let count = client.money.get();
 	const randomval = random(5, 12, false);
-	count+=randomval;
+	count += randomval;
 	saySystem(client, `${count} 🍀`);
 	client.money.set(count);
 	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
@@ -637,149 +636,6 @@ export function createDogBright(waypoints: Point[]) {
 }
 
 
-export function createNpc(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
-	traderMethods.updateTrades(alcoholTradeItems, 'What drink would ya like to buy?');
-	const entity = entities.pony(x, y) as NPC;
-	entity.wayPoints = waypoints;
-	entity.flags |= EntityFlags.NPC;
-	const npcSpeed = 2;
-	entity.encryptedInfoSafe = encryptInfo('IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=');
-	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-20, -50, 50, 100) };
-	setEntityName(entity, 'Whiskey Shot');
-	entity.interact = (_, client) => openClientTrade(client, traderMethods.trader);
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-	const dialogue = createRandomDialogue({
-		...bartenderDialogueFull,
-		entity,
-	});
-
-
-	entity.serverUpdate = (delta, now) => {
-		if (sleepUntil > now)
-		return;
-
-		let { x, y } = waypoints[waypoint];
-
-
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
-
-		dialogue.update(delta);
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
-
-			if (rand < 0.9) {
-				//updateEntityState(entity, EntityState.PonyLying);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				updateEntityState(entity, EntityState.PonySitting);
-				sleepUntil = now + random(4, 6, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -npcSpeed : npcSpeed);
-			const vy = reachedY ? 0 : (y < entity.y ? -npcSpeed : npcSpeed);
-
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-
-	return [entity];
-}
-
-
-export function createNpcGuard(waypoints: Point[]) {
-	const { x, y } = waypoints[0];
-	const entity = entities.pony(x, y) as NPC;
-	entity.wayPoints = waypoints;
-	entity.flags |= EntityFlags.NPC;
-	const npcSpeed = 2;
-	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
-	entity.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
-	//entity.options = { npc: true, npcInteract: false, npcInteractBounds: rect(-20, -50, 50, 100) };
-	entity.options = { npc: true };
-	setEntityName(entity, 'Sihayhamo');
-	//holdItem(entity, getEntityType('combat-knife-blood'));
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-	let headTurn = 5;
-	let headTurned = 666;
-
-	const dialogue = createRandomDialogue({
-		dialogs: [
-			{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
-			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
-			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
-			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
-			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
-			{message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
-		],
-		entity,
-		minTime: 30,
-		maxTime: 60,
-	});
-
-
-	entity.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		headTurn -= delta;
-		headTurned -= delta;
-
-		if (headTurn < 0) {
-			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
-			headTurn = 666;
-			headTurned = random(1, 4, true);
-		}
-		if (headTurned < 0) {
-			updateEntityState(entity, entity.state ^ EntityState.HeadTurned);
-			headTurn = random(10, 30, true);
-			headTurned = 666;
-		}
-
-		if (sleepUntil > now)
-		return;
-
-		let { x, y } = waypoints[waypoint];
-
-		const reachedX = Math.abs(entity.x - x) < 0.2;
-		const reachedY = Math.abs(entity.y - y) < 0.2;
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(entity, 0, 0, now);
-
-			if (rand < 0.9) {
-				//updateEntityState(entity, EntityState.PonyLying);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				sleepUntil = now + random(4, 6, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < entity.x ? -npcSpeed : npcSpeed);
-			const vy = reachedY ? 0 : (y < entity.y ? -npcSpeed : npcSpeed);
-
-			if (entity.vx !== vx || entity.vy !== vy) {
-				updateEntityVelocity(entity, vx, vy, now);
-				setEntityAnimation(entity, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-
-	return [entity];
-}
-
-
 export function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
@@ -988,4 +844,26 @@ export function createVendingMachine(x: number, y: number, world: World, map: Se
 
 		vending.interact = (_, c) => openClientTrade(c, traderMethods.trader);
 	}
+}
+
+export function createNpc(x: number, y: number, name: string, info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
+	const entity = entities.pony(x, y) as NPC;
+	entity.flags |= EntityFlags.NPC;
+	entity.encryptedInfoSafe = encryptInfo(info);
+	entity.options = { npc: true };
+	setEntityName(entity, name);
+	if (interact) {
+		entity.options.npcInteract = true;
+		entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
+		entity.interact = (_, client) => interact(client);
+	}
+	const entitiesToAdd: Entity[] = [entity];
+
+	if (withCollider) {
+		entitiesToAdd.push(entities.npcCollider(x, y));
+	}
+	for (const e of entitiesToAdd) {
+			add(e);
+	}
+	return entity as NPC;
 }

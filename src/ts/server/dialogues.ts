@@ -22,6 +22,7 @@ export interface DialogueOptions {
 }
 
 type DialogueDesc = Omit<RandomDialogueOptions, 'entity'>;
+type SpeechDialogueDesc = Omit<SpeechDialogOptions, 'entity'>;
 export interface RandomDialogueOptions extends DialogueOptions {
 	dialogs: Dialogue[];
 }
@@ -107,6 +108,89 @@ export const overmareDialogueFullChristmas: DialogueDesc = {
 export const overmareDialogueFullHalloween: DialogueDesc = {
 	...overmareDialogueFull,
 	dialogs: overmareDialogueHalloween,
+};
+
+export const sihayhamoDialogues: DialogueDesc = {
+		dialogs: [
+			{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
+			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
+			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
+			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
+			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
+			{message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
+		],
+		minTime: 30,
+		maxTime: 60,
+};
+
+
+export const nitroExpressDialogues: SpeechDialogueDesc = {
+	speech: [
+		[
+			{message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
+			{message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
+			{message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
+		],
+		[	{message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
+			{message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
+		],
+		[
+			{message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
+			{message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
+			{message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Gas masks don\'t protect you from smoke.', type: MessageType.NPC },
+		],
+		[
+			{ message: 'You can\'t expect Lightbringer to do all the work.', type: MessageType.NPC, rare: 50},
+		],
+		[
+			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
+		],
+	],
+	maxTime: 50, // seconds
+	minTime: 20, //
+};
+export const pingPongDialogues: SpeechDialogueDesc = {
+	speech: [
+		[
+			{message: 'muny', type: MessageType.NPC, rare: 75},
+		],
+		[
+			{message: 'heh', type: MessageType.NPC, rare: 100},
+		],
+		[
+			{ message: 'You don\'t have to buy all forty, you know.', type: MessageType.NPC},
+			{ message: 'Oh no, did I say forty?', type: MessageType.Thinking},
+			{ message: 'You can\'t get forty because there is no forty.', type: MessageType.NPC},
+			{ message: 'I assure you.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
+			{ message: 'They used to work in the pastbut I pulled out all the explosives.', type: MessageType.NPC},
+			{ message: 'I mean, I may have forgotten to do so once...', type: MessageType.NPC},
+			{ message: 'Or twice... or...', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC},
+			{ message: 'She said that you can say "slash toy number" outloud.', type: MessageType.NPC},
+			{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'No refunds.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'ACCESS DENIED', type: MessageType.Supporter1},
+			{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
+			{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
+		],
+	],
+	maxTime: 45, // seconds
+	minTime: 20, //
 };
 
 interface DialogHandler {
