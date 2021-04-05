@@ -682,7 +682,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isWinter) {
 		addNPCTraderWinter(copperCapsPos.x, copperCapsPos.y);
-		add(entities.npcTrader2Winter(37.65625, 42.5));
+		add(entities.npcTrader2Winter(37.59375, 42.5));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
 		add(entities.snowGraveyard3(143.5, 98.125));
@@ -937,7 +937,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
 	} else {
 		addNPCTrader(copperCapsPos.x, copperCapsPos.y);
-		add(entities.npcTrader2(37.65625, 42.5));
+		add(entities.npcTrader2(37.59375, 42.5));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch4(43.94, 116.83));
@@ -3173,7 +3173,7 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.crate1A(83.75, 3.875));
 	add(entities.crate1B(82.6875, 4.25));
-	add(entities.crate1BTall2(83.1875, 4.5));
+	add(entities.crate1BTall3(83.1875, 4.25));
 	add(entities.collider3x1nofly(81.625, 3.5));
 	add(entities.crate1A(106.4375, 9.5));
 	add(entities.crate1BTall2(106.5, 9.5));

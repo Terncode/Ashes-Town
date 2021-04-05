@@ -193,8 +193,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	add(entities.crate1A(32.906, 19.417));
 	add(entities.crate1B(33.969, 19.042));
-	add(entities.crate1ATall(33.406, 19.875));
-	add(entities.crateCover4Tall(33.406, 19.875));
+	add(entities.crate1ATall2(33.375, 19.42));
+	add(entities.crateCover4Tall2(33.375, 19.42));
+	add(entities.collider1x1nofly(33.375, 18.6));
 
 	add(entities.barrel1red(34.9375, 19.17));
 	add(entities.barrelburied2yellow(36, 18.042));
