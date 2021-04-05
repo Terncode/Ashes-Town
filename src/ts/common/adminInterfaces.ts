@@ -1,5 +1,5 @@
 import {
-	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject
+	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject, InventoryItem
 } from './interfaces';
 import { Language } from './localization';
 
@@ -256,11 +256,13 @@ export interface MergeAccountData {
 	settings?: AccountSettings;
 	friends?: string[];
 	hides?: MergeHideData[];
+	inventory?: InventoryObject;
 }
 
 export interface MergeData {
 	account: MergeAccountData;
 	merge: MergeAccountData;
+	unableToAddItems?: InventoryItem[];
 }
 
 export interface MergeInfo {

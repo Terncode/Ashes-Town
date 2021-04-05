@@ -13,6 +13,9 @@ import {
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
 import { convertToysToNewFormat } from '../playerUtils';
+import { InventoryItem, InventoryObject } from '../../common/interfaces';
+import { InventoriesHandler } from '../inventoriesHandler';
+import { addItemToInventory } from '../inventoryServerUtils';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -45,7 +48,7 @@ async function findAccounts(id: ID, withId: ID, allowAdmin = false) {
 function dumpData(account: IAccount, friends: string[], hides: MergeHideData[]): MergeAccountData {
 	const {
 		name, note, flags, counters = {}, auths = [], characters = [], ignores = [], emails = [], state = {},
-		birthdate,
+		birthdate, inventory,
 	} = account;
 
 	return {
@@ -54,6 +57,7 @@ function dumpData(account: IAccount, friends: string[], hides: MergeHideData[]):
 		flags,
 		state,
 		birthdate,
+		inventory,
 		emails: emails.slice(),
 		ignores: ignores.slice(),
 		counters: clone(counters),
@@ -88,6 +92,34 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 	} else {
 		return a || b;
 	}
+}
+
+function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | undefined) {
+	const newInventory = InventoriesHandler.emptyInventoryObject();
+	const unableToAddItems: InventoryItem[] = [];
+	const inventories = [a, b];
+
+	for (const inv of inventories) {
+		if (inv) {
+			for (const item of inv.items) {
+				if (item) {
+					while (item!.quantity > 0) {
+						const added = addItemToInventory(item, newInventory);
+						if (!added) {
+							const existingItem = unableToAddItems.find(i => i.id === item.id && !item.damage);
+							if (existingItem) {
+								existingItem.quantity += item.quantity;
+							} else {
+								unableToAddItems.push(item);
+							}
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
+	return { inventory: newInventory, unableToAddItems};
 }
 
 async function merge(
@@ -128,13 +160,18 @@ async function merge(
 	const supporterTotal = toInt(account.supporterTotal) + toInt(merge.supporterTotal);
 	const banLog = mergeLists(account.banLog, merge.banLog, 10);
 	const merges = mergeLists(account.merges, merge.merges, 20);
+	const { inventory, unableToAddItems } = mergeInventories(account.inventory, merge.inventory);
 	const state = mergeStates(account.state, merge.state);
 	const alert = account.alert || merge.alert;
+	if (unableToAddItems.length) {
+		data.unableToAddItems = unableToAddItems;
+	}
+
 	merges.push({ id: withId, name: merge.name, date: new Date(), reason, data });
 
 	const update: Partial<AccountBase<string>> = {
 		origins, ignores, emails, note, lastVisit, ban, shadow, mute, flags, counters, supporterTier, supporter, merges,
-		createdAt, supporterLog, supporterTotal, banLog, state, alert, birthdate,
+		createdAt, supporterLog, supporterTotal, banLog, state, alert, birthdate, inventory,
 	};
 
 	await Promise.all([

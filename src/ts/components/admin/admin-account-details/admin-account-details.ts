@@ -572,7 +572,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 
 		if (merge.data) {
-			return `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`;
+			return this.appendUnableToAddItems(merge.data, `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`, false);
 		} else {
 			return '<empty>';
 		}
@@ -608,7 +608,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			].join('\n');
 		}
 
-		return merge.data && `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`;
+		return merge.data && this.appendUnableToAddItems(merge.data, `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`);
 	}
 	private mergeInfo2(merge: MergeInfo) {
 		function mergeInfo(title: string, account: MergeAccountData) {
@@ -627,7 +627,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			].join('\n');
 		}
 
-		return merge.data && `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`;
+		return merge.data && this.appendUnableToAddItems(merge.data, `${mergeInfo('ACCOUNT', merge.data.account)}\n\n${mergeInfo('MERGED', merge.data.merge)}`);
 	}
 	showMergeInNewTab(merge: MergeInfo) {
 		showTextInNewTab(this.mergeInfo(merge) || '');
@@ -690,6 +690,15 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.slice(0, 10);
 		}
 	}
+	private appendUnableToAddItems(mergeData: MergeInfo['data'], string: string, prettify = true) {
+		if (mergeData && mergeData.unableToAddItems) {
+			const data = prettify ? JSON.stringify(mergeData.unableToAddItems, undefined, 2) : JSON.stringify(mergeData.unableToAddItems);
+			return `Unable to add to inv:\n ${data}\n${string}`;
+		} else {
+			return string;
+		}
+	}
+
 	private setAccount(account: Account | undefined) {
 		const theSame = this.account === account || (this.account && account && this.account._id === account._id);
 		this.account = account;
