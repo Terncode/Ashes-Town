@@ -501,6 +501,10 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: '2/s', binary: [Bin.U16] })
 	inventoryItemUse(inventoryItemPos: number) {
 		validateNumber(inventoryItemPos, 'InventoryItemPos');
+		if (this.client.isSwitchingMap) {
+			return;
+		}
+
 		if (this.client.inventory.get().items[inventoryItemPos]) {
 			inventoryItemUse(this.client, inventoryItemPos);
 		} else if (this.client.pony.options && this.client.pony.options.hold) {

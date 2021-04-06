@@ -115,6 +115,9 @@ export function correctedClientInventory(client: IClient) {
 
 
 export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
+	if (client.isSwitchingMap) {
+		return;
+	}
 	const inventory = client.inventory.get();
 	const item = inventory.items[inventoryItemPos];
 	if (!item) {
@@ -162,6 +165,10 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 }
 
 export function inventoryStoreHoldableItem(client: IClient, index?: number) {
+	if (client.isSwitchingMap) {
+		return;
+	}
+
 	if (client.pony.options && client.pony.options.hold !== undefined) {
 		const createItem = getItemFromHoldable(client.pony.options.hold);
 		if (createItem === undefined) {
@@ -171,13 +178,14 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 		const inv = client.inventory.get();
 		if (index !== undefined) {
 			if (inv.items[index]) {
-				client.syncInventory(inv);
+				client.inventory.sync();
 				return;
 			}
 			unholdItem(client.pony);
 			inv.items[index] = item;
 			client.inventory.save(inv);
 			client.inventory.sync();
+			client.reporter.systemLog(`Stored ${item.id}(${item.quantity})${item.damage ? `(${item.damage})` : ''}`);
 			return;
 		}
 
@@ -195,6 +203,10 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 }
 
 export function inventoryItemRemove(client: IClient, inventoryItemPos: number, amount = 1) {
+	if (client.isSwitchingMap) {
+		return false;
+	}
+
 	const inventoryItems = client.inventory.get();
 	const item = inventoryItems.items[inventoryItemPos];
 	if (!item) {
@@ -223,6 +235,10 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 }
 
 export function dropItemFromInventory(client: IClient, inventoryItemPos: number, world: World, amount = 1): boolean {
+	if (client.isSwitchingMap) {
+		return false;
+	}
+
 	if (client.shadowed) {
 		saySystem(client, 'You can might not drop this item right now');
 		return false;
@@ -255,6 +271,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	}
 	const result = handleItemDrop(client, invItem, world, amount);
 	if (result) {
+		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
 		removeNegativeItem(inventoryItems, invItem);
 		client.inventory.save(inventoryItems);
 		return true;
@@ -329,6 +346,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 			const itemOptions = serverEntity.options as ItemsOptions;
 			let items = itemOptions.items! as (InventoryItem | undefined)[];
 			let breakOutsideLoop = false;
+			let itemsAdded: {[key: string]: number} = {};
 			for (let i = 0; i < items.length; i++) {
 				if (breakOutsideLoop) {
 					break;
@@ -336,6 +354,11 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 				while (items[i]!.quantity >= 0) {
 					const added = addItemToInventory(items[i]!, clientInteractInventory);
 					if (added) {
+						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;
+						if (itemsAdded[itemID] === undefined) {
+							itemsAdded[itemID] = 0;
+						}
+						itemsAdded[itemID]++;
 						if (items[i]!.quantity <= 0) {
 								items[i] = undefined;
 								break;
@@ -346,6 +369,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					}
 				}
 			}
+			clientInteract.reporter.systemLog(`picked up ${JSON.stringify(itemsAdded)}`);
 			if (entity.despawnTimeout) {
 				clearTimeout(entity.despawnTimeout);
 				entity.despawnTimeout = undefined;
@@ -445,6 +469,8 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 			return revertInventoryAndReport(client, `had increased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
 		}
 	}
+	//client.reporter.systemLog(`Rearranged inv ${JSON.stringify(inventoryObjectOld)} -> ${JSON.stringify(inventoryObjectNew)}`);
+
 	client.inventory.save(inventoryObjectNew);
 	client.inventory.sync(); // no need to sync since client should hand it
 }
