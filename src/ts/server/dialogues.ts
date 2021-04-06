@@ -195,6 +195,33 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 	minTime: 20, //
 };
 
+export const muffinTimeDialogues: SpeechDialogueDesc = {
+	speech: [
+		[
+			{message: 'Who wants a muffin?', type: MessageType.NPC},
+		],
+		[
+			{ message: 'I baked you a pie. Oh colt, what flavour? Pie, pie, pie! 🎵', type: MessageType.NPC, rare: 50},
+		],
+		[
+			{ message: 'We have pineapple pizza!', type: MessageType.NPC, rare: 10},
+		],
+		[
+			{ message: 'Wheat, cocoa beans, wheat. Bam, a cookie!', type: MessageType.NPC, rare: 75},
+		],
+		[
+			{ message: '"MRE" stands for "Meal Ready-to-Eat".', type: MessageType.NPC, rare: 10},
+		],
+		[
+			{ message: 'We have a contest on who can eat the most cookies.', type: MessageType.NPC, rare: 75},
+			{ message: 'For a long time, the record was 36.', type: MessageType.NPC},
+			{ message: 'But since recently, the record is now 37.', type: MessageType.NPC},
+		],
+	],
+	maxTime: 50, // seconds
+	minTime: 20, //
+};
+
 interface DialogHandler {
 	update: (delta: number) => boolean;
 	reset: () => void;

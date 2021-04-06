@@ -108,6 +108,10 @@ export function openClientTrade(client: IClient, trader: ActiveTrader) {
 }
 
 export async function trade(client: IClient, tradeID: number, id: string, price: number, sell: boolean) {
+	if (client.isSwitchingMap || client.frozen) {
+		return;
+	}
+
 	const trader =  traders.find(t => t.id === tradeID);
 	if (!trader) {
 		client.openTradeInterface(undefined);
@@ -126,7 +130,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 		openClientTrade(client, trader);
 		return saySystem(client, client.localization.get(tradeDoesNotExist));
 	}
-
+	const caps = client.money.get();
 	if (sell) {
 		if (trade.sellPrice === 0) {
 			return saySystem(client, client.localization.get(itemCannotBeSold));
@@ -147,12 +151,14 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 					client.inventory.sync();
 					const newCapsValue = client.money.get() + trade.sellPrice;
 					client.money.set(newCapsValue);
+					client.reporter.systemLog(`Sold item "${trade.type}" for ${trade.sellPrice}. Caps ${caps} -> ${newCapsValue}`);
 				}
 			} else if (!trader.onTrade) {
 				client.reporter.error(new Error, 'Custom trade was not handled!');
 			} else {
 				const newCapsValue = client.money.get() + trade.sellPrice;
 				client.money.set(newCapsValue);
+				client.reporter.systemLog(`Custom sell trade "${trade.id}" sold for ${trade.sellPrice}. Caps ${caps} -> ${newCapsValue}`);
 			}
 		}
 	} else {
@@ -168,7 +174,6 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 					return;
 				}
 			}
-			const caps = client.money.get();
 			if (trade.buyPrice > caps) {
 				return saySystem(client, client.localization.get(notEnoughCaps));
 			}
@@ -181,12 +186,16 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 				const added = addItemToInventoryClient(client, item);
 				if (added) {
 					client.inventory.sync();
-					client.money.set(client.money.get() - trade.buyPrice);
+					const newCapsValue = client.money.get() - trade.buyPrice;
+					client.money.set(newCapsValue);
+					client.reporter.systemLog(`Bought item "${item}" for ${trade.buyPrice}. Caps ${caps} -> ${newCapsValue}`);
 				}
 			} else if (!trader.onTrade) {
 				client.reporter.error(new Error, 'Custom trade was not handled!');
 			} else {
-				client.money.set(client.money.get() - trade.buyPrice);
+				const newCapsValue = client.money.get() - trade.buyPrice;
+				client.money.set(newCapsValue);
+				client.reporter.systemLog(`Custom buy trade ${trade.id} for ${trade.buyPrice}. Caps ${caps} -> ${newCapsValue}`);
 			}
 		}
 	}
