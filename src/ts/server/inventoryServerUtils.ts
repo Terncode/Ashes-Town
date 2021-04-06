@@ -230,7 +230,6 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	removeNegativeItem(inventoryItems, item);
 	client.inventory.save(inventoryItems);
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
-	client.inventory.sync();
 	return true;
 }
 
