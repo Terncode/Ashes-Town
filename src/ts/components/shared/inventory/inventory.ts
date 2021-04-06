@@ -185,8 +185,7 @@ export class Inventory implements OnInit, OnDestroy {
 			const disScroll = Math.abs(event.touches[0].clientX - this.lastTouchStart.initStart.x);
 			if (disScroll > 20) {
 				this.removeTouchStart();
-			}
-			if (dis > 50) {
+			} else if (dis > 50) {
 				const x = event.touches[0].clientX;
 				const y = event.touches[0].clientY;
 				const offset = this.lastTouchStart.offset;
@@ -197,7 +196,6 @@ export class Inventory implements OnInit, OnDestroy {
 		} else if (this.drag) {
 			this.drag.lastPos.x = this.touchZero.x;
 			this.drag.lastPos.y = this.touchZero.y;
-
 			const shouldDrop = this.canDrop && this.shouldDrop(this.drag.initialY, event.touches[0].clientY);
 			this.drag.style = this.generateStyle(event.touches[0].clientX, event.touches[0].clientY, this.drag.offset, shouldDrop);
 		}
