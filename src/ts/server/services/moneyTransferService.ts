@@ -3,11 +3,9 @@ import { HOUR, TRADE_RANGE, MINUTE, MAX_MONEY_TRANSFER } from '../../common/cons
 import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
-import { updateAccountState  } from '../accountUtils';
 import { NotificationService } from './notification';
-import { NotificationFlags, Action } from '../../common/interfaces';
+import { NotificationFlags } from '../../common/interfaces';
 import { isFriend } from './friends';
-import { toInt } from '../../common/utils';
 import { getCapsCounter } from '../serverUtils';
 
 const DECLINE_WINDOW = HOUR;
@@ -103,21 +101,21 @@ export class MoneyTransferService {
 		this.clearExpiration(id);
 		sender.cancelTransfer = undefined;
 		if (this.hasEnoughCaps(sender, amount)) {
-			let senderMoney = 0;
-			let receiverMoney = 0;
-			updateAccountState(sender.account, state => state.caps = senderMoney = Math.max(0, toInt(state.caps) - amount));
-			updateAccountState(receiver.account, state => state.caps = receiverMoney = Math.max(0, toInt(state.caps) + amount));
+			const senderMoney = sender.money.get();
+			const receiverMoney = receiver.money.get();
+			const newSenderMoney = senderMoney - amount;
+			const newReceiverMoney = receiverMoney + amount;
+			sender.money.set(newSenderMoney);
+			receiver.money.set(newReceiverMoney);
 
 			saySystem(sender, `Transferred ${amount} ${this.currencyName}`);
 			saySystem(receiver, `Transferred ${amount} ${this.currencyName}`);
-			sender.actionParam(-1, Action.MoneyUpdate, senderMoney);
-			receiver.actionParam(-1, Action.MoneyUpdate, receiverMoney);
 
-			sender.reporter.systemLog(`Transfer accepted by [${receiver.accountId}]`);
-			receiver.reporter.systemLog(`Received ${amount} ${this.currencyName} from [${sender.accountId}]`);
+			sender.reporter.systemLog(`Transfer accepted by [${receiver.accountId}](${amount}). Caps ${senderMoney} -> ${newSenderMoney}`);
+			receiver.reporter.systemLog(`Received ${amount} ${this.currencyName} from [${sender.accountId}]. ${receiverMoney} -> ${newReceiverMoney}`);
 		}
 		else {
-			receiver.reporter.systemLog(`Cancelled transfer ${amount} ${this.currencyName} from [${sender.accountId}] due to decreased amount of ${this.currencyName}}`);
+			receiver.reporter.systemLog(`Cancelled transfer ${amount} ${this.currencyName} from [${sender.accountId}] due to decreased amount of ${this.currencyName}`);
 			saySystem(sender, `Transferred failed. You do not have enough ${this.currencyName}!`);
 			saySystem(receiver, `Transferred failed. Sender dose not have enough ${this.currencyName}!`);
 		}
