@@ -51,6 +51,7 @@ export class Inventory implements OnInit, OnDestroy {
 		index: number,
 		rightClickEmulate: NodeJS.Timeout,
 	};
+	private scrollerTimeout:  NodeJS.Timeout | undefined;
 	private clickTimeout: NodeJS.Timeout | undefined;
 	private clearItemCache = debounce(() => {
 		clearItemCache();
@@ -128,6 +129,7 @@ export class Inventory implements OnInit, OnDestroy {
 		}, this.moveDelay);
 	}
 	touchStart(event: TouchEvent, index: number) {
+		event.preventDefault();
 		if (event.touches.length !== 1 || !event.touches[0] || this.lastTouchStart)
 			return;
 		this.clearClickTimeout();
@@ -155,10 +157,26 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	@HostListener('window:touchmove', ['$event'])
 	touchMove = (event: TouchEvent) => {
+		event.preventDefault();
 		if (!event.touches[0])
 			return;
 		this.touchZero.x = event.touches[0].clientX;
 		this.touchZero.y = event.touches[0].clientY;
+
+		const offset = 20;
+		this.clearScroller();
+
+		if	(this.touchZero.y > window.innerHeight - this.dropDistance) {
+			if (this.touchZero.x > window.innerWidth - offset) {
+				this.scrollerTimeout = setInterval(() => {
+					this.scroller.nativeElement.scrollLeft++;
+				}, 1);
+			} else if (this.touchZero.x < (offset + 100)) {
+				this.scrollerTimeout = setInterval(() => {
+					this.scroller.nativeElement.scrollLeft--;
+				}, 1);
+			}
+		}
 
 		if (this.lastTouchStart) {
 			this.lastTouchStart.touch.x = event.touches[0].clientX;
@@ -186,9 +204,9 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	@HostListener('window:touchend', ['$event'])
 	touchEnd = (_event: TouchEvent) => {
+		this.clearScroller();
 		if (this.drag) {
 			const index = this.getIndex();
-
 			this.stopDrag(index || -2, this.touchZero.y, false);
 		}
 	}
@@ -414,6 +432,12 @@ export class Inventory implements OnInit, OnDestroy {
 			top: `${y - offset.y}px`,
 			opacity: drop ? '0.5' : '1',
 		};
+	}
+	clearScroller = () => {
+		if (this.scrollerTimeout) {
+			clearInterval(this.scrollerTimeout);
+			this.scrollerTimeout = undefined;
+		}
 	}
 	get isInTrash() {
 		if (this.drag && this.trashIconScroller && this.trashIconScroller.nativeElement) {

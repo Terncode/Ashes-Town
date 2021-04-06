@@ -22,7 +22,7 @@ action-button.mock(
 		(touchstart)="touchStart($event, i)"
 		(touchend)="touchEnd($event, i)"
 		(contextmenu)="$event.preventDefault()"
-		[tooltip]="getItemName(item)"
+		[tooltip]="!mobile && getItemName(item)"
 		(use)="useAction(i)"
 		(drag)="dragging($event, item, i)"
 	)
