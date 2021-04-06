@@ -5478,7 +5478,7 @@ export const cavemushrooms3 = doodad(n('cavemushrooms3'),
 //export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0,
 export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 36, 118, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(1),
 	mixColliders(
-		collider(-42, 2, 90, 7, true),
+		collider(-42, -1, 90, 7, true),
 		collider(-42, -54, 90, 7, true),
 		collider(-42, -44, 22, 40, true),
 	));
@@ -7072,12 +7072,12 @@ export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.hallowee
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween3_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween3_spritebot2, 0, -6, 0);
 
-export const deadHanged1 = registerMix(n('deadHanged1'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.deadChar_hanged, dx: -2, dy: 184, palette: 0 },
-		autumn: { sprite: sprites.deadChar_hangeddecomppsd, dx: -2, dy: 184, palette: 0 },
-		winter: { sprite: sprites.deadChar_hangedwinter, dx: -2, dy: 184, palette: 0 },
-	}),
+export const deadHanged1 = doodad(n('deadHanged1'), sprites.deadChar_hangedwinter, -2, 184, 0,
+//	mixDrawSeasonal({
+//		summer: { sprite: sprites.deadChar_hanged, dx: -2, dy: 184, palette: 0 },
+//		autumn: { sprite: sprites.deadChar_hangeddecomppsd, dx: -2, dy: 184, palette: 0 },
+//		winter: { sprite: sprites.deadChar_hangedwinter, dx: -2, dy: 184, palette: 0 },
+//	}),
 mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const deadHanged1Xmas = doodad(n('deadHanged1Xmas'), sprites.deadChar_hangedwinterxmas, -2, 184, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixLightSprite(sprites.hangedwinterxmas_light, WHITE, -2, 184));
 

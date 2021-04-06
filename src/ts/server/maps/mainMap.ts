@@ -3182,6 +3182,15 @@ export function createMainMap(world: World): ServerMap {
 	barracks(98, 7.875, world, map);
 	barracks(103.9375, 7.875, world, map);
 
+	add(entities.collider3x2nofly(80.8125, 0));
+	add(entities.collider3x2nofly(83.8125, 0));
+	add(entities.collider3x2nofly(86.8125, 0));
+	add(entities.collider2x2nofly(95, 0));
+	add(entities.collider3x2nofly(96.3125, 0));
+	add(entities.collider3x2nofly(99.3125, 0));
+	add(entities.collider3x2nofly(102.3125, 0));
+	add(entities.collider3x2nofly(105.3125, 0));
+
 	add(entities.crateEnclave(105.125, 8.875));
 	add(entities.crateEnclaveTall(105.125, 8.875));
 	add(entities.crateEnclave(102.25, 13.75));
@@ -5329,6 +5338,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger3x3(120.5, 124));
 	add(entities.trigger3x3(127.875, 44));
 	add(entities.trigger3x2(81.25, 20));
+	add(entities.trigger3x2(93, 20));
+	add(entities.trigger3x2(90.75, 24.5));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
@@ -5381,11 +5392,11 @@ export function createMainMap(world: World): ServerMap {
 	updateMainMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateMainMapSeason;
 
-	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 10, () => true, true));
+	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 6, () => true, true));
 		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
+			world, map, entities.bat, 2, 15, () => isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
+			world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
 
