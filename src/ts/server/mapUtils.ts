@@ -211,32 +211,36 @@ export function pickConfetti(client: IClient) {
 }
 
 export function pickCap(client: IClient) {
-	let count = client.money.get();
-	count++;
-	saySystem(client, `${count} 🍀`);
-	client.money.set(count);
+	const count = client.money.get();
+	const newCount = count + 1;
+	saySystem(client, `${newCount} 🍀`);
+	client.money.set(newCount);
+	client.reporter.systemLog(`Cap spawn 1 pickup ${count} -> ${newCount}`);
 	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
 	}
 	return true;
 }
 export function pickCapPurse(client: IClient) {
-	let count = client.money.get();
-	const randomval = random(3, 5, false);
-	count += randomval;
-	saySystem(client, `${count} 🍀`);
-	client.money.set(count);
+	const count = client.money.get();
+	const add = random(3, 5, false);
+	const newCount = count + add;
+	saySystem(client, `${newCount} 🍀`);
+	client.money.set(newCount);
+	client.reporter.systemLog(`Cap purse spawn ${add} pickup ${count} -> ${newCount}`);
 	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
 	}
 	return true;
 }
 export function pickCapMedkit(client: IClient) {
-	let count = client.money.get();
-	const randomval = random(5, 12, false);
-	count += randomval;
-	saySystem(client, `${count} 🍀`);
-	client.money.set(count);
+	const count = client.money.get();
+	const add = random(5, 12, false);
+	const newCount = count + add;
+	saySystem(client, `${newCount} 🍀`);
+	client.money.set(newCount);
+
+	client.reporter.systemLog(`Cap medkit spawn ${add} pickup ${count} -> ${newCount}`);
 	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
 	}

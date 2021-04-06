@@ -189,7 +189,6 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 			return;
 		}
 
-
 		if (addItemToInventory(item, inv)) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);
@@ -266,7 +265,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	}
 
 	if (invItem.quantity < amount) {
-		client.reporter.warn('Tried to drop more items that exist in inventory');
+		client.reporter.danger('Tried to drop more items that exist in inventory');
 		return false;
 	}
 	const result = handleItemDrop(client, invItem, world, amount);
