@@ -1743,7 +1743,7 @@ export const crateCover1Tall = doodad(n('crateCover1Tall'), sprites.crate_coverB
 export const crateCover2Tall = doodad(n('crateCover2Tall'), sprites.crate_coverBig, 16, 81, 1, mixOrder(1));
 export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverBig, 16, 81, 2, mixOrder(1));
 export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 81, 3, mixOrder(1));
-export const crateCover4Tall2 = doodad(n('crateCover4Tall2'), sprites.crate_coverBig, 16, 64, 3, mixOrder(2));
+export const crateCover4Tall2 = doodad(n('crateCover4Tall2'), sprites.crate_coverBig, 16, 76, 3, mixOrder(2));
 
 export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 13, 23, 0, mixColliderRect(-14, -14, 34, 14));
 export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 13, 31, 0, mixOrder(1));
@@ -3001,11 +3001,8 @@ export const npcTraderWinter = doodad(n('npcTraderWinter'), sprites.npc_traderWi
 
 export const npcTrader2Winter = doodad(n('npcTrader2Winter'), sprites.npc_trader2Winter, -19, 24, 0, mixOrder(1));
 
-export const tradePost = doodad(n('tradePost'), sprites.wood_trade, 4, 101, 0, mixOrder(2),
-mixColliders(
-	collider(-10, -3, 20, 6),
-	collider(86, -3, 20, 6),
-));
+export const tradePost = doodad(n('tradePost'), sprites.wood_tradePost, 4, 101, 0, mixOrder(2), mixColliderRounded(-10, -3, 20, 6, 5));
+export const tradePostBanner = doodad(n('tradePostBanner'), sprites.wood_tradeBanner, 2, 94, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
 

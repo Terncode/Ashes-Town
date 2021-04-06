@@ -1943,7 +1943,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shelterStellar(33.78125, 3.875));
 	add(entities.cartWheel(32.5, 4));
 	add(entities.cartBody(52.5625, 6.5));
-	add(entities.cartBodyBack(52.5625, 5.917));
+	add(entities.cartBodyBack(52.5625, 5.875));
 	add(entities.shelterCans2A(33.78125, 3.875));
 	add(entities.shelterCans4A(33.78125, 3.875));
 	add(entities.shelterCans3B(33.78125, 3.875));
@@ -2114,6 +2114,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mreboxTall(38.15625, 40.5));
 	add(entities.mreboxTall2(38.15625, 40.5));
 	add(entities.tradePost(37, 48));
+	add(entities.tradePost(40, 48));
+	add(entities.tradePostBanner(37, 48));
 	add(entities.tradePostShadow(37.125, 47.75));
 	addWoodenFence(33, 48, 4);
 	addWoodenFence(40, 48, 3);
@@ -2343,10 +2345,10 @@ export function createMainMap(world: World): ServerMap {
 	// plants
 	add(entities.largeLeafedBush1(13.59, 64.79));
 	add(entities.largeLeafedBush2(22.09, 68.75));
-
 	add(entities.largeLeafedBush2(30.25, 53.67));
 	add(entities.largeLeafedBush1(31.46, 52.66));
-	add(entities.largeLeafedBush2(42, 47.71));
+	add(entities.largeLeafedBush4(33, 49.25));
+	add(entities.largeLeafedBush2(33.3125, 48.5));
 	add(entities.largeLeafedBush1(43.44, 52));
 	add(entities.largeLeafedBush2(70.69, 45.71));
 	add(entities.largeLeafedBush1(76.91, 43.58));
@@ -2428,7 +2430,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush1(50.34, 95.54));
 	add(entities.largeLeafedBush2(52.25, 96.21));
 	add(entities.largeLeafedBush1(67.65, 81.45));
-	add(entities.largeLeafedBush3(41.69, 47.96));
 	add(entities.largeLeafedBush4(44.16, 53.21));
 	add(entities.largeLeafedBush3(31.16, 53.67));
 	add(entities.largeLeafedBush3(20.72, 69.42));
@@ -5190,6 +5191,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.clothesrack1(120.6875, 23.25));
 
 	//snowpatches
+	/*
 	add(entities.snowpatch1(51, 27));
 	add(entities.snowpatch1(3, 22));
 	add(entities.snowpatch2(11, 13));
@@ -5281,6 +5283,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.snowpatch10c(140, 93));
 	add(entities.snowpatch10b(140, 91));
 	add(entities.snowpatch10a(140, 88));
+	*/
 
 
 	function shelter(x: number, y: number) {

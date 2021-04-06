@@ -70,7 +70,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(15.56, 23.83),
 		point(25.5, 24),
 		point(27.5, 17),
-		point(29.97, 24),
+		point(29, 24),
 		point(32, 27),
 		point(21, 26),
 		point(12, 27),
