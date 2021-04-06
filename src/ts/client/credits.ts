@@ -293,6 +293,10 @@ export const ARTISTS: Contributors[] = [
 				title: 'Tiled floor inside the sewers',
 				links: ['https://vk.com/pixelrosestudio', 'https://twitter.com/pixelroseartist']
 			},
+			{
+				name: 'Winter#0174',
+				title: 'Kirin horn',
+			},
 		],
 	},
 ];
