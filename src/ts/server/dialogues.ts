@@ -36,8 +36,8 @@ const traderDialogue: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
-	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	{ message: 'Brrrr...', type: MessageType.Thinking },
+	//{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
+	//{ message: 'Brrrr...', type: MessageType.Thinking },
 ];
 const traderBoop: Dialogue[] = [
 	{message: 'Excuse you?', type: MessageType.NPC}
@@ -68,7 +68,7 @@ const overmareDialogueChristmas: Dialogue[] = [
 ];
 const overmareDialogueHalloween: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have a happy Halloween!', type: MessageType.NPC },
+	{ message: 'Have a happy Nightmare Night!', type: MessageType.NPC },
 ];
 
 /*const overmareBoop: Dialogue[] = [
@@ -114,7 +114,7 @@ export const overmareDialogueFullHalloween: DialogueDesc = {
 
 export const sihayhamoDialogues: DialogueDesc = {
 		dialogs: [
-			{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
+			//{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
 			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
 			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
 			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
@@ -173,7 +173,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
-			{ message: 'They used to work in the pastbut I pulled out all the explosives.', type: MessageType.NPC},
+			{ message: 'They used to work in the past, but I pulled out all the explosives.', type: MessageType.NPC},
 			{ message: 'I mean, I may have forgotten to do so once...', type: MessageType.NPC},
 			{ message: 'Or twice... or...', type: MessageType.NPC},
 		],
