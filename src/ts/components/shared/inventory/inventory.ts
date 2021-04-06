@@ -76,7 +76,6 @@ export class Inventory implements OnInit, OnDestroy {
 			setTimeout(() => {
 				this.diff.clear();
 			}, 100);
-
 			this.inventory = inv;
 			this.removeDrag();
 		});
@@ -257,7 +256,8 @@ export class Inventory implements OnInit, OnDestroy {
 						this.dropping = true;
 						const result = await this.dropAction(!this.isInTrash, this.drag.index, oneDrop ? 1 : droppingAmount);
 						this.dropping = false;
-						if (!result)
+
+						if (!result || !this.drag)
 							return;
 						if (oneDrop) {
 							this.drag.item.quantity -= 1;
