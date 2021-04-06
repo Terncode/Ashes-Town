@@ -5369,11 +5369,11 @@ export function createMainMap(world: World): ServerMap {
 	// 	() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, undefined, undefined, 0.1));
+		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, undefined, undefined, 0.08));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capPurse], 1, pickCapPurse, checkNotCollecting, 1, undefined, undefined, 0.03));
+		world, map, [entities.capPurse], 0.8, pickCapPurse, checkNotCollecting, 1, undefined, undefined, 0.02));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capMedkit], 0.05, pickCapMedkit, checkNotCollecting, 1, undefined, undefined, 0.01));
+		world, map, [entities.capMedkit], 0.05, pickCapMedkit, checkNotCollecting, 1, undefined, undefined, 0.009));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(135.65625, 29.125, 5.84375, 2.5),
