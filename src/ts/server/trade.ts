@@ -195,7 +195,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 			} else {
 				const newCapsValue = client.money.get() - trade.buyPrice;
 				client.money.set(newCapsValue);
-				client.reporter.systemLog(`Custom buy trade ${trade.id} for ${trade.buyPrice}. Caps ${caps} -> ${newCapsValue}`);
+				client.reporter.systemLog(`Custom buy trade "${trade.id}" for ${trade.buyPrice}. Caps ${caps} -> ${newCapsValue}`);
 			}
 		}
 	}
