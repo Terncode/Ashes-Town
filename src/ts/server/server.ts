@@ -313,7 +313,8 @@ if (args.login) {
 	const unofficialApp = fs.readFileSync(pathTo('public', 'unofficialApp.html'), 'utf8');
 	const unofficialApps: string[] = [
 		'ru.etysoft.ponytown',
-		'com.my.ponytownserser',
+		'com.my.ponytownserser', // yes it is misspelled
+		'io.cdjiefptservers',
 	];
 
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
