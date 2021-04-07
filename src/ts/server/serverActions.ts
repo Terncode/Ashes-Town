@@ -699,6 +699,10 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (this.client.frozen)
 					return saySystem(this.client, 'You are frozen!');
 
+				if (target.offline) {
+					return saySystem(this.client, 'Target is offline!');
+				}
+
 				if (isSwitchingMap())
 					return;
 
@@ -714,6 +718,10 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				if (target.frozen)
 					return saySystem(this.client, 'Cannot move frozen target!');
+
+				if (target.offline) {
+					return saySystem(this.client, 'Target is offline!');
+				}
 
 				if (isSwitchingMap())
 					return;

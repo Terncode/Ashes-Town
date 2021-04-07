@@ -78,6 +78,9 @@ export const createTeleportTo =
 			if (!them && admin && admin.frozen)
 				return;
 			if (admin && target && admin.map === target.map) {
+				if (target.offline || admin.offline)
+					return;
+
 				if (them) {
 					if (target.frozen)
 						return;

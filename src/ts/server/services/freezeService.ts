@@ -58,6 +58,7 @@ const YOU_HAVE_BEEN_FROZEN = 'You\'ve been frozen by <b>%name</b>. Your controls
 const ACTIVE_FREEZE = 'You have %number active freezes! Use command "/unfreezeall" to unfreeze all';
 const CAGE_MESSAGE = `Encaged by %name`;
 const TARGET_SHADOWED = 'Target is shadowed!';
+const CLIENT_OFFLINE = 'Target is offline!';
 const SWITCHING_MAP = 'Client is switching map!';
 const VICTIM_UNHIDDEN = 'Victim has been unhidden';
 const UNHIDE_FIRST = 'You have to unhide victim before you can execute this action!';
@@ -197,7 +198,10 @@ export class FreezeService {
 			saySystem(modClient, TARGET_SHADOWED);
 			return false;
 		}
-
+		if (target.offline) {
+			saySystem(modClient, CLIENT_OFFLINE);
+			return false;
+		}
 		const frozen: FrozeState = {
 			id: target.accountId,
 			name: target.accountName,
@@ -270,6 +274,11 @@ export class FreezeService {
 			saySystem(modClient, TARGET_SHADOWED);
 			return false;
 		}
+		if (target.offline) {
+			saySystem(modClient, CLIENT_OFFLINE);
+			return false;
+		}
+
 		const frozen = this.frozenClients.get(target.accountId);
 		if (!frozen)
 			return false;
