@@ -310,6 +310,11 @@ if (args.login) {
 	const userPage = index.user(
 		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
+	const unofficialApp = fs.readFileSync(pathTo('public', 'unofficialApp.html'), 'utf8');
+	const unofficialApps: string[] = [
+		'ru.etysoft.ponytown',
+		'com.my.ponytownserser',
+	];
 
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
 	const scriptES = `${config.host}${index.getRevScript('bootstrap-es.js')}`;
@@ -351,6 +356,12 @@ if (args.login) {
 		if (settings.isPageOffline) {
 			res.send(offlinePage);
 		} else {
+			const requestedWith = req.get('X-Requested-With');
+			if (requestedWith && includes(unofficialApps, requestedWith)) {
+				res.send(unofficialApp);
+				return;
+			}
+
 			if (production && !args.local) {
 				res.setHeader('Content-Security-Policy', csp);
 				res.setHeader('Link', linkPreloads);
