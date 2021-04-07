@@ -236,7 +236,7 @@ export function createCommands(world: World): Command[] {
 		command(['drop'], '/drop - drop held item', '', ({ }, client, _, __, ___, settings) => {
 			execAction(client, Action.Drop, settings, world);
 		}),
-		command(['remove'], '/remove - remove held item', '', ({ }, client, _, __, ___, settings) => {
+		command(['remove', 'rrr'], '/remove - remove held item', '', ({ }, client, _, __, ___, settings) => {
 			execAction(client, Action.Remove, settings, world);
 		}),
 		command(['droptoy'], '/droptoy - drop held toy', '', ({ }, client, _, __, ___, settings) => {
