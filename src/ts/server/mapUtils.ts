@@ -181,14 +181,14 @@ export function pickUpEntity(client: IClient, entity: number) {
 	const hold = client.pony.options && client.pony.options.hold;
 	const inventory = client.inventory.get();
 	if (hold) {
-		const invItemHold = inv.holdableMap.get(hold);
-		if (invItemHold) {
-			const added = addItemToInventory(invItemHold(1), inventory);
+		const invItemEntity = inv.holdableMap.get(entity);
+		if (invItemEntity) {
+				const added = addItemToInventory(invItemEntity(1), inventory);
 			if (!added) {
 				saySystem(client, 'Full Inventory and mouth');
 				return false;
 			}
-			holdItem(client.pony, entity);
+		// 	holdItem(client.pony, entity);
 			client.inventory.save(inventory);
 			client.inventory.sync();
 			return true;
