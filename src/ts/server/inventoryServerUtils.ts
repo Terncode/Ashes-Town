@@ -138,8 +138,15 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				if (!createItem) {
 					return saySystem(client, mouthNotEmpty);
 				}
-				if (holdable && holdable[0] && holdable[0]  === client.pony.options.hold)
+				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold) {
+					if (item.id === createItem.id && item.quantity < createItem.maxQuantity!) {
+						unholdItem(client.pony);
+						item.quantity++;
+						client.inventory.save(inventory);
+						client.inventory.sync();
+					}
 					return;
+				}
 
 				const added = addItemToInventory(createItem(1), inventory);
 				if (!added) {
