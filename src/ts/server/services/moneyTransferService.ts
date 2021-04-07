@@ -94,12 +94,24 @@ export class MoneyTransferService {
 			return 'Target player is too far away';
 		}
 
-		return undefined;
+		return client.offline ? 'Player is offline' : undefined;
 	}
 
 	private acceptTransfer(id: number, sender: IClient, receiver: IClient, amount: number) {
 		this.clearExpiration(id);
 		sender.cancelTransfer = undefined;
+
+		if (sender.offline && !receiver.offline) {
+			saySystem(receiver, `Transfer failed. Player is offline`);
+		}
+		if (!sender.offline && receiver.offline) {
+			saySystem(sender, `Transfer failed. Player is offline`);
+		}
+
+		if (sender.offline || receiver.offline) {
+			return;
+		}
+
 		if (this.hasEnoughCaps(sender, amount)) {
 			const senderMoney = sender.money.get();
 			const receiverMoney = receiver.money.get();
