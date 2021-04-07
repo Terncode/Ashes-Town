@@ -121,11 +121,11 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 	const inventory = client.inventory.get();
 	const item = inventory.items[inventoryItemPos];
 	if (!item) {
-		return revertInventoryAndReport(client, `ID: ${client.accountId} tried to use missing inv item on pos ${inventoryItemPos}`);
+		return revertInventoryAndLog(client, `ID: ${client.accountId} tried to use missing inv item on pos ${inventoryItemPos}`);
 	}
 	const createItemMethod = getInventoryItemById(item.id);
 	if (!createItemMethod) {
-		return revertInventoryAndReport(client, `Cannot get definition for item ${item.id}`);
+		return revertInventoryAndLog(client, `Cannot get definition for item ${item.id}`);
 	}
 
 	switch (createItemMethod.invAction) {
@@ -216,7 +216,7 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	const inventoryItems = client.inventory.get();
 	const item = inventoryItems.items[inventoryItemPos];
 	if (!item) {
-		revertInventoryAndReport(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
+		revertInventoryAndLog(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
 		return false;
 	}
 	const object = getInventoryItemById(item.id);
@@ -228,7 +228,7 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 		return false;
 	}
 	if (item.quantity < amount) {
-		client.reporter.danger('Tried to remove more items that exist in inventory');
+		client.reporter.systemLog('Tried to remove more items that exist in inventory');
 		client.inventory.sync();
 		return false;
 	}
@@ -253,7 +253,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	const inventoryItems = client.inventory.get();
 	const invItem = inventoryItems.items[inventoryItemPos];
 	if (!invItem) {
-		revertInventoryAndReport(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
+		revertInventoryAndLog(client, `Tried to remove none existing inv item on pos ${inventoryItemPos}`);
 		return false;
 	}
 
@@ -272,7 +272,8 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	}
 
 	if (invItem.quantity < amount) {
-		client.reporter.danger('Tried to drop more items that exist in inventory');
+		client.reporter.systemLog('Tried to drop more items that exist in inventory');
+		client.inventory.sync();
 		return false;
 	}
 	const result = handleItemDrop(client, invItem, world, amount);
@@ -418,7 +419,7 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 
 	const negativeItem = inventoryObjectNew.items.find(i => i && i.quantity <= 0);
 	if (negativeItem) {
-		return revertInventoryAndReport(client, `ID: ${client.accountId} has item value less than 0. Inventory item ID: ${negativeItem.id}`);
+		return revertInventoryAndLog(client, `ID: ${client.accountId} has item value less than 0. Inventory item ID: ${negativeItem.id}`);
 	}
 	let error: string | undefined = undefined;
 	const counter = (counter: Counter[], inventoryObject: InventoryObject) => {
@@ -458,30 +459,30 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 	counter(counterOldItems, inventoryObjectOld);
 	counter(counterNewItems, inventoryObjectNew);
 	if (error) {
-		return revertInventoryAndReport(client, error);
+		return revertInventoryAndLog(client, error);
 	}
 
 	for (const oldCounterEntry of counterOldItems) {
 		const newCounterEntry = counterNewItems.find(i => i.id === oldCounterEntry.id);
 
 		if (!newCounterEntry) {
-			return revertInventoryAndReport(client, `had missing item in inventory. Inventory item ID: ${oldCounterEntry.id}`);
+			return revertInventoryAndLog(client, `had missing item in inventory. Inventory item ID: ${oldCounterEntry.id}`);
 		}
 		if (oldCounterEntry.quantity > newCounterEntry.quantity) {
-			return revertInventoryAndReport(client, `had decreased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
+			return revertInventoryAndLog(client, `had decreased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
 		}
 
 		if (oldCounterEntry.quantity < newCounterEntry.quantity) {
-			return revertInventoryAndReport(client, `had increased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
+			return revertInventoryAndLog(client, `had increased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
 		}
 	}
 	//client.reporter.systemLog(`Rearranged inv ${JSON.stringify(inventoryObjectOld)} -> ${JSON.stringify(inventoryObjectNew)}`);
 
 	client.inventory.save(inventoryObjectNew);
-	client.inventory.sync(); // no need to sync since client should hand it
+	client.inventory.sync();
 }
 
-function revertInventoryAndReport(client: IClient, errorMessage: string) {
-	client.reporter.danger(errorMessage);
+function revertInventoryAndLog(client: IClient, errorMessage: string) {
+	client.reporter.systemLog(errorMessage);
 	client.inventory.sync();
 }
