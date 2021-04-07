@@ -129,7 +129,7 @@ export class Inventory implements OnInit, OnDestroy {
 		}, this.moveDelay);
 	}
 	touchStart(event: TouchEvent, index: number) {
-		event.preventDefault();
+		//event.preventDefault();
 		if (event.touches.length !== 1 || !event.touches[0] || this.lastTouchStart)
 			return;
 		this.clearClickTimeout();
@@ -157,23 +157,24 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	@HostListener('window:touchmove', ['$event'])
 	touchMove = (event: TouchEvent) => {
-		event.preventDefault();
 		if (!event.touches[0])
 			return;
 		this.touchZero.x = event.touches[0].clientX;
 		this.touchZero.y = event.touches[0].clientY;
 
-		const offset = 20;
+		const offset = 30;
 		this.clearScroller();
 
+
 		if	(this.touchZero.y > window.innerHeight - this.dropDistance) {
+			const scrollRate = 2;
 			if (this.touchZero.x > window.innerWidth - offset) {
 				this.scrollerTimeout = setInterval(() => {
-					this.scroller.nativeElement.scrollLeft++;
+					this.scroller.nativeElement.scrollLeft += scrollRate;
 				}, 1);
 			} else if (this.touchZero.x < (offset + 100)) {
 				this.scrollerTimeout = setInterval(() => {
-					this.scroller.nativeElement.scrollLeft--;
+					this.scroller.nativeElement.scrollLeft -= scrollRate;
 				}, 1);
 			}
 		}
