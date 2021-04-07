@@ -777,7 +777,7 @@ export class World {
 		correctedClientInventory(client);
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
-		client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
+		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
 
 		if (BETA) {
 			timingStart('minimap');
