@@ -1,3 +1,9 @@
+#### v1.19.3
+- Improved item storing
+- Changed how picking up items works (items go directly into inventory if not already holding something)
+- Fixed snow patches on island during spring season
+- Fixed inventory not working on mobile
+
 #### v1.19.2
 - <code>Any glitched flares that were purchased have been removed from inventory and refunded!</code>
 - It is now Spring!
