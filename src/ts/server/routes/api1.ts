@@ -15,26 +15,27 @@ const source = DefinedLocalization.define({
 		`This app cannot be trusted, may track your activity,`,
 		`have malicious code, and show you unwanted advertisements`,
 		`that prevent you from playing comfortably.`,
-		`Please notice that access to this app may be restricted`,
-		`in the future. Please use your browser for`,
-		`a better playing experience instead.`,
+		`Access to the game using this app is restricted.`,
+		`Please use your browser instead.`,
 	].join('\n'),
 	ru: [
 		`Вы используете постороннее приложение для игры!`,
 		`Данному приложению нельзя доверять,`,
 		`оно может отслеживать ваши действия, а также`,
 		`может показывать нежелательную рекламу.`,
-		`Вход в игру через данное приложение в будущем`,
-		`может быть ограничен.`,
+		`Вход в игру через данное приложение заблокирован.`,
 		`Пожалуйста, используйте браузер.`,
 	].join('\n'),
 });
 
 
 const blockApps: string[] = [
-	'io.cdjiefptservers'
+	'io.cdjiefptservers',
+	'ru.etysoft.ponytown',
+	'com.my.ponytownserser', // yes it is misspelled
 ];
 const showAlertOnApps: string[] = [
+	'io.cdjiefptservers',
 	'ru.etysoft.ponytown',
 	'com.my.ponytownserser', // yes it is misspelled
 ];
