@@ -69,6 +69,11 @@
 	&.tag-friend {
 		background: $friends-color;
 	}
+
+	&.tag-npc {
+		background: #f0e68C;
+		color: #5d4a29;
+	}
 }
 
 .pony-box-rect {
