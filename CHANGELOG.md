@@ -5,7 +5,7 @@
 - Added mobile inventory scrolling
 - Adjusted NPC tag color
 - Adjusted cap/cap bundle spawn rates
-- Increased the prices of some purchasable inventory items: <br>&nbsp;&nbsp;- Orange, Banana, Pear, and Mango (3 -> 5) <br>&nbsp;&nbsp;- Grapes (5 -> 8) <br>&nbsp;&nbsp;- Beer (3 -> 8)
+- Adjusted the prices of some purchasable inventory items: <br>&nbsp;&nbsp;- Orange, Banana, Pear, and Mango (3 => 5) <br>&nbsp;&nbsp;- Grapes (5 => 8) <br>&nbsp;&nbsp;- Beer (3 => 8) <br>&nbsp;&nbsp;- Flare Gun (30-50 => 3-5)
 - Reduced all sell prices for every NPC by 40%
 - Updated the Contributors page
 - Fixed sewers spawn from placing you in a wall sometimes
