@@ -182,6 +182,16 @@ export class ServerActions implements IServerActions, SocketServer {
 			return;
 
 		const entity = entityId === 0 ? undefined : (this.world.getEntityById(entityId) || this.getEntityFromClients(entityId));
+
+		// Client should no be able to select npc but in case if they are not on map we send full npc info back
+		if (entity && entity.options && entity.options.npc) {
+			const baseOptions = entity.options;
+			const options = { ...baseOptions, ...entity.extraOptions };
+			const flags = UpdateFlags.Options | UpdateFlags.Name | UpdateFlags.Info | UpdateFlags.PlayerState;
+			pushUpdateEntityToClient(this.client, { entity, flags, options });
+			return;
+		}
+
 		const mod = this.client.mod;
 		this.client.selected = entity;
 
