@@ -2979,27 +2979,27 @@ const traderStand = [0];
 const traderBlinking = [0, 1, 2, 3, 4, 3, 2, 1, 0];
 
 export const npcTraderBlink = registerMix(n('traderBlink'),
-	mixAnimation(sprites.npc_trader_blink, 39, 5, 18, {
+	mixAnimation(sprites.npc_trader_blink, 39, 5, 20, {
 		repeat: false,
 		animations: [ traderStand, traderBlinking]
 	}),
 	mixOrder(2));
 
-export const npcTrader = doodad(n('npcTrader'), sprites.npc_trader, 14, 36, 0,
+export const npcTrader = registerMix(n('npcTrader'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.npc_trader, dx: 14, dy: 38, palette: 0 },
+		winter: { sprite: sprites.npc_traderWinter, dx: 14, dy: 38, palette: 0 },
+	}),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-16, -36, 32, 60, 3),
 	mixHardcodeChatBounds(-20, -40, 40, 50),
 	);
 
-export const npcTrader2 = doodad(n('npcTrader2'), sprites.npc_trader2, -19, 24, 0, mixOrder(1));
-
-export const npcTraderWinter = doodad(n('npcTraderWinter'), sprites.npc_traderWinter, 14, 36, 0,
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-16, -36, 32, 60, 3),
-	mixHardcodeChatBounds(-20, -40, 40, 50),
-	);
-
-export const npcTrader2Winter = doodad(n('npcTrader2Winter'), sprites.npc_trader2Winter, -19, 24, 0, mixOrder(1));
+export const npcTrader2 = registerMix(n('npcTrader2'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.npc_trader2, dx: -19, dy: 24, palette: 0 },
+	winter: { sprite: sprites.npc_trader2Winter, dx: -19, dy: 24, palette: 0 },
+}), mixOrder(1));
 
 export const tradePost = doodad(n('tradePost'), sprites.wood_tradePost, 4, 101, 0, mixOrder(2), mixColliderRounded(-10, -3, 20, 6, 5));
 export const tradePostBanner = doodad(n('tradePostBanner'), sprites.wood_tradeBanner, 2, 94, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough));

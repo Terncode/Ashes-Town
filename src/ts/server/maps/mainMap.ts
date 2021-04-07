@@ -33,7 +33,7 @@ import {
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul } from '../serverUtils';
-import { dogDialogueFull, traderDialogueFull, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
+import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
@@ -52,7 +52,7 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
 
 // Copper caps
-const copperCapsPos = point(38.375, 41.6);
+const copperCapsPos = point(38.375, 41.625);
 
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
 const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
@@ -79,12 +79,12 @@ function updateTradesCopperCaps() {
 
 function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEntity) {
 	const { x, y } = copperCapsPos;
-	const entity = winter ? add(entities.npcTraderWinter(x, y)) as NPC : add(entities.npcTrader(x, y)) as NPC;
+	const entity = add(entities.npcTrader(x, y)) as NPC;
 	setEntityName(entity, 'Copper Caps');
 	if (winter) {
-		entity.encryptedInfoSafe = encryptInfo('IA92VAD/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
 	} else {
-		entity.encryptedInfoSafe = encryptInfo('HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=');
+		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
 	}
 
 	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
@@ -95,14 +95,11 @@ function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEnt
 
 	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
 
-	const dialogue = createRandomDialogue({
-		...traderDialogueFull,
-		entity
-	});
+	const dialogues = createRandomDialogue(winter ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
 
 	entity.serverUpdate = delta => {
 		blinkDelay -= delta;
-		dialogue.update(delta);
+		dialogues.update(delta);
 		if (blinkDelay < 0) {
 			setEntityAnimation(entityBlink, TraderAnimation.Blink);
 			blinkDelay = random(4, 6, true);
@@ -752,7 +749,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isWinter) {
 		addNPCTrader(isWinter, add);
-		add(entities.npcTrader2Winter(37.59375, 42.5));
+		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
 		add(entities.snowGraveyard3(143.5, 98.125));
@@ -1006,8 +1003,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
 	} else {
-		addNPCTrader(isWinter, add);
-		add(entities.npcTrader2(37.59375, 42.5));
+		addNPCTrader(false, add);
+		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch4(43.94, 116.83));
@@ -1242,7 +1239,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoSaloon1(96.9375, 120.625));
 		add(entities.jackoMain2(152, 139));
 		add(entities.jackoOn(109.21875, 65.125));
-		add(entities.jackoTrader1(74.71875, 28.25));
+		add(entities.jackoTrader1(copperCapsPos.x - 0.5, copperCapsPos.y + 0.8));
 		add(entities.jackoTrader1(18.25, 124.542));
 		add(entities.jackoMain2(88.46875, 64));
 		addanimatedskeleton(66, 61);
@@ -1265,7 +1262,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(127.97, 4.67));
 		add(entities.deadPony(66, 61));
 		add(entities.lanternOnStatue(96.9375, 119.875));
-		add(entities.lanternTrader(37.875, 42.5));
+		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
 		add(entities.rock2(50, 87));
 		add(entities.statuelunaFountain(96.46875, 118.584));
 
@@ -2102,10 +2099,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined2(7.25, 36.25));
 
 	//caps
+	add(entities.collider1x1nofly(38, 41));
 	add(entities.dogHouse(34, 42.25));
 	add(entities.tumba3 (37.59375, 42.5));
 	add(entities.graffitiShop(37.59375, 42.5));
-	tent1brownlong(37.5, 41.75, world, map);
+	tent1brownlong(37.5, 41.59, world, map);
 	add(entities.mrebox(38.3125, 41.375));
 	add(entities.cardboardbox(36.4375, 41.5));
 	add(entities.cardboardbox(36.71875, 40.5));

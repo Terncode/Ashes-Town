@@ -39,6 +39,13 @@ const traderDialogue: Dialogue[] = [
 	//{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
 	//{ message: 'Brrrr...', type: MessageType.Thinking },
 ];
+const traderDialogueWinter: Dialogue[] = [
+	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
+	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
+	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
+	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
+	{ message: 'Brrrr...', type: MessageType.Thinking },
+];
 const traderBoop: Dialogue[] = [
 	{message: 'Excuse you?', type: MessageType.NPC}
 ];
@@ -48,6 +55,10 @@ export const traderDialogueFull: DialogueDesc = {
 	boop: traderBoop,
 	minTime: 12,
 	maxTime: 16,
+};
+export const traderDialogueFullWinter: DialogueDesc = {
+	...traderDialogueFull,
+	dialogs: traderDialogueWinter,
 };
 
 const dogDialogue: Dialogue[] = [
