@@ -1,3 +1,25 @@
+#### v1.19.2
+- <code>Any glitched flares that were purchased have been removed from inventory and refunded!</code>
+- It is now Spring!
+- Added 1 new horn
+- Added mobile inventory scrolling
+- Adjusted NPC tag color
+- Adjusted cap/cap bundle spawn rates
+- Increased the prices of some purchasable inventory items: <br>&nbsp;&nbsp;- Orange, Banana, Pear, and Mango (3 -> 5) <br>&nbsp;&nbsp;- Grapes (5 -> 8) <br>&nbsp;&nbsp;- Beer (3 -> 8)
+- Reduced all sell prices for every NPC by 40%
+- Updated the Contributors page
+- Fixed sewers spawn from placing you in a wall sometimes
+- Fixed purchasable flare gun being a fence when held
+- Fixed brown beer bottle making you sober instead of drunk
+- Fixed inventory sync issues
+- Fixed inventory disappearing when accounts are merged
+- Fixed Copper Caps interaction range
+- Fixed wrong scrollbar color in some cases
+- Fixed various map errors
+- Fixed a clone being made when a staff member cages a player
+- Fixed NPC profile box showing as a normal player in some cases
+- Spelling is magic
+
 #### v1.19.1
 - <code>Any caps that were lost during the inventory conversion should now be added back to your account!</code>
 - Added pants with pockets
