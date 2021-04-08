@@ -30,7 +30,7 @@ import { createIsSuspiciousMessage } from '../common/security';
 import { updateCharacterState } from './characterUtils';
 import { FriendsService } from './services/friends';
 import { config } from './config';
-import { parseSeason, parseHoliday, attachDebugMethod } from '../common/utils';
+import { parseSeason, parseHoliday } from '../common/utils';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
 
