@@ -26,8 +26,8 @@ const createLogEvent = (config: ServerConfig) =>
 			try {
 				const event = stack && await Event.findOne({ server, account, pony, type, message, origin }).exec();
 				if (event) {
-					if (!event.desc || (event.desc.length < maxDescLength && desc && event.desc.indexOf(desc) === -1)) {
-						event.desc = `${event.desc || ''}\n${desc || ''}`.trim();
+					if (!event.desc || ((event.desc.length < maxDescLength || !shouldTruncate) && desc && event.desc.indexOf(desc) === -1)) {
+						event.desc = `${desc || ''}\n${event.desc || ''}`.trim();
 					}
 					return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
 				} else {
@@ -96,8 +96,8 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	const report = (account: IAccount, desc?: string) => {
 		log('Mod-Report', `Report`, desc, false, account._id, false);
 	};
-	const other = (message: string, desc?: string) => {
-		log('Mod-Other', message, desc);
+	const other = (message: string, desc?: string, truncate = true) => {
+		log('Mod-Other', message, desc, undefined, undefined, truncate);
 	};
 	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID, originInfo?: OriginInfo) => {
 		const actionAccountID = actionAccount ? actionAccount.id : undefined;

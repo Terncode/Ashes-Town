@@ -394,7 +394,7 @@ export class AdminService {
 					const withId = accountIsOlder ? account._id : duplicate._id;
 					logPerformance(`mergePotentialDuplicates (${Date.now() - start}ms) [yes]`);
 					await server.api.mergeAccounts(accountId, withId, `by server`, false, true);
-					reporter.other('Auto Merge', `${accountId} merged with ${withId}`);
+					reporter.other('Auto Merge', `${accountId} merged with ${withId}`, false);
 					return accountId;
 				}
 			}

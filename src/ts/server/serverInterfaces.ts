@@ -50,7 +50,7 @@ export interface Reporter {
 	mod: {
 		suspicious(message: string, desc?: string): void;
 		report(reporter: IAccount, desc?: string): void;
-		other(message: string, desc?: string): void;
+		other(message: string, desc?: string, truncate?: boolean): void;
 		auditLog(type: AuditLogAction, desc?: string, account?: IAccount, pony?: ID, originInfo?: OriginInfo): void;
 	};
 	setPony(pony: any): void;
