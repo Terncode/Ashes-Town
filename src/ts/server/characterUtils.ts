@@ -184,7 +184,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 	log(systemMessage(`${account}`, `removed pony [${_id}] "${name}" ${info}`));
 }
 
-export async function swapCharacter(client: IClient, { server }: World, query: MongoQuery<ICharacter>) {
+export async function swapCharacter(client: IClient, { server, states }: World, query: MongoQuery<ICharacter>) {
 	if (client.isSwitchingMap)
 		return;
 
@@ -228,7 +228,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
 		.catch(logger.error);
-
+	states.remove(client.characterId);
 	updateClientCharacter(client, character);
 	updatePony(client.pony, client.account, client.character);
 	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));

@@ -30,7 +30,7 @@ import { createIsSuspiciousMessage } from '../common/security';
 import { updateCharacterState } from './characterUtils';
 import { FriendsService } from './services/friends';
 import { config } from './config';
-import { parseSeason, parseHoliday } from '../common/utils';
+import { parseSeason, parseHoliday, attachDebugMethod } from '../common/utils';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
 
@@ -56,14 +56,14 @@ export function createServerActionsFactory(
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
 	const ignorePlayer = createIgnorePlayer(updateAccount);
 	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
-	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats);
+	const statesCounter = new CounterService<CharacterState>(10 * SECOND);
+	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats, statesCounter);
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
 	const swearsCounter = new CounterService<string>(2 * HOUR);
 	const forbiddenCounter = new CounterService<string>(4 * HOUR);
 	const suspiciousCounter = new CounterService<string>(4 * HOUR);
 	const teleportCounter = new CounterService<void>(1 * HOUR);
-	const statesCounter = new CounterService<CharacterState>(10 * SECOND);
 	const logChatMessage: LogChat = (client, text, type, ignored, target) => chat(server, client, text, type, ignored, target);
 
 	world.season = parseSeason(server.season) || parseSeason(config.season) || SEASON;
