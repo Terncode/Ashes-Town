@@ -8,6 +8,7 @@ import { getOrigin } from './originUtils';
 import { writeAuditLog } from './logger';
 
 const maxDescLength = 300;
+const maxExtendedDescriptionLen = 2048;
 
 /* istanbul ignore next */
 const createLogEvent = (config: ServerConfig) =>
@@ -27,7 +28,8 @@ const createLogEvent = (config: ServerConfig) =>
 				const event = stack && await Event.findOne({ server, account, pony, type, message, origin }).exec();
 				if (event) {
 					if (!event.desc || ((event.desc.length < maxDescLength || !shouldTruncate) && desc && event.desc.indexOf(desc) === -1)) {
-						event.desc = `${desc || ''}\n${event.desc || ''}`.trim();
+						const newDescription = truncate(`${desc || ''}\n${event.desc || ''}`.trim(), { length: maxExtendedDescriptionLen });
+						event.desc = newDescription;
 					}
 					return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
 				} else {
