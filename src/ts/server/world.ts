@@ -330,6 +330,7 @@ export class World {
 
 		this.mapSwitchQueue.push({ client, map, x, y });
 
+		client.map.clientCount--;
 		client.isSwitchingMap = true;
 		client.mapUndo = undefined;
 		client.pony.vx = 0;
@@ -363,6 +364,7 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
+		client.map.clientCount++;
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
@@ -755,7 +757,7 @@ export class World {
 		}
 
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
-
+		map.clientCount++;
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {
 				const { x, y } = randomPoint(map.spawnArea);
@@ -887,6 +889,7 @@ export class World {
 				`expected: ${client.map && client.map.id} [${client.map && client.map.instance}], ` +
 				`actual: ${map && map.id} [${map && map.instance}])`);
 		}
+		client.map.clientCount--;
 
 		unsubscribeFromAllRegions(client, true);
 		removeItem(this.joinQueue, client);
