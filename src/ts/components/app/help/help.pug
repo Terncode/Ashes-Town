@@ -166,8 +166,12 @@ h1(focusTitle) Help
 
 			ul.spaced-list
 				li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
+				li <code>/store</code> - store item you're currently holding (if storeable)
+				li <code>/remove</code> or <code>/rrr</code> - remove item you're currently holding
 				li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
-				li <code>/listinventory</code>, <code>/listinv</code>, <code>/inventory</code> or <code>/inv</code> - shows what you currently have in your inventory, if any
+				li <code>/eat</code> - eat food you're currently holding 
+				li <code>/drink</code> - drink drink [sic] you're currently holding 
+				li <code>/consume</code> - consume edible you're currently holding, works both for food and drinks
 				li
 					| <code>/roll</code>, <code>/rand</code> or <code>/random</code> - roll a random number between 1 and 100
 					ul.spaced-list
@@ -184,12 +188,11 @@ h1(focusTitle) Help
 				li <code>/leave</code> - leaves the game
 				li <code>/turn</code> - turn head around
 				li <code>/magic</code> - toggle magic light
-				li <code>/drop</code> - drop held item
-				li <code>/droptoy</code> - drop held toy
-				li <code>/open</code> - open gift
-				li <code>/pop</code> - shoot the confetti gun!
-				li <code>/confetti</code> - show number of collected confetti guns
-				li <code>/toys</code> - show number of collected toys
+				li <code>/drop</code> - drop held item on the ground (if droppable)
+				li <code>/droptoy</code> - unequip your current toy accessory
+				li <code>/pop</code> - shoot the confetti gun (must be equipped first)
+				li <code>/caps</code> - show number of collected caps (would be visible to others)
+				li <code>/toys</code> - show number of collected toys (would be visible to others)
 				li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
 				li <code>/boop</code> or <code>/)</code> - do a boop. Can also be used with expression: <code>/) XD</code>
 				li <code>/lie</code> - lie down or sit up
@@ -200,9 +203,11 @@ h1(focusTitle) Help
 				li <code>/love</code> or <code>/&lt;3</code> - show floating hearts. Can also be used with expressions: <code>/love :)</code>
 				li <code>/cry</code> - start crying. Can also be used with expressions: <code>/cry :D</code>
 				li <code>/blush</code> - start blushing. Can also be used with expressions: <code>/blush :D</code>
-				li <code>/bubbles</code> - show floating bubbles.
+				li <code>/bubbles</code> - show floating bubbles
 				li.
 					Following expression commands are available:
+					<code>/nod</code> <code>/yes</code> <code>/da</code>
+					<code>/tada</code> <code>/excite</code>
 					<code>/smile</code> <code>/happy</code>
 					<code>/frown</code>
 					<code>/angry</code>
@@ -213,7 +218,7 @@ h1(focusTitle) Help
 					<code>/sneeze</code> <code>/achoo</code>
 					<code>/excite</code> <code>/tada</code>
 				li
-					strong House saving
+					strong House editing
 					ul
 						li <code>/savehouse</code> - saves current house setup (single save state for entire account)
 						li <code>/loadhouse</code> - loads saved house setup (need to be alone in the house or a party leader)
@@ -222,6 +227,7 @@ h1(focusTitle) Help
 						li <code>/unlockhouse</code> - enables editing by other people (need to be alone in the house or a party leader)
 						li <code>/removetoolbox</code> - removes toolbox from the house (need to be alone in the house or a party leader)
 						li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or a party leader)
+						li <code>/objectlimits</code> - shows object limits for the current map (need to be alone in the house or a party leader)
 		section
 			h4 Supporter-only commands
 
@@ -230,6 +236,7 @@ h1(focusTitle) Help
 				li <code>/s1</code> - tier 1 supporter colored text (for use by higher tier supporters)
 				li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
 				li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
+				li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
 			hr
 
 		section

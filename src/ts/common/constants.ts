@@ -185,7 +185,7 @@ const SUPPORTER_REWARDS_COMMON = [
 	`In-game supporter tag`,
 	`Supporter chat color`,
 	`Access to pony exports`,
-	`Ability to change island weather`,
+	`Ability to change party island weather using /weather command`,
 ];
 
 const SUPPORTER_REWARDS_MORE = [

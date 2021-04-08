@@ -446,7 +446,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, 'Toolbox restored');
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
-		command(['objectlimit'], '/objectlimits - shows object limits for the current map', '' , (_, client) => {
+		command(['objectlimit, objectlimits'], '/objectlimit - shows object limits for the current map', '' , (_, client) => {
 			const objectLimit = client.map.editableObjectLimits;
 
 			if (!objectLimit) {
@@ -827,7 +827,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 
 			if (weather === undefined) {
-				throw new UserError('invalid weather');
+				throw new UserError('Available weather: none | rain | radstorm | autumnwind | fog');
 			} else {
 				if (client.party) {
 					const partyId = client.party.id;
