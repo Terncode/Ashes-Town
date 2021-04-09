@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc } from '../mapUtils';
+	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -5383,7 +5383,7 @@ export function createMainMap(world: World): ServerMap {
 			[entities.carrot1, entities.carrot1b],
 		],
 		growOnlyOn: TileType.Dirt,
-		onPick: (_, client) => holdItem(client.pony, entities.carrotHeld.type),
+		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
 		isActive: () => world.season !== Season.Winter,
 	}));
 
