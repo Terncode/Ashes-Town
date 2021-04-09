@@ -179,6 +179,11 @@
 						| {{getLang(lang.lDisableDoubleClickToLook)}}
 				.form-group
 					custom-checkbox(
+						[(checked)]="browser.disableHouseToolsShortcuts"
+						[help]="getLang(lang.lDisableHouseToolsShortcutsHelp)")
+						| {{getLang(lang.lDisableHouseToolsShortcuts)}}
+				.form-group
+					custom-checkbox(
 						[(checked)]="account.disableInvItemRendering"
 						[help]="getLang(lang.lDisableInvItemRenderingHelp)")
 						| {{getLang(lang.lDisableInvItemRendering)}}

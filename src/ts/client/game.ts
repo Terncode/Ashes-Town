@@ -590,7 +590,7 @@ export class PonyTownGame implements Game {
 			});
 			// building tools
 			this.input.onReleased(Key.KEY_J, () => {
-				if (holdableMap.has(this.player!.hold))
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 
 				if (this.player!.hold !== changeTileTool.type) {
@@ -601,7 +601,7 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_F, () => {
-				if (holdableMap.has(this.player!.hold))
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 				if (this.player!.hold !== placeEntitiesTool.type) {
 					if (this.player!.hold !== colorEntitiesTool.type) {
@@ -617,7 +617,7 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
-				if (holdableMap.has(this.player!.hold))
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 				if (this.player!.hold !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
@@ -627,7 +627,7 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_V, () => {
-				if (holdableMap.has(this.player!.hold))
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 				if (this.player!.hold !== moveEntitiesTool.type) {
 					if (this.player!.hold !== cloneEntitiesTool.type) {
@@ -638,14 +638,14 @@ export class PonyTownGame implements Game {
 					}
 				}
 				if (this.player!.hold === moveEntitiesTool.type) {
-					if (holdableMap.has(this.player!.hold))
+					if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch type');
 				}
 			});
 			this.input.onReleased(Key.KEY_G, () => {
-				if (holdableMap.has(this.player!.hold))
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 				if (this.player!.hold !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
