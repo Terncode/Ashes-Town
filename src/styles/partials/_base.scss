@@ -77,8 +77,10 @@ html, body {
 }
 
 .custom-small-scroll {
-	scrollbar-color: #00fa00 transparent;
-	scrollbar-width: thin;
+	scrollbar-color: #747474 #4c4c4c;
+	
+	// FIXME: Firefox doesn't want to make scroll bar thin. It doesn't even care if you put important in front of it
+	scrollbar-width: thin !important;
 
 	::-webkit-scrollbar {
 		width: 6px;
@@ -89,17 +91,17 @@ html, body {
 	}
 
 	::-webkit-scrollbar-thumb {
-		background: #00fa00; 
+		background: #747474; 
 		border-radius: 2px;
 	}
   
 	::-webkit-scrollbar-thumb:hover {
-		background: #5fff5f; 
+		background: #828282; 
 	}
 }
 
 .custom-big-scroll {
-	scrollbar-color: #00fa00 transparent;
+	scrollbar-color: #747474 #4c4c4c;
 	scrollbar-width: auto;
 
 	::-webkit-scrollbar {
@@ -111,11 +113,11 @@ html, body {
 	}
 
 	::-webkit-scrollbar-thumb {
-		background: #00fa00; 
+		background: #747474; 
 		border-radius: 2px;
 	}
   
 	::-webkit-scrollbar-thumb:hover {
-		background: #5fff5f; 
+		background: #828282; 
 	}
 }
