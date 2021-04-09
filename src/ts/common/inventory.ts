@@ -722,7 +722,7 @@ export const invLaserPistol = describeInventoryItem('laser_pistol', { default: '
 		sprite: sprites.weprang_laser,
 	}
 });
-export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma blaster', ru: 'Плазмовой бластер'}, {
+export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma blaster', ru: 'Плазменный бластер'}, {
 	holdableType: [entities.plasmapistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,

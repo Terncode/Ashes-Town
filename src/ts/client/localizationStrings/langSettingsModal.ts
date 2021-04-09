@@ -325,11 +325,11 @@ export const lDisableInvItemPickupsHelp = definedLocalization.define({
 });
 export const lDisableHouseToolsShortcuts = definedLocalization.define({
 	default: 'Disable house tools shortcuts',
-	// ru: '',
+	ru: 'Отключить горячие клавиши инструментов для дома',
 });
 export const lDisableHouseToolsShortcutsHelp = definedLocalization.define({
 	default: 'Disable holding house tools with keys',
-	// ru: '',
+	 ru: 'Отключает быструю экипировку инструментов для дома при помощи клавиатуры',
 });
 export const lDisableInvItemRendering = definedLocalization.define({
 	default: 'Disable item rendering',
