@@ -16,17 +16,33 @@ export function validateItem(type: number) {
 	const trade = getTradeEntity(type);
 	const createInventoryItem = holdableMap.get(type);
 	if (createInventoryItem && createInventoryItem.maxQuantity! > 1) {
-		throw new Error(`Cannot create give on inv item "${createInventoryItem.id}" because it is stackable.`);
+		const errorMessage = `Cannot create give on inv item "${createInventoryItem.id}" because it is stackable.`;
+		if (DEVELOPMENT) {
+			throw new Error(errorMessage);
+		} else {
+			console.error(errorMessage);
+			return -1;
+		}
 	}
 	if (trade) {
 		const name = entities.getEntityTypeName(type) || type;
-		throw new Error(`Entity "${name}" cannot be added to interact because it is listed in trade "${trade.id}"!`);
+		if (DEVELOPMENT) {
+			throw new Error(`Entity "${name}" cannot be added to interact because it is listed in trade "${trade.id}"!`);
+		} else {
+			const errorMessage = `Cannot create give on inv item "${name}" because it is stackable.`;
+			console.error(errorMessage);
+			return -1;
+		}
 	}
 	return type;
 }
 
 export function give(type: number, message?: string) {
-	validateItem(type);
+	const isInvalid = validateItem(type) === -1;
+	if (isInvalid) {
+		return () => {};
+	}
+
 	return giveBypassTrade(type, message);
 }
 
