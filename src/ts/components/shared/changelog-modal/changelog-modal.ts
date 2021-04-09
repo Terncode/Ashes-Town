@@ -2,7 +2,6 @@ import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementR
 import { CHANGELOG } from '../../../generated/changelog';
 import { StorageService } from '../../services/storageService';
 import { getUrl } from '../../../client/rev';
-import { SECOND } from '../../../common/constants';
 
 interface ChangeLog {
 	version: string;
@@ -24,14 +23,6 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		const v = this.version.split('.');
 		const versionSeek = `${v[0]}.${v[1]}`;
 		this.changelogs = CHANGELOG.filter(c => c.version.includes(versionSeek)) as ChangeLog[];
-
-		//Fix changelog being automatically scrolled at the bottom
-		setTimeout(() => {
-			const modal = document.querySelector('modal-container');
-			if (modal) {
-				modal.scroll(0, 0);
-			}
-		}, SECOND);
 
 		try {
 			const gif = getUrl('images/update.gif');
