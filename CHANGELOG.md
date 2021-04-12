@@ -4,7 +4,7 @@
 - Added more Russian localizations
 - Added ability to disable house tools shortcuts in settings
 - Increased the time it takes for carrots to grow
-- Incrased the max stack size for some items: <br>&nbsp;&nbsp;- Muffin (1 => 16) <br>&nbsp;&nbsp;- Chicken (1 => 16) <br>&nbsp;&nbsp;- MRE (1 => 16) <br>&nbsp;&nbsp;- Flares (1 => 16) <br>&nbsp;&nbsp;- Chems (1 => 16) <br>&nbsp;&nbsp;- Cigars (1 => 64) 
+- Increased the max stack size for some items: <br>&nbsp;&nbsp;- Muffin (1 => 16) <br>&nbsp;&nbsp;- Chicken (1 => 16) <br>&nbsp;&nbsp;- MRE (1 => 16) <br>&nbsp;&nbsp;- Flares (1 => 16) <br>&nbsp;&nbsp;- Chems (1 => 16) <br>&nbsp;&nbsp;- Cigars (1 => 64) 
 - Improved various sprites
 - Changed scrollbar color
 - Fixed not being able to pick up carrots
