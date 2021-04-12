@@ -295,7 +295,7 @@ export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default:
 export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', ru: 'Маффин'}, {
 	holdableType: [entities.muffin1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food_muffin1,
 	}
@@ -337,14 +337,14 @@ export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food2_chicken1held,
 	}
 });
 export const invChicken2 = describeInventoryItem('chicken2', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held2.type],
-	maxQuantity: 1,
+	maxQuantity: 16,
 	invAction: InvAction.Hold,
 	icon: {
 		sprite: sprites.food2_chicken1held2,
@@ -353,7 +353,7 @@ export const invChicken2 = describeInventoryItem('chicken2', { default: 'Chicken
 export const invChicken3 = describeInventoryItem('chicken3', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held3.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food2_chicken1held3,
 	}
@@ -385,7 +385,7 @@ export const invMug = describeInventoryItem('mug', { default: 'Mug', ru: 'Чаш
 export const invMRE = describeInventoryItem('mre', { default: 'MRE', ru: 'ИРП'}, {
 	holdableType: [entities.mre1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food3_mreheld,
 	}
@@ -768,7 +768,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.cigar1,
 	}
@@ -776,7 +776,7 @@ export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru:
 export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		spriteAnimated: sprites.cigar2,
 	}
@@ -784,7 +784,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.cigar3,
 	}
@@ -883,7 +883,7 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: 'Файер'}, {
 	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		spriteAnimated: sprites.flare1,
 	}
@@ -891,7 +891,7 @@ export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: '
 export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare', ru: 'Файер'}, {
 	holdableType: [entities.flare2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		spriteAnimated: sprites.flare2,
 	}
@@ -947,7 +947,7 @@ export const invSyringeGreen = describeInventoryItem('syringe_green', { default:
 export const invChemRed = describeInventoryItem('chem_red', { default: 'Chemlight (red)', ru: 'Химсвет (красный)'}, {
 	holdableType: [entities.chemlightRed.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_red,
 	}
@@ -955,7 +955,7 @@ export const invChemRed = describeInventoryItem('chem_red', { default: 'Chemligh
 export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chemlight (green)', ru: 'Химсвет (зелёный)'}, {
 	holdableType: [entities.chemlightGreen.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_green,
 	}
@@ -963,7 +963,7 @@ export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chem
 export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Chemlight (yellow)', ru: 'Химсвет (жёлтый)'}, {
 	holdableType: [entities.chemlightYellow.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_yellow,
 	}
@@ -971,7 +971,7 @@ export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Ch
 export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemlight (blue)', ru: 'Химсвет (синий)'}, {
 	holdableType: [entities.chemlightBlue.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_blue,
 	}
