@@ -1543,10 +1543,10 @@ export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixCollide
 export const table2 = doodad(n('table-2'), sprites.table_2, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
 
-export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 24, 9, 0, mixColliderRect(-18, 4, 58, 23));
-export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 10, 0, mixColliderRect(-27, 0, 98, 49));
-export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 47));
-export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 56, 96));
+export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 24, 9, 0, mixColliderRect(-27, 0, 57, 29));
+export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 10, 0, mixColliderRect(-27, 6, 98, 49));
+export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 0, 37, 52));
+export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 57, 100));
 
 export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
 export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
@@ -1602,10 +1602,41 @@ export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 
 export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker1metalside = doodad(n('locker1metalside'), sprites.locker_1side, 10, 64, 0, mixColliderRect(-9, -13, 19, 19));
 
-export const toilet1 = doodad(n('toilet1'), sprites.misc3_toilet, 9, 22, 0, mixColliderRounded(-8, -8, 17, 8, 6));
-export const sink1 = doodad(n('sink1'), sprites.misc3_sink, 14, 30, 0, mixColliderRounded(-12, -4, 24, 8, 6));
-export const toilet1ruined = doodad(n('toilet1ruined'), sprites.misc3_toiletruined, 9, 22, 0, mixColliderRounded(-8, -8, 17, 8, 6));
-export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sinkruined, 14, 30, 0, mixColliderRounded(-12, -4, 24, 8, 6));
+const sinkCol = mixColliderRounded(-12, -4, 24, 8, 6);
+const sinkSideCol = mixColliderRect(-15, 0, 30, 25);
+const toiletCol = mixColliderRounded(-14, -8, 17, 8, 6);
+const toiletSideCol = mixColliderRect(-21, 0, 20, 22);
+const toiletSide2Col = mixColliderRect(0, 0, 20, 22);
+const bathCol = mixColliderRect(-19, -4, 36, 46);
+const bathSideCol = mixColliderRect(-20, -20, 70, 26);
+
+export const toilet1 = doodad(n('toilet1'), sprites.misc3_toilet, 9, 22, 0, toiletCol);
+export const sink1 = doodad(n('sink1'), sprites.misc3_sink, 14, 30, 0, sinkCol);
+export const toilet1ruined = doodad(n('toilet1ruined'), sprites.misc3_toiletRuined, 9, 22, 0, toiletCol);
+export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sinkRuined, 14, 30, 0, sinkCol);
+export const sinkOld = doodad(n('sinkOld'), sprites.misc3_sinkOld, 14, 30, 0, sinkCol);
+export const toiletOld = doodad(n('toiletOld'), sprites.misc3_toiletOld, 9, 22, 0, toiletCol);
+
+export const toiletRuinedSide = doodad(n('toiletRuinedSide'), sprites.misc3_toiletRuinedSide, 15, 19, 0, toiletSideCol);
+export const toiletSide = doodad(n('toiletSide'), sprites.misc3_toiletSide, 15, 19, 0, toiletSideCol);
+export const sinkRuinedSide = doodad(n('sinkRuinedSide'), sprites.misc3_sinkRuinedSide, 9, 14, 0, sinkSideCol);
+export const sinkSide = doodad(n('sinkSide'), sprites.misc3_sinkSide, 9, 14, 0, sinkSideCol);
+export const sinkOldSide = doodad(n('sinkOldSide'), sprites.misc3_sinkOldSide, 9, 14, 0, sinkSideCol);
+export const toiletOldSide = doodad(n('toiletOldSide'), sprites.misc3_toiletOldSide, 15, 19, 0, toiletSideCol);
+
+export const toiletRuinedSide2 = doodad(n('toiletRuinedSide2'), sprites.misc3_toiletRuinedSide2, 15, 19, 0, toiletSide2Col);
+export const toiletSide2 = doodad(n('toiletSide2'), sprites.misc3_toiletSide2, 15, 19, 0, toiletSide2Col);
+export const sinkRuinedSide2 = doodad(n('sinkRuinedSide2'), sprites.misc3_sinkRuinedSide2, 9, 14, 0, sinkSideCol);
+export const sinkSide2 = doodad(n('sinkSide2'), sprites.misc3_sinkSide2, 9, 14, 0, sinkSideCol);
+export const sinkOldSide2 = doodad(n('sinkOldSide2'), sprites.misc3_sinkOldSide2, 9, 14, 0, sinkSideCol);
+export const toiletOldSide2 = doodad(n('toiletOldSide2'), sprites.misc3_toiletOldSide2, 15, 19, 0, toiletSide2Col);
+
+export const bath = doodad(n('bath'), sprites.misc3_bath, 14, 30, 0, bathCol);
+export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bathRuined, 14, 30, 0, bathCol);
+export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSide, 14, 30, 0, bathSideCol);
+export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bathRuinedSide, 14, 30, 0, bathSideCol);
+export const bathOld = doodad(n('bathOld'), sprites.misc3_bathOld, 14, 30, 0, bathCol);
+export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bathOldSide, 14, 30, 0, bathSideCol);
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
@@ -1661,7 +1692,7 @@ export const poleelecro = doodad(n('poleelecro'), sprites.utility_electro, 30, 1
 export const polemega = doodad(n('polemega'), sprites.utility_megaphone, 19, 115, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
 
 export const polemegashadow = registerMix(n('polemegashadow'), mixDrawShadow(sprites.utility_megaphoneshadow, 0, -8, CLOUD_SHADOW_COLOR), mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
-export const polelampshadow = registerMix(n('polelampshadow'), mixDrawShadow(sprites.utility_lampshadow, 0, -8, CLOUD_SHADOW_COLOR), mixLightSprite(sprites.lampshadow_light, 0xffffffff, 0, -8), mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.OnOff));
+export const polelampshadow = registerMix(n('polelampshadow'), mixDrawShadow(sprites.utility_lampshadow, 0, -8, CLOUD_SHADOW_COLOR), mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.OnOff));
 //aaaa
 export const polelamp = registerMix(n('polelamp'),
 	mixDraw(sprites.utility_lamp, 7, 100, 0), mixOrder(1));
@@ -2533,7 +2564,9 @@ export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.confetti_pile_
 
 //vending machine
 export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2),);
+	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2));
+
+export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -36, 47, 59, 2), mixOrder(-1));
 
 export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 84, 0,
 	mixColliderRect(-9, -2, 69, 27));
@@ -6013,7 +6046,7 @@ export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 export const ammobox3 = doodad(n('ammobox3'), sprites.misc2_ammobox2, 10, 20, 0,
 	mixColliderRect(-15, -7, 31, 9, true));
 
-export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.misc3_trashcontainer, 35, 44, 0,
+export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.misc7_trashcontainer, 35, 44, 0,
 	mixColliderRect(-41, -20, 88, 21));
 
 export const safe1 = doodad(n('safe1'), sprites.misc2_safe1, 13, 67, 0, mixColliderRect(-21, -10, 43, 13));
@@ -6150,6 +6183,7 @@ export const placeableHouseEntities: Placable[] = [
 //	{ name: 'Whiskey', types: [whiskey1.type] },
 	{ name: 'Bottle (🪛)', types: [bottle1.type] },
 	{ name: 'Toilet (🪛)', types: [toilet1.type] },
+	{ name: 'Bath (🪛)', types: [bath.type] },
 //	{ name: 'Toilet (ruined)', types: [toilet1ruined.type] },
 	{ name: 'Sink (🪛)', types: [sink1.type] },
 //	{ name: 'Sink (ruined)', types: [sink1ruined.type] },
@@ -6373,13 +6407,37 @@ export const colorableEntities: ColorVariants[] = [
 	{
 		variants: [
 			{ randoms: [sink1.type]},
+			{ randoms: [sinkOld.type]},
 			{ randoms: [sink1ruined.type]},
+			{ randoms: [sinkSide.type]},
+			{ randoms: [sinkOldSide.type]},
+			{ randoms: [sinkRuinedSide.type]},
+			{ randoms: [sinkSide2.type]},
+			{ randoms: [sinkOldSide2.type]},
+			{ randoms: [sinkRuinedSide2.type]},
 		]
 	},
 	{
 		variants: [
 			{ randoms: [toilet1.type]},
+			{ randoms: [toiletOld.type]},
 			{ randoms: [toilet1ruined.type]},
+			{ randoms: [toiletSide.type]},
+			{ randoms: [toiletOldSide.type]},
+			{ randoms: [toiletRuinedSide.type]},
+			{ randoms: [toiletSide2.type]},
+			{ randoms: [toiletOldSide2.type]},
+			{ randoms: [toiletRuinedSide2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [bath.type]},
+			{ randoms: [bathOld.type]},
+			{ randoms: [bathRuined.type]},
+			{ randoms: [bathSide.type]},
+			{ randoms: [bathOldSide.type]},
+			{ randoms: [bathRuinedSide.type]},
 		]
 	},
 	{
@@ -6714,13 +6772,13 @@ export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_lad
 export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, -15, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1 - 21 - 24, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
 export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1 - 21 - 24, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
-export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc3_cardb1, 0, -1, 0);
-export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc3_cardb2, 0, -1, 0);
-export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc3_cardb3, 0, -1, 0);
-export const sewersBed4 = doodad(n('sewersBed4'), sprites.misc3_cardb4, 0, -1, 0);
-export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc3_cardb5, 0, -1, 0);
-export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc3_cardb6, 0, -1, 0);
-export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc3_cardb7, 0, -1, 0);
+export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc7_cardb1, 0, -1, 0);
+export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc7_cardb2, 0, -1, 0);
+export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc7_cardb3, 0, -1, 0);
+export const sewersBed4 = doodad(n('sewersBed4'), sprites.misc7_cardb4, 0, -1, 0);
+export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc7_cardb5, 0, -1, 0);
+export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc7_cardb6, 0, -1, 0);
+export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc7_cardb7, 0, -1, 0);
 
 export const sewersPlatformHole1 = doodad(n('sewersPlatformHole1'), sprites.sewers_platformhole1, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersPlatformHole2 = doodad(n('sewersPlatformHole2'), sprites.sewers_platformhole2, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));

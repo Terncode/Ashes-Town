@@ -79,10 +79,6 @@ export function createHouseInterior3(world: World): ServerMap {
 	if (wallController.toggleWall) {
 		for (let x = 1; x < 15; x++) {
 			wallController.toggleWall(x, topWall, true, WallType.Woodboard2);
-			//entrance
-			if (x === 6 || x === 9) {
-				wallController.toggleWall(x, 7, true, WallType.Woodboard2);
-			}
 			if (x !== 4 && x !== 5) {
 				wallController.toggleWall(x, 13, true, WallType.Woodboard2);
 			}
@@ -97,10 +93,10 @@ export function createHouseInterior3(world: World): ServerMap {
 				wallController.toggleWall(10, y, false, WallType.Woodboard2);
 			}
 			//toilet wall
-			for (let y = topWall; y < 7; y++) {
+			for (let y = topWall; y < 6; y++) {
 					wallController.toggleWall(6, y, false, WallType.Woodboard2);
 			}
-			for (let y = 8; y < 13; y++) {
+			for (let y = 7; y < 13; y++) {
 				if (y !== 10 && y !== 11 && y !== 12) {
 					wallController.toggleWall(6, y, false, WallType.Woodboard2);
 				}
@@ -124,6 +120,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.window8broken(2.40625, 5.125));
 	add(entities.toilet1ruined(8.53125, 5.25));
 	add(entities.sink1ruined(7.15625, 5.375));
+	add(entities.bathRuinedSide(6.625, 8.5));
 	add(entities.radio1Tall2(12.6875, 6.125));
 	add(entities.bowlplacedTall1(12.03125, 6));
 	add(entities.bowlplacedTall2(12.375, 12.875));
