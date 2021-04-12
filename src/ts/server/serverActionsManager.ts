@@ -56,7 +56,7 @@ export function createServerActionsFactory(
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
 	const ignorePlayer = createIgnorePlayer(updateAccount);
 	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
-	const statesCounter = new CounterService<CharacterState>(10 * SECOND);
+	const statesCounter = new CounterService<CharacterState>(10 * SECOND); // TODO: Remove state counter (state can be fetched from offline client);
 	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats, statesCounter);
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
@@ -86,6 +86,8 @@ export function createServerActionsFactory(
 	swearsCounter.start();
 	forbiddenCounter.start();
 	suspiciousCounter.start();
+	teleportCounter.start();
+	statesCounter.start();
 
 	const commands = createCommands(world);
 	const spamCommands = getSpamCommandNames(commands);
