@@ -11,6 +11,7 @@ import { argv } from 'yargs';
 (global as any).DEVELOPMENT = process.env.NODE_ENV !== 'production';
 (global as any).BETA = !!argv.beta;
 (global as any).TOOLS = !!argv.tools;
+(global as any).EXPERIMENTAL = !!argv.experimental;
 (global as any).SERVER = true;
 (global as any).TIMING = false;
 (global as any).TESTS = false;

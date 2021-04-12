@@ -28,6 +28,7 @@ declare const SERVER: boolean;
 declare const BETA: boolean;
 declare const TIMING: boolean;
 declare const TESTS: boolean;
+declare const EXPERIMENTAL: boolean;
 
 declare module '*.json';
 declare module 'connect-mongo';
