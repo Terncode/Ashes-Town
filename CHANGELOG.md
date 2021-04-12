@@ -1,3 +1,15 @@
+#### v1.19.4
+- Added store (inventory) action button
+- Added more variations to some house objects: <br>&nbsp;&nbsp;- Bathtub <br>&nbsp;&nbsp;- Sink <br>&nbsp;&nbsp;- Toilet
+- Added more Russian localizations
+- Added ability to disable house tools shortcuts in settings
+- Increased the time it takes for carrots to grow
+- Incrased the max stack size for some items: <br>&nbsp;&nbsp;- Muffin (1 => 16) <br>&nbsp;&nbsp;- Chicken (1 => 16) <br>&nbsp;&nbsp;- MRE (1 => 16) <br>&nbsp;&nbsp;- Flares (1 => 16) <br>&nbsp;&nbsp;- Chems (1 => 16) <br>&nbsp;&nbsp;- Cigars (1 => 64) 
+- Improved various sprites
+- Changed scrollbar color
+- Fixed not being able to pick up carrots
+- Fixed old vending machine layering issues in the cave
+ 
 #### v1.19.3
 - Improved item storing
 - Changed how picking up items works (items go directly into inventory if not already holding something)
@@ -71,6 +83,16 @@
 - Updated Contributors page
 - Updated About page
 - Updated Help page
+- Improved Saloon
+- Improved Stable doors
+- Improved picking up caps
+- Improved zebra rifle battle saddle weapon sprite
+- Improved shield and confetti emojis
+- Improved confetti gun animation
+- Improved various sprites
+- Improved medkit accessory design
+- Improved bandaged legs accessory
+- Improved layering order of front legs armor and Pipbucks
 - Fixed grapes not being edible
 - Fixed sprite positioning for one of the pine trees
 - Fix actions bar being unscrollable in some cases
@@ -83,16 +105,6 @@
 - Fixed caps counter not showing up when interacting with a trader
 - Fixed map errors
 - Fixed other minor bugs
-- Improved Saloon
-- Improved Stable doors
-- Improved picking up caps
-- Improved zebra rifle battle saddle weapon sprite
-- Improved shield and confetti emojis
-- Improved confetti gun animation
-- Improved sprites
-- Improved medkit accessory design
-- Improved bandaged legs accessory
-- Improved layering order of front legs armor and Pipbucks
 - Removed old island winter tracks
 - Removed switch held object actions
 - Removed <code>/give</code> command
@@ -148,7 +160,7 @@
 - Added holiday weapons
 - Redesigned the island map
 - Improved main and Stable maps
-- Improved sprites
+- Improved various sprites
 - Improved 1 mane
 - Improved gryphon beak expressions
 - Improved eating chicken
