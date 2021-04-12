@@ -86,6 +86,10 @@ export class App implements OnInit, OnDestroy {
 	get isMod() {
 		return !!this.model.mod;
 	}
+	get showEditor() {
+		const mod =  this.model.mod || 0;
+		return mod > 1;
+	}
 	get notifications() {
 		return this.game.notifications;
 	}

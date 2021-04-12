@@ -201,7 +201,7 @@ export const createGetAccountData =
 				data.check = modCheck;
 			}
 
-			if (BETA && mod) {
+			if ((BETA || EXPERIMENTAL) && mod) {
 				data.editor = entitiesInfo;
 			}
 
