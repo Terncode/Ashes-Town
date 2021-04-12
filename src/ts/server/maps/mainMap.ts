@@ -2507,11 +2507,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.plankShadowBridge(109.40625, 36.792));*/
 
 	// north-east fields
-	addWoodenFence(135, 28.75, 2);
-	addWoodenFence(139, 28.75, 3);
-	addWoodenFence(135, 28.75, 4, false, true, true);
-	addWoodenFence(142, 28.75, 4, false, true, true);
-	addWoodenFence(135, 32.75, 7);
+	addWoodenFence(134.75, 28.5, 2);
+	addWoodenFence(138.75, 28.5, 3);
+	addWoodenFence(134.75, 28.5, 4, false, true, true);
+	addWoodenFence(141.75, 28.5, 4, false, true, true);
+	addWoodenFence(134.75, 32.5, 7);
 
 
 	// harbor
@@ -5375,8 +5375,22 @@ export function createMainMap(world: World): ServerMap {
 		world, map, [entities.capMedkit], 0.05, pickCapMedkit, checkNotCollecting, 1, undefined, undefined, 0.009));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(135.65625, 29.125, 5.84375, 2.5),
-		count: 25,
+		area: rect(136, 29.25, 4.5, 0.75),
+		count: 7,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(136, 31.25, 4.5, 0.5),
+		count: 7,
 		stages: [
 			[entities.carrot4],
 			[entities.carrot3],
