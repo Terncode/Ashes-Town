@@ -136,6 +136,7 @@ const actionActions = [
 
 const actionCommandActions = [
 	commandButtonAction('/consume', '🥣', 'Consume'),
+	commandButtonAction('/store', '📦', 'Store'),
 ];
 
 const houseActions = [
@@ -611,6 +612,17 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
 						state.draw && getDrawFuncByName(state.draw)(batch);
 						batch.drawSprite(sprites.icons_nom.color, WHITE, palette, 0, 0);
+					});
+					context.fillStyle = ACTION_ACTION_BG;
+					context.fillRect(0, 0, canvas.width, canvas.height);
+					context.scale(scale, scale);
+					context.drawImage(buffer, 0, 0);
+					break;
+				} else if (action.icon === '📦') {
+					const palette = mockPaletteManager.addArray(sprites.icons_store.palettes![0]);
+					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
+						state.draw && getDrawFuncByName(state.draw)(batch);
+						batch.drawSprite(sprites.icons_store.color, WHITE, palette, 1, 1);
 					});
 					context.fillStyle = ACTION_ACTION_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
