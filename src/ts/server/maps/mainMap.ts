@@ -1446,7 +1446,6 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('barrels', rect(96, 26, 2, 3));
 
-	map.spawns.set('trade', rect(37, 44, 2, 2));
 	map.spawns.set('trader', rect(37, 44, 2, 2));
 	map.spawns.set('village', rect(140, 21, 2, 2));
 	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
