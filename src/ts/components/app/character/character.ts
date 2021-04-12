@@ -28,6 +28,8 @@ import { isFileSaverSupported, createExpression, readFileAsText } from '../../..
 import { emptyTag, getAvailableTags } from '../../../common/tags';
 import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-editor';
 import { parseColorWithAlpha } from '../../../common/color';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langSettingsModal';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -36,7 +38,7 @@ const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
 const horns = addLabels(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
 	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Raindeer antlers', 'Goat horns',
-	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn',
+	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn', 'Kirin horn',
 ]);
 
 const wings = addLabels(sprites.wings[0]!, [
@@ -61,6 +63,7 @@ function eyeSprite(e: PonyEye | undefined) {
 	styleUrls: ['character.scss'],
 })
 export class Character implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly debug = DEVELOPMENT || BETA;
 	readonly playIcon = faPlay;
 	readonly lockIcon = faLock;
@@ -540,6 +543,10 @@ export class Character implements OnInit, OnDestroy {
 
 			alert(`Imported ${imported} ponies`);
 		}
+	}
+
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
 

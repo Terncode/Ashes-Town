@@ -39,7 +39,7 @@ page-loader(*ngIf="!playing")
 	.col-lg-6.character-tabs([setOutlineHidden]="!customOutlines" [class.character-tab-warning]="updateWarning")
 		h2.sr-only Character customization
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
-			tab(title="body")
+			tab([title]="getLang(lang.charBody)")
 				.box.character-tab(*tabContent)
 					div(*ngIf="account?.supporter")
 						.row.form-group
@@ -167,6 +167,7 @@ page-loader(*ngIf="!playing")
 					hr
 					set-selection(
 						label="Ears" [base]="coatFill" [set]="info.ears" [sets]="ears" [compact]="true" (change)="changed()"
+						[label]="getLang(lang.charEar)" [base]="coatFill" [set]="info.earRight" [sets]="ears" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					set-selection(
@@ -179,7 +180,7 @@ page-loader(*ngIf="!playing")
 					hr
 					butt-mark-editor([info]="info" [state]="buttMarkState")
 
-			tab(title="mane")
+			tab([title]="getLang(lang.charMane)")
 				.box.character-tab(*tabContent)
 					set-selection(
 						label="Mane" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
@@ -189,7 +190,7 @@ page-loader(*ngIf="!playing")
 						label="Back mane" [base]="maneFill" [set]="info.backMane" [sets]="backManes"
 						[darken]="darken" (change)="changed()")
 
-			tab(title="tail")
+			tab([title]="getLang(lang.charTail)")
 				.box.character-tab(*tabContent)
 					set-selection(
 						label="Tail" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
@@ -197,7 +198,7 @@ page-loader(*ngIf="!playing")
 						button.btn.btn-sm.btn-default((click)="copyCoatColorToTail()" [disabled]="info.tail.lockFills[0]")
 							| Use body color
 
-			tab(title="face")
+			tab([title]="getLang(lang.charFace)")
 				.box.character-tab(*tabContent)
 
 					.row.form-group
@@ -305,10 +306,10 @@ page-loader(*ngIf="!playing")
 						(change)="changed()")
 					hr
 
-			tab(title="items")
+			tab([title]="getLang(lang.charItems)")
 				.box.character-tab(*tabContent)
 					tabset.accessories-tabset(saveActiveTab="character-active-accessory-tab" label="Character accessories")
-						tab(title="head")
+						tab([title]="getLang(lang.charHead)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Head accessories" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
@@ -330,13 +331,13 @@ page-loader(*ngIf="!playing")
 									label="Extra accessories" [set]="info.extraAccessory" [sets]="extraAccessories"
 									[darken]="darken" (change)="changed()")
 
-						tab(title="neck")
+						tab([title]="getLang(lang.charNeck)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Neck accessories" [set]="info.neckAccessory" [sets]="neckAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab(title="legs")
+						tab([title]="getLang(lang.charLegs)")
 							.accessory-tab(*tabContent)
 								.row.form-group
 									label.col-sm-4.col-form-label Use the same accessory
@@ -389,7 +390,7 @@ page-loader(*ngIf="!playing")
 										[set]="info.backLegAccessoryRight" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 
-						tab(title="chest")
+						tab([title]="getLang(lang.charChest)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Chest accessories" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
@@ -398,7 +399,7 @@ page-loader(*ngIf="!playing")
 									*ngIf="hasSleeves(info.chestAccessory.type)" label="Sleeves" [set]="info.sleeveAccessory" [darken]="darken"
 									[sets]="sleeveAccessories" (change)="changed()")
 
-						tab(title="back")
+						tab([title]="getLang(lang.charBack)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Back accessories" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
@@ -407,13 +408,13 @@ page-loader(*ngIf="!playing")
 									*ngIf="hasBackSleeves(info.backAccessory.type)" label="Sleeves" [set]="info.backLegSleeves" [darken]="darken"
 									[sets]="backSleeveAccessories" (change)="changed()")
 
-						tab(title="waist")
+						tab([title]="getLang(lang.charWaist)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Waist accessories" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 						
-						tab(title="other")
+						tab([title]="getLang(lang.charOther)")
 							.accessory-tab(*tabContent)
 								set-selection(
 									label="Battle saddles" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
