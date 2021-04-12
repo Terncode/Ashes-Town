@@ -1447,6 +1447,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('barrels', rect(96, 26, 2, 3));
 
 	map.spawns.set('trade', rect(37, 44, 2, 2));
+	map.spawns.set('trader', rect(37, 44, 2, 2));
 	map.spawns.set('village', rect(140, 21, 2, 2));
 	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
 	map.spawns.set('park', rect(90, 119, 2, 4));
@@ -2573,9 +2574,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bed2Right(122.22, 148.17));
 	add(entities.table1(119.13, 147.042));
 	add(entities.table1(120, 147.042));
-	add(entities.syringered(120, 147.13)).interact = createCoolDownGive(entities.syringered.type);
-	add(entities.potiongreen(118.97, 147.29)).interact = createCoolDownGive(entities.potiongreen.type);
-	add(entities.potionmagenta(119.34, 147.084)).interact = createCoolDownGive(entities.potionmagenta.type);
+	add(entities.syringered(120, 147.13));
+	add(entities.potiongreen(118.97, 147.29));
+	add(entities.potionmagenta(119.34, 147.084));
 	add(entities.ivstand2(122.91, 148.04));
 
 
