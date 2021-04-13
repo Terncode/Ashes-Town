@@ -230,10 +230,12 @@ export const charEyelashes = definedLocalization.define({
 });
 export const charEyeColor = definedLocalization.define({
 	default: 'Eye color',
+	'en-gb': 'Eye colour',
 	ru: 'Цвет глаз',
 });
 export const charEyeColorLeft = definedLocalization.define({
 	default: 'Eye color (left)',
+	'en-gb': 'Eye colour (left)',
 	ru: 'Цвет глаза (левый)',
 });
 export const charEyeSclera = definedLocalization.define({
@@ -246,14 +248,17 @@ export const charEyeScleraLeft = definedLocalization.define({
 });
 export const charBlushColor = definedLocalization.define({
 	default: 'Blush color',
+	'en-gb': 'Blush colour',
 	ru: 'Цвет румянца',
 });
 export const charEyelashesColor = definedLocalization.define({
 	default: 'Eyelashes color',
+	'en-gb': 'Eyelashes colour',
 	ru: 'Цвет ресниц',
 });
 export const charEyelashesColorRight = definedLocalization.define({
 	default: 'Eyelash color (right)',
+	'en-gb': 'Eyelash colour (right)',
 	ru: 'Цвет ресниц (справа)',
 });
 export const charFangs = definedLocalization.define({
@@ -419,10 +424,12 @@ export const charSameAccessory = definedLocalization.define({
 });
 export const charColorPattern = definedLocalization.define({
 	default: 'Color pattern',
+	'en-gb': 'Colour pattern',
 	ru: 'Окрас',
 });
 export const charColor = definedLocalization.define({
 	default: 'Color',
+	'en-gb': 'Colour',
 	ru: 'Цвет',
 });
 export const charImportPony = definedLocalization.define({
