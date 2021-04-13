@@ -2,6 +2,8 @@ import { Component, Input, Output, EventEmitter, OnChanges, Directive, Optional 
 import { clamp } from 'lodash';
 import { SpriteSet, ColorExtraSets, ColorExtraSet } from '../../../common/interfaces';
 import { getColorCount } from '../../../client/spriteUtils';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langApp';
 
 const FILLS = ['Orange', 'DodgerBlue', 'LimeGreen', 'Orchid', 'crimson', 'Aquamarine'];
 const OUTLINES = ['Chocolate', 'SteelBlue', 'ForestGreen', 'DarkOrchid', 'darkred', 'DarkTurquoise'];
@@ -19,6 +21,7 @@ export class SetOutlineHidden {
 	styleUrls: ['set-selection.scss'],
 })
 export class SetSelection implements OnChanges {
+	readonly lang = lang;
 	readonly exampleFills = FILLS;
 	readonly exampleOutlines = OUTLINES;
 	@Input() label?: string;
@@ -70,5 +73,8 @@ export class SetSelection implements OnChanges {
 	}
 	private getSet(): ColorExtraSet | undefined {
 		return this.set && this.sets && this.sets[this.set.type || 0];
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

@@ -3,6 +3,8 @@ import { fill } from 'lodash';
 import { PonyInfo } from '../../../common/interfaces';
 import { CM_SIZE } from '../../../common/constants';
 import { faTrash, faEraser, faPaintBrush, faEyeDropper } from '../../../client/icons';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langApp';
 
 export interface ButtMarkEditorState {
 	brushType: string;
@@ -14,6 +16,7 @@ export interface ButtMarkEditorState {
 	templateUrl: 'butt-mark-editor.pug',
 })
 export class ButtMarkEditor {
+	readonly lang = lang;
 	readonly trashIcon = faTrash;
 	readonly eraserIcon = faEraser;
 	readonly eyeDropperIcon = faEyeDropper;
@@ -26,5 +29,8 @@ export class ButtMarkEditor {
 	};
 	clearCM() {
 		fill(this.info.cm!, '');
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

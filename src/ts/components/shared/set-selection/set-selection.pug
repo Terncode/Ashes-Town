@@ -17,7 +17,7 @@ div(*ngIf="!compact && !onlyPatterns")
 
 div(*ngIf="showColorPatterns && !onlyPatterns")
 	.row.form-group
-		label.col-sm-12.text-center.col-form-label.text-muted Color pattern
+		label.col-sm-12.text-center.col-form-label.text-muted {{getLang(lang.charColorPattern)}}
 	.row.form-group
 		.col-sm-12
 			sprite-selection(
@@ -36,7 +36,7 @@ div(*ngIf="showColorPickers")
 	div(*ngFor="let c of exampleFills; let i = index")
 		fill-outline(
 			*ngIf="patternColors > i"
-			label="Color {{i + 1}}"
+			label="{{getLang(lang.charColor)}} {{i + 1}}"
 			[base]="i === 0 ? base : set.fills[0]"
 			[nonLockable]="i === 0 && nonLockable"
 			[outlineHidden]="isOutlineHidden"
