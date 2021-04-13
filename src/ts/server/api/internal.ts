@@ -383,7 +383,7 @@ function getMapStats(world: World): StatsTable {
 				map.id || 'main',
 				map.instance || '',
 				entities.toString(),
-				map.clientCount.toString(),  //world.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString(),
+				/*map.clientCount.toString(),*/  world.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString(),
 				`${(memory / 1024).toFixed()} kb`,
 			];
 		}),

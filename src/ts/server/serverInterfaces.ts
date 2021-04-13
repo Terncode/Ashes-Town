@@ -159,7 +159,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 
 	hasHouse: boolean;
 
-	clientCount: number;
+	clientCount: number; // TODO: make it work
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
