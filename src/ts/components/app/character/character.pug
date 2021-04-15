@@ -441,22 +441,20 @@ page-loader(*ngIf="!playing")
 											custom-checkbox([(checked)]="lockBottomFrontLegArmorAccessory")
 												| {{getLang(lang.charBothFrontLegsBottom)}}
 								set-selection(
-									[label]="info.lockFrontLegArmorAccessories ? getLang(lang.charLegFrontArmorTop) : getLang(lang.charLegFrontArmorTopLeft)"
+									[label]="info.unlockFrontLegArmorAccessory ? getLang(lang.charLegFrontArmorTopLeft) : getLang(lang.charLegFrontArmorTop)"
 									[set]="info.frontLegArmorAccessory" [sets]="frontLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
-								hr
-								div(*ngIf="info.unlockFrontLegArmorAccessory")
-									set-selection(
+								hr(*ngIf='info.unlockFrontLegArmorAccessories')
+								set-selection(*ngIf="info.unlockFrontLegArmorAccessory"
 										[label]="getLang(lang.charLegFrontArmorTopRight)"
 										[set]="info.frontLegArmorAccessoryRight" [sets]="frontLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
 								set-selection(
-									[label]="info.lockBottomFrontLegArmorAccessories ? getLang(lang.charLegFrontArmorBottom) : getLang(lang.charLegFrontArmorBottomLeft)"
+									[label]="info.unlockBottomFrontLegArmorAccessory ? getLang(lang.charLegFrontArmorBottomLeft) : getLang(lang.charLegFrontArmorBottom)"
 									[set]="info.bottomFrontLegArmorAccessory" [sets]="bottomFrontLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
-								hr
-								div(*ngIf="info.unlockBottomFrontLegArmorAccessory")
-									set-selection(
+								hr(*ngIf='info.unlockBottomFrontLegArmorAccessories')
+								set-selection(*ngIf="info.unlockBottomFrontLegArmorAccessory"
 										[label]="getLang(lang.charLegFrontArmorBottomRight)"
 										[set]="info.bottomFrontLegArmorAccessoryRight" [sets]="bottomFrontLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
@@ -470,22 +468,20 @@ page-loader(*ngIf="!playing")
 											custom-checkbox([(checked)]="lockBottomBackLegArmorAccessory")
 												| {{getLang(lang.charBothBackLegsBottom)}}
 								set-selection(
-									[label]="info.lockBackLegArmorAccessories ? getLang(lang.charLegBackArmorTop) : getLang(lang.charLegBackArmorTopLeft)"
+									[label]="info.unlockBackLegArmorAccessory ? getLang(lang.charLegBackArmorTopLeft) : getLang(lang.charLegBackArmorTop)"
 									[set]="info.backLegArmorAccessory" [sets]="backLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
-								hr
-								div(*ngIf="info.unlockBackLegArmorAccessory")
-									set-selection(
+								hr(*ngIf='info.unlockBackLegArmorAccessories')
+								set-selection(*ngIf="info.unlockBackLegArmorAccessory"
 										[label]="getLang(lang.charLegBackArmorTopRight)"
 										[set]="info.backLegArmorAccessoryRight" [sets]="backLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
 								set-selection(
-									[label]="info.lockBottomBackLegArmorAccessories ? 'getLang(lang.charLegBackArmorBottom)' : getLang(lang.charLegBackArmorBottomLeft)"
+									[label]="info.unlockBottomBackLegArmorAccessory ? getLang(lang.charLegBackArmorBottomLeft) : getLang(lang.charLegBackArmorBottom)"
 									[set]="info.bottomBackLegArmorAccessory" [sets]="bottomBackLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
-								hr
-								div(*ngIf="info.unlockBottomBackLegArmorAccessory")
-									set-selection(
+								hr(*ngIf='info.unlockBottomBackLegArmorAccessories')
+								set-selection(*ngIf="info.unlockBottomBackLegArmorAccessory"
 										[label]="getLang(lang.charLegBackArmorBottomRight)"
 										[set]="info.bottomBackLegArmorAccessoryRight" [sets]="bottomBackLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")

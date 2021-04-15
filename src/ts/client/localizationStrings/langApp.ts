@@ -319,7 +319,7 @@ export const charLegFrontArmorTopLeft = definedLocalization.define({
 });
 export const charLegFrontArmorTopRight = definedLocalization.define({
 	default: 'Front top right',
-	ru: 'Передняя верхняя правая',
+	ru: 'Передняя верхняя справа',
 });
 export const charLegFrontArmorBottom = definedLocalization.define({
 	default: 'Both front bottom',
