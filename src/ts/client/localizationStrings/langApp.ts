@@ -444,6 +444,10 @@ export const charShowSocial = definedLocalization.define({
 	default: 'Show social site',
 	ru: 'Отображать соц. сеть',
 });
+export const charAdvanced = definedLocalization.define({
+	default: 'Advanced options',
+	ru: 'Расширенные настройки',
+});
 export const charRespawn = definedLocalization.define({
 	default: 'always respawn inside Stable',
 	ru: 'всегда появляться в Стойле',
@@ -461,8 +465,8 @@ export const charDontDarkenOutlines = definedLocalization.define({
 	ru: 'затемнять закрытые контуры',
 });
 export const charShowSocialDesc = definedLocalization.define({
-	default: 'Shows social site next to your name to prove to others that it\'s your account.',
-	ru: 'Отображает выбранную соц. сеть под именем персонажа чтобы доказать другим что это вы.',
+	default: 'Shows social site next to your name to prove to others that it\'s your account',
+	ru: 'Отображает выбранную соц. сеть под именем персонажа чтобы доказать другим что это вы',
 });
 export const charDesc = definedLocalization.define({
 	default: 'Description',
@@ -520,4 +524,114 @@ export const charButtmark = definedLocalization.define({
 export const charButtmarkNoflip = definedLocalization.define({
 	default: 'don\'t flip mark on the right side',
 	ru: 'не отзеркаливать метку на правом боку',
+});
+export const charPNG = definedLocalization.define({
+	default: 'Save as PNG',
+	ru: 'Сохранить как PNG',
+});
+export const charDuplicate = definedLocalization.define({
+	default: 'Duplicate',
+	ru: 'Клонировать',
+});
+export const charRevert = definedLocalization.define({
+	default: 'Revert',
+	ru: 'Сбросить',
+});
+export const charSave = definedLocalization.define({
+	default: 'Save',
+	ru: 'Сохранить',
+});
+
+export const accSettings = definedLocalization.define({
+	default: 'Account settings',
+	ru: 'Настройки аккаунта',
+});
+export const accDetails = definedLocalization.define({
+	default: 'Account details',
+	ru: 'Информация об аккаунте',
+});
+export const accID = definedLocalization.define({
+	default: 'Account ID',
+	ru: 'ID аккаунта',
+});
+export const accName = definedLocalization.define({
+	default: 'Account name',
+	ru: 'Имя аккаунта',
+});
+export const accNameHelp = definedLocalization.define({
+	default: 'This name will be visible to other players',
+	ru: 'Это имя будет видно другим игрокам',
+});
+export const accBirthday = definedLocalization.define({
+	default: 'Date of birth',
+	ru: 'Дата рождения',
+});
+export const accSocial = definedLocalization.define({
+	default: 'Connected social accounts',
+	ru: 'Подключённые аккаунты соц. сетей',
+});
+export const accSocialHelp = definedLocalization.define({
+	default: 'If you remove social account, you won\'t be able to use it to sign-in to the game anymore.',
+	ru: 'Если вы удалите аккаунт соц. сети, то вы более не сможете зайти через него в игру.',
+});
+export const accSocial1 = definedLocalization.define({
+	default: 'Please do NOT connect any social sites that do not belong to you!',
+	ru: 'НИКОГДА не подключайте аккаунты соц. сетей которые вам не принадлежат!',
+});
+export const accSocial2 = definedLocalization.define({
+	default: 'Connecting social sites belonging to other people may result in unexpected account merge',
+	ru: 'Подключение чужих аккаунтов соц. сетей может повлечь собой слияние обоих аккаунтов',
+});
+export const accSocial3 = definedLocalization.define({
+	default: 'and loss of one or both accounts.',
+	ru: ' и потерю одного или обоих из них.',
+});
+export const accSocial4 = definedLocalization.define({
+	default: 'Please contact us if you accidentally merge your account with someone else.',
+	ru: 'Свяжитесь с нами если вы случайно соединили свой аккаунт с чужим.',
+});
+export const accConnectSocial = definedLocalization.define({
+	default: 'connect another social site to this account',
+	ru: 'подключить ещё соц. сетей к этому аккаунту',
+});
+export const accConnectSuccess = definedLocalization.define({
+	default: 'Account connected successfully',
+	ru: 'Аккаунт был привязан успешно',
+});
+export const accRemoveSuccess = definedLocalization.define({
+	default: 'Account removed successfully',
+	ru: 'Аккаунт был отвязан успешно',
+});
+export const accPage = definedLocalization.define({
+	default: 'Page',
+	ru: 'Страница',
+});
+export const accPrevPage = definedLocalization.define({
+	default: 'Previous page',
+	ru: 'Назад',
+});
+export const accNextPage = definedLocalization.define({
+	default: 'Next page',
+	ru: 'Вперёд',
+});
+export const accHiddenPlayers = definedLocalization.define({
+	default: 'Hidden players',
+	ru: 'Скрытые игроки',
+});
+export const accUnhidePlayer = definedLocalization.define({
+	default: 'unhide player',
+	ru: 'Раскрыть игрока',
+});
+export const accNoHidden = definedLocalization.define({
+	default: 'no hidden players',
+	ru: 'вы никого не скрывали',
+});
+
+export const accSave = definedLocalization.define({
+	default: 'Save',
+	ru: 'Сохранить',
+});
+export const accSaved = definedLocalization.define({
+	default: 'Changes saved',
+	ru: 'Изменения сохранены',
 });

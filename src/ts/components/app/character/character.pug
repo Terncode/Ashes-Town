@@ -27,11 +27,11 @@ page-loader(*ngIf="!playing")
 
 			.form-group.text-center
 				button.btn.btn-lg.btn-default([disabled]="!canDuplicate" (click)="duplicate()" aria-label="Duplicate character")
-					| Duplicate
+					| {{getLang(lang.charDuplicate)}}
 				button.btn.btn-lg.btn-default.ml-2([disabled]="!canRevert" (click)="revert()" aria-label="Revert changes")
-					| Revert
+					| {{getLang(lang.charRevert)}}
 				button.btn.btn-lg.btn-default.ml-2([disabled]="!canSave" (click)="save()" aria-label="Save character")
-					| Save
+					| {{getLang(lang.charSave)}}
 
 			play-box(label="Save & Play" [(error)]="error")
 			play-notice
@@ -55,7 +55,7 @@ page-loader(*ngIf="!playing")
 						hr.my-2
 
 					.row.form-group
-						label.col-sm-4.col-form-label Advanced options
+						label.col-sm-4.col-form-label {{getLang(lang.charAdvanced)}}
 						.col-sm-8.text-muted.pt-1
 							custom-checkbox([(checked)]="pony.respawnAtSpawn")
 								| {{getLang(lang.charRespawn)}}
@@ -139,7 +139,7 @@ page-loader(*ngIf="!playing")
 
 								.input-group-append.dropdown(dropdown)
 									button.btn.btn-default(
-										*ngIf="canSaveFiles" (click)="export(activeAnimation)" title="getLang(lang.charPNG)" aria-label="getLang(lang.charPNG)")
+										*ngIf="canSaveFiles" (click)="export(activeAnimation)" [title]="getLang(lang.charPNG)" aria-label="Save as PNG")
 										fa-icon([icon]="saveIcon")
 									button.btn.btn-default.dropdown-toggle(dropdownToggle style="min-width: 80px")
 										strong {{animations[activeAnimation]().name}}

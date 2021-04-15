@@ -1,21 +1,21 @@
-h1(focusTitle) Account settings
+h1(focusTitle) {{getLang(lang.accSettings)}}
 
 .row.text-large
 	.col-md-6
 		form(name="form" (submit)="submit()" style="max-width: 400px; margin-bottom: 100px")
 			.form-group
-				h3 Account details
+				h3 {{getLang(lang.accDetails)}}
 			.form-group
-				label(for="account-id") Account ID
+				label(for="account-id") {{getLang(lang.accID)}}
 				input#account-id.form-control([value]="account?.id" readonly)
 			.form-group
-				label(for="account-name") Account Name
+				label(for="account-name") {{getLang(lang.accName)}}
 				input#account-name.form-control(
 					type="text" name="name" [(ngModel)]="data.name" required [maxlength]="nameMaxLength")
-				small.form-text.text-warning This name will be visible to other players
+				small.form-text.text-warning {{getLang(lang.accNameHelp)}}
 			.form-group(*ngIf="!isUnder13")
 				label(for="birthdate")
-					| Date of birth
+					| {{getLang(lang.accBirthday)}}
 					fa-icon.ml-1.text-danger(*ngIf="showAccountAlert" [icon]="alertIcon" title="Missing field value")
 				date-picker([(date)]="data.birthdate")
 			.form-group(*ngIf="accountError")
@@ -23,18 +23,18 @@ h1(focusTitle) Account settings
 					| {{accountError}}
 			.form-group(*ngIf="accountSaved")
 				.alert.alert-success
-					| Changes saved
+					| {{getLang(lang.accSaved)}}
 			.form-group.text-right
 				button.btn.btn-default(type="submit" [disabled]="!canSubmit" style="min-width: 100px;")
-					| Save
+					| {{getLang(lang.accSave)}}
 
 		div(style="margin-bottom: 100px;")
 			.form-group
-				h3 Connected social accounts
+				h3 {{getLang(lang.accSocial)}}
 
 			.form-group
 				p.text-muted.
-					If you remove social account, you won't be able to use it to sign-in to the game anymore.
+					{{getLang(lang.accSocialHelp)}}
 
 			.form-group
 				ul.list-unstyled
@@ -47,14 +47,14 @@ h1(focusTitle) Account settings
 
 			.form-group
 				p.text-danger.
-					Please do NOT connect any social sites that #[b do not belong to you!]
-					Connecting social sites belonging to other people may result in unexpected account merge
-					and loss of one or both accounts.
+					{{getLang(lang.accSocial1)}}
+					{{getLang(lang.accSocial2)}}
+					{{getLang(lang.accSocial3)}}
 				p.text-danger.
-					Please contact our support email if you accidentally merge your account with someone else.
+					{{getLang(lang.accSocial4)}}
 				.dropdown(dropdown)
 					button.btn.btn-default.dropdown-toggle(dropdownToggle)
-						| connect another social site to this account
+						| {{getLang(lang.accConnectSocial)}}
 					.dropdown-menu(*dropdownMenu)
 						button.dropdown-item(*ngFor="let p of providers" (click)="connectSite(p)")
 							fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
@@ -70,11 +70,11 @@ h1(focusTitle) Account settings
 
 			.form-group(*ngIf="mergedAccount")
 				.alert.alert-success
-					| Account connected successfully
+					| {{getLang(lang.accConnectSuccess)}}
 
 			.form-group(*ngIf="removedAccount")
 				.alert.alert-success
-					| Account removed successfully
+					| {{getLang(lang.accRemoveSuccess)}}
 
 	.col-md-6
 		div(style="margin-bottom: 100px;")
@@ -103,20 +103,20 @@ h1(focusTitle) Account settings
 		div(style="margin-bottom: 100px;")
 			.form-group
 				.float-right
-					span.text-muted Page: {{page + 1}}
+					span.text-muted {{getLang(lang.accPage)}}: {{page + 1}}
 					button.btn.btn-sm.btn-outline-secondary.ml-2((click)="page = page - 1; pageChanged()" [disabled]="!hides || page === 0")
-						| Previous page
+						| {{getLang(lang.accPrevPage)}}
 					button.btn.btn-sm.btn-outline-secondary.ml-1((click)="page = page + 1; pageChanged()" [disabled]="!hides || hides.length < hidesPerPage")
-						| Next page
-				h3 Hidden players
+						| {{getLang(lang.accNextPage)}}
+				h3 {{getLang(lang.accHiddenPlayers)}}
 
 			div(*ngIf="!hides")
 				.text-muted.text-center.p-4 loading...
 
 			ul.list-unstyled(*ngIf="hides")
-				.text-muted.text-center.p-4(*ngIf="!hides.length") no hidden players
+				.text-muted.text-center.p-4(*ngIf="!hides.length") {{getLang(lang.accNoHidden)}}
 				li.item-connected-account.d-flex.align-items-center(*ngFor="let h of hides")
 					b.flex-grow-1 {{h.name}}
 					span.text-muted.mr-2 hidden {{h.date}}
 					button.btn.btn-sm.btn-danger((click)="unhidePlayer(h)")
-						| unhide player
+						| {{getLang(lang.accUnhidePlayer)}}

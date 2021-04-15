@@ -8,6 +8,8 @@ import { oauthProviders } from '../../../client/data';
 import { Model } from '../../services/model';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langApp';
 
 @Component({
 	selector: 'account',
@@ -15,6 +17,7 @@ import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
 	styleUrls: ['account.scss'],
 })
 export class Account implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly refreshIcon = faSync;
 	readonly starIcon = faStar;
 	readonly alertIcon = faExclamationCircle;
@@ -125,5 +128,8 @@ export class Account implements OnInit, OnDestroy {
 		this.model.unhidePlayer(player.id)
 			.then(() => this.pageChanged())
 			.catch((e: Error) => console.error(e));
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
