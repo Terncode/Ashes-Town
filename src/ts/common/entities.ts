@@ -2563,8 +2563,8 @@ export const confettiPile3 = doodad(n('confetti-pile-3'), sprites.confetti_pile_
 export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.confetti_pile_4, 10, 0, 0);
 
 //vending machine
-export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27), mixInteract(2, -35, 45, 56, 2));
+export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61, 0,
+	mixColliderRect(-34, -2, 69, 27), mixInteract(-24, -36, 47, 59, 2));
 
 export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -36, 47, 59, 2), mixOrder(-1));
 

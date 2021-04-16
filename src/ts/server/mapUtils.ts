@@ -216,9 +216,9 @@ export function pickCap(client: IClient) {
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
 	client.reporter.systemLog(`Cap spawn 1 pickup ${count} -> ${newCount}`);
-	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
+	/*if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
-	}
+	}*/
 	return true;
 }
 export function pickCapPurse(client: IClient) {
@@ -228,9 +228,6 @@ export function pickCapPurse(client: IClient) {
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
 	client.reporter.systemLog(`Cap purse spawn ${add} pickup ${count} -> ${newCount}`);
-	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
-		holdItem(client.pony, entities.capPick.type);
-	}
 	return true;
 }
 export function pickCapMedkit(client: IClient) {
@@ -239,11 +236,7 @@ export function pickCapMedkit(client: IClient) {
 	const newCount = count + add;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
-
 	client.reporter.systemLog(`Cap medkit spawn ${add} pickup ${count} -> ${newCount}`);
-	if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
-		holdItem(client.pony, entities.capPick.type);
-	}
 	return true;
 }
 
@@ -826,13 +819,15 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 
 const lVendingMachine = DefinedLocalization.define({
 	default: 'Vending machine',
+	ru: 'Торговый автомат',
 });
 
 export function createVendingMachine(x: number, y: number, world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
 	const add = (entity: Entity) => world.addEntity(entity, map);
 
-	const vending = add(entities.vending1(x, y));
+	const vending = add(entities.vending1(x + 0.78125, y));
 	add(entities.vendingGlass(x, y));
+	setEntityName(vending, 'Vending machine');
 
 	let xOffsets = [0.21875, 0.46875, 0.71875];
 	if (items) {
