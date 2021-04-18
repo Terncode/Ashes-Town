@@ -97,8 +97,8 @@
 						div
 							div([ngStyle]="getVirtualScrollStyle(true)")
 						div(*ngFor="let e of testEntities" style="width: 128px")
-							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: point")
-							span() {{ e.name }}
+							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer")
+							span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;" [tooltip]="e.name") {{ e.name }}
 						div
 							div([ngStyle]="getVirtualScrollStyle(false)")
 
