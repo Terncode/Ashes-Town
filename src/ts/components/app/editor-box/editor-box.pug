@@ -96,8 +96,8 @@
 					(mousewheel)="entitiesWheelScroll($event, entitiesContainer)")
 						div
 							div([ngStyle]="getVirtualScrollStyle(true)")
-						div(*ngFor="let e of testEntities")
-							entity-box([type]="e.type" [size]="editorDisplayWidth" background="#484646" (click)="entityClick(e)" style="cursor: point")
+						div(*ngFor="let e of testEntities" style="width: 128px")
+							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: point")
 							span() {{ e.name }}
 						div
 							div([ngStyle]="getVirtualScrollStyle(false)")

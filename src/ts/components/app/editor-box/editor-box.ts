@@ -39,6 +39,7 @@ export class EditorBox {
 		private storage: StorageService,
 		private zone: NgZone,
 	) {
+		(window as any).e = this
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
@@ -308,9 +309,10 @@ export class EditorBox {
 	get entitiesVirtualScroll() {
 		if (this.entitiesScrollerRef) {
 			const totalScroll = this.editorDisplayWidth * this.filteredEntities.length;
+			const { width } = this.entitiesScrollerRef.nativeElement.getBoundingClientRect();
 			const start = this.entitiesListIndex * this.editorDisplayWidth;
 			const items = this.visibleEntities;
-			const end = totalScroll - start - (items * this.editorDisplayWidth);
+			const end = this.visibleEntities < this.filteredEntities.length ? totalScroll - start - (items * this.editorDisplayWidth) : width - (this.filteredEntities.length * this.editorDisplayWidth);
 			return { start, end };
 		}
 		return { start: 0, end: 0 };
