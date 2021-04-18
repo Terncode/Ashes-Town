@@ -99,6 +99,10 @@ export function getEntityNames() {
 	return modStatus.editor.names;
 }
 
+export function getEntityTypes() {
+	return modStatus.editor.typeToName;
+}
+
 export function getEntityTypesFromName(name: string) {
 	return entityNameToTypes.get(name);
 }

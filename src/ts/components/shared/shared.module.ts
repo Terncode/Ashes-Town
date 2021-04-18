@@ -22,6 +22,7 @@ import { CharacterSelect } from './character-select/character-select';
 import { EmoteBox } from './emote-box/emote-box';
 import { SliderBar } from './slider-bar/slider-bar';
 import { SpriteBox } from './sprite-box/sprite-box';
+import { EntityBox } from './entity-box/entity-box';
 import { SpriteSelection } from './sprite-selection/sprite-selection';
 import { SupportButton } from './support-button/support-button';
 import { SupporterPony } from './supporter-pony/supporter-pony';
@@ -102,6 +103,7 @@ const declarations = [
 	EmoteBox,
 	SliderBar,
 	SpriteBox,
+	EntityBox,
 	SpriteSelection,
 	SupportButton,
 	SupporterPony,

@@ -1,20 +1,21 @@
-import { Component, NgZone } from '@angular/core';
-import { uniq } from 'lodash';
+import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { debounce, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
-import { Model, getEntityNameFromType, getEntityNames } from '../../services/model';
+import { Model, getEntityNameFromType, getEntityTypes } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
-import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames } from '../../../common/interfaces';
+import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
-import { getEntityType } from '../../../common/entities';
+import { placeEntitiesTool } from '../../../common/entities';
 
 @Component({
 	selector: 'editor-box',
 	templateUrl: 'editor-box.pug',
 })
 export class EditorBox {
+	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;
 	readonly dev = DEVELOPMENT;
 	readonly cogIcon = faCog;
 	readonly editIcon = faEdit;
@@ -25,20 +26,27 @@ export class EditorBox {
 	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
-	readonly editorEntities: string[];
+	readonly editorEntities: EntityTypeName[];
+	private entitySearcher = '';
 	readonly showFields: (keyof DebugFlags)[] = ['id', 'bounds', 'collider', 'cover', 'interact', 'trigger'];
+	readonly editorDisplayWidth = 128;
 	private showEditor = false;
+	private filteredEntities: EntityTypeName[];
+	showEntitiesBar = false;
 	constructor(
 		public model: Model,
 		private game: PonyTownGame,
 		private storage: StorageService,
 		private zone: NgZone,
 	) {
-		this.game.editor.type = this.storage.getItem('editor-entity') || 'rock';
+		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
+		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
-		this.editorEntities = getEntityNames().slice().sort();
+		this.editorEntities = getEntityTypes().slice().sort((a, b) => a.name < b.name ? -1 : 1);
+		this.filteredEntities = this.editorEntities.slice();
 		this.game.editor.active = this.showEditor;
 		this.game.mapEditing.setupMap();
+		this.filterEntities();
 	}
 	get editor() {
 		return this.game.editor;
@@ -52,14 +60,19 @@ export class EditorBox {
 	get editorSpecial() {
 		return this.game.editor.special;
 	}
+	filterEntities = debounce(() => {
+		this.filteredEntities = this.editorEntities.filter(e => e.name.toLowerCase().includes(this.entitySearcher.toLowerCase()));
+		if (this.entitiesScrollerRef) {
+			this.entitiesScrollerRef.nativeElement.scrollLeft = 0;
+		}
+	}, 100);
 	get editorEntity() {
-		return this.game.editor.type;
+		return this.entitySearcher;
 	}
 	set editorEntity(value: string) {
-		this.game.editor.type = value;
-		const type = getEntityType(value);
-		this.game.mapEditing.changePlaceEntityByType(type, false);
-		this.storage.setItem('editor-entity', value);
+		this.entitySearcher = value;
+		this.storage.setItem('editor-entity-searcher', value);
+		this.filterEntities();
 	}
 	get editorTile() {
 		return this.game.editor.tile;
@@ -255,5 +268,51 @@ export class EditorBox {
 	}
 	isShow(field: keyof DebugFlags) {
 		return !!this.game.debug[field];
+	}
+	get testEntities() {
+		return this.filteredEntities.slice(this.entitiesListIndex, this.entitiesListIndex + this.visibleEntities);
+	}
+	entitiesWheelScroll(event: WheelEvent, div: HTMLDivElement) {
+		div.scrollLeft += event.deltaY;
+	}
+	getVirtualScrollStyle(start: boolean) {
+		const width = start ? this.entitiesVirtualScroll.start : this.entitiesVirtualScroll.end;
+		return { width: `${width}px`, background: 'yellow' };
+	}
+	entityClick(entity: EntityTypeName) {
+		this.game.editor.type = entity.name;
+		if (this.game.player!.hold !== placeEntitiesTool.type) {
+			this.game.send(server => {
+				server.action(Action.SwitchToPlaceTool);
+			});
+		}
+		this.game.mapEditing.changePlaceEntityByType(entity.type, false);
+		this.game.showSystemMessage(entity.name);
+	}
+	get visibleEntities() {
+		if (this.entitiesScrollerRef) {
+			const scroller = this.entitiesScrollerRef.nativeElement;
+			const { width } = scroller.getBoundingClientRect();
+			return Math.ceil(width / this.editorDisplayWidth);
+		}
+		return 10;
+	}
+	get entitiesListIndex() {
+		if (this.entitiesScrollerRef) {
+			const scroller = this.entitiesScrollerRef.nativeElement;
+			const left = scroller.scrollLeft;
+			return Math.floor(left / this.editorDisplayWidth);
+		}
+		return 0;
+	}
+	get entitiesVirtualScroll() {
+		if (this.entitiesScrollerRef) {
+			const totalScroll = this.editorDisplayWidth * this.filteredEntities.length;
+			const start = this.entitiesListIndex * this.editorDisplayWidth;
+			const items = this.visibleEntities;
+			const end = totalScroll - start - (items * this.editorDisplayWidth);
+			return { start, end };
+		}
+		return { start: 0, end: 0 };
 	}
 }

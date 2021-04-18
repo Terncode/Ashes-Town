@@ -89,10 +89,18 @@
 		.input-group.input-group-sm
 			input.form-control([(ngModel)]="editorEntity" placeholder="entity")
 			.input-group-append(dropdown)
-				button.btn.btn-default.dropdown-toggle(dropdownToggle)
-				.dropdown-menu(*dropdownMenu style="max-height: 90vh; column-width: 100px; font-size: 10px;")
-					a.dropdown-item(*ngFor="let e of editorEntities" (click)="editorEntity = e")
-						| {{e}}
+				button.btn.btn-default.dropdown-toggle((click)="showEntitiesBar = !showEntitiesBar")
+				div.custom-big-scroll(*ngIf="showEntitiesBar" style="position:fixed; width: 100%; left: 0px; top: 45px; border-radius: 2px;" )
+					div(style="margin: 5px; height: 210px; background: #373b37; display: flex; overflow: auto; text-align: center; user-select: none" 
+					#entitiesContainer 
+					(mousewheel)="entitiesWheelScroll($event, entitiesContainer)")
+						div
+							div([ngStyle]="getVirtualScrollStyle(true)")
+						div(*ngFor="let e of testEntities")
+							entity-box([type]="e.type" [size]="editorDisplayWidth" background="#484646" (click)="entityClick(e)" style="cursor: point")
+							span() {{ e.name }}
+						div
+							div([ngStyle]="getVirtualScrollStyle(false)")
 
 		.dropdown.ml-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
