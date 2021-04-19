@@ -18,7 +18,6 @@ import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_L
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
-import { CounterService } from './services/counter';
 import { createReporter } from './reporter';
 import { getModState } from '../common/accountUtils';
 import { getOriginFromHTTP } from './originUtils';
@@ -35,7 +34,7 @@ import {
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools/*, melee, misc, explosives, edibles*/ } from '../common/entities';
+import { grapePurple, grapeGreen, tools /*, melee, misc, explosives, edibles*/ } from '../common/entities';
 import { saySystem, sayTo } from './chat';
 import { random } from '../lodash';
 import { WallController } from './controllers/wallController';
@@ -71,12 +70,12 @@ export function getCounter(client: IClient, key: keyof AccountState) {
 }
 
 export function createClientAndPony(
-	client: IClient, friends: string[], hides: string[], server: ServerConfig, world: World, states: CounterService<CharacterState>
+	client: IClient, friends: string[], hides: string[], server: ServerConfig, world: World
 ) {
 	const { account, character } = client.tokenData as TokenData;
 	const origin = client.originalRequest && getOriginFromHTTP(client.originalRequest);
 	const reporter = createReporter(server, account._id, character._id, origin);
-	const state = getAndFixCharacterState(server, character, world, states);
+	const state = getAndFixCharacterState(server, character, client.accountId, world);
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);

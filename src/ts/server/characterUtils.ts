@@ -6,7 +6,7 @@ import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './d
 import { isForbiddenName } from '../common/security';
 import { supporterLevel } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
-import { hasFlag, randomPoint, bitmask, last, computeCRC } from '../common/utils';
+import { hasFlag, randomPoint, bitmask, computeCRC } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
@@ -15,7 +15,6 @@ import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
-import { CounterService } from './services/counter';
 import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
@@ -54,11 +53,22 @@ export async function updateCharacterState(characterId: string, serverId: string
 	await Character.updateOne({ _id: characterId }, { [`state.${serverId}`]: state }).exec();
 }
 
+export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
+	const found = world.offlineClients.filter(c => c.accountId === accountId);
+	if (found.length) {
+		const last = found.sort((a, b) => a.offlineAt! < b.offlineAt! ? 1 : -1)[0];
+		if (last.characterId === characterId) {
+			return last.characterState;
+		}
+	}
+	return undefined;
+}
+
 export function getAndFixCharacterState(
-	server: ServerConfig, character: ICharacter, world: World, states: CounterService<CharacterState>
+	server: ServerConfig, character: ICharacter, accountId: string, world: World
 ): CharacterState {
 	const map = world.getStable2Map();
-	const savedState = last(states.get(character._id.toString()).items) || getCharacterState(character, server.id, map);
+	const savedState = getLastState(character._id.toString(), accountId, world) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
 	if (hasFlag(character.flags, CharacterFlags.RespawnAtSpawn)) {
@@ -184,7 +194,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 	log(systemMessage(`${account}`, `removed pony [${_id}] "${name}" ${info}`));
 }
 
-export async function swapCharacter(client: IClient, { server, states }: World, query: MongoQuery<ICharacter>) {
+export async function swapCharacter(client: IClient, { server }: World, query: MongoQuery<ICharacter>) {
 	if (client.isSwitchingMap)
 		return;
 
@@ -212,8 +222,6 @@ export async function swapCharacter(client: IClient, { server, states }: World, 
 	if (characterState && isPonyFlying(client.pony) && isDrunk(characterState.drunk)) {
 		return saySystem(client, `Can't swap to drunk character in-flight`);
 	}
-
-
 	if (client.mintAlsDeathIncoming) {
 		delete client.mintAlsDeathIncoming;
 	}
@@ -228,7 +236,6 @@ export async function swapCharacter(client: IClient, { server, states }: World, 
 
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
 		.catch(logger.error);
-	states.remove(client.characterId);
 	updateClientCharacter(client, character);
 	updatePony(client.pony, client.account, client.character);
 	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));

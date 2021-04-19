@@ -4,7 +4,7 @@ import {
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
 } from '../common/interfaces';
-import { CharacterState, ServerConfig } from '../common/adminInterfaces';
+import { ServerConfig } from '../common/adminInterfaces';
 import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
@@ -17,7 +17,6 @@ import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
 	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo } from './playerUtils';
 import { allEntities } from './api/account';
-import { CounterService } from './services/counter';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
@@ -98,7 +97,6 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly chatSay: Say,
 		private readonly moveFunc: Move,
 		private readonly hiding: HidingService,
-		private readonly states: CounterService<CharacterState>,
 		private readonly accountService: AccountService,
 		private readonly ignorePlayer: IgnorePlayer,
 		private readonly findClientByEntityId: FindClientByEntityId,
@@ -147,11 +145,11 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
+		this.client.characterState = state;
 		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) (${formatDuration(duration)})`);
 		this.world.leaveClient(this.client);
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
-		this.states.add(this.client.characterId, state);
 		this.freezeService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		await Promise.all([

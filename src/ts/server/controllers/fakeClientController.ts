@@ -7,16 +7,13 @@ import { Controller, IClient } from '../serverInterfaces';
 import { World } from '../world';
 import { Character, Account } from '../db';
 import { createClientAndPony } from '../playerUtils';
-import { CounterService } from '../services/counter';
-import { CharacterState, ServerConfig } from '../../common/adminInterfaces';
+import { ServerConfig } from '../../common/adminInterfaces';
 import { removeItem, times } from '../../common/utils';
 import { timingStart, timingEnd } from '../timing';
 
 interface Options {
 	count: number;
 }
-
-const mockCharacterStates = new CounterService<CharacterState>(0);
 
 export class FakeClientsController implements Controller {
 	private clients: IClient[] = [];
@@ -142,7 +139,7 @@ async function joinFakeClient(token: any, server: ServerConfig, world: World): P
 		removeNotification() { },
 	};
 
-	createClientAndPony(client as IClient, [], [], server, world, mockCharacterStates);
+	createClientAndPony(client as IClient, [], [], server, world);
 
 	world.joinClientToQueue(client as IClient);
 

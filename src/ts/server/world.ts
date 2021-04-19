@@ -17,7 +17,7 @@ import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
-import { AroundEntry, ServerLiveSettings, ServerConfig, CharacterState } from '../common/adminInterfaces';
+import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
@@ -61,7 +61,6 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { CounterService } from './services/counter';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -94,7 +93,7 @@ export class World {
 	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
-	private offlineClients: IClient[] = [];
+	offlineClients: IClient[] = []; // TODO: Optimize....
 	private baseTime = 0;
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
@@ -109,7 +108,6 @@ export class World {
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
 		private readonly socketStats: SocketStats,
-		public readonly states: CounterService<CharacterState>,
 	) {
 		this.inventories = new InventoriesHandler(this);
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
