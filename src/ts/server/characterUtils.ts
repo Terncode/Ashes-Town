@@ -1,4 +1,4 @@
-import { repeat } from 'lodash';
+import { last, repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
@@ -54,13 +54,17 @@ export async function updateCharacterState(characterId: string, serverId: string
 }
 
 export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
-	const found = world.offlineClients.filter(c => c.accountId === accountId);
-	if (found.length) {
-		const last = found.sort((a, b) => a.offlineAt! < b.offlineAt! ? 1 : -1)[0];
-		if (last.characterId === characterId) {
-			return last.characterState;
-		}
+	const byAccountAndCharacterId = (c: IClient) => c.accountId === accountId && c.characterId === characterId;
+
+	const online = world.clients.find(byAccountAndCharacterId);
+	if (online) {
+		return online.characterState;
 	}
+	const offlines =  world.offlineClients.filter(byAccountAndCharacterId);
+	if (offlines.length) {
+		return last(offlines)!.characterState;
+	}
+
 	return undefined;
 }
 
