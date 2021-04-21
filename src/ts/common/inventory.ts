@@ -611,7 +611,10 @@ export const invRipper = describeInventoryItem('ripper', { default: 'Ripper', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		spriteAnimated: sprites.wepmel_ripper,
+		spriteAnimated: {
+			frames: sprites.wepmel_ripper.frames.slice(0),
+			palette: sprites.wepmel_ripper.palette,
+		},
 	}
 });
 export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka sign', ru: 'Ядер-дробилка'}, {
@@ -778,7 +781,10 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		spriteAnimated: sprites.cigar2,
+		spriteAnimated: {
+			frames: sprites.cigar2.frames.slice(0),
+			palette: sprites.cigar2.palette,
+		},
 	}
 });
 export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
@@ -829,12 +835,17 @@ export const invRope = describeInventoryItem('rope', { default: 'Rope', ru: 'В�
 		sprite: sprites.boat_rope,
 	}
 });
+
+
 export const invLantern = describeInventoryItem('lantern', { default: 'Lantern', ru: 'Фонарь'}, {
 	holdableType: [entities.lanternOn.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		spriteAnimated: sprites.lantern,
+		spriteAnimated: {
+			frames: sprites.lantern.frames.slice(0),
+			palette: sprites.lantern.palette,
+		},
 	}
 });
 export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal', ru: 'Кристалл'}, {
@@ -885,7 +896,10 @@ export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		spriteAnimated: sprites.flare1,
+		spriteAnimated: {
+			frames: sprites.flare1.frames.slice(0),
+			palette: sprites.flare1.palette,
+		},
 	}
 });
 export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare', ru: 'Файер'}, {
@@ -893,7 +907,10 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		spriteAnimated: sprites.flare2,
+		spriteAnimated: {
+			frames: sprites.flare2.frames.slice(0),
+			palette: sprites.flare2.palette,
+		},
 	}
 });
 export const invExtinguisher = describeInventoryItem('extinguisher', { default: 'Extinguisher', ru: 'Огнетушитель'}, {
