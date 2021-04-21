@@ -26,7 +26,7 @@ export const lAmbientVolume = definedLocalization.define({
 
 export const lUnhidePlayersTemporary = definedLocalization.define({
 	default: 'Unhide players (temporary)',
-	ru: 'Отменить временные хайды',
+	ru: 'Показать временно скрытых игроков',
 });
 
 export const lDisableUI = definedLocalization.define({
