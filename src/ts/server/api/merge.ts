@@ -1,4 +1,4 @@
-import { assignWith, uniq, uniqBy, clone, mapValues, difference } from 'lodash';
+import { assignWith, uniq, uniqBy, clone, mapValues, difference, cloneDeep } from 'lodash';
 import { toInt, maxDate, minDate, compareDates } from '../../common/utils';
 import { updateCharacterCount, checkIfNotAdmin } from '../accountUtils';
 import {
@@ -160,7 +160,8 @@ async function merge(
 	const supporterTotal = toInt(account.supporterTotal) + toInt(merge.supporterTotal);
 	const banLog = mergeLists(account.banLog, merge.banLog, 10);
 	const merges = mergeLists(account.merges, merge.merges, 20);
-	const { inventory, unableToAddItems } = mergeInventories(account.inventory, merge.inventory);
+
+	const { inventory, unableToAddItems } = mergeInventories(account.inventory && cloneDeep(account.inventory), merge.inventory && cloneDeep(merge.inventory));
 	const state = mergeStates(account.state, merge.state);
 	const alert = account.alert || merge.alert;
 	if (unableToAddItems.length) {

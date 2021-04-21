@@ -605,6 +605,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				...(account.friends || []).map(i => `\t\t[${i}]`),
 				`\tignores:`,
 				...(account.ignores || []).map(i => `\t\t[${i}]`),
+				`\tinventory:	${JSON.stringify(account.inventory, null, 2)}`,
 			].join('\n');
 		}
 
@@ -624,6 +625,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				`\tcharacters: ${JSON.stringify(account.characters)}`,
 				`\tfriends: ${JSON.stringify(account.friends)}`,
 				`\tignores: ${JSON.stringify(account.ignores)}`,
+				`\tinventory: ${JSON.stringify(account.inventory)}`,
 			].join('\n');
 		}
 
