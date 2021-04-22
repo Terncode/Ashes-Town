@@ -39,7 +39,6 @@ export class EditorBox {
 		private storage: StorageService,
 		private zone: NgZone,
 	) {
-		(window as any).e = this
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
@@ -68,12 +67,21 @@ export class EditorBox {
 		}
 	}, 100);
 	get editorEntity() {
-		return this.entitySearcher;
+		if (this.showEntitiesBar) {
+			return this.entitySearcher;
+		} else {
+			return this.game.editor.type;
+		}
 	}
 	set editorEntity(value: string) {
-		this.entitySearcher = value;
-		this.storage.setItem('editor-entity-searcher', value);
-		this.filterEntities();
+		if (this.showEntitiesBar) {
+			this.entitySearcher = value;
+			this.storage.setItem('editor-entity-searcher', value);
+			this.filterEntities();
+		} else {
+			this.game.editor.type = value;
+			this.storage.setItem('editor-entity-type', value);
+		}
 	}
 	get editorTile() {
 		return this.game.editor.tile;

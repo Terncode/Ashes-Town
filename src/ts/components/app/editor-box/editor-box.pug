@@ -87,7 +87,7 @@
 
 	
 		.input-group.input-group-sm
-			input.form-control([(ngModel)]="editorEntity" placeholder="entity")
+			input.form-control([(ngModel)]="editorEntity" placeholder="entity" [tooltip]="showEntitiesBar ? 'Used as entity search' : 'Used as entity type' ")
 			.input-group-append(dropdown)
 				button.btn.btn-default.dropdown-toggle((click)="showEntitiesBar = !showEntitiesBar")
 				div.custom-big-scroll(*ngIf="showEntitiesBar" style="position:fixed; width: 100%; left: 0px; top: 45px; border-radius: 2px;" )
