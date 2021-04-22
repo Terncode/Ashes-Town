@@ -302,7 +302,7 @@ export class EditorBox {
 		if (this.entitiesScrollerRef) {
 			const scroller = this.entitiesScrollerRef.nativeElement;
 			const { width } = scroller.getBoundingClientRect();
-			return Math.ceil(width / this.editorDisplayWidth);
+			return Math.ceil(width / this.editorDisplayWidth) + 1;
 		}
 		return 10;
 	}

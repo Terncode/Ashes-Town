@@ -91,7 +91,7 @@
 			.input-group-append(dropdown)
 				button.btn.btn-default.dropdown-toggle((click)="showEntitiesBar = !showEntitiesBar")
 				div.custom-big-scroll(*ngIf="showEntitiesBar" style="position:fixed; width: 100%; left: 0px; top: 45px; border-radius: 2px;" )
-					div(style="margin: 5px; height: 210px; background: #373b37; display: flex; overflow: auto; text-align: center; user-select: none" 
+					div(style="margin: 5px; height: auto; background: #373b37; display: flex; overflow: auto; text-align: center; user-select: none" 
 					#entitiesContainer 
 					(mousewheel)="entitiesWheelScroll($event, entitiesContainer)")
 						div
