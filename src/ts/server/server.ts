@@ -316,6 +316,7 @@ if (args.login) {
 		'ru.etysoft.ponytownre', // "3.4v" app version
 		'com.my.ponytownserser', // misspelled
 		'io.cdjiefptservers',
+		'ru.vare.ponytownworlds',
 	];
 
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
@@ -359,6 +360,9 @@ if (args.login) {
 			res.send(offlinePage);
 		} else {
 			const requestedWith = req.get('X-Requested-With');
+			if (DEVELOPMENT && requestedWith) {
+				console.log(`\n${requestedWith}\n`);
+			}
 			if (requestedWith && includes(unofficialApps, requestedWith)) {
 				res.send(unofficialApp);
 				return;
