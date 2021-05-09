@@ -312,8 +312,9 @@ if (args.login) {
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
 	const unofficialApp = fs.readFileSync(pathTo('public', 'unofficialApp.html'), 'utf8');
 	const unofficialApps: string[] = [
-		'ru.etysoft.ponytown',
-		'com.my.ponytownserser', // yes it is misspelled
+		'ru.etysoft.ponytown', //  "3.1v" app version
+		'ru.etysoft.ponytownre', // "3.4v" app version
+		'com.my.ponytownserser', // misspelled
 		'io.cdjiefptservers',
 	];
 
