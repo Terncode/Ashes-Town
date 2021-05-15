@@ -10,10 +10,10 @@ action-button.mock(
 
 .inventory(
 		[class.is-mobile]="mobile"
-		#scroller (mousewheel)="scroll($event)" (wheel)="scroll($event)" (scroll)="true"
+		#scroller (wheel)="scroll($event, true)"
 	)
 	action-button.inv-ani(
-		*ngFor="let item of items; index as i;"
+		*ngFor="let item of hotbarItems; index as i;"
 		[ngStyle]="getStyle(i)"
 		[action]="getItemButton(i, item)"
 		[damage]="item && item.damage"
@@ -26,3 +26,24 @@ action-button.mock(
 		(use)="useAction(i)"
 		(drag)="dragging($event, item, i)"
 	)
+	.inv-icon(#inventoryIconElement)
+		fa-icon([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
+
+.inv-box(*ngIf="showFullInventory" [ngStyle]="rowStyle" #fullInventory)
+	.inv-center-fix
+	.inv-row-container([class.is-mobile]="mobile" (wheel)="scroll($event, false)")
+		.inv-row(*ngFor="let row of rowItems; index as rowIndex")
+			action-button.inv-ani(
+				*ngFor="let item of row; index as i; "
+				[ngStyle]="getStyle(i + (inventoryRowSize * (rowIndex + 1)))"
+				[action]="getItemButton(i + (inventoryRowSize * (rowIndex + 1)), item)"
+				[damage]="item && item.damage"
+				[maxDurability]="getMaxDurability(item)"
+				(mousedown)="mouseDown($event, i + (inventoryRowSize * (rowIndex + 1)))"
+				(touchstart)="touchStart($event, i + (inventoryRowSize * (rowIndex + 1)))"
+				(touchend)="touchEnd($event, i + (inventoryRowSize * (rowIndex + 1)))"
+				(contextmenu)="$event.preventDefault()"
+				[tooltip]="!mobile && !showInvAnimation && getItemName(item)"
+				(use)="useAction(i + (inventoryRowSize * (rowIndex + 1)))"
+				(drag)="dragging($event, item, i + (inventoryRowSize * (rowIndex + 1)))"
+			)

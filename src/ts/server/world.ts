@@ -61,6 +61,7 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
+import { DefinedLocalization } from '../common/localization';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -75,6 +76,11 @@ interface ReservedID {
 }
 
 const MAP_SOFT_LIMIT = 10000;
+
+const shrunkInventory = DefinedLocalization.define({
+	default: 'You have lost your supporter inventory slots, removing any item from them will shrink your inventory.',
+	//ru: ''
+});
 
 export class World {
 	season = Season.Summer;
@@ -777,6 +783,21 @@ export class World {
 
 		this.inventories.clientJoin(client);
 		correctedClientInventory(client);
+		if (client.inventory.get().items.length > client.inventory.size()) {
+			const id = this.notifications.addNotification(client, {
+				id: 0,
+				sender: client,
+				name: '',
+				ponyInfo: client.pony.info,
+				entityId: client.pony.id,
+				message: client.localization.get(shrunkInventory),
+				flags: NotificationFlags.Accept,
+				accept : () => {
+					this.notifications.removeNotification(client, id);
+				},
+			});
+		}
+
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);

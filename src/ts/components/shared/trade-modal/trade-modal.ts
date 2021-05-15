@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { DetailedTrade, EntityButtonAction, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
-import { canAddItemToInventory, countItemInInventory, getInventoryItemById } from '../../../common/inventory';
+import { canAddItemToInventory, countItemInInventory, getInventoryItemById, getInventorySlotsCount } from '../../../common/inventory';
 import * as lang from '../../../client/localizationStrings/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
@@ -91,7 +91,7 @@ export class TradeModal implements OnInit, OnDestroy {
 					return true;
 				}
 				const item = getInventoryItemById(trade.id)!;
-				const value = canAddItemToInventory(item(1)!, this.game.inventory);
+				const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
 				this.canAdd.set(trade.id, value);
 			}
 			return exist;
@@ -118,7 +118,7 @@ export class TradeModal implements OnInit, OnDestroy {
 						return false;
 					}
 					const item = getInventoryItemById(trade.id)!;
-					const value = canAddItemToInventory(item(1)!, this.game.inventory);
+					const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
 
 					const result = value || this.canSellTrade(trade);
 					if (result) {

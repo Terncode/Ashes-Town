@@ -158,6 +158,7 @@
     "html5-gamepad": "^1.1.0",
     "ipware": "^2.0.0",
     "lodash": "^4.17.20",
+    "lodash.chunk": "^4.2.0",
     "lodash.defaults": "^4.2.0",
     "lodash.isundefined": "^3.0.1",
     "markdown-tree": "0.0.0",

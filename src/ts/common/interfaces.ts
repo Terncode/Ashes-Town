@@ -2468,3 +2468,8 @@ export interface InventoryItemDB {
 	quantity: number;
 	damage?: number;
 }
+
+export interface LeftToggleSubscription {
+	left: number;
+	toggled: boolean;
+}

@@ -18,7 +18,7 @@ import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { SECOND } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { canAddItemToInventory, inventoryItems } from '../../../common/inventory';
+import { canAddItemToInventory, getInventorySlotsCount, inventoryItems } from '../../../common/inventory';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { actionButtons } from '../../../client/game';
 
@@ -298,7 +298,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	get canAddItem() {
 		if (this.addInventory && this.inventory) {
-			return canAddItemToInventory(this.addInventory, this.inventory);
+			return canAddItemToInventory(this.addInventory, this.inventory, getInventorySlotsCount((this.model.account && this.model.account.supporter) || 0));
 		}
 		return false;
 	}

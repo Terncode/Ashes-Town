@@ -102,4 +102,5 @@ export const toPairs: <T>(object?: Dictionary<T> | NumericDictionary<T>) => [str
 export const groupBy: <T>(collection: List<T> | null | undefined, iteratee?: ValueIteratee<T>) => Dictionary<T[]> =
 	require('lodash/groupBy');
 export const isUndefined: (value: any) => boolean = require('lodash.isundefined');
+export const chunk: <T>(array: List<T> | null | undefined, size?: number) => T[][] = require('lodash.chunk');
 export const defaults: <TObject, TSource>(object: TObject, source: TSource) => TSource & TObject = require('lodash.defaults');

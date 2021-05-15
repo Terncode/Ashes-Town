@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -189,8 +189,15 @@ export class PonyTownGame implements Game {
 	};
 	incompleteSays: IncompleteSay[] = [];
 	shadowColor = SHADOW_COLOR;
+	uiState = {
+		barsPos: 0,
+		chatlogClosed: false,
+		fullInvOpen: false,
+	};
 	onChat = new Subject<void>();
 	onToggleChat = new Subject<void>();
+	onToggleOverrideChatLog = new Subject<LeftToggleSubscription | undefined>();
+	onToggleInv = new Subject<number | undefined>();
 	onToggleBars = new Subject<{relative?: boolean, number: number}>();
 	onSearch = new Subject<void>();
 	onCommand = new Subject<void>();

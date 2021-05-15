@@ -1,4 +1,4 @@
-import { INVENTORY_SIZE, SECOND } from '../common/constants';
+import { SECOND } from '../common/constants';
 import { InventoryObject } from '../common/interfaces';
 import { /* cloneDeep, */ attachDebugMethod, repeat } from '../common/utils';
 import { updateAccount } from './db';
@@ -6,6 +6,7 @@ import { createReporter } from './reporter';
 import { IClient } from './serverInterfaces';
 import { World } from './world';
 import { debounce } from 'lodash';
+import { getInventorySlotsCount } from '../common/inventory';
 
 /*
 	It is not possible to modify database every second as the Mongo
@@ -35,8 +36,9 @@ export class InventoriesHandler {
 	constructor(private world: World) {
 		attachDebugMethod('InventoriesHandler', this);
 	}
-	public static emptyInventoryObject(): InventoryObject {
-		const items = repeat(INVENTORY_SIZE, null);
+	public static emptyInventoryObject(client?: IClient): InventoryObject {
+		const supporterLevel = client ? client.supporterLevel : 0;
+		const items = repeat(getInventorySlotsCount(supporterLevel), null);
 		return {
 			items,
 		};
@@ -44,7 +46,7 @@ export class InventoriesHandler {
 	async clientJoin(client: IClient) {
 		if (this.inventoryMap[client.accountId])
 			return;
-		const inventory = client.account.inventory ? client.account.inventory : InventoriesHandler.emptyInventoryObject();
+		const inventory = client.account.inventory ? client.account.inventory : InventoriesHandler.emptyInventoryObject(client);
 
 		this.inventoryMap[client.accountId] = {
 			inventory,
@@ -123,7 +125,7 @@ export class InventoriesHandler {
 			return existingInventory.inventory; // faster but can be risky if database cannot catch up
 		}
 		createReporter(this.world.server, accountId).error(new Error('Unable to obtain client inventory'));
-		return InventoriesHandler.emptyInventoryObject();
+		return InventoriesHandler.emptyInventoryObject({ supporterLevel : 0} as IClient);
 	}
 	async storeInventoryDebounce(accountId: string) {
 		if (!this.inventoryMap[accountId])

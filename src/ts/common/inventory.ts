@@ -2,7 +2,7 @@ import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, Inve
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
-import { INVENTORY_SIZE, INV_DEFAULT_STACK } from './constants';
+import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
 import { definedLocalization } from '../client/gameUtils';
 import { LocalizedText } from './localization';
 
@@ -132,17 +132,17 @@ export function countItemInInventory(id: InventoryItem['id'], inventory: Invento
 	return count;
 }
 
-export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject) {
+export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number) {
 	const item = getInventoryItemById(inventoryItem.id);
 	if (!item) {
 		return false;
 	}
 
-	if (inventory.items.length < INVENTORY_SIZE) {
+	if (inventory.items.length < inventorySize) {
 		return true;
 	}
 	let count = inventoryItem.quantity;
-	for (let i = 0; i < INVENTORY_SIZE; i++) {
+	for (let i = 0; i < inventorySize; i++) {
 		if (!inventory.items[i]) {
 			return true;
 		} else if (inventory.items[i]!.id === inventoryItem.id) {
@@ -155,6 +155,17 @@ export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: I
 	}
 
 	return false;
+}
+
+export function getInventorySlotsCount(supporterLevel: number) {
+	switch (supporterLevel) {
+		case 1: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter1);
+		case 2: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter2);
+		case 3: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
+		default:
+			break;
+	}
+	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.default);
 }
 
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {

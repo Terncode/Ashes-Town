@@ -38,8 +38,9 @@ import { splitAccounts } from './api/merge';
 import { removeAuth, assignAuth } from './api/admin-auths';
 import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
-import { getInventoryItemById } from '../common/inventory';
+import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
+import { supporterLevel } from '../common/adminUtils';
 
 @Socket({
 	id: 'admin',
@@ -696,6 +697,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject> {
 		const inv = await getAccountInventory(accountId);
+
+		const account = await findAccount(accountId);
+		if (!account) {
+			throw new Error(`Account does not exist!`);
+		}
+		const slots = getInventorySlotsCount(supporterLevel(account));
+
 		const item = getInventoryItemById(itemId);
 		if (!item) {
 			throw new Error(`Item "${itemId}" does not exist!`);
@@ -703,7 +711,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 
 		for (let i = 0; i < quantity; i++) {
 			const createdItem = item(1, damage);
-			const added = addItemToInventory(createdItem, inv);
+			const added = addItemToInventory(createdItem, inv, slots);
 			if (!added) {
 				const newInventory = await getAccountInventory(accountId);
 				return newInventory;

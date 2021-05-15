@@ -1,8 +1,8 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
 import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
-import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
+import { getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
-import { INVENTORY_SIZE, INV_DESPAWN_TIME } from '../common/constants';
+import { INV_DESPAWN_TIME } from '../common/constants';
 import { saySystem } from './chat';
 import { World } from './world';
 import { holdItem, unholdItem } from './playerUtils';
@@ -22,7 +22,7 @@ export function removeNegativeItem(inventoryObject: InventoryObject, inventoryIt
 }
 
 //Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
-export function addItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject): boolean {
+export function addItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
 	const createInventoryItem = getInventoryItemById(inventoryItem.id);
 	if (!createInventoryItem) {
 		throw new Error(`Inventory item "${inventoryItem.id}" does not exist!`);
@@ -30,7 +30,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 	const maxQuantity = createInventoryItem.maxQuantity!;
 
 	if (inventoryItem.damage) {
-		for (let i = 0; (INVENTORY_SIZE - 1) < inventory.items.length; i++) {
+		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
 				inventoryItem.quantity -= 1;
@@ -50,7 +50,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 		return true;
 	} else {
 		// finds first empty space in inventory and adds item
-		for (let i = 0; i < INVENTORY_SIZE; i++) {
+		for (let i = 0; i < inventorySize; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
 				inventoryItem.quantity -= 1;
@@ -63,7 +63,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 }
 export function addItemToInventoryClient(client: IClient, inventoryItem: InventoryItem) {
 	const inv = client.inventory.get();
-	const added = addItemToInventory(inventoryItem, inv);
+	const added = addItemToInventory(inventoryItem, inv, client.inventory.size());
 	if (added) {
 		return client.inventory.save(inv);
 	}
@@ -95,20 +95,38 @@ export function removeOneFromInventoryByBehind(client: IClient, itemId: string):
 	return false;
 }
 
+function removeExtraSlots(inventory: InventoryObject, length: number) {
+	if (length < inventory.items.length) {
+		let index = inventory.items.indexOf(null);
+		while (index !== -1 && length < inventory.items.length) {
+			inventory.items.splice(index, 1);
+			index = inventory.items.indexOf(null);
+		}
+		return true;
+	}
+	return false;
+}
+
 // Remove none existing items from inventory
 export function correctedClientInventory(client: IClient) {
 	const inventory = client.inventory.get();
+
 	if (inventory) {
-		let corrected = false;
 		for (let i = 0; i < inventory.items.length; i++) {
 			if (inventory.items[i] && !getInventoryItemById(inventory.items[i]!.id)) {
 				inventory.items[i] = null;
-				corrected = true;
 			}
 		}
-		if (corrected) {
+		client.inventory.save(inventory);
+		const len = getInventorySlotsCount(client.supporterLevel);
+		if (len > inventory.items.length) {
+			const pushCount = len - inventory.items.length;
+			for (let i = 0; i < pushCount; i++) {
+				inventory.items.push(null);
+			}
 			client.inventory.save(inventory);
 		}
+		removeExtraSlots(inventory, client.inventory.size());
 	}
 	return inventory;
 }
@@ -148,7 +166,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 					return;
 				}
 
-				const added = addItemToInventory(createItem(1), inventory);
+				const added = addItemToInventory(createItem(1), inventory, client.inventory.size());
 				if (!added) {
 					return saySystem(client, mouthNotEmpty);
 				}
@@ -196,7 +214,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 			return;
 		}
 
-		if (addItemToInventory(item, inv)) {
+		if (addItemToInventory(item, inv, client.inventory.size())) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);
 			client.inventory.sync();
@@ -235,7 +253,11 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	item.quantity -= amount;
 
 	removeNegativeItem(inventoryItems, item);
+	const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
 	client.inventory.save(inventoryItems);
+	if (corrected) {
+		client.inventory.sync();
+	}
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
 	return true;
 }
@@ -280,7 +302,11 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	if (result) {
 		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
 		removeNegativeItem(inventoryItems, invItem);
+		const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
 		client.inventory.save(inventoryItems);
+		if (corrected) {
+			client.inventory.sync();
+		}
 		return true;
 	}
 	return false;
@@ -349,7 +375,8 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 			if (clientInteract.shadowed) {
 				return;
 			}
-			const clientInteractInventory = world.inventories.getClientInventory(clientInteract);
+			const clientInteractInventory = clientInteract.inventory.get();
+			const clientInteractInvSize = clientInteract.inventory.size();
 			const itemOptions = serverEntity.options as ItemsOptions;
 			let items = itemOptions.items! as (InventoryItem | undefined)[];
 			let breakOutsideLoop = false;
@@ -359,7 +386,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					break;
 				}
 				while (items[i]!.quantity >= 0) {
-					const added = addItemToInventory(items[i]!, clientInteractInventory);
+					const added = addItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
 					if (added) {
 						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;
 						if (itemsAdded[itemID] === undefined) {

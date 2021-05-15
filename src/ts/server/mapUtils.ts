@@ -183,7 +183,7 @@ export function pickUpEntity(client: IClient, entity: number) {
 	if (hold) {
 		const invItemEntity = inv.holdableMap.get(entity);
 		if (invItemEntity) {
-				const added = addItemToInventory(invItemEntity(1), inventory);
+				const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
 			if (!added) {
 				saySystem(client, 'Full Inventory and mouth');
 				return false;

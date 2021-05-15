@@ -20,7 +20,6 @@ export class AllBars implements OnInit, OnDestroy  {
 	@Input() blurred = false;
 	barsHeights: number[] = [];
 	barsHeightsSum: number[] = [];
-	actualBar = 0;
 	barsNumber = 1;
 
 	constructor(private game: PonyTownGame, private storage: StorageService) {
@@ -93,6 +92,9 @@ export class AllBars implements OnInit, OnDestroy  {
 	goToPositionAbsolute(position: number) {
 		let thisEl = this.barsContainer.nativeElement;
 		this.actualBar = position;
+		if (position === 0 && this.game.uiState.fullInvOpen) {
+			this.game.onToggleInv.next();
+		}
 
 		// match height of the next bar
 		thisEl.style.height = `${this.barsHeights[position]}px`;
@@ -122,5 +124,11 @@ export class AllBars implements OnInit, OnDestroy  {
 	}
 	get barsStyle() {
 		return this.ready ? 'all-bars-animated' : '';
+	}
+	get actualBar() {
+		return this.game.uiState.barsPos;
+	}
+	set actualBar(value: number) {
+		this.game.uiState.barsPos = value;
 	}
 }

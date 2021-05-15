@@ -125,6 +125,7 @@ export {
 	faMoneyBillWave,
 	faCommentDots,
 	faAlignJustify,
+	faBoxOpen,
 } from '../generated/fa-icons';
 
 import {

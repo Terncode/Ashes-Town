@@ -77,7 +77,14 @@ export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
 
-export const INVENTORY_SIZE = 12;
+export const INVENTORY_ROW_SIZE = 12;
+export const SUPPORTED_INV_ROWS = {
+	default: 2,
+	supporter1: 3,
+	supporter2: 4,
+	supporter3: 5,
+};
+
 export const INV_DEFAULT_STACK = 1;
 export const INV_DESPAWN_TIME = 2 * MINUTE;
 

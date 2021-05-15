@@ -41,7 +41,7 @@ import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
-import { holdableMap } from '../common/inventory';
+import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
@@ -1863,7 +1863,8 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 		sync: () => {
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(inv);
-		}
+		},
+		size: () => getInventorySlotsCount(client.supporterLevel),
 	};
 }
 

@@ -16,6 +16,8 @@ import { convertToysToNewFormat } from '../playerUtils';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
 import { InventoriesHandler } from '../inventoriesHandler';
 import { addItemToInventory } from '../inventoryServerUtils';
+import { IClient } from '../serverInterfaces';
+import { INVENTORY_ROW_SIZE } from '../../common/constants';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -95,7 +97,7 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 }
 
 function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | undefined) {
-	const newInventory = InventoriesHandler.emptyInventoryObject();
+	const newInventory = InventoriesHandler.emptyInventoryObject({ supporterLevel: 0} as IClient);
 	const unableToAddItems: InventoryItem[] = [];
 	const inventories = [a, b];
 
@@ -104,7 +106,7 @@ function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | u
 			for (const item of inv.items) {
 				if (item) {
 					while (item!.quantity > 0) {
-						const added = addItemToInventory(item, newInventory);
+						const added = addItemToInventory(item, newInventory, INVENTORY_ROW_SIZE);
 						if (!added) {
 							const existingItem = unableToAddItems.find(i => i.id === item.id && !item.damage);
 							if (existingItem) {

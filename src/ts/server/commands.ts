@@ -1087,7 +1087,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 		}),
 		DEVELOPMENT && command(['invtest'], '/invtest - add inventory items', 'admin', async ({ }, client, message) => {
-			const inventory = InventoriesHandler.emptyInventoryObject();
+			const inventory = InventoriesHandler.emptyInventoryObject(client);
 
 			const items: CreateInventoryItem[] = [];
 			inventoryItems.forEach((item) => {

@@ -1,5 +1,5 @@
 import {
-	Component, ViewChild, ElementRef, NgZone, AfterViewInit, OnDestroy, HostListener, Output, EventEmitter, DoCheck
+	Component, ViewChild, ElementRef, NgZone, AfterViewInit, OnDestroy, HostListener, Output, EventEmitter, DoCheck, OnInit
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { clamp, escapeRegExp } from 'lodash';
@@ -212,12 +212,12 @@ function findUserIndex(users: IndexEntryUser[], id: number, crc: number | undefi
 	templateUrl: 'chat-log.pug',
 	styleUrls: ['chat-log.scss'],
 })
-export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
+export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	readonly toBottomIcon = faArrowDown;
 	readonly resizeIcon = faCaretUp;
 	readonly searchIcon = faSearch;
 	readonly lang = lang;
-	@ViewChild('chatLog', { static: true }) chatLog!: ElementRef;
+	@ViewChild('chatLog', { static: true }) chatLog!: ElementRef<HTMLDivElement>;
 	@ViewChild('scroll', { static: true }) scroll!: ElementRef;
 	@ViewChild('lines', { static: true }) lines!: ElementRef;
 	@ViewChild('localTab', { static: true }) localTab!: ElementRef;
@@ -297,6 +297,18 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 			this.game.onSearch.subscribe(() => {
 				this.focus();
 			}),
+			this.game.onToggleOverrideChatLog.subscribe(obj => {
+				const bounds = this.chatLog.nativeElement.getBoundingClientRect();
+				if (obj) {
+					if (obj.left < bounds.right) {
+						obj.toggled = true;
+						this.toggle();
+
+					}
+				} else {
+					this.toggle();
+				}
+			}),
 		);
 	}
 	get linesElement() {
@@ -322,6 +334,13 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		if (this.open) {
 			element.style.width = `${this.width}px`;
 			element.style.height = `${this.height}px`;
+		}
+	}
+	ngOnInit() {
+		if (this.settings.chatlogClosed === undefined) {
+			this.game.uiState.chatlogClosed = !isMobile; // closed by default on mobile
+		} else {
+			this.game.uiState.chatlogClosed = this.settings.chatlogClosed;
 		}
 	}
 	ngAfterViewInit() {
@@ -402,12 +421,6 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 	get activeTab(): Tab {
 		const tab = this.settings.chatlogTab;
 		return (tab === 'local' || tab === 'friends' || tab === 'party' || tab === 'whisper') ? tab : 'local';
-	}
-	get open() {
-		if (this.settings.chatlogClosed === undefined) {
-			return !isMobile; // closed by default on mobile
-		}
-		return this.settings.chatlogClosed === false;
 	}
 	get width() {
 		return this.settings.chatlogWidth || 500;
@@ -676,7 +689,15 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		}
 	}
 	toggle() {
-		this.settings.chatlogClosed = this.open;
+		this.isOpen = !this.isOpen;
+		// Wait for element to appear to get right property
+		requestAnimationFrame(() => {
+			if (this.isOpen && this.game.uiState.fullInvOpen) {
+				const { right } = this.chatLog.nativeElement.getBoundingClientRect();
+				this.game.onToggleInv.next(right);
+			}
+		});
+
 		this.settingsService.saveBrowserSettings();
 		this.updateOpen();
 	}
@@ -800,6 +821,12 @@ export class ChatLog implements AfterViewInit, OnDestroy, DoCheck {
 		return findEntityFromMessagesByName(name, this.game.playerId, this.whisper) ||
 			findEntityFromMessagesByName(name, this.game.playerId, this.party) ||
 			findEntityFromMessagesByName(name, this.game.playerId, this.local);
+	}
+	get isOpen() {
+		return this.game.uiState.chatlogClosed;
+	}
+	set isOpen(value: boolean) {
+		this.settings.chatlogClosed = this.game.uiState.chatlogClosed = value;
 	}
 }
 

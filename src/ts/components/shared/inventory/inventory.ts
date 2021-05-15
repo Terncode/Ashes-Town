@@ -1,20 +1,21 @@
 import { Component, ViewChild, ElementRef, OnDestroy, OnInit, HostListener } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { clearItemCache, getItemButton, getMaxDurability } from '../../../client/buttonActions';
-import { InventoryItem, InventoryObject, ItemButtonAction, Point, Subscription } from '../../../common/interfaces';
+import { InventoryItem, InventoryObject, ItemButtonAction, LeftToggleSubscription, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod, clamp, point } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, getMaxQuantity } from '../../../common/inventory';
 import { isMobile } from '../../../client/data';
-import { SECOND } from '../../../common/constants';
+import { INVENTORY_ROW_SIZE, SECOND } from '../../../common/constants';
 import { SettingsService } from '../../services/settingsService';
 import { canPickup } from '../../../client/clientUtils';
 import { definedLocalization } from '../../../client/gameUtils';
-import { faTrash } from '../../../generated/fa-icons';
-import { debounce } from 'lodash';
+import { chunk, debounce } from 'lodash';
+import { faTrash, faBoxOpen } from '../../../client/icons';
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
 	index: number;
+	row: number;
 	offset: Point;
 	initialY: number;
 	lastPos: Point;
@@ -32,13 +33,19 @@ interface InventoryItemDraggable {
 })
 export class Inventory implements OnInit, OnDestroy {
 	@ViewChild('scroller', { static: true }) scroller!: ElementRef<HTMLDivElement>;
+	@ViewChild('inventoryIconElement', { static: true }) inventoryIconElement!: ElementRef<HTMLDivElement>;
+	@ViewChild('fullInventory', { static: false }) fullInventory!: ElementRef<HTMLDivElement>;
 	@ViewChild('trashIconRef', { static: true }) trashIconScroller!: ElementRef<HTMLDivElement>;
 	readonly trashIcon = faTrash;
+	readonly inventoryIcon = faBoxOpen;
+	readonly inventoryRowSize = INVENTORY_ROW_SIZE;
 	private readonly dropDistance = 100;
 	private readonly rightClickEmulateTime = SECOND * 1.5;
 	private readonly moveDelay = 150;
 	private diff = new Set();
 	private inventorySubscription?: Subscription;
+	private fullInventoryToggle?: Subscription;
+	private chatOpened: undefined | boolean;
 	private touchZero: Point = {
 		x: 0,
 		y: 0,
@@ -58,7 +65,15 @@ export class Inventory implements OnInit, OnDestroy {
 	}, SECOND * 5);
 	drag: InventoryItemDraggable | undefined;
 	inventory: InventoryObject;
+	rowItems: (InventoryItem | null)[][] = [];
+	rowHeight = 250;
+	showFullInventoryAnimation = false;
 	private dropping = false;
+	showInvAnimation: undefined | NodeJS.Timeout;
+	private lastIndex: undefined | {
+		index: number,
+		date: number
+	};
 	constructor(private game: PonyTownGame, private settings: SettingsService) {
 		DEVELOPMENT && attachDebugMethod('inventory', this); //TODO: remove this when inventory component is finished
 		this.inventory = game.inventory;
@@ -78,7 +93,23 @@ export class Inventory implements OnInit, OnDestroy {
 				this.diff.clear();
 			}, 100);
 			this.inventory = inv;
+			this.generateInventoryRows();
 			this.removeDrag();
+		});
+		this.fullInventoryToggle = this.game.onToggleInv.subscribe((right) => {
+			this.chatOpened = false;
+			if (right) {
+				const inv = this.fullInventoryContainer;
+				if (inv) {
+					const { left } = inv.getBoundingClientRect();
+					if (left < right) {
+						this.toggleShowFullInventory();
+					}
+				}
+			} else {
+				this.toggleShowFullInventory();
+			}
+
 		});
 		if (this.game.canvas) {
 			this.game.canvas.addEventListener('touchmove', this.touchMove);
@@ -90,6 +121,9 @@ export class Inventory implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		if (this.inventorySubscription) {
 			this.inventorySubscription.unsubscribe();
+		}
+		if (this.fullInventoryToggle) {
+			this.fullInventoryToggle.unsubscribe();
 		}
 		if (this.game.canvas) {
 			this.game.canvas.removeEventListener('touchmove', this.touchMove);
@@ -165,16 +199,24 @@ export class Inventory implements OnInit, OnDestroy {
 		const offset = 30;
 		this.clearScroller();
 
-
-		if	(this.touchZero.y > window.innerHeight - this.dropDistance) {
+		const dis = this.fullInventory ? this.rowHeight : this.dropDistance; // TODO: something else
+		if	(this.touchZero.y > window.innerHeight - dis && this.drag) {
 			const scrollRate = 2;
+			const inv = this.fullInventoryContainer;
 			if (this.touchZero.x > window.innerWidth - offset) {
 				this.scrollerTimeout = setInterval(() => {
 					this.scroller.nativeElement.scrollLeft += scrollRate;
+					if (inv) {
+						inv.scrollLeft += scrollRate;
+					}
+
 				}, 1);
 			} else if (this.touchZero.x < (offset + 100)) {
 				this.scrollerTimeout = setInterval(() => {
 					this.scroller.nativeElement.scrollLeft -= scrollRate;
+					if (inv) {
+						inv.scrollLeft -= scrollRate;
+					}
 				}, 1);
 			}
 		}
@@ -197,6 +239,7 @@ export class Inventory implements OnInit, OnDestroy {
 		} else if (this.drag) {
 			this.drag.lastPos.x = this.touchZero.x;
 			this.drag.lastPos.y = this.touchZero.y;
+			this.drag.row = this.getRow(this.touchZero.y);
 			const shouldDrop = this.canDrop && this.shouldDrop(this.drag.initialY, event.touches[0].clientY);
 			this.drag.style = this.generateStyle(event.touches[0].clientX, event.touches[0].clientY, this.drag.offset, shouldDrop);
 		}
@@ -206,7 +249,7 @@ export class Inventory implements OnInit, OnDestroy {
 		this.clearScroller();
 		if (this.drag) {
 			const index = this.getIndex();
-			this.stopDrag(index || -2, this.touchZero.y, false);
+			this.stopDrag(index, this.touchZero.y, false);
 		}
 	}
 	removeTouchStart() {
@@ -231,6 +274,7 @@ export class Inventory implements OnInit, OnDestroy {
 		const drop = this.canDrop && this.shouldDrop(this.drag.initialY, y);
 		this.drag.lastPos.x = x;
 		this.drag.lastPos.y = y;
+		this.drag.row = this.getRow(y);
 		this.drag.style = this.generateStyle(x, y, this.drag.offset, drop);
 	}
 	startDrag(x: number, y: number, offset: Point, index: number, split: boolean) {
@@ -252,10 +296,12 @@ export class Inventory implements OnInit, OnDestroy {
 			}
 		}
 		this.scroller.nativeElement.style.overflowX = 'hidden';
+
 		this.drag = {
 			item: clonedItem,
 			initialY: y,
 			lastPos: point(x, y),
+			row: this.getRow(y),
 			index,
 			offset,
 			style: this.generateStyle(x, y, offset, false),
@@ -280,11 +326,13 @@ export class Inventory implements OnInit, OnDestroy {
 							this.drag.item.quantity -= 1;
 							if (this.drag.item.quantity <= 0) {
 								this.items[this.drag.index] = null;
+								this.generateInventoryRows();
 								this.removeDrag();
 							}
 						} else {
 							if (this.items[this.drag.index] && this.items[this.drag.index]!.quantity <= 0) {
 								this.items[this.drag.index] = null;
+								this.generateInventoryRows();
 							}
 
 							this.removeDrag();
@@ -295,16 +343,10 @@ export class Inventory implements OnInit, OnDestroy {
 						return;
 				}
 			}
-			// touch
-			if (index === -2) {
-				this.items[this.drag.index] = this.drag.item;
-				this.removeDrag();
-				return;
-			}
 			if (!item || !item.quantity) {
 				if (index === this.drag.index) {
 					this.items[index] = this.drag.item;
-					this.change();
+					this.sendChange();
 				} else if (item) {
 					item.quantity += this.drag.item.quantity;
 					this.removeDrag();
@@ -313,7 +355,8 @@ export class Inventory implements OnInit, OnDestroy {
 					if (this.items[this.drag.index] && !this.items[this.drag.index]!.quantity) {
 						this.items[this.drag.index] = null;
 					}
-					this.change();
+					this.generateInventoryRows();
+					this.sendChange();
 				}
 				/* else if () {
 					this.items[this.drag.index] = undefined;
@@ -330,16 +373,17 @@ export class Inventory implements OnInit, OnDestroy {
 						this.items[this.drag.index] = null;
 					}
 					this.removeDrag();
-					this.change();
+					this.sendChange();
 				} else {
 					this.drag.item.quantity -= available;
 					item.quantity += available;
 					if (!this.drag.item.quantity) {
 						this.items[this.drag.index] = null;
 						this.removeDrag();
-						this.change();
+						this.sendChange();
 					}
 				}
+				this.generateInventoryRows();
 			}
 		}
 	}
@@ -360,23 +404,64 @@ export class Inventory implements OnInit, OnDestroy {
 		return false;
 	}
 	getIndex() {
-		const scroller = this.scroller.nativeElement;
+		const row = this.drag && this.drag.row || 0;
+		const itemLen = row === 0 ? this.inventoryRowSize : this.rowItems[row - 1].length;
+		let scroller = this.scroller.nativeElement;
+		if (row !== 0) {
+			const inv = this.fullInventoryContainer;
+			if (inv) {
+				const divs = inv.children;
+				const div = divs[row - 1];
+				if (div) {
+					scroller = div as HTMLDivElement;
+				}
+
+			}
+		}
+
 		const bounds = scroller.getBoundingClientRect();
 
+		let invIcon = 0;
+		if (row === 0 && this.inventoryIconElement) {
+			const { width } = this.inventoryIconElement.nativeElement.getBoundingClientRect();
+			invIcon = width;
+		}
 		const xScrollerPos = this.touchZero.x - bounds.left + scroller.scrollLeft;
-		return clamp(Math.round(xScrollerPos / scroller.scrollWidth * (this.items.length - 1)), 0, this.items.length - 1);
+		const indexRaw = Math.round(xScrollerPos / (scroller.scrollWidth - invIcon) * (itemLen - 1));
+		if (row) {
+			const min = this.inventoryRowSize * row;
+			return clamp(row * itemLen + indexRaw, min, min + itemLen - 1);
+		} else {
+			return clamp(indexRaw, 0, itemLen - 1);
+		}
+
 	}
 	getStyle(index: number) {
 		if (this.diff.has(index)) {
 			return { transform: 'scale(2, 0.5)' };
 		}
 		if (this.drag && !(this.canDrop && this.shouldDrop(this.drag.initialY, this.touchZero.y))) {
-			const dropIndex = this.getIndex();
-			if (index === dropIndex) {
+			let dropIndex = -1;
+			const now = Date.now();
+
+			// getIndex could be expensive function because there can be 50+ calls per image rendering
+			// implementing short live caching should fix it and it won't be noticeable to user
+
+			if (this.lastIndex && this.lastIndex.date + 100 > now) {
+				dropIndex = this.lastIndex.index;
+			} else {
+				dropIndex = this.getIndex();
+				this.lastIndex = {
+					date: now,
+					index: dropIndex,
+				};
+			}
+		if (index === dropIndex) {
 				return {
 					'box-shadow': '0px 0px 2px 2px rgba(255, 255, 0, 0.25)',
+					'background-color': 'rgba(255, 255, 255, 1)',
 					'border-radius': '5px'
-			};
+				};
 			}
 		}
 
@@ -395,7 +480,7 @@ export class Inventory implements OnInit, OnDestroy {
 		const createItem = getInventoryItemById(item.id);
 		return createItem ? definedLocalization.get(createItem.displayedName!) : undefined;
 	}
-	change() {
+	sendChange() {
 		this.game.send(s => s.inventoryChange(this.inventory));
 	}
 	useAction(index: number) {
@@ -413,16 +498,29 @@ export class Inventory implements OnInit, OnDestroy {
 			}
 		}, 0);
 	}
-	scroll(e: WheelEvent) {
-		if (e.deltaY) {
-			const delta = e.deltaY > 0 ? 1 : -1;
-			this.scroller.nativeElement.scrollLeft += delta * 20;
+	scroll(event: WheelEvent, hotBar: boolean) {
+		if (event.deltaY) {
+			const delta = event.deltaY > 0 ? 1 : -1;
+			if (hotBar) {
+				this.scroller.nativeElement.scrollLeft += delta * 20;
+			} else {
+				event.preventDefault();
+				const inv = this.fullInventoryContainer;
+				if (inv) {
+					inv.scrollLeft += delta * 20;
+				}
+			}
 		}
 	}
 	shouldDrop(y1: number, y2: number) {
 		if (this.isInTrash) {
 			return true;
 		}
+		if (this.fullInventory) {
+			const { top } = this.fullInventory.nativeElement.getBoundingClientRect();
+			return y2 < top;
+		}
+
 		return  Math.abs(y1 - y2) > this.dropDistance;
 	}
 	generateStyle(x: number, y: number, offset: Point, drop: boolean): InventoryItemDraggable['style'] {
@@ -438,6 +536,73 @@ export class Inventory implements OnInit, OnDestroy {
 			this.scrollerTimeout = undefined;
 		}
 	}
+	generateInventoryRows() {
+		const excludedHotbarItems = this.inventory.items.slice(INVENTORY_ROW_SIZE);
+		const rowItems = chunk(excludedHotbarItems, INVENTORY_ROW_SIZE);
+		this.rowItems = rowItems;
+		const { height } = this.scroller.nativeElement.getBoundingClientRect();
+		this.rowHeight = height * this.rowItems.length;
+
+	}
+	toggleShowFullInventory() {
+		if (this.showInvAnimation) {
+			clearTimeout(this.showInvAnimation);
+			this.showInvAnimation = undefined;
+		}
+
+		if (this.showFullInventory) {
+			this.showFullInventoryAnimation = false;
+
+			if (this.chatOpened) {
+				this.chatOpened = false;
+				this.game.onToggleOverrideChatLog.next();
+			}
+
+			this.showInvAnimation = setTimeout(() => {
+				this.showFullInventory = false;
+				this.showInvAnimation = undefined;
+			}, 500);
+
+		} else {
+			this.showFullInventory = true;
+			this.showInvAnimation = setTimeout(() => {
+				this.showFullInventoryAnimation = true;
+				if (this.game.uiState.chatlogClosed) {
+					const bounds = this.scroller.nativeElement.getBoundingClientRect();
+					const obj: LeftToggleSubscription = {left: bounds.left, toggled: false};
+					this.game.onToggleOverrideChatLog.next(obj);
+					if (obj.toggled) {
+						this.chatOpened = true;
+					}
+				}
+
+				this.showInvAnimation = undefined;
+			}, 0);
+		}
+	}
+	getRow(y: number) {
+		if (this.fullInventory) {
+			const elements = this.fullInventory.nativeElement.children as HTMLCollectionOf<HTMLDivElement>;
+			const rows = elements[1].children as HTMLCollectionOf<HTMLDivElement>;
+			const len = rows.length;
+			for (let i = 0; i < len; i++) {
+				const row = rows[i];
+				const bounce = row.getBoundingClientRect();
+				if (bounce.top < y && bounce.bottom > y) {
+					return i + 1;
+				}
+			}
+		}
+		return 0;
+	}
+	get fullInventoryContainer() {
+		if (this.fullInventory) {
+			const container = this.fullInventory.nativeElement.children[1];
+			return container;
+		}
+		return undefined;
+	}
+
 	get isInTrash() {
 		if (this.drag && this.trashIconScroller && this.trashIconScroller.nativeElement) {
 			const div = this.trashIconScroller.nativeElement;
@@ -450,13 +615,15 @@ export class Inventory implements OnInit, OnDestroy {
 		}
 		return false;
 	}
+	get rowStyle() {
+		return this.showFullInventoryAnimation ? { bottom: '50px' } : { bottom: `-${this.rowHeight}px` };
+	}
 	get removeStyle() {
 		return this.isInTrash ? {
 			'background-color': 'red',
 			color: 'black',
 		} : {};
 	}
-
 	get removePosStyle() {
 		const react = this.scroller.nativeElement.getBoundingClientRect();
 		const width = 25;
@@ -466,19 +633,35 @@ export class Inventory implements OnInit, OnDestroy {
 				left: `${react.right + width}px`,
 			};
 		} else {
+			let top = '90px';
+			if (this.fullInventory) {
+				const b = this.fullInventory.nativeElement.getBoundingClientRect();
+				top = `${b.top - 90}px`;
+			}
+
 			return {
 				right: `5px`,
-				bottom: `90px`,
+				top,
 			};
 		}
 	}
 	get canDrop() {
 		return canPickup(this.settings) || this.isInTrash;
 	}
+	get hotbarItems() {
+		return this.inventory.items.slice(0, INVENTORY_ROW_SIZE);
+	}
 	get items () {
 		return this.inventory.items;
 	}
 	get mobile() {
 		return isMobile;
+	}
+
+	get showFullInventory() {
+		return this.game.uiState.fullInvOpen;
+	}
+	set showFullInventory(value: boolean) {
+		this.game.uiState.fullInvOpen = value;
 	}
 }

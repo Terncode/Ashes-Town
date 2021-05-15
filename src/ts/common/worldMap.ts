@@ -24,7 +24,7 @@ import { isFlyingDown } from '../client/ponyStates';
 import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
-import { canAddItemToInventory } from './inventory';
+import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
 
 
 const defaultMapInfo: MapInfo = {
@@ -592,7 +592,7 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 			if (!items)
 				return false;
 			for (let i = 0; i < items.length; i++) {
-				const canAdd = canAddItemToInventory(items[i], game.inventory);
+				const canAdd = canAddItemToInventory(items[i], game.inventory, getInventorySlotsCount(game.model.supporter));
 				if (canAdd) {
 					return true;
 				}
