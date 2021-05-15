@@ -207,6 +207,7 @@ export class Inventory implements OnInit, OnDestroy {
 				this.scrollerTimeout = setInterval(() => {
 					this.scroller.nativeElement.scrollLeft += scrollRate;
 					if (inv) {
+						event.preventDefault();
 						inv.scrollLeft += scrollRate;
 					}
 
@@ -215,6 +216,7 @@ export class Inventory implements OnInit, OnDestroy {
 				this.scrollerTimeout = setInterval(() => {
 					this.scroller.nativeElement.scrollLeft -= scrollRate;
 					if (inv) {
+						event.preventDefault();
 						inv.scrollLeft -= scrollRate;
 					}
 				}, 1);
