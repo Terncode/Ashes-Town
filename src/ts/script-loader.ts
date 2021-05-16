@@ -1,9 +1,17 @@
 function loadScript(src: string) {
-	const script = document.createElement('script');
-	script.type = 'application/javascript';
-	script.src = src;
-	script.async = true;
-	document.body.appendChild(script);
+	return new Promise<void>((resolve, reject) => {
+		const script = document.createElement('script');
+		script.addEventListener('load', () => {
+			resolve();
+		});
+		script.addEventListener('error', (error) => {
+			reject(error);
+		});
+		script.type = 'application/javascript';
+		script.src = src;
+		script.async = true;
+		document.body.appendChild(script);
+	});
 }
 
 async function startReading(scripts: string[]) {
@@ -15,21 +23,27 @@ async function startReading(scripts: string[]) {
 		try {
 			const url = await readScript(scripts[i], (percent) => {
 				if (percent === -1) return;
+				const actualPercent = percent * 0.99 / 1; // 0.01 is for javascript interpreting loader
 				if (loadingError) {
 					loadingError.style.display = 'none';
 				}
 				if (div) {
 					const scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
-					div.textContent = `Loading ${Math.round(percent * 100)}% ${scriptsText}`;
+					div.textContent = `Loading ${Math.round(actualPercent * 100)}% ${scriptsText}`;
 				}
 				if (progressBar) {
-					progressBar.style.width = `${percent * 100}%`;
+					progressBar.style.width = `${actualPercent  * 100}%`;
 				}
 				if (progressBarWarper) {
 					progressBarWarper.style.display = 'inherit';
 				}
 			});
-			loadScript(url);
+
+			await loadScript(url);
+			if (progressBar) {
+				progressBar.style.width = `${1 * 100}%`;
+				await new Promise(resolve => requestAnimationFrame(resolve));
+			}
 		} catch (error) {
 			if (loadingError) {
 				loadingError.style.display = '';
@@ -90,6 +104,7 @@ function useLegacyLoading(scripts: string[]) {
 		legacyAppend(script);
 	}
 }
+
 function legacyAppend(script: string) {
 	const htmlScript = document.createElement('script');
 	htmlScript.type = 'application/script';
