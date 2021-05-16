@@ -395,7 +395,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, 'Reset');
 			client.reporter.systemLog(`Reset house`);
 		}),
-		command(['clearhouse'], 'clearhouse - makes house empty', '', ({ }, client) => {
+		command(['clearhouse'], '/clearhouse - makes house empty', '', ({ }, client) => {
 			if (!isValidMapForEditing(client.map, client, true, true))
 				return;
 
