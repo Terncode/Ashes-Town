@@ -29,7 +29,7 @@ interface InventoryMap {
 }
 
 export class InventoriesHandler {
-	private readonly saveTime = SECOND * 2;
+	private readonly saveTime = SECOND * 5;
 	private updateAccount = updateAccount;
 	private inventoryMap: InventoryMap = {};
 
