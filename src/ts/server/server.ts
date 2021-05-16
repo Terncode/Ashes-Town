@@ -59,7 +59,7 @@ import { InternalAdminApi } from './api/internal-admin';
 import { AdminService } from './services/adminService';
 import { createEndPoints } from './api/admin';
 import { World } from './world';
-
+import { randomBytes } from 'crypto';
 function getServiceWorker() {
 	try {
 		return fs.readFileSync(pathTo('build', 'sw.min.js'));
@@ -295,8 +295,9 @@ if (args.admin) {
 }
 
 if (args.tools) {
+	const nonce = randomBytes(16).toString('base64');
 	const toolsPage = index.user(
-		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false);
+		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false, nonce);
 
 	app.get('/tools', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
 	app.get('/tools/*', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
@@ -307,8 +308,10 @@ if (args.tools) {
 
 if (args.login) {
 	const socketOptions = createClientOptions(ServerActions, ClientActions, socketOptionsBase);
+	const nonce = randomBytes(16).toString('base64');
+
 	const userPage = index.user(
-		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
+		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production, nonce);
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
 	const unofficialApp = fs.readFileSync(pathTo('public', 'unofficialApp.html'), 'utf8');
 	const unofficialApps: string[] = [
@@ -319,20 +322,22 @@ if (args.login) {
 		'ru.vare.ponytownworlds',
 	];
 
+	const loader = `${config.host}${index.getRevScript('script-loader.js')}`;
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
 	const scriptES = `${config.host}${index.getRevScript('bootstrap-es.js')}`;
 	const analytics = config.analytics ? 'https://www.google-analytics.com' : '';
 	// const workbox = 'https://storage.googleapis.com/workbox-cdn';
 	// const rollbarScripts =
 	// rollbar ? 'https://d37gvrvc0wt4s1.cloudfront.net https://cdnjs.cloudflare.com/ajax/libs/rollbar.js/' : '';
-	const csp = `object-src 'none';`
-		+ `frame-src 'self';`
-		+ `frame-ancestors 'self';`
-		+ `worker-src ${config.host}sw.js;`
-		+ `script-src 'unsafe-eval' ${script} ${scriptES} ${analytics};`
-		// + `report-uri /api2/csp`
-		;
-
+	const getCSP = () => {
+		return `object-src 'none';`
+			+ `frame-src 'self';`
+			+ `frame-ancestors 'self';`
+			+ `worker-src ${config.host}sw.js;`
+			+ `script-src 'unsafe-eval' 'nonce-${nonce}' blob: ${script} ${scriptES} ${analytics} ${loader};`
+			// + `report-uri /api2/csp`
+			;
+	};
 	const linkPreloads: string[] = [
 		...userPage.preload,
 	];
@@ -369,7 +374,7 @@ if (args.login) {
 			}
 
 			if (production && !args.local) {
-				res.setHeader('Content-Security-Policy', csp);
+				res.setHeader('Content-Security-Policy', getCSP());
 				res.setHeader('Link', linkPreloads);
 			}
 

@@ -61,20 +61,19 @@ html(lang="en")
 		data-token=token
 		data-wasm=wasm)
 		pony-town-app
+
 			#loading
 				img(src=loadingImage alt="")
-				div Loading
-				p.loading-error
+				#loading-text Loading
+				#loading-error.p.loading-error
 					| Could not load the game, #[a.loading-error-btn(href="/reset.html") reload] to continue.
-
+				span(id="progress-bar-warper")
+					div(id="progress-bar")
 		if oauthProviders
 			script#oauth-providers(type="application/json")!=JSON.stringify(oauthProviders)
 
 		if socketOptions
 			script#socket-options(type="text/plain")!=socketOptions
 
-		if production
-			script(src=script async)
-		else
-			script(src="http://localhost:8091/assets/scripts/vendor.js")
-			script(src="http://localhost:8091" + script.replace('/adm/', '/'))
+		script(src=loader)
+		script(type="application/javascript" nonce=nonce)!=script

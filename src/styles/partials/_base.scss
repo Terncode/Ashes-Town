@@ -28,12 +28,29 @@ html, body {
 		height: 98px;
 		margin-bottom: 15px;
 	}
-	
+
 	> div:after {
 		content: ' ';
 		display: inline-block;
 		width: 30px;
 	}
+}
+
+
+#progress-bar-warper {
+	width: 250px;
+	height: 10px;
+	border: 1px solid $primary;
+	border-radius: 2px;
+	align-items: flex-start;
+	display: none;
+}
+
+#progress-bar {
+	position: relative;
+	height: 100%;
+	width: 0px;
+	background: $primary;
 }
 
 @keyframes loading {
@@ -50,6 +67,12 @@ html, body {
 	font-size: 16px;
 	margin-top: 20px;
 	animation: loading 30s;
+	overflow: hidden;
+}
+.loading-error-no-ani {
+	color: $danger;
+	font-size: 16px;
+	margin-top: 20px;
 	overflow: hidden;
 }
 

@@ -22,6 +22,8 @@ interface PageOptions {
 	production: boolean;
 	base: string;
 	assets?: string;
+	loader: string;
+	nonce?: string;
 	style: string;
 	script: string;
 	scriptES: string;
@@ -92,8 +94,20 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	function renderPage(
-		{ isPublic, style, script, scriptES, production, noindex, base, socketOptions, token, local }: PageOptions
+		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local, nonce }: PageOptions
 	) {
+		const scripts: string[] = [];
+		if (DEVELOPMENT) {
+			const address = config.local.split(':')[0];
+			const webpackPort = '8091';
+			//loader = `http://${address}:${webpackPort}${loader}`;
+			scripts.push(`http://${address}:${webpackPort}/assets/scripts/vendor.js`);
+			scripts.push(`http://${address}:${webpackPort}${script.replace('/adm/', '/')}`);
+		} else {
+			scripts.push(script);
+		}
+
+		const scriptLoader = `loadScripts(${JSON.stringify(scripts)})`; // src\ts\script-loader.ts
 		return template({
 			doctype: 'html',
 			host: config.host,
@@ -114,7 +128,9 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			socketOptions: encodeSocketOptions(socketOptions),
 			inlineStyle,
 			style,
-			script,
+			script: scriptLoader,
+			nonce,
+			loader,
 			scriptES,
 			oauthProviders,
 			facebookAppId: config.facebookAppId,
@@ -128,12 +144,13 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		const socketOptions = socket.options();
 		const style = `${assetsBase}/${getRevStyleURL('style-admin.css')}`;
 		const script = `${assetsBase}/${getRevScriptURL(scriptName)}`;
+		const loader = `${assetsBase}/${getRevScriptURL('script-loader.js')}`;
 		const scriptES = script;
 
 		return (req, res) => {
 			try {
 				const token = socket.token({ account: req.user } as TokenData);
-				res.send(renderPage({ production, base, style, script, scriptES, noindex: true, socketOptions, token }));
+				res.send(renderPage({ production, base, loader, style, script, scriptES, noindex: true, socketOptions, token }));
 			} catch (e) {
 				logger.error(e);
 				res.sendStatus(500);
@@ -143,17 +160,19 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 	function user(
 		production: boolean, base: string, styleName: string, scriptName: string, scriptESName: string,
-		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean,
+		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean, nonce: string,
 	) {
 		const style = `/${getRevStyleURL(styleName)}`;
 		const script = `/${getRevScriptURL(scriptName)}`;
 		const scriptES = `/${getRevScriptURL(scriptESName)}`;
+		const loader = `/${getRevScriptURL('script-loader.js')}`;
 		const sprites1 = DEVELOPMENT ? `/assets/images/pony.png` : `/${getRevImageURL('pony.png')}`;
 		const sprites2 = DEVELOPMENT ? `/assets/images/pony2.png` : `/${getRevImageURL('pony2.png')}`;
 
-		const page = renderPage({ isPublic, production, base, style, script, scriptES, socketOptions, noindex, local });
+		const page = renderPage({ isPublic, production, base, loader, style, nonce, script, scriptES, socketOptions, noindex, local });
 
 		const preload = [
+			`<${loader}>; rel=preload; as=script`,
 			`<${script}>; rel=preload; as=script`,
 			`<${style}>; rel=preload; as=style`,
 			`<${sprites1}>; rel=preload; as=fetch; crossorigin`,
