@@ -63,6 +63,7 @@ export class Inventory implements OnInit, OnDestroy {
 	private clearItemCache = debounce(() => {
 		clearItemCache();
 	}, SECOND * 5);
+	private lastSend = Date.now();
 	drag: InventoryItemDraggable | undefined;
 	inventory: InventoryObject;
 	rowItems: (InventoryItem | null)[][] = [];
@@ -488,14 +489,22 @@ export class Inventory implements OnInit, OnDestroy {
 	useAction(index: number) {
 		this.clearClickTimeout();
 		this.clickTimeout = setTimeout(() => {
+			const now = Date.now();
+			const delay = 500;
 			if (this.drag) {
 				this.stopDrag(index);
 			} else if (!this.items[index]) {
+				if (this.lastSend + delay > now)
+					return;
+				this.lastSend = now;
 				const storable = this.game.player && getItemFromHoldable(this.game.player.hold);
 				if (storable) {
 					this.game.send(s => s.inventoryItemUse(index));
 				}
 			} else if (this.items[index]) {
+				if (this.lastSend + delay > now)
+					return;
+				this.lastSend = now;
 				this.game.send(s => s.inventoryItemUse(index));
 			}
 		}, 0);
