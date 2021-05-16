@@ -11,7 +11,7 @@ const compilerOptions = {
 module.exports = merge(common, {
 	mode: 'development',
 	entry: {
-		'script-loader': './ts/script-loader',
+		'bootloader': './ts/bootloader',
 		'bootstrap': './ts/bootstrap',
 		'bootstrap-admin': './ts/bootstrap-admin',
 		'bootstrap-tools': './ts/bootstrap-tools',

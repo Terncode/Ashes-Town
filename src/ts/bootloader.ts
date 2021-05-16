@@ -1,3 +1,8 @@
+interface ScriptDescription {
+	src: string;
+	contentLength: number;
+}
+
 function loadScript(src: string) {
 	return new Promise<void>((resolve, reject) => {
 		const script = document.createElement('script');
@@ -14,7 +19,7 @@ function loadScript(src: string) {
 	});
 }
 
-async function startReading(scripts: string[]) {
+async function startReading(scripts: ScriptDescription[]) {
 	const loadingError = document.getElementById('loading-error') as HTMLDivElement;
 	const div = document.getElementById('loading-text') as HTMLDivElement;
 	const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
@@ -62,7 +67,7 @@ async function startReading(scripts: string[]) {
 				div.style.display = 'none';
 			}
 			console.error(error);
-			legacyAppend(scripts[i]);
+			legacyAppend(scripts[i].src);
 		}
 	}
 }
@@ -76,34 +81,29 @@ async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array>, arra
 	}
 }
 
-async function readScript(script: string, progress: (percent: number, bytes: number, size: number) => void) {
+async function readScript(script: ScriptDescription, progress: (percent: number, bytes: number, size: number) => void) {
 	const arrays: Uint8Array[] = [];
-	const response = await fetch(script, { cache: 'default' });
+	const response = await fetch(script.src, { cache: 'default' });
 	if (!response.body) {
 		throw new Error('Missing body');
 	}
 	const reader = response.body.getReader();
 	const contentLengthHeader = response.headers.get('Content-Length');
-	const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : -1;
-
+	const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : script.contentLength;
 	let read = 0;
 	await arrayReader(reader, arrays, (bytes) => {
 		read += bytes;
-		if (contentLength === -1) {
-			progress(-1, read, -1);
-		} else {
-			const percent = read / contentLength;
-			progress(percent, read, contentLength);
-		}
+		const percent = read / contentLength;
+		progress(percent, read, contentLength);
 	});
 
 	const blob = new Blob(arrays, {	type: 'application/javascript' });
 	return URL.createObjectURL(blob);
 }
 
-function useLegacyLoading(scripts: string[]) {
+function useLegacyLoading(scripts: ScriptDescription[]) {
 	for (const script of scripts) {
-		legacyAppend(script);
+		legacyAppend(script.src);
 	}
 }
 
@@ -114,15 +114,15 @@ function legacyAppend(script: string) {
 	document.body.append(htmlScript);
 }
 
-function loadScripts(scripts: string[]) {
+function bootloader(scripts: ScriptDescription[]) {
 	if (typeof ReadableStream === 'undefined') {
 		useLegacyLoading(scripts);
 	} else {
 		startReading(scripts);
 	}
 	// clear global variable because it is not needed anymore after loading's been done
-	(window as any).loadScripts = undefined;
+	(window as any).bootloader = undefined;
 }
 
 // has to be global in order for other scripts to have access to this function
-(window as any).loadScripts = loadScripts;
+(window as any).bootloader = bootloader;

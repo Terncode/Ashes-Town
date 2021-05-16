@@ -322,7 +322,7 @@ if (args.login) {
 		'ru.vare.ponytownworlds',
 	];
 
-	const loader = `${config.host}${index.getRevScript('script-loader.js')}`;
+	const loader = `${config.host}${index.getRevScript('bootloader.js')}`;
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
 	const scriptES = `${config.host}${index.getRevScript('bootstrap-es.js')}`;
 	const analytics = config.analytics ? 'https://www.google-analytics.com' : '';

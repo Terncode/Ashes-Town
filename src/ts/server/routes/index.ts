@@ -15,6 +15,13 @@ interface RevFile {
 	name: string;
 	path: string;
 	url: string;
+	contentLength?: number;
+}
+
+
+interface ScriptDescription {
+	src: string;
+	contentLength: number;
 }
 
 interface PageOptions {
@@ -25,7 +32,7 @@ interface PageOptions {
 	loader: string;
 	nonce?: string;
 	style: string;
-	script: string;
+	script: ScriptDescription;
 	scriptES: string;
 	token?: string;
 	noindex?: boolean;
@@ -34,15 +41,26 @@ interface PageOptions {
 	local?: boolean;
 }
 
+
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
 		return fs.readdirSync(path.join(dir, sub))
 			.filter(file => /\.(js|css|png|gif)$/.test(file))
-			.map(file => ({
+			.map(file => {
+				const revFile: RevFile =  {
 				name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
 				path: path.join(dir, sub, file),
-				url: `${urlBase}/${sub}/${file}`,
-			}));
+				url: `${urlBase}/${sub}/${file}`
+			};
+			if (/.js$/.test(file)) {
+				try {
+					revFile.contentLength = Buffer.byteLength(fs.readFileSync(path.join(dir, sub, file)));
+				} catch (error) {
+					console.error(error);
+				}
+			}
+			return revFile;
+		});
 	} catch {
 		return [];
 	}
@@ -69,12 +87,19 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			return file && file.url || `assets/${dir}/${name}`;
 		};
 	}
+	function revContentLengthGetter() {
+		return (name: string) => {
+			const file = revServer.get(name);
+			return file && file.contentLength || 0;
+		};
+	}
 
 	function getRevPath(name: string) {
 		return (revServer.get(name) && revServer.get(name)!.path) || path.join(assetsPath, name);
 	}
 
 	const getRevScriptURL = revUrlGetter('scripts');
+	const getRevContentLength = revContentLengthGetter();
 	const getRevStyleURL = revUrlGetter('styles');
 	const getRevImageURL = revUrlGetter('images');
 
@@ -96,18 +121,18 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	function renderPage(
 		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local, nonce }: PageOptions
 	) {
-		const scripts: string[] = [];
+		const scripts: ScriptDescription[] = [];
 		if (DEVELOPMENT) {
 			const address = config.local.split(':')[0];
 			const webpackPort = '8091';
 			//loader = `http://${address}:${webpackPort}${loader}`;
-			scripts.push(`http://${address}:${webpackPort}/assets/scripts/vendor.js`);
-			scripts.push(`http://${address}:${webpackPort}${script.replace('/adm/', '/')}`);
+			scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
+			scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, contentLength: 0});
 		} else {
 			scripts.push(script);
 		}
 
-		const scriptLoader = `loadScripts(${JSON.stringify(scripts)})`; // src\ts\script-loader.ts
+		const scriptLoader = `bootloader(${JSON.stringify(scripts)})`; // src\ts\bootloader.ts
 		return template({
 			doctype: 'html',
 			host: config.host,
@@ -143,9 +168,12 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	): RequestHandler {
 		const socketOptions = socket.options();
 		const style = `${assetsBase}/${getRevStyleURL('style-admin.css')}`;
-		const script = `${assetsBase}/${getRevScriptURL(scriptName)}`;
-		const loader = `${assetsBase}/${getRevScriptURL('script-loader.js')}`;
-		const scriptES = script;
+		const script: ScriptDescription = {
+			src: `${assetsBase}/${getRevScriptURL(scriptName)}`,
+			contentLength: getRevContentLength(scriptName),
+		};
+		const loader = `${assetsBase}/${getRevScriptURL('bootloader.js')}`;
+		const scriptES = script.src;
 
 		return (req, res) => {
 			try {
@@ -163,9 +191,12 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean, nonce: string,
 	) {
 		const style = `/${getRevStyleURL(styleName)}`;
-		const script = `/${getRevScriptURL(scriptName)}`;
+		const script = {
+			src: `/${getRevScriptURL(scriptName)}`,
+			contentLength: getRevContentLength(scriptName),
+		};
 		const scriptES = `/${getRevScriptURL(scriptESName)}`;
-		const loader = `/${getRevScriptURL('script-loader.js')}`;
+		const loader = `/${getRevScriptURL('bootloader.js')}`;
 		const sprites1 = DEVELOPMENT ? `/assets/images/pony.png` : `/${getRevImageURL('pony.png')}`;
 		const sprites2 = DEVELOPMENT ? `/assets/images/pony2.png` : `/${getRevImageURL('pony2.png')}`;
 
@@ -173,7 +204,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 		const preload = [
 			`<${loader}>; rel=preload; as=script`,
-			`<${script}>; rel=preload; as=script`,
+			`<${script.src}>; rel=preload; as=script`,
 			`<${style}>; rel=preload; as=style`,
 			`<${sprites1}>; rel=preload; as=fetch; crossorigin`,
 			`<${sprites2}>; rel=preload; as=fetch; crossorigin`,
