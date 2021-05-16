@@ -21,6 +21,7 @@ async function startReading(scripts: string[]) {
 	const progressBarWarper = document.getElementById('progress-bar-warper') as HTMLDivElement;
 	for (let i = 0; i < scripts.length; i++) {
 		try {
+			let scriptsText = '';
 			const url = await readScript(scripts[i], (percent) => {
 				if (percent === -1) return;
 				const actualPercent = percent * 0.99 / 1; // 0.01 is for javascript interpreting loader
@@ -28,7 +29,7 @@ async function startReading(scripts: string[]) {
 					loadingError.style.display = 'none';
 				}
 				if (div) {
-					const scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
+					scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
 					div.textContent = `Loading ${Math.round(actualPercent * 100)}% ${scriptsText}`;
 				}
 				if (progressBar) {
@@ -41,7 +42,8 @@ async function startReading(scripts: string[]) {
 
 			await loadScript(url);
 			if (progressBar) {
-				progressBar.style.width = `${1 * 100}%`;
+				progressBar.style.width = '100%';
+				div.textContent = `Loading 100% ${scriptsText}`;
 				await new Promise(resolve => requestAnimationFrame(resolve));
 			}
 		} catch (error) {
