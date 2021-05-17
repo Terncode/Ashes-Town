@@ -203,8 +203,8 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		const page = renderPage({ isPublic, production, base, loader, style, nonce, script, scriptES, socketOptions, noindex, local });
 
 		const preload = [
+			`<${script.src}>; rel=prefetch; as=script`,
 			`<${loader}>; rel=preload; as=script`,
-			`<${script.src}>; rel=preload; as=script`,
 			`<${style}>; rel=preload; as=style`,
 			`<${sprites1}>; rel=preload; as=fetch; crossorigin`,
 			`<${sprites2}>; rel=preload; as=fetch; crossorigin`,

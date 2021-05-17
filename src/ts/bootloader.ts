@@ -6,12 +6,8 @@ interface ScriptDescription {
 function loadScript(src: string) {
 	return new Promise<void>((resolve, reject) => {
 		const script = document.createElement('script');
-		script.addEventListener('load', () => {
-			resolve();
-		});
-		script.addEventListener('error', (error) => {
-			reject(error);
-		});
+		script.addEventListener('load', () => resolve());
+		script.addEventListener('error', reject);
 		script.type = 'application/javascript';
 		script.src = src;
 		script.async = true;
@@ -27,21 +23,30 @@ async function startReading(scripts: ScriptDescription[]) {
 	for (let i = 0; i < scripts.length; i++) {
 		try {
 			let scriptsText = '';
-			const url = await readScript(scripts[i], (percent) => {
-				if (percent === -1) return;
+			const url = await readScript(scripts[i], (percent, read) => {
+				scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
+				if (progressBarWarper) {
+					progressBarWarper.style.display = 'inherit';
+				}
+				if (percent === -1)  {
+					const mb = read * 1e-6;
+					if (div) {
+						div.textContent = `Loading ${mb.toFixed(2)}mb ${scriptsText}`;
+					}
+					if (progressBar) {
+						progressBar.style.width = `100%`;
+					}
+					return;
+				}
 				const actualPercent = percent * 0.99 / 1; // 0.01 is for javascript interpreting loader
 				if (loadingError) {
 					loadingError.style.display = 'none';
 				}
 				if (div) {
-					scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
 					div.textContent = `Loading ${Math.round(actualPercent * 100)}% ${scriptsText}`;
 				}
 				if (progressBar) {
 					progressBar.style.width = `${actualPercent  * 100}%`;
-				}
-				if (progressBarWarper) {
-					progressBarWarper.style.display = 'inherit';
 				}
 			});
 
@@ -52,6 +57,7 @@ async function startReading(scripts: ScriptDescription[]) {
 				await new Promise(resolve => requestAnimationFrame(resolve));
 			}
 		} catch (error) {
+			console.error(error);
 			if (loadingError) {
 				loadingError.style.display = '';
 				loadingError.classList.remove('loading-error');
@@ -66,8 +72,6 @@ async function startReading(scripts: ScriptDescription[]) {
 			if (div) {
 				div.style.display = 'none';
 			}
-			console.error(error);
-			legacyAppend(scripts[i].src);
 		}
 	}
 }
@@ -93,8 +97,12 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 	let read = 0;
 	await arrayReader(reader, arrays, (bytes) => {
 		read += bytes;
-		const percent = read / contentLength;
-		progress(percent, read, contentLength);
+		if (!contentLength) {
+			progress(-1, read, -1);
+		} else {
+			const percent = read / contentLength;
+			progress(percent, read, contentLength);
+		}
 	});
 
 	const blob = new Blob(arrays, {	type: 'application/javascript' });
