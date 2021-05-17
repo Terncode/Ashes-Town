@@ -75,7 +75,7 @@ export function createClientAndPony(
 	const { account, character } = client.tokenData as TokenData;
 	const origin = client.originalRequest && getOriginFromHTTP(client.originalRequest);
 	const reporter = createReporter(server, account._id, character._id, origin);
-	const state = getAndFixCharacterState(server, character, client.accountId, world);
+	const state = getAndFixCharacterState(server, character, account, world);
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);

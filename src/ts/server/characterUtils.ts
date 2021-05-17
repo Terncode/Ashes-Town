@@ -56,10 +56,10 @@ export async function updateCharacterState(characterId: string, serverId: string
 export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
 	const byAccountAndCharacterId = (c: IClient) => c.accountId === accountId && c.characterId === characterId;
 
-	const online = world.clients.find(byAccountAndCharacterId);
-	if (online) {
-		return online.characterState;
-	}
+	// const online = world.clients.find(byAccountAndCharacterId);
+	// if (online) {
+	// 	return online.characterState;
+	// }
 	const offlines =  world.offlineClients.filter(byAccountAndCharacterId);
 	if (offlines.length) {
 		return last(offlines)!.characterState;
@@ -69,10 +69,10 @@ export function getLastState(characterId: string, accountId: string, world: Worl
 }
 
 export function getAndFixCharacterState(
-	server: ServerConfig, character: ICharacter, accountId: string, world: World
+	server: ServerConfig, character: ICharacter, account: IAccount, world: World
 ): CharacterState {
 	const map = world.getStable2Map();
-	const savedState = getLastState(character._id.toString(), accountId, world) || getCharacterState(character, server.id, map);
+	const savedState = getLastState(character._id.toString(), account._id.toString(), world) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
 	if (hasFlag(character.flags, CharacterFlags.RespawnAtSpawn)) {
