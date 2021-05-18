@@ -46,7 +46,7 @@ async function startReading(scripts: ScriptDescription[]) {
 					div.textContent = `Loading ${Math.round(actualPercent * 100)}% ${scriptsText}`;
 				}
 				if (progressBar) {
-					progressBar.style.width = `${actualPercent  * 100}%`;
+					progressBar.style.width = `${actualPercent * 100}%`;
 				}
 			});
 
@@ -100,7 +100,10 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 		if (!contentLength) {
 			progress(-1, read, -1);
 		} else {
-			const percent = read / contentLength;
+			let percent = read / contentLength;
+			if (percent > 1) {
+				percent = 1;
+			}
 			progress(percent, read, contentLength);
 		}
 	});
@@ -109,28 +112,14 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 	return URL.createObjectURL(blob);
 }
 
-function useLegacyLoading(scripts: ScriptDescription[]) {
-	for (const script of scripts) {
-		legacyAppend(script.src);
-	}
-}
-
-function legacyAppend(script: string) {
-	const htmlScript = document.createElement('script');
-	htmlScript.type = 'application/script';
-	htmlScript.src = script;
-	document.body.append(htmlScript);
-}
-
-function bootloader(scripts: ScriptDescription[]) {
+function load() {
+	const scriptsData = document.getElementById('bootloader-data');
+	if (!scriptsData) return console.error('Unable load!');
+	const scripts = JSON.parse(scriptsData.innerHTML) as ScriptDescription[];
 	if (typeof ReadableStream === 'undefined') {
-		useLegacyLoading(scripts);
+		scripts.forEach(s => loadScript(s.src));
 	} else {
 		startReading(scripts);
 	}
-	// clear global variable because it is not needed anymore after loading's been done
-	(window as any).bootloader = undefined;
 }
-
-// has to be global in order for other scripts to have access to this function
-(window as any).bootloader = bootloader;
+load();

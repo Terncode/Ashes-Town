@@ -74,6 +74,7 @@ html(lang="en")
 
 		if socketOptions
 			script#socket-options(type="text/plain")!=socketOptions
+	
+		script#bootloader-data(type="application/json")!=JSON.stringify(script)
 
 		script(src=loader)
-		script(type="application/javascript" nonce=nonce)!=script

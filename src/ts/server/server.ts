@@ -59,7 +59,7 @@ import { InternalAdminApi } from './api/internal-admin';
 import { AdminService } from './services/adminService';
 import { createEndPoints } from './api/admin';
 import { World } from './world';
-import { randomBytes } from 'crypto';
+
 function getServiceWorker() {
 	try {
 		return fs.readFileSync(pathTo('build', 'sw.min.js'));
@@ -295,9 +295,8 @@ if (args.admin) {
 }
 
 if (args.tools) {
-	const nonce = randomBytes(16).toString('base64');
 	const toolsPage = index.user(
-		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false, nonce);
+		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false);
 
 	app.get('/tools', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
 	app.get('/tools/*', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
@@ -308,10 +307,9 @@ if (args.tools) {
 
 if (args.login) {
 	const socketOptions = createClientOptions(ServerActions, ClientActions, socketOptionsBase);
-	const nonce = randomBytes(16).toString('base64');
 
 	const userPage = index.user(
-		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production, nonce);
+		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
 	const unofficialApp = fs.readFileSync(pathTo('public', 'unofficialApp.html'), 'utf8');
 	const unofficialApps: string[] = [
@@ -329,15 +327,14 @@ if (args.login) {
 	// const workbox = 'https://storage.googleapis.com/workbox-cdn';
 	// const rollbarScripts =
 	// rollbar ? 'https://d37gvrvc0wt4s1.cloudfront.net https://cdnjs.cloudflare.com/ajax/libs/rollbar.js/' : '';
-	const getCSP = () => {
-		return `object-src 'none';`
+	const cps = `object-src 'none';`
 			+ `frame-src 'self';`
 			+ `frame-ancestors 'self';`
 			+ `worker-src ${config.host}sw.js;`
-			+ `script-src 'unsafe-eval' 'nonce-${nonce}' blob: ${script} ${scriptES} ${analytics} ${loader};`
+			+ `script-src 'unsafe-eval' blob: ${script} ${scriptES} ${analytics} ${loader};`
 			// + `report-uri /api2/csp`
 			;
-	};
+
 	const linkPreloads: string[] = [
 		...userPage.preload,
 	];
@@ -374,7 +371,7 @@ if (args.login) {
 			}
 
 			if (production && !args.local) {
-				res.setHeader('Content-Security-Policy', getCSP());
+				res.setHeader('Content-Security-Policy', cps);
 				res.setHeader('Link', linkPreloads);
 			}
 

@@ -30,7 +30,6 @@ interface PageOptions {
 	base: string;
 	assets?: string;
 	loader: string;
-	nonce?: string;
 	style: string;
 	script: ScriptDescription;
 	scriptES: string;
@@ -119,7 +118,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	function renderPage(
-		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local, nonce }: PageOptions
+		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local }: PageOptions
 	) {
 		const scripts: ScriptDescription[] = [];
 		if (DEVELOPMENT) {
@@ -132,7 +131,6 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			scripts.push(script);
 		}
 
-		const scriptLoader = `bootloader(${JSON.stringify(scripts)})`; // src\ts\bootloader.ts
 		return template({
 			doctype: 'html',
 			host: config.host,
@@ -153,8 +151,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			socketOptions: encodeSocketOptions(socketOptions),
 			inlineStyle,
 			style,
-			script: scriptLoader,
-			nonce,
+			script: scripts,
 			loader,
 			scriptES,
 			oauthProviders,
@@ -188,7 +185,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 	function user(
 		production: boolean, base: string, styleName: string, scriptName: string, scriptESName: string,
-		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean, nonce: string,
+		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean
 	) {
 		const style = `/${getRevStyleURL(styleName)}`;
 		const script = {
@@ -200,7 +197,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		const sprites1 = DEVELOPMENT ? `/assets/images/pony.png` : `/${getRevImageURL('pony.png')}`;
 		const sprites2 = DEVELOPMENT ? `/assets/images/pony2.png` : `/${getRevImageURL('pony2.png')}`;
 
-		const page = renderPage({ isPublic, production, base, loader, style, nonce, script, scriptES, socketOptions, noindex, local });
+		const page = renderPage({ isPublic, production, base, loader, style, script, scriptES, socketOptions, noindex, local });
 
 		const preload = [
 			`<${script.src}>; rel=prefetch; as=script`,
