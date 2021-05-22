@@ -644,16 +644,21 @@ export class Inventory implements OnInit, OnDestroy {
 				left: `${react.right + width}px`,
 			};
 		} else {
-			let top = '90px';
+			const right = '5px';
 			if (this.fullInventory) {
 				const b = this.fullInventory.nativeElement.getBoundingClientRect();
-				top = `${b.top - 90}px`;
+				return {
+					right,
+					bottom: `${b.height + 50}px`,
+				};
+			} else {
+				return {
+					right: '5px',
+					bottom: '95px',
+				};
+
 			}
 
-			return {
-				right: `5px`,
-				top,
-			};
 		}
 	}
 	get canDrop() {
