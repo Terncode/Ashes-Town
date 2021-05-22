@@ -916,6 +916,10 @@ export class World {
 		removeItem(this.joinQueue, client);
 		removeItem(this.clients, client);
 		this.clientsByAccount.delete(client.accountId);
+		const existing = this.offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
+		if (existing) {
+			removeItem(this.offlineClients, existing);
+		}
 		this.offlineClients.push(client);
 
 		const index = this.mapSwitchQueue.findIndex(x => x.client === client);
