@@ -956,7 +956,14 @@ export class ServerActions implements IServerActions, SocketServer {
 						toAdd.forEach(e => this.world.addEntity(e, this.map));
 						added.push({ name, entities: toAdd });
 					} else {
-						saySystem(this.client, 'Invalid entity');
+						const type = entities.getEntityType(action.entity);
+						if (type === 0) {
+							saySystem(this.client, 'Invalid entity');
+						} else {
+							const entity = createAnEntity(type, 0, action.x, action.y, emptyOptions, mockPaletteManager, this.world);
+							this.world.addEntity(entity, this.map);
+							added.push({ name: entity.name!, entities: [entity] });
+						}
 					}
 					break;
 				case 'clone':
