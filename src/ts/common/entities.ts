@@ -7630,6 +7630,10 @@ export const erTech5 = doodad(n('erTech5'), sprites.stable2_stableTech5, 40, 38,
 export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
 mixCover(-1, -72, 0, 0),
 mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+
+export const stableInWallNoCover = doodad(n('stableInWallNoCover'), sprites.stable2_inwall, 1, 72, 0,
+mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY));
 
 export const stableInWallConcrete = doodad(n('stableInWallConcrete'), sprites.stable2_inwallConcrete, 1, 72, 0,
