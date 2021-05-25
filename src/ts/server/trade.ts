@@ -59,27 +59,27 @@ function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[
 
 const notExisting = definedLocalization.define({
 	default: 'Trader no longer exist',
-	//ru : ''
+	ru : 'Торговца более не существует'
 });
 const tooFarAway = definedLocalization.define({
 	default: 'You are too far away from trader',
-	//ru : ''
+	ru : 'Вы находитесь слишком далеко от торговца'
 });
 const tradeDoesNotExist = definedLocalization.define({
 	default: 'Trade does not exist anymore',
-	//ru : ''
+	ru : 'Список товаров был обновлён'
 });
 const itemCannotBeSold = definedLocalization.define({
 	default: 'You cannot sell this item',
-	//ru : ''
+	ru : 'Вы не можете продать данный предмет'
 });
 const itemCannotBeBought = definedLocalization.define({
 	default: 'You cannot buy this item',
-	//ru : ''
+	ru : 'Вы не можете купить данный предмет'
 });
 const notEnoughCaps = definedLocalization.define({
 	default: 'You don\'t have enough caps',
-	//ru : ''
+	ru : 'У вас недостаточно крышек'
 });
 // const doesNotHaveItem = definedLocalization.define({
 // 	default: 'You don\'t have this item',
