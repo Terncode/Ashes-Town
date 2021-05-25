@@ -2334,6 +2334,14 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 //	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
 //	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
 
+add(entities.radiosetFull(55, 18));
+add(entities.radiosetNoClicker(56, 18));
+add(entities.radiosetMic(57, 18));
+add(entities.radiosetNoSpeaker(58, 18));
+add(entities.radiosetRadio(59, 18));
+add(entities.radiosetMicOnly(60, 18));
+add(entities.radio2(61, 18));
+
 	return map;
 }
 
