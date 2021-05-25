@@ -2437,26 +2437,26 @@ export const cloverPatch7 = decal(n('clovers-7'), sprites.clover_patch7);
 
 
 //
-const capFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5 ];
-const capMedkitFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7 ];
+const capFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5 ];
+const capMedkitFrames = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7 ];
 
 export const cap = registerMix(n('cap'), mixFlags(EntityFlags.StaticY), mixInteract(-7, -3, 15, 15, 1.5),
-	mixAnimation(sprites.cap_cap, 18, 4, 0, {
+	mixAnimation(sprites.cap_cap, 16, 4, 0, {
 		animations: [capFrames],
 		lightSprite: sprites.cap_light
-	}), mixLight(0xb482bc40, 0, -5, 36, 36));
+	}));
 
 export const capPurse = registerMix(n('capPurse'), mixFlags(EntityFlags.StaticY), mixInteract(-10, -2, 21, 17, 1.5),
-	mixAnimation(sprites.cap_purse, 18, 10, 0, {
+	mixAnimation(sprites.cap_purse, 16, 10, 0, {
 		animations: [capFrames],
 		lightSprite: sprites.cappurse_light
-	}), mixLight(0xb482bc80, 0, -5, 50, 36));
+	}));
 
 export const capMedkit = registerMix(n('capMedkit'), mixFlags(EntityFlags.StaticY), mixInteract(-12, -5, 25, 18, 1.5),
-	mixAnimation(sprites.cap_medkit, 18, 11, 4, {
+	mixAnimation(sprites.cap_medkit, 16, 11, 4, {
 		animations: [capMedkitFrames],
 		lightSprite: sprites.capmedkit_light
-	}), mixLight(0xb482bc00, -2, -4, 76, 56));
+	}));
 
 export const capPick = doodad(n('cap-pick'), sprites.cap_mouth, 5, 0, 0,
 	mixPickable(29, 39));
@@ -4130,6 +4130,41 @@ export const radio1Tall = doodad(n('radio1Tall'), sprites.misc2_radio1, 8, 34, 0
 export const radio1Tall2 = doodad(n('radio1Tall2'), sprites.misc2_radio1, 8, 53, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
 export const radio1Tall3 = doodad(n('radio1Tall3'), sprites.misc2_radio1, 8, 80, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
 
+const radioFrames = [0, 1, 2, 1];
+export const radiosetMicOnly = doodad(n('radiosetMicOnly'), sprites.misc7_radiosetMicOnly, 2, 11, 0);
+
+export const radiosetFull = registerMix(n('radiosetFull'), mixColliderRect(-15, -2, 29, 8),
+	mixAnimation(sprites.radioset_radiosetFull, 4, 14, 8, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetFull_light
+	}));
+export const radiosetMic = registerMix(n('radiosetMic'), mixColliderRect(-10, -2, 19, 8),
+	mixAnimation(sprites.radioset_radiosetMic, 4, 9, 8, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetMic_light
+	}));
+export const radiosetNoClicker = registerMix(n('radiosetNoClicker'), mixColliderRect(-15, -2, 29, 8),
+	mixAnimation(sprites.radioset_radiosetNoClicker, 4, 14, 8, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetNoClicker_light
+	}));
+export const radiosetNoSpeaker = registerMix(n('radiosetNoSpeaker'), mixColliderRect(-10, -2, 19, 8),
+	mixAnimation(sprites.radioset_radiosetNoSpeaker, 4, 9, 8, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetNoSpeaker_light
+	}));
+export const radiosetRadio = registerMix(n('radiosetRadio'), mixColliderRect(-9, -2, 19, 8),
+	mixAnimation(sprites.radioset_radiosetRadio, 4, 8, 8, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetRadio_light
+}));
+
+export const radio2 = registerMix(n('radio2'), mixColliderRect(-11, -5, 23, 10),
+	mixAnimation(sprites.radioset_radio, 4, 9, 23, {
+		animations: [radioFrames],
+		lightSprite: sprites.radio2_light
+	}));
+
 export const nightstand1 = doodad(n('nightstand1'), sprites.nightstand1, 11, 22, 0, mixColliderRect(-14, -4, 29, 11), mixFlags(EntityFlags.StaticY));
 export const nightstand1side = doodad(n('nightstand1side'), sprites.nightstand1side, 11, 22, 0, mixColliderRect(-14, -4, 29, 11), mixFlags(EntityFlags.StaticY));
 export const nightstand2 = doodad(n('nightstand2'), sprites.nightstand2, 19, 18, 0,
@@ -5567,7 +5602,6 @@ export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'), sprites.bu
 export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDrawShadow(sprites.building_saloon_shadowday, 0, 86), mixOrder(5));
 export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadownight, 0, 86), mixOrder(5));
 
-
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 //export const salooncabinet1A = doodad(n('salooncabinet1A'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-31, -8, 63, 12), mixOrder(1));
@@ -6197,6 +6231,8 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Nightstand (🪛)', types: [nightstand1.type] },
 //	{ name: 'Nightstand (2)', types: [nightstand2.type] },
 	{ name: 'Radio', types: [radio1.type] },
+	{ name: 'Radio (HAM, 🪛)', types: [radiosetFull.type] },
+	{ name: 'Radio (big)', types: [radio2.type]},
 	{ name: 'Ammo crate (🪛)', types: [ammobox1green.type] },
 	{ name: 'Ammo box (🪛)', types: [ammobox2.type] },
 	{ name: 'Safe (🪛)', types: [safe1.type] },
@@ -6687,6 +6723,16 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [medkitWall2.type]},
 			{ randoms: [medkitGround1.type]},
 			{ randoms: [medkitGround2.type]},
+		]
+	},
+	{
+		variants: [
+			{ randoms: [radiosetFull.type]},
+			{ randoms: [radiosetMic.type]},
+			{ randoms: [radiosetNoClicker.type]},
+			{ randoms: [radiosetNoSpeaker.type]},
+			{ randoms: [radiosetRadio.type]},
+			{ randoms: [radiosetMicOnly.type]},
 		]
 	},
 ];
@@ -7575,9 +7621,21 @@ export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 7
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
 export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
 
-export const erTech1 = doodad(n('erTech1'), sprites.misc7_stableTech1, 0, 68, 0);
-export const erTech2 = doodad(n('erTech2'), sprites.misc7_stableTech2, 0, 68, 0);
-export const erTech3 = doodad(n('erTech3'), sprites.misc7_stableTech3, 0, 68, 0);
+export const erTech1 = doodad(n('erTech1'), sprites.stable2_stableTech1, 0, 68, 0, mixColliderRect(-6, -42, 40, 48));
+export const erTech2 = doodad(n('erTech2'), sprites.stable2_stableTech2, 0, 68, 0, mixColliderRect(-6, -42, 36, 48));
+export const erTech3 = doodad(n('erTech3'), sprites.stable2_stableTech3, 0, 68, 0, mixColliderRect(-6, -42, 36, 48));
+export const erTech4 = doodad(n('erTech4'), sprites.stable2_stableTech4, 0, 63, 0, mixColliderRect(-6, -42, 40, 48));
+export const erTech5 = doodad(n('erTech5'), sprites.stable2_stableTech5, 40, 38, 0, mixColliderRect(-46, -28, 92, 32));
+
+export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
+mixCover(-1, -72, 0, 0),
+mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY));
+
+export const stableInWallConcrete = doodad(n('stableInWallConcrete'), sprites.stable2_inwallConcrete, 1, 72, 0,
+mixCover(-1, -72, 0, 0),
+mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
