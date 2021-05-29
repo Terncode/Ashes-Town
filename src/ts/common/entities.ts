@@ -7633,13 +7633,14 @@ mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableInWallNoCover = doodad(n('stableInWallNoCover'), sprites.stable2_inwall, 1, 72, 0,
-mixColliderRounded(-1, 0, 32, 0, 0, true),
-mixFlags(EntityFlags.StaticY));
+mixColliderRounded(-1, 0, 32, 0, 0, true), mixFlags(EntityFlags.StaticY));
 
 export const stableInWallConcrete = doodad(n('stableInWallConcrete'), sprites.stable2_inwallConcrete, 1, 72, 0,
 mixCover(-1, -72, 0, 0),
 mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+
+export const ihatecornsyrup = doodad(n('ihatecornsyrup'), sprites.epic, 24, 36, 0, mixColliderRect(-32, -4, 68, 15), mixInteract(-21, -29, 45, 35, 10), mixLight(0xffffffff, 0, 0, 200, 150));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
