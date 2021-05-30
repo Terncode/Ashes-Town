@@ -41,6 +41,7 @@ export class ClientActions implements SocketClient {
 	connected() {
 		resetGameFields(this.game);
 		this.game.map = createWorldMap();
+		this.game.inventory = { items: [] };
 		this.game.player = undefined;
 		this.game.joined();
 		this.apply(() => this.gameService.joined());
