@@ -141,7 +141,8 @@ export function createJailMap(world: World): ServerMap {
 
 	add(entities.benchMetal(4.563, 20.167));
 	add(entities.benchMetal2(6.4375, 20.25));
-	add(entities.locker1metal(9, 15.208));
+
+	add(entities.jailHoleBig(5.9375, 13.125));
 
 	add(entities.stellar1metal(27.094, 13.75));
 	add(entities.bucketwater(26.031, 13.667));

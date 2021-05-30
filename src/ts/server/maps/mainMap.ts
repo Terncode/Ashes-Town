@@ -2060,6 +2060,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(17.0625, 12.625));
 	antennae(25.75, 13.75, true, false, world, map);
 	add(entities.bench1(25.5, 21.125));
+	add(entities.radiosetRadioTall(21.5625, 14.5));
 
 	createGunsTrader(add);
 
@@ -2520,28 +2521,29 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(20, 70, 4);
 
 	tent2blue(135.25, 55, world, map);
-	add(entities.bedrollopen (134.625, 52.125));
-	add(entities.benchtableTaburet  (136.5625, 55.75));
-	add(entities.whiskey1 (136.75, 56.84));
+	add(entities.bedrollopen(134.625, 52.125));
+	add(entities.benchtableTaburet(136.5625, 55.75));
+	add(entities.whiskey1(136.75, 56.84));
 	tent2green(131, 92.125, world, map);
-	add(entities.bedrollopen (130.34375, 89.5));
-	add(entities.bedroll (132.28125, 90.125));
-	add(entities.bottle1 (129.65625, 89.5));
-	add(entities.bottle2 (130, 89.25));
-	add(entities.bottle2 (129.875, 91.25));
+	add(entities.bedrollopen(130.34375, 89.5));
+	add(entities.bedroll(132.28125, 90.125));
+	add(entities.bottle1(129.65625, 89.5));
+	add(entities.bottle2(130, 89.25));
+	add(entities.bottle2(129.875, 91.25));
+	add(entities.radio2(131.90625, 89.5));
 	tent2brown(124.1875, 88, world, map);
-	add(entities.bedrollopen (123.5625, 84.875));
-	add(entities.bedrollopen (123.5625, 86.375));
-	add(entities.ammobox2 (125.65625, 85.625));
-	add(entities.ammobox3 (125.375, 85.25));
+	add(entities.bedrollopen(123.5625, 84.875));
+	add(entities.bedrollopen(123.5625, 86.375));
+	add(entities.ammobox2(125.65625, 85.625));
+	add(entities.ammobox3(125.375, 85.25));
 	tent2brown(17.625 + 60.875, 6 + 90.375, world, map);
-	add(entities.benchSeat (17.0625 + 60.875, 3.625 + 90.375));
-	add(entities.benchSeat (17.0625 + 60.875, 4.375 + 90.375));
-	add(entities.ammobox1brown (18.71875 + 60.875, 3.5 + 90.375));
-	add(entities.ammobox1556white (18.71875 + 60.875, 3.5 + 90.375));
-	add(entities.ammobox2 (17.3125 + 60.875, 3.375 + 90.375));
-	add(entities.ammobox2 (19.15625 + 60.875, 3.75 + 90.375));
-	add(entities.ammobox3 (17.625 + 60.875, 3.125 + 90.375));
+	add(entities.benchSeat(17.0625 + 60.875, 3.625 + 90.375));
+	add(entities.benchSeat(17.0625 + 60.875, 4.375 + 90.375));
+	add(entities.ammobox1brown(18.71875 + 60.875, 3.5 + 90.375));
+	add(entities.ammobox1556white(18.71875 + 60.875, 3.5 + 90.375));
+	add(entities.ammobox2(17.3125 + 60.875, 3.375 + 90.375));
+	add(entities.ammobox2(19.15625 + 60.875, 3.75 + 90.375));
+	add(entities.ammobox3(17.625 + 60.875, 3.125 + 90.375));
 	//aaaaaaaaaaaa add(entities.assaultRifle (18.8125 + 60.875, 3.625 + 90.375));
 	//aaaaaaaaaaaa add(entities.sheptat (16.125 + 60.875, 3.25 + 90.375));
 
@@ -4963,14 +4965,17 @@ export function createMainMap(world: World): ServerMap {
 
 	antennae(113.25, 78.125, false, false, world, map);
 	antennae(115.25, 78.125, false, true, world, map);
+	add(entities.radiosetNoSpeaker(114.625, 78.3));
+	add(entities.drapis1(115.03125, 78.25));
+	add(entities.table1metal(114.71875, 78.21));
 
 	antennae(3.125, 103.625, true, false, world, map);
 	add(entities.crateEnclave(2.5, 104.375));
 	add(entities.crateEnclaveTall(2.5, 104.375));
 	add(entities.crateEnclave(2.71875, 105.25));
-	add(entities.rock5(5.09375, 102));
-	add(entities.radio1Tall(5.1875, 102.209));
-	add(entities.ammobox2(4.8125, 106.5));
+	add(entities.table1metal(5.125, 101.625));
+	add(entities.ammobox2(5.59375, 103.09));
+	add(entities.terminal1down(5.09375, 101.67));
 
 	add(entities.cageBroken3(100.125, 43.5));
 	//add(entities.skull1left(100.09375, 43.875));
@@ -5338,6 +5343,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger3x2(81.25, 20));
 	add(entities.trigger3x2(93, 20));
 	add(entities.trigger3x2(90.75, 24.5));
+	add(entities.trigger2x1(137.75, 28));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

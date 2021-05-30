@@ -4158,6 +4158,11 @@ export const radiosetRadio = registerMix(n('radiosetRadio'), mixColliderRect(-9,
 		animations: [radioFrames],
 		lightSprite: sprites.radiosetRadio_light
 }));
+export const radiosetRadioTall = registerMix(n('radiosetRadioTall'), mixOrder(1),
+	mixAnimation(sprites.radioset_radiosetRadio, 4, 8, 26, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetRadio_light
+}));
 
 export const radio2 = registerMix(n('radio2'), mixColliderRect(-11, -5, 23, 10),
 	mixAnimation(sprites.radioset_radio, 4, 9, 23, {
@@ -6230,8 +6235,8 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Door (🪛)', types: [housedoor1.type] },
 	{ name: 'Nightstand (🪛)', types: [nightstand1.type] },
 //	{ name: 'Nightstand (2)', types: [nightstand2.type] },
-	{ name: 'Radio', types: [radio1.type] },
-	{ name: 'Radio (HAM, 🪛)', types: [radiosetFull.type] },
+	{ name: 'Radio (portable)', types: [radio1.type] },
+	{ name: 'Radio (set, 🪛)', types: [radiosetFull.type] },
 	{ name: 'Radio (big)', types: [radio2.type]},
 	{ name: 'Ammo crate (🪛)', types: [ammobox1green.type] },
 	{ name: 'Ammo box (🪛)', types: [ammobox2.type] },
@@ -7576,8 +7581,8 @@ mixColliders(
 ));
 export const jailHoleBig = doodad(n('jailHoleBig'), sprites.jail_hole, 0, 81, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough),
 mixColliders(
-	collider(0, -6, 16, 6),
-	collider(52, -6, 16, 6),
+	collider(0, -6, 48, 6),
+	collider(76, -6, 24, 6),
 ));
 
 

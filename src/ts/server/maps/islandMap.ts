@@ -459,7 +459,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock5(7.844, 23));
 	add(entities.waterRock5(12.813, 19.958));
 	add(entities.waterRock5(18.313, 53.333));
-	add(entities.waterRock6(37.063, 49));
+	add(entities.waterRock6(37.063, 49.25));
 	add(entities.waterRock6(13.219, 19.833));
 	add(entities.waterRock6(50.156, 29.292));
 	add(entities.waterRock6(41.0625, 32.917));
@@ -486,9 +486,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock10(48.313, 21.583));
 	add(entities.waterRock10(34.125, 51.833));
 	add(entities.waterRock10(14, 50.917));
-	add(entities.waterRock4(14, 51.042));
+	add(entities.waterRock4(13.875, 51.042));
 	add(entities.waterRock11(14.406, 51.292));
-	add(entities.waterRock11(27, 52.750));
+	add(entities.waterRock11(27.25, 52.75));
 	add(entities.waterRock11(36.781, 44.292));
 	add(entities.waterRock11(50.344, 28.875));
 	add(entities.waterRock11(20.594, 14.458));
