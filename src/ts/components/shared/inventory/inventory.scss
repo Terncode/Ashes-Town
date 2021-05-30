@@ -80,7 +80,7 @@ action-button.empty{
 
 .inv-icon { // src\ts\components\shared\action-button\action-button.scss
 	width: 30px;
-	height: 30px;
+	height: 29px;
 	border-radius: 4px;
 	margin: 4px;
 	font-size: 20px;
@@ -89,7 +89,7 @@ action-button.empty{
 	pointer-events: all;
 	justify-content: center;
 	align-items: center;
-	margin: 2px 0;
+	margin: 3px 5px 2px 0;
     padding: 0px 2px;
 
 	&:hover, &:focus:hover {
