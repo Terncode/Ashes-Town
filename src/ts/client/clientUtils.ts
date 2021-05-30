@@ -67,7 +67,7 @@ export function isValid2(c: number): boolean {
 		|| (c >= 0x10a0 && c <= 0x10c5) || (c === 0x10c7) || (c === 0x10cd) || (c >= 0x10d0 && c <= 0x10ff) // Georgian
 		|| (c >= 0x1100 && c <= 0x11ff) || (c >= 0x3130 && c <= 0x318f) || (c >= 0xac00 && c <= 0xd7af) // Hangul
 		|| (c >= 0x1400 && c <= 0x167f) // Unified Canadian Aboriginal Syllabics
-		|| (c >= 0x2010 && c <= 0x2027) || (c >= 0x2030 && c <= 0x205e)  // General Punctuation
+		|| (c >= 0x2010 && c <= 0x2027) || (c >= 0x2030 && c <= 0x205e)	// General Punctuation
 		|| (c >= 0x20a0 && c <= 0x20bf) // Currency Symbols
 		|| (c >= 0x2100 && c <= 0x214f) // Letterlike Symbols
 		|| (c >= 0x2150 && c <= 0x218b) // Number Forms
@@ -317,17 +317,90 @@ export function setIsIncognitoMode(value: boolean) {
 	isInIncognitoMode = value;
 }
 
+
+// https://gist.github.com/jherax/a81c8c132d09cc354a0e2cb911841ff1
 /* istanbul ignore next */
-function checkIncognitoMode(wnd: any) {
-	if (!wnd || !wnd.chrome)
-		return;
+function checkIncognitoMode(wnd: Window) {
+	const yes = () => isInIncognitoMode = true;
+	const not = () => isInIncognitoMode = false;
 
-	const fs = wnd.RequestFileSystem || wnd.webkitRequestFileSystem;
+	const detectChromeOpera = (): boolean => {
+		// https://developers.google.com/web/updates/2017/08/estimating-available-storage-space
+		const isChromeOpera = /(?=.*(opera|chrome)).*/i.test(wnd.navigator.userAgent);
+		if (isChromeOpera) {
+			const fallback = () => {
+				(wnd as any).webkitRequestFileSystem((wnd as any).TEMPORARY, 1, not, yes);
+			};
+			if (wnd.navigator.storage && wnd.navigator.storage.estimate) {
+				wnd.navigator.storage.estimate().then((obj) => {
+					const quota = obj.quota || 0;
+					quota < 120000000 ? yes() : fallback();
+				});
+			} else {
+				fallback();
+			}
+		}
+		return !!isChromeOpera;
+	};
+	const detectFirefox = (): boolean => {
+		const isMozillaFirefox = 'MozAppearance' in document.documentElement.style;
+		if (isMozillaFirefox) {
+			if (indexedDB == null) yes();
+			else {
+				const db = indexedDB.open('inPrivate');
+				db.onsuccess = not;
+				db.onerror = yes;
+			}
+		}
+		return isMozillaFirefox;
+	};
 
-	if (!fs)
-		return;
+	const detectSafari = (): boolean => {
+		const isSafari = wnd.navigator.userAgent.match(/Version\/([0-9\._]+).*Safari/);
+		if (isSafari) {
+			const testLocalStorage = () => {
+				try {
+					if (wnd.localStorage.length) not();
+					else {
+						wnd.localStorage.setItem('inPrivate', '0');
+						wnd.localStorage.removeItem('inPrivate');
+						not();
+					}
+				} catch (_) {
+					// Safari only enables cookie in private mode
+					// if cookie is disabled, then all client side storage is disabled
+					// if all client side storage is disabled, then there is no point
+					// in using private mode
+					wnd.navigator.cookieEnabled ? yes() : not();
+				}
+				return true;
+			};
 
-	fs(wnd.TEMPORARY, 100, () => { }, () => isInIncognitoMode = true);
+			const version = parseInt(isSafari[1], 10);
+			if (version < 11) return testLocalStorage();
+			try {
+				(wnd as any).openDatabase(null, null, null, null);
+				not();
+			} catch (_) {
+				yes();
+			}
+		}
+		return !!isSafari;
+	};
+
+	const detectEdgeIE10 = (): boolean => {
+		const isEdgeIE10 = !wnd.indexedDB && ((wnd as any).PointerEvent || (wnd as any).MSPointerEvent);
+		if (isEdgeIE10) yes();
+		return !!isEdgeIE10;
+	};
+
+	// when a browser is detected, it runs tests for that browser
+	// and skips pointless testing for other browsers.
+	if (detectChromeOpera()) return;
+	if (detectFirefox()) return;
+	if (detectSafari()) return;
+	if (detectEdgeIE10()) return;
+	return not();
 }
 
 let focused = true;
@@ -339,7 +412,11 @@ export function isFocused() {
 
 /* istanbul ignore next */
 if (typeof window !== 'undefined') {
-	checkIncognitoMode(window);
+	try {
+		checkIncognitoMode(window);
+	} catch (_) {
+		// Could throw an error
+	}
 	window.addEventListener('focus', () => focused = true);
 	window.addEventListener('blur', () => focused = false);
 }
