@@ -297,6 +297,11 @@ export const ARTISTS: Contributors[] = [
 				name: 'Winter#0174',
 				title: 'Kirin horn',
 			},
+			{
+				name: 'DefinitelyACow',
+				title: 'HAM radio set, big radio',
+				links: ['https://twitter.com/DefinitelyACow']
+			},
 		],
 	},
 ];
