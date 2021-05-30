@@ -177,6 +177,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				logger.error(`Unknown holdable item ID:${createItemMethod.id}`);
 			} else {
 				removeOneFromInventoryByPosition(client, inventoryItemPos);
+				removeExtraSlots(inventory, client.inventory.size());
 				client.inventory.save(inventory);
 				holdItem(client.pony, holdable[0]);
 			}
