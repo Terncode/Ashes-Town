@@ -4745,14 +4745,14 @@ export const ivstand1 = doodad(n('ivstand1'), sprites.misc1_ivstand1, 8, 56, 0, 
 export const ivstand2 = doodad(n('ivstand2'), sprites.misc1_ivstand2, 8, 56, 0, mixColliderRounded(-5, 0, 11, 5, 3, false));
 export const ivstand2nocollider = doodad(n('ivstand2-nocollider'), sprites.misc1_ivstand2, 8, 56, 0);
 
-export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapons1, 33, 66, 0,
+export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapons1, 33, 65, 0,
 	mixFlags(EntityFlags.StaticY),
 	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
 	mixOrder(1));
 
 
-export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 33, 66, 0,
+export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 33, 65, 0,
 	mixFlags(EntityFlags.StaticY),
 	mixInteract(-33, -66, 66, 50, 0),
 	base => base.interactRange = 2,
@@ -7534,7 +7534,7 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
-export const superlight = doodad( n('superlight'), sprites.holly, 0, 0, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
+export const superlight = doodad( n('superlight'), sprites.testlands_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
 
 export const sickle = collectable(n('sickle'), sprites.wepmel2_serp, 0, mixPickable(26, 45));
 // Robot NPC
@@ -7646,6 +7646,13 @@ mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const ihatecornsyrup = doodad(n('ihatecornsyrup'), sprites.epic, 24, 36, 0, mixColliderRect(-32, -4, 68, 15), mixInteract(-21, -29, 45, 35, 10), mixLight(0xffffffff, 0, 0, 200, 150));
+
+export const testBoard = doodad(n('testBoard'), sprites.testing6_board, -4, 132, 0);
+export const testSmol = doodad(n('testSmol'), sprites.table_3metal, 11, 26, 0);
+export const testSit = doodad(n('testSit'), sprites.testing6_sit, 11, 2, 0);
+export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generator, 48, 80, 0);
+export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
+export const testMainframe2 = doodad(n('testMainframe2'), sprites.testing6_mainframe2, 22, 60, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
