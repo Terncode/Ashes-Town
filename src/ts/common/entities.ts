@@ -4043,8 +4043,8 @@ export const stableDoor = registerMix(n('stableDoor'),
 	}),
 	mixFlags(EntityFlags.SeeThrough | EntityFlags.StaticY));
 
-export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 18, -1, 0, mixOrder(-1));
-export const stableDoorBottomTransp = doodad(n('stable-door-bottomTransp'), sprites.stable_door_bottom2, 18, -1, 0);
+export const stableDoorBottom = doodad(n('stable-door-bottom'), sprites.stable_door_bottom, 19, -10, 0, mixOrder(-1));
+export const stableDoorBottomTransp = doodad(n('stable-door-bottomTransp'), sprites.stable_door_bottom2, 20, -8, 0);
 
 export const enum stableDoorAlarmAnimation {
 	sDoorAblank = 0,
@@ -7631,6 +7631,7 @@ export const erTech2 = doodad(n('erTech2'), sprites.stable2_stableTech2, 0, 68, 
 export const erTech3 = doodad(n('erTech3'), sprites.stable2_stableTech3, 0, 68, 0, mixColliderRect(-6, -42, 36, 48));
 export const erTech4 = doodad(n('erTech4'), sprites.stable2_stableTech4, 0, 63, 0, mixColliderRect(-6, -42, 40, 48));
 export const erTech5 = doodad(n('erTech5'), sprites.stable2_stableTech5, 40, 38, 0, mixColliderRect(-46, -28, 92, 32));
+export const erTech6 = doodad(n('erTech6'), sprites.stable2_stableTech6, 0, 63, 0, mixColliderRect(-6, -42, 40, 48));
 
 export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
 mixCover(-1, -72, 0, 0),

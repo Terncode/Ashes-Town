@@ -701,7 +701,7 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 	const DOOR_OPEN_TIME = 5; // also includes time of door being opened
 	const door = world.addEntity(entities.stableDoor(x, y), map);
 	const alarm = world.addEntity(entities.stableDoorAlarm(x, y), map);
-	const bottomTransp = world.addEntity(entities.stableDoorBottomTransp(x, y - 0.5), map);
+	const bottomTransp = world.addEntity(entities.stableDoorBottomTransp(x, y - 0.875), map);
 	let bottom: ServerEntity | undefined;
 	let collider: ServerEntity | undefined;
 	let terminal: ServerEntity | undefined;

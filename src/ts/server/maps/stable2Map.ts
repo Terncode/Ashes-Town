@@ -671,6 +671,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.radio1Tall(6.34375, 38.084));
 	add(entities.terminal1leftTall(6.15625, 38.125));
 	add(entities.retrochairleftA(5.1875, 38.084));
+	add(entities.flowerpot1(6.59375, 38.59));
 
 
 	//extinguishers
