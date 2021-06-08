@@ -83,7 +83,7 @@ const notEnoughCaps = definedLocalization.define({
 });
 // const doesNotHaveItem = definedLocalization.define({
 // 	default: 'You don\'t have this item',
-// 	//ru : ''
+// 	ru : 'У вас нет этого предмета'
 // });
 
 export function openClientTrade(client: IClient, trader: ActiveTrader) {

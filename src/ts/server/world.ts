@@ -79,7 +79,7 @@ const MAP_SOFT_LIMIT = 10000;
 
 const shrunkInventory = DefinedLocalization.define({
 	default: 'You have lost your supporter inventory slots, removing any item from them will shrink your inventory.',
-	//ru: ''
+	ru: 'Вы потеряли свои саппортерские слоты инвентаря, удаление предметов из дополнительных слотов приведёт к уменьшению вашего инвентаря.'
 });
 
 export class World {
