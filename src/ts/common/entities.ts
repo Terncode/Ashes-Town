@@ -1539,14 +1539,14 @@ export const benchSeatH = doodad(n('bench-seat-h'), sprites.bench_seath, 11, 0);
 export const benchBackH = doodad(n('bench-back-h'), sprites.bench_backh, 9, 84, 0, mixColliderRect(-15, -64, 30, 65));
 export const benchBackH2 = doodad(n('bench-back-h2'), sprites.bench_backh2, 6, 84, 0, mixColliderRect(-15, -64, 30, 65));
 
-export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixColliderRect(-18, 4, 37, 23));
-export const table2 = doodad(n('table-2'), sprites.table_2, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
+export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixColliderRect(-18, 4, 37, 24));
+export const table2 = doodad(n('table-2'), sprites.table_2, 24, 9, 0, mixColliderRect(-28, 4, 58, 48));
 export const table3 = doodad(n('table-3'), sprites.table_3, 24, 21, 0, mixColliderRect(-23, -14, 45, 14));
 
-export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 24, 9, 0, mixColliderRect(-27, 0, 57, 29));
-export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 10, 0, mixColliderRect(-27, 6, 98, 49));
-export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 0, 37, 52));
-export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 10, 0, mixColliderRect(-27, 0, 57, 100));
+export const table1wide = doodad(n('table1wide'), sprites.table_1wide, 24, 9, 0, mixColliderRect(-28, 4, 58, 24));
+export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 9, 0, mixColliderRect(-50, 4, 100, 48));
+export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 48));
+export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 9, 0, mixColliderRect(-28, 4, 58, 94));
 
 export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
 export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
@@ -5006,6 +5006,9 @@ export const collider1x1SEnofly = registerMix(n('collider1x1SEnofly'),
 export const collider1x1SWnofly = registerMix(n('collider1x1SWnofly'),
 	mixColliders( ...taperColliderSW(0, 0, 32, 24)));
 
+	export const collider1x1SEnofly2 = registerMix(n('collider1x1SEnofly2'),
+	mixColliders( ...taperColliderSE(0, 0, 32, 17)));
+
 export const collider1x1NE = registerMix(n('collider1x1NE'),
 	mixColliders( ...taperColliderNE(0, 0, 32, 24, false)));
 export const collider1x1NW = registerMix(n('collider1x1NW'),
@@ -7655,6 +7658,15 @@ export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generat
 export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
 export const testMainframe2 = doodad(n('testMainframe2'), sprites.testing6_mainframe2, 22, 60, 0);
 
+/*export const testFac1 = doodad(n('testFac1'), sprites.building_factory_building, 89, 136, 0, mixFlags(EntityFlags.SeeThrough));
+export const testFac2 = doodad(n('testFac2'), sprites.building_factory_fans, 80, 138, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const testFac3 = doodad(n('testFac3'), sprites.building_factory_stairsthing, 49, 17, 0);
+export const testFac4 = doodad(n('testFac4'), sprites.building_factory_stairs, 70, -4, 0);
+export const testFac5 = registerMix(n('testFac5'),
+	mixAnimation(sprites.red_fan_on, 3, 3, 125),
+	mixFlags(EntityFlags.StaticY), mixOrder(2), mixFlags(EntityFlags.SeeThrough));
+export const testFac6 = doodad(n('testFac6'), sprites.misc6_medkitGround1, 7, 145, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough));
+*/
 // =================================================================================
 // Leave this code always at the bottom of this file
 
