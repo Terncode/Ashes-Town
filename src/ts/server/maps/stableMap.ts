@@ -75,7 +75,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity} : isChristmas ? {...overmareDialogueFullChristmas, entity} : {...overmareDialogueFull, entity});
 			entity.serverUpdate = delta => {
 				dialogues.update(delta);
-			  };
+			};
 		};
 		addOvermare(33.5625, 29.67);
 		add(entities.npcOvermareTable(33.5625, 29.75));
@@ -214,8 +214,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallMiddleSideLeft(32, 45));
 	add(entities.stableWallHalfRight(40.5, 45));
 	add(entities.stableWallMiddleSideRight(41, 45));
-	
-
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
 
@@ -295,8 +293,6 @@ add(entities.stableWindowRight(36, 35));
 add(entities.neonStable1(30.5, 28));
 add(entities.neonStable1(36.5, 28));
 
-
-
 add(entities.locker2metal(29.5, 28.542));
 add(entities.locker1metal(30.125, 28.542));
 add(entities.cabinetoffice1tall(30.75, 28.125));
@@ -347,10 +343,10 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	], vendingMachineTradeItems);
 
 
-	placeInRow(18.5, 34, 4, 3, entities.stableWallTop, world, map);
-	placeInRow(16.5, 43, 5, 3, entities.stableWallTop, world, map);
-	placeInRow(31, 35, 4, 3, entities.stableWallTop, world, map);
-	placeInRow(30.5, 28, 3, 3, entities.stableWallTop, world, map);
+	placeInRow(18.5, 34, 4, 3, entities.stableWallTop, add);
+	placeInRow(16.5, 43, 5, 3, entities.stableWallTop, add);
+	placeInRow(31, 35, 4, 3, entities.stableWallTop, add);
+	placeInRow(30.5, 28, 3, 3, entities.stableWallTop, add);
 
 	add(entities.stableWallSingle(15.5, 43));
 	add(entities.stableWallSingle(16.5, 43));
@@ -360,12 +356,12 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	add(entities.stableWallSingle(20.5, 43));
 	add(entities.stableWall(22.5, 43));
 
-	placeInColumn(41, 31, 14, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(29, 28, 9, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(15, 36, 10, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(32, 48, 4, 3, entities.stableWallSide, world, map);
-	placeInColumn(38, 28, 3, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(17, 34, 2, 1, entities.stableWallSideShort, world, map);
+	placeInColumn(41, 31, 14, 1, entities.stableWallSideShort, add);
+	placeInColumn(29, 28, 9, 1, entities.stableWallSideShort, add);
+	placeInColumn(15, 36, 10, 1, entities.stableWallSideShort, add);
+	placeInColumn(32, 48, 4, 3, entities.stableWallSide, add);
+	placeInColumn(38, 28, 3, 1, entities.stableWallSideShort, add);
+	placeInColumn(17, 34, 2, 1, entities.stableWallSideShort, add);
 	add(entities.stableWallSideShort(21, 58));
 	add(entities.stableWallSideShort(32, 58));
 
@@ -414,27 +410,26 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	ctrls.push(new ctrl.UpdateController(map));
 
-	if(DEVELOPMENT) {
+	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
 	if (DEVELOPMENT) {
 		add(entities.stableWallSideNoCollider(32, 45));
 		add(entities.stableWallSideNoCollider(32, 47));
-		
+
 		add(entities.benchMetal(21.5, 43.125));
 		add(entities.benchMetal(21.5, 48.125));
 
 		add(entities.stableWallSide(21, 54.75));
 		add(entities.stableWallSide(21, 57));
 
-
 		add(entities.stableWallMiddleSideRight(21, 52.5));
 
 		add(entities.stableWallMiddleTop(16, 43));
-		placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, world, map);
+		placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, add);
 
 		add(entities.stableWallHalfLeft(16.5, 52.5));
-		add(entities.stableWallHalf(18.5, 52.5));	
+		add(entities.stableWallHalf(18.5, 52.5));
 		add(entities.stableWallHalfRight(20.5, 52.5));
 
 		add(entities.stableWallMiddleSideLeft(16, 52.5));
@@ -451,7 +446,7 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 		add(entities.retrochairleftA(19.0625, 49.5));
 
 		add(entities.erTech5(28.53125, 49.875));
-		
+
 		add(entities.stableWallTopShortRight(16.125, 52.5));
 		add(entities.stableWallTopShortLeft(20.5, 52.5));
 		add(entities.stableWallMiddleCenterTop(21.375, 49.875));
@@ -466,7 +461,6 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 		add(entities.cctvMoving(18.21875, 43));
 		add(entities.medkitWall1(18.46875, 43));
-		
 	}
 
 	return map;

@@ -350,34 +350,34 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTop3(38.1875, 80));
 	add(entities.sewersTop1(40.8125, 80));
 
-	placeInColumn(60, 9, 19, 1, entities.sewersSide, world, map);
-	placeInColumn(62.8125, 9, 19, 1, entities.sewersSide, world, map);
-	placeInColumn(33, 29, 17, 1, entities.sewersSide, world, map);
-	placeInColumn(22, 47, 20, 1, entities.sewersSide, world, map);
-	placeInColumn(37.8125, 64, 10, 1, entities.sewersSide, world, map);
-	placeInColumn(41, 71, 3, 1, entities.sewersSide, world, map);
-	placeInColumn(42, 82, 10, 1, entities.sewersSide, world, map);
-	placeInColumn(52.8125, 82, 10, 1, entities.sewersSide, world, map);
-	placeInColumn(37.8125, 82, 18, 1, entities.sewersSide, world, map);
-	placeInColumn(35, 68, 38, 1, entities.sewersSide, world, map);
+	placeInColumn(60, 9, 19, 1, entities.sewersSide, add);
+	placeInColumn(62.8125, 9, 19, 1, entities.sewersSide, add);
+	placeInColumn(33, 29, 17, 1, entities.sewersSide, add);
+	placeInColumn(22, 47, 20, 1, entities.sewersSide, add);
+	placeInColumn(37.8125, 64, 10, 1, entities.sewersSide, add);
+	placeInColumn(41, 71, 3, 1, entities.sewersSide, add);
+	placeInColumn(42, 82, 10, 1, entities.sewersSide, add);
+	placeInColumn(52.8125, 82, 10, 1, entities.sewersSide, add);
+	placeInColumn(37.8125, 82, 18, 1, entities.sewersSide, add);
+	placeInColumn(35, 68, 38, 1, entities.sewersSide, add);
 
-	placeInColumn(59, 93, 7, 1, entities.sewersSide, world, map);
-	placeInColumn(61.8125, 99, 7, 1, entities.sewersSide, world, map);
-	placeInColumn(72.8125, 89, 9, 1, entities.sewersSide, world, map);
-	placeInColumn(70, 82, 10, 1, entities.sewersSide, world, map);
+	placeInColumn(59, 93, 7, 1, entities.sewersSide, add);
+	placeInColumn(61.8125, 99, 7, 1, entities.sewersSide, add);
+	placeInColumn(72.8125, 89, 9, 1, entities.sewersSide, add);
+	placeInColumn(70, 82, 10, 1, entities.sewersSide, add);
 
-	placeInColumn(70, 58, 3, 1, entities.sewersSide, world, map);
-	placeInColumn(72.8125, 61, 21, 1, entities.sewersSide, world, map);
-	placeInColumn(70, 68, 6, 1, entities.sewersSide, world, map);
-	placeInColumn(95, 61, 21, 1, entities.sewersSide, world, map);
-	placeInColumn(97.8125, 43, 45, 1, entities.sewersSide, world, map);
+	placeInColumn(70, 58, 3, 1, entities.sewersSide, add);
+	placeInColumn(72.8125, 61, 21, 1, entities.sewersSide, add);
+	placeInColumn(70, 68, 6, 1, entities.sewersSide, add);
+	placeInColumn(95, 61, 21, 1, entities.sewersSide, add);
+	placeInColumn(97.8125, 43, 45, 1, entities.sewersSide, add);
 
 
-	placeInColumn(52.8125, 58, 3, 1, entities.sewersSide, world, map);
-	placeInColumn(58.8125, 54, 3, 1, entities.sewersSide, world, map);
-	placeInColumn(64, 54, 3, 1, entities.sewersSide, world, map);
+	placeInColumn(52.8125, 58, 3, 1, entities.sewersSide, add);
+	placeInColumn(58.8125, 54, 3, 1, entities.sewersSide, add);
+	placeInColumn(64, 54, 3, 1, entities.sewersSide, add);
 
-	placeInColumn(50, 64, 3, 1, entities.sewersSide, world, map);
+	placeInColumn(50, 64, 3, 1, entities.sewersSide, add);
 	add(entities.sewersSide(50, 63.5));
 	add(entities.sewersSide(36.8125, 41.5));
 	add(entities.sewersSide(60, 41.5));
@@ -1225,7 +1225,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	//wasd
 	//hvoid(67, 27.75, 3, false);
-	placeInColumn(66.8125, 29, 12, 1, entities.sewersSide, world, map);
+	placeInColumn(66.8125, 29, 12, 1, entities.sewersSide, add);
 	hvoid(67, 27.75, 13, false);
 /*
 	placeInColumn(66.8125, 29, 10, 1, entities.sewersSideNoCol, world, map);

@@ -768,7 +768,7 @@ const wallController = new WallController(world, map);
 	add(entities.chemlightGreen(58.75, 21));
 
 
-	farmhouse(53, 66, world, map);
+	farmhouse(53, 66, add);
 
 	add(entities.collider3x3nofly(49.5, 60.5));
 	add(entities.collider3x3nofly(52.5, 60.5));
@@ -820,16 +820,16 @@ const wallController = new WallController(world, map);
 	add(entities.ladderInteractible(93.78125, 50.67)).trigger = (_, client) => teleportTo(client, 94.59375, 49.5);
 
 
-	tent1greenlong(99, 55, world, map);
-	tent1bluelong(104, 55, world, map);
-	tent1brownlong(109, 55, world, map);
-	tent1greenshort(99, 61, world, map);
-	tent1blueshort(104, 61, world, map);
-	tent1brownshort(109, 61, world, map);
+	tent1greenlong(99, 55, add);
+	tent1bluelong(104, 55, add);
+	tent1brownlong(109, 55, add);
+	tent1greenshort(99, 61, add);
+	tent1blueshort(104, 61, add);
+	tent1brownshort(109, 61, add);
 
-	tent2green(99, 68, world, map);
-	tent2blue(104, 68, world, map);
-	tent2brown(109, 68, world, map);
+	tent2green(99, 68, add);
+	tent2blue(104, 68, add);
+	tent2brown(109, 68, add);
 
 	add(entities.woodenfencediagonal1 (46, 13));
 	add(entities.woodenfencediagonal2 (48, 13));
@@ -1542,7 +1542,7 @@ add(entities.terminalStableOnline(61, 39));
 
 	add(entities.kuler(115, 54));
 
-	tent1brownshort(19, 15, world, map);
+	tent1brownshort(19, 15, add);
 
 
 	const lamppostLeft = (x: number, y: number) => {
@@ -1667,15 +1667,15 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	cargo(61, 72, true, 1, false, 0, world, map);
-	cargo(61, 72, false, 1, true, 1, world, map);
-	cargo(67, 72, false, 2, false, 0, world, map);
-	cargo(67, 72, true, 2, true, 2, world, map);
-	cargo(73, 72, true, 3, false, 0, world, map);
-	cargo(73, 72, true, 3, true, 0, world, map);
+	cargo(61, 72, true, 1, false, 0, add);
+	cargo(61, 72, false, 1, true, 1, add);
+	cargo(67, 72, false, 2, false, 0, add);
+	cargo(67, 72, true, 2, true, 2, add);
+	cargo(73, 72, true, 3, false, 0, add);
+	cargo(73, 72, true, 3, true, 0, add);
 
-	cargoH(13, 65, false, false, world, map);
-	cargoH(13, 65, true, true, world, map);
+	cargoH(13, 65, false, false, add);
+	cargoH(13, 65, true, true, add);
 
 
 	add(entities.graffitiA1(13.5, 65));
@@ -1888,9 +1888,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	//town wwwwww
 	map.spawns.set('testarea2', rect(29, 126, 1, 1));
 
-	cargo(15, 106, false, 1, false,	2, world, map);
-	cargoH(14.9375, 102.875, true, false, world, map);
-	cargo(15, 106, true, 2, true, 2, world, map);
+	cargo(15, 106, false, 1, false,	2, add);
+	cargoH(14.9375, 102.875, true, false, add);
+	cargo(15, 106, true, 2, true, 2, add);
 	add(entities.sniperWeapon(17.1875 - 0.5625, 107.875 - 0.625));
 	add(entities.sniperTaburet(15.625 - 0.5625, 106.67 - 0.625));
 	add(entities.sniperAmmobox(15.4375 - 0.5625, 107.542 - 0.625));
@@ -1901,11 +1901,11 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.mm2broke1(32.625, 119.792));
 	//fence1a(33.78125, 119.5);
 
-	house3(46, 117, 1, false, true, true, world, map);
-	house4(48, 124, world, map);
-	house5(35, 130, world, map);
-	cargo(41, 120, true, 1, false, 0, world, map);
-	house6(41, 121.25, world, map);
+	house3(46, 117, 1, false, true, true, add);
+	house4(48, 124, add);
+	house5(35, 130, add);
+	cargo(41, 120, true, 1, false, 0, add);
+	house6(41, 121.25, add);
 
 	add(entities.mainmapHouse7base(13, 135));
 
@@ -1963,7 +1963,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.mmPillar1(39.96875, 127.25));
 	add(entities.mmPillar1(39.96875, 130.75));
 
-	cargo(29.65625, 140, true, 3, false, 0, world, map);
+	cargo(29.65625, 140, true, 3, false, 0, add);
 	add(entities.tower2roofShadowless(29.34375, 140.5));
 
 
@@ -2059,12 +2059,12 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.chems (39, 70));
 
 	//caveeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-	caveElevator(43, 80, true, world, map);
-	caveElevator(48, 80, false, world, map);
+	caveElevator(43, 80, true, world, add);
+	caveElevator(48, 80, false, world, add);
 
-	antennae(73, 21, false, false, world, map);
-	antennae(75, 21, true, false, world, map);
-	antennae(77, 21, false, true, world, map);
+	antennae(73, 21, false, false, add);
+	antennae(75, 21, true, false, add);
+	antennae(77, 21, false, true, add);
 
 	add(entities.target1(125, 48));
 	add(entities.target2(126, 48));

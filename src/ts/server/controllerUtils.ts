@@ -304,5 +304,5 @@ export function createWhiteFence(world: World, map: ServerMap) {
 			entities.woodenfencegap,
 		], [
 			entities.woodenfence1,
-		]);
-	}
+	]);
+}

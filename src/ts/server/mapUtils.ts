@@ -26,6 +26,7 @@ import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 
+export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
 	featureFlags: {},
 	addEntity(entity: ServerEntity, map: ServerMap) {

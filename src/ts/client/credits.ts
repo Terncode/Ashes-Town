@@ -118,12 +118,12 @@ export const GAMESTAFF: GameStaff[] = [
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
-	{ name: 'Shyclone' }, 
+	{ name: 'Shyclone' },
 	{ name: 'Starfire', links: [`https://twitter.com/Vavalonian_Jeep`] },
 	{ name: 'DuskieMoo' },
 	{ name: 'Mellia' },
 	{ name: 'nertle' },
-	{ name: 'Polterghost' }, 
+	{ name: 'Polterghost' },
 ];
 
 export const OGCONTRIBUTORS: OGContributors[] = [

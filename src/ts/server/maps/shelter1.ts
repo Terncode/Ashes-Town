@@ -87,28 +87,28 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.collider1x1nofly(3.84375, 8.25));
 
-	placeInRow(3, 4, 18, 1, entities.shelterWallTop, world, map);
-	placeInRow(3, 4, 18, 1, entities.shelterWallSingle, world, map);
+	placeInRow(3, 4, 18, 1, entities.shelterWallTop, add);
+	placeInRow(3, 4, 18, 1, entities.shelterWallSingle, add);
 
 	add(entities.shelterWallHalfLeft(3, 14));
-	placeInRow(4, 14, 16, 1, entities.shelterWallHalf, world, map);
+	placeInRow(4, 14, 16, 1, entities.shelterWallHalf, add);
 	add(entities.shelterWallHalfRight(20, 14));
 
-	placeInRow(3, 9, 8, 1, entities.shelterWallSingleCover, world, map);
+	placeInRow(3, 9, 8, 1, entities.shelterWallSingleCover, add);
 
 	add(entities.shelterWallCornerLeft(11, 10));
 	add(entities.shelterWallSideRight(3, 10));
 	add(entities.shelterWallSideLeft(21, 10));
 
-	placeInRow(3, 9, 8, 1, entities.shelterWallTop, world, map);
+	placeInRow(3, 9, 8, 1, entities.shelterWallTop, add);
 
-	placeInRow(14, 9, 7, 1, entities.shelterWallSingleCover, world, map);
-	placeInRow(14, 9, 7, 1, entities.shelterWallTop, world, map);
+	placeInRow(14, 9, 7, 1, entities.shelterWallSingleCover, add);
+	placeInRow(14, 9, 7, 1, entities.shelterWallTop, add);
 
-	placeInColumn(5.90625, 11, 2, 1, entities.shelterWallSide, world, map);
-	placeInColumn(11, 11, 2, 1, entities.shelterWallSide, world, map);
+	placeInColumn(5.90625, 11, 2, 1, entities.shelterWallSide, add);
+	placeInColumn(11, 11, 2, 1, entities.shelterWallSide, add);
 
-	placeInColumn(17.90625, 11, 2, 1, entities.shelterWallSide, world, map);
+	placeInColumn(17.90625, 11, 2, 1, entities.shelterWallSide, add);
 
 	add(entities.shelterWallSideBehind(5.90625, 12));
 	add(entities.shelterWallSideBehind(11, 12));
@@ -125,8 +125,8 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.shelterWallCornerRight(3, 5));
 	add(entities.shelterWallCornerLeft(21, 5));
-	placeInColumn(3, 6, 9, 1, entities.shelterWallSide, world, map);
-	placeInColumn(21, 6, 9, 1, entities.shelterWallSide, world, map);
+	placeInColumn(3, 6, 9, 1, entities.shelterWallSide, add);
+	placeInColumn(21, 6, 9, 1, entities.shelterWallSide, add);
 	add(entities.shelterWallSideLeft(21, 15));
 	add(entities.shelterWallSideRight(3, 15));
 	add(entities.shelterWallSide(21, 16));
@@ -165,7 +165,7 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.ammobox1556yellowTall2(18.8125, 9.67));
 	add(entities.ammobox1556whiteTall(18.8125, 9.67));
 	add(entities.ammobox1556whiteTall(20.15625, 10.917));
-	
+
 	add(entities.shelterWallTopEnd(14, 9));
 
 	const hvoid = createHoverVoid(world, map);

@@ -227,7 +227,7 @@ export const trigger1x1 = registerMix(n('trigger-1x1'),
 	mixTrigger(0, 0, 32, 24, true));
 
 export const trigger1x4 = registerMix(n('trigger-1x4'),
-	mixTrigger(0, 0, 32, 24*4, true));
+	mixTrigger(0, 0, 32, 24 * 4, true));
 
 export const trigger3x1 = registerMix(n('trigger-3x1'),
 	mixTrigger(-48, 0, 96, 24, true));
@@ -3798,7 +3798,7 @@ export const smallxmaspine1 = doodad(n('smallxmaspine1'), sprites.smallxmaspines
 
 export const stablemedicalsofa1 = doodad(n('stable-medicalsofa1'), sprites.stable_medicalsofa1, -6, 19, 0, mixColliderRect(10, -4, 30, 10));
 
-export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stable_medicalsofa2, 0, 118, 0, 
+export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stable_medicalsofa2, 0, 118, 0,
 mixColliders(
 	collider(10, -4, 30, 10),
 	collider(0, -100, 22, 100, true, true)

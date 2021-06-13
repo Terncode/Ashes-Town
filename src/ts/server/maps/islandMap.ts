@@ -227,7 +227,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	const boxOfExplosives = add(entities.boxExplosives(34.03125, 19.75));
 	setEntityName(boxOfExplosives, 'Box of explosives!');*/
 
-	partyhouse(35.40625, 25.625, world, map);
+	partyhouse(35.40625, 25.625, map, add);
 	add(entities.triggerHouseDoor(39.40625, 25.75)).trigger = (_, client) => goToMap(world, client, 'house');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
@@ -255,14 +255,14 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(33.03125, 46.875));
 
 //pier
-	pierBridge(37.34375, 31.209, false, true, world, map);
+	pierBridge(37.34375, 31.209, false, true, add);
 	add(entities.triggerBoat(38.875, 38.875)).interact = (_, client) => goToMap(world, client, '', 'harbor');
 	add(entities.lanternOn(40.09375, 38.75));
 //island
 	addEntities(entities.tree(34.09375, 45.875, 0));
-	tent2blue(30.9375, 46, world, map);
+	tent2blue(30.9375, 46, add);
 
-	woodenbridge(19, 35.584, world, map);
+	woodenbridge(19, 35.584, add);
 
 	add(entities.benchtableBenchRuined(26.5, 18.25));
 	add(entities.benchtableTableRuined(26.5, 20.5));
@@ -289,7 +289,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lightsourceCrate2(33.90625, 25));
 	add(entities.powergenerator1(33.4375, 26));
 
-	tent3(12.75, 29.25, world, map);
+	tent3(12.75, 29.25, add);
 	add(entities.bedrollopen(11.344, 26.833));
 	add(entities.mrebox(14, 28.125));
 	add(entities.mrebox(13.219, 27.792));

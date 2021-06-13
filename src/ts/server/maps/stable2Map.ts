@@ -957,9 +957,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStable2(30.21875, 16));
 
 	//walls
-	placeInRow(30.5, 10, 2, 3, entities.stableWallNoCover, world, map);
-	placeInRow(4.5, 4, 4, 3, entities.stableWallNoCover, world, map);
-	placeInRow(16.5, 10, 3, 3, entities.stableWallNoCover, world, map);
+	placeInRow(30.5, 10, 2, 3, entities.stableWallNoCover, add);
+	placeInRow(4.5, 4, 4, 3, entities.stableWallNoCover, add);
+	placeInRow(16.5, 10, 3, 3, entities.stableWallNoCover, add);
 
 	add(entities.stableWallSingleNoCover(3.5, 32));
 	add(entities.stableInWallNoCover(4, 32));
@@ -968,18 +968,18 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableInWallNoCover(7, 32));
 	add(entities.stableWallSingleNoCover(8.5, 32));
 
-	placeInRow(15.5, 32, 2, 3, entities.stableWallNoCover, world, map);
-	placeInRow(36.5, 32, 2, 3, entities.stableWallNoCover, world, map);
+	placeInRow(15.5, 32, 2, 3, entities.stableWallNoCover, add);
+	placeInRow(36.5, 32, 2, 3, entities.stableWallNoCover, add);
 
-	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, add);
 
-	placeInRow(4.5, 32, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(15.5, 32, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(36.5, 32, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(47.5, 32, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(4.5, 32, 2, 3, entities.stableWallTop, add);
+	placeInRow(15.5, 32, 2, 3, entities.stableWallTop, add);
+	placeInRow(36.5, 32, 2, 3, entities.stableWallTop, add);
+	placeInRow(47.5, 32, 2, 3, entities.stableWallTop, add);
 
 	add(entities.stableWallSingleNoCover(46.5, 32));
 	add(entities.stableInWallNoCover(47, 32));
@@ -988,9 +988,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableInWallNoCover(50, 32));
 	add(entities.stableWallSingleNoCover(51.5, 32));
 
-	placeInRow(42.5, 22, 2, 3, entities.stableWall, world, map);
+	placeInRow(42.5, 22, 2, 3, entities.stableWall, add);
 
-	placeInRow(11.5, 38, 3, 3, entities.stableWallMedical, world, map);
+	placeInRow(11.5, 38, 3, 3, entities.stableWallMedical, add);
 
 	add(entities.stableWallSingleMedical(19.5, 38));
 	add(entities.stableWallSingleMedical(20.5, 38));
@@ -1070,16 +1070,16 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWindowRight(45, 38));
 
 
-	placeInColumn(3, 4, 46, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(52, 10, 40, 1, entities.stableWallSideShort, world, map);
-	placeInColumn(37, 12, 4, 3, entities.stableWallSide, world, map);
+	placeInColumn(3, 4, 46, 1, entities.stableWallSideShort, add);
+	placeInColumn(52, 10, 40, 1, entities.stableWallSideShort, add);
+	placeInColumn(37, 12, 4, 3, entities.stableWallSide, add);
 
-	placeInColumn(45, 10, 9, 1, entities.stableWallSideShort, world, map);
+	placeInColumn(45, 10, 9, 1, entities.stableWallSideShort, add);
 
-	placeInColumn(25, 12, 4, 3, entities.stableWallSide, world, map);
-	placeInColumn(30, 12, 4, 3, entities.stableWallSide, world, map);
+	placeInColumn(25, 12, 4, 3, entities.stableWallSide, add);
+	placeInColumn(30, 12, 4, 3, entities.stableWallSide, add);
 
-	placeInColumn(15, 6, 2, 3, entities.stableWallSide, world, map);
+	placeInColumn(15, 6, 2, 3, entities.stableWallSide, add);
 
 	const columnWall = (x: number, y: number)  => {
 	add(entities.stableWallSideNoCollider(x, y));
@@ -1095,14 +1095,14 @@ export function createStable2Map(world: World): ServerMap {
 	columnWall(41, 30);
 	columnWall(46, 30);
 
-	placeInColumn(21, 43, 2, 2, entities.stableWallSide, world, map);
-	placeInColumn(34, 43, 2, 2, entities.stableWallSide, world, map);
-	placeInColumn(43, 43, 2, 2, entities.stableWallSide, world, map);
+	placeInColumn(21, 43, 2, 2, entities.stableWallSide, add);
+	placeInColumn(34, 43, 2, 2, entities.stableWallSide, add);
+	placeInColumn(43, 43, 2, 2, entities.stableWallSide, add);
 
-	placeInRow(5.5, 47, 4, 3, entities.stableWallHalfMedical, world, map);
-	placeInRow(15.5, 47, 2, 3, entities.stableWallHalfMedical, world, map);
-	placeInRow(23.5, 47, 4, 3, entities.stableWallHalf, world, map);
-	placeInRow(36.5, 47, 5, 3, entities.stableWallHalf, world, map);
+	placeInRow(5.5, 47, 4, 3, entities.stableWallHalfMedical, add);
+	placeInRow(15.5, 47, 2, 3, entities.stableWallHalfMedical, add);
+	placeInRow(23.5, 47, 4, 3, entities.stableWallHalf, add);
+	placeInRow(36.5, 47, 5, 3, entities.stableWallHalf, add);
 	add(entities.stableWallHalfLeftMedical(3.5, 47));
 	add(entities.stableWallHalfLeftMedical(11.5, 47));
 	add(entities.stableWallHalfLeft(21.5, 47));
@@ -1115,21 +1115,21 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfRight(42.5, 47));
 	add(entities.stableWallHalfRight(51.5, 47));
 
-	placeInRow(4.5, 4, 4, 3, entities.stableWallTop, world, map);
-	placeInRow(4.5, 10, 16, 3, entities.stableWallTop, world, map);
-	placeInRow(4.5, 22, 7, 3, entities.stableWallTop, world, map);
-	placeInRow(31.5, 22, 7, 3, entities.stableWallTop, world, map);
-	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(4.5, 28, 2, 3, entities.stableWall, world, map);
-	placeInRow(15.5, 28, 2, 3, entities.stableWall, world, map);
-	placeInRow(36.5, 28, 2, 3, entities.stableWall, world, map);
-	placeInRow(47.5, 28, 2, 3, entities.stableWall, world, map);
-	placeInRow(4.5, 38, 16, 3, entities.stableWallTop, world, map);
-	placeInRow(46.5, 17, 2, 3, entities.stableWallTop, world, map);
-	placeInRow(38.5, 16, 2, 3, entities.stableWallTop, world, map);
+	placeInRow(4.5, 4, 4, 3, entities.stableWallTop, add);
+	placeInRow(4.5, 10, 16, 3, entities.stableWallTop, add);
+	placeInRow(4.5, 22, 7, 3, entities.stableWallTop, add);
+	placeInRow(31.5, 22, 7, 3, entities.stableWallTop, add);
+	placeInRow(4.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(15.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(36.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(47.5, 28, 2, 3, entities.stableWallTop, add);
+	placeInRow(4.5, 28, 2, 3, entities.stableWall, add);
+	placeInRow(15.5, 28, 2, 3, entities.stableWall, add);
+	placeInRow(36.5, 28, 2, 3, entities.stableWall, add);
+	placeInRow(47.5, 28, 2, 3, entities.stableWall, add);
+	placeInRow(4.5, 38, 16, 3, entities.stableWallTop, add);
+	placeInRow(46.5, 17, 2, 3, entities.stableWallTop, add);
+	placeInRow(38.5, 16, 2, 3, entities.stableWallTop, add);
 
 	add(entities.stableWallSideBehind(37, 21.75));
 

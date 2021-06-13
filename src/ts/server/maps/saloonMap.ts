@@ -110,7 +110,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.stablexmastree2(15.9375, 15.875));
 		add(entities.stablexmastreestump(16, 15.875));
 		add(entities.giftPilePine(15.84375, 16.75));
-		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, world, map);
+		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, add);
 		add(entities.meshura2rightSaloon(10.03125, 8.125));
 		add(entities.jukeboxOn(6.125, 8.5));
 	} else {

@@ -1997,9 +1997,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fence2(107.375, 26.625));
 
 	add(entities.bench1(33.375, 20.25));
-	tent2brown(50.90625, 14, world, map);
-	tent2green(39.0625, 21, world, map);
-	cargo(29.40625, 13, true, 1, false, 2, world, map);
+	tent2brown(50.90625, 14, add);
+	tent2green(39.0625, 21, add);
+	cargo(29.40625, 13, true, 1, false, 2, add);
 	add(entities.crate1A(31.34375, 9.875));
 	add(entities.crate1B(31.5, 11.125));
 	add(entities.crate1ATall(31.125, 11.17));
@@ -2007,13 +2007,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1blueTall(31.0625, 11.75));
 	add(entities.barrel1khaki(31.125, 12.5));
 	add(entities.barrel1yellow(32, 12));
-	house6(29.40625, 14.1, world, map);
-	house4(49.625, 5.125, world, map);
+	house6(29.40625, 14.1, add);
+	house4(49.625, 5.125, add);
 	add(entities.mainmapHouse4door(50.09375, 5.25));
 
-	tent1blueshort(37.78125, 5.75, world, map);
+	tent1blueshort(37.78125, 5.75, add);
 	const ety1 = 37;
-	tent1greenlong(70 - ety1, 5.5, world, map);
+	tent1greenlong(70 - ety1, 5.5, add);
 	add(entities.metalsheetA(69.5625 - ety1, 5.75));
 	add(entities.metalsheet1(69.59375 - ety1, 5.75));
 	add(entities.metalsheet1(69.875 - ety1, 5.75));
@@ -2026,7 +2026,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.metalsheetB(71.84375 - ety1, 5.75));
 	add(entities.collider3x1nofly(69.25 - ety1, 5));
 
-	house7(41.59375, 6, world, map);
+	house7(41.59375, 6, add);
 	add(entities.mainmapHouse7roof(42.25, 6.75));
 
 	add(entities.benchtableTaburetB(33.8125, 11.25));
@@ -2045,7 +2045,7 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(16, 11, 10, false);
 	addWoodenFence(16, 21, 5, true, true);
 	addWoodenFence(24, 21, 3, true);
-	house2(17.375, 13.75, world, map);
+	house2(17.375, 13.75, add);
 	add(entities.mm2door(18.65625, 14.75));
 	add(entities.mm2broke3(23.25, 13.75));
 	add(entities.mm2broke1(20.84375, 13.75));
@@ -2058,7 +2058,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khaki(16.78125, 11.875));
 	add(entities.barrel1redTall(16.78125, 11.875));
 	add(entities.barrel1blue(17.0625, 12.625));
-	antennae(25.75, 13.75, true, false, world, map);
+	antennae(25.75, 13.75, true, false, add);
 	add(entities.bench1(25.5, 21.125));
 	add(entities.radiosetRadioTall(21.5625, 14.5));
 
@@ -2092,8 +2092,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox1green(21.34375, 14.5));
 	add(entities.ammobox1556white(21.34375, 14.5));
 
-	tent3(9.65625, 33.375, world, map);
-	antennae(3.5, 41.875, false, false, world, map);
+	tent3(9.65625, 33.375, add);
+	antennae(3.5, 41.875, false, false, add);
 	addCampfireHam(11, 38.5);
 	add(entities.benchtableTableRuined(7.25, 38.5));
 	add(entities.benchtableBenchRuined(7.25, 39));
@@ -2104,7 +2104,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.dogHouse(34, 42.25));
 	add(entities.tumba3 (37.59375, 42.5));
 	add(entities.graffitiShop(37.59375, 42.5));
-	tent1brownlong(37.5, 41.59, world, map);
+	tent1brownlong(37.5, 41.59, add);
 	add(entities.mrebox(38.3125, 41.375));
 	add(entities.cardboardbox(36.4375, 41.5));
 	add(entities.cardboardbox(36.71875, 40.5));
@@ -2141,14 +2141,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1redTall(33.1875, 47));
 
 	// graveyard
-	grave(60.5, 2.5, false, world, map);
-	grave(61.8125, 2.25, false, world, map);
+	grave(60.5, 2.5, false, add);
+	grave(61.8125, 2.25, false, add);
 	add(entities.graveCrossBullet(61.8125, 2.5));
 	add(entities.bottle1(62.0625, 2.875));
-	grave(63.1875, 2.42, false, world, map);
-	grave(64.5, 2.7, false, world, map);
-	grave(60.53125, 5.5, true, world, map);
-	grave(64.4375, 5.375, true, world, map);
+	grave(63.1875, 2.42, false, add);
+	grave(64.5, 2.7, false, add);
+	grave(60.53125, 5.5, true, add);
+	grave(64.4375, 5.375, true, add);
 	add(entities.rose(64.3125, 6.5));
 	addStoneWall(59.5, 2, 3);
 	addStoneWall(59.5, 2, 3, false, true, true);
@@ -2221,15 +2221,12 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.6563 + rand, y + 0.75 + rand);
 		addRadiationParticle(x + 0.813 + rand, y + 0.375 + rand);
 		addRadiationParticle(x + 0.938 + rand, y + rand);
-
-
 	};
-
 
 	if (BETA) {
 		add(entities.collider3x1nofly(45.28125, 64.75));
 		add(entities.collider2x1nofly(47.46875, 64.75));
-		caveElevator(46, 64, false, world, map);
+		caveElevator(46, 64, false, world, add);
 		add(entities.testmap(47.34375, 68.75));
 		add(entities.ladderInteractible(47.25, 67.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
 		map.spawns.set('test', rect(47, 70, 2.75, 1));
@@ -2237,7 +2234,7 @@ export function createMainMap(world: World): ServerMap {
 
 	const qs1 = 39.4375;
 	const qs2 = 8.125;
-	tower(45 - qs1, 22 - qs2, false, world, map);
+	tower(45 - qs1, 22 - qs2, false, add);
 	add(entities.towerladder(45.15625 - qs1, 22.125 - qs2));
 	add(entities.metalsheetA(43.375 - qs1, 22.125 - qs2));
 	add(entities.metalsheet1(43.40625 - qs1, 22.125 - qs2));
@@ -2250,7 +2247,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.towerbarber(43.625 - qs1, 20.542 - qs2));
 
 
-	tower(135.625, 68.75, true, world, map);
+	tower(135.625, 68.75, true, add);
 	add(entities.towerladder(134.6875, 68.875));
 	add(entities.metalsheetA(135.625, 68.875));
 	add(entities.metalsheet1(135.65625, 68.875));
@@ -2317,8 +2314,8 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.pierMetal(6.0625, 77.209));
 
-	pierBridge(4.375, 75.084, true, false, world, map);
-	pierBridge(12.40625, 76.175, false, true, world, map);
+	pierBridge(4.375, 75.084, true, false, add);
+	pierBridge(12.40625, 76.175, false, true, add);
 	add(entities.triggerBoat(13.9375, 83.67)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
 	`Hop on the boat to travel to an island, that is unique to your party`));
@@ -2520,23 +2517,23 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(20, 64, 3, false, false, true);
 	addStoneWall(20, 70, 4);
 
-	tent2blue(135.25, 55, world, map);
+	tent2blue(135.25, 55, add);
 	add(entities.bedrollopen(134.625, 52.125));
 	add(entities.benchtableTaburet(136.5625, 55.75));
 	add(entities.whiskey1(136.75, 56.84));
-	tent2green(131, 92.125, world, map);
+	tent2green(131, 92.125, add);
 	add(entities.bedrollopen(130.34375, 89.5));
 	add(entities.bedroll(132.28125, 90.125));
 	add(entities.bottle1(129.65625, 89.5));
 	add(entities.bottle2(130, 89.25));
 	add(entities.bottle2(129.875, 91.25));
 	add(entities.radio2(131.90625, 89.5));
-	tent2brown(124.1875, 88, world, map);
+	tent2brown(124.1875, 88, add);
 	add(entities.bedrollopen(123.5625, 84.875));
 	add(entities.bedrollopen(123.5625, 86.375));
 	add(entities.ammobox2(125.65625, 85.625));
 	add(entities.ammobox3(125.375, 85.25));
-	tent2brown(17.625 + 60.875, 6 + 90.375, world, map);
+	tent2brown(17.625 + 60.875, 6 + 90.375, add);
 	add(entities.benchSeat(17.0625 + 60.875, 3.625 + 90.375));
 	add(entities.benchSeat(17.0625 + 60.875, 4.375 + 90.375));
 	add(entities.ammobox1brown(18.71875 + 60.875, 3.5 + 90.375));
@@ -2563,7 +2560,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate3A(48.1875, 27));
 	*/
 
-	tent3(108.84375, 67.25, world, map);
+	tent3(108.84375, 67.25, add);
 	add(entities.bedrollopen(107.21875, 64.625));
 	add(entities.bedroll(109.96875, 65.042));
 	add(entities.bedroll(110.6875, 65.292));
@@ -2571,7 +2568,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox2(110.34375, 67.625));
 	add(entities.ammobox2(106.8125, 68));
 	add(entities.ammobox3(107.03125, 67.75));
-	tent3(121.34375, 149.5, world, map);
+	tent3(121.34375, 149.5, add);
 	add(entities.bed2Right(122.22, 148.17));
 	add(entities.table1(119.13, 147.042));
 	add(entities.table1(120, 147.042));
@@ -2858,7 +2855,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 
 
-	house3(118.59375, 35.75, 2	, true, true, true, world, map);
+	house3(118.59375, 35.75, 2, true, true, true, add);
 	add(entities.boards1B(119.21875, 35.75));
 
 	//cages
@@ -2903,11 +2900,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(96.7, 83));
 	//add(entities.grave(156.2, 47));
 
-	grave(30, 155, false, world, map);
-	grave(31.5, 155, false,  world, map);
-	grave(33, 155, false, world, map);
-	grave(95.6, 82, false, world, map);
-	grave(156.2, 47, false, world, map);
+	grave(30, 155, false, add);
+	grave(31.5, 155, false, add);
+	grave(33, 155, false, add);
+	grave(95.6, 82, false, add);
+	grave(156.2, 47, false, add);
 
 	//campfires
 
@@ -3021,7 +3018,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.collider1x3nofly(x + 9.4, y - 2.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
 		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
-		placeInRow(31.71875, sPos1, 18, 0.50, entities.buildingSaloonRoof, world, map);
+		placeInRow(31.71875, sPos1, 18, 0.50, entities.buildingSaloonRoof, add);
 		add(entities.buildingSaloonEntrance(38.28125, sPos1));
 		add(entities.buildingSaloonPiece5(39.63, sPos1));
 		add(entities.buildingSaloonPiece4(37.13, sPos1));
@@ -3179,8 +3176,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.deadChar1(112.84375, 3));
 	add(entities.stopSignStanding(94.6875, 29.75));
 
-	barracks(98, 7.875, world, map);
-	barracks(103.9375, 7.875, world, map);
+	barracks(98, 7.875, add);
+	barracks(103.9375, 7.875, add);
 
 	add(entities.collider3x2nofly(80.8125, 0));
 	add(entities.collider3x2nofly(83.8125, 0));
@@ -3273,7 +3270,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hedgehog(90, 28.5));
 	add(entities.hedgehog(87.75, 21.5));
 
-	tower(84.28125, 13.5, false, world, map);
+	tower(84.28125, 13.5, false, add);
 	add(entities.towerladder2(85.75, 12.375));
 	add(entities.towerlamp(84.03125, 10.1));
 	add(entities.ladderInteractible(85.53125, 11.625)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
@@ -3880,7 +3877,7 @@ export function createMainMap(world: World): ServerMap {
 	}
 	fence1a(152.125, 137.875);
 
-	house2(145.5625, 138.125, world, map);
+	house2(145.5625, 138.125, add);
 	add(entities.mm2homefront(146.5625, 139.125));
 	add(entities.mm2window(150.15625, 138.125));
 	add(entities.mm2broke3(151.4375, 138.125));
@@ -4721,8 +4718,8 @@ export function createMainMap(world: World): ServerMap {
 	]));
 
 	//bottom right
-	woodenbridge(126.25, 126.375, world, map);
-	house4(138.96875, 139, world, map);
+	woodenbridge(126.25, 126.375, add);
+	house4(138.96875, 139, add);
 	add(entities.boards1B(139.375, 139));
 	add(entities.bench1(141.59375, 139.125));
 	add(entities.largeLeafedBush2(143.875, 135.79));
@@ -4731,27 +4728,27 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree7(144.40625, 136.292, 0));
 	addTree(157.46875, 119.5, 4);
 	add(entities.largeLeafedBush1(156.71875, 120.417));
-	tent2blue(34.59375, 96.75, world, map);
+	tent2blue(34.59375, 96.75, add);
 	add(entities.bedrollopen (34.09375, 93.75));
 	add(entities.bedroll(35.9375, 94.875));
 	addWoodenFence(131, 140, 6, true);
 
 //rivertown
 
-	house3(86.90625, 142.917, 3, false, false, true, world, map);
+	house3(86.90625, 142.917, 3, false, false, true, add);
 	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 
-	cargo(96.21875, 142.25, true, 1, false, 2, world, map);
+	cargo(96.21875, 142.25, true, 1, false, 2, add);
 	add(entities.bed2Up(95.65625, 139.25));
 	add(entities.crate2A(96.71875, 139.75));
 	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type);
-	house6(96.21875, 143.34, world, map);
-	house5(82.5, 154.375, world, map);
+	house6(96.21875, 143.34, add);
+	house5(82.5, 154.375, add);
 	add(entities.lanternOn(91.125, 143.5));
 	add(entities.benchSeatBars(89.6875, 149.959));
 	add(entities.benchSeatH(90.0625, 149.542));
 	add(entities.benchBackH(89.5625, 152.417));
-	grave(72.4375, 153.625, false, world, map);
+	grave(72.4375, 153.625, false, add);
 
 	add(entities.crate1A(98.656, 140.042));
 	add(entities.crate1ATall(98.469, 140.500));
@@ -4794,9 +4791,9 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.mmShadow(x + 1, y + 0.5));
 	};
 
-	placeInRow(138, 15.5, 6, 1, entities.mmRoofMiddle, world, map);
-	placeInRow(147, 15.5, 9, 1, entities.mmRoofMiddle, world, map);
-	placeInRow(144, 33, 12, 1, entities.mmRoofMiddle, world, map);
+	placeInRow(138, 15.5, 6, 1, entities.mmRoofMiddle, add);
+	placeInRow(147, 15.5, 9, 1, entities.mmRoofMiddle, add);
+	placeInRow(144, 33, 12, 1, entities.mmRoofMiddle, add);
 
 	mmWallLeft(144, 32);
 	mmWallLeft(138, 15);
@@ -4899,7 +4896,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmInbox1(146.90625, 15.84));
 	add(entities.mmInbox1(125.8125, 19.125));
 
-	partyhouse(128, 15, world, map);
+	partyhouse(128, 15, map, add);
 	add(entities.triggerHouseDoor(132, 15.125)).trigger = (_, client) => goToMap(world, client, 'house2');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
@@ -4924,7 +4921,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.whiskey1(98.719, 140.875));
 	add(entities.trashbottlebroken2(92.906, 114.625));
 
-	caveElevator(73.53125, 27.125, false, world, map);
+	caveElevator(73.53125, 27.125, false, world, add);
 	add(entities.caveEDoor(76.40625, 30.375));
 
 	addEntities(entities.tree(79.28125, 29.875, 0));
@@ -4963,13 +4960,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cartBodyBack(83.59375, 154.625));
 	add(entities.cartCover2(83.59375, 155.25));
 
-	antennae(113.25, 78.125, false, false, world, map);
-	antennae(115.25, 78.125, false, true, world, map);
+	antennae(113.25, 78.125, false, false, add);
+	antennae(115.25, 78.125, false, true, add);
 	add(entities.radiosetNoSpeaker(114.625, 78.3));
 	add(entities.drapis1(115.03125, 78.25));
 	add(entities.table1metal(114.71875, 78.21));
 
-	antennae(3.125, 103.625, true, false, world, map);
+	antennae(3.125, 103.625, true, false, add);
 	add(entities.crateEnclave(2.5, 104.375));
 	add(entities.crateEnclaveTall(2.5, 104.375));
 	add(entities.crateEnclave(2.71875, 105.25));
