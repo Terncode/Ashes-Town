@@ -498,7 +498,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.graffitiCybermancy(67, 91));
 
 
-
 	add(entities.sewersWallLower3(37, 27));
 	add(entities.sewersWallLower3(39, 27));
 	addLowerTile(34, 33, 1, true);
@@ -650,7 +649,6 @@ export function createSewersMap(world: World): ServerMap {
 	//Spawn boat
 	add(entities.sewersLadder(29, 60));
 	add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-boat');
-
 
 
 	add(entities.sewersBridgeHorizontal(41, 57));
@@ -809,10 +807,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.bottle2(81.9375, 41.125));
 
 
-
 	add(entities.sewersBridgeHorizontal(44, 75));
 	add(entities.sewersBridgeHorizontal(46, 75));
-
 
 
 	add(entities.sewersLadder3(50, 77.667));
@@ -895,7 +891,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.collider1x1(42.5, 73.75));
 	add(entities.collider1x1(42.71875, 72.875));
 	add(entities.collider1x1(42.71875, 73.75));
-	
+
 	add(entities.collider3xThin(46.3125, 72.875));
 	add(entities.collider3xThin(49.3125, 72.875));
 	add(entities.collider3xThin(52.3125, 72.875));
@@ -1001,7 +997,6 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewerUnderwall3(64, 29));
 
-	
 
 	if (!DEVELOPMENT) {
 		add(entities.noflyarea1x1(66.4375, 29.125));
@@ -1280,7 +1275,7 @@ export function createSewersMap(world: World): ServerMap {
 	placeInColumn(79, 23.5, 8, 1, entities.sewersSide, world, map);
 	placeInColumn(82.8125, 23.5, 8, 1, entities.sewersSide, world, map);
 	placeInColumn(86.8125, 32, 6, 1, entities.sewersSide, world, map);
-	
+
 	add(entities.sewersTop3(83.15625, 30.25));
 	add(entities.sewersTop1(85.625, 30.25));
 	add(entities.sewersTop3(74.375, 22));
@@ -1334,7 +1329,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersCorner1(74, 12));
 	add(entities.sewersCorner2(98, 7));
 	add(entities.sewersWallCornerRight(94, 11));
-	
+
 	add(entities.sewerUnderwallSmall1A(77, 15));
 	add(entities.sewerUnderwallSmall1A(76, 15));
 	add(entities.sewerUnderwallSmall1A(74, 15));
@@ -1423,7 +1418,6 @@ export function createSewersMap(world: World): ServerMap {
 		point(93, 12),
 	]));
 */
-
 
 
 	map.spawns.set('qq', rect(95, 10, 1, 1));
