@@ -553,6 +553,28 @@ const createCustomTrader = (x: number, y: number) => {
 	};
 
 	const traderMethods = createTrade(x, y);
+
+	const getAndOpenTrade = (client: IClient, inf = false) => {
+		traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
+		traderMethods.trader.trades = [];
+		if (hasHat) {
+			traderMethods.trader.trades.push({
+				type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
+			});
+		}
+		traderMethods.trader.trades.push({
+			type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
+		});
+		traderMethods.trader.trades.push({
+			type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: 'kick', name: `Kick`, entity: knife.type,
+		});
+		traderMethods.trader.trades.push({
+			type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: 'floor3', name: `Goto floor 3`
+		});
+
+		openClientTrade(client, traderMethods.trader);
+	};
+
 	traderMethods.trader.onTrade = (event) => {
 		if (event.sell)
 			return;
@@ -561,6 +583,14 @@ const createCustomTrader = (x: number, y: number) => {
 		switch (event.trade.id) {
 			case 'oc':
 				event.preventDefault();
+				if (event.trade.buyPrice === Number.MAX_SAFE_INTEGER) {
+					event.client.money.set(0);
+					world.kick(event.client, 'Invalid purchase', LeaveReason.Custom, true, 'Please do not try to purchase this item again.');
+					return;
+				} else {
+					saySystem(event.client, 'An error has occurred in your transaction!');
+				}
+				getAndOpenTrade(event.client, true);
 				return;
 			case 'floor3':
 				client.openTradeInterface(undefined);
@@ -616,28 +646,7 @@ const createCustomTrader = (x: number, y: number) => {
 		}
 	};
 
-	const entities = createTradeNpc(x, y,
-		obfuscatedName, withHat,
-		client => {
-			traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
-			traderMethods.trader.trades = [];
-			if (hasHat) {
-				traderMethods.trader.trades.push({
-					type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
-				});
-			}
-			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
-			});
-			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: 'kick', name: `Kick`, entity: knife.type,
-			});
-			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: 'floor3', name: `Goto floor 3`
-			});
-
-		openClientTrade(client, traderMethods.trader);
-	});
+	const entities = createTradeNpc(x, y, obfuscatedName, withHat, getAndOpenTrade);
 	traderEntity = entities[entities.length - 1] as NPC;
 	entities.forEach(e => add(e));
 };

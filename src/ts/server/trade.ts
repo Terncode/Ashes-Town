@@ -206,7 +206,7 @@ class TradeEvent implements ITradeEvent {
 	constructor(public trade: Trade, public client: IClient, private _sell: boolean) {}
 
 	preventDefault() {
-		this.prevented = false;
+		this.prevented = true;
 	}
 	get preventedDefault() {
 		return this.prevented;
