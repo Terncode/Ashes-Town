@@ -3,7 +3,7 @@ import { debounce, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
-import { Model, getEntityNameFromType, getEntityTypes } from '../../services/model';
+import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
@@ -42,7 +42,15 @@ export class EditorBox {
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
-		this.editorEntities = getEntityTypes().slice().sort((a, b) => a.name < b.name ? -1 : 1);
+		this.editorEntities = getEntityNames()
+										.slice()
+										.sort((a, b) => a < b ? -1
+										: 1)
+										.map(e => {
+											const type = getEntityTypesFromName(e);
+											const a = {type: type ? type[0] : undefined, name: e };
+											return a;
+										}).filter(e => e.type) as EntityTypeName[];
 		this.filteredEntities = this.editorEntities.slice();
 		this.game.editor.active = this.showEditor;
 		this.game.mapEditing.setupMap();
