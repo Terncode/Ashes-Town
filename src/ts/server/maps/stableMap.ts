@@ -402,14 +402,6 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	add(entities.medkitWall1(29.46875, 43));
 	add(entities.medkitWall1(26.46875, 34));
 
-	const ctrls = map.controllers;
-
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
-		() => world.holiday === Holiday.NewYears));
-
-	ctrls.push(new ctrl.UpdateController(map));
-
 	add(entities.stableWallSideNoCollider(32, 45));
 	add(entities.stableWallSideNoCollider(32, 47));
 		
@@ -457,6 +449,14 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	add(entities.cctvMoving(18.21875, 43));
 	add(entities.medkitWall1(18.46875, 43));
+
+	const ctrls = map.controllers;
+
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
+		() => world.holiday === Holiday.NewYears));
+
+	ctrls.push(new ctrl.UpdateController(map));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
