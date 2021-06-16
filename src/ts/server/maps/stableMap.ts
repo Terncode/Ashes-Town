@@ -130,7 +130,7 @@ export function createStableMap(world: World): ServerMap {
 	//stable door open
 	add(entities.stableWallDoor(25.5, 43));
 	add(entities.stableWallDoorArc(25.5, 43));
-	add(entities.stableDoorBottomTransp(25.5, 42.125));
+	add(entities.stableDoorBottom(25.5, 42.5));
 	add(entities.terminalDoorOff(24.3125, 43));
 
 	//stable entrace stabledoor room vault
@@ -145,7 +145,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erWallLeft(24.03125, 49));
 	add(entities.erThingy(24.0625, 50.46));
 	add(entities.erWallRight(26.96875, 49));
-	add(entities.erStairs(24.1875, 48.96));
+	add(entities.erStairs(24.1875, 48.875));
 	add(entities.erWallMiddle(21.125, 50.46));
 	add(entities.erWallMiddle(21.625, 50.46));
 	add(entities.erWallMiddle(22.125, 50.46));
@@ -410,57 +410,56 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	ctrls.push(new ctrl.UpdateController(map));
 
+	add(entities.stableWallSideNoCollider(32, 45));
+	add(entities.stableWallSideNoCollider(32, 47));
+		
+	add(entities.benchMetal(21.5, 43.125));
+	add(entities.benchMetal(21.5, 48.125));
+
+	add(entities.stableWallSide(21, 54.75));
+	add(entities.stableWallSide(21, 57));
+
+
+	add(entities.stableWallMiddleSideRight(21, 52.5));
+
+	add(entities.stableWallMiddleTop(16, 43));
+	placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, add);
+
+	add(entities.stableWallHalfLeft(16.5, 52.5));
+	add(entities.stableWallHalf(18.5, 52.5));	
+	add(entities.stableWallHalfRight(20.5, 52.5));
+
+	add(entities.stableWallMiddleSideLeft(16, 52.5));
+	add(entities.stableWallMiddleSideRight(21, 52.5));
+
+	add(entities.erTech1(16.1875, 45));
+	add(entities.erTech2(16.1875, 47.5));
+	add(entities.erTech3(20.09375, 45));
+
+	add(entities.erTech3(31.09375, 45.625));
+
+	add(entities.erTech4(19.9375, 51));
+	add(entities.retrochairleftA(19.0625, 49.5));
+
+	add(entities.erTech5(28.53125, 49.875));
+
+	add(entities.stableWallTopShortRight(16.125, 52.5));
+	add(entities.stableWallTopShortLeft(20.5, 52.5));
+	add(entities.stableWallMiddleCenterTop(21.375, 49.875));
+	add(entities.stableWallSideNoCollider(21, 45));
+	add(entities.stableWallMiddleCenterBottom(20.875, 46));
+
+	add(entities.stableWallSideShort(21, 51));
+	add(entities.stableWallSideNoCollider(21, 51.625));
+
+	add(entities.benchMetal(16.53125, 47.625));
+	add(entities.benchMetal(16.53125, 49.875));
+
+	add(entities.cctvMoving(18.21875, 43));
+	add(entities.medkitWall1(18.46875, 43));
+
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
-	}
-	if (DEVELOPMENT) {
-		add(entities.stableWallSideNoCollider(32, 45));
-		add(entities.stableWallSideNoCollider(32, 47));
-
-		add(entities.benchMetal(21.5, 43.125));
-		add(entities.benchMetal(21.5, 48.125));
-
-		add(entities.stableWallSide(21, 54.75));
-		add(entities.stableWallSide(21, 57));
-
-		add(entities.stableWallMiddleSideRight(21, 52.5));
-
-		add(entities.stableWallMiddleTop(16, 43));
-		placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, add);
-
-		add(entities.stableWallHalfLeft(16.5, 52.5));
-		add(entities.stableWallHalf(18.5, 52.5));
-		add(entities.stableWallHalfRight(20.5, 52.5));
-
-		add(entities.stableWallMiddleSideLeft(16, 52.5));
-		add(entities.stableWallMiddleSideRight(21, 52.5));
-
-		add(entities.erTech1(16.1875, 45));
-		add(entities.erTech2(16.1875, 47.5));
-		add(entities.erTech3(20.09375, 45));
-
-		add(entities.erTech3(31.09375, 45.625));
-
-
-		add(entities.erTech4(19.9375, 51));
-		add(entities.retrochairleftA(19.0625, 49.5));
-
-		add(entities.erTech5(28.53125, 49.875));
-
-		add(entities.stableWallTopShortRight(16.125, 52.5));
-		add(entities.stableWallTopShortLeft(20.5, 52.5));
-		add(entities.stableWallMiddleCenterTop(21.375, 49.875));
-		add(entities.stableWallSideNoCollider(21, 45));
-		add(entities.stableWallMiddleCenterBottom(20.875, 46));
-
-		add(entities.stableWallSideShort(21, 51));
-		add(entities.stableWallSideNoCollider(21, 51.625));
-
-		add(entities.benchMetal(16.53125, 47.625));
-		add(entities.benchMetal(16.53125, 49.875));
-
-		add(entities.cctvMoving(18.21875, 43));
-		add(entities.medkitWall1(18.46875, 43));
 	}
 
 	return map;
