@@ -655,6 +655,15 @@ export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop s
 		offset: {	x: 10 }
 	}
 });
+export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru: 'Серп'}, {
+	holdableType: [entities.sickle.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel2_serp,
+		offset: {	x: 10 }
+	}
+});
 // Ranged weapons
 export const invDiyPistol = describeInventoryItem('diy_pistol', { default: 'Scrap pistol', ru: 'Самодельный пистолет'}, {
 	holdableType: [entities.diypistol.type],
@@ -1042,6 +1051,23 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.potions_green,
+	}
+});
+
+export const invBandagesClean = describeInventoryItem('bandagesClean', { default: 'Bandages (clean)', ru: 'Бинт (чистый)'}, {
+	holdableType: [entities.bandagesHeldClean.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.misc7_bandages_clean,
+	}
+});
+export const invBandagesDirty = describeInventoryItem('bandagesDirty', { default: 'Bandages (dirty)', ru: 'Бинт (грязный)'}, {
+	holdableType: [entities.bandagesHeldDirty.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.misc7_bandages_dirty,
 	}
 });
 

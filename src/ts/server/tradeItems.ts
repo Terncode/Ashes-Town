@@ -35,6 +35,7 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invHatchet.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invHatchet2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invMachete2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSickle.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invPan.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invPan2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 
@@ -100,6 +101,9 @@ export const miscItems: TradeDescription[] = [
 	// { id: inv.invPotionMagenta.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invPotionOrange.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invPotionGreen.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+
+	{ id: inv.invBandagesClean.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 15, max: 30} },
+	{ id: inv.invBandagesDirty.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 ];
 export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invApple.id,         sellPrice: { percentage: 0.3 }, buyPrice: { max: 3} },
