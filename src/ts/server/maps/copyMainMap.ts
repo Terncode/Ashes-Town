@@ -11,7 +11,7 @@ import {
 	pickCandy, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -706,8 +706,6 @@ const wallController = new WallController(world, map);
 	add(entities.medkitGround2(45.5, 38));
 	add(entities.medkitWall1(44.5, 36.125));
 	add(entities.medkitWall2(45.5, 36.125));
-	add(entities.sickle(47, 38)).interact = give(entities.sickle.type);
-
 
 	add(entities.roadblock1 (113, 53.25));
 	add(entities.poolcue (117.25, 52)).interact = giveMethod(entities.poolcueheld.type);
@@ -778,6 +776,7 @@ const wallController = new WallController(world, map);
 
 
 	farmhouse(53, 66, add);
+	electrostation(67, 33, add);
 
 	add(entities.collider3x3nofly(49.5, 60.5));
 	add(entities.collider3x3nofly(52.5, 60.5));

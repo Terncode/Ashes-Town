@@ -600,3 +600,21 @@ export function tower(x: number, y: number, metal: boolean, add: AddFunction) {
 		add(entities.tower2roof(x - 0.02, y - 3.44));
 	}
 }
+
+
+export const electrostation = (x: number, y: number, add: AddFunction) => {
+	add(entities.electrostationBuilding(x, y));
+	add(entities.electrostationStairsPerila(x + 1.3125, y + 1.375));
+	add(entities.electrostationStairs(x + 1, y));
+	add(entities.electrostationFans(x - 2.25, y));
+	add(entities.electrostationMedkit(x - 1.375, y));
+	add(entities.collider1x1NWnofly(x - 1.46875, y));
+	add(entities.collider1x1SEnofly2(x - 1.46875, y + 1.55));
+	add(entities.collider2x4nofly(x - 3.625, y - 2.875));
+	add(entities.collider2x4nofly(x + 2, y - 2.875));
+	add(entities.collider4x1nofly(x - 0.6875, y + 1.34));
+	add(entities.collider1x1nofly(x + 2, y + 1));
+	add(entities.collider1x1nofly(x + 2.3125, y + 1));
+	add(entities.collider4x3nofly(x - 1.75, y - 2.875));
+	add(entities.collider4x1nofly(x - 1.75, y - 0.5));
+};

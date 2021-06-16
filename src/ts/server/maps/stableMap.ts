@@ -130,7 +130,7 @@ export function createStableMap(world: World): ServerMap {
 	//stable door open
 	add(entities.stableWallDoor(25.5, 43));
 	add(entities.stableWallDoorArc(25.5, 43));
-	add(entities.stableDoorBottom(25.5, 42.5));
+	add(entities.stableDoorBottomTransp(25.5, 42.125));
 	add(entities.terminalDoorOff(24.3125, 43));
 
 	//stable entrace stabledoor room vault
@@ -145,7 +145,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erWallLeft(24.03125, 49));
 	add(entities.erThingy(24.0625, 50.46));
 	add(entities.erWallRight(26.96875, 49));
-	add(entities.erStairs(24.1875, 48.875));
+	add(entities.erStairs(24.1875, 48.96));
 	add(entities.erWallMiddle(21.125, 50.46));
 	add(entities.erWallMiddle(21.625, 50.46));
 	add(entities.erWallMiddle(22.125, 50.46));
