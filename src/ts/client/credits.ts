@@ -302,6 +302,11 @@ export const ARTISTS: Contributors[] = [
 				title: 'HAM radio set, big radio',
 				links: ['https://twitter.com/DefinitelyACow']
 			},
+			{
+				name: 'Awokens',
+				title: 'Battle saddle brush gun (gun #39)',
+				links: ['https://vk.com/id154306265']
+			},
 		],
 	},
 ];

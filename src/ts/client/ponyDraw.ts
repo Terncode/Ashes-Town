@@ -290,6 +290,7 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(35, 0, [0x876339ff, 0x685a2fff]), //scrap
 		set(36, 0, [0x623727ff, 0x725a4eff, 0x252726ff]), //gun
 		set(37, 0, [0x3b3938ff, 0x6c3b25ff, 0x373737ff, 0x514642ff]), //bar
+		set(38, 0, [0x7a7878ff, 0x462914ff, 0x1b0e02ff, 0x1e1a18ff, 0x2d2314ff, 0xbc9725ff]), //bear gun brush gun
 	];
 }
 
