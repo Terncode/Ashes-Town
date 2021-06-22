@@ -1054,7 +1054,7 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 	}
 });
 
-export const invBandagesClean = describeInventoryItem('bandagesClean', { default: 'Bandages (clean)', ru: 'Бинт (чистый)'}, {
+export const invBandagesClean = describeInventoryItem('bandages_clean', { default: 'Bandages (clean)', ru: 'Бинт (чистый)'}, {
 	holdableType: [entities.bandagesHeldClean.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -1062,7 +1062,7 @@ export const invBandagesClean = describeInventoryItem('bandagesClean', { default
 		sprite: sprites.misc7_bandages_clean,
 	}
 });
-export const invBandagesDirty = describeInventoryItem('bandagesDirty', { default: 'Bandages (dirty)', ru: 'Бинт (грязный)'}, {
+export const invBandagesDirty = describeInventoryItem('bandages_dirty', { default: 'Bandages (dirty)', ru: 'Бинт (грязный)'}, {
 	holdableType: [entities.bandagesHeldDirty.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
