@@ -678,7 +678,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		extra: true,
 		setsWithEmpties: ['headAccessoriesBehind', 'headAccessories'],
 		//hide unused back manes
-		empties: [61],
+		//empties: [61],
 		wrap: 8,
 		layers: [
 			{ name: '<far ear>', head: true, noFace: true, drawBlack: false, options: { no: NoDraw.CloseEar } },
