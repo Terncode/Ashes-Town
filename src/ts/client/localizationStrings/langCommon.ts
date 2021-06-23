@@ -38,7 +38,7 @@ export const lUndefined = definedLocalization.define({
 });
 export const lOnline = definedLocalization.define({
 	default: 'Online',
-	// ru: '',
+	ru: 'В сети',
 });
 export const lOffline = definedLocalization.define({
 	default: 'Offline',
