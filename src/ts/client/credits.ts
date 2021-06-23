@@ -12,6 +12,11 @@ export interface GameStaff {
 	links?: string[];
 }
 
+export interface GameModerator {
+	name: string;
+	links?: string[];
+}
+
 export interface GameOperator {
 	name: string;
 	links?: string[];
@@ -106,22 +111,20 @@ export const GAMESTAFF: GameStaff[] = [
 		avatarIndex: 9,
 		links: []
 	},
-	{
-		name: 'Yakira Kimyra',
-		title: 'Moderator',
-		avatarIndex: 1,
-		links: []
-	},
 
 ];
 
-export const GAMEOPERATOR: GameOperator[] = [
+export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
-	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
+	{ name: 'Yakira Kimyra' },
 	{ name: 'Shyclone' },
 	{ name: 'Starfire', links: [`https://twitter.com/Vavalonian_Jeep`] },
-	{ name: 'DuskieMoo' },
 	{ name: 'Mellia' },
+];
+
+export const GAMEOPERATOR: GameOperator[] = [
+	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
+	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
 	{ name: 'Polterghost' },
 ];
