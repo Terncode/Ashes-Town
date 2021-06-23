@@ -424,6 +424,8 @@ add(entities.extinguisher1wallmountGlass (16.4375, 36));
 	add(entities.stableWallMiddleSideLeft(16, 52.5));
 	add(entities.stableWallMiddleSideRight(21, 52.5));
 
+	add(entities.collider1x1nofly(20.65625, 48.875));
+
 	add(entities.erTech1(16.1875, 45));
 	add(entities.erTech2(16.1875, 47.5));
 	add(entities.erTech3(20.09375, 45));
