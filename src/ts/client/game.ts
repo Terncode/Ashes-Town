@@ -651,6 +651,9 @@ export class PonyTownGame implements Game {
 					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch type');
 				}
 			});
+			DEVELOPMENT && this.input.onReleased(Key.KEY_I, () => {
+				this.send(s => s.action(Action.Shoot));
+			});
 			this.input.onReleased(Key.KEY_G, () => {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;

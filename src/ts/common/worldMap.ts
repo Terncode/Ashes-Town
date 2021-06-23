@@ -25,6 +25,7 @@ import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
+import { updateBullets } from '../client/guns';
 
 
 const defaultMapInfo: MapInfo = {
@@ -633,6 +634,7 @@ export function updateMap(map: WorldMap, delta: number) {
 		}
 
 	});
+	updateBullets(map, delta);
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
@@ -897,4 +899,3 @@ export function isFullyInWater(map: WorldMap, entity: Entity) {
 	const tile = getTile(map, entity.x, entity.y);
 	return tile === TileType.Water;
 }
-

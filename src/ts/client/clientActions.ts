@@ -23,6 +23,7 @@ import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
+import { shoot } from './guns';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -217,6 +218,12 @@ export class ClientActions implements SocketClient {
 				break;
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
+				break;
+			case Action.Shoot:
+				const pony = this.game.map.entitiesById.get(id);
+				if (pony && isPony(pony)) {
+					shoot(this.game.map, pony, param as number);
+				}
 				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);

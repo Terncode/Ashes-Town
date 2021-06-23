@@ -133,6 +133,11 @@ const actionActions = [
 	actionButtonAction('magic', 'Magic', Action.Magic),
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
+if (DEVELOPMENT) {
+	actionActions.push(
+		actionButtonAction('shoot', 'Shoot', Action.Shoot),
+	);
+}
 
 const actionCommandActions = [
 	commandButtonAction('/consume', '🥣', 'Consume'),
@@ -849,6 +854,12 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								const state = { ...createState(), headAnimation: laugh, headAnimationFrame: 3 };
 								drawPony(batch, actionPonyWithHorn, state, 17, 48, defaultDrawPonyOptions());
 								batch.drawSprite(sprites.magic_icon, WHITE, defaultPalette, 4, 2);
+								break;
+							}
+							case 'shoot': {
+								const state = { ...createState(), headAnimation: laugh, headAnimationFrame: 3 };
+								drawPony(batch, actionPonyWithHorn, state, 17, 48, defaultDrawPonyOptions());
+								batch.drawSprite(sprites.magic_icon, RED, defaultPalette, 4, 2);
 								break;
 							}
 							case 'kiss': {

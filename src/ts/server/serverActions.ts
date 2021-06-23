@@ -245,6 +245,22 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				this.hiding.requestUnhideAll(this.client);
 				break;
+			case Action.Shoot: {
+				if (!DEVELOPMENT) {
+					return;
+				}
+
+				const pony = this.client.pony;
+				console.log(pony.options, entities.smg9mm.type);
+				if (pony.options && pony.options.hold === entities.smg9mm.type) {
+					if (pony.region) {
+						for (const client of pony.region.clients) {
+							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
+						}
+					}
+				}
+				break;
+			}
 			default:
 				if (this.client.isSwitchingMap)
 					return;
@@ -373,7 +389,6 @@ export class ServerActions implements IServerActions, SocketServer {
 				addMapEditCooldown(this.client, SECOND * 2, now);
 				break;
 			}
-
 			default:
 				throw new Error(`Invalid Action (${action})`);
 		}
