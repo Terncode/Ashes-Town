@@ -1,3 +1,31 @@
+#### v1.20.0
+- Extended inventory
+- Added 1 new hat accessory
+- Added 1 new battlesaddle gun
+- Added sickle, clean and dirty bandages to trader items
+- Added ham radio sets and side view of oven to house items
+- Added loading screen
+- Added Russian localization to character editor
+- Added Russian localization to Account page
+- Added pop-up names to working vending machines
+- Updated both Stable maps
+- Updated house toolbox sprite
+- Updated Contributors list
+- Updated About page
+- Improved various sprites
+- Improved main map
+- Improved shelter
+- Improved caps emoji
+- Fixed being able to block carrot farm entrance with campfire
+- Fixed gun trader missing some of the weapons
+- Fixed Stable medical wall of a door not being transparent
+- Fixed colliders of various objects
+- Fixed various map errors
+- Fixed one of the manes overlaying ears
+- Fixed both left and right leg armor pieces being labeled as left armor piece
+- Removed light emitted by pickable caps
+- Removed holding caps in mouth when picking them up
+
 #### v1.19.4
 - Added store (inventory) action button
 - Added more variations to some house objects: <br>&nbsp;&nbsp;- Bathtub <br>&nbsp;&nbsp;- Sink <br>&nbsp;&nbsp;- Toilet
