@@ -10,8 +10,9 @@ interface WeaponDescription {
 	[type: number] : {
 		bullet: CreateEntityMethod;
 		shell: CreateEntityMethod;
-		mouthOffsets: Point;
-		floorOffset: number;
+		bulletOffsets: Point;
+		shellOffsets: Point;
+		//mouthOffsets: Point;
 		speed: number
 	};
 }
@@ -26,10 +27,11 @@ interface Bullets {
 
 const weaponDescriptions: WeaponDescription = {
 	[entities.smg9mm.type] : {
-		bullet: entities.canada,
-		shell: entities.canada,
-		mouthOffsets: point(1, 1.5),
-		floorOffset: 2.6,
+		bullet: entities.bullet5,
+		shell: entities.caseAnim,
+		//mouthOffsets: point(1, 1.5),
+		bulletOffsets: point(0.71875, -1.3125),
+		shellOffsets: point(0.875, 1.15625),
 		speed: 0.1,
 	}
 };
@@ -45,15 +47,18 @@ export function shoot(map: WorldMap, entity: Pony, weaponType: number) {
 
 
 	const facingRight = isFacingRight(entity);
-	const offset = facingRight ? weapon.mouthOffsets.x : -weapon.mouthOffsets.x;
-	const mouth = point(entity.x + offset, entity.y + weapon.mouthOffsets.y);
-	const ground = entity.y + weapon.floorOffset;
+	//const offset = facingRight ? weapon.mouthOffsets.x : -weapon.mouthOffsets.x;
+	//const mouth = point(entity.x + offset, entity.y + weapon.mouthOffsets.y);
+	const barrel = point(facingRight ? entity.x + weapon.bulletOffsets.x : entity.x - weapon.bulletOffsets.x - 0.03125, entity.y + weapon.bulletOffsets.y);
+	const chamber = point(facingRight ? entity.x + weapon.shellOffsets.x : entity.x - weapon.shellOffsets.x - 0.03125, entity.y);
+	const ground = entity.y + weapon.shellOffsets.y;
 
-	const bullet = weapon.bullet(mouth.x, mouth.y);
+	const bullet = weapon.bullet(barrel.x, barrel.y);
 	const trajectory:	Point[] = [];
 	const circleSize = random(1.25, 1.75, true); // TODO: different randomize?
 	const circles = 2;
-	let x = mouth.x;
+//	let x = mouth.x;
+	let x = chamber.x;
 	for (let i = 0; i < circles; i++) {
 		const percent = 1 - (i / circles);
 		const actualSize = circleSize * percent;
@@ -74,10 +79,13 @@ export function shoot(map: WorldMap, entity: Pony, weaponType: number) {
 
 
 	// TODO: Test flash code change to proper entity
-	const flash = entities.saloonLogoLightYellow(facingRight ? mouth.x - 0.25 : mouth.x + 0.25, mouth.y - 2.75);
+	const flash = entities.saloonLogoLightYellow(barrel.x, barrel.y);
+	const flash2 = entities.gunflashSmall1(barrel.x , barrel.y);
 	addEntity(map, flash);
+	addEntity(map, flash2);
 	setTimeout(() => {
 		removeEntity(map, flash);
+		removeEntity(map, flash2);
 	}, 100);
 
 	// // DEBUG uncomment to see trajectory of the shell
@@ -150,7 +158,7 @@ export function updateBullets(map: WorldMap, delta: number) {
 		}
 		if (bullet.bullet) {
 			bullet.bullet.x += bullet.speed;
-			if (isPonyColliding(bullet.bullet.x, bullet.bullet.y, map, false)) { // TODO: Rename isPonyColliding function
+			if (isPonyColliding(bullet.bullet.x, bullet.bullet.y, map, true)) { // TODO: Rename isPonyColliding function
 				removeEntity(map, bullet.bullet);
 				bullet.bullet = undefined;
 			}

@@ -7706,6 +7706,25 @@ export const bandagesShelfClean1 = doodad(n('bandagesShelfClean1'), sprites.misc
 export const bandagesShelfClean2 = doodad(n('bandagesShelfClean2'), sprites.misc7_bandages_clean_standing, 7, 35, 0, mixOrder(2));
 
 export const stableCards = doodad(n('stableCards'), sprites.cards, 22, 8, 0, mixOrder(1));
+
+export const bullet1 = doodad(n('bullet1'), sprites.weprangprojectiles_bullet1, 0, 0, 0);
+export const bullet2 = doodad(n('bullet2'), sprites.weprangprojectiles_bullet2, 0, 0, 0);
+export const bullet3 = doodad(n('bullet3'), sprites.weprangprojectiles_bullet3, 0, 0, 0);
+export const bullet4 = doodad(n('bullet4'), sprites.weprangprojectiles_bullet4, 0, 0, 0);
+export const bullet5 = doodad(n('bullet5'), sprites.weprangprojectiles_bullet5, 0, 0, 0);
+export const case1 = doodad(n('case1'), sprites.weprangprojectiles_case1, 0, 0, 0);
+export const case2 = doodad(n('case2'), sprites.weprangprojectiles_case2, 0, 0, 0);
+export const case3 = doodad(n('case3'), sprites.weprangprojectiles_case3, 0, 0, 0);
+export const case4 = doodad(n('case4'), sprites.weprangprojectiles_case4, 0, 0, 0);
+export const laser1 = doodad(n('laser1'), sprites.weprangprojectiles_laser1, 0, 0, 0);
+export const laser2 = doodad(n('laser2'), sprites.weprangprojectiles_laser2, 0, 0, 0);
+export const laser3 = doodad(n('laser3'), sprites.weprangprojectiles_laser3, 0, 0, 0);
+export const plasma = doodad(n('plasma'), sprites.weprangprojectiles_plasma, 0, 0, 0);
+export const caseAnim = registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, 38), mixOrder(1));
+
+export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0), mixPickable(19, 37));
+export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 5));
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 
