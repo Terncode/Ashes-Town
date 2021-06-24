@@ -251,7 +251,6 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 
 				const pony = this.client.pony;
-				console.log(pony.options, entities.smg9mm.type);
 				if (pony.options && pony.options.hold === entities.smg9mm.type) {
 					if (pony.region) {
 						for (const client of pony.region.clients) {
