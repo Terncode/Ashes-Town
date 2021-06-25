@@ -1,6 +1,6 @@
 #### v1.20.0
 - Extended inventory!
-- Updated Patreon rewards: <br>&nbsp;&nbsp;- New additional inventory slots <br>&nbsp;&nbsp;- New extra slots for party members <br>&nbsp;&nbsp;- New extra days to preserve parties <br>&nbsp;&nbsp;- New extra slots for friends <br>&nbsp;&nbsp;- New longer AFK timeout <br>&nbsp;&nbsp;(Please see Patreon site for specific numbers for each tier)
+- Updated Patreon rewards: <br>&nbsp;&nbsp;- Added additional inventory slots <br>&nbsp;&nbsp;- Added additional slots for party members <br>&nbsp;&nbsp;- Added additional days to preserve parties <br>&nbsp;&nbsp;- Added additional slots for friends <br>&nbsp;&nbsp;- Added longer AFK timeout <br>&nbsp;&nbsp;(Please see our Patreon page for specific numbers for each tier)
 - Added 1 new hat accessory
 - Added 1 new battlesaddle gun
 - Added sickle, clean and dirty bandages to trader items
@@ -9,6 +9,7 @@
 - Added Russian localization to character editor
 - Added Russian localization to Account page
 - Added pop-up names to working vending machines
+- Updated the Terms of Service
 - Updated both Stable maps
 - Updated house toolbox sprite
 - Updated Contributors list
