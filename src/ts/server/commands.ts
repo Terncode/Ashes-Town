@@ -1127,7 +1127,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));
 
-			for (const e of entities.slice(0, PARTY_LIMIT - 1)) {
+			for (const e of entities.slice(0, PartyService.getPartyLimit(client) - 1)) {
 				party.invite(client, e.client!);
 			}
 		}),

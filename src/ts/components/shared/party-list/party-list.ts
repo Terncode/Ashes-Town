@@ -22,10 +22,11 @@ export class PartyList implements OnInit, OnDestroy {
 	readonly cogIcon = faCog;
 	hidden = false;
 	start = 0;
-	maxMembers = PARTY_LIMIT - 1;
+	maxMembers = PARTY_LIMIT.sup3 - 1;
 	members: PartyMember[] = [];
 	private subscription?: Subscription;
 	constructor(private game: PonyTownGame) {
+
 	}
 	get hasParty() {
 		return this.game.party !== undefined;
@@ -70,7 +71,7 @@ export class PartyList implements OnInit, OnDestroy {
 	@HostListener('window:resize')
 	resized() {
 		const padding = 140 + 110;
-		const max = clamp(Math.floor((window.innerHeight - padding) / 43), 0, PARTY_LIMIT - 1);
+		const max = clamp(Math.floor((window.innerHeight - padding) / 43), 0, PARTY_LIMIT.sup3 - 1);
 
 		if (this.maxMembers !== max) {
 			this.start = 0;
