@@ -197,7 +197,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'No refunds.', type: MessageType.NPC},
 		],
 		[
-			{ message: 'ACCESS DENIED', type: MessageType.Supporter1},
+			{ message: 'ACCESS DENIED', type: MessageType.NPCRed},
 			{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
 			{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
 		],

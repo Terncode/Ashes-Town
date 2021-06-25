@@ -97,6 +97,10 @@ export const ADDITIONAL_CHARACTERS_SUPPORTER2 = 300;
 export const ADDITIONAL_CHARACTERS_SUPPORTER3 = 450;
 export const ADDITIONAL_CHARACTERS_PAST_SUPPORTER = 100;
 
+export const ADDITIONAL_INVENTORY_SUPPORTER1 = 12;
+export const ADDITIONAL_INVENTORY_SUPPORTER2 = 24;
+export const ADDITIONAL_INVENTORY_SUPPORTER3 = 36;
+
 export const ACTIONS_LIMIT = 50;
 export const COMMAND_ACTION_TIME_DELAY = 1000;
 
@@ -205,16 +209,19 @@ export const SUPPORTER_REWARDS = [
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
+		`${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
+		`${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
+		`${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
 	],
 ];
 
@@ -222,6 +229,7 @@ export const SUPPORTER_REWARDS_LIST = [
 	...SUPPORTER_REWARDS_COMMON,
 	...SUPPORTER_REWARDS_MORE,
 	`Additional slots for saving ponies`,
+	`Additional slots for inventory`,
 ];
 
 export const PAST_SUPPORTER_REWARDS = [

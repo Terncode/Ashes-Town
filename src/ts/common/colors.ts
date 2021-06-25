@@ -96,7 +96,9 @@ export function getMessageColor(type: MessageType): number {
 		case MessageType.NPCThinking:
 			return THINKING_COLOR;
 		case MessageType.PartyThinking: return PARTY_THINKING_COLOR;
-		case MessageType.Supporter1: return SUPPORTER1_COLOR;
+		case MessageType.Supporter1:
+		case MessageType.NPCRed:
+			return SUPPORTER1_COLOR;
 		case MessageType.Supporter2: return SUPPORTER2_COLOR;
 		case MessageType.Supporter3: return SUPPORTER3_COLOR;
 		case MessageType.Whisper:
@@ -107,6 +109,8 @@ export function getMessageColor(type: MessageType): number {
 		case MessageType.WhisperAnnouncement:
 		case MessageType.WhisperToAnnouncement:
 			return ANNOUNCEMENT_COLOR;
+		case MessageType.NPCYellow:
+			return SUPPORTER3_COLOR;
 
 		case MessageType.OutOfCharacter:
 			return OUT_OF_CHARACTER_COLOR;

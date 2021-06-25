@@ -7447,8 +7447,8 @@ export const chipper = doodad(n('chipper'), sprites.misc6_chipper, 13, 47, 0, mi
 export const bloodchipper = doodad(n('bloodchipper'), sprites.bloodfloor_huge, 0, -6, 0);
 
 export const toytraderToy1 = doodad(n('toytraderToy1'), sprites.toy1, 4, 48, 0, mixOrder(2));
-export const toytraderToy2 = doodad(n('toytraderToy2'), sprites.toy2, 4, 30, 0, mixOrder(1));
-export const toytraderToy3 = doodad(n('toytraderToy3'), sprites.toy3, 3, 9, 0, mixOrder(1));
+export const toytraderToy2 = doodad(n('toytraderToy2'), sprites.toy2, 4, 31, 0, mixOrder(1));
+export const toytraderToy3 = doodad(n('toytraderToy3'), sprites.toy3, 3, 10, 0, mixOrder(1));
 
 export const pinexmas = doodad(n('pinexmas'), sprites.xmastree, 68, 179, 0, mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7), mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
 export const pinexmasstump = doodad(n('pinexmasstump'), sprites.xmastreestump, 17, 5, 0);

@@ -23,6 +23,7 @@
 - Fixed various map errors
 - Fixed one of the manes overlaying ears
 - Fixed both left and right leg armor pieces being labeled as left armor piece
+- Fixed one of Ping-Pong's messages being logged in chat
 - Removed light emitted by pickable caps
 - Removed holding caps in mouth when picking them up
 

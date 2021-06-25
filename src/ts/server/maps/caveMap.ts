@@ -971,10 +971,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lightsourceToyTrader2(17.28125, 13.5));
 	add(entities.lightsourceToyTrader3(21.625, 13.375));
 
-	add(entities.trigger3x3(19.28125, 10.125)).trigger = (_, client) => {
+	add(entities.trigger3x3(18.5, 10.125)).trigger = (_, client) => {
 		killPlayer(client, LeaveReason.Outbounds, true);
 	};
-	add(entities.trigger3x3(21.34375, 10.125)).trigger = (_, client) => {
+	add(entities.trigger3x3(21.40625, 10.125)).trigger = (_, client) => {
 		killPlayer(client, LeaveReason.Outbounds, true);
 	};
 
