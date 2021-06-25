@@ -31,7 +31,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, setTile
 } from './serverMap';
-import { PARTY_LIMIT, tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
