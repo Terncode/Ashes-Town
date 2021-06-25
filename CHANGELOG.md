@@ -1,5 +1,6 @@
 #### v1.20.0
-- Extended inventory
+- Extended inventory!
+- Extra extended inventory slots for active supporters
 - Added 1 new hat accessory
 - Added 1 new battlesaddle gun
 - Added sickle, clean and dirty bandages to trader items
