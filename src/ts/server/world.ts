@@ -608,7 +608,7 @@ export class World {
 
 		timingStart('kick afk clients');
 		for (const client of this.clients) {
-			if ((now - client.lastPacket) > AFK_TIMEOUT) {
+			if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
 				this.kick(client, 'afk');
 			}
 		}
@@ -692,6 +692,17 @@ export class World {
 		timingEnd();
 
 		return { totalUpdates, reusedUpdates };
+	}
+	private getClientAfkTimeout(client: IClient) {
+		switch (client.supporterLevel) {
+			case 1:
+				return AFK_TIMEOUT.Sup1;
+			case 2:
+				return AFK_TIMEOUT.Sup2;
+			case 3:
+				return AFK_TIMEOUT.Sup3;
+		}
+		return AFK_TIMEOUT.default;
 	}
 	// clients
 	private lastCleanup = 0;
