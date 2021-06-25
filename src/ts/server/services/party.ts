@@ -144,7 +144,7 @@ export class PartyService {
 		if (party && party.leader !== leader)
 			return saySystem(leader, 'You need to be party leader');
 
-		if (party && (party.clients.length + party.pending.length) >= this.getPartyLimit(leader))
+		if (party && (party.clients.length + party.pending.length) >= PartyService.getPartyLimit(leader))
 			return saySystem(leader, 'Party is full');
 
 		if (client.party)
