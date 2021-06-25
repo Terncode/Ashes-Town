@@ -35,8 +35,8 @@ export const SERVER_FPS = 10;
 
 export const AFK_TIMEOUT = {
 	default: 15 * MINUTE,
-	Sup1: 25 * MINUTE,
-	Sup2: 30 * MINUTE,
+	Sup1: 30 * MINUTE,
+	Sup2: 45 * MINUTE,
 	Sup3: 60 * MINUTE,
 };
 export const REMOVE_TIMEOUT = 15 * MINUTE;
