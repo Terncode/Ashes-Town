@@ -77,8 +77,8 @@ export const PARTY_LIMIT = {
 };
 export const FRIENDS_LIMIT  = {
 	default: 250,
-	sup2: 280,
-	sup3: 310,
+	sup2: 300,
+	sup3: 350,
 };
 
 export const HIDE_LIMIT = 1000;
@@ -114,6 +114,20 @@ export const ADDITIONAL_CHARACTERS_PAST_SUPPORTER = 100;
 export const ADDITIONAL_INVENTORY_SUPPORTER1 = 12;
 export const ADDITIONAL_INVENTORY_SUPPORTER2 = 24;
 export const ADDITIONAL_INVENTORY_SUPPORTER3 = 36;
+
+export const ADDITIONAL_AFK_SUPPORTER1 = 15;
+export const ADDITIONAL_AFK_SUPPORTER2 = 30;
+export const ADDITIONAL_AFK_SUPPORTER3 = 45;
+
+export const ADDITIONAL_PARTYPRESERVE_SUPPORTER2 = 3;
+export const ADDITIONAL_PARTYPRESERVE_SUPPORTER3 = 7;
+
+export const ADDITIONAL_FRIENDS_SUPPORTER2 = 50;
+export const ADDITIONAL_FRIENDS_SUPPORTER3 = 100;
+
+export const ADDITIONAL_PARTYMEMBERS_SUPPORTER1 = 5;
+export const ADDITIONAL_PARTYMEMBERS_SUPPORTER2 = 15;
+export const ADDITIONAL_PARTYMEMBERS_SUPPORTER3 = 50;
 
 export const ACTIONS_LIMIT = 50;
 export const COMMAND_ACTION_TIME_DELAY = 1000;
@@ -222,18 +236,28 @@ export const SUPPORTER_REWARDS = [
 	[],
 	[
 		...SUPPORTER_REWARDS_COMMON,
+		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
+		`${ADDITIONAL_AFK_SUPPORTER1} additional minutes to AFK timeout`,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
 		`${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
+		`${ADDITIONAL_FRIENDS_SUPPORTER2} additional slots for friends`,
+		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} additional slots for party members`,
+		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} additional days to preserving existing party`,
+		`${ADDITIONAL_AFK_SUPPORTER2} additional minutes to AFK timeout`,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
 		`${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
+		`${ADDITIONAL_FRIENDS_SUPPORTER3} additional slots for friends`,
+		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} additional slots for party members`,
+		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} additional days to preserving existing party`,
+		`${ADDITIONAL_AFK_SUPPORTER3} additional minutes to AFK timeout`,
 		`${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
 		`${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
 	],
