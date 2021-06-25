@@ -3,7 +3,7 @@ import { remove } from 'lodash';
 import { PartyFlags, NotificationFlags } from '../../common/interfaces';
 import { AccountFlags } from '../../common/adminInterfaces';
 import { removeItem, hasFlag, includes } from '../../common/utils';
-import { PARTY_LIMIT, HOUR, SECOND } from '../../common/constants';
+import { PARTY_LIMIT, HOUR, SECOND, DAY } from '../../common/constants';
 import { ServerParty, IClient, MapUsage } from '../serverInterfaces';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
@@ -82,7 +82,7 @@ export class PartyService {
 				} else {
 					this.destroyParty(party);
 				}
-			}, LEADER_TIMEOUT);
+			}, this.getLeaderTimeout(party.leader));
 		} else {
 			const pendingParty = this.parties.find(p => p.pending.some(x => x.client === client));
 
@@ -233,6 +233,15 @@ export class PartyService {
 				party.cleanup = undefined;
 			}
 		}
+	}
+	private getLeaderTimeout(leader: IClient) {
+		switch (leader.supporterLevel) {
+			case 2:
+				return DAY * 3;
+			case 3:
+				return DAY * 7;
+		}
+		return LEADER_TIMEOUT;
 	}
 	static getPartyLimit(leader: IClient) {
 		switch (leader.supporterLevel) {
