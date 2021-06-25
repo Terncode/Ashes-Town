@@ -64,7 +64,12 @@ export const PLAYER_DESC_MAX_LENGTH = 60;
 export const ACCOUNT_NAME_MIN_LENGTH = 1;
 export const ACCOUNT_NAME_MAX_LENGTH = 32;
 export const MAX_FILTER_WORDS_LENGTH = 1000;
-export const PARTY_LIMIT = 50;
+export const PARTY_LIMIT = {
+	default: 50,
+	sup1: 55,
+	sup2: 65,
+	sup3: 100,
+};
 export const FRIENDS_LIMIT = 250;
 
 export const HIDE_LIMIT = 1000;

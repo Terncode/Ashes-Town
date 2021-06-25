@@ -144,7 +144,7 @@ export class PartyService {
 		if (party && party.leader !== leader)
 			return saySystem(leader, 'You need to be party leader');
 
-		if (party && (party.clients.length + party.pending.length) >= PARTY_LIMIT)
+		if (party && (party.clients.length + party.pending.length) >= this.getPartyLimit(leader))
 			return saySystem(leader, 'Party is full');
 
 		if (client.party)
@@ -234,6 +234,18 @@ export class PartyService {
 			}
 		}
 	}
+	private getPartyLimit(leader: IClient) {
+		switch (leader.supporterLevel) {
+			case 1:
+				return PARTY_LIMIT.sup1;
+			case 2:
+				return PARTY_LIMIT.sup2;
+			case 3:
+				return PARTY_LIMIT.sup3;
+		}
+		return PARTY_LIMIT.default;
+	}
+
 	private createParty(leader: IClient) {
 		const party: ServerParty = {
 			id: `party-${this.id++}`,
