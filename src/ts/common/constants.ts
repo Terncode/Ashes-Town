@@ -75,7 +75,11 @@ export const PARTY_LIMIT = {
 	sup2: 65,
 	sup3: 100,
 };
-export const FRIENDS_LIMIT = 250;
+export const FRIENDS_LIMIT  = {
+	default: 250,
+	sup2: 280,
+	sup3: 310,
+};
 
 export const HIDE_LIMIT = 1000;
 export const UNHIDE_TIMEOUT = HOUR;

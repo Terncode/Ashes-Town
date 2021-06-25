@@ -117,10 +117,10 @@ export class FriendsService {
 		if (isFriend(client, target))
 			return saySystem(client, 'Already on friends list');
 
-		if (client.friends.size >= FRIENDS_LIMIT)
+		if (client.friends.size >= this.getFriendsListLimit(client))
 			return saySystem(client, 'Your friend list is full');
 
-		if (target.friends.size >= FRIENDS_LIMIT)
+		if (target.friends.size >= this.getFriendsListLimit(target))
 			return saySystem(client, 'Target player friend list is full');
 
 		if (hasFlag(client.account.flags, AccountFlags.BlockFriendRequests))
@@ -144,6 +144,18 @@ export class FriendsService {
 
 		saySystem(client, `Friend request sent to ${getEntityName(target.pony, client)}`);
 	}
+	private getFriendsListLimit(client: IClient) {
+		switch (client.supporterLevel) {
+			//case 1:
+			//	return FRIENDS_LIMIT.sup1;
+			case 2:
+				return FRIENDS_LIMIT.sup2;
+			case 3:
+				return FRIENDS_LIMIT.sup3;
+		}
+		return FRIENDS_LIMIT.default;
+	}
+
 	private acceptInvitation(client: IClient, friend: IClient, notificationId: number) {
 		client.reporter.systemLog(`Friend request accepted by [${friend.accountId}]`);
 		saySystem(client, `Friend request accepted by ${getEntityName(friend.pony, client)}`);
