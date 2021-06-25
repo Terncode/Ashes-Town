@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
-import { PARTY_LIMIT, OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
+import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -911,7 +911,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			];
 		};
 
-		if (party && ids && ids.length && ids.length <= PARTY_LIMIT) {
+		if (party && ids && ids.length && ids.length <= PartyService.getPartyLimit(party.leader)) {
 			const ponies = party.clients
 				.filter(c => includes(ids, c.pony.id))
 				.map(createPonyData);
@@ -1038,7 +1038,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				case 'party': {
 					const entities = findEntities(this.map, e => !!e.client && /^debug/.test(e.name || ''));
 
-					for (const e of entities.slice(0, PARTY_LIMIT - 1)) {
+					for (const e of entities.slice(0, PartyService.getPartyLimit(this.client) - 1)) {
 						this.partyService.invite(this.client, e.client!);
 					}
 

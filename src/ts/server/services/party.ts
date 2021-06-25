@@ -234,7 +234,7 @@ export class PartyService {
 			}
 		}
 	}
-	private getPartyLimit(leader: IClient) {
+	static getPartyLimit(leader: IClient) {
 		switch (leader.supporterLevel) {
 			case 1:
 				return PARTY_LIMIT.sup1;
