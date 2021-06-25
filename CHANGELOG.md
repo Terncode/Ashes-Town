@@ -1,6 +1,6 @@
 #### v1.20.0
 - Extended inventory!
-- Extra extended inventory slots for active supporters
+- Updated Patreon rewards: <br>&nbsp;&nbsp;- New additional inventory slots <br>&nbsp;&nbsp;- New extra slots for party members <br>&nbsp;&nbsp;- New extra days to preserve parties <br>&nbsp;&nbsp;- New extra slots for friends <br>&nbsp;&nbsp;- New longer AFK timeout <br>&nbsp;&nbsp;(Please see Patreon site for specific numbers for each tier)
 - Added 1 new hat accessory
 - Added 1 new battlesaddle gun
 - Added sickle, clean and dirty bandages to trader items
