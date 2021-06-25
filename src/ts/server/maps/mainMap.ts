@@ -1684,7 +1684,7 @@ export function createMainMap(world: World): ServerMap {
 	cliffWall(97, 28, 7);
 	cliffWall(105, 27, 6);
 	cliffWall(18, 7, 7);
-	cliffWall3(7, 15);
+	add(entities.cliffFix(7, 15));
 	cliffWall(4, 16, 2);
 	cliffWall(0, 17, 3);
 	cliffWall(14, 50, 3);

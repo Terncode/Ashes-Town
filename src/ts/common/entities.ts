@@ -7725,6 +7725,8 @@ export const caseAnim = registerMix(n('caseAnim'), mixAnimation(sprites.casetest
 export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0), mixPickable(19, 37));
 export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 5));
 
+export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 
