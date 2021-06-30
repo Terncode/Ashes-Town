@@ -148,7 +148,7 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 	mapBowl(entities.lemonade1held(x, y),  entities.bowllemonade1.type);
 	mapBowl(entities.evergrain1(x, y),     entities.bowlevergrain1.type);
 
-	mapBowl(entities.water1(x, y),     entities.bowlwater1.type);
+	mapBowl(entities.water1(x, y),         entities.bowlwater1.type);
 
 	mapBowl(entities.beermug1(x, y),       entities.beermug1.type, true);
 	mapBowl(entities.beermug2(x, y),       entities.beermug2.type, true);
@@ -157,8 +157,9 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 	intractableRect.interact = (_, client) => {
 		const hold = client.pony.options && client.pony.options.hold || 0;
 		const invItem = holdableMap.get(hold);
+
 		if (invItem)
-			return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+			return;
 
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
