@@ -1480,6 +1480,9 @@ export function isHiddenBy(a: IClient, b: IClient) {
 	return a.hides.has(b.accountId) || b.hides.has(a.accountId) ||
 		a.permaHides.has(b.accountId) || b.permaHides.has(a.accountId);
 }
+export function isHiddenByClient(a: IClient, b: IClient) {
+	return a.hides.has(b.accountId) || a.permaHides.has(b.accountId);
+}
 
 export function getPlayerState(client: IClient, entity: ServerEntity): EntityPlayerState {
 	let state = EntityPlayerState.None;
@@ -1489,8 +1492,14 @@ export function getPlayerState(client: IClient, entity: ServerEntity): EntityPla
 			state |= EntityPlayerState.Ignored;
 		}
 
-		if (isHiddenBy(client, entity.client)) {
-			state |= EntityPlayerState.Hidden;
+		if (isHiddenByClient(entity.client, client)) {
+			if (client.mod) {
+				state |= EntityPlayerState.HiddenThem;
+			} else {
+				state |= EntityPlayerState.HiddenYou;
+			}
+		} else if (isHiddenByClient(client, entity.client)) {
+			state |= EntityPlayerState.HiddenYou;
 		}
 
 		if (isOnlineFriend(client, entity.client)) {

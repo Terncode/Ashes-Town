@@ -15,7 +15,8 @@ const tags: { [key: string]: CharacterTag; } = {
 	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: SUPPORTER_COLOR },
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
 	'sup3': { ...placeholder, name: 'supporter', className: 'sup3', color: WHITE },
-	'hidden': { ...placeholder, name: 'hidden', className: 'hidden', color: ANNOUNCEMENT_COLOR },
+	'hiddenYou': { ...placeholder, name: 'hidden by you', className: 'hidden', color: ANNOUNCEMENT_COLOR },
+	'hiddenThem': { ...placeholder, name: 'hidden by them', className: 'hidden', color: ANNOUNCEMENT_COLOR },
 	'op': { ...placeholder, name: 'operator', className: 'op', color: OPERATOR_COLOR },
 	'npc': { ...placeholder, name: 'npc', className: 'npc', color: ANNOUNCEMENT_COLOR },
 };

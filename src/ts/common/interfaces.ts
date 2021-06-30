@@ -230,8 +230,9 @@ export const enum Variant {
 export const enum EntityPlayerState {
 	None = 0,
 	Ignored = 1,
-	Hidden = 2,
-	Friend = 4,
+	HiddenThem = 2,
+	HiddenYou = 4,
+	Friend = 8,
 
 	// max 0xff
 }

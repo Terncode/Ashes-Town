@@ -478,7 +478,7 @@ function updateEntityStateInternal(game: PonyTownGame, entity: Entity, state: En
 }
 
 function updateEntityPlayerStateInternal(game: PonyTownGame, entity: Entity, playerState: EntityPlayerState) {
-	if (!entity.fake && !isHidden(entity) && hasFlag(playerState, EntityPlayerState.Hidden)) {
+	if (!entity.fake && !isHidden(entity) && (hasFlag(playerState, EntityPlayerState.HiddenThem) || hasFlag(playerState, EntityPlayerState.HiddenYou))) {
 		playEffect(game, entity, poof.type);
 
 		if (isSelected(game, entity.id)) {

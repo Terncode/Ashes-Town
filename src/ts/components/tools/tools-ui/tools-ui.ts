@@ -174,7 +174,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		entity.playerState = setFlag(entity.playerState, EntityPlayerState.Ignored, !isIgnored(entity));
 	}
 	toggleHidden(entity: Entity) {
-		entity.playerState = setFlag(entity.playerState, EntityPlayerState.Hidden, !isHidden(entity));
+		entity.playerState = setFlag(entity.playerState, EntityPlayerState.HiddenYou, !isHidden(entity));
 	}
 	spamChat(chatlog: ChatLog) {
 		if (this.spamChatInterval) {

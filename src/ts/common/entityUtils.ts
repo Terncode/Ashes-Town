@@ -158,7 +158,13 @@ export function canBoopOrKiss(entity: Entity) {
 // entity player state
 
 export function isHidden(entity: Entity) {
-	return (entity.playerState & EntityPlayerState.Hidden) !== 0;
+	return (entity.playerState & EntityPlayerState.HiddenThem) !== 0 || (entity.playerState & EntityPlayerState.HiddenYou) !== 0;
+}
+export function isHiddenByYou(entity: Entity) {
+	return (entity.playerState & EntityPlayerState.HiddenYou) !== 0;
+}
+export function isHiddenByThem(entity: Entity) {
+	return (entity.playerState & EntityPlayerState.HiddenThem) !== 0;
 }
 
 export function isIgnored(entity: Entity) {
