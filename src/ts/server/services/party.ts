@@ -80,9 +80,19 @@ export class PartyService {
 				if (newLeader) {
 					this.promoteLeader(client, newLeader);
 				} else {
-					this.destroyParty(party);
+					const sortedClients = party.clients.sort((c1, c2) => c1.supporterLevel < c2.supporterLevel ? 1 : -1);
+					if (sortedClients.length && sortedClients[0] && sortedClients[0].supporterLevel) {
+						if (party.leaderTimeout) {
+							clearTimeout(party.leaderTimeout);
+						}
+						party.leaderTimeout = setTimeout(() => {
+							this.destroyParty(party);
+						}, this.getLeaderTimeout(sortedClients[0]));
+					} else {
+						this.destroyParty(party);
+					}
 				}
-			}, this.getLeaderTimeout(party.leader));
+			}, LEADER_TIMEOUT);
 		} else {
 			const pendingParty = this.parties.find(p => p.pending.some(x => x.client === client));
 
@@ -219,11 +229,18 @@ export class PartyService {
 	}
 	cleanupParties() {
 		const now = Date.now();
+		const dateValidate = (c: IClient) => {
+			if (!c.supporterLevel) return true;
+			if (c.offline && c.offlineAt) {
+				const targetDate = now + this.getLeaderTimeout(c);
+				return c.offlineAt.getTime() > targetDate;
+			}
+			return true;
+		};
 
 		for (let i = this.parties.length - 1; i >= 0; i--) {
 			const party = this.parties[i];
-
-			if (party.clients.every(c => c.offline)) {
+			if (party.clients.every(c => c.offline && dateValidate(c))) {
 				party.cleanup = party.cleanup || now;
 
 				if ((now - party.cleanup) > (10 * SECOND)) {
