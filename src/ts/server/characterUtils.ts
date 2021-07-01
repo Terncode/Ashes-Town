@@ -1,4 +1,4 @@
-import { last, repeat } from 'lodash';
+import { cloneDeep, last, repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
@@ -10,7 +10,7 @@ import { hasFlag, randomPoint, bitmask, computeCRC } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { pony as ponyEntity, getEntityType } from '../common/entities';
+import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
 import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
@@ -198,7 +198,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 	log(systemMessage(`${account}`, `removed pony [${_id}] "${name}" ${info}`));
 }
 
-export async function swapCharacter(client: IClient, { server }: World, query: MongoQuery<ICharacter>) {
+export async function swapCharacter(client: IClient, { server, offlineClients }: World, query: MongoQuery<ICharacter>) {
 	if (client.isSwitchingMap)
 		return;
 
@@ -213,6 +213,24 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		saySystem(client, `You cannot swap character right now`);
 		return;
 	}
+	const updateOffline = () => {
+		const offlineClient = offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
+		if (offlineClient) {
+			offlineClient.pony.options = client.pony.options;
+			// Cloning is necessary to prevent overwriting
+			offlineClient.characterState = cloneDeep(client.characterState);
+			if (client.pony.options) {
+				if (client.pony.options.hold) {
+					offlineClient.characterState.hold = getEntityTypeName(client.pony.options.hold);
+				} else {
+					offlineClient.characterState.hold = undefined;
+				}
+			} else {
+				offlineClient.characterState.hold = undefined;
+			}
+		}
+	};
+
 	const character = await queryCharacter(query);
 
 	if (!character) {
@@ -234,10 +252,10 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		delete client.drunkDeathIncoming;
 	}
 	removeTheFence(client);
+	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map);
 	updateCharacterState(client.characterId, server.id, state)
 		.catch(logger.error);
-
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
 		.catch(logger.error);
 	updateClientCharacter(client, character);
@@ -256,6 +274,7 @@ export async function swapCharacter(client: IClient, { server }: World, query: M
 		options.mintAls = undefined;
 	}
 	removeTheFence(client, true);
+	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 
 
