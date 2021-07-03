@@ -575,6 +575,9 @@ export class Inventory implements OnInit, OnDestroy {
 			}, 500);
 
 		} else {
+			if (!this.rowItems.length) {
+				this.generateInventoryRows();
+			}
 			this.showFullInventory = true;
 			this.showInvAnimation = setTimeout(() => {
 				this.showFullInventoryAnimation = true;
