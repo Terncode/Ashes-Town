@@ -72,12 +72,6 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
-		name: '3eLEHblN',
-		title: 'Artist',
-		avatarIndex: 6	,
-		links: ['https://vk.com/3elehbly']
-	},
-	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 2	,
@@ -309,6 +303,10 @@ export const ARTISTS: Contributors[] = [
 				name: 'Awokens',
 				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39)',
 				links: ['https://vk.com/id154306265']
+			},
+			{
+				name: '3eLEHblN',
+				title: 'Past team member (artist)',
 			},
 		],
 	},
