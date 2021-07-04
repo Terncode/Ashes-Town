@@ -12,7 +12,7 @@
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
 	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI")
 	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI")
-	all-bars#all-bars(*ngIf="showActionBar" [hidden]="disabledUI" [blurred]="chatBox.isOpen")
+	all-bars#all-bars(*ngIf="showActionBar" [ngClass]="disabledUI ? 'hidden' : ''" [isHidden]="disabledUI" [blurred]="chatBox.isOpen")
 	chat-box#chat-box(#chatBox [disabled]="editingActions" [isHidden]="disabledUI")
 	#game-announcer(#announcer style="display: none")
 		div(#announcerText aria-live="assertive")

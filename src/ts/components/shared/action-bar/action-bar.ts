@@ -20,6 +20,7 @@ export class ActionBar {
 	@ViewChild('scroller', { static: true }) scroller!: ElementRef;
 	@ViewChild('actionsModal', { static: true }) actionsModal!: ElementRef;
 	@Input() blurred = false;
+	@Input() isHidden = false;
 	readonly cogIcon = faCog;
 	activeAction: ButtonAction | undefined = undefined;
 	shortcuts = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];

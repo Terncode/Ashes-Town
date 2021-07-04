@@ -18,6 +18,7 @@ export class AllBars implements OnInit, OnDestroy  {
 	private ready = false;
 	private frame: number | undefined;
 	@Input() blurred = false;
+	@Input() isHidden = false;
 	barsHeights: number[] = [];
 	barsHeightsSum: number[] = [];
 	barsNumber = 1;

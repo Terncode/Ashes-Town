@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, OnDestroy, OnInit, HostListener } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy, OnInit, HostListener, Input } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { clearItemCache, getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { InventoryItem, InventoryObject, ItemButtonAction, LeftToggleSubscription, Point, Subscription } from '../../../common/interfaces';
@@ -36,6 +36,7 @@ export class Inventory implements OnInit, OnDestroy {
 	@ViewChild('inventoryIconElement', { static: true }) inventoryIconElement!: ElementRef<HTMLDivElement>;
 	@ViewChild('fullInventory', { static: false }) fullInventory!: ElementRef<HTMLDivElement>;
 	@ViewChild('trashIconRef', { static: true }) trashIconScroller!: ElementRef<HTMLDivElement>;
+	@Input() isHidden = false;
 	readonly trashIcon = faTrash;
 	readonly inventoryIcon = faBoxOpen;
 	readonly inventoryRowSize = INVENTORY_ROW_SIZE;
@@ -487,6 +488,8 @@ export class Inventory implements OnInit, OnDestroy {
 		this.game.send(s => s.inventoryChange(this.inventory));
 	}
 	useAction(index: number) {
+		if (this.isHidden)
+			return;
 		this.clearClickTimeout();
 		this.clickTimeout = setTimeout(() => {
 			const now = Date.now();

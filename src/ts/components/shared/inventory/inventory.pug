@@ -15,6 +15,7 @@ action-button.mock(
 	action-button.inv-ani(
 		*ngFor="let item of hotbarItems; index as i;"
 		[ngStyle]="getStyle(i)"
+		[ngClass]="isHidden ? 'd-none' : ''"
 		[action]="getItemButton(i, item)"
 		[damage]="item && item.damage"
 		[maxDurability]="getMaxDurability(item)"

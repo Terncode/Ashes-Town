@@ -1,9 +1,10 @@
 button.game-button.mb-2(
 		(click)="incrementPositionIn(1)" title="Toggle bars" [class.fa-rotate-180]="rotateButton"
 		[disabled]="editingActions ? true : null"
+		[ngClass]="isHidden ? 'd-none' : ''"
 	)
 	fa-icon([icon]="upIcon" [fixedWidth]="true")
 
 .all-bars-container(#barsContainer [ngClass]="barsStyle")
-	action-bar#action-bar([editable]="editingActions" [blurred]="blurred")
-	inventory#inventory
+	action-bar#action-bar([editable]="editingActions" [blurred]="blurred" [isHidden]="isHidden")
+	inventory#inventory([isHidden]="isHidden")

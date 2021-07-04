@@ -10,6 +10,7 @@ ng-template(#actionsModal)
 )
 	action-button(
 		*ngFor="let a of actions; let i = index"
+		[ngClass]="isHidden ? 'd-none' : ''"
 		[class.blur-me]="i < blurCount"
 		[action]="a.action"
 		[active]="a.action && activeAction === a"
@@ -19,7 +20,7 @@ ng-template(#actionsModal)
 		(use)="use(a.action)"
 		cdkDrag [cdkDragData]="a" [cdkDragDisabled]="!editable" (cdkDragMoved)="dragMoved($event)" (cdkDragReleased)="dragReleased()" (cdkDragDropped)="dragDropped($event)"
 	)
-	button.action-settings.game-button((click)="openActions()" style="touch-action: inherit;")
+	button.action-settings.game-button((click)="openActions()" style="touch-action: inherit;" [hidden]="isHidden")
 		fa-icon.action-icon([icon]="cogIcon" [fixedWidth]="true")
 	.action-button-padding
 .scroller-label
