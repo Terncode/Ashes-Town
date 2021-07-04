@@ -23,19 +23,22 @@ const accountDuplicates = new Map<string, DuplicatesInfo>();
 
 const predefinedAlerts = [
 	{
-		name: 'erp:swearing',
+		name: 'swearing',
 		message: `Your account has been flagged for inappropriate language. `
 			+ `Continuing that behavior may result in a permanent ban.`
 	},
 	{
-		name: 'erp:timeout',
+		name: 'behaviour',
 		message: `Your account has been timed out for inappropriate language and behavior. `
 			+ `Continuing that behavior may result in a permanent ban.`
 	},
 	{
-		name: 'dups',
-		message: `Your account has been flagged for making multiple accounts. `
-			+ `Continuing that behavior may result in a permanent ban.`
+		name: 'erp:ban1',
+		message: `Your access to Ashes.Town has been terminated for ERPing below the minimum required age of eighteen. `
+	},
+	{
+		name: 'erp:ban2',
+		message: `Your access to Ashes.Town has been permanently terminated for ERP with pedophilic elements.  `
 	},
 	{
 		name: 'under',
@@ -43,20 +46,24 @@ const predefinedAlerts = [
 			+ `Continuing that may result in a permanent ban.`
 	},
 	{
+		name: 'ерп1',
+		message: `Доступ к игре заблокирован по причине ERP будучи несовершеннолетним.`
+	},
+	{
+		name: 'ерп2',
+		message: `Доступ к игре заблокирован навсегда по причине ERP с элементами педофилии.`
+	},
+	{
 		name: 'спам1',
 		message: `Вам выдано предупреждение за спам. При продолжении такого поведения доступ к чату может быть ограничен.`
 	},
 	{
 		name: 'спам2',
-		message: `Доступ к чату ограничен по причине спама. При продолжении такого поведения доступ к аккаунту может быть ограничен.`
+		message: `Доступ к чату ограничен по причине спама. При продолжении такого поведения доступ к игре может быть заблокирован.`
 	},
 	{
-		name: 'оск1',
-		message: `Вам выдано предупреждение за оскорбления других игроков. При продолжении такого поведения доступ к чату может быть ограничен.`
-	},
-	{
-		name: 'оск2',
-		message: `Доступ к чату ограничен по причине оскорбления других игроков. При продолжении такого поведения доступ к аккаунту может быть ограничен.`
+		name: 'оск',
+		message: `Доступ к чату ограничен по причине оскорбления других игроков. При продолжении такого поведения доступ к игре может быть заблокирован.`
 	},
 ];
 
