@@ -143,7 +143,6 @@ export class App implements OnInit, OnDestroy {
 			if (this.model.account && this.game.settings.account.tos !== TOSDate) {
 				this.tosModalRef = this.modalService.show(this.tosModal, { ignoreBackdropClick: true });
 			}
-			console.log('change');
 		}));
 		this.activatedRoute.queryParams.subscribe(({ error, merged, alert, banTimer }) => {
 			this.model.authError = error;

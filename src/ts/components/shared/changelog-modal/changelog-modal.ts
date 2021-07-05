@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
 import { CHANGELOG } from '../../../generated/changelog';
-import { StorageService } from '../../services/storageService';
 import { getUrl } from '../../../client/rev';
+import { PonyTownGame } from '../../../client/game';
 
 interface ChangeLog {
 	version: string;
@@ -18,7 +18,7 @@ export class ChangelogModal implements OnInit, OnDestroy {
 	version = CHANGELOG[0].version;
 	changelogs: ChangeLog[] = [];
 	@ViewChild('image', { static: true }) image!: ElementRef<HTMLDivElement>;
-	constructor(private storageService: StorageService) {}
+	constructor(private game: PonyTownGame) {}
 	ngOnInit() {
 		const v = this.version.split('.');
 		const versionSeek = `${v[0]}.${v[1]}`;
@@ -40,8 +40,11 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		this.notify.emit();
 	}
 	continue() {
+		if (this.game.settings.account.changelogVersion !== CHANGELOG[0].version) {
+			this.game.settings.account.changelogVersion = CHANGELOG[0].version;
+			this.game.settings.saveAccountSettings(this.game.settings.account);
+		}
 		this.close.emit();
-		this.storageService.setItem('lastChangelog', CHANGELOG[0].version);
 	}
 
 }

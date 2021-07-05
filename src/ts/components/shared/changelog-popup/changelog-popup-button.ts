@@ -2,8 +2,8 @@ import { Component, OnDestroy, ViewChild, TemplateRef, OnInit } from '@angular/c
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { SECOND } from '../../../common/constants';
-import { StorageService } from '../../services/storageService';
 import { CHANGELOG } from '../../../generated/changelog';
+import { PonyTownGame } from '../../../client/game';
 
 @Component({
 	selector: 'changelog-popup-button',
@@ -14,10 +14,20 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 	private lastOpened = 0;
 	@ViewChild('changelogModal', { static: true }) changelogModal!: TemplateRef<any>;
 	private subscription?: Subscription;
-	constructor(private modalService: BsModalService, private storageService: StorageService) {}
+	constructor(private modalService: BsModalService, private game: PonyTownGame) {}
 
 	ngOnInit() {
-		const changelogVersion = this.storageService.getItem('lastChangelog');
+		this.subscription = this.game.model.accountChanged.subscribe(() => {
+			this.openIfShouldOpen();
+		});
+		this.openIfShouldOpen();
+	}
+
+	openIfShouldOpen() {
+		if (!this.game.model.account)
+			return;
+
+		const changelogVersion = this.game.settings.account.changelogVersion;
 		if (changelogVersion !== CHANGELOG[0].version) {
 			this.openModal();
 		}

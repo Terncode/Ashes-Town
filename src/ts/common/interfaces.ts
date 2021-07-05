@@ -843,6 +843,7 @@ export interface AccountSettings {
 	disableInvItemPickups?: boolean;
 	disableInvItemRendering?: boolean;
 	tos?: string;
+	changelogVersion?: string;
 }
 
 export const enum GraphicsQuality {

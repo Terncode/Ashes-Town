@@ -168,6 +168,9 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 		if (settings.tos !== undefined) {
 			fixed.tos = settings.tos;
 		}
+		if (settings.changelogVersion !== undefined) {
+			fixed.changelogVersion = settings.changelogVersion;
+		}
 	}
 
 	return fixed;
