@@ -661,7 +661,7 @@ export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_serp,
-		offset: {	x: 10 }
+		offset: {	x: 1 }
 	}
 });
 // Ranged weapons
