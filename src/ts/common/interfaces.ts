@@ -842,6 +842,7 @@ export interface AccountSettings {
 	language?: string | null;
 	disableInvItemPickups?: boolean;
 	disableInvItemRendering?: boolean;
+	tos?: string;
 }
 
 export const enum GraphicsQuality {

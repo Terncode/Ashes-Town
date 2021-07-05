@@ -45,3 +45,12 @@ export const lLeave = definedLocalization.define({
 	default: 'Leave',
 	ru: 'Выход',
 });
+
+export const lAgreeCheckBox = definedLocalization.define({
+	default: 'I agree to terms of service',
+	//ru: '',
+});
+export const lAccept = definedLocalization.define({
+	default: 'Accept',
+	//ru: '',
+});

@@ -311,3 +311,5 @@ export const PARTY_MAP_HOUSE_LIMITS = {
 	supporter2: 325,
 	supporter3: 400,
 };
+
+export const TOSDate = 'June 11, 2021';

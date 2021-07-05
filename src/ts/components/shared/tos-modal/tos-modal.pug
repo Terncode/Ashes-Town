@@ -1,0 +1,14 @@
+.modal-header
+	h4#labelled-by-16.modal-title.d-flex.w-100 
+		| Terms of service
+		div.flex-grow-1
+
+.modal-body.modal-checkboxes.text-large
+
+	div(style="height: 500px")
+		iframe(src="/termsofservice.html", frameborder="0") 
+
+	.m-2
+		custom-checkbox([(checked)]="agreed") {{getLang(lang.lAgreeCheckBox)}}
+		button.btn.btn-wide.btn-outline-secondary((click)="accept()" [disabled]="!agreed")
+			| {{getLang(lang.lAccept)}}

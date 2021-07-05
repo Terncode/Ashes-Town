@@ -12,7 +12,7 @@ import { faTwitter, faDiscord, faEnvelope, faCog, faHome, faInfoCircle, faHorseH
 import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces';
 import { registerServiceWorker, isBrowserOutdated, checkIframeKey } from '../../client/clientUtils';
 import { ErrorReporter } from '../services/errorReporter';
-import { SECOND, PONY_TYPE } from '../../common/constants';
+import { SECOND, PONY_TYPE, TOSDate } from '../../common/constants';
 import { ChatBox } from '../shared/chat-box/chat-box';
 import { ChatLogMessage } from '../shared/chat-log/chat-log';
 import { isPony } from '../../common/pony';
@@ -44,6 +44,7 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('announcerText', { static: true }) announcerText!: ElementRef;
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
+	@ViewChild('tosModal', { static: true }) tosModal!: TemplateRef<any>;
 	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();
@@ -63,6 +64,7 @@ export class App implements OnInit, OnDestroy {
 	private reloadModalRef?: BsModalRef;
 	private reloadInterval?: any;
 	private subscriptions: Subscription[] = [];
+	tosModalRef?: BsModalRef;
 	constructor(
 		private modalService: BsModalService,
 		private gameService: GameService,
@@ -137,6 +139,12 @@ export class App implements OnInit, OnDestroy {
 			}));
 		}
 
+		this.subscriptions.push(this.model.accountChanged.subscribe(() => {
+			if (this.model.account && this.game.settings.account.tos !== TOSDate) {
+				this.tosModalRef = this.modalService.show(this.tosModal, { ignoreBackdropClick: true });
+			}
+			console.log('change');
+		}));
 		this.activatedRoute.queryParams.subscribe(({ error, merged, alert, banTimer }) => {
 			this.model.authError = error;
 			this.model.accountAlert = alert;

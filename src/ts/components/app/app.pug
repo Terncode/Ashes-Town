@@ -22,6 +22,10 @@
 	div
 		dropdown-outlet
 
+ng-template(#tosModal)
+	.box
+		tos-modal((close)="tosModalRef.hide()" [focusTrap]="true" (keydown)="$event.stopPropagation()")
+
 .container([hidden]="playing")
 	menu-bar(
 		*ngIf="!playing" [logo]="true" [account]="account" [loading]="loading" (signIn)="signIn($event)" (signOut)="signOut()")

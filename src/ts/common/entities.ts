@@ -4190,7 +4190,7 @@ export const oven = doodad(n('oven'), sprites.kitchenstuff_oven, 16, 25, 0,
 	mixColliderRect(-18, -7, 36, 27, true),
 	mixFlags(EntityFlags.StaticY));
 
-	export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.kitchenstuff_ovenSide, 17, 25, 0,
+	export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.kitchenstuff_ovenSide2, 17, 25, 0,
 	mixColliderRect(-19, -7, 38, 27, true),
 	mixFlags(EntityFlags.StaticY));
 	export const ovenRotated2 = doodad(n('ovenRotated2'), sprites.kitchenstuff_ovenSide2, 17, 25, 0,

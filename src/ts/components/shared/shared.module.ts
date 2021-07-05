@@ -85,6 +85,7 @@ import { TradeModal } from './trade-modal/trade-modal';
 import { TradeBox } from './trade-box/trade-box';
 import { ScreenEffects } from './screen-effects/screen-effects';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
+import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { Ng2OdometerModule } from 'ng2-odometer';
@@ -135,6 +136,7 @@ const declarations = [
 	FriendsBox,
 	InstallButton,
 	InvitesModal,
+	TOSModal,
 	ChangelogModal,
 	ChangelogPopupButton,
 	KbdKey,

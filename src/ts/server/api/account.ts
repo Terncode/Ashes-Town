@@ -165,6 +165,9 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 		if (settings.disableInvItemRendering !== undefined) {
 			fixed.disableInvItemRendering = !!settings.disableInvItemRendering;
 		}
+		if (settings.tos !== undefined) {
+			fixed.tos = settings.tos;
+		}
 	}
 
 	return fixed;
