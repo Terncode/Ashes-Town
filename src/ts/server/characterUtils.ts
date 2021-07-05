@@ -1,4 +1,4 @@
-import { cloneDeep, last, repeat } from 'lodash';
+import { last, repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
@@ -6,7 +6,7 @@ import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './d
 import { isForbiddenName } from '../common/security';
 import { supporterLevel } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
-import { hasFlag, randomPoint, bitmask, computeCRC } from '../common/utils';
+import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
