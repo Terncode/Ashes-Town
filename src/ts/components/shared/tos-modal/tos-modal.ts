@@ -3,7 +3,7 @@ import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/cor
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { PonyTownGame } from '../../../client/game';
 import { definedLocalization } from '../../../client/gameUtils';
-import { Lang, languages, lTermsOfServiceUrl } from '../../../client/localizationStrings/langApp';
+import { Lang, languages, lTermsOfService, lTermsOfServiceUrl } from '../../../client/localizationStrings/langApp';
 import * as lang from '../../../client/localizationStrings/langSettingsBox';
 import { lPreferredLanguage } from '../../../client/localizationStrings/langSettingsModal';
 import { TOSDate } from '../../../common/constants';
@@ -16,6 +16,7 @@ import { TOSDate } from '../../../common/constants';
 export class TOSModal implements OnInit, OnDestroy {
 	readonly lang = lang;
 	readonly preferredLanguage = lPreferredLanguage;
+	readonly termsOfService = lTermsOfService;
 	@Output() notify = new EventEmitter();
 	@Output() close = new EventEmitter();
 
