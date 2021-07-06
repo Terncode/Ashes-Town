@@ -5,9 +5,13 @@
 
 .modal-body.modal-checkboxes.text-large
 
-	div(style="height: 500px")
-		iframe(src="/termsofservice.html", frameborder="0") 
+	.form-group
+		label {{getLang(preferredLanguage)}}
+		select.form-control(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
+			option(*ngFor="let a of languages" [ngValue]="a") {{a.fullName}}
 
+	div(style="height: 500px")
+		iframe([src]="termsOfServiceUrl", frameborder="0") 
 	.m-2
 		custom-checkbox([(checked)]="agreed") {{getLang(lang.lAgreeCheckBox)}}
 		button.btn.btn-wide.btn-outline-secondary((click)="accept()" [disabled]="!agreed")

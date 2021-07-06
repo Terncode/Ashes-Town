@@ -13,14 +13,11 @@ import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, f
 import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
 import * as lang from '../../../client/localizationStrings/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
+import { Lang, languages } from '../../../client/localizationStrings/langApp';
 
 
 const _effectsFullySupported = effectsFullySupported;
 
-interface Lang {
-	fullName: string;
-	short: string | null;
-}
 
 @Component({
 	selector: 'settings-modal',
@@ -42,11 +39,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
 	readonly effectFullySupported = _effectsFullySupported;
-	readonly languages: Lang[] = [
-		{ fullName: 'Auto', short: null },
-		{ fullName: 'English', short: 'en' },
-		{ fullName: 'Русский', short: 'ru' },
-	];
+	readonly languages = languages;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
 	@Input() hideGraphicSettings = false;

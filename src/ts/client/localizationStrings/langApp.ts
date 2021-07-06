@@ -1,4 +1,14 @@
 import { definedLocalization } from '../gameUtils';
+export interface Lang {
+	fullName: string;
+	short: string | null;
+}
+
+export const languages: Lang[] = [
+	{ fullName: 'Auto', short: null },
+	{ fullName: 'English', short: 'en' },
+	{ fullName: 'Русский', short: 'ru' },
+];
 
 // Localization for file
 // .src\ts\components\app\app.pug
@@ -634,4 +644,12 @@ export const accSave = definedLocalization.define({
 export const accSaved = definedLocalization.define({
 	default: 'Changes saved',
 	ru: 'Изменения сохранены',
+});
+export const lTermsOfServiceUrl = definedLocalization.define({
+	default: '/termsofservice.html',
+	ru: '/termsofserviceRU.html',
+});
+export const lPrivacyPolicyUrl = definedLocalization.define({
+	default: 'privacypolicy.html',
+	ru: 'privacypolicyRU.html',
 });
