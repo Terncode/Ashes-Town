@@ -48,7 +48,7 @@ export const lLeave = definedLocalization.define({
 
 export const lAgreeCheckBox = definedLocalization.define({
 	default: 'By playing here I agree to the Terms of Service',
-	ru: 'Играя здесь я потверждаю моё соглашение с правилами Terms of Service',
+	ru: 'Играя здесь я подтверждаю моё согласие с правилами Условия Использования',
 });
 export const lAccept = definedLocalization.define({
 	default: 'Accept',
