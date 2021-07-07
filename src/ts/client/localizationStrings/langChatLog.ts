@@ -5,7 +5,7 @@ import { definedLocalization } from '../gameUtils';
 
 export const lLocal = definedLocalization.define({
 	default: 'Local',
-	ru: 'Рядом',
+	ru: 'Общий',
 });
 
 export const lPersonal = definedLocalization.define({

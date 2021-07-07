@@ -29,7 +29,7 @@ export const lIgnorePartyInvites = definedLocalization.define({
 });
 export const lIgnorePartyInvitesHelp = definedLocalization.define({
 	default: 'Useful when other players bother you with unwanted party invites (does not apply to friends)',
-	ru: 'Полезно, если другие игроки отправляют вам надоедливые приглашения в пати (не работает на друзей)',
+	ru: 'Включите, если вам надоедают запросы приглашений в пати (не работает на друзей)',
 });
 export const lIgnoreItemGifts = definedLocalization.define({
 	default: 'Ignore item gifts',
@@ -37,15 +37,15 @@ export const lIgnoreItemGifts = definedLocalization.define({
 });
 export const lIgnoreItemGiftsHelp = definedLocalization.define({
 	default: 'Useful when other players bother you with unwanted gifts (does not apply to friends)',
-	ru: 'Полезно, если другие игроки отправляют вам надоедливые подарки (не работает на друзей)',
+	ru: 'Включите, если вам надоедают запросы на передачу предметов от других игроков (не работает на друзей)',
 });
 export const lIgnoreFriendRequest = definedLocalization.define({
 	default: 'Ignore friend request',
-	ru: 'Игнорировать запросы запросы на добавление в друзья',
+	ru: 'Игнорировать запросы на добавление в друзья',
 });
 export const lIgnoreFriendRequestHelp = definedLocalization.define({
 	default: 'Useful when other players bother you with unwanted friend requests',
-	ru: 'Полезно, если другие игроки отправляют вам надоедливые запросы на дружбу',
+	ru: 'Включите, если другие игроки отправляют вам надоедливые запросы на дружбу',
 });
 export const lSeeThroughObjects = definedLocalization.define({
 	default: 'See through obstacles',
@@ -178,7 +178,7 @@ export const lHideAllChatHelp = definedLocalization.define({
 });
 export const lHideAllPublicChatMessages = definedLocalization.define({
 	default: 'Hide all public chat messages',
-	ru: 'Скрыть все сообщения публичного чата',
+	ru: 'Скрыть все сообщения общего чата',
 });
 export const lHideAllPublicChatMessagesHelp = definedLocalization.define({
 	default: 'Only party chat, whispers and messages from friends will be visible [F3]',
@@ -198,7 +198,7 @@ export const lTalkManipulation = definedLocalization.define({
 });
 export const lTalkManipulationHelp = definedLocalization.define({
 	default: 'This will change your messages if you are drunk or have other effects on you',
-	ru: 'Эта функция будет изменять ваши сообщения если вы находитесь в опьянении',
+	ru: 'Эта функция будет изменять ваши сообщения если у вас опьянение',
 });
 export const lShowTypingBubble = definedLocalization.define({
 	default: 'Show typing bubble',
@@ -206,7 +206,7 @@ export const lShowTypingBubble = definedLocalization.define({
 });
 export const lShowTypingBubbleHelp = definedLocalization.define({
 	default: 'Displays typing bubble when you are typing a message.',
-	ru: 'Отображает индикатор набора сообщения над вашем персонажем когда вы печатаете.',
+	ru: 'Отображает индикатор набора сообщения над вашим персонажем когда вы печатаете.',
 });
 
 export const lTimestamp = definedLocalization.define({

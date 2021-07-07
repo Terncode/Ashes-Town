@@ -464,7 +464,7 @@ export const charRespawn = definedLocalization.define({
 });
 export const charOutlines = definedLocalization.define({
 	default: 'allow custom outlines',
-	ru: 'настраиваемые контуры',
+	ru: 'изменяемые контуры',
 });
 export const charDarkenOutlines = definedLocalization.define({
 	default: 'don\'t darken outlines',

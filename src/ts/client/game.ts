@@ -72,6 +72,8 @@ import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
 import { holdableMap } from '../common/inventory';
+import { definedLocalization } from './gameUtils';
+import * as lang from './localizationStrings/langIngameNotifications';
 
 interface Minimap {
 	width: number;
@@ -153,6 +155,7 @@ export function redrawActionButtons(force: boolean) {
 
 @Injectable({ providedIn: 'root' })
 export class PonyTownGame implements Game {
+	readonly lang = lang;
 	frozen = false;
 	hasDevEditing = DEVELOPMENT;
 	fallbackPonies = new Map<number, Pony>();
@@ -568,14 +571,17 @@ export class PonyTownGame implements Game {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = !this.hideText;
 					this.hidePublicChat = false;
+					this.showSystemMessage((this.settings.account.ignoreAllChats ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lAllChat));
 				}
 			});
 			this.input.onPressed(Key.F3, () => {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = false;
 					this.hidePublicChat = !this.hidePublicChat;
+					this.showSystemMessage((this.settings.account.ignorePublicChat ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lPublicChat));
 				}
 			});
+
 			this.input.onPressed(Key.F4, () => {
 				if (!this.settings.browser.disableFKeys) {
 					this.settings.account.seeThroughObjects = !this.settings.account.seeThroughObjects;
@@ -586,13 +592,14 @@ export class PonyTownGame implements Game {
 				this.enableDisableUI();
 			});
 
+					this.showSystemMessage((this.settings.browser.disableTapToLook ? definedLocalization.get(lang.lEnabled3) : definedLocalization.get(lang.lDisabled3)) + definedLocalization.get(lang.lDoubleLook));
 				}
 			});
 			this.input.onPressed(Key.F10, () => {
 				if (!this.settings.browser.disableFKeys) {
 					this.settings.browser.brightNight = !this.settings.browser.brightNight;
 					this.settings.saveBrowserSettings(this.settings.browser);
-					this.showSystemMessage((this.settings.browser.brightNight ? 'Enabled' : 'Disabled') + ' brighter darkness');
+					this.showSystemMessage((this.settings.browser.brightNight ? definedLocalization.get(lang.lEnabled2) : definedLocalization.get(lang.lDisabled2)) + definedLocalization.get(lang.lBrightDarkness));
 				}
 			});
 			// building tools
@@ -602,7 +609,7 @@ export class PonyTownGame implements Game {
 
 				if (this.player!.hold !== changeTileTool.type) {
 						this.send(server => server.action(Action.SwitchToTileTool));
-						this.showSystemMessage('Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type');
+						this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
 					this.send(server => server.action(Action.Remove));
 				}
@@ -613,14 +620,14 @@ export class PonyTownGame implements Game {
 				if (this.player!.hold !== placeEntitiesTool.type) {
 					if (this.player!.hold !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
-						this.showSystemMessage('Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+						this.showSystemMessage(definedLocalization.get(lang.lHammer));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
 				if (this.player!.hold === placeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
-					this.showSystemMessage('Screwdriver: change object type\nHold [shift] to switch to previous type');
+					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
@@ -628,7 +635,7 @@ export class PonyTownGame implements Game {
 					return;
 				if (this.player!.hold !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
-					this.showSystemMessage('Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section');
+					this.showSystemMessage(definedLocalization.get(lang.lSaw));
 				} else {
 					this.send(server => server.action(Action.Remove));
 				}
@@ -639,7 +646,7 @@ export class PonyTownGame implements Game {
 				if (this.player!.hold !== moveEntitiesTool.type) {
 					if (this.player!.hold !== cloneEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
-						this.showSystemMessage('Crowbar: move object');
+						this.showSystemMessage(definedLocalization.get(lang.lCrowbar));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
@@ -648,7 +655,7 @@ export class PonyTownGame implements Game {
 					if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
-					this.showSystemMessage('Wand: clone object\nPress [spacebar] when cloning to switch type');
+					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
 			DEVELOPMENT && this.input.onReleased(Key.KEY_I, () => {
@@ -659,7 +666,7 @@ export class PonyTownGame implements Game {
 					return;
 				if (this.player!.hold !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
-					this.showSystemMessage('Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects');
+					this.showSystemMessage(definedLocalization.get(lang.lBroom));
 				} else {
 					this.send(server => server.action(Action.Remove));
 			[
@@ -1981,9 +1988,9 @@ export class PonyTownGame implements Game {
 	enableDisableUI() {
 		this.settings.browser.disableUI = !this.settings.browser.disableUI ;
 		if (this.settings.browser.disableUI) {
-			this.showSystemMessage('Disabled UI');
+			this.showSystemMessage(definedLocalization.get(lang.lDisabledUI));
 		} else {
-			this.showSystemMessage('Enabled UI');
+			this.showSystemMessage(definedLocalization.get(lang.lEnabledUI));
 		}
 	}
 
@@ -2067,5 +2074,8 @@ export class PonyTownGame implements Game {
 		spriteBatch!.flushes = 0;
 		paletteBatch!.drawnTrisStats = 0;
 		paletteBatch!.flushes = 0;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

@@ -22,13 +22,13 @@ import { isPrivateMap } from './serverMap';
 import { DefinedLocalization } from '../common/localization';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
-	default: `You have all chats disabled in the game settings, other players will not see your messages`,
-	ru: `У вас отключены все чаты в настройках игры, другие игроки не могут видеть ваши сообщения`
+	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,
+	ru: `У вас отключены все чаты в настройках игры (F2), другие игроки не могут видеть ваши сообщения`
 });
 
 const publicChatDisabledMessage = DefinedLocalization.define({
-	default: `You have public chat disabled in the game settings, other players will not see your public messages`,
-	ru: `У вас отключён публичный чат в настройках игры, другие игроки не могут видеть ваши публичные сообщения`
+	default: `You have public chat disabled in the game settings (F3), other players will not see your public messages`,
+	ru: `У вас отключён общий чат в настройках игры (F3), другие игроки не могут видеть ваши сообщения общего чата`
 });
 
 function isLaugh(message: string): boolean {
