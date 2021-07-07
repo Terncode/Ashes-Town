@@ -16,7 +16,7 @@ import {
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
 	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, NO_EAR_HAT_ACCESSORY,
-	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY,
+	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY, FACE_ACCESSORY_ABOVE_MASK_ACCESSORY,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -66,6 +66,7 @@ const noEarHatAccessory = partChecker(NO_EAR_HAT_ACCESSORY);
 const noEarMaskAccessory = partChecker(NO_EAR_MASK_ACCESSORY);
 const frontNeckAccessory = partChecker(FRONT_NECK_ACCESSORIES);
 const showBackmaneHatAccessory = partChecker(SHOW_BACKMANE_HAT_ACCESSORY);
+const faceAccessoryAboveMaskAccessory = partChecker(FACE_ACCESSORY_ABOVE_MASK_ACCESSORY);
 
 const pointZero = point(0, 0);
 
@@ -1037,6 +1038,13 @@ export function drawHead(
 				batch, sprites.masks, masks.type, masks.pattern,
 				masks.palette, masks.extraPalette, x, y, WHITE);
 		}
+	}
+	const hasFaceAccessoryAboveMaskAccessory = faceAccessoryAboveMaskAccessory(info.faceAccessory);
+	if (faceAccessory !== undefined && hasFaceAccessoryAboveMaskAccessory) {
+		drawTypePattern(
+			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
+			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
+
 	}
 
 	if (draw(options, NoDraw.FrontMane)) {
