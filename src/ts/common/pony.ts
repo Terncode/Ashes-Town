@@ -28,7 +28,7 @@ import {
 } from './animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
-	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, //isDrunk,
+	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, //isDrunk,
 } from '../client/ponyStates';
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
@@ -176,7 +176,7 @@ export function getPonyChatHeight(pony: Pony) {
 	const baseHeight = 2;
 	const state = pony.ponyState;
 
-	if (pony.animator.state === trotting) {
+	if (pony.animator.state === trotting || pony.animator.state === walking) {
 		return baseHeight;
 	} else if (pony.animator.state === flying || pony.animator.state === hovering) {
 		return baseHeight - 16;
@@ -439,19 +439,21 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 export function flagsToState(state: EntityState, moving: boolean, isSwimming: boolean): AnimatorState<BodyAnimation> {
 	const ponyState = state & EntityState.PonyStateMask;
 	if (isSwimming) {
-		return swimming;
+		return swimming
+	} else if (moving && (ponyState === EntityState.PonyWalking)) {
+		return hovering;
 	} else if (moving) {
-		if (ponyState === EntityState.PonyFlying) {
-			return flying;
-		} else {
-			return trotting;
-		}
+		if (ponyState === EntityState.PonyWalking) {
+			return hovering;
+		} 
+		return sitting;
+		
 	} else {
 		switch (ponyState) {
 			case EntityState.PonyStanding: return standing;
-			case EntityState.PonyWalking: return trotting;
+			case EntityState.PonyWalking: return walking;
 			case EntityState.PonyTrotting: return trotting;
-			case EntityState.PonySprinting: return trotting;
+			case EntityState.PonySprinting: return hovering;
 			case EntityState.PonySitting: return sitting;
 			case EntityState.PonyLying: return lying;
 			case EntityState.PonyFlying: return hovering;

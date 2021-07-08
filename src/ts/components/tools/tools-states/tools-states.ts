@@ -19,6 +19,7 @@ const defaultPositions: any = {
 	'any': { 'x': 917, 'y': 43 },
 	'standing': { 'x': 317, 'y': 300 },
 	'trotting': { 'x': 660, 'y': 304 },
+	'walking': { 'x': 660, 'y': 304 },
 	'swimming': { 'x': 988, 'y': 435 },
 	'swimming-to-trotting': { 'x': 747, 'y': 548 },
 	'trotting-to-swimming': { 'x': 805, 'y': 413 },

@@ -127,6 +127,17 @@ export const trot = createBodyAnimation('trot', 24, true, [
 	[1, 1, 0, 0, 17, 9, 17, 9],
 ]);
 
+export const walk = createBodyAnimation('walk', 24, true, [
+	[1, 1, 0, 0, 1, 31, 22, 13],
+	[1, 1, 0, 0, 3, 15, 21, 7],
+	[1, 1, 0, 0, 4, 16, 1, 6, 0, 0, 0, 0, 1],
+	[1, 1, 0, 0, 29, 17, 12, 5],
+	[1, 1, 0, 0, 31, 1, 13, 22],
+	[1, 1, 0, 0, 15, 3, 7, 21],
+	[1, 1, 0, 0, 16, 4, 6, 1],
+	[1, 1, 0, 0, 17, 29, 5, 12],
+]);
+
 export const boop = createBodyAnimation('boop', 24, false, [
 	[1, 1, 0, 0, 1, 1, 1, 1],
 	[1, 1, 0, 0, 18, 1, 1, 1],
