@@ -328,6 +328,11 @@ page-loader(*ngIf="!playing")
 									[label]="getLang(lang.charFaceAccessories)" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
+								.col-sm-4.col-lock-box
+										label {{getLang(lang.charEyeshadow)}}
+										check-box.lock-box(
+									[(checked)]="info.eyeshadow" (checkedChange)="characterPreview.blink()"
+								label="Use eye shadow" title="Use eye shadow")
 								.form-group.d-flex.justify-content-center.pt-2
 									custom-checkbox([(checked)]="previewExtra") {{getLang(lang.charShowPreview)}}
 									em.text-muted.ml-2

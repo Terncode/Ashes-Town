@@ -1040,12 +1040,7 @@ export function drawHead(
 		}
 	}
 	const hasFaceAccessoryAboveMaskAccessory = faceAccessoryAboveMaskAccessory(info.faceAccessory);
-	if (faceAccessory !== undefined && hasFaceAccessoryAboveMaskAccessory) {
-		drawTypePattern(
-			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
-			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
 
-	}
 
 	if (draw(options, NoDraw.FrontMane)) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
@@ -1093,6 +1088,13 @@ export function drawHead(
 
 	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	}
+
+	if (faceAccessory !== undefined && hasFaceAccessoryAboveMaskAccessory && info.eyeshadow === true) {
+		drawTypePattern(
+			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
+			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
+
 	}
 }
 
