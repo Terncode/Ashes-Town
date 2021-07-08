@@ -6,7 +6,7 @@ import {
 	Iris, EntityPlayerState, WorldMap, SwimType,
 } from './interfaces';
 import { hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_TYPE } from './constants';
+import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -436,24 +436,32 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 	}
 }
 
-export function flagsToState(state: EntityState, moving: boolean, isSwimming: boolean): AnimatorState<BodyAnimation> {
+function getWalkType(speed: number) {
+	switch (speed) {
+		case PONY_SPEED_WALK:
+			return walking;
+		case PONY_SPEED_SPRINT:
+			return trotting;
+	}
+	return trotting;
+}
+
+export function flagsToState(state: EntityState, movingSpeed: number, isSwimming: boolean): AnimatorState<BodyAnimation> {
 	const ponyState = state & EntityState.PonyStateMask;
 	if (isSwimming) {
-		return swimming
-	} else if (moving && (ponyState === EntityState.PonyWalking)) {
-		return hovering;
-	} else if (moving) {
-		if (ponyState === EntityState.PonyWalking) {
-			return hovering;
-		} 
-		return sitting;
-		
+		return swimming;
+	} else if (movingSpeed) {
+		if (ponyState === EntityState.PonyFlying) {
+			return flying;
+		} else {
+			return getWalkType(movingSpeed);
+		}
 	} else {
 		switch (ponyState) {
 			case EntityState.PonyStanding: return standing;
 			case EntityState.PonyWalking: return walking;
 			case EntityState.PonyTrotting: return trotting;
-			case EntityState.PonySprinting: return hovering;
+			case EntityState.PonySprinting: return trotting;
 			case EntityState.PonySitting: return sitting;
 			case EntityState.PonyLying: return lying;
 			case EntityState.PonyFlying: return hovering;
@@ -468,8 +476,9 @@ export function flagsToState(state: EntityState, moving: boolean, isSwimming: bo
 export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean) {
 	// update state
 	const state = pony.ponyState;
-	const walking = pony.vx !== 0 || pony.vy !== 0;
-	const animationState = flagsToState(pony.state, walking, pony.swimming);
+	const walking = Math.abs(pony.vx) > Math.abs(pony.vy) ? pony.vx : pony.vy ;
+
+	const animationState = flagsToState(pony.state, Math.abs(walking), pony.swimming);
 
 	if (pony.inTheAirDelay > 0) {
 		pony.inTheAirDelay -= delta;
