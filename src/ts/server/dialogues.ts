@@ -37,14 +37,14 @@ const traderDialogue: Dialogue[] = [
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
 	//{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	//{ message: 'Brrrr...', type: MessageType.Thinking },
+	//{ message: 'Brrrr...', type: MessageType.NPCThinking },
 ];
 const traderDialogueWinter: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
 	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	{ message: 'Brrrr...', type: MessageType.Thinking },
+	{ message: 'Brrrr...', type: MessageType.NPCThinking },
 ];
 const traderBoop: Dialogue[] = [
 	{message: 'Excuse you?', type: MessageType.NPC}
@@ -65,7 +65,7 @@ const dogDialogue: Dialogue[] = [
 	{ message: 'Bark!', type: MessageType.NPCThinking },
 ];
 const dogBoop: Dialogue[] = [
-	{ message: '😵', type: MessageType.Thinking },
+	{ message: '😵', type: MessageType.NPCThinking },
 ];
 const overmareDialogue: Dialogue[] = [
 	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
@@ -83,7 +83,7 @@ const overmareDialogueHalloween: Dialogue[] = [
 ];
 
 /*const overmareBoop: Dialogue[] = [
-	{ message: '>c<', type: MessageType.Thinking }
+	{ message: '>c<', type: MessageType.NPCThinking }
 ];*/
 
 const bartenderDialogue: Dialogue[] = [
@@ -92,8 +92,8 @@ const bartenderDialogue: Dialogue[] = [
 ];
 
 export const tinyDialogue: Dialogue[] = [
-	{ message: '>c<', type: MessageType.Thinking },
-	{ message: 'OcO', type: MessageType.Thinking },
+	{ message: '>c<', type: MessageType.NPCThinking },
+	{ message: 'OcO', type: MessageType.NPCThinking },
 ];
 
 export const dogDialogueFull: DialogueDesc = {
@@ -175,7 +175,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'You don\'t have to buy all forty, you know.', type: MessageType.NPC},
-			{ message: 'Oh no, did I say forty?', type: MessageType.Thinking},
+			{ message: 'Oh no, did I say forty?', type: MessageType.NPCThinking},
 			{ message: 'You can\'t get forty because there is no forty.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
