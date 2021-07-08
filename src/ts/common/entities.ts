@@ -17,6 +17,7 @@ import { times, repeat, flatten, hasFlag, array } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
+import { DefinedLocalization } from './localization';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
@@ -5440,48 +5441,93 @@ export const fruits = [
 	grapesPurple[0],
 ];
 
-export const tools = [
-	{
+interface Tools {
+	type: number;
+	text: number;
+	textMobile: number;
+}
+
+export const tools: Tools[] = [];
+
+if (SERVER) {
+	tools.push({
 		type: placeEntitiesTool.type,
-		text: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-		textMobile: 'Hammer: place object'
+		text: DefinedLocalization.define({
+			default: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Hammer: place object',
+			//ru: '',
+		}),
 	},
 	{
 		type: colorEntitiesTool.type,
-		text: 'Screwdriver: change object type\nHold [shift] to switch to previous type',
-		textMobile: 'Screwdriver: change object'
+		text: DefinedLocalization.define({
+			default: 'Screwdriver: change object type\nHold [shift] to switch to previous type',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Screwdriver: change object',
+			//ru: '',
+		}),
 	},
 	{
 		type: moveEntitiesTool.type,
-		text: 'Crowbar: move object',
-		textMobile: 'Crowbar: move object'
+		text: DefinedLocalization.define({
+			default: 'Crowbar: move object',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Crowbar: move object',
+			//ru: '',
+		}),
 	},
 	{
 		type: cloneEntitiesTool.type,
-		text: 'Wand: clone object\nPress [spacebar] when cloning to switch type',
-		textMobile: 'Wand: clone object'
+		text: DefinedLocalization.define({
+			default: 'Wand: clone object\nPress [spacebar] when cloning to switch type',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Wand: clone object',
+			//ru: '',
+		}),
 	},
 	{
 		type: removeEntitiesTool.type,
-		text: 'Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-		textMobile: 'Broom: remove object'
+		text: DefinedLocalization.define({
+			default: 'Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Broom: remove object',
+			//ru: '',
+		}),
 	},
 	{
 		type: changeTileTool.type,
-		text: 'Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type',
-		textMobile: 'Shovel: change floor'
+		text: DefinedLocalization.define({
+			default: 'Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Shovel: change floor',
+			//ru: '',
+		}),
 	},
 	{
 		type: changeWallsTool.type,
-		text: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
-		textMobile: 'Saw: place & remove walls'
-	},
-	// {
-	// 	type: hammerCampfire.type,
-	// 	text: 'Campfire: Use [mouse wheel] to switch between on and off',
-	// 	textMobile: 'Campfire: use [Switch item to place] action to switch between on and off'
-	// },
-];
+		text: DefinedLocalization.define({
+			default: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
+			//ru: '',
+		}),
+		textMobile: DefinedLocalization.define({
+			default: 'Saw: place & remove walls',
+			//ru: '',
+		}),
+	});
+}
 
 export const candies1Types = [candyCane1, candyCane2, cookie, cookiePony].map(e => e.type);
 export const candies2Types = [cookie, cookiePony].map(e => e.type);

@@ -1650,7 +1650,7 @@ export function switchTool(client: IClient, reverse: boolean) {
 		const tool = tools[newIndex];
 		holdItem(client.pony, tool.type);
 		const text = (client.isMobile && tool.textMobile) ? tool.textMobile : tool.text;
-		saySystem(client, text);
+		saySystem(client, client.localization.get(text));
 	}
 }
 
