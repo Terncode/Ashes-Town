@@ -65,7 +65,7 @@ interface HeadAnimation extends BaseAnimation {
 	frames: HeadAnimationFrame[];
 	dontOpenEyes?: boolean;
 	dontCloseMouth?: boolean;
-	//dontChangeMouth?: boolean;
+	dontChangeMouth?: boolean;
 }
 
 interface AnimationsData {
@@ -740,13 +740,13 @@ function fromHeadAnimation({ name, fps, loop, properties, frames }: IHeadAnimati
 		loop,
 		dontOpenEyes: hasFlag(properties, HeadAnimationProperties.DontIncreaseEyeOpenness),
 		dontCloseMouth: hasFlag(properties, HeadAnimationProperties.DontDecreaseMouthOpenness),
-		//dontChangeMouth: hasFlag(properties, HeadAnimationProperties.DontChangeMouth),
+		dontChangeMouth: hasFlag(properties, HeadAnimationProperties.DontChangeMouth),
 		name: `# builtin ${index.toString().padStart(2, '0')} # ${name}`,
 		frames: fs,
 	};
 }
 
-function toHeadAnimation({ name, frames, fps, loop, dontOpenEyes, dontCloseMouth/*, dontChangeMouth*/ }: HeadAnimation, full: boolean):
+function toHeadAnimation({ name, frames, fps, loop, dontOpenEyes, dontCloseMouth, dontChangeMouth }: HeadAnimation, full: boolean):
 	IHeadAnimation {
 	const fs = (full && !loop) ? repeat(fps, createDefaultHeadFrame()).concat(frames) : frames;
 
@@ -757,9 +757,9 @@ function toHeadAnimation({ name, frames, fps, loop, dontOpenEyes, dontCloseMouth
 	if (dontCloseMouth) {
 		properties |= HeadAnimationProperties.DontDecreaseMouthOpenness;
 	}
-//	if (dontChangeMouth) {
-//		properties |= HeadAnimationProperties.DontChangeMouth;
-//	}
+	if (dontChangeMouth) {
+		properties |= HeadAnimationProperties.DontChangeMouth;
+	}
 
 	return {
 		name,

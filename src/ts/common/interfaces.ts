@@ -1894,7 +1894,7 @@ export const enum HeadAnimationProperties {
 	None = 0,
 	DontIncreaseEyeOpenness = 1,
 	DontDecreaseMouthOpenness = 2,
-	//DontChangeMouth = 3
+	DontChangeMouth = 3
 }
 
 export interface HeadAnimation {
@@ -2106,7 +2106,7 @@ export function getMuzzleOpenness(muzzle: Muzzle) {
 	}
 }
 
-/*export function getMuzzleNonOpenness(muzzle: Muzzle) {
+export function getMuzzleNonOpenness(muzzle: Muzzle) {
 	switch (muzzle) {
 		case Muzzle.Smile: //0
 		case Muzzle.Scrunch: //3
@@ -2146,7 +2146,7 @@ export function getMuzzleOpenness(muzzle: Muzzle) {
 			console.error('unregistered muzzle in getMuzzleNonOpenness');
 			return 0;
 	}
-}*/
+}
 
 export const enum Eye {
 	None = 0,
