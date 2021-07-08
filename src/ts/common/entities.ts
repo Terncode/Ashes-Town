@@ -7723,9 +7723,9 @@ export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generat
 export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
 export const testMainframe2 = doodad(n('testMainframe2'), sprites.testing6_mainframe2, 22, 60, 0);
 
-export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_factory_building, 89, 138, 0);
-export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_factory_stairsthing, 49, 17, 0);
-export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_factory_stairs, 70, -4, 0);
+export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
+export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
+export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_electro_stairs, 70, -4, 0);
 export const electrostationFans = registerMix(n('electrostationFans'),
 	mixAnimation(sprites.red_fan_on, 3, 3, 125),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -7752,6 +7752,11 @@ export const bandagesShelfClean1 = doodad(n('bandagesShelfClean1'), sprites.misc
 export const bandagesShelfClean2 = doodad(n('bandagesShelfClean2'), sprites.misc7_bandages_clean_standing, 7, 35, 0, mixOrder(2));
 
 export const stableCards = doodad(n('stableCards'), sprites.cards, 22, 8, 0, mixOrder(1));
+
+export const electrostationBox = doodad(n('electrostationBox'), sprites.building_electro2_box, 29, 101, 0, mixColliderRect(-47, -16, 94, 22));
+export const electrostationLine = doodad(n('electrostationLine'), sprites.building_electro2_line, 68, 105, 0, mixColliderRect(-74, -15, 147, 22));
+export const electrostationWire = doodad(n('electrostationWire'), sprites.building_electro2_wire, 56, 108, 0, mixOrder(1));
+export const electrostationStick = doodad(n('electrostationStick'), sprites.building_electro2_stick, 0, 108, 0, mixOrder(1));
 
 export const bullet1 = doodad(n('bullet1'), sprites.weprangprojectiles_bullet1, 0, 0, 0);
 export const bullet2 = doodad(n('bullet2'), sprites.weprangprojectiles_bullet2, 0, 0, 0);

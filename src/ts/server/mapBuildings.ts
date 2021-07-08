@@ -612,7 +612,7 @@ export const electrostation = (x: number, y: number, add: AddFunction) => {
 	add(entities.collider1x1SEnofly2(x - 1.46875, y + 1.55));
 	add(entities.collider2x4nofly(x - 3.625, y - 2.875));
 	add(entities.collider2x4nofly(x + 2, y - 2.875));
-	add(entities.collider4x1nofly(x - 0.6875, y + 1.34));
+	add(entities.collider4x1nofly(x - 0.6875, y + 1.375));
 	add(entities.collider1x1nofly(x + 2, y + 1));
 	add(entities.collider1x1nofly(x + 2.3125, y + 1));
 	add(entities.collider4x3nofly(x - 1.75, y - 2.875));

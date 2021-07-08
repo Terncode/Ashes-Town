@@ -776,7 +776,21 @@ const wallController = new WallController(world, map);
 
 
 	farmhouse(53, 66, add);
-	electrostation(67, 33, add);
+	electrostation(76, 15, add);
+add(entities.electrostationLine(76.25000, 9.000));
+add(entities.electrostationLine(83.00000, 9.000));
+add(entities.electrostationLine(83.00000, 13.000));
+add(entities.electrostationLine(83.00000, 17.000));
+add(entities.electrostationBox(81.90625, 19.625));
+add(entities.electrostationBox(84.15625, 19.625));
+add(entities.electrostationWire(83.00000, 13.000));
+add(entities.electrostationWire(76.25000, 9.000));
+add(entities.electrostationStick(82.12500, 17.000));
+add(entities.electrostationStick(81.25000, 17.000));
+add(entities.electrostationStick(83.87500, 17.000));
+add(entities.electrostationStick(84.75000, 9.000));
+add(entities.electrostationStick(83.00000, 9.000));
+add(entities.electrostationStick(82.12500, 9.000));
 
 	add(entities.collider3x3nofly(49.5, 60.5));
 	add(entities.collider3x3nofly(52.5, 60.5));
@@ -2070,9 +2084,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	caveElevator(43, 80, true, world, add);
 	caveElevator(48, 80, false, world, add);
 
-	antennae(73, 21, false, false, add);
-	antennae(75, 21, true, false, add);
-	antennae(77, 21, false, true, add);
+	antennae(90, 18, false, false, add);
+	antennae(92, 18, true, false, add);
+	antennae(94, 18, false, true, add);
 
 	add(entities.target1(125, 48));
 	add(entities.target2(126, 48));
