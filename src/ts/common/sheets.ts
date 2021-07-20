@@ -358,6 +358,14 @@ export const sheets: (Sheet | Spacer)[] = [
 		name: 'back legs - armor',
 		file: 'back-legs-accessories-armor',
 		fieldName: 'backLegArmorAccessory',
+		masks: [
+			{
+				name: 'bottomBackLegArmorAccessoriesMask',
+				layerName: 'bottom',
+				mask: 'mask',
+				maskFile: 'back-legs-accessories-armor',
+			},
+		],
 		layers: [
 			{ ...bodyLayer, backLeg: false },
 			backLegLayer,
@@ -479,6 +487,14 @@ export const sheets: (Sheet | Spacer)[] = [
 		name: 'body - back accessory',
 		file: 'body-back-accessory',
 		fieldName: 'backAccessory',
+		masks: [
+			{
+				name: 'backAccessoriesPocket',
+				layerName: 'front',
+				mask: 'mask',
+				maskFile: 'body-back-accessory',
+			},
+		],
 		// masks: [
 		// 	{ name: 'backAccessories1', layerName: 'front', mask: 'mask' },
 		// 	{ name: 'backAccessories2', layerName: 'front', mask: 'mask', reverse: true },

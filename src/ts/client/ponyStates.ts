@@ -3,7 +3,7 @@ import {
 	trot, stand, sit, sitDown, standUp, lie, lieDown, sitUp, flyBug, fly, flyUp, flyDown, flyUpBug, flyDownBug,
 	boop, boopSit, swim, sitToTrot, lieToTrot, boopLie, trotToFly, trotToFlyBug, boopFly, boopFlyBug,
 	flyToTrot, flyToTrotBug, swing, swimToTrot, trotToSwim, swimToFly, flyToSwim, boopSwim, swimToFlyBug, flyToSwimBug,
-	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk
+	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk,
 } from './ponyAnimations';
 import { BodyAnimation } from '../common/interfaces';
 
@@ -90,19 +90,31 @@ transition(flyingUp, hovering);
 
 transition(sitting, sittingToTrotting, { exitAfter: 0, onlyDirectTo: trotting });
 transition(sittingToTrotting, trotting, { enterTime: 6.1 / 16 });
+transition(sittingToTrotting, standing);
+
+transition(sitting, sittingToTrotting, { exitAfter: 0, onlyDirectTo: walking });
 transition(sittingToTrotting, walking, { enterTime: 6.1 / 16 });
 transition(sittingToTrotting, standing);
 
 transition(lying, lyingToTrotting, { exitAfter: 0, onlyDirectTo: trotting });
 transition(lyingToTrotting, trotting, { enterTime: 6.1 / 16 });
+transition(lyingToTrotting, standing, { exitAfter: 5 / 6 });
+
+transition(lying, lyingToTrotting, { exitAfter: 0, onlyDirectTo: walking });
 transition(lyingToTrotting, walking, { enterTime: 6.1 / 16 });
 transition(lyingToTrotting, standing, { exitAfter: 5 / 6 });
 
 transition(trotting, trottingToFlying, { exitAfter: 4 / 16 });
 transition(trottingToFlying, flying);
 
+transition(walking, trottingToFlying, { exitAfter: 4 / 16 });
+transition(trottingToFlying, flying);
+
 transition(flying, flyingToTrotting, { exitAfter: 0 });
 transition(flyingToTrotting, trotting, { enterTime: 6 / 16 });
+
+transition(flying, flyingToTrotting, { exitAfter: 0 });
+transition(flyingToTrotting, walking, { enterTime: 6 / 16 });
 
 transition(swimming, swimmingToTrotting, { exitAfter: 0 });
 transition(swimming, swimmingToFlying, { exitAfter: 0 });

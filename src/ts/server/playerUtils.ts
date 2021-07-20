@@ -998,6 +998,7 @@ export const toys = [
 	{ type: 0, multiplier: 10 }, //landmine
 	{ type: 0, multiplier: 10 }, //grenade
 	{ type: 0, multiplier: 1 }, //raven
+	{ type: 0, multiplier: 1 }, //radroach
 ];
 //rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
 //super rare (1-2): all 3 keplers, raven

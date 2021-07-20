@@ -13,7 +13,7 @@ import {
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
-import { boop, trot, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../client/ponyAnimations';
+import { boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../client/ponyAnimations';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { Model, getPonyTag } from '../../services/model';
 import { loadAndInitSpriteSheets, addTitles, createEyeSprite, addLabels } from '../../../client/spriteUtils';
@@ -104,6 +104,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly backHooves = addTitles(sprites.backLegHooves[1], backHoofTitles);
 	readonly animations = [
 		() => stand,
+		() => walk,
 		() => trot,
 		() => boop,
 		() => sitDownUp,

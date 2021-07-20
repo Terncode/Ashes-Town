@@ -176,7 +176,7 @@ export const mergedEarAccessories = mergeSpriteSets(sprites.earAccessoriesBehind
 export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehind, sprites.headAccessoriesExtra, sprites.headAccessories)!;
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
-export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1])!;
+export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1], sprites.backAccessoriesPocket[1])!;
 export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);
