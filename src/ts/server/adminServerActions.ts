@@ -163,6 +163,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async clearSessions(accountId: string) {
 		await clearSessions(accountId);
+		this.auditLog('sign-out', undefined, accountId);
+		await kickFromAllServers(accountId);
 	}
 	@Method({ promise: true })
 	async getState() {
