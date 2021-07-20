@@ -34,7 +34,6 @@ export const createJoinGame =
 
 		return async (account, characterId, serverId, clientVersion, url, hasAlert, origin) => {
 			const accountId = account._id.toString();
-
 			try {
 				const [server, supporterInvited] = await Promise.all([
 					findServer(serverId),
@@ -56,11 +55,15 @@ export const createJoinGame =
 				if (!account.birthdate) {
 					throw new UserError('Birth date is not set');
 				}
-
 				const underage = 'Your age is under 13';
-				if (account.birthyear && account.birthyear <= 12) {
-					throw new UserError(underage);
-				} else if (!account.birthyear && moment().diff(account.birthdate, 'years') <= 12) {
+				if (account.birthyear) {
+					const currentYear = (new Date()).getFullYear();
+					const age = currentYear - account.birthyear;
+					if (age < 13) {
+						throw new UserError(underage);
+					}
+				}
+				if (!account.birthyear && moment().diff(account.birthdate, 'years') < 13) {
 					throw new UserError(underage);
 				}
 
