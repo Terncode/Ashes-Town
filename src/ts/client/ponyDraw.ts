@@ -565,7 +565,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backY = y + backLegOffset.y + frame.backLegY;
 	const cmOffset = at(offsets.cmOffsets, body)!;
 	const hooves = (TOOLS && options.useAllHooves) ? sprites.frontLegHooves : frontHooves;
-	
+
 	function LegsRearArmor() {
 		// close legs armor top
 		if (draw(options, NoDraw.BackLeg)) {
@@ -585,8 +585,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
 
-	if(!wearsPants) {
-		LegsRearArmor()
+	if (!wearsPants) {
+		LegsRearArmor();
 	}
 
 
@@ -599,8 +599,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.backLegSleeves, frame.backLeg), info.backLegSleeves, backX, backY, WHITE);
 	}
 
-	if(wearsPants) {
-		LegsRearArmor()
+	if (wearsPants) {
+		LegsRearArmor();
 	}
 
 	const isChestAccessoryInFront = chestAccessoryInFront(info.chestAccessory);
@@ -652,7 +652,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backLegFramesMasked = [22, 23, 24, 25, 26];
 	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
 		drawLeg(
-			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2, 
+			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
