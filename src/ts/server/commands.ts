@@ -450,7 +450,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, 'Toolbox restored');
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
-		command(['objectlimit, objectlimits'], '/objectlimit - shows object limits for the current map', '' , (_, client) => {
+		command(['objectlimit', 'objectlimits'], '/objectlimit - shows object limits for the current map', '' , (_, client) => {
 			const objectLimit = client.map.editableObjectLimits;
 
 			if (!objectLimit) {
