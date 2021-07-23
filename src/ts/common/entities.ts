@@ -3114,8 +3114,8 @@ const catExit = [9, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 8, 17];
 const catBlink = [9, 10, 10, 9];
 const catWag = [9, 11, 11, 12, 12, 13, 13, 14, 14, 14, 15, 15, 16, 16, 9];
 
-export const cat = registerMix(n('cat'),
-	mixAnimation(sprites.cat, 24, 17, 39, {
+export const cat = registerMix(n('cat'), mixOrder(1),
+	mixAnimation(sprites.cat, 24, 17, 37, {
 		repeat: false,
 		animations: [catSit, catEnter, catExit, catBlink, catWag],
 		lightSprite: sprites.cat_light,
@@ -4090,7 +4090,7 @@ export const elevatorlamp = registerMix(n('elevatorlamp'),
 	mixNeonLight, mixOrder(1));
 
 export const stableWallSide = doodad(n('stable-wall-side'), sprites.stable_wall_side, 4, 72 + 48, 0, mixColliderRounded(-8, -72 - 48, 16, 72, 0, true), mixOrder(1));
-export const stableWallSideBehind = doodad(n('stable-wall-behind'), sprites.stable_wall_side, 4, 72, 0, mixColliderRounded(-8, -72, 16, 74, 0, true), mixOrder(1));
+export const stableWallSideBehind = doodad(n('stable-wall-behind'), sprites.stable_wall_side, 4, 72, 0, mixColliderRounded(-8, -72, 16, 72, 0, true), mixOrder(1));
 export const stableWallSideBehindNoCollider = doodad(n('stable-wall-behind-no-collider'), sprites.stable_wall_side, 4, 72, 0, mixOrder(-1),  mixColliderRounded(-8, -48, 16, 50, 0, true));
 export const stableWallSideNoCollider = doodad(n('stable-wall-side-no-collider'), sprites.stable_wall_side, 4, 72 + 48, 0, mixOrder(1));
 export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.stable_wall_side_short, 4, 24 + 48, 0, mixColliderRounded(-8, -24 - 48, 16, 24, 0, true), mixOrder(1));

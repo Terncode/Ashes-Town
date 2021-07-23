@@ -3809,7 +3809,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock5(116.78125, 139.375));
 	add(entities.rock6(117.5625, 139.75));
 
-	addCat(67.06, 71);
+	addCat(66.5, 71);
 
 	//bottomright
 	add(entities.bloodfloor2(159, 142.375));

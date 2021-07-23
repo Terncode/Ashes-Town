@@ -388,6 +388,12 @@ export function createStable2Map(world: World): ServerMap {
 	};
 	addExtraTrigger(40.53125, 15.85);
 	addExtraTrigger(7.40625, 38.25);
+	addExtraTrigger(48.78125, 38);
+	addExtraTrigger(39.78125, 38);
+	addExtraTrigger(25.84375, 38.125);
+	addExtraTrigger(25.90625, 38.5);
+	addExtraTrigger(9.46875, 38.125);
+	addExtraTrigger(9.40625, 38.625);
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
 
 	createFoodTrader(8.15625, 11.92, add);

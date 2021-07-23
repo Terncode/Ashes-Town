@@ -272,6 +272,9 @@ export function createStableMap(world: World): ServerMap {
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 	add(entities.triggerHouseDoor(20.5, 32.8)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 
+	//door triggers
+	add(entities.triggerStableDoorTall(39.71875, 35)).trigger = (_, client) => world.kick(client, 'unstuck');
+	add(entities.triggerStableDoorTall(39.75, 35.25)).trigger = (_, client) => world.kick(client, 'unstuck');
 	//pipes
 	add(entities.pipe(15.53125, 36));
 	add(entities.pipe(40.4375, 31));
