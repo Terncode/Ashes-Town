@@ -209,6 +209,7 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockBottomFrontLegArmorAccessory' },
 	{ name: 'unlockBackLegArmorAccessory' },
 	{ name: 'unlockBottomBackLegArmorAccessory' },
+	{ name: 'faceAccAboveMask'},
 ];
 
 const numberFields: FieldDefinition<number>[] = [

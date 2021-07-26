@@ -3,11 +3,13 @@ import {
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
 	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season,
+	//getMuzzleNonOpenness,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
+//mlem import * as offsetsExtra from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
@@ -16,7 +18,7 @@ import {
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
 	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, NO_EAR_HAT_ACCESSORY,
-	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY, FACE_ACCESSORY_ABOVE_MASK_ACCESSORY,
+	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -66,7 +68,6 @@ const noEarHatAccessory = partChecker(NO_EAR_HAT_ACCESSORY);
 const noEarMaskAccessory = partChecker(NO_EAR_MASK_ACCESSORY);
 const frontNeckAccessory = partChecker(FRONT_NECK_ACCESSORIES);
 const showBackmaneHatAccessory = partChecker(SHOW_BACKMANE_HAT_ACCESSORY);
-const faceAccessoryAboveMaskAccessory = partChecker(FACE_ACCESSORY_ABOVE_MASK_ACCESSORY);
 
 const pointZero = point(0, 0);
 
@@ -346,6 +347,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const chestOffset = at(offsets.chestAccessoryOffsets, body)!;
 	const chestX = x + chestOffset.x;
 	const chestY = y + chestOffset.y;
+	//mlem
+	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
+	//const chestX2 = x + chestOffset2.x;
+	//const chestY2 = y + chestOffset2.y;
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
 	const wing = at(wings, frame.wing);
@@ -485,6 +490,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backBehindY = behindY + backLegOffset.y + frame.backFarLegY;
 	const wearsPants = info.backAccessory && info.backAccessory.type === 5 || info.backAccessory && info.backAccessory.type === 6;
 	const wearsCoat = info.chestAccessory && info.chestAccessory.type === 9;
+	//mlem const wearsBigCoat = info.chestAccessory && info.chestAccessory.type === 12 || info.chestAccessory && info.chestAccessory.type === 13;
 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
@@ -609,6 +615,13 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (!isChestAccessoryInFront && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
 	}
+	/* mlem
+	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && !wearsBigCoat) {
+		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
+	}
+	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && wearsBigCoat) {
+		drawSet(batch, chest[body], info.chestAccessory, chestX2, chestY2, WHITE);
+	}*/
 
 	// close legs front
 	if (draw(options, NoDraw.FrontLeg)) {
@@ -1022,21 +1035,26 @@ export function drawHead(
 	const faceAccessory = info.faceAccessory;
 	let faceAccessoryType = 0;
 	let faceAccessoryPattern = 0;
+	const faceAccAboveMask = info.faceAccAboveMask;
+	const masks = info.masks;
+	const maskType = info.masks ? info.masks.type : -1;
+	const maskType2 = info.masks ? info.masks.type : 0;
+	let showFaceAcc2 = false;
 
 	if (faceAccessory !== undefined) {
 		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
 		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
-
-		if (draw(options, NoDraw.FaceAccessory1)) {
+		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType)))) {
 			drawTypePattern(
 				batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 				faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-
 			// if (info.faceAccessoryExtraPalette) {
 			// 	drawTypePattern(
 			// 		batch, sprites.faceAccessoriesExtra, faceAccessoryType, faceAccessoryPattern,
 			// 		info.faceAccessoryExtraPalette, x, y, WHITE);
 			// }
+		} else {
+			showFaceAcc2 = true;
 		}
 	}
 	if (shouldDrawMouth) {
@@ -1047,7 +1065,6 @@ export function drawHead(
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
 	}
 
-	const masks = info.masks;
 	if (masks !== undefined) {
 		if (draw(options, NoDraw.Front2)) {
 			drawTypePattern(
@@ -1055,8 +1072,16 @@ export function drawHead(
 				masks.palette, masks.extraPalette, x, y, WHITE);
 		}
 	}
-	const hasFaceAccessoryAboveMaskAccessory = faceAccessoryAboveMaskAccessory(info.faceAccessory);
 
+	//face accessory above masks
+	if (faceAccessory !== undefined && showFaceAcc2) {
+		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
+		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
+
+		drawTypePattern(
+			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
+			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
+	}
 
 	if (draw(options, NoDraw.FrontMane)) {
 		drawSet(batch, sprites.backFrontManes, info.backMane, x, y + maneOffsetY, WHITE);
@@ -1104,13 +1129,6 @@ export function drawHead(
 
 	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
-	}
-
-	if (faceAccessory !== undefined && hasFaceAccessoryAboveMaskAccessory && info.eyeshadow === true) {
-		drawTypePattern(
-			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
-			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-
 	}
 }
 

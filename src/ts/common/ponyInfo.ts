@@ -161,6 +161,8 @@ export function createBasePony(): PonyInfo {
 		customOutlines: false,
 		freeOutlines: false,
 		darkenLockedOutlines: false,
+
+		faceAccAboveMask: false,
 	});
 }
 
@@ -657,6 +659,8 @@ export function toPaletteGeneric<T>(
 		darkenLockedOutlines: !!info.darkenLockedOutlines,
 		defaultPalette: manager.addArray(defaultPalette),
 		waterPalette: manager.addArray(sprites.pony_wake_1.palette),
+
+		faceAccAboveMask: info.faceAccAboveMask,
 	};
 }
 

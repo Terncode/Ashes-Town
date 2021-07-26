@@ -1772,6 +1772,7 @@ export interface PonyInfoBase<T, SET> {
 	unlockEyelashColor: boolean | undefined;
 	eyelashColor: T | undefined;
 	eyelashColorLeft: T | undefined;
+	faceAccAboveMask: boolean | undefined;
 
 	fangs: number | undefined;
 	muzzle: number | undefined;
