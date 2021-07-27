@@ -1075,9 +1075,6 @@ export function drawHead(
 
 	//face accessory above masks
 	if (faceAccessory !== undefined && showFaceAcc2) {
-		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
-		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
-
 		drawTypePattern(
 			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
