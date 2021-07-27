@@ -30,11 +30,29 @@ const weaponDescriptions: WeaponDescription = {
 		bullet: entities.bullet5,
 		shell: entities.caseAnim,
 		//mouthOffsets: point(1, 1.5),
-		bulletOffsets: point(0.71875, -1.3125),
+		bulletOffsets: point(0.71875, 0),
+		shellOffsets: point(0.875, 1.15625),
+		speed: 0.1,
+	},
+	[entities.plasmapistol.type] : {
+		bullet: entities.plasma,
+		shell: entities.dummy,
+		//mouthOffsets: point(1, 1.5),
+		bulletOffsets: point(0.71875, 0),
+		shellOffsets: point(0.875, 1.15625),
+		speed: 0.1,
+	},
+	[entities.laserpistol.type] : {
+		bullet: entities.laser1,
+		shell: entities.dummy,
+		//mouthOffsets: point(1, 1.5),
+		bulletOffsets: point(0.71875, 0),
 		shellOffsets: point(0.875, 1.15625),
 		speed: 0.1,
 	}
 };
+
+const muzzleFlash = [entities.shot1, entities.shot2, entities.shot3][Math.floor(Math.random() * 3)]; //this did not work
 
 const bullets: Bullets[] = [];
 
@@ -80,7 +98,7 @@ export function shoot(map: WorldMap, entity: Pony, weaponType: number) {
 
 	// TODO: Test flash code change to proper entity
 	const flash = entities.saloonLogoLightYellow(barrel.x, barrel.y);
-	const flash2 = entities.gunflashSmall1(barrel.x , barrel.y);
+	const flash2 = muzzleFlash(barrel.x , barrel.y);
 	addEntity(map, flash);
 	addEntity(map, flash2);
 	setTimeout(() => {
@@ -96,8 +114,13 @@ export function shoot(map: WorldMap, entity: Pony, weaponType: number) {
 	// 	addEntity(map, shell);
 	// }
 
-	addEntity(map, bullet);
-	addEntity(map, shell);
+	//testing stuff if pony is facing right
+	if(!isFacingRight(entity)) {
+		addEntity(map, bullet);
+		addEntity(map, shell);
+	} else {
+		addEntity(map, shell);	
+	}
 }
 
 function genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0) {
