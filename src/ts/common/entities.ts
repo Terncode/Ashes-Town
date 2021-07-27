@@ -7774,9 +7774,9 @@ export const electrostationLine = doodad(n('electrostationLine'), sprites.buildi
 export const electrostationWire = doodad(n('electrostationWire'), sprites.building_electro2_wire, 56, 108, 0, mixOrder(1));
 export const electrostationStick = doodad(n('electrostationStick'), sprites.building_electro2_stick, 0, 108, 0, mixOrder(1));
 
-export const shot1 = doodadMirror(n('shot1'), sprites.weprangprojectiles_shot1, 0, 31, 0);
-export const shot2 = doodadMirror(n('shot2'), sprites.weprangprojectiles_shot2, 0, 31, 0);
-export const shot3 = doodadMirror(n('shot3'), sprites.weprangprojectiles_shot3, 0, 31, 0);
+export const shot1 = doodadMirror(n('shot1'), sprites.weprangprojectiles_shot1, 18, 42, 0);
+export const shot2 = doodadMirror(n('shot2'), sprites.weprangprojectiles_shot2, 12, 38, 0);
+export const shot3 = doodadMirror(n('shot3'), sprites.weprangprojectiles_shot3, 14, 37, 0);
 
 export const bullet1 = doodadMirror(n('bullet1'), sprites.weprangprojectiles_bullet1, 0, 31, 0);
 export const bullet2 = doodadMirror(n('bullet2'), sprites.weprangprojectiles_bullet2, 0, 31, 0);

@@ -63,22 +63,22 @@ const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.71875, 0),
+		barrel: point(0.78125, 0),
 		muzzleFlash: [entities.shot1, entities.shot2, entities.shot3]
 	},
 	[entities.plasmapistol.type] : {
 		bullet: {
 			entity: [entities.plasma],
-			speed: 20,
+			speed: 15,
 			lifeTime: 2,
 		},
 		barrel: point(0.71875, 0),
 	},
 	[entities.laserpistol.type] : {
 		bullet: {
-			entity: [entities.laser1],
-			speed: -1,
-			lifeTime: 2,
+			entity: [entities.laser3],
+			speed: 0,
+			lifeTime: 0.75,
 		},
 		barrel: point(0.71875, 0),
 	}

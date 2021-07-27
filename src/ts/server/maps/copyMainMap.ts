@@ -776,6 +776,7 @@ const wallController = new WallController(world, map);
 	add(entities.chemlightGreen(53.75, 26));
 	add(entities.chemlightGreen(58.75, 21));
 
+	add(entities.gunpone(100, 100));
 
 	farmhouse(53, 66, add);
 	electrostation(76, 15, add);
