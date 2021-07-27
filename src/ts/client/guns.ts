@@ -1,126 +1,193 @@
-import { random } from 'lodash';
+import { random, sample } from 'lodash';
 import { isPonyColliding } from '../common/collision';
 import * as entities from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
-import { CreateEntityMethod, Entity, Point, Pony, WorldMap } from '../common/interfaces';
+import { CreateMirrorEntity, Entity, Point, Pony, WorldMap } from '../common/interfaces';
 import { point, removeItem } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 
-interface WeaponDescription {
-	[type: number] : {
-		bullet: CreateEntityMethod;
-		shell: CreateEntityMethod;
-		bulletOffsets: Point;
-		shellOffsets: Point;
-		//mouthOffsets: Point;
-		speed: number
-	};
+interface WeaponDescriptions {
+	[type: number]: WeaponDescription;
 }
 
-interface Bullets {
-	trajectory: Point[];
-	time: number;
-	shell?: Entity;
-	bullet?: Entity;
+interface WeaponBulletBase {
+	entity: CreateMirrorEntity[];
+	lifeTime: number;
+}
+
+interface WeaponBullet extends WeaponBulletBase {
 	speed: number;
 }
+interface WeaponCasing extends WeaponBulletBase {
+	offset: Point;
+}
 
-const weaponDescriptions: WeaponDescription = {
+interface WeaponDescription {
+	bullet: WeaponBullet;
+	casing?: WeaponCasing;
+	barrel: Point;
+	muzzleFlash?: CreateMirrorEntity[];
+}
+
+interface ShootEntity {
+	entity?: Entity;
+	speed: number;
+	time: number;
+	lifeTime: number;
+}
+interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
+	trajectory: Point[];
+}
+interface Shoot {
+	pony: Pony;
+	flash?: Entity;
+	casing?: ShootCasingEntity;
+	bullet: ShootEntity;
+	barrel: () => Point;
+}
+
+interface Casing {
+	trajectory: Point[];
+	entity: Entity;
+}
+
+const weaponDescriptions: WeaponDescriptions = {
 	[entities.smg9mm.type] : {
-		bullet: entities.bullet5,
-		shell: entities.caseAnim,
-		//mouthOffsets: point(1, 1.5),
-		bulletOffsets: point(0.71875, 0),
-		shellOffsets: point(0.875, 1.15625),
-		speed: 0.1,
+		bullet: {
+			entity: [entities.bullet5], // array of entities
+			speed: 20, // The speed that bullet travel
+			lifeTime: 2, // The time that bullet should disappear
+		},
+		casing: {
+			entity: [entities.caseAnim],
+			offset: point(0.875, 1.15625),
+			lifeTime: 1,
+		},
+		barrel: point(0.71875, 0),
+		muzzleFlash: [entities.shot1, entities.shot2, entities.shot3]
 	},
 	[entities.plasmapistol.type] : {
-		bullet: entities.plasma,
-		shell: entities.dummy,
-		//mouthOffsets: point(1, 1.5),
-		bulletOffsets: point(0.71875, 0),
-		shellOffsets: point(0.875, 1.15625),
-		speed: 0.1,
+		bullet: {
+			entity: [entities.plasma],
+			speed: 20,
+			lifeTime: 2,
+		},
+		barrel: point(0.71875, 0),
 	},
 	[entities.laserpistol.type] : {
-		bullet: entities.laser1,
-		shell: entities.dummy,
-		//mouthOffsets: point(1, 1.5),
-		bulletOffsets: point(0.71875, 0),
-		shellOffsets: point(0.875, 1.15625),
-		speed: 0.1,
+		bullet: {
+			entity: [entities.laser1],
+			speed: -1,
+			lifeTime: 2,
+		},
+		barrel: point(0.71875, 0),
 	}
 };
 
-const muzzleFlash = [entities.shot1, entities.shot2, entities.shot3][Math.floor(Math.random() * 3)]; //this did not work
+const bullets: Shoot[] = [];
 
-const bullets: Bullets[] = [];
-
-export function shoot(map: WorldMap, entity: Pony, weaponType: number) {
+export function shoot(map: WorldMap, pony: Pony, weaponType: number) {
 	const weapon = weaponDescriptions[weaponType];
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${weaponType}`);
 		return;
 	}
 
+	const flipped = isFacingRight(pony);
+	const flipWidth = 0.03125;
 
-	const facingRight = isFacingRight(entity);
-	//const offset = facingRight ? weapon.mouthOffsets.x : -weapon.mouthOffsets.x;
-	//const mouth = point(entity.x + offset, entity.y + weapon.mouthOffsets.y);
-	const barrel = point(facingRight ? entity.x + weapon.bulletOffsets.x : entity.x - weapon.bulletOffsets.x - 0.03125, entity.y + weapon.bulletOffsets.y);
-	const chamber = point(facingRight ? entity.x + weapon.shellOffsets.x : entity.x - weapon.shellOffsets.x - 0.03125, entity.y);
-	const ground = entity.y + weapon.shellOffsets.y;
+	const barrelMethod = getBarrel(weapon, pony, flipWidth);
+	const barrel = barrelMethod();
+	const bullet = createBullet(weapon, map, barrel, flipped);
 
-	const bullet = weapon.bullet(barrel.x, barrel.y);
-	const trajectory:	Point[] = [];
-	const circleSize = random(1.25, 1.75, true); // TODO: different randomize?
-	const circles = 2;
-//	let x = mouth.x;
-	let x = chamber.x;
-	for (let i = 0; i < circles; i++) {
-		const percent = 1 - (i / circles);
-		const actualSize = circleSize * percent;
-		x = facingRight ?  x - actualSize : x  + actualSize;
-		genHalfCircle(x, ground, actualSize, trajectory, facingRight, i === 0 ? (facingRight ? 135 : 45) : 0);
-		x = facingRight ?  x - actualSize : x  + actualSize;
-	}
+	const casing = createCasing(weapon, map, pony, flipped, flipWidth);
+	const flash = createFlash(weapon, map, barrel, flipped, flipWidth);
 
-	const shell = weapon.shell(trajectory[0].x, trajectory[0].y);
-	const shellObj: Bullets = {
-		trajectory,
-		time: 0,
-		shell: shell,
-		bullet,
-		speed: facingRight ? weapon.speed : -weapon.speed
+	const shoot = createGunShoot(weapon, bullet, flipped, barrelMethod, pony, flash, casing);
+	bullets.push(shoot);
+}
+
+function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, barrel: () => Point, pony: Pony, flash?: Entity, casing?: Casing): Shoot {
+	const bullet: Shoot = {
+		bullet: {
+			entity: bulletEntity,
+			speed: weapon.bullet.speed === -1 ? weapon.bullet.speed : flipped ? weapon.bullet.speed : -weapon.bullet.speed,
+			lifeTime: weapon.bullet.lifeTime,
+			time: 0,
+		},
+		barrel,
+		pony,
+		flash,
 	};
-	bullets.push(shellObj);
-
-
-	// TODO: Test flash code change to proper entity
-	const flash = entities.saloonLogoLightYellow(barrel.x, barrel.y);
-	const flash2 = muzzleFlash(barrel.x , barrel.y);
-	addEntity(map, flash);
-	addEntity(map, flash2);
-	setTimeout(() => {
-		removeEntity(map, flash);
-		removeEntity(map, flash2);
-	}, 100);
-
-	// // DEBUG uncomment to see trajectory of the shell
-	// for (let i = 0; i < bulletTrajectory.length; i += 2) {
-	// 	const x = bulletTrajectory[i].x;
-	// 	const y = bulletTrajectory[i].y;
-	// 	const shell = entities.canada(x, y);
-	// 	addEntity(map, shell);
-	// }
-
-	//testing stuff if pony is facing right
-	if(!isFacingRight(entity)) {
-		addEntity(map, bullet);
-		addEntity(map, shell);
-	} else {
-		addEntity(map, shell);	
+	if (casing) {
+		bullet.casing = {
+			entity: casing.entity,
+			trajectory: casing.trajectory,
+			lifeTime: weapon.casing!.lifeTime,
+			time: 0,
+		};
 	}
+	return bullet;
+}
+
+function getBarrel(weapon: WeaponDescription, pony: Pony, flipWidth: number) {
+	const barrelOffsetX = weapon.barrel.x;
+	const barrelOffsetY = weapon.barrel.y;
+	return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX - flipWidth, pony.y + barrelOffsetY);
+}
+
+function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
+	const bulletCreateEntity = flipped ? sample(weapon.bullet.entity)!.mirrored : sample(weapon.bullet.entity)!;
+	const bullet = bulletCreateEntity(barrel.x, barrel.y);
+	addEntity(map, bullet);
+	return bullet;
+}
+
+function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flipped: boolean, flipWidth: number): Casing | undefined {
+	if (weapon.casing) {
+		const casingOffsetX = weapon.casing.offset.x;
+		const casingOffsetY = weapon.casing.offset.y;
+		const chamber = point(flipped ? pony.x + casingOffsetX : pony.x - casingOffsetX - flipWidth, pony.y);
+		const ground = pony.y + casingOffsetY;
+		const trajectory: Point[] = [];
+		const circleSize = random(1.25, 1.75, true); // TODO: different randomize?
+		const circles = 2;
+		let x = chamber.x;
+		for (let i = 0; i < circles; i++) {
+			const percent = 1 - (i / circles);
+			const actualSize = circleSize * percent;
+			x = flipped ?  x - actualSize : x  + actualSize;
+			genHalfCircle(x, ground, actualSize, trajectory, flipped, i === 0 ? (flipped ? 135 : 45) : 0);
+			x = flipped ?  x - actualSize : x  + actualSize;
+			const casingEntity = flipped ? sample(weapon.casing.entity)!.mirrored : sample(weapon.casing.entity)!;
+			const entity = casingEntity(trajectory[0].x, trajectory[0].y);
+			addEntity(map, entity);
+
+			return { trajectory, entity };
+		}
+		// // DEBUG uncomment to see trajectory of the casing
+		// for (let i = 0; i < trajectory.length; i += 2) {
+		// 	const x = trajectory[i].x;
+		// 	const y = trajectory[i].y;
+		// 	const shell = entities.canada(x, y);
+		// 	addEntity(map, shell);
+		// }
+	}
+	return undefined;
+}
+
+function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean, flipWidth: number) {
+	if (weapon.muzzleFlash) {
+		const flashEntityRan = sample(weapon.muzzleFlash)!;
+		const flashEntityMethod = flipped ? flashEntityRan.mirrored : flashEntityRan;
+		const flashEntity = flashEntityMethod(flipped ? barrel.x : barrel.x - flipWidth, barrel.y);
+		addEntity(map, flashEntity);
+		setTimeout(() => {
+			removeEntity(map, flashEntity);
+		}, random(50, 150));
+		return flashEntity;
+	}
+	return undefined;
 }
 
 function genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0) {
@@ -158,34 +225,51 @@ function genHalfCircle(x: number, y: number, radius: number, points: Point[], re
 }
 
 export function updateBullets(map: WorldMap, delta: number) {
-	const removes: Bullets[] = [];
-	for (const bullet of bullets) {
-		bullet.time += delta;
+	const removes: Shoot[] = [];
 
-		if (bullet.time > 1) {
-			if (bullet.shell) {
-				removeEntity(map, bullet.shell);
-			}
-			if (bullet.bullet) {
-				removeEntity(map, bullet.bullet);
-			}
-			removes.push(bullet);
-		} else if (bullet.shell) {
-			const index = Math.floor(bullet.time / 1 * bullet.trajectory.length);
-			bullet.shell.x = bullet.trajectory[index].x;
-			bullet.shell.y = bullet.trajectory[index].y;
-			if (isPonyColliding(bullet.shell.x, bullet.shell.y, map, false)) { // TODO: Rename isPonyColliding function
-				removeEntity(map, bullet.shell);
-				bullet.shell = undefined;
+	const update = (shoot: Shoot, key: keyof Shoot) => {
+		const shootEntity = shoot[key] as ShootEntity;
+		if (shootEntity && shootEntity.entity) {
+			shootEntity.time += delta;
+			if (shootEntity.time > shootEntity.lifeTime) {
+				removeEntity(map, shootEntity.entity);
+				shootEntity.entity = undefined;
 			}
 		}
-		if (bullet.bullet) {
-			bullet.bullet.x += bullet.speed;
-			if (isPonyColliding(bullet.bullet.x, bullet.bullet.y, map, true)) { // TODO: Rename isPonyColliding function
-				removeEntity(map, bullet.bullet);
-				bullet.bullet = undefined;
+	};
+
+	for (const shoot of bullets) {
+		update(shoot, 'bullet');
+		update(shoot, 'casing');
+		if (!shoot.bullet.entity && !(shoot.casing && shoot.casing.entity)) {
+			removes.push(shoot);
+		} else {
+			if (shoot.flash) {
+				shoot.flash.y = shoot.pony.y;
+				shoot.flash.x = shoot.pony.x;
 			}
 
+
+			if (shoot.bullet.entity) {
+				if (shoot.bullet.speed === -1) {
+					const barrel = shoot.barrel();
+					shoot.bullet.entity.y = barrel.y;
+					shoot.bullet.entity.x = barrel.x;
+				} else {
+					shoot.bullet.entity.x += shoot.bullet.speed * (delta * 0.5);
+				}
+			}
+
+			if (shoot.casing && shoot.casing.entity) {
+				const index = Math.floor(shoot.casing.time / shoot.casing.lifeTime * shoot.casing.trajectory.length);
+				const trajectoryPoint = shoot.casing.trajectory[index];
+				shoot.casing.entity.x = trajectoryPoint.x;
+				shoot.casing.entity.y = trajectoryPoint.y;
+				if (isPonyColliding(shoot.casing.entity.x, shoot.casing.entity.y, map, false)) { // TODO: Rename isPonyColliding function
+					removeEntity(map, shoot.casing.entity);
+					shoot.casing.entity = undefined;
+				}
+			}
 		}
 	}
 	for (const remove of removes) {

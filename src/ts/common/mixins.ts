@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Season, Variant, Holiday,
+	Season, Variant, Holiday
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -484,7 +484,7 @@ export function mixDrawWindow(
 	};
 }
 
-export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0): MixinEntity {
+export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0, flipped?: boolean): MixinEntity {
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
@@ -503,13 +503,13 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 				const opacity = 1 - 0.6 * (this.coverLifting || 0);
 
 				if (sprite.shadow !== undefined) {
-					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, x, y);
+					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, x, y, flipped);
 				}
 
 				batch.globalAlpha = opacity;
 
 				if (sprite.color !== undefined) {
-					batch.drawSprite(sprite.color, WHITE, palette, x, y);
+					batch.drawSprite(sprite.color, WHITE, palette, x, y, flipped);
 				}
 
 				batch.globalAlpha = 1;

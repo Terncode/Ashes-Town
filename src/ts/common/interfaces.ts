@@ -2368,6 +2368,10 @@ export const defaultWorldState = {
 export type CreateEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => Entity;
 export type MixinEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => void;
 
+export interface CreateMirrorEntity extends CreateEntityMethod {
+	mirrored: CreateEntityMethod;
+}
+
 export interface CreateEntityMethod {
 	type: number;
 	typeName: string;
