@@ -159,19 +159,18 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 			x = flipped ?  x - actualSize : x  + actualSize;
 			genHalfCircle(x, ground, actualSize, trajectory, flipped, i === 0 ? (flipped ? 135 : 45) : 0);
 			x = flipped ?  x - actualSize : x  + actualSize;
-			const casingEntity = flipped ? sample(weapon.casing.entity)!.mirrored : sample(weapon.casing.entity)!;
-			const entity = casingEntity(trajectory[0].x, trajectory[0].y);
-			addEntity(map, entity);
-
-			return { trajectory, entity };
 		}
-		// // DEBUG uncomment to see trajectory of the casing
+		const casingEntity = flipped ? sample(weapon.casing.entity)!.mirrored : sample(weapon.casing.entity)!;
+		const entity = casingEntity(trajectory[0].x, trajectory[0].y);
+		addEntity(map, entity);
+		// DEBUG uncomment to see trajectory of the casing
 		// for (let i = 0; i < trajectory.length; i += 2) {
 		// 	const x = trajectory[i].x;
 		// 	const y = trajectory[i].y;
 		// 	const shell = entities.canada(x, y);
 		// 	addEntity(map, shell);
 		// }
+		return { trajectory, entity };
 	}
 	return undefined;
 }
