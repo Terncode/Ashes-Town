@@ -7605,6 +7605,7 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
 export const superlight = doodad(n('superlight'), sprites.testlands_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
+export const saloonLightInside = registerMix(n('saloon'), mixLight(0xc3a053ff, 0, 0, 1000, 1000));
 
 export const sickle = collectable(n('sickle'), sprites.wepmel2_serp, 0, mixPickable(26, 45));
 // Robot NPC

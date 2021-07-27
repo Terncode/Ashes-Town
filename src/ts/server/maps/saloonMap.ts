@@ -555,6 +555,13 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.radio1Tall3(27.375, 14.67));
 
+	add(entities.saloonLightInside(10, 9));
+	add(entities.saloonLightInside(30, 8));
+	add(entities.saloonLightInside(20, 6));
+	add(entities.saloonLightInside(30, 18));
+	add(entities.saloonLightInside(10, 19));
+	add(entities.saloonLightInside(20, 19));
+
 
 	map.controllers.push(new UpdateController(map));
 
