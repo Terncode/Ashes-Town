@@ -1379,6 +1379,7 @@ const flareLightSprite: AnimatedRenderable1 = {
 };
 
 const flarePickable = mixPickable(12, 41);
+const flareOffPickable = mixPickable(31, 43);
 
 export const flare1 = registerMix(n('flare1'),
 	mixAnimation(sprites.flare1, 12, 0, 0, { lightSprite: flareLightSprite }),
@@ -1389,6 +1390,10 @@ export const flare2 = registerMix(n('flare2'),
 	mixAnimation(sprites.flare2, 12, 0, 0, { lightSprite: flareLightSprite }),
 	mixLight(0xff0000ff, -5, 0, 130, 150),
 	flarePickable);
+
+export const flareOff1 = collectable(n('flareOff1'), sprites.flareoff1, 0, flareOffPickable, mixFlags(EntityFlags.Usable));
+
+export const flareOff2 = collectable(n('flareOff2'), sprites.flareoff2, 0, flareOffPickable, mixFlags(EntityFlags.Usable));
 
 
 export const melee = [
@@ -7137,10 +7142,6 @@ export const sniperAmmobox = doodad(n('sniperAmmobox'), sprites.misc2_ammobox1, 
 export const brick = doodad(n('brick'), sprites.testing6_brick, 8, 11, 0,
 	mixColliderRect(-11, -3, 21, 6));
 
-export const flare1off = collectable(n('flare1off'), sprites.testing3_flareoff1, 0, flarePickable);
-
-export const flare2off = collectable(n('flare2off'), sprites.testing3_flareoff2, 0, flarePickable);
-
 export const painting2 = doodad(n('painting2'), sprites.painting_fence, 0, 61, 0, mixOrder(1));
 
 
@@ -7603,7 +7604,7 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
-export const superlight = doodad( n('superlight'), sprites.testlands_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
+export const superlight = doodad(n('superlight'), sprites.testlands_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
 
 export const sickle = collectable(n('sickle'), sprites.wepmel2_serp, 0, mixPickable(26, 45));
 // Robot NPC
@@ -7783,7 +7784,6 @@ export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(spri
 
 export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
 
-//is used to test gun muzzle X and Y
 export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
 // =================================================================================
 // Leave this code always at the bottom of this file

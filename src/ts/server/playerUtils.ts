@@ -1404,6 +1404,8 @@ const eatableType = [
 	entities.stick2meat2.type,
 	entities.grapeGreen.type,
 	entities.grapePurple.type,
+	entities.flareOff1.type,
+	entities.flareOff2.type,
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
 ];
@@ -1441,6 +1443,12 @@ export function eatHeldItem(client: IClient) {
 		case entities.candy1.type:
 			addMintAltEffect(client);
 			unholdItem(client.pony);
+		break;
+		case entities.flareOff1.type:
+			holdItem(client.pony, entities.flare1.type);
+		break;
+		case entities.flareOff2.type:
+			holdItem(client.pony, entities.flare2.type);
 		break;
 		default:
 			return unholdItem(client.pony);
