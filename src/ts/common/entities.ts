@@ -7813,6 +7813,12 @@ export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
 export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
+export const shootableGuns = new Set<CreateEntityMethod['type']>();
+
+//Add your shotable guns here
+shootableGuns.add(smg9mm.type);
+shootableGuns.add(plasmapistol.type);
+shootableGuns.add(laserpistol.type);
 
 if (SERVER) {
 	for (const placeableEntity of placeableHouseEntities) {

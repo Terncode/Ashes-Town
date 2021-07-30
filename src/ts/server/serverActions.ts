@@ -251,7 +251,8 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 
 				const pony = this.client.pony;
-				if (pony.options && (pony.options.hold === entities.smg9mm.type || pony.options.hold === entities.plasmapistol.type || pony.options.hold === entities.laserpistol.type)) {
+
+				if (pony.options && pony.options.hold && entities.shootableGuns.has(pony.options.hold)) {
 					if (pony.region) {
 						for (const client of pony.region.clients) {
 							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
