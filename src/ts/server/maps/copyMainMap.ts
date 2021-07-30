@@ -776,24 +776,22 @@ const wallController = new WallController(world, map);
 	add(entities.chemlightGreen(53.75, 26));
 	add(entities.chemlightGreen(58.75, 21));
 
-	add(entities.gunpone(100, 100));
-
 	farmhouse(53, 66, add);
 	electrostation(76, 15, add);
-add(entities.electrostationLine(76.25000, 9.000));
-add(entities.electrostationLine(83.00000, 9.000));
-add(entities.electrostationLine(83.00000, 13.000));
-add(entities.electrostationLine(83.00000, 17.000));
-add(entities.electrostationBox(81.90625, 19.625));
-add(entities.electrostationBox(84.15625, 19.625));
-add(entities.electrostationWire(83.00000, 13.000));
-add(entities.electrostationWire(76.25000, 9.000));
-add(entities.electrostationStick(82.12500, 17.000));
-add(entities.electrostationStick(81.25000, 17.000));
-add(entities.electrostationStick(83.87500, 17.000));
-add(entities.electrostationStick(84.75000, 9.000));
-add(entities.electrostationStick(83.00000, 9.000));
-add(entities.electrostationStick(82.12500, 9.000));
+	add(entities.electrostationLine(76.25, 9));
+	add(entities.electrostationLine(83, 9));
+	add(entities.electrostationLine(83, 13));
+	add(entities.electrostationLine(83, 17));
+	add(entities.electrostationBox(81.90625, 19.625));
+	add(entities.electrostationBox(84.15625, 19.625));
+	add(entities.electrostationWire(83, 13));
+	add(entities.electrostationWire(76.25, 9));
+	add(entities.electrostationStick(82.125, 17));
+	add(entities.electrostationStick(81.25, 17));
+	add(entities.electrostationStick(83.875, 17));
+	add(entities.electrostationStick(84.75, 9));
+	add(entities.electrostationStick(83, 9));
+	add(entities.electrostationStick(82.125, 9));
 
 	add(entities.collider3x3nofly(49.5, 60.5));
 	add(entities.collider3x3nofly(52.5, 60.5));
@@ -2366,6 +2364,9 @@ add(entities.radiosetNoSpeaker(58, 18));
 add(entities.radiosetRadio(59, 18));
 add(entities.radiosetMicOnly(60, 18));
 add(entities.radio2(61, 18));
+
+add(entities.gunpone2(100, 100));
+add(entities.gunpone(105, 100));
 
 add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
 

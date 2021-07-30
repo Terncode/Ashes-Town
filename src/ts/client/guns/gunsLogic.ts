@@ -20,7 +20,7 @@ export function shoot(map: WorldMap, pony: Pony, weaponType: number) {
 	const flipped = isFacingRight(pony);
 	const flipWidth = 0.03125;
 
-	const barrelMethod = getBarrel(weapon, pony, flipWidth);
+	const barrelMethod = getBarrel(weapon, pony);
 	const barrel = barrelMethod();
 	const bullet = createBullet(weapon, map, barrel, flipped);
 
@@ -54,15 +54,18 @@ function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped
 	return bullet;
 }
 
-function getBarrel(weapon: WeaponDescription, pony: Pony, flipWidth: number) {
+function getBarrel(weapon: WeaponDescription, pony: Pony) {
 	const barrelOffsetX = weapon.barrel.x;
 	const barrelOffsetY = weapon.barrel.y;
-	return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX - flipWidth, pony.y + barrelOffsetY);
+	//return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX - flipWidth, pony.y + barrelOffsetY);
+	return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX, pony.y + barrelOffsetY);
 }
 
 function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
-	const bulletCreateEntity = flipped ? sample(weapon.bullet.entity)!.mirrored : sample(weapon.bullet.entity)!;
-	const bullet = bulletCreateEntity(barrel.x, barrel.y);
+	const bulletEntityRan = sample(weapon.bullet.entity)!;
+	const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
+	const bullet = bulletEntityMethod(barrel.x, barrel.y);
+
 	addEntity(map, bullet);
 	return bullet;
 }
@@ -110,7 +113,7 @@ function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, fl
 		addEntity(map, flashEntity);
 		setTimeout(() => {
 			removeEntity(map, flashEntity);
-		}, random(25, 75));
+		}, random(555, 555));
 		return flashEntity;
 	}
 	return undefined;
@@ -174,11 +177,7 @@ export function updateBullets(map: WorldMap, delta: number) {
 			if (shoot.flash) {
 
 				shoot.flash.y = shoot.pony.y;
-				if (isFacingRight(shoot.pony)) {
-					shoot.flash.x = barrel.x + toWorldX(((shoot.flash.bounds && shoot.flash.bounds.w) || 0));
-				} else {
-					shoot.flash.x = barrel.x;
-				}
+				shoot.flash.x = barrel.x;
 			}
 
 

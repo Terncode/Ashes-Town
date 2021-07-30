@@ -1195,7 +1195,6 @@ export const boxPassword = doodad(n('box-password'), sprites.box_password, 17, 2
 	...boxParts);
 
 //guns
-
 export const pistol9mm = collectable(n('pistol9mm'), sprites.weprang_9mm, 0, mixPickable(26, 42));
 export const smg9mm = collectable(n('smg9mm'), sprites.weprang_9mmsmg, 0, mixPickable(25, 44));
 export const smg10mm = collectable(n('smg10mm'), sprites.weprang_10mmsmg, 0, mixPickable(25, 45));
@@ -7778,28 +7777,30 @@ export const shot1 = doodadMirror(n('shot1'), sprites.weprangprojectiles_shot1, 
 export const shot2 = doodadMirror(n('shot2'), sprites.weprangprojectiles_shot2, 12, 38, 0);
 export const shot3 = doodadMirror(n('shot3'), sprites.weprangprojectiles_shot3, 14, 37, 0);
 
+const stat = mixFlags(EntityFlags.StaticY);
 export const bullet1 = doodadMirror(n('bullet1'), sprites.weprangprojectiles_bullet1, 0, 31, 0);
 export const bullet2 = doodadMirror(n('bullet2'), sprites.weprangprojectiles_bullet2, 0, 31, 0);
 export const bullet3 = doodadMirror(n('bullet3'), sprites.weprangprojectiles_bullet3, 0, 31, 0);
 export const bullet4 = doodadMirror(n('bullet4'), sprites.weprangprojectiles_bullet4, 0, 31, 0);
-export const bullet5 = doodadMirror(n('bullet5'), sprites.weprangprojectiles_bullet5, 0, 31, 0);
+export const bullet5 = doodadMirror(n('bullet5'), sprites.weprangprojectiles_bullet5, 0, 31, 0, mixLightSprite(sprites.light_gunBullet, 0xf3bb2bff, 0, 31), stat);
 export const case1 = doodad(n('case1'), sprites.weprangprojectiles_case1, 0, 0, 0);
 export const case2 = doodad(n('case2'), sprites.weprangprojectiles_case2, 0, 0, 0);
 export const case3 = doodad(n('case3'), sprites.weprangprojectiles_case3, 0, 0, 0);
 export const case4 = doodad(n('case4'), sprites.weprangprojectiles_case4, 0, 0, 0);
-const laserlight = mixLight(0xa1051f20, -3, 31, 75, 18);
-export const laser1 = doodadMirror(n('laser1'), sprites.weprangprojectiles_laser1, 0, 31, 0, laserlight);
-export const laser2 = doodadMirror(n('laser2'), sprites.weprangprojectiles_laser2, 0, 31, 0, laserlight);
-export const laser3 = doodadMirror(n('laser3'), sprites.weprangprojectiles_laser3, 0, 31, 0, laserlight);
-export const plasma = doodadMirror(n('plasma'), sprites.weprangprojectiles_plasma, 0, 33, 0, mixLight(0x5cb14820, -6, 31, 75, 75));
+const laserlight = mixLight(0xa1051f20, 50, 31, 250, 22);
+export const gunBulletLaser = doodadMirror(n('gunBulletLaser'), sprites.weprangprojectiles_laser3, 97, 31, 0, laserlight, mixLightSprite(sprites.light_gunBulletLaser, 0xff0000ff, 97, 31), stat);
+export const gunBulletPlasma1 = doodadMirror(n('gunBulletPlasma1'), sprites.weprangprojectiles_plasma1, 0, 33, 0, mixLight(0x5cb14820, -6, 29, 75, 55), mixLightSprite(sprites.light_gunBulletPlasma1, 0x54bb2dff, 0, 33), stat);
+export const gunBulletPlasma2 = doodadMirror(n('gunBulletPlasma2'), sprites.weprangprojectiles_plasma2, 0, 33, 0, mixLight(0x79b14820, -6, 29, 75, 55), mixLightSprite(sprites.light_gunBulletPlasma2, 0x54bb2dff, 0, 33), stat);
+export const gunBulletPlasma3 = doodadMirror(n('gunBulletPlasma3'), sprites.weprangprojectiles_plasma3, 0, 33, 0, mixLight(0x48b16b20, -6, 29, 75, 55), mixLightSprite(sprites.light_gunBulletPlasma3, 0x54bb2dff, 0, 33), stat);
 export const caseAnim: CreateMirrorEntity = createMirror(
-	registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, 38), mixOrder(1)),
-	registerMix(n('caseAnim-m'), mixAnimation(sprites.casetest, 6, 2, 38, {flipped: true}), mixOrder(1))
+	registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, 38, {lightSprite: sprites.light_gunCase}), mixOrder(1)),
+	registerMix(n('caseAnim-m'), mixAnimation(sprites.casetest, 6, 2, 38, {lightSprite: sprites.light_gunCase, flipped: true}), mixOrder(1))
 );
 
 /*{
 	normal: registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, 38), mixOrder(1));
 }};*/
+export const testt = doodadMirror(n('testt'), sprites.metal_labShirma, 37, 59, 0);
 
 export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0), mixPickable(19, 37));
 export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
@@ -7807,6 +7808,17 @@ export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(spri
 export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
 
 export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
+export const gunpone2 = doodad(n('gunpone2'), sprites.gunpone2, 26, 47, 0);
+
+const animshot3light = 	mixLight(0xf28a29ff, 10, 30, 130, 70);
+export const animshot2: CreateMirrorEntity = createMirror(
+	registerMix(n('animshot2'),  mixAnimation(sprites.guns_animshot2, 10, 19, 34, {lightSprite: sprites.light_animshot2, repeat: false}), animshot3light),
+	registerMix(n('animshot2-m'),  mixAnimation(sprites.guns_animshot2, 10, 19, 34, {lightSprite: sprites.light_animshot2, repeat: false, flipped: true}), animshot3light), 
+);
+export const animshot3: CreateMirrorEntity = createMirror(
+	registerMix(n('animshot3'),  mixAnimation(sprites.guns_animshot3, 22, 16, 39, {lightSprite: sprites.light_animshot3, repeat: false}), animshot3light),
+	registerMix(n('animshot3-m'),  mixAnimation(sprites.guns_animshot3, 22, 16, 39, {lightSprite: sprites.light_animshot3, repeat: false, flipped: true}), animshot3light), 
+);
 // =================================================================================
 // Leave this code always at the bottom of this file
 
@@ -7819,6 +7831,14 @@ export const shootableGuns = new Set<CreateEntityMethod['type']>();
 shootableGuns.add(smg9mm.type);
 shootableGuns.add(plasmapistol.type);
 shootableGuns.add(laserpistol.type);
+shootableGuns.add(pistol9mm.type);
+shootableGuns.add(smg10mm.type);
+shootableGuns.add(magnum44.type);
+shootableGuns.add(mmpistol127.type);
+shootableGuns.add(diypistol.type);
+shootableGuns.add(diyrevolver.type);
+shootableGuns.add(pistol10mm.type);
+shootableGuns.add(diyscrap.type);
 
 if (SERVER) {
 	for (const placeableEntity of placeableHouseEntities) {
