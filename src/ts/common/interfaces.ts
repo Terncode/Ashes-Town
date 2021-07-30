@@ -2149,6 +2149,45 @@ export function getMuzzleNonOpenness(muzzle: Muzzle) {
 	}
 }
 
+export function getClosedMouth(muzzle: Muzzle) {
+	switch (muzzle) {
+		/* 0 */  case Muzzle.Smile:
+		/* 1 */  case Muzzle.Frown:
+		/* 2 */  case Muzzle.Neutral:
+		/* 3 */  case Muzzle.Scrunch:
+		/* 4 */  case Muzzle.Blep:
+		/* 6 */  case Muzzle.Flat:
+		/* 7 */  case Muzzle.Concerned:
+		/* 13 */ case Muzzle.Kiss:
+		/* 17 */ case Muzzle.Kiss2:
+		/* 25 */ case Muzzle.FlatBlep:
+					return muzzle;
+		/* 8 */  case Muzzle.ConcernedOpen:
+		/* 12 */ case Muzzle.ConcernedOpen2:
+		/* 16 */ case Muzzle.ConcernedOpen3:
+		/* 21 */ case Muzzle.ConcernedTeeth:
+					return Muzzle.Concerned;
+		/* 5 */  case Muzzle.SmileOpen:
+		/* 9 */  case Muzzle.SmileOpen2:
+		/* 14 */ case Muzzle.SmileOpen3:
+		/* 18 */ case Muzzle.SmileTeeth:
+		/* 22 */ case Muzzle.SmilePant:
+					return Muzzle.Smile;
+		/* 10 */ case Muzzle.FrownOpen:
+		/* 19 */ case Muzzle.FrownTeeth:
+					return Muzzle.Frown;
+		/* 11 */ case Muzzle.NeutralOpen2:
+		/* 15 */ case Muzzle.NeutralOpen3:
+		/* 20 */ case Muzzle.NeutralTeeth:
+		/* 23 */ case Muzzle.NeutralPant:
+		/* 24 */ case Muzzle.Oh:
+					return Muzzle.Neutral;
+		default:
+			DEVELOPMENT && console.error(`Missing closed muzzle ${muzzle} (getClosedMouth)`);
+			return Muzzle.Neutral;
+	}
+}
+
 export const enum Eye {
 	None = 0,
 	Neutral = 1,

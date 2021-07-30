@@ -2,8 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season,
-	//getMuzzleNonOpenness,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -1212,6 +1211,9 @@ function getEyeFrame(base: Eye, expression: Eye, anim: Eye, animationProperties:
 function getMouthFrame(holding: boolean, expression: Expression | undefined, headFrameMuzzle: Muzzle,
 	currentMuzzle: Muzzle | undefined, properties: HeadAnimationProperties) {
 	if (holding) {
+		if (expression) {
+			return getClosedMouth(expression.muzzle);
+		}
 		return Muzzle.Neutral;
 	}
 
