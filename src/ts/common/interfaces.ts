@@ -1895,7 +1895,7 @@ export const enum HeadAnimationProperties {
 	None = 0,
 	DontIncreaseEyeOpenness = 1,
 	DontDecreaseMouthOpenness = 2,
-	DontChangeMouth = 3
+	DontChangeMouth = 4
 }
 
 export interface HeadAnimation {

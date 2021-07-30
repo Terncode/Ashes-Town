@@ -1223,9 +1223,13 @@ function getMouthFrame(holding: boolean, expression: Expression | undefined, hea
 	}
 
 	if (headFrameMuzzle !== -1) {
-		if (applyMuzzle && hasFlag(properties, HeadAnimationProperties.DontDecreaseMouthOpenness)) {
-			if (getMuzzleOpenness(headFrameMuzzle) < getMuzzleOpenness(applyMuzzle)) {
+		if (applyMuzzle) {
+			if (hasFlag(properties, HeadAnimationProperties.DontChangeMouth)) {
 				return applyMuzzle;
+			} else if (hasFlag(properties, HeadAnimationProperties.DontDecreaseMouthOpenness)) {
+				if (getMuzzleOpenness(headFrameMuzzle) < getMuzzleOpenness(applyMuzzle)) {
+					return applyMuzzle;
+				}
 			}
 		}
 		return headFrameMuzzle;

@@ -711,7 +711,7 @@ export const nod = createHeadAnimation('nod', 16, false, [
 	...repeat(3, [0, 0, 6, 6, 0]),
 	...repeat(3, [0, 1, 6, 6, 0]),
 	[0, 0, 3, 3, 0]
-], (HeadAnimationProperties.DontIncreaseEyeOpenness/*, HeadAnimationProperties.DontChangeMouth*/));
+], HeadAnimationProperties.DontChangeMouth);
 
 export const excite_meno = createHeadAnimation('excite_meno', 8, false, [
 	...repeat(2, [0, 0, 2, 2, 0]),
