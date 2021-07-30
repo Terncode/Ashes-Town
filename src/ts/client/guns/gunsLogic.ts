@@ -1,20 +1,44 @@
 import { random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
+import { SECOND } from '../../common/constants';
+import { createAnEntity } from '../../common/entities';
 import { isFacingRight } from '../../common/entityUtils';
 import { Entity, Point, Pony, WorldMap } from '../../common/interfaces';
 import { toWorldX } from '../../common/positionUtils';
 import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
+import { PonyTownGame } from '../game';
 import { weaponDescriptions } from './gunsDefinitions';
-import { Casing, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
+import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
 
 const bullets: Shoot[] = [];
+const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
-export function shoot(map: WorldMap, pony: Pony, weaponType: number) {
+export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
+	const map = game.map;
 	const weapon = weaponDescriptions[weaponType];
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${weaponType}`);
 		return;
+	}
+	if (weapon.shootingGun) {
+		let holding = pony.ponyState.holding!;
+		const entity = createAnEntity(weapon.shootingGun, 0, 0, 0, {}, pony.paletteManager, game);
+		const timeout = setTimeout(() => {
+			const holdingThing = ponyRestoreGun.get(pony);
+			if (holdingThing) {
+				pony.ponyState.holding = holdingThing.holding;
+				ponyRestoreGun.delete(pony);
+			}
+		}, entity.animationTime || SECOND);
+
+		const holdingThing = ponyRestoreGun.get(pony);
+		if (holdingThing) {
+			clearTimeout(holdingThing.timeout);
+			holding = holdingThing.holding;
+		}
+		ponyRestoreGun.set(pony, { holding, timeout});
+		pony.ponyState.holding = entity;
 	}
 
 	const flipped = isFacingRight(pony);
@@ -155,7 +179,6 @@ function genHalfCircle(x: number, y: number, radius: number, points: Point[], re
 
 export function updateBullets(map: WorldMap, delta: number) {
 	const removes: Shoot[] = [];
-
 	const update = (shoot: Shoot, key: keyof Shoot) => {
 		const shootEntity = shoot[key] as ShootEntity;
 		if (shootEntity && shootEntity.entity) {
@@ -170,6 +193,7 @@ export function updateBullets(map: WorldMap, delta: number) {
 	for (const shoot of bullets) {
 		update(shoot, 'bullet');
 		update(shoot, 'casing');
+
 		const barrel = shoot.barrel();
 		if (!shoot.bullet.entity && !(shoot.casing && shoot.casing.entity)) {
 			removes.push(shoot);

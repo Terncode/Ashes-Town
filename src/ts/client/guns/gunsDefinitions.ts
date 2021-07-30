@@ -1,4 +1,5 @@
 import * as entities from '../../common/entities';
+import { pistol10mmFiring } from '../../common/entities';
 import { point } from '../../common/utils';
 import { WeaponDescriptions } from './gunsInterfaces';
 
@@ -117,6 +118,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.pistol10mm.type] : {
+		shootingGun: pistol10mmFiring.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 20, // The speed that bullet travel
@@ -151,3 +153,19 @@ export const weaponDescriptions: WeaponDescriptions = {
 		barrel: point(0.71875, 0),
 	}
 };
+
+function makeShootingGunRefs() {
+	const keys = Object.keys(weaponDescriptions).map(e => parseInt(e, 10));
+	for (const key of keys) {
+		const gunDef = weaponDescriptions[key];
+		const shootingGun = gunDef.shootingGun;
+		if (shootingGun) {
+			if (!weaponDescriptions[shootingGun]) {
+				weaponDescriptions[shootingGun] = gunDef;
+			} else if (DEVELOPMENT) {
+				console.error(`Shooting gun already referenced`);
+			}
+		}
+	}
+}
+makeShootingGunRefs();

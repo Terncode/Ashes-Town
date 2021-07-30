@@ -335,6 +335,7 @@ export function mixAnimation(
 	return base => {
 		const defaultPalette = anim.shadow && createPalette(sprites.defaultPalette);
 		const palette = createPalette(anim.palette);
+		base.animationTime = anim.frames.length / fps * SECOND;
 
 		let time = repeat ? Math.random() * 5 : 0;
 		let animation = 0;

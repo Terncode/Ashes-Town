@@ -7802,7 +7802,7 @@ export const caseAnim: CreateMirrorEntity = createMirror(
 }};*/
 export const testt = doodadMirror(n('testt'), sprites.metal_labShirma, 37, 59, 0);
 
-export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0), mixPickable(19, 37));
+export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
 export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
 
 export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
