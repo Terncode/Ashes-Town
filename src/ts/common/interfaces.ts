@@ -671,6 +671,9 @@ export interface EntityPart {
 
 	// interact
 	interactAction?: InteractAction;
+
+	//animation duration
+	animationTime?: number;
 }
 
 export interface Entity extends EntityPart {

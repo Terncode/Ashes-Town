@@ -14,6 +14,7 @@ export interface WeaponCasing extends WeaponBulletBase {
 	offset: Point;
 }
 export interface WeaponDescription {
+	shootingGun?: number;
 	bullet: WeaponBullet;
 	casing?: WeaponCasing;
 	barrel: Point;
@@ -38,4 +39,9 @@ export interface Shoot {
 export interface Casing {
 	trajectory: Point[];
 	entity: Entity;
+}
+
+export interface HoldingGunState {
+	holding: Entity;
+	timeout: NodeJS.Timeout;
 }
