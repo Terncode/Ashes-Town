@@ -14,7 +14,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.75, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -29,7 +29,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.75, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.pistol9mm.type] : {
@@ -43,7 +43,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.6875, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.magnum44.type] : {
@@ -71,7 +71,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.75, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.diypistol.type] : {
@@ -85,7 +85,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.71875, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.diyrevolver.type] : {
@@ -99,7 +99,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.75, 0),
 		muzzleFlash: [entities.animshot2]
 	},
 	[entities.diyscrap.type] : {
@@ -113,7 +113,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.8125, 0.0416666666667),
 		muzzleFlash: [entities.animshot3]
 	},
 	[entities.pistol10mm.type] : {
@@ -127,7 +127,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 			offset: point(0.875, 1.15625),
 			lifeTime: 1,
 		},
-		barrel: point(0.78125, 0),
+		barrel: point(0.6875, 0),
 		muzzleFlash: [entities.animshot3]
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -137,17 +137,20 @@ export const weaponDescriptions: WeaponDescriptions = {
 			speed: 15,
 			lifeTime: 2,
 		},
-		barrel: point(0.71875, 0),
+		barrel: point(0.8125, 0),
 	},
 
 
 	[entities.laserpistol.type] : {
 		bullet: {
 			//entity: [entities.gunBulletLaser],
-			entity: [entities.testt],
+			entity: [entities.gunBulletLaser],
 			speed: 0,
 			lifeTime: 0.55,
 		},
 		barrel: point(0.71875, 0),
 	}
 };
+
+////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
+////          
