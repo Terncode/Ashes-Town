@@ -7802,7 +7802,20 @@ export const caseAnim: CreateMirrorEntity = createMirror(
 }};*/
 export const testt = doodadMirror(n('testt'), sprites.metal_labShirma, 37, 59, 0);
 
-export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_10mm, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+export const pistol10mmFiring = registerMix(n('pistol10mmFiring'), mixAnimation(sprites.guns_pistol10mmFiring, 30, 0, 0, {repeat: false}), mixPickable(19, 37)); //
+//export const pistol9mmFiring = registerMix(n('pistol9mmFiring'), mixAnimation(sprites.guns_pistol9mmFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+export const smg9mmFiring = registerMix(n('smg9mmFiring'), mixAnimation(sprites.guns_smg9mmFiring, 26, 0, 0, {repeat: false}), mixPickable(17, 37)); //
+//export const smg10mmFiring = registerMix(n('smg10mmFiring'), mixAnimation(sprites.guns_smg10mmFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+export const magnum44Firing = registerMix(n('magnum44Firing'), mixAnimation(sprites.guns_magnum44Firing, 28, 0, 0, {repeat: false}), mixPickable(15, 38));//
+//export const mmpistol127Firing = registerMix(n('mmpistol127Firing'), mixAnimation(sprites.guns_mmpistol127Firing, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+//export const diypistolFiring = registerMix(n('diypistolFiring'), mixAnimation(sprites.guns_diypistolFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+//export const diyrevolverFiring = registerMix(n('diyrevolverFiring'), mixAnimation(sprites.guns_diyrevolverFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+//export const laserpistolFiring = registerMix(n('laserpistolFiring'), mixAnimation(sprites.guns_laserpistolFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+export const plasmapistolFiring = registerMix(n('plasmapistolFiring'), mixAnimation(sprites.guns_plasmapistolFiring, 26, 0, 0, {repeat: false}), mixPickable(15, 36));
+//export const diyscrapFiring = registerMix(n('diyscrapFiring'), mixAnimation(sprites.guns_diyscrapFiring, 32, 0, 0, {repeat: false}), mixPickable(19, 37));
+
+
+
 export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
 
 export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
@@ -7811,6 +7824,10 @@ export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
 export const gunpone2 = doodad(n('gunpone2'), sprites.gunpone2, 26, 47, 0);
 
 const animshot3light = 	mixLight(0xf28a29ff, 10, 30, 130, 70);
+export const animshot1: CreateMirrorEntity = createMirror(
+	registerMix(n('animshot1'),  mixAnimation(sprites.guns_animshot1, 10, 19, 34, {lightSprite: sprites.light_animshot1, repeat: false}), animshot3light),
+	registerMix(n('animshot1-m'),  mixAnimation(sprites.guns_animshot1, 10, 19, 34, {lightSprite: sprites.light_animshot1, repeat: false, flipped: true}), animshot3light), 
+);
 export const animshot2: CreateMirrorEntity = createMirror(
 	registerMix(n('animshot2'),  mixAnimation(sprites.guns_animshot2, 10, 19, 34, {lightSprite: sprites.light_animshot2, repeat: false}), animshot3light),
 	registerMix(n('animshot2-m'),  mixAnimation(sprites.guns_animshot2, 10, 19, 34, {lightSprite: sprites.light_animshot2, repeat: false, flipped: true}), animshot3light), 
@@ -7839,6 +7856,7 @@ shootableGuns.add(diypistol.type);
 shootableGuns.add(diyrevolver.type);
 shootableGuns.add(pistol10mm.type);
 shootableGuns.add(diyscrap.type);
+//smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
 
 if (SERVER) {
 	for (const placeableEntity of placeableHouseEntities) {
