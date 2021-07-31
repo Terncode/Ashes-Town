@@ -7842,21 +7842,6 @@ export const animshot3: CreateMirrorEntity = createMirror(
 export const placeableHouseEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableFireEntitiesMap = new Map<CreateEntityMethod['type'], CreateEntity>();
 export const placeableEntitiesIslandMap = new Map<CreateEntityMethod['type'], CreateEntity>();
-export const shootableGuns = new Set<CreateEntityMethod['type']>();
-
-//Add your shotable guns here
-shootableGuns.add(smg9mm.type);
-shootableGuns.add(plasmapistol.type);
-shootableGuns.add(laserpistol.type);
-shootableGuns.add(pistol9mm.type);
-shootableGuns.add(smg10mm.type);
-shootableGuns.add(magnum44.type);
-shootableGuns.add(mmpistol127.type);
-shootableGuns.add(diypistol.type);
-shootableGuns.add(diyrevolver.type);
-shootableGuns.add(pistol10mm.type);
-shootableGuns.add(diyscrap.type);
-//smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
 
 if (SERVER) {
 	for (const placeableEntity of placeableHouseEntities) {

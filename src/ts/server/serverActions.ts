@@ -40,6 +40,7 @@ import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
+import { shootableGuns } from '../common/gunsDefinitions';
 
 interface AddedEntity {
 	name: string;
@@ -252,7 +253,7 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				const pony = this.client.pony;
 
-				if (pony.options && pony.options.hold && entities.shootableGuns.has(pony.options.hold)) {
+				if (pony.options && pony.options.hold && shootableGuns.has(pony.options.hold)) {
 					if (pony.region) {
 						for (const client of pony.region.clients) {
 							client.actionParam(pony.id, Action.Shoot, pony.options.hold);

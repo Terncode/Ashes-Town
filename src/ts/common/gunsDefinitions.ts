@@ -1,7 +1,9 @@
-import * as entities from '../../common/entities';
-import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from '../../common/entities';
-import { point } from '../../common/utils';
-import { WeaponDescriptions } from './gunsInterfaces';
+import * as entities from './entities';
+import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
+import { point } from './utils';
+import { WeaponDescriptions } from '../client/guns/gunsInterfaces';
+import { CreateEntityMethod } from './interfaces';
+export const shootableGuns = new Set<CreateEntityMethod['type']>();
 
 export const weaponDescriptions: WeaponDescriptions = {
 	[entities.smg9mm.type] : {
@@ -157,21 +159,27 @@ export const weaponDescriptions: WeaponDescriptions = {
 	}
 };
 
-function makeShootingGunRefs() {
-	const keys = Object.keys(weaponDescriptions).map(e => parseInt(e, 10));
-	for (const key of keys) {
-		const gunDef = weaponDescriptions[key];
-		const shootingGun = gunDef.shootingGun;
-		if (shootingGun) {
-			if (!weaponDescriptions[shootingGun]) {
-				weaponDescriptions[shootingGun] = gunDef;
-			} else if (DEVELOPMENT) {
-				console.error(`Shooting gun already referenced`);
-			}
+function funCreateRef(gunType: number) {
+	const gunDef = weaponDescriptions[gunType];
+	const shootingGun = gunDef.shootingGun;
+	if (shootingGun) {
+		if (!weaponDescriptions[shootingGun]) {
+			weaponDescriptions[shootingGun] = gunDef;
+		} else if (DEVELOPMENT) {
+			console.error(`Shooting gun already referenced`);
 		}
 	}
 }
-makeShootingGunRefs();
+
+export function gunDefIterator(callback: (type: number) => void) {
+	Object.keys(weaponDescriptions).map(e => parseInt(e, 10)).forEach(callback);
+}
+
+gunDefIterator(SERVER ? gun => {
+	shootableGuns.add(gun);
+	delete weaponDescriptions[gun]; // removing ref on server as it is not needed
+} : funCreateRef);
+
 
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
-////          
+////
