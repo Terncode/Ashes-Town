@@ -42,6 +42,6 @@ export interface Casing {
 }
 
 export interface HoldingGunState {
-	holding: Entity;
+	holding: Entity | undefined;
 	timeout: NodeJS.Timeout;
 }

@@ -8,7 +8,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
 import { PonyTownGame } from '../game';
-import { weaponDescriptions } from './gunsDefinitions';
+import { weaponDescriptions } from '../../common/gunsDefinitions';
 import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
 
 const bullets: Shoot[] = [];
@@ -22,7 +22,7 @@ export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
 		return;
 	}
 	if (weapon.shootingGun) {
-		let holding = pony.ponyState.holding!;
+		let holding = pony.ponyState.holding;
 		const entity = createAnEntity(weapon.shootingGun, 0, 0, 0, {}, pony.paletteManager, game);
 		const timeout = setTimeout(() => {
 			const holdingThing = ponyRestoreGun.get(pony);
@@ -233,5 +233,12 @@ export function updateBullets(map: WorldMap, delta: number) {
 	}
 	for (const remove of removes) {
 		removeItem(bullets, remove);
+	}
+}
+
+export function updateGunHold(pony: Pony, hold: Entity | undefined) {
+	const ref = ponyRestoreGun.get(pony);
+	if (ref) {
+		ref.holding = hold;
 	}
 }
