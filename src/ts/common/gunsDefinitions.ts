@@ -21,7 +21,7 @@ export const weaponDescriptions: WeaponDescriptions = {
 		},
 		barrel: point(0.75, 0),
 		muzzleFlash: [entities.animshot3],
-		damageDamage: { // damage that is dealt to the gun upon shooting
+		gunDamage: { // damage that is dealt to the gun upon shooting
 			min: 10,
 			max: 20,
 		}
@@ -181,7 +181,7 @@ export function gunDefIterator(callback: (type: number) => void) {
 }
 
 gunDefIterator(SERVER ? gun => {
-	const dam = weaponDescriptions[gun].damageDamage;
+	const dam = weaponDescriptions[gun].gunDamage;
 	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
 	shootableGuns.set(gun, damage);
 	if (DEVELOPMENT && damage) {

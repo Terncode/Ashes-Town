@@ -19,7 +19,7 @@ export interface WeaponDescription {
 	casing?: WeaponCasing;
 	barrel: Point;
 	muzzleFlash?: CreateMirrorEntity[];
-	damageDamage?: {
+	gunDamage?: {
 		min?: number,
 		max: number,
 	};
