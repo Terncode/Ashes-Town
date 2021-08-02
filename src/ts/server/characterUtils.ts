@@ -87,13 +87,17 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options = {};
 	}
 
-	if (state.hold) {
-		const type = getEntityType(state.hold.type);
 
-		if (type) {
-			pony.options.hold = { type };
-			if (state.hold.damage) {
-				pony.options.hold.damage = state.hold.damage;
+	if (state.hold) {
+		if (typeof state.hold === 'string') { // backwards conversion with old data in database
+			pony.options.hold = { type: getEntityType(state.hold) };
+		} else {
+			const type = getEntityType(state.hold.type);
+			if (type) {
+				pony.options.hold = { type };
+				if (state.hold.damage) {
+					pony.options.hold.damage = state.hold.damage;
+				}
 			}
 		}
 	} else if (pony.options.hold) {
