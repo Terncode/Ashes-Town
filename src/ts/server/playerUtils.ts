@@ -274,7 +274,12 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 	}
 
 	if (options.hold) {
-		state.hold = entities.getEntityTypeName(getHoldTypeFromOptions(options)!);
+		state.hold = {
+			type : entities.getEntityTypeName(getHoldTypeFromOptions(options)!),
+		};
+		if (options.hold.damage) {
+			state.hold.damage = options.hold.damage;
+		}
 	}
 
 	if (options.toy) {

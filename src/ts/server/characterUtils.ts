@@ -19,7 +19,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemType } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -88,10 +88,13 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 	}
 
 	if (state.hold) {
-		const type = getEntityType(state.hold);
+		const type = getEntityType(state.hold.type);
 
 		if (type) {
 			pony.options.hold = { type };
+			if (state.hold.damage) {
+				pony.options.hold.damage = state.hold.damage;
+			}
 		}
 	} else if (pony.options.hold) {
 		pony.options.hold = { type: 0 };
@@ -220,9 +223,14 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 			// Cloning is necessary to prevent overwriting
 			offlineClient.characterState = cloneDeep(client.characterState);
 			if (client.pony.options) {
-				const hold = getHoldItemType(client.pony);
+				const hold = client.pony && client.pony.options && client.pony.options.hold;
 				if (hold) {
-					offlineClient.characterState.hold = getEntityTypeName(hold);
+					offlineClient.characterState.hold = {
+						type: getEntityTypeName(hold.type),
+					};
+					if (hold.damage) {
+						offlineClient.characterState.hold.damage = hold.damage;
+					}
 				} else {
 					offlineClient.characterState.hold = undefined;
 				}
