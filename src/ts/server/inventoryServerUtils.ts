@@ -150,13 +150,13 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 		case  InvAction.Hold:
 			const holdable = createItemMethod.holdableType;
 			if (client.pony.options && client.pony.options.hold) {
-
-				const createItem = getItemFromHoldable(client.pony.options.hold);
+				const hold = client.pony.options.hold;
+				const createItem = getItemFromHoldable(hold.type);
 				const mouthNotEmpty = 'Your mouth is not empty';
 				if (!createItem) {
 					return saySystem(client, mouthNotEmpty);
 				}
-				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold) {
+				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold.type) {
 					if (item.id === createItem.id && item.quantity < createItem.maxQuantity!) {
 						unholdItem(client.pony);
 						item.quantity++;
@@ -165,8 +165,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 					}
 					return;
 				}
-
-				const added = addItemToInventory(createItem(1), inventory, client.inventory.size());
+				const added = addItemToInventory(createItem(1, item.damage), inventory, client.inventory.size());
 				if (!added) {
 					return saySystem(client, mouthNotEmpty);
 				}
@@ -179,7 +178,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				removeOneFromInventoryByPosition(client, inventoryItemPos);
 				removeExtraSlots(inventory, client.inventory.size());
 				client.inventory.save(inventory);
-				holdItem(client.pony, holdable[0]);
+				holdItem(client.pony, holdable[0], item.damage);
 			}
 
 			break;
@@ -196,11 +195,12 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 	}
 
 	if (client.pony.options && client.pony.options.hold !== undefined) {
-		const createItem = getItemFromHoldable(client.pony.options.hold);
+		const hold = client.pony.options.hold;
+		const createItem = getItemFromHoldable(hold.type);
 		if (createItem === undefined) {
 			return saySystem(client, 'You cannot store this item');
 		}
-		const item = createItem(1);
+		const item = createItem(1, hold.damage);
 		const inv = client.inventory.get();
 		if (index !== undefined) {
 			if (inv.items[index]) {
@@ -455,7 +455,7 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 			if (!inventoryObject.items[i]) continue;
 			if (counter.find(j => j && j.id === inventoryObject.items[i]!.id)) continue;
 			const keys = Object.keys(inventoryObject.items[i]!);
-			if	(keys.length > 2) {
+			if	(!inventoryObject.items[i]!.quantity || !inventoryObject.items[i]!.id || keys.length > 3) {
 				error = `Incorrectly sent inventory update: ${JSON.stringify(inventoryObject.items[i])}.`;
 				return;
 			}
@@ -475,9 +475,9 @@ export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: In
 					}
 				}
 
-					// In case someone would send float number we always round it down!
-					items[j]!.quantity = Math.floor(items[j]!.quantity);
-					count += items[j]!.quantity;
+				// In case someone would send float number we always round it down!
+				items[j]!.quantity = Math.floor(items[j]!.quantity);
+				count += items[j]!.quantity;
 
 			}
 			counter.push({id: inventoryObject.items[i]!.id, quantity: count});

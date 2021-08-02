@@ -15,6 +15,7 @@ import { shouldBeFacingRight } from '../common/movementUtils';
 import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder';
 import { PONY_TYPE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
+import { getHoldItemType } from './playerUtils';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;
@@ -38,7 +39,7 @@ export function getEntityName(entity: ServerEntity, client: IClient) {
 const grapeTypes = [...grapesPurple.map(x => x.type), ...grapesGreen.map(x => x.type)];
 
 export function isHoldingGrapes(e: ServerEntity) {
-	const hold = e.options!.hold || 0;
+	const hold = getHoldItemType(e) || 0;
 	return hold !== 0 && grapeTypes.indexOf(hold) !== -1;
 }
 

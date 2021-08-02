@@ -93,7 +93,7 @@ export function createPony(
 		tag: undefined,
 		site: undefined,
 		modInfo: undefined,
-		hold: 0,
+		hold: { type : 0},
 		palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
@@ -624,12 +624,12 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hadLight = hasDrawLight(pony);
 	const hadLightSprite = hasLightSprite(pony);
 
-	if (pony.hold !== 0) {
+	if (pony.hold && pony.hold.type !== 0) {
 		if (ponyState.holding === undefined) {
-			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
-		} else if (ponyState.holding.type !== pony.hold) {
+			ponyState.holding = createAnEntity(pony.hold.type, 0, 0, 0, {}, pony.paletteManager, game);
+		} else if (ponyState.holding.type !== pony.hold.type) {
 			releaseEntity(ponyState.holding);
-			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
+			ponyState.holding = createAnEntity(pony.hold.type, 0, 0, 0, {}, pony.paletteManager, game);
 		}
 	} else if (ponyState.holding !== undefined) {
 		releaseEntity(ponyState.holding);

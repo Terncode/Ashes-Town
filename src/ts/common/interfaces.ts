@@ -728,7 +728,7 @@ export interface Pony extends Entity {
 	toy: number;
 	swimming: boolean;
 	inTheAirDelay: number;
-	hold: number;
+	hold: PonyHold;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
@@ -783,6 +783,11 @@ export interface Pony extends Entity {
 	//npc
 	npc?: boolean;
 	npcInteract?: boolean;
+}
+
+export interface PonyHold {
+	type: number;
+	damage?: number;
 }
 
 export interface Region {
@@ -1035,7 +1040,7 @@ export interface PonyOptions {
 	expr?: number; // TODO: move to dedicated field
 	tag?: string; // TODO: move to flags ?
 	extra?: boolean; // TODO: move to flags ?
-	hold?: number;
+	hold?: PonyHold;
 	toy?: number;
 	//effect
 	drunk?: number;
@@ -2355,7 +2360,7 @@ export const defaultDrawOptions: DrawOptions = {
 };
 
 export interface PonyEntityOptions {
-	hold?: number;
+	hold?: PonyHold;
 	extra?: boolean;
 }
 

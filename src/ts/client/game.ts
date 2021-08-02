@@ -74,6 +74,7 @@ import { MapEditing } from './mapEditing';
 import { holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localizationStrings/langIngameNotifications';
+import { getPonyHoldType } from './ponyUtils';
 
 interface Minimap {
 	width: number;
@@ -536,16 +537,16 @@ export class PonyTownGame implements Game {
 			this.input.onPressed([Key.KEY_B], () => boopAction(this));
 		//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed([Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
+				const holdingPlaceTool = this.player && getPonyHoldType(this.player) === placeEntitiesTool.type;
 				if (!holdingPlaceTool) {
 				boopAction(this);
 				}
 			});
 
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
-				const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
-				const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
+				const holdingPlaceTool = this.player && getPonyHoldType(this.player) === placeEntitiesTool.type && this.canEditMap;
+				const holdingToggleWallsTool = this.player && getPonyHoldType(this.player) === changeWallsTool.type && this.canEditMap;
+				const holdingTileChangeTool = this.player && getPonyHoldType(this.player) === changeTileTool.type && this.canEditMap;
 				if (holdingPlaceTool) {
 					this.mapEditing.changePlaceEntity(false);
 				} else if (holdingToggleWallsTool) {
@@ -604,10 +605,10 @@ export class PonyTownGame implements Game {
 			});
 			// building tools
 			this.input.onReleased(Key.KEY_J, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 
-				if (this.player!.hold !== changeTileTool.type) {
+				if (getPonyHoldType(this.player) !== changeTileTool.type) {
 						this.send(server => server.action(Action.SwitchToTileTool));
 						this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
@@ -615,25 +616,25 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_F, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== placeEntitiesTool.type) {
-					if (this.player!.hold !== colorEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== placeEntitiesTool.type) {
+					if (getPonyHoldType(this.player) !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
 						this.showSystemMessage(definedLocalization.get(lang.lHammer));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === placeEntitiesTool.type) {
+				if (getPonyHoldType(this.player) === placeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== changeWallsTool.type) {
+				if (getPonyHoldType(this.player) !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
 					this.showSystemMessage(definedLocalization.get(lang.lSaw));
 				} else {
@@ -641,18 +642,18 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_V, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== moveEntitiesTool.type) {
-					if (this.player!.hold !== cloneEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== moveEntitiesTool.type) {
+					if (getPonyHoldType(this.player) !== cloneEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
 						this.showSystemMessage(definedLocalization.get(lang.lCrowbar));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === moveEntitiesTool.type) {
-					if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (getPonyHoldType(this.player) === moveEntitiesTool.type) {
+					if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
@@ -662,9 +663,9 @@ export class PonyTownGame implements Game {
 				this.send(s => s.action(Action.Shoot));
 			});
 			this.input.onReleased(Key.KEY_G, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== removeEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lBroom));
 				} else {

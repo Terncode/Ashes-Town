@@ -1,6 +1,6 @@
 import { sample } from 'lodash';
 import { ServerEntity, IClient, ServerMap, Interact } from './serverInterfaces';
-import { unholdItem, holdItem } from './playerUtils';
+import { unholdItem, holdItem, getHoldItemType } from './playerUtils';
 import { saySystem, sayTo } from './chat';
 import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState } from '../common/interfaces';
 import { World } from './world';
@@ -56,7 +56,8 @@ export function createCoolDownGive(type: number, message?: string) {
 	validateItem(type);
 
 	const method = (e: ServerEntity, client: IClient) => {
-		if (client.pony.options && client.pony.options.hold === type) {
+		const hold = getHoldItemType(client.pony);
+		if (client.pony.options && hold === type) {
 			unholdItem(client.pony);
 			users.delete(client.accountId);
 		} else {
@@ -64,8 +65,8 @@ export function createCoolDownGive(type: number, message?: string) {
 				saySystem(client, client.localization.get(lPickupCoolDownMessage));
 				return;
 			}
-			if (client.pony.options && client.pony.options.hold) {
-				const createInventoryItem = holdableMap.get(client.pony.options.hold);
+			if (hold) {
+				const createInventoryItem = holdableMap.get(hold);
 				if (createInventoryItem) {
 					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
 					return;
@@ -86,15 +87,16 @@ export function createCoolDownGive(type: number, message?: string) {
 
 export function giveBypassTrade(type: number, message?: string) {
 	return (e: ServerEntity, client: IClient) => {
-		if (client.pony.options && client.pony.options.hold) {
-			const createInventoryItem = holdableMap.get(client.pony.options.hold);
+		const hold = getHoldItemType(client.pony);
+		if (hold) {
+			const createInventoryItem = holdableMap.get(hold);
 			if (createInventoryItem) {
 				saySystem(client, client.localization.get(lYouHaveToDropItemBef));
 				return;
 			}
 		}
 
-		if (client.pony.options && client.pony.options.hold === type) {
+		if (hold === type) {
 			unholdItem(client.pony);
 		} else {
 			if (message) {

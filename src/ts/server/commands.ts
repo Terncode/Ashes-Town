@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, delay } from '../common/utils';
@@ -852,7 +852,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 		}, true),
 		command(['consume'], '/consume - consume held item', '', ({}, client) => {
-			const hold = client.pony.options!.hold || 0;
+			const hold = getHoldItemType(client.pony);
 			if (!hold) return saySystem(client, 'You aren\'t holding anything');
 
 			if (isDrink(hold)) {

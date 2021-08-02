@@ -20,7 +20,7 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation, knife } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys } from '../playerUtils';
+import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys, getHoldItemType } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
@@ -305,27 +305,28 @@ const addInteract = (x: number, y: number) => {
 	remove(sparklecola1);
 
 	drink.interact = (_, client) => {
-		if (client.pony.options!.hold === entities.whiskey1.type) {
+		const hold = getHoldItemType(client.pony);
+		if (hold === entities.whiskey1.type) {
 			add(bottle1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle1.type) {
+		} else if (hold === entities.bowlbottle1.type) {
 			add(bottle1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+		} else if (hold === entities.bowlbottle2.type) {
 			add(bottle2);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+		} else if (hold === entities.bowlwhiskey1.type) {
 			add(whiskey1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+		} else if (hold === entities.bowlvodka1.type) {
 			add(vodka1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+		}  else if (hold === entities.bowlsparklecola1.type) {
 			add(sparklecola1);
 			remove(drink);
 			holdItem(client.pony, entities.bowlempty.type);
@@ -1650,7 +1651,7 @@ const wewew3 = 56;
 	const key1 = (x: number, y: number) => {
 		const entity = add(entities.housedoor1test(x, y));
 			entity.interact = (_, client) => {
-				if (client.pony.options!.hold === entities.key1test.type) {
+				if (getHoldItemType(client.pony) === entities.key1test.type) {
 					teleportTo(client, 15.5, 52);
 				}
 	};
@@ -1672,7 +1673,7 @@ add(entities.triggerLadder(12.34375, 51.75)).trigger = (_, client) => teleportTo
 const area1 = (x: number, y: number) => {
 	const entity = add(entities.trigger3x1(x, y));
 		entity.interact = (_, client) => {
-			if (client.pony.options!.hold === entities.key1test.type) {
+			if (getHoldItemType(client.pony) === entities.key1test.type) {
 				holdItem(client.pony, entities.key1test.type);
 			} else {
 				teleportTo(client, 21.5, 51.5);

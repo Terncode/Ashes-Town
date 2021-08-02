@@ -8,7 +8,7 @@ import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntitySta
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
-import { teleportTo, holdItem } from '../playerUtils';
+import { teleportTo, holdItem, getHoldItemType } from '../playerUtils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
@@ -884,8 +884,8 @@ export function createStable2Map(world: World): ServerMap {
 	function kuler(x: number, y: number) {
 		const kuler = entities.kuler(x, y) as ServerEntity;
 		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
+			const hold = getHoldItemType(client.pony);
+			if (hold === entities.emptyglassHeld.type) {
 				holdItem(client.pony, entities.water2held.type);
 			}
 		};

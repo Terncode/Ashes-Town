@@ -19,7 +19,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemType } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -91,10 +91,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		const type = getEntityType(state.hold);
 
 		if (type) {
-			pony.options.hold = type;
+			pony.options.hold = { type };
 		}
 	} else if (pony.options.hold) {
-		pony.options.hold = 0;
+		pony.options.hold = { type: 0 };
 	}
 
 	if (state.toy) {
@@ -220,8 +220,9 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 			// Cloning is necessary to prevent overwriting
 			offlineClient.characterState = cloneDeep(client.characterState);
 			if (client.pony.options) {
-				if (client.pony.options.hold) {
-					offlineClient.characterState.hold = getEntityTypeName(client.pony.options.hold);
+				const hold = getHoldItemType(client.pony);
+				if (hold) {
+					offlineClient.characterState.hold = getEntityTypeName(hold);
 				} else {
 					offlineClient.characterState.hold = undefined;
 				}
@@ -251,7 +252,6 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
-	removeTheFence(client);
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map);
 	updateCharacterState(client.characterId, server.id, state)
@@ -273,7 +273,6 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (!options.mintAls) {
 		options.mintAls = undefined;
 	}
-	removeTheFence(client, true);
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 
@@ -292,7 +291,7 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	}
 
 	pushUpdateEntity({
-		entity: client.pony, options: { hold: 0, toy: 0, ...options },
+		entity: client.pony, options: { hold: { type: 0 }, toy: 0, ...options },
 		flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 	});
 

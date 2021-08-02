@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, getHoldItemType } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
@@ -253,7 +253,7 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				const pony = this.client.pony;
 
-				if (pony.options && pony.options.hold && shootableGuns.has(pony.options.hold)) {
+				if (pony.options && pony.options.hold && shootableGuns.has(getHoldItemType(pony)!)) {
 					if (pony.region) {
 						for (const client of pony.region.clients) {
 							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
@@ -1087,7 +1087,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.pony.x + placementRange < x || this.pony.x - placementRange > x ||
 			this.pony.y + placementRange < y || this.pony.y - placementRange > y)
 			return this.client.reporter.danger('Client tried to placed fire entity outside placement area');
-		if (this.pony.options!.hold === entities.placeEntitiesTool.type) {
+		if (getHoldItemType(this.pony) === entities.placeEntitiesTool.type) {
 
 			const permission = this.isAllowedType(type);
 			if (permission === ObjectPermission.Forbidden) {

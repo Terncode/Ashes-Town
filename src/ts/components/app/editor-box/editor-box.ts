@@ -9,6 +9,7 @@ import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
+import { getPonyHoldType } from '../../../client/ponyUtils';
 
 @Component({
 	selector: 'editor-box',
@@ -298,7 +299,7 @@ export class EditorBox {
 	}
 	entityClick(entity: EntityTypeName) {
 		this.game.editor.type = entity.name;
-		if (this.game.player!.hold !== placeEntitiesTool.type) {
+		if (getPonyHoldType(this.game.player) !== placeEntitiesTool.type) {
 			this.game.send(server => {
 				server.action(Action.SwitchToPlaceTool);
 			});

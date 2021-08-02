@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { /*getEntityType, */ stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -12,7 +12,7 @@ import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
 import { includes, hasFlag } from '../common/utils';
-import { holdItem, teleportTo } from './playerUtils';
+import { getHoldItemType, holdItem, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
@@ -261,8 +261,8 @@ export function pickEntity(client: IClient, entity: ServerEntity) {
 }
 
 export function checkLantern(client: IClient) {
-	const options = client.pony.options as PonyOptions;
-	const canPick = options.hold === entities.jackoLanternOn.type || options.hold === entities.jackoLanternOff.type;
+	const hold = getHoldItemType(client.pony);
+	const canPick = hold === entities.jackoLanternOn.type || hold === entities.jackoLanternOff.type;
 
 	if (!canPick) {
 		saySystem(client, 'Get a lantern to collect Mint-Als');
@@ -272,8 +272,8 @@ export function checkLantern(client: IClient) {
 }
 
 export function checkBasket(client: IClient) {
-	const options = client.pony.options as PonyOptions;
-	const canPick = includes(eggBasketTypes, options.hold);
+	const hold = getHoldItemType(client.pony);
+	const canPick = includes(eggBasketTypes, hold);
 
 	if (!canPick) {
 		saySystem(client, 'Get a basket to collect eggs');
@@ -283,10 +283,10 @@ export function checkBasket(client: IClient) {
 }
 
 export function checkNotCollecting(client: IClient) {
-	const options = client.pony.options as PonyOptions;
-	const canPick = includes(eggBasketTypes, options.hold) ||
-		options.hold === entities.jackoLanternOn.type ||
-		options.hold === entities.jackoLanternOff.type;
+	const hold = getHoldItemType(client.pony);
+	const canPick = includes(eggBasketTypes, hold) ||
+		hold === entities.jackoLanternOn.type ||
+		hold === entities.jackoLanternOff.type;
 	return !canPick;
 }
 

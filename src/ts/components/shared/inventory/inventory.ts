@@ -11,6 +11,7 @@ import { canPickup } from '../../../client/clientUtils';
 import { definedLocalization } from '../../../client/gameUtils';
 import { chunk, debounce } from 'lodash';
 import { faTrash, faBoxOpen } from '../../../client/icons';
+import { getPonyHoldType } from '../../../client/ponyUtils';
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
@@ -500,7 +501,7 @@ export class Inventory implements OnInit, OnDestroy {
 				if (this.lastSend + delay > now)
 					return;
 				this.lastSend = now;
-				const storable = this.game.player && getItemFromHoldable(this.game.player.hold);
+				const storable = this.game.player && getItemFromHoldable(getPonyHoldType(this.game.player));
 				if (storable) {
 					this.game.send(s => s.inventoryItemUse(index));
 				}
