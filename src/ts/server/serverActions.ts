@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, getHoldItemType } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, holdItem, getOriginFromClient, teleportTo, getHoldItemType, unholdItem } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
@@ -41,6 +41,8 @@ import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { shootableGuns } from '../common/gunsDefinitions';
+import { random } from 'lodash';
+import { getItemFromHoldable } from '../common/inventory';
 
 interface AddedEntity {
 	name: string;
@@ -251,12 +253,26 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				}
 
-				const pony = this.client.pony;
-
-				if (pony.options && pony.options.hold && shootableGuns.has(getHoldItemType(pony)!)) {
-					if (pony.region) {
-						for (const client of pony.region.clients) {
-							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
+				const hold = this.pony.options && this.pony.options.hold;
+				if (hold && shootableGuns.has(hold.type)) {
+					const randomDamage = shootableGuns.get(hold.type);
+					if (randomDamage) {
+						const inv = getItemFromHoldable(hold.type);
+						if (inv) {
+							if (hold.damage === undefined) {
+								hold.damage = inv.maxDurability;
+							}
+							hold.damage! -= random(randomDamage[0], randomDamage[1]);
+							if (hold.damage! <= 0) {
+								unholdItem(this.pony);
+							} else {
+								holdItem(this.pony, hold.type, hold.damage);
+							}
+						}
+					}
+					if (this.pony.region) {
+						for (const client of this.pony.region.clients) {
+							client.actionParam(this.pony.id, Action.Shoot, hold);
 						}
 					}
 				}

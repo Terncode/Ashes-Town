@@ -222,7 +222,7 @@ export class ClientActions implements SocketClient {
 			case Action.Shoot:
 				const pony = this.game.map.entitiesById.get(id);
 				if (pony && isPony(pony)) {
-					shoot(this.game, pony, param as number);
+					shoot(this.game, pony, param);
 				}
 				break;
 			default:

@@ -725,6 +725,7 @@ export const inv9mmSmg = describeInventoryItem('9mm_smg', { default: '9mm SMG', 
 	holdableType: [entities.smg9mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
+	maxDurability: 200,
 	icon: {
 		sprite: sprites.weprang_9mmsmg,
 	}

@@ -1,9 +1,9 @@
 import { random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
-import { createAnEntity } from '../../common/entities';
+import { createAnEntity, poof } from '../../common/entities';
 import { isFacingRight } from '../../common/entityUtils';
-import { Entity, Point, Pony, WorldMap } from '../../common/interfaces';
+import { Entity, Point, Pony, PonyHold, WorldMap } from '../../common/interfaces';
 import { toWorldX } from '../../common/positionUtils';
 import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
@@ -14,13 +14,14 @@ import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from '
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
-export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
+export function shoot(game: PonyTownGame, pony: Pony, ponyHold: PonyHold) {
 	const map = game.map;
-	const weapon = weaponDescriptions[weaponType];
+	const weapon = weaponDescriptions[ponyHold.type];
 	if (!weapon) {
-		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${weaponType}`);
+		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${ponyHold}`);
 		return;
 	}
+
 	if (weapon.shootingGun) {
 		let holding = pony.ponyState.holding;
 		const entity = createAnEntity(weapon.shootingGun, 0, 0, 0, {}, pony.paletteManager, game);
@@ -50,6 +51,14 @@ export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
 
 	const casing = createCasing(weapon, map, pony, flipped, flipWidth);
 	const flash = createFlash(weapon, map, barrel, flipped);
+
+	if (ponyHold.damage && ponyHold.damage <= 0) {
+		const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
+		addEntity(game.map, breakEntity);
+		setTimeout(() => {
+			removeEntity(game.map, breakEntity);
+		}, 1000);
+	}
 
 	const shoot = createGunShoot(weapon, bullet, flipped, barrelMethod, pony, flash, casing);
 	bullets.push(shoot);

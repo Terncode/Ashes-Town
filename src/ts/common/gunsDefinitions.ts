@@ -3,7 +3,8 @@ import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } fr
 import { point } from './utils';
 import { WeaponDescriptions } from '../client/guns/gunsInterfaces';
 import { CreateEntityMethod } from './interfaces';
-export const shootableGuns = new Set<CreateEntityMethod['type']>();
+import { getItemFromHoldable } from './inventory';
+export const shootableGuns = new Map<CreateEntityMethod['type'], number[] | null>();
 
 export const weaponDescriptions: WeaponDescriptions = {
 	[entities.smg9mm.type] : {
@@ -19,7 +20,11 @@ export const weaponDescriptions: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: [entities.animshot3],
+		damageDamage: { // damage that is dealt to the gun upon shooting
+			min: 10,
+			max: 20,
+		}
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	[entities.smg10mm.type] : {
@@ -176,10 +181,17 @@ export function gunDefIterator(callback: (type: number) => void) {
 }
 
 gunDefIterator(SERVER ? gun => {
-	shootableGuns.add(gun);
+	const dam = weaponDescriptions[gun].damageDamage;
+	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
+	shootableGuns.set(gun, damage);
+	if (DEVELOPMENT && damage) {
+		const inv = getItemFromHoldable(gun);
+		if (inv && !inv.maxDurability) {
+			console.error(`Missing durability on inv item "${inv.id}"`);
+		}
+	}
 	delete weaponDescriptions[gun]; // removing ref on server as it is not needed
 } : funCreateRef);
-
 
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
 ////
