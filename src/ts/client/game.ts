@@ -56,7 +56,7 @@ import {
 } from './playerActions';
 import { fontSmallPal, fontSmall, font, fontMono } from './fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
-import { initializeToys, initializeGuns } from './ponyDraw';
+import { initializeVariables } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { timeStart, timeEnd, timingCollate, timeReset } from './timing';
@@ -991,8 +991,7 @@ export class PonyTownGame implements Game {
 			this.offlinePony = createPony(0, 0, OFFLINE_PONY, palettes.defaultPalette, this.paletteManager);
 			this.supporterPony = createPony(0, 0, SUPPORTER_PONY, palettes.defaultPalette, this.paletteManager);
 			this.discordPony = createPony(0, 0, DISCORD_PONY, palettes.defaultPalette, this.paletteManager);
-			initializeToys(this.paletteManager);
-			initializeGuns(this.paletteManager);
+			initializeVariables(this.paletteManager);
 		} catch (e) {
 			this.errorReporter.captureEvent({ name: 'failed game.initWebGL', error: e.message, stack: e.stack });
 			this.releaseWebGL();

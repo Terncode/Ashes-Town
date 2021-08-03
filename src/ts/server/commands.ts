@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType, holdGun
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, delay } from '../common/utils';
@@ -1039,6 +1039,9 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 		BETA && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
 			holdItem(client.pony, getEntityType(message));
+		}),
+		BETA && command(['holdgun'], '/holdgun <index> - hold gun', 'superadmin', ({ }, client, message) => {
+			holdGun(client.pony, parseInt(message, 10) || 0);
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);

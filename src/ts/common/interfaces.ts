@@ -729,6 +729,7 @@ export interface Pony extends Entity {
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: PonyHold;
+	gun: PonyHold;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
@@ -1041,6 +1042,7 @@ export interface PonyOptions {
 	tag?: string; // TODO: move to flags ?
 	extra?: boolean; // TODO: move to flags ?
 	hold?: PonyHold;
+	gun?: PonyHold;
 	toy?: number;
 	//effect
 	drunk?: number;
@@ -1754,8 +1756,6 @@ export interface PonyInfoBase<T, SET> {
 	unlockBottomBackLegArmorAccessory: boolean | undefined;
 	backAccessory: SET | undefined;
 	waistAccessory: SET | undefined;
-	waistBattleAccessory: SET | undefined;
-	waistGunAccessory: SET | undefined;
 	chestAccessory: SET | undefined;
 	sleeveAccessory: SET | undefined;
 	backLegSleeves: SET | undefined;
@@ -1976,6 +1976,7 @@ export interface DrawPonyOptions {
 	shadow: boolean;
 	extra: boolean;
 	toy: number;
+	gun: number;
 	swimming: SwimType;
 	bounce: boolean;
 	shadowColor: number;

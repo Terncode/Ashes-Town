@@ -319,10 +319,6 @@ export const charWaistAccessories = definedLocalization.define({
 	default: 'Waist accessories',
 	ru: 'Аксессуары на пояс',
 });
-export const charBattleSaddles = definedLocalization.define({
-	default: 'Battle saddles',
-	ru: 'Боевые сёдла',
-});
 export const charWeapons = definedLocalization.define({
 	default: 'Weapons',
 	ru: 'Оружие',

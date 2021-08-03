@@ -14,7 +14,6 @@ export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 export const SLEEVED_BACK_ACCESSORIES = [5, 6];
 export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const LEG_ACCESSORY_IN_FRONT = [5];
-export const BATTLE_SADDLE = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];
 export const NO_EARS_HEAD_ACCESSORIES = [0, 5, 6, 7, 16, 17, 18, 19, 59, 60];
 export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61];
@@ -176,7 +175,6 @@ export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehi
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
 export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1], sprites.backAccessoriesPocket[1])!;
-export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);
 

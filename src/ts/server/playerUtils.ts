@@ -281,6 +281,14 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 			state.hold.damage = options.hold.damage;
 		}
 	}
+	if (options.gun) {
+		state.gun = {
+			type: options.gun.type,
+		};
+		if (options.gun.damage) {
+			state.gun.damage = options.gun.damage;
+		}
+	}
 
 	if (options.toy) {
 		state.toy = options.toy;
@@ -926,12 +934,47 @@ export function unholdItem(entity: ServerEntity) {
 		delete entity.options.hold;
 	}
 }
+
 export function getHoldItemType(entity: ServerEntity) {
 	return getHoldTypeFromOptions(entity.options);
 }
+
 export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
 	return options && options.hold && options.hold.type;
 }
+
+// battle saddle "gun"
+export function holdGun(entity: ServerEntity, gunIndex: number, damage?: number) {
+	if (entity.options) {
+		const currentBattleSaddle = entity.options.gun;
+		if (currentBattleSaddle && currentBattleSaddle.type === gunIndex && currentBattleSaddle.damage === damage)
+			return;
+		const gun: PonyHold = {
+			type: gunIndex,
+		};
+		if (damage) {
+			gun.damage = damage;
+		}
+
+		updateEntityOptions(entity, { gun });
+	}
+}
+
+export function unholdGun(entity: ServerEntity) {
+	if (entity.options && entity.options.gun) {
+		updateEntityOptions(entity, { gun: { type: 0 } });
+		delete entity.options.gun;
+	}
+}
+
+export function getGunItemType(entity: ServerEntity) {
+	return getHoldTypeFromOptions(entity.options);
+}
+
+export function getGunTypeFromOptions(options?: EntityOrPonyOptions) {
+	return options && options.gun && options.gun.type;
+}
+
 
 export function getDrunkenness({ pony }: IClient) {
 	return pony.options ? pony.options.drunk || 0 : 0;

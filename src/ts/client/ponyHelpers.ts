@@ -45,6 +45,7 @@ export function defaultDrawPonyOptions(): DrawPonyOptions {
 		shadow: false,
 		extra: false,
 		toy: 0,
+		gun: 0,
 		swimming: SwimType.None,
 		bounce: false,
 		shadowColor: SHADOW_COLOR,

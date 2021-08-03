@@ -93,7 +93,8 @@ export function createPony(
 		tag: undefined,
 		site: undefined,
 		modInfo: undefined,
-		hold: { type : 0},
+		hold: { type: 0 },
+		gun: { type: 0 },
 		palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
@@ -321,6 +322,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
+		options.gun = (pony.gun && pony.gun.type) || 0;
 		options.swimming = swimming ? getSwimType(map, pony) : SwimType.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
@@ -600,6 +602,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
+			options.gun !== (pony.gun && pony.gun.type) ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;

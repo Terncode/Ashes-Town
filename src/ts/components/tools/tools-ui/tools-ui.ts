@@ -18,7 +18,7 @@ import { Model } from '../../services/model';
 import { isPartyLeader } from '../../../client/partyUtils';
 import { createPony } from '../../../common/pony';
 import { serializeActions, deserializeActions } from '../../../client/buttonActions';
-import { initializeToys, initializeGuns } from '../../../client/ponyDraw';
+import { initializeVariables } from '../../../client/ponyDraw';
 import { ACTION_EXPRESSION_BG, updateActionColor } from '../../../common/colors';
 import { parseColor, colorToCSS, colorNames } from '../../../common/color';
 import { isHidden, isIgnored, isFriend } from '../../../common/entityUtils';
@@ -142,8 +142,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 
 		return loadAndInitSpriteSheets()
 			.then(() => {
-				initializeToys(mockPaletteManager);
-				initializeGuns(mockPaletteManager);
+				initializeVariables(mockPaletteManager);
 				this.initialized = true;
 				this.model.loading = true;
 				this.zone.runOutsideAngular(() => this.update());

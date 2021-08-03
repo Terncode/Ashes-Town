@@ -10,7 +10,7 @@ import { parseColorFast, getR, getAlpha, colorFromRGBA, getG, getB, colorToHexRG
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES
 } from '../client/ponyUtils';
 
 const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
@@ -26,7 +26,6 @@ const backLegArmorAccessories = sprites.frontLegArmorAccessories[1] as ColorExtr
 const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as ColorExtraSets;
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
-const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
@@ -114,8 +113,9 @@ export function createBasePony(): PonyInfo {
 		unlockBottomBackLegArmorAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
-		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
-		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
+		//waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
+		//waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
+
 
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
@@ -309,7 +309,7 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.frontLegExtraAccessoryRight, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.backAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.waistAccessory, customOutlines, fillToOutline);
-	syncLockedSpriteSet<T>(info.waistBattleAccessory, customOutlines, fillToOutline);
+	//syncLockedSpriteSet<T>(info.waistBattleAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.chestAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.frontLegArmorAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.frontLegArmorAccessoryRight, customOutlines, fillToOutline);
@@ -342,16 +342,16 @@ function syncLockedBasePonyInfo<T>(
 		};
 	}
 
-	if (info.waistBattleAccessory && !info.waistGunAccessory && includes(BATTLE_SADDLE, info.waistBattleAccessory.type)) {
-		info.waistGunAccessory = {
-			type: 0,
-			pattern: 0,
-			fills: [],
-			outlines: [],
-			lockFills: array(MAX_COLORS, true),
-			lockOutlines: array(MAX_COLORS, true),
-		};
-	}
+	// if (info.waistBattleAccessory && !info.waistGunAccessory && includes(BATTLE_SADDLE, info.waistBattleAccessory.type)) {
+	// 	info.waistGunAccessory = {
+	// 		type: 0,
+	// 		pattern: 0,
+	// 		fills: [],
+	// 		outlines: [],
+	// 		lockFills: array(MAX_COLORS, true),
+	// 		lockOutlines: array(MAX_COLORS, true),
+	// 	};
+	// }
 
 	syncLockedSpriteSet<T>(
 		info.sleeveAccessory, customOutlines, fillToOutline, getBaseFill(info.chestAccessory), getBaseOutline(info.chestAccessory));
@@ -607,8 +607,8 @@ export function toPaletteGeneric<T>(
 		unlockBottomBackLegArmorAccessory: info.unlockBottomBackLegArmorAccessory,
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
-		waistBattleAccessory: toSet(info.waistBattleAccessory, sprites.waistBattleAccessories[1]),
-		waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories),
+		//waistBattleAccessory: toSet(info.waistBattleAccessory, sprites.waistBattleAccessories[1]),
+		//waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories), /// TOFIX: REMOVE
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
 		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),

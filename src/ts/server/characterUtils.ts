@@ -104,6 +104,15 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options.hold = { type: 0 };
 	}
 
+	if (state.gun) {
+		pony.options.gun = {
+			type: state.gun.type,
+		};
+		if (state.gun.damage) {
+			pony.options.gun.damage = state.gun.damage;
+		}
+	}
+
 	if (state.toy) {
 		pony.options.toy = state.toy;
 	} else if (pony.options.toy) {
@@ -125,6 +134,9 @@ export function cleanupPonyOptions({ options }: ServerEntity) {
 	if (options) {
 		if (!options.hold) {
 			delete options.hold;
+		}
+		if (!options.gun) {
+			delete options.gun;
 		}
 		if (!options.extra) {
 			delete options.extra;
@@ -228,6 +240,7 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 			offlineClient.characterState = cloneDeep(client.characterState);
 			if (client.pony.options) {
 				const hold = client.pony && client.pony.options && client.pony.options.hold;
+				const gun = client.pony && client.pony.options && client.pony.options.gun;
 				if (hold) {
 					offlineClient.characterState.hold = {
 						type: getEntityTypeName(hold.type),
@@ -238,6 +251,18 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 				} else {
 					offlineClient.characterState.hold = undefined;
 				}
+
+				if (gun) {
+					offlineClient.characterState.gun = {
+						type: gun.type,
+					};
+					if (gun.damage) {
+						offlineClient.characterState.gun.damage = gun.damage;
+					}
+				} else {
+					offlineClient.characterState.gun = undefined;
+				}
+
 			} else {
 				offlineClient.characterState.hold = undefined;
 			}

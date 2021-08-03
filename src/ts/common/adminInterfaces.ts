@@ -437,12 +437,13 @@ export interface CharacterState {
 	toy?: number;
 	confetti?: number;
 	flags?: CharacterStateFlags;
-	hold?: HoldState;
 	drunk?: number;
 	mintAls?: number;
+	hold?: HoldState;
+	gun?: HoldState<number>;
 }
-export interface HoldState {
-	type: string;
+export interface HoldState<T = string> {
+	type: T;
 	damage?: number;
 }
 

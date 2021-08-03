@@ -10,7 +10,7 @@ import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
@@ -98,10 +98,6 @@ function omitBackSleeves(info: PonyInfoNumber) {
 	return !info.backAccessory || !includes(SLEEVED_BACK_ACCESSORIES, toInt(info.backAccessory.type));
 }
 
-function omitGuns(info: PonyInfoNumber) {
-	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
-}
-
 function omitFrontHooves(info: PonyInfoNumber) {
 	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
 }
@@ -158,8 +154,6 @@ const setFields: SetDefinition[] = [
 		sets: sprites.frontLegExtraAccessories[1]!,
 		omit: info => !info.unlockFrontLegExtraAccessory,
 	},
-	{ name: 'waistGunAccessory', sets: sprites.waistGunAccessories[1]!, preserveOnZero: true, omit: omitGuns },
-	{ name: 'waistBattleAccessory', sets: mergedWaistBattleAccessories! },
 	{ name: 'frontLegArmorAccessory', sets: sprites.frontLegArmorAccessories[1]! },
 	{
 		name: 'frontLegArmorAccessoryRight',
