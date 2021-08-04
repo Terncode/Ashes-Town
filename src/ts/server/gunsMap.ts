@@ -1,10 +1,14 @@
-const gunTypeMap = new Map<string, number>();
-const gunNameMap = new Map<number, string>();
+import { invGenericGun } from '../common/inventory';
+import { GunServerDef } from './serverInterfaces';
+
+const gunTypeMap = new Map<string, GunServerDef>();
+const gunNameMap = new Map<number, GunServerDef>();
+const invGunMap = new Map<string, GunServerDef>();
 
 // changing name will remove gun from character saved state
 // changing type will replace existing gun
-const gunsMapping: { type: number, name: string }[] = [
-	{ type: 1, name: 'riflefal' },
+const gunsMapping: GunServerDef[] = [
+	{ type: 1, name: 'riflefal' , invItem: invGenericGun },
 	{ type: 2, name: 'shotgunif9' },
 	{ type: 3, name: 'shotgundoublebarrel' },
 	{ type: 4, name: 'genericguntype1' }, // TOFIX: change name
@@ -49,12 +53,25 @@ for (const gun of gunsMapping) {
 		throw new Error(`Gun under name "${gun.name}" already exist`);
 	}
 
-	gunTypeMap.set(gun.name, gun.type);
-	gunNameMap.set(gun.type, gun.name);
+	gunTypeMap.set(gun.name, gun);
+	gunNameMap.set(gun.type, gun);
+	if (gun.invItem) {
+		invGunMap.set(gun.invItem.id, gun);
+	}
+
 }
 export function getGunType(name: string) {
-	return gunTypeMap.get(name);
+	const gun = gunTypeMap.get(name);
+	return gun ? gun.type : undefined;
 }
 export function getGunName(type: number) {
-	return gunNameMap.get(type);
+	const gun = gunNameMap.get(type);
+	return gun ? gun.name : undefined;
+}
+export function getGunInvItem(type: number) {
+	const gun = gunNameMap.get(type);
+	return gun && gun.invItem ? gun.invItem : undefined;
+}
+export function getGunFromInvId(invId: string) {
+	return invGunMap.get(invId);
 }

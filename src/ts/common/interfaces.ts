@@ -1457,6 +1457,7 @@ export const enum InvAction {
 	None = 0,
 	Hold,
 	Drop,
+	Gun,
 	//Heal,
 	//Quest,
 	//IDK,

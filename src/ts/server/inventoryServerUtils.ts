@@ -5,12 +5,13 @@ import { logger } from './logger';
 import { INV_DESPAWN_TIME } from '../common/constants';
 import { saySystem } from './chat';
 import { World } from './world';
-import { holdItem, unholdItem } from './playerUtils';
+import { holdGun, holdItem, unholdGun, unholdItem } from './playerUtils';
 import { distance, hasFlag, point } from '../common/utils';
 import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isEntityColliding } from '../common/collision';
+import { getGunFromInvId, getGunInvItem } from './gunsMap';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {
@@ -147,7 +148,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 	}
 
 	switch (createItemMethod.invAction) {
-		case  InvAction.Hold:
+		case InvAction.Hold:
 			const holdable = createItemMethod.holdableType;
 			if (client.pony.options && client.pony.options.hold) {
 				const hold = client.pony.options.hold;
@@ -179,6 +180,22 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				removeExtraSlots(inventory, client.inventory.size());
 				client.inventory.save(inventory);
 				holdItem(client.pony, holdable[0], item.damage);
+			}
+
+			break;
+		case  InvAction.Gun:
+			const gunDef = getGunFromInvId(createItemMethod.id);
+			if (client.pony.options && client.pony.options.gun) {
+				const mouthNotEmpty = 'Your are already carrying a gun';
+				return saySystem(client, mouthNotEmpty);
+			} else if (gunDef) {
+				removeOneFromInventoryByPosition(client, inventoryItemPos);
+				removeExtraSlots(inventory, client.inventory.size());
+				client.inventory.save(inventory);
+				holdGun(client.pony, gunDef.type, item.damage);
+			} else {
+				const notStorable = 'Cannot store this gun';
+				return saySystem(client, notStorable);
 			}
 
 			break;
@@ -217,6 +234,44 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 
 		if (addItemToInventory(item, inv, client.inventory.size())) {
 			unholdItem(client.pony);
+			client.inventory.save(inv);
+			client.inventory.sync();
+		} else {
+			return saySystem(client, 'Inventory full');
+		}
+	} else {
+		return saySystem(client, 'You are not holding anything');
+	}
+}
+
+export function inventoryStoreGunItem(client: IClient, index?: number) {
+	if (client.isSwitchingMap) {
+		return;
+	}
+
+	if (client.pony.options && client.pony.options.gun !== undefined) {
+		const gun = client.pony.options.gun;
+		const createItem = getGunInvItem(gun.type);
+		if (createItem === undefined) {
+			return saySystem(client, 'You cannot store this gun');
+		}
+		const item = createItem(1, gun.damage);
+		const inv = client.inventory.get();
+		if (index !== undefined) {
+			if (inv.items[index]) {
+				client.inventory.sync();
+				return;
+			}
+			unholdGun(client.pony);
+			inv.items[index] = item;
+			client.inventory.save(inv);
+			client.inventory.sync();
+			client.reporter.systemLog(`Stored ${item.id}(${item.quantity})${item.damage ? `(${item.damage})` : ''}`);
+			return;
+		}
+
+		if (addItemToInventory(item, inv, client.inventory.size())) {
+			unholdGun(client.pony);
 			client.inventory.save(inv);
 			client.inventory.sync();
 		} else {

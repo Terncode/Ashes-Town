@@ -39,7 +39,7 @@ import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem, inventoryStoreGunItem } from './inventoryServerUtils';
 import { shootableGuns } from '../common/gunsDefinitions';
 import { random } from 'lodash';
 import { getItemFromHoldable } from '../common/inventory';
@@ -550,8 +550,9 @@ export class ServerActions implements IServerActions, SocketServer {
 			inventoryItemUse(this.client, inventoryItemPos);
 		} else if (this.client.pony.options && this.client.pony.options.hold) {
 			inventoryStoreHoldableItem(this.client, inventoryItemPos);
+		} else if (this.client.pony.options && this.client.pony.options.gun) {
+			inventoryStoreGunItem(this.client, inventoryItemPos);
 		}
-
 	}
 	@Method({ promise: true, rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
 	async inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean) {

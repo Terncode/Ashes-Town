@@ -42,7 +42,7 @@ import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from 
 import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
-import { inventoryStoreHoldableItem } from './inventoryServerUtils';
+import { inventoryStoreGunItem, inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
@@ -1120,6 +1120,9 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
+		}),
+		command(['storegun'], '/storegun - store gun in inventory', '', ({ }, client) => {
+			inventoryStoreGunItem(client);
 		}),
 
 		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {

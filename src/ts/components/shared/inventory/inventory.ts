@@ -502,7 +502,7 @@ export class Inventory implements OnInit, OnDestroy {
 					return;
 				this.lastSend = now;
 				const storable = this.game.player && getItemFromHoldable(getPonyHoldType(this.game.player));
-				if (storable) {
+				if (storable || (this.game.player && this.game.player.gun)) {
 					this.game.send(s => s.inventoryItemUse(index));
 				}
 			} else if (this.items[index]) {

@@ -1265,6 +1265,14 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 	}
 });
 
+export const invGenericGun /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('generic_gun_1', { default: 'The gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun, // add this item in file `src\ts\server\gunsMap.ts` for this to work
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.missing_texture,
+	}
+});
+
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
 	describeInventoryItem('leaf-with-durability', { default: 'Leaf', ru: 'Листочек'}, {
