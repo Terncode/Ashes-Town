@@ -3721,7 +3721,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(114.13, 157.92, 0));
 	addEntities(entities.pine5(104.25, 151, 0));
 
-
 	addEntities(entities.tree5(112.96, 107.33, 1));
 	addEntities(entities.tree5(100.84, 92.20, 2));
 	addEntities(entities.tree5(105.0625, 78, 0));
@@ -3731,7 +3730,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(89.81, 103.54, 0));
 	addEntities(entities.tree4(110.78, 92.29, 1));
 	addEntities(entities.tree4(117.09, 69, 2));
-
 
 	addEntities(entities.pine(92.28, 104.58, 0));
 	addEntities(entities.pine(116.15, 105.75, 0));
@@ -3746,9 +3744,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine3(47.78, 104.75, 0));
 	addEntities(entities.pine3(58.78, 110.04, 0));
 
-	//add(entities.pine2(57, 109));
 	add(entities.fence3(86.43, 100.58));
-	//add(entities.fence3(93.96, 100));
 
 	add(entities.treeStump1(105.31, 89.12));
 	add(entities.treeStump2(108.25, 88.16));
@@ -3773,7 +3769,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock3(118.06, 49.20));
 	add(entities.rock2(104.56, 47.65));
 
-	//add(entities.boxLanterns(113.45, 95.16)).interact = giveLantern;
 	add(entities.box(105.90, 88.81));
 	add(entities.lanternOn(125, 88.375));
 	add(entities.lanternOn(105.98, 89.17));
@@ -3820,35 +3815,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOn(66.75, 62));
 	add(entities.lanternOn(67.7, 62.8));
 	add(entities.lanternOn(69.5, 62.2));
-	//add(entities.boxLanterns(67.6, 62.6)).interact = giveLantern;
-	//add(entities.boxLanterns(66.5, 63.3)).interact = giveLantern;
 
 	add(entities.treeStump1(70, 62.5));
-
-	//add(createSign(77.06, 60.16, 'Rose sign', give(entities.rose.type, `Here's your rose!`), entities.sign));
-
 
 	add(entities.ammobox1greenTall(50.5, 133.5));
 	add(entities.ammobox1green(50.5, 133.5));
 	add(entities.ammobox1brown(50.9375, 134.125));
 	add(entities.ammobox1556yellow(50.5, 133.5));
 	add(entities.ammobox1556yellowTall(50.5, 133.5));
-
-
-	/*const boxOfGunsRaiders = add(entities.boxGuns(47.34375, 140.875));
-	setEntityName(boxOfGunsRaiders, 'Box of guns!');
-	const boxOfMeleeRaiders = add(entities.boxMelee(47.9, 141.8));
-	setEntityName(boxOfMeleeRaiders, 'Box of melee weapons!');
-	const boxOfExplosivesRaiders = add(entities.boxExplosives(46.5, 142.7));
-	setEntityName(boxOfExplosivesRaiders, 'Box of explosives!');
-
-	const boxOfExplosivesTopright = add(entities.boxExplosives(151, 15.625));
-	setEntityName(boxOfExplosivesTopright, 'Box of explosives!');
-	const boxOfGunsTopright = add(entities.boxGuns(152.0625, 15.625));
-	setEntityName(boxOfGunsTopright, 'Box of guns!');
-	const boxOfMeleeTopright = add(entities.boxMelee(153.125, 15.625));
-	setEntityName(boxOfMeleeTopright, 'Box of melee weapons!');*/
-
 
 	if (BETA) {
 		const objects = [
@@ -3884,7 +3858,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mm2broke1(149.46875, 138.125));
 	add(entities.triggerLadder(147.3125, 139.3)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
 	add(entities.trashcontainer1(151.4375, 139));
-	//add(entities.boards1B(147.34375, 138.709));
 
 	//posters
 	add(entities.posterPeace(75, 25.25));
@@ -4068,9 +4041,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bench1(127.09, 53.04));
 	add(entities.lanternOn(117.09, 64.08));
 	add(entities.lanternOn(20.34, 89.04));
-	//add(entities.benchSeatH(147.14, 13.02));
-	//add(entities.benchBackH2(147.6875, 15.666));
-	//add(entities.benchSeatBars(147.5, 13.417));
 	add(entities.benchSeatH(27.44, 117.21));
 	add(entities.benchBackH(26.9375, 120.084));
 	add(entities.benchSeatBars(27.0625, 117.625));

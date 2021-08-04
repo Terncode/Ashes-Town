@@ -162,11 +162,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erWallMiddle(30.625, 50.46));
 	add(entities.erWallMiddle(31.125, 50.46));
 	add(entities.erWallMiddle(31.625, 50.46));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-
 
 	add(entities.vaultdoorInside (24.4375, 59));
 	add(entities.stableWallMiddleSideLeft(21, 58.125));
@@ -174,11 +169,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.neonStable3(31.75, 47));
 	add(entities.neonStable3(31.75, 54));
 	add(entities.neonStable2(21.21875, 54));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
-	//add(entities.aaaaaaaaaaa (wwwwwwwwwwwwwww));
 
 	add(entities.stableWallMiddleTop(21, 43));
 	add(entities.stableWallNoCover(30.5, 28));
@@ -224,18 +214,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.posterholderwork(22.5, 34));
 	add(entities.trashbin2b(40.46875, 35.625));
 
-	/*const boxOfGuns = add(entities.boxGuns(33.25, 44.5));
-		setEntityName(boxOfGuns, 'Box of guns!');
-
-	const boxOfMelee = add(entities.boxMelee(34.75, 44.5));
-		setEntityName(boxOfMelee, 'Box of melee weapons!');
-
-	const boxOfExplosives = add(entities.boxExplosives(36.25, 44.5));
-		setEntityName(boxOfExplosives, 'Box of explosives!');
-
-	const boxOfMisc = add(entities.boxMisc(37.75, 44.5));
-		setEntityName(boxOfMisc, 'Box of items!');*/
-
 	add(entities.neonStable1(24.5, 34));
 	add(entities.neonStable2(15.21875, 39));
 
@@ -279,45 +257,40 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.pipe(15.53125, 36));
 	add(entities.pipe(40.4375, 31));
 
-	//xmas pile
-	//const boxOfXmasWeapons = add(entities.boxXmasWeapons(30.125, 35.5));
-		//setEntityName(boxOfXmasWeapons, 'Box of xmas weapons!');
-//overmare room
-add(entities.neonStable1(31.5, 35));
-add(entities.neonStable1(35.5, 35));
-add(entities.stableWindowLeft(30, 35));
-add(entities.stableWindow1(31, 35));
-add(entities.stableWindow2(32, 35));
-add(entities.stableWindow1(33, 35));
-add(entities.stableWindow1(34, 35));
-add(entities.stableWindow2(35, 35));
-add(entities.stableWindowRight(36, 35));
+	//overmare room
+	add(entities.neonStable1(31.5, 35));
+	add(entities.neonStable1(35.5, 35));
+	add(entities.stableWindowLeft(30, 35));
+	add(entities.stableWindow1(31, 35));
+	add(entities.stableWindow2(32, 35));
+	add(entities.stableWindow1(33, 35));
+	add(entities.stableWindow1(34, 35));
+	add(entities.stableWindow2(35, 35));
+	add(entities.stableWindowRight(36, 35));
 
-add(entities.neonStable1(30.5, 28));
-add(entities.neonStable1(36.5, 28));
+	add(entities.neonStable1(30.5, 28));
+	add(entities.neonStable1(36.5, 28));
 
-add(entities.locker2metal(29.5, 28.542));
-add(entities.locker1metal(30.125, 28.542));
-add(entities.cabinetoffice1tall(30.75, 28.125));
+	add(entities.locker2metal(29.5, 28.542));
+	add(entities.locker1metal(30.125, 28.542));
+	add(entities.cabinetoffice1tall(30.75, 28.125));
 
-add(entities.extinguisher1wallmount (36.5, 28)).interact = createCoolDownGive(entities.extinguisher1held.type);
-add(entities.extinguisher1wallmountGlass (36.5, 28));
+	add(entities.extinguisher1wallmount (36.5, 28)).interact = createCoolDownGive(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmountGlass (36.5, 28));
 
-add(entities.benchMetal(40.53125, 31.75));
+	add(entities.benchMetal(40.53125, 31.75));
 
-add(entities.table1metal(29.625, 29.625));
-add(entities.table1metal(29.625, 30.625));
-add(entities.terminal1right(29.625, 29.67));
-add(entities.terminal1right(29.625, 30.67));
+	add(entities.table1metal(29.625, 29.625));
+	add(entities.table1metal(29.625, 30.625));
+	add(entities.terminal1right(29.625, 29.67));
+	add(entities.terminal1right(29.625, 30.67));
 
-add(entities.table1metal(37.3125, 29.8));
-add(entities.terminal1left(37.3125, 29.84));
-add(entities.erTech4(36.96875, 29.78));
+	add(entities.table1metal(37.3125, 29.8));
+	add(entities.terminal1left(37.3125, 29.84));
+	add(entities.erTech4(36.96875, 29.78));
 
-
-add(entities.extinguisher1wallmount (16.4375, 36)).interact = createCoolDownGive(entities.extinguisher1held.type);
-add(entities.extinguisher1wallmountGlass (16.4375, 36));
-
+	add(entities.extinguisher1wallmount (16.4375, 36)).interact = createCoolDownGive(entities.extinguisher1held.type);
+	add(entities.extinguisher1wallmountGlass (16.4375, 36));
 
 	updateStableMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateStableMapSeason;

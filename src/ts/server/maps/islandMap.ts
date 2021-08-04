@@ -39,21 +39,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return world.addEntity(entity, map);
 	}
 
-	//function addEntities(entities: ServerEntity[]) {
-	//	return entities.map(add);
-	//}
-
-	/*if (isChristmas || isNewYears) {
-	const boxOfMelee = add(entities.boxMelee(31.8125, 19.375));
-	setEntityName(boxOfMelee, 'Box of melee weapons!');
-	const boxOfXmas = add(entities.crateXmasWeapons(29.8125, 21));
-	setEntityName(boxOfXmas, 'Box of holiday weapons!');
-	add(entities.xmasLight(29.65625, 19.25));
-	} else {
-		const boxOfMelee = add(entities.boxMelee(29.90625, 20.75));
-		setEntityName(boxOfMelee, 'Box of melee weapons!');
-	}*/
-
 
 	if (isChristmas || isNewYears) {
 		add(entities.pinexmas(27.09375, 26.875));
