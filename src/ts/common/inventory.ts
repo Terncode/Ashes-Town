@@ -664,6 +664,42 @@ export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru
 		offset: {	x: 1 }
 	}
 });
+export const invKnifeSpear = describeInventoryItem('knifespear', { default: 'Knife spear', ru: 'Нож-копьё'}, {
+	holdableType: [entities.knifeSpear.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel_knifespearSmall,
+		offset: {	x: 3 }
+	}
+});
+export const invSpear = describeInventoryItem('spear', { default: 'Spear', ru: 'Копьё'}, {
+	holdableType: [entities.spear.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel_spearSmall,
+		offset: {	x: 3 }
+	}
+});
+/*export const invMeleeBotVod = describeInventoryItem('meleebotvod', { default: 'Empty bottle', ru: 'Пустая бутылка'}, {
+	holdableType: [entities.meleeBotVod.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel_bottle_vodka,
+		offset: {	x: 4 }
+	}
+});
+export const invMeleeBotVodSh = describeInventoryItem('meleebotvodsh', { default: 'Shattered bottle', ru: 'Разбитая бутылка'}, {
+	holdableType: [entities.meleeBotVodSh.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel_bottle_vodkashattered,
+		offset: {	x: 5 }
+	}
+});*/
 // Ranged weapons
 export const invDiyPistol = describeInventoryItem('diy_pistol', { default: 'Scrap pistol', ru: 'Самодельный пистолет'}, {
 	holdableType: [entities.diypistol.type],

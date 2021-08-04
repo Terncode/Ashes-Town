@@ -36,6 +36,8 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invHatchet2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invMachete2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invSickle.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invKnifeSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invPan.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invPan2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 
