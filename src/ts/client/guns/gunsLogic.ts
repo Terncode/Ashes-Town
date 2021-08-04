@@ -2,23 +2,25 @@ import { random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, poof } from '../../common/entities';
-import { isFacingRight } from '../../common/entityUtils';
-import { Entity, Point, Pony, PonyHold, WorldMap } from '../../common/interfaces';
+import { hasHeadTurned, isFacingRight } from '../../common/entityUtils';
+import { Casing, Entity, HoldingGunState, Point, Pony, Shoot, ShootDes, ShootEntity, ShootType, WeaponDescription, WorldMap } from '../../common/interfaces';
 import { toWorldX } from '../../common/positionUtils';
 import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
 import { PonyTownGame } from '../game';
-import { weaponDescriptions } from '../../common/gunsDefinitions';
-import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
+import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
+
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
-export function shoot(game: PonyTownGame, pony: Pony, ponyHold: PonyHold) {
+export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	const map = game.map;
-	const weapon = weaponDescriptions[ponyHold.type];
+	const isMouth = shootDes.shootType === ShootType.Mouth;
+	const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
 	if (!weapon) {
-		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${ponyHold}`);
+		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
+									`on ${shootDes.shootType === ShootType.BattleSaddle ? 'battle saddle' : 'mouth'}`);
 		return;
 	}
 
@@ -43,16 +45,17 @@ export function shoot(game: PonyTownGame, pony: Pony, ponyHold: PonyHold) {
 	}
 
 	const flipped = isFacingRight(pony);
+	const isHeadTurned = isMouth && hasHeadTurned(pony);
 	const flipWidth = 0.03125;
 
-	const barrelMethod = getBarrel(weapon, pony);
+	const barrelMethod = getBarrel(weapon, pony, isMouth);
 	const barrel = barrelMethod();
-	const bullet = createBullet(weapon, map, barrel, flipped);
+	const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
-	const casing = createCasing(weapon, map, pony, flipped, flipWidth);
-	const flash = createFlash(weapon, map, barrel, flipped);
+	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth);
+	const flash = createFlash(weapon, map, barrel, flipped, isHeadTurned);
 
-	if (ponyHold.damage && ponyHold.damage <= 0) {
+	if (shootDes.damage && shootDes.damage <= 0) {
 		const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
 		addEntity(game.map, breakEntity);
 		setTimeout(() => {
@@ -60,11 +63,12 @@ export function shoot(game: PonyTownGame, pony: Pony, ponyHold: PonyHold) {
 		}, 1000);
 	}
 
-	const shoot = createGunShoot(weapon, bullet, flipped, barrelMethod, pony, flash, casing);
+	const shoot = createGunShoot(weapon, bullet, flipped, isHeadTurned, barrelMethod, pony, flash, casing);
 	bullets.push(shoot);
 }
 
-function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, barrel: () => Point, pony: Pony, flash?: Entity, casing?: Casing): Shoot {
+function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, isHeadTurned: boolean, barrel: () => Point, pony: Pony, flash?: Entity, casing?: Casing): Shoot {
+	flipped = isHeadTurned ? !flipped : flipped;
 	const bullet: Shoot = {
 		bullet: {
 			entity: bulletEntity,
@@ -87,14 +91,28 @@ function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped
 	return bullet;
 }
 
-function getBarrel(weapon: WeaponDescription, pony: Pony) {
+function getBarrel(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
 	const barrelOffsetX = weapon.barrel.x;
 	const barrelOffsetY = weapon.barrel.y;
-	//return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX - flipWidth, pony.y + barrelOffsetY);
-	return () => point(isFacingRight(pony) ? pony.x + barrelOffsetX : pony.x - barrelOffsetX, pony.y + barrelOffsetY);
+	const getXoffset = () => {
+		const facingRight = isFacingRight(pony);
+		let x = facingRight ? pony.x + barrelOffsetX : pony.x - barrelOffsetX;
+		if (isMouth && hasHeadTurned(pony)) {
+			const headWidth = 2;
+			const headOffset = headWidth - weapon.barrel.x;
+			if (facingRight) {
+				x -= headOffset;
+			} else {
+				x += headOffset;
+			}
+		}
+		return x;
+	};
+	return () => point(getXoffset(), pony.y + barrelOffsetY);
 }
 
-function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
+function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean, headFlipped: boolean) {
+	flipped = headFlipped ? !flipped : flipped;
 	const bulletEntityRan = sample(weapon.bullet.entity)!;
 	const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
 	const bullet = bulletEntityMethod(barrel.x, barrel.y);
@@ -103,7 +121,8 @@ function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, f
 	return bullet;
 }
 
-function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flipped: boolean, flipWidth: number): Casing | undefined {
+function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flipped: boolean, isHeadTurned: boolean, flipWidth: number): Casing | undefined {
+	flipped = isHeadTurned ? !flipped : flipped;
 	if (weapon.casing) {
 		const casingOffsetX = weapon.casing.offset.x;
 		const casingOffsetY = weapon.casing.offset.y;
@@ -135,7 +154,8 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 	return undefined;
 }
 
-function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
+function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean, isHeadTurned: boolean) {
+	flipped = isHeadTurned ? !flipped : flipped;
 	if (weapon.muzzleFlash) {
 		const flashEntityRan = sample(weapon.muzzleFlash)!;
 		const flashEntityMethod = flipped ? flashEntityRan.mirrored : flashEntityRan;
@@ -208,8 +228,7 @@ export function updateBullets(map: WorldMap, delta: number) {
 			removes.push(shoot);
 		} else {
 			if (shoot.flash) {
-
-				shoot.flash.y = shoot.pony.y;
+				shoot.flash.y = barrel.y;
 				shoot.flash.x = barrel.x;
 			}
 

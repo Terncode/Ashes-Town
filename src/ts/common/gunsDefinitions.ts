@@ -1,12 +1,14 @@
 import * as entities from './entities';
 import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
 import { point } from './utils';
-import { WeaponDescriptions } from '../client/guns/gunsInterfaces';
-import { CreateEntityMethod } from './interfaces';
+import { CreateEntityMethod, WeaponDescriptions } from './interfaces';
 import { getItemFromHoldable } from './inventory';
-export const shootableGuns = new Map<CreateEntityMethod['type'], number[] | null>();
+import { getGunInvItem } from './gunsMap';
+export const shootableWeapons = new Map<CreateEntityMethod['type'], number[] | null>();
+export const shootableBattleSaddleWeapons = new Map<CreateEntityMethod['type'], number[] | null>();
 
-export const weaponDescriptions: WeaponDescriptions = {
+// Holdable guns
+export const holdWeapons: WeaponDescriptions = {
 	[entities.smg9mm.type] : {
 		shootingGun: smg9mmFiring.type,
 		bullet: {
@@ -164,33 +166,56 @@ export const weaponDescriptions: WeaponDescriptions = {
 	}
 };
 
-function funCreateRef(gunType: number) {
-	const gunDef = weaponDescriptions[gunType];
+
+export const battleSaddleWeapons: WeaponDescriptions = {
+	1: { // riflefal
+		bullet: {
+			entity: [entities.bullet5],
+			speed: 20,
+			lifeTime: 2,
+		},
+		casing: {
+			entity: [entities.caseAnim],
+			offset: point(0.5, 1.5),
+			lifeTime: 1,
+		},
+		barrel: point(0.75, 0.4),
+		muzzleFlash: [entities.animshot3],
+	},
+};
+
+function funCreateRef(gunType: number, battleSaddle: boolean) {
+	const descriptor = battleSaddle ? battleSaddleWeapons : holdWeapons;
+	const weaponDef = battleSaddle ? battleSaddleWeapons : holdWeapons;
+	const gunDef = descriptor[gunType];
 	const shootingGun = gunDef.shootingGun;
 	if (shootingGun) {
-		if (!weaponDescriptions[shootingGun]) {
-			weaponDescriptions[shootingGun] = gunDef;
+		if (!weaponDef[shootingGun]) {
+			weaponDef[shootingGun] = gunDef;
 		} else if (DEVELOPMENT) {
 			console.error(`Shooting gun already referenced`);
 		}
 	}
 }
 
-export function gunDefIterator(callback: (type: number) => void) {
-	Object.keys(weaponDescriptions).map(e => parseInt(e, 10)).forEach(callback);
+export function gunDefIterator(callback: (type: number, battleSaddle: boolean, i: number) => void) {
+	Object.keys(holdWeapons).map(e => parseInt(e, 10)).forEach((item, i) => callback(item, false, i));
+	Object.keys(battleSaddleWeapons).map(e => parseInt(e, 10)).forEach((item, i) => callback(item, true, i));
 }
 
-gunDefIterator(SERVER ? gun => {
-	const dam = weaponDescriptions[gun].gunDamage;
+gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
+	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
+	const dam = descriptor[gun].gunDamage;
 	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
-	shootableGuns.set(gun, damage);
+	const map = isBattleSaddle ? shootableBattleSaddleWeapons : shootableWeapons;
+	map.set(gun, damage);
 	if (DEVELOPMENT && damage) {
-		const inv = getItemFromHoldable(gun);
+		const inv = isBattleSaddle ? getGunInvItem(gun) : getItemFromHoldable(gun);
 		if (inv && !inv.maxDurability) {
 			console.error(`Missing durability on inv item "${inv.id}"`);
 		}
 	}
-	delete weaponDescriptions[gun]; // removing ref on server as it is not needed
+	delete descriptor[gun]; // removing ref on server as it is not needed
 } : funCreateRef);
 
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap

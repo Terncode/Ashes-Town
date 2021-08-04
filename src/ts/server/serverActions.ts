@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, ShootDes, ShootType,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -40,9 +40,10 @@ import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem, inventoryStoreGunItem } from './inventoryServerUtils';
-import { shootableGuns } from '../common/gunsDefinitions';
+import { shootableBattleSaddleWeapons, shootableWeapons } from '../common/gunsDefinitions';
 import { random } from 'lodash';
 import { getItemFromHoldable } from '../common/inventory';
+import { getGunInvItem } from '../common/gunsMap';
 
 interface AddedEntity {
 	name: string;
@@ -253,9 +254,22 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				}
 
+				const updateObservableClients = (type: number, shootType: ShootType, damage?: number) => {
+					if (this.pony.region) {
+						const shootDes: ShootDes = { type, shootType };
+						if (damage) {
+							shootDes.damage = damage;
+						}
+						for (const client of this.pony.region.clients) {
+							client.actionParam(this.pony.id, Action.Shoot, shootDes);
+						}
+					}
+				};
+
 				const hold = this.pony.options && this.pony.options.hold;
-				if (hold && shootableGuns.has(hold.type)) {
-					const randomDamage = shootableGuns.get(hold.type);
+				const gun = this.pony.options && this.pony.options.gun;
+				if (hold && shootableWeapons.has(hold.type)) {
+					const randomDamage = shootableWeapons.get(hold.type);
 					if (randomDamage) {
 						const inv = getItemFromHoldable(hold.type);
 						if (inv) {
@@ -270,12 +284,26 @@ export class ServerActions implements IServerActions, SocketServer {
 							}
 						}
 					}
-					if (this.pony.region) {
-						for (const client of this.pony.region.clients) {
-							client.actionParam(this.pony.id, Action.Shoot, hold);
+					updateObservableClients(hold.type, ShootType.Mouth, hold.damage);
+				} else if (gun && shootableBattleSaddleWeapons.has(gun.type)) {
+					const randomDamage = shootableBattleSaddleWeapons.get(gun.type);
+					if (randomDamage) {
+						const inv = getGunInvItem(gun.type);
+						if (inv) {
+							if (gun.damage === undefined) {
+								gun.damage = inv.maxDurability;
+							}
+							gun.damage! -= random(randomDamage[0], randomDamage[1]);
+							if (gun.damage! <= 0) {
+								unholdItem(this.pony);
+							} else {
+								holdItem(this.pony, gun.type, gun.damage);
+							}
 						}
 					}
+					updateObservableClients(gun.type, ShootType.BattleSaddle, gun.damage);
 				}
+				// TODO: merge logic in to one function;
 				break;
 			}
 			default:

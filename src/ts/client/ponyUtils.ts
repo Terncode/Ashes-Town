@@ -196,3 +196,6 @@ function assertSizes(name: string, a: any[], b: any[]) {
 export function getPonyHoldType(pony?: Pony) {
 	return (pony && pony.hold && pony.hold.type) || 0;
 }
+export function getPonyGunType(pony?: Pony) {
+	return (pony && pony.gun && pony.gun.type) || 0;
+}
