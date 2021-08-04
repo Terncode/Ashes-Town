@@ -21,7 +21,7 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { getGunName, getGunType } from './gunsMap';
+import { getGunName, getGunType } from '../common/gunsMap';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 

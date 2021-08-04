@@ -47,7 +47,7 @@ import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { getGunType } from './gunsMap';
+import { getGunType } from '../common/gunsMap';
 
 const itemType = entities.item.type;
 

@@ -11,7 +11,7 @@ import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isEntityColliding } from '../common/collision';
-import { getGunFromInvId, getGunInvItem } from './gunsMap';
+import { getGunFromInvId, getGunInvItem } from '../common/gunsMap';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {

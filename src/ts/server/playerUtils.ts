@@ -45,7 +45,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
-import { getGunName } from './gunsMap';
+import { getGunName } from '../common/gunsMap';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',

@@ -1,5 +1,5 @@
-import { invGenericGun } from '../common/inventory';
-import { GunServerDef } from './serverInterfaces';
+import { invGenericGun } from './inventory';
+import { GunServerDef } from '../server/serverInterfaces';
 
 const gunTypeMap = new Map<string, GunServerDef>();
 const gunNameMap = new Map<number, GunServerDef>();
@@ -58,7 +58,6 @@ for (const gun of gunsMapping) {
 	if (gun.invItem) {
 		invGunMap.set(gun.invItem.id, gun);
 	}
-
 }
 export function getGunType(name: string) {
 	const gun = gunTypeMap.get(name);
