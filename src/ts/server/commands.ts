@@ -47,6 +47,7 @@ import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { getGunType } from './gunsMap';
 
 const itemType = entities.item.type;
 
@@ -1041,7 +1042,8 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			holdItem(client.pony, getEntityType(message));
 		}),
 		BETA && command(['holdgun'], '/holdgun <index> - hold gun', 'superadmin', ({ }, client, message) => {
-			holdGun(client.pony, parseInt(message, 10) || 0);
+			const type = getGunType(message) || parseInt(message, 10) || 0;
+			holdGun(client.pony, type);
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);

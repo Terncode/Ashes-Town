@@ -440,10 +440,10 @@ export interface CharacterState {
 	drunk?: number;
 	mintAls?: number;
 	hold?: HoldState;
-	gun?: HoldState<number>;
+	gun?: HoldState;
 }
-export interface HoldState<T = string> {
-	type: T;
+export interface HoldState {
+	type: string;
 	damage?: number;
 }
 

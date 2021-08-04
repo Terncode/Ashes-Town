@@ -45,6 +45,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
+import { getGunName } from './gunsMap';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
@@ -274,19 +275,21 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 	}
 
 	if (options.hold) {
-		state.hold = {
-			type : entities.getEntityTypeName(getHoldTypeFromOptions(options)!),
-		};
-		if (options.hold.damage) {
-			state.hold.damage = options.hold.damage;
+		const type = entities.getEntityTypeName(getHoldTypeFromOptions(options)!);
+		if (type) {
+			state.hold = { type };
+			if (options.hold.damage) {
+				state.hold.damage = options.hold.damage;
+			}
 		}
 	}
 	if (options.gun) {
-		state.gun = {
-			type: options.gun.type,
-		};
-		if (options.gun.damage) {
-			state.gun.damage = options.gun.damage;
+		const type = getGunName(options.gun.type);
+		if (type) {
+			state.gun = { type };
+			if (options.gun.damage) {
+				state.gun.damage = options.gun.damage;
+			}
 		}
 	}
 
