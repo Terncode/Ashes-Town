@@ -181,7 +181,7 @@ async function merge(
 		update.birthyear = birthyear;
 
 	await Promise.all([
-		Account.updateOne({ _id: account._id }, update).exec(),
+		Account.updateOne({ _id: account._id }, update, { timestamps: false }).exec(),
 		Account.updateMany({ ignores: { $exists: true, $ne: [], $in: [withId] } }, { $addToSet: { ignores: id } }).exec()
 			.then(() => Account.updateMany({ ignores: { $exists: true, $ne: [], $in: [withId] } }, { $pull: { ignores: withId } }).exec()),
 		Auth.updateMany({ account: merge._id }, { account: account._id }).exec(),
