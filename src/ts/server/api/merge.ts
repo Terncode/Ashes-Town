@@ -157,11 +157,12 @@ async function merge(
 	const creatingDuplicatesFlag = creatingDuplicates ? AccountFlags.CreatingDuplicates : 0;
 	const flags = account.flags | merge.flags | creatingDuplicatesFlag;
 	const supporter = toInt(account.supporter) | toInt(merge.supporter);
-	const birthdate = account.birthdate || merge.birthdate;
+	const birthdate = maxDate(account.birthdate, merge.birthdate);
 	const supporterLog = mergeLists(account.supporterLog, merge.supporterLog, 10);
 	const supporterTotal = toInt(account.supporterTotal) + toInt(merge.supporterTotal);
 	const banLog = mergeLists(account.banLog, merge.banLog, 10);
 	const merges = mergeLists(account.merges, merge.merges, 20);
+	const birthyear = account.birthyear && merge.birthyear && account.birthyear > merge.birthyear ? account.birthyear : merge.birthyear || account.birthyear;
 
 	const { inventory, unableToAddItems } = mergeInventories(account.inventory && cloneDeep(account.inventory), merge.inventory && cloneDeep(merge.inventory));
 	const state = mergeStates(account.state, merge.state);
@@ -176,6 +177,8 @@ async function merge(
 		origins, ignores, emails, note, lastVisit, ban, shadow, mute, flags, counters, supporterTier, supporter, merges,
 		createdAt, supporterLog, supporterTotal, banLog, state, alert, birthdate, inventory,
 	};
+	if (birthyear)
+		update.birthyear = birthyear;
 
 	await Promise.all([
 		Account.updateOne({ _id: account._id }, update).exec(),
