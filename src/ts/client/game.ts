@@ -303,9 +303,7 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
-	inventory: InventoryObject = {
-		items: [],
-	};
+	inventory: InventoryObject | undefined;
 	money = 0;
 	mapEditing: MapEditing;
 	placeEntity = 0;
@@ -937,6 +935,7 @@ export class PonyTownGame implements Game {
 				this.socket.disconnect();
 			}
 		}
+		this.inventory = undefined;
 	}
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {

@@ -586,6 +586,7 @@ export function updateEntitiesCoverLifted(map: WorldMap, player: Entity, hideObj
 export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTownGame) {
 	const canItem = (entity: Entity) => {
 		if (entity.type === item.type) {
+			if (!game.inventory) return false;
 			if (!canPickup(game.settings)) {
 				return false;
 			}

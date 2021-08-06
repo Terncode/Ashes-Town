@@ -220,6 +220,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	offlineAt?: Date;
 	selected?: ServerEntity;
 	inventory: {
+		ready: () => boolean;
 		get: () => InventoryObject,
 		save: (inventory: InventoryObject) => boolean,
 		sync: () => void,

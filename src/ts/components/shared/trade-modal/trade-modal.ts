@@ -60,6 +60,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		return this.selected === trade ? 'trade-selected' : this.getColor(trade);
 	}
 	have(trade: DetailedTrade) {
+		if (!this.game.inventory) return 0;
 		if (trade.type === TradeType.Inventory) {
 			const c = this.haveCache.get(trade.id);
 			if (c === undefined) {
@@ -83,6 +84,7 @@ export class TradeModal implements OnInit, OnDestroy {
 			return false;
 		}
 		if (this.isInventoryTrade(trade)) {
+			if (!this.game.inventory) return false;
 			const exist = this.canAdd.get(trade.id);
 			if (exist === undefined) {
 				const emptySpace = this.game.inventory.items.filter(i => !i).length;
@@ -108,8 +110,8 @@ export class TradeModal implements OnInit, OnDestroy {
 			return this.fullInv;
 		}
 
-
 		if (this.fullInv === undefined) {
+			if (!this.game.inventory) return false;
 			for (const trade of this.tradeData.trades) {
 				if (this.isInventoryTrade(trade)) {
 					const emptySpace = this.game.inventory.items.filter(i => !i).length;
