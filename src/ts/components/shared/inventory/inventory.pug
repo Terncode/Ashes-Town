@@ -12,28 +12,25 @@ action-button.mock(
 		[class.is-mobile]="mobile"
 		#scroller (wheel)="scroll($event, true)"
 	)
-	ng-template([ngIf]="game.inventory")
-		action-button.inv-ani(
-			*ngFor="let item of hotbarItems; index as i;"
-			[ngStyle]="getStyle(i)"
-			[ngClass]="isHidden ? 'd-none' : ''"
-			[action]="getItemButton(i, item)"
-			[damage]="item && item.damage"
-			[maxDurability]="getMaxDurability(item)"
-			(mousedown)="mouseDown($event, i)"
-			(touchstart)="touchStart($event, i)"
-			(touchend)="touchEnd($event, i)"
-			(contextmenu)="$event.preventDefault()"
-			[tooltip]="!mobile && getItemName(item)"
-			(use)="useAction(i)"
-			(drag)="dragging($event, item, i)"
-		)
-		.inv-icon(#inventoryIconElement)
-			fa-icon([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
-	ng-template([ngIf]="!game.inventory")
-		span Inventory loading...
+	action-button.inv-ani(
+		*ngFor="let item of hotbarItems; index as i;"
+		[ngStyle]="getStyle(i)"
+		[ngClass]="isHidden ? 'd-none' : ''"
+		[action]="getItemButton(i, item)"
+		[damage]="item && item.damage"
+		[maxDurability]="getMaxDurability(item)"
+		(mousedown)="mouseDown($event, i)"
+		(touchstart)="touchStart($event, i)"
+		(touchend)="touchEnd($event, i)"
+		(contextmenu)="$event.preventDefault()"
+		[tooltip]="!mobile && getItemName(item)"
+		(use)="useAction(i)"
+		(drag)="dragging($event, item, i)"
+	)
+	.inv-icon(#inventoryIconElement)
+		fa-icon([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
 
-.inv-box(*ngIf="game.inventory && showFullInventory" [ngStyle]="rowStyle" #fullInventory)
+.inv-box(*ngIf="showFullInventory" [ngStyle]="rowStyle" #fullInventory)
 	.inv-center-fix
 	.inv-row-container([class.is-mobile]="mobile" (wheel)="scroll($event, false)")
 		.inv-row(*ngFor="let row of rowItems; index as rowIndex")

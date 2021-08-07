@@ -133,7 +133,7 @@ export function correctedClientInventory(client: IClient) {
 
 
 export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
-	if (client.isSwitchingMap || !client.inventory.ready()) {
+	if (client.isSwitchingMap) {
 		return;
 	}
 	const inventory = client.inventory.get();
@@ -191,7 +191,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 }
 
 export function inventoryStoreHoldableItem(client: IClient, index?: number) {
-	if (client.isSwitchingMap || !client.inventory.ready()) {
+	if (client.isSwitchingMap) {
 		return;
 	}
 
@@ -373,7 +373,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 			world.removeEntity(serverEntity, map);
 		}, INV_DESPAWN_TIME);
 		serverEntity.trigger = (_: any, clientInteract: IClient) => {
-			if (clientInteract.shadowed || clientInteract.isSwitchingMap || !clientInteract.inventory.ready()) {
+			if (clientInteract.shadowed) {
 				return;
 			}
 			const clientInteractInventory = clientInteract.inventory.get();

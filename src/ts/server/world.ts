@@ -792,25 +792,24 @@ export class World {
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
 
-		this.inventories.clientJoin(client).then(() => {
-			if (client.offline) return;
-			correctedClientInventory(client);
-			if (client.inventory.get().items.length > client.inventory.size()) {
-				const id = this.notifications.addNotification(client, {
-					id: 0,
-					sender: client,
-					name: '',
-					ponyInfo: client.pony.info,
-					entityId: client.pony.id,
-					message: client.localization.get(shrunkInventory),
-					flags: NotificationFlags.Accept,
-					accept : () => {
-						this.notifications.removeNotification(client, id);
-					},
-				});
-			}
-			client.inventory.sync();
-		});
+		this.inventories.clientJoin(client);
+		correctedClientInventory(client);
+		if (client.inventory.get().items.length > client.inventory.size()) {
+			const id = this.notifications.addNotification(client, {
+				id: 0,
+				sender: client,
+				name: '',
+				ponyInfo: client.pony.info,
+				entityId: client.pony.id,
+				message: client.localization.get(shrunkInventory),
+				flags: NotificationFlags.Accept,
+				accept : () => {
+					this.notifications.removeNotification(client, id);
+				},
+			});
+		}
+
+		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
 

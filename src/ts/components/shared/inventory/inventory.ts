@@ -66,7 +66,7 @@ export class Inventory implements OnInit, OnDestroy {
 	}, SECOND * 5);
 	private lastSend = Date.now();
 	drag: InventoryItemDraggable | undefined;
-	inventory: InventoryObject | undefined;
+	inventory: InventoryObject;
 	rowItems: (InventoryItem | null)[][] = [];
 	rowHeight = 250;
 	showFullInventoryAnimation = false;
@@ -84,18 +84,16 @@ export class Inventory implements OnInit, OnDestroy {
 		this.inventory = this.game.inventory;
 		this.inventorySubscription = this.game.onInventoryUpdate.subscribe(inv => {
 			this.clearItemCache();
-			if (this.inventory) {
-				for (let i = 0; i < inv.items.length; i++) {
-					const check1 = inv.items[i] && !this.inventory.items[i];
-					const check2 = inv.items[i] && this.inventory.items[i] && this.inventory.items[i]!.quantity < inv.items[i]!.quantity;
-					if (check1 || check2) {
-						this.diff.add(i);
-					}
+			for (let i = 0; i < inv.items.length; i++) {
+				const check1 = inv.items[i] && !this.inventory.items[i];
+				const check2 = inv.items[i] && this.inventory.items[i] && this.inventory.items[i]!.quantity < inv.items[i]!.quantity;
+				if (check1 || check2) {
+					this.diff.add(i);
 				}
-				setTimeout(() => {
-					this.diff.clear();
-				}, 100);
 			}
+			setTimeout(() => {
+				this.diff.clear();
+			}, 100);
 			this.inventory = inv;
 			this.generateInventoryRows();
 			this.removeDrag();
@@ -487,7 +485,7 @@ export class Inventory implements OnInit, OnDestroy {
 		return createItem ? definedLocalization.get(createItem.displayedName!) : undefined;
 	}
 	sendChange() {
-		this.game.send(s => this.inventory && s.inventoryChange(this.inventory!));
+		this.game.send(s => s.inventoryChange(this.inventory));
 	}
 	useAction(index: number) {
 		if (this.isHidden)
@@ -553,8 +551,6 @@ export class Inventory implements OnInit, OnDestroy {
 		}
 	}
 	generateInventoryRows() {
-		if (!this.inventory)
-			return;
 		const excludedHotbarItems = this.inventory.items.slice(INVENTORY_ROW_SIZE);
 		const rowItems = chunk(excludedHotbarItems, INVENTORY_ROW_SIZE);
 		this.rowItems = rowItems;
@@ -675,10 +671,10 @@ export class Inventory implements OnInit, OnDestroy {
 		return canPickup(this.settings) || this.isInTrash;
 	}
 	get hotbarItems() {
-		return this.inventory && this.inventory.items.slice(0, INVENTORY_ROW_SIZE) || [];
+		return this.inventory.items.slice(0, INVENTORY_ROW_SIZE);
 	}
 	get items () {
-		return this.inventory && this.inventory.items || [];
+		return this.inventory.items;
 	}
 	get mobile() {
 		return isMobile;
