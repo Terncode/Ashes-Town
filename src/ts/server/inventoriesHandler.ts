@@ -58,6 +58,9 @@ export class InventoriesHandler {
 		return this.getClientInventory(client);
 	}
 	clientLeave(client: IClient) {
+		if (this.inventoryMap[client.accountId]) {
+			client.account.inventory = this.inventoryMap[client.accountId].inventory;
+		}
 		return this.forceSaveInventoryByAccountId(client.accountId);
 	}
 	storeInventoryClient(client: IClient, inventory: InventoryObject) {

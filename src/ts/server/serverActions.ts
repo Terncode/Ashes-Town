@@ -119,7 +119,6 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.placedEntities = [];
 
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
-		this.world.inventories.clientJoin(this.client);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
 			setTimeout(() => this.world.joinClientToQueue(this.client), 5000);
