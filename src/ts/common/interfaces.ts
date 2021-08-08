@@ -894,6 +894,7 @@ export interface BrowserSettings {
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+	vibrate?: boolean;
 	timestamp?: '24' | '12';
 }
 

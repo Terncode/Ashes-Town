@@ -329,7 +329,15 @@ export const lDisableHouseToolsShortcuts = definedLocalization.define({
 });
 export const lDisableHouseToolsShortcutsHelp = definedLocalization.define({
 	default: 'Disable holding house tools with keys',
-	 ru: 'Отключает быструю экипировку инструментов для дома при помощи клавиатуры',
+	ru: 'Отключает быструю экипировку инструментов для дома при помощи клавиатуры',
+});
+export const lVibrate = definedLocalization.define({
+	default: 'Vibrate',
+	//ru: '',
+});
+export const lVibrateHelp = definedLocalization.define({
+	default: 'Device needs to support vibration for this feature to work',
+	//ru: '',
 });
 export const lDisableInvItemRendering = definedLocalization.define({
 	default: 'Disable item rendering',

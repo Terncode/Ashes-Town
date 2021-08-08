@@ -222,6 +222,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.hideHud === undefined) {
 			this.browser.hideHud = isMobile ? true : false;
 		}
+		if (this.browser.vibrate === undefined) {
+			this.browser.vibrate = true;
+		}
 	}
 	get screenEffect() {
 		return this.effectFullySupported ? this.getLang(lang.lScreenEffectHelp) : this.getLang(lang.lScreenEffectNotSupportedHelp);

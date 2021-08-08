@@ -9,12 +9,17 @@ import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
 import { PonyTownGame } from '../game';
 import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
+import { vibrate } from '../vibrate';
 
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
 export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
+	if (game.player === pony) {
+		vibrate(game, 100);
+	}
+
 	const map = game.map;
 	const isMouth = shootDes.shootType === ShootType.Mouth;
 	const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
