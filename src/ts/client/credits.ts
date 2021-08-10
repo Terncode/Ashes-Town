@@ -345,6 +345,11 @@ export const PROGRAMMERS: Contributors[] = [
 				name: 'ChiraChan',
 				title: 'Animated/drew body patterns, provided some action icons and various other improvements',
 				links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/']
+			},
+			{
+				name: 'Neon Shy',
+				title: 'Contributed part of a code for screen effect',
+				links: ['https://twitter.com/TJT_mlp']
 			}
 		],
 	},

@@ -1479,9 +1479,10 @@ export function removeMintAltEffect(client: IClient) {
 	if (client.mintAlsDeathIncoming) {
 		delete client.mintAlsDeathIncoming;
 	}
-
 	if (options.mintAls) {
 		updateEntityOptions(pony, { mintAls: 0 });
+		delete options.mintAls;
+		delete client.mintAlsTimeout;
 	}
 }
 
@@ -1854,9 +1855,9 @@ export function clearEffects(client: IClient) {
 		updateEntityOptions(client.pony, { shaking: undefined });
 		delete client.pony.options.shaking;
 	}
-	if (client.pony.options && client.pony.options.rotating) {
-		updateEntityOptions(client.pony, { rotating: undefined });
-		delete client.pony.options.rotating;
+	if (client.pony.options && client.pony.options.hueRotating) {
+		updateEntityOptions(client.pony, { hueRotating: undefined });
+		delete client.pony.options.hueRotating;
 	}
 	if (client.pony.options && client.pony.options.blur) {
 		updateEntityOptions(client.pony, { blur: undefined });

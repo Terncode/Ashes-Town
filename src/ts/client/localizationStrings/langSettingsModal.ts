@@ -108,18 +108,6 @@ export const lScreenEffectHelp = definedLocalization.define({
 	default: 'Visual effects such as screen being wavy when drunk',
 	ru: 'Визуальные эффекты наподобие волнистости при опьянении',
 });
-export const lScreenEffectNotSupportedHelp = definedLocalization.define({
-	default: 'Your browser does not support all visual effects (such as wavy screen when being drunk)!',
-	ru: 'Ваш браузер не поддерживает все визуальные эффекты (наподобие волнистости при опьянении)!',
-});
-export const lForceScreenEffect = definedLocalization.define({
-	default: 'Force screen effects',
-	ru: 'Принудительное включение эффектов экрана',
-});
-export const lForceScreenEffectHelp = definedLocalization.define({
-	default: 'Forces your browser to render screen effects that are known to be unsupported',
-	ru: 'Заставляет ваш браузер отображать эффекты экрана которые могут им не поддерживаются',
-});
 export const lBrightNight = definedLocalization.define({
 	default: 'Brighter darkness',
 	ru: 'Яркая тьма',
@@ -329,7 +317,7 @@ export const lDisableHouseToolsShortcuts = definedLocalization.define({
 });
 export const lDisableHouseToolsShortcutsHelp = definedLocalization.define({
 	default: 'Disable holding house tools with keys',
-	 ru: 'Отключает быструю экипировку инструментов для дома при помощи клавиатуры',
+	ru: 'Отключает быструю экипировку инструментов для дома при помощи клавиатуры',
 });
 export const lDisableInvItemRendering = definedLocalization.define({
 	default: 'Disable item rendering',

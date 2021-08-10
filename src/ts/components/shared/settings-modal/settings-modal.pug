@@ -56,15 +56,10 @@
 						| {{weatherDetailsText}}
 				label(*ngIf="hideGraphicSettings") {{getLang(lang.lGraphicOnlyAvailableInGame)}}
 				.form-group
-					custom-checkbox(
-						[(checked)]="browser.screenEffects"
-						[help]="screenEffect")
+					custom-checkbox(*ngIf="browser.graphicsQuality !== 0"
+						[(checked)]="screenEffects"
+						[help]="getLang(lang.lScreenEffectHelp)")
 						| {{getLang(lang.lScreenEffect)}}
-				.form-group(*ngIf="!effectFullySupported")
-					custom-checkbox(
-						[(checked)]="unsupported"
-						[help]="getLang(lang.lForceScreenEffectHelp)")
-						| {{getLang(lang.lForceScreenEffect)}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.brightNight"

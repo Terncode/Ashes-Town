@@ -117,7 +117,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 		id, x, y, vx, vy, state, playerState, expression, options, switchRegion,
 		name, filterName, info, crc = 0, action, type
 	} = update;
-
 	const filteredName = filterEntityName(game, name, filterName);
 	const entity = findEntityByIdInGame(game, id);
 	if (entity) {
@@ -164,7 +163,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				savePlayerPosition();
 			}
 		}
-
 		if (state !== undefined) {
 			updateEntityStateInternal(game, entity, state);
 		}
@@ -184,6 +182,11 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 		if (filteredName !== undefined && !isPlayer) {
 			entity.name = filteredName;
 		}
+
+		if (isPlayer && options) {
+			game.screenEffects.onOptionsUpdate(!!info);
+		}
+
 
 		if (info !== undefined && !isPlayer) {
 			const ponyInfo = bitmask(info, PONY_INFO_KEY);

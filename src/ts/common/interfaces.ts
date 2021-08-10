@@ -774,7 +774,7 @@ export interface Pony extends Entity {
 
 	ghosting?: number;
 	shaking?: number;
-	rotating?: number;
+	hueRotating?: number;
 	vignette?: number;
 	dead?: boolean;
 	blur?: number;
@@ -1043,7 +1043,7 @@ export interface PonyOptions {
 
 	ghosting?: number;
 	shaking?: number;
-	rotating?: number;
+	hueRotating?: number;
 	blur?: number;
 	vignette?: number;
 	dead?: boolean;

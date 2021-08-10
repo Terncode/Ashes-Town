@@ -507,7 +507,7 @@ export class World {
 			} else if (client.drunkTimeout !== undefined) {
 				client.drunkTimeout--;
 			}
-			if (client.mintAlsTimeout !== undefined && client.mintAlsTimeout  <= 0) {
+			if (client.mintAlsTimeout !== undefined && client.mintAlsTimeout <= 0) {
 				removeMintAltEffect(client);
 			} else if (client.mintAlsTimeout !== undefined) {
 				client.mintAlsTimeout--;

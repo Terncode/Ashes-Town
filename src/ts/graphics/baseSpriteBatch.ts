@@ -179,7 +179,6 @@ export abstract class BaseSpriteBatch extends BaseStateBatch implements SpriteBa
 			TIMING && timeStart('vao.draw');
 			this.vao.draw(this.gl.TRIANGLES, this.spritesCount * 6, 0);
 			TIMING && timeEnd();
-
 			this.drawnTrisStats += this.spritesCount * 2;
 			this.spritesCount = 0;
 			this.index = 0;

@@ -10,13 +10,10 @@ import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
-import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
 import * as lang from '../../../client/localizationStrings/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localizationStrings/langApp';
-
-
-const _effectsFullySupported = effectsFullySupported;
+import { isMobile } from '../../../client/data';
 
 
 @Component({
@@ -38,7 +35,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly graphicsIcon = faImage;
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
-	readonly effectFullySupported = _effectsFullySupported;
 	readonly languages = languages;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -72,10 +68,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.maxGraphicsQuality = 2;
 			this.maxGraphicsQualityValue = GraphicsQuality.High;
 		}
-		if (this.browser.ignoreUnsupported) {
-			overrideEffectsFullySupportedVar(true);
-		}
-
 	}
 	get pane() {
 		return this.storage.getItem('settings-modal-pane') || 'game';
@@ -114,12 +106,13 @@ export class SettingsModal implements OnInit, OnDestroy {
 				return this.getLang(lang.lNone);
 		}
 	}
-	get unsupported() {
-		return effectsFullySupported;
+
+	get screenEffects() {
+		return this.browser.screenEffects!!;
 	}
-	set unsupported(value: boolean) {
-		this.browser.ignoreUnsupported = value;
-		overrideEffectsFullySupportedVar(value);
+	set screenEffects(value: boolean) {
+		this.browser.screenEffects = value;
+		this.game.screenEffects.onOptionsUpdate(true);
 	}
 	ngOnInit() {
 		this.accountBackup = cloneDeep(this.settingsService.account);
@@ -164,7 +157,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 				this.account.filterWords = filter;
 			}
 		}
-
 		this.done = true;
 		this.settingsService.saveAccountSettings(this.account);
 		this.settingsService.saveBrowserSettings(this.browser);
@@ -223,10 +215,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.browser.hideHud = isMobile ? true : false;
 		}
 	}
-	get screenEffect() {
-		return this.effectFullySupported ? this.getLang(lang.lScreenEffectHelp) : this.getLang(lang.lScreenEffectNotSupportedHelp);
-	}
-
 	export() {
 		const account = { ...this.account, actions: undefined };
 		const browser = this.browser;

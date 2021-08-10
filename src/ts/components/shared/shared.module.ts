@@ -83,7 +83,6 @@ import { VisitPTButton } from './visit-pt-button/visit-pt-button';
 import { VisitPTPony } from './visit-pt-pony/visit-pt-pony';
 import { TradeModal } from './trade-modal/trade-modal';
 import { TradeBox } from './trade-box/trade-box';
-import { ScreenEffects } from './screen-effects/screen-effects';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
@@ -110,7 +109,6 @@ const declarations = [
 	SupporterPony,
 	DiscordButton,
 	DiscordPony,
-	ScreenEffects,
 	VisitPTButton,
 	VisitPTPony,
 	SetSelection,

@@ -1171,7 +1171,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					if (effectLevel > 10) {
 						return saySystem(client, `${bigNumber}${10}`);
 					}
-					updateEntityOptions(client.pony, { rotating : effectLevel }); // TODO: Replace with something else like in playerUtils
+					updateEntityOptions(client.pony, { hueRotating : effectLevel }); // TODO: Replace with something else like in playerUtils
 				break;
 				case 'blur':
 					if (effectLevel > 10) {

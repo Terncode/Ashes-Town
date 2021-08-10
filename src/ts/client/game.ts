@@ -74,6 +74,8 @@ import { MapEditing } from './mapEditing';
 import { holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localizationStrings/langIngameNotifications';
+import { ScreenEffects } from './screenEffects';
+import { DrunkInput } from './input/drinkInput';
 
 interface Minimap {
 	width: number;
@@ -261,9 +263,11 @@ export class PonyTownGame implements Game {
 		...defaultDrawOptions,
 	};
 	input = new InputManager();
+	drunkInput = new DrunkInput(this.input);
 	socket?: ClientSocketService;
 	canvas?: HTMLCanvasElement;
 	hover = point(0, 0);
+	screenEffects = new ScreenEffects(this);
 	private statsText?: Text;
 	private timeSize = 0;
 	private lastStats = 0;
@@ -1124,6 +1128,11 @@ export class PonyTownGame implements Game {
 		input.disabledGamepad = !!this.settings.browser.disableGamepad;
 		input.update();
 
+		if ((!this.settings.browser.screenEffects || this.settings.browser.graphicsQuality === GraphicsQuality.Low) && player) {
+			this.drunkInput.enabled = (!!((player.drunk || 0) >= 5));
+		}
+
+
 		this.resizeCamera();
 		this.updateCameraShift();
 
@@ -1140,8 +1149,9 @@ export class PonyTownGame implements Game {
 			const canWalk = this.frozen ? false : !this.input.isDisableWalking();
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
-			const x = this.fullyLoaded && canWalk ? input.axisX : 0;
-			const y = this.fullyLoaded && canWalk ? input.axisY : 0;
+			this.drunkInput.run();
+			const x = this.fullyLoaded && canWalk ? this.drunkInput.enabled ? this.drunkInput.axisX : input.axisX : 0;
+			const y = this.fullyLoaded && canWalk ? this.drunkInput.enabled ? this.drunkInput.axisY : input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
 			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
@@ -1335,6 +1345,7 @@ export class PonyTownGame implements Game {
 	setPlayer(player: Pony) {
 		this.player = player;
 		centerCameraOn(this.camera, player);
+		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
 	}
 	setupMap() {
@@ -1412,7 +1423,7 @@ export class PonyTownGame implements Game {
 		this.weatherHandler.tick(delta);
 		// draw
 		const { gl, frameBuffer, frameBuffer2, spriteBatch, paletteBatch, palettes, failedFBO,
-			mergeShader, paletteShader, spriteShader, spriteShaderWithColor, lightShader } = this.webgl;
+			paletteShader, spriteShader, spriteShaderWithColor, lightShader } = this.webgl;
 
 		TIMING && timeStart('draw');
 
@@ -1499,7 +1510,6 @@ export class PonyTownGame implements Game {
 		TIMING && timeStart('initializeFrameBuffers');
 		this.initializeFrameBuffers(this.webgl, width, height, this.settings.browser.graphicsQuality === GraphicsQuality.High);
 		TIMING && timeEnd();
-
 		const useDepthBuffer =
 			!failedFBO && (this.settings.browser.graphicsQuality === GraphicsQuality.High) && !!frameBuffer!.depthStencilRenderbuffer;
 		const useLighting = !failedFBO && (this.settings.browser.graphicsQuality !== GraphicsQuality.Low);
@@ -1598,9 +1608,12 @@ export class PonyTownGame implements Game {
 				gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
 				gl.disable(gl.BLEND);
 
+				const mergeShader = this.screenEffects.mergeShader;
+
 				gl.useProgram(mergeShader.program);
 				gl.uniformMatrix4fv(mergeShader.uniforms.transform, false, this.fboMatrix);
 				gl.uniform2f(mergeShader.uniforms.textureSize, frameBuffer!.colorTexture.width, frameBuffer!.colorTexture.height);
+				this.screenEffects.update(delta);
 				bindTexture(gl, 0, frameBuffer!.colorTexture);
 				bindTexture(gl, 1, frameBuffer2!.colorTexture);
 				spriteBatch.begin();
@@ -1624,6 +1637,18 @@ export class PonyTownGame implements Game {
 				spriteBatch.end();
 				TIMING && timeEnd();
 			}
+			// const { effectShaderTest } = this.webgl!;
+			// //unbindFrameBuffer(gl);
+			// //gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+			// //gl.disable(gl.BLEND);
+			// gl.useProgram(effectShaderTest.program);
+			// gl.uniformMatrix4fv(effectShaderTest.uniforms.transform, false, this.fboMatrix);
+			// //gl.uniform2f(effectShaderTest.uniforms.textureSize, frameBuffer!.colorTexture.width, frameBuffer!.colorTexture.height);
+			// //bindTexture(gl, 0, frameBuffer!.colorTexture);
+			// //bindTexture(gl, 1, frameBuffer2!.colorTexture);
+			// spriteBatch.begin();
+			// spriteBatch.drawImage(WHITE, 0, 0, width, height, 0, 0, width, height);
+			// spriteBatch.end();
 		}
 
 		// ui -> screen

@@ -10,11 +10,25 @@ import * as sprites from '../generated/sprites';
 import { SpriteBatch } from '../graphics/spriteBatch';
 import { BATCH_VERTEX_CAPACITY_MAX } from '../common/constants';
 
+export enum EffectShader {
+	None = 0,
+	Drunk = 2,
+	HueRotating = 4,
+	Vignette = 8,
+
+	Length = 16,
+}
+const effectDefinitions: (string | EffectShader)[][] = [
+	[EffectShader.Drunk, 'DRUNK'],
+	[EffectShader.HueRotating, 'ROTATING'],
+	[EffectShader.Vignette, 'VIGNETTE'],
+];
 export interface WebGL {
 	gl: WebGLRenderingContext;
 	frameBuffer?: FrameBuffer;
 	frameBuffer2?: FrameBuffer;
 	mergeShader: ShaderProgramData;
+	mergeShaderWithEffects: ShaderProgramData[];
 	paletteShader: ShaderProgramData;
 	paletteShaderWithDepth: ShaderProgramData;
 	spriteShader: ShaderProgramData;
@@ -85,7 +99,6 @@ export function initWebGLResources(gl: WebGLRenderingContext, paletteManager: Pa
 	const paletteShaderRaw = new Shader(paletteShaderSource);
 	const spriteShaderRaw = new Shader(spriteShaderSource);
 	const lightShaderRaw = new Shader(lightShaderSource);
-
 	const indexBuffer = gl.createBuffer();
 	if (!indexBuffer) {
 		throw new Error(`Failed to allocate index buffer`);
@@ -107,8 +120,29 @@ export function initWebGLResources(gl: WebGLRenderingContext, paletteManager: Pa
 	if (debugInfo) {
 		renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
 	}
-
+	const mergeShaderWithEffects: ShaderProgramData[] = [];
 	const mergeShader = mergeShaderRaw.compile(gl, []);
+
+	for (let i = EffectShader.Length; i >= 0; i--) {
+		const builder: (string | EffectShader)[][] = [];
+		for (let j = 2; j < EffectShader.Length; j *= 2) {
+			if ((i & j) === j) {
+				const found = effectDefinitions.find(e => e[0] === j);
+				if (found) {
+					builder.push(found);
+				}
+			}
+		}
+		let byte = 0;
+		for (const obj of builder) {
+			const value = obj[0] as EffectShader;
+			byte |= value;
+		}
+		const mapped: string[] = builder.map(e => e[1] as string);
+		if (!mergeShaderWithEffects[byte]) {
+			mergeShaderWithEffects[byte] = mergeShaderRaw.compile(gl, mapped);
+		}
+	}
 	const paletteShader = paletteShaderRaw.compile(gl, []);
 	const paletteShaderWithDepth = paletteShaderRaw.compile(gl, ['DEPTH_BUFFERED']);
 	const spriteShader = spriteShaderRaw.compile(gl, []);
@@ -118,7 +152,8 @@ export function initWebGLResources(gl: WebGLRenderingContext, paletteManager: Pa
 	return {
 		gl, mergeShader: mergeShader, paletteShader: paletteShader, paletteShaderWithDepth: paletteShaderWithDepth,
 		spriteShader: spriteShader, spriteShaderWithColor: spriteShaderWithColor, lightShader: lightShader,
-		spriteBatch, paletteBatch, frameBuffer, frameBuffer2, palettes, failedFBO, failedDepthBuffer, renderer, indexBuffer
+		spriteBatch, paletteBatch, frameBuffer, frameBuffer2, palettes, failedFBO, failedDepthBuffer, renderer, indexBuffer,
+		mergeShaderWithEffects,
 	};
 }
 
@@ -133,6 +168,9 @@ export function disposeWebGL(webgl: WebGL) {
 	disposeShaderProgramData(gl, webgl.spriteShader);
 	disposeShaderProgramData(gl, webgl.spriteShaderWithColor);
 	disposeShaderProgramData(gl, webgl.lightShader);
+	for (const shader of webgl.mergeShaderWithEffects) {
+		disposeShaderProgramData(gl, shader);
+	}
 	webgl.spriteBatch.dispose();
 	webgl.paletteBatch.dispose();
 	gl.deleteBuffer(webgl.indexBuffer);
