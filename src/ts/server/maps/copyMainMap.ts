@@ -2333,6 +2333,25 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.table2long(28, 63));
 	add(entities.table2wide(25, 63));
 
+	add(entities.docksUnderwall1(138, 29));
+	add(entities.docksUnderwall2(139, 29));
+	add(entities.docksUnderwall3(140, 29));
+	
+	add(entities.docksUnderwall1(141, 33));
+	add(entities.docksUnderwall3(142, 33));
+
+	add(entities.docksUnderwall1(143, 29));
+	add(entities.docksUnderwall2(144, 29));
+	add(entities.docksUnderwall2(145, 29));
+	add(entities.docksUnderwall2(146, 29));
+	add(entities.docksUnderwall3(147, 29));
+
+	add(entities.docksUnderwall1(148, 33));
+	add(entities.docksUnderwall2(149, 33));
+	add(entities.docksUnderwall3(150, 33));
+
+	add(entities.docksUnderwall1(151, 29));
+	add(entities.docksUnderwall3(152, 29));
 
 //	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 //	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);

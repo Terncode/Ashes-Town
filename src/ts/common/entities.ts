@@ -7678,6 +7678,12 @@ export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(spri
 
 export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
 
+export const docksUnderwall1 = doodad(n('docksUnderwall1'), sprites. docks_underwallLeft, 32, 0, 0,
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall2 = doodad(n('docksUnderwall2'), sprites. docks_underwallMiddle, 32, 0, 0,
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_underwallRight, 32, 0, 0,
+	mixColliderRect(-23, 0, 13, 54, false), mixFlags(EntityFlags.StaticY));
 // =================================================================================
 // Leave this code always at the bottom of this file
 
