@@ -1,6 +1,8 @@
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
+		div created:&lt;date&gt; #[em - date]
+		div updated:&lt;date&gt; #[em - date]
 		div account:&lt;account_id&gt; #[em - account id]
 		div pony:&lt;pony_id&gt; #[em - pony id]
 		div server:&lt;server&gt; #[em - server]
@@ -39,7 +41,7 @@ ng-template(#duplicatesPopover)
 
 events-table(
 	[events]="filteredOnPage" noBadge="true" (showChat)="showChat($event)" (addChat)="addChat($event)"
-	(removedEvent)="removedEvent($event)")
+	(removedEvent)="removedEvent($event)" (clickDate)="onDateClick($event)")
 
 admin-chat-log(#chatLog)
 

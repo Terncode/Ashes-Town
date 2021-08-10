@@ -25,9 +25,15 @@ export class AdminModsSuspicious extends BaseEventTable  {
 			} else if (search.toLowerCase().startsWith('pony:')) {
 				search = search.slice(5);
 				return items.filter(i => i.pony && i.pony.toString() === search);
-			} else if (search.toLowerCase().startsWith('server:')) {
-				search = search.slice(7);
-				return items.filter(i => i.server && i.server.toLowerCase() === search.toLowerCase());
+			} else if (search.toLowerCase().startsWith('pony:')) {
+				search = search.slice(5);
+				return items.filter(i => i.pony && i.pony.toString() === search);
+			} else if (search.toLowerCase().startsWith('created:')) {
+				search = search.slice(8).trim();
+				return items.filter(i => i.createdAt && i.createdAt.toLocaleDateString() === search);
+			} else if (search.toLowerCase().startsWith('updated:')) {
+				search = search.slice(8).trim();
+				return items.filter(i => i.updatedAt && i.updatedAt.toLocaleDateString() === search);
 			}
 			return items.filter(i => i.desc && i.desc.toLowerCase().includes(search.toLowerCase()));
 		};
@@ -45,5 +51,10 @@ export class AdminModsSuspicious extends BaseEventTable  {
 		if (this.chatEvent === e) {
 			this.chatLog.close();
 		}
+	}
+	onDateClick(e: {created: boolean, date: Date}) {
+		if (!e.date) return;
+		const search = e.created ? 'created' : 'updated';
+		this.search = `${search}: ${e.date.toLocaleDateString()}`;
 	}
 }

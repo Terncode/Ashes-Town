@@ -22,6 +22,7 @@ export class EventsTable {
 	@Output() showChat = new EventEmitter<ChatEvent>();
 	@Output() addChat = new EventEmitter<ChatEvent>();
 	@Output() removedEvent = new EventEmitter<Event>();
+	@Output() clickDate = new EventEmitter<{created: boolean, date: Date | undefined }>();
 	constructor(private model: AdminModel, private router: Router, private storage: StorageService) {
 	}
 	serverLabel(e: Event) {
@@ -74,5 +75,9 @@ export class EventsTable {
 	}
 	get animatedCounters() {
 		return !this.storage.getBoolean('animated-counters');
+	}
+	dateClick(created: boolean, event: Event) {
+		const date = created ? event.createdAt : event.updatedAt;
+		this.clickDate.next({created, date});
 	}
 }

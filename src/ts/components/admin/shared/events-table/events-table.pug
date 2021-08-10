@@ -13,9 +13,9 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 	tbody
 		tr(*ngFor="let e of events" [class.deleted]="e.deleted")
 			td.col-time
-				time-field([time]="e.createdAt")
+				time-field([time]="e.createdAt" (click)="dateClick(true, e)")
 			td.col-time
-				time-field(*ngIf="e.createdAt !== e.updatedAt" [time]="e.updatedAt")
+				time-field(*ngIf="e.createdAt !== e.updatedAt" [time]="e.updatedAt" (click)="dateClick(false, e)")
 			td.col-account-short(*ngIf="showSourceAccount")
 				account-info-remote(#sourceInfo *ngIf="e.sourceAccount" [basicClickable]="true" [accountId]="e.sourceAccount")
 			td
