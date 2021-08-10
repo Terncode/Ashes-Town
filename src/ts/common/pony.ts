@@ -6,7 +6,7 @@ import {
 	Iris, EntityPlayerState, WorldMap, SwimType,
 } from './interfaces';
 import { hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_TYPE } from './constants';
+import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -28,7 +28,7 @@ import {
 } from './animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
-	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, //isDrunk,
+	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, //isDrunk,
 } from '../client/ponyStates';
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
@@ -46,6 +46,7 @@ import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
+import { updateGunHold } from '../client/guns/gunsLogic';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -176,7 +177,7 @@ export function getPonyChatHeight(pony: Pony) {
 	const baseHeight = 2;
 	const state = pony.ponyState;
 
-	if (pony.animator.state === trotting) {
+	if (pony.animator.state === trotting || pony.animator.state === walking) {
 		return baseHeight;
 	} else if (pony.animator.state === flying || pony.animator.state === hovering) {
 		return baseHeight - 16;
@@ -436,20 +437,30 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 	}
 }
 
-export function flagsToState(state: EntityState, moving: boolean, isSwimming: boolean): AnimatorState<BodyAnimation> {
+function getWalkType(speed: number) {
+	switch (speed) {
+		case PONY_SPEED_WALK:
+			return walking;
+		case PONY_SPEED_SPRINT:
+			return trotting;
+	}
+	return trotting;
+}
+
+export function flagsToState(state: EntityState, movingSpeed: number, isSwimming: boolean): AnimatorState<BodyAnimation> {
 	const ponyState = state & EntityState.PonyStateMask;
 	if (isSwimming) {
 		return swimming;
-	} else if (moving) {
+	} else if (movingSpeed) {
 		if (ponyState === EntityState.PonyFlying) {
 			return flying;
 		} else {
-			return trotting;
+			return getWalkType(movingSpeed);
 		}
 	} else {
 		switch (ponyState) {
 			case EntityState.PonyStanding: return standing;
-			case EntityState.PonyWalking: return trotting;
+			case EntityState.PonyWalking: return walking;
 			case EntityState.PonyTrotting: return trotting;
 			case EntityState.PonySprinting: return trotting;
 			case EntityState.PonySitting: return sitting;
@@ -466,8 +477,9 @@ export function flagsToState(state: EntityState, moving: boolean, isSwimming: bo
 export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean) {
 	// update state
 	const state = pony.ponyState;
-	const walking = pony.vx !== 0 || pony.vy !== 0;
-	const animationState = flagsToState(pony.state, walking, pony.swimming);
+	const walking = Math.abs(pony.vx) > Math.abs(pony.vy) ? pony.vx : pony.vy ;
+
+	const animationState = flagsToState(pony.state, Math.abs(walking), pony.swimming);
 
 	if (pony.inTheAirDelay > 0) {
 		pony.inTheAirDelay -= delta;
@@ -627,6 +639,7 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLight = hasDrawLight(pony);
 	const hasLightSprite1 = hasLightSprite(pony);
 
+	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }

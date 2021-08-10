@@ -947,7 +947,7 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 		sprite: sprites.misc6_medkitHeld2,
 	}
 });
-export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: 'Файер'}, {
+export const invFlare = describeInventoryItem('flare', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
 	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
@@ -958,7 +958,7 @@ export const invFlare = describeInventoryItem('flare', { default: 'Flare', ru: '
 		},
 	}
 });
-export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare', ru: 'Файер'}, {
+export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
 	holdableType: [entities.flare2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
@@ -967,6 +967,22 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare', ru:
 			frames: sprites.flare2.frames.slice(0),
 			palette: sprites.flare2.palette,
 		},
+	}
+});
+export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare', ru: 'Файер'}, {
+	holdableType: [entities.flareOff1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.flareoff1,
+	}
+});
+export const invFlareOff2 = describeInventoryItem('flareoff2', { default: 'Flare', ru: 'Файер'}, {
+	holdableType: [entities.flareOff2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.flareoff2,
 	}
 });
 export const invExtinguisher = describeInventoryItem('extinguisher', { default: 'Extinguisher', ru: 'Огнетушитель'}, {
@@ -980,7 +996,7 @@ export const invExtinguisher = describeInventoryItem('extinguisher', { default: 
 export const invClipboard = describeInventoryItem('clipboard', { default: 'Clipboard', ru: 'Планшет'}, {
 	holdableType: [entities.clipboardheld.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 8,
 	icon: {
 		sprite: sprites.clipboardheld,
 	}
@@ -1093,7 +1109,7 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 export const invBandagesClean = describeInventoryItem('bandages_clean', { default: 'Bandages (clean)', ru: 'Бинт (чистый)'}, {
 	holdableType: [entities.bandagesHeldClean.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 8,
 	icon: {
 		sprite: sprites.misc7_bandages_clean,
 	}
@@ -1101,7 +1117,7 @@ export const invBandagesClean = describeInventoryItem('bandages_clean', { defaul
 export const invBandagesDirty = describeInventoryItem('bandages_dirty', { default: 'Bandages (dirty)', ru: 'Бинт (грязный)'}, {
 	holdableType: [entities.bandagesHeldDirty.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 8,
 	icon: {
 		sprite: sprites.misc7_bandages_dirty,
 	}

@@ -671,6 +671,9 @@ export interface EntityPart {
 
 	// interact
 	interactAction?: InteractAction;
+
+	//animation duration
+	animationTime?: number;
 }
 
 export interface Entity extends EntityPart {
@@ -1772,6 +1775,7 @@ export interface PonyInfoBase<T, SET> {
 	unlockEyelashColor: boolean | undefined;
 	eyelashColor: T | undefined;
 	eyelashColorLeft: T | undefined;
+	faceAccAboveMask: boolean | undefined;
 
 	fangs: number | undefined;
 	muzzle: number | undefined;
@@ -1894,7 +1898,7 @@ export const enum HeadAnimationProperties {
 	None = 0,
 	DontIncreaseEyeOpenness = 1,
 	DontDecreaseMouthOpenness = 2,
-	//DontChangeMouth = 3
+	DontChangeMouth = 4
 }
 
 export interface HeadAnimation {
@@ -2106,47 +2110,46 @@ export function getMuzzleOpenness(muzzle: Muzzle) {
 	}
 }
 
-/*export function getMuzzleNonOpenness(muzzle: Muzzle) {
+export function getClosedMouth(muzzle: Muzzle) {
 	switch (muzzle) {
 		case Muzzle.Smile: //0
 		case Muzzle.Scrunch: //3
 		case Muzzle.Blep: //4
-		case Muzzle.SmileOpen: //10
-		case Muzzle.SmileTeeth: //14
-		case Muzzle.SmileOpen2: //19
-		case Muzzle.SmileOpen3: //21
-		case Muzzle.SmilePant: //23
+		case Muzzle.SmileOpen: //5
+		case Muzzle.SmileTeeth: //18
+		case Muzzle.SmileOpen2: //9
+		case Muzzle.SmileOpen3: //14
+		case Muzzle.SmilePant: //22
 			return 0;
 	//neutrals
 		case Muzzle.Frown: //1
 		case Muzzle.Neutral: //2
-		case Muzzle.FrownOpen: //12
-		case Muzzle.NeutralOpen2: //13
-		case Muzzle.FrownTeeth: //15
-		case Muzzle.NeutralTeeth: //16
-		case Muzzle.Oh: //18
-		case Muzzle.NeutralOpen3: //22
-		case Muzzle.NeutralPant: //24
+		case Muzzle.FrownOpen: //10
+		case Muzzle.NeutralOpen2: //11
+		case Muzzle.Oh: //24
+		case Muzzle.NeutralOpen3: //15
+		case Muzzle.NeutralPant: //23
 			return 2;
-	//normal
-		case Muzzle.Flat: //5
-		case Muzzle.FlatBlep: //9
-			return 5;
-		case Muzzle.Concerned: //6
-		case Muzzle.ConcernedOpen: //11
-		case Muzzle.ConcernedTeeth: //17
-		case Muzzle.ConcernedOpen2: //20
-		case Muzzle.ConcernedOpen3: //25
+		case Muzzle.Flat: //6
+		case Muzzle.FlatBlep: //25
 			return 6;
-		case Muzzle.Kiss: //7
+		case Muzzle.Concerned: //7
+		case Muzzle.ConcernedOpen: //8
+		case Muzzle.ConcernedTeeth: //21
+		case Muzzle.ConcernedOpen2: //12
+		case Muzzle.ConcernedOpen3: //16
+		case Muzzle.FrownTeeth: //19
+		case Muzzle.NeutralTeeth: //20
 			return 7;
-		case Muzzle.Kiss2: //8
-			return 8;
+		case Muzzle.Kiss: //13
+			return 13;
+		case Muzzle.Kiss2: //17
+			return 17;
 		default:
-			console.error('unregistered muzzle in getMuzzleNonOpenness');
-			return 0;
+			DEVELOPMENT && console.error(`Missing closed muzzle ${muzzle} (getClosedMouth)`);
+			return Muzzle.Neutral;
 	}
-}*/
+}
 
 export const enum Eye {
 	None = 0,
@@ -2366,6 +2369,10 @@ export const defaultWorldState = {
 
 export type CreateEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => Entity;
 export type MixinEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => void;
+
+export interface CreateMirrorEntity extends CreateEntityMethod {
+	mirrored: CreateEntityMethod;
+}
 
 export interface CreateEntityMethod {
 	type: number;

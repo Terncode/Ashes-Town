@@ -2,12 +2,13 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
+//mlem import * as offsetsExtra from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
@@ -16,7 +17,7 @@ import {
 	CHEST_ACCESSORIES_IN_FRONT, flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
 	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, NO_EAR_HAT_ACCESSORY,
-	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY, FACE_ACCESSORY_ABOVE_MASK_ACCESSORY,
+	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY,
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, scaleMat2D } from '../common/mat2d';
@@ -66,7 +67,6 @@ const noEarHatAccessory = partChecker(NO_EAR_HAT_ACCESSORY);
 const noEarMaskAccessory = partChecker(NO_EAR_MASK_ACCESSORY);
 const frontNeckAccessory = partChecker(FRONT_NECK_ACCESSORIES);
 const showBackmaneHatAccessory = partChecker(SHOW_BACKMANE_HAT_ACCESSORY);
-const faceAccessoryAboveMaskAccessory = partChecker(FACE_ACCESSORY_ABOVE_MASK_ACCESSORY);
 
 const pointZero = point(0, 0);
 
@@ -232,9 +232,10 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(22, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x59685aff, 0xda8c2fff]), //landmine
 		set(23, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x9e9e9eff, 0x303030ff]), //grenade
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
+		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
 	];
 
-	if (DEVELOPMENT && toys.length > (39 + 1)) {
+	if (DEVELOPMENT && toys.length > (40 + 1)) {
 		console.error('too many toys', toys.length);
 	}
 }
@@ -345,6 +346,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const chestOffset = at(offsets.chestAccessoryOffsets, body)!;
 	const chestX = x + chestOffset.x;
 	const chestY = y + chestOffset.y;
+	//mlem
+	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
+	//const chestX2 = x + chestOffset2.x;
+	//const chestY2 = y + chestOffset2.y;
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
 	const wing = at(wings, frame.wing);
@@ -483,6 +488,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backBehindX = behindX + backLegOffset.x + frame.backFarLegX;
 	const backBehindY = behindY + backLegOffset.y + frame.backFarLegY;
 	const wearsPants = info.backAccessory && info.backAccessory.type === 5 || info.backAccessory && info.backAccessory.type === 6;
+	const wearsCoat = info.chestAccessory && info.chestAccessory.type === 9;
+	//mlem const wearsBigCoat = info.chestAccessory && info.chestAccessory.type === 12 || info.chestAccessory && info.chestAccessory.type === 13;
 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
@@ -564,6 +571,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const cmOffset = at(offsets.cmOffsets, body)!;
 	const hooves = (TOOLS && options.useAllHooves) ? sprites.frontLegHooves : frontHooves;
 
+	function LegsRearArmor() {
+		// close legs armor top
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
+		}
+		// close legs armor bottom
+		if (draw(options, NoDraw.BackLeg)) {
+			drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+		}
+	}
+
 	// close legs back
 	if (draw(options, NoDraw.BackLeg)) {
 		drawLeg(
@@ -571,15 +589,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
-	if (!wearsPants) { // TODO move in single function?
-		// close legs front armor top back
-		if (draw(options, NoDraw.BackLeg)) {
-			drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
-		}
-		// close legs front armor bottom back
-		if (draw(options, NoDraw.BackLeg)) {
-			drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
-		}
+
+	if (!wearsPants) {
+		LegsRearArmor();
 	}
 
 
@@ -592,12 +604,23 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.backLegSleeves, frame.backLeg), info.backLegSleeves, backX, backY, WHITE);
 	}
 
+	if (wearsPants) {
+		LegsRearArmor();
+	}
+
 	const isChestAccessoryInFront = chestAccessoryInFront(info.chestAccessory);
 
 	// chest accessory
 	if (!isChestAccessoryInFront && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
 	}
+	/* mlem
+	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && !wearsBigCoat) {
+		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
+	}
+	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && wearsBigCoat) {
+		drawSet(batch, chest[body], info.chestAccessory, chestX2, chestY2, WHITE);
+	}*/
 
 	// close legs front
 	if (draw(options, NoDraw.FrontLeg)) {
@@ -632,25 +655,20 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, at(sprites.bottomFrontLegArmorAccessories, frame.frontLeg), flipped ? info.bottomFrontLegArmorAccessoryRight : info.bottomFrontLegArmorAccessory, frontX, frontY, WHITE);
 	}
 
-	if (wearsPants) {
-		// close legs front armor top back
-		if (draw(options, NoDraw.BackLeg)) {
-			drawSet(batch, at(sprites.backLegArmorAccessories, frame.backLeg), flipped ? info.backLegArmorAccessoryRight : info.backLegArmorAccessory, backX, backY, WHITE);
-		}
-	}
-
 	// chest accessory
 	if (isChestAccessoryInFront && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
 	}
 
-	// close legs back (2)
-	if (draw(options, NoDraw.BackLeg)) {
+	// back legs masked
+	const backLegFramesMasked = [22, 23, 24, 25, 26];
+	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
+
 	if (wearsPants) {
 		// close legs front armor bottom back
 		if (draw(options, NoDraw.BackLeg)) {
@@ -658,9 +676,19 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-	// close legs back sleeves (2)
-	if (draw(options, NoDraw.CloseSleeves) && hasBackSleeves) {
+	// close legs back sleeves mask
+	if (draw(options, NoDraw.CloseSleeves) && hasBackSleeves && includes(backLegFramesMasked, frame.backLeg)) {
 		drawSet(batch, at(sprites.backLegSleeves2, frame.backLeg), info.backLegSleeves, backX, backY, WHITE);
+	}
+
+	// pants pocket
+	if (draw(options, NoDraw.CloseSleeves) && wearsPants && !wearsCoat) {
+		drawSet(batch, sprites.backAccessoriesPocket[body], info.backAccessory, x + backOffset.x, y + backOffset.y, WHITE);
+	}
+
+	// close legs back armor mask
+	if (draw(options, NoDraw.CloseSleeves) && includes(backLegFramesMasked, frame.backLeg)) {
+		drawSet(batch, at(sprites.bottomBackLegArmorAccessoriesMask, frame.backLeg), info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
 	// neck accessory
@@ -1006,21 +1034,26 @@ export function drawHead(
 	const faceAccessory = info.faceAccessory;
 	let faceAccessoryType = 0;
 	let faceAccessoryPattern = 0;
+	const faceAccAboveMask = info.faceAccAboveMask;
+	const masks = info.masks;
+	const maskType = info.masks ? info.masks.type : -1;
+	const maskType2 = info.masks ? info.masks.type : 0;
+	let showFaceAcc2 = false;
 
 	if (faceAccessory !== undefined) {
 		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
 		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
-
-		if (draw(options, NoDraw.FaceAccessory1)) {
+		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType)))) {
 			drawTypePattern(
 				batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 				faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-
 			// if (info.faceAccessoryExtraPalette) {
 			// 	drawTypePattern(
 			// 		batch, sprites.faceAccessoriesExtra, faceAccessoryType, faceAccessoryPattern,
 			// 		info.faceAccessoryExtraPalette, x, y, WHITE);
 			// }
+		} else {
+			showFaceAcc2 = true;
 		}
 	}
 	if (shouldDrawMouth) {
@@ -1031,7 +1064,6 @@ export function drawHead(
 		drawSet(batch, sprites.facialHair, info.facialHair, x, y, WHITE);
 	}
 
-	const masks = info.masks;
 	if (masks !== undefined) {
 		if (draw(options, NoDraw.Front2)) {
 			drawTypePattern(
@@ -1039,12 +1071,12 @@ export function drawHead(
 				masks.palette, masks.extraPalette, x, y, WHITE);
 		}
 	}
-	const hasFaceAccessoryAboveMaskAccessory = faceAccessoryAboveMaskAccessory(info.faceAccessory);
-	if (faceAccessory !== undefined && hasFaceAccessoryAboveMaskAccessory) {
+
+	//face accessory above masks
+	if (faceAccessory !== undefined && showFaceAcc2) {
 		drawTypePattern(
 			batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-
 	}
 
 	if (draw(options, NoDraw.FrontMane)) {
@@ -1179,6 +1211,9 @@ function getEyeFrame(base: Eye, expression: Eye, anim: Eye, animationProperties:
 function getMouthFrame(holding: boolean, expression: Expression | undefined, headFrameMuzzle: Muzzle,
 	currentMuzzle: Muzzle | undefined, properties: HeadAnimationProperties) {
 	if (holding) {
+		if (expression) {
+			return getClosedMouth(expression.muzzle);
+		}
 		return Muzzle.Neutral;
 	}
 
@@ -1188,9 +1223,13 @@ function getMouthFrame(holding: boolean, expression: Expression | undefined, hea
 	}
 
 	if (headFrameMuzzle !== -1) {
-		if (applyMuzzle && hasFlag(properties, HeadAnimationProperties.DontDecreaseMouthOpenness)) {
-			if (getMuzzleOpenness(headFrameMuzzle) < getMuzzleOpenness(applyMuzzle)) {
+		if (applyMuzzle) {
+			if (hasFlag(properties, HeadAnimationProperties.DontChangeMouth)) {
 				return applyMuzzle;
+			} else if (hasFlag(properties, HeadAnimationProperties.DontDecreaseMouthOpenness)) {
+				if (getMuzzleOpenness(headFrameMuzzle) < getMuzzleOpenness(applyMuzzle)) {
+					return applyMuzzle;
+				}
 			}
 		}
 		return headFrameMuzzle;

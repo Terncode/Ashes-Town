@@ -291,6 +291,14 @@ export const charFaceAccessories = definedLocalization.define({
 	default: 'Face accessories',
 	ru: 'Аксессуары для лица',
 });
+export const charFaceAccessoriesAbove = definedLocalization.define({
+	default: 'Show face accessory above mask',
+	ru: 'Отображать аксессуар для лица поверх маски',
+});
+export const charMaskAccessoriesAbove = definedLocalization.define({
+	default: 'Show mask under face accessory',
+	ru: 'Отображать маску под аксессуаром для лица',
+});
 export const charToys = definedLocalization.define({
 	default: 'Toys',
 	ru: 'Игрушки',

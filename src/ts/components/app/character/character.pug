@@ -309,6 +309,9 @@ page-loader(*ngIf="!playing")
 					set-selection(
 						[label]="getLang(lang.charMasks)" [base]="maneFill" [set]="info.masks" [sets]="masks" [darken]="darken"
 						(change)="changed()")
+					.form-group.d-flex.justify-content-center.pt-2
+						custom-checkbox([(checked)]="info.faceAccAboveMask" (change)="changed()")
+							| {{getLang(lang.charMaskAccessoriesAbove)}}
 					hr
 
 			tab([title]="getLang(lang.charItems)")
@@ -327,6 +330,9 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									[label]="getLang(lang.charFaceAccessories)" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								.form-group.d-flex.justify-content-center.pt-2
+									custom-checkbox([(checked)]="info.faceAccAboveMask" (change)="changed()")
+										| {{getLang(lang.charFaceAccessoriesAbove)}}
 								hr
 								.form-group.d-flex.justify-content-center.pt-2
 									custom-checkbox([(checked)]="previewExtra") {{getLang(lang.charShowPreview)}}

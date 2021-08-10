@@ -23,7 +23,7 @@ import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './guns';
+import { shoot } from './guns/gunsLogic';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -222,7 +222,7 @@ export class ClientActions implements SocketClient {
 			case Action.Shoot:
 				const pony = this.game.map.entitiesById.get(id);
 				if (pony && isPony(pony)) {
-					shoot(this.game.map, pony, param as number);
+					shoot(this.game, pony, param as number);
 				}
 				break;
 			default:

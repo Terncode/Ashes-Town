@@ -22,7 +22,7 @@ export function isStaticCollision<T>(entity: Entity, map: IMap<T>, forceOnGround
 	}
 
 	const flying = !forceOnGround && isInTheAir(entity);
-	return isPonyColliding(entity.x, entity.y, map as any, flying);
+	return isEntityColliding(entity.x, entity.y, map as any, flying);
 }
 
 export function isStaticCollisionForFlying<T>(entity: Entity, map: IMap<T>) {
@@ -30,7 +30,7 @@ export function isStaticCollisionForFlying<T>(entity: Entity, map: IMap<T>) {
 		console.error(`isStaticCollision: non-pony entity`);
 	}
 
-	return isPonyColliding(entity.x, entity.y, map as any, true);
+	return isEntityColliding(entity.x, entity.y, map as any, true);
 }
 export function fixCollision<T>(entity: Entity, map: IMap<T>) {
 	if (DEVELOPMENT && entity.type !== PONY_TYPE) {
@@ -44,7 +44,7 @@ export function fixCollision<T>(entity: Entity, map: IMap<T>) {
 			const tx = entity.x + x;
 			const ty = entity.y + y;
 
-			if (!isPonyColliding(tx, ty, map as any, flying)) {
+			if (!isEntityColliding(tx, ty, map as any, flying)) {
 				entity.x += x;
 				entity.y += y;
 				return true;
@@ -55,7 +55,7 @@ export function fixCollision<T>(entity: Entity, map: IMap<T>) {
 	return false;
 }
 
-export function isPonyColliding<T extends Region | undefined>(x: number, y: number, map: IMap<T>, flying: boolean): boolean {
+export function isEntityColliding<T extends Region | undefined>(x: number, y: number, map: IMap<T>, flying: boolean): boolean {
 	if (isOutsideMap(x, y, map)) {
 		return true;
 	}

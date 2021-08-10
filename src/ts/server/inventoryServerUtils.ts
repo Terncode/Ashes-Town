@@ -10,7 +10,7 @@ import { distance, hasFlag, point } from '../common/utils';
 import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
-import { isPonyColliding } from '../common/collision';
+import { isEntityColliding } from '../common/collision';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {
@@ -322,7 +322,7 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	for (let i = 0; i < maxIteration; i++) {
 		const tile = getTile(client.map, x, y);
 		const isDisallowedTile = tile === TileType.WalkableWater || tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water;
-		const colliding = isDisallowedTile || isPonyColliding(xx, y, client.map, false);
+		const colliding = isDisallowedTile || isEntityColliding(xx, y, client.map, false);
 		if (colliding) {
 			if (facingRight) {
 				xx -= 0.1;

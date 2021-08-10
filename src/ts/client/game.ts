@@ -19,7 +19,7 @@ import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from '../common/worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW, SALOON_LIGHT, SALOON_SHADOW } from '../common/colors';
+import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { toggleWalls } from '../common/mixins';
 import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
@@ -658,7 +658,7 @@ export class PonyTownGame implements Game {
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
-			DEVELOPMENT && this.input.onReleased(Key.KEY_I, () => {
+			DEVELOPMENT && this.input.onReleased(Key.KEY_E, () => {
 				this.send(s => s.action(Action.Shoot));
 			});
 			this.input.onReleased(Key.KEY_G, () => {
@@ -1428,10 +1428,6 @@ export class PonyTownGame implements Game {
 			case MapType.Stable:
 				lightColor = STABLE_LIGHT;
 				shadowColor = STABLE_SHADOW;
-			break;
-			case MapType.Saloon:
-				lightColor = SALOON_LIGHT;
-				shadowColor = SALOON_SHADOW;
 			break;
 			case MapType.Sewers:
 				lightColor = SEWERS_LIGHT;

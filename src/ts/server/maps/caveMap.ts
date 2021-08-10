@@ -620,6 +620,8 @@ export function createCaveMap(world: World): ServerMap {
 			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
 			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
 			{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
+
+			{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
 		];
 		if (trades.length !== toys.length) {
 			throw new Error('Incorrectly specified toys');
