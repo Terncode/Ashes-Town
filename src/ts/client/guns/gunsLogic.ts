@@ -3,14 +3,12 @@ import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, poof } from '../../common/entities';
 import { hasHeadTurned, isFacingRight } from '../../common/entityUtils';
-import { Casing, Entity, HoldingGunState, Point, Pony, Shoot, ShootDes, ShootEntity, ShootType, WeaponDescription, WorldMap } from '../../common/interfaces';
-import { toWorldX } from '../../common/positionUtils';
+import { Casing, Entity, HoldingGunState, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootEntity, ShootType, WeaponDescription, WorldMap } from '../../common/interfaces';
 import { point, removeItem } from '../../common/utils';
 import { addEntity, removeEntity } from '../../common/worldMap';
 import { PonyTownGame } from '../game';
 import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
 import { vibrate } from '../vibrate';
-
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
@@ -37,6 +35,12 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 			if (holdingThing) {
 				pony.ponyState.holding = holdingThing.holding;
 				ponyRestoreGun.delete(pony);
+
+				// if (pony.palettes) { // TOCHECK: is releasing a palette is even needed here?
+				// 	for (const palette of pony.palettes) {
+				// 		releasePalette(palette);
+				// 	}
+				// }
 			}
 		}, entity.animationTime || SECOND);
 
@@ -58,7 +62,7 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
 	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth);
-	const flash = createFlash(weapon, map, barrel, flipped, isHeadTurned);
+	createFlash(weapon, pony);
 
 	if (shootDes.damage && shootDes.damage <= 0) {
 		const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
@@ -68,11 +72,11 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 		}, 1000);
 	}
 
-	const shoot = createGunShoot(weapon, bullet, flipped, isHeadTurned, barrelMethod, pony, flash, casing);
+	const shoot = createGunShoot(weapon, bullet, flipped, isHeadTurned, barrelMethod, pony, casing);
 	bullets.push(shoot);
 }
 
-function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, isHeadTurned: boolean, barrel: () => Point, pony: Pony, flash?: Entity, casing?: Casing): Shoot {
+function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, isHeadTurned: boolean, barrel: () => Point, pony: Pony, casing?: Casing): Shoot {
 	flipped = isHeadTurned ? !flipped : flipped;
 	const bullet: Shoot = {
 		bullet: {
@@ -83,7 +87,6 @@ function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped
 		},
 		barrel,
 		pony,
-		flash,
 	};
 	if (casing) {
 		bullet.casing = {
@@ -159,19 +162,20 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 	return undefined;
 }
 
-function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean, isHeadTurned: boolean) {
-	flipped = isHeadTurned ? !flipped : flipped;
+function createFlash(weapon: WeaponDescription, pony: Pony) {
 	if (weapon.muzzleFlash) {
-		const flashEntityRan = sample(weapon.muzzleFlash)!;
-		const flashEntityMethod = flipped ? flashEntityRan.mirrored : flashEntityRan;
-		const flashEntity = flashEntityMethod(barrel.x , barrel.y);
-		if (flipped && flashEntity.bounds) {
-			flashEntity.x += toWorldX(flashEntity.bounds.w);
-		}
-		addEntity(map, flashEntity);
+		const flashEntityRan = sample(weapon.muzzleFlash.entities)!;
+		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
+		flashEntity.pickableX = weapon.muzzleFlash.offset.x;
+		flashEntity.pickableY = weapon.muzzleFlash.offset.y;
+		const flashObject: MuzzleFlash = {
+			entity: flashEntity,
+			lastTime: performance.now(),
+		};
+		pony.ponyState.muzzleFlashes.push(flashObject);
 		setTimeout(() => {
-			removeEntity(map, flashEntity);
-		}, random(555, 555));
+			removeItem(pony.ponyState.muzzleFlashes, flashObject);
+		}, flashEntity.animationTime ||  SECOND);
 		return flashEntity;
 	}
 	return undefined;
@@ -232,12 +236,6 @@ export function updateBullets(map: WorldMap, delta: number) {
 		if (!shoot.bullet.entity && !(shoot.casing && shoot.casing.entity)) {
 			removes.push(shoot);
 		} else {
-			if (shoot.flash) {
-				shoot.flash.y = barrel.y;
-				shoot.flash.x = barrel.x;
-			}
-
-
 			if (shoot.bullet.entity) {
 				if (shoot.bullet.speed === -1) {
 					shoot.bullet.entity.y = barrel.y;

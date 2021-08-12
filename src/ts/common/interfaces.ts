@@ -1935,9 +1935,15 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	muzzleFlashes: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;
+}
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
 }
 
 export const enum NoDraw {
@@ -2555,7 +2561,10 @@ export interface WeaponDescription {
 	bullet: WeaponBullet;
 	casing?: WeaponCasing;
 	barrel: Point;
-	muzzleFlash?: CreateMirrorEntity[];
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[]
+		offset: Point,
+	};
 	gunDamage?: {
 		min?: number,
 		max: number,
@@ -2572,7 +2581,6 @@ export interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
 }
 export interface Shoot {
 	pony: Pony;
-	flash?: Entity;
 	casing?: ShootCasingEntity;
 	bullet: ShootEntity;
 	barrel: () => Point;

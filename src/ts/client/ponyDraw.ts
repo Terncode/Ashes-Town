@@ -36,6 +36,12 @@ const holdingDrawOptions: DrawOptions = {
 	shadowColor: TRANSPARENT,
 };
 
+const flashDrawOptionsTemplate: DrawOptions = {
+	...defaultDrawOptions,
+	shadowColor: TRANSPARENT,
+};
+
+
 function checker(parts: number[]) {
 	const set = new Set(parts);
 	return (part: number) => set.has(part);
@@ -958,6 +964,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	} else if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 	}
+
+	drawMuzzleFlashes(batch, state.muzzleFlashes, x, y, options);
 }
 
 export function drawHead(
@@ -1152,6 +1160,16 @@ function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: n
 		holding.x = toWorldX(x + toInt(holding.pickableX));
 		holding.y = toWorldY(y + toInt(holding.pickableY));
 		holding.draw(batch, holdingDrawOptions);
+	}
+}
+function drawMuzzleFlashes(batch: Batch, muzzleFlashes: PonyState['muzzleFlashes'], x: number, y: number, options: Options) {
+	for (const muzzleFlash of muzzleFlashes) {
+		if (muzzleFlash.entity.draw) {
+			muzzleFlash.entity.x = toWorldX(x + toInt(muzzleFlash.entity.pickableX));
+			muzzleFlash.entity.y = toWorldY(y + toInt(muzzleFlash.entity.pickableY));
+			flashDrawOptionsTemplate.gameTime = options.gameTime;
+			muzzleFlash.entity.draw(batch, flashDrawOptionsTemplate);
+		}
 	}
 }
 

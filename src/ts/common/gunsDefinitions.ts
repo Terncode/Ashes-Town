@@ -22,7 +22,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
-		muzzleFlash: [entities.animshot3],
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		},
 		gunDamage: { // damage that is dealt to the gun upon shooting
 			min: 10,
 			max: 20,
@@ -41,7 +44,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		},
 	},
 	[entities.pistol9mm.type] : {
 		bullet: {
@@ -55,7 +61,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.6875, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		}
 	},
 	[entities.magnum44.type] : {
 		shootingGun: magnum44Firing.type,
@@ -70,7 +79,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.8125, 0),
-		muzzleFlash: [entities.animshot2]
+		muzzleFlash: {
+			entities: [entities.animshot2],
+			offset: point(15, 70),
+		}
 	},
 	[entities.mmpistol127.type] : {
 		bullet: {
@@ -84,7 +96,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		}
 	},
 	[entities.diypistol.type] : {
 		bullet: {
@@ -98,7 +113,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.71875, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		}
 	},
 	[entities.diyrevolver.type] : {
 		bullet: {
@@ -112,7 +130,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
-		muzzleFlash: [entities.animshot2]
+		muzzleFlash: {
+			entities: [entities.animshot2],
+			offset: point(15, 70),
+		}
 	},
 	[entities.diyscrap.type] : {
 		bullet: {
@@ -126,7 +147,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.8125, 0.0416666666667),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		}
 	},
 	[entities.pistol10mm.type] : {
 		shootingGun: pistol10mmFiring.type,
@@ -141,7 +165,10 @@ export const holdWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.6875, 0),
-		muzzleFlash: [entities.animshot3]
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 70),
+		}
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	[entities.plasmapistol.type] : {
@@ -180,7 +207,10 @@ export const battleSaddleWeapons: WeaponDescriptions = {
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0.4),
-		muzzleFlash: [entities.animshot3],
+		muzzleFlash: {
+			entities: [entities.animshot3],
+			offset: point(15, 80),
+		}
 	},
 };
 

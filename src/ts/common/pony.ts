@@ -560,11 +560,26 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateAnimation(pony.drunkEffect, delta);
 	updateAnimation(pony.magicEffect, delta);
 
+	const updateFlashes = () => {
+		if (!state.muzzleFlashes.length)
+			return false;
+		let result = false;
+		for (const flash of state.muzzleFlashes) {
+			if (flash.entity.update) {
+				const output = flash.entity.update(delta, gameTime);
+				if (output) {
+					result = output;
+				}
+			}
+		}
+		return result;
+	};
+
 	// holding
 	const holdingUpdated =
 		state.holding !== undefined &&
 		state.holding.update !== undefined &&
-		state.holding.update(delta, gameTime);
+		state.holding.update(delta, gameTime)
 
 	// blink
 	pony.blinkTime += delta;
@@ -603,6 +618,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			options.gun !== (pony.gun && pony.gun.type) ||
+			updateFlashes() ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
