@@ -515,7 +515,7 @@ export class World {
 			if (client.death !== undefined && client.death.time  <= 0) {
 				client.map = this.getMainMap();
 				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason);
+				this.kick(client, client.death.reason, client.death.leaveReason, false, client.death.reason);
 			} else if (client.death !== undefined) {
 				client.death.time--;
 			}

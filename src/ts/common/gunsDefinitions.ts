@@ -1,11 +1,9 @@
 import * as entities from './entities';
 import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
 import { point } from './utils';
-import { CreateEntityMethod, WeaponDescriptions } from './interfaces';
+import { WeaponDescriptions } from './interfaces';
 import { getItemFromHoldable } from './inventory';
 import { getGunInvItem } from './gunsMap';
-export const shootableWeapons = new Map<CreateEntityMethod['type'], number[] | null>();
-export const shootableBattleSaddleWeapons = new Map<CreateEntityMethod['type'], number[] | null>();
 
 // Holdable guns
 export const holdWeapons: WeaponDescriptions = {
@@ -13,7 +11,7 @@ export const holdWeapons: WeaponDescriptions = {
 		shootingGun: smg9mmFiring.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -35,7 +33,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.smg10mm.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -52,7 +50,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.pistol9mm.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -70,7 +68,7 @@ export const holdWeapons: WeaponDescriptions = {
 		shootingGun: magnum44Firing.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -87,7 +85,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.mmpistol127.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -104,7 +102,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.diypistol.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -121,7 +119,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.diyrevolver.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -138,7 +136,7 @@ export const holdWeapons: WeaponDescriptions = {
 	[entities.diyscrap.type] : {
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -156,7 +154,7 @@ export const holdWeapons: WeaponDescriptions = {
 		shootingGun: pistol10mmFiring.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
-			speed: 20, // The speed that bullet travel
+			speed: 10, // The speed that bullet travel
 			lifeTime: 2, // The time that bullet should disappear
 		},
 		casing: {
@@ -175,7 +173,7 @@ export const holdWeapons: WeaponDescriptions = {
 		shootingGun: plasmapistolFiring.type,
 		bullet: {
 			entity: [entities.gunBulletPlasma1, entities.gunBulletPlasma2, entities.gunBulletPlasma3 ],
-			speed: 15,
+			speed: 10,
 			lifeTime: 2,
 		},
 		barrel: point(0.8125, 0),
@@ -198,7 +196,7 @@ export const battleSaddleWeapons: WeaponDescriptions = {
 	1: { // riflefal
 		bullet: {
 			entity: [entities.bullet5],
-			speed: 20,
+			speed: 10,
 			lifeTime: 2,
 		},
 		casing: {
@@ -237,15 +235,12 @@ gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
 	const dam = descriptor[gun].gunDamage;
 	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
-	const map = isBattleSaddle ? shootableBattleSaddleWeapons : shootableWeapons;
-	map.set(gun, damage);
 	if (DEVELOPMENT && damage) {
 		const inv = isBattleSaddle ? getGunInvItem(gun) : getItemFromHoldable(gun);
 		if (inv && !inv.maxDurability) {
 			console.error(`Missing durability on inv item "${inv.id}"`);
 		}
 	}
-	delete descriptor[gun]; // removing ref on server as it is not needed
 } : funCreateRef);
 
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap

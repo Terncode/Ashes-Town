@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, ShootDes, ShootType,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, holdItem, getOriginFromClient, teleportTo, getHoldItemType, unholdItem } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, getHoldItemType } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
@@ -40,10 +40,7 @@ import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem, inventoryStoreGunItem } from './inventoryServerUtils';
-import { shootableBattleSaddleWeapons, shootableWeapons } from '../common/gunsDefinitions';
-import { random } from 'lodash';
-import { getItemFromHoldable } from '../common/inventory';
-import { getGunInvItem } from '../common/gunsMap';
+import { ponyShoot } from './serverGuns';
 
 interface AddedEntity {
 	name: string;
@@ -250,60 +247,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.hiding.requestUnhideAll(this.client);
 				break;
 			case Action.Shoot: {
-				if (!DEVELOPMENT) {
-					return;
+				if (DEVELOPMENT) {
+					ponyShoot(this.pony, this.map, this.world);
 				}
-
-				const updateObservableClients = (type: number, shootType: ShootType, damage?: number) => {
-					if (this.pony.region) {
-						const shootDes: ShootDes = { type, shootType };
-						if (damage) {
-							shootDes.damage = damage;
-						}
-						for (const client of this.pony.region.clients) {
-							client.actionParam(this.pony.id, Action.Shoot, shootDes);
-						}
-					}
-				};
-
-				const hold = this.pony.options && this.pony.options.hold;
-				const gun = this.pony.options && this.pony.options.gun;
-				if (hold && shootableWeapons.has(hold.type)) {
-					const randomDamage = shootableWeapons.get(hold.type);
-					if (randomDamage) {
-						const inv = getItemFromHoldable(hold.type);
-						if (inv) {
-							if (hold.damage === undefined) {
-								hold.damage = inv.maxDurability;
-							}
-							hold.damage! -= random(randomDamage[0], randomDamage[1]);
-							if (hold.damage! <= 0) {
-								unholdItem(this.pony);
-							} else {
-								holdItem(this.pony, hold.type, hold.damage);
-							}
-						}
-					}
-					updateObservableClients(hold.type, ShootType.Mouth, hold.damage);
-				} else if (gun && shootableBattleSaddleWeapons.has(gun.type)) {
-					const randomDamage = shootableBattleSaddleWeapons.get(gun.type);
-					if (randomDamage) {
-						const inv = getGunInvItem(gun.type);
-						if (inv) {
-							if (gun.damage === undefined) {
-								gun.damage = inv.maxDurability;
-							}
-							gun.damage! -= random(randomDamage[0], randomDamage[1]);
-							if (gun.damage! <= 0) {
-								unholdItem(this.pony);
-							} else {
-								holdItem(this.pony, gun.type, gun.damage);
-							}
-						}
-					}
-					updateObservableClients(gun.type, ShootType.BattleSaddle, gun.damage);
-				}
-				// TODO: merge logic in to one function;
 				break;
 			}
 			default:

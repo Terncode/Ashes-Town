@@ -26,6 +26,7 @@ import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
+import { UpdateController } from './controllers/updateController';
 
 
 export interface EntityData {
@@ -717,3 +718,58 @@ export function removeLightFromLightController(map: ServerMap, entity: ServerEnt
 		}
 	}
 }
+
+
+export function addEntityToUpdateController(map: ServerMap, entity: ServerEntity) {
+	if (entity.serverUpdate) {
+		let update = map.controllers.find(c => c instanceof UpdateController) as (UpdateController | undefined);
+		if (!update) {
+			if (DEVELOPMENT) {
+				const error = new Error(`Missing Update controller on map ${map.id}!`);
+				console.error(error);
+				console.warn(`Instantiating Update controller on map ${map.id}`);
+			}
+			update = new UpdateController(map);
+			map.controllers.push(update);
+		}
+		if (update) {
+			update.addEntity(entity);
+		}
+	}
+}
+export function removeFromUpdateController(map: ServerMap, entity: ServerEntity) {
+	const updateController = map.controllers.find(c => c instanceof UpdateController) as (UpdateController | undefined);
+	if (updateController) {
+		updateController.removeEntity(entity);
+	}
+}
+
+/**
+ * callback `update` must return boolean value if entity should be removed from map before time elapses.
+*/
+export function addTempEntity(world: World, map: ServerMap, entity: ServerEntity, time: number,
+								update?: (delta: number, now: number, entity: ServerEntity) => boolean) {
+
+	const removeEntity = () => {
+		world.removeEntity(entity, map);
+		removeFromUpdateController(map, entity);
+	};
+
+	const decreaseTime = (delta: number) => {
+		time -= delta;
+		if (time < 0) {
+			removeEntity();
+		}
+	};
+
+	if (update) {
+		entity.serverUpdate = (delta, now) => update(delta, now, entity) ? removeEntity() : decreaseTime(delta);
+	} else {
+		entity.serverUpdate = (delta) => decreaseTime(delta);
+	}
+	world.addEntity(entity, map);
+	addEntityToUpdateController(map, entity);
+
+	return entity;
+}
+

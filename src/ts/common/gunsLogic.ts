@@ -1,14 +1,14 @@
 import { random, sample } from 'lodash';
-import { isEntityColliding } from '../../common/collision';
-import { SECOND } from '../../common/constants';
-import { createAnEntity, poof } from '../../common/entities';
-import { hasHeadTurned, isFacingRight } from '../../common/entityUtils';
-import { Casing, Entity, HoldingGunState, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootEntity, ShootType, WeaponDescription, WorldMap } from '../../common/interfaces';
-import { point, removeItem } from '../../common/utils';
-import { addEntity, removeEntity } from '../../common/worldMap';
-import { PonyTownGame } from '../game';
-import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
-import { vibrate } from '../vibrate';
+import { isEntityColliding } from './collision';
+import { SECOND } from './constants';
+import { createAnEntity, poof } from './entities';
+import { hasHeadTurned, isFacingRight } from './entityUtils';
+import { Casing, Entity, HoldingGunState, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
+import { point, removeItem } from './utils';
+import { addEntity, removeEntity } from './worldMap';
+import { PonyTownGame } from '../client/game';
+import { battleSaddleWeapons, holdWeapons } from './gunsDefinitions';
+import { vibrate } from '../client/vibrate';
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
@@ -59,7 +59,7 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 
 	const barrelMethod = getBarrel(weapon, pony, isMouth);
 	const barrel = barrelMethod();
-	const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
+	//const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
 	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth);
 	createFlash(weapon, pony);
@@ -72,19 +72,13 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 		}, 1000);
 	}
 
-	const shoot = createGunShoot(weapon, bullet, flipped, isHeadTurned, barrelMethod, pony, casing);
+	const shoot = createGunShoot(weapon,  flipped, isHeadTurned, barrelMethod, pony, casing);
 	bullets.push(shoot);
 }
 
-function createGunShoot(weapon: WeaponDescription, bulletEntity: Entity, flipped: boolean, isHeadTurned: boolean, barrel: () => Point, pony: Pony, casing?: Casing): Shoot {
+function createGunShoot(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, barrel: () => Point, pony: Pony, casing?: Casing): Shoot {
 	flipped = isHeadTurned ? !flipped : flipped;
 	const bullet: Shoot = {
-		bullet: {
-			entity: bulletEntity,
-			speed: weapon.bullet.speed === -1 ? weapon.bullet.speed : flipped ? weapon.bullet.speed : -weapon.bullet.speed,
-			lifeTime: weapon.bullet.lifeTime,
-			time: 0,
-		},
 		barrel,
 		pony,
 	};
@@ -119,13 +113,11 @@ function getBarrel(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
 	return () => point(getXoffset(), pony.y + barrelOffsetY);
 }
 
-function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean, headFlipped: boolean) {
+export function createBullet(weapon: WeaponDescription, flipped: boolean, headFlipped: boolean) {
 	flipped = headFlipped ? !flipped : flipped;
 	const bulletEntityRan = sample(weapon.bullet.entity)!;
 	const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
-	const bullet = bulletEntityMethod(barrel.x, barrel.y);
-
-	addEntity(map, bullet);
+	const bullet = bulletEntityMethod(weapon.barrel.x, weapon.barrel.y);
 	return bullet;
 }
 
@@ -217,8 +209,8 @@ function genHalfCircle(x: number, y: number, radius: number, points: Point[], re
 
 export function updateBullets(map: WorldMap, delta: number) {
 	const removes: Shoot[] = [];
-	const update = (shoot: Shoot, key: keyof Shoot) => {
-		const shootEntity = shoot[key] as ShootEntity;
+	const update = (shoot: Shoot) => {
+		const shootEntity = shoot.casing;
 		if (shootEntity && shootEntity.entity) {
 			shootEntity.time += delta;
 			if (shootEntity.time > shootEntity.lifeTime) {
@@ -229,28 +221,12 @@ export function updateBullets(map: WorldMap, delta: number) {
 	};
 
 	for (const shoot of bullets) {
-		update(shoot, 'bullet');
-		update(shoot, 'casing');
+		update(shoot);
 
-		const barrel = shoot.barrel();
-		if (!shoot.bullet.entity && !(shoot.casing && shoot.casing.entity)) {
+		if (!(shoot.casing && shoot.casing.entity)) {
 			removes.push(shoot);
 		} else {
-			if (shoot.bullet.entity) {
-				if (shoot.bullet.speed === -1) {
-					shoot.bullet.entity.y = barrel.y;
-					shoot.bullet.entity.x = barrel.x;
-				} else {
-					shoot.bullet.entity.x += shoot.bullet.speed * (delta * 0.5);
-
-					if (isEntityColliding(shoot.bullet.entity.x, shoot.bullet.entity.y, map, false)) { // TODO: Rename isPonyColliding function
-						removeEntity(map, shoot.bullet.entity);
-						shoot.bullet.entity = undefined;
-					}
-				}
-			}
-
-			if (shoot.casing && shoot.casing.entity) {
+				if (shoot.casing && shoot.casing.entity) {
 				const index = Math.floor(shoot.casing.time / shoot.casing.lifeTime * shoot.casing.trajectory.length);
 				const trajectoryPoint = shoot.casing.trajectory[index];
 				shoot.casing.entity.x = trajectoryPoint.x;

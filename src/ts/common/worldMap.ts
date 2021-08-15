@@ -25,7 +25,7 @@ import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
-import { updateBullets } from '../client/guns/gunsLogic';
+import { updateBullets } from './gunsLogic';
 
 
 const defaultMapInfo: MapInfo = {

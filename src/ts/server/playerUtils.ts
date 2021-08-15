@@ -1863,7 +1863,7 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	return undefined;
 }
 
-export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false) {
+export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false, leaveReasonString = 'killed') {
 	if (client.death) {
 		return;
 	}
@@ -1873,7 +1873,7 @@ export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = 
 	makeSober(client.pony);
 	removeMintAltEffect(client);
 
-	let leaveReasonString = 'killed';
+
 	switch (leaveReason) {
 		case LeaveReason.LandMine:
 			leaveReasonString = 'Stepped on landmine';

@@ -2582,7 +2582,6 @@ export interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
 export interface Shoot {
 	pony: Pony;
 	casing?: ShootCasingEntity;
-	bullet: ShootEntity;
 	barrel: () => Point;
 }
 export interface Casing {

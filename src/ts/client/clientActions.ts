@@ -23,7 +23,7 @@ import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './guns/gunsLogic';
+import { shoot } from '../common/gunsLogic';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;

@@ -46,7 +46,7 @@ import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
-import { updateGunHold } from '../client/guns/gunsLogic';
+import { updateGunHold } from './gunsLogic';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -579,7 +579,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const holdingUpdated =
 		state.holding !== undefined &&
 		state.holding.update !== undefined &&
-		state.holding.update(delta, gameTime)
+		state.holding.update(delta, gameTime);
 
 	// blink
 	pony.blinkTime += delta;
