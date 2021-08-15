@@ -33,6 +33,8 @@ import * as lang from '../../../client/localizationStrings/langApp';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
+const bodyExtrasTitles = ['', 'Changeling'];
+const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]);
 //const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
 
 const horns = addLabels(sprites.horns, [
@@ -80,6 +82,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly ears = ears;
 	readonly facialHair = mergedFacialHair;
 	readonly masks = mergedMasks;
+	readonly bodyExtras = addTitles(mergedBodyExtras, bodyExtrasTitles);
 	readonly headAccessories = mergedHeadAccessories;
 	//readonly headAccessories = addTitles(mergedHeadAccessories, headAccessoriesTitles);
 	readonly earAccessories = mergedEarAccessories;

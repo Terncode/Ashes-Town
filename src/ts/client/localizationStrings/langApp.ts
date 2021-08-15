@@ -319,6 +319,10 @@ export const charWeapons = definedLocalization.define({
 	default: 'Weapons',
 	ru: 'Оружие',
 });
+export const charBodyExtras = definedLocalization.define({
+	default: 'Extras',
+	ru: 'Дополнительно',
+});
 export const charLegFrontArmorTop = definedLocalization.define({
 	default: 'Both front top',
 	ru: 'Обе передние сверху',

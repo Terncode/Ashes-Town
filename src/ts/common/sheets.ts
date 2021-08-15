@@ -524,6 +524,18 @@ export const sheets: (Sheet | Spacer)[] = [
 	},
 	{
 		...waistSheet,
+		name: 'body - extras',
+		file: 'body-extras',
+		fieldName: 'bodyExtras',
+		layers: [
+			{ name: 'behind', set: 'bodyExtrasBehind' },
+			{ name: 'optional', set: 'bodyExtrasOptional' },
+			{ name: 'front', set: 'bodyExtrasFront' },
+		],
+		importOffsets: offsets.chestAccessoryOffsets,
+	},
+	{
+		...waistSheet,
 		name: 'body - gun accessory',
 		file: 'body-gun-accessory',
 		fieldName: 'waistGunAccessory',

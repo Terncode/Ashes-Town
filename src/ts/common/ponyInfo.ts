@@ -10,7 +10,7 @@ import { parseColorFast, getR, getAlpha, colorFromRGBA, getG, getB, colorToHexRG
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
 } from '../client/ponyUtils';
 
 const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
@@ -116,6 +116,7 @@ export function createBasePony(): PonyInfo {
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
 		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
 		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
+		bodyExtras: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
@@ -284,6 +285,7 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.frontHooves, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(
 		info.backHooves, customOutlines, fillToOutline, getBaseFill(info.frontHooves), getBaseOutline(info.frontHooves));
+	syncLockedSpriteSet<T>(info.bodyExtras, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 
 	syncLockedSpriteSet<T>(info.mane, customOutlines, fillToOutline);
 
@@ -611,6 +613,7 @@ export function toPaletteGeneric<T>(
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
 		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),
 		extraAccessory: toSet(info.extraAccessory, mergedExtraAccessories),
+		bodyExtras: toSet(info.bodyExtras, mergedBodyExtras),
 
 		coatPalette: manager.addArray(toColorList([info.coatFill, info.coatOutline])),
 		coatFill: undefined,

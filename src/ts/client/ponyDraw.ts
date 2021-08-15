@@ -55,7 +55,6 @@ const hasNoMane = checker(NO_MANE_HEAD_ACCESSORIES);
 //edit
 const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
 
-const behindBackAccessory = partChecker([1]);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
 const gunAccessory = partChecker(BATTLE_SADDLE);
@@ -472,7 +471,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// legs
 	const behindX = x + FAR_OX;
 	const behindY = y + FAR_OY;
-	const hasTailAccessory = behindBackAccessory(info.backAccessory);
+	const backAccessoryType = info.backAccessory ? info.backAccessory.type : -1;
+	const backAccNone = backAccessoryType === 0;
+	const backAccBow = backAccessoryType === 1;
+	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
+	const chestAccCoat = chestAccessoryType === 9;
+	const hasChestAndBack = info.chestAccessory === undefined && (info.backAccessory === undefined || !backAccBow);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
 	const hasLegAccessoryInFront = legAccessoryInFront(info.frontLegAccessory);
@@ -549,12 +553,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	drawSet(batch, at(tails, failFrame), info.tail, tailX, tailY, WHITE);
 
 	// tail accessory
-	if (draw(options, NoDraw.BackAccessory) && hasTailAccessory) {
+	if (draw(options, NoDraw.BackAccessory) && backAccBow) {
 		drawSet(batch, backAccessories[body], info.backAccessory, x + backOffset.x, y + backOffset.y, WHITE);
 	}
 	// body
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.BodyOnly)) {
 		drawSet(batch, sprites.body[body], info.body, x, y, WHITE);
+	}
+	
+	//changeling2
+	if (!hasChestAndBack || !chestAccCoat) {
+		drawSet(batch, sprites.bodyExtrasBehind[body], info.bodyExtras, chestX, chestY, WHITE);
 	}
 
 	const frontX = x + frontLegOffset.x + frame.frontLegX;
@@ -582,14 +591,19 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-
 	// back accessory
-	if (draw(options, NoDraw.BackAccessory) && !hasTailAccessory) {
+	if (draw(options, NoDraw.BackAccessory) && !backAccBow) {
 		drawSet(batch, backAccessories[body], info.backAccessory, x + backOffset.x, y + backOffset.y, WHITE);
 	}
 	// close leg back sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasBackSleeves) {
 		drawSet(batch, at(sprites.backLegSleeves, frame.backLeg), info.backLegSleeves, backX, backY, WHITE);
+	}
+
+	//changeling
+	if (!chestAccCoat && (backAccNone || backAccBow)) {
+		drawSet(batch, sprites.bodyExtrasOptional[body], info.bodyExtras, chestX, chestY, WHITE);
+		drawSet(batch, sprites.bodyExtrasFront[body], info.bodyExtras, chestX, chestY, WHITE);
 	}
 
 	const isChestAccessoryInFront = chestAccessoryInFront(info.chestAccessory);
