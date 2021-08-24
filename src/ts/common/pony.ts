@@ -565,7 +565,6 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			return false;
 		let result = false;
 		const updateFlash = (flash: MuzzleFlash) => {
-			console.log(flash)
 			if (flash.entity.update) {
 				const output = flash.entity.update(delta, gameTime);
 				if (output) {
