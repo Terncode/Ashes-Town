@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType,
+	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash,
 } from './interfaces';
 import { hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
@@ -561,17 +561,25 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateAnimation(pony.magicEffect, delta);
 
 	const updateFlashes = () => {
-		if (!state.muzzleFlashes.length)
+		if (!state.muzzleFlashesMouth.length && !state.muzzleFlashesBattleSaddle.length)
 			return false;
 		let result = false;
-		for (const flash of state.muzzleFlashes) {
+		const updateFlash = (flash: MuzzleFlash) => {
+			console.log(flash)
 			if (flash.entity.update) {
 				const output = flash.entity.update(delta, gameTime);
 				if (output) {
 					result = output;
 				}
 			}
+		};
+		for (const flash of state.muzzleFlashesMouth) {
+			updateFlash(flash);
 		}
+		for (const flash of state.muzzleFlashesBattleSaddle) {
+			updateFlash(flash);
+		}
+
 		return result;
 	};
 

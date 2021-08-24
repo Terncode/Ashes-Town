@@ -1935,7 +1935,8 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
-	muzzleFlashes: MuzzleFlash[];
+	muzzleFlashesMouth: MuzzleFlash[];
+	muzzleFlashesBattleSaddle: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;

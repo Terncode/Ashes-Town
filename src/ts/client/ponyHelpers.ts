@@ -19,7 +19,8 @@ export function defaultPonyState(): PonyState {
 		expression: undefined,
 		drawFaceExtra: undefined,
 		flags: PonyStateFlags.None,
-		muzzleFlashes: [],
+		muzzleFlashesBattleSaddle: [],
+		muzzleFlashesMouth: []
 	};
 }
 

@@ -1,6 +1,6 @@
 import { random } from 'lodash';
 import { isEntityColliding } from '../common/collision';
-import { hasHeadTurned, isFacingRight } from '../common/entityUtils';
+import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { createBullet } from '../common/gunsLogic';
 import { getGunInvItem } from '../common/gunsMap';
@@ -38,9 +38,20 @@ export function ponyShoot(pony: ServerEntity, map: ServerMap, world: World) {
 		const flipped = isFacingRight(pony);
 		const isHeadTurned = isMouth && hasHeadTurned(pony);
 		const bulletEntity = createBullet(desc, flipped, isHeadTurned);
-		const ponyWith = 2;
+		const ponyWith = 1.5;
+		let offset = 0;
+
+		if (isFlying(pony)) {
+			offset = random(-0.6, -0.7, true);
+		} else if (isSittingState(pony.state)) {
+			offset = 0.25;
+		} else if (isLyingState(pony.state)) {
+			offset = 0.5;
+		} else if (isMoving(pony)) {
+			offset = random(-0.1, 0.1, true);
+		}
 		bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
-		bulletEntity.y += pony.y;
+		bulletEntity.y += pony.y + offset;
 		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
 		addTempEntity(world, map, bulletEntity, desc.bullet.lifeTime, (delta, __now, entity) => {
 			const currentRegion = getExpectedRegion(entity, map);

@@ -2,7 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth, MuzzleFlash
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -734,6 +734,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, waistBattleAccessories[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		}
 		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		drawMuzzleFlashes(batch, state.muzzleFlashesBattleSaddle, x + waistOffset.x, y + waistOffset.y, options);
 
 		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
@@ -942,8 +943,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
 			drawSet(batch, waistBattleAccessories[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		}
-
 		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawMuzzleFlashes(batch, state.muzzleFlashesBattleSaddle, x + waistOffset.x, y + waistOffset.y, options);
 
 		if (swimming) {
 			batch.clearCrop();
@@ -955,7 +956,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.save();
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
-			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
+			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0, state.muzzleFlashesMouth);
 			batch.restore();
 		}
 		if (swimming) {
@@ -964,13 +965,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	} else if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 	}
-
-	drawMuzzleFlashes(batch, state.muzzleFlashes, x, y, options);
 }
 
 export function drawHead(
 	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
-	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
+	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra, muzzleFlashesMouth }: State,
 	options: Options, flip: boolean, maneOffsetY: number, shouldDrawMouth = true
 ) {
 	if (draw(options, NoDraw.Body)) {
@@ -1066,7 +1065,7 @@ export function drawHead(
 		}
 	}
 	if (shouldDrawMouth) {
-		drawMouth(batch, info, options, holding, expression, headFrame, animationProperties, x, y);
+		drawMouth(batch, info, options, holding, expression, headFrame, animationProperties, x, y, muzzleFlashesMouth);
 	}
 
 	if (draw(options, NoDraw.Front2)) {
@@ -1138,7 +1137,8 @@ export function drawHead(
 }
 
 function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity | undefined,
-	expression: Expression | undefined, headFrame: HeadAnimationFrame, animationProperties: HeadAnimationProperties, x: number, y: number) {
+	expression: Expression | undefined, headFrame: HeadAnimationFrame, animationProperties: HeadAnimationProperties, x: number, y: number,
+	muzzleFlashes: MuzzleFlash[]) {
 		if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
 		const muzzle = getMouthFrame(!(!holding || (holding && holding.type === nightvisionAdmin.type)), expression, headFrame.mouth, info.muzzle, animationProperties);
 		const noses = at(sprites.noses, muzzle);
@@ -1146,6 +1146,7 @@ function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity |
 		nose.mouth && batch.drawSprite(nose.mouth, WHITE, info.defaultPalette, x, y);
 
 		drawHoldItem(batch, holding, x, y);
+		drawMuzzleFlashes(batch, muzzleFlashes, x, y, options);
 
 		drawSet(batch, noses, info.nose, x, y, WHITE);
 
@@ -1162,7 +1163,7 @@ function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: n
 		holding.draw(batch, holdingDrawOptions);
 	}
 }
-function drawMuzzleFlashes(batch: Batch, muzzleFlashes: PonyState['muzzleFlashes'], x: number, y: number, options: Options) {
+function drawMuzzleFlashes(batch: Batch, muzzleFlashes: MuzzleFlash[], x: number, y: number, options: Options) {
 	for (const muzzleFlash of muzzleFlashes) {
 		if (muzzleFlash.entity.draw) {
 			muzzleFlash.entity.x = toWorldX(x + toInt(muzzleFlash.entity.pickableX));

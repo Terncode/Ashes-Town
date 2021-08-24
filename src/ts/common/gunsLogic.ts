@@ -62,7 +62,7 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	//const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
 	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth);
-	createFlash(weapon, pony);
+	createFlash(weapon, pony, isMouth);
 
 	if (shootDes.damage && shootDes.damage <= 0) {
 		const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
@@ -154,7 +154,7 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 	return undefined;
 }
 
-function createFlash(weapon: WeaponDescription, pony: Pony) {
+function createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
 	if (weapon.muzzleFlash) {
 		const flashEntityRan = sample(weapon.muzzleFlash.entities)!;
 		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
@@ -164,10 +164,12 @@ function createFlash(weapon: WeaponDescription, pony: Pony) {
 			entity: flashEntity,
 			lastTime: performance.now(),
 		};
-		pony.ponyState.muzzleFlashes.push(flashObject);
+		const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
+		muzzleFlashes.push(flashObject);
 		setTimeout(() => {
-			removeItem(pony.ponyState.muzzleFlashes, flashObject);
+			removeItem(muzzleFlashes, flashObject);
 		}, flashEntity.animationTime ||  SECOND);
+
 		return flashEntity;
 	}
 	return undefined;
