@@ -1,10 +1,10 @@
-import { random, sample } from 'lodash';
+import {  random, sample } from 'lodash';
 import { isEntityColliding } from './collision';
 import { SECOND } from './constants';
 import { createAnEntity, poof } from './entities';
-import { hasHeadTurned, isFacingRight } from './entityUtils';
+import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from './entityUtils';
 import { Casing, Entity, HoldingGunState, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
-import { point, removeItem } from './utils';
+import { point, removeItem, last } from './utils';
 import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from '../client/game';
 import { battleSaddleWeapons, holdWeapons } from './gunsDefinitions';
@@ -54,6 +54,25 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	}
 
 	const flipped = isFacingRight(pony);
+	const offset = point(0, 0);
+	if (isFlying(pony)) {
+		offset.y = 0.7;
+	} else if (isSittingState(pony.state)) {
+		if (isMouth) {
+			offset.y = -0.25;
+			offset.x = 0.27;
+		} else {
+			offset.y = -0.35;
+			offset.x = 0.275;
+		}
+	} else if (isLyingState(pony.state)) {
+		if (isMouth) {
+			offset.y = -0.47;
+		} else {
+			offset.y = -0.45;
+		}
+		offset.x = 0.21;
+	}
 	const isHeadTurned = isMouth && hasHeadTurned(pony);
 	const flipWidth = 0.03125;
 
@@ -61,7 +80,7 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	const barrel = barrelMethod();
 	//const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
-	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth);
+	const casing = createCasing(weapon, map, pony, flipped, isHeadTurned, flipWidth, offset);
 	createFlash(weapon, pony, isMouth);
 
 	if (shootDes.damage && shootDes.damage <= 0) {
@@ -121,34 +140,53 @@ export function createBullet(weapon: WeaponDescription, flipped: boolean, headFl
 	return bullet;
 }
 
-function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flipped: boolean, isHeadTurned: boolean, flipWidth: number): Casing | undefined {
+function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Point, flipped: boolean, isHeadTurned: boolean, flipWidth: number, offset: Point): Casing | undefined {
 	flipped = isHeadTurned ? !flipped : flipped;
 	if (weapon.casing) {
 		const casingOffsetX = weapon.casing.offset.x;
 		const casingOffsetY = weapon.casing.offset.y;
-		const casing = point(flipped ? pony.x + casingOffsetX : pony.x - casingOffsetX - flipWidth, pony.y);
-		const ground = pony.y + casingOffsetY;
+		const casing = point(flipped ? pony.x + casingOffsetX : pony.x - casingOffsetX - flipWidth, pony.y + casingOffsetY);
 		const trajectory: Point[] = [];
-		const circleSize = random(1.25, 1.75, true); // TODO: different randomize?
+		const radiusX = weapon.casing.trajectoryCircle ? weapon.casing.trajectoryCircle.x : 1.25;
+		const radiusY = weapon.casing.trajectoryCircle ? weapon.casing.trajectoryCircle.y : 1.75;
+		const radius = random(radiusX, radiusY, true); // TODO: different randomize?
 		const circles = 2;
-		let x = casing.x;
+		let x = flipped ? casing.x - offset.x : casing.x + offset.x;
+		const y = casing.y - offset.y;
+		const ground = pony.y + 2.25;
+		const degrees = flipped ? 135 : 45;
+		const pos = getXandYFromDegrees(degrees + 180, radius);
+		const i0x = x - pos.x ;
+		const i0y = y - pos.y;
 		for (let i = 0; i < circles; i++) {
-			const percent = 1 - (i / circles);
-			const actualSize = circleSize * percent;
-			x = flipped ?  x - actualSize : x  + actualSize;
-			genHalfCircle(x, ground, actualSize, trajectory, flipped, i === 0 ? (flipped ? 135 : 45) : 0);
-			x = flipped ?  x - actualSize : x  + actualSize;
+			if (i === 0) {
+				genHalfCircle(i0x, i0y, radius, trajectory, flipped, degrees, ground);
+			} else {
+				const percent = 1 - (i / circles);
+				const actualRadius = radius * percent;
+				const pos = last(trajectory)!;
+				const x = flipped ? pos.x - actualRadius : pos.x + actualRadius;
+				genHalfCircle(x, pos.y, actualRadius, trajectory, flipped, 0, ground);
+			}
 		}
 		const casingEntity = flipped ? sample(weapon.casing.entity)!.mirrored : sample(weapon.casing.entity)!;
 		const entity = casingEntity(trajectory[0].x, trajectory[0].y);
 		addEntity(map, entity);
-		// DEBUG uncomment to see trajectory of the casing
-		// for (let i = 0; i < trajectory.length; i += 2) {
-		// 	const x = trajectory[i].x;
-		// 	const y = trajectory[i].y;
-		// 	const shell = entities.canada(x, y);
-		// 	addEntity(map, shell);
+		// // DEBUG uncomment to see trajectory of the casing
+		// if (DEVELOPMENT) {
+		// 	const o: Entity[] = [];
+		// 	for (let i = 0; i < trajectory.length; i += 2) {
+		// 		const x = trajectory[i].x;
+		// 		const y = trajectory[i].y;
+		// 		const shell = casingEntity(x, y);
+		// 		addEntity(map, shell);
+		// 		o.push(shell);
+		// 	}
+		// 	setTimeout(() => {
+		// 		o.forEach(e => removeEntity(map, e));
+		// 	}, 1000 * 5);
 		// }
+
 		return { trajectory, entity };
 	}
 	return undefined;
@@ -175,7 +213,15 @@ function createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
 	return undefined;
 }
 
-function genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0) {
+function getXandYFromDegrees(degrees: number, radius: number) {
+	const radians = degrees * (Math.PI / 180);
+	const x = Math.cos(radians) * radius;
+	const y = Math.sin(radians) * radius;
+	return point(x, y);
+}
+
+function genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0, ground = 0) {
+	const half = 180;
 	const inFor = (i: number) => {
 		if (reverse && offset) {
 			if (i > offset) {
@@ -186,26 +232,37 @@ function genHalfCircle(x: number, y: number, radius: number, points: Point[], re
 				return true;
 			}
 		}
-		const degrees = i + 180; // 360
-		const radians = degrees * (Math.PI / 180);
-		const xx = Math.cos(radians) * radius;
-		const yy = Math.sin(radians) * radius;
-		points.push(point(x + xx, y + yy));
+		const pos = getXandYFromDegrees(i + half, radius);
+		pos.x += x;
+		pos.y += y;
+		if (pos.y > ground) {
+			return true;
+		}
+		points.push(pos);
 		return false;
 	};
 
 	if (reverse) {
-		for (let i = 180; i >= 0; i--) {
+		for (let i = half; i >= 0; i--) {
 			if (inFor(i)) {
 				continue;
 			}
 		}
 	} else {
-		for (let i = 0; i < 180; i++) {
+		for (let i = 0; i < half; i++) {
 			if (inFor(i)) {
 				continue;
 			}
 		}
+	}
+
+	while (true) {
+		const a = last(points);
+		if (!a || a.y > ground)
+			return;
+		const cor = {...points[points.length - 1]};
+		cor.y += 0.025;
+		points.push(cor);
 	}
 }
 

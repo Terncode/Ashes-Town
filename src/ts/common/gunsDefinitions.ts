@@ -16,7 +16,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
@@ -38,7 +38,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
@@ -55,7 +55,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.6875, 0),
@@ -73,7 +73,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.8125, 0),
@@ -90,7 +90,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
@@ -107,7 +107,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.71875, 0),
@@ -124,7 +124,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0),
@@ -141,7 +141,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.8125, 0.0416666666667),
@@ -159,7 +159,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.875, 1.15625),
+			offset: point(0.5, 0.9),
 			lifeTime: 1,
 		},
 		barrel: point(0.6875, 0),
@@ -201,7 +201,7 @@ export const battleSaddleWeapons: WeaponDescriptions = {
 		},
 		casing: {
 			entity: [entities.caseAnim],
-			offset: point(0.5, 1.5),
+			offset: point(0.03, 1.25),
 			lifeTime: 1,
 		},
 		barrel: point(0.75, 0.4),

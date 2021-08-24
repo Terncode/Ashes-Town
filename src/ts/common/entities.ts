@@ -7778,11 +7778,12 @@ export const shot2 = doodadMirror(n('shot2'), sprites.weprangprojectiles_shot2, 
 export const shot3 = doodadMirror(n('shot3'), sprites.weprangprojectiles_shot3, 14, 37, 0);
 
 const stat = mixFlags(EntityFlags.StaticY);
+const yCasing = 55;
 export const bullet1 = doodadMirror(n('bullet1'), sprites.weprangprojectiles_bullet1, 0, 31, 0);
 export const bullet2 = doodadMirror(n('bullet2'), sprites.weprangprojectiles_bullet2, 0, 31, 0);
 export const bullet3 = doodadMirror(n('bullet3'), sprites.weprangprojectiles_bullet3, 0, 31, 0);
 export const bullet4 = doodadMirror(n('bullet4'), sprites.weprangprojectiles_bullet4, 0, 31, 0);
-export const bullet5 = doodadMirror(n('bullet5'), sprites.weprangprojectiles_bullet5, 0, 31, 0, mixLightSprite(sprites.light_gunBullet, 0xf3bb2bff, 0, 31), stat);
+export const bullet5 = doodadMirror(n('bullet5'), sprites.weprangprojectiles_bullet5, 0, 31, 0, mixLightSprite(sprites.light_gunBullet, 0xf3bb2bff, 0, 31), stat, mixOrder(1));
 export const case1 = doodad(n('case1'), sprites.weprangprojectiles_case1, 0, 0, 0);
 export const case2 = doodad(n('case2'), sprites.weprangprojectiles_case2, 0, 0, 0);
 export const case3 = doodad(n('case3'), sprites.weprangprojectiles_case3, 0, 0, 0);
@@ -7793,8 +7794,8 @@ export const gunBulletPlasma1 = doodadMirror(n('gunBulletPlasma1'), sprites.wepr
 export const gunBulletPlasma2 = doodadMirror(n('gunBulletPlasma2'), sprites.weprangprojectiles_plasma2, 0, 33, 0, mixLight(0x79b14820, -6, 29, 75, 55), mixLightSprite(sprites.light_gunBulletPlasma2, 0x54bb2dff, 0, 33), stat);
 export const gunBulletPlasma3 = doodadMirror(n('gunBulletPlasma3'), sprites.weprangprojectiles_plasma3, 0, 33, 0, mixLight(0x48b16b20, -6, 29, 75, 55), mixLightSprite(sprites.light_gunBulletPlasma3, 0x54bb2dff, 0, 33), stat);
 export const caseAnim: CreateMirrorEntity = createMirror(
-	registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, 38, {lightSprite: sprites.light_gunCase}), mixOrder(1)),
-	registerMix(n('caseAnim-m'), mixAnimation(sprites.casetest, 6, 2, 38, {lightSprite: sprites.light_gunCase, flipped: true}), mixOrder(1))
+	registerMix(n('caseAnim'), mixAnimation(sprites.casetest, 6, 2, yCasing, {lightSprite: sprites.light_gunCase}), mixOrder(1)),
+	registerMix(n('caseAnim-m'), mixAnimation(sprites.casetest, 6, 2, yCasing, {lightSprite: sprites.light_gunCase, flipped: true}), mixOrder(1))
 );
 
 /*{

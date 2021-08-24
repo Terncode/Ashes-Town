@@ -2556,6 +2556,7 @@ export interface WeaponBullet extends WeaponBulletBase {
 }
 export interface WeaponCasing extends WeaponBulletBase {
 	offset: Point;
+	trajectoryCircle?: Point;
 }
 export interface WeaponDescription {
 	shootingGun?: number;
