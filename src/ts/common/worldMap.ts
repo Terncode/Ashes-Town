@@ -26,6 +26,7 @@ import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
 import { updateBullets } from './gunsLogic';
+import { savePlayerPosition } from '../client/sec';
 
 
 const defaultMapInfo: MapInfo = {
@@ -669,7 +670,17 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 	const map = game.map;
 
 	for (const entity of map.entitiesMoving) {
+		const hasXPush = !!entity.xPush;
 		updatePosition(entity, delta, map);
+		if (entity.type === PONY_TYPE) {
+			if (entity.xPush) {
+				if (entity === game.player) {
+					savePlayerPosition();
+				}
+			} else if (hasXPush && isMoving(entity)) {
+				removeItem(game.map.entitiesMoving, entity);
+			}
+		}
 	}
 
 	for (const entity of map.entities) {

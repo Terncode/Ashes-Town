@@ -139,11 +139,6 @@ const actionActions = [
 	actionButtonAction('magic', 'Magic', Action.Magic),
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
-if (DEVELOPMENT) {
-	actionActions.push(
-		actionButtonAction('shoot', 'Shoot', Action.Shoot),
-	);
-}
 
 const actionCommandActions = [
 	commandButtonAction('/consume', '🥣', 'Consume'),

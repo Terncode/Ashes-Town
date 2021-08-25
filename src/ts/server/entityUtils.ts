@@ -387,7 +387,7 @@ export function getDestFromVelocity(entity: Entity, delta: number, map: IMap<Reg
 			waterSpeed = 0.25;
 		}
 		return (!isFlying(entity) && inWater) ? waterSpeed : 1.0;
-	}
+	};
 	const speed = calculateSpeed ? getWaterSpeed() : 1.0;
 	const destX = ex + entity.vx * speed * delta;
 	const destY = ey + entity.vy * speed * delta;

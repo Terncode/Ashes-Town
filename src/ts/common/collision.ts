@@ -101,7 +101,28 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
+function easeInCirc(percent: number): number {
+	percent = clamp(percent, 0, 1);
+	return Math.sqrt(1 - Math.pow(percent - 1, 2));
+}
+
 export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
+
+	if (!SERVER) {
+		if (entity.xPush) {
+			if (entity.xPush) {
+				entity.xPush.progress += delta / entity.xPush.duration;
+				const c = entity.xPush.width * easeInCirc(entity.xPush.progress);
+				const actualDistance = c - entity.xPush.traveled;
+				entity.xPush.traveled += actualDistance;
+				entity.x += actualDistance;
+				if (entity.xPush.progress > 1) {
+					delete entity.xPush;
+				}
+			}
+		}
+	}
+
 	const ex = entity.x;
 	const ey = entity.y;
 

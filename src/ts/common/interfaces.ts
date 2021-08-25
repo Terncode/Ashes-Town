@@ -700,6 +700,16 @@ export interface Entity extends EntityPart {
 	spawn?: Rect;
 	npc?: boolean;
 	items?: InventoryItem[];
+
+	// push animated
+	xPush?: ExpectedX;
+}
+
+interface ExpectedX {
+	width: number;
+	traveled: number;
+	duration: number;
+	progress: number;
 }
 
 export interface FakeEntity {
@@ -1571,7 +1581,6 @@ export const enum Action {
 	Excite,
 	Nod,
 	ToggleTallWalls,
-	Shoot,
 
 	HoldTool,
 	MoveEntity,
@@ -2610,4 +2619,5 @@ export enum ShootType {
 
 export interface ShootDes extends PonyHold {
 	shootType: ShootType;
+	newX: number;
 }

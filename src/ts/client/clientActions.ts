@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -219,16 +219,24 @@ export class ClientActions implements SocketClient {
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
 				break;
-			case Action.Shoot:
-				const pony = this.game.map.entitiesById.get(id);
-				if (pony && isPony(pony)) {
-					shoot(this.game, pony, param);
-				}
-				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32] })
+	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number) {
+		const pony = this.game.map.entitiesById.get(id);
+		if (pony && isPony(pony)) {
+			const s: ShootDes = {
+				shootType: mouth ? ShootType.Mouth : ShootType.BattleSaddle,
+				type: hold,
+				damage,
+				newX,
+			};
+			shoot(this.game, pony, s);
+		}
+	}
+
 	@Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.game.player = undefined;

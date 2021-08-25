@@ -473,7 +473,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
-	@Method({ rateLimit: '4/s', serverRateLimit: '10/s', binary: [Bin.I16, Bin.Bool] })
+	@Method({ binary: [Bin.I16, Bin.Bool] })
 	shoot(index: number, mouth: boolean) {
 		if (DEVELOPMENT) {
 			validateNumber (index, 'index');

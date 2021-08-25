@@ -2072,6 +2072,9 @@ export class PonyTownGame implements Game {
 		paletteBatch!.drawnTrisStats = 0;
 		paletteBatch!.flushes = 0;
 	}
+	get gameTime() {
+		return this.drawOptions.gameTime;
+	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

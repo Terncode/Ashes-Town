@@ -1,16 +1,16 @@
 import { random } from 'lodash';
 import { isEntityColliding } from '../common/collision';
-import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isSittingState } from '../common/entityUtils';
+import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { createBullet } from '../common/gunsLogic';
-import { Action, LeaveReason, ShootDes, ShootType, WeaponDescription } from '../common/interfaces';
+import { LeaveReason, WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
 import { distance } from '../common/utils';
 import { getDestFromVelocity } from './entityUtils';
 import { removeNegativeItem } from './inventoryServerUtils';
 import { unholdItem, holdItem, killPlayer, unholdGun, holdGun } from './playerUtils';
 import { getExpectedRegion, transferToRegion } from './regionUtils';
-import { IClient } from './serverInterfaces';
+import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { addTempEntity } from './serverMap';
 import { World } from './world';
 
@@ -26,78 +26,6 @@ export function ponyShoot(client: IClient, world: World, invIndex: number, mouth
 	if (!pony.options)
 		return false;
 
-
-	const updateObservableClients = (type: number, mouth: boolean, damage?: number) => {
-		const shootType: ShootType = mouth ? ShootType.Mouth : ShootType.BattleSaddle;
-		if (pony.region) {
-			const shootDes: ShootDes = { type, shootType };
-			if (damage) {
-				shootDes.damage = damage;
-			}
-			for (const client of pony.region.clients) {
-				client.actionParam(pony.id, Action.Shoot, shootDes);
-			}
-		}
-	};
-	const getRandomDamage = (desc: WeaponDescription) => {
-		if (desc.gunDamage) {
-			random(desc.gunDamage.min || desc.gunDamage.max, desc.gunDamage.max);
-		}
-		return 0;
-	};
-
-
-	const bullet = (desc: WeaponDescription, isMouth: boolean) => {
-		const flipped = isFacingRight(pony);
-		const isHeadTurned = isMouth && hasHeadTurned(pony);
-		const bulletEntity = createBullet(desc, flipped, isHeadTurned);
-		const ponyWith = 1.5;
-		let offset = 0;
-
-		if (isFlying(pony)) {
-			offset = random(-0.6, -0.7, true);
-		} else if (isSittingState(pony.state)) {
-			offset = 0.25;
-		} else if (isLyingState(pony.state)) {
-			offset = 0.5;
-		} else if (isMoving(pony)) {
-			offset = random(-0.1, 0.1, true);
-		}
-		bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
-		bulletEntity.y += pony.y + offset;
-		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
-		addTempEntity(world, map, bulletEntity, desc.bullet.lifeTime, (delta, __now, entity) => {
-			const currentRegion = getExpectedRegion(entity, map);
-			getDestFromVelocity(entity, delta, map); // forces entity x and y according to velocity
-			//console.log(entity.x, entity.y);
-			if (isEntityColliding(entity.x, entity.y, map, false)) {
-				return true;
-			}
-			const targetRegion = getExpectedRegion(entity, map);
-			const len = targetRegion.clients.length;
-			const killDistance = 0.5;
-			for (let i = 0; i < len; i++) {
-				if (targetRegion.clients[i].pony === pony) continue;
-				const dis = distance(targetRegion.clients[i].pony, entity);
-				if (dis < killDistance) {
-					killPlayer(targetRegion.clients[i], LeaveReason.Custom, true, `Killed by ${pony.name}`);
-					return true;
-				}
-			}
-
-			const regionChanged = currentRegion !== targetRegion;
-
-			if (regionChanged) {
-				transferToRegion(entity, targetRegion, map);
-			} else {
-				//updateEntity(entity, regionChanged);
-				//updateRegion(entity, map);
-			}
-
-			//console.log(entity.x, entity.y);
-			return false;
-		});
-	};
 
 	const hold = mouth ? pony.options.hold : pony.options.gun;
 	const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
@@ -128,24 +56,124 @@ export function ponyShoot(client: IClient, world: World, invIndex: number, mouth
 			} else if (DEVELOPMENT) {
 				console.warn(`Gun type does not have durability`);
 			}
-			hold.damage! -= getRandomDamage(holdWeapons[hold.type]);
+			hold.damage! -= calculateRandomDamage(holdWeapons[hold.type]);
 			if (hold.damage! <= 0) {
-				if (mouth) {
-					unholdItem(pony);
-				} else {
-					unholdGun(pony);
-				}
+				const unhold = mouth ? unholdItem : unholdGun;
+				unhold(pony);
 			} else {
-				if (mouth) {
-					holdItem(pony, hold.type, hold.damage);
-				} else {
-					holdGun(pony, hold.type, hold.damage);
-				}
+				const holdItm = mouth ? holdItem : holdGun;
+				holdItm(pony, hold.type, hold.damage);
 			}
 		}
 	}
-	bullet(weaponDef, mouth);
-	updateObservableClients(hold.type, mouth, hold.damage);
+	summonBullet(client, world, weaponDef, mouth);
+
+	processPushBack(weaponDef, client.pony, map);
+
+	updateObservableClients(pony, hold.type, mouth, hold.damage);
 	client.inventory.sync();
 	return true;
 }
+
+
+function processPushBack(_weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap) {
+	if (pony.vx) {
+		console.log("returning", pony.vx, pony.vy)
+		return;
+	}
+
+	if (isFlying(pony)) {
+		const pushBack = 0.25;
+		if (isFacingRight(pony)) {
+			if (!isEntityColliding(pony.x - pushBack, pony.y, map, true)) {
+				pony.x -= pushBack;
+			}
+		} else {
+			if (!isEntityColliding(pony.x + pushBack, pony.y, map, true)) {
+				pony.x += pushBack;
+			}
+		}
+	} else if (!isPonyLying(pony) && !isPonySitting(pony)) {
+		const pushBack = 0.05;
+		if (isFacingRight(pony)) {
+			if (!isEntityColliding(pony.x - pushBack, pony.y, map, false)) {
+				pony.x -= pushBack;
+			}
+		} else {
+			if (!isEntityColliding(pony.x + pushBack, pony.y, map, false)) {
+				pony.x += pushBack;
+			}
+		}
+	}
+}
+
+function updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0) {
+	if (pony.region) {
+		for (const client of pony.region.clients) {
+			client.entityShoot(pony.id, type, damage, mouth, pony.x);
+		}
+	}
+}
+
+function calculateRandomDamage(desc: WeaponDescription) {
+	if (desc.gunDamage) {
+		random(desc.gunDamage.min || desc.gunDamage.max, desc.gunDamage.max);
+	}
+	return 0;
+}
+
+
+function summonBullet(client: IClient, world: World, desc: WeaponDescription, isMouth: boolean) {
+	const map = client.map;
+	const pony = client.pony;
+	const flipped = isFacingRight(pony);
+	const isHeadTurned = isMouth && hasHeadTurned(pony);
+	const bulletEntity = createBullet(desc, flipped, isHeadTurned);
+	const ponyWith = 1.5;
+	let offset = 0;
+
+	if (isFlying(pony)) {
+		offset = random(-0.6, -0.7, true);
+	} else if (isSittingState(pony.state)) {
+		offset = 0.25;
+	} else if (isLyingState(pony.state)) {
+		offset = 0.5;
+	} else if (isMoving(pony)) {
+		offset = random(-0.1, 0.1, true);
+	}
+	bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
+	bulletEntity.y += pony.y + offset;
+	bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
+	addTempEntity(world, map, bulletEntity, desc.bullet.lifeTime, (delta, __now, entity) => {
+		const currentRegion = getExpectedRegion(entity, map);
+		getDestFromVelocity(entity, delta, map); // forces entity x and y according to velocity
+		//console.log(entity.x, entity.y);
+		if (isEntityColliding(entity.x, entity.y, map, false)) {
+			return true;
+		}
+		const targetRegion = getExpectedRegion(entity, map);
+		const len = targetRegion.clients.length;
+		const killDistance = 0.5;
+		for (let i = 0; i < len; i++) {
+			if (targetRegion.clients[i].pony === pony) continue;
+			const dis = distance(targetRegion.clients[i].pony, entity);
+			if (dis < killDistance) {
+				killPlayer(targetRegion.clients[i], LeaveReason.Custom, true, `Killed by ${pony.name}`);
+				return true;
+			}
+		}
+
+		const regionChanged = currentRegion !== targetRegion;
+
+		if (regionChanged) {
+			transferToRegion(entity, targetRegion, map);
+		} else {
+			//updateEntity(entity, regionChanged);
+			//updateRegion(entity, map);
+		}
+
+		//console.log(entity.x, entity.y);
+		return false;
+	});
+}
+
