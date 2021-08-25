@@ -4,11 +4,12 @@ import { SECOND } from './constants';
 import { createAnEntity, poof } from './entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from './entityUtils';
 import { Casing, Entity, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
-import { point, removeItem, last, pushUniq } from './utils';
+import { point, removeItem, last } from './utils';
 import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from '../client/game';
 import { battleSaddleWeapons, holdWeapons } from './gunsDefinitions';
 import { vibrate } from '../client/vibrate';
+import { savePlayerPosition } from '../client/sec';
 //import { savePlayerPosition } from '../client/sec';
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
@@ -20,18 +21,19 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	}
 
 	if (!pony.vx) {
-		pony.xPush = {
-			duration: 0.15,
-			progress: 0,
-			traveled: 0,
-			width: shootDes.newX - pony.x,
-		};
-		pushUniq(map.entitiesMoving, pony);
-	} else {
-		// pony.x = shootDes.newX;
-		// if (game.player === pony) {
-		// 	savePlayerPosition();
-		// }
+		const distance = Math.abs(pony.x - shootDes.newX);
+		if (distance > 0.02) {
+			pony.tempCords = {
+				distanceX: -distance,
+				currentX: distance,
+				duration: 0.05,
+				time: 0,
+			};
+		}
+		pony.x = shootDes.newX;
+		if (game.player === pony) {
+			savePlayerPosition();
+		}
 	}
 
 	const isMouth = shootDes.shootType === ShootType.Mouth;

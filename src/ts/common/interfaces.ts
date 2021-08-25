@@ -701,15 +701,6 @@ export interface Entity extends EntityPart {
 	npc?: boolean;
 	items?: InventoryItem[];
 
-	// push animated
-	xPush?: ExpectedX;
-}
-
-interface ExpectedX {
-	width: number;
-	traveled: number;
-	duration: number;
-	progress: number;
 }
 
 export interface FakeEntity {
@@ -794,7 +785,24 @@ export interface Pony extends Entity {
 	//npc
 	npc?: boolean;
 	npcInteract?: boolean;
+
+	// temp cords
+	tempCords?: TempCords;
 }
+
+interface TempCordsBase {
+	duration: number;
+	time: number;
+}
+export interface TempCordsX extends TempCordsBase {
+	distanceX?: number;
+	currentX?: number;
+}
+export interface TempCordsY extends TempCordsBase {
+	distanceY?: number;
+	currentY?: number;
+}
+export type TempCords = TempCordsX & TempCordsY;
 
 export interface PonyHold {
 	type: number;
@@ -2562,6 +2570,11 @@ export interface LeftToggleSubscription {
 export interface WeaponDescriptions {
 	[type: number]: WeaponDescription;
 }
+
+export const enum FiringMode {
+	SingleShot = 1,
+	Burst = 2,
+}
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];
 	lifeTime: number;
@@ -2587,6 +2600,13 @@ export interface WeaponDescription {
 		min?: number,
 		max: number,
 	};
+	firingModes: number;
+	specifications: WeaponSpeciation;
+}
+
+interface WeaponSpeciation {
+	damage: number;
+	force: number;
 }
 export interface ShootEntity {
 	entity?: Entity;

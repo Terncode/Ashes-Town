@@ -5,7 +5,7 @@ import {
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash,
 } from './interfaces';
-import { hasFlag, setFlag } from './utils';
+import { clamp, hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
@@ -16,7 +16,7 @@ import {
 } from './animationPlayer';
 import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR } from './colors';
 import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
-import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
+import { toScreenX, toWorldX, toWorldY, toScreenYWithZ, toScreenY } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
@@ -330,7 +330,9 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		drawPony(batch, pony.palettePonyInfo, ponyState, 0, 0, options);
+		const x = (pony.tempCords && pony.tempCords.currentX ? toScreenX(pony.tempCords.currentX) : 0) || 0;
+		const y = (pony.tempCords && pony.tempCords.currentY ? toScreenY(pony.tempCords.currentY) : 0) || 0;
+		drawPony(batch, pony.palettePonyInfo, ponyState, x, y, options);
 
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
@@ -625,12 +627,14 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			options.gun !== (pony.gun && pony.gun.type) ||
-			updateFlashes() ||
+			updateFlashes() || pony.tempCords ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
 		}
 	}
+
+	updateTemp(pony, delta);
 
 	// update bounds
 	const flying = isPonyFlying(pony);
@@ -789,4 +793,29 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	}
 
 	return SwimType.Normal;
+}
+
+function easeInCirc(percent: number): number {
+	percent = clamp(percent, 0, 1);
+	return Math.sqrt(1 - Math.pow(percent - 1, 2));
+}
+
+
+function updateTemp(pony: Pony, delta: number) {
+	const tempCords = pony.tempCords;
+	if (tempCords) {
+		const distanceX = tempCords.distanceX || 0;
+		const distanceY = tempCords.distanceY || 0;
+
+		tempCords.time += delta;
+		const percent = clamp(tempCords.time / tempCords.duration, 0, 1);
+		const leftX = distanceX * easeInCirc(percent);
+		const leftY = distanceY * easeInCirc(percent);
+
+		tempCords.currentX = (distanceX - leftX);
+		tempCords.currentY = (distanceY - leftY);
+		if (percent >= 1) {
+			delete pony.tempCords;
+		}
+	}
 }

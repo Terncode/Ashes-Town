@@ -76,13 +76,12 @@ export function ponyShoot(client: IClient, world: World, invIndex: number, mouth
 }
 
 
-function processPushBack(_weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap) {
-	if (pony.vx) {
+function processPushBack(weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap) {
+	if (pony.vx)
 		return;
-	}
 
 	if (isFlying(pony)) {
-		const pushBack = 0.25;
+		const pushBack = weaponDef.specifications.force / 100;
 		if (isFacingRight(pony)) {
 			if (!isEntityColliding(pony.x - pushBack, pony.y, map, true)) {
 				pony.x -= pushBack;
@@ -93,7 +92,7 @@ function processPushBack(_weaponDef: WeaponDescription, pony: ServerEntity, map:
 			}
 		}
 	} else if (!isPonyLying(pony) && !isPonySitting(pony)) {
-		const pushBack = 0.05;
+		const pushBack = weaponDef.specifications.force / 300;
 		if (isFacingRight(pony)) {
 			if (!isEntityColliding(pony.x - pushBack, pony.y, map, false)) {
 				pony.x -= pushBack;

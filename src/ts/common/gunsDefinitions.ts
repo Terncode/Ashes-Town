@@ -1,227 +1,285 @@
 import * as entities from './entities';
 import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
 import { point } from './utils';
-import { WeaponDescriptions } from './interfaces';
+import { WeaponDescriptions, FiringMode } from './interfaces';
 import { getItemFromHoldable, invMagazine } from './inventory';
 import { getGunInvItem } from './gunsMap';
 
 // Holdable guns
-export const holdWeapons: WeaponDescriptions = {
-	[entities.smg9mm.type] : {
-		shootingGun: smg9mmFiring.type,
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.75, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		},
-		gunDamage: { // damage that is dealt to the gun upon shooting
-			min: 10,
-			max: 20,
-		}
+export const holdWeapons: WeaponDescriptions = {};
+holdWeapons[entities.smg9mm.type] = {
+	shootingGun: smg9mmFiring.type,
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
 	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.75, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
+	},
+	gunDamage: { // damage that is dealt to the gun upon shooting
+		min: 10,
+		max: 20,
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10, // max damage that can be taken when it is shoot (max 100)
+		force: 1, // Force used for pushback effect max (20)
+	}
+};
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-	[entities.smg10mm.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.75, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		},
+holdWeapons[entities.smg10mm.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
 	},
-	[entities.pistol9mm.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.6875, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		}
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
 	},
-	[entities.magnum44.type] : {
-		magazine: invMagazine,
-		shootingGun: magnum44Firing.type,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.8125, 0),
-		muzzleFlash: {
-			entities: [entities.animshot2],
-			offset: point(15, 70),
-		}
+	barrel: point(0.75, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
 	},
-	[entities.mmpistol127.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.75, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		}
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+},
+holdWeapons[entities.pistol9mm.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
 	},
-	[entities.diypistol.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.71875, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		}
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
 	},
-	[entities.diyrevolver.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.75, 0),
-		muzzleFlash: {
-			entities: [entities.animshot2],
-			offset: point(15, 70),
-		}
+	barrel: point(0.6875, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
 	},
-	[entities.diyscrap.type] : {
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.8125, 0.0416666666667),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		}
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+};
+holdWeapons[entities.magnum44.type] = {
+	magazine: invMagazine,
+	shootingGun: magnum44Firing.type,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
 	},
-	[entities.pistol10mm.type] : {
-		magazine: invMagazine,
-		shootingGun: pistol10mmFiring.type,
-		bullet: {
-			entity: [entities.bullet5], // array of entities
-			speed: 10, // The speed that bullet travel
-			lifeTime: 2, // The time that bullet should disappear
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.5, 0.9),
-			lifeTime: 1,
-		},
-		barrel: point(0.6875, 0),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 70),
-		}
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
 	},
-	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-	[entities.plasmapistol.type] : {
-		magazine: invMagazine,
-		shootingGun: plasmapistolFiring.type,
-		bullet: {
-			entity: [entities.gunBulletPlasma1, entities.gunBulletPlasma2, entities.gunBulletPlasma3 ],
-			speed: 10,
-			lifeTime: 2,
-		},
-		barrel: point(0.8125, 0),
+	barrel: point(0.8125, 0),
+	muzzleFlash: {
+		entities: [entities.animshot2],
+		offset: point(15, 70),
 	},
-
-
-	[entities.laserpistol.type] : {
-		magazine: invMagazine,
-		bullet: {
-			//entity: [entities.gunBulletLaser],
-			entity: [entities.gunBulletLaser],
-			speed: 0,
-			lifeTime: 0.55,
-		},
-		barrel: point(0.71875, 0),
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+};
+holdWeapons[entities.mmpistol127.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.75, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+};
+holdWeapons[entities.diypistol.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.71875, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+},
+holdWeapons[entities.diyrevolver.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.75, 0),
+	muzzleFlash: {
+		entities: [entities.animshot2],
+		offset: point(15, 70),
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+},
+holdWeapons[entities.diyscrap.type] = {
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.8125, 0.0416666666667),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+};
+holdWeapons[entities.pistol10mm.type] = {
+	magazine: invMagazine,
+	shootingGun: pistol10mmFiring.type,
+	bullet: {
+		entity: [entities.bullet5], // array of entities
+		speed: 10, // The speed that bullet travel
+		lifeTime: 2, // The time that bullet should disappear
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.5, 0.9),
+		lifeTime: 1,
+	},
+	barrel: point(0.6875, 0),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 70),
+	},
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+},
+//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+holdWeapons[entities.plasmapistol.type] = {
+	magazine: invMagazine,
+	shootingGun: plasmapistolFiring.type,
+	bullet: {
+		entity: [entities.gunBulletPlasma1, entities.gunBulletPlasma2, entities.gunBulletPlasma3 ],
+		speed: 10,
+		lifeTime: 2,
+	},
+	barrel: point(0.8125, 0),
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
 	}
 };
 
 
-export const battleSaddleWeapons: WeaponDescriptions = {
-	1: { // riflefal
-		magazine: invMagazine,
-		bullet: {
-			entity: [entities.bullet5],
-			speed: 10,
-			lifeTime: 2,
-		},
-		casing: {
-			entity: [entities.caseAnim],
-			offset: point(0.03, 1.25),
-			lifeTime: 1,
-		},
-		barrel: point(0.75, 0.4),
-		muzzleFlash: {
-			entities: [entities.animshot3],
-			offset: point(15, 80),
-		}
+holdWeapons[entities.laserpistol.type] = {
+	magazine: invMagazine,
+	bullet: {
+		//entity: [entities.gunBulletLaser],
+		entity: [entities.gunBulletLaser],
+		speed: 0,
+		lifeTime: 0.55,
 	},
+	barrel: point(0.71875, 0),
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 10,
+		force: 1,
+	}
+};
+
+
+export const battleSaddleWeapons: WeaponDescriptions = {};
+battleSaddleWeapons[1] = { // riflefal
+	magazine: invMagazine,
+	bullet: {
+		entity: [entities.bullet5],
+		speed: 10,
+		lifeTime: 2,
+	},
+	casing: {
+		entity: [entities.caseAnim],
+		offset: point(0.03, 1.25),
+		lifeTime: 1,
+	},
+	barrel: point(0.75, 0.4),
+	muzzleFlash: {
+		entities: [entities.animshot3],
+		offset: point(15, 80),
+	},
+	firingModes: FiringMode.SingleShot | FiringMode.Burst,
+	specifications: {
+		damage: 40,
+		force: 10,
+	}
 };
 
 function funCreateRef(gunType: number, battleSaddle: boolean) {
