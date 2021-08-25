@@ -2,13 +2,14 @@ import * as entities from './entities';
 import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
 import { point } from './utils';
 import { WeaponDescriptions } from './interfaces';
-import { getItemFromHoldable } from './inventory';
+import { getItemFromHoldable, invMagazine } from './inventory';
 import { getGunInvItem } from './gunsMap';
 
 // Holdable guns
 export const holdWeapons: WeaponDescriptions = {
 	[entities.smg9mm.type] : {
 		shootingGun: smg9mmFiring.type,
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -31,6 +32,7 @@ export const holdWeapons: WeaponDescriptions = {
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	[entities.smg10mm.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -48,6 +50,7 @@ export const holdWeapons: WeaponDescriptions = {
 		},
 	},
 	[entities.pistol9mm.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -65,6 +68,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.magnum44.type] : {
+		magazine: invMagazine,
 		shootingGun: magnum44Firing.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
@@ -83,6 +87,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.mmpistol127.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -100,6 +105,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.diypistol.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -117,6 +123,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.diyrevolver.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -134,6 +141,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.diyscrap.type] : {
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
 			speed: 10, // The speed that bullet travel
@@ -151,6 +159,7 @@ export const holdWeapons: WeaponDescriptions = {
 		}
 	},
 	[entities.pistol10mm.type] : {
+		magazine: invMagazine,
 		shootingGun: pistol10mmFiring.type,
 		bullet: {
 			entity: [entities.bullet5], // array of entities
@@ -170,6 +179,7 @@ export const holdWeapons: WeaponDescriptions = {
 	},
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	[entities.plasmapistol.type] : {
+		magazine: invMagazine,
 		shootingGun: plasmapistolFiring.type,
 		bullet: {
 			entity: [entities.gunBulletPlasma1, entities.gunBulletPlasma2, entities.gunBulletPlasma3 ],
@@ -181,6 +191,7 @@ export const holdWeapons: WeaponDescriptions = {
 
 
 	[entities.laserpistol.type] : {
+		magazine: invMagazine,
 		bullet: {
 			//entity: [entities.gunBulletLaser],
 			entity: [entities.gunBulletLaser],
@@ -194,6 +205,7 @@ export const holdWeapons: WeaponDescriptions = {
 
 export const battleSaddleWeapons: WeaponDescriptions = {
 	1: { // riflefal
+		magazine: invMagazine,
 		bullet: {
 			entity: [entities.bullet5],
 			speed: 10,

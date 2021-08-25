@@ -233,7 +233,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 	saveActions() {
 		if (DEVELOPMENT) {
 			const serialized = serializeActions(this.game.actions);
-			this.game.actions = deserializeActions(serialized);
+			this.game.actions = deserializeActions(serialized, this.game);
 			console.log(serialized);
 		}
 	}

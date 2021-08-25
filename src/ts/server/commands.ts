@@ -31,7 +31,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, setTile
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, INVENTORY_ROW_SIZE, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -43,11 +43,12 @@ import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreGunItem, inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { inventoryItems } from '../common/inventory';
+import { getItemFromHoldable, inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { getGunType } from '../common/gunsMap';
+import { getGunInvItem, getGunType } from '../common/gunsMap';
+import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 
 const itemType = entities.item.type;
 
@@ -1104,6 +1105,37 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					const randomItem = sample(items)!;
 					const durability = randomItem.maxDurability ? 1 : undefined;
 					inventory.items[i] = randomItem(randomItem.maxQuantity!, durability);
+				}
+			} if (message.toLowerCase() === 'guns') {
+				const holdWeaponsKeys = Object.keys(holdWeapons);
+				const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
+				let i = 0;
+				while (i < INVENTORY_ROW_SIZE) {
+					const ran = random(0, 2);
+					if (ran) {
+						const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
+						const holdWeapon = holdWeapons[holdKey]!;
+						const invItem = getItemFromHoldable(holdKey)!;
+						if (!invItem)
+							continue;
+						inventory.items[i] = invItem(1);
+						i++;
+						if (i < inventory.items.length) {
+							inventory.items[i] = holdWeapon.magazine(1);
+						}
+					} else {
+						const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
+						const holdWeapon = battleSaddleWeapons[holdKey]!;
+						const invItem = getGunInvItem(holdKey)!;
+						if (!invItem)
+							continue;
+						inventory.items[i] = invItem(1);
+						i++;
+						if (i < inventory.items.length) {
+							inventory.items[i] = holdWeapon.magazine(1);
+						}
+					}
+					i++;
 				}
 			} else {
 				for (let i = 0; i < inventory.items.length - 1; i++) {

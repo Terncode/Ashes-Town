@@ -75,6 +75,7 @@ import { holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localizationStrings/langIngameNotifications';
 import { getPonyHoldType } from './ponyUtils';
+import { shootClient } from '../common/gunsLogic';
 
 interface Minimap {
 	width: number;
@@ -660,7 +661,7 @@ export class PonyTownGame implements Game {
 				}
 			});
 			DEVELOPMENT && this.input.onReleased(Key.KEY_E, () => {
-				this.send(s => s.action(Action.Shoot));
+				shootClient(this);
 			});
 			this.input.onReleased(Key.KEY_G, () => {
 				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
@@ -1052,7 +1053,7 @@ export class PonyTownGame implements Game {
 	}
 	startup(socket: ClientSocketService, mod: RoleState) {
 		if (this.settings.account.actions) {
-			this.actions = deserializeActions(this.settings.account.actions);
+			this.actions = deserializeActions(this.settings.account.actions, this);
 		} else {
 			this.actions = createDefaultButtonActions();
 		}

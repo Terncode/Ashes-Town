@@ -1265,6 +1265,19 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 	}
 });
 
+
+// magazines
+export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('magazine_1', { default: 'The magazine',  /* ru: '' */}, {
+	holdableType: [entities.dummy.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	maxDurability: 40,
+	icon: {
+		sprite: sprites.missing_texture,
+	}
+});
+
+// Battle saddle guns
 export const invGenericGun /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('generic_gun_1', { default: 'The gun',  /* ru: '' */}, {
 	invAction: InvAction.Gun, // add this item in file `src\ts\server\gunsMap.ts` for this to work
 	maxQuantity: 1,

@@ -3,19 +3,32 @@ import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { createBullet } from '../common/gunsLogic';
-import { getGunInvItem } from '../common/gunsMap';
 import { Action, LeaveReason, ShootDes, ShootType, WeaponDescription } from '../common/interfaces';
-import { getItemFromHoldable } from '../common/inventory';
+import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
 import { distance } from '../common/utils';
 import { getDestFromVelocity } from './entityUtils';
-import { unholdItem, holdItem, killPlayer } from './playerUtils';
+import { removeNegativeItem } from './inventoryServerUtils';
+import { unholdItem, holdItem, killPlayer, unholdGun, holdGun } from './playerUtils';
 import { getExpectedRegion, transferToRegion } from './regionUtils';
-import { ServerEntity, ServerMap } from './serverInterfaces';
+import { IClient } from './serverInterfaces';
 import { addTempEntity } from './serverMap';
 import { World } from './world';
 
-export function ponyShoot(pony: ServerEntity, map: ServerMap, world: World) {
-	const updateObservableClients = (type: number, shootType: ShootType, damage?: number) => {
+export function ponyShoot(client: IClient, world: World, invIndex: number, mouth: boolean): boolean {
+	const pony = client.pony;
+	const map = client.map;
+	const inventory = client.inventory.get();
+	const item = inventory.items[invIndex];
+	if (!item) {
+		client.inventory.sync();
+		return false;
+	}
+	if (!pony.options)
+		return false;
+
+
+	const updateObservableClients = (type: number, mouth: boolean, damage?: number) => {
+		const shootType: ShootType = mouth ? ShootType.Mouth : ShootType.BattleSaddle;
 		if (pony.region) {
 			const shootDes: ShootDes = { type, shootType };
 			if (damage) {
@@ -86,42 +99,53 @@ export function ponyShoot(pony: ServerEntity, map: ServerMap, world: World) {
 		});
 	};
 
-	const hold = pony.options && pony.options.hold;
-	const gun = pony.options && pony.options.gun;
-	if (hold && holdWeapons[hold.type]) {
-		if (holdWeapons[hold.type].gunDamage) {
-			const inv = getItemFromHoldable(hold.type);
-			if (inv) {
-				if (hold.damage === undefined) {
-					hold.damage = inv.maxDurability;
-				}
-				hold.damage! -= getRandomDamage(holdWeapons[hold.type]);
-				if (hold.damage! <= 0) {
-					unholdItem(pony);
-				} else {
-					holdItem(pony, hold.type, hold.damage);
-				}
-			}
-		}
-		bullet(holdWeapons[hold.type], true);
-		updateObservableClients(hold.type, ShootType.Mouth, hold.damage);
-	} else if (gun && battleSaddleWeapons[gun.type]) {
+	const hold = mouth ? pony.options.hold : pony.options.gun;
+	const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
+	if (!hold || !weaponDefinitions[hold.type])
+		return false;
 
-		if (battleSaddleWeapons[gun.type].gunDamage) {
-			const inv = getGunInvItem(gun.type);
-			if (inv) {
-				if (gun.damage === undefined) {
-					gun.damage = inv.maxDurability;
-				}
-				gun.damage! -= getRandomDamage(holdWeapons[gun.type]);
-				if (gun.damage! <= 0) {
+	const weaponDef = weaponDefinitions[hold.type];
+
+	if (item.id !== weaponDef.magazine.id) {
+		return false;
+	}
+
+	const createItem = getInventoryItemById(item.id);
+	if (createItem && createItem.maxDurability) {
+		item.damage!--;
+		if (item.damage! <= 0) {
+			item.quantity = 0;
+		}
+		removeNegativeItem(inventory, item);
+	}
+
+
+	if (weaponDef.gunDamage) {
+		const inv = getItemFromHoldable(hold.type);
+		if (inv) {
+			if (hold.damage === undefined) {
+				hold.damage = inv.maxDurability;
+			} else if (DEVELOPMENT) {
+				console.warn(`Gun type does not have durability`);
+			}
+			hold.damage! -= getRandomDamage(holdWeapons[hold.type]);
+			if (hold.damage! <= 0) {
+				if (mouth) {
 					unholdItem(pony);
 				} else {
-					holdItem(pony, gun.type, gun.damage);
+					unholdGun(pony);
+				}
+			} else {
+				if (mouth) {
+					holdItem(pony, hold.type, hold.damage);
+				} else {
+					holdGun(pony, hold.type, hold.damage);
 				}
 			}
 		}
-		bullet(battleSaddleWeapons[gun.type], false);
-		updateObservableClients(gun.type, ShootType.BattleSaddle, gun.damage);
 	}
+	bullet(weaponDef, mouth);
+	updateObservableClients(hold.type, mouth, hold.damage);
+	client.inventory.sync();
+	return true;
 }

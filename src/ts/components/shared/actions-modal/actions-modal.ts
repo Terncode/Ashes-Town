@@ -40,7 +40,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	readonly dev = BETA;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	actions = createButtionActionActions();
+	actions: ButtonAction[];
 	house = createButtionHouseActions();
 	commands = createButtonCommandActions();
 	emoteAction = expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Smile));
@@ -80,6 +80,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	private actionsToUndo: ButtonActionSlot[][] = [];
 	private expressionLock = true;
 	constructor(private game: PonyTownGame, private transferActions: ActionsCommon, private settingsService: SettingsService) {
+		this.actions = createButtionActionActions(game);
 		this.updateEmoteAction();
 	}
 	ngOnInit() {
@@ -191,7 +192,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	async import(file: File | undefined) {
 		if (file) {
 			const text = await readFileAsText(file);
-			this.game.actions = deserializeActions(text);
+			this.game.actions = deserializeActions(text, this.game);
 			this.game.editingActions = false;
 			setTimeout(() => this.game.editingActions = true, 500);
 		}

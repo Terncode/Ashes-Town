@@ -3,7 +3,7 @@ import { isEntityColliding } from './collision';
 import { SECOND } from './constants';
 import { createAnEntity, poof } from './entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from './entityUtils';
-import { Casing, Entity, HoldingGunState, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
+import { Casing, Entity, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
 import { point, removeItem, last } from './utils';
 import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from '../client/game';
@@ -23,7 +23,7 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
-									`on ${shootDes.shootType === ShootType.BattleSaddle ? 'battle saddle' : 'mouth'}`);
+									`on ${isMouth ? 'mouth' : 'battle saddle'}`);
 		return;
 	}
 
@@ -307,4 +307,73 @@ export function updateGunHold(pony: Pony, hold: Entity | undefined) {
 	if (ref) {
 		ref.holding = hold;
 	}
+}
+
+export function shootClient(game: PonyTownGame) {
+	const player = game.player;
+	if (!player)
+		return false;
+
+	if (player.gun && shootBattleSaddle(game)) {
+		return true;
+	} else if (player.hold && shootMouth(game)) {
+		return true;
+	}
+	return false;
+}
+
+
+export function shootMouth(game: PonyTownGame): boolean {
+	const player = game.player;
+	if (!player)
+		return false;
+
+	const actualHold = ponyRestoreGun.has(player) ? ponyRestoreGun.get(player)!.holding : player.hold;
+	if (!actualHold)
+		return false;
+	const def = holdWeapons[actualHold.type];
+	if (!def)
+		return false;
+	const mag = game.inventory.items.find(e => e && e.id === def.magazine.id);
+
+	if (!mag)
+		return false;
+
+	return sendShoot(game, mag, true);
+}
+
+export function shootBattleSaddle(game: PonyTownGame): boolean {
+	const player = game.player;
+	if (!player)
+		return false;
+
+	const actualHold = player.gun;
+	if (!actualHold)
+		return false;
+
+	const def = battleSaddleWeapons[actualHold.type];
+	if (!def)
+		return false;
+
+	const mag = game.inventory.items.find(e => e && e.id === def.magazine.id);
+	if (!mag)
+		return false;
+
+	return sendShoot(game, mag, false);
+}
+
+
+function sendShoot(game: PonyTownGame, magazine: InventoryItem, mouth: boolean): boolean {
+	const magIndex = game.inventory.items.indexOf(magazine);
+	if (magIndex === -1)
+		return false;
+
+	if (!game.socket)
+		return false;
+
+	if (game.socket && game.socket.isConnected) {
+		game.socket.server.shoot(magIndex, mouth);
+		return true;
+	}
+	return false;
 }

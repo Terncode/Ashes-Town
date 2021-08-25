@@ -1474,9 +1474,14 @@ export interface ToyButtonAction {
 	index: number;
 	name: string;
 }
+export interface ExecutableButtonAction {
+	type: 'executable';
+	name: string;
+	fn: () => void;
+}
 
 export type ButtonAction = CommonButtonAction &
-	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction | ToyButtonAction);
+	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction | ToyButtonAction | ExecutableButtonAction);
 
 export interface ActionDrag {
 	x: number;
@@ -1656,6 +1661,7 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
+	shoot(invIndex: number, mouth: boolean): void;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
@@ -2560,6 +2566,7 @@ export interface WeaponCasing extends WeaponBulletBase {
 }
 export interface WeaponDescription {
 	shootingGun?: number;
+	magazine: CreateInventoryItem;
 	bullet: WeaponBullet;
 	casing?: WeaponCasing;
 	barrel: Point;

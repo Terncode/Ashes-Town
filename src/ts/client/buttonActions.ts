@@ -2,7 +2,7 @@ import { compact } from 'lodash';
 import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
-	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction
+	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, ExecutableButtonAction
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
@@ -34,6 +34,7 @@ import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { getPonyHoldType } from './ponyUtils';
+import { shootClient } from '../common/gunsLogic';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -111,6 +112,10 @@ export function entityButtonAction(entity: string | number, title?: string): Ent
 
 export function toyButtonAction(name: string, index: number): ToyButtonAction {
 	return { type : 'toy', index, name};
+}
+
+export function executableButtonAction(name: string, fn: ExecutableButtonAction['fn']): ExecutableButtonAction {
+	return { type : 'executable', name, fn};
 }
 
 const actionActions = [
@@ -192,6 +197,11 @@ const commandActions = [
 	commandButtonAction('/removecampfire', '🔥'),
 ];
 
+function executableActions(game: PonyTownGame) {
+	return [
+		executableButtonAction('Shoot', () => shootClient(game)),
+	];
+}
 const additionalActionsActions = [
 	expressionButtonAction(undefined),
 ];
@@ -216,8 +226,8 @@ function getCommandAction(command: string) {
 	return commandActions.find(a => a.command === command);
 }
 
-export function createButtionActionActions() {
-	return [...actionActions, ...additionalActionsActions, ...actionCommandActions];
+export function createButtionActionActions(game: PonyTownGame) {
+	return [...actionActions, ...additionalActionsActions, ...actionCommandActions, ...executableActions(game)];
 }
 
 export function createButtionHouseActions() {
@@ -296,10 +306,10 @@ export function serializeActions(slots: ButtonActionSlot[]): string {
 	return JSON.stringify(serialized);
 }
 
-export function deserializeActions(data: string): ButtonActionSlot[] {
+export function deserializeActions(data: string, game: PonyTownGame): ButtonActionSlot[] {
 	try {
 		const json = JSON.parse(data);
-		return json.slice(0, ACTIONS_LIMIT).map(deserializeAction);
+		return json.slice(0, ACTIONS_LIMIT).map((d: any) => deserializeAction(d, game));
 	} catch (e) {
 		DEVELOPMENT && console.error(e);
 		return [];
@@ -317,6 +327,8 @@ function serializeAction({ action }: ButtonActionSlot): any {
 				return { exp: encodeExpression(action.expression) };
 			case 'entity':
 				return { ent: action.entity };
+			case 'executable':
+				return { name: action.name };
 			default:
 				DEVELOPMENT && console.warn(`Missing serialization for ${JSON.stringify(action)}`);
 				return null;
@@ -326,7 +338,7 @@ function serializeAction({ action }: ButtonActionSlot): any {
 	}
 }
 
-function deserializeAction(data: any): ButtonActionSlot {
+function deserializeAction(data: any, game: PonyTownGame): ButtonActionSlot {
 	if (data) {
 		if ('act' in data || 'action' in data) {
 			return { action: getActionAction(data.act || data.action) || getHouseAction(data.act || data.action)};
@@ -337,6 +349,8 @@ function deserializeAction(data: any): ButtonActionSlot {
 			return { action: expressionButtonAction(expression) };
 		} else if ('ent' in data || 'entity' in data) {
 			return { action: entityButtonAction(data.ent || data.entity) };
+		} else if ('executable' in data) {
+			return { action: executableActions(game).find(e => e.name === data.executable)! };
 		} else {
 			DEVELOPMENT && console.warn(`Missing deserialization for ${JSON.stringify(data)}`);
 		}

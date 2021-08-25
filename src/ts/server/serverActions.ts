@@ -246,12 +246,6 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				this.hiding.requestUnhideAll(this.client);
 				break;
-			case Action.Shoot: {
-				if (DEVELOPMENT) {
-					ponyShoot(this.pony, this.map, this.world);
-				}
-				break;
-			}
 			default:
 				if (this.client.isSwitchingMap)
 					return;
@@ -477,6 +471,14 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 			default:
 				throw new Error(`Invalid Action (${action})`);
+		}
+	}
+	@Method({ rateLimit: '4/s', serverRateLimit: '10/s', binary: [Bin.I16, Bin.Bool] })
+	shoot(index: number, mouth: boolean) {
+		if (DEVELOPMENT) {
+			validateNumber (index, 'index');
+			validateBoolean(mouth, 'mouth');
+			ponyShoot(this.client, this.world, index, mouth);
 		}
 	}
 	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })
