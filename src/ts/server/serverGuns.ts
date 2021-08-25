@@ -78,7 +78,6 @@ export function ponyShoot(client: IClient, world: World, invIndex: number, mouth
 
 function processPushBack(_weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap) {
 	if (pony.vx) {
-		console.log("returning", pony.vx, pony.vy)
 		return;
 	}
 
