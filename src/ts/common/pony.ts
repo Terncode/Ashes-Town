@@ -562,28 +562,6 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateAnimation(pony.drunkEffect, delta);
 	updateAnimation(pony.magicEffect, delta);
 
-	const updateFlashes = () => {
-		if (!state.muzzleFlashesMouth.length && !state.muzzleFlashesBattleSaddle.length)
-			return false;
-		let result = false;
-		const updateFlash = (flash: MuzzleFlash) => {
-			if (flash.entity.update) {
-				const output = flash.entity.update(delta, gameTime);
-				if (output) {
-					result = output;
-				}
-			}
-		};
-		for (const flash of state.muzzleFlashesMouth) {
-			updateFlash(flash);
-		}
-		for (const flash of state.muzzleFlashesBattleSaddle) {
-			updateFlash(flash);
-		}
-
-		return result;
-	};
-
 	// holding
 	const holdingUpdated =
 		state.holding !== undefined &&
@@ -627,7 +605,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			options.gun !== (pony.gun && pony.gun.type) ||
-			updateFlashes() || pony.tempCords ||
+			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.tempCords ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
@@ -636,6 +614,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 
 	updateTemp(pony, delta);
 	updateHeadX(pony.ponyState, delta);
+	updateFlashes(pony.ponyState, delta, gameTime);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -826,5 +805,21 @@ function updateHeadX(state: PonyState, delta: number) {
 	state.headX -= delta * 5;
 	if (state.headX < 0) {
 		state.headX = 0;
+	}
+}
+
+function updateFlashes(state: PonyState, delta: number, gameTime: number) {
+	if (!state.muzzleFlashesMouth.length && !state.muzzleFlashesBattleSaddle.length)
+		return;
+	const updateFlash = (flash: MuzzleFlash) => {
+		if (flash.entity.update) {
+			flash.entity.update(delta, gameTime);
+		}
+	};
+	for (const flash of state.muzzleFlashesMouth) {
+		updateFlash(flash);
+	}
+	for (const flash of state.muzzleFlashesBattleSaddle) {
+		updateFlash(flash);
 	}
 }
