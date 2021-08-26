@@ -13,6 +13,7 @@ export function defaultPonyState(): PonyState {
 		headTurned: false,
 		headTilt: 0,
 		headTurn: 0,
+		headX: 0,
 		blinkFrame: 0,
 		blushColor: defaultBlushColor,
 		holding: undefined,
@@ -37,6 +38,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.holding === b.holding &&
 		a.expression === b.expression &&
 		a.drawFaceExtra === b.drawFaceExtra &&
+		a.headX === b.headX &&
 		a.flags === b.flags;
 }
 

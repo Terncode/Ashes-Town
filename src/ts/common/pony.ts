@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash,
+	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState,
 } from './interfaces';
 import { clamp, hasFlag, setFlag } from './utils';
 import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
@@ -635,7 +635,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	}
 
 	updateTemp(pony, delta);
-
+	updateHeadX(pony.ponyState, delta);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -817,5 +817,14 @@ function updateTemp(pony: Pony, delta: number) {
 		if (percent >= 1) {
 			delete pony.tempCords;
 		}
+	}
+}
+
+function updateHeadX(state: PonyState, delta: number) {
+	if (state.headX === 0)
+		return;
+	state.headX -= delta * 5;
+	if (state.headX < 0) {
+		state.headX = 0;
 	}
 }

@@ -1955,6 +1955,7 @@ export interface PonyState {
 	headTurned: boolean;
 	headTilt: number;
 	headTurn: number;
+	headX: number;
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;

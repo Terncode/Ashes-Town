@@ -4,7 +4,7 @@ import { SECOND } from './constants';
 import { createAnEntity, poof } from './entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from './entityUtils';
 import { Casing, Entity, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription, WorldMap } from './interfaces';
-import { point, removeItem, last } from './utils';
+import { point, removeItem, last, clamp } from './utils';
 import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from '../client/game';
 import { battleSaddleWeapons, holdWeapons } from './gunsDefinitions';
@@ -38,10 +38,16 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 
 	const isMouth = shootDes.shootType === ShootType.Mouth;
 	const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
+
+
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
 									`on ${isMouth ? 'mouth' : 'battle saddle'}`);
 		return;
+	}
+
+	if (isMouth) {
+		pony.ponyState.headX = clamp(pony.ponyState.headX + (weapon.specifications.force), 0, 3);
 	}
 
 	if (weapon.shootingGun) {
