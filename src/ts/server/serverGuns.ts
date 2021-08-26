@@ -3,12 +3,12 @@ import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { createBullet } from '../common/gunsLogic';
-import { LeaveReason, WeaponDescription } from '../common/interfaces';
+import { WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
 import { distance } from '../common/utils';
 import { getDestFromVelocity } from './entityUtils';
 import { removeNegativeItem } from './inventoryServerUtils';
-import { unholdItem, holdItem, killPlayer, unholdGun, holdGun } from './playerUtils';
+import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
 import { getExpectedRegion, transferToRegion } from './regionUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { addTempEntity } from './serverMap';
@@ -139,8 +139,8 @@ function summonBullet(client: IClient, world: World, desc: WeaponDescription, is
 	} else if (isMoving(pony)) {
 		offset = random(-0.1, 0.1, true);
 	}
-	bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
-	bulletEntity.y += pony.y + offset;
+	const x = bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
+	const y = bulletEntity.y += pony.y + offset;
 	bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
 	addTempEntity(world, map, bulletEntity, desc.bullet.lifeTime, (delta, __now, entity) => {
 		const currentRegion = getExpectedRegion(entity, map);
@@ -156,7 +156,13 @@ function summonBullet(client: IClient, world: World, desc: WeaponDescription, is
 			if (targetRegion.clients[i].pony === pony) continue;
 			const dis = distance(targetRegion.clients[i].pony, entity);
 			if (dis < killDistance) {
-				killPlayer(targetRegion.clients[i], LeaveReason.Custom, true, `Killed by ${pony.name}`);
+				const bulletDistance = distance({x, y}, targetRegion.clients[i].pony);
+				const distanceDamage = 1 - (bulletDistance / 20);
+				const bulletDamage = Math.floor(desc.specifications.damage * distanceDamage);
+				if (bulletDamage) {
+					const health = targetRegion.clients[i].health.get();
+					targetRegion.clients[i].health.set(health - bulletDamage);
+				}
 				return true;
 			}
 		}

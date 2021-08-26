@@ -233,6 +233,10 @@ export interface IClient extends ClientActions, ClientExtensions {
 		get: () => number,
 		set: (value: number) => void,
 	};
+	health: {
+		get: () => number;
+		set: (value: number) => number
+	};
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;

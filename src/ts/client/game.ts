@@ -212,6 +212,7 @@ export class PonyTownGame implements Game {
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
+	onHealthUpdate = new Subject<number>();
 	onTradeInterface = new Subject<TradeData | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
@@ -309,6 +310,7 @@ export class PonyTownGame implements Game {
 		items: [],
 	};
 	money = 0;
+	health = 100;
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;

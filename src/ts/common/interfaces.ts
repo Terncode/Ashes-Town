@@ -1121,6 +1121,7 @@ export const enum LeaveReason {
 	AlcoholOverdose,
 	MintAlsOverdose,
 	Outbounds,
+	Health,
 
 	Custom,
 }
@@ -1593,6 +1594,7 @@ export const enum Action {
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
+	HealthUpdate,
 	Freeze,
 	KickReason
 }
@@ -2575,6 +2577,7 @@ export interface WeaponDescriptions {
 export const enum FiringMode {
 	SingleShot = 1,
 	Burst = 2,
+	Automatic = 4
 }
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];

@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet, clamp
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -136,6 +136,7 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
+	client.health = createHealthHandler(client);
 
 	client.notifications = [];
 	client.regions = [];
@@ -1960,6 +1961,28 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 		set: (value: number) => {
 			setCapsCounterClient(client, value);
 			client.actionParam(-1, Action.MoneyUpdate, value);
+		},
+	};
+}
+
+export function createHealthHandler(client: IClient): IClient['health'] {
+	let health = 100;
+	let warn = true;
+
+	return {
+		get: () => health,
+		set: (value: number) => {
+			if (warn) {
+				console.warn('health is inclosed function variable!');
+				warn = false;
+			}
+			health = clamp(value, 0, 100);
+			client.actionParam(-1, Action.HealthUpdate, health);
+			if (health <= 0) {
+				killPlayer(client, LeaveReason.Health, true);
+			}
+
+			return health;
 		},
 	};
 }

@@ -1,0 +1,88 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { PonyTownGame } from '../../../client/game';
+import { attachDebugMethod } from '../../../common/utils';
+
+@Component({
+	selector: 'player-hud',
+	templateUrl: 'player-hud.pug',
+	styleUrls: ['player-hud.scss'],
+})
+export class PlayerHud implements OnInit, OnDestroy {
+	private health = {
+		max: 100,
+		current: 100,
+	};
+	private shake = false;
+	private shakeTimeout?: NodeJS.Timeout;
+
+	private subscription?: Subscription;
+
+	constructor(private game: PonyTownGame) {
+		attachDebugMethod('playerHud', this);
+	}
+	ngOnInit() {
+		this.subscription = this.game.onHealthUpdate.subscribe(value => {
+			this.currentHealth = value;
+		});
+	}
+	ngOnDestroy() {
+		if (this.subscription) {
+			this.subscription.unsubscribe();
+		}
+	}
+
+	// debugAnimate = () => {
+	// 	const decrease = random(4, 20);
+	// 	let value = this.health.current - decrease;
+	// 	if (value < 0) {
+	// 		value = 0;
+	// 		setTimeout(() => {
+	// 			this.debugAnimate();
+	// 			this.currentHealth = 100;
+	// 		}, 5000);
+	// 		return;
+	// 	} else {
+	// 		this.currentHealth = value;
+	// 	}
+	// 	setTimeout(this.debugAnimate, random(1000, 2000));
+	// }
+
+	get maxHealth() {
+		return this.health.max;
+	}
+	set currentHealth(value: number) {
+		const isEqual = this.health.current === value;
+		this.health.current = value;
+		if (this.shakeTimeout) {
+			clearTimeout(this.shakeTimeout);
+		}
+
+		if (!isEqual) {
+			this.shake = true;
+			this.shakeTimeout = setTimeout(() => {
+				this.shake = false;
+			}, 100);
+		}
+
+	}
+
+	get currentHealth() {
+		return this.health.current;
+	}
+	get percentageHealth() {
+		return this.currentHealth / this.maxHealth;
+	}
+	get barStyle() {
+		const r = Math.round(255 - this.percentageHealth * 255);
+		const g = Math.round(this.percentageHealth * 255);
+
+		return {
+			width: `${this.percentageHealth * 100}%`,
+			background: `rgb(${r}, ${g}, 64)`,
+		};
+	}
+	get testClass() {
+		return this.percentageHealth < 0.1 || this.shake ? 'shake' : '';
+	}
+}
