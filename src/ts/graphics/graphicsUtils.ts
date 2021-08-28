@@ -13,11 +13,12 @@ import * as sprites from '../generated/sprites';
 import { fontPal, fontSmallPal } from '../client/fonts';
 import { getPonyChatHeight, isPony } from '../common/pony';
 import { worldToScreen } from '../common/camera';
-import { multiplyColor, colorToCSS, generateLinerGradient } from '../common/color';
+import { multiplyColor, colorToCSS, generateLinerGradient, makeTransparent } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem } from '../common/entityUtils';
+import { easeInCirc } from '../common/easeFunctions';
 
 const baloonTaper = [
 	{ w: 1, y: 2 },
@@ -32,7 +33,9 @@ const roundTaper = [
 ];
 
 const healthBarTaperOffset = { x: -14, y: 3, w: 50, h: 4 };
-const healthBarsGradient = generateLinerGradient(0x00ff00a4, 0xff0000a4);
+const healthTransparency = 0.9;
+const healthBarsGradient = generateLinerGradient(0x00ff00ff, 0xff4000ff).map(c => makeTransparent(c, healthTransparency));
+const healthBackground = makeTransparent(0x000000a4, healthTransparency);
 
 export const commonPalettes = createCommonPalettes(mockPaletteManager);
 
@@ -460,15 +463,40 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 			const ay = y + healthBarTaperOffset.y;
 			const bx = healthBarTaperOffset.w;
 			const by = healthBarTaperOffset.h;
+			const healthBar = e.healthBar!;
 
 			drawOutline(batch, 0x000000d9, ax, ay, bx, by);
-			const healthPercent = ((e as Pony).health || 100) / 100;
-			const iBx = Math.ceil((bx) * healthPercent);
 
-			const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+			const healthPercent = healthBar.health / 100;
+			const healthWidth = bx * healthPercent;
+			if (healthBar.diff) {
+				const transitionPercentage = clamp(easeInCirc(healthBar.time / 1), 0, 1) ;
+				if (healthBar.diff < 0) {
+					const damagePercent = Math.abs(healthBar.diff) / 100;
+					const damageWidth = bx * damagePercent;
+					const iBx = healthWidth + (damageWidth * (1 - transitionPercentage));
+					const dBx = damageWidth - (damageWidth * (1 - transitionPercentage));
+					const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+					const factor = healthBar.time <= 1 ? 1 : 1 - ((clamp(healthBar.time - 1, 0, 2)) / 2);
+					const color = makeTransparent(0xff0000ff, factor * healthTransparency);
+					batch.drawRect(healthBackground, ax + iBx, ay, bx - iBx, by);
+					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
+					batch.drawRect(color, ax + iBx, ay, dBx, by);
+				} else {
+					const emptyPercent = healthBar.diff / 100;
+					const emptyWidth = bx * emptyPercent;
+					const iBx = healthWidth - (emptyWidth * (1 - transitionPercentage));
+					const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+					batch.drawRect(healthBackground, ax + iBx, ay, bx - iBx, by);
+					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
+				}
 
-			batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
-			batch.drawRect(0x000000a4, ax + iBx, ay, bx - iBx, by);
+			} else {
+				const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+				batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, healthWidth, by);
+				batch.drawRect(healthBackground, ax + healthWidth, ay, bx - healthWidth, by);
+			}
+
 		}
 	}
 }

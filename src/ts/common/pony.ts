@@ -3,9 +3,9 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState, EntityOrPonyOptions,
+	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState, EntityOrPonyOptions, HealthBar,
 } from './interfaces';
-import { clamp, hasFlag, setFlag } from './utils';
+import { clamp, hasFlag, pushUniq, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
@@ -48,6 +48,7 @@ import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from './gunsLogic';
 import { vibrate } from '../client/vibrate';
+import { easeInCirc } from './easeFunctions';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -128,7 +129,11 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
-		health: MAX_HEALTH,
+		healthBar: {
+			time: 0,
+			diff: 0,
+			health: MAX_HEALTH
+		}
 	};
 
 	pony.ponyState.drawFaceExtra = batch => drawFaceExtra(batch, pony);
@@ -654,17 +659,28 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }
-export function updateHealthBar(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
 	if ('health' in optionsUpdate) {
-		const diff = optionsUpdate.health! - pony.health;
+		const diff = optionsUpdate.health! - pony.healthBar!.health;
 		if (diff < 0) {
 			vibrate(game, Math.abs(diff) * 2);
 		}
 		if (pony === game.player) {
-			game.health = pony.health;
+			game.health = optionsUpdate.health!;
 			game.onHealthUpdate.next(game.health);
 		}
 	}
+}
+export function updateHealthBar(entity: Entity, game: PonyTownGame) {
+	const healthBar: Partial<HealthBar> = entity.healthBar || {};
+	const newHealth = entity.health || MAX_HEALTH;
+	const oldHealth = healthBar.health || MAX_HEALTH;
+	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	console.log(oldHealth, newHealth, healthBar.diff);
+	healthBar.time = 0;
+	healthBar.health = entity.health;
+	entity.healthBar = healthBar as HealthBar;
+	pushUniq(game.map.entitiesWithHealth, entity);
 }
 
 function filterExpression(expression: Expression) {
@@ -787,12 +803,6 @@ function getSwimType(map: WorldMap, pony: Pony) {
 
 	return SwimType.Normal;
 }
-
-function easeInCirc(percent: number): number {
-	percent = clamp(percent, 0, 1);
-	return Math.sqrt(1 - Math.pow(percent - 1, 2));
-}
-
 
 function updateTemp(pony: Pony, delta: number) {
 	const tempCords = pony.tempCords;

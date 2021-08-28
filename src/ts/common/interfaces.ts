@@ -541,6 +541,12 @@ export interface Says {
 	typingTime?: number;
 }
 
+export interface HealthBar {
+	health: number;
+	time: number;
+	diff: number;
+}
+
 export interface PaletteRenderable {
 	color?: Sprite;
 	shadow?: Sprite;
@@ -674,6 +680,9 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+
+	healthBar?: HealthBar;
+	health?: number;
 }
 
 export interface Entity extends EntityPart {
@@ -731,7 +740,6 @@ export interface Pony extends Entity {
 	inTheAirDelay: number;
 	hold: PonyHold;
 	gun: PonyHold;
-	health: number;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;

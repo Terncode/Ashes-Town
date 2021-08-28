@@ -559,6 +559,7 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 				for (const e of region.entities) {
 					if (e.name !== undefined && e !== player && pickAny(e, hover)) {
 						pushUniq(map.entitiesWithNames, e);
+						pushUniq(map.entitiesWithHealth, e);
 					}
 				}
 			}
@@ -768,6 +769,17 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 		if (says.typingTime !== undefined) {
 			says.typingTime += delta * 2;
+		}
+	}
+
+	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
+		const entity = map.entitiesWithHealth[i];
+		const says = entity.healthBar!;
+
+		says.time += delta * 2;
+		if (says.time > 10) {
+			entity.healthBar!.diff = 0;
+			map.entitiesWithHealth.splice(i, 1);
 		}
 	}
 

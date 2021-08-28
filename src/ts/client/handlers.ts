@@ -17,7 +17,8 @@ import {
 	setHeadAnimation,
 	doBoopPonyAction,
 	isPonyBug,
-	updateHealthBar
+	updateHealthBarPlayer,
+	updateHealthBar,
 } from '../common/pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -988,7 +989,7 @@ function createEntityOrPony(
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
 	if (game.player === entity) {
-		updateHealthBar(options, entity as Pony, game);
+		updateHealthBarPlayer(options, entity as Pony, game);
 	}
 
 	Object.assign(entity, options);
@@ -996,6 +997,9 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	if (isPony(entity)) {
 		if ('hold' in options) {
 			updatePonyHold(entity, game);
+		}
+		if ('health' in options) {
+			updateHealthBar(entity, game);
 		}
 	}
 }
@@ -1080,3 +1084,4 @@ export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusDat
 	game.model.friends.sort(compareFriends);
 	game.apply(() => { });
 }
+
