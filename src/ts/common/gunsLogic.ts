@@ -16,9 +16,6 @@ const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
 export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 	const map = game.map;
-	if (game.player === pony) {
-		vibrate(game, 100);
-	}
 
 	if (!pony.vx) {
 		const distance = Math.abs(pony.x - shootDes.newX);
@@ -44,6 +41,10 @@ export function shoot(game: PonyTownGame, pony: Pony, shootDes: ShootDes) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
 									`on ${isMouth ? 'mouth' : 'battle saddle'}`);
 		return;
+	}
+
+	if (game.player === pony) {
+		vibrate(game, clamp(weapon.specifications.force * 20, 2, 100));
 	}
 
 	if (isMouth) {
