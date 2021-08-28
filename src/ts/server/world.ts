@@ -811,7 +811,6 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
-		client.actionParam(-1, Action.HealthUpdate, client.health.get());
 		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
 
 		if (BETA) {

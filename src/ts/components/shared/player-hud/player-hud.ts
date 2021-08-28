@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
+import { MAX_HEALTH } from '../../../common/constants';
 import { attachDebugMethod } from '../../../common/utils';
 
 @Component({
@@ -9,19 +10,16 @@ import { attachDebugMethod } from '../../../common/utils';
 	styleUrls: ['player-hud.scss'],
 })
 export class PlayerHud implements OnInit, OnDestroy {
-	private health = {
-		max: 100,
-		current: 100,
-	};
 	private shake = false;
 	private shakeTimeout?: NodeJS.Timeout;
-
 	private subscription?: Subscription;
+	private _currentHealth = 100;
 
 	constructor(private game: PonyTownGame) {
 		attachDebugMethod('playerHud', this);
 	}
 	ngOnInit() {
+		this._currentHealth = (this.game.player && this.game.player.health) || 100;
 		this.subscription = this.game.onHealthUpdate.subscribe(value => {
 			this.currentHealth = value;
 		});
@@ -49,11 +47,11 @@ export class PlayerHud implements OnInit, OnDestroy {
 	// }
 
 	get maxHealth() {
-		return this.health.max;
+		return MAX_HEALTH;
 	}
 	set currentHealth(value: number) {
-		const isEqual = this.health.current === value;
-		this.health.current = value;
+		const isEqual = this._currentHealth === value;
+		this._currentHealth = value;
 		if (this.shakeTimeout) {
 			clearTimeout(this.shakeTimeout);
 		}
@@ -68,7 +66,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 	}
 
 	get currentHealth() {
-		return this.health.current;
+		return this.game.player && this.game.player.health || 100;
 	}
 	get percentageHealth() {
 		return this.currentHealth / this.maxHealth;

@@ -46,6 +46,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		entitiesDrawable: [],
 		entitiesWithNames: [],
 		entitiesWithChat: [],
+		entitiesWithHealth: [],
 		entitiesMoving: [],
 		entitiesTriggers: [],
 		entitiesLight: [],
@@ -441,6 +442,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	map.entitiesById.delete(entity.id);
 	removeItemFast(map.entities, entity);
 	removeItem(map.entitiesWithChat, entity);
+	removeItem(map.entitiesWithHealth, entity);
 	removeItem(map.entitiesWithNames, entity);
 
 	if (isDrawable(entity)) {
@@ -474,6 +476,7 @@ function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 		map.entities = map.entities.filter(filter);
 		map.entitiesDrawable = map.entitiesDrawable.filter(filter);
 		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
+		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
 		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
 		map.entitiesMoving = map.entitiesMoving.filter(filter);
 		map.poniesToDecode = map.poniesToDecode.filter(filter);

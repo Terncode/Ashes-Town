@@ -26,7 +26,7 @@ import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
-import { drawFullScreenMessage, drawNames, drawChat } from '../graphics/graphicsUtils';
+import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars } from '../graphics/graphicsUtils';
 import { Key } from './input/input';
 import { loadAndInitSpriteSheets } from './spriteUtils';
 import { version, isMobile } from './data';
@@ -306,6 +306,7 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+	private drawHealthBars = true;
 	inventory: InventoryObject = {
 		items: [],
 	};
@@ -1645,9 +1646,13 @@ export class PonyTownGame implements Game {
 		bindTexture(gl, 1, this.paletteManager.texture);
 		paletteBatch.begin();
 
+		if (this.drawHealthBars) {
+			drawHealthBars(paletteBatch, this.map.entitiesWithHealth, this.player, this.camera, !!this.mod);
+		}
+
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes);
+				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
 			drawChat(
 				paletteBatch, this.map.entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,

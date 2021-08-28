@@ -213,10 +213,6 @@ export class ClientActions implements SocketClient {
 				this.game.money = param;
 				this.game.onMoneyUpdate.next(this.game.money);
 				break;
-			case Action.HealthUpdate:
-				this.game.health = param;
-				this.game.onHealthUpdate.next(this.game.health);
-				break;
 			case Action.Freeze:
 				this.game.frozen = param;
 				break;

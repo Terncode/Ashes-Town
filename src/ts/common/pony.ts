@@ -6,7 +6,7 @@ import {
 	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState,
 } from './interfaces';
 import { clamp, hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -127,6 +127,7 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
+		health: MAX_HEALTH,
 	};
 
 	pony.ponyState.drawFaceExtra = batch => drawFaceExtra(batch, pony);
@@ -651,6 +652,12 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
+}
+export function updateHealthBar(pony: Pony, game: PonyTownGame) {
+	if (pony === game.player) {
+		game.health = pony.health;
+		game.onHealthUpdate.next(game.health);
+	}
 }
 
 function filterExpression(expression: Expression) {

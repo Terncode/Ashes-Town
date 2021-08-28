@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, PonyHold, EntityOrPonyOptions
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -1966,7 +1966,7 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient): IClient['health'] {
-	let health = 100;
+	let health = MAX_HEALTH;
 	let warn = true;
 
 	return {
@@ -1977,7 +1977,7 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 				warn = false;
 			}
 			health = clamp(value, 0, 100);
-			client.actionParam(-1, Action.HealthUpdate, health);
+			updateEntityOptions(client.pony, { health });
 			if (health <= 0) {
 				killPlayer(client, LeaveReason.Health, true);
 			}

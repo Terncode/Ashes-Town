@@ -731,6 +731,7 @@ export interface Pony extends Entity {
 	inTheAirDelay: number;
 	hold: PonyHold;
 	gun: PonyHold;
+	health: number;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
@@ -1076,6 +1077,8 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+
+	health? : number;
 }
 
 export interface NPCOptions {
@@ -1351,6 +1354,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entitiesDrawable: Entity[];
 	entitiesWithNames: Entity[];
 	entitiesWithChat: Entity[];
+	entitiesWithHealth: Entity[];
 	entitiesMoving: Entity[];
 	entitiesTriggers: Entity[];
 	entitiesLight: Entity[];
@@ -1594,7 +1598,6 @@ export const enum Action {
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
-	HealthUpdate,
 	Freeze,
 	KickReason
 }
