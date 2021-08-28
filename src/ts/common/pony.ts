@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState,
+	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState, EntityOrPonyOptions,
 } from './interfaces';
 import { clamp, hasFlag, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
@@ -47,6 +47,7 @@ import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from './gunsLogic';
+import { vibrate } from '../client/vibrate';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -653,10 +654,16 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }
-export function updateHealthBar(pony: Pony, game: PonyTownGame) {
-	if (pony === game.player) {
-		game.health = pony.health;
-		game.onHealthUpdate.next(game.health);
+export function updateHealthBar(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+	if ('health' in optionsUpdate) {
+		const diff = optionsUpdate.health! - pony.health;
+		if (diff < 0) {
+			vibrate(game, Math.abs(diff) * 2);
+		}
+		if (pony === game.player) {
+			game.health = pony.health;
+			game.onHealthUpdate.next(game.health);
+		}
 	}
 }
 

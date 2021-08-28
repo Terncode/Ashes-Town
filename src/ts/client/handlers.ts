@@ -987,13 +987,15 @@ function createEntityOrPony(
 }
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
+	if (game.player === entity) {
+		updateHealthBar(options, entity as Pony, game);
+	}
+
 	Object.assign(entity, options);
 
 	if (isPony(entity)) {
 		if ('hold' in options) {
 			updatePonyHold(entity, game);
-		} else if ('health' in options) {
-			updateHealthBar(entity, game);
 		}
 	}
 }
