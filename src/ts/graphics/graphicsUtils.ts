@@ -478,7 +478,7 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 					const dBx = damageWidth - (damageWidth * (1 - transitionPercentage));
 					const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
 					const factor = healthBar.time <= 1 ? 1 : 1 - ((clamp(healthBar.time - 1, 0, 2)) / 2);
-					const color = makeTransparent(0xff0000ff, factor * healthTransparency);
+					const color = makeTransparent(0xff0000ff, factor * healthTransparency * 0.5);
 					batch.drawRect(healthBackground, ax + iBx, ay, bx - iBx, by);
 					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
 					batch.drawRect(color, ax + iBx, ay, dBx, by);

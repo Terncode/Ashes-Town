@@ -1977,9 +1977,10 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 				warn = false;
 			}
 			health = clamp(value, 0, 100);
-			updateEntityOptions(client.pony, { health });
 			if (health <= 0) {
 				killPlayer(client, LeaveReason.Health, true);
+			} else {
+				updateEntityOptions(client.pony, { health });
 			}
 
 			return health;

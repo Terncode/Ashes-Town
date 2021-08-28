@@ -676,7 +676,6 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	const newHealth = entity.health || MAX_HEALTH;
 	const oldHealth = healthBar.health || MAX_HEALTH;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
-	console.log(oldHealth, newHealth, healthBar.diff);
 	healthBar.time = 0;
 	healthBar.health = entity.health;
 	entity.healthBar = healthBar as HealthBar;
