@@ -1368,7 +1368,7 @@ export const melee = [
 	{ type: baseballbat1.type, text: 'Melee: Baseball Bat v2', textMobile: 'Baseball Bat v2' },
 	{ type: baseballbat2.type, text: 'Melee: Baseball Bat v3', textMobile: 'Baseball Bat v3' },
 	{ type: baton.type, text: 'Melee: Baton', textMobile: ' Baton' },
-	{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: 'Bottle' },
+	//{ type: wepBottle.type, text: 'Melee: Bottle', textMobile: 'Bottle' },
 	{ type: combatKnife.type, text: 'Melee: Combat Knife', textMobile: 'Combat Knife' },
 	{ type: combatKnifeBlood.type, text: 'Melee: Combat Knife Blood', textMobile: 'Combat Knife Blood' },
 	{ type: katana.type, text: 'Melee: Katana', textMobile: 'Katana' },
