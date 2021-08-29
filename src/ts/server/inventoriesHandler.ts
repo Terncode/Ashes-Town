@@ -5,8 +5,8 @@ import { updateAccount } from './db';
 import { createReporter } from './reporter';
 import { IClient } from './serverInterfaces';
 import { World } from './world';
-import { debounce } from 'lodash';
 import { getInventorySlotsCount } from '../common/inventory';
+import { debounce } from 'lodash';
 
 /*
 	It is not possible to modify database every second as the Mongo
@@ -16,12 +16,15 @@ interface Cancelable {
 	cancel(): void;
 	flush(): void;
 }
+// Typescript doesn't want to include lodash type for this function
+type DebounceFunction = (() => Promise<void>) & Cancelable;
+
 interface InventoryUpdate {
 	inventory: InventoryObject;
 	forceSave: boolean;
 	autoSave: boolean;
 	using: boolean;
-	debounceSave: (() => Promise<void>) & Cancelable;
+	debounceSave: DebounceFunction;
 }
 
 interface InventoryMap {
@@ -53,7 +56,7 @@ export class InventoriesHandler {
 			forceSave: false,
 			using: false,
 			autoSave: false,
-			debounceSave: debounce(() => this.storeInventoryDebounce(client.accountId), this.saveTime)
+			debounceSave: debounce(() => this.storeInventoryDebounce(client.accountId), this.saveTime) as DebounceFunction
 		};
 		return this.getClientInventory(client);
 	}
@@ -81,7 +84,7 @@ export class InventoriesHandler {
 				forceSave: false,
 				using: false,
 				autoSave: false,
-				debounceSave: debounce(() => this.storeInventoryDebounce(accountId), this.saveTime),
+				debounceSave: debounce(() => this.storeInventoryDebounce(accountId), this.saveTime) as DebounceFunction,
 			};
 			createReporter(this.world.server, accountId).error(new Error('Client ref does not exist'));
 		}
