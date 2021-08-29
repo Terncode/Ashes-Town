@@ -64,3 +64,9 @@ declare module 'delta-e' {
 
 	export function getDeltaE00(a: LAB, b: LAB): number;
 }
+
+declare module 'yargs' {
+	export const argv : {
+		[key: string]: any
+	}
+}
