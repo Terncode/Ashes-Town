@@ -70,7 +70,7 @@ module.exports = {
 	},
 	plugins: [
 		new webpack.ContextReplacementPlugin(
-			/\@angular(\\|\/)core(\\|\/)fesm5/,
+			/\@angular(\\|\/)core(\\|\/)/,
 			path.resolve(__dirname, 'src', 'ts'),
 			{}
 		),

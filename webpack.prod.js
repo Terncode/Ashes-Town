@@ -80,7 +80,7 @@ module.exports = (args = {}) =>
 				],
 			},
 			plugins: [
-				new AngularCompilerPlugin({ tsConfigPath, entryModule: `src/ts/components/${entry}` }),
+				new AngularCompilerPlugin({ tsConfigPath, entryModule: `src/ts/components/${entry}`, compilerOptions: { enableIvy: false } }),
 				(script === 'bootstrap' && !args.analyze) ? new WrapperPlugin({ test: /\.js$/, header: analytics }) : undefined,
 				args.analyze ? new BundleAnalyzerPlugin({ analyzerMode: 'static' }) : undefined,
 				new webpack.DefinePlugin({ DEVELOPMENT: false, TOOLS, SERVER: false, BETA: !!args.beta, TIMING: !!args.timing, TESTS: false }),
