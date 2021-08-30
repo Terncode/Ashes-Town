@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import { Point, Rect, Entity, Dict, Holiday, Season } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
@@ -448,7 +448,7 @@ export function delay(timeout: number) {
 }
 
 export function observableToPromise<T>(observable: Observable<T>) {
-	return observable.toPromise()
+	return lastValueFrom(observable)
 		.catch(({ status, error }: HttpErrorResponse) => {
 			const text = error && error.text;
 
@@ -460,7 +460,7 @@ export function observableToPromise<T>(observable: Observable<T>) {
 			e.status = status;
 			e.text = text;
 			throw e;
-		});
+		}) as Promise<T>;
 }
 
 // other

@@ -569,7 +569,7 @@ export class Inventory implements OnInit, OnDestroy {
 
 			if (this.chatOpened) {
 				this.chatOpened = false;
-				this.game.onToggleOverrideChatLog.next();
+				this.game.onToggleOverrideChatLog.next(undefined);
 			}
 
 			this.showInvAnimation = setTimeout(() => {

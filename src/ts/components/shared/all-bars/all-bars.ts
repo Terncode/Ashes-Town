@@ -94,7 +94,7 @@ export class AllBars implements OnInit, OnDestroy  {
 		let thisEl = this.barsContainer.nativeElement;
 		this.actualBar = position;
 		if (position === 0 && this.game.uiState.fullInvOpen) {
-			this.game.onToggleInv.next();
+			this.game.onToggleInv.next(undefined);
 		}
 
 		// match height of the next bar
