@@ -26,7 +26,7 @@ import { ClientActions } from '../client/clientActions';
 import { ClientAdminActions } from '../client/clientAdminActions';
 import { ServerActions } from './serverActions';
 import { AdminServerActions } from './adminServerActions';
-import { IAccount, Account } from './db';
+import { Account } from './db';
 import { logger } from './logger';
 import { settings, reloadSettings } from './settings';
 import { SocketErrorHandler } from './utils/socketErrorHandler';
@@ -162,8 +162,8 @@ app.use(bodyParser.urlencoded({ extended: true, limit }));
 app.use(require('cookie-parser')());
 
 if (args.login || args.admin) {
-	passport.serializeUser<IAccount, string>((account, done) => done(null, account._id.toString()));
-	passport.deserializeUser<IAccount | false, string>((id, done) =>
+	passport.serializeUser<string>((account: any, done) => done(null, account._id.toString()));
+	passport.deserializeUser<string>((id, done) =>
 		Account.findById(id, (err, a) => done(err, a && !isBanned(a) ? a : false)));
 }
 
