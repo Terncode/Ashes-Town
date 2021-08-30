@@ -32,7 +32,7 @@ module.exports = {
 					'raw-loader',
 					{
 						loader: 'pug-html-loader',
-						query: { doctype: 'html', plugins: require('pug-plugin-ng') },
+						options: { doctype: 'html', plugins: require('pug-plugin-ng') },
 					},
 				],
 			},
@@ -64,7 +64,7 @@ module.exports = {
 				// Mark files inside `@angular/core` as using SystemJS style dynamic imports.
 				// Removing this will cause deprecation warnings to appear.
 				test: /[\/\\]@angular[\/\\]core[\/\\].+\.js$/,
-				parser: { system: true }, // enable SystemJS
+				parser: { system: false }, // disable SystemJS
 			},
 		],
 	},

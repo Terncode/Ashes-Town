@@ -1,6 +1,6 @@
 const path = require('path');
 const webpack = require('webpack');
-const merge = require('webpack-merge');
+const { merge } = require('webpack-merge');
 const TerserPlugin = require('terser-webpack-plugin');
 const WrapperPlugin = require('wrapper-webpack-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
@@ -56,7 +56,6 @@ module.exports = (args = {}) =>
 				path: path.resolve(__dirname, 'build', outDir, 'scripts'),
 			}),
 			devtool: script === 'bootstrap' ? 'source-map' : false,
-			node: { Buffer: false },
 			module: {
 				rules: [
 					{
@@ -70,11 +69,15 @@ module.exports = (args = {}) =>
 			optimization: {
 				minimizer: [
                 new TerserPlugin({
-                    sourceMap: true,
-                    terserOptions: {
+					extractComments: {
+						condition: true,
+						banner: false,
+					},
+					terserOptions: {
+						sourceMap: true,
                         ecma: 5,
                         mangle: true,
-                        output: { comments: false }
+                        output: { comments: false },
                     },
 					}),
 				],

@@ -1,10 +1,10 @@
 const webpack = require('webpack');
-const merge = require('webpack-merge');
+const { merge } = require('webpack-merge');
 const common = require('./webpack.common.js');
 
 const compilerOptions = {
 	...require('./tsconfig.json').compilerOptions,
-	target: 'es6',
+	target: 'es5',
 	module: 'es2015',
 };
 
@@ -16,15 +16,24 @@ module.exports = merge(common, {
 		'bootstrap-admin': './ts/bootstrap-admin',
 		'bootstrap-tools': './ts/bootstrap-tools',
 	},
-	devtool: 'cheap-eval-source-map',
+	devtool:  'eval-cheap-source-map',
 	devServer: {
 		host: '0.0.0.0',
 		port: 8090,
 		hot: true,
 		historyApiFallback: true,
-		publicPath: '/assets/scripts/',
-		stats: 'minimal',
-		disableHostCheck: true,
+		compress: false,
+		client: {
+			progress: true,
+			overlay: { 
+				errors: true, 
+				warnings: false
+			}
+		},
+		static: {
+			publicPath: '/assets/scripts/',
+		},
+		allowedHosts: 'all',
 		headers: {
 			"Access-Control-Allow-Origin": "*",
 			"Access-Control-Allow-Methods": "GET",
@@ -56,7 +65,8 @@ module.exports = merge(common, {
 	},
 	optimization: {
 		removeAvailableModules: false,
-		removeEmptyChunks: false,
+		removeEmptyChunks: false, // replacement of NamedModulesPlugin(),
+		moduleIds: 'named',
 		splitChunks: {
 			cacheGroups: {
 				commons: {
@@ -69,7 +79,6 @@ module.exports = merge(common, {
 	},
 	plugins: [
 		new webpack.HotModuleReplacementPlugin(),
-		new webpack.NamedModulesPlugin(),
 		new webpack.DefinePlugin({ DEVELOPMENT: true, TOOLS: true, SERVER: false, BETA: true, TIMING: true, TESTS: false }),
 	],
 });
