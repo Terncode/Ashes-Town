@@ -11,7 +11,7 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, clamp } from '../../../common/utils';
 import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
@@ -36,6 +36,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly syncIcon = faSync;
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
+	readonly glassesIcon = faGlasses;
 	readonly signOutIcon = faSignOutAlt;
 	readonly duplicateNoteIcon = faExclamationCircle;
 	readonly duplicateBrowserIcon = faGlobe;
@@ -80,6 +81,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	loadingDuplicates = false;
 	accountObject?: Account;
 	clearingSessions = false;
+	fetchingClientData = false;
 	authData?: string;
 	authDataAccount?: string;
 	restoringPonies = false;
@@ -548,6 +550,14 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.clearingSessions = true;
 			this.model.clearSessions(this.account._id)
 				.finally(() => this.clearingSessions = false);
+		}
+	}
+	getClientData() {
+		if (this.account) {
+			this.fetchingClientData = true;
+			this.model.getClientData(this.account._id)
+				.then(data => console.log(data))
+				.finally(() => this.fetchingClientData = false);
 		}
 	}
 	getMergeTooltip(merge: MergeInfo) {

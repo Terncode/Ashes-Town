@@ -115,6 +115,8 @@ div(*ngIf="account")
 			.d-flex.justify-content-between.align-items-start
 				h5 Status
 				div
+					button.btn.btn-xs.btn-default.ml-1((click)="getClientData()" title="Fetch nerd data" [disabled]="fetchingClientData")
+						fa-icon([icon]="glassesIcon" [fixedWidth]="true" [spin]="fetchingClientData")
 					button.btn.btn-xs.btn-default.ml-1((click)="clearSessions()" title="Sign out user" [disabled]="clearingSessions")
 						fa-icon([icon]="clearingSessions ? spinnerIcon : signOutIcon" [fixedWidth]="true" [spin]="clearingSessions")
 					button.btn.btn-xs.btn-default.ml-1((click)="showAccountData()" title="Fetch account data (in console)")

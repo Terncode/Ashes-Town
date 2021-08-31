@@ -519,6 +519,9 @@ export class AdminModel {
 	clearSessions(accountId: string) {
 		return this.checkError(this.server.clearSessions(accountId));
 	}
+	getClientData(accountId: string) {
+		return this.checkError(this.server.getClientData(accountId));
+	}
 	getServerTime() {
 		return this.checkError(this.server.getServerTime());
 	}

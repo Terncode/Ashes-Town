@@ -126,6 +126,7 @@ export {
 	faCommentDots,
 	faAlignJustify,
 	faBoxOpen,
+	faGlasses,
 } from '../generated/fa-icons';
 
 import {

@@ -151,6 +151,10 @@ export async function accountStatus(accountId: string) {
 	return statuses.filter(s => !!s.online);
 }
 
+export async function getClientData(accountId: string) {
+	return mapGameServers(s => s.api.getClientData(accountId));
+}
+
 export async function accountAround(accountId: string) {
 	const users = await mapGameServers(s => s.api.accountAround(accountId).catch(() => []));
 	return flatten(users).sort((a, b) => a.distance - b.distance).slice(0, 10);

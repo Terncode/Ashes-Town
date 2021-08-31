@@ -129,6 +129,7 @@ export interface InternalApi extends InternalCommonApi {
 	accountStatus(accountId: string): Promise<AccountStatus>;
 	accountAround(accountId: string): Promise<AroundEntry[]>;
 	accountHidden(accountId: string): Promise<HidingStats>;
+	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	notifyUpdate(): Promise<void>;
 	cancelUpdate(): Promise<void>;
 	shutdownServer(value: boolean): Promise<void>;
@@ -699,6 +700,10 @@ export interface DuplicateInfoEntry {
 	ponies: string[];
 }
 
+export interface ClientData {
+	[key: string]: any;
+}
+
 export interface AroundEntry {
 	account: string;
 	distance: number;
@@ -939,6 +944,7 @@ export interface IAdminServerActions {
 	addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
 	removeItemFromInventory(accountId: string, itemPos: number, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
 	clearSessions(accountId: string): Promise<void>;
+	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	// other
 	getTimings(serverId: string): Promise<any[]>;
 	setTimingEnabled(serverId: string, isEnabled: boolean): Promise<void>;

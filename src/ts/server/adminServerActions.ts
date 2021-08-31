@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -165,6 +165,10 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		await clearSessions(accountId);
 		this.auditLog('sign-out', undefined, accountId);
 		await kickFromAllServers(accountId);
+	}
+	@Method({ promise: true })
+	async getClientData(accountId: string) {
+		return getClientData(accountId);
 	}
 	@Method({ promise: true })
 	async getState() {

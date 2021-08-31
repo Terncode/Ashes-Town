@@ -1,5 +1,5 @@
 import {
-	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable
+	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData
 } from '../../common/adminInterfaces';
 import { isBanned, supporterLevel } from '../../common/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
@@ -67,6 +67,28 @@ export const createHiddenStats =
 	(hiding: HidingService) =>
 		async (accountId: string) =>
 			hiding.getStatsFor(accountId);
+
+export const createGetClientData =
+	(world: World) =>
+			async (accountId: string): Promise<Partial<ClientData>> => {
+				const client = findClientByAccountId(world, accountId);
+				if (client) {
+					return {
+						camera: client.camera,
+						party: client.party ? client.party.id : null,
+						userAgent: client.userAgent,
+						originalRequest: client.originalRequest,
+						regionsCount: client.regions.length,
+						isMobile: client.isMobile,
+						language: client.language,
+						connectedTime: client.connectedTime,
+						accountSettings: client.accountSettings,
+						selected: client.selected ? (world.getEntityById(client.selected.id)?.client?.accountId) : null,
+						offlineClientsCount: world.offlineClients.filter(e => e.accountId === accountId).length,
+					};
+				}
+				return {};
+			};
 
 export const createTeleportTo =
 	(world: World) =>
@@ -319,6 +341,7 @@ export function createInternalApi(
 		accountMerged: createAccountMerged(hiding),
 		accountStatus: createAccountStatus(world, server),
 		accountAround: createAccountAround(world),
+		getClientData: createGetClientData(world),
 		notifyUpdate: createNotifyUpdate(world, liveSettings),
 		cancelUpdate: createCancelUpdate(liveSettings),
 		shutdownServer: createShutdownServer(world, live),
