@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { noop } from 'lodash';
+import { isArray, noop } from 'lodash';
 import { findAllCharacters, findAllVisibleAuths, IAccount, Account } from '../db';
 import { offline, hash, handleJSON } from '../requestUtils';
 import { createGetAccountData } from '../api/account';
@@ -8,6 +8,7 @@ import { includes } from '../../common/utils';
 import { AccountData } from '../../common/interfaces';
 import { parseLanguage } from '../playerUtils';
 import { DefinedLocalization } from '../../common/localization';
+import { createReporter } from '../reporter';
 
 const source = DefinedLocalization.define({
 	default: [
@@ -39,7 +40,7 @@ const showAlertOnApps: string[] = [
 	'ru.etysoft.ponytown',
 	'com.my.ponytownserser', // yes it is misspelled
 ];
-
+const alreadyReportedStrings = new Set<string>();
 
 const MAX_CONCURRENT_REQUESTS = 100;
 let requests = 0;
@@ -82,6 +83,36 @@ export default function (server: ServerConfig, settings: Settings) {
 		const requestedWith = req.get('X-Requested-With');
 		const isWebViewUserAgent = /Chrome\/\d+\.0\.0\.0 Mobile|; wv\)/.test(userAgent);
 		const isWebView = requestedWith || isWebViewUserAgent;
+
+		if (settings.reportSuspiciousApps) {
+			if (requestedWith) {
+				if (!alreadyReportedStrings.has(requestedWith)) {
+					alreadyReportedStrings.add(requestedWith)
+					const reporter = createReporter(server, account?.id, undefined, undefined);
+					reporter.warn('Suspicious app', `Suspicious X-Requested-With header: ${requestedWith}`);
+				}
+			} else if (!/mozilla/i.test(userAgent)) {
+				if (userAgent && alreadyReportedStrings.has(userAgent))
+					return;
+
+				const reporter = createReporter(server, account?.id, undefined, undefined);
+				// Every browser app should contain mozilla in their user agent if it doesn't it probably isn't browser
+				const headers = Object.entries(req.headers);
+				const headersString = headers
+										.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
+										.join('\n');
+				if (userAgent) {
+					alreadyReportedStrings.add(userAgent);
+					reporter.warn('Suspicious app', `Suspicious user-agent: ${userAgent}\nHeaders dump:\n${headersString}`, false);
+				} else {
+					reporter.warn('Suspicious app', `Missing user agent:\nHeaders dump:\n${headersString}`, false);
+				}
+			}
+		}
+		if (alreadyReportedStrings.size > 1000 || !settings.reportSuspiciousApps) {
+			alreadyReportedStrings.clear();
+		}
+
 		if (!account || (settings.blockWebView && isWebView && includes(blockApps, requestedWith))) {
 			handleJSON(server, req, res, null);
 		} else if (includes(showAlertOnApps, requestedWith)) {

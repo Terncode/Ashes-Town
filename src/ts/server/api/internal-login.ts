@@ -11,6 +11,7 @@ export function createLoginServerStatus(settings: Settings, live: ServerLiveSett
 		blockWebView: !!settings.blockWebView,
 		reportPotentialDuplicates: !!settings.reportPotentialDuplicates,
 		autoMergeDuplicates: !!settings.autoMergeDuplicates,
+		reportSuspiciousApps: !!settings.reportSuspiciousApps,
 
 		suspiciousNames: settings.suspiciousNames || '',
 		suspiciousAuths: settings.suspiciousAuths || '',

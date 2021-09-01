@@ -40,6 +40,7 @@ export interface GeneralSettings {
 	blockWebView?: boolean;
 	reportPotentialDuplicates?: boolean;
 	autoMergeDuplicates?: boolean;
+	reportSuspiciousApps?: boolean;
 
 	suspiciousNames?: string;
 	suspiciousPonies?: string;
@@ -58,6 +59,7 @@ export const LOGIN_SERVER_SETTINGS: { id: keyof GeneralSettings; label: string; 
 	{ id: 'blockWebView', label: 'Block web view' },
 	{ id: 'reportPotentialDuplicates', label: 'Report potential duplicates' },
 	{ id: 'autoMergeDuplicates', label: 'Auto-merge duplicates' },
+	{ id: 'reportSuspiciousApps', label: 'Report suspicious apps' },
 ];
 
 export interface ServerLiveSettings {

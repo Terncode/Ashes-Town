@@ -41,7 +41,7 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
-	warn(message: string, desc?: string): void;
+	warn(message: string, desc?: string, truncate?: boolean): void;
 	warnLog(message: string): void;
 	danger(message: string, desc?: string): void;
 	error(error: Error, desc?: string): void;

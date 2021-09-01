@@ -59,8 +59,8 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	const info = (message: string, desc?: string) => {
 		log('info', message, desc);
 	};
-	const warn = (message: string, desc?: string) => {
-		log('warning', message, desc);
+	const warn = (message: string, desc?: string, truncate = true) => {
+		log('warning', message, desc, undefined, undefined, truncate);
 
 		if (ignoreWarnings.indexOf(message) === -1) {
 			Logger.system(accountId, message);
