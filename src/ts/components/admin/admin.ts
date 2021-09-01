@@ -78,6 +78,9 @@ export class AdminApp {
 	get isSuperadmin() {
 		return hasRole(this.model.account, 'superadmin');
 	}
+	get isAdminDev() {
+		return (hasRole(this.model.account, 'admin') && hasRole(this.model.account, 'dev')) || this.isSuperadmin;
+	}
 	@HostListener('window:go-to-account', ['$event'])
 	goToAccount({ detail }: CustomEvent) {
 		this.router.navigate(['/accounts', detail]);

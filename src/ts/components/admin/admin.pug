@@ -15,7 +15,7 @@
 			menu-item(route="/accounts" [name]="getName('Accounts', accounts)" [count]="animatedCounter === true ? undefined : accounts" [icon]="accountsIcon")
 			menu-item(route="/ponies" [name]="getName('Ponies', ponies)" [count]="animatedCounter === true ? undefined : ponies" [icon]="poniesIcon")
 			menu-item(route="/origins" [name]="getName('Origins', origins)" [count]="animatedCounter === true ? undefined : origins" [icon]="originsIcon")
-			menu-item(route="/reports" name="Reports" *ngIf="isSuperadmin" [icon]="reportsIcon")
+			menu-item(route="/reports" name="Reports" *ngIf="isAdminDev" [icon]="reportsIcon")
 			menu-item(route="/other" name="Other" *ngIf="isSuperadmin" [icon]="otherIcon")
 
 	.admin-view.mt-5
