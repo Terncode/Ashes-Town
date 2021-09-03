@@ -477,7 +477,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const behindX = x + FAR_OX;
 	const behindY = y + FAR_OY;
 	const backAccessoryType = info.backAccessory ? info.backAccessory.type : -1;
-	const backAccNone = backAccessoryType === 0;
+	const backAccNone = backAccessoryType === 0 || backAccessoryType === -1;
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
 	const chestAccCoat = chestAccessoryType === 9;
