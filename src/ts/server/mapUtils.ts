@@ -25,6 +25,8 @@ import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
+import { isEntityColliding } from '../common/collision';
+import { isInTheAir } from '../common/entityUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -754,6 +756,10 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 					teleportTo(client, client.pony.x, y - 0.2);
 				} else {
 					teleportTo(client, client.pony.x, y + 0.2);
+				}
+				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
+					world.resetToSpawn(client);
+					world.kick(client, 'Slammed by the stable door');
 				}
 			};
 		}
