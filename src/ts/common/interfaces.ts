@@ -1755,6 +1755,7 @@ export interface PonyInfoBase<T, SET> {
 	sleeveAccessory: SET | undefined;
 	backLegSleeves: SET | undefined;
 	extraAccessory: SET | undefined;
+	bodyExtras: SET | undefined;
 
 	coatFill: T | undefined;
 	coatOutline: T | undefined;

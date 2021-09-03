@@ -176,6 +176,9 @@ page-loader(*ngIf="!playing")
 						[darken]="darken")
 					hr
 					set-selection(
+						[label]="getLang(lang.charBodyExtras)" [set]="info.bodyExtras" [sets]="bodyExtras")
+					hr
+					set-selection(
 						label="Front hooves" [base]="coatFill" [set]="info.frontHooves" [sets]="frontHooves" [compact]="true"
 						[darken]="darken" (change)="changed()")
 					hr

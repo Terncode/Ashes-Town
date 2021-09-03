@@ -10,7 +10,7 @@ import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
@@ -184,6 +184,7 @@ const setFields: SetDefinition[] = [
 		sets: sprites.bottomBackLegArmorAccessories[1]!,
 		omit: info => !info.unlockBottomBackLegArmorAccessory,
 	},
+	{ name: 'bodyExtras', sets: mergedBodyExtras! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
