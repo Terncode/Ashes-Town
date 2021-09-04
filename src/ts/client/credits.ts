@@ -348,8 +348,8 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Neon Shy',
-				title: 'Contributed part of a code for screen effect',
-				links: ['https://twitter.com/TJT_mlp']
+				title: 'Contributed part of a code for screen effects',
+				links: ['https://twitter.com/neonshy02']
 			}
 		],
 	},
