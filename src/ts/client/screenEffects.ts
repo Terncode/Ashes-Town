@@ -50,7 +50,7 @@ export class ScreenEffects {
 		horizontal: 30,
 	};
 
-	private drunkUniforms = createUniformValues({ intensity: 0.01, frequency: this.maxFrequency.horizontal, speed: 1 }, 0.00001, { frequency: 0, speed: 0 });
+	private drunkUniforms = createUniformValues({ intensity: 0.015, frequency: this.maxFrequency.horizontal, speed: 1 }, 0.00001, { frequency: 0.1, speed: 0 });
 	private hueRotationUniforms = createUniformValues({ rotating: 1 }, 0);
 	private vignetteUniforms = createUniformValues({ vignette: 5 }, 0.001);
 	private vignetteFastUniforms = createUniformValues({ vignette: 5 }, 0.01);
@@ -177,7 +177,6 @@ export class ScreenEffects {
 			const vignette = !!(player.vignette || this.vignetteUniforms.values.vignette || this.drunkVignette(player.drunk || 0));
 
 			if (updateDrunk) {
-				//if(this.max)
 				const vertical = this.game.canvas!.height > this.game.canvas!.width;
 				if (vertical) {
 					this.drunkUniforms.max.frequency = this.maxFrequency.vertical;
@@ -190,7 +189,7 @@ export class ScreenEffects {
 				this.game.drunkInput.enabled = this.drunkUniforms.max.intensity * 0.5 < this.drunkUniforms.values.intensity;
 
 				this.updateValues(mergeShader, gl, this.drunkUniforms, delta);
-				let time = (this.game.time / 100) % Math.PI;
+				const time = (this.game.time / 700) % Math.PI;
 				gl.uniform1f(this.mergeShader.uniforms.dTime, time);
 			} else {
 				this.effectIndex = setFlag(this.effectIndex, EffectShader.Drunk, false);
