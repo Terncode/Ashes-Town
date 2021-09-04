@@ -167,11 +167,7 @@ export class ScreenEffects {
 
 		const gl = this.game.webgl!.gl;
 		const mergeShader = this.mergeShader;
-		let time = (this.game.time / 1000) % 1000;
-		const maxTime = 500;
-		if (time > maxTime) {
-			time = maxTime * 2 - time;
-		}
+		let time = (this.game.time / 1000) % 50;
 		if (player) {
 			const updateDrunk = !!(player.drunk || this.drunkUniforms.values.intensity);
 			const hueRotating = !!(player.hueRotating);
