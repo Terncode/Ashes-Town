@@ -22,11 +22,9 @@ uniform sampler2D sampler2;
 
 varying vec2 textureCoord;
 
-#if defined DRUNK || defined ROTATING 
-	uniform float time;
-#endif
 
 #ifdef ROTATING 
+	uniform float rTime;
 	uniform float rotating;
 	vec3 hueShift(vec3 color, float hue) {
     	const vec3 k = vec3(0.57735, 0.0, 0.57735);
@@ -36,9 +34,11 @@ varying vec2 textureCoord;
 #endif
 
 #ifdef DRUNK
-	uniform float intensity;             //Default is idk like 0.01
-	uniform float frequency;             //Default is 20.0
-	uniform float speed;                 //Default speed is 1.0.
+	#define PI 3.141592653
+	uniform float dTime;
+	uniform float intensity;
+	uniform float frequency;
+	uniform float speed;
 #endif
 
 #ifdef VIGNETTE
@@ -48,11 +48,12 @@ varying vec2 textureCoord;
 void main() {
 	vec4 final;
 	#ifdef DRUNK
-	   vec2 uv = textureCoord.xy;
-       float wobble = cos((uv.x + time * 0.5) * frequency) * intensity * (sin(uv.y * frequency + time * speed));
-
-    	//Create a position vector
-    	vec2 p = vec2(uv.x-wobble, uv.y - wobble * 1.538);
+		vec2 uv = textureCoord.xy;
+		
+    	float t = dTime * speed;
+    	float wobble = cos(uv.x * frequency * 2.0 + t) * intensity * sin(uv.y * frequency + t);
+		vec2 p = vec2(uv.x - wobble, uv.y - wobble * -1.5);
+		
     	vec3 color1 = texture2D(sampler1, p).rgb;
     	vec3 color2 = texture2D(sampler2, p).rgb;
     	final = vec4(color1 * color2, 1.0);
@@ -63,7 +64,7 @@ void main() {
 	#endif
 
 	#ifdef ROTATING 
-		final = vec4(hueShift(final.rgb, rotating * (time * 0.25)), 1.0);
+		final = vec4(hueShift(final.rgb, rotating * (rTime * 0.25)), 1.0);
 	#endif
 
 	#ifdef VIGNETTE

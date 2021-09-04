@@ -45,8 +45,12 @@ function createUniformValues(max: {[key: string] : number}, multiply: number, mu
 export class ScreenEffects {
 	private effectIndex = 0;
 	private active = false;
+	private maxFrequency = {
+		vertical: 12,
+		horizontal: 30,
+	};
 
-	private drunkUniforms = createUniformValues({ intensity: 0.01, frequency: 30, speed: 1 }, 0.00001, { frequency: 0, speed: 0 });
+	private drunkUniforms = createUniformValues({ intensity: 0.01, frequency: this.maxFrequency.horizontal, speed: 1 }, 0.00001, { frequency: 0, speed: 0 });
 	private hueRotationUniforms = createUniformValues({ rotating: 1 }, 0);
 	private vignetteUniforms = createUniformValues({ vignette: 5 }, 0.001);
 	private vignetteFastUniforms = createUniformValues({ vignette: 5 }, 0.01);
@@ -167,30 +171,34 @@ export class ScreenEffects {
 
 		const gl = this.game.webgl!.gl;
 		const mergeShader = this.mergeShader;
-		let time = (this.game.time / 1000) % 50;
 		if (player) {
 			const updateDrunk = !!(player.drunk || this.drunkUniforms.values.intensity);
 			const hueRotating = !!(player.hueRotating);
 			const vignette = !!(player.vignette || this.vignetteUniforms.values.vignette || this.drunkVignette(player.drunk || 0));
-			const updateTime = updateDrunk || hueRotating;
-
-			if (updateTime) {
-				gl.uniform1f(mergeShader.uniforms.time, time);
-			}
 
 			if (updateDrunk) {
-				const widthPixels = this.game.canvas!.width / this.game.scale;
-				const heightPixels = this.game.canvas!.height / this.game.scale;
+				//if(this.max)
+				const vertical = this.game.canvas!.height > this.game.canvas!.width;
+				if (vertical) {
+					this.drunkUniforms.max.frequency = this.maxFrequency.vertical;
+					this.drunkUniforms.values.frequency = this.maxFrequency.vertical;
+				} else {
+					this.drunkUniforms.max.frequency = this.maxFrequency.horizontal;
+					this.drunkUniforms.values.frequency = this.maxFrequency.horizontal;
+				}
 
 				this.game.drunkInput.enabled = this.drunkUniforms.max.intensity * 0.5 < this.drunkUniforms.values.intensity;
 
-				gl.uniform2f(mergeShader.uniforms.pixelatedResolution, widthPixels, heightPixels);
 				this.updateValues(mergeShader, gl, this.drunkUniforms, delta);
+				let time = (this.game.time / 100) % Math.PI;
+				gl.uniform1f(this.mergeShader.uniforms.dTime, time);
 			} else {
 				this.effectIndex = setFlag(this.effectIndex, EffectShader.Drunk, false);
 				this.game.drunkInput.enabled = false;
 			}
 			if (hueRotating) {
+				let time = (this.game.time / 1000) % 1000;
+				gl.uniform1f(this.mergeShader.uniforms.rTime, time);
 				this.updateValues(mergeShader, gl, this.hueRotationUniforms, delta);
 			} else {
 				this.effectIndex = setFlag(this.effectIndex, EffectShader.HueRotating, false);
