@@ -113,6 +113,8 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 }
 
 function load() {
+	//@ts-ignore // clear on error function
+	window.onerror = null;
 	const scriptsData = document.getElementById('bootloader-data');
 	if (!scriptsData) return console.error('Unable load!');
 	const scripts = JSON.parse(scriptsData.innerHTML) as ScriptDescription[];

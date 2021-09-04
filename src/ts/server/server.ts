@@ -46,7 +46,7 @@ import {
 } from './polling';
 import { pathTo } from './paths';
 import { liveSettings } from './liveSettings';
-import { createIndex } from './routes/index';
+import { createIndex, unsupportedCode } from './routes/index';
 import { authRoutes } from './routes/auth';
 import api from './routes/api';
 import api1 from './routes/api1';
@@ -331,7 +331,7 @@ if (args.login) {
 			+ `frame-src 'self';`
 			+ `frame-ancestors 'self';`
 			+ `worker-src ${config.host}sw.js;`
-			+ `script-src 'unsafe-eval' blob: ${script} ${scriptES} ${analytics} ${loader};`
+			+ `script-src 'unsafe-eval' '${unsupportedCode!.integrity}' blob: ${script} ${scriptES} ${analytics} ${loader};`
 			// + `report-uri /api2/csp`
 			;
 

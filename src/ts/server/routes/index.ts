@@ -38,8 +38,24 @@ interface PageOptions {
 	socketOptions?: ClientOptions;
 	webpack?: boolean;
 	local?: boolean;
+	unsupportedCode?: {
+		code: string;
+		integrity: string;
+	};
 }
 
+
+export const unsupportedCode: PageOptions['unsupportedCode'] = {
+	// Update hash if code is changed
+	code: [
+		'window.onerror=function(){',
+		'try{new Function("let _=()=>{for(const _ of[new Map(),new Set(),new WeakMap()]){class __ {}}}")}',
+		'catch(_) {var d=document,i="getElementById";',
+		'd[i]("loading-text").textContent="You are using a browser that is no longer supported!\\nInstall newer browser to play";',
+		'd[i]("loading-error").hidden=true}}',
+	].join(''),
+	integrity: 'sha256-dGGZyWWz3Q4fJtuFi72C2QsFc23DmXFiRzqup3M34Ss=',
+};
 
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
@@ -153,6 +169,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			style,
 			script: scripts,
 			loader,
+			unsupportedCode,
 			scriptES,
 			oauthProviders,
 			facebookAppId: config.facebookAppId,
