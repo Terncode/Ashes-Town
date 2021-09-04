@@ -7705,6 +7705,34 @@ export const sewersPipeWallGoo1 = doodad(n('sewersPipeWallGoo1'), sprites.sewers
 
 export const buildingMill1 = doodad(n('buildingMill1'), sprites.mill1, 76, 112, 0, mixColliderRect(-84, -46, 118, 48, true), mixFlags(EntityFlags.SeeThrough));
 export const buildingMill2 = doodad(n('buildingMill2'), sprites.mill2, 44, 224, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const buildingTrainStationMain = doodad(n('buildingTrainStationMain'), sprites.building_trainstation_main, 204, 278, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationFront = doodad(n('buildingTrainStationFront'), sprites.building_trainstation_front, 45, 113, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationAd = doodad(n('buildingTrainStationAd'), sprites.building_trainstation_metalad, 18, 39, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const buildingTrainMain = doodad(n('buildingTrainMain'), sprites.building_train_trainMain, 122, 111, 0,
+mixColliders(
+	collider(-132, -76, 156, 50+24, true),
+	collider(-4, -86, 28, 8, true),
+	collider(76, -86, 28, 70+14, true),
+	));
+export const buildingTrainWall1 = doodad(n('buildingTrainWall1'), sprites.building_train_trainWallFront, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
+mixColliderRect(-36, -1, 110, 37, true, true));
+export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.building_train_trainWallBack, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
+mixColliders(
+	collider(0, -2, 110-36-36, 7, true, true),
+	collider(10, 2, 5, 0, true, false)));
+	//mixColliders(
+	//collider(-4, -86, 28, 8, true, true),
+	//collider(76+32, -86, 28, 8, true, true),
+	//));
+export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 23, -6, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable);
+export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainRail = doodad(n('buildingTrainRail'), sprites.building_train_rail, 32, 3, 0);
+export const buildingTrainRailCut = doodad(n('buildingTrainRailCut'), sprites.building_train_rail, 32, 3, 0);
+export const buildingTrainPlank1 = doodad(n('buildingTrainPlank1'), sprites.building_train_plank1, 0, 3, 0);
+export const buildingTrainPlank2 = doodad(n('buildingTrainPlank2'), sprites.building_train_plank2, 0, 3, 0);
+export const buildingTrainPlank3 = doodad(n('buildingTrainPlank3'), sprites.building_train_plank3, 0, 3, 0);
 // =================================================================================
 // Leave this code always at the bottom of this file
 
