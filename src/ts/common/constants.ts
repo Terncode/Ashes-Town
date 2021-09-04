@@ -285,7 +285,8 @@ export const GENERAL_RULES = [
 	`Under no circumstances are you allowed to claim territories or areas on the map`,
 	`Any faction that currently exists in FoE is open to anyone`,
 	`All factions are equal`,
-    `Don't encourage others to violate these rules`,
+    `Many cases of "adult roleplays" are forbidden and may lead to a permanent ban. You have been warned`,
+	`Don't encourage others to violate these rules`,
     `Violation of the rules may result in temporary or permanent ban`,
 ];
 
@@ -298,10 +299,11 @@ export const RU_GENERAL_RULES = [
     `Не мешай другим людям ролить`,
     `Множество ролевых "для взрослых" оканчивается блокировкой. Воздержись от подобного. Тебя предупредили.`,
 	`Ни при каких обстоятельствах не разрешено присваивать себе территории карты`,
-	`Любая фракция, существующая в ФоЕ, открыта для всех`,
+	`Любая фракция, существующая в FoE, открыта для всех`,
 	`Все фракции равны`,
-    `Не подталкивай остальных нарушать эти правила`,
-    `Нарушения этих правил могут привести блокировке на время или навсегда `,
+    `Множество видов ролевых "для взрослых" запрещено и может привести к блокировке навсегда. Тебя предупредили`,
+	`Не подталкивай остальных нарушать эти правила`,
+    `Нарушения этих правил могут привести блокировке на время или навсегда`,
 ];
 
 
