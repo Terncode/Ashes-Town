@@ -1691,7 +1691,7 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
-	shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): void;
+	shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): Promise<boolean>;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
@@ -2626,6 +2626,7 @@ interface WeaponSpeciation {
 	damage: number;
 	force: number;
 	fireRate: number;
+	reloadTime: number;
 }
 export interface ShootEntity {
 	entity?: Entity;

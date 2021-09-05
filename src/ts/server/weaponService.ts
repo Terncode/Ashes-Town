@@ -1,11 +1,10 @@
 import { includes, random, sample } from 'lodash';
-import { clearInterval } from 'timers';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { FiringMode, WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
-import { distance, hasFlag } from '../common/utils';
+import { attachDebugMethod, delay, distance, hasFlag } from '../common/utils';
 import { getDestFromVelocity } from './entityUtils';
 import { removeNegativeItem } from './inventoryServerUtils';
 import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
@@ -15,132 +14,180 @@ import { addTempEntity } from './serverMap';
 import { World } from './world';
 
 interface ShootingRoller {
-	interval: NodeJS.Timeout;
+	timeout: NodeJS.Timeout;
+	fireRate: number;
 	repeat?: number;
+	resolve: (value: boolean) => void;
 }
 
-const rollerModes: FiringMode[] = [FiringMode.Automatic, FiringMode.Burst, FiringMode.DoubleShot];
-
 export class WeaponService {
+	readonly rollerModes: FiringMode[] = [FiringMode.Automatic, FiringMode.Burst, FiringMode.DoubleShot];
 	private shooting = new Map<IClient, ShootingRoller>();
 
-	ponyShoot(client: IClient, world: World, invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): boolean {
-		if (firingMode === FiringMode.Safe) {
-			throw new Error('Client sent firing mode Safe');
-		}
-		if (firingMode !== FiringMode.Automatic && !value) {
-			throw new Error('Client sent not automatic firing more with false value');
-		}
-
-		if (!value) {
-			const timeOutValue = this.shooting.get(client);
-			if (timeOutValue && timeOutValue.repeat === undefined) {
-				clearTimeout(timeOutValue.interval);
-				this.shooting.delete(client);
-			}
-			return true;
-		}
-
-		const pony = client.pony;
-		const map = client.map;
-		const inventory = client.inventory.get();
-		const item = inventory.items[invIndex];
-		if (!item) {
-			client.inventory.sync();
-			return false;
-		}
-		if (!pony.options)
-			return false;
-
-		const hold = mouth ? pony.options.hold : pony.options.gun;
-		const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
-		if (!hold || !weaponDefinitions[hold.type])
-			return false;
-
-
-		const weaponDef = weaponDefinitions[hold.type];
-
-		if (item.id !== weaponDef.magazine.id) {
-			return false;
-		}
-
-		if (firingMode !== FiringMode.SingleShot && !hasFlag(weaponDef.firingModes, firingMode)) {
-			throw new Error(`Gun does not have firing mode type ${firingMode}`);
-		}
-
-		if (includes(rollerModes, firingMode)) {
-			let timeOutValue = this.shooting.get(client);
-			if (!timeOutValue) {
-				const interval = setInterval(() => {
-					if (timeOutValue!.repeat === undefined || timeOutValue!.repeat > 0) {
-						this.ponyShoot(client, world, invIndex, mouth, FiringMode.SingleShot, true);
-						if (timeOutValue!.repeat !== undefined) {
-							timeOutValue!.repeat--;
-							if (timeOutValue!.repeat <= 0) {
-								clearInterval(timeOutValue!.interval);
-								this.shooting.delete(client);
-							}
-						}
-					}
-				}, weaponDef.specifications.fireRate);
-				timeOutValue = { interval };
-				switch (firingMode) {
-					case FiringMode.Burst:
-						timeOutValue.repeat = 2;
-					break;
-						case FiringMode.DoubleShot:
-						timeOutValue.repeat = 1;
-					break;
-				}
-			}
-			this.shooting.set(client, timeOutValue);
-		}
-
-
-		const createItem = getInventoryItemById(item.id);
-		if (createItem && createItem.maxDurability) {
-			item.damage!--;
-			if (item.damage! <= 0) {
-				item.quantity = 0;
-				const obj  =  this.shooting.get(client);
-				if (obj) {
-					clearInterval(obj.interval);
-					this.shooting.delete(client);
-				}
-			}
-			removeNegativeItem(inventory, item);
-		}
-
-		if (weaponDef.gunDamage) {
-			const inv = getItemFromHoldable(hold.type);
-			if (inv) {
-				if (hold.damage === undefined) {
-					hold.damage = inv.maxDurability;
-				} else if (DEVELOPMENT) {
-					console.warn(`Gun type does not have durability`);
-				}
-				hold.damage! -= this.calculateRandomDamage(holdWeapons[hold.type]);
-				if (hold.damage! <= 0) {
-					const unhold = mouth ? unholdItem : unholdGun;
-					unhold(pony);
-				} else {
-					const holdItm = mouth ? holdItem : holdGun;
-					holdItm(pony, hold.type, hold.damage);
-				}
-			}
-		}
-		this.summonBullet(client, world, weaponDef, mouth);
-
-		this.processPushBack(weaponDef, client.pony, map);
-		this.updateObservableClients(pony, hold.type, mouth, hold.damage);
-		client.inventory.sync();
-		return true;
+	constructor() {
+		attachDebugMethod('WeaponService', this);
 	}
 
+	ponyShoot(client: IClient, world: World, invIndex: number, mouth: boolean, firingMode: FiringMode | undefined, value: boolean) {
+		// Everything needs to be resolved to prevent memory leakage on server
+		return new Promise<boolean>((resolve, reject) => {
+			// Client should never send safe firing mode to server
+			if (firingMode === FiringMode.Safe) {
+				return reject(new Error('Client sent firing mode Safe'));
+			}
+
+			// Only automatic can have negative value to cancel firing
+			if (firingMode !== FiringMode.Automatic && !value) {
+				return reject(new Error('Client sent not automatic firing more with false value'));
+			}
+
+			// If value is negate it means its mode is automatic and we have to cancel it
+			if (!value) {
+				const timeOutValue = this.shooting.get(client);
+				if (timeOutValue && timeOutValue.repeat === undefined) {
+					this.clearTimeout(client);
+				}
+				return resolve(true);
+			}
+			if (value && firingMode !== undefined && client.shooting) {
+				return reject(false);
+			}
+
+			const pony = client.pony;
+
+			// This should not be possible but if they are using pony without option they cannot hold any gun
+			if (!pony.options)
+				return resolve(false);
+
+			const inventory = client.inventory.get();
+			const item = inventory.items[invIndex];
+			if (!item) { // If item does not exist it means client inventory is probably out of sync
+				client.inventory.sync();
+				return resolve(false);
+			}
+
+			const hold = mouth ? pony.options.hold : pony.options.gun;
+			const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
+			// If gun does not exist client is probably out of sync
+			if (!hold || !weaponDefinitions[hold.type]) {
+				client.reporter.warn('Weapon service',
+				`Trying to shot with none existing gun type ${mouth ? '"mouth"' : '"battle saddle"' } (${(hold && hold.type) || 'empty'})`);
+				return resolve(true);
+			}
+			// get weapon definition
+			const weaponDef = weaponDefinitions[hold.type];
+			// check inventory magazine
+			if (item.id !== weaponDef.magazine.id) {
+				return resolve(false);
+			}
+
+			// Check if weapon has firing mode. firing mode is undefined on recursion and cannot be sent by client
+			if (firingMode !== undefined && !hasFlag(weaponDef.firingModes, firingMode)) {
+				throw new Error(`Gun does not have firing mode type ${firingMode}`);
+			}
+			if (firingMode !== FiringMode.Automatic) {
+				// check inventory item and decrease magazine value
+				const createItem = getInventoryItemById(item.id);
+				if (createItem && createItem.maxDurability) {
+					item.damage!--;
+					if (item.damage! <= 0) {
+						item.quantity = 0;
+						this.clearTimeout(client, weaponDef.specifications.reloadTime);
+					}
+					removeNegativeItem(inventory, item);
+				}
+
+				// destroying gun
+				if (weaponDef.gunDamage) {
+					const inv = getItemFromHoldable(hold.type);
+					if (inv) {
+						if (hold.damage === undefined) {
+							hold.damage = inv.maxDurability;
+						} else if (DEVELOPMENT) {
+							console.warn(`Gun type does not have durability`);
+						}
+						hold.damage! -= this.calculateRandomDamage(holdWeapons[hold.type]);
+						if (hold.damage! <= 0) {
+							const unhold = mouth ? unholdItem : unholdGun;
+							unhold(pony);
+							this.clearTimeout(client);
+						} else {
+							const holdItm = mouth ? holdItem : holdGun;
+							holdItm(pony, hold.type, hold.damage);
+						}
+					}
+				}
+			}
+			let doNotResolve =  false;
+			// handles gun bullet roller
+			if (includes(this.rollerModes, firingMode)) {
+				doNotResolve = true; // do not resolve this promise while shooting is in progress
+				let timeOutValue = this.shooting.get(client);
+				if (!timeOutValue) {
+					const shooterRoller = { resolve, fireRate: weaponDef.specifications.fireRate } as Partial<ShootingRoller>;
+					timeOutValue = this.createTimeoutFn(shooterRoller as ShootingRoller, client, world, invIndex, mouth, weaponDef.specifications.fireRate, true)!;
+
+					switch (firingMode) {
+						case FiringMode.Burst:
+							// this is 3 but current one is already going to be execute so we sub by 1
+							timeOutValue.repeat = 3;
+						break;
+							case FiringMode.DoubleShot:
+							timeOutValue.repeat = 2;
+						break;
+					}
+				}
+				this.shooting.set(client, timeOutValue);
+				return;
+			}
+
+			const map = client.map;
+			this.summonBullet(client, world, weaponDef, mouth);
+			this.processPushBack(weaponDef, client.pony, map);
+			this.updateObservableClients(pony, hold.type, mouth, hold.damage);
+			client.inventory.sync();
+			delay(weaponDef.specifications.fireRate).then(() => {
+				if (!doNotResolve) {
+					resolve(true);
+				}
+			});
+		});
+	}
 	clientDisconnected(client: IClient) {
-		const obj = this.shooting.get(client);
-		if (obj) {
-			clearInterval(obj.interval);
+		this.clearTimeout(client);
+		client.shooting = false;
+	}
+	private createTimeoutFn(shootingRoller: ShootingRoller, client: IClient, world: World, invIndex: number, mouth: boolean, fireRate: number, ignoreClient = false) {
+		if (!ignoreClient && !this.shooting.has(client))
+			return;
+
+		shootingRoller.timeout = setTimeout(async() => {
+			if (shootingRoller.repeat === undefined || shootingRoller.repeat > 0) {
+				await this.ponyShoot(client, world, invIndex, mouth, undefined, true);
+				if (shootingRoller.repeat !== undefined) {
+					shootingRoller.repeat--;
+					if (shootingRoller.repeat <= 0) {
+						this.clearTimeout(client);
+					} else {
+						this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
+					}
+				} else {
+					this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
+				}
+			} else {
+				this.clearTimeout(client);
+			}
+		}, fireRate);
+		return shootingRoller;
+	}
+	private clearTimeout(client: IClient, customTimer?: number) {
+		const value = this.shooting.get(client);
+		if (value) {
+			clearTimeout(value.timeout);
+			// resolves the promise a bit later to give cooldown or reload time;
+			setTimeout(() => {
+				value.resolve(true);
+			}, customTimer || value.fireRate);
 			this.shooting.delete(client);
 		}
 	}

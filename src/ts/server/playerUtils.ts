@@ -137,6 +137,7 @@ export function createClient(
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
 	client.health = createHealthHandler(client);
+	client.shooting = false;
 
 	client.notifications = [];
 	client.regions = [];

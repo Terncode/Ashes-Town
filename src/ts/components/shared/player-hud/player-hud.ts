@@ -15,7 +15,6 @@ export class PlayerHud implements OnInit, OnDestroy {
 	private shakeTimeout?: NodeJS.Timeout;
 	private subscription?: Subscription;
 	private _currentHealth = 100;
-	private active = false;
 	readonly firingModes = [
 		{name: 'Safe', value: FiringMode.Safe},
 		{name: 'Auto', value: FiringMode.Automatic},
@@ -127,7 +126,6 @@ export class PlayerHud implements OnInit, OnDestroy {
 		if (this.weaponHandler.selectedShootType === ShootType.BattleSaddle && this.weaponHandler.battleSaddleFiringMode === FiringMode.Safe)
 			return;
 
-		this.active = value;
 		this.game.weaponHandler.shootClient(value);
 	}
 	hasMode(firingMode: FiringMode) {
@@ -175,6 +173,6 @@ export class PlayerHud implements OnInit, OnDestroy {
 		this.game.weaponHandler.selectedShootType = mouth ? ShootType.Mouth : ShootType.BattleSaddle;
 	}
 	getButtonFiringState() {
-		return this.active ? 'shoot-button shoot-active' : 'shoot-button';
+		return this.weaponHandler.active ? 'shoot-button shoot-active' : 'shoot-button';
 	}
 }

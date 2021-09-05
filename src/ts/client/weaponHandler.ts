@@ -10,9 +10,6 @@ import { PonyTownGame } from './game';
 import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 import { vibrate } from './vibrate';
 import { savePlayerPosition } from './sec';
-//import { savePlayerPosition } from '../client/sec';
-
-
 
 export class WeaponHandler {
 	private bullets: Shoot[] = [];
@@ -20,8 +17,13 @@ export class WeaponHandler {
 	private _mouthFiringMode = FiringMode.Safe;
 	private _battleSaddleFiringMode=  FiringMode.Safe;
 	private _selectedShootType= ShootType.None; 
-	
+	private _active = false;
+
 	constructor(private game: PonyTownGame) {}
+
+	resetActiveStatus() {
+		this._active = false;
+	}
 
 	shoot(pony: Pony, shootDes: ShootDes) {
 		const map = this.game.map;
@@ -176,7 +178,7 @@ export class WeaponHandler {
 		}
 		return false;
 	}
-	shootMouth(pressedDown: boolean): boolean {
+	async shootMouth(pressedDown: boolean): Promise<boolean> {
 		const player = this.game.player;
 		if (!player)
 			return false;
@@ -194,7 +196,7 @@ export class WeaponHandler {
 
 		return this.sendShoot(mag, true, this.mouthFiringMode, pressedDown);
 	}
-	shootBattleSaddle(pressedDown: boolean): boolean {
+	async shootBattleSaddle(pressedDown: boolean): Promise<boolean> {
 		const player = this.game.player;
 		if (!player)
 			return false;
@@ -301,6 +303,9 @@ export class WeaponHandler {
 	}
 	set mouthFiringMode(firingMode: FiringMode) {
 		this.setFiringMode(true, firingMode);
+	}
+	get active() {
+		return this._active;
 	}
 
 	private createGunCasingAnimation(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, pony: Pony, casing: Casing): Shoot {
@@ -456,9 +461,13 @@ export class WeaponHandler {
 			points.push(cor);
 		}
 	}
-	private sendShoot(magazine: InventoryItem, mouth: boolean, firingMode = FiringMode.Safe, value = false): boolean {
+	private async sendShoot(magazine: InventoryItem, mouth: boolean, firingMode = FiringMode.Safe, value = false): Promise<boolean> {
 		if (firingMode === FiringMode.Safe)
 			return false;
+
+		if (this._active && value) {
+			return false
+		}
 
 		const magIndex = this.game.inventory.items.indexOf(magazine);
 		if (magIndex === -1)
@@ -472,8 +481,14 @@ export class WeaponHandler {
 				return true;
 			}
 
-			this.game.socket.server.shoot(magIndex, mouth, firingMode, value);
-			return true;
+			if (value) {
+				this._active = true;
+			}
+			const result = await this.game.socket.server.shoot(magIndex, mouth, firingMode, value);
+			if (value) {
+				this._active = false;
+			}
+			return result;
 		}
 		return false;
 	}

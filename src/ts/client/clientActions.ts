@@ -52,6 +52,7 @@ export class ClientActions implements SocketClient {
 			(supportsWasm ? InfoFlags.SupportsWASM : 0) |
 			(supportsLetAndConst() ? InfoFlags.SupportsLetAndConst : 0);
 
+		this.game.weaponHandler.resetActiveStatus();
 		this.game.send(server => server.actionParam2(Action.Info, info));
 	}
 	disconnected() {

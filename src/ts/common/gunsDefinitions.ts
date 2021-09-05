@@ -33,7 +33,8 @@ holdWeapons[entities.smg9mm.type] = {
 	specifications: {
 		damage: 10, // max damage that can be taken when it is shoot (max 100)
 		force: 1, // Force used for pushback effect max (20)
-		fireRate: 200,
+		fireRate: 200, // in ms how much can gun fire per each bullet
+		reloadTime: 1000, // reloading time
 	}
 };
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -59,6 +60,7 @@ holdWeapons[entities.smg10mm.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 },
 holdWeapons[entities.pistol9mm.type] = {
@@ -83,6 +85,7 @@ holdWeapons[entities.pistol9mm.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 };
 holdWeapons[entities.magnum44.type] = {
@@ -108,6 +111,7 @@ holdWeapons[entities.magnum44.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 };
 holdWeapons[entities.mmpistol127.type] = {
@@ -132,6 +136,7 @@ holdWeapons[entities.mmpistol127.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 };
 holdWeapons[entities.diypistol.type] = {
@@ -156,6 +161,7 @@ holdWeapons[entities.diypistol.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 },
 holdWeapons[entities.diyrevolver.type] = {
@@ -180,6 +186,7 @@ holdWeapons[entities.diyrevolver.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 },
 holdWeapons[entities.diyscrap.type] = {
@@ -204,6 +211,7 @@ holdWeapons[entities.diyscrap.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 };
 holdWeapons[entities.pistol10mm.type] = {
@@ -229,6 +237,7 @@ holdWeapons[entities.pistol10mm.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 },
 //aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -246,6 +255,7 @@ holdWeapons[entities.plasmapistol.type] = {
 		damage: 10,
 		force: 1,
 		fireRate: 200,
+		reloadTime: 1000,
 	}
 };
 
@@ -263,7 +273,8 @@ holdWeapons[entities.laserpistol.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
-		fireRate: 200,
+		fireRate: 30,
+		reloadTime: 1000,
 	}
 };
 
@@ -290,7 +301,8 @@ battleSaddleWeapons[1] = { // riflefal
 	specifications: {
 		damage: 40,
 		force: 10,
-		fireRate: 100,
+		fireRate: 50,
+		reloadTime: 1000
 	}
 };
 
