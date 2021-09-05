@@ -1691,7 +1691,7 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
-	shoot(invIndex: number, mouth: boolean): void;
+	shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): void;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
@@ -2586,9 +2586,12 @@ export interface WeaponDescriptions {
 }
 
 export const enum FiringMode {
-	SingleShot = 1,
+	Safe = 0,
+	Automatic = 1,
 	Burst = 2,
-	Automatic = 4
+	SingleShot = 4,
+	DoubleShot = 8,
+	Laser = 8,
 }
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];
@@ -2615,13 +2618,14 @@ export interface WeaponDescription {
 		min?: number,
 		max: number,
 	};
-	firingModes: number;
+	firingModes: FiringMode;
 	specifications: WeaponSpeciation;
 }
 
 interface WeaponSpeciation {
 	damage: number;
 	force: number;
+	fireRate: number;
 }
 export interface ShootEntity {
 	entity?: Entity;
@@ -2635,7 +2639,6 @@ export interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
 export interface Shoot {
 	pony: Pony;
 	casing?: ShootCasingEntity;
-	barrel: () => Point;
 }
 export interface Casing {
 	trajectory: Point[];

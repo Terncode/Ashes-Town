@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, FiringMode
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -40,8 +40,7 @@ import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem, inventoryStoreGunItem } from './inventoryServerUtils';
-import { ponyShoot } from './serverGuns';
-
+import { WeaponService } from './weaponService';
 interface AddedEntity {
 	name: string;
 	entities: Entity[];
@@ -93,6 +92,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly supporterInvites: SupporterInvitesService,
 		private readonly moneyTransferService: MoneyTransferService,
 		private readonly freezeService: FreezeService,
+		private readonly weaponService: WeaponService,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
@@ -152,6 +152,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.freezeService.clientDisconnected(this.client);
+		this.weaponService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
@@ -473,12 +474,15 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
-	@Method({ binary: [Bin.I16, Bin.Bool] })
-	shoot(index: number, mouth: boolean) {
+	@Method({ binary: [Bin.I16, Bin.Bool, Bin.I16, Bin.Bool] })
+	shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean) {
 		if (DEVELOPMENT) {
-			validateNumber (index, 'index');
+			validateNumber(invIndex, 'index');
 			validateBoolean(mouth, 'mouth');
-			ponyShoot(this.client, this.world, index, mouth);
+			validateNumber(firingMode, 'firingMode');
+			validateBoolean(value, 'value');
+
+			this.weaponService.ponyShoot(this.client, this.world, invIndex, mouth, firingMode, value);
 		}
 	}
 	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })

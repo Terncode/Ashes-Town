@@ -34,7 +34,7 @@ import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { getPonyHoldType } from './ponyUtils';
-import { shootClient } from '../common/gunsLogic';
+
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -194,7 +194,7 @@ const commandActions = [
 
 function executableActions(game: PonyTownGame) {
 	return [
-		executableButtonAction('Shoot', () => shootClient(game)),
+		executableButtonAction('Shoot', () => game.weaponHandler.shootClient(false)),
 	];
 }
 const additionalActionsActions = [

@@ -46,7 +46,6 @@ import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
-import { updateGunHold } from './gunsLogic';
 import { vibrate } from '../client/vibrate';
 import { easeInCirc } from './easeFunctions';
 
@@ -655,7 +654,7 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLight = hasDrawLight(pony);
 	const hasLightSprite1 = hasLightSprite(pony);
 
-	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
+	game.weaponHandler.updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }

@@ -25,7 +25,6 @@ import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
-import { updateBullets } from './gunsLogic';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -637,9 +636,7 @@ export function updateMap(map: WorldMap, delta: number) {
 		if (region.walkableMapDirty) {
 			generateRegionWalkableMap(region, map);
 		}
-
 	});
-	updateBullets(map, delta);
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {

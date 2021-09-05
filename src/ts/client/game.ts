@@ -75,7 +75,7 @@ import { holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localizationStrings/langIngameNotifications';
 import { getPonyHoldType } from './ponyUtils';
-import { shootClient } from '../common/gunsLogic';
+import { WeaponHandler } from './weaponHandler';
 
 interface Minimap {
 	width: number;
@@ -307,6 +307,7 @@ export class PonyTownGame implements Game {
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
 	private drawHealthBars = true;
+	weaponHandler = new WeaponHandler(this);
 	inventory: InventoryObject = {
 		items: [],
 	};
@@ -663,9 +664,16 @@ export class PonyTownGame implements Game {
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
-			DEVELOPMENT && this.input.onReleased(Key.KEY_E, () => {
-				shootClient(this);
-			});
+
+			if (DEVELOPMENT) {
+				this.input.onReleased(Key.KEY_E, () => {
+					this.weaponHandler.shootClient(false);
+				});
+				this.input.onPressed(Key.KEY_E, () => {
+					this.weaponHandler.shootClient(true);
+				});
+			}
+
 			this.input.onReleased(Key.KEY_G, () => {
 				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
@@ -1103,6 +1111,7 @@ export class PonyTownGame implements Game {
 		}
 
 		updateMap(this.map, delta);
+		this.weaponHandler.updateBullets(delta);
 
 		if (!this.socket || !this.socket.isConnected || !this.element)
 			return;

@@ -33,6 +33,7 @@ holdWeapons[entities.smg9mm.type] = {
 	specifications: {
 		damage: 10, // max damage that can be taken when it is shoot (max 100)
 		force: 1, // Force used for pushback effect max (20)
+		fireRate: 200,
 	}
 };
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -57,6 +58,7 @@ holdWeapons[entities.smg10mm.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 },
 holdWeapons[entities.pistol9mm.type] = {
@@ -80,6 +82,7 @@ holdWeapons[entities.pistol9mm.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 holdWeapons[entities.magnum44.type] = {
@@ -104,6 +107,7 @@ holdWeapons[entities.magnum44.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 holdWeapons[entities.mmpistol127.type] = {
@@ -127,6 +131,7 @@ holdWeapons[entities.mmpistol127.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 holdWeapons[entities.diypistol.type] = {
@@ -150,6 +155,7 @@ holdWeapons[entities.diypistol.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 },
 holdWeapons[entities.diyrevolver.type] = {
@@ -173,6 +179,7 @@ holdWeapons[entities.diyrevolver.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 },
 holdWeapons[entities.diyscrap.type] = {
@@ -196,6 +203,7 @@ holdWeapons[entities.diyscrap.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 holdWeapons[entities.pistol10mm.type] = {
@@ -220,6 +228,7 @@ holdWeapons[entities.pistol10mm.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 },
 //aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -236,6 +245,7 @@ holdWeapons[entities.plasmapistol.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 
@@ -253,6 +263,7 @@ holdWeapons[entities.laserpistol.type] = {
 	specifications: {
 		damage: 10,
 		force: 1,
+		fireRate: 200,
 	}
 };
 
@@ -279,6 +290,7 @@ battleSaddleWeapons[1] = { // riflefal
 	specifications: {
 		damage: 40,
 		force: 10,
+		fireRate: 100,
 	}
 };
 

@@ -23,7 +23,6 @@ import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from '../common/gunsLogic';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -233,7 +232,7 @@ export class ClientActions implements SocketClient {
 				damage,
 				newX,
 			};
-			shoot(this.game, pony, s);
+			this.game.weaponHandler.shoot(pony, s);
 		}
 	}
 
