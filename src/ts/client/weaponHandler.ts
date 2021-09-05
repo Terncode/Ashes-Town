@@ -4,7 +4,7 @@ import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from '../common/entityUtils';
 import { Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription } from '../common/interfaces';
-import { point, removeItem, last, clamp } from '../common/utils';
+import { point, removeItem, last, clamp, hasFlag } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
 import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
@@ -12,9 +12,14 @@ import { vibrate } from './vibrate';
 import { savePlayerPosition } from './sec';
 //import { savePlayerPosition } from '../client/sec';
 
+
+
 export class WeaponHandler {
 	private bullets: Shoot[] = [];
 	private ponyRestoreGun = new Map<Pony, HoldingGunState>();
+	private _mouthFiringMode = FiringMode.Safe;
+	private _battleSaddleFiringMode=  FiringMode.Safe;
+
 	
 	constructor(private game: PonyTownGame) {}
 
@@ -191,7 +196,7 @@ export class WeaponHandler {
 		if (!mag)
 			return false;
 
-		return this.sendShoot(mag, true, FiringMode.Automatic, pressedDown);
+		return this.sendShoot(mag, true, this.mouthFiringMode, pressedDown);
 	}
 	shootBattleSaddle(pressedDown: boolean): boolean {
 		const player = this.game.player;
@@ -210,8 +215,61 @@ export class WeaponHandler {
 		if (!mag)
 			return false;
 
-		return this.sendShoot(mag, false, FiringMode.Automatic, pressedDown);
+		return this.sendShoot(mag, false, this.battleSaddleFiringMode, pressedDown);
 	}
+	get battleSaddleGun() {
+		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons[this.game.player.gun.type]
+	}
+	get heldGun() {
+		return !this.game.player || !this.game.player.hold ? undefined : battleSaddleWeapons[this.game.player.hold.type]
+	}
+	private getFiringMode(mouth: boolean) {
+		const gun = mouth ? this.heldGun : this.battleSaddleGun;
+		const mode = mouth ? this._mouthFiringMode : this._battleSaddleFiringMode
+		if (gun) {
+			if (hasFlag(gun.firingModes, mode)) {
+				return mode;
+			} else {
+				if (mouth) {
+					this._battleSaddleFiringMode = FiringMode.Safe;
+				} else {
+					this._mouthFiringMode = FiringMode.Safe;
+				}
+			}
+		}
+		return FiringMode.Safe;
+	}
+	setFiringMode(mouth: boolean, firingMode: FiringMode) {
+		const gun = mouth ? this.heldGun : this.battleSaddleGun;
+		if (gun) {
+			if (hasFlag(gun.firingModes, firingMode)) {
+				if (mouth) {
+					this._mouthFiringMode = firingMode;
+				} else {
+					this._battleSaddleFiringMode = firingMode;
+				}
+				return;
+			}
+		}
+		if (mouth) {
+			this._mouthFiringMode = FiringMode.Safe;
+		} else {
+			this._battleSaddleFiringMode = FiringMode.Safe;
+		}
+	}
+	set battleSaddleFiringMode(firingMode: FiringMode) {
+		this.setFiringMode(false, firingMode);
+	}
+	get battleSaddleFiringMode() {
+		return this.getFiringMode(false);
+	}
+	get mouthFiringMode() {
+		return this.getFiringMode(true);
+	}
+	set mouthFiringMode(firingMode: FiringMode) {
+		this.setFiringMode(true, firingMode);
+	}
+
 	private createGunCasingAnimation(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, pony: Pony, casing: Casing): Shoot {
 		flipped = isHeadTurned ? !flipped : flipped;
 		const bullet: Shoot = { 
@@ -294,7 +352,6 @@ export class WeaponHandler {
 		}
 		return undefined;
 	}
-
 	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
 		if (weapon.muzzleFlash) {
 			const flashEntityRan = sample(weapon.muzzleFlash.entities)!;
@@ -315,14 +372,12 @@ export class WeaponHandler {
 		}
 		return undefined;
 	}
-
 	private getXandYFromDegrees(degrees: number, radius: number) {
 		const radians = degrees * (Math.PI / 180);
 		const x = Math.cos(radians) * radius;
 		const y = Math.sin(radians) * radius;
 		return point(x, y);
 	}
-
 	private genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0, ground = 0) {
 		const half = 180;
 		const inFor = (i: number) => {
