@@ -19,7 +19,7 @@ export class WeaponHandler {
 	private ponyRestoreGun = new Map<Pony, HoldingGunState>();
 	private _mouthFiringMode = FiringMode.Safe;
 	private _battleSaddleFiringMode=  FiringMode.Safe;
-
+	private _selectedShootType= ShootType.None; 
 	
 	constructor(private game: PonyTownGame) {}
 
@@ -169,14 +169,10 @@ export class WeaponHandler {
 		}
 	}
 	shootClient(pressedDown: boolean) {
-		const player = this.game.player;
-		if (!player)
-			return false;
-
-		if (player.gun && this.shootBattleSaddle(pressedDown)) {
-			return true;
-		} else if (player.hold && this.shootMouth(pressedDown)) {
-			return true;
+		if (this.selectedShootType === ShootType.Mouth) {
+			return this.shootMouth(pressedDown);
+		} else if (this.selectedShootType === ShootType.BattleSaddle) {
+		 	return this.shootBattleSaddle(pressedDown);
 		}
 		return false;
 	}
@@ -217,14 +213,51 @@ export class WeaponHandler {
 
 		return this.sendShoot(mag, false, this.battleSaddleFiringMode, pressedDown);
 	}
+	correctShootingType() {
+		const gun = this.mouthGun || this.battleSaddleGun;
+		if (!gun) {
+			this.selectedShootType = ShootType.None
+		} else if(this.selectedShootType === ShootType.None) {
+			if (this.mouthGun) {
+				this.selectedShootType = ShootType.Mouth;
+			} else if (this.battleSaddleGun) {
+				this.game.weaponHandler.selectedShootType = ShootType.BattleSaddle;
+			}
+		}
+	}
+
 	get battleSaddleGun() {
 		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons[this.game.player.gun.type]
 	}
-	get heldGun() {
-		return !this.game.player || !this.game.player.hold ? undefined : battleSaddleWeapons[this.game.player.hold.type]
+	get mouthGun() {
+		return !this.game.player || !this.game.player.hold ? undefined : holdWeapons[this.game.player.hold.type]
 	}
+	get selectedShootType(): ShootType {
+		if (this._selectedShootType === ShootType.Mouth && this.mouthGun) {
+			return ShootType.Mouth;
+		} else if (this._selectedShootType === ShootType.BattleSaddle && this.battleSaddleGun) {
+			return ShootType.BattleSaddle;
+		} else if (this.mouthGun) {
+			this._selectedShootType = ShootType.Mouth;
+		} else if(this.battleSaddleFiringMode) {
+			this._selectedShootType = ShootType.BattleSaddle;
+		} else {
+			this._selectedShootType = ShootType.None;
+		}
+		return this._selectedShootType;
+	}
+	set selectedShootType(value: ShootType) {
+		if (this.mouthGun && value === ShootType.Mouth) {
+			this._selectedShootType = value;
+		} else if (this.battleSaddleGun && value === ShootType.BattleSaddle) {
+			this._selectedShootType = value;
+		} else {
+			this._selectedShootType = ShootType.None;
+		}
+	}
+
 	private getFiringMode(mouth: boolean) {
-		const gun = mouth ? this.heldGun : this.battleSaddleGun;
+		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
 		const mode = mouth ? this._mouthFiringMode : this._battleSaddleFiringMode
 		if (gun) {
 			if (hasFlag(gun.firingModes, mode)) {
@@ -240,7 +273,7 @@ export class WeaponHandler {
 		return FiringMode.Safe;
 	}
 	setFiringMode(mouth: boolean, firingMode: FiringMode) {
-		const gun = mouth ? this.heldGun : this.battleSaddleGun;
+		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
 		if (gun) {
 			if (hasFlag(gun.firingModes, firingMode)) {
 				if (mouth) {
@@ -435,7 +468,10 @@ export class WeaponHandler {
 			return false;
 
 		if (this.game.socket && this.game.socket.isConnected) {
-			console.log(magIndex, mouth, firingMode, value);
+			if(!value && firingMode !== FiringMode.Automatic) {
+				return true;
+			}
+
 			this.game.socket.server.shoot(magIndex, mouth, firingMode, value);
 			return true;
 		}

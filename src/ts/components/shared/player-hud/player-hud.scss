@@ -61,4 +61,44 @@ $width: 150px;
     80% { transform: translate(-1px, -1px) rotate(1deg); }
     90% { transform: translate(1px, 2px) rotate(0deg); }
     100% { transform: translate(1px, -2px) rotate(-1deg); }
-  }
+}
+
+.gun-interface {
+    pointer-events: all;
+    touch-action: auto;
+    position: fixed;
+    right: 0;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    background: rgba(0, 0, 0, 0.50);
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+.shoot-button {
+    border-radius: 100%;
+    background: rgba(255, 0, 0, 1);
+    border: 2px solid black; 
+    margin: 5px;
+    width: 50px;
+    height: 50px;
+    outline: none;
+}
+.shoot-active {
+    background: rgba(0, 255, 0, 1);
+}
+
+.mode-button {
+    background: rgba(0, 0, 0, 1);
+    color: rgba(255, 255, 255, 1);
+    border-radius: 2px;
+    border: 2px solid white;
+    font-size: 10px;
+    padding: 5px;
+    margin: 5px;
+    outline: none;
+}
+.mode-button-selected {
+    background: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
+}

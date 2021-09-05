@@ -1,11 +1,11 @@
-import { random, sample } from 'lodash';
+import { includes, random, sample } from 'lodash';
 import { clearInterval } from 'timers';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { FiringMode, WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
-import { distance } from '../common/utils';
+import { distance, hasFlag } from '../common/utils';
 import { getDestFromVelocity } from './entityUtils';
 import { removeNegativeItem } from './inventoryServerUtils';
 import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
@@ -14,10 +14,33 @@ import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { addTempEntity } from './serverMap';
 import { World } from './world';
 
+interface ShootingRoller {
+	interval: NodeJS.Timeout;
+	repeat?: number;
+}
+
+const rollerModes: FiringMode[] = [FiringMode.Automatic, FiringMode.Burst, FiringMode.DoubleShot];
+
 export class WeaponService {
-	private shooting = new Map<IClient, NodeJS.Timeout>();
+	private shooting = new Map<IClient, ShootingRoller>();
 
 	ponyShoot(client: IClient, world: World, invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): boolean {
+		if (firingMode === FiringMode.Safe) {
+			throw new Error('Client sent firing mode Safe');
+		}
+		if (firingMode !== FiringMode.Automatic && !value) {
+			throw new Error('Client sent not automatic firing more with false value');
+		}
+
+		if (!value) {
+			const timeOutValue = this.shooting.get(client);
+			if (timeOutValue && timeOutValue.repeat === undefined) {
+				clearTimeout(timeOutValue.interval);
+				this.shooting.delete(client);
+			}
+			return true;
+		}
+
 		const pony = client.pony;
 		const map = client.map;
 		const inventory = client.inventory.get();
@@ -41,34 +64,47 @@ export class WeaponService {
 			return false;
 		}
 
-		if (firingMode === FiringMode.Automatic) {
-			const timeOutValue = this.shooting.get(client);
-			if (value) {
+		if (firingMode !== FiringMode.SingleShot && !hasFlag(weaponDef.firingModes, firingMode)) {
+			throw new Error(`Gun does not have firing mode type ${firingMode}`);
+		}
 
-				if (!timeOutValue) {
-
-					const looper = setInterval(() => {
-
-						this.ponyShoot(client, world, invIndex, mouth, FiringMode.SingleShot, value);
-					}, weaponDef.specifications.fireRate);
-					this.shooting.set(client, looper);
-				}
-			} else {
-				if (timeOutValue) {
-					clearInterval(timeOutValue);
-					this.shooting.delete(client);
+		if (includes(rollerModes, firingMode)) {
+			let timeOutValue = this.shooting.get(client);
+			if (!timeOutValue) {
+				const interval = setInterval(() => {
+					if (timeOutValue!.repeat === undefined || timeOutValue!.repeat > 0) {
+						this.ponyShoot(client, world, invIndex, mouth, FiringMode.SingleShot, true);
+						if (timeOutValue!.repeat !== undefined) {
+							timeOutValue!.repeat--;
+							if (timeOutValue!.repeat <= 0) {
+								clearInterval(timeOutValue!.interval);
+								this.shooting.delete(client);
+							}
+						}
+					}
+				}, weaponDef.specifications.fireRate);
+				timeOutValue = { interval };
+				switch (firingMode) {
+					case FiringMode.Burst:
+						timeOutValue.repeat = 2;
+					break;
+						case FiringMode.DoubleShot:
+						timeOutValue.repeat = 1;
+					break;
 				}
 			}
+			this.shooting.set(client, timeOutValue);
 		}
+
 
 		const createItem = getInventoryItemById(item.id);
 		if (createItem && createItem.maxDurability) {
 			item.damage!--;
 			if (item.damage! <= 0) {
 				item.quantity = 0;
-				const clearThingy  =  this.shooting.get(client);
-				if (clearThingy) {
-					clearInterval(clearThingy);
+				const obj  =  this.shooting.get(client);
+				if (obj) {
+					clearInterval(obj.interval);
 					this.shooting.delete(client);
 				}
 			}
@@ -102,9 +138,9 @@ export class WeaponService {
 	}
 
 	clientDisconnected(client: IClient) {
-		const interval = this.shooting.get(client);
-		if (interval) {
-			clearInterval(interval);
+		const obj = this.shooting.get(client);
+		if (obj) {
+			clearInterval(obj.interval);
 			this.shooting.delete(client);
 		}
 	}

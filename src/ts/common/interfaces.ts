@@ -2591,7 +2591,7 @@ export const enum FiringMode {
 	Burst = 2,
 	SingleShot = 4,
 	DoubleShot = 8,
-	Laser = 8,
+	Laser = 16,
 }
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];
@@ -2651,6 +2651,7 @@ export interface HoldingGunState {
 }
 
 export enum ShootType {
+	None = 0,
 	Mouth = 1,
 	BattleSaddle,
 }
