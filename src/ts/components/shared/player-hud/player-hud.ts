@@ -75,12 +75,30 @@ export class PlayerHud implements OnInit, OnDestroy {
 		const r = Math.round(255 - this.percentageHealth * 255);
 		const g = Math.round(this.percentageHealth * 255);
 
-		return {
+		const style: any =  {
 			width: `${this.percentageHealth * 100}%`,
 			background: `rgb(${r}, ${g}, 64)`,
 		};
+
+		if (this.currentHealth !== 100) {
+			style['border-right'] = `1px solid black`;
+		}
+
+		return style;
 	}
 	get testClass() {
 		return this.percentageHealth < 0.1 || this.shake ? 'shake' : '';
+	}
+	get mainStyle() {
+		let marginTop = 0;
+		if (this.game.settings.browser.showStats) {
+			if (!(this.game.selected && window.innerWidth < 800)) {
+				marginTop = 25;
+			}
+		}
+		if (marginTop) {
+			return { 'margin-top': `${marginTop}px`};
+		}
+		return {};
 	}
 }
