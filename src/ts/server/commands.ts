@@ -1100,13 +1100,18 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				items.push(item);
 			});
 
-			if (message.toLowerCase() === 'full') {
+			if (message.toLowerCase() === 'clear') {
+				client.inventory.save(inventory);
+				client.inventory.sync();
+				saySystem(client, 'Inventory cleard');
+				return;
+			} else if (message.toLowerCase() === 'full') {
 				for (let i = 0; i < inventory.items.length; i++) {
 					const randomItem = sample(items)!;
 					const durability = randomItem.maxDurability ? 1 : undefined;
 					inventory.items[i] = randomItem(randomItem.maxQuantity!, durability);
 				}
-			} if (message.toLowerCase() === 'guns') {
+			} else if (message.toLowerCase() === 'guns') {
 				const holdWeaponsKeys = Object.keys(holdWeapons);
 				const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
 				let i = 0;
