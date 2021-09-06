@@ -250,7 +250,7 @@ holdWeapons[entities.plasmapistol.type] = {
 		lifeTime: 2,
 	},
 	barrel: point(0.8125, 0),
-	firingModes: FiringMode.SingleShot,
+	firingModes: FiringMode.Laser,
 	specifications: {
 		damage: 10,
 		force: 1,
@@ -266,14 +266,15 @@ holdWeapons[entities.laserpistol.type] = {
 		//entity: [entities.gunBulletLaser],
 		entity: [entities.gunBulletLaser],
 		speed: 0,
-		lifeTime: 0.55,
+		lifeTime: 250,
+		offset: point(20, 71),
 	},
 	barrel: point(0.71875, 0),
-	firingModes: FiringMode.SingleShot,
+	firingModes: FiringMode.Laser,
 	specifications: {
 		damage: 10,
-		force: 1,
-		fireRate: 30,
+		force: 0,
+		fireRate: 250,
 		reloadTime: 1000,
 	}
 };

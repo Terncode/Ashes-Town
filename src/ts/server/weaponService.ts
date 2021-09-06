@@ -129,7 +129,6 @@ export class WeaponService {
 
 					switch (firingMode) {
 						case FiringMode.Burst:
-							// this is 3 but current one is already going to be execute so we sub by 1
 							timeOutValue.repeat = 3;
 						break;
 							case FiringMode.DoubleShot:
@@ -142,9 +141,57 @@ export class WeaponService {
 			}
 
 			const map = client.map;
-			this.summonBullet(client, world, weaponDef, mouth);
-			this.processPushBack(weaponDef, client.pony, map);
-			this.updateObservableClients(pony, hold.type, mouth, hold.damage);
+			const isLaser = firingMode === FiringMode.Laser;
+			// no bullets on lasers or push backs
+			if (isLaser) {
+				// code for laser;
+				// TODO: Create bullet controller
+				for (const victim of client.pony.region!.clients) {
+						if (victim === client)
+							continue;
+						const dist = distance(victim.pony, pony);
+						if (dist < 2) {
+							const randomValue = random(1, weaponDef.specifications.damage);
+							const damageHealth = victim.health.get() - randomValue;
+							victim.health.set(damageHealth);
+						}
+				}
+
+
+				// // code that could be used for blowtorch, ripper or flamethrower
+				// // Needs to be put in separate function
+				// let time = 0;
+				// let lastTime = Date.now();
+				// const interval = setInterval(() => {
+				// 	const now = Date.now();
+				// 	const delta = now - lastTime;
+				// 	lastTime = now;
+				// 	time += delta;
+				// 	if (client.offline) {
+				// 		clearInterval(interval);
+				// 	}
+				// 	const pony = client.pony;
+				// 	const region = client.pony.region!;
+				// 	for (const victim of region.clients) {
+				// 		if (victim === client)
+				// 			continue;
+				// 		const dist = distance(victim.pony, pony);
+				// 		if (dist < 2) {
+				// 			const randomValue = random(1, weaponDef.specifications.damage);
+				// 			const damageHealth = victim.health.get() - randomValue;
+				// 			victim.health.set(damageHealth);
+				// 		}
+				// 	}
+				// 	if (time > weaponDef.specifications.fireRate) {
+				// 		clearInterval(interval);
+				// 	}
+				// }, SECOND * 0.5);
+			} else {
+				this.summonBullet(client, world, weaponDef, mouth);
+				this.processPushBack(weaponDef, client.pony, map);
+			}
+
+			this.updateObservableClients(pony, hold.type, mouth, hold.damage, isLaser);
 			client.inventory.sync();
 			delay(weaponDef.specifications.fireRate).then(() => {
 				if (!doNotResolve) {
@@ -220,10 +267,10 @@ export class WeaponService {
 			}
 		}
 	}
-	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0) {
+	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0, laser = false) {
 		if (pony.region) {
 			for (const client of pony.region.clients) {
-				client.entityShoot(pony.id, type, damage, mouth, pony.x);
+				client.entityShoot(pony.id, type, damage, mouth, pony.x, laser);
 			}
 		}
 	}

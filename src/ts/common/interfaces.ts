@@ -2599,6 +2599,7 @@ export interface WeaponBulletBase {
 }
 export interface WeaponBullet extends WeaponBulletBase {
 	speed: number;
+	offset?: Point;
 }
 export interface WeaponCasing extends WeaponBulletBase {
 	offset: Point;
@@ -2660,4 +2661,5 @@ export enum ShootType {
 export interface ShootDes extends PonyHold {
 	shootType: ShootType;
 	newX: number;
+	laser: boolean;
 }

@@ -114,7 +114,7 @@ export class WeaponHandler {
 		//const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
 		const casing = this.createCasing(weapon, pony, flipped, isHeadTurned, flipWidth, offset);
-		this.createFlash(weapon, pony, isMouth);
+		this.createFlash(weapon, pony, isMouth, shootDes.laser);
 
 		if (shootDes.damage && shootDes.damage <= 0) {
 			const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
@@ -390,7 +390,24 @@ export class WeaponHandler {
 		}
 		return undefined;
 	}
-	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean) {
+	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean, laser: boolean) {
+		if (laser) {
+			const entity =sample(weapon.bullet.entity)!;
+			const bullet = entity(weapon.barrel.x, weapon.barrel.y);
+			bullet.pickableX = weapon.bullet.offset ? weapon.bullet.offset.x : 0;
+			bullet.pickableY = weapon.bullet.offset ? weapon.bullet.offset.y : 0;
+
+			const bulletEntity: MuzzleFlash = {
+				entity: bullet,
+				lastTime: performance.now(),
+			};
+			const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
+			muzzleFlashes.push(bulletEntity);
+			setTimeout(() => {
+				removeItem(muzzleFlashes, bulletEntity);
+			}, weapon.specifications.fireRate);
+
+		}
 		if (weapon.muzzleFlash) {
 			const flashEntityRan = sample(weapon.muzzleFlash.entities)!;
 			const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);

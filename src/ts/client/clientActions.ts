@@ -24,6 +24,7 @@ import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 
+
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
 const BinNotificationId = Bin.U16;
@@ -223,8 +224,8 @@ export class ClientActions implements SocketClient {
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
-	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32] })
-	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number) {
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32, Bin.Bool] })
+	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number, laser: boolean) {
 		const pony = this.game.map.entitiesById.get(id);
 		if (pony && isPony(pony)) {
 			const s: ShootDes = {
@@ -232,6 +233,7 @@ export class ClientActions implements SocketClient {
 				type: hold,
 				damage,
 				newX,
+				laser,
 			};
 			this.game.weaponHandler.shoot(pony, s);
 		}
