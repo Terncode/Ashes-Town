@@ -62,6 +62,7 @@ import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
+import { BulletController } from './controllers/bulletController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -96,6 +97,7 @@ export class World {
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
+	bulletController = new BulletController(this);
 	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
@@ -133,6 +135,8 @@ export class World {
 				}
 			}
 		});
+
+		this.controllers.push(this.bulletController);
 	}
 	get featureFlags() {
 		return this.server.flags;

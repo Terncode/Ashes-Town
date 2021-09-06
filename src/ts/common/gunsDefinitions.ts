@@ -5,6 +5,8 @@ import { WeaponDescriptions, FiringMode } from './interfaces';
 import { getItemFromHoldable, invMagazine } from './inventory';
 import { getGunInvItem } from './gunsMap';
 
+export const bulletEntities = new Set<number>();
+
 // Holdable guns
 export const holdWeapons: WeaponDescriptions = {};
 holdWeapons[entities.smg9mm.type] = {
@@ -35,6 +37,7 @@ holdWeapons[entities.smg9mm.type] = {
 		force: 1, // Force used for pushback effect max (20)
 		fireRate: 200, // in ms how much can gun fire per each bullet
 		reloadTime: 1000, // reloading time
+		accuracy: 100, // how accrued the gun is in percent 100 meaning target is always going to be shot less than that there is a chance of not being hit; 
 	}
 };
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -61,6 +64,7 @@ holdWeapons[entities.smg10mm.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 },
 holdWeapons[entities.pistol9mm.type] = {
@@ -86,6 +90,7 @@ holdWeapons[entities.pistol9mm.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 holdWeapons[entities.magnum44.type] = {
@@ -112,6 +117,7 @@ holdWeapons[entities.magnum44.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 holdWeapons[entities.mmpistol127.type] = {
@@ -137,6 +143,7 @@ holdWeapons[entities.mmpistol127.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 holdWeapons[entities.diypistol.type] = {
@@ -162,6 +169,7 @@ holdWeapons[entities.diypistol.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 },
 holdWeapons[entities.diyrevolver.type] = {
@@ -187,6 +195,7 @@ holdWeapons[entities.diyrevolver.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 },
 holdWeapons[entities.diyscrap.type] = {
@@ -212,6 +221,7 @@ holdWeapons[entities.diyscrap.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 holdWeapons[entities.pistol10mm.type] = {
@@ -238,6 +248,7 @@ holdWeapons[entities.pistol10mm.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 },
 //aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -256,6 +267,7 @@ holdWeapons[entities.plasmapistol.type] = {
 		force: 1,
 		fireRate: 200,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 
@@ -276,6 +288,7 @@ holdWeapons[entities.laserpistol.type] = {
 		force: 0,
 		fireRate: 250,
 		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 
@@ -303,7 +316,8 @@ battleSaddleWeapons[1] = { // riflefal
 		damage: 40,
 		force: 10,
 		fireRate: 50,
-		reloadTime: 1000
+		reloadTime: 1000,
+		accuracy: 100,
 	}
 };
 
@@ -329,6 +343,10 @@ export function gunDefIterator(callback: (type: number, battleSaddle: boolean, i
 gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
 	const dam = descriptor[gun].gunDamage;
+	for (const bulletEntity of descriptor[gun].bullet.entity) {
+		bulletEntities.add(bulletEntity.type);
+		bulletEntities.add(bulletEntity.mirrored.type);
+	}
 	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
 	if (DEVELOPMENT && damage) {
 		const inv = isBattleSaddle ? getGunInvItem(gun) : getItemFromHoldable(gun);
@@ -337,6 +355,5 @@ gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 		}
 	}
 } : funCreateRef);
-
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
 ////

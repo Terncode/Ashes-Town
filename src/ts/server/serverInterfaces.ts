@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem, WeaponDescription
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -113,6 +113,7 @@ export interface ServerRegion extends Region {
 	entityRemoves: number[];
 	tileUpdates: TileUpdate[];
 	clients: IClient[]; // subscribed clients
+	clientPonies: IClient[]; // client pony in region
 	bounds: Readonly<Rect>;
 	boundsWithBorder: Readonly<Rect>;
 	subscribeBounds: Readonly<Rect>; // screen space
@@ -356,6 +357,14 @@ export interface ServerEntity extends Entity {
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
+}
+
+export interface BulletServerEntity extends ServerEntity {
+	weaponDef: WeaponDescription;
+	map: ServerMap;
+	owner: ServerEntity;
+	initialPos: Point;
+	regions: (ServerRegion | undefined)[];
 }
 
 export type NPC = Omit<(ServerEntity & Pony), 'client'>;

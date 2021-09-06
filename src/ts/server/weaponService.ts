@@ -4,13 +4,10 @@ import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyL
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { FiringMode, WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
-import { attachDebugMethod, delay, distance, hasFlag } from '../common/utils';
-import { getDestFromVelocity } from './entityUtils';
+import { attachDebugMethod, delay, distance, hasFlag, point } from '../common/utils';
 import { removeNegativeItem } from './inventoryServerUtils';
 import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
-import { getExpectedRegion, transferToRegion } from './regionUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
-import { addTempEntity } from './serverMap';
 import { World } from './world';
 
 interface ShootingRoller {
@@ -302,41 +299,7 @@ export class WeaponService {
 		const x = bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
 		const y = bulletEntity.y += pony.y + offset;
 		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
-		addTempEntity(world, map, bulletEntity, desc.bullet.lifeTime, (delta, __now, entity) => {
-			const currentRegion = getExpectedRegion(entity, map);
-			getDestFromVelocity(entity, delta, map); // forces entity x and y according to velocity
-			//console.log(entity.x, entity.y);
-			if (isEntityColliding(entity.x, entity.y, map, false)) {
-				return true;
-			}
-			const targetRegion = getExpectedRegion(entity, map);
-			const len = targetRegion.clients.length;
-			const killDistance = 0.5;
-			for (let i = 0; i < len; i++) {
-				if (targetRegion.clients[i].pony === pony) continue;
-				const dis = distance(targetRegion.clients[i].pony, entity);
-				if (dis < killDistance) {
-					const bulletDistance = distance({x, y}, targetRegion.clients[i].pony);
-					const distanceDamage = 1 - (bulletDistance / 20);
-					const bulletDamage = Math.floor(desc.specifications.damage * distanceDamage);
-					if (bulletDamage) {
-						const health = targetRegion.clients[i].health.get();
-						targetRegion.clients[i].health.set(health - bulletDamage);
-					}
-					return true;
-				}
-			}
-
-			const regionChanged = currentRegion !== targetRegion;
-
-			if (regionChanged) {
-				transferToRegion(entity, targetRegion, map);
-			} else {
-				//updateEntity(entity, regionChanged);
-				//updateRegion(entity, map);
-			}
-			return false;
-		});
+		world.bulletController.addBullet(bulletEntity, point(x, y), desc, map, pony);
 	}
 	private createBullet(weapon: WeaponDescription, flipped: boolean, headFlipped: boolean) {
 		flipped = headFlipped ? !flipped : flipped;
