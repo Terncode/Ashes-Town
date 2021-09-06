@@ -37,7 +37,7 @@ holdWeapons[entities.smg9mm.type] = {
 		force: 1, // Force used for pushback effect max (20)
 		fireRate: 200, // in ms how much can gun fire per each bullet
 		reloadTime: 1000, // reloading time
-		accuracy: 100, // how accrued the gun is in percent 100 meaning target is always going to be shot less than that there is a chance of not being hit; 
+		accuracy: 100, // how accrued the gun is in percent 100 meaning target is always going to be shot less than that there is a chance of not being hit;
 	}
 };
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -284,7 +284,7 @@ holdWeapons[entities.laserpistol.type] = {
 	barrel: point(0.71875, 0),
 	firingModes: FiringMode.Laser,
 	specifications: {
-		damage: 10,
+		damage: 1,
 		force: 0,
 		fireRate: 250,
 		reloadTime: 1000,

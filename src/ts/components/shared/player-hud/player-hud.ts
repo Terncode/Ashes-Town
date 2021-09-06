@@ -22,6 +22,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 		{name: 'SingleShot', value: FiringMode.SingleShot},
 		{name: 'DoubleShot', value: FiringMode.DoubleShot},
 		{name: 'Laser', value: FiringMode.Laser},
+		{name: 'Torch', value: FiringMode.Torch},
 	];
 	constructor(private game: PonyTownGame) {
 		attachDebugMethod('playerHud', this);

@@ -152,7 +152,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.freezeService.clientDisconnected(this.client);
-		this.weaponService.clientDisconnected(this.client);
+		this.weaponService.clientDisconnected(this.client, this.world);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),

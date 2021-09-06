@@ -224,8 +224,8 @@ export class ClientActions implements SocketClient {
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
-	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32, Bin.Bool] })
-	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number, laser: boolean) {
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32, Bin.I8] })
+	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number, laserType: number) {
 		const pony = this.game.map.entitiesById.get(id);
 		if (pony && isPony(pony)) {
 			const s: ShootDes = {
@@ -233,7 +233,7 @@ export class ClientActions implements SocketClient {
 				type: hold,
 				damage,
 				newX,
-				laser,
+				laserType,
 			};
 			this.game.weaponHandler.shoot(pony, s);
 		}

@@ -4,7 +4,8 @@ import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyL
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
 import { FiringMode, WeaponDescription } from '../common/interfaces';
 import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
-import { attachDebugMethod, delay, distance, hasFlag, point } from '../common/utils';
+import { attachDebugMethod, delay, hasFlag, point } from '../common/utils';
+import { LaserWeapon } from './controllers';
 import { removeNegativeItem } from './inventoryServerUtils';
 import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
@@ -14,11 +15,13 @@ interface ShootingRoller {
 	timeout: NodeJS.Timeout;
 	fireRate: number;
 	repeat?: number;
+	laserKey?: LaserWeapon;
+	hold?: number;
 	resolve: (value: boolean) => void;
 }
 
 export class WeaponService {
-	readonly rollerModes: FiringMode[] = [FiringMode.Automatic, FiringMode.Burst, FiringMode.DoubleShot];
+	readonly rollerModes: FiringMode[] = [FiringMode.Automatic, FiringMode.Burst, FiringMode.DoubleShot, FiringMode.Torch];
 	private shooting = new Map<IClient, ShootingRoller>();
 
 	constructor() {
@@ -33,16 +36,16 @@ export class WeaponService {
 				return reject(new Error('Client sent firing mode Safe'));
 			}
 
-			// Only automatic can have negative value to cancel firing
-			if (firingMode !== FiringMode.Automatic && !value) {
-				return reject(new Error('Client sent not automatic firing more with false value'));
+			// Only automatic and torch can have negative value to cancel firing
+			if ((firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) && !value) {
+				return reject(new Error('Client sent not automatic firing mode with false value'));
 			}
 
 			// If value is negate it means its mode is automatic and we have to cancel it
 			if (!value) {
 				const timeOutValue = this.shooting.get(client);
 				if (timeOutValue && timeOutValue.repeat === undefined) {
-					this.clearTimeout(client);
+					this.clearTimeout(client, world);
 				}
 				return resolve(true);
 			}
@@ -82,14 +85,16 @@ export class WeaponService {
 			if (firingMode !== undefined && !hasFlag(weaponDef.firingModes, firingMode)) {
 				throw new Error(`Gun does not have firing mode type ${firingMode}`);
 			}
-			if (firingMode !== FiringMode.Automatic) {
+
+			//TODO: Make torch reducing the value
+			if (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) {
 				// check inventory item and decrease magazine value
 				const createItem = getInventoryItemById(item.id);
 				if (createItem && createItem.maxDurability) {
 					item.damage!--;
 					if (item.damage! <= 0) {
 						item.quantity = 0;
-						this.clearTimeout(client, weaponDef.specifications.reloadTime);
+						this.clearTimeout(client, world, weaponDef.specifications.reloadTime);
 					}
 					removeNegativeItem(inventory, item);
 				}
@@ -107,7 +112,7 @@ export class WeaponService {
 						if (hold.damage! <= 0) {
 							const unhold = mouth ? unholdItem : unholdGun;
 							unhold(pony);
-							this.clearTimeout(client);
+							this.clearTimeout(client, world);
 						} else {
 							const holdItm = mouth ? holdItem : holdGun;
 							holdItm(pony, hold.type, hold.damage);
@@ -128,67 +133,33 @@ export class WeaponService {
 						case FiringMode.Burst:
 							timeOutValue.repeat = 3;
 						break;
-							case FiringMode.DoubleShot:
+						case FiringMode.DoubleShot:
 							timeOutValue.repeat = 2;
+						break;
+						case FiringMode.Torch:
+							timeOutValue.laserKey = world.bulletController.addLasterBullet(client, weaponDef);
+							timeOutValue.hold = hold.type;
 						break;
 					}
 				}
 				this.shooting.set(client, timeOutValue);
-				return;
+				if (firingMode !== FiringMode.Torch)
+					return;
 			}
 
 			const map = client.map;
-			const isLaser = firingMode === FiringMode.Laser;
+			const isLaser = firingMode === FiringMode.Laser || firingMode === FiringMode.Torch;
+			let laserType = isLaser ? firingMode : 0;
+
 			// no bullets on lasers or push backs
-			if (isLaser) {
-				// code for laser;
-				// TODO: Create bullet controller
-				for (const victim of client.pony.region!.clients) {
-						if (victim === client)
-							continue;
-						const dist = distance(victim.pony, pony);
-						if (dist < 2) {
-							const randomValue = random(1, weaponDef.specifications.damage);
-							const damageHealth = victim.health.get() - randomValue;
-							victim.health.set(damageHealth);
-						}
-				}
-
-
-				// // code that could be used for blowtorch, ripper or flamethrower
-				// // Needs to be put in separate function
-				// let time = 0;
-				// let lastTime = Date.now();
-				// const interval = setInterval(() => {
-				// 	const now = Date.now();
-				// 	const delta = now - lastTime;
-				// 	lastTime = now;
-				// 	time += delta;
-				// 	if (client.offline) {
-				// 		clearInterval(interval);
-				// 	}
-				// 	const pony = client.pony;
-				// 	const region = client.pony.region!;
-				// 	for (const victim of region.clients) {
-				// 		if (victim === client)
-				// 			continue;
-				// 		const dist = distance(victim.pony, pony);
-				// 		if (dist < 2) {
-				// 			const randomValue = random(1, weaponDef.specifications.damage);
-				// 			const damageHealth = victim.health.get() - randomValue;
-				// 			victim.health.set(damageHealth);
-				// 		}
-				// 	}
-				// 	if (time > weaponDef.specifications.fireRate) {
-				// 		clearInterval(interval);
-				// 	}
-				// }, SECOND * 0.5);
-			} else {
+			if (firingMode === FiringMode.Laser) {
+				world.bulletController.updateLaser(client, weaponDef);
+			} else if (!isLaser) {
 				this.summonBullet(client, world, weaponDef, mouth);
 				this.processPushBack(weaponDef, client.pony, map);
 			}
 
-			this.updateObservableClients(pony, hold.type, mouth, hold.damage, isLaser);
+			this.updateObservableClients(pony, hold.type, mouth, hold.damage, laserType);
 			client.inventory.sync();
 			delay(weaponDef.specifications.fireRate).then(() => {
 				if (!doNotResolve) {
@@ -197,8 +168,8 @@ export class WeaponService {
 			});
 		});
 	}
-	clientDisconnected(client: IClient) {
-		this.clearTimeout(client);
+	clientDisconnected(client: IClient, world: World) {
+		this.clearTimeout(client, world);
 		client.shooting = false;
 	}
 	private createTimeoutFn(shootingRoller: ShootingRoller, client: IClient, world: World, invIndex: number, mouth: boolean, fireRate: number, ignoreClient = false) {
@@ -207,11 +178,13 @@ export class WeaponService {
 
 		shootingRoller.timeout = setTimeout(async() => {
 			if (shootingRoller.repeat === undefined || shootingRoller.repeat > 0) {
-				await this.ponyShoot(client, world, invIndex, mouth, undefined, true);
+				if (!shootingRoller.laserKey) {
+					await this.ponyShoot(client, world, invIndex, mouth, undefined, true);
+				}
 				if (shootingRoller.repeat !== undefined) {
 					shootingRoller.repeat--;
 					if (shootingRoller.repeat <= 0) {
-						this.clearTimeout(client);
+						this.clearTimeout(client, world);
 					} else {
 						this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
 					}
@@ -219,14 +192,21 @@ export class WeaponService {
 					this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
 				}
 			} else {
-				this.clearTimeout(client);
+				this.clearTimeout(client, world);
 			}
 		}, fireRate);
 		return shootingRoller;
 	}
-	private clearTimeout(client: IClient, customTimer?: number) {
+	private clearTimeout(client: IClient, world: World, customTimer?: number) {
 		const value = this.shooting.get(client);
 		if (value) {
+			if (value.laserKey) {
+				world.bulletController.removeLaserBullet(value.laserKey);
+				if (!client.offline) {
+					this.updateObservableClients(client.pony, value.hold || 0, true, -1, -1);
+				}
+			}
+
 			clearTimeout(value.timeout);
 			// resolves the promise a bit later to give cooldown or reload time;
 			setTimeout(() => {
@@ -264,10 +244,10 @@ export class WeaponService {
 			}
 		}
 	}
-	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0, laser = false) {
+	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0, laserType = 0) {
 		if (pony.region) {
 			for (const client of pony.region.clients) {
-				client.entityShoot(pony.id, type, damage, mouth, pony.x, laser);
+				client.entityShoot(pony.id, type, damage, mouth, pony.x, laserType);
 			}
 		}
 	}
@@ -299,7 +279,7 @@ export class WeaponService {
 		const x = bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
 		const y = bulletEntity.y += pony.y + offset;
 		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
-		world.bulletController.addBullet(bulletEntity, point(x, y), desc, map, pony);
+		world.bulletController.addMovingBullet(bulletEntity, point(x, y), desc, map, pony);
 	}
 	private createBullet(weapon: WeaponDescription, flipped: boolean, headFlipped: boolean) {
 		flipped = headFlipped ? !flipped : flipped;

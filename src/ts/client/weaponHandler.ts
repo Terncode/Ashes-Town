@@ -1,4 +1,4 @@
-import {  random, sample } from 'lodash';
+import { random, sample } from 'lodash';
 import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
@@ -26,6 +26,20 @@ export class WeaponHandler {
 	}
 
 	shoot(pony: Pony, shootDes: ShootDes) {
+		const isMouth = shootDes.shootType === ShootType.Mouth;
+		const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
+	
+		if (!weapon) {
+			DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
+										`on ${isMouth ? 'mouth' : 'battle saddle'}`);
+			return;
+		}
+	
+		if (shootDes.laserType === -1) {
+			this.removeLaserMuzzleFlashes(pony, isMouth, weapon);
+			return;
+		}
+
 		const map = this.game.map;
 
 		if (!pony.vx) {
@@ -43,16 +57,7 @@ export class WeaponHandler {
 				savePlayerPosition();
 			}
 		}
-
-		const isMouth = shootDes.shootType === ShootType.Mouth;
-		const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
-
-		if (!weapon) {
-			DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
-										`on ${isMouth ? 'mouth' : 'battle saddle'}`);
-			return;
-		}
-
+	
 		if (this.game.player === pony) {
 			vibrate(this.game, clamp(weapon.specifications.force * 20, 2, 100));
 		}
@@ -114,7 +119,7 @@ export class WeaponHandler {
 		//const bullet = createBullet(weapon, map, barrel, flipped, isHeadTurned);
 
 		const casing = this.createCasing(weapon, pony, flipped, isHeadTurned, flipWidth, offset);
-		this.createFlash(weapon, pony, isMouth, shootDes.laser);
+		this.createFlash(weapon, pony, isMouth, shootDes.laserType);
 
 		if (shootDes.damage && shootDes.damage <= 0) {
 			const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
@@ -307,6 +312,20 @@ export class WeaponHandler {
 	get active() {
 		return this._active;
 	}
+	private removeLaserMuzzleFlashes(pony:Pony, isMouth: boolean, weaponDef: WeaponDescription) {
+		const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
+		while(true) {
+			for (const { type } of weaponDef.bullet.entity) {
+				const found = muzzleFlashes.find(e => e.entity.type === type);
+				if (!found) {
+					// release palette?
+					return;
+				} else {
+					removeItem(muzzleFlashes, found);
+				}
+			}
+		}
+	}
 
 	private createGunCasingAnimation(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, pony: Pony, casing: Casing): Shoot {
 		flipped = isHeadTurned ? !flipped : flipped;
@@ -390,7 +409,7 @@ export class WeaponHandler {
 		}
 		return undefined;
 	}
-	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean, laser: boolean) {
+	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean, laser: number) {
 		if (laser) {
 			const entity =sample(weapon.bullet.entity)!;
 			const bullet = entity(weapon.barrel.x, weapon.barrel.y);
@@ -403,10 +422,11 @@ export class WeaponHandler {
 			};
 			const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
 			muzzleFlashes.push(bulletEntity);
-			setTimeout(() => {
-				removeItem(muzzleFlashes, bulletEntity);
-			}, weapon.specifications.fireRate);
-
+			if(laser === FiringMode.Laser) {
+				setTimeout(() => {
+					removeItem(muzzleFlashes, bulletEntity);
+				}, weapon.specifications.fireRate);
+			}
 		}
 		if (weapon.muzzleFlash) {
 			const flashEntityRan = sample(weapon.muzzleFlash.entities)!;
@@ -494,7 +514,7 @@ export class WeaponHandler {
 			return false;
 
 		if (this.game.socket && this.game.socket.isConnected) {
-			if(!value && firingMode !== FiringMode.Automatic) {
+			if(!value && (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch)) {
 				return true;
 			}
 

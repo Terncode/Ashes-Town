@@ -2592,6 +2592,7 @@ export const enum FiringMode {
 	SingleShot = 4,
 	DoubleShot = 8,
 	Laser = 16,
+	Torch = 32,
 }
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];
@@ -2662,5 +2663,5 @@ export enum ShootType {
 export interface ShootDes extends PonyHold {
 	shootType: ShootType;
 	newX: number;
-	laser: boolean;
+	laserType: number;
 }
