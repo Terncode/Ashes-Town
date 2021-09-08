@@ -35,6 +35,9 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				if (inventoryItem.data) {
+					inventory.items[i]!.data = inventoryItem.data;
+				}
 				inventoryItem.quantity -= 1;
 				return true;
 			}
@@ -55,6 +58,10 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 		for (let i = 0; i < inventorySize; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				if (inventoryItem.data) {
+					inventory.items[i]!.data = inventoryItem.data;
+				}
+
 				inventoryItem.quantity -= 1;
 				return true;
 			}
@@ -233,7 +240,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 
 		const item = createItem(1, damage);
 		if (holdData) {
-			(item as InventoryItem<any>).data = holdData;
+			appendWeaponAdditionData(item, holdData);
 		}
 
 		const inv = client.inventory.get();
@@ -269,6 +276,7 @@ export function inventoryStoreGunItem(client: IClient, index?: number) {
 
 	if (client.pony.options && client.pony.options.gun !== undefined) {
 		const gun = client.pony.options.gun;
+		const gunData = client.pony.gunData;
 		const createItem = getGunInvItem(gun);
 		if (createItem === undefined) {
 			return saySystem(client, 'You cannot store this gun');
@@ -281,6 +289,7 @@ export function inventoryStoreGunItem(client: IClient, index?: number) {
 				return;
 			}
 			unholdGun(client.pony);
+			appendWeaponAdditionData(item, gunData as any);
 			inv.items[index] = item;
 			client.inventory.save(inv);
 			client.inventory.sync();
@@ -372,7 +381,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 		client.inventory.sync();
 		return false;
 	}
-	const result = handleItemDrop(client, invItem, world, amount);
+	const result = handleItemDrop(client, invItem, world, amount, );
 	if (result) {
 		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
 		removeNegativeItem(inventoryItems, invItem);
@@ -423,15 +432,19 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	const createItemMethod = getInventoryItemById(invItem.id)!;
 	const item = createItemMethod(amount, invItem.damage);
 	if (createItemMethod.additionalData === InventoryAdditionalData.WeaponData) {
-		if (!additionalData) {
-			appendEmptyWeaponData(item as any/*as InventoryItem<WeaponData>*/);
-		} else {
+		if (additionalData) {
 			const result = appendWeaponAdditionData(item, additionalData);
 			if (!result) {
 				saySystem(client, 'You cannot drop this item here');
 				client.reporter.danger(`Unable to append additional data to inventory item json dump:` +
-										` ${JSON.stringify(item, undefined, 2)} ${JSON.stringify(additionalData, undefined, 2)}`);
+				` ${JSON.stringify(item, undefined, 2)} ${JSON.stringify(additionalData, undefined, 2)}`);
 				return false;
+			}
+		} else {
+			if (invItem.data) {
+				appendWeaponAdditionData(item, invItem.data);
+			} else {
+				appendEmptyWeaponData(item as any/*as InventoryItem<WeaponData>*/);
 			}
 		}
 	}
@@ -479,6 +492,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					break;
 				}
 				while (items[i]!.quantity >= 0) {
+					console.log(items[i]);
 					const added = addItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
 					if (added) {
 						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;

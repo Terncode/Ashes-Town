@@ -25,3 +25,11 @@
             (touchend)="shoot(false)"
             [ngClass]="getButtonFiringState()"
             )
+
+    div.d-flex.flex-column
+        button.mode-button(
+                (click)="reload()"
+                [disabled]="!canReload"
+            ) reload
+        div(*ngIf="ammoStatus")
+        | {{ammoStatus.current}} / {{ammoStatus.max}} 

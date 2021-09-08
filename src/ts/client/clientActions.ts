@@ -234,6 +234,9 @@ export class ClientActions implements SocketClient {
 					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
 				}
 				break;
+			case Action.Reload:
+				this.game.weaponHandler.setReload(param as boolean);
+				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}

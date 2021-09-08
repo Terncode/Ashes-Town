@@ -3,7 +3,7 @@ import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from '../common/entityUtils';
-import { Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponDescription } from '../common/interfaces';
+import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription } from '../common/interfaces';
 import { point, removeItem, last, clamp, hasFlag } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
@@ -14,15 +14,18 @@ import { savePlayerPosition } from './sec';
 export class WeaponHandler {
 	private bullets: Shoot[] = [];
 	private ponyRestoreGun = new Map<Pony, HoldingGunState>();
-	private _mouthFiringMode = FiringMode.Safe;
-	private _battleSaddleFiringMode = FiringMode.Safe;
 	private _selectedShootType = ShootType.None;
 	private _active = false;
+	private _reloading = false;
 
 	constructor(private game: PonyTownGame) {}
 
 	resetActiveStatus() {
 		this._active = false;
+		this._reloading = false;
+	}
+	setReload(value: boolean) {
+		this._reloading = value;
 	}
 
 	shoot(pony: Pony, shootDes: ShootDes) {
@@ -196,12 +199,8 @@ export class WeaponHandler {
 		const def = holdWeapons[actualHold.type || 0];
 		if (!def)
 			return false;
-		const mag = this.game.inventory.items.find(e => e && e.id === def.magazine.id);
 
-		if (!mag)
-			return false;
-
-		return this.sendShoot(mag, true, this.mouthFiringMode, pressedDown);
+		return this.sendShoot(true, this.mouthFiringMode, pressedDown);
 	}
 	async shootBattleSaddle(pressedDown: boolean): Promise<boolean> {
 		const player = this.game.player;
@@ -216,11 +215,7 @@ export class WeaponHandler {
 		if (!def)
 			return false;
 
-		const mag = this.game.inventory.items.find(e => e && e.id === def.magazine.id);
-		if (!mag)
-			return false;
-
-		return this.sendShoot(mag, false, this.battleSaddleFiringMode, pressedDown);
+		return this.sendShoot(false, this.battleSaddleFiringMode, pressedDown);
 	}
 	correctShootingType() {
 		const gun = this.mouthGun || this.battleSaddleGun;
@@ -264,39 +259,130 @@ export class WeaponHandler {
 			this._selectedShootType = ShootType.None;
 		}
 	}
+	get battleSaddleAmmoStatus() {
+		if (!this.game.player || !this.game.player.gunData) {
+			return undefined;
+		}
+		const gun = this.battleSaddleGun;
+		return this.getAmmoStatus(this.game.player.gunData, gun);
+	}
+	get holdGunAmmoStatus() {
+		if (!this.game.player || !this.game.player.holdData) {
+			return undefined;
+		}
+		const gun = this.mouthGun;
+		return this.getAmmoStatus(this.game.player.holdData, gun);
+	}
+
+	private getAmmoStatus(holdData: AdditionalHoldData, weapon?: WeaponDescription) {
+		if (!weapon || !this.game.player || !holdData)
+			return undefined;
+		const items = this.game.inventory.items
+																	.filter(e => e && e.id === weapon.magazine.id) as InventoryItem<WeaponData>[];
+
+		const max = items.length ? items.reduce((a, b) => a + (b.damage || 0), 0) : 0;
+
+		const  maxHold= weapon.magazine.maxDurability!;
+		return { current: holdData.magazine || 0, max, maxHold };
+	}
+	get reloading() {
+		return this._reloading;
+	}
+
+	reload() {
+		if (this._reloading) {
+			return false;
+		}
+
+		let gunDesc: WeaponDescription | undefined;
+		let mouth: boolean | null = null;
+
+		if (this.selectedShootType === ShootType.Mouth) {
+			mouth = true;
+			if (this.game.player && this.game.player.holdData) {
+				const mouthGun = this.mouthGun;
+				if (mouthGun) {
+					gunDesc = mouthGun;
+				}
+			}
+		} else if (this.selectedShootType === ShootType.BattleSaddle) {
+			mouth = false;
+			if (this.game.player && this.game.player.gunData) {
+				const battleSaddleGun = this.battleSaddleGun;
+				if (battleSaddleGun) {
+					gunDesc = battleSaddleGun;
+				}
+			}
+		}
+		if (mouth === null)
+			return false;
+
+		if (gunDesc) {
+			const inv = this.game.inventory.items.find(i => i && i.id === gunDesc!.magazine.id);
+			if (inv) {
+				if (this.game.socket && this.game.socket.isConnected) {
+					this.game.socket.server.reload(mouth);
+					return true;
+				}
+			}
+		}
+		return false;
+	}
 
 	private getFiringMode(mouth: boolean) {
+		if (!this.game.player)
+			return FiringMode.Safe;
+
+		const player = this.game.player;
 		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
-		const mode = mouth ? this._mouthFiringMode : this._battleSaddleFiringMode;
+
+		const mode = mouth ? player.holdData && player.holdData.mode || FiringMode.Safe  : player.gunData && player.gunData.mode || FiringMode.Safe;
 		if (gun) {
 			if (hasFlag(gun.firingModes, mode)) {
 				return mode;
 			} else {
 				if (mouth) {
-					this._battleSaddleFiringMode = FiringMode.Safe;
+					if (player.holdData) {
+						player.holdData.mode = FiringMode.Safe;
+					}
 				} else {
-					this._mouthFiringMode = FiringMode.Safe;
+					if (player.gunData) {
+						player.gunData.mode = FiringMode.Safe;
+					}
 				}
 			}
 		}
 		return FiringMode.Safe;
 	}
 	setFiringMode(mouth: boolean, firingMode: FiringMode) {
+		const player = this.game.player;
+		if (!player)
+			return;
+
+
 		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
 		if (gun) {
 			if (hasFlag(gun.firingModes, firingMode)) {
 				if (mouth) {
-					this._mouthFiringMode = firingMode;
+					if (player.holdData) {
+						player.holdData.mode = firingMode;
+					}
 				} else {
-					this._battleSaddleFiringMode = firingMode;
+					if (player.gunData) {
+						player.gunData.mode = firingMode;
+					}
 				}
 				return;
 			}
 		}
 		if (mouth) {
-			this._mouthFiringMode = FiringMode.Safe;
+			if (player.holdData) {
+				player.holdData.mode = FiringMode.Safe;
+			}
 		} else {
-			this._battleSaddleFiringMode = FiringMode.Safe;
+			if (player.gunData) {
+				player.gunData.mode = FiringMode.Safe;
+			}
 		}
 	}
 	set battleSaddleFiringMode(firingMode: FiringMode) {
@@ -328,7 +414,6 @@ export class WeaponHandler {
 			}
 		}
 	}
-
 	private createGunCasingAnimation(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, pony: Pony, casing: Casing): Shoot {
 		flipped = isHeadTurned ? !flipped : flipped;
 		const bullet: Shoot = {
@@ -500,16 +585,19 @@ export class WeaponHandler {
 			points.push(cor);
 		}
 	}
-	private async sendShoot(magazine: InventoryItem, mouth: boolean, firingMode = FiringMode.Safe, value = false): Promise<boolean> {
+	private async sendShoot(mouth: boolean, firingMode = FiringMode.Safe, value = false): Promise<boolean> {
 		if (firingMode === FiringMode.Safe)
 			return false;
 
+		if (this._reloading) {
+			return false;
+		}
 		if (this._active && value) {
 			return false;
 		}
 
-		const magIndex = this.game.inventory.items.indexOf(magazine);
-		if (magIndex === -1)
+		const data = mouth ? this.game.player!.holdData : this.game.player!.gunData;
+		if (!data || !data.magazine)
 			return false;
 
 		if (!this.game.socket)
@@ -523,7 +611,7 @@ export class WeaponHandler {
 			if (value) {
 				this._active = true;
 			}
-			const result = await this.game.socket.server.shoot(magIndex, mouth, firingMode, value);
+			const result = await this.game.socket.server.shoot(mouth, firingMode, value);
 			if (value) {
 				this._active = false;
 			}

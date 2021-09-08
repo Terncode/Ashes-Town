@@ -919,6 +919,9 @@ export function expressionAction(client: IClient, action: Action) {
 
 export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
+		if (entity.client && entity.client.reloading)
+			return;
+
 		const currentHold = entity.options.hold;
 		const holdData = (entity as Pony).holdData;
 		if (currentHold && currentHold === entityType && isEqualWeaponData(holdData, additionalData))
@@ -935,6 +938,9 @@ export function holdItem(entity: ServerEntity, entityType: number, additionalDat
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
+		if (entity.client && entity.client.reloading)
+			return;
+
 
 		if (entity.client) {
 			entity.client.actionParam(-1, Action.HoldUpdate, undefined);
@@ -959,13 +965,14 @@ export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
 // battle saddle "gun"
 export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
+		if (entity.client && entity.client.reloading)
+			return;
+
 		const currentBattleSaddle = entity.options.gun;
 		const gunData = (entity as Pony).gunData;
 		if (currentBattleSaddle && currentBattleSaddle === gunIndex && isEqualWeaponData(gunData, additionalData))
 			return;
 		const gun = gunIndex;
-
-		console.log(additionalData);
 
 		if (additionalData) {
 			entity.gunData = additionalData;
@@ -979,6 +986,9 @@ export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?:
 }
 
 export function unholdGun(entity: ServerEntity) {
+	if (entity.client && entity.client.reloading)
+		return;
+
 	if (entity.gunData) {
 		delete entity.gunData;
 		if (entity.client) {

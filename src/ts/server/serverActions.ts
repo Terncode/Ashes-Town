@@ -474,17 +474,28 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
-	@Method({ binary: [Bin.I16, Bin.Bool, Bin.I16, Bin.Bool], promise: true })
-	async shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean) {
+	@Method({ binary: [Bin.Bool, Bin.I16, Bin.Bool], promise: true })
+	async shoot(mouth: boolean, firingMode: FiringMode, value: boolean) {
 		if (DEVELOPMENT) {
-			validateNumber(invIndex, 'index');
 			validateBoolean(mouth, 'mouth');
 			validateNumber(firingMode, 'firingMode');
 			validateBoolean(value, 'value');
-			return this.weaponService.ponyShoot(this.client, this.world, invIndex, mouth, firingMode, value);
+			this.updateLastAction();
+			return this.weaponService.ponyShoot(this.client, this.world, mouth, firingMode, value);
 		}
 		return false;
 	}
+	@Method({ binary: [Bin.Bool], promise: true })
+	async reload(mouth: boolean) {
+		if (DEVELOPMENT) {
+			validateBoolean(mouth, 'mouth');
+			this.updateLastAction();
+			return this.weaponService.reload(this.client, mouth);
+		}
+		return false;
+	}
+
+
 	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })
 	undoRedo(_isRedo: boolean) {
 		this.mapEditingStub();

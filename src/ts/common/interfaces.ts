@@ -1614,6 +1614,7 @@ export const enum Action {
 	KickReason,
 	HoldUpdate,
 	GunHoldUpdate,
+	Reload,
 }
 export enum HistoryActionResult {
 	Fail,
@@ -1697,7 +1698,8 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
-	shoot(invIndex: number, mouth: boolean, firingMode: FiringMode, value: boolean): Promise<boolean>;
+	shoot(mouth: boolean, firingMode: FiringMode, value: boolean): Promise<boolean>;
+	reload(mouth: boolean): Promise<boolean>;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;

@@ -176,4 +176,27 @@ export class PlayerHud implements OnInit, OnDestroy {
 	getButtonFiringState() {
 		return this.weaponHandler.active ? 'shoot-button shoot-active' : 'shoot-button';
 	}
+	get ammoStatus() {
+		if (this.game.weaponHandler.selectedShootType === ShootType.Mouth) {
+			return this.weaponHandler.holdGunAmmoStatus;
+		} else if (this.game.weaponHandler.selectedShootType === ShootType.BattleSaddle) {
+			return this.weaponHandler.battleSaddleAmmoStatus;
+		}
+		return undefined;
+	}
+	get canReload() {
+		if (this.weaponHandler.reloading) {
+			return false;
+		}
+		const ammoStatus = this.ammoStatus;
+		if (ammoStatus) {
+			return ammoStatus.max > 0 && ammoStatus.current < ammoStatus.maxHold;
+		}
+		return false;
+	}
+	reload() {
+		if (this.canReload) {
+			this.weaponHandler.reload();
+		}
+	}
 }

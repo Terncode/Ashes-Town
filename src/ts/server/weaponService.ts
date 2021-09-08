@@ -6,6 +6,7 @@ import { Action, FiringMode, WeaponDescription } from '../common/interfaces';
 import { getItemFromHoldable } from '../common/inventory';
 import { attachDebugMethod, delay, hasFlag, point } from '../common/utils';
 import { LaserWeapon } from './controllers';
+import { addItemToInventoryClient, dropInventoryItem } from './inventoryServerUtils';
 import { unholdGun, unholdItem } from './playerUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { World } from './world';
@@ -27,9 +28,13 @@ export class WeaponService {
 		attachDebugMethod('WeaponService', this);
 	}
 
-	ponyShoot(client: IClient, world: World, invIndex: number, mouth: boolean, firingMode: FiringMode | undefined, value: boolean) {
+	ponyShoot(client: IClient, world: World, mouth: boolean, firingMode: FiringMode | undefined, value: boolean) {
 		// Everything needs to be resolved to prevent memory leakage on server
 		return new Promise<boolean>((resolve, reject) => {
+			if (client.isSwitchingMap || client.offline || client.reloading) {
+				resolve(false);
+			}
+
 			// Client should never send safe firing mode to server
 			if (firingMode === FiringMode.Safe) {
 				return reject(new Error('Client sent firing mode Safe'));
@@ -53,20 +58,20 @@ export class WeaponService {
 			}
 
 			const pony = client.pony;
-
 			// This should not be possible but if they are using pony without option they cannot hold any gun
 			if (!pony.options)
 				return resolve(false);
 
-			const inventory = client.inventory.get();
-			const item = inventory.items[invIndex];
-			if (!item) { // If item does not exist it means client inventory is probably out of sync
-				client.inventory.sync();
+			const hold = mouth ? pony.options.hold : pony.options.gun;
+			const data = mouth ? pony.holdData : pony.gunData;
+			if (!data) {
 				return resolve(false);
 			}
 
-			const hold = mouth ? pony.options.hold : pony.options.gun;
-			const data = mouth ? pony.holdData : pony.gunData;
+			if (firingMode !== undefined) {
+				data.mode = firingMode;
+			}
+
 			let broke = false;
 			const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
 			// If gun does not exist client is probably out of sync
@@ -77,25 +82,39 @@ export class WeaponService {
 			}
 			// get weapon definition
 			const weaponDef = weaponDefinitions[hold];
-			// check inventory magazine
-			if (item.id !== weaponDef.magazine.id) {
-				return resolve(false);
-			}
 
 			// Check if weapon has firing mode. firing mode is undefined on recursion and cannot be sent by client
 			if (firingMode !== undefined && !hasFlag(weaponDef.firingModes, firingMode)) {
-				throw new Error(`Gun does not have firing mode type ${firingMode}`);
+				reject(new Error(`Gun does not have firing mode type ${firingMode}`));
 			}
-
 			//TODO: Make torch reducing the value
 			if (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) {
+				if (!data.magazine) {
+					return resolve(false);
+				}
+
+				if (data.magazine) {
+					data.magazine--;
+
+					if (data.magazine < 0) {
+						return resolve(false);
+					}
+				}
+
 				// destroying gun
 				if (weaponDef.gunDamage) {
 					const inv = getItemFromHoldable(hold);
-					if (inv && inv.maxDurability && data) {
+					if (inv && inv.maxDurability) {
 						data.damage += this.calculateRandomDamage(holdWeapons[hold]);
 						if (data.damage > inv.maxDurability ) {
 							const unhold = mouth ? unholdItem : unholdGun;
+							const item = weaponDef.magazine(1, weaponDef.magazine.maxDurability! - data.magazine);
+							const added = addItemToInventoryClient(client, item);
+							if (!added) {
+								dropInventoryItem(item, client.pony.x, client.pony.y, world, client.map);
+							} else {
+								client.inventory.sync();
+							}
 							unhold(pony);
 							broke = true;
 							this.clearTimeout(client, world);
@@ -110,9 +129,10 @@ export class WeaponService {
 						}
 					}
 				}
-
 				const updateType = mouth ? Action.HoldUpdate : Action.GunHoldUpdate;
-				client.actionParam(-1, updateType, data);
+				if (!broke) {
+					client.actionParam(-1, updateType, data);
+				}
 			}
 			let doNotResolve =  false;
 			// handles gun bullet roller
@@ -121,7 +141,7 @@ export class WeaponService {
 				let timeOutValue = this.shooting.get(client);
 				if (!timeOutValue) {
 					const shooterRoller = { resolve, fireRate: weaponDef.specifications.fireRate } as Partial<ShootingRoller>;
-					timeOutValue = this.createTimeoutFn(shooterRoller as ShootingRoller, client, world, invIndex, mouth, weaponDef.specifications.fireRate, true)!;
+					timeOutValue = this.createTimeoutFn(shooterRoller as ShootingRoller, client, world, mouth, weaponDef.specifications.fireRate, true)!;
 
 					switch (firingMode) {
 						case FiringMode.Burst:
@@ -138,7 +158,7 @@ export class WeaponService {
 				}
 				this.shooting.set(client, timeOutValue);
 				if (firingMode !== FiringMode.Torch)
-					return;
+					return resolve(false);
 			}
 
 			const map = client.map;
@@ -165,24 +185,32 @@ export class WeaponService {
 		this.clearTimeout(client, world);
 		client.shooting = false;
 	}
-	private createTimeoutFn(shootingRoller: ShootingRoller, client: IClient, world: World, invIndex: number, mouth: boolean, fireRate: number, ignoreClient = false) {
+	private createTimeoutFn(shootingRoller: ShootingRoller, client: IClient, world: World, mouth: boolean, fireRate: number, ignoreClient = false) {
 		if (!ignoreClient && !this.shooting.has(client))
 			return;
 
 		shootingRoller.timeout = setTimeout(async() => {
 			if (shootingRoller.repeat === undefined || shootingRoller.repeat > 0) {
 				if (!shootingRoller.laserKey) {
-					await this.ponyShoot(client, world, invIndex, mouth, undefined, true);
+					try {
+						const result = await this.ponyShoot(client, world, mouth, undefined, true);
+						if (!result) {
+							this.clearTimeout(client, world);
+						}
+					} catch (error) {
+						client.reporter.error(error as Error);
+						this.clearTimeout(client, world);
+					}
 				}
 				if (shootingRoller.repeat !== undefined) {
 					shootingRoller.repeat--;
 					if (shootingRoller.repeat <= 0) {
 						this.clearTimeout(client, world);
 					} else {
-						this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
+						this.createTimeoutFn(shootingRoller, client, world, mouth, fireRate);
 					}
 				} else {
-					this.createTimeoutFn(shootingRoller, client, world, invIndex, mouth, fireRate);
+					this.createTimeoutFn(shootingRoller, client, world, mouth, fireRate);
 				}
 			} else {
 				this.clearTimeout(client, world);
@@ -190,7 +218,68 @@ export class WeaponService {
 		}, fireRate);
 		return shootingRoller;
 	}
-	private clearTimeout(client: IClient, world: World, customTimer?: number) {
+	async reload(client: IClient, mouth: boolean): Promise<boolean> {
+		if (client.isSwitchingMap || client.reloading)
+			return false;
+
+		const pony = client.pony;
+		if (!pony.options)
+			return false;
+
+		client.reloading = true;
+		client.actionParam(-1, Action.Reload, true);
+
+		const hold = mouth ? pony.options.hold : pony.options.gun;
+		const rawData = mouth ? pony.holdData : pony.gunData;
+		const updateType = mouth ? Action.HoldUpdate : Action.GunHoldUpdate;
+		const weaponDefinition = mouth ? holdWeapons : battleSaddleWeapons;
+		if (!hold || !weaponDefinition[hold] || !rawData) {
+			client.reporter.warn('Missing data');
+			return false;
+		}
+		const data = { ...rawData };
+		const mag = weaponDefinition[hold].magazine;
+		if (!mag.maxDurability) {
+			if (DEVELOPMENT) {
+				console.warn('Magazine does not have max durability');
+			}
+			return false;
+		}
+		const inventory = client.inventory.get();
+		for (let i = 0; i < inventory.items.length; i++) {
+			if (!inventory.items[i]) continue;
+
+			if (inventory.items[i]!.id === mag.id) {
+				while (inventory.items[i] && inventory.items[i]!.damage! > 0) {
+					if ((data.magazine || 0) < mag.maxDurability) {
+						inventory.items[i]!.damage!--;
+						data.magazine = (data.magazine || 0) + 1;
+						if (inventory.items[i]!.damage! <= 0) {
+							inventory.items[i] = null;
+						}
+					} else {
+						break;
+					}
+				}
+			}
+		}
+		client.inventory.save(inventory);
+		client.inventory.sync();
+		await delay(weaponDefinition[hold].specifications.reloadTime);
+		client.reloading = false;
+		if (mouth) {
+			client.pony.holdData = data;
+		} else {
+			client.pony.gunData = data;
+		}
+		if (!client.offline) {
+			client.actionParam(-1, Action.Reload, false);
+			client.actionParam(-1, updateType, data);
+		}
+		return true;
+	}
+
+	private clearTimeout(client: IClient, world: World) {
 		const value = this.shooting.get(client);
 		if (value) {
 			if (value.laserKey) {
@@ -204,7 +293,7 @@ export class WeaponService {
 			// resolves the promise a bit later to give cooldown or reload time;
 			setTimeout(() => {
 				value.resolve(true);
-			}, customTimer || value.fireRate);
+			}, value.fireRate);
 			this.shooting.delete(client);
 		}
 	}

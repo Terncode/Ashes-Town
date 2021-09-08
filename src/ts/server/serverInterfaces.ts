@@ -239,6 +239,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 		set: (value: number) => number
 	};
 	shooting: boolean;
+	reloading: boolean;
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;

@@ -815,7 +815,6 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
-		console.log(client.pony.holdData)
 		if (client.pony.holdData) {
 			client.actionParam(-1, Action.HoldUpdate, client.pony.holdData);
 		}

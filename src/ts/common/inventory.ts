@@ -42,6 +42,16 @@ function describeInventoryItem<T = undefined>(id: string, locale: LocalizedText,
 			quantity,
 		};
 		if (invItem.maxDurability) {
+			if (damaged !== undefined) {
+				if (invItem.maxDurability < damaged) {
+					DEVELOPMENT && console.warn(`Create inventory item: Damage too high "${damaged}" allowed "${invItem.maxDurability}"`);
+					damaged	= invItem.maxDurability;
+				} else if (damaged <= 0) {
+					DEVELOPMENT && console.warn(`Create inventory item: Damage too low "${damaged}"`);
+					damaged	= 1;
+				}
+			}
+
 			if (damaged) {
 				item.damage = damaged;
 			} else {
