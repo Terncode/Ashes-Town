@@ -738,8 +738,10 @@ export interface Pony extends Entity {
 	toy: number;
 	swimming: boolean;
 	inTheAirDelay: number;
-	hold: PonyHold;
-	gun: PonyHold;
+	hold?: number;
+	gun?: number;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
@@ -798,6 +800,7 @@ export interface Pony extends Entity {
 	// temp cords
 	tempCords?: TempCords;
 }
+export type AdditionalHoldData = undefined | WeaponData;
 
 interface TempCordsBase {
 	duration: number;
@@ -812,11 +815,6 @@ export interface TempCordsY extends TempCordsBase {
 	currentY?: number;
 }
 export type TempCords = TempCordsX & TempCordsY;
-
-export interface PonyHold {
-	type: number;
-	damage?: number;
-}
 
 export interface Region {
 	x: number; // region number in X axis
@@ -1069,8 +1067,8 @@ export interface PonyOptions {
 	expr?: number; // TODO: move to dedicated field
 	tag?: string; // TODO: move to flags ?
 	extra?: boolean; // TODO: move to flags ?
-	hold?: PonyHold;
-	gun?: PonyHold;
+	hold?: number;
+	gun?: number;
 	toy?: number;
 	//effect
 	drunk?: number;
@@ -1526,13 +1524,14 @@ export interface ButtonActionSlot {
 	action: ButtonAction | undefined;
 }
 
-export interface CreateInventoryItem extends InvItemDes {
-	(quantity: number, damaged?: number): InventoryItem;
+export interface CreateInventoryItem<T = undefined> extends InvItemDes {
+	(quantity: number, damaged?: number): InventoryItem<T>;
 }
 
 export interface InvItemDes {
 	id: string;
 	invAction: InvAction;
+	additionalData?: InventoryAdditionalData;
 	flags?: InventoryItemFlags;
 	maxQuantity?: number;
 	holdableType?: number[];
@@ -1541,16 +1540,21 @@ export interface InvItemDes {
 	icon?: DrawableInstructions;
 }
 
-export interface InventoryItem {
+export interface InventoryItem<T = any> {
 	id: string;
 	quantity: number;
 	damage?: number;
+	data?: T;
 }
 
 export enum InventoryItemFlags {
 	None = 0,
 	CannotDropOnPublicMap = 1,
 	Salable = 2,
+}
+export enum InventoryAdditionalData {
+	None = 0,
+	WeaponData = 1,
 }
 
 
@@ -1607,7 +1611,9 @@ export const enum Action {
 	MoveEntity,
 	MoneyUpdate,
 	Freeze,
-	KickReason
+	KickReason,
+	HoldUpdate,
+	GunHoldUpdate,
 }
 export enum HistoryActionResult {
 	Fail,
@@ -2409,7 +2415,7 @@ export const defaultDrawOptions: DrawOptions = {
 };
 
 export interface PonyEntityOptions {
-	hold?: PonyHold;
+	hold?: number;
 	extra?: boolean;
 }
 
@@ -2608,7 +2614,7 @@ export interface WeaponCasing extends WeaponBulletBase {
 }
 export interface WeaponDescription {
 	shootingGun?: number;
-	magazine: CreateInventoryItem;
+	magazine: CreateInventoryItem<undefined>;
 	bullet: WeaponBullet;
 	casing?: WeaponCasing;
 	barrel: Point;
@@ -2660,8 +2666,16 @@ export enum ShootType {
 	BattleSaddle,
 }
 
-export interface ShootDes extends PonyHold {
+export interface ShootDes {
 	shootType: ShootType;
 	newX: number;
 	laserType: number;
+	break: boolean;
+	type: number;
+}
+
+export interface WeaponData {
+	magazine: number | null; // bullets
+	mode: FiringMode; // firingMode
+	damage: number; // damage
 }

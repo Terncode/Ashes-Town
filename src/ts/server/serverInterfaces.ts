@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem, WeaponDescription
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem, WeaponDescription, WeaponData, AdditionalHoldData
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -174,7 +174,7 @@ export interface HistoryAction {
 export interface GunServerDef {
 	type: number;
 	name: string;
-	invItem?: CreateInventoryItem;
+	invItem?: CreateInventoryItem<WeaponData>;
 }
 
 export interface WallsHistory {
@@ -354,6 +354,8 @@ export interface ServerEntity extends Entity {
 
 	despawnTimeout?: NodeJS.Timeout;
 
+	gunData?: AdditionalHoldData;
+	holdData?: AdditionalHoldData;
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;

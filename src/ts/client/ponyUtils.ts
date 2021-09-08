@@ -185,17 +185,14 @@ if (DEVELOPMENT) {
 	assertSizes('frontHoovesInFront', frontHoovesInFront, frontHooves[1]!);
 	assertSizes('backHoovesInFront', backHoovesInFront, sprites.backLegHooves[1]!);
 }
-
 function assertSizes(name: string, a: any[], b: any[]) {
 	if (a.length !== b.length) {
 		throw new Error(`Invalid ${name} length (${a.length} !== ${b.length})`);
 	}
 }
-
-
 export function getPonyHoldType(pony?: Pony) {
-	return (pony && pony.hold && pony.hold.type) || 0;
+	return (pony && pony.hold) || 0;
 }
 export function getPonyGunType(pony?: Pony) {
-	return (pony && pony.gun && pony.gun.type) || 0;
+	return (pony && pony.gun) || 0;
 }

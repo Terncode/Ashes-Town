@@ -815,6 +815,14 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
+		console.log(client.pony.holdData)
+		if (client.pony.holdData) {
+			client.actionParam(-1, Action.HoldUpdate, client.pony.holdData);
+		}
+		if (client.pony.gunData) {
+			client.actionParam(-1, Action.GunHoldUpdate, client.pony.gunData);
+		}
+
 		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
 
 		if (BETA) {

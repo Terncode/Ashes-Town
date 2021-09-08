@@ -1,7 +1,7 @@
 import * as entities from './entities';
 import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } from './entities';
 import { point } from './utils';
-import { WeaponDescriptions, FiringMode } from './interfaces';
+import { WeaponDescriptions, FiringMode, WeaponData, InventoryAdditionalData } from './interfaces';
 import { getItemFromHoldable, invMagazine } from './inventory';
 import { getGunInvItem } from './gunsMap';
 
@@ -271,7 +271,6 @@ holdWeapons[entities.plasmapistol.type] = {
 	}
 };
 
-
 holdWeapons[entities.laserpistol.type] = {
 	magazine: invMagazine,
 	bullet: {
@@ -343,6 +342,10 @@ export function gunDefIterator(callback: (type: number, battleSaddle: boolean, i
 gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
 	const dam = descriptor[gun].gunDamage;
+	const item = getItemFromHoldable<WeaponData>(gun);
+	if (item && item.additionalData !== InventoryAdditionalData.WeaponData) {
+		throw new Error(`Invalid additionalData on inv weapon "${item.id}" is required for magazines to work`);
+	}
 	for (const bulletEntity of descriptor[gun].bullet.entity) {
 		bulletEntities.add(bulletEntity.type);
 		bulletEntities.add(bulletEntity.mirrored.type);
@@ -355,5 +358,6 @@ gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 		}
 	}
 } : funCreateRef);
+
 ////smg9mm plasmapistol laserpistol pistol9mm smg10mm magnum44 mmpistol127 diypistol diyrevolver pistol10mm diyscrap
 ////

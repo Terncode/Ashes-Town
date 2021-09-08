@@ -220,18 +220,32 @@ export class ClientActions implements SocketClient {
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
 				break;
+			case Action.GunHoldUpdate:
+				if (this.game.player) {
+					this.game.player.gunData = param;
+				} else {
+					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
+				}
+				break;
+			case Action.HoldUpdate:
+				if (this.game.player) {
+					this.game.player!.holdData = param;
+				} else {
+					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
+				}
+				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
-	@Method({ binary: [BinEntityId, Bin.U16, Bin.U16, Bin.Bool, Bin.F32, Bin.I8] })
-	entityShoot(id: number, hold: number, damage: number, mouth: boolean, newX: number, laserType: number) {
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.Bool, Bin.Bool, Bin.F32, Bin.I8] })
+	entityShoot(id: number, hold: number, broke: boolean, mouth: boolean, newX: number, laserType: number) {
 		const pony = this.game.map.entitiesById.get(id);
 		if (pony && isPony(pony)) {
 			const s: ShootDes = {
 				shootType: mouth ? ShootType.Mouth : ShootType.BattleSaddle,
 				type: hold,
-				damage,
+				break: broke,
 				newX,
 				laserType,
 			};

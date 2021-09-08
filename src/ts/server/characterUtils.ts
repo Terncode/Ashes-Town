@@ -1,7 +1,7 @@
 import { last, repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
-import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
+import { PonyOptions, EntityState, UpdateFlags, Action } from '../common/interfaces';
 import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './db';
 import { isForbiddenName } from '../common/security';
 import { supporterLevel } from '../common/adminUtils';
@@ -10,7 +10,7 @@ import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep } from '../common/
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
+import { pony as ponyEntity, getEntityType } from '../common/entities';
 import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
@@ -21,7 +21,8 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { getGunName, getGunType } from '../common/gunsMap';
+import {  getGunName, getGunType } from '../common/gunsMap';
+import { getEntityNameFromType } from '../components/services/model';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -88,32 +89,25 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options = {};
 	}
 
-
 	if (state.hold) {
-		if (typeof state.hold === 'string') { // backwards conversion with old data in database
-			pony.options.hold = { type: getEntityType(state.hold) };
-		} else {
-			const type = getEntityType(state.hold.type);
-			if (type) {
-				pony.options.hold = { type };
-				if (state.hold.damage) {
-					pony.options.hold.damage = state.hold.damage;
-				}
+		const type = getEntityType(state.hold);
+
+		if (type) {
+			pony.options.hold = type;
+
+			if (state.holdData) {
+				pony.holdData = state.holdData;
 			}
 		}
 	} else if (pony.options.hold) {
-		pony.options.hold = { type: 0 };
+		pony.options.hold = 0;
 	}
 
 	if (state.gun) {
-		const type = getGunType(state.gun.type);
-		if (type) {
-			pony.options.gun = { type };
-			if (state.gun.damage) {
-				pony.options.gun.damage = state.gun.damage;
-			}
-		} else {
-			pony.options.gun = { type: 0 };
+		const type = getGunType(state.gun) || 0;
+		pony.options.gun = type;
+		if (state.gunData) {
+			pony.gunData = state.gunData;
 		}
 	}
 
@@ -246,28 +240,19 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 				const hold = client.pony && client.pony.options && client.pony.options.hold;
 				const gun = client.pony && client.pony.options && client.pony.options.gun;
 				if (hold) {
-					offlineClient.characterState.hold = {
-						type: getEntityTypeName(hold.type),
-					};
-					if (hold.damage) {
-						offlineClient.characterState.hold.damage = hold.damage;
-					}
+					offlineClient.characterState.hold = getEntityNameFromType(hold);
+					offlineClient.pony.gunData = offlineClient.characterState.gunData = client.pony.holdData;
 				} else {
 					offlineClient.characterState.hold = undefined;
+					offlineClient.pony.gunData = offlineClient.characterState.gunData = undefined;
 				}
 
 				if (gun) {
-					const type = getGunName(gun.type);
-					if (type) {
-						offlineClient.characterState.gun = { type };
-						if (gun.damage) {
-							offlineClient.characterState.gun.damage = gun.damage;
-						}
-					} else {
-						offlineClient.characterState.gun = undefined;
-					}
+					offlineClient.characterState.gun = getGunName(gun);
+					offlineClient.pony.gunData = offlineClient.characterState.gunData = client.pony.gunData;
 				} else {
 					offlineClient.characterState.gun = undefined;
+					offlineClient.pony.gunData = offlineClient.characterState.gunData = undefined;
 				}
 
 			} else {
@@ -296,6 +281,7 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
+
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map);
 	updateCharacterState(client.characterId, server.id, state)
@@ -304,7 +290,8 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 		.catch(logger.error);
 	updateClientCharacter(client, character);
 	updatePony(client.pony, client.account, client.character);
-	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));
+	const swapPonyState = getCharacterState(character, server.id, client.map);
+	updatePonyFromState(client.pony, swapPonyState);
 	const options = client.pony.options as PonyOptions;
 	if (!options.tag) {
 		options.tag = undefined;
@@ -323,6 +310,9 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 
 	client.pony.state &= ~EntityState.Magic;
 
+	client.pony.gunData = swapPonyState.gunData;
+	client.pony.holdData = swapPonyState.holdData;
+
 	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
 	} else if (!isDrunk(options.drunk || 0) && isDrunkStandingState(client.pony.state)) {
@@ -335,12 +325,14 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	}
 
 	pushUpdateEntity({
-		entity: client.pony, options: { hold: { type: 0 }, toy: 0, ...options },
+		entity: client.pony, options: { hold: 0, toy: 0, ...options },
 		flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 	});
 
 	cleanupPonyOptions(client.pony);
 	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+	client.actionParam(-1, Action.GunHoldUpdate, client.pony.gunData);
+	client.actionParam(-1, Action.HoldUpdate, client.pony.holdData);
 	client.reporter.systemLog(`Swapped to "${client.characterName}"`);
 	client.lastSwap = Date.now();
 }

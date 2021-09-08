@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem, TileType
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem, TileType, AdditionalHoldData, InventoryAdditionalData
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -43,7 +43,7 @@ import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreGunItem, inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { getItemFromHoldable, inventoryItems } from '../common/inventory';
+import { appendEmptyWeaponData, getItemFromHoldable, inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
@@ -1040,7 +1040,18 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				.forEach(e => sayToAll(e, 'Hello there!', 'Hello there!', MessageType.Chat, settings));
 		}),
 		BETA && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
-			holdItem(client.pony, getEntityType(message));
+			const entity = getEntityType(message);
+			let data: AdditionalHoldData;
+			if (entity) {
+				const item = getItemFromHoldable(entity);
+				if (item && item.additionalData === InventoryAdditionalData.WeaponData) {
+					const invItem = item(1);
+					appendEmptyWeaponData(invItem as any);
+					data = invItem.data;
+				}
+			}
+
+			holdItem(client.pony, getEntityType(message), data);
 		}),
 		BETA && command(['holdgun'], '/holdgun <index> - hold gun', 'superadmin', ({ }, client, message) => {
 			const type = getGunType(message) || parseInt(message, 10) || 0;

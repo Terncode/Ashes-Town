@@ -94,8 +94,8 @@ export function createPony(
 		tag: undefined,
 		site: undefined,
 		modInfo: undefined,
-		hold: { type: 0 },
-		gun: { type: 0 },
+		hold:  0,
+		gun: 0,
 		palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
@@ -328,7 +328,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
-		options.gun = (pony.gun && pony.gun.type) || 0;
+		options.gun = pony.gun || 0;
 		options.swimming = swimming ? getSwimType(map, pony) : SwimType.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
@@ -610,7 +610,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
-			options.gun !== (pony.gun && pony.gun.type) ||
+			options.gun !== pony.gun ||
 			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.tempCords ||
 			!isStateEqual(pony.lastState, state)
 		) {
@@ -639,12 +639,12 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hadLight = hasDrawLight(pony);
 	const hadLightSprite = hasLightSprite(pony);
 
-	if (pony.hold && pony.hold.type !== 0) {
+	if (pony.hold && pony.hold !== 0) {
 		if (ponyState.holding === undefined) {
-			ponyState.holding = createAnEntity(pony.hold.type, 0, 0, 0, {}, pony.paletteManager, game);
-		} else if (ponyState.holding.type !== pony.hold.type) {
+			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
+		} else if (ponyState.holding.type !== pony.hold) {
 			releaseEntity(ponyState.holding);
-			ponyState.holding = createAnEntity(pony.hold.type, 0, 0, 0, {}, pony.paletteManager, game);
+			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
 		}
 	} else if (ponyState.holding !== undefined) {
 		releaseEntity(ponyState.holding);

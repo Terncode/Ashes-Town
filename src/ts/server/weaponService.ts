@@ -2,12 +2,11 @@ import { includes, random, sample } from 'lodash';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
-import { FiringMode, WeaponDescription } from '../common/interfaces';
-import { getInventoryItemById, getItemFromHoldable } from '../common/inventory';
+import { Action, FiringMode, WeaponDescription } from '../common/interfaces';
+import { getItemFromHoldable } from '../common/inventory';
 import { attachDebugMethod, delay, hasFlag, point } from '../common/utils';
 import { LaserWeapon } from './controllers';
-import { removeNegativeItem } from './inventoryServerUtils';
-import { unholdItem, holdItem, unholdGun, holdGun } from './playerUtils';
+import { unholdGun, unholdItem } from './playerUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { World } from './world';
 
@@ -67,15 +66,17 @@ export class WeaponService {
 			}
 
 			const hold = mouth ? pony.options.hold : pony.options.gun;
+			const data = mouth ? pony.holdData : pony.gunData;
+			let broke = false;
 			const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
 			// If gun does not exist client is probably out of sync
-			if (!hold || !weaponDefinitions[hold.type]) {
+			if (!hold || !weaponDefinitions[hold]) {
 				client.reporter.warn('Weapon service',
-				`Trying to shot with none existing gun type ${mouth ? '"mouth"' : '"battle saddle"' } (${(hold && hold.type) || 'empty'})`);
+				`Trying to shot with none existing gun type ${mouth ? '"mouth"' : '"battle saddle"' } (${(hold) || 'empty'})`);
 				return resolve(true);
 			}
 			// get weapon definition
-			const weaponDef = weaponDefinitions[hold.type];
+			const weaponDef = weaponDefinitions[hold];
 			// check inventory magazine
 			if (item.id !== weaponDef.magazine.id) {
 				return resolve(false);
@@ -88,37 +89,30 @@ export class WeaponService {
 
 			//TODO: Make torch reducing the value
 			if (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) {
-				// check inventory item and decrease magazine value
-				const createItem = getInventoryItemById(item.id);
-				if (createItem && createItem.maxDurability) {
-					item.damage!--;
-					if (item.damage! <= 0) {
-						item.quantity = 0;
-						this.clearTimeout(client, world, weaponDef.specifications.reloadTime);
-					}
-					removeNegativeItem(inventory, item);
-				}
-
 				// destroying gun
 				if (weaponDef.gunDamage) {
-					const inv = getItemFromHoldable(hold.type);
-					if (inv) {
-						if (hold.damage === undefined) {
-							hold.damage = inv.maxDurability;
-						} else if (DEVELOPMENT) {
-							console.warn(`Gun type does not have durability`);
-						}
-						hold.damage! -= this.calculateRandomDamage(holdWeapons[hold.type]);
-						if (hold.damage! <= 0) {
+					const inv = getItemFromHoldable(hold);
+					if (inv && inv.maxDurability && data) {
+						data.damage += this.calculateRandomDamage(holdWeapons[hold]);
+						if (data.damage > inv.maxDurability ) {
 							const unhold = mouth ? unholdItem : unholdGun;
 							unhold(pony);
+							broke = true;
 							this.clearTimeout(client, world);
-						} else {
-							const holdItm = mouth ? holdItem : holdGun;
-							holdItm(pony, hold.type, hold.damage);
+						}
+					} else if (DEVELOPMENT) {
+						if (inv) {
+							if (!inv.maxDurability) {
+								console.warn('Missing durability');
+							} else if (data) {
+								console.warn('Missing weapon data');
+							}
 						}
 					}
 				}
+
+				const updateType = mouth ? Action.HoldUpdate : Action.GunHoldUpdate;
+				client.actionParam(-1, updateType, data);
 			}
 			let doNotResolve =  false;
 			// handles gun bullet roller
@@ -138,7 +132,7 @@ export class WeaponService {
 						break;
 						case FiringMode.Torch:
 							timeOutValue.laserKey = world.bulletController.addLasterBullet(client, weaponDef);
-							timeOutValue.hold = hold.type;
+							timeOutValue.hold = hold;
 						break;
 					}
 				}
@@ -159,8 +153,7 @@ export class WeaponService {
 				this.processPushBack(weaponDef, client.pony, map);
 			}
 
-			this.updateObservableClients(pony, hold.type, mouth, hold.damage, laserType);
-			client.inventory.sync();
+			this.updateObservableClients(pony, hold, mouth, broke, laserType);
 			delay(weaponDef.specifications.fireRate).then(() => {
 				if (!doNotResolve) {
 					resolve(true);
@@ -203,7 +196,7 @@ export class WeaponService {
 			if (value.laserKey) {
 				world.bulletController.removeLaserBullet(value.laserKey);
 				if (!client.offline) {
-					this.updateObservableClients(client.pony, value.hold || 0, true, -1, -1);
+					this.updateObservableClients(client.pony, value.hold || 0, true, false, -1);
 				}
 			}
 
@@ -244,16 +237,16 @@ export class WeaponService {
 			}
 		}
 	}
-	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, damage = 0, laserType = 0) {
+	private updateObservableClients(pony: ServerEntity, type: number, mouth: boolean, broke = false, laserType = 0) {
 		if (pony.region) {
 			for (const client of pony.region.clients) {
-				client.entityShoot(pony.id, type, damage, mouth, pony.x, laserType);
+				client.entityShoot(pony.id, type, broke, mouth, pony.x, laserType);
 			}
 		}
 	}
 	private calculateRandomDamage(desc: WeaponDescription) {
 		if (desc.gunDamage) {
-			random(desc.gunDamage.min || desc.gunDamage.max, desc.gunDamage.max);
+			return random(desc.gunDamage.min || desc.gunDamage.max, desc.gunDamage.max);
 		}
 		return 0;
 	}

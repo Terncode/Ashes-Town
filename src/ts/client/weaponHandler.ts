@@ -15,8 +15,8 @@ export class WeaponHandler {
 	private bullets: Shoot[] = [];
 	private ponyRestoreGun = new Map<Pony, HoldingGunState>();
 	private _mouthFiringMode = FiringMode.Safe;
-	private _battleSaddleFiringMode=  FiringMode.Safe;
-	private _selectedShootType= ShootType.None; 
+	private _battleSaddleFiringMode = FiringMode.Safe;
+	private _selectedShootType = ShootType.None;
 	private _active = false;
 
 	constructor(private game: PonyTownGame) {}
@@ -28,13 +28,13 @@ export class WeaponHandler {
 	shoot(pony: Pony, shootDes: ShootDes) {
 		const isMouth = shootDes.shootType === ShootType.Mouth;
 		const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
-	
+
 		if (!weapon) {
 			DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
 										`on ${isMouth ? 'mouth' : 'battle saddle'}`);
 			return;
 		}
-	
+
 		if (shootDes.laserType === -1) {
 			this.removeLaserMuzzleFlashes(pony, isMouth, weapon);
 			return;
@@ -57,7 +57,7 @@ export class WeaponHandler {
 				savePlayerPosition();
 			}
 		}
-	
+
 		if (this.game.player === pony) {
 			vibrate(this.game, clamp(weapon.specifications.force * 20, 2, 100));
 		}
@@ -121,7 +121,7 @@ export class WeaponHandler {
 		const casing = this.createCasing(weapon, pony, flipped, isHeadTurned, flipWidth, offset);
 		this.createFlash(weapon, pony, isMouth, shootDes.laserType);
 
-		if (shootDes.damage && shootDes.damage <= 0) {
+		if (shootDes.break) {
 			const breakEntity = poof(barrel.x, barrel.y); // TODO: replace with something else
 			addEntity(map, breakEntity);
 			setTimeout(() => {
@@ -129,7 +129,7 @@ export class WeaponHandler {
 			}, 1000);
 		}
 
-		if(casing) {
+		if (casing) {
 			const shoot = this.createGunCasingAnimation(weapon,  flipped, isHeadTurned, pony, casing);
 			this.bullets.push(shoot);
 		}
@@ -179,7 +179,7 @@ export class WeaponHandler {
 		if (this.selectedShootType === ShootType.Mouth) {
 			return this.shootMouth(pressedDown);
 		} else if (this.selectedShootType === ShootType.BattleSaddle) {
-		 	return this.shootBattleSaddle(pressedDown);
+			return this.shootBattleSaddle(pressedDown);
 		}
 		return false;
 	}
@@ -188,10 +188,12 @@ export class WeaponHandler {
 		if (!player)
 			return false;
 
-		const actualHold = this.ponyRestoreGun.has(player) ? this.ponyRestoreGun.get(player)!.holding : player.hold;
+
+		const actualHold = this.ponyRestoreGun.has(player) ? this.ponyRestoreGun.get(player)!.holding : {type: player.hold};
 		if (!actualHold)
 			return false;
-		const def = holdWeapons[actualHold.type];
+
+		const def = holdWeapons[actualHold.type || 0];
 		if (!def)
 			return false;
 		const mag = this.game.inventory.items.find(e => e && e.id === def.magazine.id);
@@ -210,7 +212,7 @@ export class WeaponHandler {
 		if (!actualHold)
 			return false;
 
-		const def = battleSaddleWeapons[actualHold.type];
+		const def = battleSaddleWeapons[actualHold];
 		if (!def)
 			return false;
 
@@ -223,8 +225,8 @@ export class WeaponHandler {
 	correctShootingType() {
 		const gun = this.mouthGun || this.battleSaddleGun;
 		if (!gun) {
-			this.selectedShootType = ShootType.None
-		} else if(this.selectedShootType === ShootType.None) {
+			this.selectedShootType = ShootType.None;
+		} else if (this.selectedShootType === ShootType.None) {
 			if (this.mouthGun) {
 				this.selectedShootType = ShootType.Mouth;
 			} else if (this.battleSaddleGun) {
@@ -234,10 +236,10 @@ export class WeaponHandler {
 	}
 
 	get battleSaddleGun() {
-		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons[this.game.player.gun.type]
+		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons[this.game.player.gun];
 	}
 	get mouthGun() {
-		return !this.game.player || !this.game.player.hold ? undefined : holdWeapons[this.game.player.hold.type]
+		return !this.game.player || !this.game.player.hold ? undefined : holdWeapons[this.game.player.hold];
 	}
 	get selectedShootType(): ShootType {
 		if (this._selectedShootType === ShootType.Mouth && this.mouthGun) {
@@ -246,7 +248,7 @@ export class WeaponHandler {
 			return ShootType.BattleSaddle;
 		} else if (this.mouthGun) {
 			this._selectedShootType = ShootType.Mouth;
-		} else if(this.battleSaddleFiringMode) {
+		} else if (this.battleSaddleFiringMode) {
 			this._selectedShootType = ShootType.BattleSaddle;
 		} else {
 			this._selectedShootType = ShootType.None;
@@ -265,7 +267,7 @@ export class WeaponHandler {
 
 	private getFiringMode(mouth: boolean) {
 		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
-		const mode = mouth ? this._mouthFiringMode : this._battleSaddleFiringMode
+		const mode = mouth ? this._mouthFiringMode : this._battleSaddleFiringMode;
 		if (gun) {
 			if (hasFlag(gun.firingModes, mode)) {
 				return mode;
@@ -312,9 +314,9 @@ export class WeaponHandler {
 	get active() {
 		return this._active;
 	}
-	private removeLaserMuzzleFlashes(pony:Pony, isMouth: boolean, weaponDef: WeaponDescription) {
+	private removeLaserMuzzleFlashes(pony: Pony, isMouth: boolean, weaponDef: WeaponDescription) {
 		const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
-		while(true) {
+		while (true) {
 			for (const { type } of weaponDef.bullet.entity) {
 				const found = muzzleFlashes.find(e => e.entity.type === type);
 				if (!found) {
@@ -329,8 +331,8 @@ export class WeaponHandler {
 
 	private createGunCasingAnimation(weapon: WeaponDescription, flipped: boolean, isHeadTurned: boolean, pony: Pony, casing: Casing): Shoot {
 		flipped = isHeadTurned ? !flipped : flipped;
-		const bullet: Shoot = { 
-			pony, 
+		const bullet: Shoot = {
+			pony,
 			casing: {
 				entity: casing.entity,
 				trajectory: casing.trajectory,
@@ -411,7 +413,7 @@ export class WeaponHandler {
 	}
 	private createFlash(weapon: WeaponDescription, pony: Pony, isMouth: boolean, laser: number) {
 		if (laser) {
-			const entity =sample(weapon.bullet.entity)!;
+			const entity = sample(weapon.bullet.entity)!;
 			const bullet = entity(weapon.barrel.x, weapon.barrel.y);
 			bullet.pickableX = weapon.bullet.offset ? weapon.bullet.offset.x : 0;
 			bullet.pickableY = weapon.bullet.offset ? weapon.bullet.offset.y : 0;
@@ -422,7 +424,7 @@ export class WeaponHandler {
 			};
 			const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
 			muzzleFlashes.push(bulletEntity);
-			if(laser === FiringMode.Laser) {
+			if (laser === FiringMode.Laser) {
 				setTimeout(() => {
 					removeItem(muzzleFlashes, bulletEntity);
 				}, weapon.specifications.fireRate);
@@ -503,7 +505,7 @@ export class WeaponHandler {
 			return false;
 
 		if (this._active && value) {
-			return false
+			return false;
 		}
 
 		const magIndex = this.game.inventory.items.indexOf(magazine);
@@ -514,7 +516,7 @@ export class WeaponHandler {
 			return false;
 
 		if (this.game.socket && this.game.socket.isConnected) {
-			if(!value && (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch)) {
+			if (!value && (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch)) {
 				return true;
 			}
 

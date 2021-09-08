@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, PonyHold, EntityOrPonyOptions
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
@@ -42,7 +42,7 @@ import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
-import { handleItemDrop } from './inventoryServerUtils';
+import { handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
 import { getGunName } from '../common/gunsMap';
@@ -279,18 +279,18 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 	if (options.hold) {
 		const type = entities.getEntityTypeName(getHoldTypeFromOptions(options)!);
 		if (type) {
-			state.hold = { type };
-			if (options.hold.damage) {
-				state.hold.damage = options.hold.damage;
+			state.hold = type;
+			if (entity.holdData) {
+				state.holdData = entity.holdData;
 			}
 		}
 	}
 	if (options.gun) {
-		const type = getGunName(options.gun.type);
+		const type = getGunName(options.gun);
 		if (type) {
-			state.gun = { type };
-			if (options.gun.damage) {
-				state.gun.damage = options.gun.damage;
+			state.gun = type;
+			if (entity.gunData) {
+				state.gunData = entity.gunData;
 			}
 		}
 	}
@@ -917,26 +917,34 @@ export function expressionAction(client: IClient, action: Action) {
 
 // hold
 
-export function holdItem(entity: ServerEntity, entityType: number, damage?: number) {
+export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
 		const currentHold = entity.options.hold;
-		if (currentHold && currentHold.type === entityType && currentHold.damage === damage)
+		const holdData = (entity as Pony).holdData;
+		if (currentHold && currentHold === entityType && isEqualWeaponData(holdData, additionalData))
 			return;
-		const hold: PonyHold = {
-			type: entityType,
-		};
-		if (damage) {
-			hold.damage = damage;
-		}
+		const hold = entityType;
 
+		entity.holdData = additionalData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, additionalData);
+		}
 		updateEntityOptions(entity, { hold });
 	}
 }
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
-		updateEntityOptions(entity, { hold: { type: 0} });
-		delete entity.options.hold;
+
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, undefined);
+		}
+		if (entity.holdData) {
+			delete entity.holdData;
+		}
+
+		updateEntityOptions(entity, { hold: undefined });
+		delete entity.options!.hold;
 	}
 }
 
@@ -945,20 +953,25 @@ export function getHoldItemType(entity: ServerEntity) {
 }
 
 export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
-	return options && options.hold && options.hold.type;
+	return options && options.hold && options.hold;
 }
 
 // battle saddle "gun"
-export function holdGun(entity: ServerEntity, gunIndex: number, damage?: number) {
+export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
 		const currentBattleSaddle = entity.options.gun;
-		if (currentBattleSaddle && currentBattleSaddle.type === gunIndex && currentBattleSaddle.damage === damage)
+		const gunData = (entity as Pony).gunData;
+		if (currentBattleSaddle && currentBattleSaddle === gunIndex && isEqualWeaponData(gunData, additionalData))
 			return;
-		const gun: PonyHold = {
-			type: gunIndex,
-		};
-		if (damage) {
-			gun.damage = damage;
+		const gun = gunIndex;
+
+		console.log(additionalData);
+
+		if (additionalData) {
+			entity.gunData = additionalData;
+			if (entity.client) {
+				entity.client.actionParam(-1, Action.GunHoldUpdate, additionalData);
+			}
 		}
 
 		updateEntityOptions(entity, { gun });
@@ -966,8 +979,15 @@ export function holdGun(entity: ServerEntity, gunIndex: number, damage?: number)
 }
 
 export function unholdGun(entity: ServerEntity) {
+	if (entity.gunData) {
+		delete entity.gunData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.GunHoldUpdate, undefined);
+		}
+	}
+
 	if (entity.options && entity.options.gun) {
-		updateEntityOptions(entity, { gun: { type: 0 } });
+		updateEntityOptions(entity, { gun: 0 });
 		delete entity.options.gun;
 	}
 }
@@ -977,7 +997,7 @@ export function getGunItemType(entity: ServerEntity) {
 }
 
 export function getGunTypeFromOptions(options?: EntityOrPonyOptions) {
-	return options && options.gun && options.gun.type;
+	return options && options.gun && options.gun;
 }
 
 
@@ -1629,12 +1649,13 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 				return;
 			const hold = getHoldItemType(client.pony);
 			if (hold) {
+				const data = client.pony.holdData;
 				const inv = holdableMap.get(hold);
 				if (inv) {
 					if (client.accountSettings.disableInvItemPickups || client.accountSettings.disableInvItemRendering) {
 						saySystem(client, 'You need to enabled item drops to execute this action');
 					} else {
-						const result = handleItemDrop(client, inv(1), world);
+						const result = handleItemDrop(client, inv(1), world, 1, data);
 						if (result) {
 							unholdItem(client.pony);
 						}
@@ -1988,3 +2009,4 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 		},
 	};
 }
+
