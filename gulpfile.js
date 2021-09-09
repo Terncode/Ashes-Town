@@ -26,6 +26,13 @@ const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.len
 
 let development = true;
 
+function splitName(string) {
+	const dotIndex = string.lastIndexOf('.');
+	const fileName = dotIndex === -1 ? string : string.slice(0, dotIndex)
+	const fileExtension = dotIndex === -1 ? undefined : string.slice(dotIndex + 1, string.length);
+	return { fileName, fileExtension };
+}
+
 function swallowError(e) {
 	console.log(e.message);
 	this.emit('end');
@@ -238,6 +245,85 @@ const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'),
 			}
 		}));
 
+const sounds = async (cb) => {
+	const fs = require('fs');
+	const audioSprite = require('audiosprite');
+	const audioPath = path.join('assets-source', 'sounds'); 
+	const output = path.join('assets', 'sounds');
+
+	if (!fs.existsSync(output)) {
+		fs.mkdirSync(output);
+	}
+	const files = fs.readdirSync(audioPath);
+
+	for (let i = 0; i < files.length; i++) {
+		const { fileName, fileExtension } = splitName(files[i]);
+		const camelCase = _.camelCase(fileName);
+		if (fileName !== camelCase) {
+			const newName = `${camelCase}.${fileExtension}`;
+			const oldPath = path.join(audioPath, `${fileName}.${fileExtension}`);
+			const newPath = path.join(audioPath, newName);
+			fs.renameSync(oldPath, newPath);
+			files[i] = newName;
+		}
+	}
+	const readFiles = files.map(a => path.join(audioPath, a));
+	const opts = {output: path.join(output, 'sprites'), format: 'howler'};
+
+	const genAudioSprite = () => {
+		return new Promise((resolve, reject) => {
+			audioSprite(readFiles, opts, (err, obj) => {
+			  if (err) return reject(err);
+			 	return resolve(obj)
+			});
+		});
+	}
+
+	genAudioSprite()
+		.then(writeAudioFiles)
+		.then(cb)
+		.catch(err => {
+			console.error(err);
+			cb();
+		})
+}
+
+function writeAudioFiles(soundsJson) {
+	const fs = require('fs');
+	const musicPath = path.join('assets', 'music'); 
+	const files = fs.readdirSync(musicPath);
+	const filesMap = files.map(f => splitName(f).fileName);
+	const musics = filesMap.filter((i, j) => filesMap.indexOf(i) != j)
+	const genPath = path.join('src', 'ts', 'generated', 'audioFiles.ts');
+	const keys = Object.keys(soundsJson.sprite); 
+	const mapping = keys.map(e => `		${e}: SpriteAudio;`); 
+	const musicInterface = musics.map(e => `		${_.camelCase(e)}: string;`);
+	soundsJson.music = {};
+	for (const music of musics) {
+		soundsJson.music[_.camelCase(music)] = music;
+	}
+	delete soundsJson.urls;
+
+	soundsJson.sounds = 'sprites';
+
+	const interface = [
+ 	`export type SpriteAudio = [number, number];`,
+ 	``,
+ 	`export interface AudioFile {`,
+ 	`	sprite: {`,
+ 	...mapping,
+ 	`	};`,
+ 	`	music: {`,
+	...musicInterface, 
+	`	};`,
+	`  sounds: string;`,
+ 	`}`,
+ 	].join('\n');
+
+	 const code = lintCode(`${interface}\nexport const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`);
+	fs.writeFileSync(genPath, code);
+}
+
 const serverDev = cb => {
 	if (!argv.noserver) {
 		const serverPath = path.join('src', 'scripts', 'server', 'server.js');
@@ -344,12 +430,13 @@ const tsTools = gulp.series(warnAboutTscBeingDumb, npmScript('ts-tools'));
 const spritesTask = argv.sprites ? sprites : empty;
 const buildSprites = gulp.series(tsTools, sprites);
 
-const build = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
+const audio = gulp.series(music, sounds);
+const build = gulp.series(clean, /*audio,*/ setProd, common, ts, webpackProd, sw, size);
 const admin = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
 const dev = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
 module.exports = {
-	music,
+	audio,
 	admin,
 	build,
 	dev,
