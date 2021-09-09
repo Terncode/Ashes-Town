@@ -366,7 +366,7 @@ if (args.login) {
 			if (DEVELOPMENT && requestedWith) {
 				console.log(`\n${requestedWith}\n`);
 			}
-			if (!userAgent || /^[0-9]+connection$/.test(userAgent) || (requestedWith && includes(unofficialApps, requestedWith))) {
+			if (!userAgent || /^[0-9]+connection$/.test(userAgent) || userAgent === 'random' || (requestedWith && includes(unofficialApps, requestedWith))) {
 				res.send(unofficialApp);
 				return;
 			}
