@@ -250,26 +250,41 @@ const sounds = async (cb) => {
 	const audioSprite = require('audiosprite');
 	const audioPath = path.join('assets-source', 'sounds'); 
 	const output = path.join('assets', 'sounds');
+	const temp = path.join('assets', 'sounds-temp');
+	if (!fs.existsSync(temp)) {
+		fs.mkdirSync(temp);
+	}
 
+	const audioDump = (pathString) => {
+		const files = fs.readdirSync(pathString);
+		for (let i = 0; i < files.length; i++) {
+			const lookingPath = path.join(pathString, files[i]);
+			const stats = fs.lstatSync(lookingPath);
+			if (stats.isDirectory()) {
+				audioDump(lookingPath)
+			} else if (stats.isFile()) {
+				const rawFileName = lookingPath.replace(/assets-source[\/\\]sounds[\/\\]/, '');
+				
+				const { fileName, fileExtension } = splitName(rawFileName);
+				const camelCasedName = fileName.split(/[\/\\]/g).map(s => _.camelCase(s)).join('_');
+				const actualFileName = `${camelCasedName}.${fileExtension}`;
+				const newFilePath = path.join(temp, actualFileName);
+				fs.copyFileSync(lookingPath, newFilePath);
+			} else {
+				console.error(`Unknown file type "${lookingPath}""`)
+			}
+		 }
+	}
+	
 	if (!fs.existsSync(output)) {
 		fs.mkdirSync(output);
 	}
-	const files = fs.readdirSync(audioPath);
 
-	for (let i = 0; i < files.length; i++) {
-		const { fileName, fileExtension } = splitName(files[i]);
-		const camelCase = _.camelCase(fileName);
-		if (fileName !== camelCase) {
-			const newName = `${camelCase}.${fileExtension}`;
-			const oldPath = path.join(audioPath, `${fileName}.${fileExtension}`);
-			const newPath = path.join(audioPath, newName);
-			fs.renameSync(oldPath, newPath);
-			files[i] = newName;
-		}
-	}
-	const readFiles = files.map(a => path.join(audioPath, a));
+	audioDump(audioPath);
+
 	const opts = {output: path.join(output, 'sprites'), format: 'howler'};
-
+	const readFiles = fs.readdirSync(temp).map(a => path.join(temp, a));
+	console.log(`Building ${readFiles.length} audio sprites`);
 	const genAudioSprite = () => {
 		return new Promise((resolve, reject) => {
 			audioSprite(readFiles, opts, (err, obj) => {
@@ -280,8 +295,16 @@ const sounds = async (cb) => {
 	}
 
 	genAudioSprite()
+		.then(data => {
+			del(temp);
+			return data;
+		})
 		.then(writeAudioFiles)
-		.then(cb)
+		.then(data => {
+			console.log(`Built ${Object.keys(data.sprite).length} audio sprites`);
+			console.log(`Referenced ${Object.keys(data.music).length} music files`);
+			cb()
+		})
 		.catch(err => {
 			console.error(err);
 			cb();
@@ -296,8 +319,8 @@ function writeAudioFiles(soundsJson) {
 	const musics = filesMap.filter((i, j) => filesMap.indexOf(i) != j)
 	const genPath = path.join('src', 'ts', 'generated', 'audioFiles.ts');
 	const keys = Object.keys(soundsJson.sprite); 
-	const mapping = keys.map(e => `		${e}: SpriteAudio;`); 
-	const musicInterface = musics.map(e => `		${_.camelCase(e)}: string;`);
+	const mapping = keys.map(e => `		'${e}': SpriteAudio;`); 
+	const musicInterface = musics.map(e => `		'${_.camelCase(e)}': string;`);
 	soundsJson.music = {};
 	for (const music of musics) {
 		soundsJson.music[_.camelCase(music)] = music;
@@ -322,6 +345,7 @@ function writeAudioFiles(soundsJson) {
 
 	 const code = lintCode(`${interface}\nexport const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`);
 	fs.writeFileSync(genPath, code);
+	return soundsJson;
 }
 
 const serverDev = cb => {
