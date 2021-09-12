@@ -3,7 +3,7 @@ import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from '../common/entityUtils';
-import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription } from '../common/interfaces';
+import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription, AudioPoint } from '../common/interfaces';
 import { point, removeItem, last, clamp, hasFlag } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
@@ -67,6 +67,20 @@ export class WeaponHandler {
 
 		if (isMouth) {
 			pony.ponyState.headX = clamp(pony.ponyState.headX + (weapon.specifications.force), 0, 3);
+		}
+
+		if (weapon.sounds && weapon.sounds.fire) {
+			const fireSound = sample(weapon.sounds.fire)!;
+			if (this.game.player === pony) {
+				this.game.audioEngine.playStatic(fireSound);
+			} else {
+				const pos: AudioPoint = {
+					x: pony.x,
+					y: pony.y,
+					distance: 30,
+				};
+				this.game.audioEngine.playOnPos(fireSound, pos);
+			}
 		}
 
 		if (weapon.shootingGun) {
@@ -200,7 +214,7 @@ export class WeaponHandler {
 		if (!def)
 			return false;
 
-		return this.sendShoot(true, this.mouthFiringMode, pressedDown);
+		return this.sendShoot(true, def, this.mouthFiringMode, pressedDown);
 	}
 	async shootBattleSaddle(pressedDown: boolean): Promise<boolean> {
 		const player = this.game.player;
@@ -215,7 +229,7 @@ export class WeaponHandler {
 		if (!def)
 			return false;
 
-		return this.sendShoot(false, this.battleSaddleFiringMode, pressedDown);
+		return this.sendShoot(false, def, this.battleSaddleFiringMode, pressedDown);
 	}
 	correctShootingType() {
 		const gun = this.mouthGun || this.battleSaddleGun;
@@ -318,6 +332,11 @@ export class WeaponHandler {
 			return false;
 
 		if (gunDesc) {
+			if (gunDesc.sounds && gunDesc.sounds.reload) {
+				const reloadSound = sample(gunDesc.sounds.reload)!;
+				this.game.audioEngine.playStatic(reloadSound);
+			}
+
 			const inv = this.game.inventory.items.find(i => i && i.id === gunDesc!.magazine.id);
 			if (inv) {
 				if (this.game.socket && this.game.socket.isConnected) {
@@ -365,10 +384,19 @@ export class WeaponHandler {
 			if (hasFlag(gun.firingModes, firingMode)) {
 				if (mouth) {
 					if (player.holdData) {
+						if (player.holdData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
+							const modeSwitchSound = sample(gun.sounds.modeSwitch)!;
+							this.game.audioEngine.playStatic(modeSwitchSound);
+						}
+
 						player.holdData.mode = firingMode;
 					}
 				} else {
 					if (player.gunData) {
+						if (player.gunData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
+							const modeSwitchSound = sample(gun.sounds.modeSwitch)!;
+							this.game.audioEngine.playStatic(modeSwitchSound);
+						}
 						player.gunData.mode = firingMode;
 					}
 				}
@@ -585,7 +613,7 @@ export class WeaponHandler {
 			points.push(cor);
 		}
 	}
-	private async sendShoot(mouth: boolean, firingMode = FiringMode.Safe, value = false): Promise<boolean> {
+	private async sendShoot(mouth: boolean, weaponDef: WeaponDescription, firingMode = FiringMode.Safe, value = false): Promise<boolean> {
 		if (firingMode === FiringMode.Safe)
 			return false;
 
@@ -598,6 +626,11 @@ export class WeaponHandler {
 
 		const data = mouth ? this.game.player!.holdData : this.game.player!.gunData;
 		if (!data || !data.magazine) {
+			if (weaponDef.sounds && weaponDef.sounds.empty) {
+				const emptySound = sample(weaponDef.sounds.empty)!;
+				this.game.audioEngine.playStatic(emptySound);
+			}
+
 			return false;
 		}
 

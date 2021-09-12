@@ -2641,6 +2641,12 @@ export interface WeaponDescription {
 	};
 	firingModes: FiringMode;
 	specifications: WeaponSpeciation;
+	sounds?: {
+		fire?: Playable[],
+		reload?: Playable[],
+		modeSwitch?: Playable[],
+		empty?: Playable[],
+	};
 }
 
 interface WeaponSpeciation {

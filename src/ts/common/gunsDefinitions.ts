@@ -38,6 +38,10 @@ holdWeapons[entities.smg9mm.type] = {
 		fireRate: 200, // in ms how much can gun fire per each bullet
 		reloadTime: 1000, // reloading time
 		accuracy: 100, // how accrued the gun is in percent 100 meaning target is always going to be shot less than that there is a chance of not being hit;
+	},
+	sounds: {
+		fire: ['9MmSmg_wpn9Mm'],
+		reload: ['9MmSmg_wpn9MmReload'],
 	}
 };
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -91,6 +95,10 @@ holdWeapons[entities.pistol9mm.type] = {
 		fireRate: 200,
 		reloadTime: 1000,
 		accuracy: 100,
+	},
+	sounds: {
+		fire: ['pistol9Mm_wpn9MmFire2D'],
+		reload: ['pistol9Mm_wpn9MmReload'],
 	}
 };
 holdWeapons[entities.magnum44.type] = {
@@ -249,6 +257,11 @@ holdWeapons[entities.pistol10mm.type] = {
 		fireRate: 200,
 		reloadTime: 1000,
 		accuracy: 100,
+	},
+	sounds: {
+		fire: ['pistol10Mm_wpnPistol10MmFire2D'],
+		reload: ['pistol10Mm_wpnPistol10MmReload'],
+		empty: ['pistol10Mm_wpnPistol10MmFiredry']
 	}
 },
 //aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -268,6 +281,9 @@ holdWeapons[entities.plasmapistol.type] = {
 		fireRate: 200,
 		reloadTime: 1000,
 		accuracy: 100,
+	},
+	sounds: {
+		fire: ['plasmapistol_pistolplasmaFire3D']
 	}
 };
 
@@ -288,6 +304,10 @@ holdWeapons[entities.laserpistol.type] = {
 		fireRate: 250,
 		reloadTime: 1000,
 		accuracy: 100,
+	},
+	sounds: {
+		fire: ['laserRcw_wpnLaserrcwFire2D'],
+		reload: ['laserRcw_wpnLaserrcwReload']
 	}
 };
 
@@ -317,6 +337,9 @@ battleSaddleWeapons[1] = { // riflefal
 		fireRate: 50,
 		reloadTime: 1000,
 		accuracy: 100,
+	},
+	sounds: {
+		fire: ['rifleassaultcarbine_wpnAssaultcarbine']
 	}
 };
 
