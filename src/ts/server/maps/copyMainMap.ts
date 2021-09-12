@@ -1,9 +1,9 @@
 import * as fs from 'fs';
-import { sample, random } from 'lodash';
+import { sample, random, includes } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, AudioPoint } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -21,11 +21,11 @@ import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation, knife } from '../../common/entities';
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys, getHoldItemType } from '../playerUtils';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag, point, pushUniq, removeItem } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND, tileHeight } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, updateEntity } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -40,6 +40,7 @@ import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
+import { audioFiles } from '../../generated/audioFiles';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -215,6 +216,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			exploding = true;
 			explodingTime = EXPLOSION_DURATION;
 			exploded = false;
+
 			addExplosionArea().trigger = (_, client) => {
 				killPlayer(client, LeaveReason.LandMine, true);
 				if (exploded)
@@ -2368,6 +2370,7 @@ add(entities.radio2(61, 18));
 
 add(entities.gunpone2(100, 100));
 add(entities.gunpone(105, 100));
+createAudioArea(world, map);
 
 add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
 
@@ -2384,4 +2387,100 @@ export function createTradeNpc(x: number, y: number, name: string, info: string,
 	const table = entities.tumba(x - 0.5, y);
 	const graffiti = entities.graffitiShop(x - 0.7, y);
 	return [graffiti, table, entity];
+}
+
+
+export function createAudioArea(world: World, map: ServerMap) {
+	const add = (e: ServerEntity) => world.addEntity(e, map);
+	const x = 156;
+	const y = 148;
+
+	const callPos = (degrees: number, radius: number) => {
+		const radians = degrees * (Math.PI / 180);
+		const x = Math.cos(radians) * radius;
+		const y = Math.sin(radians) * radius;
+		return point(x, y);
+	};
+
+	const rotateEntity = (entity: ServerEntity, x: number, y: number, rad: number, deg: number) => {
+		const result = callPos(rad, deg);
+		entity.x = x + result.x;
+		entity.y = y + result.y;
+	};
+	add(createSign(45, 18, 'Audio playground', (_, client) => teleportTo(client, x, y)));
+
+
+	const sign1 = add(createSign(x, y + 2, 'Play test sound', (_, client) => {
+		const randomAudio = sample(Object.keys(audioFiles.sprite))!;
+		saySystem(client, `Playing "${randomAudio}"` );
+		client.playAudio(randomAudio as any, 100);
+	}));
+	const sign2 = add(createSign(x, y - 2, 'Play sound from distance', (_, client) => {
+		const randomAudio = sample(Object.keys(audioFiles.sprite))!;
+		const right = !!random(0, 1);
+		const up = !!random(0, 1);
+		const ranX = random(30, 60);
+		const ranY = random(30, 60);
+
+		const x = Math.round(right ? client.pony.x + ranX : client.pony.x - ranX);
+		const y = Math.round(up ? client.pony.y + ranY : client.pony.y - ranY);
+		saySystem(client, `Playing "${randomAudio}" ${right ? 'right' : 'left'}-${up ? 'up' : 'down' }` );
+		const audioPoint: AudioPoint = {x, y, distance: 100 };
+
+		client.playAudio(randomAudio as any, 100, undefined, audioPoint);
+	}));
+
+	const clients: IClient[] = [];
+	const sign3 = add(createSign(x, y, 'Hear the moving rock', (_, client) => {
+		if (includes(clients, client)) {
+			removeItem(clients, client);
+			saySystem(client, 'Don\'t worry not everyone can handle rock sounds.');
+		} else {
+			pushUniq(clients, client);
+			saySystem(client, 'Rock hearing ability has been added');
+		}
+	}));
+	const sign4 = add(createSign(x, y, 'Play all the sounds. [CAUTION]', (_, client) => {
+		const sounds = Object.keys(audioFiles.sprite);
+		for (const sound of sounds) {
+			client.playAudio(sound as any, 100);
+		}
+
+	}));
+	const entity = add(entities.rock1(x, y));
+	add(entities.rock1(x, y));
+	setEntityName(entity, 'Server controlled sound entity');
+
+	setInterval(() => {
+		for (const client of entity.region!.clients) {
+			if (includes(clients, client)) {
+				client.playAudio('explode7', 100, entity.id);
+			}
+		}
+		for (const client of clients) {
+			if (!includes(entity.region!.clients, client)) {
+				removeItem(clients, client);
+			}
+		}
+	}, audioFiles.sprite.explode7[1]);
+
+
+	let i = 0;
+	let j = 0;
+	entity.serverUpdate = () => {
+		i = (i + 5) % 360;
+		j = (j + 1) % 360;
+
+		rotateEntity(entity, x, y, i, 9);
+		rotateEntity(sign1, x, y, (j ) % 360, 2);
+		rotateEntity(sign2, x, y, (j + 90) % 360, 2);
+		rotateEntity(sign3, x, y, (j + 180) % 360, 2);
+		rotateEntity(sign4, x, y, (j + 270) % 360, 2);
+
+		updateEntity(entity, false);
+		updateEntity(sign1, false);
+		updateEntity(sign2, false);
+		updateEntity(sign3, false);
+		updateEntity(sign4, false);
+	};
 }
