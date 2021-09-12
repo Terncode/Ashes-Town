@@ -2469,7 +2469,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 	let j = 0;
 	entity.serverUpdate = () => {
 		i = (i + 5) % 360;
-		j = (j + 1) % 360;
+		j = (j - 1) % 360;
 
 		rotateEntity(entity, x, y, i, 9);
 		rotateEntity(sign1, x, y, (j ) % 360, 2);
