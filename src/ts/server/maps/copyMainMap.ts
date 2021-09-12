@@ -2434,7 +2434,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 	const sign3 = add(createSign(x, y, 'Hear the moving rock', (_, client) => {
 		if (includes(clients, client)) {
 			removeItem(clients, client);
-			saySystem(client, 'Don\'t worry not everyone can handle rock sounds.');
+			saySystem(client, 'Don\'t worry not everyone can handle rock sounds');
 		} else {
 			pushUniq(clients, client);
 			saySystem(client, 'Rock hearing ability has been added');
