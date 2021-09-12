@@ -687,7 +687,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 
 		if (entity.type === PONY_TYPE) {
 			const pony = entity as Pony;
-			updatePonyEntity(pony, delta, gameTime, safe);
+			updatePonyEntity(pony, delta, gameTime, safe, game);
 
 			const wasSwimming = pony.swimming;
 			if (!isPonyFlying(pony)) {

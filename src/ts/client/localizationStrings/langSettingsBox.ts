@@ -14,9 +14,9 @@ export const lPlaying = definedLocalization.define({
 	ru: 'Играет',
 });
 
-export const lMusicVolume = definedLocalization.define({
-	default: 'Music volume',
-	ru: 'Громкость музыки',
+export const lMasterVolume = definedLocalization.define({
+	default: 'Master volume',
+	// wru: 'Громкость ',
 });
 
 export const lAmbientVolume = definedLocalization.define({

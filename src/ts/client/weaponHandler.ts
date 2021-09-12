@@ -282,7 +282,7 @@ export class WeaponHandler {
 
 		const max = items.length ? items.reduce((a, b) => a + (b.damage || 0), 0) : 0;
 
-		const  maxHold= weapon.magazine.maxDurability!;
+		const maxHold = weapon.magazine.maxDurability!;
 		return { current: holdData.magazine || 0, max, maxHold };
 	}
 	get reloading() {
@@ -597,8 +597,9 @@ export class WeaponHandler {
 		}
 
 		const data = mouth ? this.game.player!.holdData : this.game.player!.gunData;
-		if (!data || !data.magazine)
+		if (!data || !data.magazine) {
 			return false;
+		}
 
 		if (!this.game.socket)
 			return false;

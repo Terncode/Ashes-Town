@@ -19,10 +19,11 @@ import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
+import { AudioEngine } from './Audio/audioEngine';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
-function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
+function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions, audioEngine: AudioEngine) {
 	const entities = map.entitiesDrawable;
 	const drawHidden = options.drawHidden;
 	let entitiesDrawn = 0;
@@ -30,6 +31,10 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
+		if (entity.sound) {
+			entity.sound(audioEngine, options.delta);
+		}
+
 		if (isBoundsVisible(camera, entity.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;
@@ -156,6 +161,7 @@ export function hasLightSprite(entity: Entity) {
 export function drawMap(
 	batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, player: Pony,
 	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[],
+	audioEngine: AudioEngine,
 ) {
 	TIMING && timeStart('forEachRegion');
 	batch.depth = 1.0;
@@ -173,7 +179,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(batch, player, map, camera, options);
+	const entitiesDrawn = drawEntities(batch, player, map, camera, options, audioEngine);
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 

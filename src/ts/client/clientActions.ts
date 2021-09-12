@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, Playable, AudioPoint
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -374,6 +374,19 @@ export class ClientActions implements SocketClient {
 				`  frame |     server     |     client     |    \n` +
 				`-----------------------------------------------\n` +
 				`${log}`);
+		}
+	}
+	@Method({ binary: [Bin.Str, Bin.U32, BinEntityId, Bin.Obj] })
+	playAudio(playable: Playable, volume: number, entityId?: number, audioPoint?: AudioPoint) {
+		if (entityId) {
+			const entity = this.game.map.entitiesById.get(entityId);
+			if (entity) {
+				this.game.audioEngine.playOnEntity(playable, entityId, volume);
+			}
+		} else if (audioPoint) {
+			this.game.audioEngine.playOnPos(playable, audioPoint, volume);
+		} else {
+			this.game.audioEngine.playStatic(playable, volume);
 		}
 	}
 }

@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
@@ -14,6 +14,8 @@ import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } fro
 import * as lang from '../../../client/localizationStrings/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localizationStrings/langApp';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { Tabset } from '../tabset/tabset';
 
 
 const _effectsFullySupported = effectsFullySupported;
@@ -41,6 +43,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly effectFullySupported = _effectsFullySupported;
 	readonly languages = languages;
 	language: Lang = this.languages[0];
+	@ViewChild('tabset', { static: false }) tabset!: Tabset;
 	@Output() close = new EventEmitter();
 	@Input() hideGraphicSettings = false;
 	account: AccountSettings = {};
@@ -53,6 +56,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		private settingsService: SettingsService,
 		private storage: StorageService,
 		private game: PonyTownGame,
+		public modalService: BsModalService
 	) {
 		if (game.webgl) {
 			if (game.webgl.failedFBO) {
@@ -129,6 +133,14 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.language = this.languages.find(l => l.short === this.account.language) || this.languages[0];
 		this.setupDefaults();
 		this.subscription = this.game.onLeft.subscribe(() => this.cancel());
+
+		const tab = this.modalService.config.initialState as string;
+		if (tab === 'audio') {
+			requestAnimationFrame(() => {
+				this.tabset.activeIndex = 5;
+			});
+		}
+
 	}
 	ngOnDestroy() {
 		this.finishChatlogRange();
@@ -245,6 +257,34 @@ export class SettingsModal implements OnInit, OnDestroy {
 			Object.assign(this.browser, browser);
 		}
 	}
+	private get volumeHandler() {
+		return this.game.audioEngine.volumeHandler;
+	}
+	set masterVolume(value: number) {
+		this.volumeHandler.setMasterVolume(value);
+	}
+	get masterVolume() {
+		return this.volumeHandler.getMasterVolume();
+	}
+	set musicVolume(value: number) {
+		this.volumeHandler.setMusicVolume(value);
+	}
+	get musicVolume() {
+		return this.volumeHandler.getMusicVolume();
+	}
+	set ambientVolume(value: number) {
+		this.volumeHandler.setAmbientVolume(value);
+	}
+	get ambientVolume() {
+		return this.volumeHandler.getAmbientVolume();
+	}
+	set spritesVolume(value: number) {
+		this.volumeHandler.setSpriteVolume(value);
+	}
+	get spritesVolume() {
+		return this.volumeHandler.getSpriteVolume();
+	}
+
 	langChange() {
 		this.account.language = this.language.short;
 		definedLocalization.setLang(this.language.short);

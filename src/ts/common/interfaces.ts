@@ -4,6 +4,8 @@ import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
 import { Language } from './localization';
 import { AnimatedRenderable } from './mixins';
+import { AudioFile } from '../generated/audioFiles';
+import { AudioEngine } from '../client/Audio/audioEngine';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -642,6 +644,9 @@ export interface EntityPart {
 	lightSpriteBounds?: Rect;
 	drawLightSprite?(batch: SpriteBatch, options: DrawOptions): void;
 
+	//sound
+	sound?(audioEngine: AudioEngine, delta: number): void;
+
 	// trigger
 	triggerBounds?: Rect;
 	triggerTall?: boolean;
@@ -904,8 +909,6 @@ export interface BrowserSettings {
 	chatlogTab?: string;
 	chatlogWidth?: number;
 	chatlogHeight?: number;
-	musicVolume?: number;
-	ambientVolume?: number;
 	disableGamepad?: boolean;
 	disableFKeys?: boolean;
 	showStats?: boolean;
@@ -921,6 +924,12 @@ export interface BrowserSettings {
 	disableHouseToolsShortcuts?: boolean;
 	vibrate?: boolean;
 	timestamp?: '24' | '12';
+	audio?: {
+		master: number;
+		music: number;
+		ambient: number;
+		environment: number;
+	};
 }
 
 export interface EntityTypeName {
@@ -2392,6 +2401,7 @@ export interface DrawOptions {
 	variant: Variant;
 	ghosting?: number;
 	renderItems: boolean;
+	delta: number;
 	error: (message: string) => void;
 }
 
@@ -2413,6 +2423,7 @@ export const defaultDrawOptions: DrawOptions = {
 	useDepthBuffer: true,
 	variant: Variant.Normal,
 	renderItems: true,
+	delta: 0,
 	error: () => { },
 };
 
@@ -2681,3 +2692,14 @@ export interface WeaponData {
 	mode: FiringMode; // firingMode
 	damage: number; // damage
 }
+
+export enum AudioType {
+	Static,
+	Position,
+	Entity
+}
+export interface AudioPoint extends Point {
+	distance: number;
+}
+
+export type Playable = keyof AudioFile['sprite'];

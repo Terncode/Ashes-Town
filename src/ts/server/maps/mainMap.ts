@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point, Playable } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -5102,6 +5102,13 @@ export function createMainMap(world: World): ServerMap {
 			setEntityAnimation(landmine, landmineAnimation.landgone);
 			respawning = true;
 			respawningTime = getRespawnTime();
+			if (BETA) {
+				const playable: Playable[] = ['explode7', 'explode8', 'explode9'];
+				for (const client of landmine.region!.clients) {
+					client.playAudio(sample(playable)!, 100);
+				}
+			}
+
 			if (!ash) {
 				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 				ashTime = PRESENCE_ASH;

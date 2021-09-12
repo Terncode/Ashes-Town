@@ -10,10 +10,9 @@ import { Dropdown } from '../directives/dropdown';
 import {
 	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faVolumeOff, faVolumeUp, faVolumeDown, faPlus, faMinus
 } from '../../../client/icons';
-import { SettingsService } from '../../services/settingsService';
-import { Audio } from '../../services/audio';
 import * as lang from '../../../client/localizationStrings/langSettingsBox';
 import { definedLocalization } from '../../../client/gameUtils';
+import { AudioEngine } from '../../../client/Audio/audioEngine';
 
 
 @Component({
@@ -30,6 +29,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 	readonly emptyIcon = emptyIcon;
 	readonly plusIcon = faPlus;
 	readonly minusIcon = faMinus;
+	audio: AudioEngine;
 	modalRef?: BsModalRef;
 	time?: string;
 	@ViewChild('dropdown', { static: true }) dropdown!: Dropdown;
@@ -40,31 +40,20 @@ export class SettingsBox implements OnInit, OnDestroy {
 	constructor(
 		private model: Model,
 		private modalService: BsModalService,
-		private settingsService: SettingsService,
 		private gameService: GameService,
 		private game: PonyTownGame,
-		private audio: Audio,
 		private zone: NgZone,
 	) {
+		this.audio = this.game.audioEngine;
 	}
 	get scale() {
 		return this.game.scale;
 	}
-	get musicVolume() {
-		return this.game.musicVolume;
+	get masterVolume() {
+		return this.audio.volumeHandler.getMasterVolume();
 	}
-	set musicVolume(value: number) {
-		this.settingsService.browser.musicVolume = value;
-		this.settingsService.saveBrowserSettings();
-		this.audio.musicPlayer.setVolume(value);
-	}
-	get ambientVolume() {
-		return this.game.ambientVolume;
-	}
-	set ambientVolume(value: number) {
-		this.settingsService.browser.ambientVolume = value;
-		this.settingsService.saveBrowserSettings();
-		this.audio.ambientPlayer.setVolume(value);
+	set masterVolume(value: number) {
+		this.audio.volumeHandler.setMasterVolume(value);
 	}
 	get server() {
 		return this.gameService.server && this.gameService.server.name || '';
@@ -73,16 +62,10 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.model.account && this.model.account.settings || {};
 	}
 	get musicTrack() {
-		return this.game.audio.musicPlayer.trackName;
-	}
-	get ambientTrack() {
-		return this.game.audio.ambientPlayer.trackName;
+		return this.game.audioEngine.soundMixer.musicPlayer.trackName;
 	}
 	get musicVolumeIcon() {
-		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
-	}
-	get ambientVolumeIcon() {
-		return this.ambientVolume === 0 ? faVolumeOff : (this.ambientVolume < 50 ? faVolumeDown : faVolumeUp);
+		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
 	}
 	get mod() {
 		return this.model.mod;
@@ -107,22 +90,19 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.subscription && this.subscription.unsubscribe();
 	}
 	toggleMusicVolume() {
-		this.musicVolume = this.musicVolume === 0 ? 50 : 0;
-	}
-	toggleAmbientVolume() {
-		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
+		this.masterVolume = this.masterVolume === 0 ? 50 : 0;
 	}
 	musicVolumeStarted() {
-		this.game.audio.musicPlayer.forcePlay();
+		this.game.audioEngine.soundMixer.musicPlayer.forcePlay();
 	}
 	ambientVolumeStarted() {
-		this.game.audio.ambientPlayer.forcePlay();
+		this.game.audioEngine.soundMixer.ambientPlayer.forcePlay();
 	}
 	nextMusicTrack() {
-		this.game.audio.musicPlayer.playRandomTrack();
+		this.game.audioEngine.soundMixer.musicPlayer.playRandomTrack();
 	}
 	nextAmbientTrack() {
-		this.game.audio.ambientPlayer.playRandomTrack();
+		this.game.audioEngine.soundMixer.ambientPlayer.playRandomTrack();
 	}
 	leave() {
 		if (this.game.frozen)
@@ -142,11 +122,11 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.game.send(server => server.action(Action.UnhideAllHiddenPlayers));
 		this.dropdown.close();
 	}
-	openModal(template: TemplateRef<any>) {
-		this.modalRef = this.modalService.show(template, { ignoreBackdropClick: true });
+	openModal(template: TemplateRef<any>, tab?: string) {
+		this.modalRef = this.modalService.show(template, { ignoreBackdropClick: true, initialState: tab });
 	}
-	openSettings() {
-		this.openModal(this.settingsModal);
+	openSettings(tab: string) {
+		this.openModal(this.settingsModal, tab);
 		this.dropdown.close();
 	}
 	openActions() {

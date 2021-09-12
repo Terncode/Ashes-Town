@@ -484,7 +484,7 @@ export function flagsToState(state: EntityState, movingSpeed: number, isSwimming
 	}
 }
 
-export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean) {
+export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean, game: PonyTownGame) {
 	// update state
 	const state = pony.ponyState;
 	const walking = Math.abs(pony.vx) > Math.abs(pony.vy) ? pony.vx : pony.vy ;
@@ -621,6 +621,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	updateTemp(pony, delta);
 	updateHeadX(pony.ponyState, delta);
 	updateFlashes(pony.ponyState, delta, gameTime);
+	game.audioEngine.entityNoise.soudify(pony);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -675,6 +676,10 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	const newHealth = entity.health || MAX_HEALTH;
 	const oldHealth = healthBar.health || MAX_HEALTH;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	// if (oldHealth > newHealth) {
+	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
+	// }
+
 	healthBar.time = 0;
 	healthBar.health = entity.health;
 	entity.healthBar = healthBar as HealthBar;

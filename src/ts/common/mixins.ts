@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Season, Variant, Holiday
+	Season, Variant, Holiday, Playable
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -1054,6 +1054,51 @@ export function mixDrawSpider(
 			}
 		};
 	};
+}
+
+export function mixSound(sounds: (number | Playable | (() => number | Playable))[], volume = 100): MixinEntity {
+	if (SERVER || TESTS) {
+		return () => {};
+	} else {
+		return base => {
+			let index = 0;
+			let playing = 0;
+			let wait = 0;
+
+			base.sound = function(audioEngine, delta) {
+				if (wait) {
+					wait = clamp(wait - delta, 0, Number.MAX_SAFE_INTEGER);
+					return;
+				}
+
+				const isPlaying = audioEngine.spritePlayer.isPlaying(playing);
+				if (!isPlaying) {
+					index = (++index) % sounds.length;
+					const v = sounds[index];
+					switch (typeof v) {
+						case 'string':
+							playing = audioEngine.spritePlayer.playOnEntity(v, base.id, volume) as number;
+							break;
+						case 'number':
+							wait = v;
+							playing = 0;
+							break;
+						case 'function':
+							const result = v();
+							if (typeof result === 'string') {
+								playing = audioEngine.spritePlayer.playOnEntity(result, base.id, volume) as number;
+							} else {
+								wait = result;
+							}
+
+							playing = 0;
+							break;
+					}
+				}
+			};
+		};
+	}
+
 }
 
 export function modifyCollidersToNoneFlyable(): MixinEntity {
