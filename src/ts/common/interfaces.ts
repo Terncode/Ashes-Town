@@ -2535,6 +2535,7 @@ export interface DebugFlags {
 	interact?: boolean;
 	trigger?: boolean;
 	showGraph?: boolean;
+	showPlayableAudios?: boolean;
 }
 
 export const enum UpdateFlags {

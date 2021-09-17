@@ -48,7 +48,7 @@ import { createDefaultButtonActions, useAction, deserializeActions, clearItemCac
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, updateRangeIndicator, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph } from './draw';
+import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDebugAudios } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact,
@@ -848,7 +848,12 @@ export class PonyTownGame implements Game {
 
 				this.input.onPressed(Key.F8, () => toggleWalls());
 				this.input.onPressed(Key.KEY_N, () => {
-					this.debug.showGraph = !this.debug.showGraph;
+					if (this.input.isPressed(Key.SHIFT)) {
+						this.debug.showPlayableAudios = !this.debug.showPlayableAudios;
+					} else {
+						this.debug.showGraph = !this.debug.showGraph;
+					}
+
 				});
 
 				this.input.onPressed(Key.F9, () => {
@@ -1760,9 +1765,10 @@ export class PonyTownGame implements Game {
 		const showHelp = BETA && this.input.isPressed(Key.F1);
 		const showPalette = DEVELOPMENT && this.debug.showPalette;
 		const showGraph = DEVELOPMENT && this.debug.showGraph;
+		const showPlayableAudios = DEVELOPMENT && this.debug.showPlayableAudios;
 		const showAdditionalStats = false;
 
-		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph) {
+		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph || showPlayableAudios) {
 			// 1 to 1 pixel scale drawing
 			TIMING && timeStart('showFps');
 			const scale = 2;
@@ -1811,7 +1817,13 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT && this.debug.showGraph) {
 				drawDebugGraph(this);
+			} else if (DEVELOPMENT && this.debug.showPlayableAudios) {
+				drawDebugAudios(this);
 			}
+
+			// if (DEVELOPMENT && this.debug.showPlayableAudios) {
+			// 	drawDebugAudios(this);
+			// }
 
 			if (DEVELOPMENT && showPalette) {
 				const paletteTexture = this.paletteManager.texture!;

@@ -1,7 +1,7 @@
 import { AudioPoint, Playable } from '../../common/interfaces';
 import { PonyTownGame } from '../game';
 import { EntityNoise } from './entityNoise';
-import { SoundMixer } from './soundMixer';
+import { SoundMixer } from './soundMixer'; 
 import { SpritePlayer } from './spritePlayer';
 import { VolumeHandler } from './volumeHandler';
 

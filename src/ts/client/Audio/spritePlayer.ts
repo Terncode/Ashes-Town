@@ -9,7 +9,12 @@ import { debounce } from 'lodash';
 
 interface Audio {
 	audioId: number;
-	volume: number; // 100
+	volume: number;
+
+	debug?: {
+		name: string;
+		additionalInfo?: string;
+	};
 }
 
 interface StaticAudioLocation extends Audio {
@@ -71,9 +76,9 @@ export class SpritePlayer {
 		const audio: StaticAudioLocation = {
 			audioId: id,
 			type: AudioType.Static,
-			volume: volume / 1,
+			volume: volume / 100,
 		};
-
+		this.debugWrite(audio, soundFile);
 		this.playing.push(audio);
 		return true;
 	}
@@ -92,6 +97,7 @@ export class SpritePlayer {
 			entityId: entityId,
 			volume: volume / 100,
 		};
+		this.debugWrite(audio, soundFile);
 		this.updateEntityTrack(audio);
 		this.playing.push(audio);
 		this.entityAudio.push(audio);
@@ -108,6 +114,7 @@ export class SpritePlayer {
 			audioPoint,
 			volume: volume / 100,
 		};
+		this.debugWrite(audio, soundFile);
 		this.playing.push(audio);
 		this.posAudio.push(audio);
 		return id;
@@ -164,6 +171,7 @@ export class SpritePlayer {
 
 		const { x, y, z } = this.getXZY(player, entity, audio.volume);
 		//this.howl.volume(1 - Math.abs(z), audio.audioId);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
 		this.howl.pos(x, y, z, audio.audioId);
 	}
 	private updatePositionalAudio(audio: PositionAudioLocation) {
@@ -173,6 +181,7 @@ export class SpritePlayer {
 
 		const { x, y, z } = this.getXZY(player, audio.audioPoint, audio.volume, audio.audioPoint.distance);
 		this.howl.volume(1 - Math.abs(z), audio.audioId);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
 		this.howl.pos(x, y, z, audio.audioId);
 	}
 	stopAll() {
@@ -191,9 +200,22 @@ export class SpritePlayer {
 	}
 	// lag killer
 	private updateAllSounds = debounce(() => {
+		this.updateVolumesOnAllPlayables();
+	}, 500);
+
+	private updateVolumesOnAllPlayables() {
 		const currentVolume = this.howl.volume();
 		for (const track of this.playing) {
 			this.howl.volume(track.audioId, track.volume * currentVolume);
 		}
-	}, 500);
+	}
+	private debugWrite(audio: Audio, fileNameOrInfo: string) {
+		if (audio.debug) {
+			audio.debug.additionalInfo = fileNameOrInfo;
+		} else {
+			audio.debug = {
+				name: fileNameOrInfo,
+			};
+		}
+	}
 }
