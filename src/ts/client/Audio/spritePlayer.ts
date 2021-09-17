@@ -38,7 +38,7 @@ export class SpritePlayer {
 	private _volume = 0.25;
 
 	private howl = new Howl({
-		src: [getUrl(`sounds/sprites.mp3`)],
+		src: [getUrl(`sounds/sprites.ogg`), getUrl(`sounds/sprites.m4a`), getUrl(`sounds/sprites.mp3`), getUrl(`sounds/sprites.ac3`)],
 		sprite: audioFiles.sprite,
 		volume: this._volume,
 	});
