@@ -1361,23 +1361,8 @@ export class PonyTownGame implements Game {
 		this.updateTileSets();
 		this.forceClear();
 
-
-		/*
-		NOTE:
-			Unable to load track error won't appear in development and in production it will break the map.
-			This error capturing will raise error alert message to player with developer role...
-
-			TODO: find a way to validate tracks?
-		*/
-		try {
-			this.audioEngine.soundMixer.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
-			this.audioEngine.soundMixer.playOrSwitchToRandomTrackAll();
-		} catch (error) {
-			if (this.model.account && this.model.account.roles && this.model.account.roles.includes('dev')) {
-				console.error(error);
-				alert('Unable to load one of the audio files!');
-			}
-		}
+		this.audioEngine.soundMixer.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
+		this.audioEngine.soundMixer.playOrSwitchToRandomTrackAll();
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.map.type);
