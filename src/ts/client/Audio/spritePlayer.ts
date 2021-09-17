@@ -56,8 +56,7 @@ export class SpritePlayer {
 			}
 
 		}
-		console.error('Browser does not support');
-		this._fallbackMessage;
+		console.error(`This browser does not support any of "${checkFormats.join(', ')}" audio formats`);
 	}
 	private init(format: string) {
 		fetchProgress(getUrl(`sounds/audio-sprites.${format}`), (status: any, data: any, fallback: any) => {
