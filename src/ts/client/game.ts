@@ -324,6 +324,15 @@ export class PonyTownGame implements Game {
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
+		const loadAudio = () => this.audioEngine.spritePlayer.init();
+		if (model.account) {
+			loadAudio();
+		} else {
+			const sub = model.accountChanged.subscribe(() => {
+				loadAudio();
+				sub.unsubscribe();
+			});
+		}
 		this.mapEditing = new MapEditing(this, storage);
 		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
 		if (settings.browser.lowGraphicsMode !== undefined) {

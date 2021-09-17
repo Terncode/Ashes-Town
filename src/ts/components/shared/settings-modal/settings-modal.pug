@@ -197,7 +197,7 @@
 						[(checked)]="browser.vibrate"
 						[help]="getLang(lang.lVibrateHelp)")
 						| {{getLang(lang.lVibrate)}}
-		tab(title="Audio" [icon]="controlsIcon" )
+		tab(title="Audio" [icon]="volumeIcon" )
 			div(*tabContent)
 				.form-group
 					label#master-volume-label Master volume
@@ -227,6 +227,8 @@
 							slider-bar.mr-2(
 								[(value)]="spritesVolume" style="width: 250px" [min]="0" [max]="100" [step]="1" labelledBy="entities-volume-label")
 							span {{spritesVolume}}%
+						small.form-text.text-muted.mt-0
+							| {{ambientLoadingMessage}}
 
 		
 

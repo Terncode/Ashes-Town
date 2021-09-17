@@ -25,7 +25,7 @@
 		| Your browser is outdated and is not able to correctly run Ashes Town.
 		| Please install a different browser to be able to play the game.
 
-.form-group(*ngIf="audioLoadingStatus !== 'Loaded'")
+.form-group(*ngIf="audioLoadingStatus !== 'Loaded' && audioLoadingStatus !== 'None'")
 	.alert.alert-warning(role="alert")
 		span(*ngIf="audioLoadingStatus === 'Failed'")
 			| Audio files have failed to load. You won't hear any audio this session.

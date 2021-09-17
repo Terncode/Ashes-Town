@@ -9,7 +9,7 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faVolumeDown } from '../../../client/icons';
 import { effectsFullySupported, isMobile, overrideEffectsFullySupportedVar } from '../../../client/data';
 import * as lang from '../../../client/localizationStrings/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -40,6 +40,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly graphicsIcon = faImage;
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
+	readonly volumeIcon = faVolumeDown;
 	readonly effectFullySupported = _effectsFullySupported;
 	readonly languages = languages;
 	language: Lang = this.languages[0];
@@ -283,6 +284,24 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	get spritesVolume() {
 		return this.volumeHandler.getSpriteVolume();
+	}
+	get ambientLoadingMessage() {
+		const sp = this.game.audioEngine.spritePlayer;
+		const status = sp.status;
+		switch (status) {
+			case 'None':
+				return 'Audio not loaded';
+			case 'Failed':
+				return sp.errorMessage!;
+			case 'Loading':
+				const loadingMsg = sp.loadingPercentage;
+				if (loadingMsg === -1) {
+					return sp.fallbackMessage;
+				} else {
+					return `Loading ${loadingMsg}%`;
+				}
+		}
+		return '';
 	}
 
 	langChange() {
