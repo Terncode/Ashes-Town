@@ -14,6 +14,7 @@ import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
+import { PonyTownGame } from '../../../client/game';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -50,6 +51,7 @@ export class PlayBox implements OnInit {
 		public model: Model,
 		private storage: StorageService,
 		private errorReporter: ErrorReporter,
+		private game: PonyTownGame,
 	) {
 	}
 	@Input()
@@ -124,7 +126,32 @@ export class PlayBox implements OnInit {
 	get warningAlert() {
 		return this.model.warningAlert;
 	}
-
+	get audioLoadingStatus() {
+		return this.game.audioEngine.spritePlayer.status;
+	}
+	get audioLoadingBarMessage() {
+		const sp = this.game.audioEngine.spritePlayer;
+		if (sp.loadingPercentage === -1) {
+			return sp.fallbackMessage;
+		} else {
+			return `${sp.loadingPercentage}%`;
+		}
+	}
+	get audioFallbackLoadingMessage() {
+		return this.game.audioEngine.spritePlayer.fallbackMessage;
+	}
+	get audioProgressBarStyle() {
+		const sp = this.game.audioEngine.spritePlayer;
+		if (sp.loadingPercentage === -1) {
+			return {
+				width: `0%`
+			};
+		} else {
+			return {
+				width: `${sp.loadingPercentage}%`
+			};
+		}
+	}
 	get canShowPlayButton() {
 		if (this.model.missingBirthdate) return false;
 		if (this.model.isUnder13) return false;

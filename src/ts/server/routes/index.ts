@@ -19,8 +19,9 @@ interface RevFile {
 }
 
 
-interface ScriptDescription {
-	src: string;
+interface LoadableDescription {
+	script?: string;
+	audio?: string;
 	contentLength: number;
 }
 
@@ -31,31 +32,41 @@ interface PageOptions {
 	assets?: string;
 	loader: string;
 	style: string;
-	script: ScriptDescription;
+	script: LoadableDescription;
 	scriptES: string;
 	token?: string;
 	noindex?: boolean;
 	socketOptions?: ClientOptions;
 	webpack?: boolean;
 	local?: boolean;
+	sounds?: LoadableDescription[];
 }
-
+function getDevAddress() {
+	const address = config.local.split(':')[0];
+	const port = config.port;
+	const webpackPort = '8091';
+	return { address, webpackPort, port };
+}
 
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
 		return fs.readdirSync(path.join(dir, sub))
-			.filter(file => /\.(js|css|png|gif)$/.test(file))
+			.filter(file => /\.(js|css|png|gif|ac3|m4a|mp3|ogg)$/.test(file))
 			.map(file => {
 				const revFile: RevFile =  {
-				name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
+				name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif|ac3|m4a|mp3|ogg)$/, '.$1'),
 				path: path.join(dir, sub, file),
 				url: `${urlBase}/${sub}/${file}`
 			};
-			if (/.js$/.test(file)) {
-				try {
-					revFile.contentLength = Buffer.byteLength(fs.readFileSync(path.join(dir, sub, file)));
-				} catch (error) {
-					console.error(error);
+			if (/.(js|ac3|m4a|mp3|ogg)$/.test(file)) {
+				if (DEVELOPMENT) {
+					revFile.contentLength = 0;
+				} else {
+					try {
+						revFile.contentLength = Buffer.byteLength(fs.readFileSync(path.join(dir, sub, file)));
+					} catch (error) {
+						console.error(error);
+					}
 				}
 			}
 			return revFile;
@@ -76,6 +87,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		...getFiles('assets', assetsPath, 'styles'),
 		...getFiles('assets', assetsPath, 'scripts'),
 		...getFiles('assets', assetsPath, 'images'),
+		...getFiles('assets', assetsPath, 'sounds'),
 		...getFiles('assets-admin', adminAssetsPath, 'styles'),
 		...getFiles('assets-admin', adminAssetsPath, 'scripts'),
 	].forEach(file => revServer.set(file.name, file));
@@ -98,6 +110,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	const getRevScriptURL = revUrlGetter('scripts');
+	const getRevSoundsURL = revUrlGetter('sounds');
 	const getRevContentLength = revContentLengthGetter();
 	const getRevStyleURL = revUrlGetter('styles');
 	const getRevImageURL = revUrlGetter('images');
@@ -118,17 +131,20 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	function renderPage(
-		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local }: PageOptions
+		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local, sounds }: PageOptions
 	) {
-		const scripts: ScriptDescription[] = [];
+		const scripts: LoadableDescription[] = [];
 		if (DEVELOPMENT) {
-			const address = config.local.split(':')[0];
-			const webpackPort = '8091';
+			const { webpackPort, address } = getDevAddress();
 			//loader = `http://${address}:${webpackPort}${loader}`;
-			scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
-			scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, contentLength: 0});
+			scripts.push({script: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
+			scripts.push({script: `http://${address}:${webpackPort}${script.script!.replace('/adm/', '/')}`, contentLength: 0});
 		} else {
 			scripts.push(script);
+		}
+
+		if (sounds) {
+			sounds.forEach(e => scripts.push(e));
 		}
 
 		return template({
@@ -165,12 +181,12 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	): RequestHandler {
 		const socketOptions = socket.options();
 		const style = `${assetsBase}/${getRevStyleURL('style-admin.css')}`;
-		const script: ScriptDescription = {
-			src: `${assetsBase}/${getRevScriptURL(scriptName)}`,
+		const script: LoadableDescription = {
+			script: `${assetsBase}/${getRevScriptURL(scriptName)}`,
 			contentLength: getRevContentLength(scriptName),
 		};
 		const loader = `${assetsBase}/${getRevScriptURL('bootloader.js')}`;
-		const scriptES = script.src;
+		const scriptES = script.script!;
 
 		return (req, res) => {
 			try {
@@ -188,19 +204,35 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean
 	) {
 		const style = `/${getRevStyleURL(styleName)}`;
-		const script = {
-			src: `/${getRevScriptURL(scriptName)}`,
+		const script: LoadableDescription = {
+			script: `/${getRevScriptURL(scriptName)}`,
 			contentLength: getRevContentLength(scriptName),
-		};
+		} ;
 		const scriptES = `/${getRevScriptURL(scriptESName)}`;
 		const loader = `/${getRevScriptURL('bootloader.js')}`;
 		const sprites1 = DEVELOPMENT ? `/assets/images/pony.png` : `/${getRevImageURL('pony.png')}`;
 		const sprites2 = DEVELOPMENT ? `/assets/images/pony2.png` : `/${getRevImageURL('pony2.png')}`;
+		const sounds = ['ogg', 'mp3', 'm4a', 'ac3']
+													.map(e => {
+														const key = `audio-sprites.${e}`;
+														if (DEVELOPMENT) {
+															const { port, address } = getDevAddress();
+															return {
+																audio:  `http://${address}:${port}/${getRevSoundsURL(key)}`,
+																contentLength: getRevContentLength(key),
+															};
+														} else {
+															return {
+																audio:  `/${getRevSoundsURL(key)}`,
+																contentLength: getRevContentLength(key),
+															};
+														}
+													}) as LoadableDescription[];
 
-		const page = renderPage({ isPublic, production, base, loader, style, script, scriptES, socketOptions, noindex, local });
+		const page = renderPage({ isPublic, production, base, loader, style, script, scriptES, socketOptions, noindex, local, sounds });
 
 		const preload = [
-			`<${script.src}>; rel=prefetch; as=script`,
+			`<${script.script}>; rel=prefetch; as=script`,
 			`<${loader}>; rel=preload; as=script`,
 			`<${style}>; rel=preload; as=style`,
 			`<${sprites1}>; rel=preload; as=fetch; crossorigin`,

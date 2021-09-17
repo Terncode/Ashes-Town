@@ -1,4 +1,5 @@
 import { AudioPoint, Playable } from '../../common/interfaces';
+import { attachDebugMethod } from '../../common/utils';
 import { PonyTownGame } from '../game';
 import { EntityNoise } from './entityNoise';
 import { SoundMixer } from './soundMixer'; 
@@ -15,6 +16,7 @@ export class AudioEngine {
 		this.spritePlayer = new SpritePlayer(game);
 		this.entityNoise = new EntityNoise(/*game, this.spritePlayer*/);
 		this.volumeHandler = new VolumeHandler(this, game.settings)
+		attachDebugMethod('audioEngine', this);
 	}
 	playStatic(soundFile: Playable, volume?: number) {
 		return this.spritePlayer.playStatic(soundFile, volume);

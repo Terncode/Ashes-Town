@@ -253,6 +253,9 @@ const sounds = async (cb) => {
 	const temp = path.join('assets', 'sounds-temp');
 	if (!fs.existsSync(temp)) {
 		fs.mkdirSync(temp);
+	} else {
+		await del(temp);
+		fs.mkdirSync(temp);
 	}
 
 	const audioDump = (pathString) => {
@@ -282,7 +285,7 @@ const sounds = async (cb) => {
 
 	audioDump(audioPath);
 
-	const opts = {output: path.join(output, 'sprites'), format: 'howler'};
+	const opts = {output: path.join(output, 'audio-sprites'), format: 'howler'};
 	const readFiles = fs.readdirSync(temp).map(a => path.join(temp, a));
 	console.log(`Building ${readFiles.length} audio sprites`);
 	const genAudioSprite = () => {

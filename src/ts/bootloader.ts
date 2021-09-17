@@ -1,5 +1,6 @@
 interface ScriptDescription {
-	src: string;
+	script?: string;
+	audio?: string;
 	contentLength: number;
 }
 
@@ -16,6 +17,7 @@ function loadScript(src: string) {
 }
 
 async function startReading(scripts: ScriptDescription[]) {
+	scripts = scripts.filter(s => s.script);
 	const loadingError = document.getElementById('loading-error') as HTMLDivElement;
 	const div = document.getElementById('loading-text') as HTMLDivElement;
 	const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
@@ -54,7 +56,14 @@ async function startReading(scripts: ScriptDescription[]) {
 			if (progressBar) {
 				progressBar.style.width = '100%';
 				div.textContent = `Loading 100% ${scriptsText}`;
-				await new Promise(resolve => requestAnimationFrame(resolve));
+				// Pollyfilling
+				let onFrame: (fn: (...args: any) => void) => void;
+				if (!('requestAnimationFrame' in window)) {
+					onFrame = (callback: any) => setTimeout(() => callback(performance.now()), 1000 / 60) as any;
+				} else {
+					onFrame = requestAnimationFrame;
+				}
+				await new Promise(resolve => onFrame(resolve));
 			}
 		} catch (error) {
 			console.error(error);
@@ -87,7 +96,7 @@ async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array>, arra
 
 async function readScript(script: ScriptDescription, progress: (percent: number, bytes: number, size: number) => void) {
 	const arrays: Uint8Array[] = [];
-	const response = await fetch(script.src, { cache: 'default' });
+	const response = await fetch(script.script!, { cache: 'default' });
 	if (!response.body) {
 		throw new Error('Missing body');
 	}
@@ -113,11 +122,15 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 }
 
 function load() {
-	const scriptsData = document.getElementById('bootloader-data');
+	const scriptsData = document.getElementById('loading-data');
 	if (!scriptsData) return console.error('Unable load!');
 	const scripts = JSON.parse(scriptsData.innerHTML) as ScriptDescription[];
 	if (typeof ReadableStream === 'undefined') {
-		scripts.forEach(s => loadScript(s.src));
+		scripts.forEach(s => {
+			if (s.script) {
+				loadScript(s.script);
+			}
+		});
 	} else {
 		startReading(scripts);
 	}

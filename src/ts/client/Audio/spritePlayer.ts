@@ -1,11 +1,12 @@
 import { removeItem } from 'ag-sockets/dist/utils';
 import { AudioPoint, AudioType, Playable, Point } from '../../common/interfaces';
-import { attachDebugMethod, clamp, distance } from '../../common/utils';
+import { clamp, distance } from '../../common/utils';
 import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { getUrl } from '../rev';
 import { Howl } from 'howler';
 import { debounce } from 'lodash';
+import { fetchProgress } from '../fetchProgress';
 
 interface Audio {
 	audioId: number;
@@ -31,20 +32,56 @@ interface EntityAudioLocation extends Audio {
 
 type AudioLocation = StaticAudioLocation | PositionAudioLocation | EntityAudioLocation;
 
+type HowlerStatus = 'Loading' | 'Failed' | 'Loaded';
+
 export class SpritePlayer {
 	private playing: AudioLocation[] = [];
 	private entityAudio: EntityAudioLocation[] = [];
 	private posAudio: PositionAudioLocation[] = [];
 	private _volume = 0.25;
 
-	private howl = new Howl({
-		src: [getUrl(`sounds/sprites.ogg`), getUrl(`sounds/sprites.m4a`), getUrl(`sounds/sprites.mp3`), getUrl(`sounds/sprites.ac3`)],
-		sprite: audioFiles.sprite,
-		volume: this._volume,
-	});
+	private howl?: Howl;
+
+	private _status: HowlerStatus = 'Loading';
+	private _percentage = 0;
+	private _fallbackMessage = 'Loading';
 
 	constructor(private game: PonyTownGame) {
-		attachDebugMethod('audioEngine', this);
+		// Load supported format
+		const checkFormats = ['ogg', 'm4a', 'mp3', 'ac3'];
+		for (const format of checkFormats) {
+			if (Howler.codecs(format)) {
+				this.init(format);
+				return;
+			}
+
+		}
+		console.error('Browser does not support');
+		this._fallbackMessage;
+	}
+	private init(format: string) {
+		fetchProgress(getUrl(`sounds/audio-sprites.${format}`), (status: any, data: any, fallback: any) => {
+			if (status === 'progress') {
+				const percentage = (data as number) * 0.99 / 1; // last 1 percent uses howler to load files
+				this._percentage = Math.round(percentage);
+				if (fallback) {
+					this._fallbackMessage = fallback as string;
+				}
+			} else if (status === 'fail') {
+				this._status = 'Failed';
+			} else if (status === 'finish') {
+				this._percentage = 100;
+				this.initHowler(data as string, format);
+			}
+		});
+	}
+	private initHowler(src: string, format: string) {
+		this.howl = new Howl({
+			src: [src],
+			format,
+			sprite: audioFiles.sprite,
+			volume: this._volume,
+		});
 		this.load();
 		this.howl.on('end', (id => {
 			const audio = this.playing.find(e => e.audioId === id);
@@ -57,14 +94,20 @@ export class SpritePlayer {
 			}
 		}));
 	}
+
 	load() {
 		return new Promise<void>((resolve, reject) => {
+			if (!this.howl) {
+				return reject('Howler does not exist!');
+			}
 			this.howl.load();
 			this.howl.on('load', () => {
+				this._status = 'Loaded';
 				resolve();
 			});
 			this.howl.on('loaderror', (id, error) => {
 				DEVELOPMENT && console.error(error, id);
+				this._status = 'Failed';
 				reject(error);
 			});
 		});
@@ -120,9 +163,14 @@ export class SpritePlayer {
 		return id;
 	}
 	isPlaying(trackId: number) {
+		if (!this.howl)
+			return false;
 		return this.howl.playing(trackId);
 	}
 	update() {
+		if (!this.howl)
+			return;
+
 		const toRemove: EntityAudioLocation[] = [];
 		for (const entity of this.entityAudio) {
 			if (this.game.map.entitiesById.has(entity.entityId)) {
@@ -140,8 +188,9 @@ export class SpritePlayer {
 		}
 	}
 	private playFile(soundFile: Playable, volume = 1) {
-		if (!soundFile)
+		if (!this.howl || !soundFile)
 			return undefined;
+
 		const id = this.howl.play(soundFile);
 		if (!id)
 			return undefined;
@@ -164,6 +213,8 @@ export class SpritePlayer {
 	}
 
 	private updateEntityTrack(audio: EntityAudioLocation) {
+		if (!this.howl)
+			return;
 		const player = this.game.player;
 		const entity = this.game.map.entitiesById.get(audio.entityId);
 		if (!player || !entity)
@@ -175,6 +226,8 @@ export class SpritePlayer {
 		this.howl.pos(x, y, z, audio.audioId);
 	}
 	private updatePositionalAudio(audio: PositionAudioLocation) {
+		if (!this.howl)
+			return;
 		const player = this.game.player;
 		if (!player)
 			return;
@@ -185,6 +238,8 @@ export class SpritePlayer {
 		this.howl.pos(x, y, z, audio.audioId);
 	}
 	stopAll() {
+		if (!this.howl)
+			return;
 		for (const track of this.playing) {
 			this.howl.stop(track.audioId);
 		}
@@ -192,18 +247,34 @@ export class SpritePlayer {
 	setVolume(volume: number) {
 		const newVolume = volume / 100;
 		this._volume = newVolume;
+		if (!this.howl)
+			return;
 		this.howl.volume(this._volume);
 		this.updateAllSounds();
 	}
 	getVolume() {
+		if (!this.howl)
+			return Math.round(this._volume * 100);
 		return this.howl.volume();
 	}
+	get status() {
+		return this._status;
+	}
+	get loadingPercentage() {
+		return this._percentage;
+	}
+	get fallbackMessage() {
+		return this._fallbackMessage;
+	}
+
 	// lag killer
 	private updateAllSounds = debounce(() => {
 		this.updateVolumesOnAllPlayables();
 	}, 500);
 
 	private updateVolumesOnAllPlayables() {
+		if (!this.howl)
+			return;
 		const currentVolume = this.howl.volume();
 		for (const track of this.playing) {
 			this.howl.volume(track.audioId, track.volume * currentVolume);
