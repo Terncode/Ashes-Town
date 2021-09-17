@@ -348,3 +348,36 @@ export const lDisableInvItemRenderingHelp = definedLocalization.define({
 	ru: 'Включает/выключает отображение выброшенных на землю предметов инвентаря',
 });
 
+
+//Tab 6 - Volume
+export const lAudio = definedLocalization.define({
+	default: 'Audio',
+	//ru: '',
+});
+export const lMasetVolume = definedLocalization.define({
+	default: 'Master volume',
+	//ru: '',
+});
+export const lMusicVolume = definedLocalization.define({
+	default: 'Music volume',
+	//ru: '',
+});
+export const lAmbeintVolume = definedLocalization.define({
+	default: 'Ambient volume',
+	//ru: '',
+});
+export const lEntitiesVolume = definedLocalization.define({
+	default: 'Entities volume',
+	//ru: '',
+});
+// Shown when player loads game with entites volune set to 0
+export const lAudioNotLoaded = definedLocalization.define({
+	default: 'Audio not loaded',
+	//ru: '',
+});
+// Shown when players sets entnties volume from 0 to any value
+export const lAudioLoading = definedLocalization.define({
+	default: 'Loading ${percentage}%', // ${percentage} will be reaplace wtih numbers
+	//ru: '',
+});
+

@@ -197,7 +197,7 @@
 						[(checked)]="browser.vibrate"
 						[help]="getLang(lang.lVibrateHelp)")
 						| {{getLang(lang.lVibrate)}}
-		tab(title="Audio" [icon]="volumeIcon" )
+		tab([title]="getLang(lang.lAudio)" [icon]="volumeIcon" )
 			div(*tabContent)
 				.form-group
 					label#master-volume-label Master volume

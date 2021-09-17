@@ -15,6 +15,8 @@ import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { PonyTownGame } from '../../../client/game';
+import * as lang from '../../../client/localizationStrings/langPlayBox';
+import { definedLocalization } from '../../../client/gameUtils';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -39,6 +41,7 @@ export class PlayBox implements OnInit {
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;
 	readonly requestBirthdate = REQUEST_DATE_OF_BIRTH;
+	readonly lang = lang;
 	@Output() errorChange = new EventEmitter<string | undefined>();
 	@Input() label?: string;
 	joining = false;
@@ -215,5 +218,8 @@ export class PlayBox implements OnInit {
 			this.model.updateAccount({ birthdate: this.birthdate });
 			this.birthdateSet = true;
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

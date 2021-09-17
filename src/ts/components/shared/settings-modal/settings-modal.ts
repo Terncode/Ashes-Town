@@ -292,13 +292,13 @@ export class SettingsModal implements OnInit, OnDestroy {
 			case 'None':
 				return 'Audio not loaded';
 			case 'Failed':
-				return sp.errorMessage!;
+				return typeof sp.errorMessage! === 'number' ? this.getLang(sp.errorMessage!) : sp.errorMessage!;
 			case 'Loading':
-				const loadingMsg = sp.loadingPercentage;
-				if (loadingMsg === -1) {
+				const percentage = sp.loadingPercentage;
+				if (percentage === -1) {
 					return sp.fallbackMessage;
 				} else {
-					return `Loading ${loadingMsg}%`;
+					return this.getLang(this.lang.lAudioLoading).replace('${percentage}', percentage.toString());
 				}
 		}
 		return '';

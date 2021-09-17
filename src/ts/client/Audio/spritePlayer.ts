@@ -7,6 +7,8 @@ import { getUrl } from '../rev';
 import { Howl } from 'howler';
 import { debounce } from 'lodash';
 import { fetchProgress } from '../fetchProgress';
+import { lErrorOccurredOnAudioDownload } from '../localizationStrings/langMist';
+import { lNotSupportingAnyAudioType } from '../localizationStrings/langPlayBox';
 
 interface Audio {
 	audioId: number;
@@ -32,14 +34,14 @@ interface EntityAudioLocation extends Audio {
 
 type AudioLocation = StaticAudioLocation | PositionAudioLocation | EntityAudioLocation;
 
-type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Loaded';
+type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
 
 export class SpritePlayer {
 	private _init = false;
 	private _status: HowlerStatus = 'None';
 	private _percentage = 0;
-	private _fallbackMessage = '...';
-	private _errorMessage?: string;
+	private _fallbackMessage: string = '...';
+	private _errorMessage?: string | number;
 
 	private _volume = 0.25;
 	private playing: AudioLocation[] = [];
@@ -58,7 +60,8 @@ export class SpritePlayer {
 				return;
 			}
 		}
-		this._errorMessage = 'Your browser does not support';
+		this._status = 'Not supported';
+		this._errorMessage = lNotSupportingAnyAudioType;
 		console.error(`This browser does not support any of "${checkFormats.join(', ')}" audio formats`);
 	}
 
@@ -77,7 +80,7 @@ export class SpritePlayer {
 				}
 			} else if (status === 'fail') {
 				console.error(data);
-				this._errorMessage = 'An error occurred durning audio download. Try refreshing your browser';
+				this._errorMessage = lErrorOccurredOnAudioDownload;
 				this._status = 'Failed';
 			} else if (status === 'finish') {
 				this._percentage = 99;
