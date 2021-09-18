@@ -2,16 +2,18 @@ import * as fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
 import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
-import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces';
+import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState, Playable, AudioPoint } from '../common/interfaces';
 import { IAccount, ICharacter, IAuth } from './db';
-import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
+import { TokenService, TokenData, ServerEntity, ServerMap, IClient, ServerRegion } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
 import { supporterLevel, isPastSupporter } from '../common/adminUtils';
-import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
+import { hasFlag, cloneDeep, formatISODate, pushUniq } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
 import { halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
+import { getRegionGlobal } from '../common/worldMap';
+import { REGION_SIZE } from '../common/constants';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -217,4 +219,26 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 		return value || 0;
 	}
 	return 0;
+}
+
+export function playSoundFromDistance(sound: Playable, map: ServerMap, x: number, y: number, distance: number, volume = 100) {
+	let audioPos: AudioPoint | undefined;
+	const regions = getRegionsInRadius(map, x, y, distance);
+	for (let i = 0; i < regions.length; i++) {
+		for (let j = 0; j < regions[i].clientPonies.length; j++) {
+			audioPos = audioPos || {x, y, distance };
+			regions[i].clientPonies[j].playAudio(sound, volume, undefined, audioPos);
+		}
+	}
+}
+
+export function getRegionsInRadius(map: ServerMap, x: number, y: number, distance: number) {
+	const regions: ServerRegion[] = [];
+
+	for (let xi = x - distance; xi <= x + distance; xi += REGION_SIZE) {
+		for (let yi = y - distance; yi <= y + distance; yi += REGION_SIZE) {
+			pushUniq(regions, getRegionGlobal(map, xi, yi));
+		}
+	}
+	return regions;
 }

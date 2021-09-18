@@ -3,7 +3,7 @@ import { sample, random, includes } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, AudioPoint } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, Playable } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -21,7 +21,7 @@ import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation, knife } from '../../common/entities';
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys, getHoldItemType } from '../playerUtils';
-import { hasFlag, point, pushUniq, removeItem } from '../../common/utils';
+import { distance, hasFlag, point, pushUniq, removeItem } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND, tileHeight } from '../../common/constants';
@@ -30,7 +30,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { getCapsCounterClient, setCapsCounterClient, spawnGhoul } from '../serverUtils';
+import { getCapsCounterClient, playSoundFromDistance, setCapsCounterClient, spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
@@ -2416,7 +2416,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 		client.playAudio(randomAudio as any, 100);
 	}));
 	const sign2 = add(createSign(x, y - 2, 'Play sound from distance', (_, client) => {
-		const randomAudio = sample(Object.keys(audioFiles.sprite))!;
+		const randomAudio = sample(Object.keys(audioFiles.sprite))! as Playable;
 		const right = !!random(0, 1);
 		const up = !!random(0, 1);
 		const ranX = random(30, 60);
@@ -2424,10 +2424,9 @@ export function createAudioArea(world: World, map: ServerMap) {
 
 		const x = Math.round(right ? client.pony.x + ranX : client.pony.x - ranX);
 		const y = Math.round(up ? client.pony.y + ranY : client.pony.y - ranY);
+		const pos  = point(x, y);
+		playSoundFromDistance(randomAudio, client.map, x, y, distance(client.pony, pos) + 1);
 		saySystem(client, `Playing "${randomAudio}" ${right ? 'right' : 'left'}-${up ? 'up' : 'down' }` );
-		const audioPoint: AudioPoint = {x, y, distance: 100 };
-
-		client.playAudio(randomAudio as any, 100, undefined, audioPoint);
 	}));
 
 	const clients: IClient[] = [];
@@ -2445,7 +2444,6 @@ export function createAudioArea(world: World, map: ServerMap) {
 		for (const sound of sounds) {
 			client.playAudio(sound as any, 100);
 		}
-
 	}));
 	const entity = add(entities.rock1(x, y));
 	add(entities.rock1(x, y));
