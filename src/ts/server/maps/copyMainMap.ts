@@ -30,7 +30,7 @@ import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { isNightTime } from '../../common/timeUtils';
-import { getCapsCounterClient, playSoundFromDistance, setCapsCounterClient, spawnGhoul } from '../serverUtils';
+import { getCapsCounterClient, getSoundId, playSoundFromDistance, setCapsCounterClient, spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
@@ -2409,7 +2409,6 @@ export function createAudioArea(world: World, map: ServerMap) {
 	};
 	add(createSign(45, 18, 'Audio playground', (_, client) => teleportTo(client, x, y)));
 
-
 	const sign1 = add(createSign(x, y + 2, 'Play test sound', (_, client) => {
 		const randomAudio = sample(Object.keys(audioFiles.sprite))!;
 		saySystem(client, `Playing "${randomAudio}"` );
@@ -2425,7 +2424,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 		const x = Math.round(right ? client.pony.x + ranX : client.pony.x - ranX);
 		const y = Math.round(up ? client.pony.y + ranY : client.pony.y - ranY);
 		const pos  = point(x, y);
-		playSoundFromDistance(randomAudio, client.map, x, y, distance(client.pony, pos) + 1);
+		playSoundFromDistance(getSoundId(randomAudio), client.map, x, y, distance(client.pony, pos) + 1);
 		saySystem(client, `Playing "${randomAudio}" ${right ? 'right' : 'left'}-${up ? 'up' : 'down' }` );
 	}));
 
@@ -2452,7 +2451,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 	setInterval(() => {
 		for (const client of entity.region!.clients) {
 			if (includes(clients, client)) {
-				client.playAudio('explode7', 100, entity.id);
+				client.playAudio(getSoundId('explode7'), 100, entity.id);
 			}
 		}
 		for (const client of clients) {

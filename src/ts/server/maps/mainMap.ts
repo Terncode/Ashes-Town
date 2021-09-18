@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point, Playable } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -32,7 +32,7 @@ import {
 	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
-import { spawnGhoul } from '../serverUtils';
+import { getRandomSound, spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
@@ -5103,9 +5103,9 @@ export function createMainMap(world: World): ServerMap {
 			respawning = true;
 			respawningTime = getRespawnTime();
 			if (BETA) {
-				const playable: Playable[] = ['explode7', 'explode8', 'explode9'];
+				const playable = getRandomSound(['explode7', 'explode8', 'explode9']);
 				for (const client of landmine.region!.clients) {
-					client.playAudio(sample(playable)!, 100);
+					client.playAudio(playable, 100);
 				}
 			}
 

@@ -209,7 +209,7 @@ export interface AudioFile {
 		'worldOnFire': string;
 		'yourLastNightmare': string;
 	};
-	sounds: string;
+	fileName: string;
 }
 export const audioFiles: AudioFile = {
 	'sprite': {
@@ -870,5 +870,17 @@ export const audioFiles: AudioFile = {
 		'worldOnFire': 'world-on-fire',
 		'yourLastNightmare': 'your-last-nightmare'
 	},
-	'sounds': 'sprites'
+	'fileName': 'audio-sprites'
 };
+
+export const audioMap = new Map<string, number>();
+const keys = Object.keys(audioFiles.sprite);
+for (let i = 0; i < keys.length + 1; i++) {
+	audioMap.set(keys[i], i);
+}
+if (SERVER) {
+	//@ts-ignore
+	delete audioFiles.sounds;
+	//@ts-ignore
+	delete audioFiles.music;
+}

@@ -321,8 +321,8 @@ function writeAudioFiles(soundsJson) {
 	const filesMap = files.map(f => splitName(f).fileName);
 	const musics = filesMap.filter((i, j) => filesMap.indexOf(i) != j)
 	const genPath = path.join('src', 'ts', 'generated', 'audioFiles.ts');
-	const keys = Object.keys(soundsJson.sprite); 
-	const mapping = keys.map(e => `		'${e}': SpriteAudio;`); 
+	const soundKeys = Object.keys(soundsJson.sprite); 
+	const mapping = soundKeys.map(e => `		'${e}': SpriteAudio;`); 
 	const musicInterface = musics.map(e => `		'${_.camelCase(e)}': string;`);
 	soundsJson.music = {};
 	for (const music of musics) {
@@ -330,7 +330,7 @@ function writeAudioFiles(soundsJson) {
 	}
 	delete soundsJson.urls;
 
-	soundsJson.sounds = 'sprites';
+	soundsJson.fileName = 'audio-sprites';
 
 	const interface = [
  	`export type SpriteAudio = [number, number];`,
@@ -342,11 +342,29 @@ function writeAudioFiles(soundsJson) {
  	`	music: {`,
 	...musicInterface, 
 	`	};`,
-	`  sounds: string;`,
+	`  fileName: string;`,
  	`}`,
  	].join('\n');
 
-	 const code = lintCode(`${interface}\nexport const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`);
+	 const audioFilesCode = `export const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`
+	 const deleteSomeMappingForServer = [
+		'if (SERVER) {',
+		`	//@ts-ignore`,
+		'	delete audioFiles.sounds;',
+		`	//@ts-ignore`,
+		'	delete audioFiles.music;',
+		'}',
+		''
+	 ].join('\n');
+
+	 const audioMap = [
+		`export const audioMap = new Map<string, number>();`,
+		`const keys = Object.keys(audioFiles.sprite);`,
+		`for (let i = 0; i < keys.length + 1; i++) {`,
+		`	audioMap.set(keys[i], i);`,
+		`}`,
+	 ].join('\n');
+	 const code = lintCode(`${interface}\n${audioFilesCode}\n${audioMap}\n${deleteSomeMappingForServer}\n`);
 	fs.writeFileSync(genPath, code);
 	return soundsJson;
 }

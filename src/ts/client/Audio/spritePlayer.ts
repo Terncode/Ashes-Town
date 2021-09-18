@@ -1,7 +1,7 @@
 import { removeItem } from 'ag-sockets/dist/utils';
 import { AudioPoint, AudioType, Playable, Point } from '../../common/interfaces';
 import { clamp, distance } from '../../common/utils';
-import { audioFiles } from '../../generated/audioFiles';
+import { audioFiles, audioMap } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { getUrl } from '../rev';
 import { Howl } from 'howler';
@@ -49,8 +49,13 @@ export class SpritePlayer {
 	private posAudio: PositionAudioLocation[] = [];
 
 	private howl?: Howl;
+	private audioReverseMap = new Map<number, Playable>();
 
-	constructor(private game: PonyTownGame) {}
+	constructor(private game: PonyTownGame) {
+		audioMap.forEach((value, key: any) => {
+			this.audioReverseMap.set(value, key);
+		});
+	}
 	init() {
 		// Load supported format
 		const checkFormats = ['ogg', 'm4a', 'mp3', 'ac3'];
@@ -71,7 +76,7 @@ export class SpritePlayer {
 
 		this._init = true;
 		this._status = 'Loading';
-		fetchProgress(getUrl(`sounds/audio-sprites.${format}`), (status: any, data: any, fallback: any) => {
+		fetchProgress(getUrl(`sounds/${audioFiles.fileName}.${format}`), (status: any, data: any, fallback: any) => {
 			if (status === 'progress') {
 				const percentage = (data as number) * 0.99 / 1; // last 1 percent uses howler to load files
 				this._percentage = Math.round(percentage);
@@ -277,6 +282,10 @@ export class SpritePlayer {
 			return Math.round(this._volume * 100);
 		return this.howl.volume();
 	}
+	getAudioSpriteNameById(id: number): Playable | undefined {
+		return this.audioReverseMap.get(id);
+	}
+
 	get status() {
 		return this._status;
 	}

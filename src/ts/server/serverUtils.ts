@@ -14,6 +14,7 @@ import { halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '..
 import { updateAccountState } from './accountUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { REGION_SIZE } from '../common/constants';
+import { audioMap } from '../generated/audioFiles';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -221,13 +222,13 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 	return 0;
 }
 
-export function playSoundFromDistance(sound: Playable, map: ServerMap, x: number, y: number, distance: number, volume = 100) {
+export function playSoundFromDistance(soundId: number, map: ServerMap, x: number, y: number, distance: number, volume = 100) {
 	let audioPos: AudioPoint | undefined;
 	const regions = getRegionsInRadius(map, x, y, distance);
 	for (let i = 0; i < regions.length; i++) {
 		for (let j = 0; j < regions[i].clientPonies.length; j++) {
 			audioPos = audioPos || {x, y, distance };
-			regions[i].clientPonies[j].playAudio(sound, volume, undefined, audioPos);
+			regions[i].clientPonies[j].playAudio(soundId, volume, undefined, audioPos);
 		}
 	}
 }
@@ -241,4 +242,13 @@ export function getRegionsInRadius(map: ServerMap, x: number, y: number, distanc
 		}
 	}
 	return regions;
+}
+
+export function getSoundId(audioSpriteName: Playable) {
+	return audioMap.get(audioSpriteName) as number;
+}
+
+export function getRandomSound(audioSpriteName: Playable[]): number {
+	const playable = sample(audioSpriteName)!;
+	return getSoundId(playable);
 }

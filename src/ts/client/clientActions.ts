@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, Playable, AudioPoint
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, AudioPoint
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -376,8 +376,13 @@ export class ClientActions implements SocketClient {
 				`${log}`);
 		}
 	}
-	@Method({ binary: [Bin.Str, Bin.U32, BinEntityId, Bin.Obj] })
-	playAudio(playable: Playable, volume: number, entityId?: number, audioPoint?: AudioPoint) {
+	@Method({ binary: [Bin.U16, Bin.U32, BinEntityId, Bin.Obj] })
+	playAudio(playableId: number, volume: number, entityId?: number, audioPoint?: AudioPoint) {
+		const playable = this.game.audioEngine.spritePlayer.getAudioSpriteNameById(playableId);
+		if (!playable) {
+			DEVELOPMENT && console.error(`Playable id ${playableId} has missing audio mapping`);
+			return;
+		}
 		if (entityId) {
 			const entity = this.game.map.entitiesById.get(entityId);
 			if (entity) {
