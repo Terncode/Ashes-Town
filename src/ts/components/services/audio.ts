@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Howl } from 'howler';
-import { random, sample } from 'lodash';
+import { sample } from 'lodash';
 import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
 
@@ -231,7 +231,6 @@ export class Audio {
 export class TrackPlayer {
 	private tracks: Track[] = [];
 	private volume = 0;
-	private loops = 0;
 	private playing = false;
 	private stopped: Instance[] = [];
 	private instance?: Instance;
@@ -252,7 +251,6 @@ export class TrackPlayer {
 			this.instance = undefined;
 			this.playing = false;
 		}
-		this.loops = 0;
 	}
 	setVolume(volume: number) {
 		this.volume = volume / 100;
@@ -333,7 +331,6 @@ export class TrackPlayer {
 			;
 		}
 		this.playing = true;
-		this.setLoops();
 	}
 	playRandomTrack() {
 		if (!this.tracks.length) return;
@@ -345,23 +342,12 @@ export class TrackPlayer {
 			while (!this.switchToTrack(sample(this.tracks)!))
 			;
 		}
-		this.setLoops();
 	}
 	private prepareNext() {
 		this.stopInstance(this.instance);
 		const track = sample(this.tracks)!;
 		this.prepareTrack(track);
 	}
-
-
-	private setLoops() {
-		if (MapType.House || MapType.Saloon) {
-			this.loops = 0;
-		} else {
-			this.loops = random(1, 3);
-		}
-	}
-
 	private playTrack(track: Track): Instance {
 		this.prepareTrack(track);
 		const id = track.howl!.play();
@@ -399,29 +385,19 @@ export class TrackPlayer {
 		if (!track.howl) {
 			track.howl = new Howl({
 				src: track.src,
-				loop: true,
+				loop: false,
 				volume: this.volume,
 				html5: true,
 			});
 
-			track.howl.on('end', id => this.onEnd(id));
+			track.howl.on('end', () => this.onEnd());
 		}
 	}
-	private handlingOnEnd = 0;
-	private handlingOnEndAt = 0;
-	private onEnd(id: number) {
-		if (
-			this.instance && this.instance.id === id && --this.loops < 0 &&
-			(this.handlingOnEnd !== id || this.handlingOnEndAt < performance.now())
-		) {
-			this.handlingOnEnd = id;
-			this.handlingOnEndAt = performance.now() + 500;
-
-			if (this.volume && this.playing) {
-				this.playRandomTrack();
-			} else {
-				this.stopInstance(this.instance);
-			}
+	private onEnd() {
+		if (this.volume && this.playing) {
+			this.playRandomTrack();
+		} else {
+			this.stopInstance(this.instance);
 		}
 	}
 }
