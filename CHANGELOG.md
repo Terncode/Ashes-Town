@@ -1,3 +1,40 @@
+#### v1.21.0
+- Added Terms of Service confirmation popup
+- Added RU localization to: <br>&nbsp;&nbsp;- In-game pop-up messages <br>&nbsp;&nbsp;- Terms of Service <br>&nbsp;&nbsp;- Privacy Policy
+- Added ambient light to Saloon
+- Added radroach toy
+- Added new customization option for body section
+- Added 1 extra body accessory 
+- Added 1 head accessory
+- Added walking animation
+- Added preserving mouth expression when holding items/nodding
+- Added option to display face accessory above mask accessory
+- Added ability to light up flares
+- Added new items to trader inventory: <br>&nbsp;&nbsp;- Spear <br>&nbsp;&nbsp;- Knife-spear <br>&nbsp;&nbsp;- Unlit flares
+- Rewrite of screen effect (drunk and drugs effect)
+- Improved some clothing animations
+- Improved some sprites
+- Increased AFK timer for tier 3 supporters from 45 min to 60 min
+- Fixed not changing expression when nodding
+- Fixed supporter party preservation issues
+- Fixed supporter AFK kick timer
+- Fixed drunk effects not working on some browsers
+- Fixed inventory resetting on quick reconnects
+- Fixed not being able to open extra inventory in some cases
+- Fixed <code>/objectlimits</code> command not working
+- Fixed mechanical eye accessory overlapping hair
+- Fixed rear leg bottom armor piece being cropped incorrectly when sitting
+- Fixed rear leg overlaying pants pocket when sitting
+- Fixed rear leg armor overlaying labcoat
+- Fixed other various sprite bugs related to clothing and animations
+- Fixed being able to get out-of-bounds in the Stable
+- Fixed various other map errors
+- Removed some NPC messages appearing in chat
+- Removed lit flares from trader inventory
+- Updated rules
+- Updated About page
+- Updated server performance
+
 #### v1.20.0
 - Extended inventory!
 - Updated Patreon rewards: <br>&nbsp;&nbsp;- Added additional inventory slots <br>&nbsp;&nbsp;- Added additional slots for party members <br>&nbsp;&nbsp;- Added additional days to preserve parties <br>&nbsp;&nbsp;- Added additional slots for friends <br>&nbsp;&nbsp;- Added longer AFK timeout <br>&nbsp;&nbsp;(Please see our Patreon page for specific numbers for each tier)
@@ -336,297 +373,3 @@
 - Fixed toys offsets with some head accessories
 - Fixed toys from disappearing in water in some cases
 - Fixed saloon drinks shelf interact range
-
-#### v1.16.3
-- Added notification alert for browsers that don't support drunk effects
-- Added force-enable option for drunk effects on unsupported browsers
-- Added stable walls to house walls
-- Added more window types to house items
-- Added screwdriver and sledgehammer emojis
-- Added <code>/clearhouse</code> chat command and action
-- Added ability to change house item type when using hammer tool by double-tapping for mobile devices
-- Added holdable screwdriver
-- Added Facebook as a sign-up option
-- Replaced brush tool with switch object type tool
-- Grouped more house items together
-- Made Discord be login only
-- Made boat piers fly-throughable
-- Made lemonade glass drinkable
-- Enabled drunk chat slurring option to work when drunk effects option is disabled
-- Updated party island design
-- Updated cave entrance/exit
-- Improved main map
-- Improved tree colliders
-- Improved some sprites
-- Improved order of inventory items
-- Fixed sprite positioning of some house items
-- Fixed front legs armor missing some colors on some frames
-- Fixed player character head moving one pixel up when using certain expressions while wearing a battlesaddle
-- Fixed some map errors
-- Fixed hood mask rendering on top of the wings
-- Fixed radroaches waypoints
-- Fixed not being able to interact with stuff by booping when heavily drunk
-- Spelling is magic season 2: Return of the grammar
-
-#### v1.16.2
-- Added a bubble to custom expression icon with "drunk" selected
-- Changed the duration of drunk effects; The more you drink, the longer the effect lasts
-- Increased the light range from the Floor lamp in the house entities
-- Removed vodka from switch edibles action
-- Removed being able to obtain alcoholic beverages from outside the saloon
-- Fixed house entities with on/off lights not working
-- Fixed drunk effect not saving levels on map switch
-- Fixed drunk effect removing bubbles from custom expressions in some cases
-- Fixed issues with undo/redo house action
-
-#### v1.16.1
-- Added interaction/use action button
-- Added a party house sign to the main map
-- Added ability to switch between items of house tools by pressing <kbd>E</kbd>
-- Added ability to use drunk bubbles in the expressions editor
-- Added <code>/bubbles</code> command to enable drunk bubbles
-- Updated the help page with info regarding the drunk effects
-- Updated the help, about, and contributor pages
-- Removed alcohol beverages from the switch edible item to hold action
-- Fixed manes not showing properly with some hats
-- Fixed update gif not updating in some cases
-- Fixed crate see-through covers
-- Fixed radiation barrel light
-- Fixed not being able to drink some beverages in the saloon
-- Fixed levitating boxes of misc items and explosives
-- Fixed floor 2's elevator not having a shadow
-- Fixed facial hair layering issues with the battle saddle
-
-#### v1.16.0
-- Added drunk effects
-- Added new options in settings
-- Added drinkable beverages by using <code>/drink</code> or by pressing <kbd>E</kbd>
-- Added upgraded house tools
-- Added new keybinds for house tools (check the help page for list of new keybinds)
-- Added ability to click/tap to open stable doors
-- Added bartender NPC to the saloon
-- Added front leg armor section to other tab
-- Added 9 new front manes
-- Added 4 new back manes
-- Added 1 new tail, ear, body pattern, chest accessory, and waist accessory
-- Added 3 new masks
-- Added 5 new hats
-- Added 6 new neck accessories
-- Added extra patterns to certain items
-- Added ability to select custom blush color
-- Added Enclave crate, water dispenser and terminals to house items
-- Added refillable cider mugs to the saloon
-- Added NPC tags to all NPCs as well as gave them proper names
-- Added new drink emojis
-- Added enterable house in bottom right
-- Added glass to certain masks
-- Added more zoom in levels
-- Updated the contributors and team pages
-- Updated items used in /give command
-- Updated the ToS and Private Policy
-- Updated sprite-bot design
-- Updated main map
-- Improved the overall design of the saloon, sewer, stable, and cave maps
-- Improved inventory command/action
-- Improved house action icons
-- Improved design of stable doors
-- Improved the campfire sprites
-- Improved cave crystal sprites
-- Improved the design of the park statue
-- Improved various other sprites
-- Improved water wakes
-- Improved leg prosthetic animation
-- Improved manhole teleporters
-- Improved vending machine
-- Increased the cap spawn rate
-- Changed design of Patreon and Discord pony mascots
-- Changed arsenal tab to other tab
-- Changed the name of some house music tracks
-- Changed <code>/unstuck</code> command to send you to the main map if you are on a party map
-- Campfires now are placed with the hammer tool
-- Removed the campfire tool
-- Removed how to use stable door tutorial
-- Removed unnecessary emoji
-- Removed excessive colors from certain leg accessories, mask, hats
-- Fixed some map errors
-- Fixed duplication bug for all inventory items
-- Fixed radroaches waypoints
-- Fixed battlesaddle layering
-- Fixed wings being drawn before held items
-- Fixed offsets for some of the manes
-- Fixed picking up wrong bottle in saloon
-- Fixed benches on main map
-- Fixed the saloon building sprite from "popping" in and out
-- Fixed some chat messages being in the wrong tab
-- Fixed default mask color being the same color as hair
-- Fixed face accessories default color being pure black
-- Fixed game not working with new Chrome on Linux
-- Optimized weather performance
-- Optimized game performance
-
-#### v1.15.3
-- Added floorhanger, ruined sink and ruined toilet to house items
-- Added 5 new battlesaddle weapons
-- Added "Evergrain" drink to Saloon cabinet and <code>/give</code> command
-- Added ability to change the brightness by pressing the <kbd>F10</kbd> key
-- Improved Stable
-- Improved Sewers
-- Improved main map
-- Improved some of the sprites
-- Lowered the total number of caps that spawn per player
-- Made bottom right house accessible
-- Updated rule regarding ERP
-- Updated the Contributor and Help pages
-- Updated OOC text color slightly
-- Fixed head accessories layering over battle saddle weapons and wings
-- Fixed one mask being layered behind the ears
-- Fixed OOC message type ignorning chatlog range
-- Fixed flipped ear not updating correctly
-- Fixed positions of some weapons
-- Fixed Mint-Als buy/sell messages
-- Fixed some actions buttons not saving on reload
-- Fixed interactable items not working in some cases
-- Fixed water tiles dirt not matching the main dirt tile
-
-#### v1.15.2
-- Oops
-- Fixed not being able to click on entities or other ponies
-
-#### v1.15.1
-- Added <code>/rc</code> command to remove campfire
-- Added <code>/removecampfire</code> and <code>/rc</code> commands to the Help page
-- Moved the <code>/removecampfire</code> and <code>/listinventory</code> action buttons to the actions tab
-- Removed testing chem lights around the main map
-- Fixed one of the ears not saving patterns
-- Fixed collider issues in the sewers
-- Fixed some misplaced radiation particles
-- Fixed some issues with the ooc chat commands
-- Fixed not being able to remove campfires with the broom tool
-- Fixed not being able to remove some house items
-
-#### v1.15.0
-- Added the Sewers
-- Added NPC shop UI
-- Added switch inventory action button
-- Added <code>/listinventory</code> command
-- Added OOC (out of character) command <code>/c</code> or <code>/ooc</code>
-- Added OOC chat switcher and OOC chat lock
-- Added ability to give items to other players
-- Added ability to mismatch ears and wings
-- Added place-able campfires
-- Added 7 damaged ears
-- Added 2 new hats
-- Added 3 new battle saddle weapons
-- Added mouth-held 9mm pistol, 9mm smg, 10mm pistol, 10mm smg, .44 Magnum revolver, 12.7mm Pistol, scrap pistol, scrap revolver, laser raygun, plasma blaster, flaregun, spear, blowtorch and duct tape
-- Added sugarbomb, drapis, chicken and new items to <code>/give</code> command
-- Added pony, unicorn, zebra, bat pony, changeling and wing emojis
-- Added displaying the changelog after a game update
-- Added a glow to all UI box elements
-- Added window boards, sofas, beds, kitchen sink, kitchen cabinets, crates, ammo boxes, safes, roadblock, hedgehog, clock, floor lamp, trashbin, MRE box to house items
-- Added the ability to place drinks back on saloon tables
-- Added lemonade and mug to saloon drinks
-- Added some buildings and long tents to Main map
-- Caps now spawn more frequently based on how many players are online
-- Replaced all old held mouth weapons with new sprites
-- Renamed other tab to items tab
-- Improved random cap placement
-- Improved the site background
-- Improved the Main, Stable and Saloon maps
-- Improved the light emitted by rad barrels
-- Improved some sprites
-- Updated Stable design
-- Updated Saloon outerior look
-- Updated assault rifle, automatic shotgun, minigun, AK rifle and grenade launcher battle saddle weapons
-- Updated the Help and Contributors pages
-- Updated the apple logo on the actions page for mobile users
-- Updated icons for several action buttons
-- Updated the Overmare's messages
-- Adjusted weather start and end timers
-- Adjusted Saloon sofas width
-- Adjusted stands
-- Adjusted positions of several battle saddle weapons
-- Adjusted sprite positioning and colliders of some objects
-- Adjusted positioning of some of held items
-- Fixed character tags not updating in some cases
-- Fixed one of the sleeves breaking when kissing
-- Fixed music sometimes playing for a split second when changing areas
-- Fixed site background on loading page
-- Fixed waypoints of several radroaches
-- Fixed random collectable items from spawning on colliders
-- Optimized game performance
-- Optimized server performance
-
-#### v1.14.2
-- Added weather details slider in settings
-- Fixed some weather issues
-- Fixed VKontakte login not working
-- Optimized server performance
-
-#### v1.14.1
-- Added the <kbd>R</kbd> key to usable keys for sprinting
-- Adjusted the amount of green there is during a radstorm
-- Adjusted the position of barbed wire on the watch towers
-- Adjusted the sites background
-- Updated the controls section of the help page
-- Updated the contact information on the help page
-- Lowered the volume of the saloon tracks a bit
-- Fixed the stable door auto-kicking triggers being removed
-- Fixed play button not showing servers in some cases
-- Fixed some players getting kicked with a focus error message
-- Fixed the <code>/unstuck</code> command not working in the saloon
-- Fixed the color of the portrait box not being set correctly
-- Fixed the bottom portion of the stable doors not being see through
-- Fixed the clean fridge house item giving you the dirty fridge sprite instead
-- Fixed the position of bottle placements on the round saloon tables
-- Fixed one of the saloon window lights being slightly off center
-- Fixed getting a green bottle despite picking up a brown bottle
-- Fixed the waypoints of one of the radroaches
-- Optimized server performance
-
-#### v1.14.0
-- Added weather!
-- Added 2 new types of weather: <code>rain</code> and <code>radstorm</code>
-- Added new audio tracks for rain and radstorms
-- Added ability for Tier 2 supporters and higher to change weather on their own private islands! Use <code>/weather [typeofweatherhere]</code> (without the brackets)
-- Added four new guns to the battle saddle
-- Added pool cues
-- Added pool cues to /give command
-- Added a general error for the give command if it could not find the object
-- Added 3 new drinks
-- Added new drinks to /give command and vending machines
-- Added roadblocks and metal hedgehogs to guard post location
-- Added stone fence around Equestrian General in the park location
-- Added half-walls for the Stable
-- Added watch towers to main map
-- Added triangle tents, square tents, picnic tables, MRE boxes, ammo boxes to main map
-- Added new colliders that disable flying while inside tents
-- Added toxic waste dump location to main map
-- Added holstered revolvers waist accessories
-- Added a holster with straps waist accessory
-- Added extra colors for the jacket chest accessory
-- Added four tiled floors to house floors
-- Added new palette to labcoat
-- Added radiation particles to barrels
-- Improved some of the sprites
-- Improved being able to see through objects while behind them
-- Improved color of the warning messages under the play button
-- Improved some of the colors of the in-game UI
-- Improved cave
-- Improved Stable
-- Improved main map
-- Improved Saloon
-- Increased Saloon size
-- Increased interactive range of saloon cabinets
-- Updated the team page to include all of our wonderful new staff!
-- Updated the contributors list
-- Removed grapebranch and grapebranch2 from /give command
-- Removed color picker for battle saddle weapons
-- Fixed positions of held pistols
-- Fixed some of the map objects being mispositioned   
-- Fixed Saloon entrance always being unlit
-- Fixed one of the backpacks missing animations
-- Fixed one of the pine trees missing roots
-- Fixed one of the roaches having incorrect waypoints
-- Fixed the saloon spawn sometimes not allowing you to join the game
-- Fixed being able to fly through the stable door
-- Fixed being able to fly behind the boat shack
