@@ -79,6 +79,19 @@ h1(focusTitle) About
 							br
 
 		hr
+
+		h2 Past Team Members
+
+		div(*ngFor="let g of paststaffgroup")
+			h3 {{g.group}}
+			p(*ngFor="let c of g.paststaffgroup")
+				strong {{c.name}}
+				span(*ngIf="c.links")
+					|  - 
+					site-links([links]="c.links")
+				br
+
+		hr
 		
 		h2 Original PonyTown Contributors
 

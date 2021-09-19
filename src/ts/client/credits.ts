@@ -22,6 +22,17 @@ export interface GameOperator {
 	links?: string[];
 }
 
+export interface PastStaff {
+	name: string;
+	links?: string[];
+}
+
+export interface PastStaffGroup {
+	group: string;
+	paststaffgroup: PastStaff[];
+}
+
+
 export interface Contributor {
 	name: string;
 	title?: string;
@@ -94,12 +105,6 @@ export const GAMESTAFF: GameStaff[] = [
 		links: []
 	},
 	{
-		name: 'Qualityboo',
-		title: 'Public Relations / Admin',
-		avatarIndex: 8,
-		links: []
-	},
-	{
 		name: 'That Peaceful Person',
 		title: 'Admin',
 		avatarIndex: 9,
@@ -121,6 +126,18 @@ export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
 	{ name: 'Polterghost' },
+];
+
+export const PASTSTAFFGROUP: PastStaffGroup[] = [
+	{
+		group: 'Artists',
+		paststaffgroup: [
+			{ name: 'Suri Moon', links: ['https://twitter.com/SuriTheMoon/'] },
+			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
+			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
+			{ name: '3eLEHblN' },
+		],
+	}
 ];
 
 export const OGCONTRIBUTORS: OGContributors[] = [
@@ -233,11 +250,6 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://www.instagram.com/phoneyogurt/']
 			},
 			{
-				name: 'Suri Moon',
-				title: 'Past team member (artist)',
-				links: ['https://twitter.com/SuriTheMoon/']
-			},
-			{ 
 				name: 'Марк Евсеев',
 				title: 'Idea and sprites for bottles being placed on holdable bowls',
 				links: ['https://vk.com/evseevmarksh']
@@ -262,11 +274,6 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://vk.com/ctamina']
 			},
 			{
-				name: 'Electron',
-				title: 'Past team member (artist)',
-				links: ['https://twitter.com/FR_Electron49']
-			},
-			{
 			name: 'Wrenn / homebound#2730',
 			title: '"Evergrain" drink',
 			},
@@ -274,11 +281,6 @@ export const ARTISTS: Contributors[] = [
 				name: 'wasabiii',
 				title: 'Mane #40, back mane #35',
 				links: ['https://vk.com/id491037682']
-			},
-			{
-				name: 'Makeba',
-				title: 'Past team member (artist)',
-				links: ['https://twitter.com/makebazebra']
 			},
 			{
 				name: 'Ketsu',
@@ -303,10 +305,6 @@ export const ARTISTS: Contributors[] = [
 				name: 'Awokens',
 				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39)',
 				links: ['https://vk.com/id154306265']
-			},
-			{
-				name: '3eLEHblN',
-				title: 'Past team member (artist)',
 			},
 		],
 	},
