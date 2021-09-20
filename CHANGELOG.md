@@ -4,7 +4,7 @@
 - Added ambient light to Saloon
 - Added radroach toy
 - Added new customization option for body section
-- Added 1 extra body accessory 
+- Added Changeling extra body accessory
 - Added 1 head accessory
 - Added walking animation
 - Added preserving mouth expression when holding items/nodding
