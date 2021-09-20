@@ -7,10 +7,9 @@
 - Added Changeling extra body accessory
 - Added 1 head accessory
 - Added walking animation
-- Added preserving mouth expression when holding items/nodding
-- Added option to display face accessory above mask accessory
+- Added preserving mouth expression when holding items and nodding
+- Added option to display face accessory above/below mask accessory
 - Added ability to light up flares
-- Added new items to trader inventory: <br>&nbsp;&nbsp;- Spear <br>&nbsp;&nbsp;- Knife-spear <br>&nbsp;&nbsp;- Unlit flares
 - Rewrite of screen effect (drunk and drugs effect)
 - Improved some clothing animations
 - Improved some sprites
