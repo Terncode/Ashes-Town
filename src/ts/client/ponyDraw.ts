@@ -568,11 +568,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, sprites.body[body], info.body, x, y, WHITE);
 	}
 
-	//changeling2
-	if (!hasChestAndBack || !chestAccCoat) {
-		drawSet(batch, sprites.bodyExtrasBehind[body], info.bodyExtras, chestX, chestY, WHITE);
-	}
-
 	const frontX = x + frontLegOffset.x + frame.frontLegX;
 	const frontY = y + frontLegOffset.y + frame.frontLegY;
 	const backX = x + backLegOffset.x + frame.backLegX;
@@ -598,7 +593,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
-
+	if (!hasChestAndBack || !chestAccCoat) {
+		drawSet(batch, sprites.bodyExtrasBehind[body], info.bodyExtras, chestX, chestY, WHITE);
+	}
 	if (!wearsPants) {
 		LegsRearArmor();
 	}
@@ -619,7 +616,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	//changeling
 	if (!chestAccCoat && (backAccNone || backAccBow)) {
 		drawSet(batch, sprites.bodyExtrasOptional[body], info.bodyExtras, chestX, chestY, WHITE);
-		drawSet(batch, sprites.bodyExtrasFront[body], info.bodyExtras, chestX, chestY, WHITE);
+		//drawSet(batch, sprites.bodyExtrasFront[body], info.bodyExtras, chestX, chestY, WHITE);
 
 	}
 
