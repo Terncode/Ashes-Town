@@ -169,7 +169,9 @@ export function disposeWebGL(webgl: WebGL) {
 	disposeShaderProgramData(gl, webgl.spriteShaderWithColor);
 	disposeShaderProgramData(gl, webgl.lightShader);
 	for (const shader of webgl.mergeShaderWithEffects) {
-		disposeShaderProgramData(gl, shader);
+		if (shader) {
+			disposeShaderProgramData(gl, shader);
+		}
 	}
 	webgl.spriteBatch.dispose();
 	webgl.paletteBatch.dispose();
