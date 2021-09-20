@@ -11,10 +11,11 @@
 - Added option to display face accessory above/below mask accessory
 - Added ability to light up flares
 - Rewrite of screen effect (drunk and drugs effect)
+- Increased max stack of clipboards 1 -> 8
+- Increased max stack of both bandages 1 -> 8
 - Improved some clothing animations
 - Improved some sprites
 - Increased AFK timer for tier 3 supporters from 45 min to 60 min
-- Fixed not changing expression when nodding
 - Fixed supporter party preservation issues
 - Fixed supporter AFK kick timer
 - Fixed drunk effects not working on some browsers
