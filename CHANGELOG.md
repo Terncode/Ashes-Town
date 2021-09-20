@@ -1,3 +1,15 @@
+#### v1.21.1
+- Added 1 new (diamond dog) tail
+- Improved walking animation
+- Improved some sprites
+- Fixed being unable to login using VK
+- Fixed muzzles clipping through new helmet when also wearing a battle saddle
+- Fixed toys levitating above head when wearing last two head accessories
+- Fixed browsers being able to translate player profile and trader item prices
+- Fixed changeling fill colors not being linked with outline colors
+- Fixed changeling belly lines not being visible
+- Fixed buttmarks being displayed on top of the changeling shell
+
 #### v1.21.0
 - Added Terms of Service confirmation popup
 - Added RU localization to: <br>&nbsp;&nbsp;- In-game pop-up messages <br>&nbsp;&nbsp;- Terms of Service <br>&nbsp;&nbsp;- Privacy Policy
