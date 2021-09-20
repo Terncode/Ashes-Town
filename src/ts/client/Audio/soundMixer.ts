@@ -1,45 +1,37 @@
 import { Season, Holiday, Weather, MapType } from '../../common/interfaces';
-import { TrackPlayer } from './trackPlayer';
 import { audioFiles } from '../../generated/audioFiles';
+import { PonyTownGame } from '../game';
+import { AudioPlayer } from './audioPlayer';
 
 const musicTracks = audioFiles.music;
 interface MapTracks {
 	[key: number]: () => string[];
 }
 
-export class SoundMixer {
-	musicPlayer = new TrackPlayer(true);
-	ambientPlayer = new TrackPlayer(false);
+export class AudioMixer {
+	musicPlayer = new AudioPlayer(true);
+	ambientPlayer = new AudioPlayer(false);
 	private audioPlayers = [this.musicPlayer, this.ambientPlayer];
 
-	constructor() {}
+	constructor(private game: PonyTownGame) {}
 
-	initTracks(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		this.initMusicTrack(season, holiday, map, weather);
-		this.initAmbientTrack(season, holiday, map, weather);
+	reloadTracks() {
+		this.reloadMusicTrack();
+		this.reloadAmbientTrack();
 	}
-	initMusicTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		this.musicPlayer.initTracks(this.getMusicTracks(season, holiday, map, weather));
+	reloadMusicTrack() {
+		this.musicPlayer.setTracks(this.getMusicTracks());
 	}
-	initAmbientTrack(season: Season, holiday: Holiday, map: MapType, weather: Weather) {
-		this.ambientPlayer.initTracks(this.getAmbientTracks(season, holiday, map, weather));
+	reloadAmbientTrack() {
+		this.ambientPlayer.setTracks(this.getAmbientTracks());
 	}
-	playRandomTrackAll() {
-		this.audioPlayers.forEach(p => p.playRandomTrack());
-	}
-	playNextIfNotSameAll() {
-		this.audioPlayers.forEach(p => p.playNextIfNotSame());
-	}
-	touchAll() {
-		this.audioPlayers.forEach(p => p.touch());
+	setCanPlay(value: boolean) {
+		this.audioPlayers.forEach(p => p.setCanPlay(value));
 	}
 	stopAll() {
 		this.audioPlayers.forEach(p => p.stop());
 	}
-	playOrSwitchToRandomTrackAll() {
-		this.audioPlayers.forEach(p => p.playOrSwitchToRandomTrack());
-	}
-	getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather: Weather) {
+	getMusicTracks() {
 		const tracks: MapTracks = {};
 
 		tracks[MapType.Island] = () => [
@@ -80,7 +72,7 @@ export class SoundMixer {
 				musicTracks.saloonHonkytonkin,
 				musicTracks.saloonDixie,
 				musicTracks.saloonFivecardshuffle,
-				...(season === Season.Winter ? [
+				...(this.season === Season.Winter ? [
 					musicTracks.jinglebelleRock,
 					musicTracks.nuclearWinterWonderland
 				] : []),
@@ -90,7 +82,7 @@ export class SoundMixer {
 			musicTracks.traveler,
 			musicTracks.wastelands,
 			musicTracks.shadows,
-			...(season !== Season.Winter ? [
+			...(this.season !== Season.Winter ? [
 				musicTracks.guardian,
 				musicTracks.highpool,
 				musicTracks.needles,
@@ -99,36 +91,36 @@ export class SoundMixer {
 				musicTracks.polarium,
 				musicTracks.reachingout,
 			] : []),
-			...(holiday === Holiday.Christmas ? [
+			...(this.holiday === Holiday.Christmas ? [
 				musicTracks.nuclearWinterWonderland,
 				musicTracks.bittersweetCelebrations,
 			] : []),
-			...(holiday === Holiday.Halloween ? [
+			...(this.holiday === Holiday.Halloween ? [
 				musicTracks.ghost,
 				musicTracks.yourLastNightmare,
 				musicTracks.eternal,
 			] : []),
 		];
 
-		return tracks[map] ? tracks[map]() : defaultTracks;
+		return tracks[this.mapType] ? tracks[this.mapType]() : defaultTracks;
 	}
-	getAmbientTracks(_season: Season, _holiday: Holiday, map: MapType, weather: Weather) {
+	getAmbientTracks() {
 		const tracks: MapTracks = {};
 
 		tracks[MapType.Island] = () => [
-			...(weather === Weather.None ? [
+			...(this.weather === Weather.None ? [
 				musicTracks.mainAmbience,
 			] : []),
-			...(weather === Weather.Snow ? [
+			...(this.weather === Weather.Snow ? [
 				musicTracks.mainAmbience,
 			] : []),
-			...(weather === Weather.AutumnWind ? [
+			...(this.weather === Weather.AutumnWind ? [
 				musicTracks.lightbreeze,
 			] : []),
-			...(weather === Weather.RadStorm ? [
+			...(this.weather === Weather.RadStorm ? [
 				musicTracks.radstorm,
 			] : []),
-			...(weather === Weather.Rain ? [
+			...(this.weather === Weather.Rain ? [
 				musicTracks.rain,
 			] : []),
 		];
@@ -151,30 +143,42 @@ export class SoundMixer {
 		];
 
 		tracks[MapType.Saloon] = () => [
-			...(weather !== Weather.Rain ? [
+			...(this.weather !== Weather.Rain ? [
 				musicTracks.insideAmbience,
 				musicTracks.muffledRain,
 			] : []),
 		];
 
 		const defaultTracks = [
-			...(weather === Weather.None ? [
+			...(this.weather === Weather.None ? [
 				musicTracks.mainAmbience,
 			] : []),
-			...(weather === Weather.Snow ? [
+			...(this.weather === Weather.Snow ? [
 				musicTracks.mainAmbience,
 			] : []),
-			...(weather === Weather.AutumnWind ? [
+			...(this.weather === Weather.AutumnWind ? [
 				musicTracks.lightbreeze,
 			] : []),
-			...(weather === Weather.Rain ? [
+			...(this.weather === Weather.Rain ? [
 				musicTracks.rain,
 			] : []),
-			...(weather === Weather.RadStorm ? [
+			...(this.weather === Weather.RadStorm ? [
 				musicTracks.radstorm,
 			] : []),
 		];
 
-		return tracks[map] ? tracks[map]() : defaultTracks;
+		return tracks[this.mapType] ? tracks[this.mapType]() : defaultTracks;
+	}
+	get season() {
+		return this.game.season;
+	}
+	get holiday() {
+		return this.game.holiday;
+	}
+	get mapType() {
+		return this.game.map.type;
+	}
+	get weather() {
+		return this.game.map.state.weather;
 	}
 }

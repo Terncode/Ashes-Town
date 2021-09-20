@@ -62,7 +62,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.model.account && this.model.account.settings || {};
 	}
 	get musicTrack() {
-		return this.game.audioEngine.soundMixer.musicPlayer.trackName;
+		return this.game.audioEngine.audioMixer.musicPlayer.trackName;
 	}
 	get musicVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
@@ -93,17 +93,13 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.masterVolume = this.masterVolume === 0 ? 50 : 0;
 	}
 	musicVolumeStarted() {
-		this.game.audioEngine.soundMixer.musicPlayer.forcePlay();
+		//this.game.audioEngine.soundMixer.musicPlayer.forcePlay();
 	}
-	ambientVolumeStarted() {
-		this.game.audioEngine.soundMixer.ambientPlayer.forcePlay();
-	}
+
 	nextMusicTrack() {
-		this.game.audioEngine.soundMixer.musicPlayer.playRandomTrack();
+		this.game.audioEngine.audioMixer.musicPlayer.playNext();
 	}
-	nextAmbientTrack() {
-		this.game.audioEngine.soundMixer.ambientPlayer.playRandomTrack();
-	}
+
 	leave() {
 		if (this.game.frozen)
 			return;

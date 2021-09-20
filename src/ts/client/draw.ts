@@ -451,7 +451,7 @@ export function drawDebugAudios(game: PonyTownGame) {
 	const offsetX = 10;
 	const offsetY = 50;
 	const audios = game.audioEngine.spritePlayer['playing'/*private property*/];
-	const soundMixer = game.audioEngine.soundMixer;
+	const soundMixer = game.audioEngine.audioMixer;
 	const volumeHandler = game.audioEngine.volumeHandler;
 	const musicTrackName = soundMixer.musicPlayer.trackName;
 	const ambientTrackName = soundMixer.ambientPlayer.trackName;

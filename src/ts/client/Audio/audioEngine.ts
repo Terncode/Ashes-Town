@@ -2,20 +2,20 @@ import { AudioPoint, Playable } from '../../common/interfaces';
 import { attachDebugMethod } from '../../common/utils';
 import { PonyTownGame } from '../game';
 import { EntityNoise } from './entityNoise';
-import { SoundMixer } from './soundMixer'; 
+import { AudioMixer } from './soundMixer';
 import { SpritePlayer } from './spritePlayer';
 import { VolumeHandler } from './volumeHandler';
 
 export class AudioEngine {
-	soundMixer = new SoundMixer();
+	audioMixer: AudioMixer;
 	entityNoise: EntityNoise;
 	spritePlayer: SpritePlayer;
 	volumeHandler: VolumeHandler;
-
 	constructor(game: PonyTownGame) {
+		this.audioMixer = new AudioMixer(game);
 		this.spritePlayer = new SpritePlayer(game);
 		this.entityNoise = new EntityNoise(/*game, this.spritePlayer*/);
-		this.volumeHandler = new VolumeHandler(this, game.settings)
+		this.volumeHandler = new VolumeHandler(this, game.settings);
 		attachDebugMethod('audioEngine', this);
 	}
 	playStatic(soundFile: Playable, volume?: number) {
@@ -30,9 +30,15 @@ export class AudioEngine {
 	stopAll() {
 		this.spritePlayer.stopAll();
 		this.entityNoise.clear();
-		this.soundMixer.stopAll();
+		this.audioMixer.stopAll();
 	}
 	update() {
 		this.spritePlayer.update();
+	}
+	canPlay(value: boolean) {
+		if (!value) {
+			this.stopAll();
+		}
+		this.audioMixer.setCanPlay(value);
 	}
 }

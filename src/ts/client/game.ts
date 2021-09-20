@@ -358,7 +358,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.scale = this.getScale();
-		this.audioEngine.soundMixer.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
+		this.audioEngine.audioMixer.reloadTracks();
 		this.debug = storage.getJSON('debug', {});
 		this.drawOptions.error = message => errorReporter.reportError(message);
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
@@ -857,12 +857,10 @@ export class PonyTownGame implements Game {
 
 				this.input.onPressed(Key.F8, () => toggleWalls());
 				this.input.onPressed(Key.KEY_N, () => {
-					if (this.input.isPressed(Key.SHIFT)) {
-						this.debug.showPlayableAudios = !this.debug.showPlayableAudios;
-					} else {
-						this.debug.showGraph = !this.debug.showGraph;
-					}
-
+					this.debug.showGraph = !this.debug.showGraph;
+				});
+				this.input.onPressed(Key.KEY_M, () => {
+					this.debug.showAudioEngineData = !this.debug.showAudioEngineData;
 				});
 
 				this.input.onPressed(Key.F9, () => {
@@ -918,14 +916,6 @@ export class PonyTownGame implements Game {
 					state.flags = setFlag(state.flags, PonyStateFlags.CurlTail, !hasFlag(state.flags, PonyStateFlags.CurlTail));
 				});
 				// this.input.onReleased(Key.KEY_N, () => this.engine = (this.engine + 1) % Engine.Total);
-				this.input.onPressed(Key.KEY_N, () => {
-					this.audioEngine.soundMixer.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-					this.audioEngine.soundMixer.musicPlayer.playRandomTrack();
-				});
-				this.input.onPressed(Key.KEY_Y, () => {
-					this.audioEngine.soundMixer.initAmbientTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-					this.audioEngine.soundMixer.ambientPlayer.playRandomTrack();
-				});
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
@@ -937,8 +927,6 @@ export class PonyTownGame implements Game {
 				this.resized = true;
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
 			});
-
-			this.canvas.addEventListener('touchstart', () => this.audioEngine.soundMixer.touchAll());
 		}
 
 		this.resized = true;
@@ -966,8 +954,8 @@ export class PonyTownGame implements Game {
 
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
-		this.audioEngine.soundMixer.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-		this.audioEngine.soundMixer.playOrSwitchToRandomTrackAll();
+		this.audioEngine.audioMixer.reloadTracks();
+		this.audioEngine.canPlay(true);
 		clearItemCache();
 	}
 	togglePixelRatio() {
@@ -1064,7 +1052,7 @@ export class PonyTownGame implements Game {
 			this.socket = undefined;
 		}
 
-		this.audioEngine.stopAll();
+		this.audioEngine.canPlay(false);
 		this.input.release();
 		this.releaseWebGL();
 	}
@@ -1361,8 +1349,7 @@ export class PonyTownGame implements Game {
 		this.updateTileSets();
 		this.forceClear();
 
-		this.audioEngine.soundMixer.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
-		this.audioEngine.soundMixer.playOrSwitchToRandomTrackAll();
+		this.audioEngine.audioMixer.reloadTracks();
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.map.type);
@@ -1759,7 +1746,7 @@ export class PonyTownGame implements Game {
 		const showHelp = BETA && this.input.isPressed(Key.F1);
 		const showPalette = DEVELOPMENT && this.debug.showPalette;
 		const showGraph = DEVELOPMENT && this.debug.showGraph;
-		const showPlayableAudios = DEVELOPMENT && this.debug.showPlayableAudios;
+		const showPlayableAudios = DEVELOPMENT && this.debug.showAudioEngineData;
 		const showAdditionalStats = false;
 
 		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph || showPlayableAudios) {
@@ -1811,7 +1798,7 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT && this.debug.showGraph) {
 				drawDebugGraph(this);
-			} else if (DEVELOPMENT && this.debug.showPlayableAudios) {
+			} else if (DEVELOPMENT && this.debug.showAudioEngineData) {
 				drawDebugAudios(this);
 			}
 
@@ -2057,7 +2044,7 @@ export class PonyTownGame implements Game {
 					const drawn = this.entitiesDrawn;
 					const total = this.map.entities.length;
 					const ponies = this.map.entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
-					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush, ${this.audioEngine.soundMixer.musicPlayer.trackName} ${this.audioEngine.soundMixer.ambientPlayer.trackName}` : version;
+					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush,` : version;
 					const gl2 = isWebGL2(gl) ? ' WebGL2' : '';
 					const engine = this.engine === Engine.Default ? '' : Engine[this.engine].toUpperCase();
 					const fps = this.drawFps.toFixed(0);
