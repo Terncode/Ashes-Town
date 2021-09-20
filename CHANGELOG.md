@@ -33,7 +33,7 @@
 - Removed lit flares from trader inventory
 - Updated rules
 - Updated About page
-- Updated server performance
+- Optimized server performance
 
 #### v1.20.0
 - Extended inventory!
