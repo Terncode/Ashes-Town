@@ -3955,6 +3955,7 @@ export const terminalDoorOff = doodad(n('terminal-door-off'),
 
 //entranceroom entrance room vault
 export const erWallMiddle = registerMix(n('erWallMiddle'), mixDraw(sprites.entranceroom_middle, 0, 24), mixColliderRect(0, -7, 16, 29, true, true));
+export const erWallMiddle2 = registerMix(n('erWallMiddle2'), mixDraw(sprites.entranceroom_middle2, 0, 24), mixColliderRect(0, -7, 16, 29, true, true));
 export const erWallLeft = registerMix(n('erWallLeft'), mixDraw(sprites.entranceroom_left, 0, 24), mixColliderRect(-12, -2, 35, 59, true, true));
 export const erWallRight = registerMix(n('erWallRight'), mixDraw(sprites.entranceroom_right, 0, 24), mixColliderRect(-19, -2, 35, 59, true, true));
 export const erThingy = registerMix(n('erThingy'), mixDraw(sprites.entranceroom_thingy, 0, 24, 0), mixOrder(1));

@@ -151,7 +151,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erWallMiddle(22.125, 50.46));
 	add(entities.erWallMiddle(22.625, 50.46));
 	add(entities.erWallMiddle(23.125, 50.46));
-	add(entities.erWallMiddle(23.625, 50.46));
+	add(entities.erWallMiddle2(23.625, 50.46));
 	add(entities.erWallMiddle(27.125, 50.46));
 	add(entities.erWallMiddle(27.625, 50.46));
 	add(entities.erWallMiddle(28.125, 50.46));
