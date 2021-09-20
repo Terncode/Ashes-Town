@@ -31,14 +31,18 @@ const source = DefinedLocalization.define({
 
 
 const blockApps: string[] = [
+	'ru.etysoft.ponytown', //  "3.1v" app version
+	'ru.etysoft.ponytownre', // "3.4v" app version
+	'com.my.ponytownserser', // misspelled
 	'io.cdjiefptservers',
-	'ru.etysoft.ponytown',
-	'com.my.ponytownserser', // yes it is misspelled
+	'ru.vare.ponytownworlds',
 ];
 const showAlertOnApps: string[] = [
+	'ru.etysoft.ponytown', //  "3.1v" app version
+	'ru.etysoft.ponytownre', // "3.4v" app version
+	'com.my.ponytownserser', // misspelled
 	'io.cdjiefptservers',
-	'ru.etysoft.ponytown',
-	'com.my.ponytownserser', // yes it is misspelled
+	'ru.vare.ponytownworlds',
 ];
 const alreadyReportedStrings = new Set<string>();
 
@@ -87,7 +91,7 @@ export default function (server: ServerConfig, settings: Settings) {
 		if (settings.reportSuspiciousApps) {
 			if (requestedWith) {
 				if (!alreadyReportedStrings.has(requestedWith)) {
-					alreadyReportedStrings.add(requestedWith)
+					alreadyReportedStrings.add(requestedWith);
 					const reporter = createReporter(server, account?.id, undefined, undefined);
 					reporter.warn('Suspicious app', `Suspicious X-Requested-With header: ${requestedWith}`);
 				}
@@ -115,7 +119,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 		if (!account || (settings.blockWebView && isWebView && includes(blockApps, requestedWith))) {
 			handleJSON(server, req, res, null);
-		} else if (includes(showAlertOnApps, requestedWith)) {
+		} else if (includes(showAlertOnApps, requestedWith) || !userAgent || /^[0-9]+connection$/.test(userAgent) || userAgent === 'random' ) {
 			handleAccountRequest(account, userAgent, browserId).then(accountData => {
 				if ((accountData as { limit: boolean }).limit !== undefined) {
 					handleJSON(server, req, res, accountData);
