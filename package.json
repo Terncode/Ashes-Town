@@ -180,7 +180,7 @@
     "passport-local": "^1.0.0",
     "passport-tumblr": "^0.1.2",
     "passport-twitter": "^1.0.4",
-    "passport-vkontakte": "^0.5.0",
+    "passport-vkontakte": "^0.3.2",
     "postcss-loader": "^3.0.0",
     "pug": "^3.0.2",
     "pug-html-loader": "^1.1.5",
