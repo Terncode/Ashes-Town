@@ -7,7 +7,7 @@
 		.pony-box-tag.tag-npc(*ngIf="isNpc(pony)")
 			| NPC
 	.pony-box-rect
-		.pony-box-name
+		.pony-box-name(translate="no")
 			| {{pony.name}}
 		.pony-box-buttons
 			site-info([site]="pony.site")

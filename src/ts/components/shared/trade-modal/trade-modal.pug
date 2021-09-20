@@ -25,9 +25,9 @@
 
 .modal-footer.d-flex
 	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4(*ngIf="selected && !isBuyPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)") 
+		button.btn.btn-outline-secondary.mr-4(*ngIf="selected && !isBuyPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)" translate="no") 
 			| {{getLang(lang.lBuy)}} (-{{ selectedBuyPrice }} #[emote-box([emote]="moneyEmoji")])
-		button.btn.btn-outline-secondary(*ngIf="selected && !isSellPriceZero" [ngClass]="sellClass" (click)="sell()" [disabled]="!(selected && canSell)") 
+		button.btn.btn-outline-secondary(*ngIf="selected && !isSellPriceZero" [ngClass]="sellClass" (click)="sell()" [disabled]="!(selected && canSell)" translate="no") 
 			| {{getLang(lang.lSell)}} (+{{ selectedSellPrice }} #[emote-box([emote]="moneyEmoji")])
 	button.btn.btn-outline-secondary((click)="close.emit()")
 		| {{getLang(lang.lClose)}}
