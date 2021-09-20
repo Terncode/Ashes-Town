@@ -176,7 +176,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'You don\'t have to buy all forty one, you know.', type: MessageType.NPC},
 			{ message: 'Oh no, did I say forty one?', type: MessageType.NPCThinking},
-			{ message: 'You can\'t get forty because there is no forty one.', type: MessageType.NPC},
+			{ message: 'You can\'t get forty one because there is no forty one.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
 		[
