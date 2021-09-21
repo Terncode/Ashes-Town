@@ -157,8 +157,8 @@ export class WeaponService {
 					}
 				}
 				this.shooting.set(client, timeOutValue);
-				if (firingMode !== FiringMode.Torch)
-					return resolve(false);
+				// if (firingMode !== FiringMode.Torch)
+				// 	return resolve(false);
 			}
 
 			const map = client.map;
