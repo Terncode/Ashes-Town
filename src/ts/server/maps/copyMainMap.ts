@@ -2499,7 +2499,7 @@ export function createAudioArea(world: World, map: ServerMap) {
 	const sign4 = add(createSign(x, y, 'Play all the sounds. [CAUTION]', (_, client) => {
 		const sounds = Object.keys(audioFiles.sprite);
 		for (const sound of sounds) {
-			client.playAudio(sound as any, 100);
+			client.playAudio(getSoundId(sound as Playable), 100);
 		}
 	}));
 	const entity = add(entities.rock1(x, y));
