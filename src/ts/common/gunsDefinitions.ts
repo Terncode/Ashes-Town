@@ -330,7 +330,7 @@ battleSaddleWeapons[1] = { // riflefal
 		entities: [entities.animshot3],
 		offset: point(15, 80),
 	},
-	firingModes: FiringMode.SingleShot | FiringMode.Burst | FiringMode.DoubleShot | FiringMode.Automatic,
+	firingModes: FiringMode.SingleShot | FiringMode.Burst | FiringMode.Automatic,
 	specifications: {
 		damage: 40,
 		force: 10,
