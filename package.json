@@ -53,7 +53,8 @@
     "latest-angular": "npm i @angular/common@latest @angular/compiler@latest @angular/core@latest @angular/forms@latest @angular/platform-browser@latest @angular/platform-browser-dynamic@latest @angular/router@latest @angular/animations@latest @angular/compiler-cli@latest @angular/platform-server@latest @angular/cdk@latest --save",
     "update-fontawesome": "npm update @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-solid-svg-icons @fortawesome/angular-fontawesome --save",
     "lazy": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev\"",
-    "lazy-m": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev-m\""
+    "lazy-m": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev-m\"",
+    "lazy-m-s": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"gulp dev --sprites\""
   },
   "dependencies": {
     "@angular/animations": "^12.2.3",
