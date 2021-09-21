@@ -216,6 +216,10 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				return saySystem(client, notStorable);
 			}
 			break;
+
+		case InvAction.None:
+			// do nothing
+			break;
 		default:
 			DEVELOPMENT && console.error('Unknown action for inventory');
 			break;
