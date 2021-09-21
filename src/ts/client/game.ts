@@ -671,7 +671,7 @@ export class PonyTownGame implements Game {
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
-			if (DEVELOPMENT) {
+			if (BETA) {
 				this.input.onReleased(Key.KEY_E, () => {
 					this.weaponHandler.shootClient(false);
 				});

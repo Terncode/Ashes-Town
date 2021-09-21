@@ -477,7 +477,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	@Method({ binary: [Bin.Bool, Bin.I16, Bin.Bool], promise: true })
 	async shoot(mouth: boolean, firingMode: FiringMode, value: boolean) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			validateBoolean(mouth, 'mouth');
 			validateNumber(firingMode, 'firingMode');
 			validateBoolean(value, 'value');
@@ -488,7 +488,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	@Method({ binary: [Bin.Bool], promise: true })
 	async reload(mouth: boolean) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			validateBoolean(mouth, 'mouth');
 			this.updateLastAction();
 			return this.weaponService.reload(this.client, mouth);

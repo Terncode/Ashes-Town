@@ -3,7 +3,7 @@ import { sample, random, includes } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, Playable } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, Playable, ItemsOptions } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -41,6 +41,10 @@ import { compressPony, compressPonyString, decompressPony, decompressPonyString 
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { audioFiles } from '../../generated/audioFiles';
+import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
+import { getItemFromHoldable } from '../../common/inventory';
+import { getGunInvItem } from '../../common/gunsMap';
+import { dropInventoryItem } from '../inventoryServerUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -567,6 +571,7 @@ const createCustomTrader = (x: number, y: number) => {
 				type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
 			});
 		}
+
 		traderMethods.trader.trades.push({
 			type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
 		});
@@ -2370,6 +2375,59 @@ add(entities.radio2(61, 18));
 
 add(entities.gunpone2(100, 100));
 add(entities.gunpone(105, 100));
+
+let mouthGunSign = point(42, 17);
+const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth gun (${Object.keys(holdWeapons).length})`, (_, client) => {
+	const items = gunSignEntity.region!.entities.filter(e => e.type === entities.item.type);
+	let itemCount = 0;
+	for (const item of items) {
+		itemCount += (item.options! as ItemsOptions).items.length;
+	}
+	if (itemCount > 10) {
+		saySystem(client, 'There are too many items on already on the ground');
+		return;
+	}
+
+	const holdWeaponsKeys = Object.keys(holdWeapons);
+	const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
+	const holdWeapon = holdWeapons[holdKey]!;
+	const invItem = getItemFromHoldable(holdKey)!;
+	if (!invItem) {
+		saySystem(client, 'Something went wrong');
+		return;
+	}
+	const f = {start: point(mouthGunSign.x - 2, mouthGunSign.y - 1), end: point(mouthGunSign.x - 2, mouthGunSign.y)};
+
+	dropInventoryItem(invItem(1), mouthGunSign.x - 2, mouthGunSign.y, world, map, f);
+	dropInventoryItem(holdWeapon.magazine(1), mouthGunSign.x - 2, mouthGunSign.y, world, map, f);
+}));
+
+let gunSign = point(42, 19);
+add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battleSaddleWeapons).length})`, (_, client) => {
+	const items = gunSignEntity.region!.entities.filter(e => e.type === entities.item.type);
+	let itemCount = 0;
+	for (const item of items) {
+		itemCount += (item.options! as ItemsOptions).items.length;
+	}
+	if (itemCount > 10) {
+		saySystem(client, 'There are too many items on already on the ground');
+		return;
+	}
+
+
+	const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
+	const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
+	const holdWeapon = battleSaddleWeapons[holdKey]!;
+	const invItem = getGunInvItem(holdKey)!;
+	if (!invItem) {
+		saySystem(client, 'Something went wrong');
+		return;
+	}
+	const f = {start: point(gunSign.x - 2, gunSign.y - 1) , end: point(gunSign.x - 2, gunSign.y)};
+	dropInventoryItem(invItem(1), gunSign.x - 2 , gunSign.y, world, map, f);
+	dropInventoryItem(holdWeapon.magazine(1), gunSign.x - 2, gunSign.y, world, map, f);
+}));
+
 createAudioArea(world, map);
 
 add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
