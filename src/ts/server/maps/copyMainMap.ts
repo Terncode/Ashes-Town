@@ -2384,7 +2384,7 @@ const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth 
 		itemCount += (item.options! as ItemsOptions).items.length;
 	}
 	if (itemCount > 10) {
-		saySystem(client, 'There are too many items on already on the ground');
+		saySystem(client, 'There are too many items already on the ground');
 		return;
 	}
 
@@ -2410,7 +2410,7 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 		itemCount += (item.options! as ItemsOptions).items.length;
 	}
 	if (itemCount > 10) {
-		saySystem(client, 'There are too many items on already on the ground');
+		saySystem(client, 'There are too many items already on the ground');
 		return;
 	}
 
