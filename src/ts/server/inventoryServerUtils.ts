@@ -490,7 +490,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 				if (breakOutsideLoop) {
 					break;
 				}
-				while (items[i]!.quantity >= 0) {;
+				while (items[i]!.quantity >= 0) {
 					const added = addItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
 					if (added) {
 						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;
