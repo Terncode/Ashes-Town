@@ -167,15 +167,15 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 		} else if (trade.buyPrice !== price) {
 			openClientTrade(client, trader);
 		} else {
+			if (trade.buyPrice > caps) {
+				return saySystem(client, client.localization.get(notEnoughCaps));
+			}
 			if (trader.onTrade) {
 				const event = new TradeEvent(trade, client, sell);
 				trader.onTrade(event);
 				if (event.preventedDefault) {
 					return;
 				}
-			}
-			if (trade.buyPrice > caps) {
-				return saySystem(client, client.localization.get(notEnoughCaps));
 			}
 			if (trade.type === TradeType.Inventory) {
 				const createItem = getInventoryItemById(trade.id);
