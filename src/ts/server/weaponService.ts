@@ -170,7 +170,7 @@ export class WeaponService {
 				world.bulletController.updateLaser(client, weaponDef);
 			} else if (!isLaser) {
 				this.summonBullet(client, world, weaponDef, mouth);
-				this.processPushBack(weaponDef, client.pony, map);
+				this.processPushBack(weaponDef, client.pony, map, mouth);
 			}
 
 			this.updateObservableClients(pony, hold, mouth, broke, laserType);
@@ -298,13 +298,18 @@ export class WeaponService {
 		}
 	}
 
-	private processPushBack(weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap) {
+	private processPushBack(weaponDef: WeaponDescription, pony: ServerEntity, map: ServerMap, mouth: boolean) {
 		if (pony.vx)
 			return;
 
+		let right = isFacingRight(pony);
+		if (mouth && hasHeadTurned(pony)) {
+			right = !right;
+		}
+
 		if (isFlying(pony)) {
 			const pushBack = weaponDef.specifications.force / 100;
-			if (isFacingRight(pony)) {
+			if (right) {
 				if (!isEntityColliding(pony.x - pushBack, pony.y, map, true)) {
 					pony.x -= pushBack;
 				}
@@ -315,7 +320,7 @@ export class WeaponService {
 			}
 		} else if (!isPonyLying(pony) && !isPonySitting(pony)) {
 			const pushBack = weaponDef.specifications.force / 300;
-			if (isFacingRight(pony)) {
+			if (right) {
 				if (!isEntityColliding(pony.x - pushBack, pony.y, map, false)) {
 					pony.x -= pushBack;
 				}
@@ -343,11 +348,15 @@ export class WeaponService {
 	private summonBullet(client: IClient, world: World, desc: WeaponDescription, isMouth: boolean) {
 		const map = client.map;
 		const pony = client.pony;
-		const flipped = isFacingRight(pony);
+		let flipped = isFacingRight(pony);
 		const isHeadTurned = isMouth && hasHeadTurned(pony);
 		const bulletEntity = this.createBullet(desc, flipped, isHeadTurned);
-		const ponyWith = 1.5;
+		const ponyWidth = 1.5;
 		let offset = 0;
+
+		if (isMouth && isHeadTurned) {
+			flipped = !flipped;
+		}
 
 		if (isFlying(pony)) {
 			offset = random(-0.6, -0.7, true);
@@ -358,13 +367,15 @@ export class WeaponService {
 		} else if (isMoving(pony)) {
 			offset = random(-0.1, 0.1, true);
 		}
-		const x = bulletEntity.x += flipped ? pony.x : pony.x - ponyWith;
+		let x = bulletEntity.x += flipped ? pony.x : pony.x - ponyWidth;
 		const y = bulletEntity.y += pony.y + offset;
 		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
+
 		world.bulletController.addMovingBullet(bulletEntity, point(x, y), desc, map, pony);
 	}
 	private createBullet(weapon: WeaponDescription, flipped: boolean, headFlipped: boolean) {
 		flipped = headFlipped ? !flipped : flipped;
+
 		const bulletEntityRan = sample(weapon.bullet.entity)!;
 		const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
 		const bullet = bulletEntityMethod(weapon.barrel.x, weapon.barrel.y);
