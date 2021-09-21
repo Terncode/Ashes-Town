@@ -1,5 +1,5 @@
 import {
-	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject, InventoryItem
+	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject, InventoryItem, AdditionalHoldData
 } from './interfaces';
 import { Language } from './localization';
 
@@ -440,9 +440,16 @@ export interface CharacterState {
 	toy?: number;
 	confetti?: number;
 	flags?: CharacterStateFlags;
-	hold?: string;
 	drunk?: number;
 	mintAls?: number;
+	hold?: string;
+	gun?: string;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
+}
+export interface HoldState {
+	type: string;
+	damage?: number;
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {

@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, AudioPoint
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -23,7 +23,6 @@ import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './guns/gunsLogic';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -53,6 +52,7 @@ export class ClientActions implements SocketClient {
 			(supportsWasm ? InfoFlags.SupportsWASM : 0) |
 			(supportsLetAndConst() ? InfoFlags.SupportsLetAndConst : 0);
 
+		this.game.weaponHandler.resetActiveStatus();
 		this.game.send(server => server.actionParam2(Action.Info, info));
 	}
 	disconnected() {
@@ -219,16 +219,42 @@ export class ClientActions implements SocketClient {
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
 				break;
-			case Action.Shoot:
-				const pony = this.game.map.entitiesById.get(id);
-				if (pony && isPony(pony)) {
-					shoot(this.game, pony, param as number);
+			case Action.GunHoldUpdate:
+				if (this.game.player) {
+					this.game.player.gunData = param;
+				} else {
+					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
 				}
+				break;
+			case Action.HoldUpdate:
+				if (this.game.player) {
+					this.game.player!.holdData = param;
+				} else {
+					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
+				}
+				break;
+			case Action.Reload:
+				this.game.weaponHandler.setReload(param as boolean);
 				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.Bool, Bin.Bool, Bin.F32, Bin.I8] })
+	entityShoot(id: number, hold: number, broke: boolean, mouth: boolean, newX: number, laserType: number) {
+		const pony = this.game.map.entitiesById.get(id);
+		if (pony && isPony(pony)) {
+			const s: ShootDes = {
+				shootType: mouth ? ShootType.Mouth : ShootType.BattleSaddle,
+				type: hold,
+				break: broke,
+				newX,
+				laserType,
+			};
+			this.game.weaponHandler.shoot(pony, s);
+		}
+	}
+
 	@Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.game.player = undefined;
@@ -347,6 +373,24 @@ export class ClientActions implements SocketClient {
 				`  frame |     server     |     client     |    \n` +
 				`-----------------------------------------------\n` +
 				`${log}`);
+		}
+	}
+	@Method({ binary: [Bin.U16, Bin.U32, BinEntityId, Bin.Obj] })
+	playAudio(playableId: number, volume: number, entityId?: number, audioPoint?: AudioPoint) {
+		const playable = this.game.audioEngine.spritePlayer.getAudioSpriteNameById(playableId);
+		if (!playable) {
+			DEVELOPMENT && console.error(`Playable id ${playableId} has missing audio mapping`);
+			return;
+		}
+		if (entityId) {
+			const entity = this.game.map.entitiesById.get(entityId);
+			if (entity) {
+				this.game.audioEngine.playOnEntity(playable, entityId, volume);
+			}
+		} else if (audioPoint) {
+			this.game.audioEngine.playOnPos(playable, audioPoint, volume);
+		} else {
+			this.game.audioEngine.playStatic(playable, volume);
 		}
 	}
 }

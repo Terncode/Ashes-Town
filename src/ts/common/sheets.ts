@@ -861,22 +861,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		],
 	},
 	{
-		...waistSheet,
-		name: 'offset - waist  battle accessory',
-		fieldName: 'waistBattleAccessory',
-		offsets: offsets.waistAccessoryOffsets,
-		layers: [
-			bodyLayer,
-			{ name: 'behind', set: 'waistBattleAccessoriesBehind' },
-			{ name: 'front', set: 'waistBattleAccessories' },
-			{
-				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
-					pony.wings = x === 16 ? specialSet(1) : ignoreSet();
-				},
-			},
-		],
-	},
-	{
 		...chestSheet,
 		name: 'offset - back accessory',
 		fieldName: 'backAccessory',

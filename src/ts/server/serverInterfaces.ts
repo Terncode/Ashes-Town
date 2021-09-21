@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem, WeaponDescription, WeaponData, AdditionalHoldData
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -113,6 +113,7 @@ export interface ServerRegion extends Region {
 	entityRemoves: number[];
 	tileUpdates: TileUpdate[];
 	clients: IClient[]; // subscribed clients
+	clientPonies: IClient[]; // client pony in region
 	bounds: Readonly<Rect>;
 	boundsWithBorder: Readonly<Rect>;
 	subscribeBounds: Readonly<Rect>; // screen space
@@ -170,7 +171,11 @@ export interface ServerMap extends IMap<ServerRegion> {
 export interface HistoryAction {
 	undoRedo: (isUndo: boolean) => HistoryActionResult;
 }
-
+export interface GunServerDef {
+	type: number;
+	name: string;
+	invItem?: CreateInventoryItem<WeaponData>;
+}
 
 export interface WallsHistory {
 	x: number;
@@ -229,6 +234,12 @@ export interface IClient extends ClientActions, ClientExtensions {
 		get: () => number,
 		set: (value: number) => void,
 	};
+	health: {
+		get: () => number;
+		set: (value: number) => number
+	};
+	shooting: boolean;
+	reloading: boolean;
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;
@@ -344,9 +355,19 @@ export interface ServerEntity extends Entity {
 
 	despawnTimeout?: NodeJS.Timeout;
 
+	gunData?: AdditionalHoldData;
+	holdData?: AdditionalHoldData;
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
+}
+
+export interface BulletServerEntity extends ServerEntity {
+	weaponDef: WeaponDescription;
+	map: ServerMap;
+	owner: ServerEntity;
+	initialPos: Point;
+	regions: (ServerRegion | undefined)[];
 }
 
 export type NPC = Omit<(ServerEntity & Pony), 'client'>;

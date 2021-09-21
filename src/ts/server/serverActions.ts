@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, FiringMode
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, getHoldItemType } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
@@ -39,8 +39,9 @@ import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { shootableGuns } from '../common/gunsDefinitions';
+
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem, inventoryStoreGunItem } from './inventoryServerUtils';
+import { WeaponService } from './weaponService';
 
 interface AddedEntity {
 	name: string;
@@ -93,6 +94,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly supporterInvites: SupporterInvitesService,
 		private readonly moneyTransferService: MoneyTransferService,
 		private readonly freezeService: FreezeService,
+		private readonly weaponService: WeaponService,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
@@ -151,6 +153,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.freezeService.clientDisconnected(this.client);
+		this.weaponService.clientDisconnected(this.client, this.world);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
@@ -245,22 +248,6 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				this.hiding.requestUnhideAll(this.client);
 				break;
-			case Action.Shoot: {
-				if (!DEVELOPMENT) {
-					return;
-				}
-
-				const pony = this.client.pony;
-
-				if (pony.options && pony.options.hold && shootableGuns.has(pony.options.hold)) {
-					if (pony.region) {
-						for (const client of pony.region.clients) {
-							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
-						}
-					}
-				}
-				break;
-			}
 			default:
 				if (this.client.isSwitchingMap)
 					return;
@@ -488,6 +475,28 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid Action (${action})`);
 		}
 	}
+	@Method({ binary: [Bin.Bool, Bin.I16, Bin.Bool], promise: true })
+	async shoot(mouth: boolean, firingMode: FiringMode, value: boolean) {
+		if (DEVELOPMENT) {
+			validateBoolean(mouth, 'mouth');
+			validateNumber(firingMode, 'firingMode');
+			validateBoolean(value, 'value');
+			this.updateLastAction();
+			return this.weaponService.ponyShoot(this.client, this.world, mouth, firingMode, value);
+		}
+		return false;
+	}
+	@Method({ binary: [Bin.Bool], promise: true })
+	async reload(mouth: boolean) {
+		if (DEVELOPMENT) {
+			validateBoolean(mouth, 'mouth');
+			this.updateLastAction();
+			return this.weaponService.reload(this.client, mouth);
+		}
+		return false;
+	}
+
+
 	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })
 	undoRedo(_isRedo: boolean) {
 		this.mapEditingStub();
@@ -533,8 +542,9 @@ export class ServerActions implements IServerActions, SocketServer {
 			inventoryItemUse(this.client, inventoryItemPos);
 		} else if (this.client.pony.options && this.client.pony.options.hold) {
 			inventoryStoreHoldableItem(this.client, inventoryItemPos);
+		} else if (this.client.pony.options && this.client.pony.options.gun) {
+			inventoryStoreGunItem(this.client, inventoryItemPos);
 		}
-
 	}
 	@Method({ promise: true, rateLimit: '10/s',  binary: [Bin.U16, Bin.U8, Bin.Bool] })
 	async inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean) {
@@ -1086,7 +1096,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.pony.x + placementRange < x || this.pony.x - placementRange > x ||
 			this.pony.y + placementRange < y || this.pony.y - placementRange > y)
 			return this.client.reporter.danger('Client tried to placed fire entity outside placement area');
-		if (this.pony.options!.hold === entities.placeEntitiesTool.type) {
+		if (getHoldItemType(this.pony) === entities.placeEntitiesTool.type) {
 
 			const permission = this.isAllowedType(type);
 			if (permission === ObjectPermission.Forbidden) {

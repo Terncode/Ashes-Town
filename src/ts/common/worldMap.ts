@@ -25,8 +25,6 @@ import { WeatherHandler } from '../client/weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
-import { updateBullets } from '../client/guns/gunsLogic';
-
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -47,6 +45,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		entitiesDrawable: [],
 		entitiesWithNames: [],
 		entitiesWithChat: [],
+		entitiesWithHealth: [],
 		entitiesMoving: [],
 		entitiesTriggers: [],
 		entitiesLight: [],
@@ -442,6 +441,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	map.entitiesById.delete(entity.id);
 	removeItemFast(map.entities, entity);
 	removeItem(map.entitiesWithChat, entity);
+	removeItem(map.entitiesWithHealth, entity);
 	removeItem(map.entitiesWithNames, entity);
 
 	if (isDrawable(entity)) {
@@ -475,6 +475,7 @@ function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 		map.entities = map.entities.filter(filter);
 		map.entitiesDrawable = map.entitiesDrawable.filter(filter);
 		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
+		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
 		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
 		map.entitiesMoving = map.entitiesMoving.filter(filter);
 		map.poniesToDecode = map.poniesToDecode.filter(filter);
@@ -557,6 +558,9 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 				for (const e of region.entities) {
 					if (e.name !== undefined && e !== player && pickAny(e, hover)) {
 						pushUniq(map.entitiesWithNames, e);
+						if (e.healthBar) {
+							pushUniq(map.entitiesWithHealth, e);
+						}
 					}
 				}
 			}
@@ -632,9 +636,7 @@ export function updateMap(map: WorldMap, delta: number) {
 		if (region.walkableMapDirty) {
 			generateRegionWalkableMap(region, map);
 		}
-
 	});
-	updateBullets(map, delta);
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
@@ -685,7 +687,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 
 		if (entity.type === PONY_TYPE) {
 			const pony = entity as Pony;
-			updatePonyEntity(pony, delta, gameTime, safe);
+			updatePonyEntity(pony, delta, gameTime, safe, game);
 
 			const wasSwimming = pony.swimming;
 			if (!isPonyFlying(pony)) {
@@ -766,6 +768,17 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 		if (says.typingTime !== undefined) {
 			says.typingTime += delta * 2;
+		}
+	}
+
+	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
+		const entity = map.entitiesWithHealth[i];
+		const says = entity.healthBar!;
+
+		says.time += delta * 2;
+		if (says.time > 10) {
+			entity.healthBar!.diff = 0;
+			map.entitiesWithHealth.splice(i, 1);
 		}
 	}
 

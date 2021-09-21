@@ -101,6 +101,7 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
+
 export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
 	const ex = entity.x;
 	const ey = entity.y;

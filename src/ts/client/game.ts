@@ -26,12 +26,11 @@ import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
-import { drawFullScreenMessage, drawNames, drawChat } from '../graphics/graphicsUtils';
+import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars } from '../graphics/graphicsUtils';
 import { Key } from './input/input';
 import { loadAndInitSpriteSheets } from './spriteUtils';
 import { version, isMobile } from './data';
 import { Game } from './gameLoop';
-import { Audio } from '../components/services/audio';
 import { getPixelRatio } from './canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
 import { nom } from './ponyAnimations';
@@ -49,14 +48,14 @@ import { createDefaultButtonActions, useAction, deserializeActions, clearItemCac
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, updateRangeIndicator, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph } from './draw';
+import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDebugAudios } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact,
 } from './playerActions';
 import { fontSmallPal, fontSmall, font, fontMono } from './fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
-import { initializeToys, initializeGuns } from './ponyDraw';
+import { initializeVariables } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { timeStart, timeEnd, timingCollate, timeReset } from './timing';
@@ -76,6 +75,9 @@ import { definedLocalization } from './gameUtils';
 import * as lang from './localizationStrings/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drinkInput';
+import { getPonyHoldType } from './ponyUtils';
+import { WeaponHandler } from './weaponHandler';
+import { AudioEngine } from './Audio/audioEngine';
 
 interface Minimap {
 	width: number;
@@ -212,6 +214,7 @@ export class PonyTownGame implements Game {
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
+	onHealthUpdate = new Subject<number>();
 	onTradeInterface = new Subject<TradeData | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
@@ -307,21 +310,33 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+	private drawHealthBars = true;
+	weaponHandler = new WeaponHandler(this);
 	inventory: InventoryObject = {
 		items: [],
 	};
 	money = 0;
+	health = 100;
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
+	audioEngine = new AudioEngine(this);
 	constructor(
-		public audio: Audio,
 		private storage: StorageService,
 		public settings: SettingsService,
 		public model: Model,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
+		const loadAudio = () => this.audioEngine.spritePlayer.init();
+		if (model.account) {
+			loadAudio();
+		} else {
+			const sub = model.accountChanged.subscribe(() => {
+				loadAudio();
+				sub.unsubscribe();
+			});
+		}
 		this.mapEditing = new MapEditing(this, storage);
 		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
 		if (settings.browser.lowGraphicsMode !== undefined) {
@@ -347,9 +362,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.scale = this.getScale();
-		this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
-		this.audio.musicPlayer.setVolume(this.musicVolume);
-		this.audio.ambientPlayer.setVolume(this.ambientVolume);
+		this.audioEngine.audioMixer.reloadTracks();
 		this.debug = storage.getJSON('debug', {});
 		this.drawOptions.error = message => errorReporter.reportError(message);
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
@@ -362,12 +375,6 @@ export class PonyTownGame implements Game {
 	}
 	get isConnected() {
 		return !(!this.socket || !this.socket.isConnected);
-	}
-	get musicVolume() {
-		return this.settings.browser.musicVolume === undefined ? 50 : this.settings.browser.musicVolume;
-	}
-	get ambientVolume() {
-		return this.settings.browser.ambientVolume === undefined ? 50 : this.settings.browser.ambientVolume;
 	}
 	get disableLighting() {
 		if (this.settings.browser.graphicsQuality === GraphicsQuality.Low) {
@@ -540,16 +547,16 @@ export class PonyTownGame implements Game {
 			this.input.onPressed([Key.KEY_B], () => boopAction(this));
 		//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed([Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
+				const holdingPlaceTool = this.player && getPonyHoldType(this.player) === placeEntitiesTool.type;
 				if (!holdingPlaceTool) {
 				boopAction(this);
 				}
 			});
 
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
-				const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
-				const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
+				const holdingPlaceTool = this.player && getPonyHoldType(this.player) === placeEntitiesTool.type && this.canEditMap;
+				const holdingToggleWallsTool = this.player && getPonyHoldType(this.player) === changeWallsTool.type && this.canEditMap;
+				const holdingTileChangeTool = this.player && getPonyHoldType(this.player) === changeTileTool.type && this.canEditMap;
 				if (holdingPlaceTool) {
 					this.mapEditing.changePlaceEntity(false);
 				} else if (holdingToggleWallsTool) {
@@ -608,10 +615,10 @@ export class PonyTownGame implements Game {
 			});
 			// building tools
 			this.input.onReleased(Key.KEY_J, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 
-				if (this.player!.hold !== changeTileTool.type) {
+				if (getPonyHoldType(this.player) !== changeTileTool.type) {
 						this.send(server => server.action(Action.SwitchToTileTool));
 						this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
@@ -619,25 +626,25 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_F, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== placeEntitiesTool.type) {
-					if (this.player!.hold !== colorEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== placeEntitiesTool.type) {
+					if (getPonyHoldType(this.player) !== colorEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToPlaceTool));
 						this.showSystemMessage(definedLocalization.get(lang.lHammer));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === placeEntitiesTool.type) {
+				if (getPonyHoldType(this.player) === placeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
 				}
 			});
 			this.input.onReleased(Key.KEY_T, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== changeWallsTool.type) {
+				if (getPonyHoldType(this.player) !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
 					this.showSystemMessage(definedLocalization.get(lang.lSaw));
 				} else {
@@ -645,30 +652,35 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(Key.KEY_V, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== moveEntitiesTool.type) {
-					if (this.player!.hold !== cloneEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== moveEntitiesTool.type) {
+					if (getPonyHoldType(this.player) !== cloneEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
 						this.showSystemMessage(definedLocalization.get(lang.lCrowbar));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === moveEntitiesTool.type) {
-					if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (getPonyHoldType(this.player) === moveEntitiesTool.type) {
+					if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
-			DEVELOPMENT && this.input.onReleased(Key.KEY_E, () => {
-				this.send(s => s.action(Action.Shoot));
-			});
+			if (DEVELOPMENT) {
+				this.input.onReleased(Key.KEY_E, () => {
+					this.weaponHandler.shootClient(false);
+				});
+				this.input.onPressed(Key.KEY_E, () => {
+					this.weaponHandler.shootClient(true);
+				});
+			}
 			this.input.onReleased(Key.KEY_G, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(getPonyHoldType(this.player)) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== removeEntitiesTool.type) {
+				if (getPonyHoldType(this.player) !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lBroom));
 				} else {
@@ -849,6 +861,9 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.KEY_N, () => {
 					this.debug.showGraph = !this.debug.showGraph;
 				});
+				this.input.onPressed(Key.KEY_M, () => {
+					this.debug.showAudioEngineData = !this.debug.showAudioEngineData;
+				});
 
 				this.input.onPressed(Key.F9, () => {
 					if (loseContext) {
@@ -903,14 +918,6 @@ export class PonyTownGame implements Game {
 					state.flags = setFlag(state.flags, PonyStateFlags.CurlTail, !hasFlag(state.flags, PonyStateFlags.CurlTail));
 				});
 				// this.input.onReleased(Key.KEY_N, () => this.engine = (this.engine + 1) % Engine.Total);
-				this.input.onPressed(Key.KEY_N, () => {
-					this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-					this.audio.musicPlayer.playRandomTrack();
-				});
-				this.input.onPressed(Key.KEY_Y, () => {
-					this.audio.initAmbientTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-					this.audio.ambientPlayer.playRandomTrack();
-				});
 				// this.input.onPressed(Key.KEY_G, () => this.wind = Math.max(0, this.wind - 1));
 				// this.input.onReleased(Key.KEY_M, () => this.send(server => server.editorAction({ type: 'party' })));
 				this.input.onPressed(Key.COMMA, () => this.deltaMultiplier = 0.5);
@@ -922,8 +929,6 @@ export class PonyTownGame implements Game {
 				this.resized = true;
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
 			});
-
-			this.canvas.addEventListener('touchstart', () => this.audio.touchAll());
 		}
 
 		this.resized = true;
@@ -951,8 +956,8 @@ export class PonyTownGame implements Game {
 
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
-		this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
-		this.audio.playOrSwitchToRandomTrackAll();
+		this.audioEngine.audioMixer.reloadTracks();
+		this.audioEngine.canPlay(true);
 		clearItemCache();
 	}
 	togglePixelRatio() {
@@ -994,8 +999,7 @@ export class PonyTownGame implements Game {
 			this.offlinePony = createPony(0, 0, OFFLINE_PONY, palettes.defaultPalette, this.paletteManager);
 			this.supporterPony = createPony(0, 0, SUPPORTER_PONY, palettes.defaultPalette, this.paletteManager);
 			this.discordPony = createPony(0, 0, DISCORD_PONY, palettes.defaultPalette, this.paletteManager);
-			initializeToys(this.paletteManager);
-			initializeGuns(this.paletteManager);
+			initializeVariables(this.paletteManager);
 		} catch (e) {
 			this.errorReporter.captureEvent({ name: 'failed game.initWebGL', error: e.message, stack: e.stack });
 			this.releaseWebGL();
@@ -1050,13 +1054,13 @@ export class PonyTownGame implements Game {
 			this.socket = undefined;
 		}
 
-		this.audio.stopAll();
+		this.audioEngine.canPlay(false);
 		this.input.release();
 		this.releaseWebGL();
 	}
 	startup(socket: ClientSocketService, mod: RoleState) {
 		if (this.settings.account.actions) {
-			this.actions = deserializeActions(this.settings.account.actions);
+			this.actions = deserializeActions(this.settings.account.actions, this);
 		} else {
 			this.actions = createDefaultButtonActions();
 		}
@@ -1070,8 +1074,8 @@ export class PonyTownGame implements Game {
 		this.selected = undefined;
 		this.party = undefined;
 		this.socket = socket;
-		this.audio.musicPlayer.setVolume(this.musicVolume);
-		this.audio.ambientPlayer.setVolume(this.ambientVolume);
+		//this.audioEngine.soundMixer.musicPlayer.setVolume(this.musicVolume);
+		//this.audioEngine.soundMixer.ambientPlayer.setVolume(this.ambientVolume);
 		// this.audio.play();
 		this.mod = mod;
 		this.nextFriendsCRC = performance.now() + 5 * SECOND;
@@ -1103,6 +1107,7 @@ export class PonyTownGame implements Game {
 		}
 
 		updateMap(this.map, delta);
+		this.weaponHandler.updateBullets(delta);
 
 		if (!this.socket || !this.socket.isConnected || !this.element)
 			return;
@@ -1353,29 +1358,14 @@ export class PonyTownGame implements Game {
 		this.updateTileSets();
 		this.forceClear();
 
-
-		/*
-		NOTE:
-			Unable to load track error won't appear in development and in production it will break the map.
-			This error capturing will raise error alert message to player with developer role...
-
-			TODO: find a way to validate tracks?
-		*/
-		try {
-			this.audio.initTracks(this.season, this.holiday, this.map.type, this.map.state.weather);
-			this.audio.playOrSwitchToRandomTrackAll();
-		} catch (error) {
-			if (this.model.account && this.model.account.roles && this.model.account.roles.includes('dev')) {
-				console.error(error);
-				alert('Unable to load one of the audio files!');
-			}
-		}
+		this.audioEngine.audioMixer.reloadTracks();
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.map.type);
 	}
 	draw() {
 		redrawActionButtons(this.actionsChanged);
+		this.audioEngine.update();
 		this.actionsChanged = false;
 
 		if (!this.webgl)
@@ -1478,6 +1468,7 @@ export class PonyTownGame implements Game {
 		drawOptions.holiday = this.holiday;
 		drawOptions.renderItems = !this.settings.account.disableInvItemRendering;
 		drawOptions.ghosting = ghosting || undefined;
+		drawOptions.delta = delta;
 
 		if (DEVELOPMENT) {
 			drawOptions.debug = this.debug;
@@ -1536,7 +1527,6 @@ export class PonyTownGame implements Game {
 		gl.enable(gl.BLEND);
 		gl.blendEquation(gl.FUNC_ADD);
 		gl.depthFunc(gl.ALWAYS);
-
 		if (drawSceneDirectlyOntoScreen) {
 			TIMING && timeStart('color -> screen');
 			gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
@@ -1667,9 +1657,13 @@ export class PonyTownGame implements Game {
 		bindTexture(gl, 1, this.paletteManager.texture);
 		paletteBatch.begin();
 
+		if (this.drawHealthBars) {
+			drawHealthBars(paletteBatch, this.map.entitiesWithHealth, this.player, this.camera, !!this.mod);
+		}
+
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes);
+				paletteBatch, this.map.entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
 			drawChat(
 				paletteBatch, this.map.entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
@@ -1775,9 +1769,10 @@ export class PonyTownGame implements Game {
 		const showHelp = BETA && this.input.isPressed(Key.F1);
 		const showPalette = DEVELOPMENT && this.debug.showPalette;
 		const showGraph = DEVELOPMENT && this.debug.showGraph;
+		const showPlayableAudios = DEVELOPMENT && this.debug.showAudioEngineData;
 		const showAdditionalStats = false;
 
-		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph) {
+		if (showFPS || showHelp || showPalette || showAdditionalStats || showGraph || showPlayableAudios) {
 			// 1 to 1 pixel scale drawing
 			TIMING && timeStart('showFps');
 			const scale = 2;
@@ -1826,7 +1821,13 @@ export class PonyTownGame implements Game {
 
 			if (DEVELOPMENT && this.debug.showGraph) {
 				drawDebugGraph(this);
+			} else if (DEVELOPMENT && this.debug.showAudioEngineData) {
+				drawDebugAudios(this);
 			}
+
+			// if (DEVELOPMENT && this.debug.showPlayableAudios) {
+			// 	drawDebugAudios(this);
+			// }
 
 			if (DEVELOPMENT && showPalette) {
 				const paletteTexture = this.paletteManager.texture!;
@@ -1894,7 +1895,7 @@ export class PonyTownGame implements Game {
 			bindTexture(gl, 1, this.paletteManager.texture);
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
-				paletteBatch, map, this.camera, this.player, options, this.tileSets, this.editor.selectedEntities);
+				paletteBatch, map, this.camera, this.player, options, this.tileSets, this.editor.selectedEntities, this.audioEngine);
 			if (DEVELOPMENT && this.drawOptions.showHeightmap) {
 				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.map, this.camera);
 			}
@@ -2066,7 +2067,7 @@ export class PonyTownGame implements Game {
 					const drawn = this.entitiesDrawn;
 					const total = this.map.entities.length;
 					const ponies = this.map.entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
-					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush, ${this.audio.musicPlayer.trackName} ${this.audio.ambientPlayer.trackName}` : version;
+					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush,` : version;
 					const gl2 = isWebGL2(gl) ? ' WebGL2' : '';
 					const engine = this.engine === Engine.Default ? '' : Engine[this.engine].toUpperCase();
 					const fps = this.drawFps.toFixed(0);
@@ -2095,6 +2096,9 @@ export class PonyTownGame implements Game {
 		spriteBatch!.flushes = 0;
 		paletteBatch!.drawnTrisStats = 0;
 		paletteBatch!.flushes = 0;
+	}
+	get gameTime() {
+		return this.drawOptions.gameTime;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

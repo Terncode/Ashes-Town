@@ -4,7 +4,7 @@ import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interface
 import { compressTiles } from '../common/compress';
 import { rect, withBorder, withPadding } from '../common/rect';
 import {
-	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC
+	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC, PONY_TYPE
 } from '../common/constants';
 import { rectToScreen } from '../common/positionUtils';
 import { removeItem, hasFlag } from '../common/utils';
@@ -38,6 +38,7 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		entityRemoves: [],
 		tileUpdates: [],
 		clients: [],
+		clientPonies: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -78,6 +79,7 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		entityRemoves: [],
 		tileUpdates: [],
 		clients: [],
+		clientPonies: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -132,6 +134,10 @@ export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, ma
 	if (hasFlag(entity.flags, EntityFlags.Movable)) {
 		region.movables.push(entity);
 	}
+	if (entity.type === PONY_TYPE && entity.client) {
+		region.clientPonies.push(entity.client);
+	}
+
 }
 
 export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
@@ -147,6 +153,10 @@ export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntit
 	}
 
 	removeItem(region.movables, entity);
+	if (entity.type === PONY_TYPE && entity.client) {
+		removeItem(region.clientPonies, entity.client);
+	}
+
 	return removed;
 }
 

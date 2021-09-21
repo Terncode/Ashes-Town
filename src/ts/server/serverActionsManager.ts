@@ -33,6 +33,7 @@ import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
+import { WeaponService } from './weaponService';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -54,6 +55,8 @@ export function createServerActionsFactory(
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
+	const weaponService =  new WeaponService();
+
 	const ignorePlayer = createIgnorePlayer(updateAccount);
 	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
 	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats);
@@ -114,8 +117,8 @@ export function createServerActionsFactory(
 		createClientAndPony(client, friendIds, hideIds, server, world);
 
 		return new ServerActions(
-			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, freezeService, getSettings, server, say, move, hiding,
-			accountService, ignorePlayer, findClientByEntityId, friends
+			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, freezeService, weaponService,
+			getSettings, server, say, move, hiding, accountService, ignorePlayer, findClientByEntityId, friends
 		);
 	}
 

@@ -1,4 +1,4 @@
-import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
+import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject, WeaponData, InventoryAdditionalData, FiringMode } from './interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
@@ -10,7 +10,8 @@ export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const holdableMap = new Map<number, CreateInventoryItem>();
 
 // Function return function for creating an inventory item and binds inventory item properties to function
-function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id'>): CreateInventoryItem {
+function describeInventoryItem<T = undefined>(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id' | 'additionalData'>,
+												additionalData = InventoryAdditionalData.None): CreateInventoryItem<T> {
 
 	// checks if id is lowercase other wise it will convert
 	if (id.toLowerCase() !== id) {
@@ -41,12 +42,34 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 			quantity,
 		};
 		if (invItem.maxDurability) {
+			if (damaged !== undefined) {
+				if (invItem.maxDurability < damaged) {
+					DEVELOPMENT && console.warn(`Create inventory item: Damage too high "${damaged}" allowed "${invItem.maxDurability}"`);
+					damaged	= invItem.maxDurability;
+				} else if (damaged <= 0) {
+					DEVELOPMENT && console.warn(`Create inventory item: Damage too low "${damaged}"`);
+					damaged	= 1;
+				}
+			}
+
 			if (damaged) {
 				item.damage = damaged;
 			} else {
 				item.damage = invItem.maxDurability;
 			}
 		}
+		if (additionalData && maxQuantity > 1) {
+			throw new Error(`Inv item description error: ${id} quantity cannot be more than 1 with property additionalData`);
+		}
+
+		switch (additionalData) {
+			case InventoryAdditionalData.WeaponData:
+				appendEmptyWeaponData(item);
+				break;
+			default:
+				break;
+		}
+
 		return item;
 	};
 
@@ -83,6 +106,9 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 			holdableMap.set(type, method as CreateInventoryItem);
 		}
 	}
+	if (additionalData) {
+		method.additionalData = additionalData;
+	}
 
 	// If client we bind icons to function it is not needed on server as that is visual representation of the item
 	if (!SERVER) {
@@ -94,7 +120,15 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 	}
 
 	inventoryItems.set(id, method as CreateInventoryItem);
-	return method as CreateInventoryItem;
+	return method as CreateInventoryItem<T>;
+}
+
+export function appendEmptyWeaponData(inv: InventoryItem<WeaponData>) {
+	inv.data = {
+		damage: 0,
+		magazine: null,
+		mode: FiringMode.Safe,
+	};
 }
 
 export function getInventoryItemById(id: string): CreateInventoryItem | undefined {
@@ -168,8 +202,8 @@ export function getInventorySlotsCount(supporterLevel: number) {
 	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.default);
 }
 
-export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {
-	return holdableMap.get(entityType);
+export function getItemFromHoldable<T = undefined>(entityType: CreateEntityMethod['type']): CreateInventoryItem<T> | undefined {
+	return holdableMap.get(entityType) as CreateInventoryItem<T> | undefined;
 }
 // Food
 export const invApple = describeInventoryItem('apple', { default: 'Apple', ru: 'Яблоко' }, {
@@ -701,94 +735,97 @@ export const invMeleeBotVodSh = describeInventoryItem('meleebotvodsh', { default
 	}
 });*/
 // Ranged weapons
-export const invDiyPistol = describeInventoryItem('diy_pistol', { default: 'Scrap pistol', ru: 'Самодельный пистолет'}, {
+export const invDiyPistol = describeInventoryItem<WeaponData>('diy_pistol', { default: 'Scrap pistol', ru: 'Самодельный пистолет'}, {
 	holdableType: [entities.diypistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_diygun,
 	}
-});
-export const invDiyRevolver = describeInventoryItem('diy_revolver', { default: 'Scrap revolver', ru: 'Самодельный револьвер'}, {
+}, InventoryAdditionalData.WeaponData);
+export const invDiyRevolver = describeInventoryItem<WeaponData>('diy_revolver', { default: 'Scrap revolver', ru: 'Самодельный револьвер'}, {
 	holdableType: [entities.diyrevolver.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_diyrevolver,
 	}
-});
-export const invDiySmg = describeInventoryItem('diy_smg', { default: 'Scrap SMG', ru: 'Самодельный ПП'}, {
+}, InventoryAdditionalData.WeaponData);
+export const invDiySmg = describeInventoryItem<WeaponData>('diy_smg', { default: 'Scrap SMG', ru: 'Самодельный ПП'}, {
 	holdableType: [entities.diyscrap.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_scrap,
 	}
-});
-export const inv10mmPistol = describeInventoryItem('10mm_pistol', { default: '10mm pistol', ru: '10мм пистолет'}, {
+}, InventoryAdditionalData.WeaponData);
+export const inv10mmPistol = describeInventoryItem<WeaponData>('10mm_pistol', { default: '10mm pistol', ru: '10мм пистолет'}, {
 	holdableType: [entities.pistol10mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_10mm,
 	}
-});
-export const inv10mmSmg = describeInventoryItem('10mm_smg', { default: '10mm SMG', ru: '10мм ПП'}, {
+}, InventoryAdditionalData.WeaponData);
+export const inv10mmSmg = describeInventoryItem<WeaponData>('10mm_smg', { default: '10mm SMG', ru: '10мм ПП'}, {
 	holdableType: [entities.smg10mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_10mmsmg,
 	}
-});
-export const inv127mmPistol = describeInventoryItem('127mm_pistol', { default: '12.7mm pistol', ru: '12.7мм пистолет'}, {
+}, InventoryAdditionalData.WeaponData);
+export const inv127mmPistol = describeInventoryItem<WeaponData>('127mm_pistol', { default: '12.7mm pistol', ru: '12.7мм пистолет'}, {
 	holdableType: [entities.mmpistol127.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_127mm,
 	}
-});
-export const inv9mmPistol = describeInventoryItem('9mm_pistol', { default: '9mm pistol', ru: '9мм пистолет'}, {
+}, InventoryAdditionalData.WeaponData);
+export const inv9mmPistol = describeInventoryItem<WeaponData>('9mm_pistol', { default: '9mm pistol', ru: '9мм пистолет'}, {
 	holdableType: [entities.pistol9mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_9mm,
 	}
-});
-export const inv9mmSmg = describeInventoryItem('9mm_smg', { default: '9mm SMG', ru: '9мм ПП'}, {
+}, InventoryAdditionalData.WeaponData);
+
+
+export const inv9mmSmg = describeInventoryItem<WeaponData>('9mm_smg', { default: '9mm SMG', ru: '9мм ПП'}, {
 	holdableType: [entities.smg9mm.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
+	maxDurability: 200,
 	icon: {
 		sprite: sprites.weprang_9mmsmg,
 	}
-});
-export const inv44magnum = describeInventoryItem('magnum44', { default: 'Magnum', ru: 'Магнум'}, {
+}, InventoryAdditionalData.WeaponData);
+export const inv44magnum = describeInventoryItem<WeaponData>('magnum44', { default: 'Magnum', ru: 'Магнум'}, {
 	holdableType: [entities.magnum44.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_44magnum,
 	}
-});
-export const invLaserPistol = describeInventoryItem('laser_pistol', { default: 'Laser raygun', ru: 'Лазерный излучатель'}, {
+}, InventoryAdditionalData.WeaponData);
+export const invLaserPistol = describeInventoryItem<WeaponData>('laser_pistol', { default: 'Laser raygun', ru: 'Лазерный излучатель'}, {
 	holdableType: [entities.laserpistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_laser,
 	}
-});
-export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma blaster', ru: 'Плазменный бластер'}, {
+}, InventoryAdditionalData.WeaponData);
+export const invPlasmaPistol = describeInventoryItem<WeaponData>('plasma_pistol', { default: 'Plasma blaster', ru: 'Плазменный бластер'}, {
 	holdableType: [entities.plasmapistol.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_plasma,
 	}
-});
+}, InventoryAdditionalData.WeaponData);
 export const invFlareGun = describeInventoryItem('flare_gun', { default: 'Flare gun', ru: 'Сигнальный пистолет'}, {
 	holdableType: [entities.flaregun.type],
 	invAction: InvAction.Hold,
@@ -1299,6 +1336,27 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 		sprite: sprites.drinks_beer1,
 	}
 });
+
+
+// magazines
+export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('magazine_1', { default: 'The magazine',  /* ru: '' */}, {
+	holdableType: [entities.dummy.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	maxDurability: 40,
+	icon: {
+		sprite: sprites.missing_texture,
+	}
+});
+
+// Battle saddle guns
+export const invGenericGun /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem<WeaponData>('generic_gun_1', { default: 'The gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun, // add this item in file `src\ts\server\gunsMap.ts` for this to work
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.missing_texture,
+	}
+}, InventoryAdditionalData.WeaponData);
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...

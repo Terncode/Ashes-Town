@@ -1,6 +1,6 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant
+	Variant, Point, AudioType
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
@@ -19,10 +19,11 @@ import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
+import { AudioEngine } from './Audio/audioEngine';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
-function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
+function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions, audioEngine: AudioEngine) {
 	const entities = map.entitiesDrawable;
 	const drawHidden = options.drawHidden;
 	let entitiesDrawn = 0;
@@ -30,6 +31,10 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
+		if (entity.sound) {
+			entity.sound(audioEngine, options.delta);
+		}
+
 		if (isBoundsVisible(camera, entity.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;
@@ -156,6 +161,7 @@ export function hasLightSprite(entity: Entity) {
 export function drawMap(
 	batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, player: Pony,
 	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[],
+	audioEngine: AudioEngine,
 ) {
 	TIMING && timeStart('forEachRegion');
 	batch.depth = 1.0;
@@ -173,7 +179,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(batch, player, map, camera, options);
+	const entitiesDrawn = drawEntities(batch, player, map, camera, options, audioEngine);
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 
@@ -436,5 +442,47 @@ export function drawDebugGraph(game: PonyTownGame) {
 	drawOutlinedText(spriteBatch, 'Yellow: Light entities', font, WHITE, BLACK, textX, textY + 20);
 	drawOutlinedText(spriteBatch, 'White: FPS', font, WHITE, BLACK, textX, textY + 30);
 
+	spriteBatch.end();
+}
+
+export function drawDebugAudios(game: PonyTownGame) {
+	const spriteBatch = game.webgl!.spriteBatch;
+	spriteBatch.begin();
+	const offsetX = 10;
+	const offsetY = 50;
+	const audios = game.audioEngine.spritePlayer['playing'/*private property*/];
+	const soundMixer = game.audioEngine.audioMixer;
+	const volumeHandler = game.audioEngine.volumeHandler;
+	const musicTrackName = soundMixer.musicPlayer.trackName;
+	const ambientTrackName = soundMixer.ambientPlayer.trackName;
+
+	const audioOffset = 10;
+
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getMasterVolume()}] Master volume`, font, WHITE, BLACK, offsetX, offsetY);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getMusicVolume()}] Music player:`, font, WHITE, BLACK, offsetX, offsetY + 10);
+	drawOutlinedText(spriteBatch, musicTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 20);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getAmbientVolume()}] Ambient player:`, font, WHITE, BLACK, offsetX, offsetY + 30);
+	drawOutlinedText(spriteBatch, ambientTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 40);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getSpriteVolume()}] Sprite player(${audios.length}):`, font, WHITE, BLACK, offsetX, offsetY + 50);
+	let yOffset = 60;
+	for (let i = audios.length - 1; i >= 0; i--) {
+		const audio = audios[i];
+		let audioType = 'Unknown';
+		switch (audio.type) {
+			case AudioType.Static:
+				audioType = 'Static';
+				break;
+			case AudioType.Position:
+				audioType = 'Position';
+				break;
+			case AudioType.Entity:
+				audioType = 'Entity';
+				break;
+		}
+		const additionalInfo = audio.debug!.additionalInfo ? ` ${audio.debug!.additionalInfo}` : '';
+		drawOutlinedText(spriteBatch, `${audioType}(${Math.round(audio.volume * 100)}): ${audio.debug!.name}${additionalInfo}`,
+										font, WHITE, BLACK, offsetX + audioOffset, offsetY + yOffset);
+		yOffset += 10;
+	}
 	spriteBatch.end();
 }

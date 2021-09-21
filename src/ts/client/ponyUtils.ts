@@ -2,7 +2,7 @@
 
 import { range, dropRight, compact, max, zip } from 'lodash';
 import {
-	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet
+	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet, Pony
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
@@ -51,9 +51,10 @@ export const waistAccessories = createCompleteSets(sprites.waistAccessories, bod
 export const waistBattleAccessories = createCompleteSets(sprites.waistBattleAccessories, bodyFrames + 1);
 export const waistBattleAccessoriesBehind = createCompleteSets(sprites.waistBattleAccessoriesBehind, bodyFrames + 1);
 export const waistGunAccessories = createCompleteSets(sprites.waistGunAccessories, bodyFrames + 1);
-export const bodyExtras = createCompleteSets(sprites.bodyExtrasFront, bodyFrames + 1);
-export const bodyExtrasOptinal = createCompleteSets(sprites.bodyExtrasOptional, bodyFrames);
-export const bodyExtrasBehind = createCompleteSets(sprites.bodyExtrasBehind, bodyFrames);
+// TODO MERGE FIX
+export const bodyExtras = createCompleteSets(sprites.waistGunAccessories, bodyFrames + 1);
+export const bodyExtrasOptinal = createCompleteSets(sprites.waistGunAccessories, bodyFrames);
+export const bodyExtrasBehind = createCompleteSets(sprites.waistGunAccessories, bodyFrames);
 
 function frameType(sets: Sets, frame: number, type: number) {
 	const set = sets[frame];
@@ -180,7 +181,9 @@ export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sp
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
 export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1], sprites.backAccessoriesPocket[1])!;
 export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
-export const mergedBodyExtras = mergeSpriteSets(sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1])!;
+
+// MERGE FIX
+export const mergedBodyExtras = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);
 
@@ -191,9 +194,14 @@ if (DEVELOPMENT) {
 	assertSizes('frontHoovesInFront', frontHoovesInFront, frontHooves[1]!);
 	assertSizes('backHoovesInFront', backHoovesInFront, sprites.backLegHooves[1]!);
 }
-
 function assertSizes(name: string, a: any[], b: any[]) {
 	if (a.length !== b.length) {
 		throw new Error(`Invalid ${name} length (${a.length} !== ${b.length})`);
 	}
+}
+export function getPonyHoldType(pony?: Pony) {
+	return (pony && pony.hold) || 0;
+}
+export function getPonyGunType(pony?: Pony) {
+	return (pony && pony.gun) || 0;
 }

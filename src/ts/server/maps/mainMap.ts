@@ -18,7 +18,7 @@ import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
 	TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
+import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, getHoldItemType } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
@@ -32,7 +32,7 @@ import {
 	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
 import { encryptInfo } from '../characterUtils';
-import { spawnGhoul } from '../serverUtils';
+import { getRandomSound, spawnGhoul } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
@@ -1514,7 +1514,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.boopY =  0.4;
 
 		const holdMeat = (client: IClient) => {
-			const hold = client.pony.options && client.pony.options.hold;
+			const hold = getHoldItemType(client.pony);
 			if (!hold)
 				return;
 
@@ -1532,12 +1532,12 @@ export function createMainMap(world: World): ServerMap {
 		const campFire = add(entities.campfire(x - 0.03125, y - 0.75));
 
 		campFire.interact = (_, client) => {
-			const hold = client.pony.options && client.pony.options.hold;
+			const hold = getHoldItemType(client.pony);
 			if (!hold)
 				return;
 			if (hold === entities.stick1meat1.type) {
 				holdItem(client.pony, entities.stick1meat2.type);
-			} else if	(hold === entities.stick2meat1.type) {
+			} else if (hold === entities.stick2meat1.type) {
 				holdItem(client.pony, entities.stick2meat2.type);
 			}
 		};
@@ -5072,6 +5072,13 @@ export function createMainMap(world: World): ServerMap {
 			setEntityAnimation(landmine, landmineAnimation.landgone);
 			respawning = true;
 			respawningTime = getRespawnTime();
+			if (BETA) {
+				const playable = getRandomSound(['explode7', 'explode8', 'explode9']);
+				for (const client of landmine.region!.clients) {
+					client.playAudio(playable, 100);
+				}
+			}
+
 			if (!ash) {
 				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 				ashTime = PRESENCE_ASH;

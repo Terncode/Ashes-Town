@@ -6,15 +6,15 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet, clamp
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -42,9 +42,10 @@ import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
-import { handleItemDrop } from './inventoryServerUtils';
+import { handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
+import { getGunName } from '../common/gunsMap';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
@@ -135,6 +136,8 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
+	client.health = createHealthHandler(client);
+	client.shooting = false;
 
 	client.notifications = [];
 	client.regions = [];
@@ -274,7 +277,22 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 	}
 
 	if (options.hold) {
-		state.hold = entities.getEntityTypeName(options.hold);
+		const type = entities.getEntityTypeName(getHoldTypeFromOptions(options)!);
+		if (type) {
+			state.hold = type;
+			if (entity.holdData) {
+				state.holdData = entity.holdData;
+			}
+		}
+	}
+	if (options.gun) {
+		const type = getGunName(options.gun);
+		if (type) {
+			state.gun = type;
+			if (entity.gunData) {
+				state.gunData = entity.gunData;
+			}
+		}
 	}
 
 	if (options.toy) {
@@ -529,7 +547,7 @@ const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItem
 function createFreeItemGive() {
 	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
 	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
-		const clientHolding = (client.pony.options &&  client.pony.options.hold);
+		const clientHolding = getHoldItemType(client.pony);
 		if (hold) {
 			users.delete(client.accountId);
 			callback(hold);
@@ -568,7 +586,7 @@ function createFreeItemGiveRotating() {
 			callback(hold);
 		};
 
-		const clientHolding = (client.pony.options &&  client.pony.options.hold);
+		const clientHolding = getHoldItemType(client.pony);
 		if (clientHolding) {
 			if (clientHolding && !hold) {
 				if (shouldReturn())
@@ -621,7 +639,7 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 			}
 		} else if (target.interactAction) {
 
-			const hold = client.pony.options && client.pony.options.hold;
+			const hold = getHoldItemType(client.pony);
 			switch (target.interactAction) {
 				case InteractAction.Toolbox: {
 					switchTool(client, false);
@@ -643,19 +661,19 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					// giveAlcohol(client, isHoldingAlcohol, () => {
 					// })
 
-					const hold = client.pony.options && client.pony.options.hold || 0;
+					const hold = getHoldItemType(client.pony) || 0;
 					const invItem = holdableMap.get(hold);
 					if (invItem)
 						return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
 
-					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
+					const index = alcoholTypes.indexOf(hold) + 1;
 					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
 					const isHoldingCookie = !!candies1TypesFiltered.find(e => e === hold);
 					giveCookie1(client, isHoldingCookie, () => {
-						const hold = client.pony.options!.hold;
+						const hold = getHoldItemType(client.pony);
 						let cookie = hold;
 
 						while (hold === cookie) {
@@ -668,7 +686,7 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 				case InteractAction.GiveCookie2: {
 					const isHoldingCookie = !!candies2TypesFiltered.find(e => e === hold);
 					giveCookie2(client, isHoldingCookie, () => {
-						const hold = client.pony.options!.hold;
+						const hold = getHoldItemType(client.pony);
 						let cookie = hold;
 
 						while (hold === cookie) {
@@ -707,7 +725,7 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 }
 
 export function useHeldItem(client: IClient) {
-	const hold = client.pony.options!.hold || 0;
+	const hold = getHoldItemType(client.pony);
 
 	// if (isGift(hold)) {
 	// 	openGift(client);
@@ -757,10 +775,10 @@ function boopEntity(client: IClient, rect: Rect, isOnlyBooping: boolean) {
 			if (entity.boop) {
 				entity.boop(client);
 			} else if (!isOnlyBooping && entity.type === PONY_TYPE) {
-				const clientHold = client.pony.options!.hold || 0;
+				const clientHold = getHoldItemType(client.pony) || 0;
 
 				if (isHoldingGrapes(entity) && clientHold !== grapeGreen.type && clientHold !== grapePurple.type) {
-					let index = purpleGrapeTypes.indexOf(entity.options!.hold || 0);
+					let index = purpleGrapeTypes.indexOf(clientHold);
 
 					if (index !== -1) {
 						holdItem(client.pony, grapePurple.type);
@@ -771,7 +789,7 @@ function boopEntity(client: IClient, rect: Rect, isOnlyBooping: boolean) {
 							holdItem(entity, purpleGrapeTypes[index + 1]);
 						}
 					} else {
-						let index = greenGrapeTypes.indexOf(entity.options!.hold || 0);
+						let index = greenGrapeTypes.indexOf(clientHold);
 
 						if (index !== -1) {
 							holdItem(client.pony, grapeGreen.type);
@@ -899,18 +917,99 @@ export function expressionAction(client: IClient, action: Action) {
 
 // hold
 
-export function holdItem(entity: ServerEntity, hold: number) {
-	if (entity.options && entity.options.hold !== hold) {
+export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
+	if (entity.options) {
+		if (entity.client && entity.client.reloading)
+			return;
+
+		const currentHold = entity.options.hold;
+		const holdData = (entity as Pony).holdData;
+		if (currentHold && currentHold === entityType && isEqualWeaponData(holdData, additionalData))
+			return;
+		const hold = entityType;
+
+		entity.holdData = additionalData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, additionalData);
+		}
 		updateEntityOptions(entity, { hold });
 	}
 }
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
-		updateEntityOptions(entity, { hold: 0 });
-		delete entity.options.hold;
+		if (entity.client && entity.client.reloading)
+			return;
+
+
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, undefined);
+		}
+		if (entity.holdData) {
+			delete entity.holdData;
+		}
+
+		updateEntityOptions(entity, { hold: undefined });
+		delete entity.options!.hold;
 	}
 }
+
+export function getHoldItemType(entity: ServerEntity) {
+	return getHoldTypeFromOptions(entity.options);
+}
+
+export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
+	return options && options.hold && options.hold;
+}
+
+// battle saddle "gun"
+export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
+	if (entity.options) {
+		if (entity.client && entity.client.reloading)
+			return;
+
+		const currentBattleSaddle = entity.options.gun;
+		const gunData = (entity as Pony).gunData;
+		if (currentBattleSaddle && currentBattleSaddle === gunIndex && isEqualWeaponData(gunData, additionalData))
+			return;
+		const gun = gunIndex;
+
+		if (additionalData) {
+			entity.gunData = additionalData;
+			if (entity.client) {
+				entity.client.actionParam(-1, Action.GunHoldUpdate, additionalData);
+			}
+		}
+
+		updateEntityOptions(entity, { gun });
+	}
+}
+
+export function unholdGun(entity: ServerEntity) {
+	if (entity.client && entity.client.reloading)
+		return;
+
+	if (entity.gunData) {
+		delete entity.gunData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.GunHoldUpdate, undefined);
+		}
+	}
+
+	if (entity.options && entity.options.gun) {
+		updateEntityOptions(entity, { gun: 0 });
+		delete entity.options.gun;
+	}
+}
+
+export function getGunItemType(entity: ServerEntity) {
+	return getHoldTypeFromOptions(entity.options);
+}
+
+export function getGunTypeFromOptions(options?: EntityOrPonyOptions) {
+	return options && options.gun && options.gun;
+}
+
 
 export function getDrunkenness({ pony }: IClient) {
 	return pony.options ? pony.options.drunk || 0 : 0;
@@ -1154,9 +1253,9 @@ const confettiGun = [entities.confettiGun.type];
 // }
 
 export function shootConfetti(client: IClient) {
-	const options = client.pony.options || {};
+	const hold = getHoldItemType(client.pony) || 0;
 
-	if (isConfettiGun(options.hold)) {
+	if (isConfettiGun(hold)) {
 		sendAction(client.pony, Action.ConfettiShoot);
 		unholdItem(client.pony);
 	}
@@ -1198,12 +1297,12 @@ export function isDrink(type: number|undefined) {
 }
 
 export function drinkBeverage(client: IClient) {
-	const options = client.pony.options || {};
-	if (!isDrink(options.hold)) {
+	const hold = getHoldItemType(client.pony);
+	if (!isDrink(hold)) {
 		return saySystem(client, 'You cannot drink this item');
 	}
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
-	switch (options.hold) {
+	switch (hold) {
 		case entities.evergrain1.type:
 		case entities.evergrain1Inv.type: // "fake" inventory
 			increaseDrunk(client, 5);
@@ -1415,13 +1514,13 @@ export function isEatable(type: number|undefined) {
 }
 
 export function eatHeldItem(client: IClient) {
-	const options = client.pony.options || {};
-	if (!isEatable(options.hold)) {
+	const hold = getHoldItemType(client.pony);
+	if (!isEatable(hold)) {
 		return saySystem(client, 'You cannot eat this item');
 	}
 
 	sendAction(client.pony, Action.HoldPoof);
-	switch (options.hold) {
+	switch (hold) {
 		case entities.cigar1.type:
 			return holdItem(client.pony, entities.cigar2.type);
 		case entities.cigar2.type:
@@ -1559,13 +1658,15 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.Drop:
 			if (!world)
 				return;
-			if (client.pony.options && client.pony.options.hold) {
-				const inv = holdableMap.get(client.pony.options.hold);
+			const hold = getHoldItemType(client.pony);
+			if (hold) {
+				const data = client.pony.holdData;
+				const inv = holdableMap.get(hold);
 				if (inv) {
 					if (client.accountSettings.disableInvItemPickups || client.accountSettings.disableInvItemRendering) {
 						saySystem(client, 'You need to enabled item drops to execute this action');
 					} else {
-						const result = handleItemDrop(client, inv(1), world);
+						const result = handleItemDrop(client, inv(1), world, 1, data);
 						if (result) {
 							unholdItem(client.pony);
 						}
@@ -1796,7 +1897,7 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	return undefined;
 }
 
-export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false) {
+export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false, leaveReasonString = 'killed') {
 	if (client.death) {
 		return;
 	}
@@ -1806,7 +1907,7 @@ export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = 
 	makeSober(client.pony);
 	removeMintAltEffect(client);
 
-	let leaveReasonString = 'killed';
+
 	switch (leaveReason) {
 		case LeaveReason.LandMine:
 			leaveReasonString = 'Stepped on landmine';
@@ -1896,14 +1997,27 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 		},
 	};
 }
-export function removeTheFence(client: IClient, refund = false) {
-	const fenceRefundPrice = 10;
-	const hold = client.pony.options && client.pony.options.hold;
-	if (client.pony.options && client.pony.options.hold && hold === entities.fence1.type) {
-		delete client.pony.options.hold;
-		if (refund) {
-			const caps = client.money.get();
-			client.money.set(caps + fenceRefundPrice);
-		}
-	}
+
+export function createHealthHandler(client: IClient): IClient['health'] {
+	let health = MAX_HEALTH;
+	let warn = true;
+
+	return {
+		get: () => health,
+		set: (value: number) => {
+			if (warn) {
+				console.warn('health is inclosed function variable!');
+				warn = false;
+			}
+			health = clamp(value, 0, 100);
+			if (health <= 0) {
+				killPlayer(client, LeaveReason.Health, true);
+			} else {
+				updateEntityOptions(client.pony, { health });
+			}
+
+			return health;
+		},
+	};
 }
+

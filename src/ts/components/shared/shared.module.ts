@@ -88,6 +88,7 @@ import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { Ng2OdometerModule } from 'ng2-odometer';
+import { PlayerHud } from './player-hud/player-hud';
 
 const declarations = [
 	ActionBar,
@@ -168,6 +169,7 @@ const declarations = [
 	SaveActiveTab,
 	SiteNamePipe,
 	MoneyText,
+	PlayerHud
 ];
 
 @NgModule({

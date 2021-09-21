@@ -4,6 +4,8 @@ import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
 import { Language } from './localization';
 import { AnimatedRenderable } from './mixins';
+import { AudioFile } from '../generated/audioFiles';
+import { AudioEngine } from '../client/Audio/audioEngine';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -541,6 +543,12 @@ export interface Says {
 	typingTime?: number;
 }
 
+export interface HealthBar {
+	health: number;
+	time: number;
+	diff: number;
+}
+
 export interface PaletteRenderable {
 	color?: Sprite;
 	shadow?: Sprite;
@@ -636,6 +644,9 @@ export interface EntityPart {
 	lightSpriteBounds?: Rect;
 	drawLightSprite?(batch: SpriteBatch, options: DrawOptions): void;
 
+	//sound
+	sound?(audioEngine: AudioEngine, delta: number): void;
+
 	// trigger
 	triggerBounds?: Rect;
 	triggerTall?: boolean;
@@ -674,6 +685,9 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+
+	healthBar?: HealthBar;
+	health?: number;
 }
 
 export interface Entity extends EntityPart {
@@ -700,6 +714,7 @@ export interface Entity extends EntityPart {
 	spawn?: Rect;
 	npc?: boolean;
 	items?: InventoryItem[];
+
 }
 
 export interface FakeEntity {
@@ -728,7 +743,10 @@ export interface Pony extends Entity {
 	toy: number;
 	swimming: boolean;
 	inTheAirDelay: number;
-	hold: number;
+	hold?: number;
+	gun?: number;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 	palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
@@ -783,7 +801,25 @@ export interface Pony extends Entity {
 	//npc
 	npc?: boolean;
 	npcInteract?: boolean;
+
+	// temp cords
+	tempCords?: TempCords;
 }
+export type AdditionalHoldData = undefined | WeaponData;
+
+interface TempCordsBase {
+	duration: number;
+	time: number;
+}
+export interface TempCordsX extends TempCordsBase {
+	distanceX?: number;
+	currentX?: number;
+}
+export interface TempCordsY extends TempCordsBase {
+	distanceY?: number;
+	currentY?: number;
+}
+export type TempCords = TempCordsX & TempCordsY;
 
 export interface Region {
 	x: number; // region number in X axis
@@ -873,8 +909,6 @@ export interface BrowserSettings {
 	chatlogTab?: string;
 	chatlogWidth?: number;
 	chatlogHeight?: number;
-	musicVolume?: number;
-	ambientVolume?: number;
 	disableGamepad?: boolean;
 	disableFKeys?: boolean;
 	showStats?: boolean;
@@ -888,7 +922,14 @@ export interface BrowserSettings {
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+	vibrate?: boolean;
 	timestamp?: '24' | '12';
+	audio?: {
+		master: number;
+		music: number;
+		ambient: number;
+		environment: number;
+	};
 }
 
 export interface EntityTypeName {
@@ -1036,6 +1077,7 @@ export interface PonyOptions {
 	tag?: string; // TODO: move to flags ?
 	extra?: boolean; // TODO: move to flags ?
 	hold?: number;
+	gun?: number;
 	toy?: number;
 	//effect
 	drunk?: number;
@@ -1050,6 +1092,8 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+
+	health? : number;
 }
 
 export interface NPCOptions {
@@ -1095,6 +1139,7 @@ export const enum LeaveReason {
 	AlcoholOverdose,
 	MintAlsOverdose,
 	Outbounds,
+	Health,
 
 	Custom,
 }
@@ -1324,6 +1369,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entitiesDrawable: Entity[];
 	entitiesWithNames: Entity[];
 	entitiesWithChat: Entity[];
+	entitiesWithHealth: Entity[];
 	entitiesMoving: Entity[];
 	entitiesTriggers: Entity[];
 	entitiesLight: Entity[];
@@ -1450,6 +1496,7 @@ export const enum InvAction {
 	None = 0,
 	Hold,
 	Drop,
+	Gun,
 	//Heal,
 	//Quest,
 	//IDK,
@@ -1465,9 +1512,14 @@ export interface ToyButtonAction {
 	index: number;
 	name: string;
 }
+export interface ExecutableButtonAction {
+	type: 'executable';
+	name: string;
+	fn: () => void;
+}
 
 export type ButtonAction = CommonButtonAction &
-	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction | ToyButtonAction);
+	(ExpressionButtonAction | CommandButtonAction | ActionButtonAction | HouseButtonAction | ItemButtonAction | EntityButtonAction | ToyButtonAction | ExecutableButtonAction);
 
 export interface ActionDrag {
 	x: number;
@@ -1481,13 +1533,14 @@ export interface ButtonActionSlot {
 	action: ButtonAction | undefined;
 }
 
-export interface CreateInventoryItem extends InvItemDes {
-	(quantity: number, damaged?: number): InventoryItem;
+export interface CreateInventoryItem<T = undefined> extends InvItemDes {
+	(quantity: number, damaged?: number): InventoryItem<T>;
 }
 
 export interface InvItemDes {
 	id: string;
 	invAction: InvAction;
+	additionalData?: InventoryAdditionalData;
 	flags?: InventoryItemFlags;
 	maxQuantity?: number;
 	holdableType?: number[];
@@ -1496,16 +1549,21 @@ export interface InvItemDes {
 	icon?: DrawableInstructions;
 }
 
-export interface InventoryItem {
+export interface InventoryItem<T = any> {
 	id: string;
 	quantity: number;
 	damage?: number;
+	data?: T;
 }
 
 export enum InventoryItemFlags {
 	None = 0,
 	CannotDropOnPublicMap = 1,
 	Salable = 2,
+}
+export enum InventoryAdditionalData {
+	None = 0,
+	WeaponData = 1,
 }
 
 
@@ -1557,13 +1615,15 @@ export const enum Action {
 	Excite,
 	Nod,
 	ToggleTallWalls,
-	Shoot,
 
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
 	Freeze,
-	KickReason
+	KickReason,
+	HoldUpdate,
+	GunHoldUpdate,
+	Reload,
 }
 export enum HistoryActionResult {
 	Fail,
@@ -1647,6 +1707,8 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
+	shoot(mouth: boolean, firingMode: FiringMode, value: boolean): Promise<boolean>;
+	reload(mouth: boolean): Promise<boolean>;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
@@ -1749,13 +1811,15 @@ export interface PonyInfoBase<T, SET> {
 	unlockBottomBackLegArmorAccessory: boolean | undefined;
 	backAccessory: SET | undefined;
 	waistAccessory: SET | undefined;
-	waistBattleAccessory: SET | undefined;
-	waistGunAccessory: SET | undefined;
 	chestAccessory: SET | undefined;
 	sleeveAccessory: SET | undefined;
 	backLegSleeves: SET | undefined;
 	extraAccessory: SET | undefined;
+
 	bodyExtras: SET | undefined;
+
+	waistGunAccessory?: undefined;
+	waistBattleAccessory?: undefined;
 
 	coatFill: T | undefined;
 	coatOutline: T | undefined;
@@ -1924,12 +1988,20 @@ export interface PonyState {
 	headTurned: boolean;
 	headTilt: number;
 	headTurn: number;
+	headX: number;
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	muzzleFlashesMouth: MuzzleFlash[];
+	muzzleFlashesBattleSaddle: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;
+}
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
 }
 
 export const enum NoDraw {
@@ -1972,6 +2044,7 @@ export interface DrawPonyOptions {
 	shadow: boolean;
 	extra: boolean;
 	toy: number;
+	gun: number;
 	swimming: SwimType;
 	bounce: boolean;
 	shadowColor: number;
@@ -2291,6 +2364,7 @@ export interface DrawOptions {
 	variant: Variant;
 	ghosting?: number;
 	renderItems: boolean;
+	delta: number;
 	error: (message: string) => void;
 }
 
@@ -2312,6 +2386,7 @@ export const defaultDrawOptions: DrawOptions = {
 	useDepthBuffer: true,
 	variant: Variant.Normal,
 	renderItems: true,
+	delta: 0,
 	error: () => { },
 };
 
@@ -2423,6 +2498,7 @@ export interface DebugFlags {
 	interact?: boolean;
 	trigger?: boolean;
 	showGraph?: boolean;
+	showAudioEngineData?: boolean;
 }
 
 export const enum UpdateFlags {
@@ -2487,3 +2563,113 @@ export interface LeftToggleSubscription {
 	left: number;
 	toggled: boolean;
 }
+
+export interface WeaponDescriptions {
+	[type: number]: WeaponDescription;
+}
+
+export const enum FiringMode {
+	Safe = 0,
+	Automatic = 1,
+	Burst = 2,
+	SingleShot = 4,
+	DoubleShot = 8,
+	Laser = 16,
+	Torch = 32,
+}
+export interface WeaponBulletBase {
+	entity: CreateMirrorEntity[];
+	lifeTime: number;
+}
+export interface WeaponBullet extends WeaponBulletBase {
+	speed: number;
+	offset?: Point;
+}
+export interface WeaponCasing extends WeaponBulletBase {
+	offset: Point;
+	trajectoryCircle?: Point;
+}
+export interface WeaponDescription {
+	shootingGun?: number;
+	magazine: CreateInventoryItem<undefined>;
+	bullet: WeaponBullet;
+	casing?: WeaponCasing;
+	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[]
+		offset: Point,
+	};
+	gunDamage?: {
+		min?: number,
+		max: number,
+	};
+	firingModes: FiringMode;
+	specifications: WeaponSpeciation;
+	sounds?: {
+		fire?: Playable[],
+		reload?: Playable[],
+		modeSwitch?: Playable[],
+		empty?: Playable[],
+	};
+}
+
+interface WeaponSpeciation {
+	damage: number;
+	force: number;
+	fireRate: number;
+	reloadTime: number;
+	accuracy: number;
+}
+export interface ShootEntity {
+	entity?: Entity;
+	speed: number;
+	time: number;
+	lifeTime: number;
+}
+export interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
+	trajectory: Point[];
+}
+export interface Shoot {
+	pony: Pony;
+	casing?: ShootCasingEntity;
+}
+export interface Casing {
+	trajectory: Point[];
+	entity: Entity;
+}
+
+export interface HoldingGunState {
+	holding: Entity | undefined;
+	timeout: NodeJS.Timeout;
+}
+
+export enum ShootType {
+	None = 0,
+	Mouth = 1,
+	BattleSaddle,
+}
+
+export interface ShootDes {
+	shootType: ShootType;
+	newX: number;
+	laserType: number;
+	break: boolean;
+	type: number;
+}
+
+export interface WeaponData {
+	magazine: number | null; // bullets
+	mode: FiringMode; // firingMode
+	damage: number; // damage
+}
+
+export enum AudioType {
+	Static,
+	Position,
+	Entity
+}
+export interface AudioPoint extends Point {
+	distance: number;
+}
+
+export type Playable = keyof AudioFile['sprite'];

@@ -24,3 +24,28 @@
 	vertical-align: baseline;
 	font-weight: bold;
 }
+
+
+.progress-bar-warper {
+	margin-top: 4px;
+	background: black;
+	width: 100%;
+	height: 30px;
+	border: 2px solid black;
+	border-radius: 4px;
+	align-items: center;
+}
+
+.progress-bar {
+	position: relative;
+	height: 100%;
+	width: 0px;
+	background: $primary;
+}
+
+.progress-bar-span {
+	position: absolute;
+	z-index: 10;
+	font-weight: bolder;
+	text-shadow: 1px 1px #000000, -1px -1px #000000, -1px 1px #000000, 1px -1px #000000;
+}

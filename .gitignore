@@ -13,10 +13,12 @@ node_modules/
 !/src/ts/generated/gamepad-template.ts
 !/src/ts/generated/gamepad-mappings.ts
 !/src/ts/generated/sprites.ts
+!/src/ts/generated/audioFiles.ts
 
 /assets/images/pony.png
 /assets/images/pony2.png
 /assets/images/pony2a.png
+/assets/sounds-temp
 
 /config.json
 *.bak

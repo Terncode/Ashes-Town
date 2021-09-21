@@ -154,7 +154,7 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			.filter(shouldDraw);
 
 		updateMap(map, 0);
-		drawMap(batch, map, camera, {} as any, drawOptions, tileSets, []);
+		drawMap(batch, map, camera, {} as any, drawOptions, tileSets, [], {} as any);
 	});
 
 	canvas.width = Math.floor(mapCanvas.width / scale);

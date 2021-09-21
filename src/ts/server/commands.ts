@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem, TileType
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem, TileType, AdditionalHoldData, InventoryAdditionalData
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType, holdGun
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, delay } from '../common/utils';
@@ -31,7 +31,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, setTile
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, INVENTORY_ROW_SIZE, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -42,11 +42,13 @@ import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from 
 import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
-import { inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { inventoryItems } from '../common/inventory';
+import { inventoryStoreGunItem, inventoryStoreHoldableItem } from './inventoryServerUtils';
+import { appendEmptyWeaponData, getItemFromHoldable, inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { getGunInvItem, getGunType } from '../common/gunsMap';
+import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 
 const itemType = entities.item.type;
 
@@ -852,7 +854,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 		}, true),
 		command(['consume'], '/consume - consume held item', '', ({}, client) => {
-			const hold = client.pony.options!.hold || 0;
+			const hold = getHoldItemType(client.pony);
 			if (!hold) return saySystem(client, 'You aren\'t holding anything');
 
 			if (isDrink(hold)) {
@@ -1038,7 +1040,22 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				.forEach(e => sayToAll(e, 'Hello there!', 'Hello there!', MessageType.Chat, settings));
 		}),
 		BETA && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
-			holdItem(client.pony, getEntityType(message));
+			const entity = getEntityType(message);
+			let data: AdditionalHoldData;
+			if (entity) {
+				const item = getItemFromHoldable(entity);
+				if (item && item.additionalData === InventoryAdditionalData.WeaponData) {
+					const invItem = item(1);
+					appendEmptyWeaponData(invItem as any);
+					data = invItem.data;
+				}
+			}
+
+			holdItem(client.pony, getEntityType(message), data);
+		}),
+		BETA && command(['holdgun'], '/holdgun <index> - hold gun', 'superadmin', ({ }, client, message) => {
+			const type = getGunType(message) || parseInt(message, 10) || 0;
+			holdGun(client.pony, type);
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
@@ -1094,11 +1111,47 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				items.push(item);
 			});
 
-			if (message.toLowerCase() === 'full') {
+			if (message.toLowerCase() === 'clear') {
+				client.inventory.save(inventory);
+				client.inventory.sync();
+				saySystem(client, 'Inventory cleard');
+				return;
+			} else if (message.toLowerCase() === 'full') {
 				for (let i = 0; i < inventory.items.length; i++) {
 					const randomItem = sample(items)!;
 					const durability = randomItem.maxDurability ? 1 : undefined;
 					inventory.items[i] = randomItem(randomItem.maxQuantity!, durability);
+				}
+			} else if (message.toLowerCase() === 'guns') {
+				const holdWeaponsKeys = Object.keys(holdWeapons);
+				const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
+				let i = 0;
+				while (i < INVENTORY_ROW_SIZE) {
+					const ran = random(0, 2);
+					if (ran) {
+						const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
+						const holdWeapon = holdWeapons[holdKey]!;
+						const invItem = getItemFromHoldable(holdKey)!;
+						if (!invItem)
+							continue;
+						inventory.items[i] = invItem(1);
+						i++;
+						if (i < inventory.items.length) {
+							inventory.items[i] = holdWeapon.magazine(1);
+						}
+					} else {
+						const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
+						const holdWeapon = battleSaddleWeapons[holdKey]!;
+						const invItem = getGunInvItem(holdKey)!;
+						if (!invItem)
+							continue;
+						inventory.items[i] = invItem(1);
+						i++;
+						if (i < inventory.items.length) {
+							inventory.items[i] = holdWeapon.magazine(1);
+						}
+					}
+					i++;
 				}
 			} else {
 				for (let i = 0; i < inventory.items.length - 1; i++) {
@@ -1115,6 +1168,9 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
+		}),
+		command(['storegun'], '/storegun - store gun in inventory', '', ({ }, client) => {
+			inventoryStoreGunItem(client);
 		}),
 
 		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {

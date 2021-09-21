@@ -430,16 +430,6 @@ page-loader(*ngIf="!playing")
 						
 						tab([title]="getLang(lang.charOther)")
 							.accessory-tab(*tabContent)
-								set-selection(
-									[label]="getLang(lang.charBattleSaddles)" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
-									[nonLockable]="true" (change)="changed()")
-								set-selection(
-									*ngIf="hasGun(info.waistBattleAccessory.type)" label="{{getLang(lang.charWeapons)}}" [set]="info.waistGunAccessory" [darken]="darken"
-									[showColorPickers]="false"
-									[sets]="waistGunAccessories" (change)="changed()")
-								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistBattleAccessory.type)")
-									em.text-muted.ml-2
-								hr
 								.row.form-group
 									label.col-sm-4.col-form-label {{getLang(lang.charSameAccessory)}}
 									.col-sm-8.text-muted.pt-1

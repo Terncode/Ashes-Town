@@ -3,7 +3,7 @@
 		| {{getLang(lang.lSettings)}}
 
 .modal-body.modal-checkboxes
-	tabset(type="pills")
+	tabset(type="pills" #tabset)
 		tab([title]="getLang(lang.lGame)" [icon]="gameIcon")
 			div(*tabContent)
 				.form-group
@@ -187,6 +187,45 @@
 						[(checked)]="account.disableInvItemPickups"
 						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
 						| {{getLang(lang.lDisableInvItemPickups)}}
+				.form-group()
+					custom-checkbox(
+						[(checked)]="browser.vibrate"
+						[help]="getLang(lang.lVibrateHelp)")
+						| {{getLang(lang.lVibrate)}}
+		tab([title]="getLang(lang.lAudio)" [icon]="volumeIcon" )
+			div(*tabContent)
+				.form-group
+					label#master-volume-label Master volume
+						div
+							slider-bar.mr-2(
+								[(value)]="masterVolume" style="width: 250px" [min]="0" [max]="100" [step]="1" labelledBy="master-volume-label")
+							span {{masterVolume}}%
+						//- small.form-text.text-muted.mt-0 The master volume
+
+				.form-group
+					label#master-volume-label Music volume
+						div
+							slider-bar.mr-2(
+								[(value)]="musicVolume" style="width: 250px" [min]="0" [max]="100" [step]="1" labelledBy="music-volume-label")
+							span {{musicVolume}}%
+			
+				.form-group
+					label#master-volume-label Ambient volume
+						div
+							slider-bar.mr-2(
+								[(value)]="ambientVolume" style="width: 250px" [min]="0" [max]="100" [step]="1" labelledBy="ambient-volume-label")
+							span {{ambientVolume}}%
+				
+				.form-group
+					label#entities-volume-label Entities volume
+						div
+							slider-bar.mr-2(
+								[(value)]="spritesVolume" style="width: 250px" [min]="0" [max]="100" [step]="1" labelledBy="entities-volume-label")
+							span {{spritesVolume}}%
+						small.form-text.text-muted.mt-0
+							| {{ambientLoadingMessage}}
+
+		
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")

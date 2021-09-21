@@ -3,10 +3,11 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType,
+	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState, EntityOrPonyOptions, HealthBar,
 } from './interfaces';
-import { hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+import { clamp, hasFlag, pushUniq, setFlag } from './utils';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -16,7 +17,7 @@ import {
 } from './animationPlayer';
 import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR } from './colors';
 import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
-import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
+import { toScreenX, toWorldX, toWorldY, toScreenYWithZ, toScreenY } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
@@ -46,7 +47,8 @@ import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
-import { updateGunHold } from '../client/guns/gunsLogic';
+import { vibrate } from '../client/vibrate';
+import { easeInCirc } from './easeFunctions';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -93,7 +95,8 @@ export function createPony(
 		tag: undefined,
 		site: undefined,
 		modInfo: undefined,
-		hold: 0,
+		hold:  0,
+		gun: 0,
 		palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
@@ -126,6 +129,11 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
+		healthBar: {
+			time: 0,
+			diff: 0,
+			health: MAX_HEALTH
+		}
 	};
 
 	pony.ponyState.drawFaceExtra = batch => drawFaceExtra(batch, pony);
@@ -321,6 +329,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
+		options.gun = pony.gun || 0;
 		options.swimming = swimming ? getSwimType(map, pony) : SwimType.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
@@ -328,7 +337,9 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		drawPony(batch, pony.palettePonyInfo, ponyState, 0, 0, options);
+		const x = (pony.tempCords && pony.tempCords.currentX ? toScreenX(pony.tempCords.currentX) : 0) || 0;
+		const y = (pony.tempCords && pony.tempCords.currentY ? toScreenY(pony.tempCords.currentY) : 0) || 0;
+		drawPony(batch, pony.palettePonyInfo, ponyState, x, y, options);
 
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
@@ -474,7 +485,7 @@ export function flagsToState(state: EntityState, movingSpeed: number, isSwimming
 	}
 }
 
-export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean) {
+export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, safe: boolean, game: PonyTownGame) {
 	// update state
 	const state = pony.ponyState;
 	const walking = Math.abs(pony.vx) > Math.abs(pony.vy) ? pony.vx : pony.vy ;
@@ -600,12 +611,18 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
+			options.gun !== pony.gun ||
+			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.tempCords ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
 		}
 	}
 
+	updateTemp(pony, delta);
+	updateHeadX(pony.ponyState, delta);
+	updateFlashes(pony.ponyState, delta, gameTime);
+	game.audioEngine.entityNoise.soudify(pony);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -624,7 +641,7 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hadLight = hasDrawLight(pony);
 	const hadLightSprite = hasLightSprite(pony);
 
-	if (pony.hold !== 0) {
+	if (pony.hold && pony.hold !== 0) {
 		if (ponyState.holding === undefined) {
 			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
 		} else if (ponyState.holding.type !== pony.hold) {
@@ -639,9 +656,35 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLight = hasDrawLight(pony);
 	const hasLightSprite1 = hasLightSprite(pony);
 
-	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
+	game.weaponHandler.updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
 	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
+}
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+	if ('health' in optionsUpdate) {
+		const diff = optionsUpdate.health! - pony.healthBar!.health;
+		if (diff < 0) {
+			vibrate(game, Math.abs(diff) * 2);
+		}
+		if (pony === game.player) {
+			game.health = optionsUpdate.health!;
+			game.onHealthUpdate.next(game.health);
+		}
+	}
+}
+export function updateHealthBar(entity: Entity, game: PonyTownGame) {
+	const healthBar: Partial<HealthBar> = entity.healthBar || {};
+	const newHealth = entity.health || MAX_HEALTH;
+	const oldHealth = healthBar.health || MAX_HEALTH;
+	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	// if (oldHealth > newHealth) {
+	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
+	// }
+
+	healthBar.time = 0;
+	healthBar.health = entity.health;
+	entity.healthBar = healthBar as HealthBar;
+	pushUniq(game.map.entitiesWithHealth, entity);
 }
 
 function filterExpression(expression: Expression) {
@@ -763,4 +806,48 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	}
 
 	return SwimType.Normal;
+}
+
+function updateTemp(pony: Pony, delta: number) {
+	const tempCords = pony.tempCords;
+	if (tempCords) {
+		const distanceX = tempCords.distanceX || 0;
+		const distanceY = tempCords.distanceY || 0;
+
+		tempCords.time += delta;
+		const percent = clamp(tempCords.time / tempCords.duration, 0, 1);
+		const leftX = distanceX * easeInCirc(percent);
+		const leftY = distanceY * easeInCirc(percent);
+
+		tempCords.currentX = (distanceX - leftX);
+		tempCords.currentY = (distanceY - leftY);
+		if (percent >= 1) {
+			delete pony.tempCords;
+		}
+	}
+}
+
+function updateHeadX(state: PonyState, delta: number) {
+	if (state.headX === 0)
+		return;
+	state.headX -= delta * 5;
+	if (state.headX < 0) {
+		state.headX = 0;
+	}
+}
+
+function updateFlashes(state: PonyState, delta: number, gameTime: number) {
+	if (!state.muzzleFlashesMouth.length && !state.muzzleFlashesBattleSaddle.length)
+		return;
+	const updateFlash = (flash: MuzzleFlash) => {
+		if (flash.entity.update) {
+			flash.entity.update(delta, gameTime);
+		}
+	};
+	for (const flash of state.muzzleFlashesMouth) {
+		updateFlash(flash);
+	}
+	for (const flash of state.muzzleFlashesBattleSaddle) {
+		updateFlash(flash);
+	}
 }

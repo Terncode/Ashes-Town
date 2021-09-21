@@ -14,6 +14,9 @@ import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
+import { PonyTownGame } from '../../../client/game';
+import * as lang from '../../../client/localizationStrings/langPlayBox';
+import { definedLocalization } from '../../../client/gameUtils';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -38,6 +41,7 @@ export class PlayBox implements OnInit {
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;
 	readonly requestBirthdate = REQUEST_DATE_OF_BIRTH;
+	readonly lang = lang;
 	@Output() errorChange = new EventEmitter<string | undefined>();
 	@Input() label?: string;
 	joining = false;
@@ -50,6 +54,7 @@ export class PlayBox implements OnInit {
 		public model: Model,
 		private storage: StorageService,
 		private errorReporter: ErrorReporter,
+		private game: PonyTownGame,
 	) {
 	}
 	@Input()
@@ -124,7 +129,32 @@ export class PlayBox implements OnInit {
 	get warningAlert() {
 		return this.model.warningAlert;
 	}
-
+	get audioLoadingStatus() {
+		return this.game.audioEngine.spritePlayer.status;
+	}
+	get audioLoadingBarMessage() {
+		const sp = this.game.audioEngine.spritePlayer;
+		if (sp.loadingPercentage === -1) {
+			return sp.fallbackMessage;
+		} else {
+			return `${sp.loadingPercentage}%`;
+		}
+	}
+	get audioFallbackLoadingMessage() {
+		return this.game.audioEngine.spritePlayer.fallbackMessage;
+	}
+	get audioProgressBarStyle() {
+		const sp = this.game.audioEngine.spritePlayer;
+		if (sp.loadingPercentage === -1) {
+			return {
+				width: `0%`
+			};
+		} else {
+			return {
+				width: `${sp.loadingPercentage}%`
+			};
+		}
+	}
 	get canShowPlayButton() {
 		if (this.model.missingBirthdate) return false;
 		if (this.model.isUnder13) return false;
@@ -188,5 +218,8 @@ export class PlayBox implements OnInit {
 			this.model.updateAccount({ birthdate: this.birthdate });
 			this.birthdateSet = true;
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

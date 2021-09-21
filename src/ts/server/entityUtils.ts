@@ -1,20 +1,23 @@
 import { resizeWriter, writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import {
-	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
+	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point, IMap, Region
 } from '../common/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient } from './serverInterfaces';
 import {
-	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET
+	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET, isFlying
 } from '../common/entityUtils';
 import { pushUpdateEntityToRegion } from './serverRegion';
-import { getRegion, getRegionGlobal, getTile } from '../common/worldMap';
+import { getRegion, getRegionGlobal, getTile, isInWaterAt } from '../common/worldMap';
 import { filterName } from '../common/swears';
 import { shouldBeFacingRight } from '../common/movementUtils';
 import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder';
-import { PONY_TYPE } from '../common/constants';
+import { PONY_IN_WATER_HEIGHT, PONY_TYPE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
+import { getHoldItemType } from './playerUtils';
+import { isWalkable } from '../common/walkable';
+import { isSewerTile } from '../client/tileUtils';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;
@@ -38,7 +41,7 @@ export function getEntityName(entity: ServerEntity, client: IClient) {
 const grapeTypes = [...grapesPurple.map(x => x.type), ...grapesGreen.map(x => x.type)];
 
 export function isHoldingGrapes(e: ServerEntity) {
-	const hold = e.options!.hold || 0;
+	const hold = getHoldItemType(e) || 0;
 	return hold !== 0 && grapeTypes.indexOf(hold) !== -1;
 }
 
@@ -371,4 +374,24 @@ export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
 		}
 	}
 	return wayPoints;
+}
+
+export function getDestFromVelocity(entity: Entity, delta: number, map: IMap<Region | undefined>, calculateSpeed = false) {
+	const ex = entity.x;
+	const ey = entity.y;
+
+	const getWaterSpeed = () => {
+		const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey,  PONY_IN_WATER_HEIGHT, false);
+		let waterSpeed = 0.5;
+		if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
+			waterSpeed = 0.25;
+		}
+		return (!isFlying(entity) && inWater) ? waterSpeed : 1.0;
+	};
+	const speed = calculateSpeed ? getWaterSpeed() : 1.0;
+	const destX = ex + entity.vx * speed * delta;
+	const destY = ey + entity.vy * speed * delta;
+
+	entity.x = destX;
+	entity.y = destY;
 }

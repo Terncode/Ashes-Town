@@ -2,7 +2,7 @@ import { compact } from 'lodash';
 import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
-	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction
+	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, ExecutableButtonAction
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
@@ -33,6 +33,8 @@ import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
+import { getPonyHoldType } from './ponyUtils';
+
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -112,6 +114,10 @@ export function toyButtonAction(name: string, index: number): ToyButtonAction {
 	return { type : 'toy', index, name};
 }
 
+export function executableButtonAction(name: string, fn: ExecutableButtonAction['fn']): ExecutableButtonAction {
+	return { type : 'executable', name, fn};
+}
+
 const actionActions = [
 	actionButtonAction('down', 'Sit down / Land', 0, 'X'),
 	actionButtonAction('up', 'Stand up / Fly up', 0, 'C'),
@@ -133,11 +139,6 @@ const actionActions = [
 	actionButtonAction('magic', 'Magic', Action.Magic),
 	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
 ];
-if (DEVELOPMENT) {
-	actionActions.push(
-		actionButtonAction('shoot', 'Shoot', Action.Shoot),
-	);
-}
 
 const actionCommandActions = [
 	commandButtonAction('/consume', '🥣', 'Consume'),
@@ -191,6 +192,11 @@ const commandActions = [
 	commandButtonAction('/removecampfire', '🔥'),
 ];
 
+function executableActions(game: PonyTownGame) {
+	return [
+		executableButtonAction('Shoot', () => game.weaponHandler.shootClient(false)),
+	];
+}
 const additionalActionsActions = [
 	expressionButtonAction(undefined),
 ];
@@ -215,8 +221,8 @@ function getCommandAction(command: string) {
 	return commandActions.find(a => a.command === command);
 }
 
-export function createButtionActionActions() {
-	return [...actionActions, ...additionalActionsActions, ...actionCommandActions];
+export function createButtionActionActions(game: PonyTownGame) {
+	return [...actionActions, ...additionalActionsActions, ...actionCommandActions, ...executableActions(game)];
 }
 
 export function createButtionHouseActions() {
@@ -295,10 +301,10 @@ export function serializeActions(slots: ButtonActionSlot[]): string {
 	return JSON.stringify(serialized);
 }
 
-export function deserializeActions(data: string): ButtonActionSlot[] {
+export function deserializeActions(data: string, game: PonyTownGame): ButtonActionSlot[] {
 	try {
 		const json = JSON.parse(data);
-		return json.slice(0, ACTIONS_LIMIT).map(deserializeAction);
+		return json.slice(0, ACTIONS_LIMIT).map((d: any) => deserializeAction(d, game));
 	} catch (e) {
 		DEVELOPMENT && console.error(e);
 		return [];
@@ -316,6 +322,8 @@ function serializeAction({ action }: ButtonActionSlot): any {
 				return { exp: encodeExpression(action.expression) };
 			case 'entity':
 				return { ent: action.entity };
+			case 'executable':
+				return { name: action.name };
 			default:
 				DEVELOPMENT && console.warn(`Missing serialization for ${JSON.stringify(action)}`);
 				return null;
@@ -325,7 +333,7 @@ function serializeAction({ action }: ButtonActionSlot): any {
 	}
 }
 
-function deserializeAction(data: any): ButtonActionSlot {
+function deserializeAction(data: any, game: PonyTownGame): ButtonActionSlot {
 	if (data) {
 		if ('act' in data || 'action' in data) {
 			return { action: getActionAction(data.act || data.action) || getHouseAction(data.act || data.action)};
@@ -336,6 +344,8 @@ function deserializeAction(data: any): ButtonActionSlot {
 			return { action: expressionButtonAction(expression) };
 		} else if ('ent' in data || 'entity' in data) {
 			return { action: entityButtonAction(data.ent || data.entity) };
+		} else if ('executable' in data) {
+			return { action: executableActions(game).find(e => e.name === data.executable)! };
 		} else {
 			DEVELOPMENT && console.warn(`Missing deserialization for ${JSON.stringify(data)}`);
 		}
@@ -348,7 +358,7 @@ const lastCommandCalls: { [key: string]: number; } = {};
 
 export function useAction(game: PonyTownGame, action: ButtonAction | undefined) {
 	const isHoldingInv = () => {
-		const holding = !!holdableMap.has(game.player!.hold);
+		const holding = !!holdableMap.has(getPonyHoldType(game.player));
 		if (holding) {
 			game.showSystemMessage('You have to remove item from your mouth to use this action');
 		}
@@ -392,7 +402,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.player && getPonyHoldType(game.player) !== placeEntitiesTool.type) {
 										game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(false);
@@ -401,7 +411,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'previous-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.player && getPonyHoldType(game.player) !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(true);
@@ -430,7 +440,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-tile': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== changeTileTool.type) {
+								if (game.player && getPonyHoldType(game.player) !== changeTileTool.type) {
 									game.send(s => s.action(Action.SwitchToTileTool));
 								}
 								game.mapEditing.changePlaceTile(false);
@@ -438,21 +448,21 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							break;
 						}
 						case 'previous-tile': {
-							if (game.player && game.player.hold !== changeTileTool.type && !isHoldingInv()) {
+							if (game.player && getPonyHoldType(game.player) !== changeTileTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToTileTool));
 							}
 							game.mapEditing.changePlaceTile(true);
 							break;
 						}
 						case 'next-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.player && getPonyHoldType(game.player) !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(true);
 							break;
 						}
 						case 'previous-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.player && getPonyHoldType(game.player) !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(false);

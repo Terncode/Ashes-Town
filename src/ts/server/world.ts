@@ -22,7 +22,7 @@ import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityTo
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -62,6 +62,7 @@ import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
+import { BulletController } from './controllers/bulletController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -96,6 +97,7 @@ export class World {
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
+	bulletController = new BulletController(this);
 	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
@@ -133,6 +135,8 @@ export class World {
 				}
 			}
 		});
+
+		this.controllers.push(this.bulletController);
 	}
 	get featureFlags() {
 		return this.server.flags;
@@ -515,7 +519,7 @@ export class World {
 			if (client.death !== undefined && client.death.time  <= 0) {
 				client.map = this.getMainMap();
 				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason);
+				this.kick(client, client.death.reason, client.death.leaveReason, false, client.death.reason);
 			} else if (client.death !== undefined) {
 				client.death.time--;
 			}
@@ -811,6 +815,13 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
+		if (client.pony.holdData) {
+			client.actionParam(-1, Action.HoldUpdate, client.pony.holdData);
+		}
+		if (client.pony.gunData) {
+			client.actionParam(-1, Action.GunHoldUpdate, client.pony.gunData);
+		}
+
 		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
 
 		if (BETA) {
@@ -820,7 +831,6 @@ export class World {
 		}
 
 		updateCamera(client.camera, client.pony, map);
-		removeTheFence(client, true);
 		const options = client.pony.options || {};
 		const drunkLevel = options.drunk || 0;
 		const mintAls = options.mintAls || 0;

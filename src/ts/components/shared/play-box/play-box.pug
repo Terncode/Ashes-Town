@@ -25,6 +25,19 @@
 		| Your browser is outdated and is not able to correctly run Ashes Town.
 		| Please install a different browser to be able to play the game.
 
+.form-group(*ngIf="audioLoadingStatus !== 'Loaded' && audioLoadingStatus !== 'None'")
+	.alert.alert-warning(role="alert")
+		span(*ngIf="audioLoadingStatus === 'Failed'")
+			|{{getLang(lang.lAudioFiledToLoad)}}
+		span(*ngIf="audioLoadingStatus === 'Not supported'")
+			|{{getLang(lang.lNotSupportingAnyAudioType)}}
+		span(*ngIf="audioLoadingStatus === 'Loading'")
+			| {{getLang(lang.lAudioIsStillBeingLoading)}}
+			.progress-bar-warper()
+				span.progress-bar-span {{ audioLoadingBarMessage }}
+				.progress-bar([ngStyle]="audioProgressBarStyle")
+			
+
 .form-group(*ngIf="model.missingBirthdate && !birthdateSet && requestBirthdate")
 	.alert.alert-warning.text-left(role="alert")
 		label(for="birthdate")
