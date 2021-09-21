@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription, AdditionalHoldData
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -311,6 +311,8 @@ export class PonyTownGame implements Game {
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
 	private drawHealthBars = true;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 	weaponHandler = new WeaponHandler(this);
 	inventory: InventoryObject = {
 		items: [],

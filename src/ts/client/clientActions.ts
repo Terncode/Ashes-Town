@@ -220,18 +220,10 @@ export class ClientActions implements SocketClient {
 				this.gameService.leftMessage = string;
 				break;
 			case Action.GunHoldUpdate:
-				if (this.game.player) {
-					this.game.player.gunData = param;
-				} else {
-					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
-				}
+				this.game.gunData = param;
 				break;
 			case Action.HoldUpdate:
-				if (this.game.player) {
-					this.game.player!.holdData = param;
-				} else {
-					setTimeout(() => this.actionParam(id, action, param, string, banTimer), 100); // TODO: find better solution
-				}
+				this.game.holdData = param;
 				break;
 			case Action.Reload:
 				this.game.weaponHandler.setReload(param as boolean);

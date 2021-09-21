@@ -274,18 +274,18 @@ export class WeaponHandler {
 		}
 	}
 	get battleSaddleAmmoStatus() {
-		if (!this.game.player || !this.game.player.gunData) {
+		if (!this.game.gunData) {
 			return undefined;
 		}
 		const gun = this.battleSaddleGun;
-		return this.getAmmoStatus(this.game.player.gunData, gun);
+		return this.getAmmoStatus(this.game.gunData, gun);
 	}
 	get holdGunAmmoStatus() {
-		if (!this.game.player || !this.game.player.holdData) {
+		if (!this.game.holdData) {
 			return undefined;
 		}
 		const gun = this.mouthGun;
-		return this.getAmmoStatus(this.game.player.holdData, gun);
+		return this.getAmmoStatus(this.game.holdData, gun);
 	}
 
 	private getAmmoStatus(holdData: AdditionalHoldData, weapon?: WeaponDescription) {
@@ -313,7 +313,7 @@ export class WeaponHandler {
 
 		if (this.selectedShootType === ShootType.Mouth) {
 			mouth = true;
-			if (this.game.player && this.game.player.holdData) {
+			if (this.game.player && this.game.holdData) {
 				const mouthGun = this.mouthGun;
 				if (mouthGun) {
 					gunDesc = mouthGun;
@@ -321,7 +321,7 @@ export class WeaponHandler {
 			}
 		} else if (this.selectedShootType === ShootType.BattleSaddle) {
 			mouth = false;
-			if (this.game.player && this.game.player.gunData) {
+			if (this.game.player && this.game.gunData) {
 				const battleSaddleGun = this.battleSaddleGun;
 				if (battleSaddleGun) {
 					gunDesc = battleSaddleGun;
@@ -352,21 +352,20 @@ export class WeaponHandler {
 		if (!this.game.player)
 			return FiringMode.Safe;
 
-		const player = this.game.player;
 		const gun = mouth ? this.mouthGun : this.battleSaddleGun;
 
-		const mode = mouth ? player.holdData && player.holdData.mode || FiringMode.Safe  : player.gunData && player.gunData.mode || FiringMode.Safe;
+		const mode = mouth ? this.game.holdData && this.game.holdData.mode || FiringMode.Safe : this.game.gunData && this.game.gunData.mode || FiringMode.Safe;
 		if (gun) {
 			if (hasFlag(gun.firingModes, mode)) {
 				return mode;
 			} else {
 				if (mouth) {
-					if (player.holdData) {
-						player.holdData.mode = FiringMode.Safe;
+					if (this.game.holdData) {
+						this.game.holdData.mode = FiringMode.Safe;
 					}
 				} else {
-					if (player.gunData) {
-						player.gunData.mode = FiringMode.Safe;
+					if (this.game.gunData) {
+						this.game.gunData.mode = FiringMode.Safe;
 					}
 				}
 			}
@@ -383,33 +382,33 @@ export class WeaponHandler {
 		if (gun) {
 			if (hasFlag(gun.firingModes, firingMode)) {
 				if (mouth) {
-					if (player.holdData) {
-						if (player.holdData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
+					if (this.game.holdData) {
+						if (this.game.holdData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
 							const modeSwitchSound = sample(gun.sounds.modeSwitch)!;
 							this.game.audioEngine.playStatic(modeSwitchSound);
 						}
 
-						player.holdData.mode = firingMode;
+						this.game.holdData.mode = firingMode;
 					}
 				} else {
-					if (player.gunData) {
-						if (player.gunData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
+					if (this.game.gunData) {
+						if (this.game.gunData.mode !== firingMode && gun.sounds && gun.sounds.modeSwitch) {
 							const modeSwitchSound = sample(gun.sounds.modeSwitch)!;
 							this.game.audioEngine.playStatic(modeSwitchSound);
 						}
-						player.gunData.mode = firingMode;
+						this.game.gunData.mode = firingMode;
 					}
 				}
 				return;
 			}
 		}
 		if (mouth) {
-			if (player.holdData) {
-				player.holdData.mode = FiringMode.Safe;
+			if (this.game.holdData) {
+				this.game.holdData.mode = FiringMode.Safe;
 			}
 		} else {
-			if (player.gunData) {
-				player.gunData.mode = FiringMode.Safe;
+			if (this.game.gunData) {
+				this.game.gunData.mode = FiringMode.Safe;
 			}
 		}
 	}
@@ -624,7 +623,7 @@ export class WeaponHandler {
 			return false;
 		}
 
-		const data = mouth ? this.game.player!.holdData : this.game.player!.gunData;
+		const data = mouth ? this.game.holdData : this.game.gunData;
 		if (!data || !data.magazine) {
 			if (weaponDef.sounds && weaponDef.sounds.empty) {
 				const emptySound = sample(weaponDef.sounds.empty)!;
