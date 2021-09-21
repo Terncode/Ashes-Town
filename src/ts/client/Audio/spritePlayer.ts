@@ -4,7 +4,7 @@ import { clamp, distance } from '../../common/utils';
 import { audioFiles, audioMap } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { getUrl } from '../rev';
-import { Howl } from 'howler';
+import { Howl, Howler } from 'howler';
 import { debounce } from 'lodash';
 import { fetchProgress } from '../fetchProgress';
 import { lErrorOccurredOnAudioDownload } from '../localizationStrings/langMist';
@@ -96,7 +96,7 @@ export class SpritePlayer {
 	private initHowler(src: string, format: string) {
 		this.howl = new Howl({
 			src: [src],
-			format,
+			format: [format],
 			sprite: audioFiles.sprite,
 			volume: this._volume,
 		});

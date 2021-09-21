@@ -1,3 +1,4 @@
+import { Howl } from 'howler';
 import { getUrl } from '../rev';
 
 export interface Track {
