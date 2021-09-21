@@ -172,8 +172,10 @@ export class WeaponService {
 				this.summonBullet(client, world, weaponDef, mouth);
 				this.processPushBack(weaponDef, client.pony, map, mouth);
 			}
+			if (!doNotResolve) {
+				this.updateObservableClients(pony, hold, mouth, broke, laserType);
+			}
 
-			this.updateObservableClients(pony, hold, mouth, broke, laserType);
 			delay(weaponDef.specifications.fireRate).then(() => {
 				if (!doNotResolve) {
 					resolve(true);
