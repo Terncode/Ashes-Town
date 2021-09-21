@@ -863,7 +863,7 @@ export class PonyTownGame implements Game {
 				this.input.onPressed(Key.KEY_N, () => {
 					this.debug.showGraph = !this.debug.showGraph;
 				});
-				this.input.onPressed(Key.KEY_M, () => {
+				this.input.onPressed(Key.KEY_V, () => {
 					this.debug.showAudioEngineData = !this.debug.showAudioEngineData;
 				});
 
