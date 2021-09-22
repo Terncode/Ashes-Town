@@ -98,7 +98,17 @@ export class Inventory implements OnInit, OnDestroy {
 			}, 100);
 			this.inventory = inv;
 			this.generateInventoryRows();
-			this.removeDrag();
+			if (this.drag) {
+				if (inv.items[this.drag.index] &&
+					inv.items[this.drag.index]!.id === this.drag.item.id &&
+					inv.items[this.drag.index]!.quantity === this.drag.item.quantity) {
+					inv.items[this.drag.index] = null;
+					this.diff.delete(this.drag.index);
+				} else {
+					this.removeDrag();
+				}
+			}
+
 		});
 		this.fullInventoryToggle = this.game.onToggleInv.subscribe((right) => {
 			this.chatOpened = false;
@@ -352,7 +362,7 @@ export class Inventory implements OnInit, OnDestroy {
 			if (!item || !item.quantity) {
 				if (index === this.drag.index) {
 					this.items[index] = this.drag.item;
-					this.sendChange();
+					this.moveItem(this.drag.index, index, this.drag.item.quantity);
 				} else if (item) {
 					item.quantity += this.drag.item.quantity;
 					this.removeDrag();
@@ -362,7 +372,7 @@ export class Inventory implements OnInit, OnDestroy {
 						this.items[this.drag.index] = null;
 					}
 					this.generateInventoryRows();
-					this.sendChange();
+					this.moveItem(this.drag.index, index, this.drag.item.quantity);
 				}
 				/* else if () {
 					this.items[this.drag.index] = undefined;
@@ -378,15 +388,20 @@ export class Inventory implements OnInit, OnDestroy {
 					if (this.items[this.drag.index] && this.items[this.drag.index]!.quantity <= 0) {
 						this.items[this.drag.index] = null;
 					}
+					const q = this.drag.item.quantity;
+					const i = this.drag.index;
 					this.removeDrag();
-					this.sendChange();
+					this.moveItem(i, index, q);
 				} else {
 					this.drag.item.quantity -= available;
 					item.quantity += available;
 					if (!this.drag.item.quantity) {
 						this.items[this.drag.index] = null;
+						const i = this.drag.index;
 						this.removeDrag();
-						this.sendChange();
+						this.moveItem(i, index, available);
+					} else {
+						this.moveItem(this.drag.index, index, available);
 					}
 				}
 				this.generateInventoryRows();
@@ -486,8 +501,8 @@ export class Inventory implements OnInit, OnDestroy {
 		const createItem = getInventoryItemById(item.id);
 		return createItem ? definedLocalization.get(createItem.displayedName!) : undefined;
 	}
-	sendChange() {
-		this.game.send(s => s.inventoryChange(this.inventory));
+	moveItem(start: number, end: number, amount: number) {
+		this.game.send(s => s.inventoryItemMove(start, end, amount));
 	}
 	useAction(index: number) {
 		if (this.isHidden)

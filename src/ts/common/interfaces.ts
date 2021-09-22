@@ -1713,7 +1713,7 @@ export interface IServerActions {
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
 	inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean): Promise<boolean>;
-	inventoryChange(inventoryObject: InventoryObject): void;
+	inventoryItemMove(moveItemIndex: number, toMoveItemIndex: number, amount: number): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
