@@ -178,7 +178,7 @@ export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => Ser
 	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
 	npc.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
 	npc.options = { npc: true };
-	const npcSpeed = 2;
+	const npcSpeed = 1.75;
 	//holdItem(entity, getEntityType('combat-knife-blood'));
 
 	let waypoint = 0;
