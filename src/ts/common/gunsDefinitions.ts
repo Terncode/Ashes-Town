@@ -3,7 +3,7 @@ import { pistol10mmFiring, smg9mmFiring, magnum44Firing, plasmapistolFiring } fr
 import { point } from './utils';
 import { WeaponDescriptions, FiringMode, WeaponData, InventoryAdditionalData } from './interfaces';
 import { getItemFromHoldable, invMagazine } from './inventory';
-import { getGunInvItem } from './gunsMap';
+import { battleSaddleAssaultRifle, getBattleSaddleInvItem } from './battleSaddleMap';
 
 export const bulletEntities = new Set<number>();
 
@@ -313,7 +313,7 @@ holdWeapons[entities.laserpistol.type] = {
 
 
 export const battleSaddleWeapons: WeaponDescriptions = {};
-battleSaddleWeapons[1] = { // riflefal
+battleSaddleWeapons[battleSaddleAssaultRifle.type] = { // riflefal
 	magazine: invMagazine,
 	bullet: {
 		entity: [entities.bullet5],
@@ -375,7 +375,7 @@ gunDefIterator(SERVER ? (gun, isBattleSaddle) => {
 	}
 	let damage = dam ? [dam.max, dam.min].filter(e => e) as number[] : null;
 	if (DEVELOPMENT && damage) {
-		const inv = isBattleSaddle ? getGunInvItem(gun) : getItemFromHoldable(gun);
+		const inv = isBattleSaddle ? getBattleSaddleInvItem(gun) : getItemFromHoldable(gun);
 		if (inv && !inv.maxDurability) {
 			console.error(`Missing durability on inv item "${inv.id}"`);
 		}

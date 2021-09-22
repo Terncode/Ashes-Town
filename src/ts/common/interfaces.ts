@@ -1818,7 +1818,6 @@ export interface PonyInfoBase<T, SET> {
 
 	bodyExtras: SET | undefined;
 
-	waistGunAccessory?: undefined;
 	waistBattleAccessory?: undefined;
 
 	coatFill: T | undefined;
@@ -1992,6 +1991,7 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	holdingGun: Entity | undefined;
 	muzzleFlashesMouth: MuzzleFlash[];
 	muzzleFlashesBattleSaddle: MuzzleFlash[];
 	blushColor: number;
@@ -2454,6 +2454,13 @@ export interface CreateEntityMethod {
 	type: number;
 	typeName: string;
 	(x: number, y: number, options?: EntityOptions): Entity;
+}
+
+export interface BattleSaddleGun {
+	type: number;
+	name: string;
+	entity:  CreateEntityMethod;
+	invItem?: CreateInventoryItem<WeaponData>;
 }
 
 export interface IMap<TRegion> {

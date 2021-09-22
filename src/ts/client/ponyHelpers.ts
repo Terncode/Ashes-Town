@@ -17,6 +17,7 @@ export function defaultPonyState(): PonyState {
 		blinkFrame: 0,
 		blushColor: defaultBlushColor,
 		holding: undefined,
+		holdingGun: undefined,
 		expression: undefined,
 		drawFaceExtra: undefined,
 		flags: PonyStateFlags.None,

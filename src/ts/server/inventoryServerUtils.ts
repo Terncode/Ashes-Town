@@ -12,7 +12,7 @@ import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isEntityColliding } from '../common/collision';
-import { getGunFromInvId, getGunInvItem } from '../common/gunsMap';
+import { getBattleSaddleFromInvId, getBattleSaddleInvItem } from '../common/battleSaddleMap';
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {
 		const indexOf = inventoryObject.items.indexOf(inventoryItem);
@@ -202,7 +202,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 			}
 			break;
 		case InvAction.Gun:
-			const gunDef = getGunFromInvId(createItemMethod.id);
+			const gunDef = getBattleSaddleFromInvId(createItemMethod.id);
 			if (client.pony.options && client.pony.options.gun) {
 				const mouthNotEmpty = 'Your are already carrying a gun';
 				return saySystem(client, mouthNotEmpty);
@@ -280,7 +280,7 @@ export function inventoryStoreGunItem(client: IClient, index?: number) {
 	if (client.pony.options && client.pony.options.gun !== undefined) {
 		const gun = client.pony.options.gun;
 		const gunData = client.pony.gunData;
-		const createItem = getGunInvItem(gun);
+		const createItem = getBattleSaddleInvItem(gun);
 		if (createItem === undefined) {
 			return saySystem(client, 'You cannot store this gun');
 		}

@@ -21,7 +21,7 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import {  getGunName, getGunType } from '../common/gunsMap';
+import {  getBattleSaddleFromName, getBattleSaddleFromType } from '../common/battleSaddleMap';
 import { getEntityNameFromType } from '../components/services/model';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -104,9 +104,9 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 	}
 
 	if (state.gun) {
-		const type = getGunType(state.gun) || 0;
-		pony.options.gun = type;
-		if (state.gunData) {
+		const weapon = getBattleSaddleFromName(state.gun) || 0;
+		pony.options.gun = weapon && weapon.type ? weapon.type : undefined;
+		if (pony.options.gun && state.gunData) {
 			pony.gunData = state.gunData;
 		}
 	}
@@ -251,7 +251,8 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 				}
 
 				if (gun) {
-					offlineClient.characterState.gun = getGunName(gun);
+					const weapon = getBattleSaddleFromType(gun);
+					offlineClient.characterState.gun = weapon && weapon.name ? weapon.name : undefined;
 					offlineClient.pony.gunData = offlineClient.characterState.gunData = client.pony.gunData;
 				} else {
 					offlineClient.characterState.gun = undefined;

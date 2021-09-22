@@ -12,7 +12,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { chunk, debounce } from 'lodash';
 import { faTrash, faBoxOpen } from '../../../client/icons';
 import { getPonyHoldType, getPonyGunType } from '../../../client/ponyUtils';
-import { getGunInvItem } from '../../../common/gunsMap';
+import { getBattleSaddleInvItem } from '../../../common/battleSaddleMap';
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
@@ -502,7 +502,7 @@ export class Inventory implements OnInit, OnDestroy {
 				if (this.lastSend + delay > now)
 					return;
 				this.lastSend = now;
-				const storable = this.game.player && (getItemFromHoldable(getPonyHoldType(this.game.player)) || getGunInvItem(getPonyGunType(this.game.player)));
+				const storable = this.game.player && (getItemFromHoldable(getPonyHoldType(this.game.player)) || getBattleSaddleInvItem(getPonyGunType(this.game.player)));
 				if (storable) {
 					this.game.send(s => s.inventoryItemUse(index));
 				}

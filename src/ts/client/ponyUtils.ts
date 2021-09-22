@@ -50,7 +50,6 @@ export const neckAccessories = createCompleteSets(sprites.neckAccessories, bodyF
 export const waistAccessories = createCompleteSets(sprites.waistAccessories, bodyFrames + 1);
 export const waistBattleAccessories = createCompleteSets(sprites.waistBattleAccessories, bodyFrames + 1);
 export const waistBattleAccessoriesBehind = createCompleteSets(sprites.waistBattleAccessoriesBehind, bodyFrames + 1);
-export const waistGunAccessories = createCompleteSets(sprites.waistGunAccessories, bodyFrames + 1);
 export const bodyExtras = createCompleteSets(sprites.bodyExtrasFront, bodyFrames + 1);
 export const bodyExtrasOptinal = createCompleteSets(sprites.bodyExtrasOptional, bodyFrames);
 export const bodyExtrasBehind = createCompleteSets(sprites.bodyExtrasBehind, bodyFrames);

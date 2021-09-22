@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, CreateInventoryItem, WeaponDescription, WeaponData, AdditionalHoldData
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -171,12 +171,6 @@ export interface ServerMap extends IMap<ServerRegion> {
 export interface HistoryAction {
 	undoRedo: (isUndo: boolean) => HistoryActionResult;
 }
-export interface GunServerDef {
-	type: number;
-	name: string;
-	invItem?: CreateInventoryItem<WeaponData>;
-}
-
 export interface WallsHistory {
 	x: number;
 	y: number;

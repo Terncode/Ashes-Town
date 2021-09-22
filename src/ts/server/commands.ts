@@ -18,7 +18,7 @@ import {
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType, holdGun
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects, getHoldItemType, holdGun, unholdGun
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, delay } from '../common/utils';
@@ -47,7 +47,7 @@ import { appendEmptyWeaponData, getItemFromHoldable, inventoryItems } from '../c
 import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { getGunInvItem, getGunType } from '../common/gunsMap';
+import { getBattleSaddleFromName, getBattleSaddleFromType, getBattleSaddleInvItem } from '../common/battleSaddleMap';
 import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 
 const itemType = entities.item.type;
@@ -1054,8 +1054,17 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			holdItem(client.pony, getEntityType(message), data);
 		}),
 		BETA && command(['holdgun'], '/holdgun <index> - hold gun', 'superadmin', ({ }, client, message) => {
-			const type = getGunType(message) || parseInt(message, 10) || 0;
-			holdGun(client.pony, type);
+			const weapon = getBattleSaddleFromName(message);
+			if (weapon) {
+				return holdGun(client.pony, weapon.type);
+			}
+			const type = parseInt(message, 10) || 0;
+
+			if (getBattleSaddleFromType(type)) {
+				holdGun(client.pony, type);
+			} else {
+				unholdGun(client.pony);
+			}
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
@@ -1142,7 +1151,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					} else {
 						const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
 						const holdWeapon = battleSaddleWeapons[holdKey]!;
-						const invItem = getGunInvItem(holdKey)!;
+						const invItem = getBattleSaddleInvItem(holdKey)!;
 						if (!invItem)
 							continue;
 						inventory.items[i] = invItem(1);

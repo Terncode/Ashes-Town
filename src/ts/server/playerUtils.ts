@@ -45,7 +45,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
 import { validateItem } from './controllerUtils';
-import { getGunName } from '../common/gunsMap';
+import { getBattleSaddleFromType } from '../common/battleSaddleMap';
 
 const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
@@ -286,9 +286,9 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		}
 	}
 	if (options.gun) {
-		const type = getGunName(options.gun);
-		if (type) {
-			state.gun = type;
+		const weapon = getBattleSaddleFromType(options.gun);
+		if (weapon) {
+			state.gun = weapon.name;
 			if (entity.gunData) {
 				state.gunData = entity.gunData;
 			}

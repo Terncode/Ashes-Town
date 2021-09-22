@@ -998,7 +998,7 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	Object.assign(entity, options);
 
 	if (isPony(entity)) {
-		if ('hold' in options) {
+		if ('hold' in options || 'gun' in options ) {
 			updatePonyHold(entity, game);
 		}
 		if ('health' in options) {

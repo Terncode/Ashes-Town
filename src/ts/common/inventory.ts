@@ -1350,11 +1350,11 @@ export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryIte
 });
 
 // Battle saddle guns
-export const invGenericGun /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem<WeaponData>('generic_gun_1', { default: 'The gun',  /* ru: '' */}, {
-	invAction: InvAction.Gun, // add this item in file `src\ts\server\gunsMap.ts` for this to work
+export const invAssaultRifle = describeInventoryItem<WeaponData>('assault-rifle', { default: 'Assault rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun, // add this item in file `src\ts\common\battleSaddleMap.ts` for this to work
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.missing_texture,
+		sprite: sprites.weapons_riflefal,
 	}
 }, InventoryAdditionalData.WeaponData);
 

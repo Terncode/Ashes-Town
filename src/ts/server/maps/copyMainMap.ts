@@ -43,7 +43,7 @@ import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { audioFiles } from '../../generated/audioFiles';
 import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
 import { getItemFromHoldable } from '../../common/inventory';
-import { getGunInvItem } from '../../common/gunsMap';
+import { getBattleSaddleInvItem } from '../../common/battleSaddleMap';
 import { dropInventoryItem } from '../inventoryServerUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
@@ -2418,7 +2418,7 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 	const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
 	const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
 	const holdWeapon = battleSaddleWeapons[holdKey]!;
-	const invItem = getGunInvItem(holdKey)!;
+	const invItem = getBattleSaddleInvItem(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');
 		return;

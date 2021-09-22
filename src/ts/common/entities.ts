@@ -127,7 +127,7 @@ export function createAnEntity(
 // helpers
 
 // strips names in release build
-function n(value: string) {
+export function n(value: string) {
 	return (DEVELOPMENT || SERVER) ? value : '';
 }
 
@@ -1298,7 +1298,7 @@ export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_c
 export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0, mixPickable(10, 38));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0, mixPickable(-9, 39));
 export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0, mixPickable(9, 36));
-export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,mixPickable(-10, 30));
+export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-10, 30));
 
 export const newYearBanner = doodad(n('newYearBanner'), sprites.new_year_banner, 66, 66, 0, mixOrder(3));
 export const newYearBannerSaloon = doodad(n('newYearBannerSaloon'), sprites.new_year_banner, 66, 53, 0, mixOrder(3));
@@ -7746,6 +7746,12 @@ export const unnamedgun2 = collectable(n('unnamedgun2'), sprites.weprang_unnamed
 export const unnamedgun3 = collectable(n('unnamedgun3'), sprites.weprang_unnamedgun3, 0, mixPickable(26, 42));
 export const unnamedgun1Firing = registerMix(n('unnamedgun1Firing'), mixAnimation(sprites.guns_unnamedgunFiring, 24, 0, 0, {repeat: false}), mixPickable(18, 36));
 export const unnamedgun3Firing = registerMix(n('unnamedgun3Firing'), mixAnimation(sprites.guns_unnamedgun3Firing, 24, 0, 0, {repeat: false}), mixPickable(19, 35));
+
+
+//Battle saddles
+export const riflefal = doodad(n('riflefal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
+export const miniGun = doodad(n('miniGun'), sprites.weapons_mini_gun, 0, 0, 0, mixPickable(15, 48));
+export const miniGunSpinning = registerMix(n('miniGunSpinning'),  mixAnimation(sprites.weapons_mini_gun_spinning, 10, 0, 0, { repeat: true}), mixPickable(15, 48));
 
 //export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
 

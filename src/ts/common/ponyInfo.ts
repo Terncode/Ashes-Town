@@ -116,10 +116,6 @@ export function createBasePony(): PonyInfo {
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
 		bodyExtras: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 
-		//waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
-		//waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
-
-
 		chestAccessory: {
 			...spriteSet(0, false, '365b7e'),
 			pattern: 1,
@@ -346,16 +342,6 @@ function syncLockedBasePonyInfo<T>(
 		};
 	}
 
-	// if (info.waistBattleAccessory && !info.waistGunAccessory && includes(BATTLE_SADDLE, info.waistBattleAccessory.type)) {
-	// 	info.waistGunAccessory = {
-	// 		type: 0,
-	// 		pattern: 0,
-	// 		fills: [],
-	// 		outlines: [],
-	// 		lockFills: array(MAX_COLORS, true),
-	// 		lockOutlines: array(MAX_COLORS, true),
-	// 	};
-	// }
 
 	syncLockedSpriteSet<T>(
 		info.sleeveAccessory, customOutlines, fillToOutline, getBaseFill(info.chestAccessory), getBaseOutline(info.chestAccessory));
@@ -612,7 +598,6 @@ export function toPaletteGeneric<T>(
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
 		//waistBattleAccessory: toSet(info.waistBattleAccessory, sprites.waistBattleAccessories[1]),
-		//waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories), /// TOFIX: REMOVE
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
 		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),
