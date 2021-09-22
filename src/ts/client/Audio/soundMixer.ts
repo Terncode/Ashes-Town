@@ -77,6 +77,7 @@ export class AudioMixer {
 					musicTracks.nuclearWinterWonderland
 				] : []),
 		];
+		tracks[MapType.Stable] = () => [];
 
 		const defaultTracks = [
 			musicTracks.traveler,
