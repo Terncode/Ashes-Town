@@ -917,8 +917,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	if (useOtherDrawMethod) {
 
-		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX + stateHeadX, extraY, WHITE);
-
 		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		if (gun) {
 			drawSet(batch, waistBattleAccessoriesBehind[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
