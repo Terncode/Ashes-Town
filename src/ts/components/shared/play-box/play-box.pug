@@ -25,7 +25,7 @@
 		| Your browser is outdated and is not able to correctly run Ashes Town.
 		| Please install a different browser to be able to play the game.
 
-.form-group(*ngIf="audioLoadingStatus !== 'Loaded' && audioLoadingStatus !== 'None'")
+.form-group(*ngIf="audioLoadingStatus !== 'Loaded' && audioLoadingStatus !== 'None' && canShowPlayButton")
 	.alert.alert-warning(role="alert")
 		span(*ngIf="audioLoadingStatus === 'Failed'")
 			|{{getLang(lang.lAudioFiledToLoad)}}
