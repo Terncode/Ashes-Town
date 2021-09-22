@@ -1507,7 +1507,7 @@ export const barrel2khaki = doodad(n('barrel2khaki'), sprites.barrel_2, 13, 38, 
 export const barrel2yellow = doodad(n('barrel2yellow'), sprites.barrel_2, 13, 38, 3, barrelCollider);
 
 export const bench1 = doodad(n('bench-1'), sprites.bench_1, 37, 20, 0, mixColliderRect(-37, -3, 75, 8));
-export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0);
+export const benchSeat = doodad(n('bench-seat'), sprites.bench_seat, 37, 0, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(-36, 4, 73, 13, true));
 export const benchSeatBars = doodad(n('bench-seatBars'), sprites.bench_metalbars, 0, 0);
 export const benchBack = doodad(n('bench-back'), sprites.bench_back, 37, 22, 0, mixColliderRect(-37, -3, 75, 8));
 export const benchSeatH = doodad(n('bench-seat-h'), sprites.bench_seath, 11, 0);
@@ -3134,7 +3134,7 @@ export const radroach = registerMix(n('radroach'),
 	mixAnimation(sprites.radroach, 14, 13, 11, {
 		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
 	}),
-	mixFlags(EntityFlags.Movable));
+	mixFlags(EntityFlags.Movable | EntityFlags.StaticY));
 
 //stablekitty
 export const enum StableKittyAnimation {
@@ -7640,6 +7640,11 @@ export const snowpatch10c = doodad(n('snowpatch10c'), sprites.snowpatch_10c, 0, 
 
 export const gunsmithGunrack = doodad(n('gunsmithGunrack'), sprites.gunsmith_gunrack, 0, 63, 0, mixOrder(2));
 export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gunssign, 7, 50, 0, mixColliderRect(-18, -6, 92, 12));
+export const gunsmithRifle = doodad(n('gunsmithRifle'), sprites.gunsmith_rifle, 20, 5, 0, mixOrder(1));
+export const gunsmithMess = doodad(n('gunsmithMess'), sprites.gunsmith_mess, 15, 28, 0, mixColliderRect(0, 7, 15, 5), mixOrder(2));
+
+export const spritebotDead1 = doodad(n('spritebotDead1'), sprites.spritebotdead1, 15, 11, 0, mixColliderRounded(-15, 0, 26, 8, 2));
+export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.spritebotdead2, 22, -6, 0);
 
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);

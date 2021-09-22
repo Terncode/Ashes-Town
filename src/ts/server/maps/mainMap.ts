@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, Action, EntityFlags, Point } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -22,7 +22,7 @@ import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUt
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, sendAction } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -121,11 +121,23 @@ function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
 		...nitroExpressDialogues,
 		entity: npc,
 	});
-
-	npc.serverUpdate = (delta) => {
-		dialogue.update(delta);
-	};
 	holdItem(npc, entities.cigar2.type);
+
+    let sleepUntil = 0;
+	let yawn = 5;
+
+	npc.serverUpdate = (delta, now) => {
+		dialogue.update(delta);
+		yawn -= delta;
+
+		if (yawn < 0) {
+			sendAction(npc, Action.Yawn);
+			yawn = random(40, 180);
+		}
+
+		if (sleepUntil > now)
+		return;
+	};
 }
 
 // Nitro express
@@ -1007,17 +1019,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
-		add(entities.cloverPatch4(43.94, 116.83));
-		add(entities.cloverPatch4(51, 116.29));
-		add(entities.cloverPatch4(60.47, 117.92));
-		add(entities.cloverPatch4(58.16, 109.04));
-		add(entities.cloverPatch3(60.66, 116.17));
-		add(entities.cloverPatch3(57.13, 117));
-		add(entities.cloverPatch3(58.06, 110.46));
-		add(entities.cloverPatch5(48.88, 113.58));
-		add(entities.cloverPatch5(64.38, 113.75));
-		add(entities.cloverPatch5(41.97, 105.54));
-		add(entities.cloverPatch4(52.97, 103.71));
 		add(entities.cloverPatch3(82.25, 126.625));
 		add(entities.cloverPatch4(85.5, 105.5));
 		add(entities.cloverPatch5(82, 113.54));
@@ -1181,15 +1182,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(12.938, 53.542);
 		createEyes(13.844, 56.375);
 		createEyes(11.125, 55.667);
-		createEyes(4.000, 16.250);
+		createEyes(4, 16.250);
 		createEyes(50.219, 17.875);
 		createEyes(50.219, 13.833);
 		createEyes(116.469, 26.208);
 		createEyes(117.781, 28.708);
 		createEyes(146.531, 45.292);
 		createEyes(149.344, 87.292);
-		createEyes(150.719, 89.500);
-		createEyes(148.906, 89.500);
+		createEyes(150.719, 89.5);
+		createEyes(148.906, 89.5);
 		createEyes(118.438, 123.458);
 		createEyes(119.906, 121.458);
 		createEyes(111.750, 140.083);
@@ -2061,6 +2062,9 @@ export function createMainMap(world: World): ServerMap {
 	antennae(25.75, 13.75, true, false, add);
 	add(entities.bench1(25.5, 21.125));
 	add(entities.radiosetRadioTall(21.5625, 14.5));
+	add(entities.table1wide(22.6875, 14.917));
+	add(entities.gunsmithRifle(22.6875, 14.917));
+	add(entities.gunsmithMess(21.53125, 14.5));
 
 	createGunsTrader(add);
 
@@ -2329,7 +2333,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate2A(5.719, 81.125));
 	add(entities.crate2B(10.844, 73.875));
 	add(entities.crate3A(8.625, 74.792));
-	add(entities.crate1B(5.219, 80.500));
+	add(entities.crate1B(5.219, 80.5));
 
 	add(entities.barrel1red(4.063, 70.292));
 	add(entities.barrelburied1yellow(3.531, 71.833));
@@ -2417,10 +2421,6 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.largeLeafedBush1(14.09, 90.08));
 	add(entities.largeLeafedBush2(14.97, 89.17));
-	add(entities.largeLeafedBush1(32.41, 111.13));
-	add(entities.largeLeafedBush2(31.59, 111.58));
-	add(entities.largeLeafedBush1(52.81, 110.38));
-	add(entities.largeLeafedBush2(53.44, 110.04));
 	add(entities.largeLeafedBush1(31.59, 109.83));
 	add(entities.largeLeafedBush2(51.13, 95.04));
 	add(entities.largeLeafedBush1(50.34, 95.54));
@@ -2449,7 +2449,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(14.41, 95.67));
 	add(entities.largeLeafedBush4(14.88, 90.13));
 	add(entities.largeLeafedBush3(26.59375, 120));
-	add(entities.largeLeafedBush3(53.47, 110.92));
 	add(entities.largeLeafedBush4(95.78, 146.63));
 	add(entities.largeLeafedBush3(108.44, 148));
 	add(entities.largeLeafedBush4(93.25, 131.96));
@@ -2615,7 +2614,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine(32.03, 145.79, 0));
 	addEntities(entities.pine(27.75, 152.04, 0));
 	addEntities(entities.pine(28.59, 113.42, 0));
-	addEntities(entities.pine(40.34, 119.54, 0));
 	addEntities(entities.pine(18.75, 114.63, 0));
 	addEntities(entities.pine(16.69, 117.79, 0));
 	addEntities(entities.pine(20.91, 122.38, 0));
@@ -2632,11 +2630,9 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine(36.94, 134.46, 0));
 	addEntities(entities.pine(37.75, 136.83, 0));
 	add(entities.rock4(20.84, 98.25));
-	add(entities.rock3(29.09, 119));
 	add(entities.rock2(36.81, 141.83));
 	add(entities.rock1(5.53, 121.88));
 
-	add(entities.rock1(36.84, 122.42));
 	add(entities.lanternOn(33.19, 135.83));
 	add(entities.lanternOn(28.16, 135.38));
 	add(entities.lanternOn(26.41, 137.92));
@@ -2672,7 +2668,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.treeStump1(35.84375, 97.125));
 	add(entities.treeStump1(13.13, 88.33));
 	add(entities.treeStump1(35.6875, 86.292));
-	add(entities.treeStump1(38.59, 115.58));
 	addWoodenFence(9, 95.5, 5);
 	addWoodenFence(13.5, 90, 1, false, false, true);
 	addWoodenFence(13.5, 91, 3);
@@ -2739,8 +2734,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine5(34.09, 148.13, 0));
 	addEntities(entities.pine3(22.28, 143, 0));
 	addEntities(entities.pine3(2.09, 141.83, 0));
-	addEntities(entities.pine3(42.22, 121.67, 0));
-	addEntities(entities.pine3(29.94, 121, 0));
 	addEntities(entities.pine3(16.47, 120.25, 0));
 	addEntities(entities.pine3(38, 105.08, 0));
 	addEntities(entities.pine3(15.38, 103.58, 0));
@@ -3635,7 +3628,6 @@ export function createMainMap(world: World): ServerMap {
 	//add(entities.lanternOn(93.34, 138.17));
 
 	// bottom left
-	addEntities(entities.pine(45, 126.33, 0));
 	addEntities(entities.pine(52.69, 130.42, 0));
 	addEntities(entities.pine(49.81, 133.709, 0));
 	addEntities(entities.pine(46.75, 141.167, 0));
@@ -3737,11 +3729,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine(118.93, 88.95, 0));
 	addEntities(entities.pine(111.34, 77.33, 0));
 	addEntities(entities.pine(114.62, 75.66, 0));
-	addEntities(entities.pine(42.59, 115.91, 0));
-	addEntities(entities.pine(47.09, 117.70, 0));
-	addEntities(entities.pine5(44.59, 104, 0));
 	addEntities(entities.pine4(100.46875, 105.25, 0));
-	addEntities(entities.pine3(47.78, 104.75, 0));
 	addEntities(entities.pine3(58.78, 110.04, 0));
 
 	add(entities.fence3(86.43, 100.58));
@@ -3755,9 +3743,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.treeStump1(99.34, 101.04));
 	add(entities.treeStump2(101.12, 95.12));
 	add(entities.treeStump1(102.43, 91.79));
-	add(entities.treeStump1(46.93, 106.70));
-	add(entities.treeStump2(51.81, 117.41));
-	add(entities.treeStump1(53, 115.58));
 	add(entities.treeStump2(117.03, 48.66));
 
 	add(entities.rock4(104.81, 88.83));
@@ -3765,7 +3750,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock3(103.96, 106.25));
 	add(entities.rock3(77.75, 125));
 	add(entities.rock2(78.5, 126.5));
-	add(entities.rock2(54.25, 116.58));
 	add(entities.rock3(118.06, 49.20));
 	add(entities.rock2(104.56, 47.65));
 
@@ -3980,34 +3964,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock8(140.59, 74.08));
 
 	// pine forest lakes
-	add(entities.waterRock1(34.81, 118.79));
-	add(entities.waterRock1(31.38, 115.79));
-	add(entities.waterRock1(51.63, 111.79));
-	add(entities.waterRock2(62.38, 111.75));
-	add(entities.waterRock2(49.63, 112.83));
-	add(entities.waterRock2(31.72, 115.25));
-	add(entities.waterRock2(36.69, 109.75));
-	add(entities.waterRock3(34.56, 119.04));
-	add(entities.waterRock3(32.63, 122));
-	add(entities.waterRock3(52.03, 112.08));
-	add(entities.waterRock4(62.59, 111.38));
-	add(entities.waterRock4(51.59, 112.17));
-	add(entities.waterRock4(31.91, 115.54));
-	add(entities.waterRock5(34.28, 118.46));
-	add(entities.waterRock5(33.44, 112.67));
-	add(entities.waterRock6(30.66, 118.25));
-	add(entities.waterRock6(55.28, 114.13));
-	add(entities.waterRock7(33.75, 112.21));
-	add(entities.waterRock7(29.94, 116.67));
-	add(entities.waterRock7(49.78, 113.29));
-	add(entities.waterRock8(49.97, 112.88));
-	add(entities.waterRock8(32.72, 122.96));
-	add(entities.waterRock9(53.41, 111.63));
-	add(entities.waterRock10(64.34, 110.96));
-	add(entities.waterRock10(36.91, 110.13));
-	add(entities.waterRock10(30.44, 116));
-	add(entities.waterRock8(30.31, 116.79));
-	add(entities.waterRock10(32.94, 122.67));
+	//add(entities.waterRock1(34.81, 118.79));
 
 	// bottom lake
 	add(entities.waterRock1(95.34, 148.83));
@@ -4031,9 +3988,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bench1(22.56, 70.125));
 	add(entities.bench1(25.28, 70.125));
 	add(entities.bench1(155, 140.58));
-	add(entities.bench1(136.96875, 150.71));
-	add(entities.benchSeat(136.9375, 153.71));
-	add(entities.benchBack(136.9375, 154.63));
+	add(entities.bench1(136.96875, 149.5));
+	add(entities.benchSeat(136.9375, 154.71));
+	add(entities.benchBack(136.9375, 155.63));
 	add(entities.bench1(117.28, 62.13));
 	add(entities.benchSeat(117.25, 65.13));
 	add(entities.benchBack(117.25, 66.04));
@@ -4050,6 +4007,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchSeatBars(132.9375, 151.667));
 	add(entities.benchBackH2(141.1875, 153.875));
 	add(entities.benchSeatBars(141, 151.667));
+
+	add(entities.benchSeat(57.96875, 116.375));
 
 	//dock
 	const jjd = 2.59375;
@@ -4178,6 +4137,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(97.125, 126.542, 0));
 	addEntities(entities.pine4(107.625, 122.125, 0));
 	addEntities(entities.pine3(105.75, 124.75, 0));
+	addEntities(entities.pine(108.84375, 119.125, 0));
 
 	addEntities(entities.tree5(84.53125, 115.125, 1));
 	add(entities.treeStump1(101.15625, 127.75));
@@ -4388,17 +4348,17 @@ export function createMainMap(world: World): ServerMap {
 		point(86.28, 86.33),
 	]));
 
-	//goes around small pounds above raidcamp
+	//goes around island above raidcamp
 	addEntities(createRadroach([
-		point(60.94, 119.21),
-		point(60.44, 116.92),
-		point(57.34, 117.92),
-		point(58.25, 114.08),
-		point(57.41, 111.25),
-		point(55.63, 109.79),
+		point(44.47, 115.46),
+		point(50.94, 116.83),
+		point(61.63, 116.79),
+		point(61.63, 109.46),
+		point(56.78, 107.33),
+		point(54.72, 109.75),
 		point(53.94, 104.42),
 		point(51.97, 105.04),
-		point(53.31, 101.04),
+		point(53.09, 101),
 		point(51.34, 96.96),
 		point(49.16, 96.54),
 		point(43.22, 97.79),
@@ -4425,17 +4385,17 @@ export function createMainMap(world: World): ServerMap {
 		point(34.28, 130.54),
 		point(35.91, 130),
 		point(38.59, 129.88),
-		point(37.25, 125.92),
-		point(40.75, 123.96),
+		point(39.72, 135.96),
+		point(46.91, 134.17),
 		point(42.25, 128),
 		point(45.91, 129.33),
 		point(46.59, 132.08),
 		point(48.53, 129.29),
 		point(52.03, 126),
-		point(47.31, 122),
-		point(50.09, 118.42),
-		point(52.94, 119.54),
-		point(55.59, 119.38),
+		point(59.94, 122.71),
+		point(60.5, 116.71),
+		point(53, 116.83),
+		point(48.72, 120.54),
 	]));
 
 	//goes around raidcamp
@@ -4721,9 +4681,9 @@ export function createMainMap(world: World): ServerMap {
 	grave(72.4375, 153.625, false, add);
 
 	add(entities.crate1A(98.656, 140.042));
-	add(entities.crate1ATall(98.469, 140.500));
+	add(entities.crate1ATall(98.469, 140.5));
 	add(entities.crate2B(99.188, 140.708));
-	add(entities.crateCover3Tall(98.469, 140.500));
+	add(entities.crateCover3Tall(98.469, 140.5));
 	add(entities.crate1B(98.063, 141.042));
 
 //houses
@@ -4892,7 +4852,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(92.906, 114.625));
 
 	caveElevator(73.53125, 27.125, false, world, add);
+	lockTiles(map, 0, 0, 5, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
+
+	add(entities.spritebotDead1(133.625, 65.5));
+	add(entities.spritebotDead2(133.625, 65.125));
+
+	add(entities.spritebotDead1(67.625, 156.5));
+	add(entities.spritebotDead2(67.625, 156.125));
 
 	addEntities(entities.tree(79.28125, 29.875, 0));
 	addEntities(entities.tree5(69.75, 29.75, 0));
@@ -5168,6 +5135,92 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.treeStump2(154.125, 111.25));
 
 	add(entities.clothesrack1(120.6875, 23.25));
+
+	//island above raidcamp
+
+    tent1brownlong(42.125, 112, add);
+	add(entities.campfireOn(40.719, 118.917));
+	add(entities.shelterSofaFront(40.188, 117.125));
+	add(entities.mreboxTall(38.969, 117.583));
+	add(entities.mrebox(38.438, 118.542));
+	add(entities.cardboardbox(38.938, 117.583));
+	add(entities.clothesrack2(41.188, 121.208));
+	add(entities.hedgehog(54.750, 116.083));
+	add(entities.radiosetRadioTall(42.625, 117.625));
+	add(entities.roadblock1(42.844, 117.5));
+	add(entities.shelterStellar(40.406, 116.750));
+	add(entities.hedgehog(43.813, 123.125));
+	add(entities.sewersBed5(40.750, 110.792));
+	add(entities.sewersBed2(40.906, 109.792));
+	add(entities.trashbottlebroken1(43.344, 117.792));
+	add(entities.trashbottle1(43.781, 123.375));
+	addEntities(entities.pine(38.969, 112.417, 0));
+	addEntities(entities.pine(46.563, 121.458, 0));
+	addEntities(entities.pine3(53.719, 118.958, 0));
+	addEntities(entities.pine3(36.688, 114.875, 0));
+	addEntities(entities.pine3(40.250, 113.333, 0));
+	add(entities.largeLeafedBush1(38.281, 112.917));
+	add(entities.largeLeafedBush3(46.063, 121.958));
+	add(entities.largeLeafedBush1(46.969, 122.208));
+	addEntities(entities.pine(52.969, 114.750, 0));
+	add(entities.tree2(40.875, 122.458));
+	addEntities(entities.tree5(50.000, 114.083, 0));
+	addEntities(entities.tree7(45.875, 112.875, 0));
+	add(entities.tree3(37.844, 119.083));
+	add(entities.treeStump1(48.250, 114.292));
+	add(entities.tree5Stump(44.375, 112.458));
+	add(entities.cloverPatch3(50.125, 118.458, 0));
+	add(entities.cloverPatch4(39.813, 113.708, 0));
+	add(entities.cloverPatch5(44.563, 120.792, 0));
+	addEntities(entities.tree(59.188, 111.583, 0));
+	add(entities.tree3(49.844, 104.083));
+	addEntities(entities.tree7(42.000, 102.875, 0));
+	addEntities(entities.tree5(52.375, 106.792, 0));
+	add(entities.tree2(50.375, 104.583, 0));
+	addEntities(entities.tree4(62.438, 114.333, 0));
+	add(entities.tree5Stump(72.031, 110.083));
+	add(entities.tree2(47.438, 127.333));
+	addEntities(entities.tree4(46.844, 126.500, 0));
+
+	add(entities.rock6(52.250, 115.458));
+	add(entities.rock7(47.969, 101.792));
+	add(entities.rock5(48.781, 102.167));
+	add(entities.rock6(29.000, 114.375));
+	add(entities.rock4(35.375, 105.958));
+	add(entities.rock3(35.969, 106.208));
+	add(entities.rock2(58.438, 112.167));
+	add(entities.rock2(53.219, 119.542));
+	add(entities.rock2(43.813, 112.833));
+	add(entities.rock2(47.125, 102.292));
+
+	add(entities.waterRock1(41, 106.250));
+	add(entities.waterRock4(41.438, 105.875));
+	add(entities.waterRock5(34.875, 109.250));
+	add(entities.waterRock6(35.281, 109.042));
+	add(entities.waterRock8(35.438, 109.458));
+	add(entities.waterRock3(30.313, 116.250));
+	add(entities.waterRock2(29.969, 115.958));
+	add(entities.waterRock10(32.656, 122.917));
+	add(entities.waterRock1(32.844, 123.458));
+	add(entities.waterRock5(35.969, 125.417));
+	add(entities.waterRock2(44.875, 126.417));
+	add(entities.waterRock8(44.406, 126.167));
+	add(entities.waterRock11(53.781, 122.292));
+	add(entities.waterRock4(53.281, 122));
+	add(entities.waterRock8(53.406, 122.458));
+	add(entities.waterRock3(58.375, 118.042));
+	add(entities.waterRock1(56.906, 119.125));
+	add(entities.waterRock7(55, 111.958));
+	add(entities.waterRock6(55.313, 112.292));
+	add(entities.waterRock4(54.531, 112.250));
+	add(entities.waterRock3(49.188, 108.958));
+	add(entities.waterRock10(48.813, 108.833));
+	add(entities.waterRock8(48.656, 109.167));
+	add(entities.waterRock2(46.906, 111.292));
+	add(entities.waterRock11(45.125, 106));
+	add(entities.waterRock7(33.938, 110.333));
+	add(entities.waterRock7(35.969, 119.125));
+	add(entities.waterRock3(36.281, 119.417));
 
 	//snowpatches
 	/*
