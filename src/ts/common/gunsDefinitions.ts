@@ -272,6 +272,7 @@ holdWeapons[entities.plasmapistol.type] = {
 		entity: [entities.gunBulletPlasma1, entities.gunBulletPlasma2, entities.gunBulletPlasma3 ],
 		speed: 10,
 		lifeTime: 2,
+		offset: point(1, 70),
 	},
 	barrel: point(0.8125, 0),
 	firingModes: FiringMode.Laser,
