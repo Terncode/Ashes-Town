@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, IntractableInterface, IntractableParam, TradeDeal,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterface, IntractableParam, TradeDeal,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -39,9 +39,10 @@ import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { shootableGuns } from '../common/gunsDefinitions';
 import { picableInteraction } from './pickableIntractable';
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
+
 
 interface AddedEntity {
 	name: string;
@@ -548,11 +549,12 @@ export class ServerActions implements IServerActions, SocketServer {
 			return invItemRemove(this.client, inventoryItemPos, amount);
 		}
 	}
-	@Method({ rateLimit: '2/s', binary: [Bin.Obj] })
-	inventoryChange(inventoryObject: InventoryObject) {
-		validateObject(inventoryObject, 'inventoryObject');
-		validateArray(inventoryObject.items, 'inventoryObject.items');
-		verifyAndUpdateInventory(this.client, inventoryObject);
+	@Method({ rateLimit: '2/s', binary: [Bin.U8, Bin.U8, Bin.U8] })
+	inventoryItemMove(moveItemIndex: number, toMoveItemIndex: number, amount: number) {
+		validateNumber(moveItemIndex, 'moveItemIndex');
+		validateNumber(toMoveItemIndex, 'toMoveItemIndex');
+		validateNumber(amount, 'amount');
+		moveItemInInventoryClient(this.client, moveItemIndex, toMoveItemIndex, amount);
 	}
 	@Method({ promise: true, rateLimit: '1/s', binary: [] })
 	async getInvites(): Promise<SupporterInvite[]> {
@@ -1201,13 +1203,6 @@ function validateObject(value: any, fieldName: string) {
 		throw new Error(`Not an object (${fieldName})`);
 	}
 }
-
-function validateArray(value: any[], fieldName: string) {
-	if (typeof value !== 'object' || !Array.isArray(value)) {
-		throw new Error(`Not an array (${fieldName})`);
-	}
-}
-
 
 if (DEVELOPMENT) {
 	/* istanbul ignore next */

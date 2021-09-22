@@ -149,8 +149,8 @@ export class Inventory implements OnInit, OnDestroy {
 		const createItem = getInventoryItemById(item.id);
 		return createItem ? definedLocalization.get(createItem.displayedName!) : undefined;
 	}
-	sendChange() {
-		this.game.send(s => s.inventoryChange(this.inventory));
+	moveItem(start: number, end: number, amount: number) {
+		this.game.send(s => s.inventoryItemMove(start, end, amount));
 	}
 	useAction(index: number) {
 		if (this.isHidden)
@@ -323,9 +323,6 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	set showFullInventory(value: boolean) {
 		this.game.uiState.fullInvOpen = value;
-	}
-	moveItem(_start: number, _end: number, _amount: number) {
-		//this.game.send(s => s.inventoryItemMove(start, end, amount));
 	}
 	private correctAfterMove(releaseMove: ReleaseMove) {
 		if (this.inventory.items[releaseMove.from.index]?.quantity === 0) {
