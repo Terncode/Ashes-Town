@@ -897,6 +897,12 @@ export const enum WeatherDetails {
 	Medium,
 	High
 }
+export const enum StereoMode {
+	None,
+	OnPlayer,
+	OnCamera,
+}
+
 
 export interface BrowserSettings {
 	lowGraphicsMode?: boolean;
@@ -929,6 +935,7 @@ export interface BrowserSettings {
 		music: number;
 		ambient: number;
 		environment: number;
+		stereoMode: StereoMode,
 	};
 }
 

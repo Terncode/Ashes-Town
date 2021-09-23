@@ -1,6 +1,6 @@
 import { removeItem } from 'ag-sockets/dist/utils';
-import { AudioPoint, AudioType, Playable, Point } from '../../common/interfaces';
-import { clamp, distance } from '../../common/utils';
+import { AudioPoint, AudioType, Playable, Point, StereoMode } from '../../common/interfaces';
+import { clamp, distance, point } from '../../common/utils';
 import { audioFiles, audioMap } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { getUrl } from '../rev';
@@ -9,6 +9,7 @@ import { debounce } from 'lodash';
 import { fetchProgress } from '../fetchProgress';
 import { lErrorOccurredOnAudioDownload } from '../localizationStrings/langMist';
 import { lNotSupportingAnyAudioType } from '../localizationStrings/langPlayBox';
+import { toWorldX, toWorldY } from '../../common/positionUtils';
 
 interface Audio {
 	audioId: number;
@@ -37,14 +38,15 @@ type AudioLocation = StaticAudioLocation | PositionAudioLocation | EntityAudioLo
 type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
 
 export class SpritePlayer {
+	private readonly z =  0.07; // z does not exist in 2d game;
 	private _init = false;
 	private _status: HowlerStatus = 'None';
 	private _percentage = 0;
 	private _fallbackMessage: string = '...';
 	private _errorMessage?: string | number;
-	private readonly z =  0.07; // z does not exist in 2d game;
-
 	private _volume = 0.25;
+	private _stereoMode: StereoMode = StereoMode.None;
+
 	private playing: AudioLocation[] = [];
 	private entityAudio: EntityAudioLocation[] = [];
 	private posAudio: PositionAudioLocation[] = [];
@@ -223,8 +225,12 @@ export class SpritePlayer {
 
 		return id;
 	}
-
-	private getXZY(a: Point, b: Point, volume = 1, dist = 30) {
+	private getXZY(a: Point, b: Point, volume = 1, dist?: number) {
+		if (!dist) {
+			const cam = this.game.camera;
+			const max = Math.max.apply(null, [toWorldX(cam.w), toWorldY(cam.h)]) * 0.5;
+			dist = max;
+		}
 		const maxDistance = dist * volume;
 
 		const distX = a.x - b.x;
@@ -235,30 +241,6 @@ export class SpritePlayer {
 		const y = clamp(distY / maxDistance, -1, 1) * -1;
 		const z = clamp(distZ / maxDistance, -1, 1) * -1;
 		return {x, y, z};
-	}
-
-	private updateEntityTrack(audio: EntityAudioLocation) {
-		const player = this.game.player;
-		const entity = this.game.map.entitiesById.get(audio.entityId);
-		if (!player || !entity)
-			return;
-
-		const { x, y, z } = this.getXZY(player, entity, audio.volume);
-		this.howl!.volume((1 - Math.abs(z)) * this._volume, audio.audioId);
-		this.howl!.pos(x, y, this.z, audio.audioId);
-		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
-	}
-	private updatePositionalAudio(audio: PositionAudioLocation) {
-		const player = this.game.player;
-		if (!player) {
-			this.howl!.volume(audio.volume * this._volume, audio.audioId);
-			return;
-		}
-
-		const { x, y, z } = this.getXZY(player, audio.audioPoint, audio.volume, audio.audioPoint.distance);
-		this.howl!.volume((1 - Math.abs(z)) * this._volume, audio.audioId);
-		this.howl!.pos(x, y, this.z, audio.audioId);
-		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
 	}
 	stopAll() {
 		for (const track of this.playing) {
@@ -285,7 +267,12 @@ export class SpritePlayer {
 	getAudioSpriteNameById(id: number): Playable | undefined {
 		return this.audioReverseMap.get(id);
 	}
-
+	getStereo() {
+		return this._stereoMode;
+	}
+	setStereo(mode: StereoMode) {
+		this._stereoMode = mode;
+	}
 	get status() {
 		return this._status;
 	}
@@ -298,7 +285,44 @@ export class SpritePlayer {
 	get errorMessage() {
 		return this._errorMessage;
 	}
+	private updateEntityTrack(audio: EntityAudioLocation) {
+		const entity = this.game.map.entitiesById.get(audio.entityId);
+		if (!entity)
+			return;
 
+		const { x, y, z } = this.getStereoPoint(entity, audio.volume);
+		this.howl!.volume((1 - Math.abs(z)) * this._volume, audio.audioId);
+		this.howl!.pos(x, y, this.z, audio.audioId);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
+	}
+	private updatePositionalAudio(audio: PositionAudioLocation) {
+		const { x, y, z } = this.getStereoPoint(audio.audioPoint, audio.volume, audio.audioPoint.distance);
+		this.howl!.volume((1 - Math.abs(z)) * this._volume, audio.audioId);
+		this.howl!.pos(x, y, this.z, audio.audioId);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
+	}
+	private getStereoPoint(audioSource: Point, volume?: number, distance?: number) {
+		switch (this._stereoMode) {
+			case StereoMode.OnPlayer: {
+				const player = this.game.player;
+				if (player) {
+					const obj = this.getXZY(player, audioSource, volume, distance);
+					obj.z = this.z;
+					return obj;
+				}
+			}
+			case StereoMode.OnCamera: {
+				const x = toWorldX(this.game.camera.x + (this.game.camera.w * 0.5));
+				const y = toWorldY(this.game.camera.y + (this.game.camera.h * 0.5));
+				const obj =  this.getXZY(point(x, y), audioSource, volume, distance);
+				obj.z = 0.5;
+				return obj;
+			}
+			default:
+				break;
+			}
+		return  {x: 0, y: 0, z: 0 };
+	}
 	// lag killer
 	private updateAllSounds = debounce(() => {
 		this.updateVolumesOnAllPlayables();

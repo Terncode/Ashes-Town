@@ -1,3 +1,4 @@
+import { StereoMode } from '../../common/interfaces';
 import { SettingsService } from '../../components/services/settingsService';
 import { AudioEngine } from './audioEngine';
 
@@ -10,6 +11,7 @@ export class VolumeHandler {
 				ambient: 75,
 				music: 50,
 				environment: 50,
+				stereoMode: StereoMode.OnPlayer,
 			};
 			settings.saveBrowserSettings();
 		}
@@ -19,11 +21,11 @@ export class VolumeHandler {
 		this.setMusicVolume(this.getMusicVolume());
 		this.setAmbientVolume(this.getAmbientVolume());
 		this.setSpriteVolume(this.getSpriteVolume());
+		this.setStereoMode(this.getStereoMode());
 	}
 	setMasterVolume(value: number) {
 		this.audio!.master = value;
 		this.updateAllVolumes();
-
 		this.settings.saveBrowserSettings();
 	}
 	getMasterVolume() {
@@ -48,6 +50,7 @@ export class VolumeHandler {
 	setSpriteVolume(value: number) {
 		this.audio.environment = value;
 		this.audioEngine.spritePlayer.setVolume(this.getCalculatedValue(value));
+		this.settings.saveBrowserSettings();
 	}
 	getSpriteVolume() {
 		return this.audio.environment;
@@ -55,6 +58,15 @@ export class VolumeHandler {
 	getCalculatedValue(value: number) {
 		return value * (this.getMasterVolume() / 100);
 	}
+	getStereoMode() {
+		return this.audio.stereoMode;
+	}
+	setStereoMode(value: StereoMode) {
+		this.audio.stereoMode = value;
+		this.audioEngine.spritePlayer.setStereo(value);
+		this.settings.saveBrowserSettings();
+	}
+
 	get audio() {
 		return this.settings.browser.audio!;
 	}

@@ -10,6 +10,7 @@ import { PonyTownGame } from './game';
 import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 import { vibrate } from './vibrate';
 import { savePlayerPosition } from './sec';
+import { toWorldX, toWorldY } from '../common/positionUtils';
 
 export class WeaponHandler {
 	private bullets: Shoot[] = [];
@@ -74,10 +75,11 @@ export class WeaponHandler {
 			if (this.game.player === pony) {
 				this.game.audioEngine.playStatic(fireSound);
 			} else {
+				const cam = this.game.camera;
 				const pos: AudioPoint = {
 					x: pony.x,
 					y: pony.y,
-					distance: 30,
+					distance: Math.max.apply(null, [toWorldX(cam.w), toWorldY(cam.h)]) * 0.5,
 				};
 				this.game.audioEngine.playOnPos(fireSound, pos);
 			}

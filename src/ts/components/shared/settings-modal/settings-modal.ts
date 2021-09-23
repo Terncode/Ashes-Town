@@ -1,6 +1,6 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
+import { AccountSettings, BrowserSettings, GraphicsQuality, StereoMode, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -16,7 +16,6 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localizationStrings/langApp';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { Tabset } from '../tabset/tabset';
-
 
 @Component({
 	selector: 'settings-modal',
@@ -40,6 +39,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly volumeIcon = faVolumeDown;
 	readonly languages = languages;
 	language: Lang = this.languages[0];
+	readonly stereoOptions: {type: StereoMode, langKey: number}[] = [
+		{ type: StereoMode.None, langKey: lang.lStereoNone },
+		{ type: StereoMode.OnPlayer, langKey: lang.lStereoOnPlayer },
+		{ type: StereoMode.OnCamera, langKey: lang.lStereoOnCamera },
+	];
+	stereoOption = this.stereoOptions[0];
 	@ViewChild('tabset', { static: false }) tabset!: Tabset;
 	@Output() close = new EventEmitter();
 	@Input() hideGraphicSettings = false;
@@ -125,6 +130,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.account = this.settingsService.account;
 		this.browser = this.settingsService.browser;
 		this.language = this.languages.find(l => l.short === this.account.language) || this.languages[0];
+		this.updateStereoSettings();
 		this.setupDefaults();
 		this.subscription = this.game.onLeft.subscribe(() => this.cancel());
 
@@ -291,7 +297,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 		return '';
 	}
-
+	stereoChange() {
+		this.game.audioEngine.volumeHandler.setStereoMode(this.stereoOption.type);
+	}
+	updateStereoSettings() {
+		this.stereoOption = this.stereoOptions[this.game.audioEngine.volumeHandler.getStereoMode()] || this.stereoOptions[0];
+	}
 	langChange() {
 		this.account.language = this.language.short;
 		definedLocalization.setLang(this.language.short);

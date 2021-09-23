@@ -225,6 +225,9 @@
 						small.form-text.text-muted.mt-0
 							| {{ambientLoadingMessage}}
 
+				label {{getLang(lang.lStereo)}}			
+				select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="stereoOption" (change)="stereoChange()")
+						option(*ngFor="let a of stereoOptions" [ngValue]="a") {{ getLang(a.langKey)}}
 		
 
 .modal-footer.d-flex

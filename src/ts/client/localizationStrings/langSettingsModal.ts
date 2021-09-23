@@ -369,3 +369,21 @@ export const lAudioLoading = definedLocalization.define({
 	//ru: '',
 });
 
+export const lStereo = definedLocalization.define({
+	default: 'Stereo settings',
+	//ru: '',
+});
+
+export const lStereoNone = definedLocalization.define({
+	default: 'Disabled',
+	//ru: '',
+});
+export const lStereoOnPlayer = definedLocalization.define({
+	default: 'On player',
+	//ru: '',
+});
+export const lStereoOnCamera = definedLocalization.define({
+	default: 'On camera',
+	//ru: '',
+});
+
