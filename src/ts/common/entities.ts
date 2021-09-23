@@ -7753,6 +7753,7 @@ export const testlandsItemgiverWall = doodad(n('testlandsItemgiverWall'), sprite
 	export const testlandsTeleporter = doodad(n('testlandsTeleporter'), sprites.testlands_teleporter, 1, 0, 0, mixLightSprite(sprites.light_teleporter, WHITE, 2, 0),);
 //Battle saddles
 export const riflefal = doodad(n('riflefal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
+export const riflefalFiring = doodad(n('riflefalFiring'), sprites.weaponsFired_riflefal, 0, 0, 0, mixPickable(20, 46));
 export const miniGun = doodad(n('miniGun'), sprites.weapons_mini_gun, 0, 0, 0, mixPickable(15, 48));
 export const miniGunSpinning = registerMix(n('miniGunSpinning'),  mixAnimation(sprites.weapons_mini_gun_spinning, 10, 0, 0, { repeat: true}), mixPickable(15, 48));
 
