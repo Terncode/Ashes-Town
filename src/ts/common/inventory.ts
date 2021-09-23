@@ -1339,13 +1339,13 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 
 
 // magazines
-export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('magazine_1', { default: 'The magazine',  /* ru: '' */}, {
+export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryItem('magazine_1', { default: 'Ammo', ru: 'Патроны' }, {
 	//holdableType: [entities.dummy.type],
 	invAction: InvAction.None,
 	maxQuantity: 1,
 	maxDurability: 40,
 	icon: {
-		sprite: sprites.missing_texture,
+		sprite: sprites.misc2_ammobox1,
 	}
 });
 

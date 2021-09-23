@@ -373,7 +373,7 @@ add(entities.saloontablesquare(96.28125, 69.125));
 
 
 function CHEATER(_: any, client: IClient) {
-	const newValue = getCapsCounterClient(client) + 100;
+	const newValue = getCapsCounterClient(client) + 250;
 	setCapsCounterClient(client, newValue);
 	saySystem(client, `${newValue} 🍀`);
 
@@ -386,12 +386,12 @@ function CHEATER(_: any, client: IClient) {
 // 	}
 // }
 const addCHEATER = (x: number, y: number) => {
-	add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.signDonate));
+	add(createSign(x, y, '+250 caps 🍀', CHEATER, entities.signDonate));
 };
 // const addCHEATER2 = (x: number, y: number) => {
 // 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
 // };
-addCHEATER(61.5, 22.5);
+addCHEATER(39.5, 30);
 //addCHEATER2(61.5, 24.5);
 
 
@@ -760,7 +760,7 @@ const wallController = new WallController(world, map);
 	};
 	addNPCRobot(52, 30);
 
-
+	add(createSign(146, 143, 'Teleport back', (_, client) => teleportTo(client, 45, 19)));
 	add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
 	add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
 	add(createSign(51, 38, 'Seeded random test', (_, client) => {
@@ -772,11 +772,11 @@ const wallController = new WallController(world, map);
 
 	add(entities.flare1 (41, 22.25));
 
-	add(createSignWithText(48.5, 24.5, 'Jail', `Jail`, entities.sewerSign));
-	add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
+	add(createSign(48.5, 20, 'Jail', (_, client) => goToMap(world, client, 'jail')));
 
 	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
-	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, '', 'test');
+	add(entities.testlandsTeleporter(61, 22));
+	add(entities.trigger2x2(62, 23)).trigger = (_, client) => goToMap(world, client, '', 'test');
 
 
 	add(entities.chemlightBlue(53.75, 21));
@@ -1485,40 +1485,6 @@ add(entities.terminalStableOnline(61, 39));
 	add(entities.treeStump1(158.03, 110.12));
 	add(entities.treeStump1(158.75, 112.91));
 	add(entities.treeStump2(157.00, 111.50));
-
-	// river
-	add(entities.waterRock1(114.06, 1.96));
-	add(entities.waterRock1(112.13, 17.92));
-	add(entities.waterRock1(112.84, 28.38));
-	add(entities.waterRock1(111.66, 35.75));
-	add(entities.waterRock11(111.34, 12.25));
-	add(entities.waterRock11(110.59, 39.75));
-
-	// river+lake
-
-	add(entities.waterRock1(105.63, 50.92));
-	add(entities.waterRock4(143.91, 50.42));
-	add(entities.waterRock5(137.81, 59.13));
-	add(entities.waterRock8(128.75, 75.00));
-	add(entities.waterRock7(140.59, 73.54));
-	add(entities.waterRock10(140.94, 73.67));
-	add(entities.waterRock8(140.59, 74.08));
-
-	// bottom lake
-	add(entities.waterRock1(95.34, 148.83));
-	add(entities.waterRock2(98.56, 150.54));
-	add(entities.waterRock3(95.44, 151.63));
-	add(entities.waterRock4(95.75, 151.58));
-	add(entities.waterRock5(92.44, 150.67));
-	add(entities.waterRock6(92.72, 150.92));
-	add(entities.waterRock8(92.75, 150.50));
-	add(entities.waterRock9(98.81, 150.96));
-	add(entities.waterRock10(98.41, 150.92));
-	add(entities.waterRock4(95.03, 149.00));
-
-	// forest puddle
-	add(entities.waterRock5(140.44, 122.71));
-	add(entities.waterRock4(140.13, 122.67));
 
 	add(entities.benchBackH(128.85, 153.96));
 	add(entities.benchBackH2(137.16, 153.96));
@@ -2376,7 +2342,36 @@ add(entities.radio2(61, 18));
 add(entities.gunpone2(100, 100));
 add(entities.gunpone(105, 100));
 
-let mouthGunSign = point(42, 17);
+add(entities.gunsmithGunsign(43.625, 12.292));
+
+let ammoSign = point(42, 15);
+let mouthGunSign = point(45, 15);
+let gunSign = point(48, 15);
+
+const ammoSignEntity = add(createSign(ammoSign.x, ammoSign.y, `Get ammo`, (_, client) => {
+	const items = ammoSignEntity.region!.entities.filter(e => e.type === entities.item.type);
+	let itemCount = 0;
+	for (const item of items) {
+		itemCount += (item.options! as ItemsOptions).items.length;
+	}
+	if (itemCount > 10) {
+		saySystem(client, 'There are too many items already on the ground');
+		return;
+	}
+
+	const holdWeaponsKeys = Object.keys(holdWeapons);
+	const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
+	const holdWeapon = holdWeapons[holdKey]!;
+	const invItem = getItemFromHoldable(holdKey)!;
+	if (!invItem) {
+		saySystem(client, 'Something went wrong');
+		return;
+	}
+	const f = {start: point(ammoSign.x - 0.75, ammoSign.y - 0.5), end: point(ammoSign.x - 0.75, ammoSign.y + 0.25)};
+
+	dropInventoryItem(holdWeapon.magazine(2), ammoSign.x - 0.75, ammoSign.y + 0.25, world, map, f);
+}, entities.testlandsItemgiverWall));
+
 const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth gun (${Object.keys(holdWeapons).length})`, (_, client) => {
 	const items = gunSignEntity.region!.entities.filter(e => e.type === entities.item.type);
 	let itemCount = 0;
@@ -2396,13 +2391,12 @@ const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth 
 		saySystem(client, 'Something went wrong');
 		return;
 	}
-	const f = {start: point(mouthGunSign.x - 2, mouthGunSign.y - 1), end: point(mouthGunSign.x - 2, mouthGunSign.y)};
+	const f = {start: point(mouthGunSign.x - 0.75, mouthGunSign.y - 0.5), end: point(mouthGunSign.x - 0.75, mouthGunSign.y + 0.25)};
 
-	dropInventoryItem(invItem(1), mouthGunSign.x - 2, mouthGunSign.y, world, map, f);
-	dropInventoryItem(holdWeapon.magazine(1), mouthGunSign.x - 2, mouthGunSign.y, world, map, f);
-}));
+	dropInventoryItem(invItem(1), mouthGunSign.x - 0.75, mouthGunSign.y + 0.25, world, map, f);
+	dropInventoryItem(holdWeapon.magazine(1), mouthGunSign.x - 0.75, mouthGunSign.y + 0.25, world, map, f);
+}, entities.testlandsItemgiverWall));
 
-let gunSign = point(42, 19);
 add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battleSaddleWeapons).length})`, (_, client) => {
 	const items = gunSignEntity.region!.entities.filter(e => e.type === entities.item.type);
 	let itemCount = 0;
@@ -2423,10 +2417,10 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 		saySystem(client, 'Something went wrong');
 		return;
 	}
-	const f = {start: point(gunSign.x - 2, gunSign.y - 1) , end: point(gunSign.x - 2, gunSign.y)};
-	dropInventoryItem(invItem(1), gunSign.x - 2 , gunSign.y, world, map, f);
-	dropInventoryItem(holdWeapon.magazine(1), gunSign.x - 2, gunSign.y, world, map, f);
-}));
+	const f = {start: point(gunSign.x - 0.75, gunSign.y - 0.5) , end: point(gunSign.x - 0.75, gunSign.y + 0.25)};
+	dropInventoryItem(invItem(1), gunSign.x - 0.75 , gunSign.y + 0.25, world, map, f);
+	dropInventoryItem(holdWeapon.magazine(1), gunSign.x - 0.75, gunSign.y + 0.25, world, map, f);
+}, entities.testlandsItemgiverWall));
 
 createAudioArea(world, map);
 
@@ -2465,7 +2459,12 @@ export function createAudioArea(world: World, map: ServerMap) {
 		entity.x = x + result.x;
 		entity.y = y + result.y;
 	};
-	add(createSign(45, 18, 'Audio playground', (_, client) => teleportTo(client, x, y)));
+	add(createSignWithText(45.5, 24.5, 'Audio playground', `Audio playground`, entities.sewerSign));
+	add(entities.testlandsTeleporter(44, 22));
+	add(entities.trigger2x2(45, 23)).trigger = (_, client) => teleportTo(client, x, y);
+	add(createSignWithText(146.5, 148.5, 'Go back', `Go back`, entities.sewerSign));
+	add(entities.testlandsTeleporter(145, 146));
+	add(entities.trigger2x2(146, 147)).trigger = (_, client) => teleportTo(client, 56.5, 23.5);
 
 	const sign1 = add(createSign(x, y + 2, 'Play test sound', (_, client) => {
 		const randomAudio = sample(Object.keys(audioFiles.sprite))!;

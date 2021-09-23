@@ -7,7 +7,7 @@ import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityState } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
-import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
+import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import { teleportTo, holdItem, getHoldItemType } from '../playerUtils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
@@ -916,6 +916,10 @@ export function createStable2Map(world: World): ServerMap {
 	], vendingMachineTradeItems);
 
 	if (BETA) {
+	add(createSignWithText(33, 31.5, 'Test map', `Test map`, entities.sewerSign));
+	add(entities.testlandsTeleporter(31.5, 29));
+	add(entities.trigger2x2(32.5, 30)).trigger = (_, client) => goToMap(world, client, 'secondmap');
+
 	add(entities.triggerHouseDoor(27.5, 10.625)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
 	add(entities.routePole(26.53125, 10.5));
 	add(entities.routePole(28.46875, 10.875));

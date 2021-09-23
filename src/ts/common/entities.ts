@@ -7747,7 +7747,10 @@ export const unnamedgun3 = collectable(n('unnamedgun3'), sprites.weprang_unnamed
 export const unnamedgun1Firing = registerMix(n('unnamedgun1Firing'), mixAnimation(sprites.guns_unnamedgunFiring, 24, 0, 0, {repeat: false}), mixPickable(18, 36));
 export const unnamedgun3Firing = registerMix(n('unnamedgun3Firing'), mixAnimation(sprites.guns_unnamedgun3Firing, 24, 0, 0, {repeat: false}), mixPickable(19, 35));
 
-
+export const testlandsItemgiverWall = doodad(n('testlandsItemgiverWall'), sprites.testlands_itemgiver, 48, 80, 0,
+	mixColliderRounded(-48, 0, 96, 0, 0, true), mixInteract(-48, -80, 97, 80),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+	export const testlandsTeleporter = doodad(n('testlandsTeleporter'), sprites.testlands_teleporter, 1, 0, 0, mixLightSprite(sprites.light_teleporter, WHITE, 2, 0),);
 //Battle saddles
 export const riflefal = doodad(n('riflefal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
 export const miniGun = doodad(n('miniGun'), sprites.weapons_mini_gun, 0, 0, 0, mixPickable(15, 48));
