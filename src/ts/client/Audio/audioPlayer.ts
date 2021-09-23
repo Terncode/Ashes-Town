@@ -115,7 +115,7 @@ export class AudioPlayer {
 		this.playTrack(this.tracks[this.playIndex]);
 	}
 	get trackName() {
-		return (this.instance && this.instance.name) || '';
+		return (this._volume && this.instance && this.instance.name) || '';
 	}
 	private stopInstance() {
 		if (this.instance) {
