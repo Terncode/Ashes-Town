@@ -45,6 +45,7 @@ import * as sprites from '../generated/sprites';
 import { WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
+import { bulletEntities } from '../common/gunsDefinitions';
 
 
 function log(message: string) {
@@ -81,6 +82,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.y = y;
 	entity.vx = vx;
 	entity.vy = vy;
+	fixBulletAdd(entity);
 	entity.playerState = playerState || EntityPlayerState.None;
 
 	addEntityToMapRegion(game.map, region, entity);
@@ -130,6 +132,8 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 		if (x !== undefined && y !== undefined) {
 			if (switchRegion) {
+				fixBulletRegionJump(entity, x, y);
+
 				if (DEVELOPMENT && isPlayer && !getRegionGlobal(game.map, x, y)) {
 					console.error(`Switching player to unsubscribed region`);
 				}
@@ -1088,3 +1092,37 @@ export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusDat
 	game.apply(() => { });
 }
 
+function fixBulletRegionJump(entity: Entity, x: number, y: number) {
+	if (bulletEntities.has(entity.type)) {
+		if (Math.abs(entity.x - x) > 0.25) {
+			entity.posAnimator = entity.posAnimator || {};
+			entity.posAnimator.x = {
+				value: entity.x,
+				originalValue: entity.x,
+				easeFn: 'easeOutSine',
+				startTime: performance.now(),
+				duration: 500,
+			};
+		}
+		if (Math.abs(entity.y - y) > 0.25) {
+			entity.posAnimator = entity.posAnimator || {};
+			entity.posAnimator.y = {
+				value: entity.y,
+				originalValue: entity.y,
+				easeFn: 'easeOutSine',
+				startTime: performance.now(),
+				duration: 500,
+			};
+		}
+	}
+}
+
+function fixBulletAdd(entity: Entity) {
+	if (bulletEntities.has(entity.type)) {
+		if (entity.vx > 0) {
+			entity.x += 1;
+		} else {
+			entity.x -= 1;
+		}
+	}
+}

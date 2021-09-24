@@ -349,6 +349,11 @@ function funCreateRef(gunType: number, battleSaddle: boolean) {
 	const weaponDef = battleSaddle ? battleSaddleWeapons : holdWeapons;
 	const gunDef = descriptor[gunType];
 	const shootingGun = gunDef.shootingGun;
+
+	for (const bulletEntity of gunDef.bullet.entity) {
+		bulletEntities.add(bulletEntity.type);
+		bulletEntities.add(bulletEntity.mirrored.type);
+	}
 	if (shootingGun) {
 		if (!weaponDef[shootingGun]) {
 			weaponDef[shootingGun] = gunDef;
