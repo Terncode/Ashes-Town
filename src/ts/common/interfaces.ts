@@ -815,25 +815,8 @@ export interface Pony extends Entity {
 	//npc
 	npc?: boolean;
 	npcInteract?: boolean;
-
-	// temp cords
-	tempCords?: TempCords;
 }
 export type AdditionalHoldData = undefined | WeaponData;
-
-interface TempCordsBase {
-	duration: number;
-	time: number;
-}
-export interface TempCordsX extends TempCordsBase {
-	distanceX?: number;
-	currentX?: number;
-}
-export interface TempCordsY extends TempCordsBase {
-	distanceY?: number;
-	currentY?: number;
-}
-export type TempCords = TempCordsX & TempCordsY;
 
 export interface Region {
 	x: number; // region number in X axis
