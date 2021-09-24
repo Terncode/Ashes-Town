@@ -499,8 +499,11 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 			palette && base.palettes.push(palette);
 
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
-				const x = toScreenX(this.x + (this.ox || 0)) - dx;
-				const y = toScreenYWithZ(this.y + (this.oy || 0), this.z + (this.oz || 0)) - dy;
+				const ax = this.posAnimator?.x?.value || this.x;
+				const ay = this.posAnimator?.y?.value || this.y;
+
+				const x = toScreenX(ax + (this.ox || 0)) - dx;
+				const y = toScreenYWithZ(ay + (this.oy || 0), this.z + (this.oz || 0)) - dy;
 				const opacity = 1 - 0.6 * (this.coverLifting || 0);
 
 				if (sprite.shadow !== undefined) {

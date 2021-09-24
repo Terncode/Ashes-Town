@@ -49,11 +49,14 @@ export class WeaponHandler {
 		if (!pony.vx) {
 			const distance = Math.abs(pony.x - shootDes.newX);
 			if (distance > 0.02) {
-				pony.tempCords = {
-					distanceX: -distance,
-					currentX: distance,
-					duration: 0.05,
-					time: 0,
+				pony.posAnimator = {
+					x: {
+						value: pony.x,
+						originalValue: pony.x,
+						easeFn: 'easeInCirc',
+						startTime: performance.now(),
+						duration: 200,
+					},
 				};
 			}
 			pony.x = shootDes.newX;

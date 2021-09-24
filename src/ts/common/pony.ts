@@ -5,7 +5,7 @@ import {
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, MuzzleFlash, PonyState, EntityOrPonyOptions, HealthBar,
 } from './interfaces';
-import { clamp, hasFlag, pushUniq, setFlag } from './utils';
+import { hasFlag, pushUniq, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 
 import { releasePalettes } from './ponyInfo';
@@ -48,7 +48,6 @@ import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { vibrate } from '../client/vibrate';
-import { easeInCirc } from './easeFunctions';
 import { getBattleSaddleEntity } from './battleSaddleMap';
 
 const flyY = 15;
@@ -341,8 +340,8 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		const x = (pony.tempCords && pony.tempCords.currentX ? toScreenX(pony.tempCords.currentX) : 0) || 0;
-		const y = (pony.tempCords && pony.tempCords.currentY ? toScreenY(pony.tempCords.currentY) : 0) || 0;
+		const x = pony.posAnimator?.x ? isFacingRight(pony) ? toScreenX(pony.x - pony.posAnimator.x.value) : toScreenX(pony.x - pony.posAnimator.x.value) * -1  : 0;
+		const y = pony.posAnimator?.y ? isFacingRight(pony) ? toScreenY(pony.y - pony.posAnimator.y.value) : toScreenY(pony.y - pony.posAnimator.y.value) * -1  : 0;
 		drawPony(batch, pony.palettePonyInfo, ponyState, x, y, options);
 
 		if (
@@ -635,14 +634,13 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
 			options.toy !== pony.toy ||
 			options.gun !== pony.gun ||
-			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.tempCords ||
+			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.posAnimator?.x || pony.posAnimator?.y ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
 		}
 	}
 
-	updateTemp(pony, delta);
 	updateHeadX(pony.ponyState, delta);
 	updateFlashes(pony.ponyState, delta, gameTime);
 	game.audioEngine.entityNoise.soudify(pony);
@@ -835,25 +833,6 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	}
 
 	return SwimType.Normal;
-}
-
-function updateTemp(pony: Pony, delta: number) {
-	const tempCords = pony.tempCords;
-	if (tempCords) {
-		const distanceX = tempCords.distanceX || 0;
-		const distanceY = tempCords.distanceY || 0;
-
-		tempCords.time += delta;
-		const percent = clamp(tempCords.time / tempCords.duration, 0, 1);
-		const leftX = distanceX * easeInCirc(percent);
-		const leftY = distanceY * easeInCirc(percent);
-
-		tempCords.currentX = (distanceX - leftX);
-		tempCords.currentY = (distanceY - leftY);
-		if (percent >= 1) {
-			delete pony.tempCords;
-		}
-	}
 }
 
 function updateHeadX(state: PonyState, delta: number) {

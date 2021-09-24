@@ -6,6 +6,7 @@ import { Language } from './localization';
 import { AnimatedRenderable } from './mixins';
 import { AudioFile } from '../generated/audioFiles';
 import { AudioEngine } from '../client/Audio/audioEngine';
+import { EaseStrings } from './easeFunctions';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -715,6 +716,19 @@ export interface Entity extends EntityPart {
 	npc?: boolean;
 	items?: InventoryItem[];
 
+
+	posAnimator?: {
+		x?: PosAnimator,
+		y?: PosAnimator,
+	};
+}
+
+interface PosAnimator {
+	easeFn?: EaseStrings;
+	startTime: number;
+	duration: number;
+	originalValue: number;
+	value: number;
 }
 
 export interface FakeEntity {
