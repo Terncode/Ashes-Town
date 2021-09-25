@@ -1350,13 +1350,320 @@ export const invMagazine /* TOFIX: RENAME THE VARIABLE */ = describeInventoryIte
 });
 
 // Battle saddle guns
-export const invAssaultRifle = describeInventoryItem<WeaponData>('assault-rifle', { default: 'Assault rifle',  /* ru: '' */}, {
+export const invRifleFal = describeInventoryItem<WeaponData>('rifle-fal', { default: 'Assault rifle',  /* ru: '' */}, {
 	invAction: InvAction.Gun, // add this item in file `src\ts\common\battleSaddleMap.ts` for this to work
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weapons_riflefal,
 	}
 }, InventoryAdditionalData.WeaponData);
+
+export const invIf9 = describeInventoryItem<WeaponData>('if-9', { default: 'IF-9',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_if9,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle1 = describeInventoryItem<WeaponData>('rifle-1', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle2 = describeInventoryItem<WeaponData>('rifle-2', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invSniper1 = describeInventoryItem<WeaponData>('sniper-1', { default: 'Snipe',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_sniper1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invGauss1 = describeInventoryItem<WeaponData>('gauss-1', { default: 'Gauss',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_gauss1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invMachineGun = describeInventoryItem<WeaponData>('machine-gun', { default: 'Machine gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_machinegun1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invMiniGun = describeInventoryItem<WeaponData>('mini-gun', { default: 'Mini gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_mini_gun,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invMissileLuncher = describeInventoryItem<WeaponData>('missile-launcer', { default: 'Missile launcher',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_missilelauncher1,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invIncinirator1 = describeInventoryItem<WeaponData>('inciniratori', { default: 'Incinirator',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_incinirator1,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invPlasmaGun1 = describeInventoryItem<WeaponData>('plasma-gun1', { default: 'Plasma gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_plasmagun1,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invGauss2 = describeInventoryItem<WeaponData>('gauss2', { default: 'Gauss',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_gauss2,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invAssaultRifle1 = describeInventoryItem<WeaponData>('assault-rifle1', { default: 'Assault rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_assaultrifle1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invGrenadeLauncher = describeInventoryItem<WeaponData>('grenade-launcher', { default: 'Grenade Launcher',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_grenadelauncher,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invAlienGun = describeInventoryItem<WeaponData>('alien-gun', { default: 'Alien gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_aliengun1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invAssaultRifleZebra1 = describeInventoryItem<WeaponData>('aassault-rifle-zebra1', { default: 'Assault rifle zebra',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_assaultriflezebra1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invAssaultRifleZebra2 = describeInventoryItem<WeaponData>('assault-rifle-zebra2', { default: 'Assault rifle zebra',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_assaultriflezebra2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle3 = describeInventoryItem<WeaponData>('rifle3', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle3,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invAssaultRifle2 = describeInventoryItem<WeaponData>('assault-rifle', { default: 'Assault rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_assaultrifle2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invShotGun1 = describeInventoryItem<WeaponData>('shot-gun1', { default: 'Shotgun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_shotgun1,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invThompson = describeInventoryItem<WeaponData>('thompson', { default: 'Thompson',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_thompson,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invInfiltrator = describeInventoryItem<WeaponData>('infiltrator', { default: 'Infiltrator',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_infiltrator,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invGauss3 = describeInventoryItem<WeaponData>('gauss3', { default: 'Gauss',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_gauss3,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invLaser1 = describeInventoryItem<WeaponData>('laser1', { default: 'Laser',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_laser1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invShotGun2 = describeInventoryItem<WeaponData>('shot-gun2', { default: 'Shotgun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_shotgun2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invAntimaterielSniperRifle = describeInventoryItem<WeaponData>('antimateriel-sniper-rifle', { default: 'Antimateriel-sniper rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_antimaterielsniperrifle,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle4 = describeInventoryItem<WeaponData>('rifle4', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle4,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle5 = describeInventoryItem<WeaponData>('rifle5', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle5,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invSniper2 = describeInventoryItem<WeaponData>('sniper-2', { default: 'Snipe',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_sniper2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invPpsh = describeInventoryItem<WeaponData>('ppsh', { default: 'ppsh',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_ppsh,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle6 = describeInventoryItem<WeaponData>('rifle6', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle6,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invShotGun3 = describeInventoryItem<WeaponData>('shot-gun3', { default: 'Shotgun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_shotgun3,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+
+export const invBozar = describeInventoryItem<WeaponData>('bozar', { default: 'Bozar',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_bozar,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invScrap = describeInventoryItem<WeaponData>('scrap', { default: 'Scrap',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_scrap1,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invRifle7 = describeInventoryItem<WeaponData>('rifle7', { default: 'Rifle',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_rifle7,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invMachineGun2 = describeInventoryItem<WeaponData>('machine-gun2', { default: 'Machine gun',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_machinegun2,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invPaciencia = describeInventoryItem<WeaponData>('paciencia', { default: 'Paciencia',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_paciencia,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+
+export const invMcclean = describeInventoryItem<WeaponData>('mcclean', { default: 'Mcclean',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_mcclean,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invStoner = describeInventoryItem<WeaponData>('stoner', { default: 'Stoner',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_stoner,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invStemple = describeInventoryItem<WeaponData>('stemple', { default: 'Stemple',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weapons_stemple,
+	}
+}, InventoryAdditionalData.WeaponData);
+
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...

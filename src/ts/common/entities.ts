@@ -7753,8 +7753,53 @@ export const testlandsItemgiverWall = doodad(n('testlandsItemgiverWall'), sprite
 	export const testlandsTeleporter = doodad(n('testlandsTeleporter'), sprites.testlands_teleporter, 1, 0, 0, mixLightSprite(sprites.light_teleporter, WHITE, 2, 0),);
 //Battle saddles
 export const riflefal = doodad(n('riflefal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
+export const if9 = doodad(n('if9'), sprites.weapons_if9, 0, 0, 0, mixPickable(22, 48));
+export const rifle1 = doodad(n('rifle1'), sprites.weapons_rifle1, 0, 0, 0, mixPickable(22, 46));
+export const rifle2 = doodad(n('rifle2'), sprites.weapons_rifle2, 0, 0, 0, mixPickable(22, 46));
+export const sniper1 = doodad(n('sniper1'), sprites.weapons_sniper1, 0, 0, 0, mixPickable(21, 44));
+export const gauss1 = doodad(n('gauss1'), sprites.weapons_gauss1, 0, 0, 0, mixPickable(17, 45));
+export const machineGun1 = doodad(n('machineGun1'), sprites.weapons_machinegun1, 0, 0, 0, mixPickable(20, 43));
+export const miniGun = doodad(n('miniGun'), sprites.weapons_mini_gun, 0, 0, 0,  mixPickable(15, 48));
+export const missileLauncher = doodad(n('missile-launcher'), sprites.weapons_missilelauncher1, 0, 0, 0, mixPickable(30, 45));
+
+export const incinirator1 = doodad(n('incinirator1'), sprites.weapons_incinirator1, 0, 0, 0, mixPickable(21, 46));
+export const plasmagun1 = doodad(n('plasmagun1'), sprites.weapons_plasmagun1, 0, 0, 0, mixPickable(24, 46));
+export const gauss2 = doodad(n('gauss2'), sprites.weapons_gauss2, 0, 0, 0, mixPickable(17, 42));
+export const assaultRifle1 = doodad(n('assaultrifle1'), sprites.weapons_assaultrifle1, 0, 0, 0, mixPickable(21, 45));
+export const grenadeLauncher = doodad(n('grenade-launcher1'), sprites.weapons_grenadelauncher, 0, 0, 0, mixPickable(22, 43));
+export const alienGun = doodad(n('alien-gun'), sprites.weapons_aliengun1, 0, 0, 0, mixPickable(22, 43));
+export const assaultRifleZebra1 = doodad(n('assault-rifle-zebra1'), sprites.weapons_assaultriflezebra1, 0, 0, 0, mixPickable(18, 43));
+
+export const assaultRifleZebra2 = doodad(n('aassault-rifle-zebra2'), sprites.weapons_assaultriflezebra2, 0, 0, 0, mixPickable(13, 43));
+export const rifle3 = doodad(n('rifle3'), sprites.weapons_rifle3, 0, 0, 0, mixPickable(20, 45));
+export const assaultRifle2 = doodad(n('assault-rifle2'), sprites.weapons_assaultrifle2, 0, 0, 0, mixPickable(16, 46));
+export const shotgun1 = doodad(n('shotgun1'), sprites.weapons_shotgun1, 0, 0, 0, mixPickable(19, 47));
+export const thompson = doodad(n('thompson'), sprites.weapons_thompson, 0, 0, 0, mixPickable(25, 45));
+export const infiltrator = doodad(n('infiltrator'), sprites.weapons_infiltrator, 0, 0, 0, mixPickable(18, 43));
+export const gauss3 = doodad(n('gauss3'), sprites.weapons_gauss3, 0, 0, 0, mixPickable(10, 44));
+export const laser1 = doodad(n('laser1'), sprites.weapons_laser1, 0, 0, 0, mixPickable(26, 45));
+export const shotgun2 = doodad(n('shotgun2'), sprites.weapons_shotgun2, 0, 0, 0, mixPickable(19, 45));
+
+export const antimaterielSniperRifle = doodad(n('antimaterielSniperRifle'), sprites.weapons_antimaterielsniperrifle, 0, 0, 0, mixPickable(10, 43));
+export const rifle4 = doodad(n('rifle4'), sprites.weapons_rifle4, 0, 0, 0, mixPickable(14, 47));
+export const rifle5 = doodad(n('rifle5'), sprites.weapons_rifle5, 0, 0, 0, mixPickable(19, 47));
+export const sniper2 = doodad(n('sniper2'), sprites.weapons_sniper2, 0, 0, 0, mixPickable(24, 44));
+export const ppsh = doodad(n('ppsh'), sprites.weapons_ppsh, 0, 0, 0, mixPickable(24, 45));
+export const rifle6 = doodad(n('rifle6'), sprites.weapons_rifle6, 0, 0, 0, mixPickable(21, 46));
+export const shotgun3 = doodad(n('shotgun3'), sprites.weapons_shotgun3, 0, 0, 0, mixPickable(18, 48));
+export const bozar = doodad(n('bozar'), sprites.weapons_bozar, 0, 0, 0, mixPickable(18, 43));
+export const scrap1 = doodad(n('scrap1'), sprites.weapons_scrap1, 0, 0, 0, mixPickable(20, 47));
+
+export const rifle7 = doodad(n('rifle7'), sprites.weapons_rifle7, 0, 0, 0, mixPickable(21, 47));
+export const machineGun2 = doodad(n('machineGun2'), sprites.weapons_machinegun2, 0, 0, 0, mixPickable(17, 45));
+export const paciencia = doodad(n('paciencia'), sprites.weapons_paciencia, 0, 0, 0, mixPickable(17, 46));
+
+export const mcclean = doodad(n('mcclean'), sprites.weapons_mcclean, 0, 0, 0, mixPickable(18, 47));
+export const stoner = doodad(n('stoner'), sprites.weapons_stoner, 0, 0, 0, mixPickable(19, 47));
+export const stemple = doodad(n('stemple'), sprites.weapons_stemple, 0, 0, 0, mixPickable(22, 47));
+
+
 export const riflefalFiring = doodad(n('riflefalFiring'), sprites.weaponsFired_riflefal, 0, 0, 0, mixPickable(20, 46));
-export const miniGun = doodad(n('miniGun'), sprites.weapons_mini_gun, 0, 0, 0, mixPickable(15, 48));
 export const miniGunSpinning = registerMix(n('miniGunSpinning'),  mixAnimation(sprites.weapons_mini_gun_spinning, 10, 0, 0, { repeat: true}), mixPickable(15, 48));
 
 //export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
