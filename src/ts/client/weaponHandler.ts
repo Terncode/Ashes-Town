@@ -11,6 +11,7 @@ import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
 import { vibrate } from './vibrate';
 import { savePlayerPosition } from './sec';
 import { toWorldX, toWorldY } from '../common/positionUtils';
+import { getBattleSaddleEntity } from '../common/battleSaddleMap';
 
 export class WeaponHandler {
 	private bullets: Shoot[] = [];
@@ -89,14 +90,16 @@ export class WeaponHandler {
 		}
 
 		if (weapon.shootingGun) {
-			let holding = pony.ponyState.holding;
-			const entity = createAnEntity(weapon.shootingGun, 0, 0, 0, {}, pony.paletteManager, this.game);
+			const key = isMouth ? 'holding' : 'holdingGun';
+			let holding = pony.ponyState[key];
+			const entityType = isMouth ? weapon.shootingGun : getBattleSaddleEntity(weapon.shootingGun)!.type;
+			const entity = createAnEntity(entityType, 0, 0, 0, {}, pony.paletteManager, this.game);
+
 			const timeout = setTimeout(() => {
 				const holdingThing = this.ponyRestoreGun.get(pony);
 				if (holdingThing) {
-					pony.ponyState.holding = holdingThing.holding;
+					pony.ponyState[key] = holdingThing.holding;
 					this.ponyRestoreGun.delete(pony);
-
 					// if (pony.palettes) { // TOCHECK: is releasing a palette is even needed here?
 					// 	for (const palette of pony.palettes) {
 					// 		releasePalette(palette);
@@ -111,7 +114,7 @@ export class WeaponHandler {
 				holding = holdingThing.holding;
 			}
 			this.ponyRestoreGun.set(pony, { holding, timeout});
-			pony.ponyState.holding = entity;
+			pony.ponyState[key] = entity;
 		}
 
 		const flipped = isFacingRight(pony);
