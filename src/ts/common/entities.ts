@@ -4067,6 +4067,7 @@ export const stableWallSideBehind = doodad(n('stable-wall-behind'), sprites.stab
 export const stableWallSideBehindNoCollider = doodad(n('stable-wall-behind-no-collider'), sprites.stable_wall_side, 4, 72, 0, mixOrder(-1),  mixColliderRounded(-8, -48, 16, 50, 0, true));
 export const stableWallSideNoCollider = doodad(n('stable-wall-side-no-collider'), sprites.stable_wall_side, 4, 72 + 48, 0, mixOrder(1));
 export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.stable_wall_side_short, 4, 24 + 48, 0, mixColliderRounded(-8, -24 - 48, 16, 24, 0, true), mixOrder(1));
+export const stableWallSideShortNoCollider = doodad(n('stableWallSideShortNoCollider'), sprites.stable_wall_side_short, 4, 24 + 48, 0, mixOrder(1));
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stable_wall_top, 48, 80, 0, mixOrder(1));
 export const stableWallTopShort = doodad(n('stable-wall-top-short'), sprites.stable_wall_top_short, 16, 80, 0, mixOrder(1));
 export const stableWallTopLeft = doodad(n('stable-wall-top-left'), sprites.stable_wall_top_left, 4, 80, 0, mixOrder(2));
@@ -7672,7 +7673,13 @@ mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const ihatecornsyrup = doodad(n('ihatecornsyrup'), sprites.epic, 24, 36, 0, mixColliderRect(-32, -4, 68, 15), mixInteract(-21, -29, 45, 35, 10), mixLight(0xffffffff, 0, 0, 200, 150));
 
-export const testBoard = doodad(n('testBoard'), sprites.testing6_board, -4, 132, 0);
+export const testBoard = doodad(n('testBoard'), sprites.testing7_board, 0, 65, 0, mixOrder(1), mixColliderRect(-1, 0, 99, 7));
+export const testCubes = doodad(n('testCubes'), sprites.testing7_cubes, 18, 22, 0, mixColliderRect(-22, -3, 52, 12));
+export const testBall = doodad(n('testBall'), sprites.testing7_ball, 7, 13, 0, mixColliderRounded(-15, -3, 30, 8, 5));
+export const testBlocks = doodad(n('testBlocks'), sprites.testing7_blocks, 18, 19, 0, mixColliderRect(-18, -2, 37, 10));
+export const testCarpet = doodad(n('testCarpet'), sprites.testing7_carpet, 72, -6, 0);
+
+
 export const testSit = doodad(n('testSit'), sprites.testing6_sit, 11, 2, 0);
 export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generator, 48, 80, 0);
 export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
