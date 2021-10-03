@@ -321,7 +321,7 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	const maxIteration = 5;
 	for (let i = 0; i < maxIteration; i++) {
 		const tile = getTile(client.map, x, y);
-		const isDisallowedTile = tile === TileType.WalkableWater || tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water;
+		const isDisallowedTile = tile === TileType.WalkableWater || tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water || tile === TileType.StableWater;
 		const colliding = isDisallowedTile || isEntityColliding(xx, y, client.map, false);
 		if (colliding) {
 			if (facingRight) {

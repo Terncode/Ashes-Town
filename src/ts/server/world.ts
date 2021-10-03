@@ -311,6 +311,10 @@ export class World {
 		return this.maps.find(v => v.id === 'stable2')!;
 	}
 	
+	getStable3Map() {
+		return this.maps.find(v => v.id === 'stable3')!;
+	}
+
 	getMisc2Map() {
 		return this.maps.find(v => v.id === 'mischouseinterior2')!;
 	}
@@ -1122,9 +1126,6 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				map = createStableMap(world);
 				break;
 			case 'stable2':
-				map = createStableMap(world);
-				break;
-			case 'stable':
 				map = createStableMap(world);
 				break;
 			case 'stable3':

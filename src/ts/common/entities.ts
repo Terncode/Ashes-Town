@@ -7680,6 +7680,84 @@ export const testBlocks = doodad(n('testBlocks'), sprites.testing7_blocks, 18, 1
 export const testCarpet = doodad(n('testCarpet'), sprites.testing7_carpet, 72, -6, 0);
 
 
+export const stableLabCabinet = doodad(n('stableLabCabinet'), sprites.stableLab_cabinet, 0, 41, 0, mixColliderRect(-6, 0, 88, 12));
+export const stableLabCabinetHanging = doodad(n('stableLabCabinetHanging'), sprites.stableLab_cabinethanging,  0, 56, 0, mixColliderRect(-6, 0, 67, 13), mixOrder(1));
+export const stableLabGoggles = doodad(n('stableLabGoggles'), sprites.stableLab_goggles, 0, 7, 0, mixOrder(1));
+export const stableLabMachine1 = doodad(n('stableLabMachine1'), sprites.stableLab_machine1, 0, 62, 0, mixColliderRect(-8, -1, 62, 14), mixOrder(1));
+export const stableLabMachine2 = doodad(n('stableLabMachine2'), sprites.stableLab_machine2, 0, 36, 0, mixColliderRect(-8, -1, 81, 21), mixOrder(1));
+export const stableLabPencil = doodad(n('stableLabPencil'), sprites.stableLab_pencil, 0, 0, 0, mixOrder(1));
+export const stableLabPencil2 = doodad(n('stableLabPencil2'), sprites.stableLab_pencil, 0, 8, 0, mixOrder(1));
+export const stableLabShelf = doodad(n('stableLabShelf'), sprites.stableLab_shelf, 0, 41, 0, mixColliderRect(-6, 0, 67, 8));
+export const stableLabTable = doodad(n('stableLabTable'), sprites.stableLab_table, 0, 12, 0, mixColliderRect(-8, 2, 95, 38));
+export const stableLabWhiteboard = doodad(n('stableLabWhiteboard'), sprites.stableLab_whiteboard, 52, 72, 0, mixColliderRect(-64, -3, 129, 17));
+export const stableLabPotionMixing = doodad(n('stableLabPotionMixing'), sprites.stableLab_potionsMixing, 0, 25, 0, mixOrder(1));
+export const stableLabGorelka = doodad(n('stableLabGorelka'), sprites.stableLab_gorelka, 0, 0, 0, mixOrder(1));
+export const stableLabPotion1Green = doodad(n('stableLabPotion1Green'), sprites.stableLab_potion1green, 0, 0, 0, mixOrder(1));
+export const stableLabPotion1Red = doodad(n('stableLabPotion1Red'), sprites.stableLab_potion1red, 0, 0, 0, mixOrder(1));
+export const stableLabPotion1Yellow = doodad(n('stableLabPotion1Yellow'), sprites.stableLab_potion1yellow, 0, 46, 0, mixOrder(1));
+export const stableLabPotion2Green = doodad(n('stableLabPotion2Green'), sprites.stableLab_potion2green, 0, 0, 0, mixOrder(1));
+export const stableLabPotion2Red = doodad(n('stableLabPotion2Red'), sprites.stableLab_potion2red, 0, 46, 0, mixOrder(1));
+export const stableLabPotion2Yellow = doodad(n('stableLabPotion2Yellow'), sprites.stableLab_potion2yellow, 0, 0, 0, mixOrder(1));
+export const stableLabPotion3Green = doodad(n('stableLabPotion3Green'), sprites.stableLab_potion3green, 0, 4, 0, mixOrder(1));
+export const stableLabPotion3Red = doodad(n('stableLabPotion3Red'), sprites.stableLab_potion3red, 0, 0, 0, mixOrder(1));
+export const stableLabPotion3Yellow = doodad(n('stableLabPotion3Yellow'), sprites.stableLab_potion3yellow, 0, 0, 0, mixOrder(1));
+export const stableLabPotion4Green = doodad(n('stableLabPotion4Green'), sprites.stableLab_potion4green, 0, 0, 0, mixOrder(1));
+export const stableLabShelfStuff = doodad(n('stableLabShelfStuff'), sprites.stableLab_shelfStuff, 0, 26, 0, mixOrder(2));
+export const stableLabMicroscope = doodad(n('stableLabMicroscope'), sprites.stableLab_microscope, 0, 15, 0, mixOrder(1));
+
+const stableLabFramesMachine1 = [0, 0, 0, 0, 1, 1, 0, 1];
+const stableLabFramesMachine2A = [0, 1, 1, 2, 3, 3, 3, 2, 1, 2, 2, 1, 0, 0, 0];
+const stableLabFramesMachine2B = [3, 3, 3, 3, 3, 3, 3, 2, 1, 1, 1, 0, 1, 2, 2, 2];
+const stableLabFramesMachine3A = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0];
+const stableLabFramesMachine3B = [1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
+const stableLabFramesMachine3C = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0];
+const stableLabFramesMachine3D = [1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
+
+export const stableLabMachine2Anim1 = registerMix(n('stableLabMachine2Anim1'),
+	mixAnimation(sprites.stableLab_machineAnim1, 8, 0, 20, {
+	animations: [stableLabFramesMachine1]}), mixOrder(2));
+export const stableLabMachine2Anim2A = registerMix(n('stableLabMachine2Anim2A'),
+	mixAnimation(sprites.stableLab_machineAnim2A, 8, 0, 28, {
+	animations: [stableLabFramesMachine2A]}), mixOrder(2));
+	export const stableLabMachine2Anim2B = registerMix(n('stableLabMachine2Anim2B'),
+	mixAnimation(sprites.stableLab_machineAnim2B, 8, 0, 21, {
+	animations: [stableLabFramesMachine2B]}), mixOrder(2));
+export const stableLabMachine2Anim3A = registerMix(n('stableLabMachine2Anim3A'),
+	mixAnimation(sprites.stableLab_machineAnim3, 4, 0, 7,
+		{ animations: [stableLabFramesMachine3A]}), mixOrder(2));
+export const stableLabMachine2Anim3B = registerMix(n('stableLabMachine2Anim3B'),
+	mixAnimation(sprites.stableLab_machineAnim3, 1, 0, 25,
+	{ animations: [stableLabFramesMachine3B]}), mixOrder(2));
+export const stableLabMachine2Anim3D = registerMix(n('stableLabMachine2Anim3D'),
+	mixAnimation(sprites.stableLab_machineAnim3, 1, 0, 24,
+	{ animations: [stableLabFramesMachine3D]}), mixOrder(2));
+export const stableLabMachine2Anim3C = registerMix(n('stableLabMachine2Anim3C'),
+	mixAnimation(sprites.stableLab_machineAnim3, 2, 0, 22,
+	{ animations: [stableLabFramesMachine3C]}), mixOrder(2));
+export const stableLabMachine2Anim4 = registerMix(n('stableLabMachine2Anim4'),
+	mixAnimation(sprites.stableLab_machineAnim4, 4, 0, 5), mixOrder(2));
+export const stableLabMachine2Anim5 = registerMix(n('stableLabMachine2Anim5'),
+	mixAnimation(sprites.stableLab_machineAnim5, 12, 0, 28), mixOrder(2));
+
+export const stableGymTreadmillTop = doodad(n('stableGymTreadmillTop'), sprites.stableGym_treadmillTop, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
+export const stableGymTreadmillBehind = doodad(n('stableGymTreadmillBehind'), sprites.stableGym_treadmillBehind, 0, 34, 0, 
+mixColliders(
+	collider(-10, 3, 96, 2),
+	collider(-10, -6, 39, 30),
+));
+export const stableGymTreadmillFloor = doodad(n('stableGymTreadmillFloor'), sprites.stableGym_treadmillFloor, 0, -6, 0);
+export const stableGymTreadmillAnimated1 = registerMix(n('stableGymTreadmillAnimated1'), mixAnimation(sprites.stableGym_treadmillAnimated, 12, 0, -6));
+export const stableGymTreadmillAnimated2 = registerMix(n('stableGymTreadmillAnimated2'), mixAnimation(sprites.stableGym_treadmillAnimated, 6, 0, -6));
+export const stableGymTreadmillTowel = doodad(n('stableGymTreadmillTowel'), sprites.stableGym_treadmillTowel, -33, 24, 0, mixOrder(1));
+export const stableGymWeight1 = doodad(n('stableGymWeight1'), sprites.stableGym_weight1, 18, 30, 0, mixColliderRect(-26, -2, 54, 20));
+export const stableGymWeight2Table = doodad(n('stableGymWeight2Table'), sprites.stableGym_weight2table, 11, 8, 0, mixColliderRect(-19, -1, 38, 46));
+export const stableGymWeight2Weight = doodad(n('stableGymWeight2Weight'), sprites.stableGym_weight2weight, 30, 30, 0, mixColliderRect(-38, -8, 82, 16));
+
+export const stableGymLadder = doodad(n('stableGymLadder'), sprites.stableGym_ladder, 0, 5, 0, mixOrder(1));
+export const stableGymWatertile = doodad(n('stableGymWatertile'), sprites.stableGym_watertile, 0, -6, 0);
+export const stableGymWatertileBorder = doodad(n('stableGymWatertileBorder'), sprites.stableGym_watertileBorder, 1, -6, 0);
+export const stableGymDivingBoard = doodad(n('stableGymDivingBoard'), sprites.stableGym_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
+
 export const testSit = doodad(n('testSit'), sprites.testing6_sit, 11, 2, 0);
 export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generator, 48, 80, 0);
 export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
@@ -7695,6 +7773,8 @@ export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.mi
 
 export const clipboardHanging = doodad(n('clipboardHanging'), sprites.clipboardHanging, 5, -16, 0, mixOrder(1), mixInteract(-6, 16, 11, 13));
 export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-5, -31, 11, 13));
+export const clipboardLying2 = doodad(n('clipboardLying2'), sprites.clipboardLying, 5, 0, 0, mixOrder(1), mixInteract(-5, -1, 11, 13));
+export const clipboardLying3 = doodad(n('clipboardLying3'), sprites.clipboardLying, 5, 13, 0, mixOrder(1), mixInteract(-5, -14, 11, 13));
 
 
 export const table3metal = doodad(n('table3metal'), sprites.table_3metal, 11, 8, 0, mixColliderRect(-17, 1, 34, 20));

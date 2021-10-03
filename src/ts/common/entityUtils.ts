@@ -315,7 +315,7 @@ const PLACE_FIRE_ENTITIES_IGNORE = [
 	cloverPatch7.type,
 ];
 
-const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.None];
+const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
 const campfires = [campfire.type, campfireOff.type, campfireOn.type];
 export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Entity['type'][]) {
 	const placementRange = 10;

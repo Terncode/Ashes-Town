@@ -99,6 +99,7 @@ export const enum TileTypeNumber {
 	TiledFloor2Green = 29,
 	TiledFloor2Yellow = 30,
 	RoadSeamlessTiles = 31,
+	StableWater = 32,
 }
 
 const waterFrames: number[] = [
@@ -129,7 +130,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const grassTiles = isCave ? sprites.caveTiles : isStable ? sprites.stableTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
 	const grassPalette = grassTiles.palettes[(isCave || isStable || isSewers) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 7 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const waterPaletteIndex = isCave ? 7 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
 	const swampWaterPaletteIndex = isCave ? 3 : isAutumn ? 6 : 5;
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
@@ -288,6 +289,10 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 31
 			sprites: sprites.RoadSeamlessTiles.sprites,
 			palette: paletteManager.addArray(sprites.RoadSeamlessTiles.palettes[0]),
+		},
+		{ // 32
+			sprites: sprites.stableWater.sprites,
+			palette: paletteManager.addArray(sprites.stableWater.palettes[0]),
 		},
 	];
 }
@@ -540,6 +545,8 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.TiledFloor2Yellow;
 		case TileType.RoadSeamlessTiles:
 			return TileTypeNumber.RoadSeamlessTiles;
+		case TileType.StableWater:
+			return TileTypeNumber.StableWater;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:
@@ -719,6 +726,7 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_ice_heightmap, TileTypeNumber.Ice, -0.2, 0);
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.sewer_water_heightmap, TileTypeNumber.SewerWater, PONY_IN_WATER_HEIGHT, 0);
+	createTileHeightMaps(sprites.sewer_water_heightmap, TileTypeNumber.StableWater, PONY_IN_WATER_HEIGHT, 0);
 }
 
 export const waterHeight = WATER_HEIGHT.map(toWorldZ);
@@ -741,7 +749,8 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 
 export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
 	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater);
+			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater) ||
+			isInTile(tileIndex, x, y, depth, TileTypeNumber.StableWater);
 }
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {

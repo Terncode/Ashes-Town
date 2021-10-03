@@ -175,6 +175,7 @@ export function getTileColor(tile: TileType, season: Season) {
 			}
 		case TileType.Water:
 		case TileType.WalkableWater:
+		case TileType.StableWater:
 		case TileType.Boat:
 			return 0x96c3bdff;
 		case TileType.SwampWater:
