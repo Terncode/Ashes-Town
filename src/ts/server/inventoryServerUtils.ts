@@ -31,7 +31,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 	const maxQuantity = createInventoryItem.maxQuantity!;
 
 	if (inventoryItem.damage) {
-		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
+		for (let i = 0; i < inventorySize; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
 				if (inventoryItem.data) {
