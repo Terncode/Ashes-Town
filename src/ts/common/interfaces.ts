@@ -1097,7 +1097,8 @@ export interface PonyOptions {
 	site?: SocialSite;
 	modInfo?: ModInfo;
 
-	health? : number;
+	health?: number;
+	healthDamageTaken?: number;
 }
 
 export interface NPCOptions {

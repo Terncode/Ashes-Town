@@ -9,6 +9,7 @@ import { supporterLevel } from '../../common/adminUtils';
 import { isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
 import * as moment from 'moment';
+import { HEALTH_DAMAGE_COOLDOWN } from '../../common/constants';
 
 export interface Config {
 	version: string;
@@ -98,6 +99,19 @@ export const createJoinGame =
 						desc: `(join) (account: ${accountId} pony: ${characterId})`
 					});
 				}
+				if (account.lastCharacter) {
+					const lastCharacter = await findCharacter(account.lastCharacter, account._id);
+					if (lastCharacter && lastCharacter.state && lastCharacter.state[serverId] && lastCharacter._id.toString() !== character._id.toString()) {
+						const lastDamageTaken = lastCharacter.state[serverId]!.healthDamageTaken || 0;
+						if ((Date.now() - lastDamageTaken) < HEALTH_DAMAGE_COOLDOWN) {
+							throw new UserError(`You have taken damage on character "${lastCharacter.name}". You cannot switch to this character right now!`, {
+								desc: `(join) (account: ${accountId} pony: ${characterId}) Prevented due to character damage`
+							});
+						}
+					}
+				}
+
+
 				await addOrigin(account, origin);
 				const token = await join(server, account, character!);
 				return { token };

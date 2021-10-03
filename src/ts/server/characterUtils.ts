@@ -11,7 +11,7 @@ import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { pony as ponyEntity, getEntityType } from '../common/entities';
-import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
+import { HEALTH_DAMAGE_COOLDOWN, PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
@@ -125,6 +125,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options.mintAls = state.mintAls;
 	}
 
+	if (state.health) {
+		pony.options.health = state.health;
+	}
+
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
 }
 
@@ -138,6 +142,12 @@ export function cleanupPonyOptions({ options }: ServerEntity) {
 		}
 		if (!options.extra) {
 			delete options.extra;
+		}
+		if (!options.health) {
+			delete options.health;
+		}
+		if (!options.healthDamageTaken) {
+			delete options.healthDamageTaken;
 		}
 	}
 }
@@ -225,7 +235,13 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (client.death)
 		return;
 
-	if ((Date.now() - client.lastSwap) < SWAP_TIMEOUT) {
+	const now = Date.now();
+
+	if ((now - client.lastSwap) < SWAP_TIMEOUT) {
+		return;
+	}
+	if ((now - client.health.lastTakenDamage) < HEALTH_DAMAGE_COOLDOWN) {
+		saySystem(client, 'You just just took damage! You cannot switch your character right now!');
 		return;
 	}
 
@@ -307,6 +323,9 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 
 	if (!options.mintAls) {
 		options.mintAls = undefined;
+	}
+	if (!options.health) {
+		options.health = undefined;
 	}
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);

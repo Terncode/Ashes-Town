@@ -446,6 +446,8 @@ export interface CharacterState {
 	gun?: string;
 	holdData?: AdditionalHoldData;
 	gunData?: AdditionalHoldData;
+	health?: number;
+	healthDamageTaken?: number;
 }
 export interface HoldState {
 	type: string;

@@ -219,18 +219,20 @@ export interface IClient extends ClientActions, ClientExtensions {
 	offlineAt?: Date;
 	selected?: ServerEntity;
 	inventory: {
-		get: () => InventoryObject,
-		save: (inventory: InventoryObject) => boolean,
-		sync: () => void,
+		get: () => InventoryObject;
+		save: (inventory: InventoryObject) => boolean;
+		sync: () => void;
 		size: () => number;
 	};
 	money: {
-		get: () => number,
-		set: (value: number) => void,
+		get: () => number;
+		set: (value: number) => void;
 	};
 	health: {
 		get: () => number;
-		set: (value: number) => number
+		set: (value: number) => number;
+		lastUpdate: number;
+		lastTakenDamage: number;
 	};
 	shooting: boolean;
 	reloading: boolean;

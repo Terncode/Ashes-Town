@@ -1,5 +1,5 @@
 import { getWriterBuffer } from 'ag-sockets';
-import { remove, compact } from 'lodash';
+import { remove, compact, random } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType
 } from '../common/interfaces';
@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebu
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, MAX_HEALTH, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
@@ -493,7 +493,7 @@ export class World {
 		updateRegions(this.maps); // NOTE: creates transfers
 		timingEnd();
 
-		timingStart('timeoutEntityExpression + inTheAirDelay');
+		timingStart('timeoutEntityExpression + inTheAirDelay + effect update + health update');
 		for (const client of this.clients) {
 			// timeout expressions
 			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
@@ -523,7 +523,10 @@ export class World {
 			} else if (client.death !== undefined) {
 				client.death.time--;
 			}
-
+			const h = client.health.get();
+			if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+				client.health.set(h + random(2, 6));
+			}
 		}
 		timingEnd();
 

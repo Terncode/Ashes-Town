@@ -88,6 +88,8 @@ export const MAX_HIDE_TIME = 10 * DAY;
 export const MAX_HEALTH = 100;
 
 export const SWAP_TIMEOUT = 1000;
+export const HEALTH_DAMAGE_COOLDOWN = SECOND * 40;
+export const HEALTH_HEAL_TIMER = 1000;
 export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;

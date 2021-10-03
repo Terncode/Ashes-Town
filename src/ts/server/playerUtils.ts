@@ -307,6 +307,14 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		state.mintAls = options.mintAls;
 	}
 
+	if (options.health) {
+		state.health = options.health;
+	}
+
+	if (options.healthDamageTaken) {
+		state.healthDamageTaken = options.healthDamageTaken;
+	}
+
 	return state;
 }
 
@@ -1999,25 +2007,32 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient): IClient['health'] {
-	let health = MAX_HEALTH;
-	let warn = true;
+	const getHealth = () => client.pony.options?.health || MAX_HEALTH;
 
-	return {
-		get: () => health,
+	const ref = {
+		get: getHealth,
 		set: (value: number) => {
-			if (warn) {
-				console.warn('health is inclosed function variable!');
-				warn = false;
+			if (!client.pony.options) {
+				client.pony.options = { health: MAX_HEALTH };
 			}
-			health = clamp(value, 0, 100);
-			if (health <= 0) {
+			const now = Date.now();
+			if (client.pony.options.health! > value) {
+				ref.lastTakenDamage = now;
+				client.pony.options.healthDamageTaken = now;
+			}
+			ref.lastUpdate = now;
+
+			client.pony.options.health = clamp(value, 0, 100);
+			if (client.pony.options.health <= 0) {
 				killPlayer(client, LeaveReason.Health, true);
 			} else {
-				updateEntityOptions(client.pony, { health });
+				updateEntityOptions(client.pony, { health: client.pony.options.health });
 			}
-
-			return health;
+			return client.pony.options.health;
 		},
+		lastTakenDamage: 0,
+		lastUpdate: 0,
 	};
+	return ref;
 }
 
