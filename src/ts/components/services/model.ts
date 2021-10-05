@@ -27,6 +27,7 @@ import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
 import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
+import { Changelog } from '../../generated/changelog/changelog';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -146,6 +147,9 @@ export class Model {
 	updatingTakesLongTime = false;
 	suffix = '';
 	friends: Friend[] | undefined = undefined;
+	private lastChangelog: {lang: string, changelog?: Changelog} = {
+		lang: '',
+	};
 	private _pony: PonyObject = createDefaultPonyObject();
 	constructor(
 		private http: HttpClient,
@@ -273,6 +277,25 @@ export class Model {
 				DEVELOPMENT && console.error(e);
 				setTimeout(() => this.fetchFriends(), 5000);
 			});
+	}
+	async fetchChangelog() {
+		const lang = definedLocalization.getLangKeys()[0];
+		if (this.lastChangelog.changelog && lang === this.lastChangelog.lang) {
+			return this.lastChangelog.changelog;
+		}
+		const params = new HttpParams()
+			.set('fallback', true)
+			.set('lang', lang);
+		const data = await observableToPromise(this.http.post<Changelog>('/api1/changelog', {}, { params }));
+		this.lastChangelog.lang = lang;
+		this.lastChangelog.changelog = data;
+		return this.lastChangelog.changelog;
+	}
+	get changelog() {
+		if (this.lastChangelog.changelog) {
+			return this.lastChangelog;
+		}
+		return undefined;
 	}
 	get characterLimit() {
 		return this.account ? getCharacterLimit(this.account) : 0;

@@ -110,9 +110,18 @@ h1(focusTitle) About
 		h2#changelog Changelog
 
 		div(*ngFor="let v of changelog")
-			h4 {{v.version}}
+			h4 {{v.version}} 
+				span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
 			ul
 				li(*ngFor="let c of v.changes" [innerHTML]="c")
+		div.d-flex.justify-content-center
+			button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
+				span(*ngIf="fetchingChangelog")
+					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+					| Loading
+				span(*ngIf="!fetchingChangelog")
+					fa-icon.mr-1([icon]="changelogIcon")
+					| Load more
 
 .text-center.text-muted
 	.tinyface

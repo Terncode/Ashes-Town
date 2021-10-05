@@ -2,10 +2,15 @@ import { Component } from '@angular/core';
 import { emojis } from '../../../client/emoji';
 import { getUrl } from '../../../client/rev';
 import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP } from '../../../client/credits';
-import { CHANGELOG } from '../../../generated/changelog';
+import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { SUPPORTER_REWARDS_LIST } from '../../../common/constants';
 import { discordLink, contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
+import { definedLocalization } from '../../../client/gameUtils';
+import { Model } from '../../services/model';
+import { attachDebugMethod } from '../../../common/utils';
+import { faList, faSpinner } from '../../../generated/fa-icons';
+import * as moment from 'moment';
 
 function toCredit(credit: Credit) {
 	return {
@@ -37,19 +42,60 @@ export class About {
 	readonly gameoperator = GAMEOPERATOR;
 	readonly paststaffgroup = PASTSTAFFGROUP;
 	readonly OGcontributors = OGCONTRIBUTORS;
-	readonly changelog = CHANGELOG;
 	readonly rewards = SUPPORTER_REWARDS_LIST;
 	readonly discordLink = discordLink;
 	readonly contactEmail = contactEmail;
+	readonly changelogIcon = faList;
+	readonly spinnerIcon = faSpinner;
+	fetchingChangelog = false;
 
 	// allow scrolling to #changelog fragmentw
 
-	constructor(private route: ActivatedRoute) {}
+	constructor(private route: ActivatedRoute, private model: Model) {
+		attachDebugMethod('about', this);
+	}
 
 	ngAfterViewInit() {
 		this.route.fragment.subscribe(f => {
 			const element = document.querySelector('#' + f);
 			if (element) setTimeout(() => element.scrollIntoView(), 10);
 		});
+	}
+	get changelog() {
+		if (this.model.changelog) {
+			return this.model.changelog.changelog;
+		} else {
+			const keys = definedLocalization.getLangKeys();
+			for (const key of keys) {
+				if (CHANGELOG[key]) {
+					return CHANGELOG[key];
+				}
+			}
+		}
+		return [];
+	}
+	parseDate(date: string) {
+		const formatL = moment.localeData().longDateFormat('L');
+		const momentDate = moment(date, 'MM-DD-YYYY');
+		return momentDate.format(formatL);
+	}
+
+	async loadMoreChangelog() {
+		if (!this.fetchingChangelog) {
+			this.fetchingChangelog = true;
+			try {
+				await this.model.fetchChangelog();
+			} catch (error) {
+				DEVELOPMENT && console.error(error);
+			}
+			this.fetchingChangelog = false;
+		}
+	}
+	get canShowLoadMoreChangelogButton() {
+		const lang = definedLocalization.getLangKeys()[0];
+		if (this.model.changelog && this.model.changelog.lang && this.model.changelog.lang !== lang) {
+			this.loadMoreChangelog();
+		}
+		return !this.model.changelog || this.fetchingChangelog;
 	}
 }

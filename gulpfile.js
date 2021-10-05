@@ -85,8 +85,8 @@ const manifest = cb => {
 			}
 		]
 	};
-
-	fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
+	cb();
+	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
 };
 
 const sprites = () => Promise.resolve() // del(['tools/output/images/*'])
@@ -95,19 +95,115 @@ const sprites = () => Promise.resolve() // del(['tools/output/images/*'])
 		.pipe(gulpif(!argv.fast, imagemin()))
 		.pipe(gulp.dest('assets/images')));
 
-const changelog = cb => {
-	const changelog = readFile('CHANGELOG.md');
-	const tree = markdownTree(changelog);
-	const object = config.nochangelog ? [] : tree.children.map(c => ({
-		version: c.text,
+
+const buildChangelog = (file, truncatedVersions) => {
+	const changelogRead = readFile(file);
+	const tree = markdownTree(changelogRead);
+	const changelog = config.nochangelog ? [] : tree.children.map(c => {
+		const split = c.text.split(' ').filter(e => e);
+		return {
+		version: split.find(v => (/[\w\.]*/.test(v)) || c.text).trim(),
+		date: split.find(d => (/\w{1,2}-\w{1,2}-\w{2,4}/g.test(d)))?.trim(),
 		changes: c.tokens
 			.map(t => t.text)
 			.filter(x => x)
 			.map(x => x.replace(/^\[test\]/, '<span class="badge badge-secondary">test</span>')),
-	}));
-	const type = `{ version: string; changes: string[]; }[]`;
-	const code = `/* tslint:disable */\n\nexport const CHANGELOG: ${type} = ${JSON.stringify(object, null, 2)};\n`;
-	fs.writeFile('src/ts/generated/changelog.ts', code, 'utf8', cb);
+		}
+	});
+
+	const truncatedChangelog = [];
+
+	let leaveMajor = true;
+	for (let i = 0; i < changelog.length; i++) {
+		if (truncatedChangelog.length > truncatedVersions) {
+			break;
+		}
+		truncatedChangelog.push(changelog[i]);
+		if (changelog[i].version.endsWith('.0')) {
+			leaveMajor = false;
+		}
+		if (leaveMajor) {
+			truncatedVersions++
+		}
+	}
+
+	return { changelog, truncatedChangelog};
+}
+
+
+const changelog = async cb => {
+	const changelogShowVersions = 3;
+	const changelogDir = path.join('src', 'ts', 'generated', 'changelog');
+	if (!fs.existsSync(changelogDir)) {
+		fs.mkdirSync(changelogDir);
+	} else {
+		await del(changelogDir);
+		fs.mkdirSync(changelogDir);
+	}
+	
+	const source = 'CHANGELOG.md';
+	const { changelog: originalChangelog, truncatedChangelog } = buildChangelog(source, changelogShowVersions);
+
+	const changelogs = {
+		default: truncatedChangelog,
+	}
+	
+	fs.writeFileSync('src/ts/generated/changelog/default.json', JSON.stringify(originalChangelog), 'utf8');
+	
+	const localisedChangelogs = fs.readdirSync(path.join('changelogs'));
+	
+	for (const file of localisedChangelogs) {
+		const lang = file.split('.')[0];
+		const { changelog, truncatedChangelog } = buildChangelog(path.join('changelogs', file), changelogShowVersions);
+		let warnOnce = false;
+		for (let i = 0; i < changelog.length; i++) {
+			const targetVersion = changelog[i];
+			const original = originalChangelog[i];
+			if (original) {
+				if (targetVersion.version !== original.version) {
+					if (!warnOnce) {
+						console.error(`\n\nCHANGELOG VERSIONS DO NOT MATCH("${lang}" ${targetVersion.version} should be ${original.version})\n\n`)
+						warnOnce = true;
+					}
+				}
+				// if (targetVersion.changes.length !== original.changes.length) {
+				// 	if (!warnOnce) {
+				// 		const sentence = targetVersion.changes.length > original.changes.length ? 'more' : 'less';
+				// 		console.error(`\n\nCHANGELOG CHANGES DO NOT MATCH("${lang}" ${targetVersion.version} has ${sentence} changes)\n\n`)
+				// 		warnOnce = true;
+				// 	}
+				// }
+				changelog[i].date = originalChangelog[i].date
+			} else {
+				if (!warnOnce) {
+					console.error(`\n\nCHANGELOG "${lang}"" has more versions than original one\n\n`)
+					warnOnce = true;
+				}
+			}
+		} 
+		changelogs[lang] = truncatedChangelog;
+
+		fs.writeFileSync(`src/ts/generated/changelog/${lang}.json`, JSON.stringify(changelog), 'utf8');
+	}
+	const keys = Object.keys(changelogs).map(k => `'${k}'`);
+
+	const clientChangeLogBuilder = [
+		`/* tslint:disable */`,
+		'',
+		'',
+		`export interface Changelog {`,
+		`	version: string;`,
+		`	date?: string;`,
+		`	changes: string[];`,
+		`}`,
+		'',
+		`type ChangelogKeys = ${keys.join(' | ')} | string;`,
+		``,
+		`export const CHANGELOG: { [key in ChangelogKeys]: Changelog[] } = ${JSON.stringify(changelogs, null, 2)}`
+	].join('\n');
+	fs.writeFileSync(`src/ts/generated/changelog/changelog.ts`, clientChangeLogBuilder, 'utf8');
+
+	cb();
 };
 
 const icons = cb => {
@@ -300,6 +396,7 @@ const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {
 	gulp.watch(['CHANGELOG.md'], changelog);
+	gulp.watch(['changelogs/*'], changelog);
 	gulp.watch(['src/ts/client/icons.ts'], icons);
 	gulp.watch(['src/styles/**/*.scss'], sassTasks);
 	gulp.watch(['src/ts/graphics/shaders/*.glsl'], shaders);
@@ -356,4 +453,5 @@ module.exports = {
 	sprites: buildSprites,
 	default: dev,
 	test: watchTests,
+	changelog,
 };

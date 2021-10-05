@@ -173,4 +173,10 @@ export class DefinedLocalization {
 	get currentLang() {
 		return this.lang;
 	}
+	getLangKeys() {
+		if (this.lang) {
+			return [this.lang!.full, this.lang!.short, 'default'];
+		}
+		return 'default';
+	}
 }
