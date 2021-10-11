@@ -348,16 +348,18 @@ export const accountFlags = [
 
 export const enum SupporterTierFlags {
 	None = 0,
-	Supporter1 = 1,
-	Supporter2 = 2,
-	Supporter3 = 3,
+	Supporter0 = 1,
+	Supporter1 = 2,
+	Supporter2 = 3,
+	Supporter3 = 4,
 }
 
 export const enum SupporterFlags {
 	None = 0,
-	Supporter1 = 1,
-	Supporter2 = 2,
-	Supporter3 = 3,
+	Supporter0 = 1,
+	Supporter1 = 2,
+	Supporter2 = 3,
+	Supporter3 = 4,
 	SupporterMask = 0x0003,
 	IgnoreSupporterLevel = 0x0080,
 	PastSupporter = 0x0100,
