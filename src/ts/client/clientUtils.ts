@@ -554,7 +554,7 @@ export function isSupporterOrPastSupporter(account: AccountData | undefined) {
 
 export function supporterTitle(account: AccountData | undefined) {
 	if (account && account.supporter) {
-		return `Supporter Tier ${account.supporter}`;
+		return `Supporter Tier ${account.supporter - 1}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'Past supporter';
 	} else {
@@ -564,7 +564,7 @@ export function supporterTitle(account: AccountData | undefined) {
 
 export function supporterClass(account: AccountData | undefined) {
 	if (account && account.supporter) {
-		return `supporter-${account.supporter}`;
+		return `supporter-${account.supporter - 1}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'supporter-past';
 	} else {

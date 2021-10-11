@@ -75,9 +75,9 @@ function hasRoleNull(client: IClient, role: string) {
 	if (!role || hasRole(client.account, role))
 		return true;
 
-	return (role === 'sup1' && (client.supporterLevel >= 1 || client.mod)) ||
-		(role === 'sup2' && (client.supporterLevel >= 2 || client.mod)) ||
-		(role === 'sup3' && (client.supporterLevel >= 3 || client.mod));
+	return (role === 'sup1' && (client.supporterLevel >= 2 || client.mod)) ||
+		(role === 'sup2' && (client.supporterLevel >= 3 || client.mod)) ||
+		(role === 'sup3' && (client.supporterLevel >= 4 || client.mod));
 }
 
 function command(names: string[], help: string, role: string, handler: CommandHandler, spam = false): Command {
@@ -815,7 +815,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 
 		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
-			if (!client.mod && client.supporterLevel < 2) {
+			if (!client.mod && client.supporterLevel < 3) {
 				saySystem(client, 'Invalid command');
 				return;
 			}

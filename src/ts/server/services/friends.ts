@@ -148,9 +148,9 @@ export class FriendsService {
 		switch (client.supporterLevel) {
 			//case 1:
 			//	return FRIENDS_LIMIT.sup1;
-			case 2:
-				return FRIENDS_LIMIT.sup2;
 			case 3:
+				return FRIENDS_LIMIT.sup2;
+			case 4:
 				return FRIENDS_LIMIT.sup3;
 		}
 		return FRIENDS_LIMIT.default;

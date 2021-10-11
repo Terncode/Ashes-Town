@@ -253,20 +253,20 @@ export class PartyService {
 	}
 	private getLeaderTimeout(leader: IClient) {
 		switch (leader.supporterLevel) {
-			case 2:
-				return DAY * 3;
 			case 3:
+				return DAY * 3;
+			case 4:
 				return DAY * 7;
 		}
 		return LEADER_TIMEOUT;
 	}
 	static getPartyLimit(leader: IClient) {
 		switch (leader.supporterLevel) {
-			case 1:
-				return PARTY_LIMIT.sup1;
 			case 2:
-				return PARTY_LIMIT.sup2;
+				return PARTY_LIMIT.sup1;
 			case 3:
+				return PARTY_LIMIT.sup2;
+			case 4:
 				return PARTY_LIMIT.sup3;
 		}
 		return PARTY_LIMIT.default;

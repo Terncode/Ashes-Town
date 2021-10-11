@@ -221,6 +221,10 @@ export const SUPPORTER_PONY = 'IAfz9PUFLUnapSD/1wD5aFT/////+e5jAKgpgAJGQlYAIFySA
 export const DISCORD_PONY = 'IA1yidplAf/U7f/u+P/09vfb8P/h8v8sLjIgIiUvMTY2OT+Xp+Fpa3RnkJBBGIE1ABP/gAHAAPQKANFQ/0xUA2V2P+CKgG6I5/wQDAogCM4ARRgBOKAKogULmfANAXM3f4AkcziCGvz/gNAN0A0N0N0NAN0A0A==';
 export const WHISKEY_SHOT_PONY = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
 
+/**
+ * @deprecated won't work after October 10th
+ */
+
 const SUPPORTER_REWARDS_COMMON = [
 	`In-game supporter tag`,
 	`Supporter chat color`,

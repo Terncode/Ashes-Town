@@ -414,7 +414,7 @@ export function duplicatesCollector(duplicates: string[]) {
 }
 
 export function storedSupporterLevel(account: AccountBase<any>) {
-	return account.supporterTier! & 0xf;
+	return (account.supporterTier! & 0xf);
 }
 
 export function supporterLevel(account: AccountBase<any>) {
