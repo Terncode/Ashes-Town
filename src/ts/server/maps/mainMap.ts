@@ -396,57 +396,25 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	if (isAutumn) {
-		//add(entities.leafpileStickRed(151.19, 98.60));
-//		add(entities.leaves5(150.11, 99.15));
-//		add(entities.leaves5(143.66, 105.88));
-//		add(entities.leaves4(149.91, 106));
-//		add(entities.leaves2(143.14, 100));
-//		add(entities.leaves1(67, 48));
 		add(entities.leaves2(68, 45));
 		add(entities.leaves3(61.20, 71));
-		add(entities.leaves3(40.4375, 47.125));
+		add(entities.leaves3(33.4375, 44.25));
 		add(entities.leaves3(86, 47.25));
-		add(entities.leaves4(83, 64));
+		add(entities.leaves4(83.125, 64.209));
 		add(entities.leaves4(88, 58));
 		add(entities.leaves4(71, 47));
 		add(entities.leaves4(45, 76.20));
-	//	add(entities.leaves4(84, 55));
-	//	add(entities.leaves5(82, 54));
-		add(entities.leaves5(69, 53));
-		add(entities.leaves5(42, 48.70));
-		add(entities.leaves3(70, 70));
+		add(entities.leaves5(69, 52.46));
+		add(entities.leaves5(40.65625, 41.875));
+		add(entities.leaves3(70.4375, 69.92));
 		add(entities.leaves4(57, 89));
 		add(entities.leaves4(117.28, 46));
 		add(entities.leaves2(61, 86));
 		add(entities.leaves3(66, 87));
-		//add(entities.leafpileStickOrange(71, 69));
-		//add(entities.leafpileSmallYellow(44, 45));
-		//add(entities.leafpileSmallOrange(64, 72));
-		//add(entities.leafpileStickOrange(67, 47.30));
-		//add(entities.leafpileStickYellow(84, 46.30));
-		//add(entities.leafpileMediumYellow(47.30, 75));
-		//add(entities.leafpileMediumRed(51, 89));
-		//add(entities.leafpileBigYellow(79, 54));
-		//add(entities.leafpileBigstickRed(45, 52.20));
-		//add(entities.leafpileBigstickRed(50, 88));
-		//add(entities.leafpileSmallOrange(66.40, 58));
-		//add(entities.leafpileBigstickOrange(66, 69.80));
-		//add(entities.leafpileStickOrange(67, 71.60));
-		//add(entities.leafpileSmallOrange(67, 70));
-		//add(entities.leafpileSmallYellow(91, 95.70));
-		//add(entities.leafpileBigYellow(84, 86.30));
-		//add(entities.leafpileBigRed(94, 91.40));
-		//add(entities.leafpileBigYellow(76, 96));
-		//add(entities.leafpileMediumYellow(77, 97));
-		//add(entities.leafpileBigstickRed(85.80, 74));
-		//add(entities.leafpileMediumOrange(87, 75));
-		//add(entities.leafpileMediumAltOrange(89, 83));
-		//add(entities.leafpileMediumRed(80, 92));
-		//add(entities.leafpileSmallOrange(80, 84.80));
 		add(entities.leaves1(81.9375, 91));
 		add(entities.leaves2(103.28125, 100.5));
 		add(entities.leaves3(92, 93));
-		add(entities.leaves4(95, 88));
+		add(entities.leaves4(100.75, 91.917));
 		add(entities.leaves5(90, 85));
 		add(entities.leaves1(93, 77));
 		add(entities.leaves2(83.90625, 81));
@@ -457,25 +425,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(83, 97));
 		add(entities.leaves3(81.71875, 92.625));
 		add(entities.leaves4(93.5, 90.5));
-		add(entities.leaves5(97, 88));
+		add(entities.leaves5(97, 87.209));
 		add(entities.leaves1(75, 81));
 		add(entities.leaves1(79, 77));
 		add(entities.leaves2(85.96875, 80.875));
 		add(entities.leaves3(87, 71));
-		//add(entities.leaves4(98, 73));
-		//add(entities.leafpileBigYellow(96.25, 103.29));
-		//add(entities.leafpileBigstickYellow(127.69, 95.46));
-		//add(entities.leafpileBigOrange(118.63, 116.04));
-		//add(entities.leafpileBigYellow(133, 135.38));
-		//add(entities.leafpileBigRed(118.06, 136.38));
-		//add(entities.leafpileBigOrange(143.25, 84.21));
-		//add(entities.leafpileBigstickRed(89.69, 114.71));
-		//add(entities.leafpileMediumRed(83.19, 112.88));
-		//add(entities.leafpileMediumOrange(110.81, 126.13));
-		//add(entities.leafpileMediumYellow(121.81, 137.21));
-		//add(entities.leafpileMediumRed(137, 131.71));
-		//add(entities.leafpileMediumOrange(123.69, 97.96));
-		//add(entities.leafpileMediumYellow(109.75, 81.29));
 		add(entities.leaves5(106.4375, 112.5));
 		add(entities.leaves5(102.40625, 101.709));
 		add(entities.leaves5(129.96875, 122.5));
@@ -490,7 +444,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves3(153.25, 94.96));
 		add(entities.leaves3(156.44, 108.96));
 		add(entities.leaves3(142.63, 134.71));
-		add(entities.leaves3(151.44, 131.46));
+		add(entities.leaves3(151.44, 130));
 		add(entities.leaves1(101, 114.71));
 		add(entities.leaves3(102, 111.46));
 		add(entities.leaves3(111.4375, 128.875));
@@ -501,9 +455,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(98.84375, 81.542));
 		add(entities.leaves2(106.5, 115));
 		add(entities.leaves2(130.06, 94.63));
-		add(entities.leaves2(120.56, 106.79));
+		add(entities.leaves2(120.56, 106));
 		add(entities.leaves2(157.90625, 120.5));
-		add(entities.leaves2(142, 137.13));
 		add(entities.leaves2(134.15625, 137.959));
 		add(entities.leaves1(157.69, 88.71));
 		add(entities.leaves1(149.69, 80.13));
@@ -511,33 +464,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(108.63, 113.38));
 		add(entities.leaves1(116.81, 116.79));
 		add(entities.leaves1(108.125, 115.375));
-
-		add(entities.leaves5(65.09, 24.92));
-		add(entities.leaves5(42.56, 22));
-		add(entities.leaves5(45.13, 28.96));
-		add(entities.leaves5(71.13, 32.71));
-		add(entities.leaves4(62.31, 32.54));
-		add(entities.leaves3(41.78, 28));
-		add(entities.leaves3(63.97, 24.17));
-		add(entities.leaves2(66.75, 29.21));
-		add(entities.leaves2(68.91, 31.42));
-		add(entities.leaves2(59.72, 43.71));
-		add(entities.leaves1(61, 42.75));
-		add(entities.leaves1(47.53, 28.92));
-		add(entities.leaves1(41, 25.04));
-		add(entities.leaves3(66.09, 22));
-		add(entities.leaves3(72.25, 21));
-		add(entities.leaves4(69.91, 20));
-		add(entities.leaves2(43.15625, 45.84));
-		//add(entities.leafpileMediumRed(43.31, 29.25));
-		//add(entities.leafpileStickYellow(66.63, 27.75));
-		//add(entities.leafpileMediumYellow(62.44, 16.54));
+		add(entities.leaves2(34.34375, 43.125));
 		add(entities.leaves3(56.81, 17.17));
 		add(entities.leaves1(50.16, 31.04));
-		//add(entities.leafpileBigYellow(32.69, 69.21));
-		//add(entities.leafpileMediumAltYellow(12.31, 63.63));
-		//add(entities.leafpileSmallOrange(24.16, 78.67));
-		//add(entities.leafpileStickYellow(11.88, 64.33));
 		add(entities.leaves5(30.59, 66));
 		add(entities.leaves5(32.41, 54));
 		add(entities.leaves5(10.40625, 58.2917));
@@ -552,158 +481,63 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(32.13, 56.08));
 		add(entities.leaves2(2.15625, 68.125));
 		add(entities.leaves2(29.03, 77.38));
-		add(entities.leaves4(12.28125, 44.625));
 		add(entities.leaves1(28.75, 66.67));
-		add(entities.leaves1(29.97, 51.79));
-		add(entities.leaves1(14.47, 65.58));
 		add(entities.leaves1(31.38, 78.63));
-		//add(entities.leafpileBigOrange(23.44, 36.88));
-		//add(entities.leafpileMediumAltRed(13.09, 45.21));
-		//add(entities.leafpileMediumYellow(31.22, 25.71));
-		//add(entities.leafpileStickYellow(26, 26.13));
-		//add(entities.leafpileSmallOrange(20.75, 19.58));
-		add(entities.leaves5(24.03, 38.38));
-		add(entities.leaves5(29.88, 38.88));
-		add(entities.leaves5(28.16, 22));
-		add(entities.leaves4(12.78, 42.71));
-		add(entities.leaves4(26.53, 36.63));
-		add(entities.leaves4(21.34, 20.21));
-		add(entities.leaves4(26.84, 26.83));
-		add(entities.leaves3(28.19, 43.67));
-		add(entities.leaves3(28.94, 42.04));
+		add(entities.leaves5(25.40625, 41.834));
+		add(entities.leaves5(6.75, 41.75));
+		add(entities.leaves4(29.25, 34.25));
+		add(entities.leaves4(9.1875, 21.125));
+		add(entities.leaves4(33.0625, 31.96));
+		add(entities.leaves3(24.03125, 48.625));
 		add(entities.leaves3(8.81, 47.42));
-		add(entities.leaves3(24, 20));
+		add(entities.leaves3(11.28125, 25.375));
 		add(entities.leaves2(32.19, 35.04));
-		add(entities.leaves2(30.81, 23.54));
-		add(entities.leaves2(24.63, 20.63));
-		add(entities.leaves2(39.19, 15.42));
-		add(entities.leaves2(15.47, 46.88));
-		//add(entities.leafpileSmallYellow(30.19, 40.88));
-		//add(entities.leafpileBigRed(11.22, 9.63));
-		//add(entities.leafpileMediumAltYellow(38.22, 7.71));
-		//add(entities.leafpileStickRed(44.44, 6.25));
-		//add(entities.leafpileSmallOrange(25.31, 8.46));
+		add(entities.leaves2(31.84375, 26.5));
+		add(entities.leaves2(15.71875, 47.542));
 		add(entities.leaves5(20.84, 6.17));
-		add(entities.leaves5(43.78, 6.04));
-		add(entities.leaves4(9.06, 7.88));
+		add(entities.leaves5(46.9375, 5.5));
+		add(entities.leaves4(1.3125, 14.67));
 		add(entities.leaves4(38.94, 5.75));
-		add(entities.leaves4(40.34, 13.96));
-		add(entities.leaves3(42.78, 15.04));
-		add(entities.leaves3(22.81, 8));
-		add(entities.leaves3(13.06, 9.71));
-		add(entities.leaves2(25.25, 6.83));
-		add(entities.leaves2(8.44, 5));
-		add(entities.leaves1(9.16, 5.17));
+		add(entities.leaves4(30.1875, 18.21));
+		add(entities.leaves3(28.625, 19.209));
+		add(entities.leaves3(2.1875, 4));
+		add(entities.leaves2(7.75, 6.084));
 		add(entities.leaves1(20.44, 5.21));
-		add(entities.leaves1(33.75, 22.92));
-		add(entities.leaves1(29.09, 21.21));
-		add(entities.leaves1(42.03, 5.17));
-		//add(entities.leafpileMediumAltOrange(59.41, 5.83));
-		//add(entities.leafpileMediumAltYellow(90.59, 3.33));
-		//add(entities.leafpileStickRed(75.69, 5.67));
-		//add(entities.leafpileSmallOrange(70.53, 23));
-		add(entities.leaves5(84.19, 21.67));
 		add(entities.leaves5(77.75, 5.25));
 		add(entities.leaves4(75.16, 3.92));
-		add(entities.leaves4(76.31, 15.38));
 		add(entities.leaves3(87, 20.79));
-		add(entities.leaves3(76.91, 14.33));
-		add(entities.leaves3(89.41, 4.63));
-		add(entities.leaves3(71.38, 6.08));
 		add(entities.leaves2(71, 7.08));
-		add(entities.leaves2(83.16, 23.71));
-		add(entities.leaves2(88.84, 2.71));
-		add(entities.leaves1(84, 23.88));
-		add(entities.leaves1(75.03, 16.58));
-		add(entities.leaves1(87.81, 4.71));
+		add(entities.leaves1(87.625, 3.5));
 		add(entities.leaves1(91.88, 2.29));
 		add(entities.leaves1(73.13, 8.08));
 		add(entities.leaves1(72.03, 23));
-		//add(entities.leafpileStickRed(84.03, 36.21));
-		//add(entities.leafpileSmallYellow(82.78, 30.21));
-		add(entities.leaves5(81, 32.67));
-		add(entities.leaves5(87.53, 34.88));
-		add(entities.leaves4(87.78, 37));
-		add(entities.leaves4(79.47, 35.29));
-		add(entities.leaves4(87.69, 29.83));
-		add(entities.leaves3(78.34, 36.75));
-		add(entities.leaves3(73.16, 35.21));
-		add(entities.leaves3(85.66, 33.13));
-		add(entities.leaves2(82.81, 36.13));
-		add(entities.leaves2(83.94, 28.75));
-		add(entities.leaves2(81.94, 29.71));
-		add(entities.leaves2(87, 29));
-		add(entities.leaves1(83.81, 30.38));
-		add(entities.leaves1(85.38, 37.54));
-		add(entities.leaves1(84.44, 37));
 		add(entities.leaves1(82.34, 20.67));
-		add(entities.leaves5(62.47, 5.17));
-		add(entities.leaves4(58.72, 6.75));
-		add(entities.leaves2(61.34, 3.29));
-		add(entities.leaves1(63.25, 5.17));
-		add(entities.leaves2(64, 2.79));
-		//add(entities.leafpileMediumYellow(107.56, 35));
-		//add(entities.leafpileStickYellow(115.25, 22.21));
-		//add(entities.leafpileBigYellow(119.63, 6.58));
-		//add(entities.leafpileSmallYellow(105.16, 6.21));
-		//add(entities.leafpileStickYellow(118.34, 33.83));
-		add(entities.leaves5(108.16, 32.17));
-		add(entities.leaves5(106.63, 21.54));
 		add(entities.leaves5(123, 9.67));
 		add(entities.leaves5(146.3125, 34.7917));
-		add(entities.leaves4(119.25, 7.67));
-		add(entities.leaves4(117.25, 8));
+		add(entities.leaves4(117.25, 8.417));
 		add(entities.leaves4(99.06, 37.79));
-		add(entities.leaves4(103.13, 19));
-		add(entities.leaves4(102.75, 4.29));
 		add(entities.leaves3(109.03, 24.79));
-		add(entities.leaves3(100.38, 21.04));
 		add(entities.leaves3(97.16, 36.79));
-		add(entities.leaves3(107.97, 9.58));
-		add(entities.leaves3(103.78, 7.21));
 		add(entities.leaves3(125.94, 12.38));
 		add(entities.leaves3(123.09, 12.08));
 		add(entities.leaves3(117.41, 34.42));
 		add(entities.leaves3(127.53, 38.17));
 		add(entities.leaves2(115.56, 34.75));
-		add(entities.leaves2(109.88, 33.42));
+		add(entities.leaves2(109.53125, 33.17));
 		add(entities.leaves2(108.41, 25.54));
 		add(entities.leaves2(113.69, 21.25));
-		add(entities.leaves2(116.34, 7.29));
-		add(entities.leaves2(109.38, 7.79));
-		add(entities.leaves2(99.69, 5.67));
-		add(entities.leaves2(100.88, 19.29));
+		add(entities.leaves2(108.09375, 5.34));
 		add(entities.leaves2(103.63, 35.42));
 		add(entities.leaves2(123.16, 36.71));
-		add(entities.leaves1(115.16, 20));
-		add(entities.leaves1(114.69, 22.75));
-		add(entities.leaves1(106.69, 24.67));
-		add(entities.leaves1(107.91, 8.17));
-		add(entities.leaves1(98.56, 5.834));
 		add(entities.leaves1(121.91, 6.42));
 		add(entities.leaves1(121.84, 9));
 		add(entities.leaves1(124.28, 13.38));
 		add(entities.leaves1(146.75, 36.75));
-		add(entities.leaves1(100.31, 36.67));
 		add(entities.leaves1(103.75, 23.79));
-		add(entities.leaves3(104.19, 15.67));
-		add(entities.leaves2(104, 17.63));
-		//add(entities.leafpileBigOrange(137, 24.29));
-		//add(entities.leafpileMediumAltYellow(150.91, 9.96));
-		//add(entities.leafpileStickYellow(138.81, 9.75));
-		add(entities.leaves5(153, 23.21));
-		add(entities.leaves5(151.94, 5));
 		add(entities.leaves4(136.75, 8.54));
 		add(entities.leaves2(148.34375, 6));
 		add(entities.leaves3(146.5, 6));
-		add(entities.leaves1(156.41, 26.67));
-		add(entities.leaves1(152.66, 7.13));
 		add(entities.leaves4(147.59375, 7.375));
-		add(entities.leaves3(139.19, 10));
-		add(entities.leaves3(141.06, 25.46));
-		add(entities.leaves1(140.13, 27.13));
-		add(entities.leaves1(153.84, 22.63));
-		//add(entities.leafpileStickRed(141.97, 24.58));
 		add(entities.leaves1(115.78, 44));
 		add(entities.leaves2(117.47, 43.38));
 		add(entities.leaves3(103.44, 44.88));
@@ -716,33 +550,18 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(117.59, 68.46));
 		add(entities.leaves1(119.34, 70.96));
 		add(entities.leaves2(87.4375, 44.96));
-	//	add(entities.leaves2(83.31, 53.04));
-		add(entities.leaves5(155.84, 73));
-		add(entities.leaves4(156.66, 75.67));
-		add(entities.leaves1(154.56, 75.88));
 		add(entities.leaves4(148.13, 80.63));
 		add(entities.leaves2(147.16, 79.13));
 		add(entities.leaves2(139.81, 83.63));
 		add(entities.leaves3(141.75, 85.67));
 		add(entities.leaves1(141.19, 84.75));
 		add(entities.leaves1(133.78, 67.58));
-		add(entities.leaves2(134.66, 67.67));
-		add(entities.leaves3(136.22, 66.25));
-		add(entities.leaves1(135.81, 67.83));
 		add(entities.leaves1(142.66, 86));
-		add(entities.leaves1(157.56, 77.25));
-		add(entities.leaves2(158.03, 85.54));
 		add(entities.leaves2(131.22, 95.79));
 		add(entities.leaves1(125.72, 99.46));
 		add(entities.leaves1(120.21875, 111.5));
 		add(entities.leaves1(156.53125, 119));
-		add(entities.leaves2(152.72, 99.21));
-		add(entities.leaves2(147.91, 95.67));
 		add(entities.leaves2(132.94, 107));
-		add(entities.leaves3(131.41, 149.21));
-		add(entities.leaves2(131.09, 148.13));
-		add(entities.leaves1(131.72, 147.54));
-		add(entities.leaves4(134.91, 148.83));
 		add(entities.leaves4(137.22, 137.63));
 		add(entities.leaves4(110.41, 130.33));
 		add(entities.leaves4(118.78, 138.54));
@@ -754,9 +573,79 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves5(84.71875, 127.25));
 		add(entities.leaves1(82.5, 111.25));
 		add(entities.leaves5(41.75, 82.58));
-	//	add(entities.leaves2(38.91, 80.96));
-	//	add(entities.leaves1(40.78, 84.29));
-	//	add(entities.leaves3(40.75, 81.38));
+		add(entities.leaves1(52.281, 45.250));
+		add(entities.leaves1(55.031, 19.875));
+		add(entities.leaves1(14.594, 34.958));
+		add(entities.leaves1(4.594, 20.000));
+		add(entities.leaves5(103.938, 17.042));
+		add(entities.leaves5(100.813, 24.583));
+		add(entities.leaves3(108.594, 10.333));
+		add(entities.leaves1(111.406, 2.625));
+		add(entities.leaves3(109.406, 4.000));
+		add(entities.leaves2(111.406, 17.500));
+		add(entities.leaves3(99.344, 17.333));
+		add(entities.leaves5(68.844, 22.208));
+		add(entities.leaves5(63.781, 22.167));
+		add(entities.leaves5(61.375, 28.208));
+		add(entities.leaves5(56.313, 12.208));
+		add(entities.leaves5(56.969, 4.917));
+		add(entities.leaves5(69.313, 5.208));
+		add(entities.leaves5(71.750, 2.000));
+		add(entities.leaves5(79.750, 3.000));
+		add(entities.leaves5(74.625, 14.250));
+		add(entities.leaves4(67.906, 3.542));
+		add(entities.leaves4(66.906, 18.667));
+		add(entities.leaves4(63.688, 28.042));
+		add(entities.leaves4(79.750, 13.500));
+		add(entities.leaves2(82.406, 21.583));
+		add(entities.leaves1(84.969, 22.333));
+		add(entities.leaves3(69.719, 20.250));
+		add(entities.leaves3(63.125, 19.125));
+		add(entities.leaves1(57.719, 33.292));
+		add(entities.leaves1(54.094, 22.542));
+		add(entities.leaves1(58.781, 8.333));
+		add(entities.leaves1(54.750, 6.583));
+		add(entities.leaves1(67.500, 7.208));
+		add(entities.leaves1(73.156, 10.083));
+		add(entities.leaves1(78.844, 11.500));
+		add(entities.leaves1(107.625, 20.458));
+		add(entities.leaves2(98.938, 21.542));
+		add(entities.leaves3(88.156, 33.208));
+		add(entities.leaves2(89.563, 36.667));
+		add(entities.leaves1(91.094, 37.417));
+		add(entities.leaves2(79.875, 34.958));
+		add(entities.leaves4(79.500, 30.125));
+		add(entities.leaves1(78.813, 29.125));
+		add(entities.leaves3(69.438, 29.792));
+		add(entities.leaves1(39.406, 34.500));
+		add(entities.leaves1(14.375, 41.083));
+		add(entities.leaves1(37.500, 13.500));
+		add(entities.leaves3(48.906, 14.125));
+		add(entities.leaves3(30.469, 62.125));
+		add(entities.leaves1(109.031, 148.292));
+		add(entities.leaves2(110.500, 152.542));
+		add(entities.leaves2(94.656, 142.667));
+		add(entities.leaves1(90.469, 152.333));
+		add(entities.leaves4(67.375, 148.000));
+		add(entities.leaves2(75.938, 149.042));
+		add(entities.leaves4(58.438, 156.833));
+		add(entities.leaves1(49.094, 136.667));
+		add(entities.leaves3(39.719, 147.292));
+		add(entities.leaves3(45.813, 113.083));
+		add(entities.leaves1(41.938, 118.000));
+		add(entities.leaves1(36.906, 103.167));
+		add(entities.leaves2(2.688, 130.208));
+		add(entities.leaves2(16.656, 14.000));
+		add(entities.leaves1(24.281, 13.833));
+		add(entities.leaves1(7.156, 13.958));
+		add(entities.leaves1(66.406, 22.750));
+		add(entities.leaves1(60.469, 6.667));
+		add(entities.leaves3(63.219, 2.458));
+		add(entities.leaves3(101.688, 8.042));
+		add(entities.leaves1(97.250, 8.708));
+		add(entities.leaves4(83.906, 3.500));
+		add(entities.leaves1(82.625, 5.417));
+		add(entities.leaves2(138.188, 3.750));
 	}
 
 	if (isWinter) {
@@ -1577,14 +1466,17 @@ export function createMainMap(world: World): ServerMap {
 	function cliffWall1(x: number, y: number) {
 		add(entities.cliffWall1(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);
 	}
 	function cliffWall2(x: number, y: number) {
 		add(entities.cliffWall2(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);
 	}
 	function cliffWall3(x: number, y: number) {
 		add(entities.cliffWall3(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);;
 	}
 	function cliffWall(x: number, y: number, h: number) {
 		cliffWall1(x, y);
@@ -1596,11 +1488,13 @@ export function createMainMap(world: World): ServerMap {
 	function cliffVerLeft(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer1(x, y + i));
+			lockTiles(map, x - 1, y - 1, 1, 3 + i);
 			}
 	}
 	function cliffVerRight(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer2(x, y + i));
+			lockTiles(map, x, y - 1, 1, 3 + i);
 		}
 	}
 	function cliffSideLeft(x: number, y: number, h: number, flat?: boolean) {
@@ -1624,13 +1518,20 @@ export function createMainMap(world: World): ServerMap {
 	function cliffWallDiagL(x: number, y: number) {
 		add(entities.cliffWallDiag1(x, y));
 		cliffDecalsL(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 6);	lockTiles(map, x, y - 1, 1, 6);
 	}
 	function cliffWallDiagR(x: number, y: number) {
 		add(entities.cliffWallDiag2(x, y));
 		cliffDecalsR(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 6);
 	}
 
 	//aa
+	cliffVerLeft(74, 47, 2);
+	cliffVerRight(78, 47, 2);
+
+
+
 	cliffWallDiagR(111, 26);
 	cliffWallDiagR(114, 4);
 	cliffWallDiagR(111, 5);
@@ -1713,10 +1614,13 @@ export function createMainMap(world: World): ServerMap {
 	cliffWall(36, 36, 4);
 
 	add(entities.cliffDiag2(55, 2));
+	lockTile(map, 54, 3);
 	add(entities.cliffDiag2(113, 16));
+	lockTile(map, 112, 17);
 	add(entities.cliffDiag2(114, 19));
+	lockTile(map, 113, 20);
 	add(entities.cliffDiag2(111, 15));
-
+	lockTiles(map, 110, 15, 3, 2);
 	add(entities.cliffHor(112, 16));
 
 	cliffSideLeft(46, 33, 5);
@@ -2386,7 +2290,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush1(123.41, 138.33));
 	add(entities.largeLeafedBush2(119.81, 136.96));
 	add(entities.largeLeafedBush1(122.38, 120.63));
-	add(entities.largeLeafedBush2(111.19, 126.54));
 	add(entities.largeLeafedBush1(113.66, 130.13));
 	add(entities.largeLeafedBush2(112, 118.17));
 	add(entities.largeLeafedBush1(107.94, 113.83));
@@ -2455,7 +2358,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(125.56, 146.2));
 	add(entities.largeLeafedBush4(123.97, 139.04));
 	add(entities.largeLeafedBush3(120.59, 137.38));
-	add(entities.largeLeafedBush4(118.44, 153.63));
+	add(entities.largeLeafedBush4(118.65625, 153.459));
 	add(entities.largeLeafedBush3(111.16, 152.63));
 	add(entities.largeLeafedBush3(131.75, 149.25));
 	add(entities.largeLeafedBush3(144.16, 144.96));
@@ -2484,7 +2387,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(152.19, 90.08));
 	add(entities.largeLeafedBush3(151.38, 82.42));
 	add(entities.largeLeafedBush4(157.28, 67.79));
-	add(entities.largeLeafedBush3(157.97, 57.04));
+	add(entities.largeLeafedBush3(157.97, 57.375));
 	add(entities.largeLeafedBush4(125.06, 27.17));
 	add(entities.largeLeafedBush3(125.66, 38.25));
 	add(entities.largeLeafedBush4(119.09, 48.54));
@@ -4852,7 +4755,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(92.906, 114.625));
 
 	caveElevator(73.53125, 27.125, false, world, add);
-	lockTiles(map, 0, 0, 5, 5);
+	lockTiles(map, 72, 28, 6, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
 
 	add(entities.spritebotDead1(133.625, 65.5));
@@ -5335,7 +5238,7 @@ export function createMainMap(world: World): ServerMap {
 			point(61, 104),
 			point(15, 107),
 			point(20, 139),
-			point(45, 108.5),
+			point(50, 87),
 			point(92, 135),
 			point(147.4375, 86),
 			point(137.03125, 41),
