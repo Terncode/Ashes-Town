@@ -1466,14 +1466,17 @@ export function createMainMap(world: World): ServerMap {
 	function cliffWall1(x: number, y: number) {
 		add(entities.cliffWall1(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);
 	}
 	function cliffWall2(x: number, y: number) {
 		add(entities.cliffWall2(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);
 	}
 	function cliffWall3(x: number, y: number) {
 		add(entities.cliffWall3(x, y));
 		cliffDecals(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 5);;
 	}
 	function cliffWall(x: number, y: number, h: number) {
 		cliffWall1(x, y);
@@ -1485,11 +1488,13 @@ export function createMainMap(world: World): ServerMap {
 	function cliffVerLeft(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer1(x, y + i));
+			lockTiles(map, x - 1, y - 1, 1, 3 + i);
 			}
 	}
 	function cliffVerRight(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer2(x, y + i));
+			lockTiles(map, x, y - 1, 1, 3 + i);
 		}
 	}
 	function cliffSideLeft(x: number, y: number, h: number, flat?: boolean) {
@@ -1513,13 +1518,20 @@ export function createMainMap(world: World): ServerMap {
 	function cliffWallDiagL(x: number, y: number) {
 		add(entities.cliffWallDiag1(x, y));
 		cliffDecalsL(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 6);	lockTiles(map, x, y - 1, 1, 6);
 	}
 	function cliffWallDiagR(x: number, y: number) {
 		add(entities.cliffWallDiag2(x, y));
 		cliffDecalsR(x, y);
+		lockTiles(map, x - 1, y - 1, 2, 6);
 	}
 
 	//aa
+	cliffVerLeft(74, 47, 2);
+	cliffVerRight(78, 47, 2);
+
+
+
 	cliffWallDiagR(111, 26);
 	cliffWallDiagR(114, 4);
 	cliffWallDiagR(111, 5);
@@ -1602,10 +1614,13 @@ export function createMainMap(world: World): ServerMap {
 	cliffWall(36, 36, 4);
 
 	add(entities.cliffDiag2(55, 2));
+	lockTile(map, 54, 3);
 	add(entities.cliffDiag2(113, 16));
+	lockTile(map, 112, 17);
 	add(entities.cliffDiag2(114, 19));
+	lockTile(map, 113, 20);
 	add(entities.cliffDiag2(111, 15));
-
+	lockTiles(map, 110, 15, 3, 2);
 	add(entities.cliffHor(112, 16));
 
 	cliffSideLeft(46, 33, 5);
@@ -4740,7 +4755,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(92.906, 114.625));
 
 	caveElevator(73.53125, 27.125, false, world, add);
-	lockTiles(map, 0, 0, 5, 5);
+	lockTiles(map, 72, 28, 6, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
 
 	add(entities.spritebotDead1(133.625, 65.5));
