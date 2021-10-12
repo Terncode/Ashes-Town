@@ -575,14 +575,14 @@ export class PonyTownGame implements Game {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = !this.hideText;
 					this.hidePublicChat = false;
-					this.showSystemMessage((this.settings.account.ignoreAllChats ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lAllChat));
+					this.showSystemMessage((this.settings.account.ignoreAllChats ? definedLocalization.get(lang.lDisabled4) : definedLocalization.get(lang.lEnabled4)) + definedLocalization.get(lang.lAllChat));
 				}
 			});
 			this.input.onPressed(Key.F3, () => {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = false;
 					this.hidePublicChat = !this.hidePublicChat;
-					this.showSystemMessage((this.settings.account.ignorePublicChat ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lPublicChat));
+					this.showSystemMessage((this.settings.account.ignorePublicChat ? definedLocalization.get(lang.lDisabled4) : definedLocalization.get(lang.lEnabled4)) + definedLocalization.get(lang.lPublicChat));
 				}
 			});
 
@@ -596,7 +596,7 @@ export class PonyTownGame implements Game {
 				this.enableDisableUI();
 			});
 
-					this.showSystemMessage((this.settings.browser.disableTapToLook ? definedLocalization.get(lang.lEnabled3) : definedLocalization.get(lang.lDisabled3)) + definedLocalization.get(lang.lDoubleLook));
+					this.showSystemMessage((this.settings.browser.disableTapToLook ? definedLocalization.get(lang.lDisabled3) : definedLocalization.get(lang.lEnabled3)) + definedLocalization.get(lang.lDoubleLook));
 				}
 			});
 			this.input.onPressed(Key.F10, () => {
