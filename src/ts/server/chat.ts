@@ -63,23 +63,24 @@ export function filterUrls(message: string): string {
 
 // non-party messages
 function getMessageType(client: IClient, type: ChatType) {
+	const supporterLevel = client.supporterData?.actualLevel || 0;
 	switch (type) {
 		case ChatType.Say:
 		case ChatType.Party:
 			return MessageType.Chat;
 		case ChatType.Supporter:
-			switch (client.supporterLevel) {
-				case 2: return MessageType.Supporter1;
-				case 3: return MessageType.Supporter2;
-				case 4: return MessageType.Supporter3;
+			switch (supporterLevel) {
+				case 1: return MessageType.Supporter1;
+				case 2: return MessageType.Supporter2;
+				case 3: return MessageType.Supporter3;
 				default: return MessageType.Chat;
 			}
 		case ChatType.Supporter1:
-			return client.supporterLevel >= 2 ? MessageType.Supporter1 : MessageType.Chat;
+			return supporterLevel >= 1 ? MessageType.Supporter1 : MessageType.Chat;
 		case ChatType.Supporter2:
-			return client.supporterLevel >= 3 ? MessageType.Supporter2 : MessageType.Chat;
+			return supporterLevel >= 2 ? MessageType.Supporter2 : MessageType.Chat;
 		case ChatType.Supporter3:
-			return client.supporterLevel >= 4 ? MessageType.Supporter3 : MessageType.Chat;
+			return supporterLevel >= 3 ? MessageType.Supporter3 : MessageType.Chat;
 		case ChatType.Think:
 		case ChatType.PartyThink:
 			return MessageType.Thinking;
@@ -101,18 +102,18 @@ function getMessageType(client: IClient, type: ChatType) {
 			return MessageType.StartTypingThink;
 		case ChatType.StartTypingSupporter:
 			case ChatType.Supporter:
-				switch (client.supporterLevel) {
+				switch (supporterLevel) {
 					case 1: return MessageType.StartTypingSupporter1;
 					case 2: return MessageType.StartTypingSupporter2;
 					case 3: return MessageType.StartTypingSupporter3;
 					default: return MessageType.StartTyping;
 				}
 		case ChatType.StartTypingSupporter1:
-			return client.supporterLevel >= 1 ? MessageType.StartTypingSupporter1 : MessageType.StartTyping;
+			return supporterLevel >= 1 ? MessageType.StartTypingSupporter1 : MessageType.StartTyping;
 		case ChatType.StartTypingSupporter2:
-			return client.supporterLevel >= 2 ? MessageType.StartTypingSupporter2 : MessageType.StartTyping;
+			return supporterLevel >= 2 ? MessageType.StartTypingSupporter2 : MessageType.StartTyping;
 		case ChatType.StartTypingSupporter3:
-			return client.supporterLevel >= 3 ? MessageType.StartTypingSupporter3 : MessageType.StartTyping;
+			return supporterLevel >= 3 ? MessageType.StartTypingSupporter3 : MessageType.StartTyping;
 		case ChatType.StartTypingWhisper:
 			return MessageType.StartTypingWhisper;
 		case ChatType.StopTyping:

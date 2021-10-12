@@ -159,9 +159,9 @@ export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: I
 
 export function getInventorySlotsCount(supporterLevel: number) {
 	switch (supporterLevel) {
-		case 2: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter1);
-		case 3: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter2);
-		case 4: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
+		case 1: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter1);
+		case 2: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter2);
+		case 3: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
 		default:
 			break;
 	}

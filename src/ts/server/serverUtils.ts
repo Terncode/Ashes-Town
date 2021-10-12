@@ -6,7 +6,7 @@ import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntitySta
 import { IAccount, ICharacter, IAuth } from './db';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
-import { supporterLevel, isPastSupporter } from '../common/adminUtils';
+import { supporterData, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
@@ -40,7 +40,7 @@ export function toAccountData(account: IAccount): AccountData {
 		birthdate: birthdate && formatISODate(birthdate) || '',
 		birthyear,
 		settings: cloneDeep(settings || {}),
-		supporter: supporterLevel(account) || undefined,
+		supporter: supporterData(account)?.actualLevel,
 		roles: (roles && roles.length) ? [...roles] : undefined,
 		flags: (hasFlag(flags, AccountFlags.DuplicatesNotification) ? AccountDataFlags.Duplicates : 0) |
 			(isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0),

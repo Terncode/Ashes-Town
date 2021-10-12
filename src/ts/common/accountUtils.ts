@@ -10,7 +10,7 @@ export interface AccountRoles {
 }
 
 export interface AccountSupporter extends AccountRoles {
-	supporter?: number | undefined;
+	supporter?: number;
 	supporterInvited?: boolean;
 	flags?: AccountDataFlags;
 }

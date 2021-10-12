@@ -10,6 +10,7 @@ import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from '../client/icons';
 import { element, textNode } from '../client/htmlUtils';
+import { SupporterData } from '../server/serverInterfaces';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -417,12 +418,19 @@ export function storedSupporterLevel(account: AccountBase<any>) {
 	return (account.supporterTier! & 0xf);
 }
 
-export function supporterLevel(account: AccountBase<any>) {
+export function supporterData(account: AccountBase<any>): SupporterData | undefined {
 	const flags = account.supporter!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
 	const levelSupporter = storedSupporterLevel(account);
 	const flagsSupporter = flags & 0xf;
-	return Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
+	const level = Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
+	if (level === 0) {
+		return undefined;
+	}
+	return {
+		level,
+		actualLevel: level - 1,
+	};
 }
 
 export function isPastSupporter(account: AccountBase<any>) {

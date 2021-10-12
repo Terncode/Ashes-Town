@@ -118,7 +118,7 @@ export function correctedClientInventory(client: IClient) {
 			}
 		}
 		client.inventory.save(inventory);
-		const len = getInventorySlotsCount(client.supporterLevel);
+		const len = getInventorySlotsCount(client.supporterData?.actualLevel || 0);
 		if (len > inventory.items.length) {
 			const pushCount = len - inventory.items.length;
 			for (let i = 0; i < pushCount; i++) {

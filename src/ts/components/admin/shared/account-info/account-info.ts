@@ -6,7 +6,7 @@ import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, SupporterFlags, supporterFlags, BannedMuted, DuplicatesInfo
 } from '../../../../common/adminInterfaces';
-import { supporterLevel, storedSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
+import { supporterData, storedSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
 import { AdminModel } from '../../../services/adminModel';
 import { AccountCounters } from '../../../../common/interfaces';
 import {
@@ -245,7 +245,7 @@ export class AccountInfo implements OnInit, OnChanges {
 		return !!(this.account.supporterTier || this.account.supporter || this.account.supporterDeclinedSince);
 	}
 	get supporterClass() {
-		return supporterLevel(this.account) ? 'badge-success' : 'badge-warning';
+		return supporterData(this.account) ? 'badge-success' : 'badge-warning';
 	}
 	get supporterTitle() {
 		const supporter = this.account.supporter!;
@@ -276,10 +276,10 @@ export class AccountInfo implements OnInit, OnChanges {
 		return hasFlag(this.account.supporter, SupporterFlags.PastSupporter);
 	}
 	get supporterLevel() {
-		return supporterLevel(this.account);
+		return supporterData(this.account);
 	}
 	get supporterLevelString() {
-		const level = supporterLevel(this.account);
+		const level = supporterData(this.account);
 		return level ? level : (isPastSupporter(this.account) ? 'P' : '');
 	}
 	// TODO: Figure out what SupporterMask does

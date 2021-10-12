@@ -1,7 +1,7 @@
 import {
 	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData
 } from '../../common/adminInterfaces';
-import { isBanned, supporterLevel } from '../../common/adminUtils';
+import { isBanned, supporterData } from '../../common/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
 import {
 	ICharacter, IAccount, FindAccountSafe, FindAuth, FindCharacterSafe, findAccountSafe, findCharacterSafe,
@@ -157,7 +157,7 @@ export const createJoin =
 				hasInvite(accountId),
 			]);
 
-			if (!meetsRequirement({ roles: account.roles, supporter: supporterLevel(account), supporterInvited }, server.require)) {
+			if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account)?.actualLevel, supporterInvited }, server.require)) {
 				throw new UserError('Server is restricted');
 			}
 

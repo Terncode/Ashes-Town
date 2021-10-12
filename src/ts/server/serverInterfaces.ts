@@ -6,7 +6,7 @@ import {
 	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
-import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
+import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, SupporterTierFlags, Suspicious } from '../common/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
@@ -209,7 +209,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mod: RoleState;
 	shadowed: boolean;
 	frozen: boolean;
-	supporterLevel: number;
+	supporterData?: SupporterData;
 	pony: ServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
@@ -299,6 +299,11 @@ export interface IClient extends ClientActions, ClientExtensions {
 	death?: {leaveReason: LeaveReason, reason: string, time: number };
 
 	mapUndo?: MapUndo;
+}
+
+export interface SupporterData {
+	level: SupporterTierFlags;
+	actualLevel: number;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;

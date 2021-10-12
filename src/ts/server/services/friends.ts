@@ -145,13 +145,15 @@ export class FriendsService {
 		saySystem(client, `Friend request sent to ${getEntityName(target.pony, client)}`);
 	}
 	private getFriendsListLimit(client: IClient) {
-		switch (client.supporterLevel) {
-			//case 1:
-			//	return FRIENDS_LIMIT.sup1;
-			case 3:
-				return FRIENDS_LIMIT.sup2;
-			case 4:
-				return FRIENDS_LIMIT.sup3;
+		if (client.supporterData) {
+			switch (client.supporterData.actualLevel) {
+				//case 1:
+				//	return FRIENDS_LIMIT.sup1;
+				case 3:
+					return FRIENDS_LIMIT.sup2;
+				case 4:
+					return FRIENDS_LIMIT.sup3;
+			}
 		}
 		return FRIENDS_LIMIT.default;
 	}

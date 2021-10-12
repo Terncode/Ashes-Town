@@ -3,7 +3,7 @@ import { createBinaryWriter, resetWriter } from 'ag-sockets';
 import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
-import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
+import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
 	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
@@ -123,7 +123,7 @@ export function createClient(
 	client.friends = new Set(friends);
 	client.friendsCRC = undefined;
 	client.accountSettings = { ...account.settings };
-	client.supporterLevel = supporterLevel(account);
+	client.supporterData = supporterData(account);
 	client.mod = getModState(account);
 	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
@@ -1734,7 +1734,7 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 }
 
 export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 	return [
 	`-------------------`,
 	`base: ${base}${!sup ? ' (*)' : ''}`,
@@ -1746,7 +1746,7 @@ export function generateLimitMessage(client: IClient, { base, supporter1, suppor
 
 
 export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 
 	const limits = getMapObjectLimit(map.id);
 	if (!limits) return undefined;
@@ -1764,7 +1764,7 @@ export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
 }
 
 export function mapEditableWallLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 
 	const limits = getMapWallLimit(map.id);
 	if (!limits) return undefined;
@@ -1883,7 +1883,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(inv);
 		},
-		size: () => getInventorySlotsCount(client.supporterLevel),
+		size: () => getInventorySlotsCount(client.supporterData?.actualLevel || 0),
 	};
 }
 

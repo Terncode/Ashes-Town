@@ -40,7 +40,7 @@ import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
-import { supporterLevel } from '../common/adminUtils';
+import { supporterData } from '../common/adminUtils';
 
 @Socket({
 	id: 'admin',
@@ -708,7 +708,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (!account) {
 			throw new Error(`Account does not exist!`);
 		}
-		const slots = getInventorySlotsCount(supporterLevel(account));
+		const slots = getInventorySlotsCount(supporterData(account)?.actualLevel || 0);
 
 		const item = getInventoryItemById(itemId);
 		if (!item) {

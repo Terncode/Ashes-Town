@@ -4,7 +4,7 @@ import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
 import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './db';
 import { isForbiddenName } from '../common/security';
-import { supporterLevel } from '../common/adminUtils';
+import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
 import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
@@ -136,7 +136,7 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	const originalName = replaceEmojis(character.name);
 	const allowedName = filterForbidden(originalName);
 	const options: PonyOptions = {};
-	const level = supporterLevel(account);
+	const level = supporterData(account);
 
 	if (character.tag && canUseTag(account, character.tag)) {
 		options.tag = character.tag;

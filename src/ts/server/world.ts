@@ -694,13 +694,15 @@ export class World {
 		return { totalUpdates, reusedUpdates };
 	}
 	private getClientAfkTimeout(client: IClient) {
-		switch (client.supporterLevel) {
-			case 2:
-				return AFK_TIMEOUT.Sup1;
-			case 3:
-				return AFK_TIMEOUT.Sup2;
-			case 4:
-				return AFK_TIMEOUT.Sup3;
+		if (client.supporterData) {
+			switch (client.supporterData.actualLevel) {
+				case 1:
+					return AFK_TIMEOUT.Sup1;
+				case 2:
+					return AFK_TIMEOUT.Sup2;
+				case 3:
+					return AFK_TIMEOUT.Sup3;
+			}
 		}
 		return AFK_TIMEOUT.default;
 	}
