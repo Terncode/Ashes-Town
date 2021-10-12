@@ -88,11 +88,10 @@ h1(focusTitle) {{getLang(lang.accSettings)}}
 
 				.form-group
 					p Your reward tier: #[b {{supporterTitle}}]
-					ng-template(*ngIf="supporterRewards &&  supporterRewards.length")
-						p Your rewards include:
-						ul
-							li(*ngFor="let r of supporterRewards")
-								| {{r}}
+					p Your rewards include:
+					ul
+						li(*ngFor="let r of supporterRewards")
+							| {{r}}
 
 				p(*ngIf="supporter > 0")
 					| Use <code>/ss hello</code> command to use supporter chat color.

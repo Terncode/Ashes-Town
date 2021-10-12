@@ -229,16 +229,19 @@ const SUPPORTER_REWARDS_COMMON = [
 	`In-game supporter tag`,
 	`Supporter chat color`,
 	`Access to pony exports`,
-	`Ability to change party island weather using /weather command`,
 ];
 
 const SUPPORTER_REWARDS_MORE = [
 	`Access to private Discord chats`,
 	`Early access to new and experimental features`,
+	`Ability to change party island weather using /weather command`
 ];
 
 export const SUPPORTER_REWARDS = [
-	[],
+	[
+		`${ADDITIONAL_CHARACTERS_SUPPORTER0} additional slots for saving ponies`,
+		'Access to pony exports'
+	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
