@@ -1,3 +1,12 @@
+#### v1.21.2 10-11-2021
+- Added dates to the changelog
+- Added changelog localization
+- Improved the main map
+- Improved some sprites
+- Slowed down walking speed a bit
+- Fixed some issues with trades
+- Fixed Patreon rewards not matching correct tier
+
 #### v1.21.1 09-20-2021
 - Added 1 new (diamond dog) tail
 - Improved walking animation
