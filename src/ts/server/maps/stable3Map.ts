@@ -231,19 +231,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallSingleNoCover(58.5, 19));
 	add(entities.stableWallSingleNoCover(59.5, 19));
 
-	//stuffs
-	add(entities.testGenerator(48.5, 21));
-	add(entities.testGenerator(48.5, 24.5));
-	add(entities.testGenerator(48.5, 28));
-
-	add(entities.testMainframe1(56.3125, 19.25));
-	add(entities.testMainframe2(57.0625, 19.25));
-	add(entities.testMainframe1(58.4375, 19.25));
-	add(entities.testMainframe1(59.1875, 19.25));
-	add(entities.terminalStableOnline(52.09375, 19));
-	add(entities.terminalStableOffline(53.09375, 19));
-	add(entities.terminalStableOffline(54.09375, 19));
-
 	//school
 	add(entities.kuler(16.4375, 25.875));
 	add(entities.testBoard(6.65625, 25));
@@ -353,6 +340,51 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.collider4x1(29.625, 20.875));
 	add(entities.collider4x1(26.375, 25.875));
 	add(entities.collider4x1(29.625, 25.875));
+	//power room
+	add(entities.stablePowerGenerator(47, 21));
+	add(entities.stablePowerGeneratorGlass(47.375, 21));
+	add(entities.stablePowerGeneratorGlass(48.0625, 21));
+	add(entities.stablePowerGeneratorGem(47.375, 21));
+	add(entities.stablePowerGeneratorGem(48.0625, 21));
+	add(entities.stablePowerGenerator(47, 24.75));
+	add(entities.stablePowerGeneratorGlass(47.375, 24.75));
+	add(entities.stablePowerGeneratorGlass(48.0625, 24.75));
+	add(entities.stablePowerGeneratorGem(47.375, 24.75));
+	add(entities.stablePowerGeneratorGem(48.0625, 24.75));
+	add(entities.stablePowerGenerator(47, 28.5));
+	add(entities.stablePowerGeneratorGlass(47.375, 28.5));
+	add(entities.stablePowerGeneratorGlass(48.0625, 28.5));
+	add(entities.stablePowerGeneratorGem(47.375, 28.5));
+	add(entities.stablePowerGeneratorGem(48.0625, 28.5));
+	add(entities.erTech1(50.5, 21));
+	add(entities.erTech6(50.5, 24.75));
+	add(entities.erTech2(50.5, 28.5));
+	add(entities.erTech4(58.87500, 22.292));
+	add(entities.erTech3(58.96875, 24.667));
+	
+	add(entities.testMainframe1(56.3125, 19.25));
+	add(entities.testMainframe2(57.0625, 19.25));
+	add(entities.testMainframe1(58.4375, 19.25));
+	add(entities.testMainframe1(59.1875, 19.25));
+	add(entities.terminalStableOnline(52.09375, 19));
+	add(entities.terminalStableOffline(53.09375, 19));
+	add(entities.terminalStableOffline(54.09375, 19));
+
+	add(entities.testMainframe1(59.500, 26.000));
+	add(entities.testMainframe1(58.750, 26.000));
+	add(entities.testMainframe1(58.000, 26.000));
+	add(entities.testMainframe1(57.156, 26.000));
+	add(entities.testMainframe1(56.375, 26.000));
+	add(entities.testMainframe1(56.344, 28.208));
+	add(entities.testMainframe1(57.094, 28.250));
+	add(entities.testMainframe1(57.875, 28.250));
+	add(entities.testMainframe1(58.656, 28.250));
+	add(entities.testMainframe1(59.469, 28.292));
+	add(entities.testMainframe1(56.344, 24.792));
+	add(entities.testMainframe1(57.094, 24.792));
+	add(entities.testMainframe1(57.844, 24.750));
+	add(entities.testMainframe1(58.625, 24.792));
+	add(entities.testMainframe1(59.469, 24.833));
 
 	add(entities.vending1(4.34375, 19.125));
 	add(entities.vendingEmpty1(3.78125, 19.125));
@@ -389,11 +421,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.cctv1(57.25, 33));
 	add(entities.cctv2(5.34375, 19));
 
-	add(entities.erTech1(50.5, 21));
-	add(entities.erTech6(50.5, 24.375));
-	add(entities.erTech4(58.87500, 22.292));
-	add(entities.erTech3(58.96875, 24.667));
-	add(entities.erTech2(50.5, 27.958));
 	add(entities.medkitWall1(51.46875, 19));
 	add(entities.medkitWall1(10.46875, 25));
 	add(entities.intercom(11.5, 25));

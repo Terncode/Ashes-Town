@@ -7758,6 +7758,12 @@ export const stableGymWatertile = doodad(n('stableGymWatertile'), sprites.stable
 export const stableGymWatertileBorder = doodad(n('stableGymWatertileBorder'), sprites.stableGym_watertileBorder, 1, -6, 0);
 export const stableGymDivingBoard = doodad(n('stableGymDivingBoard'), sprites.stableGym_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
+export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
+export const stablePowerGenerator = doodad(n('stablePowerGenerator'), sprites.stablePower_generator, 0, 78, 0, mixColliderRect(-12, -34, 108, 48));
+export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower_generatorGlass, 0, 9, 0, mixOrder(2));
+export const stablePowerGeneratorGem = registerMix(n('stablePowerGeneratorGem'), mixAnimation(sprites.stablePower_gem, 2, -3, 9), mixOrder(1), mixLight(0xff000080, -7, 0, 100, 100));
+
+
 export const testSit = doodad(n('testSit'), sprites.testing6_sit, 11, 2, 0);
 export const testGenerator = doodad(n('testGenerator'), sprites.testing6_generator, 48, 80, 0);
 export const testMainframe1 = doodad(n('testMainframe1'), sprites.testing6_mainframe1, 22, 60, 0);
