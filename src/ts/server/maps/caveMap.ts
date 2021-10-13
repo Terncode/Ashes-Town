@@ -60,7 +60,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 				lying = false;
 				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
 				turnDelay = 2;
-				lieDelay = random(600, 900, true);
+				lieDelay = random(900, 1500, true);
 				shouldTurn = random(0, 1, true);
 				lieDown = 5;
 			} else if (lieDown <= 0) {
@@ -76,19 +76,22 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 			}
 		};
 	};
-
+	if(!isHalloween) {
+		add(entities.deadPony(14.0625, 6.625));
+		}
 	if (isHalloween) {
 		add(entities.deadPony(13.6875, 3.33333333333333));
 		add(entities.bloodwall4(11.75, 3.29166666666667));
 		add(entities.bloodfloor2(11.5, 3.16666666666667));
 		add(entities.bloodfloor3(12.53125, 3.25));
+		add(entities.jackoSaloon1(20.21875, 13.25));
 
-		addanimatedskeleton(20.438, 10.417);
+		addanimatedskeleton(14.0625, 6.625);
 		add(entities.skeleton1Right(18.125, 11.583));
-		add(entities.skull3(21.500, 14.750));
+		add(entities.skull3(22.25, 15.09));
 		add(entities.skull4(22.188, 10.542));
 		add(entities.skull1left(17.688, 15.125));
-		add(entities.bloodfloor2(17.938, 14.000));
+		add(entities.bloodfloor2(17.938, 14));
 		add(entities.bloodfloor2(20.406, 11.958));
 		add(entities.bloodfloor3(17.813, 11.458));
 		add(entities.bloodwall1(18.750, 10.34));
@@ -1096,8 +1099,8 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.sandPileSmall(35.72, 42.46));
 	add(entities.sandPileTiny(32.53, 42.42));
 	add(entities.sandPileTinier(36.47, 42.71));
-	add(entities.sandPileBig(50.00, 34.96));
-	add(entities.sandPileMedium(49.16, 36.00));
+	add(entities.sandPileBig(50, 34.96));
+	add(entities.sandPileMedium(49.16, 36));
 	add(entities.sandPileSmall(44.13, 34.42));
 	add(entities.sandPileMedium(17.88, 40.58));
 	add(entities.sandPileSmall(18.69, 41.29));
@@ -1109,7 +1112,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.sandPileTiny(5.03, 47.25));
 	add(entities.skull1left(5.13, 46.46));
 	add(entities.skull2(7.31, 47.33));
-	add(entities.rock3Cave(5.00, 47.13));
+	add(entities.rock3Cave(5, 47.13));
 	add(entities.rock3Cave(5.72, 46.54));
 	add(entities.rock4Cave(16.5625, 47.875));
 	add(entities.rock3Cave(17.25, 48.25));
@@ -1220,7 +1223,7 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.collider4x1nofly(aaaaaaaa));
 
 
-	add(entities.waterCrystal3(31.00, 7.29));
+	add(entities.waterCrystal3(31, 7.29));
 	add(entities.waterCrystal3(46.72, 11.67));
 
 	add(entities.stalactite3(7, 9));
@@ -1252,7 +1255,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite2(26.31, 18.21));
 	add(entities.stalactite3(28.22, 4.33));
 	add(entities.stalactite3(37.69, 7.29));
-	add(entities.stalactite2(39.44, 10.00));
+	add(entities.stalactite2(39.44, 10));
 	add(entities.stalactite2(28.75, 4.13));
 	add(entities.stalactite1(27.47, 10.88));
 	add(entities.stalactite1(37.28, 7.04));
@@ -1263,7 +1266,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(44.09, 9.46));
 	add(entities.stalactite2(43.16, 15.04));
 	add(entities.stalactite2(49.44, 9.21));
-	add(entities.stalactite2(46.00, 8.42));
+	add(entities.stalactite2(46, 8.42));
 	add(entities.stalactite2(51.47, 14.17));
 	add(entities.stalactite1(51.06, 14.29));
 	add(entities.stalactite1(42.59, 15.13));
@@ -1462,7 +1465,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.cavemushrooms2(38.84375, 39.375));
 	add(entities.lanternOn(49.5, 37.625));
 
-	add(entities.deadPony (14.0625, 6.625));
 	add(entities.skull1 (44.6875, 41.125));
 	add(entities.skeleton2 (49.5, 41.75));
 	add(entities.skeleton1 (46.75, 8.625));
@@ -1591,7 +1593,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.chemlightGreen(35.750, 23));
 	add(entities.chemlightGreen(29.563, 28.292));
-	add(entities.chemlightGreen(20.250, 21.958));
+	add(entities.chemlightGreen(20.25, 21.958));
 
 	add(entities.deadChar2(49.25, 30.5));
 	add(entities.shells7(48.125, 32));

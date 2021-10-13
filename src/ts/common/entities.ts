@@ -200,9 +200,9 @@ function doodadMirror(
 	return createMirror(entity, mirrored);
 }
 
-function doodadSet(name: string, sprite: PaletteRenderable, ox: number, oy: number, ...other: MixinEntity[]) {
-	return times(sprite.palettes!.length, i => registerMix(`${name}-${i}`, mixDraw(sprite, ox, oy, i), ...other));
-}
+//function doodadSet(name: string, sprite: PaletteRenderable, ox: number, oy: number, ...other: MixinEntity[]) {
+//	return times(sprite.palettes!.length, i => registerMix(`${name}-${i}`, mixDraw(sprite, ox, oy, i), ...other));
+//}
 
 // placeholder entity
 
@@ -2447,27 +2447,9 @@ export const leaves3 = decal(n('leaves-3'), sprites.leaves_3);
 export const leaves4 = decal(n('leaves-4'), sprites.leaves_4);
 export const leaves5 = decal(n('leaves-5'), sprites.leaves_5);
 
-const smallLeafPileCollider = mixColliderRect(-12, -7, 25, 12);
-const mediumLeafPileCollider = mixColliderRect(-16, -8, 34, 15);
-const bigLeafPileCollider = mixColliderRect(-30, -13, 60, 24);
-
-export const [leafpileSmallYellow, leafpileSmallOrange, leafpileSmallRed]
-	= doodadSet(n('leafpile-small'), sprites.leafpile_small, 18, 16, smallLeafPileCollider);
-
-export const [leafpileStickYellow, leafpileStickOrange, leafpileStickRed]
-	= doodadSet(n('leafpile-stick'), sprites.leafpile_stick, 18, 16, smallLeafPileCollider);
-
-export const [leafpileMediumYellow, leafpileMediumOrange, leafpileMediumRed]
-	= doodadSet(n('leafpile-medium'), sprites.leafpile_medium, 35, 23, mediumLeafPileCollider);
-
-export const [leafpileMediumAltYellow, leafpileMediumAltOrange, leafpileMediumAltRed]
-	= doodadSet(n('leafpile-mediumalt'), sprites.leafpile_mediumalt, 35, 23, mediumLeafPileCollider);
-
-export const [leafpileBigYellow, leafpileBigOrange, leafpileBigRed]
-	= doodadSet(n('leafpile-big'), sprites.leafpile_big, 43, 34, bigLeafPileCollider);
-
-export const [leafpileBigstickYellow, leafpileBigstickOrange, leafpileBigstickRed]
-	= doodadSet(n('leafpile-bigstick'), sprites.leafpile_bigstick, 43, 34, bigLeafPileCollider);
+//const smallLeafPileCollider = mixColliderRect(-12, -7, 25, 12);
+//export const [leafpileSmallYellow, leafpileSmallOrange, leafpileSmallRed]
+//	= doodadSet(n('leafpile-small'), sprites.leafpile_small, 18, 16, smallLeafPileCollider);
 
 // gifts
 
@@ -2975,9 +2957,6 @@ export const npcOvermareTable = doodad(n('overmareTable'), sprites.npc_overmareT
 export const npcOvermareChair = doodad(n('npcOvermareChair'), sprites.npc_overmareChair, 14, 27, 0, mixOrder(-1));
 export const overmareWorkplaceStatuette = registerMix(n('overmareWorkplaceStatuette'), mixInteract(-5, 0, 10, 15, 2));
 
-export const npcOvermareHalloweenHat = doodad(n('npcOvermareHalloweenHat'), sprites.halloween4_overmarespookhat, 9, 47, 0, mixFlags(EntityFlags.StaticY));
-export const npcOvermareChristmasHat = doodad(n('npcOvermareChristmasHat'), sprites.christmas_overmarechristmashat, 9, 47, 0, mixFlags(EntityFlags.StaticY));
-
 export const enum TraderAnimation {
 	Stand = 0,
 	Blink = 1,
@@ -3038,18 +3017,7 @@ export const enum caveeyesAnimation {
 	Jump = 1,
 }
 
-const caveeyesOpen = [0, 1, 2, 3];
-const caveeyesJump = [3, 4, 5, 6, 7, 8, 0];
-
-export const halo_eyes = registerMix(n('halo-eyes'),
-	mixAnimation(sprites.halo_eyes, 13, 22, 5, {
-		repeat: false,
-		animations: [ caveeyesOpen, caveeyesJump ]
-	}
-	));
-
 //animated skeleton
-
 export const enum animatedskeletonAnimation {
 	Lie = 0,
 	Wake = 1,
@@ -3232,13 +3200,18 @@ export const dogDarkXmas = registerMix(n('dogDarkXmas'), mixOrder(-1),
 // eyes
 
 export const eyes = registerMix(n('eyes'),
-	mixAnimation(sprites.halo_eyes2, 24, 16, 350, {
+	mixAnimation(sprites.halo_eyes2, 24, 16, 175, {
 		repeat: false,
 		animations: [[0], [1]],
 		lightSprite: sprites.halo_eyes_light,
 	}),
 	mixOrder(1));
-
+	export const eyesTest = registerMix(n('eyesTest'),
+	mixAnimation(sprites.halo_eyes2, 1, 16, 175, {
+		repeat: true,
+		lightSprite: sprites.halo_eyes_light,
+	}),
+	mixOrder(1));
 // ghosts
 
 const ghostSprite: AnimatedRenderable = {
@@ -7252,6 +7225,8 @@ export const halloweenGhoul = registerMix(n('halloweenGhoul'), mixAnimation(spri
 export const halloweenGhoulFlipped = registerMix(n('halloweenGhoulFlipped'), mixAnimation(sprites.halloween_ghoulFlipped, 6, 18, 57, {lightSprite: sprites.ghoulFlipped_light}), mixLight(0xff62e0ff, -9, 35, 76, 75), mixOrder(1));
 export const halloweenWindow = registerMix(n('halloweenWindow'), mixAnimation(sprites.halloween_windowspook, 12, 7, 46, { repeat: false, lightSprite: sprites.windowspook_light }), mixOrder(3));
 export const halloweenWindow2 = registerMix(n('halloweenWindow2'), mixAnimation(sprites.halloween_windowspook, 12, 7, 50, { repeat: false, lightSprite: sprites.windowspook_light }), mixOrder(3));
+export const halloweenNoteAccident = doodad(n('halloweenNoteAccident'), sprites.halloween5_note, 5, 30, 0, mixInteract(-8, -31, 16, 18, 1), mixOrder(2));
+export const deathgripGhost = registerMix(n('deathgripGhost'), mixAnimation(sprites.deathgripGhost, 10, 18, 48, { repeat: false, lightSprite: sprites.light_deathgripGhost }), mixOrder(1));
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
