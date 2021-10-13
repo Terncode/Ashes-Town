@@ -68,10 +68,10 @@ function meetsSupporterRequirement(account: AccountSupporter, require: string): 
 
 export function getCharacterLimit(account: AccountSupporter) {
 	switch (account.supporter || 0) {
-		case 1: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER0;
-		case 2: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER1;
-		case 3: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER2;
-		case 4: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER3;
+		case 0: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER0;
+		case 1: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER1;
+		case 2: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER2;
+		case 3: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER3;
 		default:
 			if (hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 				return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_PAST_SUPPORTER;
