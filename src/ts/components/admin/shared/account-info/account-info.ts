@@ -276,10 +276,10 @@ export class AccountInfo implements OnInit, OnChanges {
 		return hasFlag(this.account.supporter, SupporterFlags.PastSupporter);
 	}
 	get supporterLevel() {
-		return supporterData(this.account);
+		return supporterData(this.account)?.actualLevel || 0;
 	}
 	get supporterLevelString() {
-		const level = supporterData(this.account);
+		const level = supporterData(this.account)?.actualLevel || 0;
 		return level ? level : (isPastSupporter(this.account) ? 'P' : '');
 	}
 	// TODO: Figure out what SupporterMask does
