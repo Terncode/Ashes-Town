@@ -136,7 +136,7 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	const originalName = replaceEmojis(character.name);
 	const allowedName = filterForbidden(originalName);
 	const options: PonyOptions = {};
-	const level = supporterData(account);
+	const level = supporterData(account)?.actualLevel;
 
 	if (character.tag && canUseTag(account, character.tag)) {
 		options.tag = character.tag;
