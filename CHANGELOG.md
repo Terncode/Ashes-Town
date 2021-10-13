@@ -1,3 +1,11 @@
+#### v1.21.3 10-13-2021
+- Season changed to Autumn!
+- Fixed more Patreon reward issues
+- Fixed supporter rewards list on the account page
+- Fixed disable/enable popup messages being reversed in some cases
+- Fixed various map errors
+- Fixed eyes opening wide when nodding
+
 #### v1.21.2 10-11-2021
 - Added dates to the changelog
 - Added changelog localization

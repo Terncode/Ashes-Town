@@ -50,11 +50,12 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 		add(entities.bloodwall2(29.3, 35.05));
-		add(entities.bloodfloor2(38.75, 38));
+		add(entities.bloodfloor2(24.9375, 42.55));
+		add(entities.bloodchipper(24.65625, 42.25));
 		add(entities.bloodfloor3(29.4375, 28.2083));
-
+		add(entities.jackoStable2(32.6875, 29.875));
 		add(entities.jackoOn(25.3125, 34.042));
-		add(entities.jackoStable1(30.15625, 28.67));
+		add(createSignWithText(26.59375, 43, 'Note', `Days since last accident: 0. (TOLD YOU NOT TO PLAY WITH THE HECKIN DOORS)`, entities.halloweenNoteAccident));
 	}
 
 		const addOvermare = (x: number, y: number) => {
@@ -63,10 +64,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			entity.state = setPonyState(entity.state, EntityState.PonySitting);
 			setEntityName(entity, 'Overmare');
 			if (isChristmas || isNewYears) {
-				add(entities.npcOvermareChristmasHat(x, y));
 				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7Ozs0TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiisClsa3+AVFjuCEFg+EY/MEpzoCVa0BKtaABKg');
 			} else if (isHalloween) {
-				add(entities.npcOvermareHalloweenHat(x, y));
 				entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
 			} else {
 				entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==');
@@ -80,8 +79,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addOvermare(33.5625, 29.67);
 		add(entities.npcOvermareTable(33.5625, 29.75));
 		add(entities.npcOvermareChair(33.21875, 29.34));
-		add(createSignWithText(32.6875, 28.92, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
-
+	if (!isHalloween) {
+		add(createSignWithText(32.6875, 28.92, 'Note', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
+	}
 	if (isChristmas || isNewYears) {
 		//const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
 		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
@@ -347,13 +347,13 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopLeft(15, 36));
 	add(entities.stableWallTopLeft(17, 34));
 	add(entities.stableWallTopLeft(29, 28));
-	add(entities.stableWallTop(39.500, 31));
+	add(entities.stableWallTop(39.5, 31));
 	add(entities.stableWallTop(30, 43));
 	add(entities.stableWallTopShort(16, 36));
 	add(entities.stableWallSideShort(17, 34));
 	add(entities.stableWallSide(41, 47));
 	add(entities.stableWallTopShortRight(32.125, 45));
-	add(entities.stableWallTopShortLeft(40.500, 45));
+	add(entities.stableWallTopShortLeft(40.5, 45));
 	add(entities.stableWallSideBehind(38, 31));
 	add(entities.stableWallSideBehind(17, 36));
 	add(entities.stableWall(22.5, 43));

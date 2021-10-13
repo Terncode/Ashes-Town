@@ -29,7 +29,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isAutumn = season === Season.Autumn;
 	//const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
-	//const isHalloween = holiday === Holiday.Halloween;
+	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
 	//const isEaster = holiday === Holiday.Easter;
@@ -39,18 +39,61 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return world.addEntity(entity, map);
 	}
 
+	const createEyes = (x: number, y: number) => {
+		const entity = add(entities.eyes(x, y));
+		let delay = 5;
+		let open = true;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				if (open) {
+					setEntityAnimation(entity, 0);
+					delay = 0.2;
+					open = false;
+				} else {
+					setEntityAnimation(entity, 1);
+					delay = random(5, 10, true);
+					open = true;
+				}
+			}
+		};
+	};
+	if (isHalloween) {
+		createEyes(42.469, 20.792);
+		createEyes(40.719, 19.5);
+		createEyes(41.219, 18);
+		createEyes(40.25, 21.125);
+		createEyes(26.406, 37.792);
+		createEyes(23.906, 37.917);
+		createEyes(24.469, 36.083);
+		createEyes(33.563, 48.292);
+		createEyes(35.844, 49.333);
+		createEyes(34.094, 50.458);
+		createEyes(7.906, 32.792);
+		createEyes(9.969, 33.417);
+		createEyes(9.375, 31.375);
+		createEyes(16.813, 18.542);
+		createEyes(14.781, 19.333);
+		createEyes(15.469, 17.417);
+		createEyes(16.5, 20.083);
+		add(entities.jackoMain1(40.531, 26.125));
+		add(entities.jackoSaloon1(17.219, 46.5));
+		add(entities.jackoSaloon2(29.906, 20));
+	}
 
 	if (isChristmas || isNewYears) {
 		add(entities.pinexmas(27.09375, 26.875));
 		add(entities.pinexmasstump(27.1875, 25.625));
-		add(entities.xmasLight(25.031, 25.500));
+		add(entities.xmasLight(25.031, 25.5));
 		add(entities.xmasLight(26.813, 22.458));
 		add(entities.xmasLight(26.344, 24.167));
 		add(entities.xmasLight(26.844, 19.667));
 		add(entities.xmasLight(25.719, 23.333));
 		add(entities.xmasLight(27.656, 23.917));
-		add(entities.xmasLight(27.500, 21.417));
-		add(entities.xmasLight(26.250, 21.083));
+		add(entities.xmasLight(27.5, 21.417));
+		add(entities.xmasLight(26.25, 21.083));
 		add(entities.xmasLight(27.219, 26.208));
 		add(entities.xmasLight(26.344, 25.667));
 		add(entities.xmasLight(25.844, 25.875));
@@ -72,10 +115,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves4(24.125, 16.833));
 		add(entities.leaves1(15.938, 16.333));
 		add(entities.leaves3(11.906, 16.125));
-		add(entities.leaves4(18.000, 34.583));
+		add(entities.leaves4(18, 34.583));
 		add(entities.leaves5(24.563, 33.958));
-		add(entities.leaves1(23.563, 34.000));
-		add(entities.leaves3(43.250, 31.833));
+		add(entities.leaves1(23.563, 34));
+		add(entities.leaves3(43.25, 31.833));
 		add(entities.leaves3(49.031, 25.667));
 		add(entities.leaves2(48.125, 25.917));
 		add(entities.leaves3(23.094, 45.375));

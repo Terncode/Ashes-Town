@@ -98,7 +98,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	//}
 
 	if (isHalloween) {
-		add(entities.jackoSaloon1(4.75, 4.75));
+		add(entities.jackoSaloon1(4.75, 6.625));
 		add(entities.jackoSaloon2(18.65625, 14.625));
 	}
 
@@ -533,12 +533,12 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.crate2A(6.125, 4.625));
 	add(entities.crate1A(4.844, 7.75));
 	add(entities.crate1B(5.063, 4.958));
-	add(entities.crate1BTall(5.000, 7.875));
+	add(entities.crate1BTall(5, 7.875));
 	add(entities.crate1BTall2(8.8125, 8.0417));
 	add(entities.crate1ATall2(9.344, 5.125));
 	add(entities.crate1B(9.219, 5.083));
 	add(entities.crate1B(4.719, 6.083));
-	add(entities.crate1A(9.250, 7.584));
+	add(entities.crate1A(9.25, 7.584));
 	add(entities.crate1ATall(4.875, 6.625));
 	add(entities.crate3BSideTall(7.281, 7.625));
 	add(entities.crate3ASide(7.281, 7.625));

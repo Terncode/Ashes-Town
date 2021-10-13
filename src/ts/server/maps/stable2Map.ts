@@ -35,7 +35,8 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 	const createFoodTrader = (x: number, y: number, add: (serverEntity: ServerEntity) => ServerEntity) => {
 		const trader = createTrade(x, y);
 		trader.updateTrades(foodItemTrade, foodTraderMessage);
-
+		//if (isHalloween) {
+		//const info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
 		const info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
 		const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, trader.trader));
 		npc.state = setPonyState(npc.state, EntityState.FacingRight);
@@ -136,11 +137,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.toysLightGreen(27.219, 22.167));
 		add(entities.toysLightGreen(28.563, 23.417));
 		add(entities.toysLightYellow(28.281, 22.083));
-		add(entities.toysLightYellow(27.250, 23.625));
+		add(entities.toysLightYellow(27.25, 23.625));
 		add(entities.toysLightYellow(27.781, 20.208));
-		add(entities.toysLightYellow(26.656, 22.250));
-		add(entities.toysLightRed(27.000, 21.250));
-		add(entities.toysLightRed(28.000, 22.458));
+		add(entities.toysLightYellow(26.656, 22.25));
+		add(entities.toysLightRed(27, 21.25));
+		add(entities.toysLightRed(28, 22.458));
 		add(entities.toysLightBlue(26.563, 23.208));
 		add(entities.toysLightBlue(27.969, 21.292));
 		//stableKittyxmas
@@ -195,20 +196,20 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 		addEntities(createstableKittyHalloween(catWaypoints));
-
+		add(entities.skull4(21.28125, 45.8));
+		add(entities.bloodfloor2(19.71875, 45.55));
 		add(entities.bloodFan(18.1875, 32));
 		add(entities.bloodStableDoor(26.875, 10));
 		add(entities.jackoStable2(11.15625, 12.417));
 		add(entities.jackoStable2(6.59375, 40.084));
 		add(entities.jackoStable2(41.46875, 17.67));
-		add(entities.jackoStable1(16.875, 38.125));
 		add(entities.jackoStable1(50.53125, 22.125));
-		add(entities.jackoOn(24.75, 41.75));
+		add(entities.jackoOn(24.53125, 46.625));
 		add(entities.jackoStable3(46.375, 17.625));
 		add(entities.jackoSaloon2(5.5, 4.75));
 	}
 
-	if (!isChristmas && !isNewYears) {
+	if (!isChristmas && !isNewYears && ! isHalloween) {
 		addEntities(createstableKitty(catWaypoints));
 	}
 
@@ -934,7 +935,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(43.5, 4));
 	add(entities.stableWallSide(25, 6.042));
 	add(entities.stableWallSide(25, 8.75));
-	add(entities.stableWallSide(45, 8.50));
+	add(entities.stableWallSide(45, 8.5));
 	add(entities.stableWallSide(45, 6.042));
 	add(entities.stableWallTopLeft(25, 4));
 	add(entities.stableWallTop(27, 4));
@@ -947,13 +948,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTop(42, 4));
 	add(entities.stableWallTop(43, 4));
 	add(entities.stableWallTopRight(45, 4));
-	add(entities.elevatorTop(41.50, 4));
-	add(entities.elevatorFloor(41.50, 1.75));
-	add(entities.elevatorlamp(41.50, 4));
+	add(entities.elevatorTop(41.5, 4));
+	add(entities.elevatorFloor(41.5, 1.75));
+	add(entities.elevatorlamp(41.5, 4));
 	add(entities.cctv1(39.21875, 4));
 	add(entities.pipe(27, 4));
-	add(entities.ventFanOff(31.50, 4));
-	add(entities.ventFanOff(34.50, 4));
+	add(entities.ventFanOff(31.5, 4));
+	add(entities.ventFanOff(34.5, 4));
 	add(entities.triggerHouseDoor(41.5, 2.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
 	}
 
