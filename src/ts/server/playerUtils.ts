@@ -1752,11 +1752,11 @@ export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
 	if (!limits) return undefined;
 
 	switch (sup) {
-		case 2:
+		case 1:
 			return limits.supporter1;
-		case 3:
+		case 2:
 			return limits.supporter2;
-		case 4:
+		case 3:
 			return limits.supporter3;
 	}
 
