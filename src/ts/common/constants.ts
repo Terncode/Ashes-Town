@@ -1,3 +1,4 @@
+import { definedLocalization } from '../client/gameUtils';
 import { Season, Holiday } from './interfaces';
 
 export const SEASON: Season = Season.Spring;
@@ -225,61 +226,143 @@ export const WHISKEY_SHOT_PONY = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2c
  * @deprecated won't work after October 10th
  */
 
-const SUPPORTER_REWARDS_COMMON = [
-	`In-game supporter tag`,
-	`Supporter chat color`,
-	`Access to pony exports`,
+const SUPPORTER_REWARDS_COMMON = SERVER ? [] : [
+	definedLocalization.define({
+		default: `In-game supporter tag`,
+		//ru: ''
+	}),
+	definedLocalization.define({
+		default: `Supporter chat color`,
+		//ru: ''
+	}),
+	definedLocalization.define({
+		default: `Access to pony exports`,
+		//ru: ''
+	}),
 ];
 
-const SUPPORTER_REWARDS_MORE = [
-	`Access to private Discord chats`,
-	`Early access to new and experimental features`,
-	`Ability to change party island weather using /weather command`
+const SUPPORTER_REWARDS_MORE = SERVER ? [] : [
+	definedLocalization.define({
+		default: `Access to private Discord chats`,
+		//ru: '',
+	}),
+	definedLocalization.define({
+		default: `Early access to new and experimental features`,
+		//ru: '',
+	}),
+	definedLocalization.define({
+		default: `Ability to change party island weather using /weather command`,
+		//ru: '',
+	}),
 ];
 
-export const SUPPORTER_REWARDS = [
+
+export const SUPPORTER_REWARDS = SERVER ? [] : [
 	[
-		`${ADDITIONAL_CHARACTERS_SUPPORTER0} additional slots for saving ponies`,
-		'Access to pony exports'
+		definedLocalization.define({
+			default: `${ADDITIONAL_CHARACTERS_SUPPORTER0} additional slots for saving ponies`,
+			//ru: ''
+		}),
+		definedLocalization.define({
+			default: `Access to pony exports`
+			//ru: ''
+		}),
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
-		`${ADDITIONAL_AFK_SUPPORTER1} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
+		definedLocalization.define({
+			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
+			//ru: ''
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_AFK_SUPPORTER1} additional minutes to AFK timeout`,
+			//ru: ''
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`
+			//ru: ''
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
+			//ru: ''
+		}),
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
-		`${ADDITIONAL_FRIENDS_SUPPORTER2} additional slots for friends`,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} additional slots for party members`,
-		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} additional days to preserving existing party`,
-		`${ADDITIONAL_AFK_SUPPORTER2} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
+		definedLocalization.define({
+			default: `${ADDITIONAL_FRIENDS_SUPPORTER2} additional slots for friends`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} additional slots for party members`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} additional days to preserving existing party`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_AFK_SUPPORTER2} additional minutes to AFK timeout`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
+			//ru: '',
+		}),
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		...SUPPORTER_REWARDS_MORE,
-		`${ADDITIONAL_FRIENDS_SUPPORTER3} additional slots for friends`,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} additional slots for party members`,
-		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} additional days to preserving existing party`,
-		`${ADDITIONAL_AFK_SUPPORTER3} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
+		definedLocalization.define({
+			default: `${ADDITIONAL_FRIENDS_SUPPORTER3} additional slots for friends`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} additional slots for party members`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} additional days to preserving existing party`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_AFK_SUPPORTER3} additional minutes to AFK timeout`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
+			//ru: '',
+		}),
+		definedLocalization.define({
+			default: `${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
+			//ru: '',
+		}),
 	],
 ];
 
-export const SUPPORTER_REWARDS_LIST = [
+export const SUPPORTER_REWARDS_LIST = SERVER ? [] :  [
 	...SUPPORTER_REWARDS_COMMON,
 	...SUPPORTER_REWARDS_MORE,
-	`Additional slots for saving ponies`,
-	`Additional slots for inventory`,
+	definedLocalization.define({
+		default: `Additional slots for saving ponies`,
+		//ru: '',
+	}),
+	definedLocalization.define({
+		default: `Additional slots for inventory`,
+		//ru: '',
+	}),
 ];
 
-export const PAST_SUPPORTER_REWARDS = [
-	`${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} additional slots for saving ponies`,
+export const PAST_SUPPORTER_REWARDS = SERVER ? [] :  [
+	definedLocalization.define({
+		default: `${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} additional slots for saving ponies`,
+		//ru: '',
+	}),
 ];
 
 export const GENERAL_RULES = [

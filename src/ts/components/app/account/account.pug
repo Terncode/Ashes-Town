@@ -91,7 +91,7 @@ h1(focusTitle) {{getLang(lang.accSettings)}}
 					p Your rewards include:
 					ul
 						li(*ngFor="let r of supporterRewards")
-							| {{r}}
+							| {{getLang(r)}}
 
 				p(*ngIf="supporter > 0")
 					| Use <code>/ss hello</code> command to use supporter chat color.

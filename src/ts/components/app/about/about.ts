@@ -98,4 +98,7 @@ export class About {
 		}
 		return !this.model.changelog || this.fetchingChangelog;
 	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
+	}
 }
