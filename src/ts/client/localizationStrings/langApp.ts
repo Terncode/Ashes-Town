@@ -665,3 +665,41 @@ export const lPrivacyPolicyUrl = definedLocalization.define({
 	default: 'privacypolicy.html',
 	ru: 'privacypolicyRU.html',
 });
+export const accLoading = definedLocalization.define({
+	default: 'loading...',
+	ru: 'загрузка...',
+});
+export const supSupChatColor1a = definedLocalization.define({
+	default: 'Use ',
+	ru: 'Используйте команду',
+});
+export const supSupChatColor1b = definedLocalization.define({
+	default: ' command to use supporter chat color.',
+	ru: 'чтобы писать текстом саппортера.',
+});
+
+export const supSupChatColor2a = definedLocalization.define({
+	default: 'Use ',
+	ru: 'Используйте команды ',
+});
+export const supSupChatColor2b = definedLocalization.define({
+	default: ' and ',
+	ru: ' и ',
+});
+export const supSupChatColor2c = definedLocalization.define({
+	default: 'commands to use lower tier supporter chat colors.',
+	ru: 'чтобы писать текстом саппортера уровней ниже.',
+});
+
+export const supRewardTier = definedLocalization.define({
+	default: 'Your reward tier:',
+	ru: 'Ваш уровень награды:',
+});
+export const supRewardList = definedLocalization.define({
+	default: 'Your rewards include:',
+	ru: 'Ваш список включает в себя:',
+});
+export const supThank = definedLocalization.define({
+	default: 'Thank you for your support!',
+	ru: 'Благодарим за Вашу поддержку!',
+});

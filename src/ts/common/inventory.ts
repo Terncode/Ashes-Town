@@ -177,7 +177,7 @@ export const invApple = describeInventoryItem('apple', { default: 'Apple', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.apple_1,
+		sprite: sprites.foodFruit_appleleaf,
 	}
 });
 export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Apple', ru: 'Яблоко'}, {
@@ -185,7 +185,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.apple_1,
+		sprite: sprites.foodFruit_apple,
 		palletIndex: 1,
 	}
 });
@@ -194,7 +194,7 @@ export const invOrange = describeInventoryItem('orange', { default: 'Orange', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.orange_2,
+		sprite: sprites.foodFruit_orange,
 	}
 });
 export const invBanana = describeInventoryItem('banana', { default: 'Banana', ru: 'Банан'}, {
@@ -202,7 +202,7 @@ export const invBanana = describeInventoryItem('banana', { default: 'Banana', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.banana,
+		sprite: sprites.foodFruit_banana,
 	}
 });
 export const invPear = describeInventoryItem('pear', { default: 'Pear', ru: 'Груша'}, {
@@ -210,7 +210,7 @@ export const invPear = describeInventoryItem('pear', { default: 'Pear', ru: 'Г�
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.pear,
+		sprite: sprites.foodFruit_pear,
 	}
 });
 export const invMango = describeInventoryItem('mango', { default: 'Mango', ru: 'Манго'}, {
@@ -218,7 +218,7 @@ export const invMango = describeInventoryItem('mango', { default: 'Mango', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.mango,
+		sprite: sprites.foodFruit_mango,
 	}
 });
 export const invLemon = describeInventoryItem('lemon', { default: 'Lemon', ru: 'Лимон'}, {
@@ -226,7 +226,7 @@ export const invLemon = describeInventoryItem('lemon', { default: 'Lemon', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.lemon_1,
+		sprite: sprites.foodFruit_lemon,
 	}
 });
 export const invLime = describeInventoryItem('lime', { default: 'Lime', ru: 'Лайм'}, {
@@ -234,7 +234,7 @@ export const invLime = describeInventoryItem('lime', { default: 'Lime', ru: 'Л�
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.lemon_1,
+		sprite: sprites.foodFruit_lemon,
 		palletIndex: 1,
 	}
 });
