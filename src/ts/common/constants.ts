@@ -76,7 +76,7 @@ export const PARTY_LIMIT = {
 	sup2: 65,
 	sup3: 100,
 };
-export const FRIENDS_LIMIT  = {
+export const FRIENDS_LIMIT = {
 	default: 250,
 	sup2: 300,
 	sup3: 350,
@@ -229,30 +229,30 @@ export const WHISKEY_SHOT_PONY = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2c
 const SUPPORTER_REWARDS_COMMON = SERVER ? [] : [
 	definedLocalization.define({
 		default: `In-game supporter tag`,
-		//ru: ''
+		ru: `Внутреигровой тег саппортера`
 	}),
 	definedLocalization.define({
 		default: `Supporter chat color`,
-		//ru: ''
+		ru: `Цвет текста чата саппортера`
 	}),
 	definedLocalization.define({
 		default: `Access to pony exports`,
-		//ru: ''
+		ru: `Доступ к экспорту персонажей`
 	}),
 ];
 
 const SUPPORTER_REWARDS_MORE = SERVER ? [] : [
 	definedLocalization.define({
 		default: `Access to private Discord chats`,
-		//ru: '',
+		ru: `Доступ к саппортерским каналам на сервере в Discord`,
 	}),
 	definedLocalization.define({
 		default: `Early access to new and experimental features`,
-		//ru: '',
+		ru: `Ранний доступ к новым и эксперементальным функциям`,
 	}),
 	definedLocalization.define({
 		default: `Ability to change party island weather using /weather command`,
-		//ru: '',
+		ru: `Возможность изменения погоды на пати-острове командой /weather`,
 	}),
 ];
 
@@ -261,30 +261,30 @@ export const SUPPORTER_REWARDS = SERVER ? [] : [
 	[
 		definedLocalization.define({
 			default: `${ADDITIONAL_CHARACTERS_SUPPORTER0} additional slots for saving ponies`,
-			//ru: ''
+			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER0} дополнительных слотов для сохранения персонажей`
 		}),
 		definedLocalization.define({
-			default: `Access to pony exports`
-			//ru: ''
+			default: `Access to pony exports`,
+			ru: 'Доступ к экспорту персонажей'
 		}),
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
 		definedLocalization.define({
 			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
-			//ru: ''
+			ru: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} дополнительных слотов для участников пати`
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_AFK_SUPPORTER1} additional minutes to AFK timeout`,
-			//ru: ''
+			ru: `${ADDITIONAL_AFK_SUPPORTER1} дополнительных минут таймаута AFK`
 		}),
 		definedLocalization.define({
-			default: `${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`
-			//ru: ''
+			default: `${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
+			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER1} дополнительных слотов для сохранения персонажей`
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
-			//ru: ''
+			ru: `${ADDITIONAL_INVENTORY_SUPPORTER1} дополнительных слотов для инвентаря`
 		}),
 	],
 	[
@@ -292,27 +292,27 @@ export const SUPPORTER_REWARDS = SERVER ? [] : [
 		...SUPPORTER_REWARDS_MORE,
 		definedLocalization.define({
 			default: `${ADDITIONAL_FRIENDS_SUPPORTER2} additional slots for friends`,
-			//ru: '',
+			ru: `${ADDITIONAL_FRIENDS_SUPPORTER2} дополнительных слотов для списка друзей`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} additional slots for party members`,
-			//ru: '',
+			ru: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} дополнительных слотов для участников пати`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} additional days to preserving existing party`,
-			//ru: '',
+			ru: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} дополнительных дней для сохранения пати`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_AFK_SUPPORTER2} additional minutes to AFK timeout`,
-			//ru: '',
+			ru: `${ADDITIONAL_AFK_SUPPORTER2} дополнительных минут таймаута AFK`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
-			//ru: '',
+			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER2} дополнительных слотов для сохранения персонажей`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
-			//ru: '',
+			ru: `${ADDITIONAL_INVENTORY_SUPPORTER2} дополнительных слотов для инвентаря`,
 		}),
 	],
 	[
@@ -320,48 +320,48 @@ export const SUPPORTER_REWARDS = SERVER ? [] : [
 		...SUPPORTER_REWARDS_MORE,
 		definedLocalization.define({
 			default: `${ADDITIONAL_FRIENDS_SUPPORTER3} additional slots for friends`,
-			//ru: '',
+			ru: `${ADDITIONAL_FRIENDS_SUPPORTER3} дополнительных слотов для списка друзей`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} additional slots for party members`,
-			//ru: '',
+			ru: `${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} дополнительных слотов для участников пати`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} additional days to preserving existing party`,
-			//ru: '',
+			ru: `${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} дополнительных дней для сохранения пати`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_AFK_SUPPORTER3} additional minutes to AFK timeout`,
-			//ru: '',
+			ru: `${ADDITIONAL_AFK_SUPPORTER3} дополнительных минут таймаута AFK`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
-			//ru: '',
+			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER3} дополнительных слотов для сохранения персонажей`,
 		}),
 		definedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
-			//ru: '',
+			ru: `${ADDITIONAL_INVENTORY_SUPPORTER3} дополнительных слотов для инвентаря`,
 		}),
 	],
 ];
 
-export const SUPPORTER_REWARDS_LIST = SERVER ? [] :  [
+export const SUPPORTER_REWARDS_LIST = SERVER ? [] : [
 	...SUPPORTER_REWARDS_COMMON,
 	...SUPPORTER_REWARDS_MORE,
 	definedLocalization.define({
 		default: `Additional slots for saving ponies`,
-		//ru: '',
+		ru: `Дополнительные слоты для сохранения персонажей`,
 	}),
 	definedLocalization.define({
 		default: `Additional slots for inventory`,
-		//ru: '',
+		ru: `Дополнительные слоты для инвентаря`,
 	}),
 ];
 
-export const PAST_SUPPORTER_REWARDS = SERVER ? [] :  [
+export const PAST_SUPPORTER_REWARDS = SERVER ? [] : [
 	definedLocalization.define({
 		default: `${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} additional slots for saving ponies`,
-		//ru: '',
+		ru: `${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} дополнительных слотов для сохранения персонажей`,
 	}),
 ];
 
