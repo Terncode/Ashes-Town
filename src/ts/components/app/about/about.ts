@@ -3,12 +3,12 @@ import { emojis } from '../../../client/emoji';
 import { getUrl } from '../../../client/rev';
 import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP } from '../../../client/credits';
 import { CHANGELOG } from '../../../generated/changelog/changelog';
-import { SUPPORTER_REWARDS_LIST } from '../../../common/constants';
 import { discordLink, contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Model } from '../../services/model';
 import { attachDebugMethod } from '../../../common/utils';
+import * as lang from '../../../client/localizationStrings/langSupporter';
 import { faList, faSpinner } from '../../../generated/fa-icons';
 import * as moment from 'moment';
 
@@ -42,7 +42,7 @@ export class About {
 	readonly gameoperator = GAMEOPERATOR;
 	readonly paststaffgroup = PASTSTAFFGROUP;
 	readonly OGcontributors = OGCONTRIBUTORS;
-	readonly rewards = SUPPORTER_REWARDS_LIST;
+	readonly rewards = lang.lSupporterRewardsList;
 	readonly discordLink = discordLink;
 	readonly contactEmail = contactEmail;
 	readonly changelogIcon = faList;

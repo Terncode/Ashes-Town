@@ -3,8 +3,7 @@ import {
 	AccountData, AccountDataFlags
 } from '../common/interfaces';
 import {
-	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, SUPPORTER_REWARDS,
-	PAST_SUPPORTER_REWARDS
+	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
 } from '../common/constants';
 import { matcher, isSurrogate, fromSurrogate, isLowSurrogate } from '../common/stringUtils';
 import { oauthProviders } from './data';
@@ -13,6 +12,7 @@ import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
+import { lPastSupporterRewards, lSupporterRewards } from './localizationStrings/langSupporter';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -574,11 +574,11 @@ export function supporterClass(account: AccountData | undefined) {
 
 export function supporterRewards(account: AccountData | undefined) {
 	if (account && account.supporter) {
-		return SUPPORTER_REWARDS[account.supporter];
+		return lSupporterRewards[account.supporter];
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
-		return PAST_SUPPORTER_REWARDS;
+		return lPastSupporterRewards;
 	} else {
-		return SUPPORTER_REWARDS[0];
+		return lSupporterRewards[0];
 	}
 }
 
