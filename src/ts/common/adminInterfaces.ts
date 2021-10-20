@@ -355,16 +355,16 @@ export const enum SupporterTierFlags {
 }
 
 export const enum SupporterFlags {
-	None = 0,
-	Supporter0 = 1,
-	Supporter1 = 2,
-	Supporter2 = 3,
-	Supporter3 = 4,
-	SupporterMask = 0x0003,
-	IgnoreSupporterLevel = 0x0080,
-	PastSupporter = 0x0100,
-	ForcePastSupporter = 0x0200,
-	IgnorePastSupporter = 0x0400,
+	None = 0, // 0                            0000000000
+	Supporter0 = 1, // 01                     0000000001
+	Supporter1 = 2, // 10                     0000000010
+	Supporter2 = 3, // 11                     0000000011
+	Supporter3 = 4, // 100                    0000000100
+	SupporterMask = 0x0007, // 7              0000000111
+	IgnoreSupporterLevel = 0x0080, // 128            0001000000
+	PastSupporter = 0x0100, // 265            0010000000
+	ForcePastSupporter = 0x0200, // 512       0100000000
+	IgnorePastSupporter = 0x0400, // 1024     1000000000
 }
 
 export const supporterFlags = [

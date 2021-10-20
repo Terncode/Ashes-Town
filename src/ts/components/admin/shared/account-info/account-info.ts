@@ -269,8 +269,7 @@ export class AccountInfo implements OnInit, OnChanges {
 		return hasLevel ? faCertificate : ((hasIgnoreFlag || !hasDeclined) ? faFlag : faClock);
 	}
 	get hasAnySupporter() {
-		//return (this.account.supporter! & SupporterFlags.SupporterMask) !== 0;
-		return this.account.supporter !== 0;
+		return (this.account.supporter! & SupporterFlags.SupporterMask) !== 0;
 	}
 	get hasPastSupporter() {
 		return hasFlag(this.account.supporter, SupporterFlags.PastSupporter);
@@ -282,13 +281,11 @@ export class AccountInfo implements OnInit, OnChanges {
 		const level = supporterData(this.account)?.actualLevel || 0;
 		return level ? level : (isPastSupporter(this.account) ? 'P' : '');
 	}
-	// TODO: Figure out what SupporterMask does
 	isSupporter(level: number) {
-		//return (this.account.supporter! & SupporterFlags.SupporterMask) ===/level;
-		return this.account.supporter === level;
+		return (this.account.supporter! & SupporterFlags.SupporterMask) === level;
 	}
 	setSupporter(level: number) {
-		const supporter = level; /*(this.account.supporter! & ~SupporterFlags.SupporterMask) | */level;
+		const supporter = (this.account.supporter! & ~SupporterFlags.SupporterMask) | level;
 		this.model.setSupporterFlags(this.account._id, supporter);
 	}
 	hasSupporterFlag(value: SupporterFlags) {
