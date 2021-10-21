@@ -35,7 +35,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, holidayTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -73,7 +73,7 @@ function updateTradesCopperCaps() {
 		generated.push(availableTrades.pop()!);
 	}
 
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem];
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, holidayTradeItem];
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
@@ -994,14 +994,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		spawnDeathGrip({
 			points: [
 				point(100, 47),
-				point(96, 46),
+				point(96, 47.5),
 				point(99, 42),
 				point(102, 44),
 			],
 			map,
 			world,
 			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 25, MINUTE * 40),
+			reSpawnTime: () => random(MINUTE * 20, MINUTE * 40),
 		});
 		add(entities.bloodfloortriangle(98.5125, 45.625));
 
@@ -2056,7 +2056,12 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(40, 48, 3);
 	addWoodenFence(43, 40, 8, false, false, true);
 	add(entities.cartBody(41.9, 47.375));
-	add(entities.cartCover2(41.9, 47.375));
+	if (isHalloween) {
+		add(entities.scytheProp(36.90625, 41.67));
+		add(entities.scytheProp2(41.8125, 47.375));
+	} else {
+		add(entities.cartCover2(41.9, 47.375));
+	}
 	add(entities.cartBodyBack(41.9, 46.75));
 	add(entities.crate1B(41.125, 41.25));
 	add(entities.crateCover3(41.125, 41.25));
@@ -2847,28 +2852,37 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.utilitywire4(50.844, 44.959));
 	add(entities.utilitypole(52, 45));
+	add(entities.trigger2x2(52, 45));
 	utilityPoleWire1(52, 45);
 	add(entities.powergenerator1(50.71875, 45.17));
 	add(entities.utilitypole(67, 45));
+	add(entities.trigger2x2(67, 45));
 	utilityPoleWire1(67, 45);
 	add(entities.utilitypole(82, 45));
+	add(entities.trigger2x2(82, 45));
 	utilityPoleWire2(82, 45);
 	add(entities.utilitywire3(84.90625, 44.917));
 	add(entities.utilitywire4(95.875, 44.959));
 	add(entities.utilitypole(97, 45));
+	add(entities.trigger2x2(97, 45));
 	utilityPoleWire1(97, 45);
 	add(entities.utilitypole(112, 45));
+	add(entities.trigger2x2(112, 45));
 	utilityPoleWire1(112, 45);
 	add(entities.utilitypole(127, 45));
+	add(entities.trigger2x2(127, 45));
 	add(entities.utilitywire3(129.9375, 44.917));
 	add(entities.polebroken(142, 45));
 	add(entities.utilitywire4(155.875, 44.959));
 	add(entities.utilitypole(157, 45));
+	add(entities.trigger2x2(157, 45));
 
 	add(entities.utilitypole(127, 15));
+	add(entities.trigger2x2(127, 15));
 	add(entities.utilitywireHouse(127.75, 15.584));
 	add(entities.utilitywireHouse2(127.78125, 14.459));
 	add(entities.utilitypole(127, 30));
+	add(entities.trigger2x2(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
 	add(entities.utilitywireshadow3(126.1875, 44.792));
 	utilityPoleWireDown(126.219, 33.875, false);
@@ -2954,6 +2968,7 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.powergenerator1(26.8125, 67.625));
 	add(entities.utilitypole(28, 68));
+	add(entities.trigger2x2(28, 68));
 	add(entities.utilitywire4(26.84375, 67.2917));
 	add(entities.utilitywire3(30.9375, 67.917));
 
@@ -5232,7 +5247,7 @@ export function createMainMap(world: World): ServerMap {
 			point(61, 104),
 			point(15, 107),
 			point(20, 139),
-			point(50, 87),
+			point(50.46875, 87.55),
 			point(92, 135),
 			point(147.4375, 86),
 			point(137.03125, 41),

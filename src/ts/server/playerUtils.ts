@@ -948,57 +948,57 @@ const giftTypes = [entities.gift2.type];
 
 export const toys = [
 	// hat
-	{ type: 0, multiplier: 20 },
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 7 }, // pink
+	{ type: 0, multiplier: 20 }, //20
+	{ type: 0, multiplier: 16 }, //15
+	{ type: 0, multiplier: 16 }, //15
+	{ type: 0, multiplier: 8 }, // pink 7
 	// snowpony
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 10 }, // clothes
-	{ type: 0, multiplier: 3 }, // evil
+	{ type: 0, multiplier: 16 }, //15
+	{ type: 0, multiplier: 11 }, // clothes 10
+	{ type: 0, multiplier: 7 }, // evil 3
 	// gift
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 }, //stable gift
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 7 }, //stable gift 5
 	// hanging thing
-	{ type: 0, multiplier: 15 }, // bell
-	{ type: 0, multiplier: 15 }, // mistletoe
-	{ type: 0, multiplier: 10 }, // cookie
-	{ type: 0, multiplier: 6 }, // spider
+	{ type: 0, multiplier: 16 }, // bell 15
+	{ type: 0, multiplier: 16 }, // mistletoe 15 
+	{ type: 0, multiplier: 12 }, // cookie 10
+	{ type: 0, multiplier: 14 }, // spider 6
 	// teddy
-	{ type: 0, multiplier: 12 }, // brown
-	{ type: 0, multiplier: 12 }, // brown angel
-	{ type: 0, multiplier: 12 }, // black
-	{ type: 0, multiplier: 12 }, // black angel
-	{ type: 0, multiplier: 10 }, // brown clothes
-	{ type: 0, multiplier: 10 }, // black clothes
-	{ type: 0, multiplier: 7 }, // white santa
+	{ type: 0, multiplier: 13 }, // brown 12
+	{ type: 0, multiplier: 13 }, // brown angel 12
+	{ type: 0, multiplier: 13 }, // black 12
+	{ type: 0, multiplier: 13 }, // black angel 12
+	{ type: 0, multiplier: 13 }, // brown clothes 10
+	{ type: 0, multiplier: 13 }, // black clothes 10
+	{ type: 0, multiplier: 8 }, // white santa 7
 	// xmas tree
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 11 }, //10
 	// deer
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 }, // with clothes
+	{ type: 0, multiplier: 11 }, //10
+	{ type: 0, multiplier: 6 }, // with clothes 5
 	// candy horns
-	{ type: 0, multiplier: 15 }, // one
-	{ type: 0, multiplier: 10 }, // two
-	{ type: 0, multiplier: 5 }, // two (alt)
+	{ type: 0, multiplier: 16 }, // one 15
+	{ type: 0, multiplier: 11 }, // two 10
+	{ type: 0, multiplier: 6 }, // two (alt) 5
 	// star
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 14 }, //10
 	// halo
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 14 }, //10
 	//kepler
-	{ type: 0, multiplier: 2 }, //stablekitty
-	{ type: 0, multiplier: 1 }, //stablekitty halloween
-	{ type: 0, multiplier: 1 }, //stablekitty xmas
+	{ type: 0, multiplier: 4 }, //stablekitty 2
+	{ type: 0, multiplier: 8 }, //stablekitty halloween 1
+	{ type: 0, multiplier: 2 }, //stablekitty xmas 1
 	// hanging stuff
-	{ type: 0, multiplier: 15 }, //cap
-	{ type: 0, multiplier: 10 }, //landmine
-	{ type: 0, multiplier: 10 }, //grenade
-	{ type: 0, multiplier: 1 }, //raven
-	{ type: 0, multiplier: 1 }, //radroach
+	{ type: 0, multiplier: 18 }, //cap 15
+	{ type: 0, multiplier: 14 }, //landmine 10
+	{ type: 0, multiplier: 14 }, //grenade 10
+	{ type: 0, multiplier: 4 }, //raven 1
+	{ type: 0, multiplier: 4 }, //radroach 1
 ];
 //rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
 //super rare (1-2): all 3 keplers, raven

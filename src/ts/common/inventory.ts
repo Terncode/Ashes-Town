@@ -682,6 +682,26 @@ export const invSpear = describeInventoryItem('spear', { default: 'Spear', ru: '
 		offset: {	x: 3 }
 	}
 });
+export const invElectroProd = describeInventoryItem('electroprod', { default: 'Electric prod', ru: 'Электрическая погонялка'}, {
+	holdableType: [entities.electroProd.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		spriteAnimated: {
+			frames: sprites.wepmel_electroprod.frames.slice(0),
+			palette: sprites.wepmel_electroprod.palette,
+		},
+	}
+});
+export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru: 'Коса'}, {
+	holdableType: [entities.scythe.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel_scytheIcon,
+		offset: {	x: 4 }
+	}
+});
 /*export const invMeleeBotVod = describeInventoryItem('meleebotvod', { default: 'Empty bottle', ru: 'Пустая бутылка'}, {
 	holdableType: [entities.meleeBotVod.type],
 	invAction: InvAction.Hold,
