@@ -179,6 +179,7 @@ export const mergedHeadAccessories = mergeSpriteSets(sprites.headAccessoriesBehi
 export const mergedFaceAccessories = mergeSpriteSets(sprites.faceAccessories, sprites.faceAccessories2)!;
 export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBehind[1], sprites.chestAccessories[1])!;
 export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1], sprites.backAccessoriesPocket[1])!;
+export const mergedFrontLegAccessories = mergeSpriteSets(sprites.frontLegAccessories[1], sprites.frontLegAccessoriesFront[1])!;
 export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
 export const mergedBodyExtras = mergeSpriteSets(sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
