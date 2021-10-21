@@ -590,6 +590,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.radio1Tall(41.3125, 16.125));
 	add(entities.posterWoodenboardTallSecurity(42.9375, 16.042));
 	add(entities.cabinetoffice1tall(44.53125, 16.042));
+
+	add(entities.stableWallSideShortNoCollider(11, 41));
+	add(entities.stableWallSideShortNoCollider(11, 42));
 	add(entities.stableWallMiddleCenterBottom(44.875, 18.75));
 	add(entities.stableWallMiddleCenterBottomMedical(10.875, 42.75));
 	add(entities.stableWallMiddleCenterBottomMedical(16.875, 46));

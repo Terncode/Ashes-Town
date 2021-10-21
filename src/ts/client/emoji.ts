@@ -42,9 +42,9 @@ export const emojis: Emoji[] = [
 
 	// hearts
 	['❤', 'heart'],
-	['💙', 'blue_heart', 'meno'],
+	['💙', 'blue_heart', 'meno', 'indu', 'industrialice'],
 	['💚', 'green_heart', 'chira'],
-	['💛', 'yellow_heart'],
+	['💛', 'yellow_heart', 'stuben', 'stubenhocker'],
 	['💜', 'purple_heart'],
 	['🖤', 'black_heart'],
 	['💔', 'broken_heart'],
