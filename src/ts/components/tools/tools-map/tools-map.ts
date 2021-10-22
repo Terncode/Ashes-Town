@@ -6,7 +6,7 @@ import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
 import { updateMap, getTile, createWorldMap, setRegion, setTile } from '../../../common/worldMap';
 import {
-	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags
+	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday
 } from '../../../common/interfaces';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -132,7 +132,7 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 		camera.h = map.height * tileHeight;
 
 		const tileSets = createTileSets(mockPaletteManager, info.season, map.type);
-		const lightData = createLightData(info.season);
+		const lightData = createLightData(info.season, Holiday.None);
 
 		const drawOptions: DrawOptions = {
 			...defaultDrawOptions,

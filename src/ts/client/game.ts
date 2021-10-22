@@ -168,7 +168,7 @@ export class PonyTownGame implements Game {
 	placeInQueue = 0;
 	time = performance.now();
 	map = createWorldMap();
-	lightData = createLightData(Season.Summer);
+	lightData = createLightData(Season.Summer, Holiday.None);
 	season = Season.Summer;
 	holiday = Holiday.None;
 	worldFlags = WorldStateFlags.None;
@@ -1321,7 +1321,7 @@ export class PonyTownGame implements Game {
 		this.season = state.season;
 		this.holiday = state.holiday;
 		this.worldFlags = state.flags;
-		this.lightData = createLightData(this.season);
+		this.lightData = createLightData(this.season, this.holiday);
 		this.weatherHandler.updateLight(this.lightData);
 		initFeatureFlags(state.featureFlags);
 
