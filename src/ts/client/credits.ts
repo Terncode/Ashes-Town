@@ -83,6 +83,12 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
+		name: 'LexsFled',
+		title: 'Artist',
+		avatarIndex: 6	,
+		links: ['https://twitter.com/LexsFled']
+	},
+	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 2	,
