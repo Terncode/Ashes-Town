@@ -32,12 +32,16 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 		default: 'Feeling hungry?',
 		ru: 'Как насчёт подкрепиться?'
 	});
-	const createFoodTrader = (x: number, y: number, add: (serverEntity: ServerEntity) => ServerEntity) => {
+	const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
+
 		const trader = createTrade(x, y);
 		trader.updateTrades(foodItemTrade, foodTraderMessage);
-		//if (isHalloween) {
-		//const info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
-		const info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
+		let info: string = '';
+		if (holiday === Holiday.Halloween) {
+			info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
+		} else {
+			info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
+		}
 		const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, trader.trader));
 		npc.state = setPonyState(npc.state, EntityState.FacingRight);
 
@@ -397,7 +401,7 @@ export function createStable2Map(world: World): ServerMap {
 	addExtraTrigger(9.40625, 38.625);
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
 
-	createFoodTrader(8.15625, 11.92, add);
+	createFoodTrader(8.15625, 11.92, world.holiday, add);
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
