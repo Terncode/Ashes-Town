@@ -75,7 +75,30 @@ export function createLightData(season: Season): LightData {
 	const shadowSunset = withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
 	const shadowSunrise = withAlphaFloat(BLACK, 0.20 * shadowAlphaMultiplier);
 
+	//HALLOWEEN
 	const lightPoints = [
+		// night
+		{ time: 0, light: lightNight, shadow: shadowNight },
+
+		// transition to day
+		{ time: 5, light: lightNight, shadow: shadowNight },
+		{ time: 6, light: sunrise1, shadow: shadowSunrise },
+		{ time: 7, light: sunrise2, shadow: shadowSunrise },
+		{ time: 8, light: sunrise3, shadow: shadowSunrise },
+		{ time: 9, light: lightDay, shadow: shadowDay },
+
+		// transition to night
+		{ time: 15, light: lightDay, shadow: shadowDay },
+		{ time: 17 + SUN_GAP, light: sunset1, shadow: shadowSunset },
+		{ time: 19, light: sunset2, shadow: shadowSunset },
+		{ time: 21, light: sunset3, shadow: shadowSunset },
+		{ time: 23, light: lightNight, shadow: shadowNight },
+
+		// night
+		{ time: 24, light: lightNight, shadow: shadowNight },
+	];
+	//NON-HALLOWEEN
+	/*const lightPoints = [
 		// night
 		{ time: 0, light: lightNight, shadow: shadowNight },
 
@@ -95,7 +118,7 @@ export function createLightData(season: Season): LightData {
 
 		// night
 		{ time: 24, light: lightNight, shadow: shadowNight },
-	];
+	];*/
 
 	const lightColors = lightPoints.map( l => l.light);
 	const shadowColors = lightPoints.map(l => l.shadow);
