@@ -523,7 +523,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// far leg accessory in front
 	if (draw(options, NoDraw.FrontFarLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg armor extra top
@@ -649,7 +649,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// leg accessory in front
 	if (draw(options, NoDraw.FrontLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
 	// close legs front extra
@@ -699,8 +699,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// close legs back armor mask
-	if (draw(options, NoDraw.CloseSleeves) && includes(backLegFramesMasked, frame.backLeg)) {
-		drawSet(batch, at(sprites.bottomBackLegArmorAccessoriesMask, frame.backLeg), info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
+		drawSet(batch, at(sprites.bottomBackLegArmorAccessoriesMask, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
 	// neck accessory
