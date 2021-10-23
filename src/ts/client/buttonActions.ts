@@ -564,7 +564,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const state = { ...createState(), expression: action.expression };
 					const options = { ...defaultDrawPonyOptions(), noEars: true };
 					drawHead(batch, expressionPony, headX, headY, undefined,
-						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0);
+						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false);
 
 					if (action.expression) {
 						const extra = action.expression.extra;

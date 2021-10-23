@@ -167,6 +167,7 @@ const headOffsetsX = [0, 1, 1, 1, 1, 1, 0];
 const headOffsetsY = [0, 0, 1, 1, 0, 0, 0];
 
 let toys: (PaletteSpriteSet | undefined)[] = [];
+const behindToyTypes = [41, 42, 43];
 
 export function initializeToys(paletteManager: PaletteManager) {
 	function set(type: number, pattern: number, colors: number[]): PaletteSpriteSet {
@@ -893,8 +894,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-	const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
-	const toysBehindEar = toyType === (41 || 42 || 43);
+	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
+
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Behind)) {
@@ -910,7 +911,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		shouldDrawMouthAfterGun = false;
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY, !hasGun || !shouldDrawMouthAfterGun);
+	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options,
+		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	const headAccessory = info.headAccessory;
@@ -934,7 +936,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 
-	if (toy !== undefined && !toysBehindEar) {
+	if (toy !== undefined && !includes(behindToyTypes, options.toy)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
@@ -982,7 +984,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 export function drawHead(
 	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
-	options: Options, flip: boolean, maneOffsetY: number, shouldDrawMouth = true
+	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
@@ -1113,9 +1115,10 @@ export function drawHead(
 
 	if (masks !== undefined && maskEarAboveMane) {
 		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
-	} 
+	}
 
-	if (toy !== undefined && !toysBehindEar) {
+	const toy = att(toys, options.toy);
+	if (toy !== undefined && !includes(behindToyTypes, options.toy)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
