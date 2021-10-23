@@ -49,6 +49,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
+		add(entities.halloweenBannerJackos(26.5625, 43));
+		add(entities.halloweenBannerBatsTall(34.4375, 35));
 		add(entities.bloodwall2(29.3, 35.05));
 		add(entities.bloodfloor2(24.9375, 42.55));
 		add(entities.bloodchipper(24.65625, 42.25));

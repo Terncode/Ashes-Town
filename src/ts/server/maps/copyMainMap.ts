@@ -463,6 +463,10 @@ const createToyTrader = (x: number, y: number) => {
 		{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
 
 		{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
+
+		{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
+		{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
+		{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
 	];
 	if (trades.length !== toys.length) {
 		throw new Error('Incorrectly specified toys');

@@ -1304,10 +1304,20 @@ export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_c
 export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0, mixPickable(10, 38));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0, mixPickable(-9, 39));
 export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0, mixPickable(9, 36));
-export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0,mixPickable(-10, 30));
+export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-10, 30));
 
 export const newYearBanner = doodad(n('newYearBanner'), sprites.new_year_banner, 66, 66, 0, mixOrder(3));
 export const newYearBannerSaloon = doodad(n('newYearBannerSaloon'), sprites.new_year_banner, 66, 53, 0, mixOrder(3));
+
+export const halloweenBannerBats = doodad(n('halloweenBannerBats'), sprites.halloweenBanners_bats, 66, 53, 0, mixOrder(3));
+export const halloweenBannerBatsTall = doodad(n('halloweenBannerBatsTall'), sprites.halloweenBanners_bats, 66, 66, 0, mixOrder(3));
+export const halloweenBannerBloodwings = doodad(n('halloweenBannerBloodwings'), sprites.halloweenBanners_bloodwings, 66, 53, 0, mixOrder(3));
+export const halloweenBannerBloodwingsTall = doodad(n('halloweenBannerBloodwingsTall'), sprites.halloweenBanners_bloodwings, 66, 66, 0, mixOrder(3));
+export const halloweenBannerBloodwingsLow = doodad(n('halloweenBannerBloodwingsLow'), sprites.halloweenBanners_bloodwings, 66, 48, 0, mixOrder(3));
+export const halloweenBannerJackos = doodad(n('halloweenBannerJackos'), sprites.halloweenBanners_jackos, 66, 53, 0, mixOrder(3));
+export const halloweenBannerJackosTall = doodad(n('halloweenBannerJackosTall'), sprites.halloweenBanners_jackos, 66, 66, 0, mixOrder(3));
+export const halloweenBannerJackosLow = doodad(n('halloweenBannerJackosLow'), sprites.halloweenBanners_jackos, 66, 20, 0, mixOrder(3));
+
 
 //misc items
 export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0, mixPickable(24, 41), mixFlags(EntityFlags.Usable));
@@ -3039,7 +3049,7 @@ export const haloAnimatedSkeleton = registerMix(n('halo-animatedskeleton'),
 		repeat: false,
 		animations: [animatedskeletonLying, animatedskeletonLie, animatedskeletonWake, animatedskeletonTurn]
 	}
-	), 	mixColliderRounded(7, 2, 52, 8, 5));
+	), 	mixColliderRounded(-7, 2, 46, 8, 5));
 
 // cat
 

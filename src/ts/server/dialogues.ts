@@ -38,6 +38,7 @@ const traderDialogue: Dialogue[] = [
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
 	{ message: '🎃', type: MessageType.NPC },
 	{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
+	{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
@@ -173,6 +174,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
 		],
 		[
+			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
+		],
+		[
 			{ message: 'Nightmare Night toys discounts!', type: MessageType.NPCRed },
 		],
 		[
@@ -194,9 +198,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'You can\'t get forty one because there is no forty one.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
-		[
-			{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
-		],
+		//[
+		//	{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
+		//],
 		[
 			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
 			{ message: 'They used to work in the past, but I pulled out all the explosives.', type: MessageType.NPC},
@@ -205,7 +209,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC},
-			{ message: 'She said that you can say "slash toy number" outloud.', type: MessageType.NPC},
+			{ message: 'She said that you can say "slash toy number" outloud and a toy would appear on your head!', type: MessageType.NPC},
 			{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC},
 		],
 		[

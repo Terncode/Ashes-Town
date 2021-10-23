@@ -199,6 +199,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
+		add(entities.halloweenBannerBloodwings(16.5, 22));
+		add(entities.halloweenBannerJackos(28.40625, 32));
 		addEntities(createstableKittyHalloween(catWaypoints));
 		add(entities.skull4(21.28125, 45.8));
 		add(entities.bloodfloor2(19.71875, 45.55));

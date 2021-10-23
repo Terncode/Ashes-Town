@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -1080,6 +1080,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(149.969, 79.542);
 		createEyes(148.375, 81.333);
 		createEyes(157.469, 122.958);
+
+		add(entities.halloweenBannerBatsTall(39.96875, 69.875));
+		add(entities.halloweenBannerBloodwings(39.34375, 41.625));
+		add(entities.halloweenBannerJackos(34.65625, 5.75));
+		add(entities.halloweenBannerBloodwingsLow(20.375, 14.75));
 
 		add(entities.skeleton1Right(87.90625, 104.84));
 		add(entities.halloweenTrick(88.8125, 104.875));
@@ -5260,9 +5265,9 @@ export function createMainMap(world: World): ServerMap {
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
 		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
-		() => world.holiday === Holiday.Halloween, 0.1));
+	//ctrls.push(new ctrl.CollectableController(
+	//	world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
+	//	() => world.holiday === Holiday.Halloween, 0.1));
 
 	// ctrls.push(new ctrl.CollectableController(
 	// 	world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,

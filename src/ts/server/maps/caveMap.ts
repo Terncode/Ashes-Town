@@ -29,8 +29,10 @@ import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
 const toyTraderMessage = DefinedLocalization.define({
-	default: 'Ya tired of collecting gifts?',
-	ru: 'Не надоело носиться за подарками?'
+	//default: 'Ya tired of collecting gifts?',
+	//ru: 'Не надоело носиться за подарками?'
+	default: 'Sales! And, new toys!',
+	ru: 'Скидки! И новые игрушки!'
 });
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
@@ -45,6 +47,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.deadPony(14.0625, 6.625));
 		}
 	if (isHalloween) {
+		add(entities.halloweenBannerJackosLow(19.9375, 13.375));
 		add(entities.deadPony(13.6875, 3.33333333333333));
 		add(entities.bloodwall4(11.75, 3.29166666666667));
 		add(entities.bloodfloor2(11.5, 3.16666666666667));
@@ -99,6 +102,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	deserializeMap(map, mapData);
 	map.spawns.set('stableEntrance', rect(9, 8, 4, 2));
+	map.spawns.set('toys', rect(17, 14, 0.5, 0.5));
 
 	// for (let y = 0; y < map.height; y++) {
 	// 	for (let x = 0; x < map.width; x++) {
@@ -588,8 +592,11 @@ export function createCaveMap(world: World): ServerMap {
 			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
 			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
 			{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
-
 			{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
+
+			{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
+			{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
+			{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
 		];
 		if (trades.length !== toys.length) {
 			throw new Error('Incorrectly specified toys');
