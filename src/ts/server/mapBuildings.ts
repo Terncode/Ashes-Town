@@ -565,13 +565,13 @@ export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunctio
 	lockTile(map, x + 6, y - 1);
 }
 
-export function farmhouse(x: number, y: number, add: AddFunction) {
-	add(entities.farmhouseFront(x, y));
-	add(entities.farmhouseRoof1(x, y - 6));
-	add(entities.farmhouseRoof2(x, y - 3));
-	add(entities.farmhouseRoof3(x, y - 2));
-	add(entities.farmhouseRoof4(x, y));
-	add(entities.farmhouseRoof5(x, y));
+export function farmbarn(x: number, y: number, add: AddFunction) {
+	add(entities.farmbarnFront(x, y));
+	add(entities.farmbarnRoof1(x, y - 6));
+	add(entities.farmbarnRoof2(x, y - 3));
+	add(entities.farmbarnRoof3(x, y - 2));
+	add(entities.farmbarnRoof4(x, y));
+	add(entities.farmbarnRoof5(x, y));
 	add(entities.collider4x4nofly(x - 3.5, y - 4.5));
 	add(entities.collider2x4nofly(x + 0.5, y - 4.5));
 	add(entities.collider1x4nofly(x + 2.5, y - 4.5));

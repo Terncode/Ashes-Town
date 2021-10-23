@@ -11,7 +11,7 @@ import {
 	pickCandy, pickCap, createDogBright,
 } from '../mapUtils';
 import {
-	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn,
+	electrostation, antennae, farmbarn, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
@@ -776,7 +776,13 @@ const wallController = new WallController(world, map);
 	add(entities.chemlightGreen(53.75, 26));
 	add(entities.chemlightGreen(58.75, 21));
 
-	farmhouse(53, 66, add);
+	add(entities.farmhouseHouseRoof(91.5625, 30.8));
+	add(entities.farmhouseHouse(91.5625, 37.55));
+	add(entities.farmhouseKryltsoRoof(95.90625, 34));
+	add(entities.farmhouseKryltsoPerila(95.90625, 34));
+	add(entities.farmhouseKryltso(96.1875, 31.55));
+
+	farmbarn(53, 66, add);
 	electrostation(76, 15, add);
 	add(entities.electrostationLine(76.25, 9));
 	add(entities.electrostationLine(83, 9));
@@ -2309,7 +2315,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.buldingColtscouts(140, 5));
 
 
-	farmhouse(120, 29, add);
+	farmbarn(120, 29, add);
 	addWoodenFence(105, 21, 21);
 	addWoodenFence(105, 21, 21, false);
 	addWoodenFence(126, 21, 21, false);

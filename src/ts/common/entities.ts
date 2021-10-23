@@ -7544,12 +7544,18 @@ export const jailWindow = doodad(n('jailWindow'), sprites.jail_window, -2, 55, 0
 export const jailBarsWallUnder = doodad(n('jailBarsWallUnder'), sprites.jail_barswallunder, 0, -6, 0);
 export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.jail_barswalllongunder, 0, -6, 0);
 
-export const farmhouseFront = doodad(n('farmhouseFront'), sprites.farmhouse_front, 84, 146, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof1 = doodad(n('farmhouseRoof1'), sprites.farmhouse_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof2 = doodad(n('farmhouseRoof2'), sprites.farmhouse_roof2, 91, 164, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof3 = doodad(n('farmhouseRoof3'), sprites.farmhouse_roof3, 91, 137, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof4 = doodad(n('farmhouseRoof4'), sprites.farmhouse_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof5 = doodad(n('farmhouseRoof5'), sprites.farmhouse_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnFront = doodad(n('farmbarnFront'), sprites.building_farmbarn_front, 84, 146, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof1 = doodad(n('farmbarnRoof1'), sprites.building_farmbarn_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof2 = doodad(n('farmbarnRoof2'), sprites.building_farmbarn_roof2, 91, 164, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof3 = doodad(n('farmbarnRoof3'), sprites.building_farmbarn_roof3, 91, 137, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof4 = doodad(n('farmbarnRoof4'), sprites.building_farmbarn_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof5 = doodad(n('farmbarnRoof5'), sprites.building_farmbarn_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const farmhouseHouse = doodad(n('farmhouseHouse'), sprites.building_farmhouse_house, 109, 226, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseHouseRoof = doodad(n('farmhouseHouseRoof'), sprites.building_farmhouse_houseRoof, 109, 234, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseKryltso = doodad(n('farmhouseKryltso'), sprites.building_farmhouse_kryltso, 51, -6, 0);
+export const farmhouseKryltsoRoof = doodad(n('farmhouseKryltsoRoof'), sprites.building_farmhouse_kryltsoRoof, 42, 141, 0);
+export const farmhouseKryltsoPerila = doodad(n('farmhouseKryltsoPerila'), sprites.building_farmhouse_kryltsoPerila, 42, 45, 0);
 
 export const snowpatch1 = doodad(n('snowpatch1'), sprites.snowpatch_1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
 export const snowpatch2 = doodad(n('snowpatch2'), sprites.snowpatch_2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
