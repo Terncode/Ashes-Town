@@ -567,12 +567,16 @@ export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunctio
 
 export function farmhouse(x: number, y: number, add: AddFunction) {
 	add(entities.farmhouseFront(x, y));
-	add(entities.farmhouseShadow(x, y + 0.5));
 	add(entities.farmhouseRoof1(x, y - 6));
 	add(entities.farmhouseRoof2(x, y - 3));
 	add(entities.farmhouseRoof3(x, y - 2));
 	add(entities.farmhouseRoof4(x, y));
 	add(entities.farmhouseRoof5(x, y));
+	add(entities.collider4x4nofly(x - 3.5, y - 4.5));
+	add(entities.collider2x4nofly(x + 0.5, y - 4.5));
+	add(entities.collider1x4nofly(x + 2.5, y - 4.5));
+	add(entities.collider4x1nofly(x - 3.5, y - 0.5));
+	add(entities.collider3x1nofly(x + 0.5, y - 0.5));
 }
 
 export function grave (x: number, y: number, crossdown: boolean, add: AddFunction) {
