@@ -238,10 +238,6 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(27, 0, [0xe68e4aff, 0xa9a694ff, 0x514f4cff]), //jacko
 		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
 	];
-
-	if (DEVELOPMENT && toys.length > (40 + 1)) {
-		console.error('too many toys', toys.length);
-	}
 }
 
 let guns: (PaletteSpriteSet | undefined)[] = [];
