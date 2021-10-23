@@ -232,6 +232,10 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(23, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x9e9e9eff, 0x303030ff]), //grenade
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
+
+	//	set(26, 0, [0xe68e4aff, 0xa9a694ff, 0x514f4cff]), //pumpkin
+	//	set(27, 0, [0xe68e4aff, 0xa9a694ff, 0x514f4cff]), //jacko
+	//	set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bat
 	];
 
 	if (DEVELOPMENT && toys.length > (40 + 1)) {
@@ -889,6 +893,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
+	const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
+	const toysBehindEar = toyType === (41 || 42 || 43);
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Behind)) {
@@ -928,7 +934,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 
-	if (toy !== undefined) {
+	if (toy !== undefined && !toysBehindEar) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
@@ -1108,6 +1114,12 @@ export function drawHead(
 	if (masks !== undefined && maskEarAboveMane) {
 		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	} 
+
+	if (toy !== undefined && !toysBehindEar) {
+		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
+	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
+		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
+	}
 
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars && !hasNoEarHatAccessory && !hasNoEarMaskAccessory) {
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
