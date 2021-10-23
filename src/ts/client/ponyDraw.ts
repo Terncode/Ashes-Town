@@ -233,8 +233,8 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
 
-		set(26, 0, [0xe68e4aff, 0xa9a694ff, 0x514f4cff]), //pumpkin
-		set(27, 0, [0xe68e4aff, 0xa9a694ff, 0x514f4cff]), //jacko
+		set(26, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
+		set(27, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
 		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
 	];
 }
