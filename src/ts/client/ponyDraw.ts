@@ -167,7 +167,6 @@ const headOffsetsX = [0, 1, 1, 1, 1, 1, 0];
 const headOffsetsY = [0, 0, 1, 1, 0, 0, 0];
 
 let toys: (PaletteSpriteSet | undefined)[] = [];
-const behindToyTypes = [41, 42, 43];
 
 export function initializeToys(paletteManager: PaletteManager) {
 	function set(type: number, pattern: number, colors: number[]): PaletteSpriteSet {
@@ -931,8 +930,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-
-	if (toy !== undefined && !includes(behindToyTypes, options.toy)) {
+	if (toy !== undefined && !shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
@@ -1114,7 +1112,7 @@ export function drawHead(
 	}
 
 	const toy = att(toys, options.toy);
-	if (toy !== undefined && !includes(behindToyTypes, options.toy)) {
+	if (toy !== undefined && shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
@@ -1163,6 +1161,18 @@ function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity |
 			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
 		}
 	}
+}
+
+const behindToyTypes = [41, 42, 43];
+const headAccessoriesCoveringEars = [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 53, 54, 55, 56, 57, 57, 59, 60, 61, 62];
+function shouldDrawToyBehind(toy: number, headAccessoriesType?: number) {
+	if (includes(behindToyTypes, toy)) {
+		if (headAccessoriesType && includes(headAccessoriesCoveringEars, headAccessoriesType)) {
+			return false;
+		}
+		return true;
+	}
+	return false;
 }
 
 function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: number) {
