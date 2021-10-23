@@ -3,7 +3,7 @@ import { World } from './world';
 import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { /*getEntityType, */ stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
@@ -872,4 +872,38 @@ export function createNpc(x: number, y: number, name: string, info: string, add:
 			add(e);
 	}
 	return entity as NPC;
+}
+
+interface SkeletonState {
+	state: AnimatedSkeletonAnimation;
+	percentage: number;
+	time: number;
+}
+
+export function createAnimatedSkeleton(x: number, y: number, add: (entity: ServerEntity) => ServerEntity) {
+	const entity = add(entities.haloAnimatedSkeleton(x, y));
+	const stateArray: SkeletonState[] = [
+		{ state: AnimatedSkeletonAnimation.Lying, percentage: 1, time: 200},
+		{ state: AnimatedSkeletonAnimation.Wake, percentage: 1, time: 2},
+		{ state: AnimatedSkeletonAnimation.Turn, percentage: 0.5, time: 2},
+		{ state: AnimatedSkeletonAnimation.Lie, percentage: 1, time: 2},
+	];
+	let stateIndex = 0;
+	const getNextState = (): SkeletonState => {
+		stateIndex = ++stateIndex % stateArray.length;
+		if (Math.random() >= stateArray[stateIndex].percentage) {
+			return getNextState();
+		}
+		return stateArray[stateIndex];
+	};
+	let time = random(200);
+	entity.serverUpdate = (delta) => {
+		if (time < 0) {
+			const newState = getNextState();
+			time = newState.time;
+			setEntityAnimation(entity, newState.state);
+		} else {
+			time -= delta;
+		}
+	};
 }

@@ -380,7 +380,7 @@ export function createStableMap(world: World): ServerMap {
 
 	add(entities.stableWallSideNoCollider(32, 45));
 	add(entities.stableWallSideNoCollider(32, 47));
-		
+
 	add(entities.benchMetal(21.5, 43.125));
 	add(entities.benchMetal(21.5, 48.125));
 
@@ -394,7 +394,7 @@ export function createStableMap(world: World): ServerMap {
 	placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, add);
 
 	add(entities.stableWallHalfLeft(16.5, 52.5));
-	add(entities.stableWallHalf(18.5, 52.5));	
+	add(entities.stableWallHalf(18.5, 52.5));
 	add(entities.stableWallHalfRight(20.5, 52.5));
 
 	add(entities.stableWallMiddleSideLeft(16, 52.5));

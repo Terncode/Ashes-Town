@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity } from '../mapUtils';
+	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -16,8 +16,7 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	animatedskeletonAnimation, ParticleRadiationAnimation,
-	TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
+	ParticleRadiationAnimation, TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
 import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
@@ -123,7 +122,7 @@ function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
 	});
 	holdItem(npc, entities.cigar2.type);
 
-    let sleepUntil = 0;
+	let sleepUntil = 0;
 	let yawn = 5;
 
 	npc.serverUpdate = (delta, now) => {
@@ -1005,45 +1004,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		});
 		add(entities.bloodfloortriangle(98.5125, 45.625));
 
-		//animatedskeleton
-		const addanimatedskeleton = (x: number, y: number) => {
-			const entity = add(entities.halo_animatedskeleton(x, y));
-			let lieDelay = 600;
-			let turnDelay = 2;
-			let shouldTurn = 1;
-			let lieDown = 5;
-			let lying = true;
-
-
-			entity.serverUpdate = delta => {
-				lieDelay -= delta;
-				turnDelay -= delta;
-				lieDown -= delta;
-
-				if (lieDelay <= 0) {
-					lying = false;
-					setEntityAnimation(entity, animatedskeletonAnimation.Wake);
-					turnDelay = 2;
-					lieDelay = random(600, 900, true);
-					shouldTurn = random(0, 1, true);
-					lieDown = 5;
-				} else if (lieDown <= 0) {
-					lying = true;
-					setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-				}
-
-				if (lying === false) {
-					if (turnDelay <= 0 && shouldTurn <= 0.5) {
-						setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-						shouldTurn = 1;
-					}
-				}
-			};
-		};
-		addanimatedskeleton(63.4375, 5.25);
-		addanimatedskeleton(59.25, 146.5);
-		addanimatedskeleton(148.34375, 104.875);
-		addanimatedskeleton(122.09, 28.42);
+		createAnimatedSkeleton(63.4375, 5.25, add);
+		createAnimatedSkeleton(59.25, 146.5, add);
+		createAnimatedSkeleton(148.34375, 104.875, add);
+		createAnimatedSkeleton(122.09, 28.42, add);
 
 		createEyes(82.563, 113.5);
 		createEyes(82.563, 113.5);
@@ -1167,14 +1131,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoOn(109.21875, 65.125));
 		add(entities.jackoTrader1(18.25, 124.542));
 		add(entities.jackoMain2(88.46875, 64));
-		addanimatedskeleton(66, 61);
-		addanimatedskeleton(127.97, 4.67);
-		addanimatedskeleton(53.31, 99.88);
-		addanimatedskeleton(146.72, 153.25);
-		addanimatedskeleton(25.1875, 131.25);
-		addanimatedskeleton(2.66, 117.96);
-		addanimatedskeleton(27.78125, 25);
-		addanimatedskeleton(159.1, 120.2);
+		createAnimatedSkeleton(66, 61, add);
+		createAnimatedSkeleton(127.97, 4.67, add);
+		createAnimatedSkeleton(53.31, 99.88, add);
+		createAnimatedSkeleton(146.72, 153.25, add);
+		createAnimatedSkeleton(25.1875, 131.25, add);
+		createAnimatedSkeleton(2.66, 117.96, add);
+		createAnimatedSkeleton(27.78125, 25, add);
+		createAnimatedSkeleton(159.1, 120.2, add);
 
 	} else {
 		add(entities.deadPony(159.1, 120.2));
@@ -1509,7 +1473,7 @@ export function createMainMap(world: World): ServerMap {
 	function cliffWall3(x: number, y: number) {
 		add(entities.cliffWall3(x, y));
 		cliffDecals(x, y);
-		lockTiles(map, x - 1, y - 1, 2, 5);;
+		lockTiles(map, x - 1, y - 1, 2, 5);
 	}
 	function cliffWall(x: number, y: number, h: number) {
 		cliffWall1(x, y);
@@ -5050,7 +5014,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//island above raidcamp
 
-    tent1brownlong(42.125, 112, add);
+	tent1brownlong(42.125, 112, add);
 	add(entities.campfireOn(40.719, 118.917));
 	add(entities.shelterSofaFront(40.188, 117.125));
 	add(entities.mreboxTall(38.969, 117.583));

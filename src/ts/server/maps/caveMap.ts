@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createBloatSprite, createNpc } from '../mapUtils';
+import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -13,7 +13,7 @@ import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils
 //import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { setEntityAnimation, updateEntityOptions } from '../entityUtils';
-import { animatedskeletonAnimation, ParticleRadiationAnimation } from '../../common/entities';
+import { ParticleRadiationAnimation } from '../../common/entities';
 import { random } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
@@ -41,42 +41,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		return world.addEntity(entity, map);
 	}
 
-	//animatedskeleton
-	const addanimatedskeleton = (x: number, y: number) => {
-		const entity = add(entities.halo_animatedskeleton(x, y));
-		let lieDelay = 600;
-		let turnDelay = 2;
-		let shouldTurn = 1;
-		let lieDown = 5;
-		let lying = true;
-
-
-		entity.serverUpdate = delta => {
-			lieDelay -= delta;
-			turnDelay -= delta;
-			lieDown -= delta;
-
-			if (lieDelay <= 0) {
-				lying = false;
-				setEntityAnimation(entity, animatedskeletonAnimation.Wake);
-				turnDelay = 2;
-				lieDelay = random(900, 1500, true);
-				shouldTurn = random(0, 1, true);
-				lieDown = 5;
-			} else if (lieDown <= 0) {
-				lying = true;
-				setEntityAnimation(entity, animatedskeletonAnimation.Lie);
-			}
-
-			if (lying === false) {
-				if (turnDelay <= 0 && shouldTurn <= 0.5) {
-					setEntityAnimation(entity, animatedskeletonAnimation.Turn);
-					shouldTurn = 1;
-				}
-			}
-		};
-	};
-	if(!isHalloween) {
+	if (!isHalloween) {
 		add(entities.deadPony(14.0625, 6.625));
 		}
 	if (isHalloween) {
@@ -86,7 +51,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodfloor3(12.53125, 3.25));
 		add(entities.jackoSaloon1(20.21875, 13.25));
 
-		addanimatedskeleton(14.0625, 6.625);
+		createAnimatedSkeleton(14.0625, 6.625, add);
 		add(entities.skeleton1Right(18.125, 11.583));
 		add(entities.skull3(22.25, 15.09));
 		add(entities.skull4(22.188, 10.542));
