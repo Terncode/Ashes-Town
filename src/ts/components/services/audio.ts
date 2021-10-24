@@ -61,6 +61,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 			];
 		default:
 			return [
+				'ranger',
 				'traveler',
 				'wastelands',
 				'shadows',
@@ -80,7 +81,7 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'bittersweet-celebrations',
 				] : []),
 				...(holiday === Holiday.Halloween ? [
-					'ghost',
+					'total-eclipse',
 					'your-last-nightmare',
 					'eternal',
 				] : []),
