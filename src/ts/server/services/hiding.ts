@@ -12,17 +12,29 @@ import { addHide } from '../db';
 import { HidingStats } from '../../common/adminInterfaces';
 import { getEntityName } from '../entityUtils';
 import { saySystem } from '../chat';
+import { DefinedLocalization } from '../../common/localization';
 
 interface Hide {
 	by: string;
 	who: string;
 }
 
-const hidePlayerLimit = 'Cannot hide any more players.';
-const cannotHidePlayerInParty = 'Cannot hide players from your party.';
-const cannotHideFriends = 'Cannot hide friends.';
-const unhideAllLimit = 'Cannot unhide hidden players, try again later.';
-const unhideAllLimitNote = 'You can only do this once per hour.';
+const hidePlayerLimit = DefinedLocalization.define({
+	default: 'Cannot hide any more players.',
+});
+const cannotHidePlayerInParty = DefinedLocalization.define({
+	default: 'Cannot hide players from your party.',
+});
+const cannotHideFriends = DefinedLocalization.define({
+	default: 'Cannot hide friends.',
+});
+const unhideAllLimit = DefinedLocalization.define({
+	default: 'Cannot unhide hidden players, try again later.',
+});
+const unhideAllLimitNote = DefinedLocalization.define({
+	default: 'You can only do this once per hour.',
+});
+
 
 function clientInfo({ accountId, account, characterName }: IClient) {
 	return `${characterName} (${account.name}) [${accountId}]`;
@@ -130,11 +142,11 @@ export class HidingService {
 		if (requester.accountId === target.accountId) {
 			saySystem(requester, `Cannot hide yourself`);
 		} else if (requester.party && includes(requester.party.clients, target)) {
-			this.notifications.addNotification(requester, simpleNotification(cannotHidePlayerInParty));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHidePlayerInParty)));
 		} else if (isFriend(requester, target)) {
-			this.notifications.addNotification(requester, simpleNotification(cannotHideFriends));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHideFriends)));
 		} else if (count >= HIDE_LIMIT) {
-			this.notifications.addNotification(requester, simpleNotification(hidePlayerLimit));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(hidePlayerLimit)));
 		} else {
 			this.notifications.addNotification(requester, {
 				id: 0,
@@ -150,7 +162,7 @@ export class HidingService {
 		const unhideTimestamp = this.unhides.get(requester.accountId) || 0;
 
 		if (unhideTimestamp > Date.now()) {
-			this.notifications.addNotification(requester, simpleNotification(unhideAllLimit, unhideAllLimitNote));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(unhideAllLimit), requester.localization.get(unhideAllLimitNote)));
 		} else {
 			this.notifications.addNotification(requester, {
 				id: 0,
