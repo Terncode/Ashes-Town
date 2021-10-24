@@ -329,8 +329,10 @@ const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 
 const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58, 62];
 const maneTypeCase0 = [4, 14, 24];
-const maneTypeCase1 = [1, 2, 11, 17, 18, 23, 24];
-const maneTypeCase3 = [0, 16];
+const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
+const maneTypeCase3 = [0, 16, 33, 34];
+const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
+const maneTypeCase5 = [22, 25];
 
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
@@ -527,7 +529,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// far leg accessory in front
 	if (draw(options, NoDraw.FrontFarLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
+		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg armor extra top
@@ -653,7 +655,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// leg accessory in front
 	if (draw(options, NoDraw.FrontLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
 	// close legs front extra
@@ -893,6 +895,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 	const behindToyTypes = [41, 42, 43];
+	const pumpkinToyTypes = [41, 42];
 	//0
 	if (includes(maneTypeCase0, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 0;
@@ -908,10 +911,36 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	//special
 	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
 		extraX = 3;
-		extraY = -1;
+		extraY = 0;
 	}
 	if (info.mane?.type === 12 && includes([41, 42], options.toy) && !hasNoEarHatAccessory) { //pumpkin and jacko
 		extraX = 4;
+		extraY = 1;
+	}
+	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 3;
+		extraY = -1;
+	}
+	if (info.mane?.type === 49 && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -3;
+		extraY = 3;
+	}
+	
+	if (info.mane?.type === 24 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 0;
+		extraY = 1;
+	}
+	if (includes(maneTypeCase4, info.mane?.type) && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraY = 1;
+	}
+	if (includes(maneTypeCase5, info.mane?.type) && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraY = 0;
+	}
+	if (info.mane?.type === 22 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 2;
+		extraY = 0;
+	}
+	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraY = 1;
 	}
 
@@ -1080,7 +1109,7 @@ export function drawHead(
 	const masks = info.masks;
 	const maskType = info.masks ? info.masks.type : -1;
 	const maskType2 = info.masks ? info.masks.type : 0;
-	const maskEarAboveMane = info.masks ? info.masks.type : 7;
+	const maskEarAboveMane = [7];
 	let showFaceAcc2 = false;
 
 	if (faceAccessory !== undefined) {
@@ -1133,7 +1162,7 @@ export function drawHead(
 		drawSet(batch, sprites.horns, info.horn, x, y, WHITE);
 	}
 
-	if (masks !== undefined && maskEarAboveMane) {
+	if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
 		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 

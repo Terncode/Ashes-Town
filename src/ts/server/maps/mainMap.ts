@@ -650,8 +650,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(138.188, 3.750));
 	}
 
-	if (isWinter) {
+	else if (isWinter) {
 		addNPCTrader(1, add);
+	} else if (isHalloween) {
+		addNPCTrader(2, add);
+	} else {
+		addNPCTrader(0, add);
+	}
+
+	if (isWinter) {
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
 		add(entities.snowGraveyard3(143.5, 98.125));
@@ -904,10 +911,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(26.91, 89.88));
 		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
-	} else if (isHalloween) {
-		addNPCTrader(2, add);
 	} else {
-		addNPCTrader(0, add);
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch3(82.25, 126.625));
