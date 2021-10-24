@@ -76,14 +76,14 @@ function updateTradesCopperCaps() {
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
-function addNPCTrader(type: number, add: (entity: ServerEntity) => ServerEntity) {
+function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
 	const { x, y } = copperCapsPos;
 	const entity = add(entities.npcTrader(x, y)) as NPC;
 	setEntityName(entity, 'Copper Caps');
-	if (type === 1) {
-		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
-	} else if (type === 2) {
+	if (holiday === Holiday.Halloween) {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDM1NTVCMSVSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBfAEJwAoQQBEBhcEIAcA');
+	} else if (season === Season.Winter) {
+		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
 	} else {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
 	}
@@ -97,7 +97,7 @@ function addNPCTrader(type: number, add: (entity: ServerEntity) => ServerEntity)
 
 	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
 
-	const dialogues = createRandomDialogue(1 ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
+	const dialogues = createRandomDialogue(season === Season.Winter ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
 
 	entity.serverUpdate = delta => {
 		blinkDelay -= delta;
@@ -650,13 +650,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(138.188, 3.750));
 	}
 
-	if (isWinter) {
-		addNPCTrader(1, add);
-	} else if (isHalloween) {
-		addNPCTrader(2, add);
-	} else {
-		addNPCTrader(0, add);
-	}
+	addNPCTrader(world.season, world.holiday, add);
 
 	if (isWinter) {
 		add(entities.snowGraveyard1(149.875, 98.125));
