@@ -40,6 +40,28 @@ const unhideAllLimitNote = DefinedLocalization.define({
 	ru: 'Вы можете делать это только один раз в час.'
 });
 
+const cannotHideYourself = DefinedLocalization.define({
+	default: 'Cannot hide yourself',
+});
+const hideConfirmation = DefinedLocalization.define({
+	default: `Are you sure you want to hide <b>#NAME#</b> ?`,
+});
+const unhideConfirmation = DefinedLocalization.define({
+	default: 'Are you sure you want to unhide all temporarily hidden players ?',
+});
+const unhideConfirmationNote = DefinedLocalization.define({
+	default: 'You can only do this once per hour. This action will require re-joining the game.',
+});
+const confirmHideMessage = DefinedLocalization.define({
+	default: '%requester.characterName (%requester.account.name) hides %clientInfo(target)',
+});
+const confirmHideMessagePermanent = DefinedLocalization.define({
+	default: '%requester.characterName (%requester.account.name) hides %clientInfo(target) (permanent)',
+});
+const unhideAll = DefinedLocalization.define({
+	default: 'unhide all',
+});
+
 
 function clientInfo({ accountId, account, characterName }: IClient) {
 	return `${characterName} (${account.name}) [${accountId}]`;
@@ -145,7 +167,7 @@ export class HidingService {
 		const count = hides && hides.size || 0;
 
 		if (requester.accountId === target.accountId) {
-			saySystem(requester, `Cannot hide yourself`);
+			saySystem(requester, requester.localization.get(cannotHideYourself));
 		} else if (requester.party && includes(requester.party.clients, target)) {
 			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHidePlayerInParty)));
 		} else if (isFriend(requester, target)) {
@@ -157,7 +179,7 @@ export class HidingService {
 				id: 0,
 				name: target.pony.name || '',
 				entityId: target.pony.id,
-				message: `Are you sure you want to hide <b>#NAME#</b> ?`,
+				message: requester.localization.get(hideConfirmation),
 				flags: NotificationFlags.Yes | NotificationFlags.No | (target.pony.nameBad ? NotificationFlags.NameBad : 0),
 				accept: () => this.confirmHide(requester, target, timeout),
 			});
@@ -172,8 +194,8 @@ export class HidingService {
 			this.notifications.addNotification(requester, {
 				id: 0,
 				name: '',
-				message: 'Are you sure you want to unhide all temporarily hidden players ?',
-				note: 'You can only do this once per hour. This action will require re-joining the game.',
+				message: requester.localization.get(unhideConfirmation),
+				note: requester.localization.get(unhideConfirmationNote),
 				flags: NotificationFlags.Yes | NotificationFlags.No,
 				accept: () => this.unhideAll(requester),
 			});
@@ -181,11 +203,11 @@ export class HidingService {
 	}
 	confirmHide(requester: IClient, target: IClient, timeout: number) {
 		if (this.hide(requester, target, timeout)) {
-			let message = `${requester.characterName} (${requester.account.name}) hides ${clientInfo(target)}`;
-
-			if (timeout === 0) {
-				message += ' (permanent)';
-			}
+			let message = timeout === 0 ? requester.localization.get(confirmHideMessagePermanent) : requester.localization.get(confirmHideMessage);
+			message = message
+							.replace('%requester.characterName', requester.characterName)
+							.replace('%requester.account.name', requester.account.name)
+							.replace('%clientInfo(target)', clientInfo(target));
 
 			this.log(systemMessage(requester.accountId, message));
 		}
@@ -266,7 +288,7 @@ export class HidingService {
 			this.unhidesAll.next(by);
 		}
 
-		this.log(systemMessage(by, 'unhide all'));
+		this.log(systemMessage(by, byClient.localization.get(unhideAll)));
 	}
 	merged(target: string, merge: string) {
 		const targetHides = this.hides.get(target);
