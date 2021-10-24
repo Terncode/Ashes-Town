@@ -33,33 +33,31 @@ const cannotHideFriends = DefinedLocalization.define({
 });
 const unhideAllLimit = DefinedLocalization.define({
 	default: 'Cannot unhide hidden players, try again later.',
-	ru: 'Невозможно показать скрытых игроков, попробуйте позже.'
+	ru: 'Невозможно раскрыть скрытых игроков, попробуйте позже.'
 });
 const unhideAllLimitNote = DefinedLocalization.define({
 	default: 'You can only do this once per hour.',
 	ru: 'Вы можете делать это только один раз в час.'
 });
-
 const cannotHideYourself = DefinedLocalization.define({
 	default: 'Cannot hide yourself',
+	ru: 'Невозможно скрыть самого себя'
 });
 const hideConfirmation = DefinedLocalization.define({
 	default: `Are you sure you want to hide <b>#NAME#</b> ?`,
+	ru: `Вы уверены что хотите скрыть <b>#NAME#</b> ?`
 });
 const unhideConfirmation = DefinedLocalization.define({
 	default: 'Are you sure you want to unhide all temporarily hidden players ?',
+	ru: 'Вы уверены что хотите раскрыть всех временно скрытых игроков?'
 });
 const unhideConfirmationNote = DefinedLocalization.define({
 	default: 'You can only do this once per hour. This action will require re-joining the game.',
-});
-const confirmHideMessage = DefinedLocalization.define({
-	default: '%requester.characterName (%requester.account.name) hides %clientInfo(target)',
-});
-const confirmHideMessagePermanent = DefinedLocalization.define({
-	default: '%requester.characterName (%requester.account.name) hides %clientInfo(target) (permanent)',
+	ru: 'Вы можете делать это только раз в час. При раскрытии игроков нужно будет перезайти в игру.'
 });
 const unhideAll = DefinedLocalization.define({
 	default: 'unhide all',
+	ru: 'раскрыть всех'
 });
 
 
@@ -203,12 +201,10 @@ export class HidingService {
 	}
 	confirmHide(requester: IClient, target: IClient, timeout: number) {
 		if (this.hide(requester, target, timeout)) {
-			let message = timeout === 0 ? requester.localization.get(confirmHideMessagePermanent) : requester.localization.get(confirmHideMessage);
-			message = message
-							.replace('%requester.characterName', requester.characterName)
-							.replace('%requester.account.name', requester.account.name)
-							.replace('%clientInfo(target)', clientInfo(target));
-
+			let message = `${requester.characterName} (${requester.account.name}) hides ${clientInfo(target)}`;
+			if (timeout === 0) {
+				message += ' (permanent)';
+			}
 			this.log(systemMessage(requester.accountId, message));
 		}
 	}
