@@ -328,6 +328,10 @@ function getWakeColor(swimType: SwimType) {
 const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47, 49];
 const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58, 62];
+const maneTypeCase0 = [4, 14, 24];
+const maneTypeCase1 = [1, 2, 11, 17, 18, 23, 24];
+const maneTypeCase3 = [0, 16];
+
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
 	const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
@@ -890,15 +894,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	const behindToyTypes = [41, 42, 43];
 	//0
-	if (includes([4, 14, 24], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+	if (includes(maneTypeCase0, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 0;
 	}
 	//1
-	if (includes([1, 2, 11, 17, 18, 23, 24], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+	if (includes(maneTypeCase1, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 1;
 	}
 	//5
-	if (includes([0, 16], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+	if (includes(maneTypeCase3, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 5;
 	}
 	//special
