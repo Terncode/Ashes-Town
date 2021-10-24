@@ -87,6 +87,7 @@ function addNPCTrader(type: number, add: (entity: ServerEntity) => ServerEntity)
 	} else {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
 	}
+	add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 
 	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
 
@@ -651,7 +652,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isWinter) {
 		addNPCTrader(1, add);
-		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
 		add(entities.snowGraveyard3(143.5, 98.125));
@@ -908,7 +908,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addNPCTrader(2, add);
 	} else {
 		addNPCTrader(0, add);
-		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
 		add(entities.cloverPatch3(82.25, 126.625));
