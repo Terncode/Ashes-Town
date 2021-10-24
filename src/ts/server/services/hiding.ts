@@ -21,18 +21,23 @@ interface Hide {
 
 const hidePlayerLimit = DefinedLocalization.define({
 	default: 'Cannot hide any more players.',
+	ru: 'Достигнут лимит скрытия игроков.'
 });
 const cannotHidePlayerInParty = DefinedLocalization.define({
 	default: 'Cannot hide players from your party.',
+	ru: 'Невозможно скрыть участников вашей пати.'
 });
 const cannotHideFriends = DefinedLocalization.define({
 	default: 'Cannot hide friends.',
+	ru: 'Невозможно скрыть ваших друзей.'
 });
 const unhideAllLimit = DefinedLocalization.define({
 	default: 'Cannot unhide hidden players, try again later.',
+	ru: 'Невозможно показать скрытых игроков, попробуйте позже.'
 });
 const unhideAllLimitNote = DefinedLocalization.define({
 	default: 'You can only do this once per hour.',
+	ru: 'Вы можете делать это только один раз в час.'
 });
 
 
