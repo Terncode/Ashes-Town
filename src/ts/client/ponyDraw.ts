@@ -888,6 +888,28 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			break;
 		}
 	}
+	const behindToyTypes = [41, 42, 43];
+	//0
+	if (includes([4, 14, 24], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 0;
+	}
+	//1
+	if (includes([1, 2, 11, 17, 18, 23, 24], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 1;
+	}
+	//5
+	if (includes([0, 16], info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 5;
+	}
+	//special
+	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 3;
+		extraY = -1;
+	}
+	if (info.mane?.type === 12 && includes([41, 42], options.toy) && !hasNoEarHatAccessory) { //pumpkin and jacko
+		extraX = 4;
+		extraY = 1;
+	}
 
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
