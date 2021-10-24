@@ -1,3 +1,28 @@
+#### v1.21.4 10-24-2021
+- Nightmare Night!
+- Added more spookiness!
+- Ping-Pong's toys on sale during Nightmare Night event!
+- Added new Nightmare Night song "Total Eclipse"
+- Added electric prods and scythes
+- Added 6 new manes
+- Added 3 new toys
+- Added 2 new face patterns
+- Added 5 new emojis
+- Added more russian localization
+- Scythes will be available to buy from Copper Caps every day during Nightmare Night
+- Changed day cycle during Nightmare Night event
+- Improved some sprites
+- Improved Nuka and Sparkle sign lights
+- Improved toy and head accessory offsets with some manes
+- Fixed various issues with Patreon rewards
+- Fixed some issues with back legs bottom armor pieces
+- Fixed wearing front leg gloves on one leg making accessory on the other leg to be displayed above chest sleeves
+- Fixed griffon claws being displayed under front leg gloves
+- Fixed ear being displayed under manes when wearing Enclave earless mask
+- Fixed not being able to put campfires near Saloon during night time
+- Fixed being able to put campfires under utility poles
+- Fixed some map errors
+
 #### v1.21.3 10-13-2021
 - Season changed to Autumn!
 - Fixed more Patreon reward issues
