@@ -650,7 +650,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(138.188, 3.750));
 	}
 
-	else if (isWinter) {
+	if (isWinter) {
 		addNPCTrader(1, add);
 	} else if (isHalloween) {
 		addNPCTrader(2, add);
