@@ -1238,11 +1238,11 @@ export const spear = collectable(n('spear'), sprites.wepmel_spear, 0, mixPickabl
 export const nukaSign = doodad(n('nukaSign'), sprites.wepmel_nukasign, 35, 16, 0,
 	mixPickable(25, 41),
 	mixLightSprite(sprites.light_nukasign, 0xff401dff, 35, 16),
-	mixLight(0xef0000fa, 27, 9, 130, 150));
+	mixLight(0x981c1cfa, 27, -1, 130, 150));
 export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel_sparklesign, 35, 16, 0,
 	mixPickable(25, 41),
-	mixLightSprite(sprites.light_sparklesign, 0xd044ffff, 35, 16),
-	mixLight(0xa65b98ff, 27, 9, 100, 120));
+	mixLightSprite(sprites.light_sparklesign, 0x8d2fadff, 35, 16),
+	mixLight(0xa65b98ff, 27, -1, 100, 120));
 export const stopsign = doodad(n('stopsign'), sprites.wepmel_stopsign, 36, 11, 0, mixPickable(26, 42));
 export const razor = doodad(n('razor'), sprites.wepmel_razor, 10, 0, 0, mixPickable(27, 41));
 export const machetev1 = doodad(n('machetev1'), sprites.wepmel_machetev1, 13, 1, 0, mixPickable(23, 42));
