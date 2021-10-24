@@ -76,12 +76,14 @@ function updateTradesCopperCaps() {
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
-function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEntity) {
+function addNPCTrader(type: number, add: (entity: ServerEntity) => ServerEntity) {
 	const { x, y } = copperCapsPos;
 	const entity = add(entities.npcTrader(x, y)) as NPC;
 	setEntityName(entity, 'Copper Caps');
-	if (winter) {
+	if (type === 1) {
 		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAEggGWAQfAkVimAHihJExgoVaxQBiKFBd6GAYDC+IABAA=');
+	} else if (type === 2) {
+		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDM1NTVCMSVSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBfAEJwAoQQBEBhcEIAcA');
 	} else {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
 	}
@@ -94,7 +96,7 @@ function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEnt
 
 	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
 
-	const dialogues = createRandomDialogue(winter ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
+	const dialogues = createRandomDialogue(1 ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
 
 	entity.serverUpdate = delta => {
 		blinkDelay -= delta;
@@ -648,7 +650,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
-		addNPCTrader(isWinter, add);
+		addNPCTrader(1, add);
 		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
@@ -902,8 +904,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(26.91, 89.88));
 		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
 		addSnowPile(entities.snowPileMedium(15.81, 53.46));
+	} else if (isHalloween) {
+		addNPCTrader(2, add);
 	} else {
-		addNPCTrader(false, add);
+		addNPCTrader(0, add);
 		add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
 		add(entities.drownedChar1(102.46875, 155.75));
 		add(entities.cloverPatch3(153.9375, 122));
@@ -962,8 +966,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.trees3[0](88.30, 82));
 		add(entities.trees3[2](95, 94));
 		add(entities.trees3[0](84, 97));
-			add(entities.trees3[1](74, 83.80));
-	add(entities.trees3[2](46, 77));
+		add(entities.trees3[1](74, 83.80));
+		add(entities.trees3[2](46, 77));
 	}
 
 	const createEyes = (x: number, y: number) => {

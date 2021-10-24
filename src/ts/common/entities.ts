@@ -2990,6 +2990,7 @@ export const npcTrader = registerMix(n('npcTrader'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.npc_trader, dx: 14, dy: 38, palette: 0 },
 		winter: { sprite: sprites.npc_traderWinter, dx: 14, dy: 38, palette: 0 },
+		halloween:  { season: Season.Autumn, sprite: sprites.npc_traderHalloween, dx: 14, dy: 38, palette: 0 },
 	}),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-16, -36, 32, 60, 3),
