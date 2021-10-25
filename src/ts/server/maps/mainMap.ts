@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
-	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
+	pickCandy, pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, upscaleTiles } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -42,7 +42,8 @@ import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
-const mainMapTiles = deserializeTiles(mainMapData.tiles);
+//const mainMapTiles = deserializeTiles(mainMapData.tiles);
+const mainMapTiles =  upscaleTiles(20, 30, deserializeTiles(mainMapData.tiles), TileType.Grate);
 
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
@@ -1303,7 +1304,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 }
 
 export function createMainMap(world: World): ServerMap {
-	const mapSize = 20;
+	const mapSize = 30;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
