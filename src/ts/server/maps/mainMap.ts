@@ -1110,32 +1110,32 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.bloodStatuelunaFountain(96.46875, 118.584));
 
 		add(entities.jackoOn(155.219, 91.958));
-		add(entities.jackoStable3(72.625, 31.292));
-		add(entities.jackoStable3(6.625, 38.958));
-		add(entities.jackoSaloon1(40.594, 117.167));
-		add(entities.jackoStable3(97.813, 141.417));
-		add(entities.jackoOn(129.938, 15.5));
-		add(entities.jackoSaloon1(104.125, 8.667));
-		add(entities.jackoMain1(95.5, 18.750));
+		add(entities.jacko54(72.625, 30.8));
+		add(entities.jacko62(6.625, 38.958));
+		add(entities.jacko75(40.594, 117.167));
+		add(entities.jacko54(97.90625, 141.09));
+		add(entities.jackoOn(129.938, 15.55));
+		add(entities.jacko65(104.125, 8.17));
+		add(entities.jacko90(95.5, 18.750));
 		add(entities.jackoOn(60.656, 3.167));
 
-		add(entities.jackoTrader1(38.84375, 42.5));
-		add(entities.jackoTrader1(25.65625, 15.625));
-		add(entities.jackoMain2(124.4375, 93));
-		add(entities.jackoMain1(146.8125, 15.542));
-		add(entities.jackoMain1(135.0625, 65.292));
-		add(entities.jackoMain1(48.84375, 5.25));
+		add(entities.jacko32(38.84375, 42.5));
+		add(entities.jacko32(25.65625, 15.625));
+		add(entities.jacko47(124.4375, 93));
+		add(entities.jacko90(146.8125, 15.542));
+		add(entities.jacko90(135.0625, 65.292));
+		add(entities.jacko90(48.84375, 5.25));
 
 		add(entities.jackoOn(15.1875, 83.792));
-		add(entities.jackoTrader1(8.59375, 74.792));
-		add(entities.jackoMain1(9.75, 68.042));
-		add(entities.jackoStable1(54.03125, 134.917));
-		add(entities.jackoStable1(47.8125, 142.92));
-		add(entities.jackoSaloon1(96.9375, 120.625));
-		add(entities.jackoMain2(152, 139));
+		add(entities.jacko32(8.59375, 74.792));
+		add(entities.jacko90(9.75, 68.042));
+		add(entities.jacko65(54.03125, 134.917));
+		add(entities.jacko65(47.8125, 142.92));
+		add(entities.jacko75(96.9375, 120.625));
+		add(entities.jacko47(152, 139));
 		add(entities.jackoOn(109.21875, 65.125));
-		add(entities.jackoTrader1(18.25, 124.542));
-		add(entities.jackoMain2(88.46875, 64));
+		add(entities.jacko32(18.25, 124.542));
+		add(entities.jacko47(88.46875, 64));
 		createAnimatedSkeleton(66, 61, add);
 		createAnimatedSkeleton(127.97, 4.67, add);
 		createAnimatedSkeleton(53.31, 99.88, add);
@@ -1171,48 +1171,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.holly(37.5, 69.875));
 		add(entities.holly(40.625, 69.875));
 
-		/*add(entities.deadPonyXmas(66, 61));
-		add(entities.deadPonyXmas(87, 63));
-		add(entities.deadPonyXmas(56, 89.70));
-		add(entities.deadPonyXmas(58.03, 112.92));
-		add(entities.deadPonyXmas(53.31, 99.88));
-
-		add(entities.deadPonyXmas(103.3, 150));*/
 		add(entities.bloodfloor4(104.5, 149.8));
 
-		/*add(entities.deadPonyXmas(62.44, 131.25));
-		add(entities.deadPonyXmas(86.63, 146.58));
-		add(entities.deadPonyXmas(58.69, 150.83));
-		add(entities.deadPonyXmas(123.78, 155.08));
-		add(entities.deadPonyXmas(146.72, 153.25));
-		add(entities.deadPonyXmas(143.81, 95.75));
-		add(entities.deadPonyXmas(126.75, 85.92));
-
-		add(entities.deadPonyXmas(8.53, 102.63));
-		add(entities.deadPonyXmas(31, 126.58));
-		add(entities.deadPonyXmas(27.81, 122.46));
-		add(entities.deadPonyXmas(9.69, 150.92));
-		add(entities.deadPonyXmas(2.66, 117.96));
-		add(entities.deadPonyXmas(38.94, 62.25));
-		add(entities.deadPonyXmas(26.25, 45.54));
-		add(entities.deadPonyXmas(23.47, 21.96));
-		add(entities.deadPonyXmas(30.69, 14.63));
-		add(entities.deadPonyXmas(100.94, 44.96));
-		add(entities.deadPonyXmas(124.34, 43.25));
-		add(entities.deadPonyXmas(135.47, 27.33));
-		add(entities.deadPonyXmas(127.97, 4.67));
-		add(entities.deadPonyXmas(122.09, 28.42));
-		add(entities.deadPonyXmas(48.47, 38));
-
-		add(entities.cruxi1Xmas(135.75, 66.625));
-		add(entities.cruxi1Xmas(113.8, 40.5));
-		add(entities.cruxi1Xmas(54.78125, 135.25));
-		add(entities.cruxi2(93.625, 95.5));
-
-		// hill above orchard
-		add(entities.deadPonyXmas(80.25, 4.75));
-		add(entities.deadPonyXmas(77.38, 18));
-		add(entities.deadPonyXmas(64.22, 5.63));*/
 
 		addDogDarkXmas(40.8125, 44.625);
 	} else {

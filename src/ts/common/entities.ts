@@ -7229,14 +7229,15 @@ export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0,
 export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
-export const jackoSaloon1 = doodad(n('jackoSaloon1'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
-export const jackoSaloon2 = doodad(n('jackoSaloon2'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));
-export const jackoStable1 = doodad(n('jackoStable1'), sprites.pumpkin_on, 11, 65, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 65), mixOrder(2), mixLight(jackoLightColor, 0, 50, 256, 192));
-export const jackoStable2 = doodad(n('jackoStable2'), sprites.pumpkin_on, 11, 27, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 27), mixOrder(2), mixLight(jackoLightColor, 0, 12, 256, 192));
-export const jackoStable3 = doodad(n('jackoStable3'), sprites.pumpkin_on, 11, 62, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 62), mixOrder(2), mixLight(jackoLightColor, 0, 47, 256, 192));
-export const jackoTrader1 = doodad(n('jackoTrader1'), sprites.pumpkin_on, 11, 32, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 32), mixOrder(2), mixLight(jackoLightColor, 0, 17, 256, 192));
-export const jackoMain1 = doodad(n('jackoMain1'), sprites.pumpkin_on, 11, 90, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 90), mixOrder(2), mixLight(jackoLightColor, 0, 75, 256, 192));
-export const jackoMain2 = doodad(n('jackoMain2'), sprites.pumpkin_on, 11, 47, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 47), mixOrder(2), mixLight(jackoLightColor, 0, 32, 256, 192));
+export const jacko75 = doodad(n('jacko75'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
+export const jacko78 = doodad(n('jacko78'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));
+export const jacko65 = doodad(n('jacko65'), sprites.pumpkin_on, 11, 65, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 65), mixOrder(2), mixLight(jackoLightColor, 0, 50, 256, 192));
+export const jacko27 = doodad(n('jacko27'), sprites.pumpkin_on, 11, 27, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 27), mixOrder(2), mixLight(jackoLightColor, 0, 12, 256, 192));
+export const jacko62 = doodad(n('jacko62'), sprites.pumpkin_on, 11, 62, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 62), mixOrder(2), mixLight(jackoLightColor, 0, 47, 256, 192));
+export const jacko32 = doodad(n('jacko32'), sprites.pumpkin_on, 11, 32, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 32), mixOrder(2), mixLight(jackoLightColor, 0, 17, 256, 192));
+export const jacko90 = doodad(n('jacko90'), sprites.pumpkin_on, 11, 90, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 90), mixOrder(2), mixLight(jackoLightColor, 0, 75, 256, 192));
+export const jacko47 = doodad(n('jacko47'), sprites.pumpkin_on, 11, 47, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 47), mixOrder(2), mixLight(jackoLightColor, 0, 32, 256, 192));
+export const jacko54 = doodad(n('jacko54'), sprites.pumpkin_on, 11, 54, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 62), mixOrder(2), mixLight(jackoLightColor, 0, 39, 256, 192));
 
 export const signExit = doodad(n('signExit'), sprites.misc5_exit, -27, 65, 0, mixOrder(1));
 export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);

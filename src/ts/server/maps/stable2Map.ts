@@ -206,13 +206,13 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.bloodfloor2(19.71875, 45.55));
 		add(entities.bloodFan(18.1875, 32));
 		add(entities.bloodStableDoor(26.875, 10));
-		add(entities.jackoStable2(11.15625, 12.417));
-		add(entities.jackoStable2(6.59375, 40.084));
-		add(entities.jackoStable2(41.46875, 17.67));
-		add(entities.jackoStable1(50.53125, 22.125));
+		add(entities.jacko27(11.15625, 12.417));
+		add(entities.jacko27(6.59375, 40.084));
+		add(entities.jacko27(41.46875, 17.67));
+		add(entities.jacko65(50.53125, 22.125));
 		add(entities.jackoOn(24.53125, 46.625));
-		add(entities.jackoStable3(46.375, 17.625));
-		add(entities.jackoSaloon2(5.5, 4.75));
+		add(entities.jacko62(46.375, 17.625));
+		add(entities.jacko75(5.5, 4.625));
 	}
 
 	if (!isChristmas && !isNewYears && ! isHalloween) {

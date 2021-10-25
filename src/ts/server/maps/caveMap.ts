@@ -52,7 +52,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodwall4(11.75, 3.29166666666667));
 		add(entities.bloodfloor2(11.5, 3.16666666666667));
 		add(entities.bloodfloor3(12.53125, 3.25));
-		add(entities.jackoSaloon1(20.21875, 13.25));
+		add(entities.jacko75(20.21875, 13.25));
 
 		createAnimatedSkeleton(14.0625, 6.625, add);
 		add(entities.skeleton1Right(18.125, 11.583));
@@ -67,7 +67,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodwall4(21.844, 10.34));
 		add(entities.posterPinkieTall(20.6875, 10.17));
 		add(entities.bloodPoster(20.25, 10.17));
-		add(entities.jackoStable1(38.40625, 25.5));
+		add(entities.jacko65(38.40625, 25.5));
 	} else {
 		add(entities.posterPinkie(22, 19.5));
 	}

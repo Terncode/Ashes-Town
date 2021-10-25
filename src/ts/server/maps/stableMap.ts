@@ -55,7 +55,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.bloodfloor2(24.9375, 42.55));
 		add(entities.bloodchipper(24.65625, 42.25));
 		add(entities.bloodfloor3(29.4375, 28.2083));
-		add(entities.jackoStable2(32.6875, 29.875));
+		add(entities.jacko27(32.6875, 29.875));
 		add(entities.jackoOn(25.3125, 34.042));
 		add(createSignWithText(26.59375, 43, 'Note', `Days since last accident: 0. (TOLD YOU NOT TO PLAY WITH THE HECKIN DOORS)`, entities.halloweenNoteAccident));
 	}

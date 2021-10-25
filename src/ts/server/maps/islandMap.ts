@@ -78,9 +78,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(14.781, 19.333);
 		createEyes(15.469, 17.417);
 		createEyes(16.5, 20.083);
-		add(entities.jackoMain1(40.531, 26.125));
-		add(entities.jackoSaloon1(17.219, 46.5));
-		add(entities.jackoSaloon2(29.906, 20));
+		add(entities.jacko90(40.531, 26.125));
+		add(entities.jacko75(17.219, 46.5));
+		add(entities.jacko78(29.906, 20));
 	}
 
 	if (isChristmas || isNewYears) {
