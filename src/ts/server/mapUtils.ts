@@ -8,7 +8,7 @@ import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './ser
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
-import { PONY_TYPE, tileWidth, tileHeight } from '../common/constants';
+import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
 import { includes, hasFlag } from '../common/utils';
@@ -872,4 +872,26 @@ export function createNpc(x: number, y: number, name: string, info: string, add:
 			add(e);
 	}
 	return entity as NPC;
+}
+
+export function upscaleTiles(oldWidth: number, newWith: number, tiles: number[], defaultTile = 0) {
+	const reader = [...tiles];
+	if (oldWidth > newWith)
+		return reader;
+
+	const newTiles: number[] = [];
+	let i = 0;
+	while (reader.length) {
+		if (i < oldWidth * REGION_SIZE) {
+			const value = reader.shift();
+			newTiles.push(value!);
+		} else {
+			newTiles.push(defaultTile);
+		}
+		i++;
+		if (i >= newWith * REGION_SIZE) {
+			i = 0;
+		}
+	}
+	return newTiles;
 }
