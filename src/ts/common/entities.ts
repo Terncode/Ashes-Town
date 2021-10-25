@@ -7251,6 +7251,7 @@ export const shelterWallTop = doodad(n('shelterWallTop'), sprites.shelter_wallTo
 export const shelterWallTopDown = doodad(n('shelterWallTopDown'), sprites.shelter_wallTopDown, 0, 65, 0);
 export const shelterWallTopUp = doodad(n('shelterWallTopUp'), sprites.shelter_wallTopUp, 0, 65, 0, mixOrder(2));
 export const shelterWallSingle = doodad(n('shelterWallSingle'), sprites.shelter_wall_single, 0, 59, 0, mixColliderRect(0, -11, 35, 10));
+export const shelterWallSingleOutline = doodad(n('shelterWallSingleOutline'), sprites.shelter_wall_single_outline, 0, 59, 0, mixOrder(1), mixCover(0, -34, 32, 34), mixFlags(EntityFlags.SeeThrough));
 export const shelterWallSingleCover = doodad(n('shelterWallSingleCover'), sprites.shelter_wall_single, 0, 59, 0, mixColliderRect(0, -11, 35, 10), mixCover(0, -34, 32, 34), mixFlags(EntityFlags.SeeThrough));
 export const shelterWallTopEnd = doodad(n('shelterWallTopEnd'), sprites.shelter_wallTopEnd, 0, 64, 0, mixOrder(3));
 export const shelterWallTopSideEnd = doodad(n('shelterWallTopSideEnd'), sprites.shelter_wallTopSideEnd, 0, 64, 0);
