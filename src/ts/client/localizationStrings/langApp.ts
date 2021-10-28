@@ -514,10 +514,6 @@ export const charSuppExportPony = definedLocalization.define({
 	default: 'Export pony',
 	ru: 'Выгрузить персонажа',
 });
-export const charDescExample = definedLocalization.define({
-	default: 'example: with a hat #oc #winter"',
-	ru: 'Выгрузить персонажа',
-});
 export const charDescHelp1 = definedLocalization.define({
 	default: 'Description and tags help you organize and search for your ponies.',
 	ru: 'Описание и тэги помогут вам правильно организовать своих персонажей.',
