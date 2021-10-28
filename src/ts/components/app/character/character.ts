@@ -30,6 +30,7 @@ import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-edi
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localizationStrings/langApp';
+import { isMod } from '../../../common/accountUtils';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -546,6 +547,15 @@ export class Character implements OnInit, OnDestroy {
 			}
 
 			alert(`Imported ${imported} ponies`);
+		}
+	}
+	get showExport() {
+		if (!this.account)
+			return false;
+		if (isMod(this.account)) {
+			return true;
+		} else {
+			return false;
 		}
 	}
 

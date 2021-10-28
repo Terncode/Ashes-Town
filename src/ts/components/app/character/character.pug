@@ -41,14 +41,14 @@ page-loader(*ngIf="!playing")
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
 			tab([title]="getLang(lang.charBody)")
 				.box.character-tab(*tabContent)
-					div(*ngIf="account?.supporter")
-						.row.form-group
+					div(*ngIf="showExport || account?.supporter")
+						.row.form-group(*ngIf="account?.supporter")
 							label.col-sm-4.col-form-label.text-supporter
 								| {{getLang(lang.charSuppOptions)}}
 							.col-sm-8.text-muted.pt-2
 								custom-checkbox([(checked)]="pony.hideSupport") {{getLang(lang.charSuppHide)}}
 
-						.row.form-group
+						.row.form-group(*ngIf="showExport")
 							label.col-sm-4.col-form-label.text-supporter {{getLang(lang.charSuppExportOptions)}}
 							.col-sm-8
 								button.btn.btn-sm.btn-default((click)="exportPony()") {{getLang(lang.charSuppExportPony)}}
@@ -73,11 +73,11 @@ page-loader(*ngIf="!playing")
 						.col-sm-8
 							button.btn.btn-sm.btn-default((click)="addBlush()") Add blush
 
-					.row.form-group
+					.row.form-group 
 						label.col-sm-4.col-form-label {{getLang(lang.charImportOptions)}}
 						.col-sm-8
-							//button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
-							//button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
+							//- button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
+							//- button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
 							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.charImportPony)}}
 							input.d-none(#importFile type="file" (change)="importPonies(importFile.files[0])")
 
