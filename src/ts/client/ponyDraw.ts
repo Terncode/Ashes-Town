@@ -1109,7 +1109,7 @@ export function drawHead(
 	const masks = info.masks;
 	const maskType = info.masks ? info.masks.type : -1;
 	const maskType2 = info.masks ? info.masks.type : 0;
-	const maskEarAboveMane = [7];
+	const maskEarAboveMane = [6, 7];
 	let showFaceAcc2 = false;
 
 	if (faceAccessory !== undefined) {
@@ -1162,9 +1162,7 @@ export function drawHead(
 		drawSet(batch, sprites.horns, info.horn, x, y, WHITE);
 	}
 
-	if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
-		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
-	}
+
 
 	const toy = att(toys, options.toy);
 	if (toy !== undefined && shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
@@ -1175,6 +1173,10 @@ export function drawHead(
 
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars && !hasNoEarHatAccessory && !hasNoEarMaskAccessory) {
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
+	}
+
+		if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
+		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
 	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)) {
