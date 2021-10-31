@@ -1268,9 +1268,9 @@ export const electroProd = registerMix(n('electroProd'),
 	mixAnimation(sprites.wepmel_electroprod, 24, 13, 2, { animations: [electroProdFrames], lightSprite: sprites.light_electroprod }),
 	mixLight(0x0d334aff, 6, -1, 100, 50),
 	mixPickable(25, 40));
-export const scythe = doodad(n('scythe'), sprites.wepmel_scythe, 19, 18, 0, mixPickable(25, 58));
-export const scytheProp = doodad(n('scytheProp'), sprites.wepmel_scytheProp, 10, 36, 0);
-export const scytheProp2 = doodad(n('scytheProp2'), sprites.wepmel_scytheProp2, 22, 31, 0, mixOrder(2));
+export const scythe = doodad(n('scythe'), sprites.wepmel_scythe, 19, 18, 0, mixPickable(23, 58));
+export const scytheProp = doodad(n('scytheProp'), sprites.wepmel_scytheProp, 10, 38, 0);
+export const scytheProp2 = doodad(n('scytheProp2'), sprites.wepmel_scytheProp2, 22, 30, 0, mixOrder(2));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));

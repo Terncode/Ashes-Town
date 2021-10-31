@@ -699,7 +699,7 @@ export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_scytheIcon,
-		offset: {	x: 4 }
+		offset: {	x: 3 }
 	}
 });
 /*export const invMeleeBotVod = describeInventoryItem('meleebotvod', { default: 'Empty bottle', ru: 'Пустая бутылка'}, {
