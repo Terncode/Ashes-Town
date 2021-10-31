@@ -353,7 +353,7 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 		let timeCalculated = 0;
 		const maxThrowTime = 350;
 
-		const flaying: undefined | Flying = options.flying && options.flying;
+		const flying: undefined | Flying = options.flying && options.flying;
 		entity.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 			//const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * ( 2 * t - 2) * ( 2 * t - 2) + 1;
 			//const easeInOutQuart = (t: number) => t < .5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t;
@@ -363,7 +363,7 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			const maxY = 3;
 
 			if (actualTime && timeCalculated !== maxThrowTime) {
-				timeCalculated = clamp(timeCalculated + (options.gameTime - actualTime), 0, maxThrowTime);
+				timeCalculated = clamp(timeCalculated + (options.gameTimeUnfrozen - actualTime), 0, maxThrowTime);
 			}
 
 			const calculateThrow = (percentage: number, start: number, end: number) => {
@@ -377,17 +377,17 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				}
 			};
 
-			const currentX = flaying ? calculateThrow(timeCalculated / maxThrowTime, flaying.start.x, flaying.end.x) : this.x;
-			const currentY = flaying ? calculateThrow(timeCalculated / maxThrowTime, flaying.start.y, flaying.end.y)  : this.y;
+			const currentX = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.x, flying.end.x) : this.x;
+			const currentY = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.y, flying.end.y)  : this.y;
 			const x = toScreenX(currentX + (this.ox || 0));
 			const y = toScreenYWithZ(currentY + (this.oy || 0), this.z + (this.oz || 0));
 
-			actualTime = options.gameTime;
+			actualTime = options.gameTimeUnfrozen;
 
 			const opacity = 1 - 0.6 * (this.coverLifting || 0);
 			batch.globalAlpha = opacity;
 			for (let i = maxIteration - 1; i >= 0; i--) {
-				const currentTime = (options.gameTime + inventoryItems[i].timeOffset!) % maxTime;
+				const currentTime = (options.gameTimeUnfrozen + inventoryItems[i].timeOffset!) % maxTime;
 				let dy = 0;
 				const fraction = currentTime % halfTime;
 				const eio = easeInOutQuad(fraction / halfTime);
