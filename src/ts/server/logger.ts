@@ -132,6 +132,7 @@ export function writeAuditLog(
 	appendAuditLog(`OriginInfo: ${origin}`, file);
 	appendAuditLog(`Description: ${desc || ''}`, file);
 	appendAuditLog(``, file);
+	return `[${server.id}] [${action}] [by ${executerAccountId}] ${desc}`;
 }
 
 export function readAuditLog(serverID: string, date: string) {

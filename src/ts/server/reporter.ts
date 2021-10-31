@@ -103,9 +103,12 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	};
 	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID, originInfo?: OriginInfo) => {
 		const actionAccountID = actionAccount ? actionAccount.id : undefined;
-		writeAuditLog(server, action, account!.toString(), actionAccountID, ponyID && ponyID.toString(), originInfo, desc);
+		const data = writeAuditLog(server, action, account!.toString(), actionAccountID, ponyID && ponyID.toString(), originInfo, desc);
 		if (DEVELOPMENT) {
 			Logger.logger.debug('[event]', `[Mod-Audit]`, account);
+		}
+		if (actionAccount) {
+			Logger.log(Logger.formatMessage(actionAccount._id, '[audit-log]', data));
 		}
 	};
 
