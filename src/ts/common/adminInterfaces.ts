@@ -354,7 +354,6 @@ export const enum SupporterTierFlags {
 	Supporter3 = 4,
 }
 
-	// TOFIX:SUPPORTER: change to 300 when old tier is removed from the code, changing it right now will most likely cause issues
 export const enum SupporterFlags {
 	None = 0, // 0                            0000000000
 	Supporter0 = 1, // 01                     0000000001
