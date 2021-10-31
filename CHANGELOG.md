@@ -1,3 +1,16 @@
+#### v1.21.5 10-31-2021
+- Improved some manes
+- Improved some mane patterns
+- Improved some sprites
+- Improved night time light in Saloon
+- Improved radroach waypoints
+- Fixed "Export pony" button not appearing for Tier 0 supporters
+- Fixed various issues when server time is frozen
+- Fixed various issues with manes
+- Fixed issues with front leg gloves patterns
+- Fixed other various issues with character sprites
+- Fixed map errors
+
 #### v1.21.4 10-24-2021
 - Nightmare Night!
 - Added more spookiness!
