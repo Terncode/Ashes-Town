@@ -563,7 +563,7 @@ export function supporterTitle(account: AccountData | undefined) {
 }
 
 export function supporterClass(account: AccountData | undefined) {
-	if (account && account.supporter) {
+	if (account && account.supporter !== undefined) {
 		return `supporter-${account.supporter}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'supporter-past';
