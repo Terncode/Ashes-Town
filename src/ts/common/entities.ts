@@ -2569,7 +2569,7 @@ export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparkl
 export const drinkpink1 = collectable(n('drinkpink1'), sprites.drinks_pink1, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
 export const drapis1 = collectable(n('drapis1'), sprites.drinks_beer1, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
 export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade2, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
-export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 44), mixFlags(EntityFlags.Usable));
+export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 45), mixFlags(EntityFlags.Usable));
 export const lemonade1held = collectable(n('lemonade1held'), sprites.drinks2_lemonade1, 0, mixPickable(31, 49), mixFlags(EntityFlags.Usable));
 export const lemonade1 = doodad(n('lemonade1'), sprites.drinks2_lemonade1, 2, 7, 0);
 export const water2 = doodad(n('water2'), sprites.drinks2_water2, 2, 7, 0);
@@ -7500,7 +7500,10 @@ export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mi
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
 export const superlight = doodad(n('superlight'), sprites.testlands_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
-export const saloonLightInside = registerMix(n('saloon'), mixLight(0xc3a053ff, 0, 0, 1000, 1000));
+
+export const saloonLightInsideBig = registerMix(n('saloonLightInsideBig'), mixLight(0x584326ff, 0, 0, 1000, 1000));
+export const saloonLightInsideRound = registerMix(n('saloonLightInsideRound'), mixLight(0x614e23ff, -23, -16, 368, 264));
+export const saloonLightInsideSquare = registerMix(n('saloonLightInsideSquare'), mixLight(0x614e23ff, -29, -31, 464, 496));
 
 export const sickle = collectable(n('sickle'), sprites.wepmel2_serp, 0, mixPickable(26, 45));
 // Robot NPC

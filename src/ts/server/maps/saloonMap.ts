@@ -557,12 +557,28 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.radio1Tall3(27.375, 14.67));
 
-	add(entities.saloonLightInside(10, 9));
-	add(entities.saloonLightInside(30, 8));
-	add(entities.saloonLightInside(20, 6));
-	add(entities.saloonLightInside(30, 18));
-	add(entities.saloonLightInside(10, 19));
-	add(entities.saloonLightInside(20, 19));
+	add(entities.saloonLightInsideBig(16.5, 3));
+	add(entities.saloonLightInsideRound(13, 5));
+	add(entities.saloonLightInsideRound(18, 5));
+	add(entities.saloonLightInsideBig(5, 18));
+	add(entities.saloonLightInsideBig(16, 20));
+	add(entities.saloonLightInsideBig(29, 14));
+	add(entities.saloonLightInsideBig(24, 21));
+	add(entities.saloonLightInsideBig(29, 29));
+	add(entities.saloonLightInsideSquare(5.5625, 10.5));
+	add(entities.saloonLightInsideSquare(11.5625, 10.5));
+	add(entities.saloonLightInsideSquare(17.5625, 10.5));
+	add(entities.saloonLightInsideSquare(23.5625, 10.5));
+	add(entities.saloonLightInsideSquare(24.5, 3.750));
+	add(entities.saloonLightInsideSquare(32.625, 3.750));
+	add(entities.saloonLightInsideSquare(32.625, 13.750));
+	add(entities.saloonLightInsideRound(32.625, 9.209));
+	add(entities.saloonLightInsideRound(32.625, 18.709));
+	add(entities.saloonLightInsideRound(22.65625, 14.709));
+	add(entities.saloonLightInsideRound(15.21875, 14.709));
+	add(entities.saloonLightInsideRound(7.65625, 14.709));
+	add(entities.saloonLightInsideRound(7.65625, 19.709));
+
 
 
 	map.controllers.push(new UpdateController(map));
