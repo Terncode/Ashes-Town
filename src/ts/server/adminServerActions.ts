@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData, accountChanged } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -591,6 +591,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		} else {
 			this.auditLog('Clear alert', undefined, accountId);
 		}
+		accountChanged(accountId);
 	}
 	// accounts - origins
 	@Method({ promise: true })
