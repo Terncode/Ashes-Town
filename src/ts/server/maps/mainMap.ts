@@ -3688,7 +3688,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashcontainer1(151.4375, 139));
 
 	//posters
-	add(entities.posterPeace(75, 25.25));
+	add(entities.posterPeace(63, 31.5));
 	add(entities.posterPinkie(15, 50.25));
 
 	// center lakes
@@ -4090,8 +4090,8 @@ export function createMainMap(world: World): ServerMap {
 		point(115.94, 40.38),
 		point(114.19, 37.83),
 		point(108.16, 37.75),
-		point(108.66, 40.25),
-		point(108.53, 41.63),
+		point(110, 40.25),
+		point(108.53, 41.88),
 		point(105, 42.67),
 		point(103, 45.25),
 		point(94.5, 49.5),
@@ -4390,7 +4390,8 @@ export function createMainMap(world: World): ServerMap {
 		point(24.53, 63.54),
 		point(25.59, 65.13),
 		point(25.09, 66.75),
-		point(28.38, 64.5),
+		point(30.63, 64),
+		point(33.84, 61.63),
 		point(38.31, 61.83),
 		point(39.25, 59.29),
 		point(40.59, 56.21),
@@ -4471,11 +4472,10 @@ export function createMainMap(world: World): ServerMap {
 		point(115.09, 17.75),
 		point(115.41, 19.83),
 		point(115.47, 24.79),
-		point(116.84, 25.92),
+		point(116.44, 26.79),
 		point(117.34, 28.17),
 		point(120.56, 29.5),
-		point(122.09, 28.5),
-		point(124.81, 28.96),
+		point(124.81, 29.42),
 		point(129.16, 28.17),
 		point(133.72, 29.83),
 		point(133.97, 26.46),
