@@ -1328,7 +1328,11 @@ export class PonyTownGame implements Game {
 		const baseTime = state.time - performance.now();
 
 		if (initial) {
+			this.baseTime = this.targetBaseTime = this.time = this.frozenTime;
 			this.baseTime = this.targetBaseTime = baseTime;
+			if (isUnfreezingTime) {
+				this.time = baseTime;
+			}
 		} else {
 			this.targetBaseTime = baseTime;
 		}
