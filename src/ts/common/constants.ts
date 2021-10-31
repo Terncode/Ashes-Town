@@ -199,6 +199,7 @@ export const ALERT_EXPIRES = [
 	{ name: '5d', length: 5 * DAY },
 	{ name: '7d', length: 7 * DAY },
 	{ name: '2w', length: 2 * WEEK },
+	{ name: '100y', length: -1 },
 ];
 
 export const MONTH_NAMES_EN = [
