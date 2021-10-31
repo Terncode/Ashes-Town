@@ -583,7 +583,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async setAlert(accountId: string, message: string, expiresIn: number) {
-		await setAccountAlert(accountId, message, fromNow(expiresIn));
+		await setAccountAlert(accountId, message, fromNow(expiresIn === -1 ? 3155760000000 : expiresIn));
 		const setType = expiresIn ? 'Set' : 'Unset';
 		system(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
 		if (setType === 'Set') {

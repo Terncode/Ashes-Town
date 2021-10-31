@@ -828,24 +828,25 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.reporter.mod.auditLog('Set note', changes, client.account, client.characterId, getOriginFromClient(client));
 		}
 	}
-	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.U32] })
+	@Method({ promise: true, binary: [Bin.U32, Bin.Str, Bin.I32] })
 	async setAlert(entityId: number, message: string, expiresIn: number): Promise<void> {
 		validateNumber(entityId, 'entityId');
 		validateString(message, 'message', true);
 		validateNumber(expiresIn, 'expiresIn');
 		this.updateLastAction();
-		const timeout = expiresIn > 0 ? Date.now() + expiresIn : expiresIn;
+		const hundredYears = 3155760000000;
 		const client = this.getClientForModAction(entityId, 'setAlert');
 		if (!message) {
 			this.client.reporter.mod.auditLog('Set alert', 'Alert clear', client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: undefined});
 		} else {
+			const timeout = expiresIn === -1 ? Date.now() + 3155760000000 : expiresIn > 0 ? Date.now() + expiresIn : expiresIn;
 			this.client.reporter.mod.auditLog('Set alert',
 			`message: ${message}\nexpires: ${moment.duration(timeout - Date.now()).humanize()}`,
 			client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: {
 				message,
-				expires: fromNow(expiresIn),
+				expires: fromNow(expiresIn === -1 ? hundredYears : expiresIn),
 			}});
 		}
 
