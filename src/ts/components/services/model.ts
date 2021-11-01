@@ -316,7 +316,7 @@ export class Model {
 		return this._pony;
 	}
 	get supporter() {
-		return this.account && this.account.supporter || 0;
+		return this.account && this.account.supporter;
 	}
 	get missingBirthdate() {
 		return !!this.account && !this.account.birthdate;

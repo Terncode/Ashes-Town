@@ -985,12 +985,18 @@ export interface AccountData extends AccountDataExtra {
 	birthyear?: number;
 	settings: AccountSettings;
 	characterCount: number;
-	supporter?: number;
+	supporter?: SupporterData;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
 }
+
+export interface SupporterData {
+	level: SupporterTierFlags;
+	actualLevel: number;
+}
+
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
@@ -2486,4 +2492,12 @@ export interface InventoryItemDB {
 export interface LeftToggleSubscription {
 	left: number;
 	toggled: boolean;
+}
+
+export const enum SupporterTierFlags {
+	None = 0,
+	Supporter0 = 1,
+	Supporter1 = 2,
+	Supporter2 = 3,
+	Supporter3 = 4,
 }

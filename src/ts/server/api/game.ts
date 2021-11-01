@@ -70,7 +70,7 @@ export const createJoinGame =
 				if (server.state.settings.blockJoining)
 					throw new UserError('Cannot join to the server');
 
-				if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account)?.actualLevel, supporterInvited }, server.state.require))
+				if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account), supporterInvited }, server.state.require))
 					throw new UserError('Server is restricted');
 
 				if (!characterId || typeof characterId !== 'string')

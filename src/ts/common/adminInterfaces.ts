@@ -1,5 +1,6 @@
 import {
-	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict, Subscription, InventoryObject, InventoryItem
+	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict,
+	Subscription, InventoryObject, InventoryItem, SupporterTierFlags
 } from './interfaces';
 import { Language } from './localization';
 
@@ -345,14 +346,6 @@ export const accountFlags = [
 	{ value: AccountFlags.BlockMerging, name: 'BlockMerging', label: 'block merging' },
 	{ value: AccountFlags.BlockFriendRequests, name: 'BlockFriendRequests', label: 'block friend requests' },
 ];
-
-export const enum SupporterTierFlags {
-	None = 0,
-	Supporter0 = 1,
-	Supporter1 = 2,
-	Supporter2 = 3,
-	Supporter3 = 4,
-}
 
 export const enum SupporterFlags {
 	None = 0, // 0                            0000000000

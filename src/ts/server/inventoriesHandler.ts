@@ -40,8 +40,7 @@ export class InventoriesHandler {
 		attachDebugMethod('InventoriesHandler', this);
 	}
 	public static emptyInventoryObject(client?: IClient): InventoryObject {
-		const supporterLevel = client ? client.supporterData?.actualLevel || 0 : 0;
-		const items = repeat(getInventorySlotsCount(supporterLevel), null);
+		const items = repeat(getInventorySlotsCount(client ? client.supporterData : undefined), null);
 		return {
 			items,
 		};

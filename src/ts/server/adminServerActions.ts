@@ -709,7 +709,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (!account) {
 			throw new Error(`Account does not exist!`);
 		}
-		const slots = getInventorySlotsCount(supporterData(account)?.actualLevel || 0);
+		const slots = getInventorySlotsCount(supporterData(account));
 
 		const item = getInventoryItemById(itemId);
 		if (!item) {

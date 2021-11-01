@@ -40,7 +40,7 @@ export function toAccountData(account: IAccount): AccountData {
 		birthdate: birthdate && formatISODate(birthdate) || '',
 		birthyear,
 		settings: cloneDeep(settings || {}),
-		supporter: supporterData(account)?.actualLevel,
+		supporter: supporterData(account),
 		roles: (roles && roles.length) ? [...roles] : undefined,
 		flags: (hasFlag(flags, AccountFlags.DuplicatesNotification) ? AccountDataFlags.Duplicates : 0) |
 			(isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0),

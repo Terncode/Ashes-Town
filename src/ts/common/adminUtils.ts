@@ -10,7 +10,7 @@ import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from '../client/icons';
 import { element, textNode } from '../client/htmlUtils';
-import { SupporterData } from '../server/serverInterfaces';
+import { SupporterData } from './interfaces';
 
 interface UpdatedAt {
 	updatedAt: Date;

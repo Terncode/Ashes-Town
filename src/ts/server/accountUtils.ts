@@ -260,7 +260,7 @@ export async function removeFriend(accountId: string, friendId: string) {
 export function getCharacterLimit(account: IAccount) {
 	return getCharacterLimitInternal({
 		flags: isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0,
-		supporter: supporterData(account)?.actualLevel,
+		supporter: supporterData(account),
 	});
 }
 
@@ -268,7 +268,7 @@ export function getSupporterInviteLimit(account: IAccount) {
 	return getSupporterInviteLimitInternal({
 		roles: account.roles,
 		flags: isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0,
-		supporter: supporterData(account)?.actualLevel,
+		supporter: supporterData(account),
 	});
 }
 

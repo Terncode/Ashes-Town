@@ -41,8 +41,8 @@ page-loader(*ngIf="!playing")
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
 			tab([title]="getLang(lang.charBody)")
 				.box.character-tab(*tabContent)
-					div(*ngIf="showExport || account?.supporter")
-						.row.form-group(*ngIf="account?.supporter")
+					div(*ngIf="showExport || showHideSupporter")
+						.row.form-group(*ngIf="showHideSupporter")
 							label.col-sm-4.col-form-label.text-supporter
 								| {{getLang(lang.charSuppOptions)}}
 							.col-sm-8.text-muted.pt-2

@@ -157,7 +157,7 @@ export const createJoin =
 				hasInvite(accountId),
 			]);
 
-			if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account)?.actualLevel, supporterInvited }, server.require)) {
+			if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account), supporterInvited }, server.require)) {
 				throw new UserError('Server is restricted');
 			}
 

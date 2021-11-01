@@ -1887,7 +1887,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(inv);
 		},
-		size: () => getInventorySlotsCount(client.supporterData?.actualLevel || 0),
+		size: () => getInventorySlotsCount(client.supporterData),
 	};
 }
 
