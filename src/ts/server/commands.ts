@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem, TileType
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -21,7 +21,7 @@ import {
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, delay } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -29,13 +29,13 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, setTile
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SECOND, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, } from '../common/constants';
 import { PartyService } from './services/party';
-import { getRegionGlobal, getTile } from '../common/worldMap';
+import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
-import { readFileAsync, writeFileAsync } from 'fs';
+import { readFileAsync, writeFile, writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
@@ -45,10 +45,7 @@ import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
-import { isPony } from '../common/pony';
-import { mockPaletteManager } from '../common/ponyInfo';
-
-const itemType = entities.item.type;
+import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
 
 export interface CommandContext {
 	world: World;
@@ -934,27 +931,17 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 		}),
 		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client) => {
+			const data = serializeMap(client.map);
+			const file = `${Date.now()}.json`;
+			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
+				if (err) {
+					saySystem(client, `An error has occured ${err.message}`);
+					console.error(err);
+				} else {
+					saySystem(client, `Saved to file "${file}"`);
 
-			const entities: { type: string, x: number, y: number }[] = [];
-			const tiles: { type: TileType, x: number, y: number }[] = [];
-			const map = client.map;
-			const date = `${Date.now()}.json`;
-			for (const region of map.regions) {
-					for (const entity of region.entities) {
-							if (!isPony(entity) && entity.type !== itemType && !entity.trigger && !entity.update && !entity.wayPoints && !entity.interact) {
-								entities.push({ type: getEntityTypeName(entity.type), x: entity.x , y: entity.y });
-							}
-					}
-			}
-			for (let y = 0, i = 8; y < map.height; y++) {
-				for (let x = 0; x < map.width; x++ , i++) {
-					tiles.push({ type: getTile(map, x, y), x, y});
 				}
-			}
-			const data = { entities, tiles, height: map.height, width: map.width, id: map.id };
-
-			await writeFileAsync(pathTo('store', date), JSON.stringify(data), 'utf8');
-			saySystem(client, `Saved to file ${date}`);
+			});
 		}),
 		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap'], '/experimental.loadmap <id.json> - loads saved map', 'superadmin', async  ( { world }, client, message) => {
 			if (!message) {
@@ -962,53 +949,18 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			}
 			try {
 				const file = await readFileAsync(pathTo('store', message), 'utf8');
-				const data: any = JSON.parse(file);
+				const data: any = JSON.parse(file) as SerializedMap;
 				const map = client.map;
 				if (data.id !== map.id)
 					throw new Error(`This map save is for map "${data.id || 'main'}"`);
 
-				if (data.height !== map.height || data.width !== map.width)
-					throw new Error(`Map is incompatible with this map`);
-
-
-					for (const region of map.regions) {
-						for (const client of region.clients) {
-							world.kick(client, undefined, LeaveReason.Custom, true, 'Loading map');
-						}
-					}
-
-					await delay(SECOND);
-
-					for (let i = 0; i < 10; i++) { // NOTE: It does not remove all entities on first iterration
-						for (const region of map.regions) {
-							for (const entity of region.entities) {
-								if (!isPony(entity) && entity.type !== itemType && !entity.trigger && !entity.update && !entity.wayPoints && !entity.interact) {
-									world.removeEntity(entity, map);
-								}
-							}
-						}
-					}
-					for (let y = 0, i = 8; y < map.height; y++) {
-						for (let x = 0; x < map.width; x++ , i++) {
-							setTile(map, x, y, TileType.Grass);
-						}
-					}
-
-					const empty = {};
-					for (const entity of data.entities) {
-						const type = getEntityType(entity.type);
-						if (type !== 0) {
-							const createdEntity = entities.createAnEntity(type, 0, entity.x, entity.y, empty, mockPaletteManager, world);
-							world.addEntity(createdEntity, map);
-						}
-					}
-
-					for (const tile of data.tiles) {
-						setTile(map, tile.x, tile.y, tile.type);
-					}
+				deserializeMap(world, client.map, data);
 			} catch (error) {
 				saySystem(client, error.message);
 			}
+		}),
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
+			clearMap(world, client.map, serializeMapIgnore);
 		}),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.regions.forEach(region => {
