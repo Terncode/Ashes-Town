@@ -36,9 +36,9 @@ const traderDialogue: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
-	{ message: '🎃', type: MessageType.NPC },
-	{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
-	{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
+	//{ message: '🎃', type: MessageType.NPC },
+	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
+	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
@@ -168,7 +168,7 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 };
 export const pingPongDialogues: SpeechDialogueDesc = {
 	speech: [
-		[
+		/*[
 			{ message: 'Nightmare Night!', type: MessageType.NPC },
 			{ message: 'What a fright!', type: MessageType.NPC },
 			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
@@ -182,7 +182,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Nightmare Night!', type: MessageType.NPC },
-		],
+		],*/
 		[
 			{ message: 'muny', type: MessageType.NPC, rare: 75 },
 		],

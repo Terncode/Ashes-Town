@@ -29,10 +29,8 @@ import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
 const toyTraderMessage = DefinedLocalization.define({
-	//default: 'Ya tired of collecting gifts?',
-	//ru: 'Не надоело носиться за подарками?'
-	default: 'Sales! And, new toys!',
-	ru: 'Скидки! И новые игрушки!'
+	default: 'I have toys that everyone enjoys!',
+	ru: 'Смешные игрушки на ваши макушки!'
 });
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {

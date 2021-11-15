@@ -2275,9 +2275,9 @@ export const raindrop = registerMix(n('raindrop'),
 export const weatherRain = registerMix(n('weather-rain'), mixDrawRain());
 
 //original green fog color:
-//const fogColor = 0x9bc798b5;
+const fogColor = 0x9bc798b5;
 //gray for for NIGHTMARE NIGHT HALLOWEEN:
-const fogColor = 0x3c3c3cb5;
+//const fogColor = 0x3c3c3cb5;
 //export const FOG_HEIGHT = 150;
 export const FOG_WIDTH = 50;
 export const fog = registerMix(n('fog'),

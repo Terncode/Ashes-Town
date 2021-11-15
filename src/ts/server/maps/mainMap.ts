@@ -34,7 +34,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, holidayTradeItem } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -74,7 +74,7 @@ function updateTradesCopperCaps() {
 		generated.push(availableTrades.pop()!);
 	}
 
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, holidayTradeItem];
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem];
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
@@ -1003,7 +1003,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			map,
 			world,
 			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 20, MINUTE * 40),
+			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
 		});
 		add(entities.bloodfloortriangle(98.5125, 45.625));
 
