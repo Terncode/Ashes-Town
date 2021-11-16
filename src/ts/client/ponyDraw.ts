@@ -1115,7 +1115,7 @@ export function drawHead(
 	if (faceAccessory !== undefined) {
 		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
 		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
-		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType)))) {
+		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType))) && !showFaceAcc2) {
 			drawTypePattern(
 				batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 				faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
@@ -1175,7 +1175,7 @@ export function drawHead(
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
-		if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
+	if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
 		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
