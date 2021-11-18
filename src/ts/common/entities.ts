@@ -7750,7 +7750,13 @@ export const unnamedgun3Firing = registerMix(n('unnamedgun3Firing'), mixAnimatio
 export const testlandsItemgiverWall = doodad(n('testlandsItemgiverWall'), sprites.testlands_itemgiver, 48, 80, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true), mixInteract(-48, -80, 97, 80),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-	export const testlandsTeleporter = doodad(n('testlandsTeleporter'), sprites.testlands_teleporter, 1, 0, 0, mixLightSprite(sprites.light_teleporter, WHITE, 2, 0),);
+export const testlandsTeleporter = doodad(n('testlandsTeleporter'), sprites.testlands_teleporter, 1, 0, 0, mixLightSprite(sprites.light_teleporter, WHITE, 2, 0));
+
+export const testlandsTargetPonyRight = doodad(n('testlandsTargetPonyRight'), sprites.testlands_targetPonyRight, 21, 51, 0);
+export const testlandsTargetPonyLeft = doodad(n('testlandsTargetPonyLeft'), sprites.testlands_targetPonyLeft, 22, 51, 0);
+//OR use pony code IATOjj9VNg2kcjGddDZ7AJUBMAAGSECAENABPwADAAMIAOCAYIBuBAAEBEFAEABA
+export const testlandsTargetBottom = doodad(n('testlandsTargetBottom'), sprites.testlands_targetBottom, 21, 1, 0, mixOrder(-1));
+
 //Battle saddles
 export const riflefal = doodad(n('riflefal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
 export const if9 = doodad(n('if9'), sprites.weapons_if9, 0, 0, 0, mixPickable(22, 48));
