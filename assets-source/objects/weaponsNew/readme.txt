@@ -21,4 +21,10 @@ unnamed7 - machinegun? carbine?
 unnamed8 - rifle
 unnamed9 - tempname:stonner, machinegun? or carbine?
 unnamed10 - tempname: griffonsmg, smg
-
+unnamed11 - tempname: lodka, smg
+unnamed12 - tempname: cylinder, shotgun
+unnamed13 - tempname: type11, slow auto rifle
+unnamed14 - tempname: m2, machinegun
+unnamed15 - tempname: dim1, fast auto rifle
+unnamed16 - tempname: dim2, shotgun or machinegun or carbine
+unnamed17 - tempname: BIG MOTHERFUCKING GUN, unique machinegun, probably NPC only
