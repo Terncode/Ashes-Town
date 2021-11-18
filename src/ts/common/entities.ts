@@ -1595,7 +1595,7 @@ export const locker1metalside = doodad(n('locker1metalside'), sprites.locker_1si
 
 const sinkCol = mixColliderRounded(-12, -4, 24, 8, 6);
 const sinkSideCol = mixColliderRect(-15, 0, 30, 25);
-const toiletCol = mixColliderRounded(-14, -8, 17, 8, 6);
+const toiletCol = mixColliderRounded(-9, -8, 18, 8, 6);
 const toiletSideCol = mixColliderRect(-21, 0, 20, 22);
 const toiletSide2Col = mixColliderRect(0, 0, 20, 22);
 const bathCol = mixColliderRect(-19, -4, 36, 46);
