@@ -161,6 +161,48 @@ function mixOrder(order: number): MixinEntity {
 	return base => base.order = order;
 }
 
+// experimental function
+function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOffset?: number, zOffset?: number}[]): MixinEntity {
+	if (!SERVER) {
+		return (base, options, worldState) => {
+			base.children = [];
+			const parentLinker = (entity: any, value: string, getter: () => any) => {
+				Object.defineProperty(entity, value, {
+					get: () => getter(),
+					set: (newValue: any) => (base as any)/* shut up typescript */[value] = newValue,
+				});
+			};
+			/*
+				This creates two entities of the same entity one is used by draw function and
+				the other is for in-game sorter function to properly calculate layering
+
+				TODO: test performance, Satisfy typescript....
+			*/
+			for (let i = 0; i < mixDraws.length; i++) {
+				const x = mixDraws[i].xOffset || 0;
+				const y = mixDraws[i].yOffset || 0;
+				const z = mixDraws[i].zOffset || 0;
+				const mockEntity: any = { x, y, z, id: '', order: 0 };
+				const controlledEntity = { ...mockEntity };
+				parentLinker(controlledEntity, 'x', () => base.x - x);
+				parentLinker(controlledEntity, 'y', () => base.y - y);
+				parentLinker(controlledEntity, 'z', () => base.z - z);
+				mixDraws[i].drawMix(controlledEntity as any, options, worldState);
+				mockEntity.bounds = controlledEntity.bounds;
+				mockEntity.draw = controlledEntity.draw;
+				mockEntity.palettes = controlledEntity.palettes;
+				parentLinker(mockEntity, 'x', () => base.x + x);
+				parentLinker(mockEntity, 'y', () => base.y + y);
+				parentLinker(mockEntity, 'z', () => base.z + z);
+				parentLinker(mockEntity, 'order', () => base.order);
+				parentLinker(mockEntity, 'id', () => base.id);
+				base.children.push(mockEntity as any);
+			}
+		};
+	}
+	return () => {};
+}
+
 const collectableInteractive = mixInteract(-8, -12, 16, 16, 1.5);
 
 // entity with centered sprite and larger clickable area
@@ -1600,6 +1642,7 @@ const toiletSideCol = mixColliderRect(-21, 0, 20, 22);
 const toiletSide2Col = mixColliderRect(0, 0, 20, 22);
 const bathCol = mixColliderRect(-19, -4, 36, 46);
 const bathSideCol = mixColliderRect(-20, -20, 70, 26);
+const bathColLayered = mixColliders(collider(-10, -19, 3, 18), collider(-10, 0, 50, 5), collider(37, -19, 4, 18));
 
 export const toilet1 = doodad(n('toilet1'), sprites.misc3_toilet, 9, 22, 0, toiletCol);
 export const sink1 = doodad(n('sink1'), sprites.misc3_sink, 14, 30, 0, sinkCol);
@@ -1624,7 +1667,9 @@ export const toiletOldSide2 = doodad(n('toiletOldSide2'), sprites.misc3_toiletOl
 
 export const bath = doodad(n('bath'), sprites.misc3_bath, 14, 30, 0, bathCol);
 export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bathRuined, 14, 30, 0, bathCol);
-export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSide, 14, 30, 0, bathSideCol);
+export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSide, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bathSideLayer1, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
+]), bathColLayered);
 export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bathRuinedSide, 14, 30, 0, bathSideCol);
 export const bathOld = doodad(n('bathOld'), sprites.misc3_bathOld, 14, 30, 0, bathCol);
 export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bathOldSide, 14, 30, 0, bathSideCol);

@@ -187,7 +187,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			game.screenEffects.onOptionsUpdate(!!info);
 		}
 
-
 		if (info !== undefined && !isPlayer) {
 			const ponyInfo = bitmask(info, PONY_INFO_KEY);
 
@@ -202,7 +201,22 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			handleAction(game, id, action);
 		}
 		if (type !== undefined && !isPony(entity)) {
+			if (entity.children) {
+				if (entity.children) {
+					for (let i = 0; i < entity.children.length; i++) {
+						removeItem(game.map.entitiesDrawable, entity.children[i]);
+					}
+				}
+			}
+
 			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game);
+			if (newEntity.children) {
+				for (let i = 0; i < newEntity.children.length; i++) {
+					game.map.entitiesDrawable.push(newEntity.children[i]);
+				}
+			}
+
+
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
 			const updateColliders = canCollideWith(entity) || canCollideWith(newEntity);
 			const addColliders = canCollideWith(newEntity);

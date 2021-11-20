@@ -419,6 +419,11 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 
 	if (isDrawable(entity)) {
 		map.entitiesDrawable.push(entity);
+		if (entity.children) {
+			for (let i = 0; i < entity.children.length; i++) {
+				map.entitiesDrawable.push(entity.children[i]);
+			}
+		}
 	}
 
 	if (isMoving(entity)) {
@@ -446,6 +451,11 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 
 	if (isDrawable(entity)) {
 		removeItem(map.entitiesDrawable, entity);
+		if (entity.children) {
+			for (let i = 0; i < entity.children.length; i++) {
+				removeItem(map.entitiesDrawable, entity.children[i]);
+			}
+		}
 	}
 
 	if (isMoving(entity)) {
