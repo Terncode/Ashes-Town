@@ -1631,8 +1631,7 @@ const toiletCol = mixColliderRounded(-9, -8, 18, 8, 6);
 const toiletSideCol = mixColliderRect(-21, 0, 20, 22);
 const toiletSide2Col = mixColliderRect(0, 0, 20, 22);
 const bathCol = mixColliderRect(-19, -4, 36, 46);
-const bathSideCol = mixColliderRect(-20, -20, 70, 26);
-const bathColLayered = mixColliders(collider(-10, -19, 3, 18), collider(-10, 0, 50, 5), collider(37, -19, 4, 18));
+const bathColLayered = mixColliders(collider(-10, -19, 7, 18), collider(-10, 0, 49, 5), collider(34, -19, 5, 18));
 
 export const toilet1 = doodad(n('toilet1'), sprites.misc3_toilet, 9, 22, 0, toiletCol);
 export const sink1 = doodad(n('sink1'), sprites.misc3_sink, 14, 30, 0, sinkCol);
@@ -1657,12 +1656,17 @@ export const toiletOldSide2 = doodad(n('toiletOldSide2'), sprites.misc3_toiletOl
 
 export const bath = doodad(n('bath'), sprites.misc3_bath, 14, 30, 0, bathCol);
 export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bathRuined, 14, 30, 0, bathCol);
-export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSide, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bathSideLayer1, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
-]), bathColLayered);
-export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bathRuinedSide, 14, 30, 0, bathSideCol);
 export const bathOld = doodad(n('bathOld'), sprites.misc3_bathOld, 14, 30, 0, bathCol);
-export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bathOldSide, 14, 30, 0, bathSideCol);
+
+export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSideFront, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bathSideBehind, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
+]), bathColLayered);
+export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bathSideRuinedFront, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bathSideRuinedBehind, 14, 18), yOffset: -0.5},
+]), bathColLayered);
+export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bathSideOldFront, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bathSideOldBehind, 14, 18), yOffset: -0.5},
+]), bathColLayered);
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14),
 	mixFlags(EntityFlags.Interactive),
