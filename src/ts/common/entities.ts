@@ -173,30 +173,20 @@ function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOf
 				});
 			};
 			/*
-				This creates two entities of the same entity one is used by draw function and
-				the other is for in-game sorter function to properly calculate layering
-
 				TODO: test performance, Satisfy typescript....
 			*/
 			for (let i = 0; i < mixDraws.length; i++) {
 				const x = mixDraws[i].xOffset || 0;
 				const y = mixDraws[i].yOffset || 0;
 				const z = mixDraws[i].zOffset || 0;
-				const mockEntity: any = { x, y, z, id: '', order: 0 };
-				const controlledEntity = { ...mockEntity };
-				parentLinker(controlledEntity, 'x', () => base.x - x);
-				parentLinker(controlledEntity, 'y', () => base.y - y);
-				parentLinker(controlledEntity, 'z', () => base.z - z);
-				mixDraws[i].drawMix(controlledEntity as any, options, worldState);
-				mockEntity.bounds = controlledEntity.bounds;
-				mockEntity.draw = controlledEntity.draw;
-				mockEntity.palettes = controlledEntity.palettes;
-				parentLinker(mockEntity, 'x', () => base.x + x);
-				parentLinker(mockEntity, 'y', () => base.y + y);
-				parentLinker(mockEntity, 'z', () => base.z + z);
-				parentLinker(mockEntity, 'order', () => base.order);
-				parentLinker(mockEntity, 'id', () => base.id);
-				base.children.push(mockEntity as any);
+				const child: any = { x, y, z, id: '', order: 0 };
+				mixDraws[i].drawMix(child as any, options, worldState);
+				parentLinker(child, 'x', () => base.x + x);
+				parentLinker(child, 'y', () => base.y + y);
+				parentLinker(child, 'z', () => base.z + z);
+				parentLinker(child, 'order', () => base.order);
+				parentLinker(child, 'id', () => base.id);
+				base.children.push(child as any);
 			}
 		};
 	}
