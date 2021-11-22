@@ -1,3 +1,14 @@
+#### v1.21.6 11-22-2021
+- Nightmare Night is over
+- Added ability to enter baths
+- Added /cleanhouse alias to /clearhouse command
+- Improved power armor helmet patterns
+- Improved Help page
+- Fixed colliders sometimes not being removed when removing a house object
+- Fixed layering issues with power armor helmet
+- Fixed issues with power armor mask
+- Fixed some issues with Patreon
+
 #### v1.21.5 10-31-2021
 - Improved some manes
 - Improved some mane patterns
