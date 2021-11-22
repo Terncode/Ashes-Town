@@ -574,7 +574,7 @@ function getChatTypes(game: PonyTownGame) {
 		chatTypes.push(ChatType.Party);
 	}
 
-	if (supporter) {
+	if (supporter?.actualLevel) {
 		chatTypes.push(ChatType.Supporter);
 	}
 

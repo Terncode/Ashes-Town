@@ -87,7 +87,7 @@ export function createDefaultPonyObject(): PonyObject {
 export function getPonyTag(pony: PonyObject, account: AccountData | undefined) {
 	if (account) {
 		const tag = canUseTag(account, pony.tag || '') ? pony.tag : undefined;
-		return (!tag && account.supporter && !pony.hideSupport) ? `sup${account.supporter}` : tag;
+		return (!tag && account.supporter?.actualLevel && !pony.hideSupport) ? `sup${account.supporter.actualLevel}` : tag;
 	} else {
 		return undefined;
 	}
