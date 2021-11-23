@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Season, Variant, Holiday
+	Season, Variant, Holiday, EntityWorldState, EntityOptions, Entity
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -1053,6 +1053,13 @@ export function mixDrawSpider(
 				batch.drawSprite(spriteColor, WHITE, palette, x, y);
 			}
 		};
+	};
+}
+export function mixMerge(...mixes: MixinEntity[]): MixinEntity {
+	return (entity: Entity, options: EntityOptions, state: EntityWorldState) => {
+		for (const mix of mixes) {
+			mix(entity, options, state);
+		}
 	};
 }
 
