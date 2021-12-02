@@ -99,6 +99,7 @@ export const enum TileTypeNumber {
 	TiledFloor2Green = 29,
 	TiledFloor2Yellow = 30,
 	RoadSeamlessTiles = 31,
+	Stable = 32,
 }
 
 const waterFrames: number[] = [
@@ -126,8 +127,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
-	const grassTiles = isCave ? sprites.caveTiles : isStable ? sprites.stableTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
-	const grassPalette = grassTiles.palettes[(isCave || isStable || isSewers) ? 0 : (isAutumn ? 1 : 0)];
+	const grassTiles = isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 7 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
@@ -288,6 +289,10 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 31
 			sprites: sprites.RoadSeamlessTiles.sprites,
 			palette: paletteManager.addArray(sprites.RoadSeamlessTiles.palettes[0]),
+		},
+		{ // 32
+			sprites: sprites.stableTiles.sprites,
+			palette: paletteManager.addArray(sprites.stableTiles.palettes[0]),
 		},
 	];
 }
@@ -540,6 +545,8 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.TiledFloor2Yellow;
 		case TileType.RoadSeamlessTiles:
 			return TileTypeNumber.RoadSeamlessTiles;
+		case TileType.Stable:
+			return TileTypeNumber.Stable;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

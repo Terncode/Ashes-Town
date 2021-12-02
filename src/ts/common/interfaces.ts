@@ -1217,7 +1217,7 @@ export const enum TileType {
 	TiledFloor2Green = 27,
 	TiledFloor2Yellow = 28,
 	RoadSeamlessTiles = 29,
-
+	Stable = 30,
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
 	WallV = 101,
@@ -1226,7 +1226,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable',
 ];
 
 export interface PlaceableTiles {
@@ -1237,6 +1237,7 @@ export interface PlaceableTiles {
 export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
+	{ type: TileType.Stable, name: 'Stable' },
 	{ type: TileType.Wood, name: 'Wood' },
 	{ type: TileType.SaloonWood, name: 'Rustic wood' },
 	{ type: TileType.Grass, name: 'Grass' },
