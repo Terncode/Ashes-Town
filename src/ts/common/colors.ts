@@ -232,6 +232,8 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x000000ff;
 		case TileType.StableDark:
 			return 0xacacacff;
+		case TileType.Stable:
+			return 0xbcbdbcff;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:

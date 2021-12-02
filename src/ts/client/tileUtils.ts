@@ -99,9 +99,10 @@ export const enum TileTypeNumber {
 	TiledFloor2Green = 29,
 	TiledFloor2Yellow = 30,
 	RoadSeamlessTiles = 31,
-	StableWater = 32,
-	StableDark = 33,
-	ConcreteStable = 34,
+	Stable = 32,
+	StableWater = 33,
+	StableDark = 34,
+	ConcreteStable = 35,
 }
 
 const waterFrames: number[] = [
@@ -293,14 +294,18 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 			palette: paletteManager.addArray(sprites.RoadSeamlessTiles.palettes[0]),
 		},
 		{ // 32
-			sprites: sprites.stableWater.sprites,
-			palette: paletteManager.addArray(sprites.stableWater.palettes[0]),
+			sprites: sprites.stableTiles.sprites,
+			palette: paletteManager.addArray(sprites.stableTiles.palettes[0]),
 		},
 		{ // 33
+		sprites: sprites.stableWater.sprites,
+		palette: paletteManager.addArray(sprites.stableWater.palettes[0]),
+		},
+		{ // 34
 			sprites: sprites.stableTiles.sprites,
 			palette: paletteManager.addArray(sprites.stableTiles.palettes[1]),
 		},
-		{ // 34
+		{ // 35
 			sprites: sprites.concreteStable.sprites,
 			palette: paletteManager.addArray(sprites.concreteStable.palettes[0]),
 		},
@@ -561,6 +566,8 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.StableDark;
 		case TileType.ConcreteStable:
 			return TileTypeNumber.ConcreteStable;
+		case TileType.Stable:
+			return TileTypeNumber.Stable;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:
