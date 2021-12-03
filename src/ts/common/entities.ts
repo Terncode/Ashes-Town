@@ -5607,6 +5607,9 @@ export const buildingSaloonEntrance = registerMix(n('buildingSaloonEntrance'),
 	mixLightSprite(sprites.saloon_entrance, WHITE, 0, 77),
 	mixFlags(EntityFlags.StaticY));
 
+export const buildingSaloonEntranceDay = doodad(n('buildingSaloonEntranceDay'), sprites.building_saloon_entranceDoorsDay, 0, 25, 0);
+export const buildingSaloonEntranceNight = doodad(n('buildingSaloonEntranceNight'), sprites.building_saloon_entranceDoorsNight, 0, 25, 0);
+
 export const buildingSaloonRoof = doodad(n('buildingSaloonRoof'), sprites.building_saloon_roof, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 export const buildingSaloonRoofLeft = doodad(n('buildingSaloonRoofLeft'), sprites.building_saloon_roof_left, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 export const buildingSaloonRoofRight = doodad(n('buildingSaloonRoofRight'), sprites.building_saloon_roof_right, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
@@ -5617,8 +5620,8 @@ export const buildingSaloonPiece3 = doodad(n('buildingSaloonPiece3'), sprites.bu
 export const buildingSaloonPiece4 = doodad(n('buildingSaloonPiece4'), sprites.building_saloon_piece4, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'), sprites.building_saloon_piece5, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 
-export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDrawShadow(sprites.building_saloon_shadowday, 0, 86), mixOrder(5));
-export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadownight, 0, 86), mixOrder(5));
+export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_shadowDay, 0, 86));
+export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadowNight, 0, 81));
 
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));

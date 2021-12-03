@@ -26,7 +26,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntitySta
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
-import { isNightTime } from '../../common/timeUtils';
+import { isNight, isNightTime } from '../../common/timeUtils';
 import {
 	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
@@ -2841,7 +2841,6 @@ export function createMainMap(world: World): ServerMap {
 	const saloon = (x: number, y: number) => {
 		const sPos1 = 69.875;
 		add(entities.buildingSaloonShadow(x + 7.03125, sPos1));
-		add(entities.saloonLightsDoor(x + 7.625, y - 0.5));
 		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
 		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
 		add(entities.collider3x1nofly(x + 5.5, y - 4.5));
@@ -2917,7 +2916,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 42,
 			y: 71,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
@@ -2930,7 +2929,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 41.8125,
 			y: 70.792,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.dummy,
@@ -2942,21 +2941,32 @@ export function createMainMap(world: World): ServerMap {
 			x: 41.46875,
 			y: 70.5,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
+	cycleEntity({
+		entity: {
+			entity: entities.buildingSaloonEntranceNight,
+			x: 38.40625,
+			y: 69.875,
+		},
+		otherEntity: {
+			entity: entities.buildingSaloonEntranceDay,
+			x: 38.40625,
+			y: 69.875,
+		}
+	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloonShadowNight,
 			x: 31.40625,
-			y: 70.21,
+			y: 69.96,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloonShadowDay,
 			x: 31.40625,
 			y: 70.21,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
-
+	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
@@ -2968,7 +2978,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 33.25,
 			y: 68.67,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
@@ -2981,7 +2991,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 34.78125,
 			y: 68.67,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
@@ -2994,7 +3004,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 36.53125,
 			y: 68.67,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
@@ -3007,7 +3017,7 @@ export function createMainMap(world: World): ServerMap {
 			x: 39,
 			y: 69,
 		}
-	}, world, map, (_delta, time) => isNightTime(time));
+	}, world, map, (_delta, time) => isNight(time));
 
 	//guardpost base
 	add(entities.deadChar1(112.84375, 3));
