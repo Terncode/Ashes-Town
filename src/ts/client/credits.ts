@@ -309,7 +309,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Awokens',
-				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39)',
+				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39), radio backpack (waist #17)',
 				links: ['https://vk.com/id154306265']
 			},
 		],
