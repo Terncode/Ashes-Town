@@ -411,7 +411,7 @@ export const invKnife = describeInventoryItem('knife', { default: 'Knife', ru: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_combat_knife,
-		offset: {	x: 2 }
+		offset: { x: 2 }
 	}
 });
 export const invKnife2 = describeInventoryItem('knife2', { default: 'Knife', ru: 'Нож'}, {
@@ -420,7 +420,7 @@ export const invKnife2 = describeInventoryItem('knife2', { default: 'Knife', ru:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_combatknifeblood,
-		offset: {	x: 2 }
+		offset: { x: 2 }
 	}
 });
 export const invRazor = describeInventoryItem('razor', { default: 'Razor', ru: 'Лезвие'}, {
@@ -429,7 +429,7 @@ export const invRazor = describeInventoryItem('razor', { default: 'Razor', ru: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_razor,
-		offset: {	x: 2 }
+		offset: { x: 2 }
 	}
 });
 export const invCleaver = describeInventoryItem('cleaver', { default: 'Cleaver', ru: 'Тесак'}, {
@@ -438,7 +438,7 @@ export const invCleaver = describeInventoryItem('cleaver', { default: 'Cleaver',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_cleaver,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });
 export const invBoard = describeInventoryItem('board', { default: 'Board', ru: 'Доска'}, {
@@ -447,7 +447,7 @@ export const invBoard = describeInventoryItem('board', { default: 'Board', ru: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_board1,
-		offset: {	x: 7 }
+		offset: { x: 7 }
 	}
 });
 export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nails)', ru: 'Доска (гвозди)'}, {
@@ -456,7 +456,7 @@ export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nail
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_board2,
-		offset: {	x: 7 }
+		offset: { x: 7 }
 	}
 });
 export const invWrench = describeInventoryItem('wrench', { default: 'Wrench', ru: 'Разводной ключ'}, {
@@ -482,7 +482,7 @@ export const invBat = describeInventoryItem('bat', { default: 'Bat', ru: 'Бит
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_baseballbat,
-		offset: {	x: 4 },
+		offset: { x: 4 },
 	}
 });
 export const invBat2 = describeInventoryItem('bat2', { default: 'Bat', ru: 'Бита'}, {
@@ -491,7 +491,7 @@ export const invBat2 = describeInventoryItem('bat2', { default: 'Bat', ru: 'Би
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_baseballbat1,
-		offset: {	x: 4 },
+		offset: { x: 4 },
 	}
 });
 export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', ru: 'Бита (гвозди)'}, {
@@ -500,7 +500,7 @@ export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', r
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_baseballbat2,
-		offset: {	x: 4 },
+		offset: { x: 4 },
 	}
 });
 export const invBaton = describeInventoryItem('baton', { default: 'Baton', ru: 'Дубинка'}, {
@@ -517,7 +517,7 @@ export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_knife,
-		offset: {	x: 3 }
+		offset: { x: 3 }
 	}
 });
 export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet', ru: 'Топор'}, {
@@ -526,7 +526,7 @@ export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_hatchet1,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });
 export const invHatchet2 = describeInventoryItem('hatchet2', { default: 'Hatchet', ru: 'Топор'}, {
@@ -535,7 +535,7 @@ export const invHatchet2 = describeInventoryItem('hatchet2', { default: 'Hatchet
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_hatchet2,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });
 export const invMachete = describeInventoryItem('machete', { default: 'Machete', ru: 'Мачете'}, {
@@ -544,7 +544,7 @@ export const invMachete = describeInventoryItem('machete', { default: 'Machete',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_machetev1,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });
 export const invMachete2 = describeInventoryItem('machete2', { default: 'Machete', ru: 'Мачете'}, {
@@ -553,7 +553,7 @@ export const invMachete2 = describeInventoryItem('machete2', { default: 'Machete
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_machetev2,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });
 export const invPan = describeInventoryItem('pan', { default: 'Pan', ru: 'Сковорода'}, {
@@ -562,7 +562,7 @@ export const invPan = describeInventoryItem('pan', { default: 'Pan', ru: 'Ско
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_pan,
-		offset: {	x: 4 }
+		offset: { x: 4 }
 	}
 });
 export const invPan2 = describeInventoryItem('pan2', { default: 'Pan', ru: 'Сковорода'}, {
@@ -571,7 +571,7 @@ export const invPan2 = describeInventoryItem('pan2', { default: 'Pan', ru: 'Ск
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.kitchenstuff_pan2,
-		offset: {	x: 3 }
+		offset: { x: 3 }
 	}
 });
 export const invSledgeHammer = describeInventoryItem('sledge_hammer', { default: 'Sledge hammer', ru: 'Кувалда'}, {
@@ -580,7 +580,7 @@ export const invSledgeHammer = describeInventoryItem('sledge_hammer', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_sledgehammer,
-		offset: {	x: 8 }
+		offset: { x: 8 }
 	}
 });
 export const invFireAxe = describeInventoryItem('fire_axe', { default: 'Fire axe', ru: 'Пожарный топор'}, {
@@ -589,7 +589,7 @@ export const invFireAxe = describeInventoryItem('fire_axe', { default: 'Fire axe
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_fireaxe,
-		offset: {	x: 8 }
+		offset: { x: 8 }
 	}
 });
 export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf club', ru: 'Клюшка для гольфа'}, {
@@ -598,7 +598,7 @@ export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf c
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_golfclub,
-		offset: {	x: 8 }
+		offset: { x: 8 }
 	}
 });
 export const invHockeyStick = describeInventoryItem('hockey_stick', { default: 'Hockey stick', ru: 'Клюшка'}, {
@@ -607,7 +607,7 @@ export const invHockeyStick = describeInventoryItem('hockey_stick', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_hockeystick,
-		offset: {	x: 8 }
+		offset: { x: 8 }
 	}
 });
 export const invKatana = describeInventoryItem('katana', { default: 'Katana', ru: 'Катана'}, {
@@ -616,7 +616,7 @@ export const invKatana = describeInventoryItem('katana', { default: 'Katana', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_katana,
-		offset: {	x: 6 }
+		offset: { x: 6 }
 	}
 });
 export const invRipper = describeInventoryItem('ripper', { default: 'Ripper', ru: 'Риппер'}, {
@@ -624,10 +624,8 @@ export const invRipper = describeInventoryItem('ripper', { default: 'Ripper', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.wepmel_ripper.frames.slice(0),
-			palette: sprites.wepmel_ripper.palette,
-		},
+		sprite: sprites.inventoryAnimated_ripper,
+		offset: { x: 6 }
 	}
 });
 export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka sign', ru: 'Ядер-дробилка'}, {
@@ -636,7 +634,7 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_nukasignSmall,
-		offset: {	x: 11 }
+		offset: {x: 11 }
 	}
 });
 export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: 'Sparkle sign', ru: 'Спаркл-дробилка'}, {
@@ -645,7 +643,7 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_sparklesignSmall,
-		offset: {	x: 11 }
+		offset: { x: 11 }
 	}
 });
 export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop sign', ru: 'Знак стоп'}, {
@@ -654,7 +652,7 @@ export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop s
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_stopsignSmall,
-		offset: {	x: 10 }
+		offset: { x: 10 }
 	}
 });
 export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru: 'Серп'}, {
@@ -663,7 +661,7 @@ export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_serp,
-		offset: {	x: 1 }
+		offset: { x: 1 }
 	}
 });
 export const invKnifeSpear = describeInventoryItem('knifespear', { default: 'Knife spear', ru: 'Нож-копьё'}, {
@@ -672,7 +670,7 @@ export const invKnifeSpear = describeInventoryItem('knifespear', { default: 'Kni
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_knifespearSmall,
-		offset: {	x: 3 }
+		offset: { x: 3 }
 	}
 });
 export const invSpear = describeInventoryItem('spear', { default: 'Spear', ru: 'Копьё'}, {
@@ -681,7 +679,7 @@ export const invSpear = describeInventoryItem('spear', { default: 'Spear', ru: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_spearSmall,
-		offset: {	x: 3 }
+		offset: { x: 3 }
 	}
 });
 export const invElectroProd = describeInventoryItem('electroprod', { default: 'Electric prod', ru: 'Электрическая погонялка'}, {
@@ -701,7 +699,7 @@ export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_scytheIcon,
-		offset: {	x: 3 }
+		offset: { x: 3 }
 	}
 });
 /*export const invMeleeBotVod = describeInventoryItem('meleebotvod', { default: 'Empty bottle', ru: 'Пустая бутылка'}, {
@@ -710,7 +708,7 @@ export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_bottle_vodka,
-		offset: {	x: 4 }
+		offset: { x: 4 }
 	}
 });
 export const invMeleeBotVodSh = describeInventoryItem('meleebotvodsh', { default: 'Shattered bottle', ru: 'Разбитая бутылка'}, {
@@ -719,7 +717,7 @@ export const invMeleeBotVodSh = describeInventoryItem('meleebotvodsh', { default
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel_bottle_vodkashattered,
-		offset: {	x: 5 }
+		offset: { x: 5 }
 	}
 });*/
 // Ranged weapons
@@ -920,10 +918,7 @@ export const invLantern = describeInventoryItem('lantern', { default: 'Lantern',
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.lantern.frames.slice(0),
-			palette: sprites.lantern.palette,
-		},
+		sprite: sprites.inventoryAnimated_lantern,
 	}
 });
 export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal', ru: 'Кристалл'}, {
@@ -974,10 +969,8 @@ export const invFlare = describeInventoryItem('flare', { default: 'Flare (burnin
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.flare1.frames.slice(0),
-			palette: sprites.flare1.palette,
-		},
+		sprite: sprites.inventoryAnimated_flare1,
+		offset: { x: 3 }
 	}
 });
 export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
@@ -985,10 +978,8 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burn
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.flare2.frames.slice(0),
-			palette: sprites.flare2.palette,
-		},
+		sprite: sprites.inventoryAnimated_flare2,
+		offset: { x: 3 }
 	}
 });
 export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare', ru: 'Файер'}, {
