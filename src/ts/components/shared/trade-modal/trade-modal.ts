@@ -26,6 +26,8 @@ export class TradeModal implements OnInit, OnDestroy {
 	tradeData: TradeData = { trades: [], id: -1 };
 	private fullInv: boolean | undefined;
 	private subscriptions: Subscription[] = [];
+	private disableWalker = () => true;
+
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
 		this.tradeData = this.modalService.config.initialState as TradeData;
@@ -43,11 +45,13 @@ export class TradeModal implements OnInit, OnDestroy {
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
+		this.game.input.addWalkDisabler(this.disableWalker);
 	}
 	canTrade(trade: DetailedTrade) {
 		return this.canBuyTrade(trade) || this.canSellTrade(trade);
 	}
 	ngOnDestroy() {
+		this.game.input.removeWalkDisabler(this.disableWalker);
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}

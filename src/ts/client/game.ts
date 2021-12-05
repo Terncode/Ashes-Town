@@ -323,7 +323,7 @@ export class PonyTownGame implements Game {
 		private zone: NgZone,
 	) {
 		this.mapEditing = new MapEditing(this, storage);
-		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
+		this.input.addWalkDisabler(this.mapEditing.isDisableWalking);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -1146,7 +1146,7 @@ export class PonyTownGame implements Game {
 				input.disableArrows = true;
 			}
 
-			const canWalk = this.frozen ? false : !this.input.isDisableWalking();
+			const canWalk = this.frozen ? false : !this.input.isDisableWalking;
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
 			this.drunkInput.run();

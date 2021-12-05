@@ -4,9 +4,11 @@ import { MouseController } from './mouse';
 import { TouchController } from './touch';
 import { GamePadController } from './gamepad';
 import { InputController, Key } from './input';
-import { array, times } from '../../common/utils';
+import { array, pushUniq, removeItem, times } from '../../common/utils';
 
 type Handler = (input: Key, value: number) => boolean | void;
+
+type WalkDisable = () => boolean;
 
 const KEYS = Key.MAX_VALUE;
 
@@ -19,6 +21,8 @@ export class InputManager {
 	private prevState: number[];
 	private actions: Handler[][];
 	private controllers: InputController[] = [];
+	private disabledWalkings: WalkDisable[] = [];
+
 	constructor() {
 		this.state = array(KEYS, 0);
 		this.prevState = array(KEYS, 0);
@@ -170,7 +174,13 @@ export class InputManager {
 		}
 	}
 
-	isDisableWalking() {
-		return false;
+	addWalkDisabler(dn: WalkDisable) {
+		pushUniq(this.disabledWalkings, dn);
+	}
+	removeWalkDisabler(cb: WalkDisable) {
+		removeItem(this.disabledWalkings, cb);
+	}
+	get isDisableWalking() {
+		return !!this.disabledWalkings.some(fn => fn());
 	}
 }
