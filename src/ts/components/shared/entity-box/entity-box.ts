@@ -20,16 +20,21 @@ export class EntityBox implements AfterViewInit {
 	@ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 	@Input() type = 0;
 	@Input() size = 128;
+	@Input() resize = 1;
 	@Input() background: string | undefined;
 
 	constructor(private game: PonyTownGame) {}
 	ngAfterViewInit() {
 		if (this.type !== 0 && this.type !== item.type && this.type !== PONY_TYPE) {
-			this.draw();
+			if (!this.resize || this.resize === 1) {
+				this.draw();
+			} else {
+				this.drawUpscaled()
+			}
 		}
 	}
-	draw() {
-		const canvas = this.canvas;
+	draw(canvas?: HTMLCanvasElement, drawBackground = true) {
+		canvas = canvas || this.canvas;
 		const context = canvas.getContext('2d');
 
 		if (!context)
@@ -43,16 +48,36 @@ export class EntityBox implements AfterViewInit {
 		const center = centerPoint(bounds);
 		const buffer = drawCanvas(this.size, this.size, sprites.paletteSpriteSheet, undefined, batch => {
 		if (entity.draw) {
-				entity.x += toWorldX(this.size / 2 - 2 - center.x);
-				entity.y += toWorldY(this.size / 2 - center.y);
+				entity.x += toWorldX(canvas!.width / 2 - 2 - center.x);
+				entity.y += toWorldY(canvas!.height / 2 - center.y);
 				entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
 			}
 		});
-		if (this.background) {
+		if (drawBackground && this.background) {
 			context.fillStyle = this.background;
 			context.fillRect(0, 0, canvas.width, canvas.height);
 		}
 		context.drawImage(buffer, 0, 0);
+	}
+	drawUpscaled() {
+		const context = this.canvas.getContext('2d');
+		if (!context)
+			return;
+
+		disableImageSmoothing(context);
+
+		const canvas = document.createElement('canvas');
+		canvas.width = this.size / this.resize;
+		canvas.height = this.size / this.resize;
+		this.draw(canvas, false);
+		canvas.style.zIndex = '9999';
+		if (this.background) {
+			context.fillStyle = this.background;
+			context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+		}
+
+		context.drawImage(canvas, this.resize, this.resize, this.size, this.size);
+
 	}
 	get style() {
 		return {width: `${this.size}px`, height: `${this.size}px`};
