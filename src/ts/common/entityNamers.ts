@@ -47,7 +47,7 @@ localizeEntity(entities.bowlevergrain1, {
 	//ru: '',
 });
 localizeEntity(entities.bowlwater1, {
-	default: 'water',
+	default: 'Water',
 	//ru: '',
 });
 localizeEntity(entities.bowlpink1, {
@@ -67,10 +67,10 @@ localizeEntity(entities.bowllemonade1, {
 	//ru: '',
 });
 localizeEntity(entities.bowllemonade2, {
-	default: 'bowllemonade2',
+	default: 'Lemonade',
 	//ru: '',
 });
 localizeEntity(entities.bowlmug1, {
-	default: 'bowlmug1',
+	default: 'Mug',
 	//ru: '',
 });
