@@ -29,6 +29,12 @@ ng-template(#duplicatesPopover)
 			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24)" title="Delete all older than 1 day")
 				fa-icon.mr-1([icon]="clockIcon" size="lg")
 				| 1day
+			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24 * 7)" title="Delete all older than 1 week")
+				fa-icon.mr-1([icon]="clockIcon" size="lg")
+				| 1week
+			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24 * 30.5)" title="Delete all older than 1 month")
+				fa-icon.mr-1([icon]="clockIcon" size="lg")
+				| 1 Month
 			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 3)" title="Delete all events")
 				fa-icon.mr-1([icon]="trashIcon" size="lg")
 				| all

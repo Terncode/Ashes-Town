@@ -15,8 +15,5 @@
 
 
 .modal-footer.d-flex
-	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4(*ngIf="selected && !isBuyPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)" translate="no") 
-			| get
 	button.btn.btn-outline-secondary((click)="close.emit()")
 		|  close

@@ -7,15 +7,14 @@ import {
 import * as sprites from '../../../generated/sprites';
 import {
 	Eye, Muzzle, ColorExtraSet, ColorExtra, Iris, ExpressionExtra, PonyEye, ButtonAction, Action,
-	ButtonActionSlot, EntityButtonAction
+	ButtonActionSlot
 } from '../../../common/interfaces';
 import { createExpression, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
 import { faLock, faAppleAlt, faHome, faLaughBeam, faComment, faCog, faCogs  } from '../../../client/icons';
 import { createEyeSprite } from '../../../client/spriteUtils';
-import { times, hasFlag, lagKiller } from '../../../common/utils';
+import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
-import { getEntityNames } from '../../services/model';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
 import { SettingsService } from '../../services/settingsService';
@@ -45,7 +44,6 @@ export class ActionsModal implements OnInit, OnDestroy {
 	commands = createButtonCommandActions();
 	emoteAction = expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Smile));
 	entityAction = entityButtonAction('apple');
-	entityActions: EntityButtonAction[] = [];
 	entityName = 'apple';
 	lockEyes = true;
 	lockIrises = true;
@@ -75,7 +73,6 @@ export class ActionsModal implements OnInit, OnDestroy {
 	hearts = false;
 	drunk = false;
 	activeTab = 'right-eye';
-	private destroyed = false;
 	private interval: any = 0;
 	private subscription?: Subscription;
 	private actionsToUndo: ButtonActionSlot[][] = [];
@@ -91,27 +88,13 @@ export class ActionsModal implements OnInit, OnDestroy {
 		this.interval = setInterval(() => this.game.send(server => server.action(Action.KeepAlive)), 10000);
 		this.subscription = this.game.onLeft.subscribe(() => this.ok());
 
-		if (BETA) {
-			this.genEntityActions();
-		}
 
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
 	}
-	async genEntityActions() {
-		const names = getEntityNames();
-		for (let i = 0; i < names.length; i++) {
-			this.entityActions.push(entityButtonAction(names[i]));
-			if (i % 10 === 0)
-				await lagKiller();
-			if (this.destroyed)
-				return;
-		}
-	}
 
 	ngOnDestroy() {
-		this.destroyed = true;
 		document.body.classList.remove('actions-modal-opened');
 		this.game.editingActions = false;
 		clearInterval(this.interval);
