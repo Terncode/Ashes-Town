@@ -70,14 +70,11 @@ export class EntityBox implements AfterViewInit {
 		canvas.width = this.size / this.resize;
 		canvas.height = this.size / this.resize;
 		this.draw(canvas, false);
-		canvas.style.zIndex = '9999';
 		if (this.background) {
 			context.fillStyle = this.background;
 			context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 		}
-
 		context.drawImage(canvas, this.resize, this.resize, this.size, this.size);
-
 	}
 	get style() {
 		return {width: `${this.size}px`, height: `${this.size}px`};
