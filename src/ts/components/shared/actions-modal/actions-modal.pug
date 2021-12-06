@@ -108,20 +108,6 @@
 					| Import actions
 				input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 
-		tab(*ngIf="dev" title="Dev" [icon]="devIcon")
-			div(*tabContent
-				cdkDropList id="DDdevList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="entityActions"
-				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
-			)
-				.d-flex.mb-3
-					action-button.mb-0.mr-4(
-						cdkDrag [cdkDragData]="entityAction" [action]="entityAction" [shadow]="false" (draggableDrop)="drop($event)"
-					)
-					input.form-control(
-						placeholder="entity name" [(ngModel)]="entityName" (ngModelChange)="updateEntity()" style="max-width: 200px;")
-				.d-flex.flex-wrap(style="height: 250px; overflow-y: scroll")
-					action-button(*ngFor="let a of entityActions" cdkDrag [cdkDragData]="a" [action]="a")
-
 .modal-footer.d-flex
 	.flex-grow-1
 		em.text-muted Drag actions to the action bar
