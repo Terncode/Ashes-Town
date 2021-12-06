@@ -51,6 +51,13 @@ export class InteractionManager implements OnInit, OnDestroy {
 			this.openModel(() => {
 				this.game.input.addWalkDisabler(this.disableWalker);
 				this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
+				const originalHide = this.modalService.hide;
+				const game = this.game;
+				const dw = this.disableWalker;
+				this.modalService.hide = function(level) {
+					game.input.removeWalkDisabler(dw);
+					return originalHide.apply(this, [level]);
+				};
 			});
 		});
 	}
