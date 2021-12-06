@@ -186,7 +186,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	}
 	export() {
 		const data = serializeActions(this.game.actions);
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `pony-town-actions.json`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes-town-actions.json`);
 	}
 	async import(file: File | undefined) {
 		if (file) {
