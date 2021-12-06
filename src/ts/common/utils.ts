@@ -626,10 +626,6 @@ export function attachDebugMethod(name: string, method: any) {
 	}
 }
 
-// This function should be avoided on server side!
-export async function lagKiller() {
-	return SERVER ? new Promise(r => setTimeout(r)) : new Promise(r => requestAnimationFrame(r));
-}
 
 export class FixLengthArray<I = any> {
 	protected array: I[] = [];
