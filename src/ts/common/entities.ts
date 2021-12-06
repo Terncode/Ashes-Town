@@ -164,29 +164,34 @@ function mixOrder(order: number): MixinEntity {
 function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOffset?: number, zOffset?: number}[]): MixinEntity {
 	if (!SERVER) {
 		return (base, options, worldState) => {
-			base.children = [];
-			const parentLinker = (entity: any, value: string, getter: () => any) => {
-				Object.defineProperty(entity, value, {
-					get: () => getter(),
-					set: (newValue: any) => (base as any)/* shut up typescript */[value] = newValue,
-				});
-			};
 			/*
 				TODO: test performance, Satisfy typescript....
 			*/
-			for (let i = 0; i < mixDraws.length; i++) {
-				const x = mixDraws[i].xOffset || 0;
-				const y = mixDraws[i].yOffset || 0;
-				const z = mixDraws[i].zOffset || 0;
-				const child: any = { x, y, z, id: '', order: 0 };
-				mixDraws[i].drawMix(child as any, options, worldState);
-				parentLinker(child, 'x', () => base.x + x);
-				parentLinker(child, 'y', () => base.y + y);
-				parentLinker(child, 'z', () => base.z + z);
-				parentLinker(child, 'order', () => base.order);
-				parentLinker(child, 'id', () => base.id);
-				base.children.push(child as any);
-			}
+			base.bindChildren = (parentEntity) => {
+				parentEntity.children = [];
+				const parentLinker = (entity: any, value: string, getter: () => any) => {
+					Object.defineProperty(entity, value, {
+						get: () => getter(),
+						set: (newValue: any) => (parentEntity as any)/* shut up typescript */[value] = newValue,
+					});
+				};
+				for (let i = 0; i < mixDraws.length; i++) {
+					const x = mixDraws[i].xOffset || 0;
+					const y = mixDraws[i].yOffset || 0;
+					const z = mixDraws[i].zOffset || 0;
+					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: '', order: 0 };
+					mixDraws[i].drawMix(child as any, options, worldState);
+					parentLinker(child, 'x', () => parentEntity.x + x);
+					parentLinker(child, 'y', () => parentEntity.y + y);
+					parentLinker(child, 'z', () => parentEntity.z + z);
+					parentLinker(child, 'order', () => parentEntity.order);
+					parentLinker(child, 'id', () => parentEntity.id);
+					if(!parentEntity.children[i]) {
+						parentEntity.children.push(child as any);
+					}
+				}
+			};
+			base.bindChildren(base);
 		};
 	}
 	return () => {};

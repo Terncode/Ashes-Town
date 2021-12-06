@@ -700,6 +700,8 @@ export interface Entity extends EntityPart {
 	spawn?: Rect;
 	npc?: boolean;
 	items?: InventoryItem[];
+
+	bindChildren?: (entityPart: Entity) => void;
 }
 
 export interface FakeEntity {
