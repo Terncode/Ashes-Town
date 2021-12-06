@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
@@ -9,6 +9,7 @@ import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
+import { includes, pushUniq } from '../../../common/utils';
 
 @Component({
 	selector: 'editor-box',
@@ -16,8 +17,10 @@ import { placeEntitiesTool } from '../../../common/entities';
 })
 export class EditorBox {
 	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;
+	readonly editorFav = 'editor-fav';
 	readonly dev = DEVELOPMENT;
 	readonly cogIcon = faCog;
+	readonly star = faStar;
 	readonly editIcon = faEdit;
 	readonly selectIcon = faDrawPolygon;
 	readonly deleteIcon = faTrash;
@@ -32,6 +35,7 @@ export class EditorBox {
 	readonly editorDisplayWidth = 128;
 	private showEditor = false;
 	private filteredEntities: EntityTypeName[];
+	showFav = false;
 	showEntitiesBar = false;
 	constructor(
 		public model: Model,
@@ -70,6 +74,11 @@ export class EditorBox {
 	}
 	filterEntities = debounce(() => {
 		this.filteredEntities = this.editorEntities.filter(e => e.name.toLowerCase().includes(this.entitySearcher.toLowerCase()));
+		if (this.showFav) {
+			const array = this.storage.getJSON<string[]>(this.editorFav, []);
+			this.filteredEntities = this.filteredEntities.filter(e => includes(array, e.name));
+		}
+
 		if (this.entitiesScrollerRef) {
 			this.entitiesScrollerRef.nativeElement.scrollLeft = 0;
 		}
@@ -305,6 +314,14 @@ export class EditorBox {
 		}
 		this.game.mapEditing.changePlaceEntityByType(entity.type, false);
 		this.game.showSystemMessage(entity.name);
+	}
+	isFav({ name }: EntityTypeName) {
+		return includes(this.storage.getJSON<string[]>(this.editorFav, []), name);
+	}
+	setFav({ name }: EntityTypeName) {
+		const array = this.storage.getJSON<string[]>(this.editorFav, []);
+		pushUniq(array, name);
+		this.storage.setJSON(this.editorFav, array);
 	}
 	get visibleEntities() {
 		if (this.entitiesScrollerRef) {

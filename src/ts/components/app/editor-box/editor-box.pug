@@ -90,6 +90,8 @@
 			input.form-control([(ngModel)]="editorEntity" placeholder="entity")
 			.input-group-append(dropdown)
 				button.btn.btn-default.dropdown-toggle((click)="showEntitiesBar = !showEntitiesBar")
+				button.btn.btn-default(*ngIf="showEntitiesBar" (click)="showFav = !showFav; filterEntities();")
+					fa-icon([icon]="star" [ngStyle]="showFav ? {} : {color: 'gray'}" )
 				div.custom-big-scroll(*ngIf="showEntitiesBar" style="position:fixed; width: 100%; left: 0px; top: 45px; border-radius: 2px;" )
 					div(style="margin: 5px; height: 210px; background: rgba(55, 59, 55, 0.5); display: flex; overflow: auto; text-align: center; user-select: none" 
 					#entitiesContainer 
@@ -97,6 +99,10 @@
 						div
 							div([ngStyle]="getVirtualScrollStyle(true)")
 						div(*ngFor="let e of testEntities" style="width: 128px")
+							div(style="position: relative")
+								div(style="position: absolute; left: 5px; top: 5px;")
+									button.btn([ngStyle]="isFav(e) ? {} : {color: 'gray'}" (click)="setFav(e)")
+										fa-icon([icon]="star")
 							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer")
 							span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;" [tooltip]="e.name") {{ e.name }}
 						div
