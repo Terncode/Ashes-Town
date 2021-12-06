@@ -5,7 +5,7 @@
 			h3.modal-title()
 				ng2-odometer([number]="money")
 				emote-box([emote]="moneyEmoji")
-	div.list-group(#list)
+	div.list-group()
 		div.list-group-item.d-flex( *ngFor="let trade of tradeData.trades" (click)="selectItem(trade)" [ngClass]="tradeClass(trade)")
 			div.d-flex.justify-content-between.w-100
 				div.d-flex.align-items-center

@@ -21,7 +21,6 @@ import { DefinedLocalization } from './localization';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
-
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
@@ -5620,8 +5619,8 @@ export const buildingSaloonPiece3 = doodad(n('buildingSaloonPiece3'), sprites.bu
 export const buildingSaloonPiece4 = doodad(n('buildingSaloonPiece4'), sprites.building_saloon_piece4, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'), sprites.building_saloon_piece5, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 
-export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_shadowDay, 0, 86));
-export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadowNight, 0, 81));
+export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_piece5, 0, 86));
+export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_piece5, 0, 81));
 
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
@@ -5630,13 +5629,12 @@ export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon
 export const salooncabinetdrinks1 = doodad(n('salooncabinetdrinks1'), sprites.drinks_saloondrinks1, 20, 53, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-24, -63, 49, 66, 3),
-	mixInteractAction(InteractAction.GiveAlcohol),
+
 	mixOrder(2));
 
 export const salooncabinetdrinks2 = doodad(n('salooncabinetdrinks2'), sprites.drinks_saloondrinks2, -5, 53, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-24, -62, 49, 66, 3),
-	mixInteractAction(InteractAction.GiveAlcohol),
 	mixOrder(2));
 
 export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand1, 90, 60, 0);
@@ -7773,6 +7771,7 @@ export const gunShotSmall2: CreateMirrorEntity = createMirror(
 	registerMix(n('gunShotSmall2'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false}), gunshotSmallLight),
 	registerMix(n('gunShotSmall2-m'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false, flipped: true}), gunshotSmallLight), 
 );
+
 // =================================================================================
 // Leave this code always at the bottom of this file
 

@@ -972,11 +972,37 @@ export interface Trade {
 	name?: string;
 }
 
+export interface IntractableInterfaceBase<T = any> {
+	type: string;
+	data: T;
+}
 export interface TradeData {
 	id: number;
 	trades: DetailedTrade[];
 	message?: string;
 }
+
+export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
+	type: 'trade';
+}
+
+export interface ItemPickableData {
+	id: number;
+	items: PickableData[];
+	message?: string;
+}
+export interface PickableData {
+	id: string;
+	type: number;
+}
+
+
+export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {
+	type: 'pickable';
+}
+
+
+export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface;
 
 export interface AccountData extends AccountDataExtra {
 	id: string;
@@ -1681,7 +1707,7 @@ export interface IServerActions {
 	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void>;
+	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
 }
 
 // Pony
@@ -2502,3 +2528,15 @@ export const enum SupporterTierFlags {
 	Supporter2 = 3,
 	Supporter3 = 4,
 }
+
+export interface TradeDeal {
+	price: number;
+	sell: boolean;
+}
+
+export interface PicableDeal {
+	price: number;
+	sell: boolean;
+}
+
+export type IntractableParam = TradeDeal;

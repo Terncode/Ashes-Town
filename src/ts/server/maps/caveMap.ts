@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces'
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason, TradeIntractableInterface } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -637,7 +637,12 @@ export function createCaveMap(world: World): ServerMap {
 				trades: filteredToys,
 			};
 			tradeData.message = client.localization.get(toyTraderMessage);
-			client.openTradeInterface(tradeData);
+			const interactableData: TradeIntractableInterface = {
+				type: 'trade',
+				data: tradeData
+			};
+
+			client.interactableInterface(interactableData);
 		};
 
 		traderMethods.trader.onTrade = (event) => {
@@ -646,7 +651,7 @@ export function createCaveMap(world: World): ServerMap {
 			const client = event.client;
 			const collectedToys = client.account.state && client.account.state.toys;
 			const index = trades.indexOf(event.trade) + 1;
-			client.openTradeInterface(undefined);
+			client.interactableInterface(undefined);
 			if (hasToyUnlocked(index, collectedToys)) {
 				event.preventDefault();
 				saySystem(client, `You already have this toy unlocked`);

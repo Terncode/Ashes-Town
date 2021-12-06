@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -212,7 +212,7 @@ export class PonyTownGame implements Game {
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
-	onTradeInterface = new Subject<TradeData | undefined>();
+	onInterface = new Subject<IntractableInterface | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
 	lastWhisperFrom: { entityId: number; accountId?: string; } | undefined = undefined;

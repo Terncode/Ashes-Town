@@ -20,6 +20,8 @@ import { random } from 'lodash';
 import { updateEntityVelocity, updateEntityState, setEntityAnimation } from '../entityUtils';
 import { createTrade, openClientTrade } from '../trade';
 import { alcoholTradeItems } from '../tradeItems';
+import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
+import { DefinedLocalization } from '../../common/localization';
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
@@ -77,6 +79,10 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 		}
 	};
 }
+
+const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, DefinedLocalization.define({
+	default: 'The alcohol cupboard',
+}));
 
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	//const isWinter = season === Season.Winter;
@@ -470,12 +476,16 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.saloonstand1(14.53125, 6.75));
 	add(entities.saloonstand2(20.75, 4.17));
 	add(entities.salooncabinet1 (19.6875, 4.67));
-	add(entities.salooncabinetdrinks1 (19.6875, 4.67));
-	add(entities.salooncabinetdrinks2 (19.6875, 4.67));
+	add(entities.salooncabinetdrinks1(19.6875, 4.67));
+
+	add(entities.salooncabinetdrinks2 (19.6875, 4.67)).interact = shelfInteract(19.6875, 4.67).interact;
 	add(entities.cabinetglass2(19.6875, 4.67));
 	add(entities.salooncabinet1(26.875, 14.625));
+
+
 	add(entities.salooncabinetdrinks1(26.875, 14.625));
-	add(entities.salooncabinetdrinks2(26.875, 14.625));
+	add(entities.salooncabinetdrinks2(26.875, 14.625)).interact = shelfInteract(26.875, 14.625).interact;
+
 	add(entities.cabinetglass2(26.875, 14.625));
 
 	add(entities.saloonCabinetHigh(11.90625, 4.25));
@@ -578,8 +588,6 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.saloonLightInsideRound(15.21875, 14.709));
 	add(entities.saloonLightInsideRound(7.65625, 14.709));
 	add(entities.saloonLightInsideRound(7.65625, 19.709));
-
-
 
 	map.controllers.push(new UpdateController(map));
 

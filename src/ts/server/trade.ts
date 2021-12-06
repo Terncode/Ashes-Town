@@ -1,14 +1,14 @@
-import {  Trade, TradeData, TradeType } from '../common/interfaces';
+import {  Trade, TradeData, TradeIntractableInterface, TradeType } from '../common/interfaces';
 import { ActiveTrader, IClient, ITradeEvent } from './serverInterfaces';
 import { distance } from '../common/utils';
 
 import { saySystem } from './chat';
 import { TradeDescription } from './tradeItems';
-import { definedLocalization } from '../client/gameUtils';
 import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inventoryServerUtils';
 import { getInventoryItemById } from '../common/inventory';
 import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
 import { SeededMath } from './seededMath';
+import { DefinedLocalization } from '../common/localization';
 
 let tradeId = 0;
 export interface TraderMethods {
@@ -57,31 +57,31 @@ function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[
 	trader.message = message;
 }
 
-const notExisting = definedLocalization.define({
+const notExisting = DefinedLocalization.define({
 	default: 'Trader no longer exist',
 	ru : 'Торговца более не существует'
 });
-const tooFarAway = definedLocalization.define({
+const tooFarAway = DefinedLocalization.define({
 	default: 'You are too far away from trader',
 	ru : 'Вы находитесь слишком далеко от торговца'
 });
-const tradeDoesNotExist = definedLocalization.define({
+const tradeDoesNotExist = DefinedLocalization.define({
 	default: 'Trade does not exist anymore',
 	ru : 'Список товаров был обновлён'
 });
-const itemCannotBeSold = definedLocalization.define({
+const itemCannotBeSold = DefinedLocalization.define({
 	default: 'You cannot sell this item',
 	ru : 'Вы не можете продать данный предмет'
 });
-const itemCannotBeBought = definedLocalization.define({
+const itemCannotBeBought = DefinedLocalization.define({
 	default: 'You cannot buy this item',
 	ru : 'Вы не можете купить данный предмет'
 });
-const notEnoughCaps = definedLocalization.define({
+const notEnoughCaps = DefinedLocalization.define({
 	default: 'You don\'t have enough caps',
 	ru : 'У вас недостаточно крышек'
 });
-// const doesNotHaveItem = definedLocalization.define({
+// const doesNotHaveItem = DefinedLocalization.define({
 // 	default: 'You don\'t have this item',
 // 	ru : 'У вас нет этого предмета'
 // });
@@ -103,8 +103,12 @@ export function openClientTrade(client: IClient, trader: ActiveTrader) {
 	if (message) {
 		tradeData.message = message;
 	}
+	const interactableData: TradeIntractableInterface = {
+		type: 'trade',
+		data: tradeData
+	};
 
-	client.openTradeInterface(tradeData);
+	client.interactableInterface(interactableData);
 }
 
 export async function trade(client: IClient, tradeID: number, id: string, price: number, sell: boolean) {
@@ -114,14 +118,14 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 
 	const trader =  traders.find(t => t.id === tradeID);
 	if (!trader) {
-		client.openTradeInterface(undefined);
+		client.interactableInterface(undefined);
 		return saySystem(client, client.localization.get(notExisting));
 	}
 
 	const maxDistance = 7;
 	const tooFar = distance(client.pony, trader) > maxDistance;
 	if (tooFar) {
-		client.openTradeInterface(undefined);
+		client.interactableInterface(undefined);
 		return saySystem(client, client.localization.get(tooFarAway));
 	}
 

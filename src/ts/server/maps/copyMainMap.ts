@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, TradeIntractableInterface } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -510,7 +510,12 @@ const createToyTrader = (x: number, y: number) => {
 		};
 
 		tradeData.message = msg;
-		client.openTradeInterface(tradeData);
+
+		const interactableData: TradeIntractableInterface = {
+			type: 'trade',
+			data: tradeData
+		};
+		client.interactableInterface(interactableData);
 	};
 
 	traderMethods.trader.onTrade = (event) => {
@@ -519,7 +524,7 @@ const createToyTrader = (x: number, y: number) => {
 		const client = event.client;
 		const collectedToys = client.account.state && client.account.state.toys;
 		const index = trades.indexOf(event.trade) + 1;
-		client.openTradeInterface(undefined);
+		client.interactableInterface(undefined);
 		if (hasToyUnlocked(index, collectedToys)) {
 			event.preventDefault();
 			saySystem(client, `You already have this toy unlocked`);
@@ -599,11 +604,11 @@ const createCustomTrader = (x: number, y: number) => {
 				getAndOpenTrade(event.client, true);
 				return;
 			case 'floor3':
-				client.openTradeInterface(undefined);
+				client.interactableInterface(undefined);
 				goToMap(world, client, 'stable3', 'stableFloor3');
 				return;
 			case 'kick':
-				client.openTradeInterface(undefined);
+				client.interactableInterface(undefined);
 				setTimeout(() => {
 					world.kick(client, 'trade kick', LeaveReason.Custom, false, 'You paid me to kick you!');
 				}, SECOND);
@@ -643,7 +648,7 @@ const createCustomTrader = (x: number, y: number) => {
 						flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 					});
 					client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
-					client.openTradeInterface(undefined);
+					client.interactableInterface(undefined);
 					client.character.save();
 					const msg = 'Here is my hat. Refresh the game if you want to keep it.';
 					sayToClientTest(client, traderEntity!, msg, msg, MessageType.Chat, {} as any);

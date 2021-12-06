@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
@@ -18,7 +18,6 @@ export class TradeModal implements OnInit, OnDestroy {
 	readonly moneyEmoji = '🍀';
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	@ViewChild('list', { static: true }) list!: ElementRef<HTMLDivElement>;
 	private haveCache = new Map<string, number>();
 	private canAdd = new Map<string, boolean>();
 	selected?: DetailedTrade;
@@ -26,7 +25,6 @@ export class TradeModal implements OnInit, OnDestroy {
 	tradeData: TradeData = { trades: [], id: -1 };
 	private fullInv: boolean | undefined;
 	private subscriptions: Subscription[] = [];
-	private disableWalker = () => true;
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
@@ -45,13 +43,11 @@ export class TradeModal implements OnInit, OnDestroy {
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
-		this.game.input.addWalkDisabler(this.disableWalker);
 	}
 	canTrade(trade: DetailedTrade) {
 		return this.canBuyTrade(trade) || this.canSellTrade(trade);
 	}
 	ngOnDestroy() {
-		this.game.input.removeWalkDisabler(this.disableWalker);
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
@@ -190,12 +186,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
-			await this.game.socket.server.tradeItem({
-				tradeId: this.tradeData.id,
-				id: trade.id,
-				price,
-				sell
-			});
+			await this.game.socket.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
 				this.haveCache.clear();
 				this.canAdd.clear();
 				if (this.selected && !this.canTrade(this.selected)) {

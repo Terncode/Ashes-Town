@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, InventoryObject, IntractableInterface, IntractableParam, TradeDeal,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
@@ -41,6 +41,7 @@ import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { shootableGuns } from '../common/gunsDefinitions';
+import { picableInteraction } from './pickableIntractable';
 
 interface AddedEntity {
 	name: string;
@@ -561,15 +562,29 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
 	}
-	@Method({ promise: true, binary: [Bin.Obj] })
-	async tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void> {
-		validateObject(obj, 'obj');
-		validateNumber(obj.tradeId, 'obj.tradeId');
-		validateString(obj.id, 'obj.id');
-		validateNumber(obj.price, 'obj.price');
-		validateBoolean(obj.sell, 'obj.sell');
-		return trade(this.client, obj.tradeId, obj.id, obj.price, obj.sell);
+	@Method({ promise: true, binary: [Bin.Str, Bin.I8, Bin.Str, Bin.Obj] })
+	async interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param: IntractableParam): Promise<void> {
+		validateString(type, 'type');
+		validateNumber(intractableId, 'intractableId');
+		validateString(id, 'id');
+		switch (type) {
+			case 'trade': {
+				validateObject(param, 'obj');
+				const data = param as TradeDeal;
+				validateNumber(data.price, 'data.price');
+				validateBoolean(data.sell, 'data.sell');
+				return trade(this.client, intractableId, id, data.price, data.sell);
+			}
+			case 'pickable': {
+				picableInteraction(this.client, intractableId, id);
+				return;
+			}
+			default:
+				throw new Error('Invalid interaction interface');
+		}
+
 	}
+
 	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
 	expression(expression: number) {
 		validateNumber(expression, 'expression');
