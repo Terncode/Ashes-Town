@@ -81,7 +81,8 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 }
 
 const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, DefinedLocalization.define({
-	default: 'The alcohol cupboard',
+	default: 'Drinks cabinet',
+	ru: 'Шкаф с напитками'
 }));
 
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
@@ -502,10 +503,9 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(20.3125, 3));
 	add(entities.collider1x3nofly(21.1875, 3));
 
-	add(entities.saloonShelfInteract(12.65625, 4.25));
 	const aa1 = - 0.28125;
 	add(entities.drinksshelf(13.53125, 4.167));
-	add(entities.drinksshelflower(13.53125, 4.167));
+	add(entities.drinksshelflower(13.53125, 4.167)).interact = shelfInteract(13.53125, 4.167).interact;
 	add(entities.collider3x1nofly(12.5, 3.5));
 	add(entities.collider3x1nofly(15.5, 3.5));
 	add(entities.bottle1Tall(16.84375 + aa1, 4.25));

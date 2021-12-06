@@ -27,50 +27,50 @@ export function getLocalizedEntityName(entity: TypeOrEntity) {
 }
 
 localizeEntity(entities.bowlwhiskey1, {
-	default: 'bowlwhiskey1',
-	//ru: '',
+	default: 'Whiskey',
+	ru: 'Виски',
 });
 localizeEntity(entities.bowlbottle1, {
-	default: 'bowlbottle1',
-	//ru: '',
+	default: 'Beer',
+	ru: 'Пиво',
 });
 localizeEntity(entities.bowlbottle2, {
-	default: 'Bottle',
-	//ru: '',
+	default: 'Beer',
+	ru: 'Пиво',
 });
 localizeEntity(entities.bowlvodka1, {
 	default: 'Vodka',
-	//ru: '',
+	ru: 'Водка',
 });
 localizeEntity(entities.bowlevergrain1, {
 	default: 'Evergrain',
-	//ru: '',
+	ru: 'Эвергрейн',
 });
 localizeEntity(entities.bowlwater1, {
 	default: 'Water',
-	//ru: '',
+	ru: 'Вода',
 });
 localizeEntity(entities.bowlpink1, {
-	default: 'Pink',
-	//ru: '',
+	default: 'Sugar Bomb',
+	ru: 'Сахарная Бомба',
 });
 localizeEntity(entities.bowldrapis1, {
 	default: 'Drapis',
-	//ru: '',
+	ru: 'Драпис',
 });
 localizeEntity(entities.bowlsparklecola1, {
-	default: 'Sparkle Cola',
-	//ru: '',
+	default: 'Sparkle-Cola',
+	ru: 'Спаркл-Кола',
 });
 localizeEntity(entities.bowllemonade1, {
-	default: 'Lemonade',
-	//ru: '',
+	default: 'Glass of lemonade',
+	ru: 'Стакан лимонада',
 });
 localizeEntity(entities.bowllemonade2, {
 	default: 'Lemonade',
-	//ru: '',
+	ru: 'Лимонад',
 });
 localizeEntity(entities.bowlmug1, {
 	default: 'Mug',
-	//ru: '',
+	ru: 'Чашка',
 });

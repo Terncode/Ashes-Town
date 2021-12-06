@@ -267,7 +267,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Alouis',
-				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Yellow Drapis"',
+				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Drapis"',
 				links: ['https://twitter.com/alouisvin']
 			},
 			{

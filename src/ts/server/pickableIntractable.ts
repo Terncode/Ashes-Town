@@ -77,17 +77,17 @@ export function picableInteraction(client: IClient, picableId: number, id: strin
 
 const notExisting = DefinedLocalization.define({
 	default: 'Not available anymore',
-	//ru : ''
+	ru: 'Действие более недоступно'
 });
 
 const inventoryItem = DefinedLocalization.define({
 	default: 'You are holding inventory item',
-	//ru : ''
+	ru: 'Вы держите предмет инвентаря'
 });
 
 const tooFarAway = DefinedLocalization.define({
 	default: 'You are too far away',
-	//ru : ''
+	ru: 'Вы находитесь слишком далеко'
 });
 
 
@@ -102,7 +102,7 @@ export const alcoholShelfItems: PickableData[] = [
 	bowlpink1.type,
 	bowldrapis1.type,
 	bowlsparklecola1.type,
-	bowllemonade1.type,
 	bowllemonade2.type,
+	bowllemonade1.type,
 	bowlmug1.type,
 ].map(e => ({id: e.toString(), type: e}));

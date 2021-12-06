@@ -4422,10 +4422,10 @@ export const edibles = [
 	{ type: pizzaHeld1.type, text: 'Pizza (1)', textMobile: 'Pizza (1)' },
 	{ type: pizzaHeld2.type, text: 'Pizza (2)', textMobile: 'Pizza (2)' },
 	{ type: sparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
-	{ type: drinkpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
-	{ type: drapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
+	{ type: drinkpink1.type, text: '"Sugar Bomb"', textMobile: '"Sugar Bomb"' },
+	{ type: drapis1.type, text: '"Drapis"', textMobile: '"Drapis"' },
 	{ type: lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
-	{ type: sgushenka.type, text: 'Condensed Milk', textMobile: 'Condensed Milk' },
+	{ type: sgushenka.type, text: 'Condensed milk', textMobile: 'Condensed milk' },
 	{ type: mre1.type, text: 'MRE', textMobile: 'MRE' },
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },
 ];
@@ -4437,8 +4437,8 @@ export const alcohol = [
 	{ type: bowlvodka1.type, text: 'Vodka', textMobile: 'Vodka' },
 	{ type: bowlevergrain1.type, text: '"Evergrain"', textMobile: '"Evergrain"' },
 	{ type: bowlwater1.type, text: 'Purified water', textMobile: '"Purified water' },
-	{ type: bowlpink1.type, text: '"Sugar bomb"', textMobile: '"Sugar bomb"' },
-	{ type: bowldrapis1.type, text: '"Yellow drapis"', textMobile: '"Yellow drapis"' },
+	{ type: bowlpink1.type, text: '"Sugar Bomb"', textMobile: '"Sugar bomb"' },
+	{ type: bowldrapis1.type, text: '"Drapis"', textMobile: '"Drapis"' },
 	{ type: bowlsparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
 	{ type: bowllemonade1.type, text: 'Lemonade', textMobile: 'Lemonade' },
 	{ type: bowllemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
@@ -5429,77 +5429,77 @@ if (SERVER) {
 		type: placeEntitiesTool.type,
 		text: DefinedLocalization.define({
 			default: 'Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-			//ru: '',
+			ru: 'Молоток: установка предметов\nИспользуйте [колесо мыши] чтобы сменить предмет\nИспользуйте [пробел] чтобы изменить вид предмета\nУдерживайте [ctrl] чтобы двигать предметы',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Hammer: place object',
-			//ru: '',
+			ru: 'Молоток: установка предметов',
 		}),
 	},
 	{
 		type: colorEntitiesTool.type,
 		text: DefinedLocalization.define({
 			default: 'Screwdriver: change object type\nHold [shift] to switch to previous type',
-			//ru: '',
+			ru: 'Отвёртка: сменить вид предмета\nУдерживайте [shift] чтобы выбрать предыдущий вид',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Screwdriver: change object',
-			//ru: '',
+			ru: 'Отвёртка: сменить вид предмета',
 		}),
 	},
 	{
 		type: moveEntitiesTool.type,
 		text: DefinedLocalization.define({
 			default: 'Crowbar: move object',
-			//ru: '',
+			ru: 'Лом: переместить предмет',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Crowbar: move object',
-			//ru: '',
+			ru: 'Лом: переместить предмет',
 		}),
 	},
 	{
 		type: cloneEntitiesTool.type,
 		text: DefinedLocalization.define({
 			default: 'Wand: clone object\nPress [spacebar] when cloning to switch type',
-			//ru: '',
+			ru: 'Волшебная палочка: клонирование объектов\nНажмите [пробел] во время клонирования чтобы изменить вид предмета',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Wand: clone object',
-			//ru: '',
+			ru: 'Волшебная палочка: клонирование объектов',
 		}),
 	},
 	{
 		type: removeEntitiesTool.type,
 		text: DefinedLocalization.define({
 			default: 'Broom: remove object\nHold [shift] to clone objects\nHold [ctrl] to move objects',
-			//ru: '',
+			ru: 'Метла: удалить предмет\nУдерживайте [shift] чтобы клонировать объект\nУдерживайте [ctrl] чтобы двигать предмет',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Broom: remove object',
-			//ru: '',
+			ru: 'Метла: удалить предмет',
 		}),
 	},
 	{
 		type: changeTileTool.type,
 		text: DefinedLocalization.define({
 			default: 'Shovel: change floor\nUse [mouse wheel] to switch floor type\nUse [shift] to pick floor type',
-			//ru: '',
+			ru: 'Лопата: изменение пола\nИспользуйте [колесо мыши] чтобы изменить тип пола\nИспользуйте [shift+клик] чтобы скопировать тип пола',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Shovel: change floor',
-			//ru: '',
+			ru: 'Лопата: изменение пола',
 		}),
 	},
 	{
 		type: changeWallsTool.type,
 		text: DefinedLocalization.define({
 			default: 'Saw: place & remove walls\nuse [mouse wheel] to switch wall type\nDrag selection to place or remove wall section',
-			//ru: '',
+			ru: 'Пила: установка и удаление стен\nИспользуйте [колесо мыши] чтобы сменить тип стены\nПеремещайте выделение чтобы установить или удалить часть стены',
 		}),
 		textMobile: DefinedLocalization.define({
 			default: 'Saw: place & remove walls',
-			//ru: '',
+			ru: 'Пила: установка и удаление стен',
 		}),
 	});
 }
@@ -5650,7 +5650,9 @@ export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetgla
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 53, 0, mixOrder(3));
 export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 53, 0, mixOrder(3));
 export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 62, 0);
-export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 26, 40, 0);
+export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 26, 40, 0,
+mixFlags(EntityFlags.Interactive),
+mixInteract(-32, -68, 160, 50, 3));
 export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.saloon_sofaleft, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.saloon_sofaright, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofaback = doodad(n('saloonsofaback'), sprites.saloon_sofaback, 3, 90, 0, mixColliderRect(-7, -62, 20, 64, true), mixFlags(EntityFlags.StaticY));
@@ -5748,11 +5750,6 @@ export const poolball4Bblue = doodad(n('poolball4Bblue'), sprites.pooltable_ball
 
 export const dartswall1 = doodad(n('dartswall1'), sprites.saloon_darts1, 32, 60, 0);
 export const pooltable = doodad(n('pooltable'), sprites.pooltable_pool, 60, 13, 0, mixColliderRect(-65, 4, 126, 58), mixFlags(EntityFlags.StaticY));
-export const saloonShelfInteract = registerMix(n('saloonShelfInteract'),
-mixFlags(EntityFlags.Interactive),
-mixInteract(0, -72, 151, 50, 3),
-mixInteractAction(InteractAction.GiveAlcohol));
-
 
 //statues
 export const statueluna = registerMix(n('statueluna'),
@@ -6235,7 +6232,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Muffin', types: [muffin1.type] },
 	{ name: 'Drinks (🪛)', types: [sparklecola1.type] },
 //	{ name: '"Drapis"', types: [drapis1.type] },
-//	{ name: '"Sugar bomb"', types: [drinkpink1.type] },
+//	{ name: '"Sugar Bomb"', types: [drinkpink1.type] },
 //	{ name: 'Lemonade', types: [lemonade2.type] },
 //	{ name: 'Lemonade', types: [lemonade1.type] },
 //	{ name: 'Whiskey', types: [whiskey1.type] },
