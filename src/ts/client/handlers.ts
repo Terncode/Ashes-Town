@@ -210,18 +210,22 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			}
 
 			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game);
-			if (newEntity.children) {
-				for (let i = 0; i < newEntity.children.length; i++) {
-					game.map.entitiesDrawable.push(newEntity.children[i]);
-				}
-			}
-
 
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
+
 			const updateColliders = canCollideWith(entity) || canCollideWith(newEntity);
 			const addColliders = canCollideWith(newEntity);
 			const removeColliders = canCollideWith(entity);
+			assignAndClean(entity, newEntity);
+			if (entity.children) {
+				if (entity.bindChildren) {
+					entity.bindChildren(entity);
+				}
 
+				for (let i = 0; i < entity.children.length; i++) {
+					game.map.entitiesDrawable.push(entity.children[i]);
+				}
+			}
 			assignAndClean(entity, newEntity);
 			if (updateWalkable) {
 				const rx = worldToRegionX(entity.x, game.map);
