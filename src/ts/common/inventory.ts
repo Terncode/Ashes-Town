@@ -1640,27 +1640,64 @@ export const invPaciencia = describeInventoryItem<WeaponData>('paciencia', { def
 }, InventoryAdditionalData.WeaponData);
 
 
-export const invMcclean = describeInventoryItem<WeaponData>('mcclean', { default: 'Mcclean',  /* ru: '' */}, {
+export const invMcclean = describeInventoryItem<WeaponData>('mcclean', { default: 'rifle',  /* ru: '' */}, {
 	invAction: InvAction.Gun,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.weapons_mcclean,
+		sprite: sprites.weaponsNew_unnamed18,
 	}
 }, InventoryAdditionalData.WeaponData);
 
-export const invStoner = describeInventoryItem<WeaponData>('stoner', { default: 'Stoner',  /* ru: '' */}, {
+export const invKrylorez = describeInventoryItem<WeaponData>('krylorez', { default: 'PPP-15 "Krylorez"',  /* ru: '' */}, {
 	invAction: InvAction.Gun,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.weapons_stoner,
+		sprite: sprites.weaponsNew_z_krylorez,
 	}
 }, InventoryAdditionalData.WeaponData);
 
-export const invStemple = describeInventoryItem<WeaponData>('stemple', { default: 'Stemple',  /* ru: '' */}, {
+export const invCheeselegs = describeInventoryItem<WeaponData>('cheeselegs', { default: 'M-26 "Cheeselegs"',  /* ru: '' */}, {
 	invAction: InvAction.Gun,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.weapons_stemple,
+		sprite: sprites.weaponsNew_g_cheeselegs,
+	}
+}, InventoryAdditionalData.WeaponData);
+
+export const invVdokh = describeInventoryItem<WeaponData>('vdokh', { default: 'VZ-22 "Vdokh"',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weaponsNew_z_vdokh,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invZdrada = describeInventoryItem<WeaponData>('zdrada', { default: 'Z-43 "Zdrada"',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weaponsNew_z_zdrada,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invWonderthunder = describeInventoryItem<WeaponData>('wonderthunder', { default: 'W-7 "Wonderthunder"',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weaponsNew_p_wonderthunder,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invScavvy = describeInventoryItem<WeaponData>('scavvy', { default: '"Scavvy"',  /* ru: '' */}, {
+	invAction: InvAction.Gun,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weaponsNew_no_scavvy,
+	}
+}, InventoryAdditionalData.WeaponData);
+export const invKlykys = describeInventoryItem<WeaponData>('klykys', { default: 'NM-33 "Klykys"', /*ru: '' */}, {
+	holdableType: [entities.mgKlykys.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weaponsNew_b_klykys,
 	}
 }, InventoryAdditionalData.WeaponData);
 

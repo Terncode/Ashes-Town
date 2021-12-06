@@ -1,15 +1,53 @@
-rifle: slow firerate
-carbine: higher firerate, less accurate
-autoshotgun: may be too OP; should max bullet distance be no less than 3 or even 2 tiles?
-machinegun: may be too OP; should have very decreased accuracy?
------------------------------------------------------------------------------------------------
+CLASSIC
+				SMG				RIFLE			CARBINE			SHOTGUN			MACHINEGUN		SNIPER RIFLE
+Firerate:	|	SLOW-FAST	|	SLOW-FAST	|	SLOW-FAST	|	MED-FAST	|	FAST		|	SLOW			|
+Damage:		|	MIN			|	MED			|	MED			|	LOW-MED		|	LOW			|	HIGH			|
+Accuracy:   |	LOW-MED		|	MED-HIGH	|	MED			|	LOW-MED		|	MED			|	HIGH			|
+Magazine:   |	MED			|	LOW-MED		|	MED			|	LOW			|	HIGH		|	LOW				|
+Reload:		|	FAST		|	MED			|	MED			|	SLOW-MED	|	SLOW-MED	|	SLOW-MED		|
+
+SPECIAL
+				ANTIMATERIEL		HEAVY MG
+Firerate:	|	EXTREME SLOW	|	SLOW-MEDIUM		|
+Damage:		|	EXTREME HIGH	|	HIGH			|
+Accuracy:   |	EXTREME HIGH	|	MEDIUM			|
+Magazine:   |	EXTREME LOW		|	MEDIUM-HIGH		|
+Reload:		|	EXTREME SLOW	|	EXTREME SLOW	|
+
+TRAITS
+				PLASMA				LASER
+Firerate:	|	LOWER			|	HIGHER		|
+Damage:		|	HIGHER			|	LOWER		|
+Accuracy:   |	HIGHER			|	LOWER		|
+Magazine:   |	LOWER			|	HIGHER		|
+Reload:		|	unaffected		|	unaffected	|
 
 
-klykys - smg
-scavvy - semi-slow rifle, damage medium or less
-zdrada - rifle
-wonderthunder - autoshotgun, slow reload, could be too OP??? nerf somehow???
-vdokh - antimateriel rifle, bolt-action, extreme damage (should oneshot-onekill 100hp character or should it have almost os-ok, like 95hp damage?), extreme slow reload, extremely scarce ammo, etc
+SMG:
+Klykys NM-33 - smg
+Breaklaw LI-38 - smg
+
+RIFLE:
+Scavvy - semi-slow rifle
+Zdrada Z-43 - rifle
+
+CARBINE:
+
+SHOTGUN:
+Wonderthunder WT-7 - autoshotgun
+
+MACHINEGUN:
+krylorez/wingrinder PPP-15 - high rate fire machinegun
+cheeselegs LI-26 - machinegun
+
+SNIPER RIFLE:
+Lullaby NYX-21 - silenced autorifle
+
+ANTIMATERIEL:
+Vdokh VZ-22
+
+HEAVY MG:
+Avalanche
 
 unnamed1 - tempname: ag-026, originally designed as carbine but looks more like autoshotgun (autoshotguns may be too OP so carbine may be prefered instead?)
 unnamed2 - tempname: china, carbine
@@ -17,14 +55,10 @@ unnamed3 - tempname: ugly2,  battlesaddle smg? or should be used as mouth smg?
 unnamed4 - tempname: ugly, battlesaddle smg? or should be used as mouth smg?
 unnamed5 - tempname: mp40, rifle? or carbine?
 unnamed6 - tempname: korovin, rifle
-unnamed7 - machinegun? carbine?
 unnamed8 - rifle
-unnamed9 - tempname:stonner, machinegun? or carbine?
-unnamed10 - tempname: griffonsmg, smg
 unnamed11 - tempname: lodka, smg
 unnamed12 - tempname: cylinder, shotgun
 unnamed13 - tempname: type11, slow auto rifle
-unnamed14 - tempname: m2, machinegun
-unnamed15 - tempname: dim1, fast auto rifle
 unnamed16 - tempname: dim2, shotgun or machinegun or carbine
 unnamed17 - tempname: BIG MOTHERFUCKING GUN, unique machinegun, probably NPC only
+unnamed18 - tempname: mcclean

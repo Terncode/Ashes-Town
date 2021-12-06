@@ -2631,6 +2631,7 @@ interface WeaponSpeciation {
 	fireRate: number;
 	reloadTime: number;
 	accuracy: number;
+	magAmmo: number;
 }
 export interface ShootEntity {
 	entity?: Entity;

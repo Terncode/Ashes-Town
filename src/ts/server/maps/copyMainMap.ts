@@ -2151,7 +2151,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.cartWheel(112, 48.25));
 	add(entities.deadGoo(110, 47.5));
 
-	add(entities.barrel(54, 9));
+	/*add(entities.barrel(54, 9));
 	add(entities.barrelburied1(54, 12));
 	add(entities.barrelburied1red(56, 12));
 	add(entities.barrelburied1blue(58, 12));
@@ -2165,7 +2165,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.barrel1red(56, 9));
 	add(entities.barrel1blue(58, 9));
 	add(entities.barrel1khaki(62, 9));
-	add(entities.barrel1yellow(60, 9));
+	add(entities.barrel1yellow(60, 9));*/
 
 	spawnGhoul({
 		points: [
@@ -2331,14 +2331,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 //	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
 //	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
 
-add(entities.radiosetFull(55, 18));
-add(entities.radiosetNoClicker(56, 18));
-add(entities.radiosetMic(57, 18));
-add(entities.radiosetNoSpeaker(58, 18));
-add(entities.radiosetRadio(59, 18));
-add(entities.radiosetMicOnly(60, 18));
-add(entities.radio2(61, 18));
-
 add(entities.gunpone2(100, 100));
 add(entities.gunpone(105, 100));
 
@@ -2369,7 +2361,7 @@ const ammoSignEntity = add(createSign(ammoSign.x, ammoSign.y, `Get ammo`, (_, cl
 	}
 	const f = {start: point(ammoSign.x - 0.75, ammoSign.y - 0.5), end: point(ammoSign.x - 0.75, ammoSign.y + 0.25)};
 
-	dropInventoryItem(holdWeapon.magazine(2), ammoSign.x - 0.75, ammoSign.y + 0.25, world, map, f);
+	dropInventoryItem(holdWeapon.magazine(3), ammoSign.x - 0.75, ammoSign.y + 0.25, world, map, f);
 }, entities.testlandsItemgiverWall));
 
 const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth gun (${Object.keys(holdWeapons).length})`, (_, client) => {
@@ -2385,7 +2377,6 @@ const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth 
 
 	const holdWeaponsKeys = Object.keys(holdWeapons);
 	const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
-	const holdWeapon = holdWeapons[holdKey]!;
 	const invItem = getItemFromHoldable(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');
@@ -2394,7 +2385,6 @@ const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth 
 	const f = {start: point(mouthGunSign.x - 0.75, mouthGunSign.y - 0.5), end: point(mouthGunSign.x - 0.75, mouthGunSign.y + 0.25)};
 
 	dropInventoryItem(invItem(1), mouthGunSign.x - 0.75, mouthGunSign.y + 0.25, world, map, f);
-	dropInventoryItem(holdWeapon.magazine(1), mouthGunSign.x - 0.75, mouthGunSign.y + 0.25, world, map, f);
 }, entities.testlandsItemgiverWall));
 
 add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battleSaddleWeapons).length})`, (_, client) => {
@@ -2411,7 +2401,6 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 
 	const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
 	const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
-	const holdWeapon = battleSaddleWeapons[holdKey]!;
 	const invItem = getBattleSaddleInvItem(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');
@@ -2419,8 +2408,18 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 	}
 	const f = {start: point(gunSign.x - 0.75, gunSign.y - 0.5) , end: point(gunSign.x - 0.75, gunSign.y + 0.25)};
 	dropInventoryItem(invItem(1), gunSign.x - 0.75 , gunSign.y + 0.25, world, map, f);
-	dropInventoryItem(holdWeapon.magazine(1), gunSign.x - 0.75, gunSign.y + 0.25, world, map, f);
 }, entities.testlandsItemgiverWall));
+
+add(createSignWithText(51, 10, 'LOW ACC, LOW RNG', `gun`, entities.bsWonderthunder));
+add(createSignWithText(51, 11, '-', `gun`, entities.bsZdrada));
+add(createSignWithText(51, 12, 'HGH DMG, SLW RLD, HGH RNG', `gun`, entities.bsVdokh));
+add(createSignWithText(51, 13, '-', `gun`, entities.bsScavvy));
+
+add(createSignWithText(52.25, 10, '-', `gun`, entities.bsKrylorez));
+add(createSignWithText(52.25, 11, '-', `gun`, entities.bsMcclean));
+add(createSignWithText(52.25, 12, '-', `gun`, entities.bsCheeselegs));
+
+add(createSignWithText(55, 10, '-', `gun`, entities.mgKlykys));
 
 createAudioArea(world, map);
 
