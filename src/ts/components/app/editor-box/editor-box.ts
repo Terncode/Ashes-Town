@@ -9,7 +9,7 @@ import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
-import { includes, pushUniq } from '../../../common/utils';
+import { includes, pushUniq, removeItem } from '../../../common/utils';
 
 @Component({
 	selector: 'editor-box',
@@ -320,8 +320,15 @@ export class EditorBox {
 	}
 	setFav({ name }: EntityTypeName) {
 		const array = this.storage.getJSON<string[]>(this.editorFav, []);
-		pushUniq(array, name);
+		if(includes(array, name)) {
+			removeItem(array, name);
+		} else {
+			pushUniq(array, name);
+		}
 		this.storage.setJSON(this.editorFav, array);
+		if(this.showFav) {
+			this.filterEntities();
+		}
 	}
 	get visibleEntities() {
 		if (this.entitiesScrollerRef) {
