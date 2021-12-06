@@ -5,7 +5,7 @@
 
 	div.d-flex.flex-wrap
 		div.item( *ngFor="let item of itemPickableData.items" (click)="itemClick(item)")
-			entity-box.test([type]="item.type" [size]="50" background="#484646")
+			entity-box.test([type]="item.type" resize="2.5" [size]="75" background="#484646")
 			span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;") {{ getEntityName(item.type) }}
 
 	//- .alert.alert-warning.mt-3.mb-0()
