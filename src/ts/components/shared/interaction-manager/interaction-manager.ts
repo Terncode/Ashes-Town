@@ -31,7 +31,7 @@ export class InteractionManager implements OnInit, OnDestroy {
 		trade: () => this.tradeModal,
 	};
 	private lastOpened = 0;
-	private subscription?: Subscription;
+	private subscriptions: Subscription[] = [];
 	private disableWalker = () => true;
 
 	constructor(
@@ -41,10 +41,7 @@ export class InteractionManager implements OnInit, OnDestroy {
 		attachDebugMethod('interaction-manager', this);
 	}
 	ngOnInit() {
-		this.subscription = this.game.onInterface.subscribe(interactionData => {
-		this.subscription = this.modalService.onHide.subscribe(() => {
-			this.game.input.removeWalkDisabler(this.disableWalker);
-		});
+		this.subscriptions.push(this.game.onInterface.subscribe(interactionData => {
 			if (!interactionData) {
 				this.hide();
 				return;
@@ -54,10 +51,15 @@ export class InteractionManager implements OnInit, OnDestroy {
 				this.game.input.addWalkDisabler(this.disableWalker);
 				this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
 			});
-		});
+		}));
+		this.subscriptions.push(this.modalService.onHide.subscribe(() => {
+			this.game.input.removeWalkDisabler(this.disableWalker);
+		}));
 	}
 	ngOnDestroy() {
-		this.subscription && this.subscription.unsubscribe();
+		for (const sub of this.subscriptions) {
+			sub.unsubscribe();
+		}
 	}
 	hide() {
 		for (const key of Object.keys(this.modals)) {
