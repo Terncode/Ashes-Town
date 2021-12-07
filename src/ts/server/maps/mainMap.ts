@@ -952,6 +952,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cloverPatch3(126.94, 97.04));
 		add(entities.cloverPatch7(149.22, 81.13));
 		add(entities.cloverPatch6(157.34, 74));
+		add(entities.cloverPatch3(50.125, 118.458, 0));
+		add(entities.cloverPatch4(39.813, 113.708, 0));
+		add(entities.cloverPatch5(44.563, 120.792, 0));
 
 		// small trees
 		add(entities.trees1[0](51, 69));
@@ -5022,9 +5025,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree3(37.844, 119.083));
 	add(entities.treeStump1(48.25, 114.292));
 	add(entities.tree5Stump(44.375, 112.458));
-	add(entities.cloverPatch3(50.125, 118.458, 0));
-	add(entities.cloverPatch4(39.813, 113.708, 0));
-	add(entities.cloverPatch5(44.563, 120.792, 0));
 	addEntities(entities.tree(59.188, 111.583, 0));
 	add(entities.tree3(49.844, 104.083));
 	addEntities(entities.tree7(42, 102.875, 0));

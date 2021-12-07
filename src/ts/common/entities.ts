@@ -5625,8 +5625,8 @@ export const buildingSaloonPiece3 = doodad(n('buildingSaloonPiece3'), sprites.bu
 export const buildingSaloonPiece4 = doodad(n('buildingSaloonPiece4'), sprites.building_saloon_piece4, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'), sprites.building_saloon_piece5, 0, 77, 0, mixFlags(EntityFlags.StaticY));
 
-export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_piece5, 0, 86));
-export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_piece5, 0, 81));
+export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_shadowDay, 0, 86));
+export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadowNight, 0, 81));
 
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
@@ -7742,7 +7742,12 @@ export const unnamedgun3Firing = registerMix(n('unnamedgun3Firing'), mixAnimatio
 
 //export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
 
-export const cliffFix = doodad(n('cliffFix'), sprites.cliffFix, 16, 0, 0, cliffSCollider);
+export const cliffFix = registerMix(n('cliffFix'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.cliffFix_cliffFix, dx: 16, dy: 0, palette: 0 },
+	winter: { palette: 1 },
+}),
+cliffSCollider);
 
 export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
 export const gunpone2 = doodad(n('gunpone2'), sprites.gunpone2, 26, 47, 0);

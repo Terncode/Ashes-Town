@@ -687,10 +687,7 @@ export const invElectroProd = describeInventoryItem('electroprod', { default: 'E
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.wepmel_electroprod.frames.slice(0),
-			palette: sprites.wepmel_electroprod.palette,
-		},
+		sprite: sprites.inventoryAnimated_electroprod,
 	}
 });
 export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru: 'Коса'}, {
@@ -857,10 +854,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		spriteAnimated: {
-			frames: sprites.cigar2.frames.slice(0),
-			palette: sprites.cigar2.palette,
-		},
+		sprite: sprites.inventoryAnimated_cigar2,
 	}
 });
 export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
