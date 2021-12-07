@@ -1157,37 +1157,37 @@ export function createSewersMap(world: World): ServerMap {
 	bubble(35, 37);
 
 	//teleport arcs
-	add(entities.sewersVoidTall(50, 25));
-	add(entities.sewersVoidTall(51, 25));
-	add(entities.sewersVoidTall(52, 25));
-	add(entities.sewersVoidTall(53, 25));
-	add(entities.sewersVoidTall(54, 25));
-	add(entities.sewersVoidTall(50, 26));
-	add(entities.sewersVoidTall(51, 26));
-	add(entities.sewersVoidTall(52, 26));
-	add(entities.sewersVoidTall(53, 26));
-	add(entities.sewersVoidTall(54, 26));
+	add(entities.sewersVoidTall2(50, 26));
+	add(entities.sewersVoidTall2(51, 26));
+	add(entities.sewersVoidTall2(52, 26));
+	add(entities.sewersVoidTall2(53, 26));
+	add(entities.sewersVoidTall2(54, 26));
 	add(entities.sewersVoidTall(50, 27));
 	add(entities.sewersVoidTall(51, 27));
 	add(entities.sewersVoidTall(52, 27));
 	add(entities.sewersVoidTall(53, 27));
 	add(entities.sewersVoidTall(54, 27));
+	add(entities.sewersVoidTall2(50, 27));
+	add(entities.sewersVoidTall2(51, 27));
+	add(entities.sewersVoidTall2(52, 27));
+	add(entities.sewersVoidTall2(53, 27));
+	add(entities.sewersVoidTall2(54, 27));
 
-	add(entities.sewersVoidTall(81, 79));
-	add(entities.sewersVoidTall(82, 79));
-	add(entities.sewersVoidTall(83, 79));
-	add(entities.sewersVoidTall(84, 79));
-	add(entities.sewersVoidTall(85, 79));
-	add(entities.sewersVoidTall(81, 80));
-	add(entities.sewersVoidTall(82, 80));
-	add(entities.sewersVoidTall(83, 80));
-	add(entities.sewersVoidTall(84, 80));
-	add(entities.sewersVoidTall(85, 80));
+	add(entities.sewersVoidTall2(81, 80));
+	add(entities.sewersVoidTall2(82, 80));
+	add(entities.sewersVoidTall2(83, 80));
+	add(entities.sewersVoidTall2(84, 80));
+	add(entities.sewersVoidTall2(85, 80));
 	add(entities.sewersVoidTall(81, 81));
 	add(entities.sewersVoidTall(82, 81));
 	add(entities.sewersVoidTall(83, 81));
 	add(entities.sewersVoidTall(84, 81));
 	add(entities.sewersVoidTall(85, 81));
+	add(entities.sewersVoidTall2(81, 81));
+	add(entities.sewersVoidTall2(82, 81));
+	add(entities.sewersVoidTall2(83, 81));
+	add(entities.sewersVoidTall2(84, 81));
+	add(entities.sewersVoidTall2(85, 81));
 
 	add(entities.sewersFade(51, 27));
 	add(entities.sewersFade(52, 27));

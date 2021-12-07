@@ -4699,6 +4699,7 @@ export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), 
 
 export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.tile_none, 0, 90), mixFlags(EntityFlags.StaticY));
 export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.tile_none, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersVoidTall2 = registerMix(n('sewersVoidTall2'), mixDraw(sprites.tile_none, 0, 120), mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
 export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
@@ -6951,7 +6952,7 @@ export const woodenfencebroken1 = doodad(n('woodenfencebroken1'), sprites.wooden
 export const woodenfencebroken2 = doodad(n('woodenfencebroken2'), sprites.woodenfence_broken2, 0, 26, 0,
 	woodenfenceCollider);
 
-export const woodenfencegap = doodad(n('woodenfencegap'), sprites.woodenfence_gap, -3, 21, 0);
+export const woodenfencegap = doodad(n('woodenfencegap'), sprites.woodenfence_gap, 0, 21, 0);
 
 export const woodenfenceside = doodad(n('woodenfenceside'), sprites.woodenfence_side, 0, 26, 0,
 	mixColliderRect(0, 0, 10, 10));
@@ -7215,7 +7216,7 @@ export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadChar_h
 export const deadHangedInteract = registerMix(n('deadHangedInteract'), mixInteract(-14, 0, 28, 64, 4));
 
 export const deadChar1 = doodad(n('deadChar1'), sprites.deadChar2_dead1, 27, 25, 0, mixColliderRounded(-29, -10, 62, 14, 5));
-export const deadChar2 = doodad(n('deadChar2'), sprites.deadChar2_dead2, 26, 23, 0, mixColliderRounded(-16, -10, 42, 14, 5));
+export const deadChar2 = doodad(n('deadChar2'), sprites.deadChar2_dead2, 26, 23, 0, mixColliderRounded(-16, -11, 42, 14, 5));
 export const deadChar3 = doodad(n('deadChar3'), sprites.deadChar2_dead3, 12, 13, 0, mixColliderRounded(-18, -10, 42, 14, 5));
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
