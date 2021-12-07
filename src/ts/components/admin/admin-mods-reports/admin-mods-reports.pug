@@ -1,3 +1,7 @@
+ng-template(#eventClearModal)
+	.box
+		event-clear-modal((close)="hideModal()" (keydown)="$event.stopPropagation()")
+
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
@@ -19,18 +23,10 @@ ng-template(#searchTooltip)
 		button.btn.btn-sm.btn-default.ml-1((click)="cleanupDeleted()" title="Cleanup deleted events")
 			fa-icon.mr-1([icon]="syncIcon" size="lg")
 			| clear
-		button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24)" title="Delete all older than 1 day")
-			fa-icon.mr-1([icon]="clockIcon" size="lg")
-			| 1day
-		button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24 * 7)" title="Delete all older than 1 week")
-			fa-icon.mr-1([icon]="clockIcon" size="lg")
-			| 1week
-		button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24 * 30.5)" title="Delete all older than 1 month")
-			fa-icon.mr-1([icon]="clockIcon" size="lg")
-			| 1 Month
-		button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 3)" title="Delete all events")
-			fa-icon.mr-1([icon]="trashIcon" size="lg")
-			| all
+		ng-template([ngIf]="model.isSuperAdmin")
+			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
+				fa-icon.mr-1([icon]="clockIcon" size="lg")
+				| Delete events
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
 		[directionLinks]="false")

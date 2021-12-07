@@ -60,6 +60,7 @@ import { AdminModsTap } from './admin-mods-tab/admin-mods-tab';
 import { AdminModsReports } from './admin-mods-reports/admin-mods-reports';
 import { AdminModsOthers } from './admin-mods-others/admin-mods-others';
 import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
+import { EventClearModal } from './shared/event-clear/event-clear-modal';
 
 export const routes: Routes = [
 	{ path: '', component: AdminState },
@@ -135,6 +136,7 @@ export const routes: Routes = [
 		FromNow,
 		TimeField,
 		UAInfo,
+		EventClearModal,
 		AdminState,
 		AdminEvents,
 		AdminModsSuspicious,

@@ -1,0 +1,30 @@
+.div([ngClass]="modalClass")
+	.modal-header.d-none.d-sm-block
+		h4.modal-title(labelledBy=".modal")
+			| Clear events
+	.modal-body.modal-checkboxes
+		.form-group
+			label Event type
+			.btn-group.ml-2.custom-scroll(btnRadioGroup [(ngModel)]="eventType")
+				button.btn.btn-sm.btn-default(*ngFor="let e of eventTypes" [btnRadio]="e" [btnHighlight]="eventType === e" (click)="updateEventFilter()")
+					| {{ e }}
+		.form-group
+			label Server
+			.btn-group.ml-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedServer")
+				button.btn.btn-sm.btn-default(*ngFor="let e of servers" [btnRadio]="e" [btnHighlight]="server === e" (click)="updateEventFilter()")
+					| {{ e }}
+		.form-group
+			label Delete all older than
+			.btn-group.ml-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedClearTime")
+				button.btn.btn-sm.btn-default(*ngFor="let e of clearTimes" [btnRadio]="e" [btnHighlight]="selectedClearTime === e" (click)="updateEventFilter()")
+					| {{ e.name }}
+		.form-group
+			h3 Event Count ({{events.length}})
+	.modal-footer.d-flex
+		.flex-grow-1
+			button.btn.btn-outline-danger.mr-4((click)="clear()" [disabled]="!events.length")
+				| {{ clearing ? 'Cancel' : 'Clear slow'}}
+			button.btn.btn-outline-danger.mr-4((click)="clear(true)" [disabled]="!events.length")
+				| Clear fast
+		button.btn.btn-outline-secondary(*ngIf="!clearing" (click)="close.emit()")
+			| Cancel

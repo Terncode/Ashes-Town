@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
-import { AdminModel } from '../../services/adminModel';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { AdminModel, EventTypes } from '../../services/adminModel';
 import { faHdd, faMicrochip, faCertificate, faClone, faFilter } from '../../../client/icons';
 import { BaseEventTable } from '../base-event-tab';
 import { Event } from '../../../common/adminInterfaces';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 @Component({
 	selector: 'admin-events',
 	templateUrl: 'admin-events.pug',
@@ -13,7 +14,9 @@ export class AdminEvents extends BaseEventTable {
 	readonly ramIcon = faMicrochip;
 	readonly certificateIcon = faCertificate;
 	readonly duplicateIcon = faClone;
-	constructor(model: AdminModel) {
+	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
+	private eventModalRef?: BsModalRef;
+	constructor(model: AdminModel, private modalService: BsModalService) {
 		super('events', model);
 
 		this.filterItems = (items: Event[], search: string) => {
@@ -42,4 +45,14 @@ export class AdminEvents extends BaseEventTable {
 	get isOldCertificate() {
 		return this.model.isOldCertificate;
 	}
+	openModal() {
+		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true , initialState: 'events' as EventTypes });
+	}
+	hideModal() {
+		if (this.eventModalRef) {
+			this.eventModalRef.hide();
+			this.eventModalRef = undefined;
+		}
+	}
+
 }

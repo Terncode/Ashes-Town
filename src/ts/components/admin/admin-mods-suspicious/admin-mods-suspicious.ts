@@ -1,9 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { Event, ChatEvent } from '../../../common/adminInterfaces';
-import { AdminModel } from '../../services/adminModel';
+import { AdminModel, EventTypes } from '../../services/adminModel';
 import { AdminChatLog } from '../shared/admin-chat-log/admin-chat-log';
 import { faClone, faFilter } from '../../../client/icons';
 import { BaseEventTable } from '../base-event-tab';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'admin-mods-suspicious',
@@ -15,7 +16,10 @@ export class AdminModsSuspicious extends BaseEventTable  {
 	readonly duplicateIcon = faClone;
 	@ViewChild('chatLog', { static: true }) chatLog!: AdminChatLog;
 	private chatEvent?: Event;
-	constructor(model: AdminModel) {
+
+	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
+	private eventModalRef?: BsModalRef;
+	constructor(model: AdminModel, private modalService: BsModalService) {
 		super('Mod-Suspicious', model);
 
 		this.filterItems = (items: Event[], search: string) => {
@@ -59,5 +63,14 @@ export class AdminModsSuspicious extends BaseEventTable  {
 		if (!e.date) return;
 		const search = e.created ? 'created' : 'updated';
 		this.search = `${search}: ${e.date.toLocaleDateString()}`;
+	}
+	openModal() {
+		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true, initialState: 'Mod-Suspicious' as EventTypes });
+	}
+	hideModal() {
+		if (this.eventModalRef) {
+			this.eventModalRef.hide();
+			this.eventModalRef = undefined;
+		}
 	}
 }
