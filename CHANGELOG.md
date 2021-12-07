@@ -1,4 +1,5 @@
 #### v1.21.7 11-07-2021
+- Winter!
 - Added drinks selection window to Saloon cabinets and shelves
 - Added 1 new waist accessory
 - Added 2 new patterns to head bandages
