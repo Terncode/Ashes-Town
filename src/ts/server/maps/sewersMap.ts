@@ -1153,7 +1153,7 @@ export function createSewersMap(world: World): ServerMap {
 	bubble(42.50, 35.33);
 	bubble(39.72, 34.88);
 	bubble(37.59375, 32);
-	bubble(39.81, 29.13);
+	bubble(39.81, 28.5);
 	bubble(35, 37);
 
 	//teleport arcs

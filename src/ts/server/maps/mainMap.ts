@@ -739,7 +739,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(69.41, 112, 1);
 		addSnowpony(67.84, 111.17, 4);
 		addSnowpony(49.1875, 144.25, 9);
-		addSnowpony(59.75, 120, 6);
+		addSnowpony(65.03125, 122.17, 7);
 		addSnowpony(65.03, 156.46, 2);
 		addSnowpony(59.78125, 135.875, 3);
 		addSnowpony(123.46875, 149.96, 3);
@@ -769,7 +769,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(25.25, 90.63, 2);
 		addSnowpony(27.56, 102.08, 3);
 		addSnowpony(3.4375, 158.25, 4);
-		addSnowpony(36, 116.25, 6);
+		addSnowpony(50.84375, 120, 5);
 		addSnowpony(12.65625, 135.5, 7);
 		addSnowpony(3, 150.63, 8);
 		addSnowpony(35.09, 151.63, 1);
