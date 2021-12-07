@@ -38,6 +38,10 @@ export class EventClearModal implements OnInit {
 			time: 1000 * 60 * 60 * 24 * 30.5,
 			name: '1 month',
 		},
+		{
+			time: 1000 * 60 * 60 * 24 * 30.5 * 3,
+			name: '3 months',
+		},
 
 	];
 	selectedClearTime = this.clearTimes[0];
