@@ -44,14 +44,14 @@ ng-template(#alertModal)
 	.modal-body.modal-checkboxes
 		.form-group
 			label Predefined: 
-			.btn-group.ml-2
+			.btn-group.ml-2.custom-scroll
 				button.btn.btn-sm.btn-default(*ngFor="let a of predefinedAlerts" (click)="alertMessage = a.message")
 					| {{a.name}}
 		.form-group
 			textarea.form-control([(ngModel)]="alertMessage" autofocus rows="4")
 		.form-group
 			label Expire in
-			.btn-group.ml-2.alert-expire(btnRadioGroup [(ngModel)]="alertExpire")
+			.btn-group.ml-2.custom-scroll(btnRadioGroup [(ngModel)]="alertExpire")
 				button.btn.btn-sm.btn-default(*ngFor="let e of alertExpires" [btnRadio]="e" [btnHighlight]="alertExpire === e")
 					| {{e.name}}
 	.modal-footer.d-flex
