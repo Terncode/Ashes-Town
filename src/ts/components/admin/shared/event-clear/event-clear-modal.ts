@@ -92,7 +92,7 @@ export class EventClearModal implements OnInit {
 	get modalClass() {
 		return this.clearing ?  'shake' : '';
 	}
-	async clear(instant: boolean) {
+	async clear(instant = false) {
 		if (instant) {
 			while (this.events.length) {
 				const event = this.events.shift()!;
