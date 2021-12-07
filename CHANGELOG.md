@@ -1,3 +1,18 @@
+#### v1.21.7 11-07-2021
+- Added drinks selection window to Saloon cabinets and shelves
+- Added 1 new waist accessory
+- Added 2 new patterns to head bandages
+- Added more russian localization
+- Added Stable tiles to placeable house tiles
+- Improved Saloon outerior lights
+- Improved some sprites
+- Fixed Supporter tag not being visible in character editor
+- Fixed animated inventory items sometimes having weird colors
+- Fixed Saloon window light clipping through characters at night
+- Fixed being able to walk away from trader while trading window is open
+- Fixed various typos
+- Fixed map errors
+
 #### v1.21.6 11-22-2021
 - Nightmare Night is over
 - Added ability to enter baths
