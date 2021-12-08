@@ -22,6 +22,7 @@ type ModalsKeyRef = {
 export class InteractionManager implements OnInit, OnDestroy {
 	@ViewChild('tradeModal', { static: true }) tradeModal!: TemplateRef<any>;
 	@ViewChild('pickableModel', { static: true }) pickableModel!: TemplateRef<any>;
+	private readonly OPEN_DELAY = SECOND * 2.5;
 	private modals: ModalsRef = {
 		pickable: undefined,
 		trade: undefined,
@@ -48,8 +49,10 @@ export class InteractionManager implements OnInit, OnDestroy {
 			}
 			const ref = this.modalMap[interactionData.type];
 			this.openModel(() => {
-				this.game.input.addWalkDisabler(this.disableWalker);
-				this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
+				if (!this.modals[interactionData.type]) {
+					this.game.input.addWalkDisabler(this.disableWalker);
+					this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
+				}
 			});
 		}));
 		this.subscriptions.push(this.modalService.onHide.subscribe(() => {
@@ -74,7 +77,7 @@ export class InteractionManager implements OnInit, OnDestroy {
 	openModel(fn: () => void) {
 		const now = Date.now();
 		this.hide();
-		if (this.lastOpened + SECOND  < now) {
+		if (this.lastOpened + this.OPEN_DELAY < now) {
 			fn();
 			this.lastOpened = now;
 		} else {
@@ -84,5 +87,5 @@ export class InteractionManager implements OnInit, OnDestroy {
 	private openModelDelay = debounce((fn: () => void) => {
 		fn();
 		this.lastOpened = Date.now();
-	}, SECOND);
+	}, this.OPEN_DELAY);
 }
