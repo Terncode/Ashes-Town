@@ -1156,7 +1156,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(25.1875, 131.25));
 		add(entities.deadPony(2.66, 117.96));
 		add(entities.deadPony(53.31, 99.88));
-		add(entities.deadPony(127.97, 4.67));
+		add(entities.deadPony(127.8125, 4.8));
 		add(entities.deadPony(66, 61));
 		add(entities.lanternOnStatue(96.9375, 119.875));
 		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
@@ -5037,7 +5037,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock6(52.25, 115.458));
 	add(entities.rock7(47.969, 101.792));
 	add(entities.rock5(48.781, 102.167));
-	add(entities.rock6(29, 114.375));
+	add(entities.rock6(29, 114.42));
 	add(entities.rock4(35.375, 105.958));
 	add(entities.rock3(35.969, 106.208));
 	add(entities.rock2(58.438, 112.167));

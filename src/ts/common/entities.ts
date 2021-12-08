@@ -7636,8 +7636,12 @@ export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gun
 export const gunsmithRifle = doodad(n('gunsmithRifle'), sprites.gunsmith_rifle, 20, 5, 0, mixOrder(1));
 export const gunsmithMess = doodad(n('gunsmithMess'), sprites.gunsmith_mess, 15, 28, 0, mixColliderRect(0, 7, 15, 5), mixOrder(2));
 
-export const spritebotDead1 = doodad(n('spritebotDead1'), sprites.spritebotdead1, 15, 11, 0, mixColliderRounded(-15, 0, 26, 8, 2));
-export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.spritebotdead2, 22, -6, 0);
+export const spritebotDead1 = registerMix(n('spritebotDead1'),
+mixDrawSeasonal({
+	summer: { sprite: sprites.deadChar3_spritebotdead1, dx: 15, dy: 11, palette: 0 },
+	winter: { palette: 1 },
+}), mixColliderRounded(-15, 0, 26, 8, 2));
+export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.deadChar3_spritebotdead2, 22, -6, 0);
 
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
