@@ -764,7 +764,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 		}),
 
 		//objectlimits
-		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'superadmin', ({ world }, _client, message) => {
+		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');
 			}
@@ -780,7 +780,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				resetTiles(client.map, region);
 			}
 		}),
-		command(['season'], '/season <season> [<holiday>]', 'superadmin', ({ world }, _client, message) => {
+		command(['season'], '/season <season> [<holiday>]', 'admin', ({ world }, _client, message) => {
 			const [s = '', h = ''] = message.split(' ');
 			const season = parseSeason(s);
 			const holiday = parseHoliday(h);
@@ -885,11 +885,11 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadmap'], '/loadmap <file name> - load map from file', 'superadmin', ({ world }, client, message) => {
+		command(['loadmap'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savemap'], '/savemap <file name> - save map to file', 'superadmin', (_, client, message) => {
+		command(['savemap'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
@@ -907,10 +907,10 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
 
-		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'superadmin', (_, client, message) => {
+		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveMapToFileBinaryAlt(client.map, pathTo('store', `${fileName}.json`)));
 		}),
-		command(['saveentities'], '/saveentities <file name> - save entities to file', 'superadmin', (_, client, message) => {
+		command(['saveentities'], '/saveentities <file name> - save entities to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveEntitiesToFile(client.map, pathTo('store', `${fileName}.txt`)));
 		}),
 		command(['savehides'], '/savehides - save hides to file', 'superadmin', async ({ world }, client) => {
@@ -929,7 +929,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'admin', async  (_, client) => {
 			const data = serializeMap(client.map);
 			const file = `${Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
@@ -942,7 +942,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				}
 			});
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap'], '/experimental.loadmap <id.json> - loads saved map', 'superadmin', async  ( { world }, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap'], '/experimental.loadmap <id.json> - loads saved map', 'admin', async  ( { world }, client, message) => {
 			if (!message) {
 				return saySystem(client, 'Please provide file');
 			}
@@ -958,7 +958,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				saySystem(client, error.message);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'admin', async  ( { world }, client) => {
 			clearMap(world, client.map, serializeMapIgnore);
 		}),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
