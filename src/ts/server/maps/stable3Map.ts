@@ -26,6 +26,7 @@ import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { placeInColumn, placeInRow } from '../mapBuildings';
+import * as ctrl from '../controllers';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 
@@ -43,6 +44,8 @@ export function createStable3Map(world: World): ServerMap {
 	map.spawns.set('stableFloor3', rect(18, 8, 3, 2));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const ctrls = map.controllers;
+	ctrls.push(new ctrl.UpdateController(map));
 
 	//room coordinates
 	const schoolX = -1;
