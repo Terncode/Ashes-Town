@@ -3,12 +3,12 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
-import { createServerMap, deserializeMap } from '../serverMap';
+import { createServerMap, deserializeMap, setTile } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityState } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
-import { teleportTo, holdItem } from '../playerUtils';
+import { holdItem } from '../playerUtils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
@@ -20,7 +20,6 @@ import { setPonyState } from '../../common/entityUtils';
 import { createTrade, openClientTrade } from '../trade';
 import { createSpeechDialogue, muffinTimeDialogues } from '../dialogues';
 import { definedLocalization } from '../../client/gameUtils';
-
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -330,7 +329,9 @@ export function createStable2Map(world: World): ServerMap {
 	createStableDoor(39.5, 16, false, world, map);
 	createStableDoor(49.5, 17, false, world, map);
 
-	add(entities.collider3x1nofly(26.03125, 9.125));
+	if (!BETA) {
+		add(entities.collider3x1nofly(26.03125, 9.125));
+	}
 
 	//stable door NO ACCESS
 	const addNOACCESS = (x: number, y: number) => {
@@ -378,7 +379,10 @@ export function createStable2Map(world: World): ServerMap {
 				}
 			};
 		};
-		addNOACCESS(27.5, 10);
+
+		if (!BETA) {
+			addNOACCESS(27.5, 10);
+		}
 		add(entities.stableDoorBottomTransp(27.5, 9.125));
 
 	//extra triggers
@@ -916,12 +920,12 @@ export function createStable2Map(world: World): ServerMap {
 	], vendingMachineTradeItems);
 
 	if (BETA) {
-	add(entities.triggerHouseDoor(27.5, 10.625)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
-	add(entities.routePole(26.53125, 10.5));
-	add(entities.routePole(28.46875, 10.875));
-	add(entities.routePole(26.53125, 10.875));
-	add(entities.routePole(28.46875, 10.5));
-
+	for (let x = 25; x < 45; x++) {
+		for (let y = 4; y < 10; y++) {
+			setTile(map, x, y, TileType.Dirt);
+		}
+	}
+	createStableDoor(27.5, 10, false, world, map);
 	map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
 
 	add(entities.stableWallNoCoverBad(26.5, 4));
