@@ -31,6 +31,7 @@
     "webdev": "webpack-dev-server",
     "build": "gulp build",
     "build-sprites": "gulp sprites && npm run build",
+    "build-sprites-beta": "gulp sprites && npm run build-beta",
     "build-beta": "npm run build -- --beta --tools",
     "build-fast": "npm run build -- --parallel",
     "build-maps": "npm run build -- --maps",
