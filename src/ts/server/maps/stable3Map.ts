@@ -31,7 +31,7 @@ import * as ctrl from '../controllers';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 8, 15, TileType.None, MapUsage.Public);
+	const map = createServerMap('stable3', MapType.Stable, 8, 20, TileType.None, MapUsage.Public);
 
 	//function addEntities(entities: ServerEntity[]) {
 		//return entities.map(add);
