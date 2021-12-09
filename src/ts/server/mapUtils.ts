@@ -699,7 +699,7 @@ function decreaseNegativeSafe(number: number, delta: number) {
 	return result < 0 ? 0 : result;
 }
 
-export function createStableDoor(x: number, y: number, medical: boolean, world: World, map: ServerMap) {
+export function createStableDoor(x: number, y: number, type: 'medical' | 'security' | '', world: World, map: ServerMap) {
 	const DOOR_CLOSING_TIME = 1;
 	const DOOR_OPEN_TIME = 5; // also includes time of door being opened
 	const door = world.addEntity(entities.stableDoor(x, y), map);
@@ -712,8 +712,16 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 	let light2: ServerEntity | undefined;
 	let closed = true;
 	let doorTimer = 0;
+	let wallEntity = entities.stableWallDoor;
 
-	const wallEntity = medical ? entities.stableWallDoorMedical : entities.stableWallDoor;
+	switch(type) {
+		case 'medical':
+			wallEntity = entities.stableWallDoorMedical;
+			break;
+		case 'security':
+			wallEntity = entities.stableWallDoorSecurity;
+			break;
+	}
 	const wall = world.addEntity(wallEntity(x, y), map);
 	wall.boopX = -1;
 

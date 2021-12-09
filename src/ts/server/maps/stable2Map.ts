@@ -3,17 +3,15 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
-import { createServerMap, deserializeMap, setTile } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityState } from '../../common/interfaces';
+import { createServerMap, deserializeMap } from '../serverMap';
+import { TileType, MapType, ServerFlags, Holiday, Season, EntityState } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { stableDoorAnimation } from '../../common/entities';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { holdItem } from '../playerUtils';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
-import { sayToAll } from '../chat';
 import { placeInRow, placeInColumn } from '../mapBuildings';
 import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
@@ -318,72 +316,19 @@ export function createStable2Map(world: World): ServerMap {
 	map.spawns.set('stableFloor2', rect(27, 32.5, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-	createStableDoor(32.5, 22, false, world, map);
-	createStableDoor(39.5, 22, false, world, map);
-	createStableDoor(8.5, 38, true, world, map);
+	createStableDoor(32.5, 22, '', world, map);
+	createStableDoor(39.5, 22, '', world, map);
+	createStableDoor(8.5, 38, 'medical', world, map);
 	//createStableDoor(27.5, 38, false, world, map);
-	createStableDoor(38.5, 38, false, world, map);
-	createStableDoor(47.5, 38, false, world, map);
-	createStableDoor(39.5, 16, false, world, map);
-	createStableDoor(49.5, 17, false, world, map);
-
-	if (!BETA) {
-		add(entities.collider3x1nofly(26.03125, 9.125));
-	}
+	createStableDoor(38.5, 38, '', world, map);
+	createStableDoor(47.5, 38, '', world, map);
+	createStableDoor(39.5, 16, '', world, map);
+	createStableDoor(49.5, 17, '', world, map);
 
 	//stable door NO ACCESS
-	const addNOACCESS = (x: number, y: number) => {
-		const door = add(entities.stableDoor(x, y));
-		setEntityAnimation(door, stableDoorAnimation.Closed);
-		const terminalOn = add(entities.terminalDoorDenied(x - 1.1875, y));
-		const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y));
-		add(entities.stableDoorAlarm(x, y));
-		const wall = add(entities.stableWallDoorNoCover(x, y));
-		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
-		remove(terminalOn);
-		remove(light);
-		add(entities.stableWallDoorArc(x, y));
-		let boopDelay = 5;
-		let activated = false;
-
-		wall.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
-		wall.boopX = -1.25 | -1.26 | -1.27 | -1.28 | -1.29;
-		wall.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
-				add(terminalOn);
-				add(light);
-				boopDelay = 5;
-				activated = true;
-			}
-		};
-		wall.interact = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(terminalOff, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.Supporter1, {}), 15);
-				add(terminalOn);
-				add(light);
-				boopDelay = 5;
-				activated = true;
-			}
-		};
-
-		door.serverUpdate = delta => {
-			boopDelay -= delta;
-
-			if (boopDelay < 0 && activated) {
-					remove(terminalOn);
-					remove(light);
-					activated = false;
-				}
-			};
-		};
-
-		if (!BETA) {
-			addNOACCESS(27.5, 10);
-		}
-		add(entities.stableDoorBottomTransp(27.5, 9.125));
+	createStableDoor(27.5, 10, '', world, map);
+	add(entities.stableDoorBottomTransp(27.5, 9.125));
 
 	//extra triggers
 	const addExtraTrigger = (x: number, y: number) => {
@@ -920,12 +865,6 @@ export function createStable2Map(world: World): ServerMap {
 	], vendingMachineTradeItems);
 
 	if (BETA) {
-	for (let x = 25; x < 45; x++) {
-		for (let y = 4; y < 10; y++) {
-			setTile(map, x, y, TileType.Dirt);
-		}
-	}
-	createStableDoor(27.5, 10, false, world, map);
 	map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
 
 	add(entities.stableWallNoCoverBad(26.5, 4));
@@ -1063,7 +1002,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSingleBad(29.5, 38));
 	add(entities.stableWallSingleBad(22.5, 38));
 	add(entities.stableWallLongBad(27.5, 38));
-	createStableDoor(24.5, 38, false, world, map);
+	createStableDoor(24.5, 38, '', world, map);
 
 	add(entities.stableWallSingleBad(3.5, 10));
 	add(entities.stableWallLongBad(11.5, 10));

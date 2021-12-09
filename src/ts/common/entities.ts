@@ -3837,7 +3837,7 @@ export const stableWallHalfRightMedical = doodad(n('stableWallHalfRightMedical')
 	mixColliderRounded(-12, 0, 32, 0, 0, true), mixOrder(1));
 export const stableWallMiddleCenterBottomMedical = doodad(n('stableWallMiddleCenterBottomMedical'), sprites.stable_wallmiddlecenterbottom, 0, 72, 2, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2));
 export const stableWallMiddleCenterBottomMedicalShortCollider = doodad(n('stableWallMiddleCenterBottomMedicalShortCollider'), sprites.stable_wallmiddlecenterbottom, 0, 72, 2, mixColliderRounded(-4, -48, 16, 48, 0, true), mixOrder(2));
-export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stable_walldoormedical, 48, 72, 0,
+export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stable_walldoor, 48, 72, 2,
 	mixColliders(
 		collider(-36, 0, 10, 0, true),
 		collider(33, 0, 10, 0, true),
@@ -3938,6 +3938,17 @@ export const stableWallSingleSecurity = doodad(n('stable-wall-security-single-se
 export const stableWallSingleSecurityNoCover = doodad(n('stable-wall-security-single-no-cover'), sprites.stable_wallsingle, 16, 72, 1,
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY));
+
+export const stableWallDoorSecurity = doodad(n('stableWallDoorSecurity'), sprites.stable_walldoor, 48, 72, 1,
+	mixColliders(
+		collider(-36, 0, 10, 0, true),
+		collider(33, 0, 10, 0, true),
+		collider(-26, 0, 0, 5, true),
+		collider(-44, -5, 0, 5, true),
+	),
+	mixCover(-48, -72, 0, 0),
+	mixInteract(-47, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 //const terminalDoorLight = 0x00ff00ff;
 //const terminalDoorLightDenied = 0xff1200ff;
@@ -4083,6 +4094,7 @@ export const stableWallTopShortRight = doodad(n('stable-wall-top-short-right'), 
 export const stableWallMiddleCenterTop = doodad(n('stable-wall-middle-center-top'), sprites.stable_wall_middle_center_top, 16, 80, 0, mixOrder(2));
 export const stableWallMiddleCenterBottom = doodad(n('stable-wall-middle-center-bottom'), sprites.stable_wallmiddlecenterbottom, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2));
 export const stableWallMiddleCenterBottomNoCollider = doodad(n('stable-wall-middle-center-bottom-nocollider'), sprites.stable_wallmiddlecenterbottom, 0, 72, 0, mixOrder(2));
+export const stableWallMiddleCenterBottomSecurity = doodad(n('stableWallMiddleCenterBottomSecurity'), sprites.stable_wallmiddlecenterbottom, 0, 72, 1, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2));
 export const stableWallMiddleCenterBottomNoColliderSecurity = doodad(n('stable-wall-middle-center-bottom-nocollider-security'), sprites.stable_wallmiddlecenterbottom, 0, 72, 1, mixOrder(1));
 export const stableWallMiddleBottomNoCollision = doodad(n('stable-wall-middle-bottom-nocollision'), sprites.stable_wall_middle_bottom, 16, 96, 0, mixOrder(2));
 export const stableWallMiddleBottom = doodad(n('stable-wall-middle-bottom'), sprites.stable_wall_middle_bottom, 16, 96, 0, mixColliderRounded(-8, -96, 16, 24, 0, true), mixOrder(2));
@@ -7827,26 +7839,29 @@ const BBBstableWallLongCollider = mixColliderRounded(0, 0, 96, 0, 0, true);
 //const BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough].forEach(m => m(e, o, s));
 
 export const BBBstableWallLong = doodad(n('BBBstableWallLong'), sprites.stable_wall, 0, 72, 0, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongNoCover = doodad(n('BBBstableWallLongNoCover'), sprites.stable_wall, 0, 72, 0, BBBstableWallLongCollider);
 export const BBBstableWallLongMedical = doodad(n('BBBstableWallLongMedical'), sprites.stable_wall, 0, 72, 2, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongMedicalNoCover = doodad(n('BBBstableWallLongMedicalNoCover'), sprites.stable_wall, 0, 72, 2, BBBstableWallLongCollider);
 export const BBBstableWallLongSecurity = doodad(n('BBBstableWallLongSecurity'), sprites.stable_wall, 0, 72, 1, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongSecurityNoCover = doodad(n('BBBstableWallLongSecurityNoCover'), sprites.stable_wall, 0, 72, 1, BBBstableWallLongCollider);
 
 export const BBBstableWall = doodad(n('stableWall'), sprites.stable_wallsingle, 0, 72, 0, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
 export const BBBstableWallMedical = doodad(n('BBBstableWallMedical'), sprites.stable_wallsingle, 0, 72, 2, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
 export const BBBstableWallSecurity = doodad(n('BBBstableWallSecurity'), sprites.stable_wallsingle, 0, 72, 1, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
 
-export const BBBstableWallNoCover = doodad(n('BBBstableWallNoCover'), sprites.stable_wallsingle, 0, 72, 0, BBBstableWallCover, BBBstableWallCollider);
-export const BBBstableWallNoCoverMedical = doodad(n('BBBstableWallNoCoverMedical'), sprites.stable_wallsingle, 0, 72, 2, BBBstableWallCover, BBBstableWallCollider);
-export const BBBstableWallNoCoverSecurity = doodad(n('BBBstableWallNoCoverSecurity'), sprites.stable_wallsingle, 0, 72, 1, BBBstableWallCover, BBBstableWallCollider);
+export const BBBstableWallNoCover = doodad(n('BBBstableWallNoCover'), sprites.stable_wallsingle, 0, 72, 0, BBBstableWallCollider);
+export const BBBstableWallMedicalNoCover = doodad(n('BBBstableWallMedicalNoCover'), sprites.stable_wallsingle, 0, 72, 2, BBBstableWallCollider);
+export const BBBstableWallSecurityNoCover = doodad(n('BBBstableWallSecurityNoCover'), sprites.stable_wallsingle, 0, 72, 1, BBBstableWallCollider);
 
-export const BBBstableWallTall = doodad(n('BBBstableWallTall'), sprites.stable_stableWallBig, 0, 111, 0, BBBstableWallCover, BBBstableWallCollider);
-export const BBBstableWallDiag1 = doodad(n('BBBstableWallDiag1'), sprites.stable_stableWallDiag1, 0, 111, 0, BBBstableWallCover, BBBstableWallCollider);
-export const BBBstableWallDiag2 = doodad(n('BBBstableWallDiag2'), sprites.stable_stableWallDiag2, 0, 111, 0, BBBstableWallCover, BBBstableWallCollider);
+export const BBBstableWallTall = doodad(n('BBBstableWallTall'), sprites.stable_stableWallBig, 0, 111, 0, BBBstableWallCollider);
+export const BBBstableWallDiag1 = doodad(n('BBBstableWallDiag1'), sprites.stable_stableWallDiag1, 0, 111, 0, BBBstableWallCollider);
+export const BBBstableWallDiag2 = doodad(n('BBBstableWallDiag2'), sprites.stable_stableWallDiag2, 0, 111, 0, BBBstableWallCollider);
 export const BBBstableWallDiagCorner = doodad(n('BBBstableWallDiagCorner'), sprites.stable_wall_top_diag, 4, 79, 0, mixOrder(1));
 
 export const stableJailBarsWall = doodad(n('stableJailBarsWall'), sprites.stableSecurity_jailWall, 0, 73, 0, mixOrder(1),
 mixColliders(
-	collider(3, -7, 16, 13),
-	collider(90-41, -7, 28, 13)
+	collider(3, -7, 51, 13),
+	collider(100, -7, 16, 13)
 ));
 export const stableJailBarsDoor = doodad(n('stableJailBarsDoor'), sprites.stableSecurity_jailDoor, 23, 53, 0, mixOrder(2));
 

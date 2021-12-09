@@ -125,7 +125,7 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-	createStableDoor(38.5, 35, false, world, map);
+	createStableDoor(38.5, 35, '', world, map);
 
 	//stable door open
 	add(entities.stableWallDoor(25.5, 43));
