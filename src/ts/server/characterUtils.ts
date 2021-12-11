@@ -237,6 +237,10 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 		return saySystem(client, `Can't find character`);
 	}
 
+	if (client.characterId === character._id.toString()) {
+		return saySystem(client, `Cannot switch to same character`);
+	}
+
 	if (isPonyFlying(client.pony) && !canFly(decompressPony(character.info || ''))) {
 		return saySystem(client, `Can't swap to that character in-flight`);
 	}
