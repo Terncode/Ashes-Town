@@ -2000,7 +2000,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1B(41.125, 41.25));
 	add(entities.crateCover3(41.125, 41.25));
 	add(entities.crate1B(42.1875, 41.5));
-	add(entities.crate1ATall(42.28125, 41.8));
+	add(entities.crate1ATall3(42.28125, 41.5));
 	add(entities.crate3A(42, 42.25));
 
 	addEntities(entities.tree5(33.78125, 44.25, 0));
