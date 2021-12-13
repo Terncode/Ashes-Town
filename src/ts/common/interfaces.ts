@@ -1749,6 +1749,11 @@ export interface PonyInfoBase<T, SET> {
 	wings: SET | undefined;
 	frontHooves: SET | undefined;
 	backHooves: SET | undefined;
+	frontLegRight: SET | undefined;
+	backLegRight: SET | undefined;
+	unlockSleeves: boolean | undefined;
+	unlockFrontLegs: boolean | undefined;
+	unlockBackLegs: boolean | undefined;
 
 	mane: SET | undefined;
 	backMane: SET | undefined;
@@ -1788,6 +1793,7 @@ export interface PonyInfoBase<T, SET> {
 	waistGunAccessory: SET | undefined;
 	chestAccessory: SET | undefined;
 	sleeveAccessory: SET | undefined;
+	sleeveAccessoryRight: SET | undefined;
 	backLegSleeves: SET | undefined;
 	extraAccessory: SET | undefined;
 	bodyExtras: SET | undefined;
