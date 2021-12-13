@@ -3,7 +3,7 @@ import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Season, Variant, Holiday
+	Season, Variant, Holiday, AnimatedRenderable
 } from './interfaces';
 import { at, att, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
@@ -18,11 +18,6 @@ interface Renderable {
 	shadow?: Sprite;
 }
 
-export interface AnimatedRenderable {
-	frames: Sprite[];
-	shadow?: Sprite;
-	palette: Uint32Array;
-}
 
 export interface AnimatedRenderable1 {
 	frames: (Sprite | undefined)[];
