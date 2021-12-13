@@ -1,9 +1,7 @@
 import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
-import { AnimationPlayer } from './animationPlayer';
 import { Animator } from './animator';
 import { Language } from './localization';
-import { AnimatedRenderable } from './mixins';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -2542,3 +2540,36 @@ export interface PicableDeal {
 }
 
 export type IntractableParam = TradeDeal;
+
+export const enum AnimationPhase {
+	Starting,
+	Playing,
+	Ending,
+}
+
+export interface SpriteAnimation {
+	loop: boolean;
+	start: number;
+	middle: number;
+	end: number;
+	fps: number;
+	palette: Uint32Array;
+	frames: Sprite[];
+	flipFrames?: Sprite[];
+}
+
+export interface AnimationPlayer {
+	nextAnimation: SpriteAnimation | undefined;
+	currentAnimation: SpriteAnimation | undefined;
+	time: number;
+	frame: number;
+	phase: AnimationPhase;
+	dirty: boolean;
+	palette: Palette;
+}
+
+export interface AnimatedRenderable {
+	frames: Sprite[];
+	shadow?: Sprite;
+	palette: Uint32Array;
+}
