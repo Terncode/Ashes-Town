@@ -534,6 +534,7 @@ export function hsl2CSS(hsl: HSL) {
 	return `hsl(${hsl.h},${hsl.s}%,${hsl.l}%)`;
 }
 
+
 export function generateLinerGradient(color: number, color2: number) {
 	const colors: number[] = [];
 	const start = colorToRGBA(color);
@@ -556,4 +557,12 @@ export function generateLinerGradient(color: number, color2: number) {
 		colors.push(genColor);
 	}
 	return colors;
+}
+export function darkenForOutline(color: number) {
+	const mult = (159 / 255);
+	const r = (mult * getR(color)) | 0;
+	const g = (mult * getG(color)) | 0;
+	const b = (mult * getB(color)) | 0;
+	const a = getAlpha(color);
+	return colorFromRGBA(r, g, b, a);
 }
