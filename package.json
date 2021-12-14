@@ -4,7 +4,7 @@
   "description": "A custom Pony Town server set in a post apocalyptic world!",
   "main": "pony-town.js",
   "scripts": {
-    "start": "node pony-town.js --login --admin --game",
+    "start": "node --trace-warnings pony-town.js --login --admin --game",
     "startlocal": "node pony-town.js --login --admin --game --local",
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
     "lint": "eslint -c .eslintrc.js --ext .ts src/ts/",
@@ -170,6 +170,7 @@
     "merge2": "^1.2.4",
     "mocha": "^9.1.1",
     "moment": "^2.29.1",
+    "mongodb": "^4.2.2",
     "mongoose": "^6.1.1",
     "morgan": "^1.9.1",
     "ng9-odometer": "^2.1.0",
