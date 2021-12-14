@@ -14,7 +14,10 @@ import * as entities from '../../common/entities';
 import { includes, clamp, createValidBirthDate, parseISODate, formatISODate } from '../../common/utils';
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/adminUtils';
+
 import { cleanName } from '../../common/stringUtils';
+import { UpdateQuery } from 'mongoose';
+
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;
@@ -248,7 +251,7 @@ export const createUpdateAccount =
 
 			if (update) {
 				const fixed = fixUpdateAccountData(update);
-				const up: Partial<IAccount> = {};
+				const up: UpdateQuery<IAccount> = {};
 
 				if (fixed.name && fixed.name !== a.name) {
 					up.name = fixed.name;
@@ -263,7 +266,7 @@ export const createUpdateAccount =
 						up.birthdate = date;
 
 						const from = a.birthdate ? `${formatISODate(a.birthdate)} (${getAge(a.birthdate)}yo)` : `undefined`;
-						const to = up.birthdate ? `${formatISODate(up.birthdate)} (${getAge(up.birthdate)}yo)` : `undefined`;
+						const to = up.birthdate ? `${formatISODate(up.birthdate as Date)} (${getAge(up.birthdate as Date)}yo)` : `undefined`;
 						log(a._id, `Changed birthdate ${from} => ${to}`);
 					}
 				}

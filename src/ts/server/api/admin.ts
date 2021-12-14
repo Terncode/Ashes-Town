@@ -157,7 +157,7 @@ export async function getChat(search: string, date: string, caseInsensitive: boo
 }
 
 export async function getChatForAccounts(accountIds: string[], date: string) {
-	const accounts: Partial<IAccount>[] = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
+	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec() as Partial<IAccount>[];
 	const map = new Map<string, string>();
 	const ids = flatten(accounts.map(a => [a._id.toString(), ...(a.merges || []).map(a => a.id)]));
 
