@@ -5,17 +5,18 @@ import {
 	Account as AccountInterface
 } from '../../common/adminInterfaces';
 import { checkIfNotAdmin } from '../accountUtils';
-import { updateAccount, findAccountSafe, IAccount, MongoUpdate, findAccount, Account } from '../db';
+import { updateAccount, findAccountSafe, IAccount, findAccount, Account } from '../db';
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { fromNow, includes, arraysEqual } from '../../common/utils';
 import { isMuted, isShadowed, filterAccounts, emailName } from '../../common/adminUtils';
 import { AdminService } from '../services/adminService';
+import { UpdateQuery } from 'mongoose';
 
 
 const banLogLimit = 10;
 
-async function updateAccountAndNotify(accountId: string, update: MongoUpdate<IAccount>) {
+async function updateAccountAndNotify(accountId: string, update: UpdateQuery<IAccount>) {
 	await updateAccount(accountId, update);
 	await accountChanged(accountId);
 }
@@ -25,7 +26,7 @@ export async function timeoutAccount(accountId: string, timeout: Date, message?:
 
 	checkIfNotAdmin(account, `timeout account: ${accountId}`);
 
-	const update: MongoUpdate<IAccount> = { mute: timeout.getTime() };
+	const update: UpdateQuery<IAccount> = { mute: timeout.getTime() };
 
 	if (!isMuted(account) && !isShadowed(account)) {
 		update.$inc = { 'counters.timeouts': 1 };

@@ -327,12 +327,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getPoniesCreators(account: string) {
-		const items: ICharacter[] = await Character.find({ account }, '_id name creator').lean().exec();
+		const items = await Character.find({ account }, '_id name creator').lean().exec() as ICharacter[];
 		return items.map(({ _id, name, creator }) => <PonyCreator>{ _id, name, creator });
 	}
 	@Method({ promise: true })
 	async getPoniesForAccount(account: string) {
-		return await Character.find({ account }).lean().exec();
+		return await Character.find({ account }).lean().exec() as any /* Character[]*/;
 	}
 	@Method({ promise: true })
 	async getDetailsForAccount(accountId: string) {
@@ -655,12 +655,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 				.find({ ignores: { $in: [accountId] } }, '_id')
 				.lean()
 				.exec()
-				.then((accounts: IAccount[]) => accounts.map(a => a._id.toString())),
+				.then(accounts => accounts.map(a => a._id.toString())),
 			Account
 				.findOne({ _id: accountId }, 'ignores')
 				.lean()
 				.exec()
-				.then((account: IAccount | null) => account && account.ignores || []),
+				.then(account => account && account.ignores || []),
 		]);
 
 		return { ignores, ignoredBy };

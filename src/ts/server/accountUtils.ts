@@ -105,7 +105,7 @@ function createNewAccount(profile: Profile, options: CreateAccountOptions) {
 async function hasDuplicatesAtOrigin(account: IAccount, ip: string) {
 	const now = Date.now();
 	const query = { origins: { $elemMatch: { ip } } };
-	const duplicates: IAccount[] = await Account.find(query, '_id ban mute shadow flags name').lean().exec();
+	const duplicates = await Account.find(query, '_id ban mute shadow flags name').lean().exec() as IAccount[];
 
 	return duplicates.some(({ _id, ban = 0, mute = 0, shadow = 0, flags = 0, name }) => {
 		if (_id.toString() === account._id.toString())

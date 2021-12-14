@@ -60,7 +60,7 @@ export function createLiveEndPoint<T extends Doc>(
 		return Promise.resolve()
 			.then(() => model.findById(id, 'account').lean().exec())
 			.tap((item: any) => item && beforeAssign && beforeAssign(item, account))
-			.tap(() => model.findByIdAndUpdate(id, { account }).exec())
+			.tap(() => model.findByIdAndUpdate(id, { account } as any).exec())
 			.tap((item: any) => item && afterAssign && afterAssign(item.account, account))
 			.then(noop);
 	}
@@ -75,18 +75,18 @@ export function createLiveEndPoint<T extends Doc>(
 	}
 
 	function findItems(from: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ updatedAt: { $gt: from } }, fields.join(' '))
+		return Promise.resolve(model.find({ updatedAt: { $gt: from } } as any, fields.join(' '))
 			// .sort([['updatedAt', 1], ['id', 1]])
 			.sort({ updatedAt: 1 })
 			.limit(ITEM_LIMIT + 1)
 			.lean()
-			.exec());
+			.exec() as any);
 	}
 
 	function findItemsExact(date: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ updatedAt: date }, fields.join(' '))
+		return Promise.resolve(model.find({ updatedAt: date } as any, fields.join(' '))
 			.lean()
-			.exec());
+			.exec() as any);
 	}
 
 	function hasItem(items: T[], id: string) {
@@ -138,7 +138,7 @@ export function createLiveEndPoint<T extends Doc>(
 		fixing = true;
 		logger.info(`Fixing ${model.modelName}s`);
 
-		Promise.map(items, item => model.updateOne({ _id: item._id }, { unused: Date.now() % 1000 }).exec(), { concurrency: 1 })
+		Promise.map(items, item => model.updateOne({ _id: item._id }, { unused: Date.now() % 1000 } as any).exec(), { concurrency: 1 })
 			.then(() => logger.info(`Fixed ${model.modelName}s`))
 			.catch(e => logger.error(e))
 			.finally(() => fixing = false)

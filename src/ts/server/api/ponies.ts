@@ -31,12 +31,12 @@ function createQuery({ search }: FindPonyQuery) {
 }
 
 async function getPonyIds(query: FindPonyQuery) {
-	const items: ICharacter[] = await Character
+	const items = await Character
 		.find(createQuery(query), '_id')
 		.sort(query.orderBy || 'createdAt')
 		.limit(ITEMS_LIMIT)
 		.lean()
-		.exec();
+		.exec() as ICharacter[];
 
 	return items.map(i => i._id.toString());
 }
