@@ -818,13 +818,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pie1(21.5, 11.666666666666666));
 	add(entities.salad1(22.46875, 11.1));
 	add(entities.banana(11.5, 16.625));
-	add(entities.chickenplate1(22.40625, 16.17));
-	add(entities.mug1(22.625, 11.67)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.chickenplate1(22.40625, 16.09));
+	add(entities.mug1(22.625, 11.875)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.cookies1Tall(16.5, 11.292)).interact = createCoolDownGive(entities.cookie.type);
 	add(entities.sparklecola1(5.34375, 16.25));
-	add(entities.sparklecola1(5.625, 16.875));
+	add(entities.sparklecola1(5.78125, 16.792));
 	add(entities.sparklecola1(16.25, 11.46));
-	add(entities.whiskey1(21.625, 12.042));
+	add(entities.whiskey1(21.625, 12.292));
 	add(entities.bottle1(15.875, 11.875));
 	add(entities.bottle2(22.1875, 16.71));
 	add(entities.apple(22.21875, 11.042));

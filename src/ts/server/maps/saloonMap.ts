@@ -377,17 +377,15 @@ export function createSaloonMap(world: World): ServerMap {
 
 
 	addInteractTall(add, remove, 12.65625, 6.7917);
-	addInteractTall(add, remove, 13.65625, 6.875);
-	addInteractTall(add, remove, 14.65625, 6.875);
-	addInteractTall(add, remove, 15.65625, 6.959);
-	addInteractTall(add, remove, 16.65625, 6.875);
+	addInteractTall(add, remove, 13.65625, 6.84);
+	addInteractTall(add, remove, 14.65625, 6.84);
+	addInteractTall(add, remove, 15.65625, 6.875);
+	addInteractTall(add, remove, 16.65625, 6.84);
 	addInteractTall(add, remove, 17.65625, 6.7917);
 	addInteractTall(add, remove, 18.65625, 6.875);
 	addInteractTall(add, remove, 19.65625, 6.7917);
-	addInteractTall(add, remove, 20.65625, 6.959);
-	//addInteractTall(13.1875, 4.25);
+	addInteractTall(add, remove, 20.65625, 6.875);
 
-	//aaaaaaaaaaaaaaaaa
 
 	const saloonSofa = (x: number, y: number) => {
 		add(entities.saloonsofaback(x, y));

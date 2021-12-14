@@ -914,8 +914,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-campfire': {
-								const palette = mockPaletteManager.addArray(sprites.campfire.palettes![0]);
-								batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.campfire_campfire.palettes![0]);
+								batch.drawSprite(sprites.campfire_campfire.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'undo': {
