@@ -7,7 +7,7 @@
     "start": "node pony-town.js --login --admin --game",
     "startlocal": "node pony-town.js --login --admin --game --local",
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
-    "lint": "tslint -c tslint.json src/ts/**/*.ts",
+    "lint": "eslint -c .eslintrc.js --ext .ts src/ts/",
     "dev": "gulp dev",
     "dev-m": "gulp dev --max_old_space_size=8192",
     "dev-sprites": "gulp dev --sprites",
@@ -48,7 +48,6 @@
     "check-links": "node src/scripts/experiments/checkLinks.js",
     "check-messages": "node src/scripts/experiments/checkValidMessages.js",
     "check-cms": "node src/scripts/experiments/checkCms.js",
-    "postinstall": "ngcc",
     "update-angular": "npm update @angular/common @angular/compiler @angular/core @angular/forms @angular/platform-browser @angular/platform-browser-dynamic @angular/router @angular/animations @angular/compiler-cli @angular/platform-server @angular/cdk --save",
     "latest-angular": "npm i @angular/common@latest @angular/compiler@latest @angular/core@latest @angular/forms@latest @angular/platform-browser@latest @angular/platform-browser-dynamic@latest @angular/router@latest @angular/animations@latest @angular/compiler-cli@latest @angular/platform-server@latest @angular/cdk@latest --save",
     "update-fontawesome": "npm update @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-solid-svg-icons @fortawesome/angular-fontawesome --save",
@@ -206,7 +205,6 @@
     "ts-node": "^10.2.1",
     "tsickle": "^0.43.0",
     "tslib": "^2.3.1",
-    "tslint": "^6.1.3",
     "tsutils": "^3.21.0",
     "typescript": "^4.3.5",
     "ua-parser-js": "^0.7.28",
@@ -219,6 +217,14 @@
     "workbox-cli": "^4.3.1",
     "wrapper-webpack-plugin": "^2.1.0",
     "yargs": "^17.1.1",
-    "zone.js": "^0.11.4"
+    "zone.js": "^0.11.4",
+    "@typescript-eslint/eslint-plugin": "^4.33.0",
+    "@typescript-eslint/parser": "^4.33.0",
+    "eslint": "^7.32.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-config-standard": "^16.0.3",
+    "eslint-plugin-import": "^2.24.2",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^5.1.0"
   }
 }
