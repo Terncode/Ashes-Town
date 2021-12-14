@@ -16,7 +16,7 @@ export const spanishSpeaking = ['AR', 'ES', 'MX', 'CO', 'PE', 'VE', 'CL', 'EC', 
 
 export const portugueseSpeaking = ['BR', 'PT', 'AO', 'MZ', 'GW', 'TL', 'CV', 'ST'].map(e => e.toLowerCase());
 export const russianSpeaking = ['RU', 'UA', 'BY', 'KZ', 'KG', 'MD', 'UZ', 'TJ', 'TM'].map(e => e.toLowerCase());
-								//'ru', 'uk', 'be', 'kk', 'mo', 'ky', 'uz', 'tg']?
+//'ru', 'uk', 'be', 'kk', 'mo', 'ky', 'uz', 'tg']?
 
 export function isSpanishSpeaking(lang: string) {
 	for (let i = 0; i < spanishSpeaking.length; ++i) {

@@ -12,10 +12,10 @@ function createBadWords(fast: boolean) {
 	const separators2 = `${separators1}\\(\\)/\\\\`;
 	const sep = `[ ${emoji}${separators2}]`;
 	const sep2 = `[${emoji}${separators2}]`;
-//	const sep3 = `[${emoji}${separators1}]`;
-//	const sep4 = `[${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
-//	const sep5 = `[ ${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
-//	const sep2OrNum = `[0-9${emoji}${separators2}]`;
+	//	const sep3 = `[${emoji}${separators1}]`;
+	//	const sep4 = `[${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
+	//	const sep5 = `[ ${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
+	//	const sep2OrNum = `[0-9${emoji}${separators2}]`;
 
 	const onlyLetterT = fast ? 't' : 'tţțťтᴛ';
 
@@ -46,37 +46,37 @@ function createBadWords(fast: boolean) {
 		});
 	}
 
-//	const anyD = '(?:d|\\|\\))';
+	//	const anyD = '(?:d|\\|\\))';
 	const anyH = '(?:h|\\|-\\|)';
-//	const anyK = '(?:k|\\|<)';
-//	const anyL = '(?:l|\\|_)';
+	//	const anyK = '(?:k|\\|<)';
+	//	const anyL = '(?:l|\\|_)';
 	const anyN = '(?:n|\\|\\\\\\|)';
 	const anyO = '(?:o|0|\\(\\))';
 	const anyU = '(?:u|\\|_\\||\\\\/|\\(_\\))';
 
-//	const wordBreak = fast ? `[^a-zA-Z]` : wordBreakRU;
-//	const wordStart = `(?:^|${wordBreak})`;
-//	const wordEnd = `(?=$|${wordBreak})`;
+	//	const wordBreak = fast ? `[^a-zA-Z]` : wordBreakRU;
+	//	const wordStart = `(?:^|${wordBreak})`;
+	//	const wordEnd = `(?=$|${wordBreak})`;
 
 	// sp
-//	const oó = fast ? 'o' : 'oó';
+	//	const oó = fast ? 'o' : 'oó';
 
 	// pr
-//	const ã = fast ? 'a' : 'aã';
-//	const á = fast ? 'a' : 'aá';
+	//	const ã = fast ? 'a' : 'aã';
+	//	const á = fast ? 'a' : 'aá';
 
 	// ro
 	const ă = fast ? 'a' : 'aă';
-//	const ț = fast ? 't' : 'tț';
+	//	const ț = fast ? 't' : 'tț';
 
 	// pl
 	const ą = fast ? 'a' : 'aą';
 	const ę = fast ? 'e' : 'eę';
-//	const ć = fast ? 'c' : 'cć';
-//	const ń = fast ? 'n' : 'nń';
-//	const ł = fast ? 'l' : 'lł';
-//	const ó = fast ? 'u' : 'uó';
-//	const ś = fast ? 's' : 'sś';
+	//	const ć = fast ? 'c' : 'cć';
+	//	const ń = fast ? 'n' : 'nń';
+	//	const ł = fast ? 'l' : 'lł';
+	//	const ó = fast ? 'u' : 'uó';
+	//	const ś = fast ? 's' : 'sś';
 
 	function separeted(letters: string, separator = sep): string {
 		return letters.split('').map(x => `${(letter as any)[x] || x}+`).join(`${separator}*`);
@@ -116,7 +116,7 @@ function createBadWords(fast: boolean) {
 		'fa[*]{2,}ots?',
 		'f[a4][g69]{2,}[o0][t7]s',
 		'(?<!ojos |son )negr[o0]s', // nigger
-	//	'negr0s',
+		//	'negr0s',
 		'(?:black|stfu) negros?',
 		'negros? (?:be|die|are|is|everywhere)',
 		'negr[.]os',
@@ -134,7 +134,7 @@ function createBadWords(fast: boolean) {
 		'nig(?:ro|let)',
 		separate('niger', 's'),
 		separate('nigger', 's'),
-	//	separate('nigga', 's'),
+		//	separate('nigga', 's'),
 		`nig:[a-z]+:ger`,
 		'ngigers?',
 		'niggars?',
@@ -143,10 +143,10 @@ function createBadWords(fast: boolean) {
 		'n[i1]bbers?',
 		'n[i1][g69]{2,}([e3]r|a)s?',
 		'n [i1|] b b a',
-	//	'7igga',
-	//	'niqqas?',
+		//	'7igga',
+		//	'niqqas?',
 		'ni9{2,}ers?',
-	//	'nig a',
+		//	'nig a',
 		'nya?-?ggers?',
 		'knee+gur+',
 		'n0*i0*g0*g0*a',
@@ -231,9 +231,9 @@ function createBadWords(fast: boolean) {
 		'fags?\\b',
 		'\\bfag(?:g|o)ot',
 		`(?:^| )${alts('cunt')}(?: |$)`, // cunt
-	//	`(?:^| )${alts('nigga')}(?: |$)`, // nigga
+		//	`(?:^| )${alts('nigga')}(?: |$)`, // nigga
 		`(?:^| )${alts('nigger')}(?: |$)`, // nigger
-	//	'(?:^| )n[i1][g69]{2,}[a4][s5]?(?: |$)', // nigga
+		//	'(?:^| )n[i1][g69]{2,}[a4][s5]?(?: |$)', // nigga
 		`(?:^| )👃unts?(?: |$)`, // cunt
 		`(?:^| )${alts('nigger')}(?: |$)`, // nigger
 		'nigger',

@@ -29,7 +29,7 @@ interface MergeRequest {
 const FRESH_ACCOUNT_TIME = 1 * MINUTE;
 const mergeRequests: MergeRequest[] = [];
 
-/* tslint:disable */
+/* eslint-disable */
 const ignoreErrors = [
 	'Service unavailable', // replacement for twitter HTTP error
 	'Internal error',

@@ -689,7 +689,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			if (number < 0) number = 0;
 
 			this.model.setCounter(this.account._id, counter.key, number)
-			.then(() => this.refresh());
+				.then(() => this.refresh());
 		}
 	}
 	private update() {

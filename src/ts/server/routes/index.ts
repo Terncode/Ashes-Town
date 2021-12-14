@@ -63,19 +63,19 @@ function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 			.filter(file => /\.(js|css|png|gif)$/.test(file))
 			.map(file => {
 				const revFile: RevFile =  {
-				name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
-				path: path.join(dir, sub, file),
-				url: `${urlBase}/${sub}/${file}`
-			};
-			if (/.js$/.test(file)) {
-				try {
-					revFile.contentLength = Buffer.byteLength(fs.readFileSync(path.join(dir, sub, file)));
-				} catch (error) {
-					console.error(error);
+					name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
+					path: path.join(dir, sub, file),
+					url: `${urlBase}/${sub}/${file}`
+				};
+				if (/.js$/.test(file)) {
+					try {
+						revFile.contentLength = Buffer.byteLength(fs.readFileSync(path.join(dir, sub, file)));
+					} catch (error) {
+						console.error(error);
+					}
 				}
-			}
-			return revFile;
-		});
+				return revFile;
+			});
 	} catch {
 		return [];
 	}

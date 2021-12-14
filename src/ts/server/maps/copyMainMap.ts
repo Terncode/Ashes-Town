@@ -290,351 +290,351 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	createLandmine(40, 36);
 
 
-const addInteract = (x: number, y: number) => {
+	const addInteract = (x: number, y: number) => {
 
-	const drink = add(entities.salooninteractible(x, y));
-	const bottle1 = add(entities.bottle1(x, y));
-	const bottle2 = add(entities.bottle2(x, y));
-	const whiskey1 = add(entities.whiskey1(x, y));
-	const vodka1 = add(entities.vodka1(x, y));
-	const sparklecola1 = add(entities.sparklecola1(x, y));
-	remove(bottle1);
-	remove(bottle2);
-	remove(whiskey1);
-	remove(vodka1);
-	remove(sparklecola1);
+		const drink = add(entities.salooninteractible(x, y));
+		const bottle1 = add(entities.bottle1(x, y));
+		const bottle2 = add(entities.bottle2(x, y));
+		const whiskey1 = add(entities.whiskey1(x, y));
+		const vodka1 = add(entities.vodka1(x, y));
+		const sparklecola1 = add(entities.sparklecola1(x, y));
+		remove(bottle1);
+		remove(bottle2);
+		remove(whiskey1);
+		remove(vodka1);
+		remove(sparklecola1);
 
-	drink.interact = (_, client) => {
-		if (client.pony.options!.hold === entities.whiskey1.type) {
-			add(bottle1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle1.type) {
-			add(bottle1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
-			add(bottle2);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
-			add(whiskey1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
-			add(vodka1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
-			add(sparklecola1);
-			remove(drink);
-			holdItem(client.pony, entities.bowlempty.type);
-		}
-	};
-	bottle1.interact = (_, client) => {
+		drink.interact = (_, client) => {
+			if (client.pony.options!.hold === entities.whiskey1.type) {
+				add(bottle1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlbottle1.type) {
+				add(bottle1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlbottle2.type) {
+				add(bottle2);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlwhiskey1.type) {
+				add(whiskey1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			} else if (client.pony.options!.hold === entities.bowlvodka1.type) {
+				add(vodka1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}  else if (client.pony.options!.hold === entities.bowlsparklecola1.type) {
+				add(sparklecola1);
+				remove(drink);
+				holdItem(client.pony, entities.bowlempty.type);
+			}
+		};
+		bottle1.interact = (_, client) => {
 			remove(bottle1);
 			holdItem(client.pony, entities.bottle1.type);
 			add(drink);
+		};
+		bottle2.interact = (_, client) => {
+			remove(bottle2);
+			holdItem(client.pony, entities.bottle1.type);
+			add(drink);
+		};
+		whiskey1.interact = (_, client) => {
+			remove(whiskey1);
+			holdItem(client.pony, entities.whiskey1.type);
+			add(drink);
+		};
+		vodka1.interact = (_, client) => {
+			remove(vodka1);
+			holdItem(client.pony, entities.vodka1.type);
+			add(drink);
+		};
+		sparklecola1.interact = (_, client) => {
+			remove(sparklecola1);
+			holdItem(client.pony, entities.sparklecola1.type);
+			add(drink);
+		};
 	};
-	bottle2.interact = (_, client) => {
-		remove(bottle2);
-		holdItem(client.pony, entities.bottle1.type);
-		add(drink);
+	addInteract(95.78125, 69.375);
+	addInteract(95.78125, 70.625);
+
+	add(entities.salooncabinet1 (93.5, 71.5));
+	add(entities.cabinetglass2 (93.5, 71.5));
+	add(entities.saloontablesquare(96.28125, 69.125));
+
+
+	function CHEATER(_: any, client: IClient) {
+		const newValue = getCapsCounterClient(client) + 100;
+		setCapsCounterClient(client, newValue);
+		saySystem(client, `${newValue} 🍀`);
+
+	}
+	// function CHEATER2(_: any, client: IClient) {
+	// 	if (client.account.state) {
+	// 		let count = 0;
+	// 		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) + 100));
+	// 		saySystem(client, `${count} 🎁`);
+	// 	}
+	// }
+	const addCHEATER = (x: number, y: number) => {
+		add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.signDonate));
 	};
-	whiskey1.interact = (_, client) => {
-	remove(whiskey1);
-	holdItem(client.pony, entities.whiskey1.type);
-	add(drink);
-	};
-	vodka1.interact = (_, client) => {
-	remove(vodka1);
-	holdItem(client.pony, entities.vodka1.type);
-	add(drink);
-	};
-	sparklecola1.interact = (_, client) => {
-	remove(sparklecola1);
-	holdItem(client.pony, entities.sparklecola1.type);
-	add(drink);
-	};
-};
-addInteract(95.78125, 69.375);
-addInteract(95.78125, 70.625);
-
-add(entities.salooncabinet1 (93.5, 71.5));
-add(entities.cabinetglass2 (93.5, 71.5));
-add(entities.saloontablesquare(96.28125, 69.125));
+	// const addCHEATER2 = (x: number, y: number) => {
+	// 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
+	// };
+	addCHEATER(61.5, 22.5);
+	//addCHEATER2(61.5, 24.5);
 
 
-function CHEATER(_: any, client: IClient) {
-	const newValue = getCapsCounterClient(client) + 100;
-	setCapsCounterClient(client, newValue);
-	saySystem(client, `${newValue} 🍀`);
-
-}
-// function CHEATER2(_: any, client: IClient) {
-// 	if (client.account.state) {
-// 		let count = 0;
-// 		updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) + 100));
-// 		saySystem(client, `${count} 🎁`);
-// 	}
-// }
-const addCHEATER = (x: number, y: number) => {
-	add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.signDonate));
-};
-// const addCHEATER2 = (x: number, y: number) => {
-// 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
-// };
-addCHEATER(61.5, 22.5);
-//addCHEATER2(61.5, 24.5);
-
-
-const createInventoryTrader = (x: number, y: number) => {
-	const trader = createTrade(x, y);
-	const msg = 'All possible inventory trades, Prices regenerate every minute';
-	setInterval(() => {
+	const createInventoryTrader = (x: number, y: number) => {
+		const trader = createTrade(x, y);
+		const msg = 'All possible inventory trades, Prices regenerate every minute';
+		setInterval(() => {
+			trader.updateTrades(allTrades, msg);
+		}, MINUTE);
 		trader.updateTrades(allTrades, msg);
-	}, MINUTE);
-	trader.updateTrades(allTrades, msg);
 
-	const entities = createTradeNpc(x, y,
-		'Copper Caps', 'HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=',
+		const entities = createTradeNpc(x, y,
+			'Copper Caps', 'HAd2VAD/AACyfDNCMSW3rGhSOgAE/wT2ASoAQAAZkJuACfgAGAAagAcEAwQCCKAITgBAigJLAAMBhcEIAcA=',
 			client => openClientTrade(client, trader.trader));
 
-	entities.forEach(e => add(e));
-};
-
-const createToyTrader = (x: number, y: number) => {
-	const traderMethods = createTrade(x, y);
-	const msg = 'Ya tired of collecting gifts?';
-	traderMethods.trader.message = msg;
-
-	const trades: Trade[] = traderMethods.trader.trades = [
-		{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'hat'},
-		{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'hat'},
-		{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'hat'},
-		{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hat pink' },
-
-		// snowpony
-		{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
-		{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony clothes' }, // clothes
-		{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony evil' }, // evil
-		// gift
-		{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Stable gift' },
-		{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Stable gift' },
-		{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Stable gift' },
-		{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Stable gift' },
-		{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Stable gift' },
-
-		// hanging thing
-		{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'bell' },
-		{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'MistelToe' },
-		{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
-		{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
-
-		{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy brown' },
-		{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy brown angel' },
-		{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy black' },
-		{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy black angel' },
-		{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy brown clothes' },
-		{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy black clothes' },
-		{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy white santa' },
-
-		{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'XmasTree' },
-		{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'XmasTree' },
-
-		{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
-		{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer with clothes' },
-
-		{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy horn' },
-		{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy horns' },
-		{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy horns' },
-
-		{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
-
-		{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
-
-		{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
-		{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty Halloween' },
-		{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty xmas' },
-
-		{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
-		{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
-		{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
-		{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
-
-		{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
-
-		{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
-		{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
-		{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
-	];
-	if (trades.length !== toys.length) {
-		throw new Error('Incorrectly specified toys');
-	}
-
-	// auto generate prices
-	const priceMultiplayer = 12;
-	const basePrice = 2;
-	const highestMultiplier = [...toys].sort((a, b) => a.multiplier < b.multiplier ? 1 : -1)[0].multiplier;
-	for (let i = 0; i < trades.length; i++) {
-		if (toys[i]) {
-			const m = highestMultiplier - toys[i].multiplier;
-			trades[i].buyPrice = Math.round((m * priceMultiplayer) + basePrice);
-		}
-	}
-
-	// set types
-	for (let i = 0; i < trades.length; i++) {
-		if (toys[i]) {
-			trades[i].entity = toys[i].type;
-		}
-	}
-	// prefix toys with their id numbers
-	for (let i = 0; i < trades.length; i++) {
-		if (trades[i].name) {
-			trades[i].name = `${i + 1}: ${trades[i].name}`;
-		}
-	}
-
-	const interactMethod = (client: IClient) => {
-		const collectedToys = client.account.state && client.account.state.toys;
-		const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
-
-		if (!filteredToys.length) {
-			return saySystem(client, `You have unlocked all the toys!`);
-		}
-
-		const tradeData: TradeData = {
-			id: traderMethods.trader.id,
-			trades: filteredToys,
-		};
-
-		tradeData.message = msg;
-
-		const interactableData: TradeIntractableInterface = {
-			type: 'trade',
-			data: tradeData
-		};
-		client.interactableInterface(interactableData);
+		entities.forEach(e => add(e));
 	};
 
-	traderMethods.trader.onTrade = (event) => {
-		if (event.sell)
-			return;
-		const client = event.client;
-		const collectedToys = client.account.state && client.account.state.toys;
-		const index = trades.indexOf(event.trade) + 1;
-		client.interactableInterface(undefined);
-		if (hasToyUnlocked(index, collectedToys)) {
-			event.preventDefault();
-			saySystem(client, `You already have this toy unlocked`);
-			interactMethod(client);
-			return;
-		} else {
-			updateAccountState(client.account, state => {
-				state.toys = unlockToy(index, state.toys);
-			});
-			saySystem(client, `Bought ${event.trade.name || ''}`);
-			interactMethod(client);
-		}
-	};
+	const createToyTrader = (x: number, y: number) => {
+		const traderMethods = createTrade(x, y);
+		const msg = 'Ya tired of collecting gifts?';
+		traderMethods.trader.message = msg;
 
-	const entities = createTradeNpc(x, y,
-		'The toy trader', 'IAdNOAb/cwDgtXxCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBAJwAgRQElgAGAwuCEAOA',
+		const trades: Trade[] = traderMethods.trader.trades = [
+			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'hat'},
+			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'hat'},
+			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'hat'},
+			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hat pink' },
+
+			// snowpony
+			{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
+			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony clothes' }, // clothes
+			{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony evil' }, // evil
+			// gift
+			{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Stable gift' },
+			{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Stable gift' },
+			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Stable gift' },
+			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Stable gift' },
+			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Stable gift' },
+
+			// hanging thing
+			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'bell' },
+			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'MistelToe' },
+			{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
+			{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
+
+			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy brown' },
+			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy brown angel' },
+			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy black' },
+			{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy black angel' },
+			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy brown clothes' },
+			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy black clothes' },
+			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy white santa' },
+
+			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'XmasTree' },
+			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'XmasTree' },
+
+			{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
+			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer with clothes' },
+
+			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy horn' },
+			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy horns' },
+			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy horns' },
+
+			{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
+
+			{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
+
+			{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
+			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty Halloween' },
+			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty xmas' },
+
+			{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
+			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
+			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
+			{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
+
+			{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
+
+			{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
+			{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
+			{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
+		];
+		if (trades.length !== toys.length) {
+			throw new Error('Incorrectly specified toys');
+		}
+
+		// auto generate prices
+		const priceMultiplayer = 12;
+		const basePrice = 2;
+		const highestMultiplier = [...toys].sort((a, b) => a.multiplier < b.multiplier ? 1 : -1)[0].multiplier;
+		for (let i = 0; i < trades.length; i++) {
+			if (toys[i]) {
+				const m = highestMultiplier - toys[i].multiplier;
+				trades[i].buyPrice = Math.round((m * priceMultiplayer) + basePrice);
+			}
+		}
+
+		// set types
+		for (let i = 0; i < trades.length; i++) {
+			if (toys[i]) {
+				trades[i].entity = toys[i].type;
+			}
+		}
+		// prefix toys with their id numbers
+		for (let i = 0; i < trades.length; i++) {
+			if (trades[i].name) {
+				trades[i].name = `${i + 1}: ${trades[i].name}`;
+			}
+		}
+
+		const interactMethod = (client: IClient) => {
+			const collectedToys = client.account.state && client.account.state.toys;
+			const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
+
+			if (!filteredToys.length) {
+				return saySystem(client, `You have unlocked all the toys!`);
+			}
+
+			const tradeData: TradeData = {
+				id: traderMethods.trader.id,
+				trades: filteredToys,
+			};
+
+			tradeData.message = msg;
+
+			const interactableData: TradeIntractableInterface = {
+				type: 'trade',
+				data: tradeData
+			};
+			client.interactableInterface(interactableData);
+		};
+
+		traderMethods.trader.onTrade = (event) => {
+			if (event.sell)
+				return;
+			const client = event.client;
+			const collectedToys = client.account.state && client.account.state.toys;
+			const index = trades.indexOf(event.trade) + 1;
+			client.interactableInterface(undefined);
+			if (hasToyUnlocked(index, collectedToys)) {
+				event.preventDefault();
+				saySystem(client, `You already have this toy unlocked`);
+				interactMethod(client);
+				return;
+			} else {
+				updateAccountState(client.account, state => {
+					state.toys = unlockToy(index, state.toys);
+				});
+				saySystem(client, `Bought ${event.trade.name || ''}`);
+				interactMethod(client);
+			}
+		};
+
+		const entities = createTradeNpc(x, y,
+			'The toy trader', 'IAdNOAb/cwDgtXxCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBAJwAgRQElgAGAwuCEAOA',
 			interactMethod
 		);
 
-	entities.forEach(e => add(e));
-};
-
-
-// Highly experimental code
-const createCustomTrader = (x: number, y: number) => {
-	const withHat = 'IAnO5f8BAL+zmW3WvJHz5aux1v8nOF////8GW6t7AJUAcAAIxAlYAJ+AAYABrhgDRFWYEhrJDAGamaCEgsKYoB4iAAQxQExEzAGSYAA=';
-	const withoutHat = 'IAjO5f8BAL+zmW3WvJHz5aux1v8GW6v///97AJUAcAAIxAlYAJ+AAYABrhgDRFWYEhrJDAGamaCEgsACGKAeId4AyPAA';
-	const obfuscatedName = '\u0054\u0065\u0072\u006e\u0063\u006f\u0064\u0065';
-
-	let hasHat = true;
-	let traderEntity: NPC | undefined;
-	const updateTrader = () => {
-		pushUpdateEntity({
-			entity: traderEntity as ServerEntity, options: (traderEntity as ServerEntity).options,
-			flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
-		});
+		entities.forEach(e => add(e));
 	};
 
-	const traderMethods = createTrade(x, y);
 
-	const getAndOpenTrade = (client: IClient, inf = false) => {
-		traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
-		traderMethods.trader.trades = [];
-		if (hasHat) {
-			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
+	// Highly experimental code
+	const createCustomTrader = (x: number, y: number) => {
+		const withHat = 'IAnO5f8BAL+zmW3WvJHz5aux1v8nOF////8GW6t7AJUAcAAIxAlYAJ+AAYABrhgDRFWYEhrJDAGamaCEgsKYoB4iAAQxQExEzAGSYAA=';
+		const withoutHat = 'IAjO5f8BAL+zmW3WvJHz5aux1v8GW6v///97AJUAcAAIxAlYAJ+AAYABrhgDRFWYEhrJDAGamaCEgsACGKAeId4AyPAA';
+		const obfuscatedName = '\u0054\u0065\u0072\u006e\u0063\u006f\u0064\u0065';
+
+		let hasHat = true;
+		let traderEntity: NPC | undefined;
+		const updateTrader = () => {
+			pushUpdateEntity({
+				entity: traderEntity as ServerEntity, options: (traderEntity as ServerEntity).options,
+				flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 			});
-		}
-		traderMethods.trader.trades.push({
-			type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
-		});
-		traderMethods.trader.trades.push({
-			type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: 'kick', name: `Kick`, entity: knife.type,
-		});
-		traderMethods.trader.trades.push({
-			type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: 'floor3', name: `Goto floor 3`
-		});
+		};
 
-		openClientTrade(client, traderMethods.trader);
-	};
+		const traderMethods = createTrade(x, y);
 
-	traderMethods.trader.onTrade = (event) => {
-		if (event.sell)
-			return;
+		const getAndOpenTrade = (client: IClient, inf = false) => {
+			traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
+			traderMethods.trader.trades = [];
+			if (hasHat) {
+				traderMethods.trader.trades.push({
+					type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
+				});
+			}
+			traderMethods.trader.trades.push({
+				type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
+			});
+			traderMethods.trader.trades.push({
+				type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: 'kick', name: `Kick`, entity: knife.type,
+			});
+			traderMethods.trader.trades.push({
+				type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: 'floor3', name: `Goto floor 3`
+			});
 
-		const client = event.client;
-		switch (event.trade.id) {
-			case 'oc':
-				event.preventDefault();
-				if (event.trade.buyPrice === Number.MAX_SAFE_INTEGER) {
-					event.client.money.set(0);
-					world.kick(event.client, 'Invalid purchase', LeaveReason.Custom, true, 'Please do not try to purchase this item again.');
-					return;
-				} else {
-					saySystem(event.client, 'An error has occurred in your transaction!');
-				}
-				getAndOpenTrade(event.client, true);
+			openClientTrade(client, traderMethods.trader);
+		};
+
+		traderMethods.trader.onTrade = (event) => {
+			if (event.sell)
 				return;
-			case 'floor3':
-				client.interactableInterface(undefined);
-				goToMap(world, client, 'stable3', 'stableFloor3');
-				return;
-			case 'kick':
-				client.interactableInterface(undefined);
-				setTimeout(() => {
-					world.kick(client, 'trade kick', LeaveReason.Custom, false, 'You paid me to kick you!');
-				}, SECOND);
-				return;
-			case 'hat':
-				const info = event.client.pony.info;
-				if (!info) {
+
+			const client = event.client;
+			switch (event.trade.id) {
+				case 'oc':
 					event.preventDefault();
-					saySystem(event.client, 'Something went wrong');
+					if (event.trade.buyPrice === Number.MAX_SAFE_INTEGER) {
+						event.client.money.set(0);
+						world.kick(event.client, 'Invalid purchase', LeaveReason.Custom, true, 'Please do not try to purchase this item again.');
+						return;
+					} else {
+						saySystem(event.client, 'An error has occurred in your transaction!');
+					}
+					getAndOpenTrade(event.client, true);
 					return;
-				} else {
-					const decoded = decompressPonyString(info);
-					decoded.headAccessory = {
-						type: 19,
-						pattern: 2,
-						lockFills: [ false, false, false, false, false, false, false, false ],
-						fills: [ '27385f', 'ffffff', 'ffffff', 'ffffff', '000000' ],
-						lockOutlines: [ true, true, true, true, true, true, true, true ],
-						outlines: [ '101f43', 'b3b3b3', 'b3b3b3', 'b3b3b3', '000000', undefined, undefined, undefined ]
-					};
-					const newInfo = compressPonyString(decoded);
-					const ponyInfoNumber = decompressPony(newInfo);
-					client.character.info = newInfo;
-					client.pony.infoSafe = compressPony(ponyInfoNumber);
-					client.pony.encryptedInfoSafe = encryptInfo(client.pony.infoSafe);
-					hasHat = false;
+				case 'floor3':
+					client.interactableInterface(undefined);
+					goToMap(world, client, 'stable3', 'stableFloor3');
+					return;
+				case 'kick':
+					client.interactableInterface(undefined);
+					setTimeout(() => {
+						world.kick(client, 'trade kick', LeaveReason.Custom, false, 'You paid me to kick you!');
+					}, SECOND);
+					return;
+				case 'hat':
+					const info = event.client.pony.info;
+					if (!info) {
+						event.preventDefault();
+						saySystem(event.client, 'Something went wrong');
+						return;
+					} else {
+						const decoded = decompressPonyString(info);
+						decoded.headAccessory = {
+							type: 19,
+							pattern: 2,
+							lockFills: [ false, false, false, false, false, false, false, false ],
+							fills: [ '27385f', 'ffffff', 'ffffff', 'ffffff', '000000' ],
+							lockOutlines: [ true, true, true, true, true, true, true, true ],
+							outlines: [ '101f43', 'b3b3b3', 'b3b3b3', 'b3b3b3', '000000', undefined, undefined, undefined ]
+						};
+						const newInfo = compressPonyString(decoded);
+						const ponyInfoNumber = decompressPony(newInfo);
+						client.character.info = newInfo;
+						client.pony.infoSafe = compressPony(ponyInfoNumber);
+						client.pony.encryptedInfoSafe = encryptInfo(client.pony.infoSafe);
+						hasHat = false;
 					traderEntity!.encryptedInfoSafe = encryptInfo(withoutHat);
 					setTimeout(() => {
 						hasHat = true;
@@ -652,50 +652,50 @@ const createCustomTrader = (x: number, y: number) => {
 					client.character.save();
 					const msg = 'Here is my hat. Refresh the game if you want to keep it.';
 					sayToClientTest(client, traderEntity!, msg, msg, MessageType.Chat, {} as any);
-				}
-				return;
-		}
+					}
+					return;
+			}
+		};
+
+		const entities = createTradeNpc(x, y, obfuscatedName, withHat, getAndOpenTrade);
+		traderEntity = entities[entities.length - 1] as NPC;
+		entities.forEach(e => add(e));
 	};
 
-	const entities = createTradeNpc(x, y, obfuscatedName, withHat, getAndOpenTrade);
-	traderEntity = entities[entities.length - 1] as NPC;
-	entities.forEach(e => add(e));
-};
+	const createFoodTrader = (x: number, y: number) => {
+		const trader = createTrade(x, y);
+		const msg = 'Foods';
 
-const createFoodTrader = (x: number, y: number) => {
-	const trader = createTrade(x, y);
-	const msg = 'Foods';
+		trader.updateTrades(foodItemTrade, msg);
 
-	trader.updateTrades(foodItemTrade, msg);
-
-	const entities = createTradeNpc(x, y,
-		'The food dealer', 'IAjMxz3/AACyi1ZCMSWRkZG3rGhSOgAE/wR7AJUAIAAMxAm4AJ+AAYABqAA4IBggEE8LBEVCcAECKAiNAAMBhXCEAIAA',
+		const entities = createTradeNpc(x, y,
+			'The food dealer', 'IAjMxz3/AACyi1ZCMSWRkZG3rGhSOgAE/wR7AJUAIAAMxAm4AJ+AAYABqAA4IBggEE8LBEVCcAECKAiNAAMBhXCEAIAA',
 			client => openClientTrade(client, trader.trader));
 
-	entities.forEach(e => add(e));
-};
+		entities.forEach(e => add(e));
+	};
 
 
-createInventoryTrader(42, 29);
-createCustomTrader(45, 29);
-createToyTrader(48, 29);
-createFoodTrader(51, 29);
+	createInventoryTrader(42, 29);
+	createCustomTrader(45, 29);
+	createToyTrader(48, 29);
+	createFoodTrader(51, 29);
 
-// function donateCaps(_: any, client: IClient) {
-// 	if (client.account.state && client.account.state.caps) {
-// 		let count1 = 0;
-// 		let count2 = 0;
-// 		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
-// 		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
-// 		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
-// 		holdItem(client.pony, entities.confettiGun.type);
-// 	} else {
-// 		saySystem(client, `I dont have enough caps for this...`);
-// 	}
-// }
+	// function donateCaps(_: any, client: IClient) {
+	// 	if (client.account.state && client.account.state.caps) {
+	// 		let count1 = 0;
+	// 		let count2 = 0;
+	// 		updateAccountState(client.account, state => state.caps = count1 = Math.max(0, toInt(state.caps) - 1));
+	// 		updateAccountState(client.account, state => state.confetti = count2 = toInt(state.confetti) + 1);
+	// 		saySystem(client, `Bought Confetti Gun for 1 cap\n🍀 Caps left: ${count1} | 🎉 Total: ${count2}`);
+	// 		holdItem(client.pony, entities.confettiGun.type);
+	// 	} else {
+	// 		saySystem(client, `I dont have enough caps for this...`);
+	// 	}
+	// }
 
 
-const wallController = new WallController(world, map);
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 6 && 36;
 
@@ -815,16 +815,16 @@ const wallController = new WallController(world, map);
 
 
 	const tower = (x: number, y: number) => {
-	add(entities.tower (x, y));
-	add(entities.tower2roof (x - 0.02, y - 3.44));
-	add(entities.tower3floor (x - 0.08, y - 6.03));
-	add(entities.tower4overlay (x + 0.16, y - 3.45));
-	add(entities.collider3x1nofly (x - 1.9375, y - 6.5));
-	add(entities.collider1x3nofly (x - 1.9375, y - 6.5));
-	add(entities.collider1x3nofly (x + 1.0625, y - 6.5));
-	add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
-	add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
-	add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
+		add(entities.tower (x, y));
+		add(entities.tower2roof (x - 0.02, y - 3.44));
+		add(entities.tower3floor (x - 0.08, y - 6.03));
+		add(entities.tower4overlay (x + 0.16, y - 3.45));
+		add(entities.collider3x1nofly (x - 1.9375, y - 6.5));
+		add(entities.collider1x3nofly (x - 1.9375, y - 6.5));
+		add(entities.collider1x3nofly (x + 1.0625, y - 6.5));
+		add(entities.collider1x3nofly (x - 1.5625, y - 6.5));
+		add(entities.collider1x3nofly (x + 0.6875, y - 6.5));
+		add(entities.collider4x4nofly (x - 1.9375, y - 3.75));
 	};
 	add(entities.towerladder (93.78125, 54.625));
 	//add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
@@ -1244,21 +1244,21 @@ export function createCopyMainMap(world: World): ServerMap {
 	fence1a(56.9375, 64.625);*/
 
 
-		const ch1 = 20;
-		const ch2 = 83;
-		const ch3 = 7;
-		add(entities.chemlightBlue(ch1, ch2 + ch3, ));
-		add(entities.chemlightBlue(ch1, ch2 + ch3 * 2));
-		add(entities.chemlightBlue(ch1, ch2 + ch3 * 3));
-		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
+	const ch1 = 20;
+	const ch2 = 83;
+	const ch3 = 7;
+	add(entities.chemlightBlue(ch1, ch2 + ch3, ));
+	add(entities.chemlightBlue(ch1, ch2 + ch3 * 2));
+	add(entities.chemlightBlue(ch1, ch2 + ch3 * 3));
+	add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 
 	//add(createBoxOfLanterns(79.84, 29.00));
 
 	add(entities.tree5Stump(78.53, 30.04));
 
-const wewew1 = 56;
-const wewew2 = 7;
+	const wewew1 = 56;
+	const wewew2 = 7;
 	add(entities.barrel(64 + wewew1, 41 + wewew2));
 	add(entities.barrelTall(64 + wewew1, 41 + wewew2));
 	add(entities.barrel1blue(65.25 + wewew1, 41 + wewew2));
@@ -1276,17 +1276,17 @@ const wewew2 = 7;
 	add(entities.safe1(107, 76));
 	add(entities.safe2	(110, 76));
 
-//	add(entities.mm2base2(66, 54));
-//	add(entities.mm2homefront(66.59375, 54.4583333333333));
-//	add(entities.mm2window(70.40625, 54));
-//	add(entities.mm2broke2(69.90625, 54));
-//	add(entities.mm2broke3(71.875, 54));
+	//	add(entities.mm2base2(66, 54));
+	//	add(entities.mm2homefront(66.59375, 54.4583333333333));
+	//	add(entities.mm2window(70.40625, 54));
+	//	add(entities.mm2broke2(69.90625, 54));
+	//	add(entities.mm2broke3(71.875, 54));
 
-add(entities.terminal1down(57, 39));
-add(entities.terminal1up(58, 39));
-add(entities.terminal1left(59, 39));
-add(entities.terminal1right(60, 39));
-add(entities.terminalStableOnline(61, 39));
+	add(entities.terminal1down(57, 39));
+	add(entities.terminal1up(58, 39));
+	add(entities.terminal1left(59, 39));
+	add(entities.terminal1right(60, 39));
+	add(entities.terminalStableOnline(61, 39));
 
 	// bridge
 	add(plank()(110.7, 36.60));
@@ -1427,15 +1427,15 @@ add(entities.terminalStableOnline(61, 39));
 
 	add(createSign(26, 36, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
 
-//	if (world.featureFlags.test) {
-//		add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
-//		add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
-//		//add(entities.flower3Pickable(60, 60)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
-//		add(entities.apple(61, 61)).interact = (_, { pony }) => holdItem(pony, entities.apple.type);
-//		add(entities.appleGreen2(61.3, 61.4)).interact = (_, { pony }) => holdItem(pony, entities.appleGreen2.type);
-//		add(entities.orange(60.3, 61.2)).interact = (_, { pony }) => holdItem(pony, entities.orange.type);
-//		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
-//	}
+	//	if (world.featureFlags.test) {
+	//		add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
+	//		add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
+	//		//add(entities.flower3Pickable(60, 60)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
+	//		add(entities.apple(61, 61)).interact = (_, { pony }) => holdItem(pony, entities.apple.type);
+	//		add(entities.appleGreen2(61.3, 61.4)).interact = (_, { pony }) => holdItem(pony, entities.appleGreen2.type);
+	//		add(entities.orange(60.3, 61.2)).interact = (_, { pony }) => holdItem(pony, entities.orange.type);
+	//		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
+	//	}
 
 	if (BETA) {
 		const objects = [
@@ -1502,7 +1502,7 @@ add(entities.terminalStableOnline(61, 39));
 
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
-			setEntityName(entity, 'bark');
+		setEntityName(entity, 'bark');
 
 		let delayBark = 4;
 		let headDelay = 4;
@@ -1547,14 +1547,14 @@ add(entities.terminalStableOnline(61, 39));
 
 
 	const lamppostLeft = (x: number, y: number) => {
-	add(entities.lamppostPole(x, y));
-	add(entities.lamppostLeft(x - 1.34375, y));
-	add(entities.lamppostLeftShadow(x - 1.34375, y));
+		add(entities.lamppostPole(x, y));
+		add(entities.lamppostLeft(x - 1.34375, y));
+		add(entities.lamppostLeftShadow(x - 1.34375, y));
 	};
 	const lamppostRight = (x: number, y: number) => {
-	add(entities.lamppostPole(x, y));
-	add(entities.lamppostRight(x - 0.25, y));
-	add(entities.lamppostRightShadow(x + 0.375, y));
+		add(entities.lamppostPole(x, y));
+		add(entities.lamppostRight(x - 0.25, y));
+		add(entities.lamppostRightShadow(x + 0.375, y));
 	};
 	lamppostLeft(26, 60);
 	lamppostRight(30, 60);
@@ -1610,7 +1610,7 @@ add(entities.terminalStableOnline(61, 39));
 	add(entities.woodpikes(55.28125, 33));
 	add(entities.woodpikes(58.5625, 33));
 
-const wewew3 = 56;
+	const wewew3 = 56;
 	add(entities.window1(56 + wewew3, 74));
 	add(entities.window2a(58 + wewew3, 74));
 	add(entities.window3a(60 + wewew3, 74));
@@ -1627,44 +1627,44 @@ const wewew3 = 56;
 	//add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
 	const key1 = (x: number, y: number) => {
 		const entity = add(entities.housedoor1test(x, y));
-			entity.interact = (_, client) => {
-				if (client.pony.options!.hold === entities.key1test.type) {
-					teleportTo(client, 15.5, 52);
-				}
+		entity.interact = (_, client) => {
+			if (client.pony.options!.hold === entities.key1test.type) {
+				teleportTo(client, 15.5, 52);
+			}
+		};
 	};
-};
-key1(15, 52.959);
-add(entities.key1test (17.5, 54)).interact = giveMethod(entities.key1test.type);
-add(entities.collider4x1nofly(11, 50));
-add(entities.collider3x1nofly(15, 50));
-add(entities.collider4x1nofly(11, 52));
-add(entities.collider2x1nofly(16, 52));
-add(entities.collider1x1nofly(11, 51));
-add(entities.collider1x1nofly(17, 51));
+	key1(15, 52.959);
+	add(entities.key1test (17.5, 54)).interact = giveMethod(entities.key1test.type);
+	add(entities.collider4x1nofly(11, 50));
+	add(entities.collider3x1nofly(15, 50));
+	add(entities.collider4x1nofly(11, 52));
+	add(entities.collider2x1nofly(16, 52));
+	add(entities.collider1x1nofly(11, 51));
+	add(entities.collider1x1nofly(17, 51));
 
-add(entities.collider05nofly(15, 52.5));
-add(entities.collider05nofly(15.5, 52.5));
-add(entities.triggerLadder(12.34375, 51.25)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
-add(entities.triggerLadder(12.34375, 51.75)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
+	add(entities.collider05nofly(15, 52.5));
+	add(entities.collider05nofly(15.5, 52.5));
+	add(entities.triggerLadder(12.34375, 51.25)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
+	add(entities.triggerLadder(12.34375, 51.75)).trigger = (_, client) => teleportTo(client, 21.5, 51.5);
 
-const area1 = (x: number, y: number) => {
-	const entity = add(entities.trigger3x1(x, y));
+	const area1 = (x: number, y: number) => {
+		const entity = add(entities.trigger3x1(x, y));
 		entity.interact = (_, client) => {
 			if (client.pony.options!.hold === entities.key1test.type) {
 				holdItem(client.pony, entities.key1test.type);
 			} else {
 				teleportTo(client, 21.5, 51.5);
 			}
-};
-};
-area1(28.5, 51);
-add(entities.collider3x1nofly(25, 50));
-add(entities.collider2x1nofly(28, 50));
-add(entities.collider2x1nofly(30, 50));
-add(entities.collider3x1nofly(25, 52));
-add(entities.collider3x1nofly(28, 52));
-add(entities.collider1x1nofly(31, 52));
-add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) and pass through the tunnel to the right`, entities.signDebug));
+		};
+	};
+	area1(28.5, 51);
+	add(entities.collider3x1nofly(25, 50));
+	add(entities.collider2x1nofly(28, 50));
+	add(entities.collider2x1nofly(30, 50));
+	add(entities.collider3x1nofly(25, 52));
+	add(entities.collider3x1nofly(28, 52));
+	add(entities.collider1x1nofly(31, 52));
+	add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) and pass through the tunnel to the right`, entities.signDebug));
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
@@ -1766,7 +1766,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			s: [toHarbor, toPineForest],
 		}));
 
-/*		addEntities(createDirectionSign(54.38, 39.29, {
+		/*		addEntities(createDirectionSign(54.38, 39.29, {
 			r: 1,
 			n: [toSpawn],
 			e: [toMines, toBridge, toLake],
@@ -1940,13 +1940,13 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 
 	const cafe = (x: number, y: number) => {
-	add(entities.buildingCafe(x, y));
-	add(entities.buildingCafeNaves(x, y + 0.25));
-	add(entities.buildingCafeMenu(x + 3.875, y + 1.5));
+		add(entities.buildingCafe(x, y));
+		add(entities.buildingCafeNaves(x, y + 0.25));
+		add(entities.buildingCafeMenu(x + 3.875, y + 1.5));
 
-	add(entities.collider4x4nofly(x - 4.4375, y - 3.875));
-	add(entities.collider4x4nofly(x - 0.4375, y - 3.875));
-	add(entities.collider1x4nofly(x + 3.46875, y - 3.875));
+		add(entities.collider4x4nofly(x - 4.4375, y - 3.875));
+		add(entities.collider4x4nofly(x - 0.4375, y - 3.875));
+		add(entities.collider1x4nofly(x + 3.46875, y - 3.875));
 
 	};
 	cafe(20, 128);
@@ -2026,31 +2026,31 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		add(entities.bridgeplanks(x, y - b + a * 6));
 		add(entities.bridgeplanksbottom(x, y + 9.209));
 
-	add(entities.bridgeperila(x - 0.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x - 0.375, y - 0.25));
-	add(entities.bridgebottom(x - 0.3125, y + 8.917));
-	add(entities.bridgebottomright(x - 0.0625, y - 0.25));
+		add(entities.bridgeperila(x - 0.3125, y + 0.0417));
+		add(entities.bridgebottomleft(x - 0.375, y - 0.25));
+		add(entities.bridgebottom(x - 0.3125, y + 8.917));
+		add(entities.bridgebottomright(x - 0.0625, y - 0.25));
 
-	add(entities.bridgeperila(x + 3.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x + 3.25, y - 0.25));
-	add(entities.bridgebottom(x + 3.3125, y + 8.917));
-	add(entities.bridgebottomright(x + 3.5625, y - 0.25));
+		add(entities.bridgeperila(x + 3.3125, y + 0.0417));
+		add(entities.bridgebottomleft(x + 3.25, y - 0.25));
+		add(entities.bridgebottom(x + 3.3125, y + 8.917));
+		add(entities.bridgebottomright(x + 3.5625, y - 0.25));
 
-	add(entities.bridge1hole1(x + 2.40625, y + 0.459));
-	add(entities.bridge1hole2(x + 0.25, y + 1.792));
-	add(entities.bridge1hole3(x + 1.125, y + 5.584));
-	add(entities.bridge1hole4(x + 2.5625, y + 4.542));
-	add(entities.bridge1hole4(x + 0.1875, y + 8.209));
+		add(entities.bridge1hole1(x + 2.40625, y + 0.459));
+		add(entities.bridge1hole2(x + 0.25, y + 1.792));
+		add(entities.bridge1hole3(x + 1.125, y + 5.584));
+		add(entities.bridge1hole4(x + 2.5625, y + 4.542));
+		add(entities.bridge1hole4(x + 0.1875, y + 8.209));
 
-	add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
-	add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 7));
+		add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
+		add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
+		add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
+		add(entities.collider2x3nofly(x - 1.21875, y + 7));
 
-	add(entities.collider2x3nofly(x + 2.5, y - 0.25));
-	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 7));
+		add(entities.collider2x3nofly(x + 2.5, y - 0.25));
+		add(entities.collider2x3nofly(x + 2.5, y + 2.75));
+		add(entities.collider2x3nofly(x + 2.5, y + 5.75));
+		add(entities.collider2x3nofly(x + 2.5, y + 7));
 
 	};
 	woodenbridge(48, 43.25);
@@ -2075,48 +2075,48 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.movecartBlood(37, 78));
 
 	const pierBridge = (x: number, y: number, pier: boolean)  => {
-	const jjj = 0.2916666669;
-	add(entities.pierPlanks1(x, y));
-	add(entities.pierPlanks2(x, y + jjj * 1));
-	add(entities.pierPlanks2(x, y + jjj * 2));
-	add(entities.pierPlanks3(x, y + jjj * 3));
-	add(entities.pierPlanks1(x, y + jjj * 4));
-	add(entities.pierPlanks4(x, y + jjj * 5));
-	add(entities.pierPlanks2(x, y + jjj * 6));
-	add(entities.pierPlanks3(x, y + jjj * 7));
-	add(entities.pierPlanks4(x, y + jjj * 8));
-	add(entities.pierPlanks1(x, y + jjj * 9));
-	add(entities.pierPlanks4(x, y + jjj * 10));
-	add(entities.pierPlanks3(x, y + jjj * 11));
-	add(entities.pierPlanks3(x, y + jjj * 12));
-	add(entities.pierPlanks2(x, y + jjj * 13));
-	add(entities.pierPlanks3(x, y + jjj * 14));
-	add(entities.pierPlanks4(x, y + jjj * 15));
-	add(entities.pierPlanks1(x, y + jjj * 16));
-	add(entities.pierPlanks1(x, y + jjj * 17));
-	add(entities.pierPlanks3(x, y + jjj * 18));
-	add(entities.pierPlanks4(x, y + jjj * 19));
-	add(entities.pierPlanks1(x, y + jjj * 20));
+		const jjj = 0.2916666669;
+		add(entities.pierPlanks1(x, y));
+		add(entities.pierPlanks2(x, y + jjj * 1));
+		add(entities.pierPlanks2(x, y + jjj * 2));
+		add(entities.pierPlanks3(x, y + jjj * 3));
+		add(entities.pierPlanks1(x, y + jjj * 4));
+		add(entities.pierPlanks4(x, y + jjj * 5));
+		add(entities.pierPlanks2(x, y + jjj * 6));
+		add(entities.pierPlanks3(x, y + jjj * 7));
+		add(entities.pierPlanks4(x, y + jjj * 8));
+		add(entities.pierPlanks1(x, y + jjj * 9));
+		add(entities.pierPlanks4(x, y + jjj * 10));
+		add(entities.pierPlanks3(x, y + jjj * 11));
+		add(entities.pierPlanks3(x, y + jjj * 12));
+		add(entities.pierPlanks2(x, y + jjj * 13));
+		add(entities.pierPlanks3(x, y + jjj * 14));
+		add(entities.pierPlanks4(x, y + jjj * 15));
+		add(entities.pierPlanks1(x, y + jjj * 16));
+		add(entities.pierPlanks1(x, y + jjj * 17));
+		add(entities.pierPlanks3(x, y + jjj * 18));
+		add(entities.pierPlanks4(x, y + jjj * 19));
+		add(entities.pierPlanks1(x, y + jjj * 20));
 
-	add(entities.pierAnchor(x + 0.1875, y + 3.75));
-	add(entities.pierAnchor(x + 2.4375, y + 3.75));
-	add(entities.pierAnchor(x + 0.1875, y + 6.125));
-	add(entities.pierAnchor(x + 2.4375, y + 6.125));
+		add(entities.pierAnchor(x + 0.1875, y + 3.75));
+		add(entities.pierAnchor(x + 2.4375, y + 3.75));
+		add(entities.pierAnchor(x + 0.1875, y + 6.125));
+		add(entities.pierAnchor(x + 2.4375, y + 6.125));
 
-	add(entities.collider1x3(x - 0.90625, y + 0.375));
-	add(entities.collider1x3(x - 0.90625, y + 3));
-	add(entities.collider1x3(x - 0.4375, y + 0.375));
-	add(entities.collider1x3(x - 0.4375, y + 3));
+		add(entities.collider1x3(x - 0.90625, y + 0.375));
+		add(entities.collider1x3(x - 0.90625, y + 3));
+		add(entities.collider1x3(x - 0.4375, y + 0.375));
+		add(entities.collider1x3(x - 0.4375, y + 3));
 
-	add(entities.collider1x3(x + 2.5625, y + 0.375));
-	add(entities.collider1x3(x + 2.5625, y + 3));
-	add(entities.collider1x3(x + 2.96875, y + 0.375));
-	add(entities.collider1x3(x + 2.96875, y + 3));
+		add(entities.collider1x3(x + 2.5625, y + 0.375));
+		add(entities.collider1x3(x + 2.5625, y + 3));
+		add(entities.collider1x3(x + 2.96875, y + 0.375));
+		add(entities.collider1x3(x + 2.96875, y + 3));
 
-	if (pier) {
-		add(entities.pierPier(x - 0.0625, y + 6.125));
-		add(entities.pierWake(x + 0.25, y + 6.125));
-		add(entities.pierWake(x + 2.90625, y + 6.125));
+		if (pier) {
+			add(entities.pierPier(x - 0.0625, y + 6.125));
+			add(entities.pierWake(x + 0.25, y + 6.125));
+			add(entities.pierWake(x + 2.90625, y + 6.125));
 
 		}
 	};
@@ -2174,13 +2174,13 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	spawnGhoul({
 		points: [
 			point(71.47, 6.58),
-		point(71.5, 10.46),
-		point(69.88, 11.79),
-		point(66.75, 11.75),
-		point(64.44, 9),
-		point(64.91, 6.54),
-		point(66.94, 4.92),
-		point(69.97, 4.88),
+			point(71.5, 10.46),
+			point(69.88, 11.79),
+			point(66.75, 11.75),
+			point(64.44, 9),
+			point(64.91, 6.54),
+			point(66.94, 4.92),
+			point(69.97, 4.88),
 		],
 		map,
 		world,
@@ -2227,7 +2227,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			dialogue.update(delta);
 
 			if (sleepUntil > now)
-			return;
+				return;
 
 			let { x, y } = waypoints[waypoint];
 			const reachedX = Math.abs(entity.x - x) < 0.2;
@@ -2313,40 +2313,40 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.table2wide(25, 63));
 
 
-//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
-//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
-//	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
-//	placeInRow(42, 11, 10, 1, entities.tiletransp7, world, map);
-//	placeInRow(42, 12, 10, 1, entities.tiletransp6, world, map);
-//	placeInRow(42, 13, 10, 1, entities.tiletransp5, world, map);
-//	placeInRow(42, 14, 10, 1, entities.tiletransp4, world, map);
-//	placeInRow(42, 15, 10, 1, entities.tiletransp3, world, map);
-//	placeInRow(42, 16, 10, 1, entities.tiletransp2, world, map);
-//	placeInRow(42, 17, 10, 1, entities.tiletransp1, world, map);
+	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
+	//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
+	//	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
+	//	placeInRow(42, 11, 10, 1, entities.tiletransp7, world, map);
+	//	placeInRow(42, 12, 10, 1, entities.tiletransp6, world, map);
+	//	placeInRow(42, 13, 10, 1, entities.tiletransp5, world, map);
+	//	placeInRow(42, 14, 10, 1, entities.tiletransp4, world, map);
+	//	placeInRow(42, 15, 10, 1, entities.tiletransp3, world, map);
+	//	placeInRow(42, 16, 10, 1, entities.tiletransp2, world, map);
+	//	placeInRow(42, 17, 10, 1, entities.tiletransp1, world, map);
 
-//	placeInColumn(54, 8, 10, 1, entities.tiletransp10, world, map);
-//	placeInColumn(55, 8, 10, 1, entities.tiletransp9, world, map);
-//	placeInColumn(56, 8, 10, 1, entities.tiletransp8, world, map);
-//	placeInColumn(57, 8, 10, 1, entities.tiletransp7, world, map);
-//	placeInColumn(58, 8, 10, 1, entities.tiletransp6, world, map);
-//	placeInColumn(59, 8, 10, 1, entities.tiletransp5, world, map);
-//	placeInColumn(60, 8, 10, 1, entities.tiletransp4, world, map);
-//	placeInColumn(61, 8, 10, 1, entities.tiletransp3, world, map);
-//	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
-//	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
+	//	placeInColumn(54, 8, 10, 1, entities.tiletransp10, world, map);
+	//	placeInColumn(55, 8, 10, 1, entities.tiletransp9, world, map);
+	//	placeInColumn(56, 8, 10, 1, entities.tiletransp8, world, map);
+	//	placeInColumn(57, 8, 10, 1, entities.tiletransp7, world, map);
+	//	placeInColumn(58, 8, 10, 1, entities.tiletransp6, world, map);
+	//	placeInColumn(59, 8, 10, 1, entities.tiletransp5, world, map);
+	//	placeInColumn(60, 8, 10, 1, entities.tiletransp4, world, map);
+	//	placeInColumn(61, 8, 10, 1, entities.tiletransp3, world, map);
+	//	placeInColumn(62, 8, 10, 1, entities.tiletransp2, world, map);
+	//	placeInColumn(63, 8, 10, 1, entities.tiletransp1, world, map);
 
-add(entities.radiosetFull(55, 18));
-add(entities.radiosetNoClicker(56, 18));
-add(entities.radiosetMic(57, 18));
-add(entities.radiosetNoSpeaker(58, 18));
-add(entities.radiosetRadio(59, 18));
-add(entities.radiosetMicOnly(60, 18));
-add(entities.radio2(61, 18));
+	add(entities.radiosetFull(55, 18));
+	add(entities.radiosetNoClicker(56, 18));
+	add(entities.radiosetMic(57, 18));
+	add(entities.radiosetNoSpeaker(58, 18));
+	add(entities.radiosetRadio(59, 18));
+	add(entities.radiosetMicOnly(60, 18));
+	add(entities.radio2(61, 18));
 
-add(entities.gunpone2(100, 100));
-add(entities.gunpone(105, 100));
+	add(entities.gunpone2(100, 100));
+	add(entities.gunpone(105, 100));
 
-add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
+	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
 
 	return map;
 }

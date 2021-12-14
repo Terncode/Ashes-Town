@@ -2155,7 +2155,7 @@ export function getClosedMouth(muzzle: Muzzle) {
 		case Muzzle.SmileOpen3: //14
 		case Muzzle.SmilePant: //22
 			return 0;
-	//neutrals
+		//neutrals
 		case Muzzle.Frown: //1
 		case Muzzle.Neutral: //2
 		case Muzzle.FrownOpen: //10

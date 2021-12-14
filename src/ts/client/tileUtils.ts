@@ -524,7 +524,7 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.SewerWater:
 			return TileTypeNumber.SewerWater;
 		case TileType.SaloonWood:
-				return TileTypeNumber.SaloonWood;
+			return TileTypeNumber.SaloonWood;
 		case TileType.ElevatedSaloonWood:
 			return TileTypeNumber.SaloonWood;
 		case TileType.Boat:

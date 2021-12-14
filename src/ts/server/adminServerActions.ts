@@ -358,8 +358,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const result = await removeCharacter(this.adminService, id);
 		if (result) {
 			this.auditLog('Remove pony',
-			`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
-			result && result.account.toString());
+				`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
+				result && result.account.toString());
 		}
 	}
 	@Method({ promise: true })
@@ -402,14 +402,14 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async assignAuth(authId: string, accountId: string) {
 		const auth = await assignAuth(authId, accountId);
 		if (auth) {
-			this.auditLog('Assign auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, accountId);
+			this.auditLog('Assign auth', `Provider: ${auth.provider}\nName: ${auth.name} Url: ${auth.url || 'None'}`, accountId);
 		}
 	}
 	@Method({ promise: true })
 	async removeAuth(id: string) {
 		const auth = await removeAuth(this.adminService, id);
 		if (auth) {
-			this.auditLog('Remove auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, auth.account && auth.account.toString());
+			this.auditLog('Remove auth', `Provider: ${auth.provider}\nName: ${auth.name} Url: ${auth.url || 'None'}`, auth.account && auth.account.toString());
 		}
 	}
 	// accounts

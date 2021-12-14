@@ -143,8 +143,8 @@ export class InventoriesHandler {
 			await this.updateAccount(accountId, { inventory: obj.inventory});
 			obj.autoSave = false;
 			if (obj.forceSave && !obj.using) {
-					delete this.inventoryMap[accountId];
-					return;
+				delete this.inventoryMap[accountId];
+				return;
 			}
 		} catch (error) {
 			createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');

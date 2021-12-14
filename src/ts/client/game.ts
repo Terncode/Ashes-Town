@@ -419,7 +419,7 @@ export class PonyTownGame implements Game {
 			this.changedScale = true;
 		}
 	}
-/*	private toggleDisableLighting() {
+	/*	private toggleDisableLighting() {
 		if (!this.webgl) {
 			return;
 		}
@@ -538,11 +538,11 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(Key.KEY_H, () => turnHeadAction(this));
 			this.input.onPressed(Key.FORWARD_SLASH, () => this.onCommand.next());
 			this.input.onPressed([Key.KEY_B], () => boopAction(this));
-		//	forbids booping on gamepad and mobiles when holding hammer
+			//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed([Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => {
 				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
 				if (!holdingPlaceTool) {
-				boopAction(this);
+					boopAction(this);
 				}
 			});
 
@@ -609,11 +609,11 @@ export class PonyTownGame implements Game {
 			// building tools
 			this.input.onReleased(Key.KEY_J, () => {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
-						return;
+					return;
 
 				if (this.player!.hold !== changeTileTool.type) {
-						this.send(server => server.action(Action.SwitchToTileTool));
-						this.showSystemMessage(definedLocalization.get(lang.lShovel));
+					this.send(server => server.action(Action.SwitchToTileTool));
+					this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
 					this.send(server => server.action(Action.Remove));
 				}
@@ -748,7 +748,7 @@ export class PonyTownGame implements Game {
 
 				// debug
 				this.input.onReleased(Key.KEY_M, () => this.showMinimap = !this.showMinimap);
-			/*	this.input.onPressed(Key.KEY_G, () => {
+				/*	this.input.onPressed(Key.KEY_G, () => {
 					if (this.input.isPressed(Key.SHIFT)) {
 						let faceDir = 0;
 						let dir = 1;
@@ -1204,7 +1204,7 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this.map);
 
 			const scale = this.getPixelScale();
-		const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+			const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
 			let hover: Point | undefined = clicked;
 
 			if (input.usingTouch &&
@@ -1439,25 +1439,25 @@ export class PonyTownGame implements Game {
 			case MapType.Cave:
 				lightColor = CAVE_LIGHT;
 				shadowColor = CAVE_SHADOW;
-			break;
+				break;
 			case MapType.Stable:
 				lightColor = STABLE_LIGHT;
 				shadowColor = STABLE_SHADOW;
-			break;
+				break;
 			case MapType.Sewers:
 				lightColor = SEWERS_LIGHT;
 				shadowColor = SEWERS_SHADOW;
-			break;
+				break;
 			default:
 				lightColor = getLightColor(this.lightData, this.time);
 				shadowColor = getShadowColor(this.lightData, this.time);
-			}
+		}
 
-			if (ghosting) {
-				const hsva = colorToHSVA(shadowColor);
-				hsva.a *= 0.10;
-				shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
-			}
+		if (ghosting) {
+			const hsva = colorToHSVA(shadowColor);
+			hsva.a *= 0.10;
+			shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
+		}
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

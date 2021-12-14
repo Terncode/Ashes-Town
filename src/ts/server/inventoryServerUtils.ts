@@ -41,7 +41,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 
 	// find existing item that its quantity is below max allowed quantity
 	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
-																							.find(i => i && i.quantity < maxQuantity && !i.damage);
+		.find(i => i && i.quantity < maxQuantity && !i.damage);
 
 	// If existing item it increment the number;
 	if (existingItem) {
@@ -395,8 +395,8 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 						}
 						itemsAdded[itemID]++;
 						if (items[i]!.quantity <= 0) {
-								items[i] = undefined;
-								break;
+							items[i] = undefined;
+							break;
 						}
 					} else {
 						breakOutsideLoop = true;

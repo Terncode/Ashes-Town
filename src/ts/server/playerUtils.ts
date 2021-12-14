@@ -1239,7 +1239,6 @@ export function drinkBeverage(client: IClient) {
 			decreasesDrunk(client, 1);
 			return holdItem(client.pony, entities.emptyglassHeld.type);
 		case entities.lemonade2.type:
-		case entities.lemonade1held.type:
 		case entities.sparklecola1.type:
 		case entities.drinkpink1.type:
 		case entities.drapis1.type:
@@ -1248,7 +1247,6 @@ export function drinkBeverage(client: IClient) {
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
 		case entities.drapis1Inv.type:
-		case entities.waterInv.type:
 			decreasesDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.beermug2.type:
@@ -1439,21 +1437,21 @@ export function eatHeldItem(client: IClient) {
 		case entities.stick1meat1.type:
 		case entities.stick1meat2.type:
 			holdItem(client.pony, entities.stick1empty.type);
-		break;
+			break;
 		case entities.stick2meat1.type:
 		case entities.stick2meat2.type:
 			holdItem(client.pony, entities.stick2empty.type);
-		break;
+			break;
 		case entities.candy1.type:
 			addMintAltEffect(client);
 			unholdItem(client.pony);
-		break;
+			break;
 		case entities.flareOff1.type:
 			holdItem(client.pony, entities.flare1.type);
-		break;
+			break;
 		case entities.flareOff2.type:
 			holdItem(client.pony, entities.flare2.type);
-		break;
+			break;
 		default:
 			return unholdItem(client.pony);
 	}
@@ -1740,11 +1738,11 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
 	const sup = client.supporterData?.actualLevel || 0;
 	return [
-	`-------------------`,
-	`base: ${base}${!sup ? ' (*)' : ''}`,
-	`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
-	`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
-	`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
+		`-------------------`,
+		`base: ${base}${!sup ? ' (*)' : ''}`,
+		`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
+		`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
+		`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
 	].join('\n');
 }
 

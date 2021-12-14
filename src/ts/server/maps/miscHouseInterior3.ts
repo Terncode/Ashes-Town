@@ -87,14 +87,14 @@ export function createHouseInterior3(world: World): ServerMap {
 				wallController.toggleWall(x, 9, true, WallType.Woodboard2);
 			}
 		}
-			//kitchen wall
-			for (let y = topWall; y < 13; y++) {
-				if (y !== 10 && y !== 11) {
+		//kitchen wall
+		for (let y = topWall; y < 13; y++) {
+			if (y !== 10 && y !== 11) {
 				wallController.toggleWall(10, y, false, WallType.Woodboard2);
 			}
 			//toilet wall
 			for (let y = topWall; y < 6; y++) {
-					wallController.toggleWall(6, y, false, WallType.Woodboard2);
+				wallController.toggleWall(6, y, false, WallType.Woodboard2);
 			}
 			for (let y = 7; y < 13; y++) {
 				if (y !== 10 && y !== 11 && y !== 12) {

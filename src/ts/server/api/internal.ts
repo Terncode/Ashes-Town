@@ -70,25 +70,25 @@ export const createHiddenStats =
 
 export const createGetClientData =
 	(world: World) =>
-			async (accountId: string): Promise<Partial<ClientData>> => {
-				const client = findClientByAccountId(world, accountId);
-				if (client) {
-					return {
-						camera: client.camera,
-						party: client.party ? client.party.id : null,
-						userAgent: client.userAgent,
-						originalRequest: client.originalRequest,
-						regionsCount: client.regions.length,
-						isMobile: client.isMobile,
-						language: client.language,
-						connectedTime: client.connectedTime,
-						accountSettings: client.accountSettings,
-						selected: client.selected ? (world.getEntityById(client.selected.id)?.client?.accountId) : null,
-						offlineClientsCount: world.offlineClients.filter(e => e.accountId === accountId).length,
-					};
-				}
-				return {};
-			};
+		async (accountId: string): Promise<Partial<ClientData>> => {
+			const client = findClientByAccountId(world, accountId);
+			if (client) {
+				return {
+					camera: client.camera,
+					party: client.party ? client.party.id : null,
+					userAgent: client.userAgent,
+					originalRequest: client.originalRequest,
+					regionsCount: client.regions.length,
+					isMobile: client.isMobile,
+					language: client.language,
+					connectedTime: client.connectedTime,
+					accountSettings: client.accountSettings,
+					selected: client.selected ? (world.getEntityById(client.selected.id)?.client?.accountId) : null,
+					offlineClientsCount: world.offlineClients.filter(e => e.accountId === accountId).length,
+				};
+			}
+			return {};
+		};
 
 export const createTeleportTo =
 	(world: World) =>
@@ -304,23 +304,23 @@ export const createShutdownServer =
 			}
 		};
 
-		export const createInventoryModifier =
+export const createInventoryModifier =
 		(world: World) =>
-	async (accountId: string, modify: boolean, inventory?: InventoryObject) => {
-		if (modify) {
-			if (inventory) {
-				world.inventories.storeInventory(accountId, inventory);
-				const client = findClientByAccountId(world, accountId);
-				if (client) {
-					const updateInv = await world.inventories.getClientInventory(client);
-					client.syncInventory(updateInv);
+			async (accountId: string, modify: boolean, inventory?: InventoryObject) => {
+				if (modify) {
+					if (inventory) {
+						world.inventories.storeInventory(accountId, inventory);
+						const client = findClientByAccountId(world, accountId);
+						if (client) {
+							const updateInv = await world.inventories.getClientInventory(client);
+							client.syncInventory(updateInv);
+						}
+					}
+					return undefined;
+				} else {
+					return world.inventories.getAccountInventory(accountId);
 				}
-			}
-			return undefined;
-		} else {
-			return world.inventories.getAccountInventory(accountId);
-		}
-};
+			};
 
 /* istanbul ignore next */
 export function createInternalApi(

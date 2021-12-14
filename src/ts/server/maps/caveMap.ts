@@ -43,7 +43,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 
 	if (!isHalloween) {
 		add(entities.deadPony(14.0625, 6.625));
-		}
+	}
 	if (isHalloween) {
 		add(entities.halloweenBannerJackosLow(19.9375, 13.375));
 		add(entities.deadPony(13.6875, 3.33333333333333));

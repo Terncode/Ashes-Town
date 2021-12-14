@@ -62,13 +62,13 @@ interface ModActions {
 }
 
 const actions: ModActions[] = [
-		{
-			name: 'kick',
-			action: ModAction.Kick,
-		},
-		{ 	name: 'ban',
-			action: ModAction.Ban,
-			includeTimeouts: {
+	{
+		name: 'kick',
+		action: ModAction.Kick,
+	},
+	{ 	name: 'ban',
+		action: ModAction.Ban,
+		includeTimeouts: {
 			perma: true,
 		}
 	},

@@ -271,17 +271,17 @@ export class AdminModel {
 					}, 5 * 1000);
 				}
 			});
-			setTimeout(() => {
-				this.canSendNotifications = true;
-			}, SECOND * 5);
+		setTimeout(() => {
+			this.canSendNotifications = true;
+		}, SECOND * 5);
 
-			const checkDate = async  () => {
-				await this.setServerDate();
-				setTimeout(checkDate, MINUTE);
-			};
-			checkDate();
+		const checkDate = async  () => {
+			await this.setServerDate();
+			setTimeout(checkDate, MINUTE);
+		};
+		checkDate();
 
-		}
+	}
 	connectedToSocket() {
 		this.accounts.connected();
 		this.origins.connected();

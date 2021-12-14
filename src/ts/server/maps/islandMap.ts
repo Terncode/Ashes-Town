@@ -283,11 +283,11 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(17.78125, 47.5));
 	add(entities.lanternOn(33.03125, 46.875));
 
-//pier
+	//pier
 	pierBridge(37.34375, 31.209, false, true, add);
 	add(entities.triggerBoat(38.875, 38.875)).interact = (_, client) => goToMap(world, client, '', 'harbor');
 	add(entities.lanternOn(40.09375, 38.75));
-//island
+	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));
 	tent2blue(30.9375, 46, add);
 

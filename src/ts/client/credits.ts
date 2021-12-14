@@ -280,8 +280,8 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://vk.com/ctamina']
 			},
 			{
-			name: 'Wrenn / homebound#2730',
-			title: '"Evergrain" drink',
+				name: 'Wrenn / homebound#2730',
+				title: '"Evergrain" drink',
 			},
 			{
 				name: 'wasabiii',

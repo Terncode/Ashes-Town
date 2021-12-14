@@ -282,7 +282,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			case ChatType.Supporter2:
 			case ChatType.Supporter3:
 				shouldSlur = true;
-			break;
+				break;
 		}
 
 		if (shouldSlur && this.game.player && this.game.player.drunk && !message.startsWith('/') &&
@@ -335,12 +335,12 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 
 		if (message.toLowerCase().startsWith('/shrug')) {
-			var rawMessage = message.substring(6);
+			let rawMessage = message.substring(6);
 			return !!this.game.send(server => {
 				this.justSent = true;
 				this.lastTypeSent = 0;
 				return server.say(entityId, ((rawMessage !== '') ? rawMessage + ' ' : '') + `¯\\_(ツ)_/¯`,
-				chatType);
+					chatType);
 			});
 		} else {
 			return !!this.game.send(server => {

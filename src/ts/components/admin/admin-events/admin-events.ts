@@ -21,7 +21,7 @@ export class AdminEvents extends BaseEventTable {
 
 		this.filterItems = (items: Event[], search: string) => {
 			if (!search) {
-					return items;
+				return items;
 			}
 
 			if (search.toLowerCase().startsWith('account:')) {

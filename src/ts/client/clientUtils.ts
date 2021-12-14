@@ -50,7 +50,7 @@ export function isValid(c: number): boolean {
 		|| (c >= 0x1f900 && c <= 0x1f9ff) // Supplemental Symbols and Pictographs
 		|| c === 0x1fa9b // screwdriver emoji
 		|| otherValid.has(c) // other symbols
-		;
+	;
 }
 
 export function isValid2(c: number): boolean {
@@ -83,7 +83,7 @@ export function isValid2(c: number): boolean {
 		|| (c >= 0x1f0a0 && c <= 0x1f0ae) || (c >= 0x1f0b1 && c <= 0x1f0bf) || (c >= 0x1f0c1 && c <= 0x1f0cf)
 		|| (c >= 0x1f0d1 && c <= 0x1f0df) || (c >= 0x1f0e0 && c <= 0x1f0f5) // Playing Cards
 		|| (c >= 0x1f1e6 && c <= 0x1f1ff) // Enclosed Alphanumeric Supplement (regional indicators)
-		;
+	;
 }
 
 function isInvalid(c: number): boolean {
@@ -91,7 +91,7 @@ function isInvalid(c: number): boolean {
 		|| c === 0x00ad // soft hyphen
 		|| c === 0xE43 // ใ
 		|| c === 0xE36 // "ึ
-		;
+	;
 }
 
 function isValidForName(c: number): boolean {
@@ -356,7 +356,7 @@ function checkIncognitoMode(wnd: Window) {
 	};
 
 	const detectSafari = (): boolean => {
-		const isSafari = wnd.navigator.userAgent.match(/Version\/([0-9\._]+).*Safari/);
+		const isSafari = wnd.navigator.userAgent.match(/Version\/([0-9\\._]+).*Safari/);
 		if (isSafari) {
 			const testLocalStorage = () => {
 				try {
@@ -529,7 +529,7 @@ export function hasFeatureFlag(flag: keyof ServerFeatureFlags) {
 
 export function hardReload() {
 	unregisterServiceWorker()
-		.then(() => location.reload(true));
+		.then(() => location.reload());
 }
 
 const LOGGING = false;

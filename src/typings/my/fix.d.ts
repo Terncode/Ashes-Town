@@ -1,5 +1,5 @@
 interface HTMLCanvasElement {
-	getContext(contextId: "webgl2", contextAttributes?: WebGLContextAttributes): WebGLRenderingContext | null;
+	getContext(contextId: 'webgl2', contextAttributes?: WebGLContextAttributes): WebGLRenderingContext | null;
 }
 
 interface WebGLRenderingContext {
@@ -68,5 +68,5 @@ declare module 'delta-e' {
 declare module 'yargs' {
 	export const argv : {
 		[key: string]: any
-	}
+	};
 }

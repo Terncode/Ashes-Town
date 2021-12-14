@@ -202,44 +202,44 @@ export function spawnDeathGrip(args: {
 	reSpawnTime: () => number,
 	presenceTime: () => number
 }) {
-const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
+	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
 
-if (DEVELOPMENT) {
-	args.points.forEach(p => add(spawnPole(p.x, p.y)));
-}
-let trigger: ServerEntity | undefined;
-let lastPoint: Point | undefined;
-const removeTrigger = () => {
-	if (trigger) {
-		args.world.removeEntity(trigger, args.map);
-		trigger = undefined;
+	if (DEVELOPMENT) {
+		args.points.forEach(p => add(spawnPole(p.x, p.y)));
 	}
-};
-
-const createRandomTrigger = () => {
-	removeTrigger();
-	lastPoint = sample([...args.points.filter(p => p !== lastPoint)])!;
-	trigger = add(trigger2x2(lastPoint!.x, lastPoint!.y));
-
-	trigger.trigger = (_, client) => {
-		removeTrigger();
-		let x = client.pony.x;
-		let ghost: ServerEntity;
-		if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
-			ghost = add(deathgripGhost(x + 1, client.pony.y));
-		} else {
-			ghost = add(deathgripGhost(x - 1, client.pony.y));
+	let trigger: ServerEntity | undefined;
+	let lastPoint: Point | undefined;
+	const removeTrigger = () => {
+		if (trigger) {
+			args.world.removeEntity(trigger, args.map);
+			trigger = undefined;
 		}
-		setTimeout(() => {
-			args.world.removeEntity(ghost, args.map);
-			setTimeout(() => {
-				createRandomTrigger();
-			}, args.reSpawnTime());
-		}, args.presenceTime());
 	};
+
+	const createRandomTrigger = () => {
+		removeTrigger();
+		lastPoint = sample([...args.points.filter(p => p !== lastPoint)])!;
+		trigger = add(trigger2x2(lastPoint!.x, lastPoint!.y));
+
+		trigger.trigger = (_, client) => {
+			removeTrigger();
+			let x = client.pony.x;
+			let ghost: ServerEntity;
+			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+				ghost = add(deathgripGhost(x + 1, client.pony.y));
+			} else {
+				ghost = add(deathgripGhost(x - 1, client.pony.y));
+			}
+			setTimeout(() => {
+				args.world.removeEntity(ghost, args.map);
+				setTimeout(() => {
+					createRandomTrigger();
+				}, args.reSpawnTime());
+			}, args.presenceTime());
+		};
 	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
-};
-createRandomTrigger();
+	};
+	createRandomTrigger();
 }
 
 export function getCapsCounterClient(client: IClient) {

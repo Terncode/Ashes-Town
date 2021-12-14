@@ -44,7 +44,7 @@ const readFile = src => fs.readFileSync(src, { encoding: 'utf-8' });
 
 const lintCode = code => (code.trim() + '\n')
 	.replace(/\r\n/g, '\n')
-	.replace(/  /g, '\t')
+	.replace(/ {2}/g, '\t')
 	.replace(/"/g, "'");
 
 const npmScript = (name, args = []) => {
@@ -102,13 +102,13 @@ const buildChangelog = (file, truncatedVersions) => {
 	const changelog = config.nochangelog ? [] : tree.children.map(c => {
 		const split = c.text.split(' ').filter(e => e);
 		return {
-		version: split.find(v => (/[\w\.]*/.test(v)) || c.text).trim(),
-		date: split.find(d => (/\w{1,2}-\w{1,2}-\w{2,4}/g.test(d)))?.trim(),
-		changes: c.tokens
-			.map(t => t.text)
-			.filter(x => x)
-			.map(x => x.replace(/^\[test\]/, '<span class="badge badge-secondary">test</span>')),
-		}
+			version: split.find(v => (/[\w\.]*/.test(v)) || c.text).trim(),
+			date: split.find(d => (/\w{1,2}-\w{1,2}-\w{2,4}/g.test(d)))?.trim(),
+			changes: c.tokens
+				.map(t => t.text)
+				.filter(x => x)
+				.map(x => x.replace(/^\[test\]/, '<span class="badge badge-secondary">test</span>')),
+		};
 	});
 
 	const truncatedChangelog = [];
@@ -123,12 +123,12 @@ const buildChangelog = (file, truncatedVersions) => {
 			leaveMajor = false;
 		}
 		if (leaveMajor) {
-			truncatedVersions++
+			truncatedVersions++;
 		}
 	}
 
 	return { changelog, truncatedChangelog};
-}
+};
 
 
 const changelog = async cb => {
@@ -140,18 +140,18 @@ const changelog = async cb => {
 		await del(changelogDir);
 		fs.mkdirSync(changelogDir);
 	}
-	
+
 	const source = 'CHANGELOG.md';
 	const { changelog: originalChangelog, truncatedChangelog } = buildChangelog(source, changelogShowVersions);
 
 	const changelogs = {
 		default: truncatedChangelog,
-	}
-	
+	};
+
 	fs.writeFileSync('src/ts/generated/changelog/default.json', JSON.stringify(originalChangelog), 'utf8');
-	
+
 	const localisedChangelogs = fs.readdirSync(path.join('changelogs'));
-	
+
 	for (const file of localisedChangelogs) {
 		const lang = file.split('.')[0];
 		const { changelog, truncatedChangelog } = buildChangelog(path.join('changelogs', file), changelogShowVersions);
@@ -162,7 +162,7 @@ const changelog = async cb => {
 			if (original) {
 				if (targetVersion.version !== original.version) {
 					if (!warnOnce) {
-						console.error(`\n\nCHANGELOG VERSIONS DO NOT MATCH("${lang}" ${targetVersion.version} should be ${original.version})\n\n`)
+						console.error(`\n\nCHANGELOG VERSIONS DO NOT MATCH("${lang}" ${targetVersion.version} should be ${original.version})\n\n`);
 						warnOnce = true;
 					}
 				}
@@ -173,14 +173,14 @@ const changelog = async cb => {
 				// 		warnOnce = true;
 				// 	}
 				// }
-				changelog[i].date = originalChangelog[i].date
+				changelog[i].date = originalChangelog[i].date;
 			} else {
 				if (!warnOnce) {
-					console.error(`\n\nCHANGELOG "${lang}"" has more versions than original one\n\n`)
+					console.error(`\n\nCHANGELOG "${lang}"" has more versions than original one\n\n`);
 					warnOnce = true;
 				}
 			}
-		} 
+		}
 		changelogs[lang] = truncatedChangelog;
 
 		fs.writeFileSync(`src/ts/generated/changelog/${lang}.json`, JSON.stringify(changelog), 'utf8');
@@ -188,7 +188,7 @@ const changelog = async cb => {
 	const keys = Object.keys(changelogs).map(k => `'${k}'`);
 
 	const clientChangeLogBuilder = [
-		`/* tslint:disable */`,
+		`/* eslint-disable */`,
 		'',
 		'',
 		`export interface Changelog {`,
@@ -217,7 +217,7 @@ const icons = cb => {
 		name: m,
 		code: fs.existsSync(path.join(root1, `${m}.js`)) ? getIconCode(path.join(root1, `${m}.js`)) : getIconCode(path.join(root2, `${m}.js`)),
 	})).sort((a, b) => a.name.localeCompare(b.name));
-	const code = `/* tslint:disable */\n\n${icons.map(({ name, code }) => `export const ${name} = ${code};`).join('\n')}`;
+	const code = `/* eslint-disable */\n\n${icons.map(({ name, code }) => `export const ${name} = ${code};`).join('\n')}`;
 	fs.writeFile('src/ts/generated/fa-icons.ts', lintCode(code), 'utf8', cb);
 };
 
@@ -228,10 +228,10 @@ const seededRandomVars = cb => {
 		`export const DEFINED_RANDOM_SEED3 = ${_.random(100, 999)};`,
 		`export const DEFINED_RANDOM_SEED4 = ${_.random(100, 999)};`,
 		`export const DEFINED_RANDOM_SEED5 = ${_.random(100, 999)};`,
-	].join('\n')
+	].join('\n');
 
 	fs.writeFile('src/ts/generated/seededRandom.ts', lintCode(code), 'utf8', cb);
-}
+};
 
 const shaders = cb => {
 	function getShaderCode(filePath) {
@@ -240,7 +240,7 @@ const shaders = cb => {
 	}
 
 	const dir = path.join('src', 'ts', 'graphics', 'shaders');
-	const code = '/* tslint:disable */\n\n' + fs.readdirSync(dir)
+	const code = '/* eslint-disable */\n\n' + fs.readdirSync(dir)
 		.map(file => [_.camelCase(file.replace(/\.glsl$/, '')), path.join(dir, file)])
 		.map(([name, filePath]) => `export const ${name}Shader = \`${getShaderCode(filePath)}\`;`)
 		.join('\n\n');
@@ -262,7 +262,7 @@ const rollbar = cb => {
 const assetsRev = cb => {
 	const json = fs.readFileSync('build/rev-manifest.json', 'utf8');
 	const data = _.mapValues(JSON.parse(json), value => value.replace(/^\S+-([a-f0-9]{10})\.\S+$/, '$1'));
-	const code = `export const REV: { [key: string]: string; } = ${JSON.stringify(data, null, 4)};`;
+	const code = `export const REV: { [key: string]: string; } = ${JSON.stringify(data, null, 2)};`;
 	fs.writeFile('src/ts/generated/rev.ts', lintCode(code), 'utf8', cb);
 };
 
@@ -329,10 +329,10 @@ const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'),
 		'ffmpeg -y -i "<%= file.path %>" -acodec libmp3lame "<%= out(file.path, ".mp3") %>"',
 		'ffmpeg -y -i "<%= file.path %>" -acodec libvorbis "<%= out(file.path, ".webm") %>"',
 	], {
-			templateData: {
-				out: (file, ext) => path.join('assets', 'music', path.basename(file, '.wav') + ext),
-			}
-		}));
+		templateData: {
+			out: (file, ext) => path.join('assets', 'music', path.basename(file, '.wav') + ext),
+		}
+	}));
 
 const serverDev = cb => {
 	if (!argv.noserver) {
@@ -456,5 +456,4 @@ module.exports = {
 	default: dev,
 	test: watchTests,
 	changelog,
-	t: gulp.series(npmScript('ts-tools')),
 };

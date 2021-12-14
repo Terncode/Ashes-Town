@@ -187,15 +187,15 @@ export class TradeModal implements OnInit, OnDestroy {
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
 			await this.game.socket.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
-				this.haveCache.clear();
-				this.canAdd.clear();
-				if (this.selected && !this.canTrade(this.selected)) {
-					this.selectFirstAvailableTrade();
-				}
-			} catch (error) {
-				DEVELOPMENT && console.error(error);
-				this.error = 'Trade failed';
+			this.haveCache.clear();
+			this.canAdd.clear();
+			if (this.selected && !this.canTrade(this.selected)) {
+				this.selectFirstAvailableTrade();
 			}
+		} catch (error) {
+			DEVELOPMENT && console.error(error);
+			this.error = 'Trade failed';
+		}
 	}
 	getInvButton(trade: DetailedTrade): ItemButtonAction {
 		const inv = getInventoryItemById(trade.id)!;

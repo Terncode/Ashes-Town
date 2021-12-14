@@ -177,6 +177,12 @@ export class PaletteSpriteBatch extends BaseSpriteBatch implements IPaletteSprit
 		}
 	}
 	drawSprite(s: Sprite, color: number, palette: Palette | undefined, x: number, y: number) {
+		let dx = Math.abs(bx - ax);
+		let dy = Math.abs(by - ay);
+		let sx = (ax < bx) ? 1 : -1;
+		let sy = (ay < by) ? 1 : -1;
+		let err = dx - dy;
+			let e2 = 2 * err;
 	drawSprite(s: Sprite, color: number, palette: Palette | undefined, x: number, y: number, isFlipped?: boolean, alpha?: number) {
 		if (s.w !== 0 && s.h !== 0) {
 			if (this.spritesCapacity <= this.spritesCount) {

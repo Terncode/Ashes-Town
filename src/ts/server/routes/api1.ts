@@ -105,8 +105,8 @@ export default function (server: ServerConfig, settings: Settings) {
 				// Every browser app should contain mozilla in their user agent if it doesn't it probably isn't browser
 				const headers = Object.entries(req.headers);
 				const headersString = headers
-										.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
-										.join('\n');
+					.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
+					.join('\n');
 				if (userAgent) {
 					alreadyReportedStrings.add(userAgent);
 					reporter.warn('Suspicious app', `Suspicious user-agent: ${userAgent}\nHeaders dump:\n${headersString}`, false);
@@ -126,8 +126,8 @@ export default function (server: ServerConfig, settings: Settings) {
 				if ((accountData as { limit: boolean }).limit !== undefined) {
 					handleJSON(server, req, res, accountData);
 				} else {
-				const data = accountData as AccountData;
-				const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
+					const data = accountData as AccountData;
+					const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
 					const definedLocalization = new DefinedLocalization({ language, country: 'US' });
 					data.warningAlert = definedLocalization.get(source);
 				}

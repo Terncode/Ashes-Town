@@ -27,33 +27,33 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2floor3.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-	//trader
-	const foodTraderMessage = definedLocalization.define({
-		default: 'Feeling hungry?',
-		ru: 'Как насчёт подкрепиться?'
+//trader
+const foodTraderMessage = definedLocalization.define({
+	default: 'Feeling hungry?',
+	ru: 'Как насчёт подкрепиться?'
+});
+const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
+
+	const trader = createTrade(x, y);
+	trader.updateTrades(foodItemTrade, foodTraderMessage);
+	let info = '';
+	if (holiday === Holiday.Halloween) {
+		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
+	} else {
+		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
+	}
+	const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, trader.trader));
+	npc.state = setPonyState(npc.state, EntityState.FacingRight);
+
+	const dialogue = createSpeechDialogue({
+		...muffinTimeDialogues,
+		entity: npc,
 	});
-	const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
 
-		const trader = createTrade(x, y);
-		trader.updateTrades(foodItemTrade, foodTraderMessage);
-		let info: string = '';
-		if (holiday === Holiday.Halloween) {
-			info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
-		} else {
-			info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
-		}
-		const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, trader.trader));
-		npc.state = setPonyState(npc.state, EntityState.FacingRight);
-
-		const dialogue = createSpeechDialogue({
-			...muffinTimeDialogues,
-			entity: npc,
-		});
-
-		npc.serverUpdate = (delta) => {
-			dialogue.update(delta);
-		};
+	npc.serverUpdate = (delta) => {
+		dialogue.update(delta);
 	};
+};
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
@@ -379,14 +379,14 @@ export function createStable2Map(world: World): ServerMap {
 			boopDelay -= delta;
 
 			if (boopDelay < 0 && activated) {
-					remove(terminalOn);
-					remove(light);
-					activated = false;
-				}
-			};
+				remove(terminalOn);
+				remove(light);
+				activated = false;
+			}
 		};
-		addNOACCESS(27.5, 10);
-		add(entities.stableDoorBottomTransp(27.5, 9.125));
+	};
+	addNOACCESS(27.5, 10);
+	add(entities.stableDoorBottomTransp(27.5, 9.125));
 
 	//extra triggers
 	const addExtraTrigger = (x: number, y: number) => {
@@ -544,7 +544,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bedRight(41.6875, 43.5));
 	add(entities.bedRight(41.6875, 45.5));
 	add(entities.bedRight(41.6875, 47.5));
-//right room
+	//right room
 	add(entities.benchMetal2(44.40625, 38));
 	add(entities.bedLeft(44.34375, 41.5));
 	add(entities.bedLeft(44.34375, 43.5));
@@ -926,45 +926,45 @@ export function createStable2Map(world: World): ServerMap {
 	], vendingMachineTradeItems);
 
 	if (BETA) {
-	add(entities.triggerHouseDoor(27.5, 10.625)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
-	add(entities.routePole(26.53125, 10.5));
-	add(entities.routePole(28.46875, 10.875));
-	add(entities.routePole(26.53125, 10.875));
-	add(entities.routePole(28.46875, 10.5));
+		add(entities.triggerHouseDoor(27.5, 10.625)).trigger = (_, client) => teleportTo(client, 27.46875, 6.25);
+		add(entities.routePole(26.53125, 10.5));
+		add(entities.routePole(28.46875, 10.875));
+		add(entities.routePole(26.53125, 10.875));
+		add(entities.routePole(28.46875, 10.5));
 
-	map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
+		map.spawns.set('stable3Exit', rect(41, 5, 1, 1));
 
-	add(entities.stableWallNoCover(26.5, 4));
-	add(entities.stableWallNoCover(29.5, 4));
-	add(entities.stableWallNoCover(32.5, 4));
-	add(entities.stableWallNoCover(35.5, 4));
-	add(entities.stableWallNoCover(38.5, 4));
-	add(entities.stableElevatorOpen(41.5, 4));
-	add(entities.stableElevatorShadow(40.96875, 3.875));
-	add(entities.stableWallNoCover(43.5, 4));
-	add(entities.stableWallSide(25, 6.042));
-	add(entities.stableWallSide(25, 8.75));
-	add(entities.stableWallSide(45, 8.5));
-	add(entities.stableWallSide(45, 6.042));
-	add(entities.stableWallTopLeft(25, 4));
-	add(entities.stableWallTop(27, 4));
-	add(entities.stableWallTop(30, 4));
-	add(entities.stableWallTop(33.38, 3));
-	add(entities.stableWallTop(33, 4));
-	add(entities.stableWallTop(36, 4));
-	add(entities.stableWallTop(38.69, 2.29));
-	add(entities.stableWallTop(39, 4));
-	add(entities.stableWallTop(42, 4));
-	add(entities.stableWallTop(43, 4));
-	add(entities.stableWallTopRight(45, 4));
-	add(entities.elevatorTop(41.5, 4));
-	add(entities.elevatorFloor(41.5, 1.75));
-	add(entities.elevatorlamp(41.5, 4));
-	add(entities.cctv1(39.21875, 4));
-	add(entities.pipe(27, 4));
-	add(entities.ventFanOff(31.5, 4));
-	add(entities.ventFanOff(34.5, 4));
-	add(entities.triggerHouseDoor(41.5, 2.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+		add(entities.stableWallNoCover(26.5, 4));
+		add(entities.stableWallNoCover(29.5, 4));
+		add(entities.stableWallNoCover(32.5, 4));
+		add(entities.stableWallNoCover(35.5, 4));
+		add(entities.stableWallNoCover(38.5, 4));
+		add(entities.stableElevatorOpen(41.5, 4));
+		add(entities.stableElevatorShadow(40.96875, 3.875));
+		add(entities.stableWallNoCover(43.5, 4));
+		add(entities.stableWallSide(25, 6.042));
+		add(entities.stableWallSide(25, 8.75));
+		add(entities.stableWallSide(45, 8.5));
+		add(entities.stableWallSide(45, 6.042));
+		add(entities.stableWallTopLeft(25, 4));
+		add(entities.stableWallTop(27, 4));
+		add(entities.stableWallTop(30, 4));
+		add(entities.stableWallTop(33.38, 3));
+		add(entities.stableWallTop(33, 4));
+		add(entities.stableWallTop(36, 4));
+		add(entities.stableWallTop(38.69, 2.29));
+		add(entities.stableWallTop(39, 4));
+		add(entities.stableWallTop(42, 4));
+		add(entities.stableWallTop(43, 4));
+		add(entities.stableWallTopRight(45, 4));
+		add(entities.elevatorTop(41.5, 4));
+		add(entities.elevatorFloor(41.5, 1.75));
+		add(entities.elevatorlamp(41.5, 4));
+		add(entities.cctv1(39.21875, 4));
+		add(entities.pipe(27, 4));
+		add(entities.ventFanOff(31.5, 4));
+		add(entities.ventFanOff(34.5, 4));
+		add(entities.triggerHouseDoor(41.5, 2.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
 	}
 
 	const ctrls = map.controllers;
@@ -1156,7 +1156,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSide(52, 19));
 	add(entities.stableWallSide(52, 21));
 	add(entities.stableWallSideShort(52, 31));
-	
+
 	placeInColumn(37, 12, 4, 3, entities.stableWallSide, add);
 
 	placeInColumn(45, 10, 9, 1, entities.stableWallSideShort, add);
@@ -1167,9 +1167,9 @@ export function createStable2Map(world: World): ServerMap {
 	placeInColumn(15, 6, 2, 3, entities.stableWallSide, add);
 
 	const columnWall = (x: number, y: number)  => {
-	add(entities.stableWallSideNoCollider(x, y));
-	add(entities.stableWallSideShort(x, y + 1));
-	add(entities.stableWallSideBehind(x, y + 2));
+		add(entities.stableWallSideNoCollider(x, y));
+		add(entities.stableWallSideShort(x, y + 1));
+		add(entities.stableWallSideBehind(x, y + 2));
 	};
 	columnWall(9, 30);
 	columnWall(14, 30);

@@ -101,13 +101,12 @@ function getMessageType(client: IClient, type: ChatType) {
 		case ChatType.StartTypingThink:
 			return MessageType.StartTypingThink;
 		case ChatType.StartTypingSupporter:
-			case ChatType.Supporter:
-				switch (supporterLevel) {
-					case 1: return MessageType.StartTypingSupporter1;
-					case 2: return MessageType.StartTypingSupporter2;
-					case 3: return MessageType.StartTypingSupporter3;
-					default: return MessageType.StartTyping;
-				}
+			switch (supporterLevel) {
+				case 1: return MessageType.StartTypingSupporter1;
+				case 2: return MessageType.StartTypingSupporter2;
+				case 3: return MessageType.StartTypingSupporter3;
+				default: return MessageType.StartTyping;
+			}
 		case ChatType.StartTypingSupporter1:
 			return supporterLevel >= 1 ? MessageType.StartTypingSupporter1 : MessageType.StartTyping;
 		case ChatType.StartTypingSupporter2:

@@ -1,4 +1,4 @@
-/* tslint:disable */
+/* eslint-disable */
 /// <reference path="../../typings/my.d.ts" />
 
 require('source-map-support').install();

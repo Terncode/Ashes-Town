@@ -331,7 +331,7 @@ export class TrackPlayer {
 		}
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
-			;
+				;
 		}
 		this.playing = true;
 	}
@@ -343,7 +343,7 @@ export class TrackPlayer {
 		}
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
-			;
+				;
 		}
 	}
 	private prepareNext() {

@@ -45,7 +45,7 @@ export class ModBox implements OnDestroy {
 		private game: PonyTownGame,
 		private storage: StorageService,
 		private modalService: BsModalService
-		) { }
+	) { }
 
 	@HostListener('window:keydown', ['$event'])
 	keydown(event: KeyboardEvent) {
@@ -172,7 +172,7 @@ export class ModBox implements OnDestroy {
 		this.actionReason.delete(act.name);
 		this.game.select(undefined);
 	}
-	modAction(type: ModAction, param: number = 0, reason: string = '') {
+	modAction(type: ModAction, param = 0, reason = '') {
 		const maxI32 = 2147483647;
 		let param2 = 0;
 		if (param > maxI32) {

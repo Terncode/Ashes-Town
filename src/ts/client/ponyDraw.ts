@@ -440,7 +440,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		if (noMane) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
-//edit
+		//edit
 		if (noEars) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
@@ -778,120 +778,120 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 47:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 23:
 			case 24:
 			case 62:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 21:
 			case 22:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 25:
 				extraX = 0;
 				extraY = 2;
-			break;
+				break;
 			case 41:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 26:
 			case 27:
 				extraX = 0;
 				extraY = 8;
-			break;
+				break;
 			case 28:
 			case 29:
 				extraX = 0;
 				extraY = 8;
 				inFront = false;
-			break;
+				break;
 			case 30:
 			case 32:
 				extraX = -1;
 				extraY = 5;
-			break;
+				break;
 			case 31:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 33:
 				extraX = -1;
 				extraY = 6;
-			break;
+				break;
 			case 34:
 			case 42:
 			case 43:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 35:
-		//	case 61:
+				//	case 61:
 				extraX = 0;
 				extraY = 5;
 				inFront = false;
-			break;
+				break;
 			case 36:
 			case 37:
 			case 38:
 			case 39:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 40:
 				extraX = 0;
 				extraY = 8;
-			break;
+				break;
 			case 44:
 				extraX = -2;
 				extraY = 4;
-			break;
+				break;
 			case 45:
 				extraX = -1;
 				extraY = 3;
-			break;
+				break;
 			case 46:
 				extraX = -1;
 				extraY = 5;
-			break;
+				break;
 			case 48:
 			case 49:
 			case 50:
 				extraY = 4;
 				extraX = 0;
-			break;
+				break;
 			case 51:
 			case 52:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 53:
 			case 54:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 58:
 				extraX = 0;
 				extraY = 5;
-			break;
+				break;
 			case 55:
 			case 56:
 				extraX = -1;
 				extraY = 7;
-			break;
+				break;
 			case 57:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 59:
 			case 60:
 			case 61:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 		}
 	}
 	const behindToyTypes = [41, 42, 43];
@@ -925,7 +925,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		extraX = -3;
 		extraY = 3;
 	}
-	
+
 	if (info.mane?.type === 24 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraX = 0;
 		extraY = 1;
@@ -1163,7 +1163,6 @@ export function drawHead(
 	}
 
 
-
 	const toy = att(toys, options.toy);
 	if (toy !== undefined && shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
@@ -1204,7 +1203,7 @@ export function drawHead(
 
 function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity | undefined,
 	expression: Expression | undefined, headFrame: HeadAnimationFrame, animationProperties: HeadAnimationProperties, x: number, y: number) {
-		if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
+	if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
 		const muzzle = getMouthFrame(!(!holding || (holding && holding.type === nightvisionAdmin.type)), expression, headFrame.mouth, info.muzzle, animationProperties);
 		const noses = at(sprites.noses, muzzle);
 		const nose = att(noses, info.nose && info.nose.type)![0];
@@ -1403,15 +1402,15 @@ export function drawToy(batch: PaletteSpriteBatch, toyIndex: number, bufferSize:
 						case 36:
 						case 37:
 							offset.x = 7;
-						break;
+							break;
 						case 38:
 							offset.x = 7;
 							offset.y = 1;
-						break;
-							case 39:
+							break;
+						case 39:
 							offset.x = 2;
 							offset.y = 5;
-						break;
+							break;
 
 					}
 

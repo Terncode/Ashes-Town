@@ -66,8 +66,8 @@ function updateTradesCopperCaps() {
 	const trades = traderCooperCapsRef.trader.trades;
 	const generated: TradeDescription[] = [];
 	const availableTrades: TradeDescription[] = miscItems
-																									.filter(e => !trades.find(t => t.id === e.id))
-																									.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1) ;
+		.filter(e => !trades.find(t => t.id === e.id))
+		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1) ;
 	const maxTrades = 5;
 	const len = availableTrades.length > maxTrades ? maxTrades : availableTrades.length;
 	for (let i = 0; i < len; i++) {
@@ -140,7 +140,7 @@ function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
 		}
 
 		if (sleepUntil > now)
-		return;
+			return;
 	};
 }
 
@@ -159,8 +159,8 @@ function updateGunsTrades() {
 	const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
 	const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
 	const explosive = explosiveWeapons
-														.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
-														.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+		.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
+		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
 	melee.length = 2;
 	ranged.length = 4;
 	explosive.length = 2;
@@ -213,7 +213,7 @@ export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => Ser
 		}
 
 		if (sleepUntil > now)
-		return;
+			return;
 
 		let { x, y } = waypoints[waypoint];
 
@@ -995,7 +995,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	if (isHalloween) {
-// caveeyes
+		// caveeyes
 		spawnDeathGrip({
 			points: [
 				point(100, 47),
@@ -1189,15 +1189,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.skeleton2(59.71875, 159));
 		add(entities.skeleton2(150.25, 98.75));
 	}
-		//add(entities.deadPony(126.75, 85.92));
-		//add(entities.deadPony(100.94, 44.96));
+	//add(entities.deadPony(126.75, 85.92));
+	//add(entities.deadPony(100.94, 44.96));
 
-		add(entities.skeleton2(135.47, 27.33));
+	add(entities.skeleton2(135.47, 27.33));
 
-		add(entities.cruxi1(113.375, 40));
-		add(entities.cruxi1(54.78125, 133.25));
-		add(entities.cruxi2(93.625, 95.5));
-		add(entities.deadPony(103.3, 150));
+	add(entities.cruxi1(113.375, 40));
+	add(entities.cruxi1(54.78125, 133.25));
+	add(entities.cruxi2(93.625, 95.5));
+	add(entities.deadPony(103.3, 150));
 
 	if (isEaster) {
 		const giveBasket = createCoolDownGive(entities.basket.type);
@@ -1456,7 +1456,7 @@ export function createMainMap(world: World): ServerMap {
 		for (let i = 0; i < h; i++) {
 			add(entities.cliffVer1(x, y + i));
 			lockTiles(map, x - 1, y - 1, 1, 3 + i);
-			}
+		}
 	}
 	function cliffVerRight(x: number, y: number, h: number) {
 		for (let i = 0; i < h; i++) {
@@ -2178,7 +2178,7 @@ export function createMainMap(world: World): ServerMap {
 	pierBridge(12.40625, 76.175, false, true, add);
 	add(entities.triggerBoat(13.9375, 83.67)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
-	`Hop on the boat to travel to an island, that is unique to your party`));
+		`Hop on the boat to travel to an island, that is unique to your party`));
 
 	add(entities.crate1A(10.188, 73.292));
 	add(entities.crate1B(9.094, 74.125));
@@ -3544,13 +3544,13 @@ export function createMainMap(world: World): ServerMap {
 	//	add(entities.pumpkin(80.56, 134));
 	//	add(entities.pumpkin(84.56, 132));
 	//	add(entities.pumpkin(84.19, 133.83));
-//		add(entities.pumpkin(84.75, 135.83));
-//		add(entities.pumpkin(87.13, 132));
-//		add(entities.pumpkin(86.56, 134));
-//		add(entities.pumpkin(87.70, 134));
-//		add(entities.pumpkin(88.31, 135.67));
-//
-//	}
+	//		add(entities.pumpkin(84.75, 135.83));
+	//		add(entities.pumpkin(87.13, 132));
+	//		add(entities.pumpkin(86.56, 134));
+	//		add(entities.pumpkin(87.70, 134));
+	//		add(entities.pumpkin(88.31, 135.67));
+	//
+	//	}
 
 	add(entities.treeStump1(92.56, 131.42));
 
@@ -3913,14 +3913,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hotdogStand2(99.4375, 95.25));
 
 	const lamppostLeft = (x: number, y: number) => {
-	add(entities.lamppostPole(x, y));
-	add(entities.lamppostLeft(x - 1.34375, y));
-	add(entities.lamppostLeftShadow(x - 1.34375, y));
+		add(entities.lamppostPole(x, y));
+		add(entities.lamppostLeft(x - 1.34375, y));
+		add(entities.lamppostLeftShadow(x - 1.34375, y));
 	};
 	const lamppostRight = (x: number, y: number) => {
-	add(entities.lamppostPole(x, y));
-	add(entities.lamppostRight(x - 0.25, y));
-	add(entities.lamppostRightShadow(x + 0.375, y));
+		add(entities.lamppostPole(x, y));
+		add(entities.lamppostRight(x - 0.25, y));
+		add(entities.lamppostRightShadow(x + 0.375, y));
 	};
 	lamppostLeft(105.75, 117.75);
 	lamppostLeft(105.75, 123);
@@ -3975,20 +3975,20 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider2x2nofly(95.5, 120.25));
 
 
-//	add(entities.stoneWallPole1gray(94, 119));
-//	add(entities.stoneWallBeamH1gray(95, 119));
-//	add(entities.stoneWallBeamH1gray2(96.5625, 119));
-//	add(entities.stoneWallBeamH1gray(98, 119));
-//	add(entities.stoneWallPole1gray(99, 119));
-//	add(entities.stoneWallPole1gray(94, 122));
-//	add(entities.stoneWallBeamH1gray(95, 122));
-//	add(entities.stoneWallBeamH1gray2(96.5625, 122));
-//	add(entities.stoneWallBeamH1gray(98, 122));
-//	add(entities.stoneWallPole1gray(99, 122));
-//	add(entities.stoneWallBeamV1gray(94, 119));
-//	add(entities.stoneWallBeamV1gray(99, 119));
-//	add(entities.stoneWallBeamV1gray(94, 120.5));
-//	add(entities.stoneWallBeamV1gray(99, 120.5));
+	//	add(entities.stoneWallPole1gray(94, 119));
+	//	add(entities.stoneWallBeamH1gray(95, 119));
+	//	add(entities.stoneWallBeamH1gray2(96.5625, 119));
+	//	add(entities.stoneWallBeamH1gray(98, 119));
+	//	add(entities.stoneWallPole1gray(99, 119));
+	//	add(entities.stoneWallPole1gray(94, 122));
+	//	add(entities.stoneWallBeamH1gray(95, 122));
+	//	add(entities.stoneWallBeamH1gray2(96.5625, 122));
+	//	add(entities.stoneWallBeamH1gray(98, 122));
+	//	add(entities.stoneWallPole1gray(99, 122));
+	//	add(entities.stoneWallBeamV1gray(94, 119));
+	//	add(entities.stoneWallBeamV1gray(99, 119));
+	//	add(entities.stoneWallBeamV1gray(94, 120.5));
+	//	add(entities.stoneWallBeamV1gray(99, 120.5));
 
 	addEntities(entities.pine(89.90625, 126.084, 0));
 	addEntities(entities.tree5(97.125, 126.542, 0));
@@ -4351,7 +4351,7 @@ export function createMainMap(world: World): ServerMap {
 	]));
 
 	//goes on the left side of the map, above the rad wastes
-		addEntities(createRadroach([
+	addEntities(createRadroach([
 		point(9.09, 102.54),
 		point(6.84, 104),
 		point(8.75, 105),
@@ -4519,7 +4519,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bedroll(35.9375, 94.875));
 	addWoodenFence(131, 140, 6, true);
 
-//rivertown
+	//rivertown
 
 	house3(86.90625, 142.917, 3, false, false, true, add);
 	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
@@ -4542,7 +4542,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover3Tall(98.469, 140.5));
 	add(entities.crate1B(98.063, 141.042));
 
-//houses
+	//houses
 	add(entities.mmRoofLeft(138, 15.5));
 	add(entities.mmRoofLeft(147, 15.5));
 	add(entities.mmRoofLeft(144, 33));
@@ -4688,7 +4688,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmInbox2(133.3125, 16.0417));
 
 	add(createSignWithText(130.46875, 15.167, 'Party House',
-	`A party house that is unique to your party`));
+		`A party house that is unique to your party`));
 
 	add(entities.trashbottlebroken1(95.563, 59.125));
 	add(entities.trashbottlebroken2(70.59375, 38.25));
@@ -5283,12 +5283,12 @@ export function createMainMap(world: World): ServerMap {
 	map.updateMap = updateMainMapSeason;
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 6, () => true, true));
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.bat, 2, 15, () => isNightTime(world.time)));
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
+	ctrls.push(new ctrl.FlyingCritterController(
+		world, map, entities.bat, 2, 15, () => isNightTime(world.time)));
+	ctrls.push(new ctrl.FlyingCritterController(
+		world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
+	ctrls.push(new ctrl.FlyingCritterController(
+		world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
 
 
 	if (BETA) {

@@ -104,7 +104,7 @@ function formatChatLine(l: string): HTMLElement {
 	// 00:00:01 [merged][dev][Autumn Leafs][ignored] hello world
 	// 00:00:01 [merged][dev][main][Autumn Leafs][ignored] hello world
 
-	/* tslint:disable:max-line-length */
+	/* eslint-disable:max-line-length */
 	const regex = /^([0-9:]+) (\[(?:merged|\d+|\d+:merged|[a-z0-9]{24})\])?\[([a-z0-9_-]+)\](?:\[([a-z0-9_-]+)\])?((?:\[.*?\])?)(?:\[(muted|ignored|ignorepub)\])?\t(.*)$/;
 	const m = regex.exec(l);
 

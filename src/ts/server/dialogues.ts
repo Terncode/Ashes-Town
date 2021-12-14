@@ -125,16 +125,16 @@ export const overmareDialogueFullHalloween: DialogueDesc = {
 };
 
 export const sihayhamoDialogues: DialogueDesc = {
-		dialogs: [
-			//{ message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
-			{ message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
-			{ message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
-			{ message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
-			{ message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
-			{ message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
-		],
-		minTime: 30,
-		maxTime: 60,
+	dialogs: [
+		//{ message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
+		{ message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
+		{ message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
+		{ message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
+		{ message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
+		{ message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
+	],
+	minTime: 30,
+	maxTime: 60,
 };
 
 
@@ -286,7 +286,8 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 
 	if (options.boop) {
 		options.entity.boop = boopFunction;
-	} else if (options.onBoop && options.boop) {
+	}
+	if (options.onBoop && options.boop) {
 		DEVELOPMENT && console.warn('option.onBoop is never going to be called because options.boop does not contain dialogs');
 	}
 

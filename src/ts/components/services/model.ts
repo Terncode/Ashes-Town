@@ -322,12 +322,12 @@ export class Model {
 		return !!this.account && !this.account.birthdate;
 	}
 	get age() {
-		if (!!this.account) {
+		if (this.account) {
 			if (this.account.birthyear) {
 				const year = new Date().getFullYear();
 				return year - this.account.birthyear;
 			}
-			if (!!this.account.birthdate) {
+			if (this.account.birthdate) {
 				const { day, month, year } = parseISODate(this.account.birthdate);
 				const date = createValidBirthDate(day, month, year);
 				if (!date) return undefined;
@@ -542,7 +542,7 @@ export class Model {
 
 		this.pending = true;
 
-		const alert = !!this.accountAlert ? 'y' : '';
+		const alert = this.accountAlert ? 'y' : '';
 
 		return this.post<JoinResponse>('/api/game/join', { version, ponyId, serverId, alert, url: location.href })
 			.finally(() => this.pending = false);

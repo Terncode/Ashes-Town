@@ -26,9 +26,9 @@ export function createBoatRentalsMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-const topWall = 4;
+	const topWall = 4;
 
-const wallController = new WallController(world, map);
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 4;
 

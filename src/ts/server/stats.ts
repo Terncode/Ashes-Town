@@ -113,7 +113,7 @@ export class StatsTracker {
 			lastHourSize: new ByteSize(),
 		});
 
-		if (!!binary) {
+		if (binary) {
 			entry.countBin++;
 		} else {
 			entry.countStr++;

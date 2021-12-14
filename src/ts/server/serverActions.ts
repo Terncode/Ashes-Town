@@ -857,8 +857,8 @@ export class ServerActions implements IServerActions, SocketServer {
 		} else {
 			const timeout = expiresIn === -1 ? Date.now() + 3155760000000 : expiresIn > 0 ? Date.now() + expiresIn : expiresIn;
 			this.client.reporter.mod.auditLog('Set alert',
-			`message: ${message}\nexpires: ${moment.duration(timeout - Date.now()).humanize()}`,
-			client.account, client.characterId, getOriginFromClient(client));
+				`message: ${message}\nexpires: ${moment.duration(timeout - Date.now()).humanize()}`,
+				client.account, client.characterId, getOriginFromClient(client));
 			await this.accountService.update(client.accountId, { alert: {
 				message,
 				expires: fromNow(expiresIn === -1 ? hundredYears : expiresIn),

@@ -56,11 +56,11 @@ export class WeatherController implements Controller {
 	private readonly MAX_TIME_SPAWN = 5400; // 2 hours
 	private readonly defaultWeatherDescription = {
 		weather: Weather.None,
-			probability: 100,
-			times: {
-				maxTime: 60,
-				minTime: 120,
-			}
+		probability: 100,
+		times: {
+			maxTime: 60,
+			minTime: 120,
+		}
 	};
 	private nextWeatherChange = 0;
 	private currentTime = 0;
@@ -212,7 +212,7 @@ export class WeatherController implements Controller {
 			case Holiday.StPatricks:
 				return 'stpatricks';
 			case Holiday.None:
-					return 'none';
+				return 'none';
 		}
 	}
 }

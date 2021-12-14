@@ -111,8 +111,8 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.wallhole1(1.75, 3.125));
 	add(entities.wallhole2(15.4375, 3.125));
 
-const topWall = 3;
-const wallController = new WallController(world, map);
+	const topWall = 3;
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 
@@ -125,28 +125,28 @@ const wallController = new WallController(world, map);
 			}
 			//bedroom kitchen doors
 			for (let x = 1; x < 16; x++) {
-			if (x !== 1 &&  x !== 2 &&  x !== 3 &&  x !== 4 &&  x !== 5 &&  x !== 7 &&  x !== 8 && x !== 13) {
-				wallController.toggleWall(x, 7, true, WallType.Interior);
+				if (x !== 1 &&  x !== 2 &&  x !== 3 &&  x !== 4 &&  x !== 5 &&  x !== 7 &&  x !== 8 && x !== 13) {
+					wallController.toggleWall(x, 7, true, WallType.Interior);
+				}
 			}
-		}
 			//bedroom doors
 			if (x !== 7 &&  x !== 8 && x !== 13) {
 				wallController.toggleWall(x, 9, true, WallType.Interior);
 			}
 		}
-			//toilet wall
+		//toilet wall
 		for (let y = topWall; y < 7; y++) {
 			wallController.toggleWall(12, y, false, WallType.Interior);
 		}
 		//bedroom wall
 		for (let y = 9; y < 14; y++) {
-				wallController.toggleWall(10, y, false, WallType.Interior);
+			wallController.toggleWall(10, y, false, WallType.Interior);
 		}
-			//living room wall
-			for (let y = topWall; y < 9; y++) {
-				if (y !== 5 && y !== 10 && y !== 11) {
-			wallController.toggleWall(6, y, false, WallType.Interior);
-				}
+		//living room wall
+		for (let y = topWall; y < 9; y++) {
+			if (y !== 5 && y !== 10 && y !== 11) {
+				wallController.toggleWall(6, y, false, WallType.Interior);
+			}
 		}
 		//entrance room
 		for (let y = 9; y < 14; y++) {
@@ -170,33 +170,33 @@ const wallController = new WallController(world, map);
 		addSpawnPointIndicators(world, map);
 	}
 
-		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-		const addSpookyWindow = (x: number, y: number) => {
-			const spook = add(entities.halloweenWindow2(x, y));
+	const addSpookyWindow = (x: number, y: number) => {
+		const spook = add(entities.halloweenWindow2(x, y));
 
-			let timer = 5;
-			let removetimer = -1;
+		let timer = 5;
+		let removetimer = -1;
 
-			spook.serverUpdate = delta => {
-				timer -= delta;
-				removetimer -= delta;
+		spook.serverUpdate = delta => {
+			timer -= delta;
+			removetimer -= delta;
 
-				if (timer < 0) {
-					add(spook);
-					removetimer = 1;
-					timer = 999;
-				}
+			if (timer < 0) {
+				add(spook);
+				removetimer = 1;
+				timer = 999;
+			}
 
-				if (removetimer < 0) {
-					remove(spook);
-					removetimer = 999;
-					timer = random(1200, 1500, true);
-				}
-			};
-
+			if (removetimer < 0) {
+				remove(spook);
+				removetimer = 999;
+				timer = random(1200, 1500, true);
+			}
 		};
-		addSpookyWindow(10.3125, 3.125);
+
+	};
+	addSpookyWindow(10.3125, 3.125);
 
 	updateMisc2MapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateMisc2MapSeason;

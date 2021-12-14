@@ -16,7 +16,7 @@ export function createStable3Map(world: World): ServerMap {
 	const map = createServerMap('stable3', MapType.Stable, 8, 7, TileType.None, MapUsage.Public);
 
 	//function addEntities(entities: ServerEntity[]) {
-		//return entities.map(add);
+	//return entities.map(add);
 	//}
 
 	map.spawnArea = rect(map.height / 2, map.width / 2, 2, 2);
@@ -26,7 +26,7 @@ export function createStable3Map(world: World): ServerMap {
 	map.spawns.set('stableFloor3', rect(18, 8, 3, 2));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	
+
 
 	//signs
 	add(createSignWithText(10, 30, 'School', `School`, entities.sewerSign));
@@ -115,7 +115,6 @@ export function createStable3Map(world: World): ServerMap {
 	placeInRow(36.5, 48, 5, 3, entities.stableWallHalf, add);
 	placeInRow(53.5, 39, 2, 3, entities.stableWallHalf, add);
 	add(entities.stableWallHalf(57.5, 39));
-	
 
 
 	//walltops
@@ -136,7 +135,7 @@ export function createStable3Map(world: World): ServerMap {
 	placeInColumn(22, 9, 7, 3, entities.stableWallSide, add);
 	add(entities.stableWallSide(29, 40));
 	add(entities.stableWallSideShort(29, 41));
-	
+
 
 	placeInColumn(34, 44, 3, 3, entities.stableWallSide, add);
 	placeInColumn(51, 44, 3, 3, entities.stableWallSide, add);
@@ -257,7 +256,7 @@ export function createStable3Map(world: World): ServerMap {
 	const q = 1.25;
 	const w = 2.75;
 
-    add(entities.table3metal(5, 27));
+	add(entities.table3metal(5, 27));
 	add(entities.testSit(5, 27.75));
 	add(entities.table3metal(5 + q, 27));
 	add(entities.testSit(5 + q, 27.75));

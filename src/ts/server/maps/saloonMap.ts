@@ -47,7 +47,7 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 	npc.serverUpdate = (delta, now) => {
 		dialogue.update(delta);
 		if (sleepUntil > now)
-		return;
+			return;
 
 		let { x, y } = waypoints[waypoint];
 
@@ -296,7 +296,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-//	add(entities.terminalOn (29.5, 43.09));
+	//	add(entities.terminalOn (29.5, 43.09));
 	add(entities.poolcue (25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
 	add(entities.poolcueheld (16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type);
 
@@ -341,7 +341,7 @@ export function createSaloonMap(world: World): ServerMap {
 			wallController.toggleWall(4, y,  false, WallType.Saloon); //left
 			wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
 		}
-	//sklad
+		//sklad
 		for (let y = topWall; y < 6; y++) {
 			wallController.toggleWall(10, y,  false, WallType.Saloon);
 		}

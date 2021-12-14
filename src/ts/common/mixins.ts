@@ -405,12 +405,12 @@ export function mixAnimation(
 			batch.translate(-dx, -dy);
 			if (hasFlag(options.variant, Variant.Static) && staticVariant && staticVariant.color) {
 				staticVariant.shadow && batch.drawSprite(staticVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
-					batch.drawSprite(staticVariant.color, WHITE, staticVariantPalette, 0, 0);
-				} else if (hasFlag(options.variant, Variant.StaticIce) && staticIceVariant && staticIceVariant.color &&
+				batch.drawSprite(staticVariant.color, WHITE, staticVariantPalette, 0, 0);
+			} else if (hasFlag(options.variant, Variant.StaticIce) && staticIceVariant && staticIceVariant.color &&
 					staticIceVariant.palettes
-				) {
-					staticIceVariant.shadow && batch.drawSprite(staticIceVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
-					batch.drawSprite(staticIceVariant.color, WHITE, staticIceVariantPalette, 0, 0);
+			) {
+				staticIceVariant.shadow && batch.drawSprite(staticIceVariant.shadow, options.shadowColor, defaultPalette, 0, 0);
+				batch.drawSprite(staticIceVariant.color, WHITE, staticIceVariantPalette, 0, 0);
 			} else {
 				const frame = getFrame(options);
 				const frameSprite = anim.frames[frame];

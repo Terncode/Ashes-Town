@@ -694,7 +694,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.cage1(85.8125, 48.584));
 
 	//void
-		//false = V, true = H
+	//false = V, true = H
 	const hvoid = createHoverVoid(world, map);
 	hvoid(53, 56.75, 4, false);
 	hvoid(54, 56.75, 6, true);
@@ -1221,7 +1221,7 @@ export function createSewersMap(world: World): ServerMap {
 	//hvoid(67, 27.75, 3, false);
 	placeInColumn(66.8125, 29, 12, 1, entities.sewersSide, add);
 	hvoid(67, 27.75, 13, false);
-/*
+	/*s
 	placeInColumn(66.8125, 29, 10, 1, entities.sewersSideNoCol, world, map);
 
 	hvoid(67, 37.75, 20, true);

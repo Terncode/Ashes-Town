@@ -66,7 +66,7 @@ export function createJailMap(world: World): ServerMap {
 		}
 
 		for (let y = 13; y < 20; y++) {
-				wallController.toggleWall(21, y, false, WallType.Interior);
+			wallController.toggleWall(21, y, false, WallType.Interior);
 		}
 
 		for (let y = 13; y < 20; y++) {

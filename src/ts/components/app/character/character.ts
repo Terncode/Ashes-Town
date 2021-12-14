@@ -550,7 +550,7 @@ export class Character implements OnInit, OnDestroy {
 	}
 	get showHideSupporter() {
 		if (!this.account)
-		return false;
+			return false;
 		const sup = this.account.supporter?.actualLevel ?? -1;
 		return sup >= 1;
 	}

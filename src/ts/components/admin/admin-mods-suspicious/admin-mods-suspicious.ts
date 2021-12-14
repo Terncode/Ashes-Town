@@ -29,9 +29,6 @@ export class AdminModsSuspicious extends BaseEventTable  {
 			} else if (search.toLowerCase().startsWith('pony:')) {
 				search = search.slice(5);
 				return items.filter(i => i.pony && i.pony.toString() === search);
-			} else if (search.toLowerCase().startsWith('pony:')) {
-				search = search.slice(5);
-				return items.filter(i => i.pony && i.pony.toString() === search);
 			} else if (search.toLowerCase().startsWith('created:')) {
 				search = search.slice(8).trim();
 				return items.filter(i => i.createdAt && i.createdAt.toLocaleDateString() === search);

@@ -186,12 +186,12 @@ export function pickUpEntity(client: IClient, entity: number) {
 	if (hold) {
 		const invItemEntity = inv.holdableMap.get(entity);
 		if (invItemEntity) {
-				const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
+			const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
 			if (!added) {
 				saySystem(client, 'Full Inventory and mouth');
 				return false;
 			}
-		// 	holdItem(client.pony, entity);
+			// 	holdItem(client.pony, entity);
 			client.inventory.save(inventory);
 			client.inventory.sync();
 			return true;
@@ -869,7 +869,7 @@ export function createNpc(x: number, y: number, name: string, info: string, add:
 		entitiesToAdd.push(entities.npcCollider(x, y));
 	}
 	for (const e of entitiesToAdd) {
-			add(e);
+		add(e);
 	}
 	return entity as NPC;
 }

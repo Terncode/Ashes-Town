@@ -29,7 +29,7 @@ export class EntityBox implements AfterViewInit {
 			if (!this.resize || this.resize === 1) {
 				this.draw();
 			} else {
-				this.drawUpscaled()
+				this.drawUpscaled();
 			}
 		}
 	}
@@ -47,7 +47,7 @@ export class EntityBox implements AfterViewInit {
 		const bounds = entity.bounds || rect(0, 0, 0, 0);
 		const center = centerPoint(bounds);
 		const buffer = drawCanvas(this.size, this.size, sprites.paletteSpriteSheet, undefined, batch => {
-		if (entity.draw) {
+			if (entity.draw) {
 				entity.x += toWorldX(canvas!.width / 2 - 2 - center.x);
 				entity.y += toWorldY(canvas!.height / 2 - center.y);
 				entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
