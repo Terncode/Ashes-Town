@@ -27,7 +27,7 @@ module.exports = {
 		quotes: [
 			'warn',
 			'single',
-			{ allowTemplateLiterals: true }
+			{ allowTemplateLiterals: true, avoidEscape: true  },
 		],
 		'linebreak-style': [
 			'warn',
