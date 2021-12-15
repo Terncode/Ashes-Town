@@ -4433,21 +4433,6 @@ export const edibles = [
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },
 ];
 
-export const alcohol = [
-	{ type: bowlwhiskey1.type, text: 'Whiskey', textMobile: 'Whiskey' },
-	{ type: bowlbottle1.type, text: 'Bottle (green)', textMobile: 'Bottle (green)' },
-	{ type: bowlbottle2.type, text: 'Bottle (brown)', textMobile: 'Bottle (brown)' },
-	{ type: bowlvodka1.type, text: 'Vodka', textMobile: 'Vodka' },
-	{ type: bowlevergrain1.type, text: '"Evergrain"', textMobile: '"Evergrain"' },
-	{ type: bowlwater1.type, text: 'Purified water', textMobile: '"Purified water' },
-	{ type: bowlpink1.type, text: '"Sugar Bomb"', textMobile: '"Sugar bomb"' },
-	{ type: bowldrapis1.type, text: '"Drapis"', textMobile: '"Drapis"' },
-	{ type: bowlsparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
-	{ type: bowllemonade1.type, text: 'Lemonade', textMobile: 'Lemonade' },
-	{ type: bowllemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
-	{ type: bowlmug1.type, text: 'Mug', textMobile: 'Mug' },
-];
-
 //mainmap
 //houses
 export const mmWallLeft = doodad(n('mmWallLeft'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-21, -115, 24, 117, 0, true));

@@ -43,7 +43,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
-import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
 
 const notFeelingGood = DefinedLocalization.define({
@@ -521,7 +521,6 @@ function filterTradeItems(type: number, name: string ) {
 //const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
 //const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
-const alcoholTypes = entities.alcohol.map(f => f.type).filter(e => filterTradeItems(e, 'alcoholTypes'));
 const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
 const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
 //const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
@@ -542,7 +541,7 @@ function createFreeItemGive() {
 				if (clientHolding) {
 					const createInventoryItem = holdableMap.get(clientHolding);
 					if (createInventoryItem) {
-						saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+						saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 						return;
 					}
 				}
@@ -577,7 +576,7 @@ function createFreeItemGiveRotating() {
 			if (!hold) {
 				const createInventoryItem = holdableMap.get(clientHolding);
 				if (createInventoryItem) {
-					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 					return;
 				}
 			}
@@ -596,7 +595,6 @@ function createFreeItemGiveRotating() {
 const giveSpoiledPizza = createFreeItemGive();
 const giveCookie1 = createFreeItemGiveRotating();
 const giveCookie2 = createFreeItemGiveRotating();
-//const giveAlcohol = createFreeItemGiveRotating();
 const giveMedkit1 = createFreeItemGive();
 const giveMedkit2 = createFreeItemGive();
 
@@ -624,7 +622,13 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 			const hold = client.pony.options && client.pony.options.hold;
 			switch (target.interactAction) {
 				case InteractAction.Toolbox: {
+					const hold = client.pony.options && client.pony.options.hold || 0;
+					const invItem = holdableMap.get(hold);
+					if (invItem) {
+					return saySystem(client, client.localization.get(lYouHaveToDropItemBefAction));
+					} else {
 					switchTool(client, false);
+					}
 					break;
 				}
 				case InteractAction.GiveSpoiledPizza: {
@@ -635,21 +639,6 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 							holdItem(pony, pizzaSpoiled);
 						}
 					});
-					break;
-				}
-				case InteractAction.GiveAlcohol: {
-					// Not needed because we don't have drinks item in inventory
-					// const isHoldingAlcohol = !!candies1TypesFiltered.find(e => e === hold);
-					// giveAlcohol(client, isHoldingAlcohol, () => {
-					// })
-
-					const hold = client.pony.options && client.pony.options.hold || 0;
-					const invItem = holdableMap.get(hold);
-					if (invItem)
-						return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
-
-					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {

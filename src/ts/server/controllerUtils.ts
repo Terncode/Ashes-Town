@@ -9,7 +9,7 @@ import { setEntityName, updateEntityState } from './entityUtils';
 import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
-import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
 
 export function validateItem(type: number) {
@@ -67,7 +67,7 @@ export function createCoolDownGive(type: number, message?: string) {
 			if (client.pony.options && client.pony.options.hold) {
 				const createInventoryItem = holdableMap.get(client.pony.options.hold);
 				if (createInventoryItem) {
-					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 					return;
 				}
 			}
@@ -89,7 +89,7 @@ export function giveBypassTrade(type: number, message?: string) {
 		if (client.pony.options && client.pony.options.hold) {
 			const createInventoryItem = holdableMap.get(client.pony.options.hold);
 			if (createInventoryItem) {
-				saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 				return;
 			}
 		}

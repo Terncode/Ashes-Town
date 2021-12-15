@@ -14,7 +14,7 @@ import { point } from '../../common/utils';
 import { placeInRow } from '../mapBuildings';
 import { holdableMap } from '../../common/inventory';
 import { saySystem } from '../chat';
-import { lYouHaveToDropItemBef } from '../langServer';
+import { lYouHaveToDropItemBefPick } from '../langServer';
 import { bartenderDialogueFull, createRandomDialogue } from '../dialogues';
 import { random } from 'lodash';
 import { updateEntityVelocity, updateEntityState, setEntityAnimation } from '../entityUtils';
@@ -190,7 +190,7 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 		drink.interact = (_, client) => {
 			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
 			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 			remove(drink);
 			holdItem(client.pony, drink.type);
@@ -233,7 +233,7 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 		const hold = client.pony.options && client.pony.options.hold || 0;
 		const invItem = holdableMap.get(hold);
 		if (invItem)
-			return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+			return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
@@ -255,7 +255,7 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 		drink[0].interact = (_, client) => {
 			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
 			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 			remove(drink[0]);
 			holdItem(client.pony, drink[1]);
