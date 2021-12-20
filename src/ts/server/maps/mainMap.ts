@@ -4827,9 +4827,10 @@ export function createMainMap(world: World): ServerMap {
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	const createLandmine = (x: number, y: number) => {
-		const DETONATION_TIME = 2;
-		const EXPLOSION_DURATION = 1;
+		const DETONATION_TIME = 1.5;
+		const EXPLOSION_DURATION = 0.5;
 		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
+		const LIGHT_TIME = 0.21;
 		const PRESENCE_ASH = 20;
 		const getRespawnTime = () => random(34, 45);
 
@@ -4845,6 +4846,7 @@ export function createMainMap(world: World): ServerMap {
 
 		let explosionEntity: ServerEntity | undefined;
 		let explosionEntityTime = 0;
+		let lightTime = 0;
 
 		let ash: ServerEntity | undefined;
 		let ashTime = 0;
@@ -4852,6 +4854,14 @@ export function createMainMap(world: World): ServerMap {
 		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
 		let triggerOnMap = false;
 		let explosionArea: ServerEntity | undefined;
+		let light: ServerEntity | undefined;
+
+		const addLight = () => {
+				lightTime = LIGHT_TIME;
+				if(light)
+				remove(light);
+				light = add(entities.landmineExplosionLight(x, y));
+		};
 		const removeLandMineTrigger = () => {
 			if (triggerOnMap) {
 				remove(trigger);
@@ -4875,7 +4885,7 @@ export function createMainMap(world: World): ServerMap {
 		};
 		const addExplosionArea = () => {
 			removeExplosionArea();
-			explosionArea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
+			explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
 			return explosionArea;
 		};
 
@@ -4893,13 +4903,14 @@ export function createMainMap(world: World): ServerMap {
 			explodingTime = EXPLOSION_DURATION;
 			setEntityAnimation(landmine, landmineAnimation.landgone);
 			respawning = true;
+			addLight();
 			respawningTime = getRespawnTime();
 			if (!ash) {
 				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 				ashTime = PRESENCE_ASH;
 			}
 			if (!explosionEntity) {
-				explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
+				explosionEntity = add(entities.landmineExplosion(x, y));
 				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
 			}
 			addExplosionArea().trigger = (_, client) => {
@@ -4918,6 +4929,15 @@ export function createMainMap(world: World): ServerMap {
 					detonating = true;
 					setEntityAnimation(landmine, landmineAnimation.landbeep);
 					detonationTime = DETONATION_TIME;
+				}
+			}
+			if(lightTime) {
+				lightTime -=delta;
+				if(lightTime < 0) {
+					if(light) {
+						remove(light);
+					}
+					lightTime = 0;
 				}
 			}
 			if (exploding) {

@@ -141,6 +141,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(65.00, 71.00, true, false, true, false);
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
+	
 
 	//stable door
 
@@ -148,16 +149,16 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	const createLandmine = (x: number, y: number) => {
-		const DETONATION_TIME = 2;
-		const EXPLOSION_DURATION = 1;
-		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
-		const PRESENCE_POST_MORTEM = 20;
-		const RESPAWN_TIME = 35;
+		const DETONATION_TIME = 1.5;
+		const EXPLOSION_DURATION = 0.5;
+		const PRESENCE_OF_EXPLOSION_ENTITY = 1.5;
+		const LIGHT_TIME = 0.21;
+		const PRESENCE_ASH = 1;
+		const getRespawnTime = () => random(3, 5);
 
 		let activated = false;
 		let detonating = false;
 		let detonationTime = 0;
-		let exploded = false;
 
 		let exploding = false;
 		let explodingTime = 0;
@@ -167,13 +168,22 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		let explosionEntity: ServerEntity | undefined;
 		let explosionEntityTime = 0;
+		let lightTime = 0;
 
-		let postMortem: ServerEntity | undefined;
-		let postMortemTime = 0;
+		let ash: ServerEntity | undefined;
+		let ashTime = 0;
 		const landmine = add(entities.landmineAnimated(x, y));
-		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y + 0.125);
+		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
 		let triggerOnMap = false;
 		let explosionArea: ServerEntity | undefined;
+		let light: ServerEntity | undefined;
+
+		const addLight = () => {
+				lightTime = LIGHT_TIME;
+				if(light)
+				remove(light);
+				light = add(entities.landmineExplosionLight(x, y));
+		};
 		const removeLandMineTrigger = () => {
 			if (triggerOnMap) {
 				remove(trigger);
@@ -183,7 +193,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 		const createLandMineTriggerZone = () => {
 			removeLandMineTrigger();
-			exploded = false;
 			if (!triggerOnMap) {
 				add(trigger);
 				triggerOnMap = true;
@@ -198,7 +207,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 		const addExplosionArea = () => {
 			removeExplosionArea();
-			explosionArea = add(entities.trigger3x3(x + 0.09375, y - 1.25));
+			explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
 			return explosionArea;
 		};
 
@@ -214,23 +223,20 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			detonationTime = 0;
 			exploding = true;
 			explodingTime = EXPLOSION_DURATION;
-			exploded = false;
+			setEntityAnimation(landmine, landmineAnimation.landgone);
+			respawning = true;
+			addLight();
+			respawningTime = getRespawnTime();
+			if (!ash) {
+				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
+				ashTime = PRESENCE_ASH;
+			}
+			if (!explosionEntity) {
+				explosionEntity = add(entities.landmineExplosion(x, y));
+				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
+			}
 			addExplosionArea().trigger = (_, client) => {
 				killPlayer(client, LeaveReason.LandMine, true);
-				if (exploded)
-					return;
-				exploded = true;
-				setEntityAnimation(landmine, landmineAnimation.landgone);
-				respawning = true;
-				respawningTime = RESPAWN_TIME;
-				if (!postMortem) {
-					postMortem = add(entities.landmineAsh(x - 0.75, y - 0.875));
-					postMortemTime = PRESENCE_POST_MORTEM;
-				}
-				if (!explosionEntity) {
-					explosionEntity = add(entities.landmineExplosion(x - 1.09375, y + 1.125));
-					explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
-				}
 			};
 		};
 		landmine.serverUpdate = delta => {
@@ -247,16 +253,21 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					detonationTime = DETONATION_TIME;
 				}
 			}
+			if(lightTime) {
+				lightTime -=delta;
+				if(lightTime < 0) {
+					if(light) {
+						remove(light);
+					}
+					lightTime = 0;
+				}
+			}
 			if (exploding) {
 				explodingTime -= delta;
 				if (explodingTime < 0) {
 					exploding = false;
 					explodingTime = 0;
 					removeExplosionArea();
-					if (!exploded) {
-						setEntityAnimation(landmine, landmineAnimation.landexists);
-						createLandMineTriggerZone();
-					}
 				}
 			}
 			if (respawning) {
@@ -276,17 +287,22 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					explosionEntityTime = 0;
 				}
 			}
-			if (postMortem) {
-				postMortemTime -= delta;
-				if (postMortemTime < 0) {
-					remove(postMortem);
-					postMortem = undefined;
-					postMortemTime = 0;
+			if (ash) {
+				ashTime -= delta;
+				if (ashTime < 0) {
+					remove(ash);
+					ash = undefined;
+					ashTime = 0;
 				}
 			}
 		};
 		createLandMineTriggerZone();
 	};
+	//createLandmine(49.125, 18.625);
+	//add(entities.landmineExplosion(155, 150));
+	createLandmine(155, 150);
+	createLandmine(160, 150);
+	createLandmine(165, 150);
 	createLandmine(40, 36);
 
 
