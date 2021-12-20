@@ -269,6 +269,7 @@ function syncLockedBasePonyInfo<T>(
 		info.coatOutline = fillToOutline(info.coatFill);
 	}
 
+		info.backLegRight = frontToBackLegsSet(info.frontLegs);
 	if (info.lockEyes) {
 		info.eyeOpennessLeft = info.eyeOpennessRight;
 	}
@@ -547,6 +548,12 @@ export function toPaletteGeneric<T>(
 	const defaultSet = { type: 0, pattern: 0, fills: [info.coatFill], outlines: [info.coatOutline] };
 	// const defaultSet = { type: 0, pattern: 1, fills: [info.coatFill, whiteColor], outlines: [info.coatOutline, blackColor] };
 
+	let backLegRight = info.backLegRight;
+	if (!backLegRight) {
+		backLegRight = defaultSet;
+	}
+	backLegRight = patchBackLegsSet(cloneDeep(backLegRight), info.coatFill, info.coatOutline, body);
+
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
@@ -560,7 +567,7 @@ export function toPaletteGeneric<T>(
 		backHooves: toSet(info.backHooves, backHooves),
 		frontLegRight: toSet(info.unlockFrontLegs ? info.frontLegRight : info.frontLegs || defaultSet, sprites.frontLegs[1]),
 		unlockFrontLegs: info.unlockFrontLegs,
-		backLegRight: toSet(info.unlockBackLegs ? info.backLegRight : info.backLegs || defaultSet, sprites.backLegs[1]),
+		backLegRight: toSet(info.unlockBackLegs ? backLegRight : backLegs || defaultSet, sprites.backLegs[1]),
 		unlockBackLegs: info.unlockBackLegs,
 
 		mane: toSet(info.mane, mergedManes),
