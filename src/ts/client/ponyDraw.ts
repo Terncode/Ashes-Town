@@ -504,15 +504,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
 		drawLeg(batch, backBehindX, backBehindY, frame.backFarLeg, sprites.backLegs,
-			sprites.backLegHooves, sprites.backLegAccessories, info.backLegs,
-			flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
-			undefined, false, 0, 0);
+		sprites.backLegHooves, sprites.backLegAccessories,
+		flipped ? info.backLegs : info.backLegRight,
+		flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
+		undefined, false, 0, 0);
 	}
 
 	// far leg front
 	if (draw(options, NoDraw.FrontFarLeg)) {
 		drawLeg(batch, frontBehindX, frontBehindY, frame.frontFarLeg, sprites.frontLegs,
-			frontHooves, sprites.frontLegAccessories, flipped ? info.frontLegs : info.frontLegRight,
+			frontHooves, sprites.frontLegAccessories,
+			flipped ? info.frontLegs : info.frontLegRight,
 			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, info.frontHooves, frontHoovesInFront, FAR_COLOR,
 			undefined, false, 0, 0);
 	}
@@ -645,7 +647,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.FrontLeg)) {
 		drawLeg(
 			batch, frontX, frontY, frame.frontLeg, sprites.frontLegs, hooves, sprites.frontLegAccessories,
-			flipped ? info.frontLegRight : info.frontLegs, flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
+			flipped ? info.frontLegRight : info.frontLegs,
+			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
@@ -684,7 +687,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
-			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegRight : info.backLegs,
+			flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 

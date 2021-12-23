@@ -1750,8 +1750,8 @@ export interface PonyInfoBase<T, SET> {
 	frontLegRight: SET | undefined;
 	backLegRight: SET | undefined;
 	unlockSleeves: boolean | undefined;
-	unlockFrontLegs: boolean | undefined;
-	unlockBackLegs: boolean | undefined;
+	matchFrontLegsPatterns: boolean | undefined;
+	matchBackLegsPatterns: boolean | undefined;
 
 	mane: SET | undefined;
 	backMane: SET | undefined;

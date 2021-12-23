@@ -114,9 +114,29 @@ export const charCoatPattern = definedLocalization.define({
 	default: 'Coat pattern',
 	ru: 'Шерсть (окрас)',
 });
-export const charLegsBackPattern = definedLocalization.define({
-	default: 'Back legs pattern',
-	ru: 'Задние ноги (окрас)',
+export const charLegsBackRightPattern = definedLocalization.define({
+	default: 'Back legs right pattern',
+	//ru: 'Задние ноги (окрас)',
+});
+export const charLegsBackLeftPattern = definedLocalization.define({
+	default: 'Back legs left pattern',
+	//ru: 'Задние ноги (окрас)',
+});
+export const charLegsFrontRightPattern = definedLocalization.define({
+	default: 'Back legs right pattern',
+	//ru: 'Задние ноги (окрас)',
+});
+export const charLegsFrontLeftPattern = definedLocalization.define({
+	default: 'Back legs left pattern',
+	//ru: 'Задние ноги (окрас)',
+});
+export const charLegsBack = definedLocalization.define({
+	default: 'Back pattern',
+	//ru: 'Задние ноги (окрас)',
+});
+export const charLegsFront = definedLocalization.define({
+	default: 'Front pattern',
+	//ru: 'Задние ноги (окрас)',
 });
 export const charHoovesFront = definedLocalization.define({
 	default: 'Front hooves',
@@ -229,10 +249,6 @@ export const charEyeshadow = definedLocalization.define({
 export const charLegsPattern = definedLocalization.define({
 	default: 'Leg patterns',
 	ru: 'Ноги (окрас)',
-});
-export const charLegsFrontPattern = definedLocalization.define({
-	default: 'Front legs pattern',
-	ru: 'Передние ноги (окрас)',
 });
 export const charEyelashes = definedLocalization.define({
 	default: 'Eyelashes',

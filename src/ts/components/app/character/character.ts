@@ -253,17 +253,17 @@ export class Character implements OnInit, OnDestroy {
 	get darken() {
 		return !this.info.freeOutlines;
 	}
-	get lockFrontLegs() {
-		return !this.info.unlockFrontLegs;
+	get matchBackLegsPatterns() {
+		return !this.info.matchBackLegsPatterns;
 	}
-	set lockFrontLegs(value) {
-		this.info.unlockFrontLegs = !value;
+	set matchBackLegsPatterns(value) {
+		this.info.matchBackLegsPatterns = !value;
 	}
-	get lockBackLegs() {
-		return !this.info.unlockBackLegs;
+	get matchFrontLegsPatterns() {
+		return !this.info.matchFrontLegsPatterns;
 	}
-	set lockBackLegs(value) {
-		this.info.unlockBackLegs = !value;
+	set matchFrontLegsPatterns(value) {
+		this.info.matchFrontLegsPatterns = !value;
 	}
 	get lockFrontLegAccessory() {
 		return !this.info.unlockFrontLegAccessory;
