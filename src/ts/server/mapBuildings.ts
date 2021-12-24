@@ -618,3 +618,19 @@ export const electrostation = (x: number, y: number, add: AddFunction) => {
 	add(entities.collider4x3nofly(x - 1.75, y - 2.875));
 	add(entities.collider4x1nofly(x - 1.75, y - 0.5));
 };
+
+export function xmasTree(x: number, y: number, add: AddFunction) {
+		add(entities.stablexmastree2(x, y));
+		add(entities.stablexmastreestump(x + 0.03125, y - 0.125));
+		add(entities.toysLightGreen(x - 0.15575, y - 3.667));
+		add(entities.toysLightGreen(x - 0.37475, y - 1.208));
+		add(entities.toysLightGreen(x + 0.96925, y + 0.042));
+		add(entities.toysLightYellow(x + 0.75, y - 1.375));
+		add(entities.toysLightYellow(x - 0.34375, y + 0.292));
+		add(entities.toysLightYellow(x + 0.28125, y - 3.3));
+		add(entities.toysLightYellow(x - 0.93775, y - 1.125));
+		add(entities.toysLightRed(x - 0.59375, y - 2.125));
+		add(entities.toysLightRed(x + 0.40625, y - 0.917));
+		add(entities.toysLightBlue(x - 1.03075, y - 0.167));
+		add(entities.toysLightBlue(x + 0.37525, y - 2.083));
+}

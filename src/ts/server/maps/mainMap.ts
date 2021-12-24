@@ -7,7 +7,7 @@ import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags,
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity, checkNotCollecting, pickGift,
+	addSpawnPointIndicators, pickEntity, checkNotCollecting,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
@@ -784,6 +784,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(3, 150.63, 8);
 		addSnowpony(35.09, 151.63, 1);
 		addSnowpony(25.5, 125.5, 2);
+		addSnowpony(15.719, 49.500, 7);
+		addSnowpony(26.469, 19.625, 3);
+		addSnowpony(52.125, 17.833, 1);
+		addSnowpony(60.938, 8.875, 7);
+		addSnowpony(79.406, 34.917, 6);
+
+		addSnowPile(entities.pinexmas(43.5625, 12.125));
 
 		addSnowPile(entities.snowPileBig(67.06, 78.46));
 		addSnowPile(entities.snowPileMedium(65.25, 77.21));
@@ -1228,6 +1235,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
+		add(entities.lightsourceCopperCaps(37.250, 41.625));
+		add(entities.lightsourceCopperCapsTree(36.28125, 41.625));
+		add(entities.powergenerator1(39.84375, 41.042));
+		add(entities.lightsourceNitro1(20.719, 13.750));
+		add(entities.lightsourceNitro2(17.90625, 14.750));
+		add(entities.lightsourceNitro3(17.78125, 13.55));
 		add(entities.deadHanged1Xmas(97.09375, 45));
 		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `What in the goddamn...?`, entities.deadHangedInteract));
 		add(entities.toysLightRed(97.78125, 40.625));
@@ -5271,9 +5284,9 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity, checkNotCollecting));
 	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity, checkNotCollecting));
 
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
+	//ctrls.push(new ctrl.CollectableController(
+	//	world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
+	//	() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 
 	//ctrls.push(new ctrl.CollectableController(
 	//	world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,

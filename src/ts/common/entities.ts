@@ -1335,7 +1335,7 @@ export const nightvisionAdmin = doodad(n('nightvisionAdmin'), sprites.admin_nigh
 	mixLight(0x00ff36fa, -11, -9, 250, 130));
 export const pinkAdmin = doodad(n('pinkAdmin'), sprites.admin_pink, 0, 0, 0,
 	mixPickable(24, 46),
-	mixLight(0xff50abfa, -11, -18, 150, 60));
+	mixLight(0xff50abfa, -18, -6, 150, 60));
 export const spritebotAdmin = doodad(n('spritebotAdmin'), sprites.admin_spritebot, 0, 0, 0,
 	mixPickable(19, 20),
 	mixLight(0x00ff36fa, -14, -20, 150, 90));
@@ -7446,6 +7446,27 @@ export const lightsourceToyTrader3 = registerMix(n('lightsourceToyTrader3'),
 	mixDraw(sprites.lightsources_toytrader2, 0, 35),
 	mixLightSprite(sprites.light_toytrader2, WHITE, 0, 35),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+const coppercapsTreeFrames = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const light_xmas_coppercapsTree: AnimatedRenderable1 = { frames: sprites.light_xmas_coppercapsTree.frames };
+export const lightsourceCopperCapsTree = registerMix(n('lightsourceCopperCapsTree'),
+	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 40, { lightSprite: light_xmas_coppercapsTree, animations: [coppercapsTreeFrames] }), mixOrder(1));
+export const lightsourceCopperCaps = registerMix(n('lightsourceCopperCaps'),
+	mixDraw(sprites.lightsources_coppercaps, 0, 65),
+	mixLightSprite(sprites.light_xmas_coppercaps, WHITE, 0, 65),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const lightsourceNitro1 = registerMix(n('lightsourceNitro1'),
+	mixDraw(sprites.lightsources_nitro1, 0, 65),
+	mixLightSprite(sprites.light_xmas_nitro1, WHITE, 0, 65),
+	mixFlags(EntityFlags.StaticY), mixOrder(4));
+export const lightsourceNitro2 = registerMix(n('lightsourceNitro2'),
+	mixDraw(sprites.lightsources_nitro2, 0, 50),
+	mixLightSprite(sprites.light_xmas_nitro2, WHITE, 0, 50),
+	mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const lightsourceNitro3 = registerMix(n('lightsourceNitro3'),
+	mixDraw(sprites.lightsources_nitro3, 0, -6),
+	mixLightSprite(sprites.light_xmas_nitro3, WHITE, 0, -6),
+	mixFlags(EntityFlags.StaticY));
 
 export const chipper = doodad(n('chipper'), sprites.misc6_chipper, 13, 47, 0, mixColliderRect(-27, -12, 100, 25));
 export const bloodchipper = doodad(n('bloodchipper'), sprites.bloodfloor_huge, 0, -6, 0);

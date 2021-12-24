@@ -11,7 +11,7 @@ import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
-import { placeInRow } from '../mapBuildings';
+import { placeInRow, xmasTree } from '../mapBuildings';
 import { holdableMap } from '../../common/inventory';
 import { saySystem } from '../chat';
 import { lYouHaveToDropItemBefPick } from '../langServer';
@@ -114,8 +114,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.xmasTreeTiny1(5.063, 8.792));
 		add(entities.xmasTreeTiny3(25.688, 14.375));
-		add(entities.stablexmastree2(15.9375, 15.875));
-		add(entities.stablexmastreestump(16, 15.875));
+		xmasTree(15.9375, 15.875, add);
 		add(entities.giftPilePine(15.84375, 16.75));
 		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, add);
 		add(entities.meshura2rightSaloon(10.03125, 8.125));
