@@ -491,7 +491,7 @@ export const invBat2 = describeInventoryItem('bat2', { default: 'Bat', ru: 'Би
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_baseballbat1,
-		offset: { x: 4 },
+		offset: { x: -4 },
 	}
 });
 export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', ru: 'Бита (гвозди)'}, {
@@ -500,7 +500,7 @@ export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', r
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel2_baseballbat2,
-		offset: { x: 4 },
+		offset: { x: -4 },
 	}
 });
 export const invBaton = describeInventoryItem('baton', { default: 'Baton', ru: 'Дубинка'}, {
@@ -1304,6 +1304,71 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_beer1,
+	}
+});
+
+//holidays special
+export const invXmasHockeyStick = describeInventoryItem('xmas_hockey_stick', { default: '🎄 Hockey stick', ru: '🎄 Клюшка'}, {
+	holdableType: [entities.xmashockeystick.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_hockeystick,
+		offset: { x: 8 }
+	}
+});
+export const invXmasBaseballBat = describeInventoryItem('xmas_baseball_bat', { default: '🎄 Bat', ru: '🎄 Бита'}, {
+	holdableType: [entities.baseballbatxmas.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_baseballbat1,
+		offset: { x: -4 }
+	}
+});
+export const invXmasCandyCane1 = describeInventoryItem('xmas_candy_cane_1', { default: '🎄 Candy cane', ru: '🎄 Леденец'}, {
+	holdableType: [entities.xmascandystick1.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_candystick1,
+		offset: { x: 5 }
+	}
+});
+export const invXmasCandyCane2 = describeInventoryItem('xmas_candy_cane_2', { default: '🎄 Candy cane', ru: '🎄 Леденец'}, {
+	holdableType: [entities.xmascandystick2.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_candystick2,
+		offset: { x: 5 }
+	}
+});
+export const invXmasGolfClub = describeInventoryItem('xmas_golf_club', { default: '🎄 Golf Club', ru: '🎄 Клюшка для гольфа'}, {
+	holdableType: [entities.xmasgolfclub.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_golfclub,
+		offset: { x: 8 }
+	}
+});
+export const invXmasKnifeSpear = describeInventoryItem('xmas_knifespear', { default: '🎄 Knife spear', ru: '🎄 Нож-копьё'}, {
+	holdableType: [entities.xmasknifeSpear.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_knifespearSmall,
+		offset: { x: 3 }
+	}
+});
+export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default: '🎄 Stop sign', ru: '🎄 Знак стоп'}, {
+	holdableType: [entities.xmasstopsign.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmelxmas_stopsignSmall,
+		offset: { x: 10 }
 	}
 });
 

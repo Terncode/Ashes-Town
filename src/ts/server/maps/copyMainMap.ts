@@ -141,6 +141,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(65.00, 71.00, true, false, true, false);
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
+
+	add(entities.giftPile1(142.000, 149.000));
+	add(entities.giftPile2(146.000, 149.000));
+	add(entities.giftPile3(150.000, 149.000));
+	add(entities.giftPile4(154.000, 149.000));
+	add(entities.giftPile5(146.000, 154.000));
+	add(entities.giftPile6(150.000, 154.000));
+	add(entities.giftPileInteractive(142.000, 154.000));
+	add(entities.giftPileTree(27.531, 23.417));
 	
 
 	//stable door
@@ -2071,8 +2080,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	};
 	woodenbridge(48, 43.25);
 
-	add(entities.stableWorkbench (31, 70));
-	add(entities.clothesrack1 (35, 70));
 	add(entities.chems (39, 70));
 
 	//caveeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee

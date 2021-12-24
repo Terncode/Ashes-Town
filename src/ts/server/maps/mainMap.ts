@@ -34,7 +34,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, holidayTradeItem } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -74,7 +74,7 @@ function updateTradesCopperCaps() {
 		generated.push(availableTrades.pop()!);
 	}
 
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem];
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, holidayTradeItem];
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
@@ -116,7 +116,8 @@ function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEnt
 function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
 	const { x, y } = gunsTraderPos;
 	const npc = createNpc(x, y,
-		'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+		'Nitro Express', 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAICmAEowUFLZFADUUVAc+EZTgigHRc5IQQCA',
+		//'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
 		add, true, client => openClientTrade(client, gunsTraderRef.trader));
 
 	npc.state = setPonyState(npc.state, EntityState.PonySitting);

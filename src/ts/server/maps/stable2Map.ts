@@ -95,9 +95,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(18.5, 14.75),
 		point(15.56, 20.83),
 		point(15.56, 23.83),
-		point(25.5, 24),
-		point(27.5, 17),
-		point(29, 24),
+		point(25.16, 22.83),
+		point(26.28, 18.13),
+		point(28.59, 19.13),
+		point(29.41, 22.38),
 		point(32, 27),
 		point(21, 26),
 		point(12, 27),
@@ -119,7 +120,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(32, 15.25),
 		point(34.75, 22.25),
 		point(34, 26),
-		point(29.19, 22.21),
+		point(23.28, 26.83),
 		point(15.56, 22.33),
 		point(16, 20),
 		point(9, 18.5),
@@ -135,19 +136,26 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.stablexmastree2(27.59375, 23.375));
-		add(entities.stablexmastreestump(27.625, 23.25));
-		add(entities.toysLightGreen(27.438, 19.708));
-		add(entities.toysLightGreen(27.219, 22.167));
-		add(entities.toysLightGreen(28.563, 23.417));
-		add(entities.toysLightYellow(28.281, 22.083));
-		add(entities.toysLightYellow(27.25, 23.625));
-		add(entities.toysLightYellow(27.781, 20.208));
-		add(entities.toysLightYellow(26.656, 22.25));
-		add(entities.toysLightRed(27, 21.25));
-		add(entities.toysLightRed(28, 22.458));
-		add(entities.toysLightBlue(26.563, 23.208));
-		add(entities.toysLightBlue(27.969, 21.292));
+		add(entities.xmasTreeTiny2(10.156, 10.292));
+		add(entities.xmasTreeTiny1(10.281, 38.167));
+		add(entities.xmasTreeTiny3(51.469, 39.5));
+		add(entities.xmasTreeTiny1(45.625, 17.75));
+		add(entities.xmasTreeTiny2(28.65625, 32.17));
+		add(entities.stablexmastree2(27.59375, 22.375));
+		add(entities.stablexmastreestump(27.625, 22.25));
+		add(entities.toysLightGreen(27.438, 18.708));
+		add(entities.toysLightGreen(27.219, 21.167));
+		add(entities.toysLightGreen(28.563, 22.417));
+		add(entities.toysLightYellow(28.281, 21.083));
+		add(entities.toysLightYellow(27.25, 22.625));
+		add(entities.toysLightYellow(27.781, 21.208));
+		add(entities.toysLightYellow(26.656, 21.25));
+		add(entities.toysLightRed(27, 20.25));
+		add(entities.toysLightRed(28, 21.458));
+		add(entities.toysLightBlue(26.563, 22.208));
+		add(entities.toysLightBlue(27.969, 20.292));
+		add(entities.giftPile4(26.406, 23.292));
+		add(entities.giftPile2(28.469, 23.5));
 		//stableKittyxmas
 		addEntities(createstableKittyXmas(catWaypoints));
 		//left column
@@ -763,7 +771,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pipe(3.4375, 32));
 	add(entities.pipe(22.5, 38));
 
-	add(entities.stableWorkbench(31.125, 11));
+	add(entities.workbenchStable(31.125, 11));
 
 	add(entities.stellar1metal(35.625, 10.625));
 	add(entities.ducttapeTall1 (35.25, 10.625)).interact = createCoolDownGive(entities.ducttape.type);

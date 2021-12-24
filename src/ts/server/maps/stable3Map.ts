@@ -332,7 +332,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.intercom(52.5, 33));
 
 	add(entities.stellar1metal(35.4375, 26));
-	add(entities.stableWorkbench(37.28125, 26));
+	add(entities.workbenchStable(37.28125, 26));
 
 
 	//elevator
