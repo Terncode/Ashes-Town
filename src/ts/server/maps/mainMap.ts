@@ -34,7 +34,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, holidayTradeItem } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsHoliday } from '../tradeItems';
 import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -62,7 +62,7 @@ const traderMessage = definedLocalization.define({
 	ru: 'Во, глянь, чё у меня есть сёдня!'
 });
 
-function updateTradesCopperCaps() {
+function updateTradesCopperCaps(season: Season) {
 	const trades = traderCooperCapsRef.trader.trades;
 	const generated: TradeDescription[] = [];
 	const availableTrades: TradeDescription[] = miscItems
@@ -74,7 +74,21 @@ function updateTradesCopperCaps() {
 		generated.push(availableTrades.pop()!);
 	}
 
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, holidayTradeItem];
+	let seasonTrades: TradeDescription[] = [];
+	if (season === Season.Winter) {
+		const maxWinterTrades = 3;
+		const gen = [...fixPriceTradeItemsHoliday]
+			.filter(e => !trades.find(t => t.id === e.id))
+			.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+
+		const len = gen.length > maxWinterTrades ? maxWinterTrades : gen.length;
+		for (let i = 0; i < len; i++) {
+			seasonTrades.push(gen.pop()!);
+		}
+	}
+
+
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...seasonTrades];
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
@@ -245,15 +259,10 @@ export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => Ser
 }
 
 
-function regenerateTrades() {
-	updateTradesCopperCaps();
+function regenerateTrades(season: Season) {
+	updateTradesCopperCaps(season);
 	updateGunsTrades();
 }
-
-setInterval(() => {
-	regenerateTrades();
-}, DAY);
-regenerateTrades();
 
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
@@ -1273,7 +1282,16 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 	}
 }
 
+let rollingTrades = false;
 export function createMainMap(world: World): ServerMap {
+	if (!rollingTrades) {
+		setInterval(() => {
+			regenerateTrades(world.season);
+		}, DAY);
+		regenerateTrades(world.season);
+		rollingTrades = true;
+	}
+
 	const mapSize = 20;
 	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
 
@@ -4858,10 +4876,10 @@ export function createMainMap(world: World): ServerMap {
 		let light: ServerEntity | undefined;
 
 		const addLight = () => {
-				lightTime = LIGHT_TIME;
-				if(light)
+			lightTime = LIGHT_TIME;
+			if(light)
 				remove(light);
-				light = add(entities.landmineExplosionLight(x, y));
+			light = add(entities.landmineExplosionLight(x, y));
 		};
 		const removeLandMineTrigger = () => {
 			if (triggerOnMap) {
