@@ -39,6 +39,8 @@ const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEn
 	let info = '';
 	if (holiday === Holiday.Halloween) {
 		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
+	} else if (holiday === Holiday.Christmas || holiday === Holiday.NewYears) {
+		info = 'IBS0h2KeQBdRMCTnyI48HA3l5eWgABl4ABP///+SYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCOGAMc5zE4AIIQrcdKOEh0wADACgFSghBYLY12AFe8ECEK+JCkKCU5ABSVA==';
 	} else {
 		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
 	}
