@@ -40,6 +40,7 @@ const traderDialogue: Dialogue[] = [
 	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
 	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
 	{ message: '🎄', type: MessageType.NPC },
+	{ message: 'Happy holidays!', type: MessageType.NPC },
 	{ message: 'Holiday-themed weapons! Limited time offer!', type: MessageType.NPCRed },
 	{ message: 'Heard Ping-Pong has a holiday sale!', type: MessageType.NPCRed },
 ];
@@ -79,7 +80,12 @@ const overmareDialogue: Dialogue[] = [
 
 const overmareDialogueChristmas: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have a nice Hearths Warming Eve!', type: MessageType.NPC },
+	{ message: 'Have a nice Hearth\'s Warming!', type: MessageType.NPC },
+	{ message: 'Happy holidays!', type: MessageType.NPC },
+];
+const overmareDialogueNewYear: Dialogue[] = [
+	...overmareDialogue,
+	{ message: 'Happy New Year!', type: MessageType.NPC },
 ];
 const overmareDialogueHalloween: Dialogue[] = [
 	...overmareDialogue,
@@ -121,6 +127,10 @@ export const overmareDialogueFull: DialogueDesc = {
 export const overmareDialogueFullChristmas: DialogueDesc = {
 	...overmareDialogueFull,
 	dialogs: overmareDialogueChristmas,
+};
+export const overmareDialogueFullNewYear: DialogueDesc = {
+	...overmareDialogueFull,
+	dialogs: overmareDialogueNewYear,
 };
 export const overmareDialogueFullHalloween: DialogueDesc = {
 	...overmareDialogueFull,
@@ -164,6 +174,9 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
+		],
+		[
+			{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
 		],
 	],
 	maxTime: 50, // seconds
