@@ -30,7 +30,8 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
 	traderMethods.updateTrades(alcoholTradeItems, 'What drink would ya like to buy?');
-	const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
+	const info = 'IBbUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3l5eWpDg7f2cXPx607OztORj+DNxvXrSRMTExhXlJHQDrGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwjhkFsYz5BCQreEEjXcYAPxQBChEQi2XhhI2bQIQS1xADnzbfwAA==';
+	//const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
 	const npc = createNpc(x, y, 'Whiskey Shot', info, add, false, client => openClientTrade(client, traderMethods.trader));
 	npc.options!.npcInteractBounds = rect(-20, -50, 50, 100);
 	npc.wayPoints = waypoints;
