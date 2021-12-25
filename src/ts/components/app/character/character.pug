@@ -432,14 +432,16 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.charSleeveLeft) : getLang(lang.charMatchedSleeves)"
 									[set]="info.sleeveAccessory" [sets]="sleeveAccessories" [darken]="darken"
-									(change)="changed()")
+									(change)="changed()"
 								hr
+								)
 								div(*ngIf="info.unlockSleeves")
 									set-selection(
-										[label]="getLang(lang.charSleeveRight)"
+										*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeveRight)"
 										[set]="info.sleeveAccessoryRight" [sets]="sleeveAccessories" [darken]="darken"
-										(change)="changed()")
+										(change)="changed()"
 									hr
+									)
 
 						tab([title]="getLang(lang.charBack)")
 							.accessory-tab(*tabContent)

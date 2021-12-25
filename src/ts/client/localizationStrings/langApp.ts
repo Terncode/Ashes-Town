@@ -112,31 +112,31 @@ export const charCoat = definedLocalization.define({
 });
 export const charCoatPattern = definedLocalization.define({
 	default: 'Coat pattern',
-	ru: 'Шерсть (окрас)',
+	ru: 'Шерсть',
 });
 export const charLegsBackRightPattern = definedLocalization.define({
-	default: 'Back legs right pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Back legs right',
+	ru: 'Задняя правая нога',
 });
 export const charLegsBackLeftPattern = definedLocalization.define({
-	default: 'Back legs left pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Back legs left',
+	ru: 'Задние левая нога',
 });
 export const charLegsFrontRightPattern = definedLocalization.define({
-	default: 'Back legs right pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Front legs right',
+	ru: 'Передняя правая нога',
 });
 export const charLegsFrontLeftPattern = definedLocalization.define({
-	default: 'Back legs left pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Front legs left',
+	ru: 'Передняя левая нога',
 });
 export const charLegsBack = definedLocalization.define({
-	default: 'Back pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Back legs',
+	ru: 'Задние ноги',
 });
 export const charLegsFront = definedLocalization.define({
-	default: 'Front pattern',
-	//ru: 'Задние ноги (окрас)',
+	default: 'Front legs',
+	ru: 'Передние ноги',
 });
 export const charHoovesFront = definedLocalization.define({
 	default: 'Front hooves',
