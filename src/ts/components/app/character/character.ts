@@ -98,6 +98,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly backAccessories = mergedBackAccessories;
 	readonly chestAccessories = mergedChestAccessories;
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
+	readonly sleeveAccessoriesRight = sprites.frontLegSleeves[1];
 	readonly backSleeveAccessories = sprites.backLegSleeves[1];
 	readonly waistAccessories = sprites.waistAccessories[1];
 	readonly waistBattleAccessories = sprites.waistBattleAccessories[1];
@@ -119,6 +120,8 @@ export class Character implements OnInit, OnDestroy {
 	readonly eyesRight: ColorExtraSet = sprites.eyeRight.map(e => e && e[0]).map(eyeSprite);
 	readonly noses = noses;
 	readonly heads = sprites.head1[1];
+	readonly frontLegRight = sprites.frontLegs[1];
+	readonly backLegRight = sprites.backLegs[1];
 	readonly buttMarkState: ButtMarkEditorState = {
 		brushType: 'brush',
 		brush: 'orange',
@@ -250,6 +253,18 @@ export class Character implements OnInit, OnDestroy {
 	get darken() {
 		return !this.info.freeOutlines;
 	}
+	get matchBackLegsPatterns() {
+		return !this.info.matchBackLegsPatterns || this.info.lockLegs;
+	}
+	set matchBackLegsPatterns(value) {
+		this.info.matchBackLegsPatterns = !value;
+	}
+	get matchFrontLegsPatterns() {
+		return !this.info.matchFrontLegsPatterns || this.info.lockLegs;
+	}
+	set matchFrontLegsPatterns(value) {
+		this.info.matchFrontLegsPatterns = !value;
+	}
 	get lockFrontLegAccessory() {
 		return !this.info.unlockFrontLegAccessory;
 	}
@@ -273,6 +288,12 @@ export class Character implements OnInit, OnDestroy {
 	}
 	set lockFrontLegArmorAccessory(value) {
 		this.info.unlockFrontLegArmorAccessory = !value;
+	}
+	get lockSleeves() {
+		return !this.info.unlockSleeves;
+	}
+	set lockSleeves(value) {
+		this.info.unlockSleeves = !value;
 	}
 	get lockBottomFrontLegArmorAccessory() {
 		return !this.info.unlockBottomFrontLegArmorAccessory;

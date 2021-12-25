@@ -77,6 +77,10 @@ export const charLegs = definedLocalization.define({
 	default: 'legs',
 	ru: 'ноги',
 });
+export const charLegsCapital = definedLocalization.define({
+	default: 'Legs',
+	ru: 'Ноги',
+});
 
 export const charChest = definedLocalization.define({
 	default: 'chest',
@@ -112,11 +116,31 @@ export const charCoat = definedLocalization.define({
 });
 export const charCoatPattern = definedLocalization.define({
 	default: 'Coat pattern',
-	ru: 'Шерсть (окрас)',
+	ru: 'Шерсть',
 });
-export const charLegsBackPattern = definedLocalization.define({
-	default: 'Back legs pattern',
-	ru: 'Задние ноги (окрас)',
+export const charLegsBackRightPattern = definedLocalization.define({
+	default: 'Back legs right',
+	ru: 'Задняя правая нога',
+});
+export const charLegsBackLeftPattern = definedLocalization.define({
+	default: 'Back legs left',
+	ru: 'Задние левая нога',
+});
+export const charLegsFrontRightPattern = definedLocalization.define({
+	default: 'Front legs right',
+	ru: 'Передняя правая нога',
+});
+export const charLegsFrontLeftPattern = definedLocalization.define({
+	default: 'Front legs left',
+	ru: 'Передняя левая нога',
+});
+export const charLegsBack = definedLocalization.define({
+	default: 'Back legs',
+	ru: 'Задние ноги',
+});
+export const charLegsFront = definedLocalization.define({
+	default: 'Front legs',
+	ru: 'Передние ноги',
 });
 export const charHoovesFront = definedLocalization.define({
 	default: 'Front hooves',
@@ -229,10 +253,6 @@ export const charEyeshadow = definedLocalization.define({
 export const charLegsPattern = definedLocalization.define({
 	default: 'Leg patterns',
 	ru: 'Ноги (окрас)',
-});
-export const charLegsFrontPattern = definedLocalization.define({
-	default: 'Front legs pattern',
-	ru: 'Передние ноги (окрас)',
 });
 export const charEyelashes = definedLocalization.define({
 	default: 'Eyelashes',
@@ -434,6 +454,31 @@ export const charMatchWings = definedLocalization.define({
 export const charMatchLegPatterns = definedLocalization.define({
 	default: 'Match leg patterns',
 	ru: 'Одинаковые окрасы ног',
+});
+export const charMatchFrontLegPatterns = definedLocalization.define({
+	default: 'Match front legs patterns',
+	ru: 'Одинак. окрасы передних ног',
+});
+export const charMatchBackLegPatterns = definedLocalization.define({
+	default: 'Match back legs patterns',
+	ru: 'Одинак. окрасы задних ног',
+});
+export const charMatchedSleeves = definedLocalization.define({
+	default: 'Both sleeves',
+	ru: 'Одинаковые рукава',
+});
+export const charSleeveLeft = definedLocalization.define({
+	default: 'Left sleeve',
+	ru: 'Левый рукав',
+});
+export const charSleeveRight = definedLocalization.define({
+	default: 'Right sleeve',
+	ru: 'Правый рукав',
+});
+
+export const charSameSleeves = definedLocalization.define({
+	default: 'Use the same sleeves',
+	ru: 'Исп. одинаковые рукава',
 });
 export const charNoFly = definedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',

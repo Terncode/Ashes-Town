@@ -456,4 +456,5 @@ module.exports = {
 	default: dev,
 	test: watchTests,
 	changelog,
+	t: gulp.series(npmScript('ts-tools')),
 };
