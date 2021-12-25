@@ -427,11 +427,10 @@ page-loader(*ngIf="!playing")
 									[nonLockable]="true" (change)="changed()")
 								hr
 
-								.form-group.text-muted.text-center(*ngIf="hasSleeves(info.chestAccessory.type)")
+								.form-group.text-center(*ngIf="hasSleeves(info.chestAccessory.type)")
 									label {{getLang(lang.charSleeves)}}
-									.text-muted
-										custom-checkbox([(checked)]="lockSleeves")
-											| {{getLang(lang.charSameSleeves)}}
+									custom-checkbox.text-muted([(checked)]="lockSleeves")
+										| {{getLang(lang.charSameSleeves)}}
 
 								set-selection(
 									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.charSleeveLeft) : getLang(lang.charMatchedSleeves)"
