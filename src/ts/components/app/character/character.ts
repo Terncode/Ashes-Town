@@ -254,13 +254,13 @@ export class Character implements OnInit, OnDestroy {
 		return !this.info.freeOutlines;
 	}
 	get matchBackLegsPatterns() {
-		return !this.info.matchBackLegsPatterns;
+		return !this.info.matchBackLegsPatterns || this.info.lockLegs;
 	}
 	set matchBackLegsPatterns(value) {
 		this.info.matchBackLegsPatterns = !value;
 	}
 	get matchFrontLegsPatterns() {
-		return !this.info.matchFrontLegsPatterns;
+		return !this.info.matchFrontLegsPatterns || this.info.lockLegs;
 	}
 	set matchFrontLegsPatterns(value) {
 		this.info.matchFrontLegsPatterns = !value;
