@@ -153,6 +153,9 @@ page-loader(*ngIf="!playing")
 						[(outlineLocked)]="info.lockCoatOutline" [outlineHidden]="!customOutlines" (change)="changed()")
 					hr
 					set-selection(
+					.w-100
+						.text-center
+							.d-inline-block.text-left.text-muted
 									| {{getLang(lang.charMatchLegPatterns)}}
 								custom-checkbox(
 									[(checked)]="matchFrontLegsPatterns" [disabled]="info.lockLegs")
@@ -160,6 +163,7 @@ page-loader(*ngIf="!playing")
 								custom-checkbox(
 									[(checked)]="matchBackLegsPatterns" [disabled]="info.lockLegs")
 									| {{getLang(lang.charMatchBackLegPatterns)}}
+						br
 						[onlyPatterns]="true" (change)="changed()")
 					set-selection(*ngIf="!matchFrontLegsPatterns"
 						[label]="getLang(lang.charLegsFrontRightPattern)" 
