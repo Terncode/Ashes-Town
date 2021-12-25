@@ -185,6 +185,10 @@ const setFields: SetDefinition[] = [
 		omit: info => !info.unlockBottomBackLegArmorAccessory,
 	},
 	{ name: 'bodyExtras', sets: mergedBodyExtras! },
+	{ name: 'frontLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.matchFrontLegsPatterns  },
+	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
+	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
+	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -211,6 +215,9 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockBackLegArmorAccessory' },
 	{ name: 'unlockBottomBackLegArmorAccessory' },
 	{ name: 'faceAccAboveMask'},
+	{ name: 'unlockSleeves'},
+	{ name: 'matchFrontLegsPatterns'},
+	{ name: 'matchBackLegsPatterns'},
 ];
 
 const numberFields: FieldDefinition<number>[] = [

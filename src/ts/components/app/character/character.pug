@@ -153,7 +153,23 @@ page-loader(*ngIf="!playing")
 						[(outlineLocked)]="info.lockCoatOutline" [outlineHidden]="!customOutlines" (change)="changed()")
 					hr
 					set-selection(
+					.w-100
+						.text-center
+							.d-inline-block.text-left.text-muted
 									| {{getLang(lang.charMatchLegPatterns)}}
+								custom-checkbox(
+									[(checked)]="matchFrontLegsPatterns" [disabled]="info.lockLegs")
+									| {{getLang(lang.charMatchFrontLegPatterns)}}
+								custom-checkbox(
+									[(checked)]="matchBackLegsPatterns" [disabled]="info.lockLegs")
+									| {{getLang(lang.charMatchBackLegPatterns)}}
+						br
+						[onlyPatterns]="true" (change)="changed()")
+					set-selection(*ngIf="!matchFrontLegsPatterns"
+						[label]="getLang(lang.charLegsFrontRightPattern)" 
+						[base]="coatFill" [set]="info.frontLegRight" [sets]="frontLegRight" [darken]="darken"
+						[onlyPatterns]="true" (change)="changed()")
+					set-selection(*ngIf="!matchBackLegsPatterns"
 						[label]="getLang(lang.charHorn)" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
@@ -409,9 +425,26 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									[label]="getLang(lang.charChestAccessories)" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								hr
+
+								.form-group.text-center(*ngIf="hasSleeves(info.chestAccessory.type)")
+									label {{getLang(lang.charSleeves)}}
+									custom-checkbox.text-muted([(checked)]="lockSleeves")
+										| {{getLang(lang.charSameSleeves)}}
+
 								set-selection(
-									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeves)" [set]="info.sleeveAccessory" [darken]="darken"
-									[sets]="sleeveAccessories" (change)="changed()")
+									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.charSleeveLeft) : getLang(lang.charMatchedSleeves)"
+									[set]="info.sleeveAccessory" [sets]="sleeveAccessories" [darken]="darken"
+									(change)="changed()"
+								hr
+								)
+								div(*ngIf="info.unlockSleeves")
+									set-selection(
+										*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeveRight)"
+										[set]="info.sleeveAccessoryRight" [sets]="sleeveAccessories" [darken]="darken"
+										(change)="changed()"
+									hr
+									)
 
 						tab([title]="getLang(lang.charBack)")
 							.accessory-tab(*tabContent)
