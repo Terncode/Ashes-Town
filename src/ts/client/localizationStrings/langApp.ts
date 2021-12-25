@@ -77,6 +77,10 @@ export const charLegs = definedLocalization.define({
 	default: 'legs',
 	ru: 'ноги',
 });
+export const charLegsCapital = definedLocalization.define({
+	default: 'Legs',
+	ru: 'Ноги',
+});
 
 export const charChest = definedLocalization.define({
 	default: 'chest',
