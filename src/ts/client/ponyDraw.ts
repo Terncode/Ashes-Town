@@ -1298,7 +1298,9 @@ function getMouthFrame(holding: boolean, expression: Expression | undefined, hea
 	if (holding) {
 		if (expression) {
 			return getClosedMouth(expression.muzzle);
-		}
+		  } else if(currentMuzzle) {
+			return getClosedMouth(currentMuzzle);
+		  }
 	}
 
 	let applyMuzzle = currentMuzzle;
