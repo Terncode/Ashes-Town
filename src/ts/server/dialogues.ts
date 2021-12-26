@@ -307,7 +307,7 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 	if (options.boop) {
 		options.entity.boop = boopFunction;
 	}
-	if (options.onBoop && options.boop) {
+	if (options.onBoop && !options.boop) {
 		DEVELOPMENT && console.warn('option.onBoop is never going to be called because options.boop does not contain dialogs');
 	}
 

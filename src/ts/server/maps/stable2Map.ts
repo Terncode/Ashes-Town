@@ -1,15 +1,15 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, EntityUpdateBase } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityState } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday, MessageType, Season, EntityState, UpdateFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { stableDoorAnimation } from '../../common/entities';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { teleportTo, holdItem } from '../playerUtils';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { pushUpdateEntityToClient, setEntityAnimation, setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
@@ -32,10 +32,11 @@ const foodTraderMessage = definedLocalization.define({
 	default: 'Feeling hungry?',
 	ru: 'Как насчёт подкрепиться?'
 });
-const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
+const foodTrader= point(8.15625, 11.92);
+const traderTraderRef = createTrade(foodTrader.x, foodTrader.y);
+traderTraderRef.updateTrades(foodItemTrade, foodTraderMessage);
 
-	const trader = createTrade(x, y);
-	trader.updateTrades(foodItemTrade, foodTraderMessage);
+const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
 	let info = '';
 	if (holiday === Holiday.Halloween) {
 		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
@@ -44,14 +45,23 @@ const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEn
 	} else {
 		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
 	}
-	const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, trader.trader));
+	const npc = createNpc(x, y, 'Muffin Time', info, add,	false, client => openClientTrade(client, traderTraderRef.trader));
 	npc.state = setPonyState(npc.state, EntityState.FacingRight);
-
 	const dialogue = createSpeechDialogue({
 		...muffinTimeDialogues,
 		entity: npc,
 	});
 
+	const region = npc.region;
+	if(region) {
+		const update: EntityUpdateBase ={
+			entity: npc,
+			flags: UpdateFlags.State
+		};
+		for (let i = 0; i < region.clients.length; i++) {
+			pushUpdateEntityToClient(region.clients[i], update);
+		}
+	}
 	npc.serverUpdate = (delta) => {
 		dialogue.update(delta);
 	};
@@ -303,6 +313,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti1(46.71875, 40.67));
 		add(entities.confetti3(45.0625, 41.5));
 	}
+	createFoodTrader(foodTrader.x, foodTrader.y, world.holiday, add);
 }
 
 function updateStable2MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -401,7 +412,6 @@ export function createStable2Map(world: World): ServerMap {
 	addExtraTrigger(9.40625, 38.625);
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');
 
-	createFoodTrader(8.15625, 11.92, world.holiday, add);
 
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));

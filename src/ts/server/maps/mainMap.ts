@@ -341,6 +341,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
+		if(entity.serverFlags === undefined) {
+			entity.serverFlags = ServerFlags.Seasonal;
+		} else {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+		}
 		setEntityName(entity, 'Barker');
 		entity.options = { npc: true };
 
@@ -348,7 +353,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		entity.boopY = -0.125;
 		entity.boopX = -0.125;
-
 		const dialogue = createRandomDialogue({
 			...dogDialogueFull,
 			entity,
@@ -376,6 +380,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	const addDogDarkXmas = (x: number, y: number) => {
 		const entity = add(entities.dogDarkXmas(x, y));
+		if(entity.serverFlags === undefined) {
+			entity.serverFlags = ServerFlags.Seasonal;
+		} else {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+		}
 		setEntityName(entity, 'Barker');
 		entity.options = { npc: true };
 

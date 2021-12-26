@@ -1,17 +1,16 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity, NPC } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity, EntityUpdateBase } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti, createStableDoor, createVendingMachine } from '../mapUtils';
+import { addSpawnPointIndicators, pickConfetti, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, Season, EntityState } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, Season, EntityState, UpdateFlags } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
+import { pushUpdateEntityToClient } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
-import { encryptInfo } from '../characterUtils';
 import { placeInRow, placeInColumn } from '../mapBuildings';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
@@ -61,20 +60,36 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	const addOvermare = (x: number, y: number) => {
-		const entity = add(entities.pony(x, y)) as NPC;
-		entity.state = setPonyState(entity.state, EntityState.FacingRight);
-		entity.state = setPonyState(entity.state, EntityState.PonySitting);
-		setEntityName(entity, 'Overmare');
+		let info= '';
 		if (isChristmas || isNewYears) {
-			entity.encryptedInfoSafe = encryptInfo('IBP08/SEymvxs8+4kL/l5eWpDg40TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYRwwBTGMX5OAB4RRWBCVLX/AKipnBCCwa57/mCEYyBCc5AhOcgAhIA==');
+			info = 'IBP08/SEymvxs8+4kL/l5eWpDg40TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYRwwBTGMX5OAB4RRWBCVLX/AKipnBCCwa57/mCEYyBCc5AhOcgAhIA==';
 		} else if (isHalloween) {
-			entity.encryptedInfoSafe = encryptInfo('IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==');
+			info = 'IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==';
 		} else {
-			entity.encryptedInfoSafe = encryptInfo('IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==');
+			info = 'IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==';
 		}
-		entity.options = { npc : true };
-		const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity} : isChristmas ? {...overmareDialogueFullChristmas, entity} : isNewYears ? {...overmareDialogueFullNewYear, entity} : {...overmareDialogueFull, entity});
-		entity.serverUpdate = delta => {
+		const npc = createNpc(x, y, 'Overmare',  info, add);
+		if(npc.serverFlags) {
+			npc.serverFlags! |= ServerFlags.Seasonal;
+		} else {
+			npc.serverFlags = ServerFlags.Seasonal;
+		}
+		npc.state = setPonyState(npc.state, EntityState.PonySitting);
+		npc.state |=  EntityState.FacingRight;
+		npc.options = { npc : true };
+		const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity: npc} : isChristmas ? {...overmareDialogueFullChristmas, entity: npc} : isNewYears ? {...overmareDialogueFullNewYear, entity: npc} : {...overmareDialogueFull, entity: npc});
+		const region = npc.region;
+		if(region) {
+			const update: EntityUpdateBase ={
+				entity: npc,
+				flags: UpdateFlags.State
+			};
+			for (let i = 0; i < region.clients.length; i++) {
+				pushUpdateEntityToClient(region.clients[i], update);
+			}
+		}
+
+		npc.serverUpdate = delta => {
 			dialogues.update(delta);
 		};
 	};
