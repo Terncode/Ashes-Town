@@ -33,7 +33,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json')
 upscaleTiles(8, 12, deserializeTiles(mapData.tiles), TileType.Grate);
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 14, 18, TileType.None);
+	const map = createServerMap('stable3', MapType.Stable, 30, 30, TileType.None);
 
 	//function addEntities(entities: ServerEntity[]) {
 		//return entities.map(add);
