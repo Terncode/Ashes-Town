@@ -1,4 +1,27 @@
-#### v1.21.7 11-07-2021
+#### v1.21.8 12-25-2021
+- Happy Hearth's Warming!
+- Added holiday weapons to Copper Cap' trades
+- Ping-Pong's toys on sale for the holidays!
+- Added ability to separate front legs patterns
+- Added ability to separate back legs patterns
+- Added ability to separate sleeves
+- Added workbench to house items
+- Improved some sprites
+- Improved some mane patterns
+- Improved main map
+- Improved landmines explosion animation
+- Slightly increased landmines explosion radius
+- Slightly lowered landmines time until detonation
+- Slightly lowered brightness of Stable
+- Fixed being able to switch to same character
+- Fixed expression changing when holding items
+- Fixed using house toolbox removing held item
+- Fixed being able to block entrance to Copper Caps with a campfire
+- Fixed Nitro Express wearing inappropriate clothing for a cold winter
+- Fixed issues with torn sleeves
+- Fixed map errors
+
+#### v1.21.7 12-07-2021
 - Winter!
 - Added drinks selection window to Saloon cabinets and shelves
 - Added 1 new waist accessory
