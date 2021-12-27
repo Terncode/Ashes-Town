@@ -7476,17 +7476,30 @@ export const pinexmasstump = doodad(n('pinexmasstump'), sprites.xmastreestump, 1
 
 export const testmap = doodad(n('testmap'), sprites.testlands_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
-	//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
-	//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp4 = doodad(n('tiletransp4'), sprites.testlands_tiletransp4, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp5 = doodad(n('tiletransp5'), sprites.testlands_tiletransp5, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp6 = doodad(n('tiletransp6'), sprites.testlands_tiletransp6, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp7 = doodad(n('tiletransp7'), sprites.testlands_tiletransp7, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp8 = doodad(n('tiletransp8'), sprites.testlands_tiletransp8, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp9 = doodad(n('tiletransp9'), sprites.testlands_tiletransp9, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
-	//export const tiletransp10 = doodad(n('tiletransp10'), sprites.testlands_tiletransp10, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
+//export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp2 = doodad(n('tiletransp2'), sprites.testlands_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp3 = doodad(n('tiletransp3'), sprites.testlands_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp4 = doodad(n('tiletransp4'), sprites.testlands_tiletransp4, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp5 = doodad(n('tiletransp5'), sprites.testlands_tiletransp5, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp6 = doodad(n('tiletransp6'), sprites.testlands_tiletransp6, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp7 = doodad(n('tiletransp7'), sprites.testlands_tiletransp7, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp8 = doodad(n('tiletransp8'), sprites.testlands_tiletransp8, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp9 = doodad(n('tiletransp9'), sprites.testlands_tiletransp9, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+//export const tiletransp10 = doodad(n('tiletransp10'), sprites.testlands_tiletransp10, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
+
+export const colortest1 = doodad(n('colortest1'), sprites.colortest1_128, 0, 128, 0);
+export const colortest2a = doodad(n('colortest2a'), sprites.colortest2_461, 0, 128, 0);
+export const colortest2b = doodad(n('colortest2b'), sprites.colortest2_462, -46, 128, 0);
+export const colortest2c = doodad(n('colortest2c'), sprites.colortest2_36, -46*2, 128, 0);
+export const colortest3a = doodad(n('colortest3a'), sprites.colortest3a_461, 0, 128, 0);
+export const colortest3b = doodad(n('colortest3b'), sprites.colortest3b_462, -46, 128, 0);
+export const colortest3c = doodad(n('colortest3c'), sprites.colortest3c_36, -46*2, 128, 0);
+export const colortest4a = doodad(n('colortest4a'), sprites.colortest4_461, 0, 128, 0);
+export const colortest4b = doodad(n('colortest4b'), sprites.colortest4_461, -46, 128, 1);
+export const colortest4c = doodad(n('colortest4c'), sprites.colortest4_36, -46*2, 128, 0);
+
+
 
 export const torchHeldUnlit = collectable(n('torchHeldUnlit'), sprites.misc6_torchheld, 0, mixPickable(24, 43));
 export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 10, 384, 288));

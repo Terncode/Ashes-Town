@@ -49,6 +49,22 @@ export function createStable3Map(world: World): ServerMap {
 	const ctrls = map.controllers;
 	ctrls.push(new ctrl.UpdateController(map));
 
+	add(entities.colortest1(66, 10));
+	add(entities.colortest2a(72, 10));
+	add(entities.colortest2b(72, 10));
+	add(entities.colortest2c(72, 10));
+	add(entities.colortest3a(78, 10));
+	add(entities.colortest3b(78, 10));
+	add(entities.colortest3c(78, 10));
+	add(entities.colortest4a(84, 10));
+	add(entities.colortest4b(84, 10));
+	add(entities.colortest4c(84, 10));
+	add(entities.superlight(71, 7));
+	add(entities.superlight(77, 7));
+	add(entities.superlight(83, 7));
+	add(entities.superlight(89, 7));
+	add(entities.superlight(65, 7));
+
 	//room coordinates
 	const schoolX = -1;
 	const schoolY = -10;
