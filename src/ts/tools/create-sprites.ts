@@ -19,7 +19,7 @@ import {
 	getCanvasSafe, matcher, getDirectories, trimRight, addSprite, createSprite,
 	TRANSPARENT, BLACK, defaultPalette, WHITE, OUTLINE_COLOR, SHADE_COLOR, TONGUE_COLOR, MOUTH_COLOR,
 	TEETH_COLOR, TEETH_SHADE_COLOR, LIGHT_SHADE_COLOR, compareLayers, addImage,
-	addSpriteWithColors, createPixelSprites, nameMatches, getPatternCanvases, clipPattern
+	addSpriteWithColors, createPixelSprites, nameMatches, getPatternCanvases, clipPattern, getDirectoriesAndSubDirectories
 } from './common';
 import { createSpriteSheet, imageToSprite, saveSpriteSheet, saveCanvasAsRaw, saveSpriteSheetAsBinary } from './sprite-sheet';
 import { tilesToSprites } from './convert-tiles';
@@ -566,7 +566,7 @@ function createPalettes(psds: Psd[], layers: string[]) {
 	return [palette, ...other];
 }
 
-function getObjectGroupFromPsd(result: Result, psds: Psd[], dir: string) {
+function getObjectGroupFromPsd(result: Result, psds: Psd[], spriteName: string) {
 	const palettes = createPalettes(psds, ['color']);
 
 	psds
@@ -574,21 +574,23 @@ function getObjectGroupFromPsd(result: Result, psds: Psd[], dir: string) {
 		.forEach(psd => {
 			const color = getLayerCanvas('color', psd);
 			const shadow = getLayerCanvas('shadow', psd);
-			addColorShadow(result, `${dir}_${psd.name}`, color, shadow, palettes);
+			addColorShadow(result, `${spriteName}_${psd.name}`, color, shadow, palettes);
 		});
 }
 
-function getObjectsFromPsds(result: Result, directory: string) {
+function getObjectsFromPsds(result: Result, directory: string, subDirectories = false) {
 	openPsdFiles(directory, /psd$/)
 		.forEach(psd => getObjectFromPsd(result, psd, psd.name));
 
-	getDirectories(directory)
+	const gd = subDirectories ? getDirectoriesAndSubDirectories  : getDirectories;
+	gd(directory)
 		.filter(dir => !/^_/.test(path.basename(dir)))
 		.forEach(dir => {
 			const files = openPsdFiles(dir, /psd$/)
 				.filter(psd => !/^_/.test(path.basename(psd.name)));
-
-			getObjectGroupFromPsd(result, files, path.basename(dir));
+			const splitPath = dir.split(directory)[1]
+			const spriteName = (splitPath.startsWith('/') ? splitPath.slice(1) : splitPath).split('/').join('$');
+			getObjectGroupFromPsd(result, files, spriteName);
 		});
 }
 
@@ -672,7 +674,6 @@ function createAnimations({ objects2, sprites }: Result, directory: string) {
 
 		objects2[psd.name] = { frames, palette, shadow } as Animation;
 	});
-
 	getDirectories(directory)
 		.filter(dir => !/^_/.test(path.basename(dir)))
 		.forEach(dir => {
@@ -707,7 +708,7 @@ function createEmoteAnimations({ objects2, sprites }: Result, directory: string)
 const palettes = [defaultPalette];
 
 function createObject(name: string, value: any) {
-	if (!/^[a-z_][a-z0-9_]*(: [a-z]+(\[\])*)?$/i.test(name)) {
+	if (!/^[a-z_$][a-z0-9_$]*(: [a-z]+(\[\])*)?$/i.test(name)) {
 		throw new Error(`Invalid sprite name (${name})`);
 	}
 
@@ -773,7 +774,6 @@ function obj(value: any, name: string, indent = false): string {
 						'\tundefined,'
 					).join('\n')}\n];`);
 			}
-
 			const items = `\n${value.map((x, i) => '\t' + obj(x, `${name}[${i}]`)).join(',\n')}\n`;
 			return `[${indent ? items : items.replace(/\t/g, '').replace(/\n/g, ' ').trim()}];` +
 				'\n' + lines.join('\n') + '\n';
@@ -1043,7 +1043,7 @@ function createPonySprites(result: Result) {
 	// 	.forEach((frame: any, i: number) => frame[1] = [pegasus[i]]);
 
 	getTreesFromPsds(result, path.join(sourcePath, 'trees'));
-	getObjectsFromPsds(result, path.join(sourcePath, 'objects'));
+	getObjectsFromPsds(result, path.join(sourcePath, 'objects'), true);
 
 	createButtons(result, path.join(sourcePath, 'buttons'));
 	createAnimations(result, path.join(sourcePath, 'animations'));
