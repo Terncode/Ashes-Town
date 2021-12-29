@@ -54,6 +54,17 @@ export function mkdir(dirpath: string) {
 const isDirectory = (dir: string) => fs.lstatSync(dir).isDirectory();
 
 export const getDirectories = (dir: string) => fs.readdirSync(dir).map(name => path.join(dir, name)).filter(isDirectory);
+export function getDirectoriesAndSubDirectories(dir: string) {
+	const directories: string[] = fs.readdirSync(dir).map(name => path.join(dir, name)).filter(isDirectory);
+	const subDirectories: string[] = [];
+	for (const directory of directories) {
+		const subDirectoriesOfTheDirectory = getDirectoriesAndSubDirectories(directory);
+		for (const subDirectory of subDirectoriesOfTheDirectory) {
+			subDirectories.push(subDirectory);
+		}
+	}
+	return [...directories, ...subDirectories];
+}
 
 function findLayerByPath([name, ...child]: string[], layer: Layer | Psd | undefined): Layer | undefined {
 	return name ? findLayerByPath(child, layer && findByName(layer.children, name)) : layer;
