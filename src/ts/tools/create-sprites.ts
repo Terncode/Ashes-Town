@@ -588,7 +588,7 @@ function getObjectsFromPsds(result: Result, directory: string, subDirectories = 
 			const files = openPsdFiles(dir, /psd$/)
 				.filter(psd => !/^_/.test(path.basename(psd.name)));
 			const splitPath = dir.split(directory)[1]
-			const spriteName = (splitPath.startsWith('/') ? splitPath.slice(1) : splitPath).split('/').join('$');
+			const spriteName = (splitPath.startsWith(path.sep) ? splitPath.slice(1) : splitPath).split(path.sep).join('$');
 			getObjectGroupFromPsd(result, files, spriteName);
 		});
 }
