@@ -410,7 +410,7 @@ export const invKnife = describeInventoryItem('knife', { default: 'Knife', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_combat_knife,
+		sprite: sprites.wepmel$sharp_combat_knife,
 		offset: { x: 2 }
 	}
 });
@@ -419,7 +419,7 @@ export const invKnife2 = describeInventoryItem('knife2', { default: 'Knife', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_combatknifeblood,
+		sprite: sprites.wepmel$sharp_combatknifeblood,
 		offset: { x: 2 }
 	}
 });
@@ -428,7 +428,7 @@ export const invRazor = describeInventoryItem('razor', { default: 'Razor', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_razor,
+		sprite: sprites.wepmel$sharp_razor,
 		offset: { x: 2 }
 	}
 });
@@ -437,7 +437,7 @@ export const invCleaver = describeInventoryItem('cleaver', { default: 'Cleaver',
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_cleaver,
+		sprite: sprites.wepmel$sharp_cleaver,
 		offset: { x: 5 }
 	}
 });
@@ -446,7 +446,7 @@ export const invBoard = describeInventoryItem('board', { default: 'Board', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_board1,
+		sprite: sprites.wepmel$blunt_board1,
 		offset: { x: 7 }
 	}
 });
@@ -455,7 +455,7 @@ export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nail
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_board2,
+		sprite: sprites.wepmel$blunt_board2,
 		offset: { x: 7 }
 	}
 });
@@ -464,7 +464,7 @@ export const invWrench = describeInventoryItem('wrench', { default: 'Wrench', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_wrench,
+		sprite: sprites.wepmel$blunt_wrench,
 		offset: { x: 5 }
 	}
 });
@@ -481,7 +481,7 @@ export const invBat = describeInventoryItem('bat', { default: 'Bat', ru: 'Бит
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_baseballbat,
+		sprite: sprites.wepmel$blunt_baseballbat,
 		offset: { x: 4 },
 	}
 });
@@ -490,7 +490,7 @@ export const invBat2 = describeInventoryItem('bat2', { default: 'Bat', ru: 'Би
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_baseballbat1,
+		sprite: sprites.wepmel$blunt_baseballbat1,
 		offset: { x: -4 },
 	}
 });
@@ -499,7 +499,7 @@ export const invBat3 = describeInventoryItem('bat3', { default: 'Bat (nails)', r
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_baseballbat2,
+		sprite: sprites.wepmel$blunt_baseballbat2,
 		offset: { x: -4 },
 	}
 });
@@ -508,7 +508,7 @@ export const invBaton = describeInventoryItem('baton', { default: 'Baton', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_baton,
+		sprite: sprites.wepmel$blunt_baton,
 	}
 });
 export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default: 'Kitchen knife', ru: 'Кухонный нож'}, {
@@ -516,7 +516,7 @@ export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_knife,
+		sprite: sprites.wepmel$sharp_knife,
 		offset: { x: 3 }
 	}
 });
@@ -525,7 +525,7 @@ export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet',
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_hatchet1,
+		sprite: sprites.wepmel$sharp_hatchet1,
 		offset: { x: 5 }
 	}
 });
@@ -534,7 +534,7 @@ export const invHatchet2 = describeInventoryItem('hatchet2', { default: 'Hatchet
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_hatchet2,
+		sprite: sprites.wepmel$sharp_hatchet2,
 		offset: { x: 5 }
 	}
 });
@@ -543,7 +543,7 @@ export const invMachete = describeInventoryItem('machete', { default: 'Machete',
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_machetev1,
+		sprite: sprites.wepmel$sharp_machetev1,
 		offset: { x: 5 }
 	}
 });
@@ -552,7 +552,7 @@ export const invMachete2 = describeInventoryItem('machete2', { default: 'Machete
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_machetev2,
+		sprite: sprites.wepmel$sharp_machetev2,
 		offset: { x: 5 }
 	}
 });
@@ -561,7 +561,7 @@ export const invPan = describeInventoryItem('pan', { default: 'Pan', ru: 'Ско
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_pan,
+		sprite: sprites.wepmel$blunt_pan,
 		offset: { x: 4 }
 	}
 });
@@ -579,7 +579,7 @@ export const invSledgeHammer = describeInventoryItem('sledge_hammer', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_sledgehammer,
+		sprite: sprites.wepmel$blunt_sledgehammer,
 		offset: { x: 8 }
 	}
 });
@@ -588,7 +588,7 @@ export const invFireAxe = describeInventoryItem('fire_axe', { default: 'Fire axe
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_fireaxe,
+		sprite: sprites.wepmel$sharp_fireaxe,
 		offset: { x: 8 }
 	}
 });
@@ -597,7 +597,7 @@ export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf c
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_golfclub,
+		sprite: sprites.wepmel$blunt_golfclub,
 		offset: { x: 8 }
 	}
 });
@@ -606,7 +606,7 @@ export const invHockeyStick = describeInventoryItem('hockey_stick', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_hockeystick,
+		sprite: sprites.wepmel$blunt_hockeystick,
 		offset: { x: 8 }
 	}
 });
@@ -615,7 +615,7 @@ export const invKatana = describeInventoryItem('katana', { default: 'Katana', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_katana,
+		sprite: sprites.wepmel$sharp_katana,
 		offset: { x: 6 }
 	}
 });
@@ -633,7 +633,7 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_nukasignSmall,
+		sprite: sprites.wepmel$icons_nukasignSmall,
 		offset: {x: 11 }
 	}
 });
@@ -642,7 +642,7 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_sparklesignSmall,
+		sprite: sprites.wepmel$icons_sparklesignSmall,
 		offset: { x: 11 }
 	}
 });
@@ -651,7 +651,7 @@ export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop s
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_stopsignSmall,
+		sprite: sprites.wepmel$icons_stopsignSmall,
 		offset: { x: 10 }
 	}
 });
@@ -660,7 +660,7 @@ export const invSickle = describeInventoryItem('sickle', { default: 'Sickle', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel2_serp,
+		sprite: sprites.wepmel$sharp_serp,
 		offset: { x: 1 }
 	}
 });
@@ -669,7 +669,7 @@ export const invKnifeSpear = describeInventoryItem('knifespear', { default: 'Kni
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_knifespearSmall,
+		sprite: sprites.wepmel$icons_knifespearSmall,
 		offset: { x: 3 }
 	}
 });
@@ -678,7 +678,7 @@ export const invSpear = describeInventoryItem('spear', { default: 'Spear', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_spearSmall,
+		sprite: sprites.wepmel$icons_spearSmall,
 		offset: { x: 3 }
 	}
 });
@@ -695,7 +695,7 @@ export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.wepmel_scytheIcon,
+		sprite: sprites.wepmel$icons_scytheSmall,
 		offset: { x: 3 }
 	}
 });

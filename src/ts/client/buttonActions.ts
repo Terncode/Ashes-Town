@@ -884,8 +884,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-melee': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel_knife.palettes![0]);
-								batch.drawSprite(sprites.wepmel_knife.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_knife.palettes![0]);
+								batch.drawSprite(sprites.wepmel$sharp_knife.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'switch-gun': {
@@ -945,8 +945,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'paint-object': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel2_screwdriver.palettes![0]);
-								batch.drawSprite(sprites.wepmel2_screwdriver.color, WHITE, palette, 2, 6);
+								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_screwdriver.palettes![0]);
+								batch.drawSprite(sprites.wepmel$sharp_screwdriver.color, WHITE, palette, 2, 6);
 								break;
 							}
 							case 'move-object': {

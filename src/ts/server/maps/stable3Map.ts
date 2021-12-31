@@ -65,13 +65,13 @@ export function createStable3Map(world: World): ServerMap {
 	placeInRow(4.5, 7, 5, 3, entities.stableWallNoCover, add);
 	placeInRow(22.5, 7, 5, 3, entities.stableWallNoCover, add);
 	//insides
-	placeInRow(4.5, 19, 3, 3, entities.stableWall, add);
-	placeInRow(4.5, 25, 3, 3, entities.stableWall, add);
+	placeInRow(4.5, 19, 3, 3, entities.stableWallLong, add);
+	placeInRow(4.5, 25, 3, 3, entities.stableWallLong, add);
 	placeInRow(40.5, 33, 2, 3, entities.stableWallNoCover, add);
 	add(entities.stableWallSingleNoCover(45.5, 33));
-	placeInRow(46.5, 33, 3, 3, entities.stableWall, add);
+	placeInRow(46.5, 33, 3, 3, entities.stableWallLong, add);
 	createStableDoor(55.5, 33, false, world, map);
-	add(entities.stableWall(58.5, 33));
+	add(entities.stableWallLong(58.5, 33));
 	add(entities.stableWallSingle(12.5, 19));
 	createStableDoor(14.5, 19, false, world, map);
 	add(entities.stableWallSingle(16.5, 19));
@@ -79,7 +79,7 @@ export function createStable3Map(world: World): ServerMap {
 	createStableDoor(14.5, 25, false, world, map);
 	add(entities.stableWallSingle(16.5, 25));
 
-	placeInRow(40.5, 39, 2, 3, entities.stableWall, add);
+	placeInRow(40.5, 39, 2, 3, entities.stableWallLong, add);
 	placeInRow(40.5, 39, 2, 3, entities.stableWallTop, add);
 	add(entities.stableWallSingle(45.5, 39));
 	add(entities.stableWallTopShort(45.5, 39));
@@ -87,7 +87,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopShort(58, 19));
 	add(entities.stableWallTopShort(59, 19));
 
-	add(entities.stableWall(23.5, 31));
+	add(entities.stableWallLong(23.5, 31));
 	createStableDoor(26.5, 31, false, world, map);
 	add(entities.stableWallSingle(28.5, 31));
 
