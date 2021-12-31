@@ -106,6 +106,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.stablexmastree2(36.3125, 38.375));
 		add(entities.stablexmastreestump(36.34375, 38.25));
 		add(entities.giftPilePine(36.25, 39.25));
+		add(entities.xmasTreeTiny1(31.59375, 28.17));
 	}
 
 	if (isNewYears) {

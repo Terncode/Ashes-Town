@@ -3769,15 +3769,15 @@ export const caveCover = registerMix(n('cave-cover'),
 
 export const pipe = doodad(n('pipe'), sprites.pipe, 7, 65, 0,
 	mixColliderRounded(-5, 4, 10, 5, 4),
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY), mixOrder(4));
 
 //stable decals
 
 export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 53, 0, mixOrder(1));
 
 //ashesxmas
-export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(2));
-export const meshura1kitchen = doodad(n('meshura1kitchen'), sprites.xmasdec1, 0, 60, 0, mixOrder(2));
+export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(3));
+export const meshura1kitchen = doodad(n('meshura1kitchen'), sprites.xmasdec1, 0, 60, 0, mixOrder(3));
 export const meshura2left = doodad(n('meshura2left'), sprites.xmasdec2left, 0, 168, 0);
 export const meshura2right = doodad(n('meshura2right'), sprites.xmasdec2right, 0, 168, 0);
 export const meshura2rightSaloon = doodad(n('meshura2rightSaloon'), sprites.xmasdecsaloon, 0, 102, 0);

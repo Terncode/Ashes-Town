@@ -210,7 +210,7 @@ export function pickGift(client: IClient) {
 }
 
 export function pickConfetti(client: IClient) {
-	return pickUpEntity(client, entities.confetti1.type);
+	return pickUpEntity(client, entities.confettiGun.type);
 }
 
 export function pickCap(client: IClient) {
