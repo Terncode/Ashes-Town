@@ -214,9 +214,9 @@ function medbay (spawn: number) {
 		add(entities.stableWallMiddleSideLeft(23, 104));
 		add(entities.stableWallMiddleSideRight(23, 108));
 		add(entities.stableWallMiddleSideLeft(13, 108));
-		add(entities.stableWallTopRight(23, 100));
-		add(entities.stableWallTopRight(33, 104));
-		add(entities.stableWallTopLeft(13, 100));
+		add(entities.stableWallCorner4(23, 100));
+		add(entities.stableWallCorner4(33, 104));
+		add(entities.stableWallCorner3(13, 100));
 		add(entities.stableWallTopHalfWall(15.500, 108));
 		add(entities.stableWallTopHalfWall(19, 108));
 		add(entities.stableWallTopHalfWall(25, 108));
@@ -337,7 +337,7 @@ function security (spawn: number) {
 		add(entities.stableSecurityBed(37.46875, 82));
 		add(entities.stableSecurityBedSide2(37.46875, 82));
 
-		add(entities.stableWallTopLeft(28, 82));
+		add(entities.stableWallCorner3(28, 82));
 		add(entities.stableWallMiddleSideLeft(40, 87));
 		add(entities.stableWallMiddleSideLeft(28, 90));
 		add(entities.stableWallMiddleSideRight(51, 87));
@@ -525,8 +525,8 @@ function pool (spawn: number) {
 	add(entities.stableWallTop(33 + poolX, 37 + poolY));
 	add(entities.stableWallTop(36 + poolX, 37 + poolY));
 	add(entities.stableWallTop(39 + poolX, 37 + poolY));
-	add(entities.stableWallTopLeft(28 + poolX, 37 + poolY));
-	add(entities.stableWallTopRight(41 + poolX, 37 + poolY));
+	add(entities.stableWallCorner3(28 + poolX, 37 + poolY));
+	add(entities.stableWallCorner4(41 + poolX, 37 + poolY));
 }
 };
 
@@ -580,8 +580,8 @@ function overmare (spawn: number) {
 	add(entities.stableWallTop(31.500 + overmareX, 28 + overmareY));
 	add(entities.stableWallTop(34.500 + overmareX, 28 + overmareY));
 	add(entities.stableWallTop(37.500 + overmareX, 28 + overmareY));
-	add(entities.stableWallTopLeft(27 + overmareX, 22 + overmareY));
-	add(entities.stableWallTopRight(41 + overmareX, 22 + overmareY));
+	add(entities.stableWallCorner3(27 + overmareX, 22 + overmareY));
+	add(entities.stableWallCorner4(41 + overmareX, 22 + overmareY));
 	add(entities.stableWallTop(39.500 + overmareX, 22 + overmareY));
 	add(entities.stableWallTop(39.500 + overmareX, 28 + overmareY));
 	add(entities.BBBstableWall(40 + overmareX, 28 + overmareY));
@@ -694,8 +694,8 @@ function library (spawn: number) {
 		add(entities.stableWallTop(54 + libX, 20 + libY));
 		add(entities.stableWallTop(57 + libX, 20 + libY));
 		add(entities.stableWallTopShort(59 + libX, 20 + libY));
-		add(entities.stableWallTopLeft(45 + libX, 20 + libY));
-		add(entities.stableWallTopRight(60 + libX, 20 + libY));
+		add(entities.stableWallCorner3(45 + libX, 20 + libY));
+		add(entities.stableWallCorner4(60 + libX, 20 + libY));
 		add(entities.stableWallTopShort(46 + libX, 20 + libY));
 		add(entities.stableWallSide(45 + libX, 22 + libY));
 		add(entities.stableWallSide(45 + libX, 25 + libY));
@@ -770,7 +770,7 @@ function library (spawn: number) {
 
 		placeInRow(46.5, 35, 4, 3, entities.stableWallHalf, add);
 
-		add(entities.stableWallTopLeft(40, 25));
+		add(entities.stableWallCorner3(40, 25));
 		add(entities.stableWallMiddleSideLeft(40, 35));
 		add(entities.stableWallSide(40, 33));
 		add(entities.stableWallSide(60, 34));
@@ -814,11 +814,11 @@ function garden (spawn: number) {
 		add(entities.stableWallTop(27, 71));
 		add(entities.stableWallTopShort(20.500, 59));
 		add(entities.stableWallTopShort(21.500, 59));
-		add(entities.stableWallTopRight(29, 63));
+		add(entities.stableWallCorner4(29, 63));
 		add(entities.stableWallMiddleSideLeft(22, 63));
 		add(entities.stableWallMiddleSideRight(29, 71));
 		add(entities.stableWallMiddleSideLeft(3, 71));
-		add(entities.stableWallTopRight(22, 59));
+		add(entities.stableWallCorner4(22, 59));
 		add(entities.stableWallSide(29, 65.500));
 		add(entities.stableWallSide(29, 68.500));
 		add(entities.stableWallSideShort(29, 69.500));
@@ -996,7 +996,7 @@ medbay(1);
 	add(entities.elevatorTop(19.5, 7));
 
 	//door
-	const stableElevator = add(entities.stableElevatorOpen(19.5, 7));
+	const stableElevator = add(entities.stableElevatorOpen(18, 7));
 	add(entities.elevatorlamp(19.5, 7));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stable3Exit');
 	add(entities.triggerHouseDoor(19.5, 7)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stable3Exit');

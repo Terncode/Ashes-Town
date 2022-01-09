@@ -128,7 +128,7 @@ export function createStableMap(world: World): ServerMap {
 	createStableDoor(38.5, 35, '', world, map);
 
 	//stable door open
-	add(entities.stableWallDoor(25.5, 43));
+	add(entities.stableWallDoor(24, 43));
 	add(entities.stableWallDoorArc(25.5, 43));
 	add(entities.stableDoorBottom(25.53125, 42.125));
 	add(entities.terminalDoorOff(24.3125, 43));
@@ -196,13 +196,13 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallMiddleSideRight(41, 35));
 	add(entities.stableWallMiddleSideLeft(15, 43));
 
-	add(entities.stableWallHalf(34.5, 45));
-	add(entities.stableWallHalf(37.5, 45));
-	add(entities.stableWallHalf(38.5, 45));
-	add(entities.stableWallHalfLeft(32.5, 45));
+	add(entities.stableWallHalf(33, 45));
+	add(entities.stableWallHalf(36, 45));
+	add(entities.stableWallHalfSingle(39, 45));
+	add(entities.stableWallHalfLeft(32, 45));
 
 	add(entities.stableWallMiddleSideLeft(32, 45));
-	add(entities.stableWallHalfRight(40.5, 45));
+	add(entities.stableWallHalfRight(40, 45));
 	add(entities.stableWallMiddleSideRight(41, 45));
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
@@ -244,7 +244,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.elevatorTop(20.5, 33.6666666666667));
 
 	//door
-	const stableElevator = add(entities.stableElevatorOpen(20.5, 34));
+	const stableElevator = add(entities.stableElevatorOpen(19, 34));
 	add(entities.stableElevatorShadow(19.96875, 33.875));
 	add(entities.elevatorlamp(20.5, 34));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
@@ -341,12 +341,12 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallSideShort(21, 58));
 	add(entities.stableWallSideShort(32, 58));
 
-	add(entities.stableWallTopRight(38, 28));
-	add(entities.stableWallTopRight(41, 31));
-	add(entities.stableWallTopRight(32, 43));
-	add(entities.stableWallTopLeft(15, 36));
-	add(entities.stableWallTopLeft(17, 34));
-	add(entities.stableWallTopLeft(29, 28));
+	add(entities.stableWallCorner4(38, 28));
+	add(entities.stableWallCorner4(41, 31));
+	add(entities.stableWallCorner4(32, 43));
+	add(entities.stableWallCorner3(15, 36));
+	add(entities.stableWallCorner3(17, 34));
+	add(entities.stableWallCorner3(29, 28));
 	add(entities.stableWallTop(39.5, 31));
 	add(entities.stableWallTop(30, 43));
 	add(entities.stableWallTopShort(16, 36));

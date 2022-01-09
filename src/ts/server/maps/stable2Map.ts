@@ -361,11 +361,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallSecurityNoCover(50.5625, 10));
 
 	//kitty doors
-	add(entities.stableWallKitty(34.5, 22));
+	add(entities.stableWallKitty(34, 22));
 	add(entities.stableKittyDoor1(34.5, 22.05));
 	add(entities.stableKittyDoor2(34.65625, 21.8));
 
-	add(entities.stableWallArc(15.5, 22));
+	add(entities.stableWallArc(14, 22));
 
 	//corridor benches
 	add(entities.benchMetal2(48.9375, 32));
@@ -400,10 +400,10 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.radio1Tall(8.75, 4.25));
 
-	add(entities.stableWallArcKitchen(5.5, 10));
-	add(entities.stableWallArcKitchenDoors(5.5, 10));
+	add(entities.stableWallArcKitchen(4, 10));
+	add(entities.stableWallArcKitchenDoors(4, 10));
 	add(entities.stableWallSingleBad(6.5, 10));
-	add(entities.stableWindowKitchen(8.5, 10));
+	add(entities.stableWindowKitchen(7, 10));
 
 	add(entities.stellar1metal(3.875, 4.542));
 	add(entities.fridge2clean(5.25, 4.375));
@@ -812,7 +812,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.elevatorTop(27.5, 31.75));
 
 	//door
-	const stableElevator = add(entities.stableElevatorOpen(27.5, 32));
+	const stableElevator = add(entities.stableElevatorOpen(26, 32));
 	add(entities.elevatorlamp(27.5, 32));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	add(entities.triggerHouseDoor(27.5, 30.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
@@ -872,14 +872,14 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCoverBad(32.5, 4));
 	add(entities.stableWallNoCoverBad(35.5, 4));
 	add(entities.stableWallNoCoverBad(38.5, 4));
-	add(entities.stableElevatorOpen(41.5, 4));
+	add(entities.stableElevatorOpen(40, 4));
 	add(entities.stableElevatorShadow(40.96875, 3.875));
 	add(entities.stableWallNoCoverBad(43.5, 4));
 	add(entities.stableWallSide(25, 6.042));
 	add(entities.stableWallSide(25, 8.75));
 	add(entities.stableWallSide(45, 8.50));
 	add(entities.stableWallSide(45, 6.042));
-	add(entities.stableWallTopLeft(25, 4));
+	add(entities.stableWallCorner3(25, 4));
 	add(entities.stableWallTop(27, 4));
 	add(entities.stableWallTop(30, 4));
 	add(entities.stableWallTop(33.38, 3));
@@ -889,7 +889,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTop(39, 4));
 	add(entities.stableWallTop(42, 4));
 	add(entities.stableWallTop(43, 4));
-	add(entities.stableWallTopRight(45, 4));
+	add(entities.stableWallCorner4(45, 4));
 	add(entities.elevatorTop(41.50, 4));
 	add(entities.elevatorFloor(41.50, 1.75));
 	add(entities.elevatorlamp(41.50, 4));
@@ -954,7 +954,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	placeInRow(42.5, 22, 2, 3, entities.stableWallLongBad, add);
 
-	placeInRow(11.5, 38, 4, 3, entities.stableWallMedical, add);
+	placeInRow(10, 38, 4, 3, entities.stableWallMedical, add);
 
 
 	//POOP
@@ -1047,7 +1047,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWallLongBad(41.5, 38));
 
-	add(entities.stableWallMedical(4.5, 38));
+	add(entities.stableWallMedical(3, 38));
 	add(entities.stableWallSingleMedical(6.5, 38));
 	add(entities.stableWallLongBad(50.5, 38));
 
@@ -1118,15 +1118,16 @@ export function createStable2Map(world: World): ServerMap {
 	placeInColumn(43, 43, 3, 2, entities.stableWallSide, add);
 
 	placeInRow(5.5, 50, 6, 3, entities.stableWallHalfMedical, add);
-	placeInRow(23.5, 50, 4, 3, entities.stableWallHalf, add);
-	placeInRow(36.5, 50, 5, 3, entities.stableWallHalf, add);
+	placeInRow(23, 50, 10, 1, entities.stableWallHalfSingle, add);
+	placeInRow(35, 50, 7, 1, entities.stableWallHalfSingle, add);
+	placeInRow(44, 50, 7, 1, entities.stableWallHalfSingle, add);
 	add(entities.stableWallHalfLeftMedical(11.5, 46));
 	add(entities.stableWallHalfMedical(12.5, 46));
 	add(entities.stableWallHalfLeftMedical(3.5, 50));
 	add(entities.stableWallHalfLeftMedical(11.5, 50));
-	add(entities.stableWallHalfLeft(22.5, 50));
-	add(entities.stableWallHalfLeft(34.5, 50));
-	add(entities.stableWallHalfLeft(43.5, 50));
+	add(entities.stableWallHalfLeft(22, 50));
+	add(entities.stableWallHalfLeft(34, 50));
+	add(entities.stableWallHalfLeft(43, 50));
 
 	add(entities.stableWallHalfLeftMedical(3.5, 46));
 	placeInRow(3.5, 46, 3, 3, entities.stableWallHalfMedical, add);
@@ -1135,9 +1136,9 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWallHalfRightMedical(10.5, 50));
 	add(entities.stableWallHalfRightMedical(21.5, 50));
-	add(entities.stableWallHalfRight(33.5, 50));
-	add(entities.stableWallHalfRight(42.5, 50));
-	add(entities.stableWallHalfRight(51.5, 50));
+	add(entities.stableWallHalfRight(33, 50));
+	add(entities.stableWallHalfRight(42, 50));
+	add(entities.stableWallHalfRight(51, 50));
 
 	placeInRow(4.5, 4, 4, 3, entities.stableWallTop, add);
 	placeInRow(4.5, 10, 16, 3, entities.stableWallTop, add);
@@ -1205,17 +1206,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCenter(10.5, 46));
 	add(entities.stableWallMiddleCenterBottomMedicalShortCollider(10.875, 46.34));
 	add(entities.stableWallMiddleBottomNoCollision(11, 50));
-	add(entities.stableWallTopLeft(35, 28));
-	add(entities.stableWallTopLeft(25, 28));
-	add(entities.stableWallTopLeft(14, 28));
-	add(entities.stableWallTopLeft(46, 28));
-	add(entities.stableWallTopLeft(3, 4));
-	add(entities.stableWallTopRight(9, 28));
-	add(entities.stableWallTopRight(20, 28));
-	add(entities.stableWallTopRight(30, 28));
-	add(entities.stableWallTopRight(41, 28));
-	add(entities.stableWallTopRight(52, 10));
-	add(entities.stableWallTopRight(15, 4));
+	add(entities.stableWallCorner3(35, 28));
+	add(entities.stableWallCorner3(25, 28));
+	add(entities.stableWallCorner3(14, 28));
+	add(entities.stableWallCorner3(46, 28));
+	add(entities.stableWallCorner3(3, 4));
+	add(entities.stableWallCorner4(9, 28));
+	add(entities.stableWallCorner4(20, 28));
+	add(entities.stableWallCorner4(30, 28));
+	add(entities.stableWallCorner4(41, 28));
+	add(entities.stableWallCorner4(52, 10));
+	add(entities.stableWallCorner4(15, 4));
 	add(entities.stableWallTopShortLeft(10.5, 50));
 	add(entities.stableWallTopShortLeft(21.5, 50));
 	add(entities.stableWallTopShortLeft(33.5, 50));
@@ -1230,7 +1231,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopShortLeft(10.5, 46));
 	add(entities.stableWallTopShortRight(11.125, 46));
 
-	add(entities.stableWallTopRight(15, 4));
+	add(entities.stableWallCorner4(15, 4));
 	add(entities.stableWallMiddleSideLeft(3, 22));
 	add(entities.stableWallMiddleSideLeft(3, 10));
 	add(entities.stableWallMiddleSideLeft(3, 32));

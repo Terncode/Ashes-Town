@@ -3827,10 +3827,10 @@ export const stablesecuritystand3 = doodad(n('stable-securitystand3'), sprites.s
 
 //
 //qwe
-export const stableWallMedical = doodad(n('stableWallMedical'), sprites.stableWalls$palettes_wall, 48, 72, 2,
-	mixCover(-48, -72, 0, 0),
-	mixColliderRounded(-48, 0, 96, 0, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), badWall);
+export const stableWallMedical = doodad(n('stableWallMedical'), sprites.stableWalls$palettes_wall, 0, 72, 2,
+	mixCover(0, -72, 0, 0),
+	mixColliderRounded(0, 0, 96, 0, 0, true),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 export const stableWallHalfMedical = doodad(n('stableWallHalfMedical'), sprites.stableWalls$half_wallHalf, 48, 18, 2,
 	mixColliderRounded(-48, 0, 96, 0, 0, true), badWall);
 export const stableWallHalfLeftMedical = doodad(n('stableWallHalfLeftMedical'), sprites.stableWalls$half_wallHalfLeft, 16, 72, 2,
@@ -3839,16 +3839,16 @@ export const stableWallHalfRightMedical = doodad(n('stableWallHalfRightMedical')
 	mixColliderRounded(-12, 0, 32, 0, 0, true), mixOrder(1), badWall);
 export const stableWallMiddleCenterBottomMedical = doodad(n('stableWallMiddleCenterBottomMedical'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 2, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2));
 export const stableWallMiddleCenterBottomMedicalShortCollider = doodad(n('stableWallMiddleCenterBottomMedicalShortCollider'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 2, mixColliderRounded(-4, -48, 16, 48, 0, true), mixOrder(2));
-export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stableWalls$palettes_wallDoor, 48, 72, 2,
+export const stableWallDoorMedical = doodad(n('stableWallDoorMedical'), sprites.stableWalls$palettes_wallDoor, 0, 72, 2,
 	mixColliders(
-		collider(-36, 0, 10, 0, true),
-		collider(33, 0, 10, 0, true),
-		collider(-26, 0, 0, 5, true),
-		collider(-44, -5, 0, 5, true),
+		collider(12, 0, 10, 0, true),
+		collider(81, 0, 10, 0, true),
+		collider(22, 0, 0, 5, true),
+		collider(4, -5, 0, 5, true),
 	),
-	mixCover(-48, -72, 0, 0),
-	mixInteract(-47, -38, 17, 19, 2),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1), badWall);
+	mixCover(0, -72, 0, 0),
+	mixInteract(1, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 export const stableWallSingleMedical = doodad(n('stableWallSingleMedical'), sprites.stableWalls$palettes_wallSingle, 16, 72, 2,
 	mixCover(-16, -72, 0, 0),
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
@@ -3870,26 +3870,26 @@ export const stableWallHalfBadRight = doodad(n('stable-wall-half-right'), sprite
 	mixColliderRounded(-12, 0, 32, 0, 0, true), mixOrder(1), badWall);
 
 
-export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stableWalls$arcs_wallArc, 48, 72, 0,
-	mixCover(-48, -72, 0, 0),
+export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stableWalls$arcs_wallArc, 0, 72, 0,
+	mixCover(0, -72, 0, 0),
 	mixColliders(
-		collider(-48, 0, 8, 0, true),
-		collider(38, 0, 8, 0, true)),
+		collider(0, 0, 8, 0, true),
+		collider(86, 0, 8, 0, true)),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), badWall);
 
-export const stableWallArcKitchen = doodad(n('stable-wall-arc-kitchen'), sprites.stableWalls$arcs_wallArcKitchen, 48, 72, 0,
-	mixCover(-48, -72, 0, 0),
+export const stableWallArcKitchen = doodad(n('stable-wall-arc-kitchen'), sprites.stableWalls$arcs_wallArcKitchen, 0, 72, 0,
+	mixCover(0, -72, 0, 0),
 	mixColliders(
-		collider(-48, 0, 8, 0, true),
-		collider(6, 0, 8, 0, true)),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), badWall);
+		collider(0, 0, 8, 0, true),
+		collider(52, 0, 8, 0, true)),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const stableWallArcKitchenDoors = doodad(n('stable-wall-arc-kitchen-doors'), sprites.stableExtras_wallArcKitchenDoors, 39, 20, 0);
+export const stableWallArcKitchenDoors = doodad(n('stable-wall-arc-kitchen-doors'), sprites.stableExtras_wallArcKitchenDoors, -9, 20, 0);
 
-export const stableWallKitty = doodad(n('stable-wall-cat'), sprites.stableWalls_wallKitty, 16, 72, 0,
-	mixCover(-16, -72, 0, 0),
-	mixColliderRounded(-16, 0, 32, 0, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), badWall);
+export const stableWallKitty = doodad(n('stable-wall-cat'), sprites.stableWalls_wallKitty, 0, 72, 0,
+	mixCover(0, -72, 0, 0),
+	mixColliderRounded(0, 0, 32, 0, 0, true),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableWallNoCoverBad = doodad(n('stable-wall-no-cover'), sprites.stableWalls$palettes_wall, 48, 72, 0,
 	mixColliderRounded(-48, 0, 96, 0, 0, true),
@@ -3904,10 +3904,10 @@ export const stableWallSingleBadNoCover = doodad(n('stable-wall-single-no-cover'
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY), badWall);
 
-export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.stableWalls$windows_wallWindowKitchen, 48, 72, 0,
-	mixCover(-48, -72, 0, 0),
-	mixColliderRect(-36, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), badWall);
+export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.stableWalls$windows_wallWindowKitchen, 0, 72, 0,
+	mixCover(0, -72, 0, 0),
+	mixColliderRect(12, 0, 72, 0, true),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 
 const stableWindowCover =  mixCover(0, -72, 0, 0);
@@ -3936,16 +3936,16 @@ export const stableWallSingleSecurityNoCover = doodad(n('stable-wall-security-si
 	mixColliderRounded(-16, 0, 32, 0, 0, true),
 	mixFlags(EntityFlags.StaticY), badWall);
 
-export const stableWallDoorSecurity = doodad(n('stableWallDoorSecurity'), sprites.stableWalls$palettes_wallDoor, 48, 72, 1,
+export const stableWallDoorSecurity = doodad(n('stableWallDoorSecurity'), sprites.stableWalls$palettes_wallDoor, 0, 72, 1,
 	mixColliders(
-		collider(-36, 0, 10, 0, true),
-		collider(33, 0, 10, 0, true),
-		collider(-26, 0, 0, 5, true),
-		collider(-44, -5, 0, 5, true),
+		collider(12, 0, 10, 0, true),
+		collider(81, 0, 10, 0, true),
+		collider(22, 0, 0, 5, true),
+		collider(4, -5, 0, 5, true),
 	),
-	mixCover(-48, -72, 0, 0),
-	mixInteract(-47, -38, 17, 19, 2),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1), badWall);
+	mixCover(0, -72, 0, 0),
+	mixInteract(1, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
 //const terminalDoorLight = 0x00ff00ff;
 //const terminalDoorLightDenied = 0xff1200ff;
@@ -3992,28 +3992,28 @@ export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0x0c
 export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
 
 
-export const stableWallDoorArc = doodad(n('stableWallDoorArc'), sprites.stableWalls$arcs_wallDoorArc, 31, 65, 0, mixFlags(EntityFlags.StaticY), badWall);
+export const stableWallDoorArc = doodad(n('stableWallDoorArc'), sprites.stableWalls$arcs_wallDoorArc, 31, 65, 0, mixFlags(EntityFlags.StaticY));
 
-export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stableWalls$palettes_wallDoor, 48, 72, 0,
+export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stableWalls$palettes_wallDoor, 0, 72, 0,
 	mixColliders(
-		collider(-36, 0, 10, 0, true),
-		collider(33, 0, 10, 0, true),
-		collider(-26, 0, 0, 5, true),
-		collider(-44, -5, 0, 5, true),
+		collider(12, 0, 10, 0, true),
+		collider(81, 0, 10, 0, true),
+		collider(22, 0, 0, 5, true),
+		collider(4, -5, 0, 5, true),
 	),
-	mixCover(-48, -72, 0, 0),
-	mixInteract(-47, -38, 17, 19, 2),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1), badWall);
+	mixCover(0, -72, 0, 0),
+	mixInteract(1, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1));
 
-	export const stableWallDoorNoCover = doodad(n('stableWallDoorNoCover'), sprites.stableWalls$palettes_wallDoor, 48, 72, 0,
+	export const stableWallDoorNoCover = doodad(n('stableWallDoorNoCover'), sprites.stableWalls$palettes_wallDoor, 0, 72, 0,
 	mixColliders(
-		collider(-36, 0, 10, 0, true),
-		collider(33, 0, 10, 0, true),
-		collider(-26, 0, 0, 5, true),
-		collider(-44, -5, 0, 5, true),
+		collider(12, 0, 10, 0, true),
+		collider(81, 0, 10, 0, true),
+		collider(22, 0, 0, 5, true),
+		collider(4, -5, 0, 5, true),
 	),
-	mixInteract(-47, -38, 17, 19, 2),
-	mixFlags(EntityFlags.StaticY | EntityFlags.Interactive), mixOrder(1), badWall);
+	mixInteract(1, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.Interactive), mixOrder(1));
 
 export const enum stableDoorAnimation {
 	Closing = 0,
@@ -4051,11 +4051,11 @@ export const stableDoorAlarm = registerMix(n('stableDoorAlarm'),
 	}),
 	mixFlags(EntityFlags.SeeThrough));
 
-export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stableWalls_wallElevator, 48, 72, 0,
+export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stableWalls_wallElevator, 0, 72, 0,
 	mixColliders(
-		collider(-48, -26, 24, 26, true),
-		collider(22, -26, 24, 26, true),
-), mixFlags(EntityFlags.StaticY), badWall);
+		collider(0, -26, 24, 26, true),
+		collider(70, -26, 24, 26, true),
+), mixFlags(EntityFlags.StaticY));
 
 export const stableElevatorShadow = doodad(n('stableElevatorShadow'), sprites.stableExtras_elevatorShadow, 0, 49, 0);
 
@@ -4075,8 +4075,10 @@ export const stableWallSideShort = doodad(n('stable-wall-side-short'), sprites.s
 export const stableWallSideShortNoCollider = doodad(n('stableWallSideShortNoCollider'), sprites.stableWalls$tops_sideShort, 4, 24 + 48, 0, mixOrder(1));
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stableWalls$tops_top, 48, 80, 0, mixOrder(1));
 export const stableWallTopShort = doodad(n('stable-wall-top-short'), sprites.stableWalls$tops_topShort, 16, 80, 0, mixOrder(1));
-export const stableWallTopLeft = doodad(n('stable-wall-top-left'), sprites.stableWalls$tops_topLeft, 4, 80, 0, mixOrder(2));
-export const stableWallTopRight = doodad(n('stable-wall-top-right'), sprites.stableWalls$tops_topRight, 16, 80, 0, mixOrder(2));
+export const stableWallCorner1 = doodad(n('stableWallTopCorner1'), sprites.stableWalls$tops_topCorner1, 16, 73, 0, mixOrder(2));
+export const stableWallCorner2 = doodad(n('stableWallTopCorner2'), sprites.stableWalls$tops_topCorner2, 4, 73, 0, mixOrder(2));
+export const stableWallCorner3 = doodad(n('stableWallTopCorner3'), sprites.stableWalls$tops_topCorner4, 4, 80, 0, mixOrder(2)); //stable-wall-top-left
+export const stableWallCorner4 = doodad(n('stableWallTopCorner4'), sprites.stableWalls$tops_topCorner3, 16, 80, 0, mixOrder(2)); //stable-wall-top-right
 export const stableWallTopCenter = doodad(n('stable-wall-top-center'), sprites.stableWalls$tops_topCenter, 0, 88, 0, mixOrder(2));
 export const stableWallTopShortLeft = doodad(n('stable-wall-top-short-left'), sprites.stableWalls$tops_topShortLeft, 1, 80, 0, mixOrder(4));
 export const stableWallTopShortRight = doodad(n('stable-wall-top-short-right'), sprites.stableWalls$tops_topShortRight, 0, 80, 0, mixOrder(4));

@@ -722,8 +722,8 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			wallEntity = entities.stableWallDoorSecurity;
 			break;
 	}
-	const wall = world.addEntity(wallEntity(x, y), map);
-	wall.boopX = -1;
+	const wall = world.addEntity(wallEntity(x - 1.5, y), map);
+	wall.boopX = 0.5;
 
 	const kickTrigger = (_: ServerEntity, client: IClient) => {
 		world.kick(client, 'unstuck');
