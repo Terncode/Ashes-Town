@@ -48,7 +48,6 @@ const lintCode = code => (code.trim() + '\n')
 	.replace(/"/g, "'");
 
 const npmScript = (name, args = []) => {
-	console.log(['run', name, ...args])
 	const func = () => runAsync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', name, ...args]);
 	func.displayName = `npm run ${name}`;
 	return func;
