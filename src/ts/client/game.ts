@@ -249,7 +249,7 @@ export class PonyTownGame implements Game {
 	webgl?: WebGL;
 	actionsChanged = true;
 	debug: DebugFlags = {};
-	debugObj = DEVELOPMENT ? {
+	debugObj = BETA ? {
 		fpsHistory: new DebugArray(64),
 		entities: new DebugArray(64),
 		lightEntities: new DebugArray(64),
@@ -1399,7 +1399,7 @@ export class PonyTownGame implements Game {
 			this.drawFps = this.frames * 1000 / (now - this.lastFps);
 			this.frames = 0;
 			this.lastFps = now;
-			if (DEVELOPMENT) {
+			if (BETA) {
 				this.debugObj!.fpsHistory.push(this.drawFps);
 				this.debugObj!.drawEntities.push(this.entitiesDrawn);
 				this.debugObj!.entities.push(this.map.entities.length);
@@ -1824,11 +1824,11 @@ export class PonyTownGame implements Game {
 			spriteBatch.restore();
 			spriteBatch.end();
 
-			if (DEVELOPMENT && this.debug.showGraph) {
+			if ((DEVELOPMENT || BETA) && this.debug.showGraph) {
 				drawDebugGraph(this);
 			}
 
-			if (DEVELOPMENT && showPalette) {
+			if ((DEVELOPMENT || BETA) && showPalette) {
 				const paletteTexture = this.paletteManager.texture!;
 				const { width, height } = paletteTexture;
 
