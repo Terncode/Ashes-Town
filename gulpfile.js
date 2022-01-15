@@ -32,7 +32,7 @@ function swallowError(e) {
 }
 
 const runAsync = (command, args) => new Promise((resolve, reject) => {
-	const proc = spawn(command, args)
+	const proc = spawn(command, args, { shell: true	})
 		.on('error', reject)
 		.on('exit', resolve);
 
@@ -48,6 +48,7 @@ const lintCode = code => (code.trim() + '\n')
 	.replace(/"/g, "'");
 
 const npmScript = (name, args = []) => {
+	console.log(['run', name, ...args])
 	const func = () => runAsync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', name, ...args]);
 	func.displayName = `npm run ${name}`;
 	return func;
@@ -283,13 +284,13 @@ if (argv.main) {
 }
 
 if (argv.beta) {
-	webpackArgs.push('--env');
-	webpackArgs.push('beta');
+	webpackArgs.push('--env beta');
+	//webpackArgs.push('beta');
 }
 
 if (argv.timing) {
-	webpackArgs.push('--env');
-	webpackArgs.push('timing');
+	webpackArgs.push('--env timing');
+	//webpackArgs.push('timing');
 }
 
 const webpackProd = npmScript(webpackScript, webpackArgs);
