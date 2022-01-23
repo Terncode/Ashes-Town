@@ -61,6 +61,12 @@ export const enum MapFlags {
 	EditableEntitiesFire = 16,
 }
 
+export const enum MapFirearmUsage {
+	Forbidden = 0,
+	PartyOnly = 1,
+	Allowed = 2,
+}
+
 export const enum NotificationFlags {
 	None = 0,
 	Ok = 1,
@@ -1363,6 +1369,7 @@ export interface MapInfo {
 	defaultTile: TileType;
 	tileChangeRange: number;
 	editableArea?: Rect;
+	firearmFlags: MapFirearmUsage;
 }
 
 export interface WorldMap extends IMap<Region | undefined> {

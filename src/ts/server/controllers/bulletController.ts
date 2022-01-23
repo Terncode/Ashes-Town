@@ -3,12 +3,12 @@ import { isEntityColliding } from '../../common/collision';
 import { REGION_SIZE } from '../../common/constants';
 import { isFacingRight } from '../../common/entityUtils';
 import { bulletEntities } from '../../common/gunsDefinitions';
-import { Point, WeaponDescription } from '../../common/interfaces';
+import { MapFirearmUsage, Point, WeaponDescription } from '../../common/interfaces';
 import { attachDebugMethod, clamp, distance, distanceXY, pushUniq, removeItem } from '../../common/utils';
 import { getEntityNameFromType } from '../../components/services/model';
 import { getDestFromVelocity as updateEntityVelocity } from '../entityUtils';
 import { getExpectedRegion, transferToRegion } from '../regionUtils';
-import { BulletServerEntity, Controller, IClient, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
+import { BulletServerEntity, Controller, IClient, ServerEntity, ServerMap, ServerParty, ServerRegion } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
 
@@ -59,16 +59,20 @@ export class BulletController implements Controller {
 		timingEnd();
 	}
 
-	addMovingBullet(bullet: ServerEntity, initialPos: Point, def: WeaponDescription, map: ServerMap, owner: ServerEntity) {
+	addMovingBullet(bullet: ServerEntity, initialPos: Point, def: WeaponDescription, map: ServerMap, owner: ServerEntity, party?: ServerParty) {
 		this.world.addEntity(bullet, map);
 		if (DEVELOPMENT && !bulletEntities.has(bullet.type)) {
 			throw new Error(`Entity "${getEntityNameFromType(bullet.type)}" is not bullet type`);
 		}
 		const bulletServerEntity: BulletServerEntity = bullet as BulletServerEntity;
+		if (map.firearmUsage === MapFirearmUsage.PartyOnly) {
+			bulletServerEntity.party = party;
+		}
 		bulletServerEntity.weaponDef = def;
 		bulletServerEntity.map = map;
 		bulletServerEntity.owner = owner;
 		bulletServerEntity.initialPos = initialPos;
+
 		this.updateBulletRegionChecker(bulletServerEntity);
 		pushUniq(this.bullets, bullet);
 	}
@@ -149,11 +153,19 @@ export class BulletController implements Controller {
 				const lenPonies = bullet.regions[i]!.clientPonies.length;
 
 				// if are too many clients in region the for loop is going to shrink itself
-				// for skipping some of clients checking.
+				// for skipping some of clients checking
 				const optimizationSkipping = Math.ceil(lenPonies / this.regionLimitOptimization) || 1;
 				for (let j = random(0, optimizationSkipping - 1); j < lenPonies; j += optimizationSkipping) {
 					if (bullet.regions[i]!.clientPonies[j].pony === bullet.owner)
 						continue;
+					if (bullet.party) {
+						if (!bullet.regions[i]!.clientPonies[j].party) {
+							continue;
+						}
+						if (bullet.regions[i]!.clientPonies[j].party!.id !== bullet.party.id) {
+							continue;
+						}
+					}
 					const dis = distance(bullet.regions[i]!.clientPonies[j].pony, bullet);
 					if (dis < this.killDistance) {
 						const bulletDistance = distance(bullet.initialPos, bullet);

@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData, MapFirearmUsage as MapFirearmFirearmUsage
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -138,6 +138,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	id: string;
 	usage: MapUsage;
 	flags: MapFlags;
+	firearmUsage: MapFirearmFirearmUsage;
 	readonly type: MapType;
 	readonly width: number;
 	readonly height: number;
@@ -364,6 +365,7 @@ export interface BulletServerEntity extends ServerEntity {
 	owner: ServerEntity;
 	initialPos: Point;
 	regions: (ServerRegion | undefined)[];
+	party?: ServerParty;
 }
 
 export type NPC = Omit<(ServerEntity & Pony), 'client'>;

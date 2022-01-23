@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point, MapFirearmUsage } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -1421,6 +1421,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.tileChangeRange = 20;
+	map.firearmUsage = MapFirearmUsage.PartyOnly;
 	// spawns
 
 	map.spawnArea = rect(73, 33, 4, 2);

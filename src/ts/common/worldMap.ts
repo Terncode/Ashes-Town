@@ -33,6 +33,7 @@ const defaultMapInfo: MapInfo = {
 	regionsY: 0,
 	defaultTile: TileType.None,
 	tileChangeRange: 0,
+	firearmFlags: 0,
 };
 
 export function createWorldMap(info = defaultMapInfo, state: MapState = { ...defaultMapState }): WorldMap {

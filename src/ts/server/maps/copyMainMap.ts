@@ -3,7 +3,7 @@ import { sample, random, includes } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, Playable, ItemsOptions } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, Playable, ItemsOptions, MapFirearmUsage } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -1189,6 +1189,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	const map = createServerMap('secondmap', MapType.None, mapSize, 20, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass;
+	map.firearmUsage = MapFirearmUsage.Allowed;
 
 	// spawns
 

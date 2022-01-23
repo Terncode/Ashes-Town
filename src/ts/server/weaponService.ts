@@ -2,14 +2,25 @@ import { includes, random, sample } from 'lodash';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
 import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
-import { Action, FiringMode, WeaponDescription } from '../common/interfaces';
+import { Action, FiringMode, MapFirearmUsage, WeaponDescription } from '../common/interfaces';
 import { getItemFromHoldable } from '../common/inventory';
+import { DefinedLocalization } from '../common/localization';
 import { attachDebugMethod, delay, hasFlag, point } from '../common/utils';
+import { saySystem } from './chat';
 import { LaserWeapon } from './controllers';
 import { addItemToInventoryClient, dropInventoryItem } from './inventoryServerUtils';
 import { unholdGun, unholdItem } from './playerUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { World } from './world';
+
+const forbiddenMapUsage  = DefinedLocalization.define({
+	default: 'You cannot use firearms on this map'
+});
+
+const partyMapUsage  = DefinedLocalization.define({
+	default: 'You need to be in party to use firearms!'
+});
+
 
 interface ShootingRoller {
 	timeout: NodeJS.Timeout;
@@ -33,6 +44,22 @@ export class WeaponService {
 		return new Promise<boolean>((resolve, reject) => {
 			if (client.isSwitchingMap || client.offline || client.reloading) {
 				resolve(false);
+				return;
+			}
+
+			switch (client.map.firearmUsage) {
+				case MapFirearmUsage.Forbidden:
+					saySystem(client, client.localization.get(forbiddenMapUsage));
+					resolve(false);
+					return;
+				case MapFirearmUsage.PartyOnly:
+					if (!client.party) { // TODO: add battle party
+						saySystem(client, client.localization.get(partyMapUsage));
+						resolve(false);
+						return;
+					}
+				default:
+					break;
 			}
 
 			// Client should never send safe firing mode to server
@@ -373,7 +400,7 @@ export class WeaponService {
 		const y = bulletEntity.y += pony.y + offset;
 		bulletEntity.vx = flipped ? desc.bullet.speed : -desc.bullet.speed;
 
-		world.bulletController.addMovingBullet(bulletEntity, point(x, y), desc, map, pony);
+		world.bulletController.addMovingBullet(bulletEntity, point(x, y), desc, map, pony, client.party);
 	}
 	private createBullet(weapon: WeaponDescription, flipped: boolean, headFlipped: boolean) {
 		flipped = headFlipped ? !flipped : flipped;
