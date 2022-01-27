@@ -447,6 +447,34 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.cctvMoving(18.21875, 43));
 	add(entities.medkitWall1(18.46875, 43));
 
+	add(entities.benchMetal(39.563, 41.125));
+	add(entities.table2metal(34.9375, 41));
+	add(entities.table2metal(36.46875, 41));
+	add(entities.table2metal(38.031, 41));
+	add(entities.table2metal(38.031, 39.042));
+	add(entities.benchMetal(39.594, 38.958));
+	add(entities.benchMetal2(35.281, 43.375));
+	add(entities.benchMetal2(37.719, 43.333));
+	add(entities.benchMetal2(38, 38.083));
+	add(entities.benchMetal(33.531, 41.083));
+	add(entities.sparklecola1(38.5, 42.125));
+	add(entities.cookiePony(38.563, 42.209));
+	add(entities.cookies1(38.063, 39.292));
+	add(entities.drinkpink1(34.531, 41.167));
+	add(entities.flowerpot1(29.75, 35.25));
+	add(entities.lemonade1(34.719, 42.083));
+	add(entities.lemonade1(35.469, 42.167));
+	add(entities.lemonade1(36.969, 42.042));
+	add(entities.lemonade1(38.563, 39.208));
+	add(entities.lemonade2(36.34375, 41.5));
+	add(entities.drapis1(38.031, 41.625));
+	add(entities.lemonade2(37.75, 39.167));
+	add(entities.muffin1(34.531, 42.333));
+	add(entities.emptyglass(36.25, 42.25));
+	add(entities.emptyglass(38.5625, 41));
+	add(entities.emptyglass(37.563, 40.208));
+	add(entities.table1metal(29.75, 35.125));
+
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
