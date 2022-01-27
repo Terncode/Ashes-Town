@@ -5279,6 +5279,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger2x1(137.75, 28));
 	add(entities.trigger2x2(38.5, 47.5));
 
+	add(entities.trigger4x4(9, 4));
+	add(entities.trigger4x3(9, 8));
+
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];

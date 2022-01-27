@@ -409,7 +409,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallMiddleSideRight(21, 52.5));
 
 	add(entities.stableWallMiddleTop(16, 43));
-	placeInColumn(16, 45.5, 4, 3, entities.stableWallSide, add);
+	add(entities.stableWallSideNoCollider(16, 45.5));
+	placeInColumn(16, 48.5, 3, 3, entities.stableWallSide, add);
 
 	add(entities.stableWallHalfLeft(16.5, 52.5));
 	add(entities.stableWallHalf(18.5, 52.5));

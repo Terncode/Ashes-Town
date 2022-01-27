@@ -297,6 +297,9 @@ export const trigger2x2 = registerMix(n('trigger-2x2'),
 export const trigger3x3 = registerMix(n('trigger-3x3'),
 	mixTrigger(-48, 0, 96, 24 * 3, true));
 
+export const trigger4x3 = registerMix(n('trigger-4x3'),
+	mixTrigger(0, 0, 32 * 4, 24 * 3, true));
+
 export const trigger4x4 = registerMix(n('trigger-4x4'),
 	mixTrigger(0, 0, 32 * 4, 24 * 4, true));
 
