@@ -487,6 +487,25 @@ function failedCapsUpdateScrapper() {
 	});
 }
 
+
+async function getTotalCaps() {
+	console.log(`Querying caps`);
+	let total = 0
+
+	iterate(db.Account.find({ state: { $exists: true } }, '_id state'), async doc => {
+		if (doc.state) {
+			const accountCaps = doc.state.caps;
+				if (accountCaps) {
+					total += accountCaps;
+				}
+			}
+	}, () => {
+		console.log(`Total caps collected across accounts ${total}`);
+		process.exit();
+	});
+}
+
+
 async function sueBank() {
 	console.log(`Updating caps`);
 	const object = require(`./${capsDumpFile}`);
@@ -702,7 +721,9 @@ if (argv.settingsstats) {
 	failedCapsUpdateScrapper();
 } else if (argv.suebank) {
 	sueBank();
-} else if (argv.removeheld) {
+} else if (argv.caps) {
+	getTotalCaps();
+}  else if (argv.removeheld) {
 	removeHeldItem(argv.removeheld[0], argv.removeheld[1]);
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
