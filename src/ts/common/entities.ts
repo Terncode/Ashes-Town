@@ -7974,8 +7974,15 @@ export const stableLibraryBookPile2 = doodad(n('stableLibraryBookPile2'), sprite
 export const stableLibraryStand = doodad(n('stableLibraryStand'), sprites.stands_library, 0, 25, 0,
 	mixColliderRect(0, -8, 108, 23, true));
 
-export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 32, 77, 0,
-	mixColliderRect(-38, 2, 75, 46, true));
+const stablePillarCol = mixColliderRect(-38, 2, 75, 47, true);
+export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 32, 77, 0, stablePillarCol);
+export const stablePillar2 = doodad(n('stablePillar2'), sprites.stableExtras_pillar2, 32, 77, 0, stablePillarCol);
+export const stablePillar3 = doodad(n('stablePillar3'), sprites.stableExtras_pillar3, 32, 77, 0, stablePillarCol);
+export const stablePillar4 = doodad(n('stablePillar4'), sprites.stableExtras_pillar4, 32, 77, 0, stablePillarCol);
+export const stableStairs = registerMix(n('stableStairs'), mixDraw(sprites.entranceroom_stairs2, 0, -1, 0));
+export const stableStairs2 = registerMix(n('stableStairs2'), mixDraw(sprites.entranceroom_stairs3, 0, -1, 0));
+export const stableErWallLeft = registerMix(n('stableErWallLeft'), mixDraw(sprites.entranceroom_left2, 0, 24), mixColliderRect(-12, -2, 35, 99, true, true));
+export const stableErWallRight = registerMix(n('stableErWallRight'), mixDraw(sprites.entranceroom_right2, 0, 24), mixColliderRect(-19, -2, 35, 99, true, true));
 
 export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
 export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
