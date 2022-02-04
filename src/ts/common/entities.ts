@@ -7974,6 +7974,9 @@ export const stableLibraryBookPile2 = doodad(n('stableLibraryBookPile2'), sprite
 export const stableLibraryStand = doodad(n('stableLibraryStand'), sprites.stands_library, 0, 25, 0,
 	mixColliderRect(0, -8, 108, 23, true));
 
+export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 32, 77, 0,
+	mixColliderRect(-38, 2, 75, 46, true));
+
 export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
 export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
 export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_electro_stairs, 70, -4, 0);
