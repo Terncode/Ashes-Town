@@ -244,6 +244,8 @@ export const sheets: (Sheet | Spacer)[] = [
 			frontLegLayer,
 			{ name: 'front', set: 'frontLegAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 			{ name: 'front-2', set: 'frontLegAccessoriesFront', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'robolegs1', set: 'robolegs1', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'robolegs2', set: 'robolegs2', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
 	},
 	{

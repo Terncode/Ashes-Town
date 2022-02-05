@@ -652,6 +652,24 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			undefined, false, 0, 0);
 	}
 
+	//robolegs clipping fix
+	const sleeveType = info.sleeveAccessory ? info.sleeveAccessory.type : -1;
+	const sleeverobocompatible1 = sleeveType === 2 || sleeveType === -1;
+	const sleeverobocompatible2 = sleeveType === 3 || sleeveType === -1;
+	const frontLegAccessoryType = info.frontLegAccessory ? info.frontLegAccessory.type : -1;
+	const roboleg = frontLegAccessoryType === 4;
+	if(roboleg && sleeverobocompatible1) {
+		if (draw(options, NoDraw.FrontLeg)) {
+			drawSet(batch, at(sprites.robolegs1, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		}
+	}
+	if(roboleg && (sleeverobocompatible2)) {
+		if (draw(options, NoDraw.FrontLeg)) {
+			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		}
+	}
+
 	// close legs front sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasSleeves) {
 		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), flipped ? info.sleeveAccessoryRight : info.sleeveAccessory, frontX, frontY, WHITE);
