@@ -69,8 +69,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableSofaL2(30, 77));
 	add(entities.stableSofaL3(34.03125, 72.5));
 	add(entities.stableSofaL4(30, 72.25));
-	add(entities.stableErWallLeft(17, 76));
-	add(entities.stableErWallRight(19, 76));
+
+	add(entities.stableErWallShort(16.90625, 73));
+	add(entities.stableErWallShort(18.875, 73));
+
+	add(entities.stableErWallLeft(16.9375, 76.625));
+	add(entities.stableErWallRight(18.90625, 76.625));
 	add(entities.stableErWallMiddle(16.594, 79.125));
 	add(entities.stableErWallMiddle(16.094, 79.125));
 	add(entities.stableErWallMiddle(19.156, 79.125));
