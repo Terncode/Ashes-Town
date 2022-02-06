@@ -65,6 +65,17 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.superlight(89, 7));
 	add(entities.superlight(65, 7));
 
+	add(entities.stableSofaL1(29.90625, 76.5));
+	add(entities.stableSofaL2(30, 77));
+	add(entities.stableSofaL3(34.03125, 72.5));
+	add(entities.stableSofaL4(30, 72.25));
+	add(entities.stableErWallLeft(17.000, 76.000));
+	add(entities.stableErWallRight(19.000, 76.000));
+	add(entities.stableErWallMiddle(16.594, 79.125));
+	add(entities.stableErWallMiddle(16.094, 79.125));
+	add(entities.stableErWallMiddle(19.156, 79.125));
+	add(entities.stableErWallMiddle(19.656, 79.125));
+
 	//room coordinates
 	const schoolX = -1;
 	const schoolY = -10;
