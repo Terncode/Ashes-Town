@@ -1263,8 +1263,8 @@ export const hatchet1 = doodad(n('hatchet1'), sprites.wepmel2_hatchet1, 0, 0, 0,
 export const hatchet2 = doodad(n('hatchet2'), sprites.wepmel2_hatchet2, 0, 0, 0, mixPickable(19, 41));
 export const hockeystick = doodad(n('hockeystick'), sprites.wepmel2_hockeystick, 0, 0, 0, mixPickable(9, 36));
 export const pan = doodad(n('pan'), sprites.wepmel2_pan, 0, 0, 0, mixPickable(15, 40));
-export const pan1 = doodad(n('pan1'), sprites.kitchenstuff_pan1, 9, 27, 0, mixPickable(18, 64), mixFlags(EntityFlags.StaticY));
-export const pan2 = doodad(n('pan2'), sprites.kitchenstuff_pan2, 9, 27, 0, mixPickable(25, 64), mixFlags(EntityFlags.StaticY));
+export const pan1 = doodad(n('pan1'), sprites.furnitureKitchen_pan1, 9, 27, 0, mixPickable(18, 64), mixFlags(EntityFlags.StaticY));
+export const pan2 = doodad(n('pan2'), sprites.furnitureKitchen_pan2, 9, 27, 0, mixPickable(25, 64), mixFlags(EntityFlags.StaticY));
 export const sledgehammer = doodad(n('sledgehammer'), sprites.wepmel2_sledgehammer, 0, 0, 0, mixPickable(14, 36));
 export const wrench = doodad(n('wrench'), sprites.wepmel2_wrench, 0, 0, 0, mixPickable(18, 40));
 export const ripper = registerMix(n('ripper'),
@@ -5917,29 +5917,29 @@ export const ammobox1556yellowTall2 = doodad(n('ammobox1556yellowTall2'), sprite
 const kitcol1 = mixColliderRect(-18, -7, 36, 27, true);
 const kitcol2 = mixColliderRect(-19, -7, 38, 27, true);
 
-export const oven = doodad(n('oven'), sprites.kitchenstuff_oven, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
-export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.kitchenstuff_ovenSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const ovenRotated2 = doodad(n('ovenRotated2'), sprites.kitchenstuff_ovenSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const ovenBack = doodad(n('ovenBack'), sprites.kitchenstuff_ovenBack, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
+export const oven = doodad(n('oven'), sprites.furnitureKitchen_oven, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
+export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.furnitureKitchen_ovenSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const ovenRotated2 = doodad(n('ovenRotated2'), sprites.furnitureKitchen_ovenSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const ovenBack = doodad(n('ovenBack'), sprites.furnitureKitchen_ovenBack, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
 
-export const kitchensink1 = doodad(n('kitchensink1'), sprites.kitchenstuff_sink, 16, 25, 0, kitcol1);
-export const kitchenSinkLeft = doodad(n('kitchenSinkLeft'), sprites.kitchenstuff_sinkSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenSinkRight = doodad(n('kitchenSinkRight'), sprites.kitchenstuff_sinkSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenSinkBack = doodad(n('kitchenSinkBack'), sprites.kitchenstuff_sinkBack, 16, 25, 0, kitcol1);
+export const kitchensink1 = doodad(n('kitchensink1'), sprites.furnitureKitchen_sink, 16, 25, 0, kitcol1);
+export const kitchenSinkLeft = doodad(n('kitchenSinkLeft'), sprites.furnitureKitchen_sinkSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenSinkRight = doodad(n('kitchenSinkRight'), sprites.furnitureKitchen_sinkSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenSinkBack = doodad(n('kitchenSinkBack'), sprites.furnitureKitchen_sinkBack, 16, 25, 0, kitcol1);
 
-export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.kitchenstuff_cabinet1, 16, 25, 0, kitcol1);
-export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0, kitcol1);
-export const kitchencabinet3 = doodad(n('kitchencabinet3'), sprites.kitchenstuff_cabinet3, 16, 25, 0, kitcol1);
-export const kitchenCabinetLeft = doodad(n('kitchenCabinetLeft'), sprites.kitchenstuff_cabinetSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenCabinetRight = doodad(n('kitchenCabinetRight'), sprites.kitchenstuff_cabinetSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenCabinetBack = doodad(n('kitchenCabinetBack'), sprites.kitchenstuff_cabinetBack, 16, 25, 0, kitcol1);
+export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.furnitureKitchen_cabinet1, 16, 25, 0, kitcol1);
+export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.furnitureKitchen_cabinet2, 16, 25, 0, kitcol1);
+export const kitchencabinet3 = doodad(n('kitchencabinet3'), sprites.furnitureKitchen_cabinet3, 16, 25, 0, kitcol1);
+export const kitchenCabinetLeft = doodad(n('kitchenCabinetLeft'), sprites.furnitureKitchen_cabinetSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCabinetRight = doodad(n('kitchenCabinetRight'), sprites.furnitureKitchen_cabinetSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCabinetBack = doodad(n('kitchenCabinetBack'), sprites.furnitureKitchen_cabinetBack, 16, 25, 0, kitcol1);
 
-export const kitchenCornerLeft = doodad(n('kitchenCornerLeft'), sprites.kitchenstuff_cabinetCornerLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenCornerRight = doodad(n('kitchenCornerRight'), sprites.kitchenstuff_cabinetCornerRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenCornerBackLeft = doodad(n('kitchenCornerBackLeft'), sprites.kitchenstuff_cabinetCornerBackLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
-export const kitchenCornerBackRight = doodad(n('kitchenCornerBackRight'), sprites.kitchenstuff_cabinetCornerBackRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerLeft = doodad(n('kitchenCornerLeft'), sprites.furnitureKitchen_cabinetCornerLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerRight = doodad(n('kitchenCornerRight'), sprites.furnitureKitchen_cabinetCornerRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerBackLeft = doodad(n('kitchenCornerBackLeft'), sprites.furnitureKitchen_cabinetCornerBackLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerBackRight = doodad(n('kitchenCornerBackRight'), sprites.furnitureKitchen_cabinetCornerBackRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 
-export const ovenside = doodad(n('ovenside'), sprites.kitchenstuff_ovenpartside, 6, 23, 0,
+export const ovenside = doodad(n('ovenside'), sprites.furnitureKitchen_ovenpartside, 6, 23, 0,
 	mixColliderRect(-30, -7, 18, 21, true),
 	mixFlags(EntityFlags.StaticY));
 
