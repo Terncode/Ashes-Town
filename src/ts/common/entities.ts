@@ -4401,7 +4401,7 @@ export const flowerpot1tall = doodad(n('flowerpot1-tall'), sprites.flowerpot1, 5
 export const flowerpot1tall2 = doodad(n('flowerpot1tall2'), sprites.flowerpot1, 5, 31, 0, mixOrder(1));
 
 // misc dec
-export const trashbin1 = doodad(n('trashbin1'), sprites.misc2_trashbin1, 7, 14, 0, mixColliderRounded(-8, 0, 17, 7, 3, false));
+export const trashbin1 = doodad(n('trashbin1'), sprites.misc7_trashbin1, 8, 16, 0, mixColliderRounded(-9, -2, 19, 9, 3, false));
 
 export const mane6shelf = doodad(n('mane6shelf'), sprites.mane6shelf, 26, 71, 0,
 	mixCover(-25, -57, 0, 0),
