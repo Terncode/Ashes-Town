@@ -5933,28 +5933,33 @@ export const ammobox1556yellowTall2 = doodad(n('ammobox1556yellowTall2'), sprite
 const kitcol1 = mixColliderRect(-18, -7, 36, 27, true);
 const kitcol2 = mixColliderRect(-19, -7, 38, 27, true);
 
-export const oven = doodad(n('oven'), sprites.kitchenstuff_oven, 16, 25, 0,
-	kitcol1, mixFlags(EntityFlags.StaticY));
-
+export const oven = doodad(n('oven'), sprites.kitchenstuff_oven, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
 export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.kitchenstuff_ovenSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 export const ovenRotated2 = doodad(n('ovenRotated2'), sprites.kitchenstuff_ovenSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const ovenBack = doodad(n('ovenBack'), sprites.kitchenstuff_ovenBack, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
 
+export const kitchensink1 = doodad(n('kitchensink1'), sprites.kitchenstuff_sink, 16, 25, 0, kitcol1);
 export const kitchenSinkLeft = doodad(n('kitchenSinkLeft'), sprites.kitchenstuff_sinkSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 export const kitchenSinkRight = doodad(n('kitchenSinkRight'), sprites.kitchenstuff_sinkSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenSinkBack = doodad(n('kitchenSinkBack'), sprites.kitchenstuff_sinkBack, 16, 25, 0, kitcol1);
 
+export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.kitchenstuff_cabinet1, 16, 25, 0, kitcol1);
+export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0, kitcol1);
+export const kitchencabinet3 = doodad(n('kitchencabinet3'), sprites.kitchenstuff_cabinet3, 16, 25, 0, kitcol1);
 export const kitchenCabinetLeft = doodad(n('kitchenCabinetLeft'), sprites.kitchenstuff_cabinetSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 export const kitchenCabinetRight = doodad(n('kitchenCabinetRight'), sprites.kitchenstuff_cabinetSideRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCabinetBack = doodad(n('kitchenCabinetBack'), sprites.kitchenstuff_cabinetBack, 16, 25, 0, kitcol1);
 
 export const kitchenCornerLeft = doodad(n('kitchenCornerLeft'), sprites.kitchenstuff_cabinetCornerLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 export const kitchenCornerRight = doodad(n('kitchenCornerRight'), sprites.kitchenstuff_cabinetCornerRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerBackLeft = doodad(n('kitchenCornerBackLeft'), sprites.kitchenstuff_cabinetCornerBackLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
+export const kitchenCornerBackRight = doodad(n('kitchenCornerBackRight'), sprites.kitchenstuff_cabinetCornerBackRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 
 export const ovenside = doodad(n('ovenside'), sprites.kitchenstuff_ovenpartside, 6, 23, 0,
 	mixColliderRect(-30, -7, 18, 21, true),
 	mixFlags(EntityFlags.StaticY));
-export const kitchencabinet1 = doodad(n('kitchencabinet1'), sprites.kitchenstuff_cabinet1, 16, 25, 0, kitcol1);
-export const kitchencabinet2 = doodad(n('kitchencabinet2'), sprites.kitchenstuff_cabinet2, 16, 25, 0, kitcol1);
-export const kitchencabinet3 = doodad(n('kitchencabinet3'), sprites.kitchenstuff_cabinet3, 16, 25, 0, kitcol1);
-export const kitchensink1 = doodad(n('kitchensink1'), sprites.kitchenstuff_sink, 16, 25, 0, kitcol1);
+
+
 
 export const saloonsofa1 = doodad(n('saloonsofa1'), sprites.sofa$sofaseat_sofaseat1, 18, 28, 0, mixColliderRect(-25, -5, 85, 10, true), mixFlags(EntityFlags.StaticY));
 export const saloonsofa2 = doodad(n('saloonsofa2'), sprites.sofa$sofaseat_sofaseat2, 18, 39, 0, mixColliderRect(-25, -15, 85, 15, true), mixFlags(EntityFlags.StaticY));
@@ -6470,10 +6475,14 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [kitchencabinet3.type]},
 			{ randoms: [kitchenSinkLeft.type]},
 			{ randoms: [kitchenSinkRight.type]},
+			{ randoms: [kitchenSinkBack.type]},
 			{ randoms: [kitchenCabinetLeft.type]},
 			{ randoms: [kitchenCabinetRight.type]},
-			{ randoms: [kitchenCornerLeft.type]},
+			{ randoms: [kitchenCabinetBack.type]},
 			{ randoms: [kitchenCornerRight.type]},
+			{ randoms: [kitchenCornerLeft.type]},
+			{ randoms: [kitchenCornerBackRight.type]},
+			{ randoms: [kitchenCornerBackLeft.type]},
 		]
 	},
 	{
