@@ -213,6 +213,7 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.TiledFloorBlack:
 			return 0x424242ff;
 		case TileType.Concrete:
+		case TileType.ConcreteStable:
 			return 0x4d5351ff;
 		case TileType.SewerWater:
 			return 0x515d4dff;

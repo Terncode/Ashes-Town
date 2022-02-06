@@ -1211,6 +1211,7 @@ export const enum TileType {
 	RoadSeamlessTiles = 29,
 	StableWater = 30,
 	StableDark = 31,
+	ConcreteStable = 32,
 
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
@@ -1220,7 +1221,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable-water', `stable-dark`,
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable-water', `stable-dark`, `concrete-stable`,
 ];
 
 export interface PlaceableTiles {
@@ -1275,6 +1276,7 @@ export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.Asphalt2, name: 'Asphalt2 tiles' },
 	{ type: TileType.StableWater, name: 'StableWater tiles' },
 	{ type: TileType.StableDark, name: 'Stable dark' },
+	{ type: TileType.ConcreteStable, name: 'Concrete Stable' },
 ];
 
 export interface PlaceableWalls {
