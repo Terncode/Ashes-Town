@@ -4711,18 +4711,8 @@ export const posterHospitalxray2 = doodad(n('posterHospitalxray2'), sprites.misc
 export const ivstand1 = doodad(n('ivstand1'), sprites.misc1_ivstand1, 8, 56, 0, mixColliderRounded(-5, 0, 11, 5, 3, false));
 export const ivstand2 = doodad(n('ivstand2'), sprites.misc1_ivstand2, 8, 56, 0, mixColliderRounded(-5, 0, 11, 5, 3, false));
 
-export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapons1, 33, 65, 0,
-	mixFlags(EntityFlags.StaticY),
-	mixInteract(-33, -66, 66, 50, 0),
-	base => base.interactRange = 2,
-	mixOrder(1));
-
-
-export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 33, 65, 0,
-	mixFlags(EntityFlags.StaticY),
-	mixInteract(-33, -66, 66, 50, 0),
-	base => base.interactRange = 2,
-	mixOrder(1));
+export const wallsweapons1 = doodad(n('wallweapons1'), sprites.wallweapons_weapons1, 33, 60, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const wallsweapons2 = doodad(n('wallweapons2'), sprites.wallweapons_weapons2, 33, 60, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 //electronics
 
