@@ -107,8 +107,9 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableStairsLeft(4.844, 91.250));
 	add(entities.BBBstableWallLong(8.000, 91.000));
 	add(entities.stableErWallLeft2(6.0625, 91));
-
 	add(entities.stableErWallRight2(6.09375, 91.625));
+
+	add(entities.stableStairsL1(8, 100.917));
 
 	add(entities.stableErWallLeft(16.9375, 76.625));
 	add(entities.stableErWallRight(18.90625, 76.625));
