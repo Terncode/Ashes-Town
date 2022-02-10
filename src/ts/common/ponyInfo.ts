@@ -269,6 +269,7 @@ function syncLockedBasePonyInfo<T>(
 		info.coatOutline = fillToOutline(info.coatFill);
 	}
 
+		info.frontLegRight = frontToBackLegsSet(info.frontLegs);
 		info.backLegRight = frontToBackLegsSet(info.frontLegs);
 	if (info.lockEyes) {
 		info.eyeOpennessLeft = info.eyeOpennessRight;
