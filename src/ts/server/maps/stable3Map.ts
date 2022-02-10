@@ -104,6 +104,66 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopTiny(22, 92));
 	add(entities.stableWallMiddle(22.75, 88));
 
+	add(entities.wallsweapons1(9.781, 91.000));
+
+	//T
+	add(entities.stableWallTopCenter(8.000, 120.000));
+	add(entities.stableWallTopMiddleSideLeft(5.000, 120.000));
+	add(entities.stableWallTopMiddleBottom(8.000, 123.000));
+	add(entities.stableWallTopMiddleSideRight(10.750, 120.000));
+	add(entities.stableWallTopMiddleTop(8.000, 117.000));
+	add(entities.stableWallTopCorner3(5.000, 117.000));
+	add(entities.stableWallTopCorner4(10.000, 117.000));
+	add(entities.stableWallTopCorner2(5.000, 122.000));
+	add(entities.stableWallTopCorner1(10.000, 122.000));
+	add(entities.stableWallTopShort(9.000, 117.000));
+	add(entities.stableWallTopShort(9.000, 123.000));
+	add(entities.stableWallTopSideShort(5.000, 118.000));
+	add(entities.stableWallTopSideShort(5.000, 121.000));
+	add(entities.stableWallTopSideShort(10.750, 118.000));
+	add(entities.stableWallTopSideShort(10.750, 121.000));
+	add(entities.stableWallTopSide(8.000, 120.000));
+	add(entities.stableWallTopSideShort(8.000, 121.000));
+	add(entities.stableWallTopShort(9.000, 120.000));
+	add(entities.stableWallTopShort(6.000, 117.000));
+	add(entities.stableWallTopShort(6.000, 120.000));
+	add(entities.stableWallTopShort(6.000, 123.000));
+
+	add(entities.stableWallTopCorner2(9.000, 138.000));
+	add(entities.BBBstableWall(9.000, 139.000));
+	add(entities.stableWallTopSide(9.000, 137.000));
+	add(entities.stableWallTopSide(9.000, 141.000));
+
+	add(entities.stableWallLeft(10.000, 126.000));
+	add(entities.stableWallLeft(13.000, 126.000));
+	add(entities.stableWallLeft(10.000, 131.000))
+	add(entities.stableWallLeft(13.000, 131.000))
+	add(entities.stableWallTopSide(10.000, 132.000));
+	add(entities.stableWallTopSideShort(10.000, 125.000));
+	add(entities.stableWallTopSideShort(13.750, 125.000));
+	add(entities.stableWallTopSide(13.750, 132.000));
+
+	add(entities.BBBstableWallLong(16.000, 131.000));
+	add(entities.BBBstableWallLong(16.000, 126.000));
+	add(entities.stableWallTopSideShort(16.000, 125.000));
+	add(entities.stableWallTopSideShort(18.750, 125.000));
+	add(entities.stableWallTopSide(18.750, 132.000));
+	add(entities.stableWallTopSide(16.000, 132.000));
+
+	add(entities.stableWallTopCorner1(10.000, 130.000));
+	add(entities.stableWallTopSide(10.750, 129.000));
+	add(entities.stableWallTopCorner1(14.000, 120.500));
+	add(entities.stableWallTopSideShort(14.750, 122.000));
+	add(entities.stableWallTopCorner2(12.500, 120.500));
+	add(entities.stableWallTopSideShort(12.500, 122.000));
+
+	add(entities.stableWallHalfLeft(6.000, 125.000));
+	add(entities.stableWallHalfLeft(6.000, 130.000));
+	add(entities.stableWallTopSide(6.000, 126.000));
+
+	add(entities.stableWallTopCorner3(1.000, 117.000));
+	add(entities.stableWallTopMiddleTop(3.000, 117.000));
+
 	add(entities.stableStairsLeft(4.844, 91.250));
 	add(entities.BBBstableWallLong(8.000, 91.000));
 	add(entities.stableErWallLeft2(6.0625, 91));
