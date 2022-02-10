@@ -320,8 +320,8 @@ function medbay (spawn: number) {
 		add(entities.BBBstableWallLongMedicalNoCover(24, 104));
 		add(entities.BBBstableWallLongMedicalNoCover(27, 104));
 		add(entities.BBBstableWallLongMedicalNoCover(30, 104));
-		add(entities.stableWallSingleMedical(22.5, 100));
-		add(entities.stableWallSingleMedical(32.5, 104));
+		//add(entities.stableWallSingleMedical(22.5, 100));
+		//add(entities.stableWallSingleMedical(32.5, 104));
 		add(entities.stableWallTopSide(13, 102));
 		add(entities.stableWallTopSide(13, 105));
 		add(entities.stableWallTopSide(23, 102));
