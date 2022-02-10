@@ -7771,12 +7771,12 @@ export const stableWallHalfSecurityRight = doodad(n('stableWallHalfSecurityRight
 	mixColliderRounded(4, 0, 32, 0, 0, true), mixOrder(1));
 
 const BBBstableWallCover = mixCover(0, -72, 32, 72);
-const BBBstableWallCollider = mixColliderRounded(0, 0, 32, 0, 0, true);
+const BBBstableWallCollider = mixColliderRounded(-8, 0, 32 + 15, 0, 0, true);
 //full wall collider const BBBstableWallCollider = mixColliderRounded(-8, -72, 32 + 15, 73, 0, true);
 const BBBstableWallSeeThrough = mixFlags(EntityFlags.SeeThrough);
 
-const BBBstableWallLongCover = mixCover(0, -72, 96, 72);
-const BBBstableWallLongCollider = mixColliderRounded(0, 0, 96, 0, 0, true);
+const BBBstableWallLongCover = mixCover(-8, -72, 96, 72);
+const BBBstableWallLongCollider = mixColliderRounded(0, 0, 96 + 15, 0, 0, true);
 //full wall collider const BBBstableWallLongCollider = mixColliderRounded(-8, -72, 96 + 15, 73, 0, true);
 
 //const BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough].forEach(m => m(e, o, s));
