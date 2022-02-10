@@ -7844,28 +7844,28 @@ const BBBstableWallLongCollider = mixColliderRounded(0, 0, 96, 0, 0, true);
 
 //const BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough].forEach(m => m(e, o, s));
 
-export const BBBstableWallLong = doodad(n('BBBstableWallLong'), sprites.stableWalls$palettes_wall, 0, 72, 0, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
-export const BBBstableWallLongNoCover = doodad(n('BBBstableWallLongNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 0, BBBstableWallLongCollider);
-export const BBBstableWallLongMedical = doodad(n('BBBstableWallLongMedical'), sprites.stableWalls$palettes_wall, 0, 72, 2, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
-export const BBBstableWallLongMedicalNoCover = doodad(n('BBBstableWallLongMedicalNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 2, BBBstableWallLongCollider);
-export const BBBstableWallLongSecurity = doodad(n('BBBstableWallLongSecurity'), sprites.stableWalls$palettes_wall, 0, 72, 1, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
-export const BBBstableWallLongSecurityNoCover = doodad(n('BBBstableWallLongSecurityNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 1, BBBstableWallLongCollider);
+export const BBBstableWallLong = doodad(n('BBBstableWallLong'), sprites.stableWalls$palettes_wall, 0, 78, 0, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongNoCover = doodad(n('BBBstableWallLongNoCover'), sprites.stableWalls$palettes_wall, 0, 78, 0, BBBstableWallLongCollider);
+export const BBBstableWallLongMedical = doodad(n('BBBstableWallLongMedical'), sprites.stableWalls$palettes_wall, 0, 78, 2, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongMedicalNoCover = doodad(n('BBBstableWallLongMedicalNoCover'), sprites.stableWalls$palettes_wall, 0, 78, 2, BBBstableWallLongCollider);
+export const BBBstableWallLongSecurity = doodad(n('BBBstableWallLongSecurity'), sprites.stableWalls$palettes_wall, 0, 78, 1, BBBstableWallLongCover, BBBstableWallLongCollider, BBBstableWallSeeThrough);
+export const BBBstableWallLongSecurityNoCover = doodad(n('BBBstableWallLongSecurityNoCover'), sprites.stableWalls$palettes_wall, 0, 78, 1, BBBstableWallLongCollider);
 
-export const BBBstableWall = doodad(n('stableWall'), sprites.stableWalls$palettes_wallSingle, 0, 72, 0, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
-export const BBBstableWallMedical = doodad(n('BBBstableWallMedical'), sprites.stableWalls$palettes_wallSingle, 0, 72, 2, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
-export const BBBstableWallSecurity = doodad(n('BBBstableWallSecurity'), sprites.stableWalls$palettes_wallSingle, 0, 72, 1, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const BBBstableWall = doodad(n('stableWall'), sprites.stableWalls$palettes_wallSingle, 0, 78, 0, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const BBBstableWallMedical = doodad(n('BBBstableWallMedical'), sprites.stableWalls$palettes_wallSingle, 0, 78, 2, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const BBBstableWallSecurity = doodad(n('BBBstableWallSecurity'), sprites.stableWalls$palettes_wallSingle, 0, 78, 1, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
 
-export const stableWallLeft = doodad(n('stableWallLeft'), sprites.stableWalls$palettes_wallLeft, 0, 72, 0, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
-export const stableWallMedicalLeft = doodad(n('stableWallMedicalLeft'), sprites.stableWalls$palettes_wallLeft, 0, 72, 2, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
-export const stableWallSecurityLeft = doodad(n('stableWallSecurityLeft'), sprites.stableWalls$palettes_wallLeft, 0, 72, 1, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const stableWallLeft = doodad(n('stableWallLeft'), sprites.stableWalls$palettes_wallLeft, 0, 78, 0, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const stableWallMedicalLeft = doodad(n('stableWallMedicalLeft'), sprites.stableWalls$palettes_wallLeft, 0, 78, 2, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
+export const stableWallSecurityLeft = doodad(n('stableWallSecurityLeft'), sprites.stableWalls$palettes_wallLeft, 0, 78, 1, BBBstableWallCover, BBBstableWallCollider, BBBstableWallSeeThrough);
 
-export const stableWallLeftNoCover = doodad(n('stableWallLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 72, 0, BBBstableWallCollider);
-export const stableWallMedicalLeftNoCover = doodad(n('stableWallMedicalLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 72, 2, BBBstableWallCollider);
-export const stableWallSecurityLeftNoCover = doodad(n('stableWallSecurityLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 72, 1, BBBstableWallCollider);
+export const stableWallLeftNoCover = doodad(n('stableWallLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 78, 0, BBBstableWallCollider);
+export const stableWallMedicalLeftNoCover = doodad(n('stableWallMedicalLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 78, 2, BBBstableWallCollider);
+export const stableWallSecurityLeftNoCover = doodad(n('stableWallSecurityLeftNoCover'), sprites.stableWalls$palettes_wallLeft, 0, 78, 1, BBBstableWallCollider);
 
-export const BBBstableWallNoCover = doodad(n('BBBstableWallNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 0, BBBstableWallCollider);
-export const BBBstableWallMedicalNoCover = doodad(n('BBBstableWallMedicalNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 2, BBBstableWallCollider);
-export const BBBstableWallSecurityNoCover = doodad(n('BBBstableWallSecurityNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 1, BBBstableWallCollider);
+export const BBBstableWallNoCover = doodad(n('BBBstableWallNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 78, 0, BBBstableWallCollider);
+export const BBBstableWallMedicalNoCover = doodad(n('BBBstableWallMedicalNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 78, 2, BBBstableWallCollider);
+export const BBBstableWallSecurityNoCover = doodad(n('BBBstableWallSecurityNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 78, 1, BBBstableWallCollider);
 
 export const BBBstableWallTall = doodad(n('BBBstableWallTall'), sprites.stableWalls$garden_stableWallBig, 0, 111, 0, BBBstableWallCollider);
 export const BBBstableWallDiag1 = doodad(n('BBBstableWallDiag1'), sprites.stableWalls$garden_stableWallDiag1, 0, 111, 0, BBBstableWallCollider);
