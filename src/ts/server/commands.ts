@@ -929,7 +929,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'admin', async  (_, client) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/experimental.savemap OR /exa - saves maps that you are currently on', 'admin', async  (_, client) => {
 			const data = serializeMap(client.map);
 			const file = `${Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
@@ -942,7 +942,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 				}
 			});
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap'], '/experimental.loadmap <id.json> - loads saved map', 'admin', async  ( { world }, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
 			if (!message) {
 				return saySystem(client, 'Please provide file');
 			}
