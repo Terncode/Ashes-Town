@@ -352,8 +352,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopShort(16, 36));
 	add(entities.stableWallTopSideShort(17, 34));
 	add(entities.stableWallTopSide(41, 47));
-	add(entities.stableWallTopShortRight(32.125, 45));
-	add(entities.stableWallTopShortLeft(40.5, 45));
+	//add(entities.stableWallTopShortRight(32.125, 45));
+	//add(entities.stableWallTopShortLeft(40.5, 45));
 	add(entities.stableWallTopSideBehind(38, 31));
 	add(entities.stableWallTopSideBehind(17, 36));
 	//add(entities.stableWallLongBad(22.5, 43));
@@ -413,8 +413,8 @@ export function createStableMap(world: World): ServerMap {
 
 	add(entities.erTech5(28.53125, 49.875));
 
-	add(entities.stableWallTopShortRight(16.125, 52.5));
-	add(entities.stableWallTopShortLeft(20.5, 52.5));
+	//add(entities.stableWallTopShortRight(16.125, 52.5));
+	//add(entities.stableWallTopShortLeft(20.5, 52.5));
 	add(entities.stableWallTopMiddleCenterTop(21.375, 49.875));
 	add(entities.stableWallTopSideNoCollider(21, 45));
 	add(entities.stableWallMiddle(20.875, 46));

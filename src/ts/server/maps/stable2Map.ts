@@ -1217,19 +1217,19 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner4(41, 28));
 	add(entities.stableWallTopCorner4(52, 10));
 	add(entities.stableWallTopCorner4(15, 4));
-	add(entities.stableWallTopShortLeft(10.5, 50));
-	add(entities.stableWallTopShortLeft(21.5, 50));
-	add(entities.stableWallTopShortLeft(33.5, 50));
-	add(entities.stableWallTopShortLeft(42.5, 50));
-	add(entities.stableWallTopShortLeft(51.5, 50));
-	add(entities.stableWallTopShortRight(43.125, 50));
-	add(entities.stableWallTopShortRight(34.125, 50));
-	add(entities.stableWallTopShortRight(22.125, 50));
-	add(entities.stableWallTopShortRight(11.125, 50));
-	add(entities.stableWallTopShortRight(3.125, 50));
+	//add(entities.stableWallTopShortLeft(10.5, 50));
+	//add(entities.stableWallTopShortLeft(21.5, 50));
+	//add(entities.stableWallTopShortLeft(33.5, 50));
+	//add(entities.stableWallTopShortLeft(42.5, 50));
+	//add(entities.stableWallTopShortLeft(51.5, 50));
+	//add(entities.stableWallTopShortRight(43.125, 50));
+	//add(entities.stableWallTopShortRight(34.125, 50));
+	//add(entities.stableWallTopShortRight(22.125, 50));
+	//add(entities.stableWallTopShortRight(11.125, 50));
+	//add(entities.stableWallTopShortRight(3.125, 50));
 
-	add(entities.stableWallTopShortLeft(10.5, 46));
-	add(entities.stableWallTopShortRight(11.125, 46));
+	//add(entities.stableWallTopShortLeft(10.5, 46));
+	//add(entities.stableWallTopShortRight(11.125, 46));
 
 	add(entities.stableWallTopCorner4(15, 4));
 	add(entities.stableWallTopMiddleSideLeft(3, 22));

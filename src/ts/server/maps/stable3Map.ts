@@ -908,10 +908,10 @@ function library (spawn: number) {
 		add(entities.stableWallHalfSingle(57, 35));
 		add(entities.stableWallHalfSingle(58, 35));
 		add(entities.stableWallTop(42, 25));
-		add(entities.stableWallTopShortLeft(59.5, 35));
+		//add(entities.stableWallTopShortLeft(59.5, 35));
 		add(entities.stableWallTop(43, 25));
 		add(entities.stableWallTopSideShort(40, 34));
-		add(entities.stableWallTopShortRight(44.125, 35));
+		//add(entities.stableWallTopShortRight(44.125, 35));
 		add(entities.stableWallTop(42, 35));
 		add(entities.stableWallTop(42.750, 35));
 		add(entities.stableWallTopMiddleSideRight(45, 25));
