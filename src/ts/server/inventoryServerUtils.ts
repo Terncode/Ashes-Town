@@ -436,7 +436,9 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 type Counter = {id: string, quantity: number };
 // should prevent item duplications or loss items
 
-// TODO: check inventory properties in case a client would send some unknown properties
+/**
+ * @deprecated inventory validator should not be used like this!
+*/
 export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: InventoryObject) {
 	const inventoryObjectOld = client.inventory.get();
 	const counterOldItems: Counter[] = [];
