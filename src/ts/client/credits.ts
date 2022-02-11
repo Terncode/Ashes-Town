@@ -73,13 +73,13 @@ export const CREDITS: Credit[] = [
 	{
 		name: '3aHo3a',
 		title: 'Owner / Artist / Programmer',
-		avatarIndex: 3,
+		avatarIndex: 1,
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
 		name: 'Terncode',
 		title: 'Programmer',
-		avatarIndex: 7,
+		avatarIndex: 2,
 		links: ['https://twitter.com/terncode']
 	},
 	{
@@ -89,9 +89,15 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/LexsFled']
 	},
 	{
+		name: 'Galliard',
+		title: 'Artist',
+		avatarIndex: 5	,
+		links: ['https://twitter.com/JLamapaca']
+	},
+	{
 		name: 'Luka Mynt',
 		title: 'Musician',
-		avatarIndex: 2	,
+		avatarIndex: 3	,
 		links: ['https://soundcloud.com/luka_mynt']
 	}
 ];
@@ -101,19 +107,25 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'Sunberry',
 		title: 'Human Resources / Head Admin',
-		avatarIndex: 5,
+		avatarIndex: 8,
 		links: []
 	},
 	{
 		name: 'Business Dealer',
 		title: 'Public Relations / Admin',
-		avatarIndex: 12,
+		avatarIndex: 10,
 		links: []
 	},
 	{
 		name: 'That Peaceful Person',
 		title: 'Admin',
 		avatarIndex: 9,
+		links: []
+	},
+	{
+		name: 'Mellia',
+		title: 'Admin',
+		avatarIndex: 11,
 		links: []
 	},
 
