@@ -84,20 +84,20 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner1(24, 91));
 	add(entities.stableWallTopCorner4(24, 88));
 	add(entities.stableWallTopSideShort(24.75, 89));
-	add(entities.BBBstableWall(18, 86));
-	add(entities.BBBstableWall(19, 86));
-	add(entities.BBBstableWall(20, 86));
-	add(entities.BBBstableWall(21, 86));
-	add(entities.BBBstableWall(22, 86));
+	add(entities.stableWall(18, 86));
+	add(entities.stableWall(19, 86));
+	add(entities.stableWall(20, 86));
+	add(entities.stableWall(21, 86));
+	add(entities.stableWall(22, 86));
 	add(entities.stableWallLeft(18, 94));
-	add(entities.BBBstableWall(19, 94));
-	add(entities.BBBstableWall(20, 94));
-	add(entities.BBBstableWall(23, 88));
-	add(entities.BBBstableWall(24, 88));
-	add(entities.BBBstableWall(21, 92));
-	add(entities.BBBstableWall(22, 92));
-	add(entities.BBBstableWall(23, 92));
-	add(entities.BBBstableWall(24, 92));
+	add(entities.stableWall(19, 94));
+	add(entities.stableWall(20, 94));
+	add(entities.stableWall(23, 88));
+	add(entities.stableWall(24, 88));
+	add(entities.stableWall(21, 92));
+	add(entities.stableWall(22, 92));
+	add(entities.stableWall(23, 92));
+	add(entities.stableWall(24, 92));
 	add(entities.stableWallTopSideShort(24.75, 90));
 	add(entities.stableWallTopSide(18, 92));
 	add(entities.stableWallTopTiny(24, 88));
@@ -130,7 +130,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopShort(6.000, 123.000));
 
 	add(entities.stableWallTopCorner2(9.000, 138.000));
-	add(entities.BBBstableWall(9.000, 139.000));
+	add(entities.stableWall(9.000, 139.000));
 	add(entities.stableWallTopSide(9.000, 137.000));
 	add(entities.stableWallTopSide(9.000, 141.000));
 
@@ -143,8 +143,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShort(13.750, 125.000));
 	add(entities.stableWallTopSide(13.750, 132.000));
 
-	add(entities.BBBstableWallLong(16.000, 131.000));
-	add(entities.BBBstableWallLong(16.000, 126.000));
+	add(entities.stableWallLong(16.000, 131.000));
+	add(entities.stableWallLong(16.000, 126.000));
 	add(entities.stableWallTopSideShort(16.000, 125.000));
 	add(entities.stableWallTopSideShort(18.750, 125.000));
 	add(entities.stableWallTopSide(18.750, 132.000));
@@ -165,7 +165,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleTop(3.000, 117.000));
 
 	add(entities.stableStairsLeft(4.844, 91.250));
-	add(entities.BBBstableWallLong(8.000, 91.000));
+	add(entities.stableWallLong(8.000, 91.000));
 	add(entities.stableErWallLeft2(6.0625, 91));
 	add(entities.stableErWallRight2(6.09375, 91.625));
 
@@ -314,12 +314,12 @@ function medbay (spawn: number) {
 		add(entities.stableWallHalfMedSingle(26, 108));
 		add(entities.stableWallHalfMedSingle(31, 108));
 		add(entities.stableWallHalfMedSingle(20, 108));
-		add(entities.BBBstableWallLongMedicalNoCover(14, 100));
-		add(entities.BBBstableWallLongMedicalNoCover(17, 100));
-		add(entities.BBBstableWallLongMedicalNoCover(20, 100));
-		add(entities.BBBstableWallLongMedicalNoCover(24, 104));
-		add(entities.BBBstableWallLongMedicalNoCover(27, 104));
-		add(entities.BBBstableWallLongMedicalNoCover(30, 104));
+		add(entities.stableWallLongMedicalNoCover(14, 100));
+		add(entities.stableWallLongMedicalNoCover(17, 100));
+		add(entities.stableWallLongMedicalNoCover(20, 100));
+		add(entities.stableWallLongMedicalNoCover(24, 104));
+		add(entities.stableWallLongMedicalNoCover(27, 104));
+		add(entities.stableWallLongMedicalNoCover(30, 104));
 		//add(entities.stableWallSingleMedical(22.5, 100));
 		//add(entities.stableWallSingleMedical(32.5, 104));
 		add(entities.stableWallTopSide(13, 102));
@@ -401,38 +401,38 @@ function security (spawn: number) {
 		createStableDoor(48.5, 82, 'security', world, map);
 		createStableDoor(42.5, 87, 'security', world, map);
 		createStableDoor(48.5, 87, 'security', world, map);
-		add(entities.BBBstableWallSecurityNoCover(31, 82));
-		add(entities.BBBstableWallSecurityNoCover(35, 82));
-		add(entities.BBBstableWallSecurityNoCover(39, 82));
+		add(entities.stableWallSecurityNoCover(31, 82));
+		add(entities.stableWallSecurityNoCover(35, 82));
+		add(entities.stableWallSecurityNoCover(39, 82));
 		add(entities.stableWallTopMiddleTop(32, 82));
 		add(entities.stableWallTopMiddleTop(36, 82));
 		add(entities.stableWallTopMiddleTop(40, 82));
-		add(entities.BBBstableWallLongSecurityNoCover(28, 82));
-		add(entities.BBBstableWallLongSecurityNoCover(32, 82));
-		add(entities.BBBstableWallLongSecurityNoCover(36, 82));
-		add(entities.BBBstableWallLongSecurityNoCover(40, 82));
-		add(entities.BBBstableWallLongSecurityNoCover(43, 82));
-		add(entities.BBBstableWallSecurity(40, 87));
-		add(entities.BBBstableWallLongSecurity(44, 87));
+		add(entities.stableWallLongSecurityNoCover(28, 82));
+		add(entities.stableWallLongSecurityNoCover(32, 82));
+		add(entities.stableWallLongSecurityNoCover(36, 82));
+		add(entities.stableWallLongSecurityNoCover(40, 82));
+		add(entities.stableWallLongSecurityNoCover(43, 82));
+		add(entities.stableWallSecurity(40, 87));
+		add(entities.stableWallLongSecurity(44, 87));
 		add(entities.stableWallTopSide(28, 84));
 		add(entities.stableWallTopSideNoCollider(32, 84));
 		add(entities.stableWallTopSideNoCollider(36, 84));
 		add(entities.stableWallTopSideNoCollider(40, 84));
-		add(entities.BBBstableWallSecurity(46, 82));
-		add(entities.BBBstableWallSecurity(50, 82));
+		add(entities.stableWallSecurity(46, 82));
+		add(entities.stableWallSecurity(50, 82));
 		add(entities.stableWallTop(42, 87));
 		add(entities.stableWallTop(45, 87));
 		add(entities.stableWallTop(48, 87));
 		add(entities.stableWallTopShort(50, 87));
 		add(entities.stableWallHalfLeft(28.5, 90));
 		add(entities.stableWallHalfRight(44.5, 90));
-		add(entities.BBBstableWallSecurity(50, 87));
+		add(entities.stableWallSecurity(50, 87));
 		add(entities.stableWallTopSideBehind(51, 86.875));
 		add(entities.stableWallTopSideNoCollider(51, 84));
 		add(entities.stableWallTopSideShort(51, 85));
 		add(entities.stableWallTopSideShort(51, 86));
-		add(entities.BBBstableWallLongSecurity(51, 82));
-		add(entities.BBBstableWallLongSecurity(54, 82));
+		add(entities.stableWallLongSecurity(51, 82));
+		add(entities.stableWallLongSecurity(54, 82));
 		add(entities.stableWallTopSide(28, 87));
 		add(entities.stableWallTopSide(28, 89));
 		add(entities.stableWallTopSide(32, 86));
@@ -473,10 +473,10 @@ function security (spawn: number) {
 		add(entities.stableWallTopMiddleSideRight(51, 87));
 		add(entities.stableWallTopMiddleTop(51, 82));
 		placeInRow(30, 82, 9, 3, entities.stableWallTop, add);
-		add(entities.BBBstableWallLongSecurity(46, 73));
-		add(entities.BBBstableWallLongSecurity(49, 73));
-		add(entities.BBBstableWallSecurity(55, 73));
-		add(entities.BBBstableWallSecurity(56, 73));
+		add(entities.stableWallLongSecurity(46, 73));
+		add(entities.stableWallLongSecurity(49, 73));
+		add(entities.stableWallSecurity(55, 73));
+		add(entities.stableWallSecurity(56, 73));
 		add(entities.stableWallTop(48, 73));
 		add(entities.stableWallTop(51, 73));
 		add(entities.stableWallTop(54, 73));
@@ -486,11 +486,11 @@ function security (spawn: number) {
 function school (spawn: number) {
 	if (spawn == 1) {
 		createStableDoor(13.5 + schoolX, 25 + schoolY, '', world, map);
-		add(entities.BBBstableWallLong(3 + schoolX, 25 + schoolY));
-		add(entities.BBBstableWallLong(6 + schoolX, 25 + schoolY));
-		add(entities.BBBstableWallLong(9 + schoolX, 25 + schoolY));
-		add(entities.BBBstableWall(15 + schoolX, 25 + schoolY));
-		add(entities.BBBstableWall(16 + schoolX, 25 + schoolY));
+		add(entities.stableWallLong(3 + schoolX, 25 + schoolY));
+		add(entities.stableWallLong(6 + schoolX, 25 + schoolY));
+		add(entities.stableWallLong(9 + schoolX, 25 + schoolY));
+		add(entities.stableWall(15 + schoolX, 25 + schoolY));
+		add(entities.stableWall(16 + schoolX, 25 + schoolY));
 		add(entities.kuler(16.4375 + schoolX, 25.875 + schoolY));
 		add(entities.stableSchoolBoard(6.65625 + schoolX, 25 + schoolY));
 		add(entities.stellar1metal(3.96875 + schoolX, 25.625 + schoolY));
@@ -548,12 +548,12 @@ function school (spawn: number) {
 
 function lab (spawn: number) {
 	if (spawn == 1) {
-	add(entities.BBBstableWallLongNoCover(22 + labX, 7 + labY));
-	add(entities.BBBstableWallLongNoCover(25 + labX, 7 + labY));
-	add(entities.BBBstableWallLongNoCover(28 + labX, 7 + labY));
-	add(entities.BBBstableWallLongNoCover(31 + labX, 7 + labY));
-	add(entities.BBBstableWallNoCover(34 + labX, 7 + labY));
-	add(entities.BBBstableWallNoCover(35 + labX, 7 + labY));
+	add(entities.stableWallLongNoCover(22 + labX, 7 + labY));
+	add(entities.stableWallLongNoCover(25 + labX, 7 + labY));
+	add(entities.stableWallLongNoCover(28 + labX, 7 + labY));
+	add(entities.stableWallLongNoCover(31 + labX, 7 + labY));
+	add(entities.stableWallNoCover(34 + labX, 7 + labY));
+	add(entities.stableWallNoCover(35 + labX, 7 + labY));
 	placeInRow(23.5 + labX, 11 + labY, 4, 3, entities.stableWallTop, add);
 	add(entities.stableWallTop(34.5 + labX, 11 + labY));
 	createStableDoor(24.5 + labX, 11 + labY, '', world, map);
@@ -564,10 +564,10 @@ function lab (spawn: number) {
 	add(entities.stableWindow2(31 + labX, 11 + labY));
 	add(entities.stableWindow2(32 + labX, 11 + labY));
 	add(entities.stableWindowRight(33 + labX, 11 + labY));
-	add(entities.BBBstableWall(34 + labX, 11 + labY));
-	add(entities.BBBstableWall(35 + labX, 11 + labY));
-	add(entities.BBBstableWall(26 + labX, 11 + labY));
-	add(entities.BBBstableWall(22 + labX, 11 + labY));
+	add(entities.stableWall(34 + labX, 11 + labY));
+	add(entities.stableWall(35 + labX, 11 + labY));
+	add(entities.stableWall(26 + labX, 11 + labY));
+	add(entities.stableWall(22 + labX, 11 + labY));
 
 	add(entities.stableLabCabinet(33.5 + labX, 7.083 + labY));
 	add(entities.stableLabMachine1(22.5 + labX, 7 + labY));
@@ -623,15 +623,15 @@ function pool (spawn: number) {
 	add(entities.collider4x1(32.625 + poolX + extraX, 20.875 + poolY + extraY));
 	add(entities.collider4x1(29.375 + poolX + extraX, 25.875 + poolY + extraY));
 	add(entities.collider4x1(32.625 + poolX + extraX, 25.875 + poolY + extraY));
-	add(entities.BBBstableWallLong(38 + poolX, 37 + poolY));
-	add(entities.BBBstableWallLong(35 + poolX, 37 + poolY));
-	add(entities.BBBstableWallLong(32 + poolX, 37 + poolY));
-	add(entities.BBBstableWallLong(29 + poolX, 37 + poolY));
-	add(entities.BBBstableWall(28 + poolX, 37 + poolY));
-	add(entities.BBBstableWall(28 + poolX, 48 + poolY));
-	add(entities.BBBstableWallLong(32 + poolX, 48 + poolY));
-	add(entities.BBBstableWallLong(35 + poolX, 48 + poolY));
-	add(entities.BBBstableWallLong(38 + poolX, 48 + poolY));
+	add(entities.stableWallLong(38 + poolX, 37 + poolY));
+	add(entities.stableWallLong(35 + poolX, 37 + poolY));
+	add(entities.stableWallLong(32 + poolX, 37 + poolY));
+	add(entities.stableWallLong(29 + poolX, 37 + poolY));
+	add(entities.stableWall(28 + poolX, 37 + poolY));
+	add(entities.stableWall(28 + poolX, 48 + poolY));
+	add(entities.stableWallLong(32 + poolX, 48 + poolY));
+	add(entities.stableWallLong(35 + poolX, 48 + poolY));
+	add(entities.stableWallLong(38 + poolX, 48 + poolY));
 
 	add(entities.locker1metal(28.438 + poolX, 37.542 + poolY));
 	add(entities.locker2metal(29.063 + poolX, 37.542 + poolY));
@@ -673,7 +673,7 @@ function overmare (spawn: number) {
 	add(entities.stableWindowRight(35 + overmareX, 22 + overmareY));
 	add(entities.stableWindow1(28 + overmareX, 22 + overmareY));
 	add(entities.stableWindow2(34 + overmareX, 22 + overmareY));
-	add(entities.BBBstableWallLong(30 + overmareX, 22 + overmareY));
+	add(entities.stableWallLong(30 + overmareX, 22 + overmareY));
 	add(entities.stableWindowLeft(27 + overmareX, 28 + overmareY));
 	add(entities.stableWindow1(28 + overmareX, 28 + overmareY));
 	add(entities.stableWindowRight(35 + overmareX, 28 + overmareY));
@@ -699,8 +699,8 @@ function overmare (spawn: number) {
 	add(entities.terminal1left(35.313 + overmareX, 22.125 + overmareY));
 	add(entities.posterHardworkTall(31.5 + overmareX, 22 + overmareY));
 	add(entities.posterholderwork(31.5 + overmareX, 22 + overmareY));
-	add(entities.BBBstableWall(36 + overmareX, 22 + overmareY));
-	add(entities.BBBstableWall(36 + overmareX, 28 + overmareY));
+	add(entities.stableWall(36 + overmareX, 22 + overmareY));
+	add(entities.stableWall(36 + overmareX, 28 + overmareY));
 	add(entities.stableWallTopSideBehindNoCollider(36 + overmareX, 27.958 + overmareY));
 	add(entities.stableWallTop(28.5 + overmareX, 22 + overmareY));
 	add(entities.stableWallTop(31.5 + overmareX, 22 + overmareY));
@@ -714,8 +714,8 @@ function overmare (spawn: number) {
 	add(entities.stableWallTopCorner4(41 + overmareX, 22 + overmareY));
 	add(entities.stableWallTop(39.5 + overmareX, 22 + overmareY));
 	add(entities.stableWallTop(39.5 + overmareX, 28 + overmareY));
-	add(entities.BBBstableWall(40 + overmareX, 28 + overmareY));
-	add(entities.BBBstableWall(40 + overmareX, 22 + overmareY));
+	add(entities.stableWall(40 + overmareX, 28 + overmareY));
+	add(entities.stableWall(40 + overmareX, 22 + overmareY));
 	add(entities.benchMetal(40.5 + overmareX, 22.083 + overmareY));
 	add(entities.benchMetal(40.5 + overmareX, 24.375 + overmareY));
 	add(entities.flowerpot1(36.5 + overmareX, 22.083 + overmareY));
@@ -754,9 +754,9 @@ function gym (spawn: number) {
 	if (spawn == 1) {
 		createStableDoor(39.5, 57, '', world, map);
 		placeInRow(38, 67, 11, 1, entities.stableWindow1, add);
-		add(entities.BBBstableWallLong(41, 57));
-		add(entities.BBBstableWallLong(44, 57));
-		add(entities.BBBstableWallLong(47, 57));
+		add(entities.stableWallLong(41, 57));
+		add(entities.stableWallLong(44, 57));
+		add(entities.stableWallLong(47, 57));
 		add(entities.stableWindowLeft(37, 67));
 		add(entities.stableWindowRight(49, 67));
 		add(entities.stableWallTopMiddleSideLeft(37, 67));
@@ -777,7 +777,7 @@ function gym (spawn: number) {
 		add(entities.stableWallTop(42, 67));
 		add(entities.stableWallTop(45, 67));
 		add(entities.stableWallTop(48, 67));
-		add(entities.BBBstableWall(37, 57));
+		add(entities.stableWall(37, 57));
 		add(entities.stableWallTop(39, 57));
 		add(entities.stableWallTop(42, 57));
 		add(entities.stableWallTop(45, 57));
@@ -886,14 +886,14 @@ function library (spawn: number) {
 
 		add(entities.stableWallHalfLeft(44.5, 35));
 
-		add(entities.BBBstableWallLongNoCover(45, 20));
-		add(entities.BBBstableWallLongNoCover(48, 20));
-		add(entities.BBBstableWallLongNoCover(51, 20));
-		add(entities.BBBstableWallLongNoCover(54, 20));
-		add(entities.BBBstableWallLongNoCover(57, 20));
-		add(entities.BBBstableWallLongNoCover(40, 25));
-		add(entities.BBBstableWallNoCover(43, 25));
-		add(entities.BBBstableWallNoCover(44, 25));
+		add(entities.stableWallLongNoCover(45, 20));
+		add(entities.stableWallLongNoCover(48, 20));
+		add(entities.stableWallLongNoCover(51, 20));
+		add(entities.stableWallLongNoCover(54, 20));
+		add(entities.stableWallLongNoCover(57, 20));
+		add(entities.stableWallLongNoCover(40, 25));
+		add(entities.stableWallNoCover(43, 25));
+		add(entities.stableWallNoCover(44, 25));
 
 		add(entities.stableLibraryStand(40.125, 28.125));
 		add(entities.stablesecuritystand3(44.40625, 28.125));
@@ -916,7 +916,7 @@ function library (spawn: number) {
 		add(entities.stableWallTop(42.750, 35));
 		add(entities.stableWallTopMiddleSideRight(45, 25));
 		add(entities.stableWallTopMiddleSideRight(60, 35));
-		add(entities.BBBstableWall(40, 35));
+		add(entities.stableWall(40, 35));
 		add(entities.stableWallTopSideBehind(40, 35));
 		add(entities.stableWallTopSide(60, 37));
 		add(entities.stableWallMiddle(44.875, 29.375));
@@ -927,14 +927,14 @@ function library (spawn: number) {
 		add(entities.stableWallTopCorner2(12.750, 28.000));
 		add(entities.stableWallTopCorner3(9.000, 30.000));
 		add(entities.stableWallTopCorner4(12.000, 30.000));
-		add(entities.BBBstableWall(9.000, 30.000));
-		add(entities.BBBstableWall(10.000, 30.000));
-		add(entities.BBBstableWall(11.000, 30.000));
-		add(entities.BBBstableWall(12.000, 30.000));
-		add(entities.BBBstableWall(9.000, 28.000));
-		add(entities.BBBstableWall(10.000, 28.000));
-		add(entities.BBBstableWall(11.000, 28.000));
-		add(entities.BBBstableWall(12.000, 28.000));
+		add(entities.stableWall(9.000, 30.000));
+		add(entities.stableWall(10.000, 30.000));
+		add(entities.stableWall(11.000, 30.000));
+		add(entities.stableWall(12.000, 30.000));
+		add(entities.stableWall(9.000, 28.000));
+		add(entities.stableWall(10.000, 28.000));
+		add(entities.stableWall(11.000, 28.000));
+		add(entities.stableWall(12.000, 28.000));
 	}
 };
 
@@ -968,32 +968,32 @@ function garden (spawn: number) {
 		add(entities.stableWallTopSide(3, 73));
 		add(entities.stableWallTopSide(29, 73));
 
-		add(entities.BBBstableWallDiag1(3, 59));
-		add(entities.BBBstableWallDiag2(17, 59));
-		add(entities.BBBstableWallTall(6, 59));
-		add(entities.BBBstableWallTall(7, 59));
-		add(entities.BBBstableWallTall(8, 59));
-		add(entities.BBBstableWallTall(9, 59));
-		add(entities.BBBstableWallTall(10, 59));
-		add(entities.BBBstableWallTall(11, 59));
-		add(entities.BBBstableWallTall(12, 59));
-		add(entities.BBBstableWallTall(13, 59));
-		add(entities.BBBstableWallTall(14, 59));
-		add(entities.BBBstableWallTall(15, 59));
-		add(entities.BBBstableWallTall(16, 59));
+		add(entities.stableWallDiag1(3, 59));
+		add(entities.stableWallDiag2(17, 59));
+		add(entities.stableWallTall(6, 59));
+		add(entities.stableWallTall(7, 59));
+		add(entities.stableWallTall(8, 59));
+		add(entities.stableWallTall(9, 59));
+		add(entities.stableWallTall(10, 59));
+		add(entities.stableWallTall(11, 59));
+		add(entities.stableWallTall(12, 59));
+		add(entities.stableWallTall(13, 59));
+		add(entities.stableWallTall(14, 59));
+		add(entities.stableWallTall(15, 59));
+		add(entities.stableWallTall(16, 59));
 
 		add(entities.stableWindowLeft(3, 71));
 		add(entities.stableWindowLeft(22, 71));
 		add(entities.stableWindowRight(28, 71));
 		add(entities.stableWindowRight(18, 71));
-		add(entities.BBBstableWallNoCover(20, 59));
-		add(entities.BBBstableWallNoCover(21, 59));
+		add(entities.stableWallNoCover(20, 59));
+		add(entities.stableWallNoCover(21, 59));
 		add(entities.ventFanOn(5.5, 59));
 		add(entities.ventFanOn(11.5, 59));
 		add(entities.ventFanOn(17.5, 59));
-		add(entities.BBBstableWallLongNoCover(22, 63));
-		add(entities.BBBstableWallLongNoCover(25, 63));
-		add(entities.BBBstableWallNoCover(28, 63));
+		add(entities.stableWallLongNoCover(22, 63));
+		add(entities.stableWallLongNoCover(25, 63));
+		add(entities.stableWallNoCover(28, 63));
 		add(entities.neonStable1(14.5, 59));
 		add(entities.neonStable1(8.5, 59));
 		add(entities.ventFanOn(23.5, 63));
@@ -1003,7 +1003,7 @@ function garden (spawn: number) {
 		add(entities.stableWallTopSide(22, 61));
 		add(entities.stableWallTopSideShort(22, 62));
 		add(entities.stableWallTopSideBehind(22, 63));
-		add(entities.BBBstableWallDiagCorner(3, 59));
+		add(entities.stableWallDiagCorner(3, 59));
 		add(entities.locker2metal(18.90625, 59.458));
 		add(entities.locker2metal(19.563, 59.458));
 		add(entities.locker1metal(20.219, 59.458));
