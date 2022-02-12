@@ -292,10 +292,10 @@ function medbay (spawn: number) {
 		add(entities.stableWallTopSide(33, 118));
 		add(entities.stableWallTopSide(33, 114.34));
 
-		add(entities.stableWallTopHalfWall(15, 112));
-		add(entities.stableWallTopHalfWall(20, 112));
-		add(entities.stableWallTopHalfWall(25, 112));
-		add(entities.stableWallTopHalfWall(30, 112));
+		//add(entities.stableWallTopHalfWall(15, 112));
+		//add(entities.stableWallTopHalfWall(20, 112));
+		//add(entities.stableWallTopHalfWall(25, 112));
+		//add(entities.stableWallTopHalfWall(30, 112));
 		add(entities.hospitalbedLeft(21.625, 101));
 		add(entities.hospitalbedLeft(21.656, 103.375));
 		add(entities.hospitalbedRight(14.344, 100));
@@ -347,10 +347,10 @@ function medbay (spawn: number) {
 		add(entities.stableWallTopCorner4(23, 100));
 		add(entities.stableWallTopCorner4(33, 104));
 		add(entities.stableWallTopCorner3(13, 100));
-		add(entities.stableWallTopHalfWall(15.5, 108));
-		add(entities.stableWallTopHalfWall(19, 108));
-		add(entities.stableWallTopHalfWall(25, 108));
-		add(entities.stableWallTopHalfWall(30, 108));
+		//add(entities.stableWallTopHalfWall(15.5, 108));
+		//add(entities.stableWallTopHalfWall(19, 108));
+		//add(entities.stableWallTopHalfWall(25, 108));
+		//add(entities.stableWallTopHalfWall(30, 108));
 		add(entities.posterHospitalxray1(16.031, 100));
 		add(entities.posterHospitalxray2(20.031, 100));
 		add(entities.stableLabShelf(21, 100.125));
@@ -922,6 +922,19 @@ function library (spawn: number) {
 		add(entities.stableWallMiddle(44.875, 29.375));
 		add(entities.stableWallTop(48, 20));
 		add(entities.stableWallTop(51, 20));
+
+		add(entities.stableWallTopCorner1(8.250, 28.000));
+		add(entities.stableWallTopCorner2(12.750, 28.000));
+		add(entities.stableWallTopCorner3(9.000, 30.000));
+		add(entities.stableWallTopCorner4(12.000, 30.000));
+		add(entities.BBBstableWall(9.000, 30.000));
+		add(entities.BBBstableWall(10.000, 30.000));
+		add(entities.BBBstableWall(11.000, 30.000));
+		add(entities.BBBstableWall(12.000, 30.000));
+		add(entities.BBBstableWall(9.000, 28.000));
+		add(entities.BBBstableWall(10.000, 28.000));
+		add(entities.BBBstableWall(11.000, 28.000));
+		add(entities.BBBstableWall(12.000, 28.000));
 	}
 };
 
