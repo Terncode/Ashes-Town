@@ -7723,7 +7723,6 @@ mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
 
 export const stableInWallConcreteNoCover = doodad(n('stableInWallConcreteNoCover'), sprites.stable2_inwallConcrete, 1, 72, 0,
-mixCover(-1, -72, 0, 0),
 mixColliderRounded(-1, 0, 32, 0, 0, true),
 mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
 
