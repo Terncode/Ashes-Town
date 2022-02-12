@@ -529,9 +529,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablecagenew1(40.97, 12));
 	add(entities.stablecagenew1(43.3125, 12));
 
-	add(entities.stableWallMiddleNoColliderSecurity(39.21875, 12));
-	add(entities.stableWallMiddleNoColliderSecurity(41.5625, 12));
-	add(entities.stableWallMiddleNoColliderSecurity(43.90625, 12));
+	add(entities.stableWallMiddleSecurityNoCollider(39.21875, 12));
+	add(entities.stableWallMiddleSecurityNoCollider(41.5625, 12));
+	add(entities.stableWallMiddleSecurityNoCollider(43.90625, 12));
 
 	add(entities.wallsweapons2(48.59375, 10)).interact = createCoolDownGive(entities.baton.type);
 	add(entities.mane6shelf(42.65625, 16.042));
