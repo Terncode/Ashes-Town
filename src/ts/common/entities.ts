@@ -7490,19 +7490,6 @@ export const erTech4 = doodad(n('erTech4'), sprites.stable2_stableTech4, 0, 63, 
 export const erTech5 = doodad(n('erTech5'), sprites.stable2_stableTech5, 40, 38, 0, mixColliderRect(-46, -28, 92, 32));
 export const erTech6 = doodad(n('erTech6'), sprites.stable2_stableTech6, 0, 63, 0, mixColliderRect(-6, -42, 40, 48));
 
-export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
-mixCover(-1, -72, 0, 0),
-mixColliderRounded(-1, 0, 32, 0, 0, true),
-mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
-export const stableInWallNoCover = doodad(n('stableInWallNoCover'), sprites.stable2_inwall, 1, 72, 0,
-mixColliderRounded(-1, 0, 32, 0, 0, true), mixFlags(EntityFlags.StaticY));
-
-export const stableInWallConcrete = doodad(n('stableInWallConcrete'), sprites.stable2_inwallConcrete, 1, 72, 0,
-mixCover(-1, -72, 0, 0),
-mixColliderRounded(-1, 0, 32, 0, 0, true),
-mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
 export const ihatecornsyrup = doodad(n('ihatecornsyrup'), sprites.epic, 24, 36, 0, mixColliderRect(-32, -4, 68, 15), mixInteract(-21, -29, 45, 35, 10), mixLight(0xffffffff, 0, 0, 200, 150));
 
 export const stableSchoolBoard = doodad(n('stableSchoolBoard'), sprites.stableSchool_board, 0, 65, 0, mixOrder(1), mixColliderRect(-1, 0, 99, 7));
@@ -7735,6 +7722,23 @@ export const stableWindowKitchen = doodad(n('stable-window-kitchen'), sprites.st
 	mixColliderRect(12, 0, 72, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
+	export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
+mixCover(-1, -72, 0, 0),
+mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
+
+export const stableInWallNoCover = doodad(n('stableInWallNoCover'), sprites.stable2_inwall, 1, 72, 0,
+mixColliderRounded(-1, 0, 32, 0, 0, true), mixFlags(EntityFlags.StaticY), stableWallTopChild);
+
+export const stableInWallConcrete = doodad(n('stableInWallConcrete'), sprites.stable2_inwallConcrete, 1, 72, 0,
+mixCover(-1, -72, 0, 0),
+mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
+
+export const stableInWallConcreteNoCover = doodad(n('stableInWallConcreteNoCover'), sprites.stable2_inwallConcrete, 1, 72, 0,
+mixCover(-1, -72, 0, 0),
+mixColliderRounded(-1, 0, 32, 0, 0, true),
+mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
 
 const stableWindowCover =  mixCover(0, -72, 0, 0);
 const stableWindowCol =  mixColliderRect(0, 0, 32, 0, true);
