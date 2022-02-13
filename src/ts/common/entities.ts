@@ -7606,7 +7606,7 @@ const stableWallTopHalfRight = mixChildrenDraw([
 ]);
 const stableWallTopSideCollider = mixColliderRect(-8, 0, wallsideWidth, 24, true);
 const stableWallTopSideCollider2 = mixColliderRect(-8, -24, wallsideWidth, 24, true);
-const stableWallTopSideLongCollider = mixColliderRect(-8, 0, wallsideWidth, 72, true);
+const stableWallTopSideLongCollider = mixColliderRect(-8, -48, wallsideWidth, 72, true);
 const stableWallMiddleСollider = mixColliderRect(-24, -72, wallsideWidth, 72, true);
 //const stableWallCover, stableWallCollider, stableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [stableWallCover, stableWallCollider, stableWallSeeThrough].forEach(m => m(e, o, s));
 
@@ -7663,21 +7663,21 @@ export const stableWallTopMiddleBottomNoCollision = doodad(n('stable-wall-middle
 export const stableWallTopMiddleBottom = doodad(n('stable-wall-middle-bottom'), sprites.stableWalls$tops_middleBottomred, 0, 96, 0, mixOrder(2),
 	mixColliders(
 		collider(-23-8, 0, 23*3, 0),
-		collider(-8, -24, wallsideWidth, 24)
+		//collider(-8, -24, wallsideWidth, 24)
 	));
 export const stableWallTopMiddleTop = doodad(n('stable-wall-middle-top'), sprites.stableWalls$tops_middleTopred, 0, 78, 0, mixOrder(3),
 	mixColliders(
 		collider(-23-8, 0, 23*3, 0),
-		collider(-8, 0, wallsideWidth, 24)
+		//collider(-8, 0, wallsideWidth, 24)
 	));
 export const stableWallTopMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stableWalls$tops_middleSideRightred, 0, 96, 0, mixOrder(3),
 	mixColliders(
-		collider(-8, 8, 32 + 15, 0),
+		//collider(-8, 8, 32 + 15, 0),
 		collider(-8, -24, wallsideWidth, 72)
 	));
 export const stableWallTopMiddleSideRight = doodad(n('stable-wall-middle-side-right'), sprites.stableWalls$tops_middleSideLeftred, 0, 96, 0, mixOrder(3),
 	mixColliders(
-		collider(-32, 8, 32 + 15, 0),
+		//collider(-32, 8, 32 + 15, 0),
 		collider(-8, -24, wallsideWidth, 72)
 	));
 	
