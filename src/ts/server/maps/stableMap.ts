@@ -199,10 +199,10 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallHalf(33, 45));
 	add(entities.stableWallHalf(36, 45));
 	add(entities.stableWallHalfSingle(39, 45));
-	add(entities.stableWallHalfLeft(32, 45));
+	//add(entities.stableWallHalfLeft(32, 45));
 
 	add(entities.stableWallTopMiddleSideLeft(32, 45));
-	add(entities.stableWallHalfRight(40, 45));
+	//add(entities.stableWallHalfRight(40, 45));
 	add(entities.stableWallTopMiddleSideRight(41, 45));
 
 	//add(entities.stableDoorBottom (37.5, 34.5));
@@ -393,9 +393,9 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopMiddleTop(16, 43));
 	placeInColumn(16, 45.5, 4, 3, entities.stableWallTopSide, add);
 
-	add(entities.stableWallHalfLeft(16.5, 52.5));
+	//add(entities.stableWallHalfLeft(16.5, 52.5));
 	add(entities.stableWallHalf(18.5, 52.5));	
-	add(entities.stableWallHalfRight(20.5, 52.5));
+	//add(entities.stableWallHalfRight(20.5, 52.5));
 
 	add(entities.stableWallTopMiddleSideLeft(16, 52.5));
 	add(entities.stableWallTopMiddleSideRight(21, 52.5));

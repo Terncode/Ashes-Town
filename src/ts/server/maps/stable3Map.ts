@@ -157,8 +157,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner2(12.500, 120.500));
 	add(entities.stableWallTopSideShort(12.500, 122.000));
 
-	add(entities.stableWallHalfLeft(6.000, 125.000));
-	add(entities.stableWallHalfLeft(6.000, 130.000));
+	//add(entities.stableWallHalfLeft(6.000, 125.000));
+	//add(entities.stableWallHalfLeft(6.000, 130.000));
 	add(entities.stableWallTopSide(6.000, 126.000));
 
 	add(entities.stableWallTopCorner3(1.000, 117.000));
@@ -170,6 +170,25 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableErWallRight2(6.09375, 91.625));
 
 	add(entities.stableStairsL1(8, 100.917));
+
+	add(entities.stableWallTopCorner1(37.000, 72.000));
+	add(entities.stableWallTopCorner2(39.000, 72.000));
+	add(entities.stableWallTopCorner3(37.000, 75.000));
+	add(entities.stableWallTopCorner4(39.000, 75.000));
+	add(entities.stableWallTopSideShort(37.000, 73.000));
+	add(entities.stableWallTopSideShort(39.000, 73.000));
+
+	add(entities.stableWallTopCorner1(32.000, 65.000));
+	add(entities.stableWallTopCorner2(35.000, 65.000));
+	add(entities.stableWallTopSide(32.000, 68.000));
+	add(entities.stableWallTopSide(35.000, 68.000));
+	add(entities.stableWallMiddleBehind(32.000, 69.000));
+	add(entities.stableWallMiddleBehind(35.000, 69.000));
+
+	add(entities.stableWallTopSide(42.000, 75.000));
+	add(entities.stableWallTopSideShortDouble(43.000, 75.000));
+	add(entities.stableWallTopSideShortNoCollider(44.000, 75.000));
+	add(entities.stableWallLong(44.000, 77.000));
 
 	add(entities.stableErWallLeft(16.9375, 76.625));
 	add(entities.stableErWallRight(18.90625, 76.625));
@@ -194,6 +213,85 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.kitchencabinet1(9.78125, 81.833));
 	add(entities.kitchenCornerRight(8.78125, 81.833));
 	add(entities.kitchenCabinetLeft(8.78125, 82.708));
+
+	//WAAAAAAAAAAAAAAAAAAAAAAAAAAAALLS
+	add(entities.stableWallHalfLeft1(80.000, 75.000));
+	add(entities.stableWallHalfLeft2(86.000, 75.000));
+	add(entities.stableWallHalfLeft2(92.000, 75.000));
+	add(entities.stableWallHalfRight1(82.000, 75.000));
+	add(entities.stableWallHalfRight2(88.000, 75.000));
+	add(entities.stableWallHalfRight2(94.000, 75.000));
+	add(entities.stableWallHalfSingle(81.000, 75.000));
+	add(entities.stableWallHalfSingle(87.000, 75.000));
+	add(entities.stableWallHalfSingle(93.000, 75.000));
+	add(entities.stableWallNoCover(83.000, 75.000));
+	add(entities.stableWallNoCover(79.000, 75.000));
+	add(entities.stableWallTopSide(86.000, 74.000));
+	add(entities.superlight(87.000, 68.000));
+	add(entities.stableWallTopSide(88.755, 74.000));
+	add(entities.stableWallTopSide(92.000, 77.000));
+	add(entities.stableWallTopSide(94.750, 77.000));
+
+	add(entities.stableWallLong(75.000, 65.000));
+	add(entities.stableWallLongMedical(75.000, 56.000));
+	add(entities.stableWallLongMedicalNoCover(75.000, 53.000));
+	add(entities.stableWallLongNoCover(75.000, 62.000));
+	add(entities.stableWallLongSecurity(75.000, 44.000));
+	add(entities.stableWallLongSecurityNoCover(75.000, 47.000));
+	add(entities.stableWall(65.000, 48.000));
+	//add(entities.stableWallHalfLeft(65.000, 39.000));
+	//add(entities.stableWallHalfMedLeft(65.000, 45.000));
+	//add(entities.stableWallHalfMedRight(65.000, 42.000));
+	//add(entities.stableWallHalfRight(65.000, 36.000));
+	//add(entities.stableWallHalfSecurityLeft(65.000, 33.000));
+	//add(entities.stableWallHalfSecurityRight(65.000, 30.000));
+	add(entities.stableWallKitty(65.000, 51.000));
+	add(entities.stableWallLeft(65.000, 54.000));
+	add(entities.stableWallLeftNoCover(65.000, 57.000));
+	add(entities.stableWallMedical(65.000, 63.000));
+	add(entities.stableWallMedicalLeft(65.000, 72.000));
+	add(entities.stableWallMedicalLeftNoCover(65.000, 69.000));
+	add(entities.stableWallMedicalNoCover(65.000, 66.000));
+	add(entities.stableWallNoCover(65.000, 60.000));
+	add(entities.stableWallSecurity(65.000, 75.000));
+	add(entities.stableWallSecurityLeft(65.000, 81.000));
+	add(entities.stableWallSecurityLeftNoCover(65.000, 84.000));
+	add(entities.stableWallSecurityNoCover(65.000, 78.000));
+	add(entities.stableWall(75.000, 59.000));
+	add(entities.stableWall(77.000, 59.000));
+	add(entities.stableWall(75.000, 50.000));
+	add(entities.stableWall(77.000, 50.000));
+	add(entities.stableWallTopCorner1(85.000, 45.000));
+	add(entities.stableWallTopCorner2(89.000, 45.000));
+	add(entities.stableWallTopCorner3(85.000, 51.000));
+	add(entities.stableWallTopCorner4(89.000, 51.000));
+	add(entities.stableWallTopShort(85.000, 55.000));
+	add(entities.stableWallTopCenter(101.000, 51.000));
+	add(entities.stableWallTopMiddleBottom(99.75, 56.000));
+	add(entities.stableWallTopMiddleSideLeft(93.000, 62.000));
+	add(entities.stableWallTopMiddleSideRight(99.75, 62.000));
+	add(entities.stableWallTopMiddleTop(93.000, 55.000));
+	add(entities.stableWallTopSide(93.000, 45.000));
+	add(entities.stableWallTopSideShort(97.000, 47.000));
+	add(entities.stableWallTopCorner3(85.000, 38.000));
+	add(entities.stableWallTopCorner4(88.750, 38.000));
+	add(entities.stableWall(85.000, 40.000));
+	add(entities.stableWall(88.000, 40.000));
+	add(entities.stableWall(92.000, 54.000));
+	add(entities.stableWall(100.000, 54.000));
+	add(entities.stableWall(94.000, 54.000));
+	add(entities.stableWall(98.000, 54.000));
+	add(entities.stableWall(93.000, 68.000));
+	add(entities.stableWall(93.000, 61.000));
+	add(entities.stableWall(99.000, 61.000));
+	add(entities.stableWall(99.000, 68.000));
+	add(entities.stableWallTopCorner1(84.000, 65.000));
+	add(entities.stableWallTopSideShort(84.000, 68.000));
+	add(entities.stableWallTopSideShort(84.000, 69.000));
+	add(entities.stableWallTopSideShortDouble(84.000, 67.000));
+	add(entities.stableWall(84.000, 65.000));
+	add(entities.stableWallTopSideShort(89, 58));
+	add(entities.stableWallMiddle(89, 59));
 
 	//room coordinates
 	const schoolX = -1;
@@ -222,10 +320,10 @@ export function createStable3Map(world: World): ServerMap {
 
 function medbay (spawn: number) {
 	if (spawn == 1) {
-		add(entities.stableWallHalfMedRight(17, 112));
-		add(entities.stableWallHalfMedRight(22, 112));
-		add(entities.stableWallHalfMedRight(27, 112));
-		add(entities.stableWallHalfMedRight(32, 112));
+		//add(entities.stableWallHalfMedRight(17, 112));
+		//add(entities.stableWallHalfMedRight(22, 112));
+		//add(entities.stableWallHalfMedRight(27, 112));
+		//add(entities.stableWallHalfMedRight(32, 112));
 
 		add(entities.bedRight(21.6875, 112.125));
 		add(entities.bedRight(16.6875, 112.125));
@@ -240,10 +338,10 @@ function medbay (spawn: number) {
 		add(entities.stableWallTopSideNoCollider(23, 114));
 		add(entities.stableWallTopSideNoCollider(28, 114));
 
-		add(entities.stableWallHalfMedRight(32, 116));
-		add(entities.stableWallHalfMedRight(17, 116));
-		add(entities.stableWallHalfMedRight(22, 116));
-		add(entities.stableWallHalfMedRight(27, 116));
+		//add(entities.stableWallHalfMedRight(32, 116));
+		//add(entities.stableWallHalfMedRight(17, 116));
+		//add(entities.stableWallHalfMedRight(22, 116));
+		//add(entities.stableWallHalfMedRight(27, 116));
 
 		add(entities.stableWallTopSideShort(18, 115));
 		add(entities.stableWallTopSideShort(23, 115));
@@ -259,14 +357,14 @@ function medbay (spawn: number) {
 
 		add(entities.hospitalbedRight(14.375, 114.042));
 
-		add(entities.stableWallHalfMedLeft(13, 116));
-		add(entities.stableWallHalfMedLeft(18, 116));
-		add(entities.stableWallHalfMedLeft(23, 116));
-		add(entities.stableWallHalfMedLeft(28, 116));
-		add(entities.stableWallHalfMedLeft(30, 112));
-		add(entities.stableWallHalfMedLeft(25, 112));
-		add(entities.stableWallHalfMedLeft(20, 112));
-		add(entities.stableWallHalfMedLeft(15, 112));
+		//add(entities.stableWallHalfMedLeft(13, 116));
+		//add(entities.stableWallHalfMedLeft(18, 116));
+		//add(entities.stableWallHalfMedLeft(23, 116));
+		//add(entities.stableWallHalfMedLeft(28, 116));
+		//add(entities.stableWallHalfMedLeft(30, 112));
+		//add(entities.stableWallHalfMedLeft(25, 112));
+		//add(entities.stableWallHalfMedLeft(20, 112));
+		//add(entities.stableWallHalfMedLeft(15, 112));
 
 		add(entities.stableWallHalfMedSingle(16, 112));
 		add(entities.stableWallHalfMedSingle(21, 112));
@@ -301,14 +399,14 @@ function medbay (spawn: number) {
 		add(entities.hospitalbedRight(14.344, 100));
 		add(entities.hospitalbedRight(14.406, 102.375));
 		add(entities.hospitalbedLeft(21.531, 105.625));
-		add(entities.stableWallHalfMedLeft(13, 108));
-		add(entities.stableWallHalfMedLeft(25, 108));
-		add(entities.stableWallHalfMedLeft(30, 108));
-		add(entities.stableWallHalfMedRight(15, 108));
-		add(entities.stableWallHalfMedRight(27, 108));
-		add(entities.stableWallHalfMedRight(32, 108));
-		add(entities.stableWallHalfMedRight(22, 108));
-		add(entities.stableWallHalfMedLeft(19, 108));
+		//add(entities.stableWallHalfMedLeft(13, 108));
+		//add(entities.stableWallHalfMedLeft(25, 108));
+		//add(entities.stableWallHalfMedLeft(30, 108));
+		//add(entities.stableWallHalfMedRight(15, 108));
+		//add(entities.stableWallHalfMedRight(27, 108));
+		//add(entities.stableWallHalfMedRight(32, 108));
+		//add(entities.stableWallHalfMedRight(22, 108));
+		//add(entities.stableWallHalfMedLeft(19, 108));
 		add(entities.stableWallHalfMedSingle(14, 108));
 		add(entities.stableWallHalfMedSingle(21, 108));
 		add(entities.stableWallHalfMedSingle(26, 108));
@@ -424,8 +522,8 @@ function security (spawn: number) {
 		add(entities.stableWallTop(45, 87));
 		add(entities.stableWallTop(48, 87));
 		add(entities.stableWallTopShort(50, 87));
-		add(entities.stableWallHalfLeft(28.5, 90));
-		add(entities.stableWallHalfRight(44.5, 90));
+		//add(entities.stableWallHalfLeft(28.5, 90));
+		//add(entities.stableWallHalfRight(44.5, 90));
 		add(entities.stableWallSecurity(50, 87));
 		add(entities.stableWallTopSideBehind(51, 86.875));
 		add(entities.stableWallTopSideNoCollider(51, 84));
@@ -884,7 +982,7 @@ function library (spawn: number) {
 		add(entities.shelterSofaBack(55.469, 34.292));
 		add(entities.shelterSofaBack(59.5, 34.292));
 
-		add(entities.stableWallHalfLeft(44.5, 35));
+		//add(entities.stableWallHalfLeft(44.5, 35));
 
 		add(entities.stableWallLongNoCover(45, 20));
 		add(entities.stableWallLongNoCover(48, 20));
@@ -904,7 +1002,7 @@ function library (spawn: number) {
 		add(entities.stableWallTopMiddleSideLeft(40, 35));
 		add(entities.stableWallTopSide(40, 33));
 		add(entities.stableWallTopSide(60, 34));
-		add(entities.stableWallHalfRight(59.5, 35));
+		//add(entities.stableWallHalfRight(59.5, 35));
 		add(entities.stableWallHalfSingle(57, 35));
 		add(entities.stableWallHalfSingle(58, 35));
 		add(entities.stableWallTop(42, 25));
