@@ -7459,9 +7459,9 @@ export const stableSchoolCarpet = doodad(n('stableSchoolCarpet'), sprites.stable
 export const stableSchoolSit = doodad(n('stableSchoolSit'), sprites.stableSchool_sit, 11, 2, 0);
 
 //toys
-export const toysCuber = doodad(n('stableSchoolCubes'), sprites.toys_cubes, 18, 22, 0, mixColliderRect(-22, -3, 52, 12));
-export const toysBall = doodad(n('stableSchoolBall'), sprites.toys_ball, 7, 13, 0, mixColliderRounded(-15, -3, 30, 8, 5));
-export const toysBlocks = doodad(n('stableSchoolBlocks'), sprites.toys_blocks, 18, 19, 0, mixColliderRect(-18, -2, 37, 10));
+export const toysCubes = doodad(n('toysCubes'), sprites.toys_cubes, 18, 22, 0, mixColliderRect(-22, -3, 52, 12));
+export const toysBall = doodad(n('toysBall'), sprites.toys_ball, 7, 13, 0, mixColliderRounded(-15, -3, 30, 8, 5));
+export const toysBlocks = doodad(n('toysBlocks'), sprites.toys_blocks, 18, 19, 0, mixColliderRect(-18, -2, 37, 10));
 export const toysBear = doodad(n('toysBear'), sprites.toys_bear, 8, 13, 0);
 export const toysXylophone = doodad(n('toysXylophone'), sprites.toys_xylophone, 9, -6, 0);
 export const toysDrum = doodad(n('toysDrum'), sprites.toys_drum, 10, 4, 0);
