@@ -7666,7 +7666,7 @@ export const stableWallTopMiddleBottom = doodad(n('stable-wall-middle-bottom'), 
 	));
 export const stableWallTopMiddleTop = doodad(n('stable-wall-middle-top'), sprites.stableWalls$tops_middleTopred, 0, 78, 0, mixOrder(3),
 	mixColliders(
-		collider(-20, 24, 23*3-22, 0),
+		collider(-20, 0, 23*3-22, 0),
 		collider(-8, 0, wallsideWidth, 24)
 	));
 export const stableWallTopMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stableWalls$tops_middleSideRightred, 0, 96, 0, mixOrder(3),
