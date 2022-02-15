@@ -557,7 +557,7 @@ const convertMapFromJsonFile = async cb => {
 
 				if (unableToFind.length) {
 					addLine('');
-					addLine('// Unable to parse entity');
+					addLine('// Unable to add entities. Using alterative methods');
 					addLine('const tryAdd = (name: string, x: number, y: number) => {');
 					addLine('	try {');
 					addLine('		const type = entities.getEntityType(name);');
