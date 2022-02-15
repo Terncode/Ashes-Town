@@ -1595,9 +1595,10 @@ export const sofa3 = doodad(n('sofa3'), sprites.sofa_sofa3, 67, 32, 0,
 
 export const toaster = doodad(n('toaster'), sprites.misc1_toaster, 10, 13, 0, mixColliderRect(-10, 0, 20, 8));
 
-export const cabinet1 = doodad(n('cabinet1'), sprites.cabinet_1, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
-export const cabinet2 = doodad(n('cabinet2'), sprites.cabinet_2, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
-export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 25, 81, 0, mixColliderRect(-25, -13, 52, 12));
+const cabinetCollider = mixColliderRect(-26, -9, 52, 12);
+export const cabinet1 = doodad(n('cabinet1'), sprites.cabinet_1, 26, 77, 0, cabinetCollider);
+export const cabinet2 = doodad(n('cabinet2'), sprites.cabinet_2, 26, 77, 0, cabinetCollider);
+export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 26, 77, 0, cabinetCollider);
 
 const medicalInteractive = mixInteract(-22, -32, 45, 38, 3);
 export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medical1, 26, 58, 0,
@@ -7617,6 +7618,7 @@ const stableWallMiddleСollider = mixColliderRect(-8, -72, wallsideWidth, 72, tr
 
 const stableWallHalfCollider = mixColliderRounded(0, 0, 96, 0, 0, true);
 const stableWallHalfSingleCollider = mixColliderRounded(0, 0, 32, 0, 0, true);
+const stableDrinkFountainCollider = mixColliderRounded(-12, -2, 28, 11, 1, true);
 //const stableWallCover, stableWallCollider, stableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [stableWallCover, stableWallCollider, stableWallSeeThrough].forEach(m => m(e, o, s));
 
 
@@ -7667,12 +7669,12 @@ export const stableWallTopMiddleBottomNoCollision = doodad(n('stable-wall-middle
 export const stableWallTopMiddleBottom = doodad(n('stable-wall-middle-bottom'), sprites.stableWalls$tops_middleBottomred, 0, 96, 0, mixOrder(2),
 	mixColliders(
 		collider(-23, 0, 23*3-16, 0),
-		//collider(-8, -24, wallsideWidth, 24)
+		collider(-8, -24, wallsideWidth, 24)
 	));
 export const stableWallTopMiddleTop = doodad(n('stable-wall-middle-top'), sprites.stableWalls$tops_middleTopred, 0, 78, 0, mixOrder(3),
 	mixColliders(
 		collider(-23, 24, 23*3-16, 0),
-		//collider(-8, 0, wallsideWidth, 24)
+		collider(-8, 0, wallsideWidth, 24)
 	));
 export const stableWallTopMiddleSideLeft = doodad(n('stable-wall-middle-side-left'), sprites.stableWalls$tops_middleSideRightred, 0, 96, 0, mixOrder(3),
 	mixColliders(
@@ -8033,6 +8035,13 @@ export const stableFurnitureDresserLeft1 = doodad(n('stableFurnitureDresserLeft1
 export const stableFurnitureDresserLeft2 = doodad(n('stableFurnitureDresserLeft2'), sprites.stableFurniture_dresserLeft2, 8, 31, 0, stableFurDresCol2);
 export const stableFurnitureDresserRight1 = doodad(n('stableFurnitureDresserRight1'), sprites.stableFurniture_dresserRight1, 8, 31, 0, stableFurDresCol2);
 export const stableFurnitureDresserRight2 = doodad(n('stableFurnitureDresserRight2'), sprites.stableFurniture_dresserRight2, 8, 31, 0, stableFurDresCol2);
+export const stableFurnitureCabinetMetal1 = doodad(n('stableFurnitureCabinetMetal1'), sprites.stableFurniture_cabinetMetal1, 26, 77, 0, cabinetCollider);
+export const stableFurnitureCabinetMetal2 = doodad(n('stableFurnitureCabinetMetal2'), sprites.stableFurniture_cabinetMetal2, 26, 77, 0, cabinetCollider);
+export const stableFurnitureCabinetWood1 = doodad(n('stableFurnitureCabinetWood1'), sprites.stableFurniture_cabinetWood1, 26, 77, 0, cabinetCollider);
+export const stableFurnitureCabinetWood2 = doodad(n('stableFurnitureCabinetWood2'), sprites.stableFurniture_cabinetWood2, 26, 77, 0, cabinetCollider);
+export const stableFurnitureDrinkFountainLeft = doodad(n('stableFurnitureDrinkFountainLeft'), sprites.stableFurniture_drinkingfountainLeft, 5, 26, 0, stableDrinkFountainCollider);
+export const stableFurnitureDrinkFountainRight = doodad(n('stableFurnitureDrinkFountainRight'), sprites.stableFurniture_drinkingfountainRight, 8, 26, 0, stableDrinkFountainCollider);
+
 
 export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
 export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
