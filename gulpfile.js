@@ -335,6 +335,205 @@ const setProd = cb => {
 	cb();
 };
 
+const convertMapFromJsonFile = async cb => {
+	const nameKey = 'name';
+	let fileName= argv[nameKey];
+	fileName = fileName && typeof fileName !== 'string' ? fileName.toString() : fileName;
+
+	if (fileName) {
+		if(!fileName.endsWith('.json')) {
+			fileName += '.json';
+		}
+		const tryRead = (path) => {
+			try {
+				return fs.readFileSync(path, 'utf-8');
+			} catch (_) {}
+		};
+		const guess = [
+			`./${fileName}`,
+			`./store/${fileName}`,
+		];
+		let content;
+		while(!content && guess.length) {
+			const nextPath = guess.shift(guess);
+			content = tryRead(nextPath);
+		}
+		if (content) {
+			const data = JSON.parse(content);
+			const suffix = '.ts';
+			let mapName = data.id ? data.id : 'mainMap';
+			const mapPath = `./src/ts/server/maps`;
+			const dir = fs.readdirSync(mapPath);
+			const fixName = (name) => name.toLowerCase().endsWith('map') ? name : `${name}Map`;
+			let id = fixName(mapName);
+			let fileNameDump = `${id}${suffix}`;
+			let i = 1;
+			while(dir.includes(fileNameDump)) {
+				const end = mapName.endsWith('Map');
+				const name = mapName.substring(0, end ? mapName.length - 3 : mapName.length);
+				id = `${fixName(`${name}-${i++}`)}`;
+				fileNameDump = `${id}${suffix}`;
+			}
+
+			let constants;
+			let compress;
+			try {
+				constants = require('./src/scripts/common/constants.js');
+				compress = require('./src/scripts/common/compress.js');
+			} catch (error) {
+				console.error(error);
+				console.error('You need to build the game before running this script!');
+				cb();
+				return;
+			}
+			const width =  Math.round(data.width / constants.REGION_SIZE);
+			const height = Math.round(data.height / constants.REGION_SIZE);
+
+			const genTiles = (tiles) => {
+				const tilesData = [];
+				const buffer = [];
+				const { width, height } = data;
+
+				for (let y = 0; y < height; y++) {
+					for (let x = 0; x < width; x++) {
+						const tile= tiles.find(e => e.x === x && e.y === y);
+						tilesData.push(tile ? tile.type : 0);
+					}
+				}
+
+				for (let i = 0; i < tilesData.length; i++) {
+					const tile = tilesData[i];
+					let count = 1;
+
+					while (tilesData.length > (i + 1) && tilesData[i + 1] === tile && count < 255) {
+						count++;
+						i++;
+					}
+
+					buffer.push(count, tile);
+				}
+
+				return require('base64-js').fromByteArray(new Uint8Array(buffer));
+			};
+
+			const generateMapCode = () => {
+				const lineBreak = 10;
+				const entitiesRaw = fs.readFileSync('./src/scripts/common/entities.js', 'utf-8');
+
+				let codeBuilder = '';
+				const addLine = (line) => codeBuilder += `${line ? `	${line}` : ''}\n`;
+				const unableToFind = [];
+
+				let added = 0;
+				let total = data.entities.length;
+				let write = true;
+				const fnNames = [
+					'doodad',
+					'registerMix',
+					'collectable',
+					'woodenFenceBeamH',
+					'woodenFencePole',
+					'decal',
+					'cliff',
+					'decalOffset',
+				].join('|');
+
+				for (let i = 0; i < data.entities.length; i++) {
+					const entity = data.entities[i];
+					const { type, x, y } = entity;
+
+					const reg = new RegExp(`exports\\.([a-zA-Z0-9_]+) = (${fnNames})\\(n?\\(?'${_.escapeRegExp(type)}'\\)`);
+					const match =  entitiesRaw.match(reg);
+
+					if (match) {
+						addLine(`add(entities.${match[1]}(${x}, ${y}));`);
+						added++;
+						write = true;
+					} else {
+						unableToFind.push(entity);
+					}
+					if (added % lineBreak === 0 && write) {
+						addLine(`// Added: ${added} / ${total}`);
+						write = false;
+					}
+				}
+
+				if (unableToFind.length) {
+					addLine('');
+					addLine('// Unable to parse entity');
+					addLine('const tryAdd = (name: string, x: number, y: number) => {');
+					addLine('	try {');
+					addLine('		const type = entities.getEntityType(name);');
+					addLine('		const entity = entities.createAnEntity(type, 0, x, y, {}, mockPaletteManager, world);');
+					addLine('		add(entity);');
+					addLine('	} catch (error) {');
+					addLine('		DEVELOPMENT && console.error(\'Failed to add entity\', error);');
+					addLine('	}');
+					addLine('};');
+					addLine('');
+					for (let i = 0; i < unableToFind.length; i++) {
+						const entity = unableToFind[i];
+						const { type, x, y} = entity;
+						addLine(`tryAdd('${type}', ${x}, ${y});`);
+
+						if (i % lineBreak === 0) {
+							addLine(`// Added: ${added + i} / ${total}`);
+						}
+					}
+				}
+
+				return {
+					code: codeBuilder,
+					missingEntity: !!unableToFind.length
+				};
+			};
+			const mapData = generateMapCode();
+
+			let mock = '';
+			if (mapData.missingEntity) {
+				mock = `\nimport { mockPaletteManager } from '../../common/ponyInfo';`;
+			}
+			const tilesData = genTiles(data.tiles);
+
+			const fnName = _.camelCase(`create_${id.replace(/-/g,'_')}`);
+			const template = [
+				`// Auto generated file from "${fileName}"`,
+				``,
+				`import * as entities from '../../common/entities';`,
+				`import { World } from '../world';`,
+				`import { ServerEntity, ServerMap, MapUsage } from '../serverInterfaces';`,
+				`import { createServerMap, deserializeMap} from '../serverMap';`,
+				`import { MapType, TileType } from '../../common/interfaces';${mock}`,
+				``,
+				`const mapData = { width: ${data.width}, height: ${data.height}, tiles: '${tilesData}' };`,
+				`//const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', '${id}.json'), 'utf8'));`,
+				``,
+				``,
+				`export function ${fnName}(world: World): ServerMap {`,
+				`	const map = createServerMap('${id.replace(/ |-/, '_')}', MapType.None, ${width}, ${height}, TileType.None, MapUsage.Public);`,
+				`	const add = (entity: ServerEntity) => world.addEntity(entity, map);`,
+				``,
+				`	deserializeMap(map, mapData);`,
+				``,
+				mapData.code,
+				``,
+				`	return map;`,
+				`}`,
+				``,
+			];
+
+			const path = `./src/ts/server/maps/${fileNameDump}`;
+			fs.writeFileSync(path, template.join('\n'));
+			console.log(`File generated under: ${path}`);
+		} else {
+			console.log(`File not found! Check that you got your name right! Looked for "${fileName}"`);
+		}
+	} else {
+		console.log(`File name was not provided! Provide file name like "gulp ${argv._[0]} --${nameKey} <YOUR NAME HERE>"`);
+	}
+
+	cb();
+};
 // const warnAboutTscBeingDumb = cb => {
 // 	console.log("You're probably about to see some warnings from tsc about not being able to find certain files.");
 // 	console.log("Don't worry about these. It's a known issue regarding circular build dependencies. The build should continue despite these errors.");
@@ -355,6 +554,7 @@ module.exports = {
 	admin,
 	build,
 	dev,
+	convertmapfromjson: convertMapFromJsonFile,
 	sprites: buildSprites,
 	default: dev,
 	test: watchTests,
