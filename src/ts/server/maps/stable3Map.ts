@@ -232,6 +232,19 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(92.000, 77.000));
 	add(entities.stableWallTopSide(94.750, 77.000));
 
+	add(entities.stableFurnitureDrinkFountainLeft(87.000, 66.000));
+	add(entities.stableFurnitureDrinkFountainRight(87.000, 65.000));
+
+	add(entities.box(99.000, 76.000));
+	add(entities.boxExplosives(99.000, 77.000));
+	add(entities.boxFruits(99.000, 78.000));
+	add(entities.boxGuns(99.000, 79.000));
+	add(entities.boxLanterns(99.000, 80.000));
+	add(entities.boxMelee(99.000, 81.000));
+	add(entities.boxMisc(99.000, 82.000));
+	add(entities.boxPassword(99.000, 83.000));
+	add(entities.boxTests(99.000, 84.000));
+
 	add(entities.stableWallLong(75.000, 65.000));
 	add(entities.stableWallLongMedical(75.000, 56.000));
 	add(entities.stableWallLongMedicalNoCover(75.000, 53.000));
@@ -596,9 +609,9 @@ function school (spawn: number) {
 		add(entities.shelterBooks2(3.96875 + schoolX, 25.625 + schoolY));
 		add(entities.shelterBooks3(3.96875 + schoolX, 25.625 + schoolY));
 		add(entities.stableSchoolCarpet(7 + schoolX, 33 + schoolY));
-		add(entities.stableSchoolCubes(8.281 + schoolX, 34.167 + schoolY));
-		add(entities.stableSchoolBall(9.3125 + schoolX, 35.5 + schoolY));
-		add(entities.stableSchoolBlocks(5.781 + schoolX, 35.417 + schoolY));
+		//add(entities.stableSchoolCubes(8.281 + schoolX, 34.167 + schoolY));
+		//add(entities.stableSchoolBall(9.3125 + schoolX, 35.5 + schoolY));
+		//add(entities.stableSchoolBlocks(5.781 + schoolX, 35.417 + schoolY));
 		const q = 1.25;
 		const w = 2.75;
 		add(entities.table3metal(5 + schoolX, 27 + schoolY));
