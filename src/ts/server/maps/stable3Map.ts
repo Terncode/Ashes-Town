@@ -39,11 +39,11 @@ export function createStable3Map(world: World): ServerMap {
 		//return entities.map(add);
 	//}
 
-	map.spawnArea = rect(33, 71, 2, 2);
+	map.spawnArea = rect(89, 110, 4, 11);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor3', rect(18, 7.5, 3, 1));
+	map.spawns.set('stableFloor3', rect(89, 110, 4, 11));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const ctrls = map.controllers;
