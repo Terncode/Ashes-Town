@@ -3835,15 +3835,7 @@ export const stablesecuritystand3 = doodad(n('stable-securitystand3'), sprites.s
 	mixColliderRect(0, -8, 14, 23, true));
 
 //entranceroom entrance room vault
-export const erWallMiddle = doodad(n('erWallMiddle'), sprites.entranceroom_middle, 0, 24, 0, mixColliderRect(0, -7, 16, 29, true, true));
-export const erWallMiddle2 = doodad(n('erWallMiddle2'), sprites.entranceroom_middle2, 0, 24, 0, mixColliderRect(0, -7, 16, 29, true, true));
-export const erWallLeft = doodad(n('erWallLeft'), sprites.entranceroom_left, 0, 24, 0, mixColliderRect(-12, -2, 35, 59, true, true));
-export const erWallRight = doodad(n('erWallRight'), sprites.entranceroom_right, 0, 24, 0, mixColliderRect(-19, -2, 35, 59, true, true));
-export const erThingy = doodad(n('erThingy'), sprites.entranceroom_thingy, 0, 25, 0, mixOrder(1));
-
-export const erDerp1 = doodad(n('erDerp1'), sprites.entranceroom_derp, 0, 26, 0, mixOrder(1));
-export const erDerp2 = doodad(n('erDerp2'), sprites.entranceroom_derp2, 0, 26, 0, mixOrder(1));
-export const erStairs = doodad(n('erStairs'), sprites.entranceroom_stairs, 0, -1, 0);
+export const erStairs = doodad(n('erStairs'), sprites.stairs_entranceRoom, 0, -1, 0);
 
 
 export const erPanel = doodad(n('erPanel'), sprites.entranceroom_table, 12, 28, 0,
@@ -7686,6 +7678,7 @@ export const stableWallTopMiddleSideRight = doodad(n('stable-wall-middle-side-ri
 		//collider(-32, 8, 32 + 15, 0),
 		collider(-8, -48, wallsideWidth, 72)
 	));
+export const stableWallTopFixMedbay = doodad(n('stableWallTopFixMedbay'), sprites.stableWalls$tops_fixMedbay, 0, 96, 0, mixOrder(4));	
 	
 
 export const stableWallLong = doodad(n('stableWallLong'), sprites.stableWalls$palettes_wall, 0, 72, 0, stableWallLongCover, stableWallLongCollider, stableWallSeeThrough, stableWallTopChildLong);
@@ -7775,8 +7768,8 @@ export const stableWallTopSideShort = doodad(n('stable-wall-side-short'), sprite
 export const stableWallTopSideShortNoCollider = doodad(n('stableWallTopSideShortNoCollider'), sprites.stableWalls$tops_sideShort, 0, 24 + 48, 0, mixOrder(1));
 export const stableWallTopSideShortDouble = doodad(n('stableWallTopSideShortDouble'), sprites.stableWalls$tops_sideDoublered, 0, 48 + 48, 0, mixOrder(1), mixColliderRect(-8, -24, wallsideWidth, 48, true));
 
-export const stableWallTopSideShortEndTop = doodad(n('stableWallTopSideShortEndTop'), sprites.stableWalls$tops_sideShortEndTopred, 0, 24 + 48, 0, stableWallTopSideCollider, mixOrder(2));
-export const stableWallTopSideShortEndBottom = doodad(n('stableWallTopSideShortEndBottom'), sprites.stableWalls$tops_sideShortEndBottomred, 0, 24 + 48, 0, stableWallTopSideCollider, mixOrder(2));
+export const stableWallTopSideShortEndTop = doodad(n('stableWallTopSideShortEndTop'), sprites.stableWalls$tops_sideShortEndTopred, 0, 24 + 48, 0, stableWallTopSideCollider, mixOrder(4));
+export const stableWallTopSideShortEndBottom = doodad(n('stableWallTopSideShortEndBottom'), sprites.stableWalls$tops_sideShortEndBottomred, 0, 24 + 48, 0, stableWallTopSideCollider, mixOrder(4));
 
 export const stableWallTop = doodad(n('stable-wall-top'), sprites.stableWalls$tops_top, 0, 78, 0, mixOrder(1));
 export const stableWallTopShort = doodad(n('stable-wall-top-short'), sprites.stableWalls$tops_topShort, 0, 78, 0, mixOrder(1));
@@ -8029,13 +8022,18 @@ export const stableStairsVertical1 = doodad(n('stableStairsVertical1'), sprites.
 export const stableStairsVertical2 = doodad(n('stableStairsVertical2'), sprites.stairs_concreteV2, -2, -6, 0);
 export const stableStairsLeft = doodad(n('stableStairsLeft'), sprites.stairs_darktileLeft, 5, -1, 0);
 export const stableStairsRight = doodad(n('stableStairsRight'), sprites.stairs_darktileRight, 0, -1, 0);
-export const stableErWallLeft = doodad(n('stableErWallLeft'), sprites.entranceroom_left2, 0, 24, 0, mixColliderRect(-18, -2, 44, 52, true, true));
-export const stableErWallRight = doodad(n('stableErWallRight'), sprites.entranceroom_right2, 0, 24, 0, mixColliderRect(-18, -2, 44, 52, true, true));
-export const stableErWallMiddle = doodad(n('stableErWallMiddle'), sprites.entranceroom_middle3, 0, 25, 0, mixColliderRect(0, -4, 16, 12, true, true));
-export const stableErWallMiddleShort = doodad(n('stableErWallMiddleShort'), sprites.entranceroom_middle4, 0, 25, 0, mixColliderRect(0, -4, 5, 12, true, true));
-export const stableErWallShort = doodad(n('stableErWallShort'), sprites.entranceroom_short, 0, 24, 0, mixColliderRect(-17, 1, 44, 57, true, true));
-export const stableErWallLeft2 = doodad(n('stableErWallLeft2'), sprites.entranceroom_railingOvermareLeft, 0, 28, 0, mixColliderRect(0 - 20, -4 + 2, 75 + 20 + 10, 12, true, true), mixOrder(1));
-export const stableErWallRight2 = doodad(n('stableErWallRight2'), sprites.entranceroom_railingOvermareRight, 0, 28, 0, mixColliderRect(-1 - 20 + 10, -4 + 2, 75 + 20 + 10, 12, true, true), mixOrder(1));
+
+
+
+
+export const stableRailingMiddleLeftFix = doodad(n('stableRailingMiddleLeftFix'), sprites.railings_stableMiddleLeftFix, 5, 23, 0, mixOrder(1));
+export const stableRailingLeft = doodad(n('stableRailingLeft'), sprites.railings_stableLeft, -8, 24, 0, mixColliderRect(14, -2, 0, 6));
+export const stableRailingRight = doodad(n('stableRailingRight'), sprites.railings_stableRight, -10, 24, 0, mixColliderRect(0, -2, 16, 6));
+export const stableRailingVertical = doodad(n('stableRailingVertical'), sprites.railings_stableVertical, 0, 24, 0, mixColliderRect(-5, 1, 18, 57));
+export const stableRailingVerticalLeft = doodad(n('stableRailingVerticalLeft'), sprites.railings_stableVerticalLeft, 5, 21, 0, mixColliderRect(-11, -2, 18, 50));
+export const stableRailingVerticalRight = doodad(n('stableRailingVerticalRight'), sprites.railings_stableVerticalRight, -3, 21, 0, mixColliderRect(-3, -2, 18, 50));
+export const stableRailingOvermareLeft = doodad(n('stableRailingOvermareLeft'), sprites.railings_stableOvermareLeft, 0, 28, 0, mixColliderRect(0 - 20, -2, 105, 12, true, true), mixOrder(1));
+export const stableRailingOvermareRight = doodad(n('stableRailingOvermareRight'), sprites.railings_stableOvermareRight, 0, 28, 0, mixColliderRect(-11, -2, 105, 12, true, true), mixOrder(1));
 
 export const stableRailingBackLeft = doodad(n('stableRailingBackLeft'), sprites.railings_stableBackLeft, 2, 23, 0,
 	mixColliders(

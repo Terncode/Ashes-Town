@@ -140,29 +140,6 @@ export function createStableMap(world: World): ServerMap {
 
 	add(entities.benchMetal(31.5, 46.5));
 
-	add(entities.erDerp1 (21.125, 50.46));
-	add(entities.erDerp2 (31.78125, 50.46));
-	add(entities.erWallLeft(24.03125, 49));
-	add(entities.erThingy(24.0625, 50.46));
-	add(entities.erWallRight(26.96875, 49));
-	add(entities.erStairs(24.1875, 48.875));
-	add(entities.erWallMiddle(21.125, 50.46));
-	add(entities.erWallMiddle(21.625, 50.46));
-	add(entities.erWallMiddle(22.125, 50.46));
-	add(entities.erWallMiddle(22.625, 50.46));
-	add(entities.erWallMiddle(23.125, 50.46));
-	add(entities.erWallMiddle2(23.625, 50.46));
-	add(entities.erWallMiddle(27.125, 50.46));
-	add(entities.erWallMiddle(27.625, 50.46));
-	add(entities.erWallMiddle(28.125, 50.46));
-	add(entities.erWallMiddle(28.625, 50.46));
-	add(entities.erWallMiddle(29.125, 50.46));
-	add(entities.erWallMiddle(29.625, 50.46));
-	add(entities.erWallMiddle(30.125, 50.46));
-	add(entities.erWallMiddle(30.625, 50.46));
-	add(entities.erWallMiddle(31.125, 50.46));
-	add(entities.erWallMiddle(31.625, 50.46));
-
 	add(entities.vaultdoorInside (24.4375, 59));
 	add(entities.stableWallTopMiddleSideLeft(21, 58.125));
 	add(entities.stableWallTopMiddleSideRight(32, 58.125));

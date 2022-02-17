@@ -164,10 +164,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner3(1.000, 117.000));
 	add(entities.stableWallTopMiddleTop(3.000, 117.000));
 
-	add(entities.stableStairsLeft(4.844, 91.250));
-	add(entities.stableWallLong(8.000, 91.000));
-	add(entities.stableErWallLeft2(6.0625, 91));
-	add(entities.stableErWallRight2(6.09375, 91.625));
 
 	add(entities.stableStairsL1(8, 100.917));
 
@@ -190,12 +186,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortNoCollider(44.000, 75.000));
 	add(entities.stableWallLong(44.000, 77.000));
 
-	add(entities.stableErWallLeft(16.9375, 76.625));
-	add(entities.stableErWallRight(18.90625, 76.625));
-	add(entities.stableErWallMiddle(16.594, 79.125));
-	add(entities.stableErWallMiddle(16.094, 79.125));
-	add(entities.stableErWallMiddle(19.156, 79.125));
-	add(entities.stableErWallMiddle(19.656, 79.125));
 	add(entities.kitchenCabinetLeft(5, 76));
 	add(entities.kitchenCabinetRight(6.5, 76));
 	add(entities.kitchenCornerLeft(12.5, 76));
@@ -215,6 +205,83 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.kitchenCabinetLeft(8.78125, 82.708));
 
 	//WAAAAAAAAAAAAAAAAAAAAAAAAAAAALLS
+	add(entities.stableRailingVerticalLeft(77.84375, 112.16666666666667));
+	add(entities.stableRailingVerticalRight(80.000, 112.16666666666667));
+	add(entities.stableRailingVertical(77.65625, 109.000));
+	add(entities.stableRailingVertical(80.0625, 109.000));
+	add(entities.stableRailingBackMiddle(76.84375, 114.000));
+	add(entities.stableRailingBackMiddle(75.84375, 114.000));
+	add(entities.stableRailingBackMiddle(80.3125, 114.000));
+	add(entities.stableRailingBackMiddle(81.3125, 114.000));
+	add(entities.stableRailingLeft(75.000, 114.000));
+	add(entities.stableRailingRight(82.000, 114.000));
+	add(entities.stableRailingMiddleLeftFix(77.84375, 114.000));
+	add(entities.stableWallTopSide(75.000, 116.000));
+	add(entities.stableWallTopSide(82.750, 116.000));
+
+
+	add(entities.superlight(106, 95));
+	add(entities.superlight(106, 109));
+
+	add(entities.stableRailingBackLeft(97.906, 99.000));
+	add(entities.stableRailingBackLeft3(98.000, 101.000));
+	add(entities.stableRailingBackLeft2(103.063, 94.500));
+	add(entities.stableRailingBackLeft4(103.000, 90.000));
+	add(entities.stableRailingBackLeftRight1(98.000, 93.000));
+	add(entities.stableRailingBackMiddle(98.000, 95.000));
+	add(entities.stableRailingBackRight(98.000, 91.000));
+	add(entities.stableRailingBackRight2(102.938, 92.500));
+	add(entities.stableRailingBackRight3(98.000, 97.000));
+	add(entities.stableRailingBackRight4(103.000, 96.000));
+	add(entities.stableRailingFrontLeft(98.000, 107.000));
+	add(entities.stableRailingFrontLeft1(98.125, 111.000));
+	add(entities.stableRailingFrontLeft2(103.000, 108.000));
+	add(entities.stableRailingFrontLeft3(98.000, 105.000));
+	add(entities.stableRailingFrontLeft4(103.000, 109.000));
+	add(entities.stableRailingFrontMiddle(98.000, 116.000));
+	add(entities.stableRailingFrontRight(98.000, 120.000));
+	add(entities.stableRailingFrontRight1(98.000, 124.000));
+	add(entities.stableRailingFrontRight2(103.000, 106.000));
+	add(entities.stableRailingFrontRight3(98.000, 114.000));
+	add(entities.stableRailingFrontRight4(103.000, 103.000));
+	add(entities.stableRailingSideLeft(103.000, 101.000));
+	add(entities.stableRailingSideRight(103.000, 99.000));
+
+
+	add(entities.stableRailingFrontLeft4(82.000, 99.75));
+	add(entities.stableRailingFrontRight4(84.000, 99.75));
+	add(entities.stableRailingFrontLeft(78.000, 102.000));
+	add(entities.stableRailingFrontLeft3(81.000, 102.000));
+	add(entities.stableRailingFrontLeft2(81.000, 102.000));
+	add(entities.stableRailingFrontLeft1(80.000, 103.000));
+	add(entities.stableRailingFrontMiddle(79.000, 102.000));
+	add(entities.stableRailingFrontRight1(85.000, 103.000));
+	add(entities.stableRailingFrontRight2(85.000, 102.000));
+	add(entities.stableRailingFrontRight3(84.000, 102.000));
+	add(entities.stableRailingFrontMiddle(86.000, 102.000));
+	add(entities.stableRailingFrontRight(87.000, 102.000));
+	add(entities.stableRailingSideRight(88.000, 100.000));
+	add(entities.stableRailingSideRight(88.000, 99.000));
+	add(entities.stableRailingSideRight(88.000, 98.000));
+	add(entities.stableRailingSideLeft(78.000, 100.000));
+	add(entities.stableRailingSideLeft(78.000, 99.000));
+	add(entities.stableRailingSideLeft(78.000, 98.000));
+	add(entities.stableRailingBackLeft(78.000, 96.000));
+	add(entities.stableRailingBackRight3(84.000, 97.000));
+	add(entities.stableRailingBackRight2(85.000, 96.000));
+	add(entities.stableRailingBackRight4(84.000, 97.000));
+	add(entities.stableRailingBackMiddle(79.000, 96.000));
+	add(entities.stableRailingBackMiddle(86.000, 96.000));
+	add(entities.stableRailingBackRight(87.000, 96.000));
+	add(entities.stableRailingBackLeftRight1(85.125, 96.000));
+	add(entities.stableRailingBackLeftRight1(80.000, 96.000));
+	add(entities.stableRailingBackLeft4(82.000, 97.000));
+	add(entities.stableRailingBackLeft3(81.000, 97.000));
+	add(entities.stableRailingBackLeft2(81.000, 96.000));
+	add(entities.stableRailingSideLeft(78, 97.000));
+	add(entities.stableRailingSideRight(88, 97.000));
+	add(entities.superlight(83.000, 98.500));
+
 	add(entities.stableWallHalfLeft1(80.000, 75.000));
 	add(entities.stableWallHalfLeft2(86.000, 75.000));
 	add(entities.stableWallHalfLeft2(92.000, 75.000));
