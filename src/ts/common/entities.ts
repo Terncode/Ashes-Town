@@ -7678,9 +7678,8 @@ export const stableWallTopMiddleSideRight = doodad(n('stable-wall-middle-side-ri
 		//collider(-32, 8, 32 + 15, 0),
 		collider(-8, -48, wallsideWidth, 72)
 	));
-export const stableWallTopFixMedbay = doodad(n('stableWallTopFixMedbay'), sprites.stableWalls$tops_fixMedbay, 0, 96, 0, mixOrder(4));	
+export const stableWallTopFixMedbay = doodad(n('stableWallTopFixMedbay'), sprites.stableWalls$tops_fixMedbay, 0, 96, 0, mixOrder(5));
 	
-
 export const stableWallLong = doodad(n('stableWallLong'), sprites.stableWalls$palettes_wall, 0, 72, 0, stableWallLongCover, stableWallLongCollider, stableWallSeeThrough, stableWallTopChildLong);
 export const stableWallLongNoCover = doodad(n('stableWallLongNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 0, stableWallLongCollider, stableWallTopChildLong);
 export const stableWallLongMedical = doodad(n('stableWallLongMedical'), sprites.stableWalls$palettes_wall, 0, 72, 2, stableWallLongCover, stableWallLongCollider, stableWallSeeThrough, stableWallTopChildLong);
@@ -7778,8 +7777,8 @@ export const stableWallTopShortEndRight = doodad(n('stableWallTopShortEndRight')
 export const stableWallTopTiny = doodad(n('stableWallTopTiny'), sprites.stableWalls$tops_topTiny, 8, 78, 0, mixOrder(1));
 export const stableWallTopCorner1 = doodad(n('stableWallTopCorner1'), sprites.stableWalls$tops_topCorner1red, 0, 78, 0, mixOrder(2), stableWallTopSideCollider);
 export const stableWallTopCorner2 = doodad(n('stableWallTopCorner2'), sprites.stableWalls$tops_topCorner2red, 0, 78, 0, mixOrder(2), stableWallTopSideCollider);
-export const stableWallTopCorner3 = doodad(n('stableWallTopCorner3'), sprites.stableWalls$tops_topCorner3red, 0, 78+18, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-left
-export const stableWallTopCorner4 = doodad(n('stableWallTopCorner4'), sprites.stableWalls$tops_topCorner4red, 0, 78+18, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-right
+export const stableWallTopCorner3 = doodad(n('stableWallTopCorner3'), sprites.stableWalls$tops_topCorner3red, 0, 96, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-left
+export const stableWallTopCorner4 = doodad(n('stableWallTopCorner4'), sprites.stableWalls$tops_topCorner4red, 0, 96, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-right
 export const stableWallTopCenter = doodad(n('stable-wall-top-center'), sprites.stableWalls$tops_topCenter, 12, 87, 0, mixOrder(2));
 //export const stableWallTopShortLeft = doodad(n('stable-wall-top-short-left'), sprites.stableWalls$tops_topShortLeft, 1, 78, 0, mixOrder(4));
 //export const stableWallTopShortRight = doodad(n('stable-wall-top-short-right'), sprites.stableWalls$tops_topShortRight, 0, 78, 0, mixOrder(4));
@@ -8029,7 +8028,7 @@ export const stableStairsRight = doodad(n('stableStairsRight'), sprites.stairs_d
 export const stableRailingMiddleLeftFix = doodad(n('stableRailingMiddleLeftFix'), sprites.railings_stableMiddleLeftFix, 5, 23, 0, mixOrder(1));
 export const stableRailingLeft = doodad(n('stableRailingLeft'), sprites.railings_stableLeft, -8, 24, 0, mixColliderRect(14, -2, 0, 6));
 export const stableRailingRight = doodad(n('stableRailingRight'), sprites.railings_stableRight, -10, 24, 0, mixColliderRect(0, -2, 16, 6));
-export const stableRailingVertical = doodad(n('stableRailingVertical'), sprites.railings_stableVertical, 0, 24, 0, mixColliderRect(-5, 1, 18, 57));
+export const stableRailingVertical = doodad(n('stableRailingVertical'), sprites.railings_stableVertical, 0, 24, 0, mixColliderRect(-5, 1, 18, 57), mixOrder(1));
 export const stableRailingVerticalLeft = doodad(n('stableRailingVerticalLeft'), sprites.railings_stableVerticalLeft, 5, 21, 0, mixColliderRect(-11, -2, 18, 50));
 export const stableRailingVerticalRight = doodad(n('stableRailingVerticalRight'), sprites.railings_stableVerticalRight, -3, 21, 0, mixColliderRect(-3, -2, 18, 50));
 export const stableRailingOvermareLeft = doodad(n('stableRailingOvermareLeft'), sprites.railings_stableOvermareLeft, 0, 28, 0, mixColliderRect(0 - 20, -2, 105, 12, true, true), mixOrder(1));
