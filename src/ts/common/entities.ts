@@ -7463,7 +7463,7 @@ export const toysBear = doodad(n('toysBear'), sprites.toys_bear, 8, 13, 0);
 export const toysXylophone = doodad(n('toysXylophone'), sprites.toys_xylophone, 9, -6, 0);
 export const toysDrum = doodad(n('toysDrum'), sprites.toys_drum, 10, 4, 0);
 export const toysDrumsticks = doodad(n('toysDrumsticks'), sprites.toys_drumsticks, 8, -6, 0);
-export const toysDuck = doodad(n('toysDuck'), sprites.toys_duck, 18, 19, 0, mixColliderRounded(-15, -3, 30, 8, 5));
+export const toysDuck = doodad(n('toysDuck'), sprites.toys_duck, 7, 17, 0, mixColliderRounded(-8, -3, 18, 8, 5), mixOrder(1));
 export const toysDuckLine = doodad(n('toysDuckLine'), sprites.toys_duckLine, 0, -6, 0);
 
 export const stableLabCabinet = doodad(n('stableLabCabinet'), sprites.stableLab_cabinet, 0, 41, 0, mixColliderRect(-6, 0, 88, 12));
