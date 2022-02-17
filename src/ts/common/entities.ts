@@ -2561,6 +2561,11 @@ export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -3
 export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
 	mixColliderRect(-9, -2, 69, 27));
 
+export const vendingSideLeft = doodad(n('vendingSideLeft'), sprites.vending_sideLeft, 19, 97, 0,
+	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -56, 34, 56, 2));
+export const vendingSideRight = doodad(n('vendingSideRight'), sprites.vending_sideRight, 19, 97, 0,
+	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -56, 34, 56, 2));
+
 export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 0, 31, 0, mixOrder(1));
 export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 0, 20, 0, mixOrder(1));
 export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 0, 9, 0, mixOrder(1));
