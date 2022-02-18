@@ -55,6 +55,9 @@
 	}
 
 	&.offline {
+		&:hover {
+			background: $dropdown-link-hover-bg;
+		}
 		> button {
 			opacity: 0.6;
 		}
@@ -63,11 +66,15 @@
 		} 
 	}
 
-	&:hover {
-		background: $dropdown-link-hover-bg;
-		color: inherit;
-		//color: $dropdown-link-hover-color;
+	&.online {
+		//background: lighten($default, 10%);
+		background: mix($primary, $default, 25%);
+		&:hover {
+			background: mix($primary, $default, 50%);
+		}
 	}
+
+
 }
 
 .friends-item-delete {
