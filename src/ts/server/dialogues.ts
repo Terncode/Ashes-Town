@@ -139,7 +139,7 @@ export const overmareDialogueFullHalloween: DialogueDesc = {
 
 export const sihayhamoDialogues: DialogueDesc = {
 	dialogs: [
-		//{ message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
+		{ message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
 		{ message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
 		{ message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
 		{ message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
@@ -175,9 +175,9 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
 		],
-		[
-			{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
-		],
+		//[
+		//	{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
+		//],
 	],
 	maxTime: 50, // seconds
 	minTime: 20, //
@@ -198,11 +198,11 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Nightmare Night!', type: MessageType.NPC },
-		],*/
+		],
 		[
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
-		],
+		],*/
 		[
 			{ message: 'muny', type: MessageType.NPC, rare: 75 },
 		],
@@ -214,8 +214,8 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'You don\'t have to buy all forty one, you know.', type: MessageType.NPC},
-			{ message: 'Oh no, did I say forty one?', type: MessageType.NPCThinking},
-			{ message: 'You can\'t get forty one because there is no forty one.', type: MessageType.NPC},
+			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking},
+			{ message: 'You can\'t get forty one because there is no forty four.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
 		//[
