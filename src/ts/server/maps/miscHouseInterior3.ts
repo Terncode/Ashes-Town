@@ -137,7 +137,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.salooncabinet2(4.9375, 5.625));
 	add(entities.cabinetglass2ruined1(4.9375, 5.625));
 
-	add(entities.bed3Left(2.21875, 5.25));
+	add(entities.bedDoubleLeft(2.21875, 5.25));
 	add(entities.shelf1(11.28125, 5.167));
 	add(entities.oven(10.6875, 5.25));
 	add(entities.kitchensink1(11.65625, 5.25));

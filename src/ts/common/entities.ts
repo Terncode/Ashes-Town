@@ -4719,6 +4719,13 @@ export const bed2Right = doodad(n('bed2Right'), sprites.bed_2right, 32, 10, 0, m
 export const bed2Up = doodad(n('bed2Up'), sprites.bed_2up, 17, 18, 0, mixColliderRect(-22, -4, 45, 8), mixFlags(EntityFlags.BobbingWater));
 export const bed2Down = doodad(n('bed2Down'), sprites.bed_2down, 17, 8, 0, mixColliderRect(-22, 40, 45, 19), mixFlags(EntityFlags.BobbingWater));
 
+export const bedDoubleUp = doodad(n('bedDoubleUp'), sprites.bed_doubleUp, 30, 8, 0, mixColliderRect(-37, 54, 74, 5), mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.bed_doubleUpOverlay, 30, 15), yOffset: 2.25},
+]));
+export const bedDoubleDown = doodad(n('bedDoubleDown'), sprites.bed_doubleDown, 30, 18, 0, mixColliderRect(-37, -2, 74, 5));
+export const bedDoubleLeft = doodad(n('bedDoubleLeft'), sprites.bed_doubleLeft, 32, 10, 0);
+export const bedDoubleRight = doodad(n('bedDoubleRight'), sprites.bed_doubleRight, 32, 10, 0);
+
 //hospital stuff
 export const hospitalbedRight = doodad(n('hospitalbed-right'), sprites.bed_hospital1, 38, 12, 0,
 	mixColliders(
@@ -6163,6 +6170,7 @@ export const placeableHouseEntities: Placable[] = [
 	//	{ name: 'Interactible box (🪛)', types: [boxLanterns.type] },
 	{ name: 'Bed (1) (🪛)', types: [bedLeft.type] },
 	{ name: 'Bed (2) (🪛)', types: [bed2Left.type] },
+	{ name: 'Bed (2, double) (🪛)', types: [bedDoubleLeft.type] },
 	{ name: 'Oven (🪛)', types: [oven.type] },
 	{ name: 'Oven power table', types: [ovenside.type] },
 	{ name: 'Kitchen cabinets (🪛)', types: [kitchensink1.type] },
@@ -6646,6 +6654,14 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
+			{ randoms: [bedDoubleLeft.type]},
+			{ randoms: [bedDoubleRight.type]},
+			{ randoms: [bedDoubleDown.type]},
+			{ randoms: [bedDoubleUp.type]}, //do not reorder with double down
+		]
+	},
+	{
+		variants: [
 			{ randoms: [cage1.type]},
 			{ randoms: [cage1top.type]},
 		]
@@ -6949,11 +6965,6 @@ export const trashbottlebroken5 = doodad(n('trashbottlebroken5'), sprites.trash_
 export const buildingToilet = doodad(n('buildingToilet'), sprites.mainmapHouses4_toilet, 23, 74, 0, mixColliderRect(-30, -2, 65, 23), mixFlags(EntityFlags.SeeThrough));
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
-
-export const bed3Up = doodad(n('bed3Up'), sprites.bed_3up, 0, 18, 0, mixColliderRect(-5, -2, 74, 5));
-export const bed3Left = doodad(n('bed3Left'), sprites.bed_3left, 32, 10, 0);
-export const bed3Right = doodad(n('bed3Right'), sprites.bed_3right, 32, 10, 0);
-
 export const egg = collectable(n('egg'), sprites.egg_1, 0, mixPickable(30, 49));
 
 export const npcShadow = registerMix(n('npcShadow'),

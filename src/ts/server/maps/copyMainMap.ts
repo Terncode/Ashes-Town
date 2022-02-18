@@ -921,14 +921,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.particlesRadiation2(64, 133));
 
-		add(entities.bed2Left(100, 70));
-		add(entities.bed2Right(100, 72));
-		add(entities.bed2Up(102, 70));
-		add(entities.bed2Down(103.75, 70));
-		add(entities.bed3Left(83, 47));
-		add(entities.bed3Right(89, 47));
-		add(entities.bed3Up(85, 47));
-
 		add(entities.tenttop(70, 27));
 		add(entities.tentbottom(67.8125, 24.917));
 
