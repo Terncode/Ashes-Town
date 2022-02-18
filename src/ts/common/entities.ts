@@ -1059,9 +1059,9 @@ export const neonRusty3off = registerMix(n('neonRusty3off'),
 	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(2));
 
 export const neonStable1 = registerMix(n('neonStable1'),
-	mixDraw(sprites.neon_stable1, 14, 68),
-	mixLightSprite(sprites.rusty1_light, WHITE, 14, 68),
-	mixLight(WHITE, 0, -25, 500, 500), mixOrder(2));
+	mixDraw(sprites.neon_stable1, -2, 68),
+	mixLightSprite(sprites.rusty1_light, WHITE, -2, 68),
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
 export const neonStable2 = registerMix(n('neonStable2'),
 	mixDraw(sprites.neon_stable2, 3, 81),
 	mixLightSprite(sprites.rusty2_light, WHITE, 3, 80),
@@ -1298,6 +1298,17 @@ export const wrench = doodad(n('wrench'), sprites.wepmel2_wrench, 0, 0, 0, mixPi
 export const ripper = registerMix(n('ripper'),
 	mixAnimation(sprites.wepmel_ripper, 24, 0, 0),
 	mixPickable(9, 38));
+//stable workshop
+export const deadSpritebotHeadTall = doodad(n('deadSpritebotHeadTall'), sprites.halloween3_spritebothead, 11, 67, 0, mixOrder(1));
+export const blowtorchTall2 = doodad(n('blowtorchTall2'), sprites.misc3_blowtorch, 14, 21, 0, mixOrder(1));
+export const crowbarTall = doodad(n('crowbarTall'), sprites.wepmel_crowbar, 9, 16, 0, mixOrder(1));
+export const board1Tall = doodad(n('board1Tall'), sprites.wepmel2_board1, 10, 28, 0, mixOrder(3));
+export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel2_board1, 8, 31, 0, mixOrder(2));
+export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel2_board1, 6, 34, 0, mixOrder(1));
+export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sprites.gunsmith_rifleFlipped, 20, 26, 0, mixOrder(1));
+export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel2_wrench, 0, 8, 0, mixOrder(1));
+export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel2_screwdriverFlipped, 8, 15, 0, mixOrder(1));
+export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel2_baseballbat1, 12, 55, 0, mixOrder(1));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
@@ -2640,6 +2651,9 @@ export const bowllemonade1 = collectable(n('bowllemonade1'), sprites.drinks_bowl
 
 export const bowlplaced = doodad(n('bowlplaced'), sprites.drinks_bowlobject, 0, 0, 0);
 export const bowlplaced2 = doodad(n('bowlplaced2'), sprites.food_empty, 0, 0, 0);
+export const bowlStack = doodad(n('bowlStack'), sprites.food_emptyStack, 0, 11, 0, mixOrder(1));
+export const bowlStackCropped = doodad(n('bowlStackCropped'), sprites.food_emptyStackCropped, 0, 22, 0, mixOrder(1));
+export const bowlStackCropped2 = doodad(n('bowlStackCropped2'), sprites.food_emptyStackCropped, 0, 41, 0, mixOrder(1));
 export const bowlplaced2Tall = doodad(n('bowlplaced2Tall'), sprites.food_empty, 0, 5, 0);
 export const bowlplacedTall1 = doodad(n('bowlplacedTall1'), sprites.drinks_bowlobject, 0, 32, 0, mixOrder(1));
 export const bowlplacedTall2 = doodad(n('bowlplacedTall2'), sprites.drinks_bowlobject, 0, 42, 0, mixOrder(1));
@@ -4512,7 +4526,11 @@ export const terminal1left = doodad(n('terminal1left'), sprites.terminal_left, 1
 export const terminal1leftStable = doodad(n('terminal1leftStable'), sprites.terminal_left, 11, 17, 0);
 export const terminal1right = doodad(n('terminal1right'), sprites.terminal_right, 11, 17, 0, mixColliderRect(-16, -5, 33, 19));
 export const terminal1down = doodad(n('terminal1down'), sprites.terminal_front, 10, 18, 0, mixColliderRect(-16, -5, 33, 19));
+export const terminalFrontCropped = doodad(n('terminalFrontCropped'), sprites.terminal_frontCropped, 10, 22, 0, mixOrder(1));
+export const terminalFrontCropped2 = doodad(n('terminalFrontCropped2'), sprites.terminal_frontCropped, 10, 41, 0, mixOrder(1));
 export const terminal1up = doodad(n('terminal1up'), sprites.terminal_back, 10, 18, 0, mixColliderRect(-16, -5, 33, 19));
+export const terminalBackCropped = doodad(n('terminalBackCropped'), sprites.terminal_backCropped, 10, 22, 0, mixOrder(1));
+export const terminalBackCropped2 = doodad(n('terminalBackCropped2'), sprites.terminal_backCropped, 10, 41, 0, mixOrder(1));
 export const terminal1diag1 = doodad(n('terminal1diag1'), sprites.terminal_diag1, 13, 33, 0, mixOrder(1));
 export const terminal1diag2 = doodad(n('terminal1diag2'), sprites.terminal_diag2, 13, 33, 0, mixOrder(1));
 
@@ -6046,7 +6064,6 @@ export const placeableFireEntities: Placable[] = [
 	{ name: 'Campfire (unlit)', types: [campfireOff.type] },
 ];
 
-//qqqqqq
 export const colorableEntities: ColorVariants[] = [
 	{
 		variants: [
@@ -7131,6 +7148,7 @@ export const shelterSofaBehind = doodad(n('shelterSofaBehind'), sprites.sofa$sof
 
 export const shelterPainting = doodad(n('shelterPainting'), sprites.shelter_painting, 0, 44, 0, mixOrder(3));
 export const shelterFlag = doodad(n('shelterFlag'), sprites.eqflag, 0, 40, 0, mixOrder(3));
+export const shelterFlagTall = doodad(n('shelterFlagTall'), sprites.eqflag, 0, 55, 0, mixOrder(1));
 export const shelterBookonbed = doodad(n('shelterBookonbed'), sprites.shelter_bookonbed, 6, 57, 0, mixInteract(-6, -56, 11, 11, 3), mixOrder(3));
 
 export const snowElevator1 = doodad(n('snowElevator1'), sprites.snow_1, 0, 125, 0, mixOrder(3));
@@ -8038,8 +8056,8 @@ export const stableRailingMiddleLeftFix = doodad(n('stableRailingMiddleLeftFix')
 export const stableRailingLeft = doodad(n('stableRailingLeft'), sprites.railings_stableLeft, -8, 24, 0, mixColliderRect(14, -2, 0, 6));
 export const stableRailingRight = doodad(n('stableRailingRight'), sprites.railings_stableRight, -10, 24, 0, mixColliderRect(0, -2, 16, 6));
 export const stableRailingVertical = doodad(n('stableRailingVertical'), sprites.railings_stableVertical, 0, 24, 0, mixColliderRect(-5, 1, 18, 57), mixOrder(1));
-export const stableRailingVerticalLeft = doodad(n('stableRailingVerticalLeft'), sprites.railings_stableVerticalLeft, 5, 21, 0, mixColliderRect(-11, -2, 18, 50));
-export const stableRailingVerticalRight = doodad(n('stableRailingVerticalRight'), sprites.railings_stableVerticalRight, -3, 21, 0, mixColliderRect(-3, -2, 18, 50));
+export const stableRailingVerticalLeft = doodad(n('stableRailingVerticalLeft'), sprites.railings_stableVerticalLeft, 5, 21, 0, mixColliderRect(-11, 2, 14, 50));
+export const stableRailingVerticalRight = doodad(n('stableRailingVerticalRight'), sprites.railings_stableVerticalRight, -3, 21, 0, mixColliderRect(-3, 2, 14, 50));
 export const stableRailingOvermareLeft = doodad(n('stableRailingOvermareLeft'), sprites.railings_stableOvermareLeft, 0, 28, 0, mixColliderRect(0 - 20, -2, 105, 12, true, true), mixOrder(1));
 export const stableRailingOvermareRight = doodad(n('stableRailingOvermareRight'), sprites.railings_stableOvermareRight, 0, 28, 0, mixColliderRect(-11, -2, 105, 12, true, true), mixOrder(1));
 
