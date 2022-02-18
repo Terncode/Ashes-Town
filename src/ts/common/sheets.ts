@@ -681,6 +681,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		wrap: 8,
 		paletteOffsetY: 35,
 		layers: [
+			{ name: 'behind', set: 'masksBehindBehind'},
 			{ ...bodyLayer, options: { no: NoDraw.Nose } },
 			{ name: 'front', set: 'masksBehind' },
 			muzzleLayer,
