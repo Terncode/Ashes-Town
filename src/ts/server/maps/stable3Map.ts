@@ -204,7 +204,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.kitchenCornerRight(8.78125, 81.833));
 	add(entities.kitchenCabinetLeft(8.78125, 82.708));
 
-	//WAAAAAAAAAAAAAAAAAAAAAAAAAAAALLS
+	//WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALLS
 	add(entities.stableRailingVerticalLeft(77.84375, 112.16666666666667));
 	add(entities.stableRailingVerticalRight(80.000, 112.16666666666667));
 	add(entities.stableRailingVertical(77.65625, 109.000));
@@ -388,9 +388,9 @@ export function createStable3Map(world: World): ServerMap {
 	//water treatment
 	//library
 	//body incinerator
-	//add(entities.aaaaaaaaaaTree1(20, 77));
-	//add(entities.aaaaaaaaaaTree4(22, 77));
-	//add(entities.aaaaaaaaaaTree5(24, 77));
+	//add(entities.gardenTree1(20, 77));
+	//add(entities.gardenTree4(22, 77));
+	//add(entities.gardenTree5(24, 77));
 	add(entities.superlight(22, 78));
 	//add(entities.superlight(29.5, 17));
 	add(entities.superlight(42, 60));
@@ -1193,24 +1193,24 @@ function garden (spawn: number) {
 		add(entities.stellar1metal(4.031, 70.750));
 		add(entities.table2metal(4.031, 59.042));
 		add(entities.table1metal(3.750, 63.125));
-		add(entities.aaaaaaaaaaPochva5(4.844, 64.375));
-		add(entities.aaaaaaaaaaPochva6(4.844, 64.375));
-		add(entities.aaaaaaaaaaLeika2(4.219, 64.917));
+		add(entities.gardenPochva5(4.844, 64.375));
+		add(entities.gardenPochva6(4.844, 64.375));
+		add(entities.gardenLeika2(4.219, 64.917));
 		add(entities.terminal1up(3.750, 63.167));
 		add(entities.terminal1down(3.781, 59.958));
 		add(entities.clipboardLying3(4.5, 60.333));
 
-		add(entities.aaaaaaaaaaPochva5(23.844, 63.708));
-		add(entities.aaaaaaaaaaPochva6(23.906, 63.708));
-		add(entities.aaaaaaaaaaPochva5(22.813, 63.667));
-		add(entities.aaaaaaaaaaPochva2(23.875, 64.5));
-		add(entities.aaaaaaaaaaPochva5(8.813, 67.917));
-		add(entities.aaaaaaaaaaPochva2(9.719, 67.67));
-		add(entities.aaaaaaaaaaLeika1(23.063, 64.250));
-		add(entities.aaaaaaaaaaLeika1(12.125, 60.542));
-		add(entities.aaaaaaaaaaLeika3(6.53125, 70.67));
-		add(entities.aaaaaaaaaaLeika4(16.438, 63.583));
-		add(entities.aaaaaaaaaaLeika4(7.344, 70.625));
+		add(entities.gardenPochva5(23.844, 63.708));
+		add(entities.gardenPochva6(23.906, 63.708));
+		add(entities.gardenPochva5(22.813, 63.667));
+		add(entities.gardenPochva2(23.875, 64.5));
+		add(entities.gardenPochva5(8.813, 67.917));
+		add(entities.gardenPochva2(9.719, 67.67));
+		add(entities.gardenLeika1(23.063, 64.250));
+		add(entities.gardenLeika1(12.125, 60.542));
+		add(entities.gardenLeika3(6.53125, 70.67));
+		add(entities.gardenLeika4(16.438, 63.583));
+		add(entities.gardenLeika4(7.344, 70.625));
 		
 		const keks = 3.54166666667;
 		const applesX1 = 5.84375;
@@ -1224,79 +1224,79 @@ function garden (spawn: number) {
 		const applesY3 = 60+keks*2;
 		const applesY4 = 60+keks*3;
 
-		add(entities.aaaaaaaaaaZemlya1(7, 60));
-		add(entities.aaaaaaaaaaZemlya1(11.5, 60));
-		add(entities.aaaaaaaaaaZemlya1(16, 60));
+		add(entities.gardenZemlya1(7, 60));
+		add(entities.gardenZemlya1(11.5, 60));
+		add(entities.gardenZemlya1(16, 60));
 
-		add(entities.aaaaaaaaaaZemlya1(7, 60+keks));
-		add(entities.aaaaaaaaaaZemlya1(11.5, 60+keks));
-		add(entities.aaaaaaaaaaZemlya1(16, 60+keks));
+		add(entities.gardenZemlya1(7, 60+keks));
+		add(entities.gardenZemlya1(11.5, 60+keks));
+		add(entities.gardenZemlya1(16, 60+keks));
 
-		add(entities.aaaaaaaaaaZemlya1(7, 60+keks*2));
-		add(entities.aaaaaaaaaaZemlya1(11.5, 60+keks*2));
-		add(entities.aaaaaaaaaaZemlya1(16, 60+keks*2));
+		add(entities.gardenZemlya1(7, 60+keks*2));
+		add(entities.gardenZemlya1(11.5, 60+keks*2));
+		add(entities.gardenZemlya1(16, 60+keks*2));
 
-		add(entities.aaaaaaaaaaZemlya1(7, 60+keks*3));
-		add(entities.aaaaaaaaaaZemlya1(11.5, 60+keks*3));
-		add(entities.aaaaaaaaaaZemlya1(16, 60+keks*3));
+		add(entities.gardenZemlya1(7, 60+keks*3));
+		add(entities.gardenZemlya1(11.5, 60+keks*3));
+		add(entities.gardenZemlya1(16, 60+keks*3));
 
-		add(entities.aaaaaaaaaaZemlya2(28, 63));
-		add(entities.aaaaaaaaaaZemlya2(25, 63));
-
-
-
-		add(entities.aaaaaaaaaaTree1A(applesX1, applesY1));
-		add(entities.aaaaaaaaaaApples11(applesX1, applesY1));
-		add(entities.aaaaaaaaaaTree2A(applesX2, applesY1));
-		add(entities.aaaaaaaaaaApples23(applesX2, applesY1));
-		add(entities.aaaaaaaaaaTree3B(applesX3, applesY1));
-		add(entities.aaaaaaaaaaApples31(applesX3, applesY1));
-		add(entities.aaaaaaaaaaTree1A(applesX4, applesY1));
-		add(entities.aaaaaaaaaaApples12(applesX4, applesY1));
-		add(entities.aaaaaaaaaaTree2C(applesX5, applesY1));
-		add(entities.aaaaaaaaaaApples21(applesX5, applesY1));
-		add(entities.aaaaaaaaaaTree3B(applesX6, applesY1));
-		add(entities.aaaaaaaaaaApples31(applesX6, applesY1));
-
-		add(entities.aaaaaaaaaaTree3B(applesX1, applesY2));
-		add(entities.aaaaaaaaaaApples31(applesX1, applesY2));
-		add(entities.aaaaaaaaaaTree1A(applesX2, applesY2));
-		add(entities.aaaaaaaaaaApples13(applesX2, applesY2));
-		add(entities.aaaaaaaaaaTree2B(applesX3, applesY2));
-		add(entities.aaaaaaaaaaApples22(applesX3, applesY2));
-		add(entities.aaaaaaaaaaTree3B(applesX4, applesY2));
-		add(entities.aaaaaaaaaaApples33(applesX4, applesY2));
-		add(entities.aaaaaaaaaaTree1A(applesX5, applesY2));
-		add(entities.aaaaaaaaaaApples12(applesX5, applesY2));
-		add(entities.aaaaaaaaaaTree2B(applesX6, applesY2));
-		add(entities.aaaaaaaaaaApples21(applesX6, applesY2));
-
-		add(entities.aaaaaaaaaaTree2A(applesX1, applesY3));
-		add(entities.aaaaaaaaaaApples21(applesX1, applesY3));
-		add(entities.aaaaaaaaaaTree3B(applesX2, applesY3));
-		add(entities.aaaaaaaaaaApples33(applesX2, applesY3));
-		add(entities.aaaaaaaaaaTree1A(applesX3, applesY3));
-		add(entities.aaaaaaaaaaApples12(applesX3, applesY3));
-		add(entities.aaaaaaaaaaTree3C(applesX4, applesY3));
-		add(entities.aaaaaaaaaaApples32(applesX4, applesY3));
-		add(entities.aaaaaaaaaaTree3A(applesX5, applesY3));
-		add(entities.aaaaaaaaaaApples33(applesX5, applesY3));
-		add(entities.aaaaaaaaaaTree1B(applesX6, applesY3));
-		add(entities.aaaaaaaaaaApples11(applesX6, applesY3));
+		add(entities.gardenZemlya2(28, 63));
+		add(entities.gardenZemlya2(25, 63));
 
 
-		add(entities.aaaaaaaaaaTree1B(applesX1, applesY4));
-		add(entities.aaaaaaaaaaApples11(applesX1, applesY4));
-		add(entities.aaaaaaaaaaTree2A(applesX2, applesY4));
-		add(entities.aaaaaaaaaaApples21(applesX2, applesY4));
-		add(entities.aaaaaaaaaaTree2C(applesX3, applesY4));
-		add(entities.aaaaaaaaaaApples22(applesX3, applesY4));
-		add(entities.aaaaaaaaaaTree1B(applesX4, applesY4));
-		add(entities.aaaaaaaaaaApples13(applesX4, applesY4));
-		add(entities.aaaaaaaaaaTree1A(applesX5, applesY4));
-		add(entities.aaaaaaaaaaApples12(applesX5, applesY4));
-		add(entities.aaaaaaaaaaTree3B(applesX6, applesY4));
-		add(entities.aaaaaaaaaaApples31(applesX6, applesY4));
+
+		add(entities.gardenTree1A(applesX1, applesY1));
+		add(entities.gardenApples11(applesX1, applesY1));
+		add(entities.gardenTree2A(applesX2, applesY1));
+		add(entities.gardenApples23(applesX2, applesY1));
+		add(entities.gardenTree3B(applesX3, applesY1));
+		add(entities.gardenApples31(applesX3, applesY1));
+		add(entities.gardenTree1A(applesX4, applesY1));
+		add(entities.gardenApples12(applesX4, applesY1));
+		add(entities.gardenTree2C(applesX5, applesY1));
+		add(entities.gardenApples21(applesX5, applesY1));
+		add(entities.gardenTree3B(applesX6, applesY1));
+		add(entities.gardenApples31(applesX6, applesY1));
+
+		add(entities.gardenTree3B(applesX1, applesY2));
+		add(entities.gardenApples31(applesX1, applesY2));
+		add(entities.gardenTree1A(applesX2, applesY2));
+		add(entities.gardenApples13(applesX2, applesY2));
+		add(entities.gardenTree2B(applesX3, applesY2));
+		add(entities.gardenApples22(applesX3, applesY2));
+		add(entities.gardenTree3B(applesX4, applesY2));
+		add(entities.gardenApples33(applesX4, applesY2));
+		add(entities.gardenTree1A(applesX5, applesY2));
+		add(entities.gardenApples12(applesX5, applesY2));
+		add(entities.gardenTree2B(applesX6, applesY2));
+		add(entities.gardenApples21(applesX6, applesY2));
+
+		add(entities.gardenTree2A(applesX1, applesY3));
+		add(entities.gardenApples21(applesX1, applesY3));
+		add(entities.gardenTree3B(applesX2, applesY3));
+		add(entities.gardenApples33(applesX2, applesY3));
+		add(entities.gardenTree1A(applesX3, applesY3));
+		add(entities.gardenApples12(applesX3, applesY3));
+		add(entities.gardenTree3C(applesX4, applesY3));
+		add(entities.gardenApples32(applesX4, applesY3));
+		add(entities.gardenTree3A(applesX5, applesY3));
+		add(entities.gardenApples33(applesX5, applesY3));
+		add(entities.gardenTree1B(applesX6, applesY3));
+		add(entities.gardenApples11(applesX6, applesY3));
+
+
+		add(entities.gardenTree1B(applesX1, applesY4));
+		add(entities.gardenApples11(applesX1, applesY4));
+		add(entities.gardenTree2A(applesX2, applesY4));
+		add(entities.gardenApples21(applesX2, applesY4));
+		add(entities.gardenTree2C(applesX3, applesY4));
+		add(entities.gardenApples22(applesX3, applesY4));
+		add(entities.gardenTree1B(applesX4, applesY4));
+		add(entities.gardenApples13(applesX4, applesY4));
+		add(entities.gardenTree1A(applesX5, applesY4));
+		add(entities.gardenApples12(applesX5, applesY4));
+		add(entities.gardenTree3B(applesX6, applesY4));
+		add(entities.gardenApples31(applesX6, applesY4));
 	}
 };
 
