@@ -1309,6 +1309,11 @@ export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sp
 export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel2_wrench, 0, 8, 0, mixOrder(1));
 export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel2_screwdriverFlipped, 8, 15, 0, mixOrder(1));
 export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel2_baseballbat1, 12, 55, 0, mixOrder(1));
+//stable kitchen
+export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
+export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksTall_stellar1, 17, 67, 0, mixOrder(1));
+export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksTall_stellar2, 17, 70, 0, mixOrder(1));
+export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
