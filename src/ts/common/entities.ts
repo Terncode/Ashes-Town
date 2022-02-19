@@ -7949,7 +7949,7 @@ export const gardenPochva4 = doodad(n('gardenPochva4'), sprites.stableGarden_poc
 export const gardenPochva5 = doodad(n('gardenPochva5'), sprites.stableGarden_pochva5, 16, 20, 0, mixColliderRect(-20, -16, 40, 20));
 export const gardenPochva6 = doodad(n('gardenPochva6'), sprites.stableGarden_pochva6, 14, 25, 0, mixOrder(1));
 export const gardenTomat = doodad(n('gardenTomat'), sprites.stableGarden_tomat, 4, 7, 0);
-export const aaaaaaaaaaTomatPlant = doodad(n('aaaaaaaaaaTomatPlant'), sprites.stableGarden_tomatPlant, 17, 62, 0);
+export const gardenTomatPlant = doodad(n('gardenTomatPlant'), sprites.stableGarden_tomatPlant, 17, 62, 0);
 export const gardenTree1A = doodad(n('gardenTree1A'), sprites.stableGarden_trees_tree1, 25, 73+18, 0, mixOrder(1));
 export const gardenTree1B = doodad(n('gardenTree1B'), sprites.stableGarden_trees_tree1, 25, 73+18, 1, mixOrder(1));
 export const gardenTree1C = doodad(n('gardenTree1C'), sprites.stableGarden_trees_tree1, 25, 73+18, 2, mixOrder(1));
@@ -7972,7 +7972,7 @@ export const gardenApples31 = doodad(n('gardenApples31'), sprites.stableGarden_a
 export const gardenApples32 = doodad(n('gardenApples32'), sprites.stableGarden_apples32, 21, 56+18, 0, mixOrder(2));
 export const gardenApples33 = doodad(n('gardenApples33'), sprites.stableGarden_apples33, 13, 44+18, 0, mixOrder(2));
 
-export const aaaaaaaaaaMusorPizza = doodad(n('aaaaaaaaaaMusorPizza'), sprites.trash_pizzabox, 19, 3, 0);
+export const trashMusorPizza = doodad(n('trashMusorPizza'), sprites.trash_pizzabox, 19, 3, 0);
 export const trashCan1 = doodad(n('trashCan1'), sprites.trash_can1, 3, 11, 0);
 export const trashCan2 = doodad(n('trashCan2'), sprites.trash_can2, 3, 10, 0);
 export const trashCan3 = doodad(n('trashCan3'), sprites.trash_can3, 7, 10, 0);
