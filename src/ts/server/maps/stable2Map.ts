@@ -374,11 +374,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal2(48.9375, 22));
 
 	//things
-	add(entities.stablecafestand1(6.3125, 12.42));
-	add(entities.stablecafestand2(11.125, 10.042));
-	add(entities.stablecafestand3(3.125, 12.25));
-	add(entities.cafestandglass1(6.3125, 12.42));
-	add(entities.cafestandglass2(11.125, 10.084));
+	//add(entities.stablecafestand1(6.3125, 12.42));
+	//add(entities.stablecafestand2(11.125, 10.042));
+	//add(entities.stablecafestand3(3.125, 12.25));
+	//add(entities.cafestandglass1(6.3125, 12.42));
+	//add(entities.cafestandglass2(11.125, 10.084));
 	add(entities.radio1Tall(6.3125, 12.46));
 
 	add(entities.collider3x1nofly(5.40625, 12.375));
@@ -551,9 +551,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleSideRight(52, 17));
 	add(entities.stableWallTopMiddleSideLeft(45, 17));
 
-	add(entities.stablesecuritystand1(41.78125, 17.67));
-	add(entities.stablesecuritystand2(40.78125, 16.084));
-	add(entities.stablesecuritystand3(44.40625, 17.67));
+	//add(entities.stablesecuritystand1(41.78125, 17.67));
+	//add(entities.stablesecuritystand2(40.78125, 16.084));
+	//add(entities.stablesecuritystand3(44.40625, 17.67));
 
 	add(entities.terminal1rightTall(40.90625, 17.709));
 	add(entities.retrochairrightA(42.5, 16.34));
@@ -596,9 +596,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.posterWoodenboardTall(5.09375, 38));
 	add(entities.cabinetoffice1tall(3.4375, 38.1));
 	add(entities.cabinetoffice1tall(4.09375, 38.1));
-	add(entities.stablemedicalstand1(5.71875, 40.084));
-	add(entities.stablemedicalstand2(6.03125, 38.0417));
-	add(entities.stablemedicalstand3(3.125, 40.084));
+	//add(entities.stablemedicalstand1(5.71875, 40.084));
+	//add(entities.stablemedicalstand2(6.03125, 38.0417));
+	//add(entities.stablemedicalstand3(3.125, 40.084));
 	add(entities.radio1Tall(6.34375, 38.084));
 	add(entities.terminal1leftTall(6.15625, 38.125));
 	add(entities.retrochairleftA(5.1875, 38.084));

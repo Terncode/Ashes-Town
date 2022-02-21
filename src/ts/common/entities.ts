@@ -3819,45 +3819,6 @@ mixColliders(
 	collider(0, -100, 22, 100, true, true)
 ));
 
-
-//stands
-export const stablecafestand1 = doodad(n('stable-cafestand1'), sprites.stands_cafestand1, 14, 30, 0);
-export const stablecafestand2 = doodad(n('stable-cafestand2'), sprites.stands_cafestand2, 14, 26, 0);
-
-export const stablecafestand3 = doodad(n('stable-cafestand3'), sprites.stands_cafestand3, 0, 30, 0,
-	mixColliderRect(-2, 0, 38, 25, true));
-
-export const cafestandglass1 = doodad(n('cafestandglass1'), sprites.glass_cafestandglass1, 5, 15, 0,
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-6, -12, 122, 24, 2), mixOrder(1));
-
-export const cafestandglass2 = doodad(n('cafestandglass2'), sprites.glass_cafestandglass2, 1, 23, 0,
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-1, -22, 16, 48, 2));
-
-export const stablemedicalstand1 = doodad(n('stable-medicalstand1'), sprites.stands_medicalstand1, 32, 33, 0,
-	mixColliders(
-		collider(-33, -1, 77, 22, true),
-		collider(11, -45, 33, 45, true))
-	);
-
-export const stablemedicalstand2 = doodad(n('stable-medicalstand2'), sprites.stands_medicalstand2, 0, 30, 0);
-
-export const stablemedicalstand3 = doodad(n('stable-medicalstand3'), sprites.stands_medicalstand3, 0, 33, 0,
-	mixColliderRect(0, -1, 16, 22, true));
-
-export const stablecafestandcookies = doodad(n('stable-cafestandcookies'), sprites.food_cookies, 48, 113, 0);
-
-export const stablesecuritystand1 = doodad(n('stable-securitystand1'), sprites.stands_securitystand1, 32, 39, 0,
-	mixColliders(
-		collider(-31, -8, 88, 23, true),
-		collider(-31, -40, 28, 40, true))
-	);
-
-export const stablesecuritystand2 = doodad(n('stable-securitystand2'), sprites.stands_securitystand2, 0, 30, 0);
-export const stablesecuritystand3 = doodad(n('stable-securitystand3'), sprites.stands_securitystand3, 0, 39, 0,
-	mixColliderRect(0, -8, 14, 23, true));
-
 export const erPanel = doodad(n('erPanel'), sprites.entranceroom_table, 12, 28, 0,
 	mixColliderRounded(-18, 2, 38, 8, 5, true));
 
@@ -4001,6 +3962,9 @@ export const posterVictory2Tall = doodad(n('poster-victory2-Tall'), sprites.post
 
 export const posterVictoryTall2 = doodad(n('posterVictoryTall2'), sprites.poster_victory, 18, 51, 0, mixOrder(1));
 export const posterVictory2Tall2 = doodad(n('posterVictory2Tall2'), sprites.poster_victory2, 18, 55, 0, mixOrder(1));
+
+export const posterHangTall = doodad(n('posterHangTall'), sprites.poster_hang, 18, 63, 0,
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterWoodenboard = doodad(n('poster-woodenboard'), sprites.poster_woodenboard, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -5408,8 +5372,8 @@ export const salooncabinetdrinks2 = doodad(n('salooncabinetdrinks2'), sprites.dr
 	mixInteractAction(InteractAction.GiveAlcohol),
 	mixOrder(2));
 
-export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloonstand1, 90, 60, 0);
-export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloonstand2, 0, 32, 0);
+export const saloonstand1 = doodad(n('saloonstand1'), sprites.standsSaloon_stand1, 90, 60, 0);
+export const saloonstand2 = doodad(n('saloonstand2'), sprites.standsSaloon_stand2, 0, 32, 0);
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60, 0);
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 38, 0, mixOrder(1));
@@ -7149,7 +7113,7 @@ export const shelterSofaBehind = doodad(n('shelterSofaBehind'), sprites.sofa$sof
 
 export const shelterPainting = doodad(n('shelterPainting'), sprites.shelter_painting, 0, 44, 0, mixOrder(3));
 export const shelterFlag = doodad(n('shelterFlag'), sprites.eqflag, 0, 40, 0, mixOrder(3));
-export const shelterFlagTall = doodad(n('shelterFlagTall'), sprites.eqflag, 0, 55, 0, mixOrder(1));
+export const shelterFlagTall = doodad(n('shelterFlagTall'), sprites.eqflag, 0, 46, 0, mixOrder(1));
 export const shelterBookonbed = doodad(n('shelterBookonbed'), sprites.shelter_bookonbed, 6, 57, 0, mixInteract(-6, -56, 11, 11, 3), mixOrder(3));
 
 export const snowElevator1 = doodad(n('snowElevator1'), sprites.snow_1, 0, 125, 0, mixOrder(3));
@@ -8039,9 +8003,6 @@ export const stableLibraryBookPile1 = doodad(n('stableLibraryBookPile1'), sprite
 export const stableLibraryBookPile1Tall = doodad(n('stableLibraryBookPile1Tall'), sprites.stableLibrary_bookPile1, 0, 25, 0, mixOrder(1));
 export const stableLibraryBookPile2 = doodad(n('stableLibraryBookPile2'), sprites.stableLibrary_bookPile2, 0, 33, 0, mixOrder(1));
 
-export const stableLibraryStand = doodad(n('stableLibraryStand'), sprites.stands_library, 0, 25, 0,
-	mixColliderRect(0, -8, 108, 23, true));
-
 export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 32, 76, 0, mixColliderRect(-38, 2, 75, 48, true));
 export const stableStairsL1 = doodad(n('stableStairsL1'), sprites.stairs_concreteL1, 0, -1, 0);
 export const stableStairsL2 = doodad(n('stableStairsL2'), sprites.stairs_concreteL2, 0, -1, 0);
@@ -8143,6 +8104,20 @@ export const stableProj = doodad(n('tesstableProjectortProj'), sprites.metal$sta
 export const stableProjStand = doodad(n('stableProjStand'), sprites.metal$stableConference_mictumba, 21, 33, 0, mixColliderRect(-32, -19, 62, 22));
 export const stableProjMic = doodad(n('stableProjMic'), sprites.misc7_radiosetMicOnly, -6, 34, 0, mixOrder(1));
 export const stableProjScreen = doodad(n('stableProjScreen'), sprites.metal$stableConference_projectorscreen, 52, 72, 0, mixColliderRect(-64, -10, 129, 20));
+
+export const stableStandCafe = doodad(n('stableStandCafe'), sprites.standsStable_cafe, 20, 27, 0, mixColliderRect(-26, -6, 48, 111));
+export const stableStandCafeGlass = doodad(n('stableStandCafeGlass'), sprites.glass_cafe, 10, 8, 0, mixOrder(1));
+export const stableStandWorkshop = doodad(n('stableStandWorkshop'), sprites.standsStable_workshop, 20, 27, 0, mixColliderRect(-26, -6, 51, 111));
+export const stableStandLibrary1 = doodad(n('stableStandLibrary1'), sprites.standsStable_library1, 0, 41, 0, mixColliderRect(-8+8, -6, 40-8, 25-4));
+export const stableStandLibrary2 = doodad(n('stableStandLibrary2'), sprites.standsStable_library2, 0, 27, 0, mixColliderRect(-6, -6, 122, 21));
+export const stableStandMedbay1 = doodad(n('stableStandMedbay1'), sprites.standsStable_medbay1, 0, 41, 0, mixColliderRect(-6+8, -6, 30-8, 25-4));
+export const stableStandMedbay2 = doodad(n('stableStandMedbay2'), sprites.standsStable_medbay2, 0, 27, 0, mixColliderRect(-6, -6, 88, 21));
+export const stableStandMedbay3 = doodad(n('stableStandMedbay3'), sprites.standsStable_medbay3, 15, 27, 0, mixColliderRect(-21, -6, 43, 90));
+export const stableStandSecurity1 = doodad(n('stableStandSecurity1'), sprites.standsStable_security1, -14, 27, 0, mixColliderRect(18, -6, 90, 21));
+export const stableStandSecurity2 = doodad(n('stableStandSecurity2'), sprites.standsStable_security2, 15, 27, 0, mixColliderRect(-21, -6, 43, 68));
+export const stableStandSecurity3 = doodad(n('stableStandSecurity3'), sprites.standsStable_security3, 15, 35, 0, mixColliderRect(-21, -40+21+21+4-2, 62-19, 21-4-5-3+2));
+export const stableStandSchool = doodad(n('stableStandSchool'), sprites.standsStable_school, 0, 27, 0, mixColliderRect(2, -6, 116, 21));
+
 
 export const bandagesHeldClean = collectable(n('bandagesHeldClean'), sprites.misc7_bandages_clean, 0, mixPickable(32, 53));
 export const bandagesHeldDirty = collectable(n('bandagesHeldDirty'), sprites.misc7_bandages_dirty, 0, mixPickable(32, 53));

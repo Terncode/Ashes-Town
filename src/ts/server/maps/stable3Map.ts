@@ -205,6 +205,72 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.kitchenCabinetLeft(8.78125, 82.708));
 
 	//WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALLS
+	add(entities.stableStandCafe(56.000, 125.000));
+	add(entities.stableStandLibrary1(61.000, 125.000));
+	add(entities.stableStandLibrary2(61.000, 139.000));
+	add(entities.stableStandMedbay1(61.000, 127.000));
+	add(entities.stableStandMedbay2(71.000, 139.000));
+	add(entities.stableStandMedbay3(66.000, 124.000));
+	add(entities.stableStandSchool(66.000, 139.000));
+	add(entities.stableStandSecurity1(75.000, 139.000));
+	add(entities.stableStandSecurity2(66.000, 129.000));
+	add(entities.stableStandSecurity3(66.000, 134.000));
+	add(entities.stableStandWorkshop(56.000, 131.000));
+	add(entities.stableStandMedbay3(73.875, 131.167));
+	add(entities.stableStandMedbay2(72.000, 135.000));
+	add(entities.stableStandMedbay1(69.000, 135.000));
+	add(entities.stableStandSecurity1(70.000, 124.000));
+	add(entities.stableStandSecurity2(74.000, 124.000));
+	add(entities.stableStandSecurity3(74.000, 128.000));
+	add(entities.stableStandCafe(59.000, 139.000));
+	add(entities.stableStandMedbay1(53.000, 139.000));
+	add(entities.stableStandMedbay2(55.000, 139.000));
+	add(entities.stableStandMedbay3(53.000, 125.000));
+
+	add(entities.stableStandCafe(37.000, 134.000));
+add(entities.stableStandLibrary1(38.000, 134.000));
+add(entities.stableStandLibrary2(40.000, 134.000));
+add(entities.stableStandMedbay1(29.000, 134.000));
+add(entities.stableStandMedbay2(30.000, 134.000));
+add(entities.stableStandMedbay3(33.000, 134.000));
+add(entities.stableStandSchool(44.000, 134.042));
+add(entities.stableStandSecurity1(48.000, 134.042));
+add(entities.stableStandSecurity2(26.000, 134.000));
+add(entities.stableStandSecurity3(28.000, 133.584));
+add(entities.stableStandWorkshop(35.000, 134.000));
+add(entities.stableStandCafe(26.000, 125.000));
+add(entities.stableStandLibrary1(27.000, 128.750));
+add(entities.stableStandLibrary2(19.000, 128.750));
+add(entities.stableStandMedbay1(28.000, 128.750));
+add(entities.stableStandMedbay2(29.000, 128.750));
+add(entities.stableStandSchool(33.000, 128.750));
+add(entities.stableStandSecurity1(38.000, 128.750));
+add(entities.stableStandSecurity2(38.000, 126.792));
+add(entities.stableStandSecurity3(32.000, 128.750));
+add(entities.stableStandWorkshop(24.000, 125.000));
+add(entities.stableStandMedbay3(44.96875, 119.000));
+add(entities.stableStandSecurity2(44.96875, 122.000));
+add(entities.stableStandSecurity3(44.96875, 125.000));
+add(entities.stableStandCafe(45.156, 114.417));
+add(entities.stableStandLibrary2(44.531, 113.542));
+add(entities.stableStandMedbay2(44.531, 112.625));
+add(entities.stableStandMedbay3(44.96875, 109.000));
+add(entities.stableStandWorkshop(45.156, 105.208));
+add(entities.stableStandWorkshop(53.000, 105.000));
+add(entities.stableStandSecurity3(53.094, 109.208));
+add(entities.stableStandSecurity2(53.094, 110.125));
+add(entities.stableStandSchool(50.094, 112.667));
+add(entities.stableStandMedbay3(53.094, 113.208));
+add(entities.stableStandMedbay2(51.219, 117.000));
+add(entities.stableStandCafe(53.000, 117.833));
+
+	add(entities.stableStandMedbay2(70, 128.25));
+	add(entities.stableStandMedbay2(58.625, 125));
+
+	add(entities.superlight(63, 130));
+
+
+
 	add(entities.stableRailingVerticalLeft(77.84375, 112.16666666666667));
 	add(entities.stableRailingVerticalRight(80.000, 112.16666666666667));
 	add(entities.stableRailingVertical(77.65625, 109.000));
@@ -1073,8 +1139,8 @@ function library (spawn: number) {
 		add(entities.stableWallNoCover(43, 25));
 		add(entities.stableWallNoCover(44, 25));
 
-		add(entities.stableLibraryStand(40.125, 28.125));
-		add(entities.stablesecuritystand3(44.40625, 28.125));
+		//add(entities.stableLibraryStand(40.125, 28.125));
+		//add(entities.stablesecuritystand3(44.40625, 28.125));
 
 		placeInRow(46.5, 35, 4, 3, entities.stableWallHalf, add);
 
@@ -1311,7 +1377,14 @@ powerroom(1);
 library(1);
 watertreatment(1);
 medbay(1);
-
+add(entities.stellar1metal(80.000, 123.000));
+add(entities.stellar1metal(82.000, 123.000));
+add(entities.fruitStellar(84.000, 123.000));
+add(entities.drinksStellar(80.000, 123.000));
+add(entities.drinksStellar2(82.000, 123.000));
+add(entities.stellar1metal(84.000, 123.000));
+add(entities.mrebox(86.000, 123.000));
+add(entities.mreTall(86.000, 123.000));
 	//elevator
 	add(entities.elevatorFloor(19.5, 4.75));
 	add(entities.elevatorTop(19.5, 7));
