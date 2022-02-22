@@ -263,6 +263,16 @@ add(entities.stableStandSchool(50.094, 112.667));
 add(entities.stableStandMedbay3(53.094, 113.208));
 add(entities.stableStandMedbay2(51.219, 117.000));
 add(entities.stableStandCafe(53.000, 117.833));
+add(entities.stableWallLongNoCover(35.000, 121.000));
+add(entities.stableWallLongNoCover(38.000, 121.000));
+add(entities.toysAlphabet(36.000, 121.000));
+add(entities.toysBox(32.844, 122.125));
+add(entities.toysCabinet1(37.438, 121.5));
+add(entities.toysCabinet2(37.438, 121.5));
+add(entities.toysEasel(35.719, 123.458));
+add(entities.toysEaselCollider(35.719, 123.458));
+add(entities.toysPosters(39.000, 121.000));
+add(entities.toysPalette(33.219, 123.833));
 
 	add(entities.stableStandMedbay2(70, 128.25));
 	add(entities.stableStandMedbay2(58.625, 125));
