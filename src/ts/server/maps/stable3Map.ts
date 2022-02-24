@@ -274,6 +274,15 @@ add(entities.toysEaselCollider(35.719, 123.458));
 add(entities.toysPosters(39.000, 121.000));
 add(entities.toysPalette(33.219, 123.833));
 
+add(entities.stableCans1A(27.000, 121.000));
+add(entities.stableCans1B(29.000, 121.000));
+add(entities.stableCans2A(27.000, 121.000));
+add(entities.stableCans2B(29.000, 121.000));
+add(entities.stableCans3A(27.000, 121.000));
+add(entities.stableCans3B(29.000, 121.000));
+add(entities.stableCans4A(31.000, 121.000));
+add(entities.superlight(29.000, 117.000));
+
 	add(entities.stableStandMedbay2(70, 128.25));
 	add(entities.stableStandMedbay2(58.625, 125));
 
