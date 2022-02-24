@@ -7765,6 +7765,7 @@ const stableWindowCover =  mixCover(0, -72, 0, 0);
 const stableWindowCol =  mixColliderRect(0, 0, 32, 0, true);
 const stableWindowFlag =  mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough);
 export const stableWindowLeft = doodad(n('stableWindowLeft'), sprites.stableWalls$windows_wallWindowLeft, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag, stableWallTopChild);
+export const stableWindowLeftLeft = doodad(n('stableWindowLeftLeft'), sprites.stableWalls$windows_wallWindowLeftLeft, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag, stableWallTopChild);
 export const stableWindowRight = doodad(n('stableWindowRight'), sprites.stableWalls$windows_wallWindowRight, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag, stableWallTopChild);
 export const stableWindow1 = doodad(n('stableWindow1'), sprites.stableWalls$windows_wallWindow1, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag, stableWallTopChild);
 export const stableWindow2 = doodad(n('stableWindow2'), sprites.stableWalls$windows_wallWindow2, 0, 72, 0, stableWindowCover, stableWindowCol, stableWindowFlag, stableWallTopChild);
