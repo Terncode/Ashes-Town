@@ -4037,7 +4037,8 @@ export const muffin1 = collectable(n('muffin1'), sprites.food_muffin1, 0, mixPic
 export const muffin1tall = doodad(n('muffin1-tall'), sprites.food_muffin1, 3, 64, 0);
 export const salad1 = doodad(n('salad1'), sprites.food_salad1, 9, 1, 0);
 
-export const sgushenka = collectable(n('sgushenka'), sprites.food3_sgushenka, 0, mixPickable(31, 50));
+export const sgushenka = collectable(n('sgushenka'), sprites.food3_sgushenkaHeld, 0, mixPickable(31, 50));
+export const sgushenkaPlaced = doodad(n('sgushenkaPlaced'), sprites.food3_sgushenka, 3, 9, 0);
 export const mre1 = collectable(n('mre1'), sprites.food3_mreheld, 0, mixPickable(32, 51), mixFlags(EntityFlags.Usable));
 
 export const stick1empty = collectable(n('stick1empty'), sprites.meat_stick1empty, 0, mixPickable(24, 45));
@@ -5961,7 +5962,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Teapot', types: [teapot1.type] },
 	{ name: 'Mug', types: [mug1.type] },
 	{ name: 'MRE', types: [mre1.type] },
-	{ name: 'Condensed Milk', types: [sgushenka.type] },
+	{ name: 'Condensed Milk', types: [sgushenkaPlaced.type] },
 	{ name: 'Pizza box (🪛)', types: [pizzabox1.type] },
 //	{ name: 'Pizza box (spoiled)', types: [pizzabox2.type] },
 	{ name: 'Flowerpot', types: [flowerpot1.type] },
