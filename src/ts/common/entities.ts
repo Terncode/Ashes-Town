@@ -7081,9 +7081,9 @@ export const shelterCan1C = doodad(n('shelterCan1C'), sprites.shelter$cans_can1,
 export const shelterCan2A = doodad(n('shelterCan2A'), sprites.shelter$cans_can2, 0, 63, 0);
 export const shelterCan2B = doodad(n('shelterCan2B'), sprites.shelter$cans_can2, 0, 63, 1);
 export const shelterCan2C = doodad(n('shelterCan2C'), sprites.shelter$cans_can2, 0, 63, 2);
-export const shelterCan3A = doodad(n('shelterCan3A'), sprites.shelter$cans_can3, 0, 63, 0);
-export const shelterCan3B = doodad(n('shelterCan3B'), sprites.shelter$cans_can3, 0, 63, 1);
-export const shelterCan3C = doodad(n('shelterCan3C'), sprites.shelter$cans_can3, 0, 63, 2);
+export const shelterCan3A = doodad(n('shelterCan3A'), sprites.shelter$cans_can3, 0, 67, 0);
+export const shelterCan3B = doodad(n('shelterCan3B'), sprites.shelter$cans_can3, 0, 67, 1);
+export const shelterCan3C = doodad(n('shelterCan3C'), sprites.shelter$cans_can3, 0, 67, 2);
 
 export const shelterCans1A = doodad(n('shelterCans1A'), sprites.shelter$cans_cans1, 17, 61, 0, mixOrder(1));
 export const shelterCans1B = doodad(n('shelterCans1B'), sprites.shelter$cans_cans1, 17, 61, 1, mixOrder(1));
