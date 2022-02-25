@@ -6915,7 +6915,7 @@ export const hotdogStand2 = registerMix(n('hotdogStand2'),
 		winter: { sprite: sprites.building_hotdog_hotdog2, dx: 48, dy: 86, palette: 1 },
 	}), mixCover(-54, -51, 72, 70));
 
-export const katushka = doodad(n('katushka'), sprites.katushka, 30, 62, 0, mixColliderRounded(-40, -45, 80, 47, 1));
+export const katushka = doodad(n('katushka'), sprites.katushka, 30, 62, 0, mixColliderRounded(-40, -45, 80, 45, 1));
 
 export const shelf1 = doodad(n('shelf1'), sprites.shelf, 26, 48, 0);
 
