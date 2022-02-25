@@ -1197,7 +1197,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.terminalStableOnline(25.09375, 60));
 	add(entities.stableWallHalf(33, 58));
 	add(entities.stableWallHalf(36, 58));
-	add(entities.elevatorTop(36.53125, 63.75));
+	add(entities.elevatorTop(36.5, 63.75));
 	add(entities.stableWallTopSideShortDouble(32, 60));
 	// Added: 700 / 1769
 	add(entities.stableWallTopCorner1(32, 58));
@@ -1226,7 +1226,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortDouble(53.75, 60));
 	add(entities.stableWallHalfRight2(53, 58));
 	add(entities.stableWallHalf(59, 58));
-	add(entities.elevatorTop(61.53125, 63.75));
+	add(entities.elevatorTop(61.5, 63.75));
 	add(entities.stableWallTopCorner1(58, 58));
 	add(entities.stableWallTopSideShortDouble(58, 60));
 	add(entities.stableWallTopSide(58, 63));

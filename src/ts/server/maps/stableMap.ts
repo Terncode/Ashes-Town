@@ -115,7 +115,7 @@ export function createStableMap(world: World): ServerMap {
 
 	//elevator
 	add(entities.elevatorFloor(20.5, 31.75));
-	add(entities.elevatorTop(20.5, 33.6666666666667));
+	add(entities.elevatorTop(20.5, 33.75));
 
 	//door
 	const stableElevator = add(entities.stableElevatorOpen(19, 34));
@@ -298,7 +298,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopSideShortEndBottom(21, 45));
 	add(entities.stableWallTopSideShort(21, 44));
 	add(entities.stableWallHalfLeft2(16, 52));
-	add(entities.stableWallHalfRight2(20, 52));
+	add(entities.stableWallHalfRight1(20, 52));
 	add(entities.stableWallHalf(17, 52));
 	add(entities.stableWallTopSideShortEndTop(21, 48));
 	add(entities.stableWallTopSide(21, 55));
