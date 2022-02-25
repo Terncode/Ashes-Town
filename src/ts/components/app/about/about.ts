@@ -16,7 +16,7 @@ function toCredit(credit: Credit) {
 	return {
 		...credit,
 		background: `url(${getUrl('images/avatars.jpg')})`,
-		position: `${(credit.avatarIndex % 4) * -82}px ${Math.floor(credit.avatarIndex / 4) * -82}px`,
+		position: `${(credit.avatarIndex % 4) * -86}px ${Math.floor(credit.avatarIndex / 4) * -86}px`,
 	};
 }
 
@@ -24,7 +24,7 @@ function toGameStaff(gamestaff: GameStaff) {
 	return {
 		...gamestaff,
 		background: `url(${getUrl('images/avatars.jpg')})`,
-		position: `${(gamestaff.avatarIndex % 4) * -82}px ${Math.floor(gamestaff.avatarIndex / 4) * -82}px`,
+		position: `${(gamestaff.avatarIndex % 4) * -86}px ${Math.floor(gamestaff.avatarIndex / 4) * -86}px`,
 	};
 }
 
