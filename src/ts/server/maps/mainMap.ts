@@ -113,7 +113,7 @@ function addNPCTrader(winter: boolean,  add: (entity: ServerEntity) => ServerEnt
 function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
 	const { x, y } = gunsTraderPos;
 	const npc = createNpc(x, y,
-		'Nitro Express', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+		'Nitro Express', 'down', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
 		add, true, client => openClientTrade(client, gunsTraderRef.trader));
 
 	npc.state = setPonyState(npc.state, EntityState.PonySitting);
@@ -171,7 +171,7 @@ export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => Ser
 	const { x, y } = waypoints[0];
 
 	const info = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
-	const npc = createNpc(x, y, 'Sihayhamo', info, add);
+	const npc = createNpc(x, y, 'Sihayhamo', 'none', info, add);
 
 	npc.wayPoints = waypoints;
 

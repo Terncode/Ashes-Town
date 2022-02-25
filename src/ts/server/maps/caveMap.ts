@@ -690,7 +690,7 @@ export function createCaveMap(world: World): ServerMap {
 		};
 
 		const info = 'IBPXqeMApf9wZc2novU3meSYV7UAZt9WSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacuTAJKhEAACGEApIAJ+AAYABulIMkchCDlhgSEGOaFApjhpDAISpbAjBQa58IVAg9MIPQxQCIve+IAYDY2UgAEIJJvA';
-		const npc = createNpc(x, y, 'Ping-Pong', info, add, false, interactMethod);
+		const npc = createNpc(x, y, 'Ping-Pong', 'down', info, add, false, interactMethod);
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
 
 		const dialogue = createSpeechDialogue({ ...pingPongDialogues, entity: npc});

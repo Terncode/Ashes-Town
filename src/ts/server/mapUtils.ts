@@ -837,11 +837,22 @@ const lVendingMachine = DefinedLocalization.define({
 	ru: 'Торговый автомат',
 });
 
-export function createVendingMachine(x: number, y: number, world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
+export function createVendingMachine(x: number, y: number, type: 'left' | 'right' |  '', world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
 	const add = (entity: Entity) => world.addEntity(entity, map);
-
-	const vending = add(entities.vending1(x + 0.78125, y));
-	add(entities.vendingGlass(x, y));
+	let vendingEntity = entities.vending1;
+	
+	switch(type) {
+		case '':
+			add(entities.vendingGlass(x, y));
+			break;
+		case 'left':
+			vendingEntity = entities.vendingSideLeft;
+			break;
+		case 'right':
+			vendingEntity = entities.vendingSideRight;
+			break;
+	}
+	const vending = world.addEntity(vendingEntity(x, y), map);
 	setEntityName(vending, 'Vending machine');
 
 	let xOffsets = [0.21875, 0.46875, 0.71875];
@@ -860,7 +871,7 @@ export function createVendingMachine(x: number, y: number, world: World, map: Se
 	}
 }
 
-export function createNpc(x: number, y: number, name: string, info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
+export function createNpc(x: number, y: number, name: string, type: 'left' | 'right' | 'up' | 'down' | 'none', info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
 	const entity = entities.pony(x, y) as NPC;
 	entity.flags |= EntityFlags.NPC;
 	entity.encryptedInfoSafe = encryptInfo(info);
@@ -868,8 +879,26 @@ export function createNpc(x: number, y: number, name: string, info: string, add:
 	setEntityName(entity, name);
 	if (interact) {
 		entity.options.npcInteract = true;
-		entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
+		//entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
 		entity.interact = (_, client) => interact(client);
+
+
+		switch(type) {
+			case 'left':
+				entity.options.npcInteractBounds = rect(20, -50, 70, 52);
+				break;
+			case 'right':
+				entity.options.npcInteractBounds = rect(-20, -50, 70, 52);
+				break;
+			case 'up':
+				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
+				break;
+			case 'down':
+				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
+				break;
+			case 'none':
+				break;
+		}
 	}
 	const entitiesToAdd: Entity[] = [entity];
 

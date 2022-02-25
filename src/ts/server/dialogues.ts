@@ -197,9 +197,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'No refunds.', type: MessageType.NPC},
 		],
 		[
-			{ message: 'ACCESS DENIED', type: MessageType.NPCRed},
-			{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
-			{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
+			{ message: 'I had a dream about a draconequus today.', type: MessageType.NPC},
+			{ message: 'He snapped his... fingers, that\'s how he called them?', type: MessageType.NPC},
+			{ message: 'Anyway, he snapped his fingers and the Stable went upside-down!', type: MessageType.NPC},
 		],
 	],
 	maxTime: 45, // seconds

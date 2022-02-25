@@ -2572,27 +2572,27 @@ export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.newYears$confe
 export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61, 0,
 	mixColliderRect(-34, -2, 69, 27), mixInteract(-24, -36, 47, 59, 2));
 
-export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -36, 47, 59, 2), mixOrder(-1));
+//export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -36, 47, 59, 2), mixOrder(-1));
 
 export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
 	mixColliderRect(-9, -2, 69, 27));
 
 export const vendingSideLeft = doodad(n('vendingSideLeft'), sprites.vending_sideLeft, 19, 97, 0,
-	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -56, 34, 56, 2));
+	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 export const vendingSideRight = doodad(n('vendingSideRight'), sprites.vending_sideRight, 19, 97, 0,
-	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -56, 34, 56, 2));
+	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 
-export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 0, 31, 0, mixOrder(1));
-export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 0, 20, 0, mixOrder(1));
-export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 0, 9, 0, mixOrder(1));
-export const vendingPink = doodad(n('vendingPink'), sprites.vending_pink, 0, 20, 0, mixOrder(1));
-export const vendingLemon = doodad(n('vendingLemon'), sprites.vending_lemon, 0, 9, 0, mixOrder(1));
+export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 25, 31, 0, mixOrder(1));
+export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 25, 20, 0, mixOrder(1));
+export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 25, 9, 0, mixOrder(1));
+export const vendingPink = doodad(n('vendingPink'), sprites.vending_pink, 25, 20, 0, mixOrder(1));
+export const vendingLemon = doodad(n('vendingLemon'), sprites.vending_lemon, 25, 9, 0, mixOrder(1));
 
-export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 0, 31, 0, mixOrder(1));
-export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 0, 20, 0, mixOrder(1));
-export const vendingEmpty3 = doodad(n('vendingEmpty3'), sprites.vending_empty, 0, 9, 0, mixOrder(1));
+export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 25, 31, 0, mixOrder(1));
+export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 25, 20, 0, mixOrder(1));
+export const vendingEmpty3 = doodad(n('vendingEmpty3'), sprites.vending_empty, 25, 9, 0, mixOrder(1));
 
-export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, -6, 31, 0, mixOrder(2));
+export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19, 31, 0, mixOrder(2));
 
 export const vendingToyTrader = doodad(n('vendingToyTrader'), sprites.vending_vendortrader, 0, 84, 0,
 	mixColliderRect(-9, -3, 69, 7));
@@ -7092,7 +7092,7 @@ export const shelterCans2A = doodad(n('shelterCans2A'), sprites.shelter$cans_can
 export const shelterCans2B = doodad(n('shelterCans2B'), sprites.shelter$cans_cans2, 17, 41, 1, mixOrder(1));
 export const shelterCans3A = doodad(n('shelterCans3A'), sprites.shelter$cans_cans3, 17, 22, 0, mixOrder(1));
 export const shelterCans3B = doodad(n('shelterCans3B'), sprites.shelter$cans_cans3, 17, 22, 1, mixOrder(1));
-export const shelterCans4A = doodad(n('shelterCans4A'), sprites.shelter$cans_cans4, 22, 61, 0, mixOrder(1));
+export const shelterCans4A = doodad(n('shelterCans4A'), sprites.shelter$cans_cans4, 22, 63, 0, mixOrder(1));
 
 export const stableCans1A = doodad(n('stableCans1A'), sprites.shelter$cans_cans1, 17, 61, 2, mixOrder(1));
 export const stableCans1B = doodad(n('stableCans1B'), sprites.shelter$cans_cans1Stable1, 17, 61, 0, mixOrder(1));
@@ -7100,7 +7100,7 @@ export const stableCans2A = doodad(n('stableCans2A'), sprites.shelter$cans_cans2
 export const stableCans2B = doodad(n('stableCans2B'), sprites.shelter$cans_cans2Stable1, 17, 41, 0, mixOrder(1));
 export const stableCans3A = doodad(n('stableCans3A'), sprites.shelter$cans_cans3, 17, 22, 2, mixOrder(1));
 export const stableCans3B = doodad(n('stableCans3B'), sprites.shelter$cans_cans3Stable1, 17, 22, 0, mixOrder(1));
-export const stableCans4A = doodad(n('stableCans4A'), sprites.shelter$cans_cans4Stable1, 22, 61, 0, mixOrder(1));
+export const stableCans4A = doodad(n('stableCans4A'), sprites.shelter$cans_cans4Stable1, 22, 63, 0, mixOrder(1));
 
 
 export const shelterBooks1 = doodad(n('shelterBooks1'), sprites.shelter_books1, 18, 61, 0, mixOrder(1));
