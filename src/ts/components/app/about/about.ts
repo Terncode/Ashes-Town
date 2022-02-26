@@ -75,9 +75,9 @@ export class About {
 		return [];
 	}
 	parseDate(date: string) {
-		const formatL = moment.localeData().longDateFormat('L');
 		const momentDate = moment(date, 'MM-DD-YYYY');
-		return momentDate.format(formatL);
+		moment.locale(window.navigator?.language);
+		return momentDate.format('l');
 	}
 
 	async loadMoreChangelog() {
