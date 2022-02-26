@@ -24,7 +24,7 @@ h1(focusTitle) About
 		div(*ngIf="credits.length")
 			h2 The Team
 
-			.mb-4
+			.mb-4(id="the-team")
 				.row.team-members
 					.col-md-6(*ngFor="let c of credits")
 						.team-member
@@ -39,7 +39,7 @@ h1(focusTitle) About
 		div(*ngIf="gamestaff.length")
 			h2 Game Staff
 
-			.mb-4
+			.mb-4(id="game-staff")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamestaff")
 						.team-member
@@ -56,7 +56,7 @@ h1(focusTitle) About
 
 			h2 Game Moderators
 
-			.mb-4
+			.mb-4(id="game-moderators")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamemoderator")
 						.team-member
@@ -68,7 +68,7 @@ h1(focusTitle) About
 			
 			h2 Game Operators
 
-			.mb-4
+			.mb-4(id="game-operators")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gameoperator")
 						.team-member
