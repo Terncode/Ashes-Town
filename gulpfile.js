@@ -137,8 +137,11 @@ const changelog = async cb => {
 	if (!fs.existsSync(changelogDir)) {
 		fs.mkdirSync(changelogDir);
 	} else {
-		await del(changelogDir);
-		fs.mkdirSync(changelogDir);
+		const contents = fs.readdirSync(changelogDir);
+		for (const file of contents) {
+			const targetFile = path.join('src', 'ts', 'generated', 'changelog', file);
+			fs.unlinkSync(targetFile);
+		}
 	}
 
 	const source = 'CHANGELOG.md';
