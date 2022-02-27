@@ -324,6 +324,11 @@ export const ARTISTS: Contributors[] = [
 				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39), radio backpack (waist #17)',
 				links: ['https://vk.com/id154306265']
 			},
+			{
+				name: 'Lime Mint',
+				title: 'Improved mane #56',
+				links: ['https://vk.com/lememente']
+			},
 		],
 	},
 ];
