@@ -390,9 +390,37 @@ export function createStable2Map(world: World): ServerMap {
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
-	hvoid(10, 25, 3, false);
-	hvoid(12, 25, 3, true);
-	add(entities.sewersVoid(12, 27));
+
+	hvoid(23, 30.5, 23, false);
+	hvoid(74, 30.5, 23, false);
+	hvoid(9, 65, 15, false);
+	hvoid(11, 81, 20, false);
+	hvoid(34, 101.75, 3, false);
+	hvoid(88, 65, 15, false);
+	hvoid(86, 81, 20, false);
+	hvoid(63, 101.75, 3, false);
+	hvoid(70.25, 54.5, 6, false);
+	hvoid(26.75, 54.5, 6, false);
+
+	hvoid(80.25, 60.5, 4, false);
+	hvoid(16.75, 60.5, 4, false);
+
+
+	hvoid(32.25, 61.75, 3, false);
+	hvoid(38.75, 61.75, 3, false);
+	hvoid(44.25, 61.75, 3, false);
+	hvoid(52.75, 61.75, 3, false);
+	hvoid(58.25, 61.75, 3, false);
+	hvoid(64.75, 61.75, 3, false);
+
+	add(entities.sewersVoid(58.25, 53.75));
+	add(entities.sewersVoid(38.75, 53.75));
+	add(entities.sewersVoid(57.25, 28.75));
+	add(entities.sewersVoid(39.75, 28.75));
+
+	add(entities.sewersVoid(74.25, 79.75));
+	add(entities.sewersVoid(22.75, 79.75));
+
 
 
 	function kuler(x: number, y: number) {

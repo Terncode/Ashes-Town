@@ -9,7 +9,7 @@ import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { setEntityName } from '../entityUtils';
-import { createCoolDownGive, /*createHoverVoid,*/ } from '../controllerUtils';
+import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import * as ctrl from '../controllers';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
 import { vendingMachineTradeItems } from '../tradeItems';
@@ -140,6 +140,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWindow2(35, 35));
 	add(entities.stableWindowRight(36, 35));
 
+
 	add(entities.benchMetal(40.40625, 31.75));
 	add(entities.locker1metal(37.59375, 28.541666666666668));
 	add(entities.locker2metal(36.96875, 28.541666666666668));
@@ -162,6 +163,17 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(29.65625, 31.75));
 	add(entities.benchMetal2(34.6875, 34.25));
 	add(entities.benchMetal2(31.375, 34.25));
+
+	const hvoid = createHoverVoid(world, map);
+		//false = V, true = H
+		hvoid(14, 36.5, 10, false);
+		hvoid(15, 46.75, 9, false);
+		hvoid(20, 55.75, 4, false);
+		hvoid(32, 48.75, 11, false);
+		hvoid(41, 31.5, 17, false);
+		hvoid(28, 28.5, 6, false);
+		hvoid(38.25, 28.5, 3, false);
+		add(entities.sewersVoid(15.75, 35.5));
 
 	updateStableMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateStableMapSeason;
