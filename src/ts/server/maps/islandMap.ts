@@ -527,7 +527,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	addEntities(createRadroach([
 		point(19.97, 38.17),
-		point(22.13, 32.33),
+		point(21.31, 32.33),
 		point(28.63, 31.38),
 		point(32.44, 28.96),
 		point(34.59, 29.92),
