@@ -4416,6 +4416,7 @@ export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), 
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixOrder(1));
 
 export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.tile_none, 0, 90), mixFlags(EntityFlags.StaticY));
+export const sewersVoidDev = registerMix(n('sewersVoidDev'), mixDraw(sprites.tile, 0, 90), mixFlags(EntityFlags.StaticY));
 export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.tile_none, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
@@ -7952,6 +7953,17 @@ export const gardenTree3A = doodad(n('gardenTree3A'), sprites.stableGarden_trees
 export const gardenTree3B = doodad(n('gardenTree3B'), sprites.stableGarden_trees_tree3, 23, 75, 1, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
 export const gardenTree3C = doodad(n('gardenTree3C'), sprites.stableGarden_trees_tree3, 23, 75, 2, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
 
+export const gardenBush1 = doodad(n('gardenBush1'), sprites.stableGarden_trees_bush1, 13, 20, 0);
+export const gardenBush2 = doodad(n('gardenBush2'), sprites.stableGarden_trees_bush2, 13, 20, 0);
+export const gardenBush3 = doodad(n('gardenBush3'), sprites.stableGarden_trees_bush3, 12, 19, 0);
+
+export const gardenFlower1A = doodad(n('gardenFlower1A'), sprites.stableGarden_trees_flower1A, 2, 8, 0);
+export const gardenFlower1B = doodad(n('gardenFlower1B'), sprites.stableGarden_trees_flower1B, 5, 8, 0);
+export const gardenFlower1C = doodad(n('gardenFlower1C'), sprites.stableGarden_trees_flower1C, 5, 8, 0);
+export const gardenFlower2A = doodad(n('gardenFlower2A'), sprites.stableGarden_trees_flower2A, 4, 12, 0);
+export const gardenFlower2B = doodad(n('gardenFlower2B'), sprites.stableGarden_trees_flower2B, 4, 12, 0);
+export const gardenFlower2C = doodad(n('gardenFlower2C'), sprites.stableGarden_trees_flower2C, 4, 11, 0);
+
 export const gardenZemlya1 = doodad(n('gardenZemlya1'), sprites.stableGarden_zemlya1, 65, 31, 0, mixColliderRect(-72, -22, 144, 26));
 export const gardenZemlya2 = doodad(n('gardenZemlya2'), sprites.stableGarden_zemlya2, 17, 10, 0, mixOrder(1), mixColliderRect(-23, -2, 52, 129));
 
@@ -8004,12 +8016,12 @@ export const stableSecurityBedSide2 = doodad(n('stableSecurityBedSide2'), sprite
 const bookshelfLight = mixLight(0xffffff80, -25, -25, 250, 175);
 const bookshelfLongLight = mixLight(0xffffff80, -50, -25, 525, 175);
 
-export const stableLibraryBookshelf1 = registerMix(n('stableLibraryBookshelf1'), mixDraw(sprites.stableLibrary_bookshelf1, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 61), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
-export const stableLibraryBookshelf2 = registerMix(n('stableLibraryBookshelf2'), mixDraw(sprites.stableLibrary_bookshelf2, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 61), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
-export const stableLibraryBookshelf3 = registerMix(n('stableLibraryBookshelf3'), mixDraw(sprites.stableLibrary_bookshelf3, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 61), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
-export const stableLibraryBookshelfLong1 = registerMix(n('stableLibraryBookshelfLong1'), mixDraw(sprites.stableLibrary_bookshelfLong1, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 61), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
-export const stableLibraryBookshelfLong2 = registerMix(n('stableLibraryBookshelfLong2'), mixDraw(sprites.stableLibrary_bookshelfLong2, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 61), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
-export const stableLibraryBookshelfLong3 = registerMix(n('stableLibraryBookshelfLong3'), mixDraw(sprites.stableLibrary_bookshelfLong3, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 61), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelf1 = registerMix(n('stableLibraryBookshelf1'), mixDraw(sprites.stableLibrary_bookshelf1, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 74), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelf2 = registerMix(n('stableLibraryBookshelf2'), mixDraw(sprites.stableLibrary_bookshelf2, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 74), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelf3 = registerMix(n('stableLibraryBookshelf3'), mixDraw(sprites.stableLibrary_bookshelf3, 0, 74), mixColliderRect(-8, -12, 69, 19), mixLightSprite(sprites.bookshelf_light, 0xffffffff, 0, 74), bookshelfLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelfLong1 = registerMix(n('stableLibraryBookshelfLong1'), mixDraw(sprites.stableLibrary_bookshelfLong1, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelfLong2 = registerMix(n('stableLibraryBookshelfLong2'), mixDraw(sprites.stableLibrary_bookshelfLong2, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
+export const stableLibraryBookshelfLong3 = registerMix(n('stableLibraryBookshelfLong3'), mixDraw(sprites.stableLibrary_bookshelfLong3, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough));
 export const stableLibraryBookshelfSide = doodad(n('stableLibraryBookshelfSide'), sprites.stableLibrary_bookshelfSide, 0, 75, 0, mixColliderRect(-12, -4, 44, 36), mixFlags(EntityFlags.SeeThrough));
 export const stableLibraryBookshelfSide2 = doodad(n('stableLibraryBookshelfSide2'), sprites.stableLibrary_bookshelfSide2, 0, 75, 0, mixColliderRect(-12, -4, 44, 36), mixFlags(EntityFlags.SeeThrough));
 export const stableLibraryBookshelfSideLong = doodad(n('stableLibraryBookshelfSideLong'), sprites.stableLibrary_bookshelfSideLong, 0, 75, 0, mixColliderRect(-12, -4, 44, 76), mixFlags(EntityFlags.SeeThrough));
