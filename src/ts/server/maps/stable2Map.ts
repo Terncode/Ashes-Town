@@ -799,7 +799,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWindow2(30, 46));
 	add(entities.stableWall(31, 40));
 	// Added: 440 / 1769
-	add(entities.stableWall(32, 40));
 	add(entities.benchMetal2(30.375, 46));
 	add(entities.stableWall(30, 40));
 	add(entities.neonStable2(32.21875, 42));
