@@ -7926,6 +7926,9 @@ export const elevatorlamp = registerMix(n('elevatorlamp'),
 	mixLightSprite(sprites.elevatorlamp, WHITE, 11, 60),
 	mixNeonLight, mixOrder(1));
 
+export const stableElevatorClosed = doodad(n('stableElevatorClosed'), sprites.stableWalls_wallElevatorClosed, 4, 52, 0,
+	mixColliderRect(0, -24, 32, 24, true), mixOrder(1));
+
 
 export const stableJailBarsWall = doodad(n('stableJailBarsWall'), sprites.stableSecurity_jailWall, 0, 73, 0, mixOrder(1),
 mixColliders(

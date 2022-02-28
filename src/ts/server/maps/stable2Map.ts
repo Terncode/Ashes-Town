@@ -275,7 +275,7 @@ export function createStable2Map(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor2', rect(61, 64.5, 1, 0.25));
+	map.spawns.set('stableFloor2', rect(36, 64.5, 1, 0.25));
 	//map.spawns.set('stableFloor2Left', rect(36, 64.5, 1, 0.25));
 	//map.spawns.set('stableFloor2Right', rect(61, 64.5, 1, 0.25));
 
@@ -383,9 +383,12 @@ export function createStable2Map(world: World): ServerMap {
 
 	//elevator
 	add(entities.triggerHouseDoor(36.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
-	add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+	//add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//trigger = (_, client) => world.kick(client, 'unstuck');
-	add(entities.stableElevatorShadow(60.96875, 63.875));
+	//add(entities.elevatorFloor(61.5, 61.75));
+	add(entities.elevatorFloor(36.5, 61.75));
+	add(entities.stableElevatorClosed(61, 64));
+	//add(entities.stableElevatorShadow(60.96875, 63.875));
 	add(entities.stableElevatorShadow(35.96875, 63.875));
 
 	const hvoid = createHoverVoid(world, map);
@@ -1071,7 +1074,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortDouble(32, 62));
 	add(entities.stableWallHalfLeft2(32, 58));
 	add(entities.neonStable3(31.875, 61));
-	add(entities.elevatorFloor(36.5, 61.75));
 	add(entities.stableWallHalf(45, 58));
 	add(entities.stableWallTopSide(44, 63));
 	add(entities.stableWallTopCorner1(44, 58));
@@ -1102,7 +1104,6 @@ export function createStable2Map(world: World): ServerMap {
 	// Added: 730 / 1769
 	add(entities.neonStable3(57.875, 61));
 	add(entities.neonStable2(54.09375, 61));
-	add(entities.elevatorFloor(61.5, 61.75));
 	add(entities.stableWallHalf(62, 58));
 	add(entities.stableWallTopSideShortDouble(65.75, 60));
 	add(entities.stableWallTopSide(65.75, 63));
