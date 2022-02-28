@@ -7580,8 +7580,15 @@ export const stablePowerGeneratorMonitor = doodad(n('stablePowerGeneratorMonitor
 ));
 
 export const stablePowerGenerator1 = doodad(n('stablePowerGenerator1'), sprites.stablePower_generator1, 48, 80, 0);
-export const stablePowerMainframe1 = doodad(n('stablePowerMainframe1'), sprites.stablePower_mainframe1, 22, 60, 0);
-export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.stablePower_mainframe2, 22, 60, 0);
+//export const stablePowerMainframe1 = doodad(n('stablePowerMainframe1'), sprites.stablePower_mainframe1, 22, 60, 0);
+//export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.stablePower_mainframe2, 22, 60, 0);
+
+
+export const stablePowerMainframe = doodad(n('stablePowerMainframe'), sprites.stablePower_mainframe, 76, 82, 0, mixColliderRect(-88, -16, 174, 21));
+export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.stablePower_mainframe2, 11, 75, 0, mixColliderRect(-20, -11, 41, 16));
+export const stablePowerMainframeRed = registerMix(n('stablePowerMainframeRed'), mixAnimation(sprites.stablePower_mainframeRed, 6, 0, 41), mixOrder(1));
+export const stablePowerMainframeTerminal = registerMix(n('stablePowerMainframeTerminal'), mixAnimation(sprites.stablePower_mainframeTerminal, 6, 24, 20), mixOrder(1));
+export const stablePowerMainframe2Red = registerMix(n('stablePowerMainframe2Red'), mixAnimation(sprites.stablePower_mainframe2Red, 2, 8, 53), mixOrder(1));
 
 //wall shortcut functions
 const wallsideWidth = 23;
