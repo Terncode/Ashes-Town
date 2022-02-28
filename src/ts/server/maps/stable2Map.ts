@@ -255,8 +255,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			dialogues.update(delta);
 		};
 	};
-	addOvermare(46.625, 92.625);
-	add(createSignWithText(45.71875, 91.875, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
+	addOvermare(46.6875, 92.83333333333333);
+	add(createSignWithText(45.625, 92.08333333333333, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 }
 
 function updateStable2MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -473,185 +473,17 @@ export function createStable2Map(world: World): ServerMap {
 
 
 	//map
-	add(entities.apple(65.250, 41.417));
-	add(entities.grapeGreen(65.094, 41.500));
-	add(entities.grapeGreen(65.281, 41.500));
+	add(entities.apple(65.25, 41.417));
+	add(entities.grapeGreen(65.094, 41.5));
+	add(entities.grapeGreen(65.281, 41.5));
 	add(entities.grapeGreen(65.219, 41.625));
 	add(entities.table2metal(60.375, 40.917));
 	add(entities.stableCards(60.375, 40.917));
 	add(entities.stableFurnitureCabinetMetalRight(58.65625, 45.583333333333336));
 	add(entities.benchMetal2(60.375, 40.167));
-	add(entities.benchMetal(58.844, 41.000));
+	add(entities.benchMetal(58.844, 41));
 	add(entities.stableSchoolSit(62.031, 41.333));
-	add(entities.whiskey1(60.125, 42.000));
-	/*add(entities.ducttapeTall1 (35.25, 10.625));
-	add(entities.blowtorchTall (35.875, 10.75));
-	add(entities.stableWallLongNoCover(34, 12));
-	add(entities.stableWallTopCorner1(31, 12));
-	add(entities.stableWallLongNoCover(37, 12));
-	add(entities.toysPosters(32.4375, 12.333333333333336));
-	add(entities.toysAlphabet(33.9375, 12.333333333333336));
-	add(entities.toysEaselCollider(32, 12.416666666666664));
-	add(entities.toysEasel(32.1875, 12.5));
-	// Added: 10 / 1769
-	add(entities.toysPalette(32.625, 12.5));
-	add(entities.toysBear(34.96875, 12.5));
-	add(entities.stableWallTopSide(31, 15));
-	add(entities.stableWallNoCover(33, 12));
-	add(entities.stableWallNoCover(31, 12));
-	add(entities.stableWallNoCover(32, 12));
-	add(entities.table3metal(34.65625, 14.625));
-	add(entities.table3metal(35.3125, 14.625));
-	add(entities.retrotvsquare(35, 14.833333333333336));
-	add(entities.toysDrum(32.625, 14.875));
-	// Added: 20 / 1769
-	add(entities.toysDrumsticks(32.875, 15.083333333333336));
-	add(entities.neonStable2(31.78125, 14.333333333333336));
-	add(entities.tvShow(35, 14.833333333333336));
-	add(entities.tvScan(35, 14.833333333333336));
-	add(entities.toysCabinet1(36.625, 12.75));
-	add(entities.toysCabinet2(36.625, 12.75));
-	add(entities.toysDuck(37.78125, 13.208333333333336));
-	add(entities.toysDuckLine(37.3125, 12.791666666666664));
-	add(entities.stableSchoolCarpet(34.71875, 15.916666666666664));
-	add(entities.stableWallNoCover(44, 10));
-	// Added: 30 / 1769
-	add(entities.retrochairleftA(45, 14));
-	add(entities.terminal1diag1(45.78125, 15.583333333333336));
-	add(entities.flowerpot1tall2(44.4375, 15.541666666666664));
-	add(entities.stableWallTopCorner1(39.75, 10));
-	add(entities.neonStable2(44.09375, 15));
-	add(entities.stableStandSchool(44, 15.5));
-	add(entities.stableWallLongNoCover(45, 10));
-	add(entities.posterHardworkTall(45.96875, 10));
-	add(entities.posterholderwork(45.96875, 10));
-	add(entities.stableWallTopSide(39.75, 15));
-	// Added: 40 / 1769
-	add(entities.stableWallTopMiddleSideRight(39.75, 12));
-	add(entities.stableWallLongNoCover(41, 10));
-	add(entities.stableWallNoCover(40, 10));
-	add(entities.stableWallLongNoCover(48, 10));
-	add(entities.stableSchoolBoard(47.5, 10));
-	add(entities.stableProjStand(51.09375, 14.916666666666664));
-	add(entities.stableProjMic(50.46875, 14.916666666666664));
-	add(entities.stableLibraryBookPile1Tall(46.59375, 15.541666666666664));
-	add(entities.shelterFlagTall(51.28125, 12));
-	add(entities.neonStable3(53.875, 15));
-	// Added: 50 / 1769
-	add(entities.stableWallLongNoCover(51, 10));
-	add(entities.stableWallLongNoCover(58, 12));
-	add(entities.stableWallLongNoCover(61, 12));
-	add(entities.stableLibraryBookshelfLong2(60.40625, 13));
-	add(entities.stableWallTopCorner1(57.75, 12));
-	add(entities.stableWallTopSide(54, 15.75));
-	add(entities.stableWallTopCorner2(54, 10));
-	add(entities.stableWallTopSide(54, 13));
-	add(entities.stableWallNoCover(57, 14));
-	add(entities.stableWallLongNoCover(54, 14));
-	// Added: 60 / 1769
-	add(entities.stableWallTopCorner4(57.75, 14));
-	add(entities.stableFurnitureCabinetMetal1(56.875, 14.875));
-	add(entities.stableFurnitureCabinetMetal2(55.09375, 14.875));
-	add(entities.stableWallTopMiddleSideRight(57.75, 14));
-	add(entities.stableWallMiddleNoCollider(57.75, 15));
-	add(entities.stableWallTopCorner2(67.75, 12));
-	add(entities.stableWallLongNoCover(64, 12));
-	add(entities.stableWallTopSide(67.75, 15));
-	add(entities.stableWallNoCover(67, 12));
-	add(entities.stableLibraryBookshelfLong1(64, 13.041666666666664));
-	// Added: 70 / 1769
-	add(entities.table3metal(65.34375, 15.25));
-	add(entities.table3metal(65.375, 13.375));
-	add(entities.stableSchoolSit(64.15625, 15.208333333333336));
-	add(entities.stableSchoolSit(64.1875, 13.375));
-	add(entities.terminal1leftTall(65, 13.541666666666664));
-	add(entities.terminal1leftTall(65.03125, 15.458333333333336));
-	// Added: 80 / 1769
-	add(entities.stableWallTopSide(31, 18));
-	add(entities.toysBlocks(35.9375, 18.291666666666664));
-	add(entities.toysCubes(35.84375, 16.375));
-	add(entities.toysXylophone(33.84375, 16.083333333333336));
-	add(entities.toysBox(33.25, 17.541666666666664));
-	add(entities.table1metal(32.09375, 18.25));
-	add(entities.stableWallTopSide(31, 21));
-	add(entities.stableWindowLeft(31, 21));
-	add(entities.stableWallTopMiddleSideLeft(31, 21));
-	// Added: 90 / 1769
-	add(entities.stableWindow1(35, 21));
-	add(entities.stableWindow1(33, 21));
-	add(entities.stableWindow1(34, 21));
-	add(entities.stableWindow1(32, 21));
-	//add(entities.stableWallDoor(36, 21));
-	add(entities.stableWindowRight(35, 21));
-	add(entities.stableLibraryBook1Tall(45.78125, 20.5));
-	add(entities.stableWallTopCorner4(39.75, 21));
-	add(entities.stableWallTopSide(39.75, 17.25));
-	add(entities.stableWallTopSide(39.75, 20));
-	// Added: 100 / 1769
-	add(entities.stableWall(39, 21));
-	add(entities.table3metal(46.03125, 18.083333333333336));
-	add(entities.table3metal(48.0625, 18.083333333333336));
-	add(entities.table3metal(50, 18.083333333333336));
-	add(entities.table3metal(51.96875, 18.041666666666664));
-	add(entities.table3metal(48.03125, 20.5));
-	add(entities.table3metal(50, 20.5));
-	add(entities.table3metal(51.96875, 20.5));
-	add(entities.table3metal(48.03125, 22.916666666666664));
-	add(entities.table3metal(50, 22.916666666666664));
-	// Added: 110 / 1769
-	add(entities.table3metal(51.96875, 22.916666666666664));
-	add(entities.table3metal(46.03125, 20.458333333333336));
-	add(entities.table3metal(46.03125, 22.916666666666664));
-	add(entities.stableSchoolSit(46.03125, 18.875));
-	add(entities.stableSchoolSit(48.03125, 18.875));
-	add(entities.stableSchoolSit(50, 18.875));
-	add(entities.stableSchoolSit(51.96875, 18.833333333333336));
-	add(entities.stableSchoolSit(46.03125, 21.291666666666664));
-	add(entities.stableSchoolSit(50, 21.291666666666664));
-	add(entities.stableSchoolSit(51.96875, 21.291666666666664));
-	// Added: 120 / 1769
-	add(entities.stableSchoolSit(46.03125, 23.708333333333336));
-	add(entities.stableSchoolSit(48.0625, 23.75));
-	add(entities.stableSchoolSit(48.03125, 21.25));
-	add(entities.stableSchoolSit(50, 23.708333333333336));
-	add(entities.stableSchoolSit(51.96875, 23.708333333333336));
-	add(entities.apple(52.0625, 18.125));
-	add(entities.stableLibraryBookPile2(51.6875, 23.708333333333336));
-	add(entities.stableLibraryBook2Tall(47.78125, 22.916666666666664));
-	add(entities.stableLibraryBookOpen3Tall(49.59375, 18.083333333333336));
-	add(entities.stableSchoolSit(60.375, 17));
-	// Added: 130 / 1769
-	add(entities.stableSchoolSit(61.78125, 17.041666666666664));
-	add(entities.table3metal(60.34375, 17.958333333333336));
-	add(entities.table3metal(61.75, 17.958333333333336));
-	add(entities.terminal1up(60.3125, 18));
-	add(entities.terminal1up(61.75, 18));
-	//add(entities.stableWallDoor(55, 21));
-	add(entities.stableWallLeft(54, 21));
-	add(entities.stableWindowLeft(58, 21));
-	add(entities.stableWindow1(59, 21));
-	add(entities.stableWindow2(60, 21));
-	// Added: 140 / 1769
-	add(entities.stableWindow1(61, 21));
-	add(entities.stableWallTopSide(54, 18.75));
-	add(entities.stableWallTopSideShort(54, 19.75));
-	add(entities.table3metal(64.75, 17.916666666666664));
-	add(entities.stableSchoolSit(64.71875, 17.041666666666664));
-	add(entities.terminal1up(64.75, 17.958333333333336));
-	add(entities.stableWallTopSide(67.75, 18));
-	add(entities.neonStable3(65.625, 16.208333333333336));
-	add(entities.stableSchoolSit(63.3125, 17));
-	add(entities.table3metal(63.28125, 17.958333333333336));
-	// Added: 150 / 1769
-	add(entities.terminal1up(63.28125, 18));
-	add(entities.stableWallTopSide(67.75, 21));
-	add(entities.stableWindow1(62, 21));
-	add(entities.stableWindow1(63, 21));
-	add(entities.stableWindow1(64, 21));
-	add(entities.stableWindow1(65, 21));
-	add(entities.stableWindow1(66, 21));
-	add(entities.stableWindowRight(67, 21));*/
-
+	add(entities.whiskey1(60.125, 42));
 	add(entities.stableWallLongNoCover(24, 30));
 	// Added: 160 / 1769
 	add(entities.stableInWallNoCover(27, 30));
@@ -660,13 +492,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(29, 30));
 	add(entities.stableWallNoCover(28, 30));
 	add(entities.stableFurnitureCabinetMetal2(25.15625, 30.70833333333333));
-	add(entities.stableFurnitureCabinetMetal1(27.000, 30.667));
+	add(entities.stableFurnitureCabinetMetal1(27, 30.667));
 	add(entities.cardboardbox(24.750, 31.458));
 	add(entities.toolboxFull(24.875, 32.125));
-	add(entities.ducttapeTall1(24.375, 31.500));
-	add(entities.wrench(25.313, 31.500));
+	add(entities.ducttapeTall1(24.375, 31.5));
+	add(entities.wrench(25.313, 31.5));
 	add(entities.screwdriverFlippedTall(24.563, 32.125));
-	add(entities.tablefan2tall(24.969, 31.500));
+	add(entities.tablefan2tall(24.969, 31.5));
 	add(entities.powergenerator1(25.844, 31.167));
 	// Added: 170 / 1769
 	add(entities.stableWallLongNoCover(34, 30));
@@ -694,8 +526,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfSingle(33, 25));
 	add(entities.stableWallHalfSingle(34, 25));
 	add(entities.stableWallNoCover(40, 29));
-	//add(entities.stableWallDoor(42, 29));
-	//add(entities.stableWallDoorArc(43.5, 29));
+
 	add(entities.stableWall(41, 29));
 	add(entities.stableWall(45, 29));
 	// Added: 200 / 1769
@@ -712,7 +543,7 @@ export function createStable2Map(world: World): ServerMap {
 	// Added: 210 / 1769
 	add(entities.neonStable1(45, 29));
 	add(entities.locker1metal(39.4375, 30.58333333333333));
-	add(entities.locker1metalside(39.4375, 31.95833333333333));
+	add(entities.locker1metalside(39.4375, 31.959));
 	add(entities.stableWallHalfRight2(40, 25));
 	add(entities.stableWallTopCorner2(40.75, 25));
 	add(entities.stableWindow2(48, 29));
@@ -809,7 +640,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal2(33.5, 36.04166666666667));
 	add(entities.medkitWall2(31.96875, 36));
 	add(entities.stableFurnitureDresserLeft1(39.469, 32.542));
-	add(entities.stableFurnitureCabinetMetalRight(32.500, 32.958));
+	add(entities.stableFurnitureCabinetMetalRight(32.5, 32.958));
 	// Added: 300 / 1769
 	add(entities.stableFurnitureDresserLeft1(31.59375, 32.54166666666667));
 	add(entities.stableWallTopMiddleBottom(31.875, 36));
@@ -961,7 +792,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(31.875, 43));
 	add(entities.stableWallTopMiddleBottom(31.875, 46));
 	add(entities.stableWallTopSideShort(31.875, 44));
-	add(entities.stableWallMiddleBehind(31.875, 45.95833333333333));
+	add(entities.stableWallMiddleBehind(31.875, 45.959));
 	add(entities.stableWindow2(30, 46));
 	add(entities.stableWall(31, 40));
 	// Added: 440 / 1769
@@ -1095,7 +926,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallLong(71, 40));
 	add(entities.stableWall(73, 46));
 	add(entities.stableFurnitureDrinkFountainLeft(73.28125, 46.33333333333333));
-	add(entities.safe2(73.28125, 40.95833333333333));
+	add(entities.safe2(73.28125, 40.959));
 	add(entities.hockeystick(71.1875, 40.20833333333333));
 	add(entities.table1metal(72.28125, 40.04166666666667));
 	// Added: 570 / 1769
@@ -1163,8 +994,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.gardenTree1A(51, 52));
 	add(entities.benchMetal(53.46875, 49));
 	// Added: 630 / 1769
-	add(entities.superlight(46.90625, 55.625));
-	add(entities.superlight(51.5625, 55.625));
 	add(entities.stableWallLongNoCover(61, 54));
 	add(entities.ventFanOff(60.5, 54));
 
@@ -1309,7 +1138,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.locker1metal(74.53125, 60.54166666666667));
 	add(entities.locker1metal(78.28125, 60.54166666666667));
 	add(entities.locker2metal(78.90625, 60.54166666666667));
-	add(entities.stableWallTopSideBehind(80, 63.95833333333333));
+	add(entities.stableWallTopSideBehind(80, 63.959));
 	add(entities.stableWallTopCorner2(80, 60));
 	add(entities.stableWallTopSideShortDouble(80, 62));
 	add(entities.locker2metal(79.53125, 60.54166666666667));
@@ -1588,13 +1417,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalf(17, 76));
 	// Added: 1030 / 1769
 	add(entities.stableWallHalf(20, 76));
-	add(entities.stableWallTopSideBehind(15.96875, 79.95833333333333));
-	add(entities.stableWallTopSideBehind(19.78125, 79.95833333333333));
+	add(entities.stableWallTopSideBehind(15.96875, 79.959));
+	add(entities.stableWallTopSideBehind(19.78125, 79.959));
 	add(entities.shelterSofaBack(23.4375, 75.54166666666667));
 	add(entities.shelterSofaLeft(22.4375, 73.25));
 	add(entities.stableWallLong(28, 73));
 	add(entities.kitchencabinet1(29.75, 73.29166666666667));
-	add(entities.ovenRotated2(28.78125, 74.95833333333333));
+	add(entities.ovenRotated2(28.78125, 74.959));
 	add(entities.ovenRotated2(28.78125, 75.79166666666667));
 	add(entities.kitchenCornerRight(28.78125, 73.29166666666667));
 	// Added: 1040 / 1769
@@ -1638,7 +1467,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortEndBottom(36.75, 76));
 	add(entities.stableWallTopSideShortEndTop(36.75, 75));
 	add(entities.bowl1(33.125, 76.04166666666667));
-	add(entities.bowl4(31.1875, 75.95833333333333));
+	add(entities.bowl4(31.1875, 75.959));
 	add(entities.knife(31.0625, 76.5));
 	add(entities.bowlplaced2(31.75, 76.20833333333333));
 	add(entities.stableWallTopFixMedbay(33.75, 73));
@@ -1687,7 +1516,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.crate3ASide(68.375, 72.79166666666667));
 	add(entities.cardboardbox(64.875, 72.16666666666667));
 	add(entities.mrebox(65.8125, 72.5));
-	add(entities.mreboxTall2(65.03125, 72.95833333333333));
+	add(entities.mreboxTall2(65.03125, 72.959));
 	add(entities.stellar1metal(64.5625, 79.45833333333333));
 	add(entities.stellar1metal(66.03125, 79.45833333333333));
 	add(entities.stellar1metal(67.5, 79.45833333333333));
@@ -1723,7 +1552,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.gunsmithRifleFlippedTall(67.71875, 76));
 	add(entities.screwdriverFlippedTall(66.84375, 76));
 	add(entities.tablefan2tall(66.4375, 76.04166666666667));
-	add(entities.wrenchTall(67.375, 75.95833333333333));
+	add(entities.wrenchTall(67.375, 75.959));
 	add(entities.toolboxFull(69.3125, 74.33333333333333));
 	add(entities.neonStable3(69.625, 76));
 	// Added: 1170 / 1769
@@ -1818,10 +1647,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleSideLeft(20, 85));
 	add(entities.stableWallTopFixMedbay(15.75, 85));
 	add(entities.stableWallTopFixMedbay(20, 85));
-	add(entities.stableWallTopFixMedbay(20, 86.95833333333333));
-	add(entities.stableWallTopFixMedbay(15.75, 86.95833333333333));
-	add(entities.stableWallTopFixMedbay(20, 81.95833333333333));
-	add(entities.stableWallTopFixMedbay(15.75, 81.95833333333333));
+	add(entities.stableWallTopFixMedbay(20, 86.959));
+	add(entities.stableWallTopFixMedbay(15.75, 86.959));
+	add(entities.stableWallTopFixMedbay(20, 81.959));
+	add(entities.stableWallTopFixMedbay(15.75, 81.959));
 	add(entities.neonStable2(16.09375, 84.875));
 	add(entities.neonStable3(19.875, 84.875));
 	// Added: 1260 / 1769
@@ -1854,7 +1683,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.intercom(29.5, 84));
 	add(entities.stableWallHalfMedRight2(23, 85));
 	add(entities.stableWallHalfMedSingle(22, 85));
-	add(entities.medTumba2(23.375, 87.95833333333333));
+	add(entities.medTumba2(23.375, 87.959));
 	add(entities.posterHangTall(22.9375, 80));
 	add(entities.bowlplaced2Tall(23.0625, 82.375));
 	// Added: 1290 / 1769
@@ -2050,8 +1879,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(31.875, 94.95833333333334));
 	add(entities.table1metal(32.75, 93.95833333333334));
 	add(entities.stableWallLong(35, 89));
-	add(entities.stablePowerMainframe1(37, 89.29166666666666));
-	add(entities.stablePowerMainframe1(36.21875, 89.29166666666666));
 	add(entities.posterHospitalxray1(33.4375, 89));
 	add(entities.table1metalstableonly(32.5, 89.45833333333334));
 	add(entities.table1metalstableonly(33.375, 89.45833333333334));
@@ -2074,11 +1901,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStableNone(31, 95));
 	add(entities.neonStable2(35.34375, 91));
 	add(entities.stableRailingVerticalLeft(37.84375, 93.16666666666666));
-	add(entities.table1metal(35.8125, 89.66666666666666));
+	add(entities.table1metal(35.8125, 90));
 	add(entities.stableFurnitureCabinetMetalRight(35.65625, 94.70833333333334));
-	add(entities.terminal1right(35.84375, 89.70833333333334));
+	add(entities.terminal1right(35.84375, 90.084));
 	// Added: 1490 / 1769
-	add(entities.stablePowerMainframe2(45.4375, 91.20833333333334));
 	add(entities.metalshelf1(41.25, 95.04166666666666));
 	add(entities.stableWindowLeft(41, 91));
 	add(entities.stableWindow2(42, 91));
@@ -2101,11 +1927,8 @@ export function createStable2Map(world: World): ServerMap {
 	// Added: 1510 / 1769
 	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334));
 	add(entities.stableWallTopMiddleTop(52, 91));
-	add(entities.npcOvermareTable(46.625, 92.70833333333334));
-	add(entities.npcOvermareChair(46.4375, 92.33333333333334));
-	add(entities.stablePowerMainframe1(47.4375, 91.25));
-	add(entities.stablePowerMainframe1(48.125, 91.25));
-	add(entities.stablePowerMainframe1(46.75, 91.25));
+	add(entities.npcOvermareTable(46.53125, 92.91666666666667));
+	add(entities.npcOvermareChair(46.34375, 92.5));
 	add(entities.locker1metalside(51.65625, 92.25));
 	add(entities.locker1metalside(51.65625, 91.41666666666666));
 	// Added: 1520 / 1769
@@ -2413,7 +2236,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(42.75, 13));
 	add(entities.stableWallNoCover(44, 11));
 	add(entities.stableWallNoCover(43, 11));
-	add(entities.terminal1diag1(44.71875, 13.958333333333332));
+	add(entities.terminal1diag1(44.71875, 13.9592));
 	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875));
 	add(entities.neonStable2(43.09375, 13));
 	// Added: 40 / 1858
@@ -2514,7 +2337,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.locker1metalside(43.3125, 19.583333333333332));
 	add(entities.locker1metalside(43.3125, 18.708333333333332));
 	add(entities.locker1metalside(43.3125, 17.833333333333332));
-	add(entities.locker1metalside(43.3125, 16.958333333333332));
+	add(entities.locker1metalside(43.3125, 16.9592));
 	// Added: 130 / 1858
 	add(entities.stableWallMiddleNoCollider(40, 16));
 	add(entities.toysBox(40.53125, 16.083333333333332));
@@ -2549,7 +2372,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.locker1metalside(54.65625, 18.708333333333332));
 	add(entities.locker1metalside(54.65625, 17.833333333333332));
 	// Added: 160 / 1858
-	add(entities.locker1metalside(54.65625, 16.958333333333332));
+	add(entities.locker1metalside(54.65625, 16.9592));
 	add(entities.stableWallTopSide(55, 17));
 	add(entities.table3metal(49.9375, 16.041666666666668));
 	add(entities.table3metal(52.125, 16.041666666666668));
@@ -2594,74 +2417,94 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.terminal1up(64.625, 21.041666666666668));
 	add(entities.table3metal(65.34375, 18.791666666666668));
 	add(entities.stableSchoolSit(64.09375, 18.666666666666668));
-	add(entities.terminal1leftTall(64.90625, 18.958333333333332));
+	add(entities.terminal1leftTall(64.90625, 18.9592));
 	add(entities.stableWall(65, 22));
 	// Added: 200 / 1858
 	add(entities.table3metal(65.3125, 17.083333333333332));
 	add(entities.terminal1leftTall(65, 17.25));
 	add(entities.stableWallTopSide(65.75, 16));
-	add(entities.stableSchoolSit(64.15625, 16.958333333333332));
+	add(entities.stableSchoolSit(64.15625, 16.9592));
 	add(entities.neonStable3(65.625, 23));
 	add(entities.stableFurnitureDrinkFountainLeft(65.3125, 22.375));
 
 
 	//garden
 	add(entities.gardenBush1(46.125, 33.375));
-	add(entities.gardenBush2(52.281, 34.250));
+	add(entities.gardenBush2(52.281, 34.25));
 	add(entities.gardenBush2(46.313, 40.417));
 	add(entities.gardenBush3(51.281, 39.292));
-	add(entities.gardenBush1(49.500, 34.875));
-	add(entities.gardenBush1(44.625, 51.250));
+	add(entities.gardenBush1(49.5, 34.875));
+	add(entities.gardenBush1(44.625, 51.25));
 	add(entities.gardenBush1(53.375, 47.917));
-	add(entities.gardenBush2(53.000, 52.167));
+	add(entities.gardenBush2(53, 52.167));
 	add(entities.gardenBush2(46.031, 45.458));
 	add(entities.gardenBush3(50.063, 51.583));
 	add(entities.gardenBush3(45.375, 47.625));
 	add(entities.gardenBush3(52.156, 45.375));
 	add(entities.gardenBush3(44.750, 34.917));
-	add(entities.gardenFlower1A(45.844, 35.542));
-	add(entities.gardenFlower1A(51.844, 38.625));
-	add(entities.gardenFlower1A(46.063, 38.917));
-	add(entities.gardenFlower1A(48.063, 33.208));
-	add(entities.gardenFlower1A(47.594, 37.167));
-	add(entities.gardenFlower1A(46.000, 46.417));
-	add(entities.gardenFlower1A(47.750, 52.542));
-	add(entities.gardenFlower1A(51.500, 45.458));
-	add(entities.gardenFlower1A(44.375, 51.750));
-	add(entities.gardenFlower1B(53.719, 46.625));
-	add(entities.gardenFlower1B(50.625, 51.958));
-	add(entities.gardenFlower1B(44.500, 47.375));
-	add(entities.gardenFlower1C(53.188, 48.125));
-	add(entities.gardenFlower1C(46.625, 48.958));
-	add(entities.gardenFlower2A(46.563, 45.625));
-	add(entities.gardenFlower2A(50.594, 49.000));
-	add(entities.gardenFlower2A(44.813, 48.792));
-	add(entities.gardenFlower2B(45.781, 50.125));
-	add(entities.gardenFlower2B(52.813, 51.083));
-	add(entities.gardenFlower2C(46.094, 51.875));
-	add(entities.gardenFlower2C(52.125, 52.542));
-	add(entities.gardenFlower1C(49.906, 50.292));
-	add(entities.gardenFlower1B(50.188, 48.167));
-	add(entities.gardenFlower1A(48.438, 50.833));
-	add(entities.gardenFlower2C(52.375, 48.958));
-	add(entities.gardenFlower2C(49.875, 47.250));
-	add(entities.gardenFlower2A(48.031, 48.333));
-	add(entities.gardenFlower1B(53.375, 39.750));
-	add(entities.gardenFlower1B(46.563, 34.333));
-	add(entities.gardenFlower1C(50.000, 33.625));
-	add(entities.gardenFlower2B(50.344, 39.625));
-	add(entities.gardenFlower1C(50.156, 37.583));
-	add(entities.gardenFlower2B(44.688, 37.125));
-	add(entities.gardenFlower2C(45.313, 39.958));
-	add(entities.gardenFlower2B(53.094, 33.458));
-	add(entities.gardenFlower2C(51.844, 35.458));
-	add(entities.gardenFlower1C(53.594, 34.750));
-	add(entities.gardenFlower2C(44.875, 33.792));
-	add(entities.gardenFlower2B(49.781, 35.208));
-	add(entities.gardenFlower2A(47.750, 38.667));
-	add(entities.gardenFlower2A(47.906, 34.542));
-	add(entities.gardenFlower2A(48.90625, 36.375));
+	add(entities.gardenFlower1B(49.8125, 50.875));
+	add(entities.gardenFlower1C(53.1875, 48.125));
+	add(entities.gardenFlower2B(52.9375, 51.25));
+	add(entities.gardenFlower1C(50.65625, 51.875));
+	add(entities.gardenFlower2A(48.125, 51.25));
+	add(entities.gardenFlower2C(49.28125, 52.042));
+	// Added: 880 / 2127
+	add(entities.gardenFlower2A(52.03125, 52.209));
+	add(entities.gardenFlower1A(53.65625, 51.042));
+	add(entities.gardenFlower1A(47.6875, 52.542));
+	add(entities.gardenFlower1A(45.25, 51.333333333333336));
+	add(entities.gardenFlower1C(46.625, 48.916666666666664));
+	add(entities.gardenFlower2C(44.65625, 48.75));
+	add(entities.gardenFlower2A(44.71875, 51.9596));
+	add(entities.gardenFlower2B(46.125, 52.209));
+	add(entities.gardenFlower1A(51.3125, 45.333333333333336));
+	add(entities.gardenFlower1B(53.71875, 46.625));
+	add(entities.gardenFlower1C(51.71875, 40.542));
+	add(entities.gardenFlower2C(52.09375, 46.5));
+	add(entities.gardenFlower1A(46, 46.416666666666664));
+	add(entities.gardenFlower2A(46.5625, 45.625));
+	// Added: 680 / 2127
+	add(entities.gardenFlower2B(44.59375, 46.583333333333336));
+	add(entities.gardenFlower1C(45.0625, 47.833333333333336));
+	add(entities.gardenFlower1A(51.375, 38.291666666666664));
+	add(entities.gardenFlower1A(48.5, 33.209));
+	add(entities.gardenFlower1B(53.375, 39.75));
+	add(entities.gardenFlower1C(50, 33.625));
+	add(entities.gardenFlower2B(50.34375, 39.625));
+	add(entities.gardenFlower1C(52.3125, 37.542));
+	add(entities.gardenFlower2B(53.09375, 33.416666666666664));
+	// Added: 510 / 2127
+	add(entities.gardenFlower2C(51.78125, 34.791666666666664));
+	add(entities.gardenFlower2B(49.78125, 35.125));
+	add(entities.gardenFlower1A(53.5, 34.791666666666664));
+	add(entities.gardenFlower2A(48, 34.583333333333336));
+	add(entities.gardenFlower1A(45.34375, 34.9596));
+	add(entities.gardenFlower1A(46.0625, 38.916666666666664));
+	add(entities.gardenFlower1B(46.5625, 34.291666666666664));
+	add(entities.gardenFlower2B(44.6875, 37.125));
+	add(entities.gardenFlower2C(45.3125, 39.916666666666664));
+	add(entities.gardenFlower2C(44.875, 33.791666666666664));
+	// Added: 480 / 2127
+	add(entities.gardenFlower2A(47.75, 38.666666666666664));
+	add(entities.gardenFlower2A(44.4375, 39.458333333333336));
 	
+	
+
+	add(entities.stablePowerMainframe2(35.65625, 89.75));
+	add(entities.stablePowerMainframe2Red(35.65625, 89.75));
+	add(entities.stablePowerMainframe2(36.40625, 89.75));
+	add(entities.stablePowerMainframe2Red(36.40625, 89.75));
+	add(entities.stablePowerMainframe(46.5, 91.75));
+	add(entities.stablePowerMainframeRed(44.78125, 91.75));
+	add(entities.stablePowerMainframeRed(47.9375, 91.75));
+	add(entities.stablePowerMainframeTerminal(46.5, 91.75));
+
+	add(entities.neonStableNone(45, 75));
+	add(entities.neonStableNone(53, 75));
+	add(entities.neonStableNone(47, 38));
+	add(entities.neonStableNone(52, 38));
+	add(entities.neonStableNone(47, 49));
+	add(entities.neonStableNone(52, 49));
 
 	const ctrls = map.controllers;
 
