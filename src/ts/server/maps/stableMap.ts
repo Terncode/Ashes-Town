@@ -52,7 +52,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.bloodfloor3(29.4375, 28.2083));
 
 		add(entities.jackoOn(25.3125, 34.042));
-		add(entities.jackoStable1(30.15625, 28.67));
 	}
 
 	if (isChristmas || isNewYears) {

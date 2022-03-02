@@ -1312,6 +1312,23 @@ export const electroProd = registerMix(n('electroProd'),
 export const scythe = doodad(n('scythe'), sprites.wepmel$sharp_scythe, 19, 18, 0, mixPickable(23, 58));
 export const scytheProp = doodad(n('scytheProp'), sprites.wepmel$decorations_scytheProp, 10, 38, 0);
 export const scytheProp2 = doodad(n('scytheProp2'), sprites.wepmel$decorations_scytheProp2, 22, 30, 0, mixOrder(2));
+//stable workshop
+export const deadSpritebotHeadTall = doodad(n('deadSpritebotHeadTall'), sprites.halloween2_spritebothead, 11, 67, 0, mixOrder(1));
+export const blowtorchTall2 = doodad(n('blowtorchTall2'), sprites.misc3_blowtorch, 14, 21, 0, mixOrder(1));
+export const crowbarTall = doodad(n('crowbarTall'), sprites.wepmel$blunt_crowbar, 9, 16, 0, mixOrder(1));
+export const board1Tall = doodad(n('board1Tall'), sprites.wepmel$blunt_board1, 10, 28, 0, mixOrder(3));
+export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel$blunt_board1, 8, 31, 0, mixOrder(2));
+export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel$blunt_board1, 6, 34, 0, mixOrder(1));
+export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sprites.gunsmith_rifleFlipped, 20, 26, 0, mixOrder(1));
+export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel$blunt_wrench, 0, 8, 0, mixOrder(1));
+export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel$blunt_wrench, 8, 15, 0, mixOrder(1));
+export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel$blunt_baseballbat1, 12, 55, 0, mixOrder(1));
+//stable kitchen
+export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
+export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksTall_stellar1, 17, 67, 0, mixOrder(1));
+export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksTall_stellar2, 17, 70, 0, mixOrder(1));
+export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));
+
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
@@ -2648,14 +2665,15 @@ export const bowlwater1 = collectable(n('bowlwater1'), sprites.drinks2_bowl_wate
 export const bowlmug1 = collectable(n('bowlmug1'), sprites.drinks_bowl_mug, 0, mixPickable(23, 45));
 export const bowllemonade1 = collectable(n('bowllemonade1'), sprites.drinks_bowl_lemonade, 0, mixPickable(23, 45));
 
-export const bowlplaced = doodad(n('bowlplaced'), sprites.drinks_bowlobject, 0, 0, 0);
+export const bowlplaced = doodad(n('bowlplaced'), sprites.food_empty, 0, 0, 0);
 export const bowlplaced2 = doodad(n('bowlplaced2'), sprites.food_empty, 0, 0, 0);
 export const bowlStack = doodad(n('bowlStack'), sprites.food_emptyStack, 0, 11, 0, mixOrder(1));
 export const bowlStackCropped = doodad(n('bowlStackCropped'), sprites.food_emptyStackCropped, 0, 22, 0, mixOrder(1));
 export const bowlStackCropped2 = doodad(n('bowlStackCropped2'), sprites.food_emptyStackCropped, 0, 41, 0, mixOrder(1));
 export const bowlplaced2Tall = doodad(n('bowlplaced2Tall'), sprites.food_empty, 0, 5, 0);
-export const bowlplacedTall1 = doodad(n('bowlplacedTall1'), sprites.drinks_bowlobject, 0, 32, 0, mixOrder(1));
-export const bowlplacedTall2 = doodad(n('bowlplacedTall2'), sprites.drinks_bowlobject, 0, 42, 0, mixOrder(1));
+export const bowlplacedTall1 = doodad(n('bowlplacedTall1'), sprites.food_empty, 0, 32, 1, mixOrder(1));
+export const bowlplacedTall2 = doodad(n('bowlplacedTall2'), sprites.food_empty, 0, 42, 1, mixOrder(1));
+
 
 export const salooninteractible = registerMix(n('salooninteractible'),
 	mixFlags(EntityFlags.Interactive),

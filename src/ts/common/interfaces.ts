@@ -1254,8 +1254,7 @@ export const enum TileType {
 export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable-water', `stable-dark`, `concrete-stable`,
-	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable',
+	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green', 'tiled2-yellow', 'seamlessroad', 'stable', 'stable-water', 'stable-dark', 'concrete-stable',
 ];
 
 export interface PlaceableTiles {
