@@ -97,7 +97,7 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 }
 
 function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | undefined) {
-	const newInventory = InventoriesHandler.emptyInventoryObject({ supporterLevel: 0} as IClient);
+	const newInventory = InventoriesHandler.emptyInventoryObject({ supporterData: { actualLevel: 0} } as IClient);
 	const unableToAddItems: InventoryItem[] = [];
 	const inventories = [a, b];
 

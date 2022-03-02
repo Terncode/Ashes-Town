@@ -243,6 +243,9 @@ export const sheets: (Sheet | Spacer)[] = [
 			{ ...bodyLayer, frontLeg: false },
 			frontLegLayer,
 			{ name: 'front', set: 'frontLegAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'front-2', set: 'frontLegAccessoriesFront', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'robolegs1', set: 'robolegs1', frontLeg: true, setup: pony => pony.coatFill = BLACK },
+			{ name: 'robolegs2', set: 'robolegs2', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
 	},
 	{
@@ -639,7 +642,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		],
 		setsWithEmpties: ['backFrontManes', 'backBehindManes'],
 		//hide unused back manes
-		empties: [3, 10, 13, 36, 37, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+		empties: [3, 10, 13, 36, 37, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
 		single: true,
 		wrap: 8,
 		layers: [
@@ -678,6 +681,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		wrap: 8,
 		paletteOffsetY: 35,
 		layers: [
+			{ name: 'behind', set: 'masksBehindBehind'},
 			{ ...bodyLayer, options: { no: NoDraw.Nose } },
 			{ name: 'front', set: 'masksBehind' },
 			muzzleLayer,

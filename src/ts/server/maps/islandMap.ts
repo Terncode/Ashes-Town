@@ -29,7 +29,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isAutumn = season === Season.Autumn;
 	//const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
-	//const isHalloween = holiday === Holiday.Halloween;
+	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
 	//const isEaster = holiday === Holiday.Easter;
@@ -39,18 +39,61 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return world.addEntity(entity, map);
 	}
 
+	const createEyes = (x: number, y: number) => {
+		const entity = add(entities.eyes(x, y));
+		let delay = 5;
+		let open = true;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				if (open) {
+					setEntityAnimation(entity, 0);
+					delay = 0.2;
+					open = false;
+				} else {
+					setEntityAnimation(entity, 1);
+					delay = random(5, 10, true);
+					open = true;
+				}
+			}
+		};
+	};
+	if (isHalloween) {
+		createEyes(42.469, 20.792);
+		createEyes(40.719, 19.5);
+		createEyes(41.219, 18);
+		createEyes(40.25, 21.125);
+		createEyes(26.406, 37.792);
+		createEyes(23.906, 37.917);
+		createEyes(24.469, 36.083);
+		createEyes(33.563, 48.292);
+		createEyes(35.844, 49.333);
+		createEyes(34.094, 50.458);
+		createEyes(7.906, 32.792);
+		createEyes(9.969, 33.417);
+		createEyes(9.375, 31.375);
+		createEyes(16.813, 18.542);
+		createEyes(14.781, 19.333);
+		createEyes(15.469, 17.417);
+		createEyes(16.5, 20.083);
+		add(entities.jacko90(40.531, 26.125));
+		add(entities.jacko75(17.219, 46.5));
+		add(entities.jacko78(29.906, 20));
+	}
 
 	if (isChristmas || isNewYears) {
 		add(entities.pinexmas(27.09375, 26.875));
 		add(entities.pinexmasstump(27.1875, 25.625));
-		add(entities.xmasLight(25.031, 25.500));
+		add(entities.xmasLight(25.031, 25.5));
 		add(entities.xmasLight(26.813, 22.458));
 		add(entities.xmasLight(26.344, 24.167));
 		add(entities.xmasLight(26.844, 19.667));
 		add(entities.xmasLight(25.719, 23.333));
 		add(entities.xmasLight(27.656, 23.917));
-		add(entities.xmasLight(27.500, 21.417));
-		add(entities.xmasLight(26.250, 21.083));
+		add(entities.xmasLight(27.5, 21.417));
+		add(entities.xmasLight(26.25, 21.083));
 		add(entities.xmasLight(27.219, 26.208));
 		add(entities.xmasLight(26.344, 25.667));
 		add(entities.xmasLight(25.844, 25.875));
@@ -69,20 +112,21 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isAutumn) {
-		add(entities.leaves5(18.41, 21.46));
-		add(entities.leaves2(21.59, 18.17));
-		add(entities.leaves2(23.56, 18));
-		add(entities.leaves1(22.00, 17.21));
-		add(entities.leaves1(22.47, 20.00));
-		add(entities.leaves2(33.69, 25.42));
-		add(entities.leaves1(33.47, 26.75));
-		add(entities.leaves1(35.66, 27.08));
-		add(entities.leaves3(30.31, 24.04));
-		add(entities.leaves1(31.56, 23.292));
-		add(entities.leaves1(26.03125, 23.5));
-		add(entities.leaves3(8.84, 17.04));
-		add(entities.leaves2(8.91, 15.25));
-		add(entities.leaves1(10.44, 16.46));
+		add(entities.leaves4(24.125, 16.833));
+		add(entities.leaves1(15.938, 16.333));
+		add(entities.leaves3(11.906, 16.125));
+		add(entities.leaves4(18, 34.583));
+		add(entities.leaves5(24.563, 33.958));
+		add(entities.leaves1(23.563, 34));
+		add(entities.leaves3(43.25, 31.833));
+		add(entities.leaves3(49.031, 25.667));
+		add(entities.leaves2(48.125, 25.917));
+		add(entities.leaves3(23.094, 45.375));
+		add(entities.leaves5(24.125, 50.458));
+		add(entities.leaves1(16.125, 47.625));
+		add(entities.leaves1(35.719, 46.708));
+		add(entities.leaves1(25.375, 33.833));
+		add(entities.leaves1(20.656, 24.625));
 	}
 
 	if (isWinter) {
@@ -239,11 +283,11 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(17.78125, 47.5));
 	add(entities.lanternOn(33.03125, 46.875));
 
-//pier
+	//pier
 	pierBridge(37.34375, 31.209, false, true, add);
 	add(entities.triggerBoat(38.875, 38.875)).interact = (_, client) => goToMap(world, client, '', 'harbor');
 	add(entities.lanternOn(40.09375, 38.75));
-//island
+	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));
 	tent2blue(30.9375, 46, add);
 
@@ -483,7 +527,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	addEntities(createRadroach([
 		point(19.97, 38.17),
-		point(22.13, 32.33),
+		point(21.31, 32.33),
 		point(28.63, 31.38),
 		point(32.44, 28.96),
 		point(34.59, 29.92),

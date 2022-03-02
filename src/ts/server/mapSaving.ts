@@ -28,7 +28,6 @@ export function clearMapEntities(world: World, map: ServerMap, filter: EntityFil
 	}
 	let i = 0;
 	while (entitiesToRemove.length) {
-		console.log('stuck', i, entitiesToRemove.length)
 		if (world.removeEntity(entitiesToRemove.shift()!, map)) {
 			i++;
 		}

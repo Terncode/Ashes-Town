@@ -16,8 +16,8 @@ export function isWall(type: Entity['type']) {
 
 function getWallGrid(map: WorldMap, isXAxis: boolean) {
 	const wallsEntitites = map.entities.filter(e => isWall(e.type))
-										.map(e => ({wall: isFullWall(e, isXAxis), entity: e}))
-										.filter(w => w.wall);
+		.map(e => ({wall: isFullWall(e, isXAxis), entity: e}))
+		.filter(w => w.wall);
 
 	return wallsEntitites.map(w => ({wall: w.wall, x: Math.floor(w.entity.x), y: Math.floor(w.entity.y)}));
 }

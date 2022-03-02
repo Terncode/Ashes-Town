@@ -127,6 +127,7 @@ export {
 	faAlignJustify,
 	faBoxOpen,
 	faGlasses,
+	faList,
 } from '../generated/fa-icons';
 
 import {

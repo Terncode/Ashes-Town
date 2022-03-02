@@ -16,7 +16,7 @@ import { utilitypole, utilitywire1, utilitywire2, utilitywire3,
 	utilitywireshadow2,	utilitywireshadow3, clover1, clover2, clover3,
 	clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,
 	spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
-	campfire, campfireOff, campfireOn
+	campfire, campfireOff, campfireOn, saloonLights
 } from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
 
@@ -313,6 +313,7 @@ const PLACE_FIRE_ENTITIES_IGNORE = [
 	cloverPatch5.type,
 	cloverPatch6.type,
 	cloverPatch7.type,
+	saloonLights.type,
 ];
 
 const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];

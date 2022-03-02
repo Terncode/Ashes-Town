@@ -160,15 +160,15 @@ export class World {
 					case Weather.RadStorm:
 						cloudController.setClouds(0);
 						break;
-						default:
-					cloudController.setClouds(5);
-					break;
-			}
-		});
-		Object.assign(map.state, { weather });
-		map.regions.forEach(region => {
-			region.clients.forEach(client => {
-				client.mapUpdate(map.state);
+					default:
+						cloudController.setClouds(5);
+						break;
+				}
+			});
+			Object.assign(map.state, { weather });
+			map.regions.forEach(region => {
+				region.clients.forEach(client => {
+					client.mapUpdate(map.state);
 				});
 			});
 		});
@@ -698,13 +698,15 @@ export class World {
 		return { totalUpdates, reusedUpdates };
 	}
 	private getClientAfkTimeout(client: IClient) {
-		switch (client.supporterLevel) {
-			case 1:
-				return AFK_TIMEOUT.Sup1;
-			case 2:
-				return AFK_TIMEOUT.Sup2;
-			case 3:
-				return AFK_TIMEOUT.Sup3;
+		if (client.supporterData) {
+			switch (client.supporterData.actualLevel) {
+				case 1:
+					return AFK_TIMEOUT.Sup1;
+				case 2:
+					return AFK_TIMEOUT.Sup2;
+				case 3:
+					return AFK_TIMEOUT.Sup3;
+			}
 		}
 		return AFK_TIMEOUT.default;
 	}
@@ -1163,25 +1165,25 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
-			}
+		}
 
-			if (map.usage === MapUsage.Party) {
-				const existingPartyMap = world.maps.find(m => m.instance === instance);
-				if (existingPartyMap) {
-					map.state.weather = existingPartyMap.state.weather;
-				} else {
-					map.state.weather = world.getMainMap().state.weather;
-				}
+		if (map.usage === MapUsage.Party) {
+			const existingPartyMap = world.maps.find(m => m.instance === instance);
+			if (existingPartyMap) {
+				map.state.weather = existingPartyMap.state.weather;
 			} else {
 				map.state.weather = world.getMainMap().state.weather;
 			}
-
-			// map = pool.create();
-			map.instance = instance;
-			map.lastUsed = Date.now();
-			map.controllers.forEach(c => c.initialize(world.now / 1000));
-			world.maps.push(map);
+		} else {
+			map.state.weather = world.getMainMap().state.weather;
 		}
+
+		// map = pool.create();
+		map.instance = instance;
+		map.lastUsed = Date.now();
+		map.controllers.forEach(c => c.initialize(world.now / 1000));
+		world.maps.push(map);
+	}
 
 
 	return map;
@@ -1200,7 +1202,7 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 				if (leader.account.savedMap && !foundOrCreatedMap.editableObjectLimits) {
 					foundOrCreatedMap.editingLocked = true;
 					loadMap(world, foundOrCreatedMap, JSON.parse(leader.account.savedMap),
-					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+						{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 					//console.log('should auto load the map2');
 				}
 				setMapLimits(foundOrCreatedMap, leader);
@@ -1212,7 +1214,7 @@ function findOrCreateMapForClient(world: World, id: string, client: IClient) {
 			if ((foundOrCreatedMap.id === 'house' || foundOrCreatedMap.id === 'house2') && foundOrCreatedMap.usage === MapUsage.Party) {
 				if (client.account.savedMap && !foundOrCreatedMap.editableObjectLimits) {
 					loadMap(world, foundOrCreatedMap, JSON.parse( client.account.savedMap),
-					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
+						{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 				}
 				setMapLimits(foundOrCreatedMap, client);
 			}

@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces';
+import { ChatType, isPartyChat, Entity, FakeEntity, SupporterData } from '../../../common/interfaces';
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
 import { Key } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
@@ -204,7 +204,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const isSup3 = /^\/(s3)$/i.test(this.message);
 			const isOoc = /^\/(c|ooc)$/i.test(this.message);
 
-			const supporter = this.game.model.supporter;
+			const supporter = this.game.model.supporter?.actualLevel || -1;
 			const isSayOrInvalid = isSay
 				|| (isParty && !isInParty(this.game))
 				|| (isSup && supporter === 0)
@@ -282,7 +282,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			case ChatType.Supporter2:
 			case ChatType.Supporter3:
 				shouldSlur = true;
-			break;
+				break;
 		}
 
 		if (shouldSlur && this.game.player && this.game.player.drunk && !message.startsWith('/') &&
@@ -335,12 +335,12 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 
 		if (message.toLowerCase().startsWith('/shrug')) {
-			var rawMessage = message.substring(6);
+			let rawMessage = message.substring(6);
 			return !!this.game.send(server => {
 				this.justSent = true;
 				this.lastTypeSent = 0;
 				return server.say(entityId, ((rawMessage !== '') ? rawMessage + ' ' : '') + `¯\\_(ツ)_/¯`,
-				chatType);
+					chatType);
 			});
 		} else {
 			return !!this.game.send(server => {
@@ -480,9 +480,9 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	}
 }
 
-function chatTypeClass(chatType: ChatType, supporter: number) {
-	if (chatType === ChatType.Supporter) {
-		switch (supporter) {
+function chatTypeClass(chatType: ChatType, supporter?: SupporterData) {
+	if (supporter && chatType === ChatType.Supporter) {
+		switch (supporter.actualLevel) {
 			case 1: return 'chat-sup chat-sup1';
 			case 2: return 'chat-sup chat-sup2';
 			case 3: return 'chat-sup chat-sup3';
@@ -494,6 +494,7 @@ function chatTypeClass(chatType: ChatType, supporter: number) {
 
 function isValidChatType(type: ChatType, game: PonyTownGame) {
 	const supporter = game.model.supporter;
+	const supLevel = supporter?.actualLevel || -1;
 
 	switch (type) {
 		case ChatType.Say:
@@ -505,13 +506,13 @@ function isValidChatType(type: ChatType, game: PonyTownGame) {
 		case ChatType.PartyThink:
 			return isInParty(game);
 		case ChatType.Supporter:
-			return supporter > 0;
+			return supLevel > 0;
 		case ChatType.Supporter1:
-			return supporter >= 1;
+			return supLevel >= 1;
 		case ChatType.Supporter2:
-			return supporter >= 2;
+			return supLevel >= 2;
 		case ChatType.Supporter3:
-			return supporter >= 3;
+			return supLevel >= 3;
 		case ChatType.Dismiss:
 		case ChatType.StartTyping:
 		case ChatType.StartTypingThink:
@@ -543,7 +544,7 @@ function chatTypeToTyping(type: ChatType, game: PonyTownGame): ChatType {
 		case ChatType.PartyThink:
 			return ChatType.StartTypingPartyThinking;
 		case ChatType.Supporter: {
-			switch (game.model.supporter) {
+			switch (game.model.supporter?.actualLevel) {
 				case 1:
 					return ChatType.StartTypingSupporter1;
 				case 2:
@@ -573,7 +574,7 @@ function getChatTypes(game: PonyTownGame) {
 		chatTypes.push(ChatType.Party);
 	}
 
-	if (supporter) {
+	if (supporter?.actualLevel) {
 		chatTypes.push(ChatType.Supporter);
 	}
 

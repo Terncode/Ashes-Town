@@ -79,6 +79,10 @@ export function createBasePony(): PonyInfo {
 		wings: spriteSet(0, true, 'ff0000'),
 		frontHooves: spriteSet(0, false, 'ffa500', ['ffff00', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
 		backHooves: spriteSet(0, true, 'ffa500'),
+		frontLegRight: spriteSet(0, true, 'ff0000'),
+		backLegRight: spriteSet(0, true, 'ff0000'),
+		matchFrontLegsPatterns: false,
+		matchBackLegsPatterns: false,
 
 		mane: spriteSet(0, false),
 		backMane: spriteSet(0),
@@ -124,6 +128,8 @@ export function createBasePony(): PonyInfo {
 			fills: ['365b7e', 'bfb34e', 'bfb34e', 'da70d6', 'dc143c', '7fffd4', 'ffff00'],
 		},
 		sleeveAccessory: spriteSet(0, true, '365b7e'),
+		sleeveAccessoryRight: spriteSet(0, true, '365b7e'),
+		unlockSleeves: false,
 		backLegSleeves: spriteSet(0, true, 'ee82ee'),
 		extraAccessory: {
 			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700', 'ffff00', '8a3d34']),
@@ -263,6 +269,8 @@ function syncLockedBasePonyInfo<T>(
 		info.coatOutline = fillToOutline(info.coatFill);
 	}
 
+		info.frontLegRight = frontToBackLegsSet(info.frontLegs);
+		info.backLegRight = frontToBackLegsSet(info.frontLegs);
 	if (info.lockEyes) {
 		info.eyeOpennessLeft = info.eyeOpennessRight;
 	}
@@ -287,6 +295,8 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.frontHooves, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(
 		info.backHooves, customOutlines, fillToOutline, getBaseFill(info.frontHooves), getBaseOutline(info.frontHooves));
+	syncLockedSpriteSet<T>(info.frontLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.backLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.bodyExtras, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 
 	syncLockedSpriteSet<T>(info.mane, customOutlines, fillToOutline);
@@ -322,8 +332,8 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.bottomBackLegArmorAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.bottomBackLegArmorAccessoryRight, customOutlines, fillToOutline);
 
-	if (info.chestAccessory && !info.sleeveAccessory && includes(SLEEVED_ACCESSORIES, info.chestAccessory.type)) {
-		info.sleeveAccessory = {
+	if (info.chestAccessory && !(info.sleeveAccessory || info.sleeveAccessoryRight) && includes(SLEEVED_ACCESSORIES, info.chestAccessory.type)) {
+		info.sleeveAccessory, info.sleeveAccessoryRight = {
 			type: 0,
 			pattern: 0,
 			fills: [],
@@ -357,6 +367,8 @@ function syncLockedBasePonyInfo<T>(
 
 	syncLockedSpriteSet<T>(
 		info.sleeveAccessory, customOutlines, fillToOutline, getBaseFill(info.chestAccessory), getBaseOutline(info.chestAccessory));
+	syncLockedSpriteSet<T>(
+		info.sleeveAccessoryRight, customOutlines, fillToOutline, getBaseFill(info.chestAccessory), getBaseOutline(info.chestAccessory));
 
 	syncLockedSpriteSet<T>(
 		info.backLegSleeves, customOutlines, fillToOutline, getBaseFill(info.backAccessory), getBaseOutline(info.backAccessory));
@@ -368,12 +380,12 @@ function syncLockedBasePonyInfo<T>(
 		getFillOf2(info.backMane, defaultColor),
 		getFillOf2(info.tail, defaultColor),
 	], [
-			info.coatOutline,
-			info.eyeColorRight,
-			getOutlineOf2(info.mane, defaultColor),
-			getOutlineOf2(info.backMane, defaultColor),
-			getOutlineOf2(info.tail, defaultColor),
-		]);
+		info.coatOutline,
+		info.eyeColorRight,
+		getOutlineOf2(info.mane, defaultColor),
+		getOutlineOf2(info.backMane, defaultColor),
+		getOutlineOf2(info.tail, defaultColor),
+	]);
 
 	return info;
 }
@@ -537,6 +549,12 @@ export function toPaletteGeneric<T>(
 	const defaultSet = { type: 0, pattern: 0, fills: [info.coatFill], outlines: [info.coatOutline] };
 	// const defaultSet = { type: 0, pattern: 1, fills: [info.coatFill, whiteColor], outlines: [info.coatOutline, blackColor] };
 
+	let backLegRight = info.backLegRight;
+	if (!backLegRight) {
+		backLegRight = defaultSet;
+	}
+	backLegRight = patchBackLegsSet(cloneDeep(backLegRight), info.coatFill, info.coatOutline, body);
+
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
@@ -548,6 +566,10 @@ export function toPaletteGeneric<T>(
 		backLegs: toSet(defaultSet, sprites.backLegs[1]),
 		frontHooves: toSet(info.frontHooves, frontHooves),
 		backHooves: toSet(info.backHooves, backHooves),
+		frontLegRight: toSet(info.matchFrontLegsPatterns ? info.frontLegRight : info.frontLegs || defaultSet, sprites.frontLegs[1]),
+		backLegRight: toSet(info.matchBackLegsPatterns ? backLegRight : backLegs || defaultSet, sprites.backLegs[1]),
+		matchBackLegsPatterns: info.matchBackLegsPatterns,
+		matchFrontLegsPatterns: info.matchFrontLegsPatterns,
 
 		mane: toSet(info.mane, mergedManes),
 		backMane: toSet(info.backMane, mergedBackManes),
@@ -604,6 +626,8 @@ export function toPaletteGeneric<T>(
 		waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories),
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),
 		sleeveAccessory: toSet(info.sleeveAccessory, frontLegSleeves),
+		sleeveAccessoryRight: toSet(info.unlockSleeves ? info.sleeveAccessoryRight : info.sleeveAccessory, frontLegSleeves),
+		unlockSleeves: info.unlockSleeves,
 		backLegSleeves: toSet(info.backLegSleeves, backLegSleeves),
 		extraAccessory: toSet(info.extraAccessory, mergedExtraAccessories),
 		bodyExtras: toSet(info.bodyExtras, mergedBodyExtras),

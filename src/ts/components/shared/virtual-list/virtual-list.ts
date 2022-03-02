@@ -36,7 +36,7 @@ export class VirtualFor<T> implements DoCheck, OnDestroy, AfterViewInit {
 		this.forOfDirty = true;
 	}
 	private forOf!: T[];
-	private forOfDirty: boolean = true;
+	private forOfDirty = true;
 	private differ: IterableDiffer<T> | null = null;
 	private first = 0;
 	private last = 0;

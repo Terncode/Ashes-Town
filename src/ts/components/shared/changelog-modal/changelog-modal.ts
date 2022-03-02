@@ -1,7 +1,8 @@
 import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
-import { CHANGELOG } from '../../../generated/changelog';
+import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { getUrl } from '../../../client/rev';
 import { PonyTownGame } from '../../../client/game';
+import { definedLocalization } from '../../../client/gameUtils';
 
 interface ChangeLog {
 	version: string;
@@ -15,15 +16,20 @@ interface ChangeLog {
 export class ChangelogModal implements OnInit, OnDestroy {
 	@Output() notify = new EventEmitter();
 	@Output() close = new EventEmitter();
-	version = CHANGELOG[0].version;
+	version = CHANGELOG.default[0].version;
 	changelogs: ChangeLog[] = [];
 	@ViewChild('image', { static: true }) image!: ElementRef<HTMLDivElement>;
 	constructor(private game: PonyTownGame) {}
 	ngOnInit() {
 		const v = this.version.split('.');
 		const versionSeek = `${v[0]}.${v[1]}`;
-		this.changelogs = CHANGELOG.filter(c => c.version.includes(versionSeek)) as ChangeLog[];
-
+		const keys = definedLocalization.getLangKeys();
+		for (const key of keys) {
+			if (CHANGELOG[key]) {
+				this.changelogs = CHANGELOG[key].filter(c => c.version.includes(versionSeek)) as ChangeLog[];
+				break;
+			}
+		}
 		try {
 			const gif = getUrl('images/update.gif');
 			const png = getUrl('images/update.png');
@@ -31,7 +37,6 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		} catch (_) { // Will throw error in production if image is missing
 			this.image.nativeElement.style.display = 'inline';
 		}
-
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
@@ -40,8 +45,8 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		this.notify.emit();
 	}
 	continue() {
-		if (this.game.settings.account.changelogVersion !== CHANGELOG[0].version) {
-			this.game.settings.account.changelogVersion = CHANGELOG[0].version;
+		if (this.game.settings.account.changelogVersion !== CHANGELOG.default[0].version) {
+			this.game.settings.account.changelogVersion = CHANGELOG.default[0].version;
 			this.game.settings.saveAccountSettings(this.game.settings.account);
 		}
 		this.close.emit();

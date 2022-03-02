@@ -41,7 +41,7 @@ export function addItemToInventory(inventoryItem: InventoryItem, inventory: Inve
 
 	// find existing item that its quantity is below max allowed quantity
 	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
-																							.find(i => i && i.quantity < maxQuantity && !i.damage);
+		.find(i => i && i.quantity < maxQuantity && !i.damage);
 
 	// If existing item it increment the number;
 	if (existingItem) {
@@ -118,7 +118,7 @@ export function correctedClientInventory(client: IClient) {
 			}
 		}
 		client.inventory.save(inventory);
-		const len = getInventorySlotsCount(client.supporterLevel);
+		const len = getInventorySlotsCount(client.supporterData);
 		if (len > inventory.items.length) {
 			const pushCount = len - inventory.items.length;
 			for (let i = 0; i < pushCount; i++) {
@@ -254,11 +254,10 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	item.quantity -= amount;
 
 	removeNegativeItem(inventoryItems, item);
-	const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
+	removeExtraSlots(inventoryItems, client.inventory.size());
 	client.inventory.save(inventoryItems);
-	if (corrected) {
-		client.inventory.sync();
-	}
+	client.inventory.sync();
+
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
 	return true;
 }
@@ -303,11 +302,9 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	if (result) {
 		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
 		removeNegativeItem(inventoryItems, invItem);
-		const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
+		removeExtraSlots(inventoryItems, client.inventory.size());
 		client.inventory.save(inventoryItems);
-		if (corrected) {
-			client.inventory.sync();
-		}
+		client.inventory.sync();
 		return true;
 	}
 	return false;
@@ -395,8 +392,8 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 						}
 						itemsAdded[itemID]++;
 						if (items[i]!.quantity <= 0) {
-								items[i] = undefined;
-								break;
+							items[i] = undefined;
+							break;
 						}
 					} else {
 						breakOutsideLoop = true;
@@ -439,7 +436,9 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 type Counter = {id: string, quantity: number };
 // should prevent item duplications or loss items
 
-// TODO: check inventory properties in case a client would send some unknown properties
+/**
+ * @deprecated inventory validator should not be used like this!
+*/
 export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: InventoryObject) {
 	const inventoryObjectOld = client.inventory.get();
 	const counterOldItems: Counter[] = [];

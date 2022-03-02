@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, IntractableInterface
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -76,14 +76,14 @@ export class ClientActions implements SocketClient {
 		this.game.map = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
-		this.game.lightData = createLightData(this.game.season);
+		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather(true);
 		this.game.mapEditing.setupMap();
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
 		this.game.map.state = state;
-		this.game.lightData = createLightData(this.game.season);
+		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
 	}
@@ -295,8 +295,12 @@ export class ClientActions implements SocketClient {
 		handleEntityInfo(this.game, id, name, crc, nameBad);
 	}
 	@Method({ binary: [Bin.Obj] })
-	openTradeInterface(trade: TradeData | undefined) {
-		this.game.onTradeInterface.next(trade);
+	interactableInterface(intractable: IntractableInterface | undefined ) { // undefined or null is for closing all the interactable menus
+		if (!intractable) {
+			this.game.onInterface.next(undefined);
+			return;
+		}
+		this.game.onInterface.next(intractable);
 		this.game.releaseKeys();
 	}
 	@Method({ binary: [Bin.Obj] })

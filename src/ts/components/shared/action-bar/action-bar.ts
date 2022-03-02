@@ -84,13 +84,13 @@ export class ActionBar {
 	// Colored red if in a high enough position
 	actionOutside = false;
 	dragMoved(event: CdkDragMove<string[]>) {
-			if (event.distance.y <= -50) { // It was over 50px up?
+		if (event.distance.y <= -50) { // It was over 50px up?
 				document.querySelector('action-button.cdk-drag-preview .cover')!.classList.add('handleExclusion'); // Add red style (to show that it will be deleted)
 				this.actionOutside = true; // Save result outside
-			} else {
+		} else {
 				document.querySelector('action-button.cdk-drag-preview .cover')!.classList.remove('handleExclusion'); // remove red style
 				this.actionOutside = false; // Save result outside
-			}
+		}
 	}
 
 	// Exclude if dropped outside

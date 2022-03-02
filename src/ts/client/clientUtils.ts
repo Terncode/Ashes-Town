@@ -3,8 +3,7 @@ import {
 	AccountData, AccountDataFlags
 } from '../common/interfaces';
 import {
-	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, SUPPORTER_REWARDS,
-	PAST_SUPPORTER_REWARDS
+	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
 } from '../common/constants';
 import { matcher, isSurrogate, fromSurrogate, isLowSurrogate } from '../common/stringUtils';
 import { oauthProviders } from './data';
@@ -13,6 +12,7 @@ import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
+import { lPastSupporterRewards, lSupporterRewards } from './localizationStrings/langSupporter';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -50,7 +50,7 @@ export function isValid(c: number): boolean {
 		|| (c >= 0x1f900 && c <= 0x1f9ff) // Supplemental Symbols and Pictographs
 		|| c === 0x1fa9b // screwdriver emoji
 		|| otherValid.has(c) // other symbols
-		;
+	;
 }
 
 export function isValid2(c: number): boolean {
@@ -83,7 +83,7 @@ export function isValid2(c: number): boolean {
 		|| (c >= 0x1f0a0 && c <= 0x1f0ae) || (c >= 0x1f0b1 && c <= 0x1f0bf) || (c >= 0x1f0c1 && c <= 0x1f0cf)
 		|| (c >= 0x1f0d1 && c <= 0x1f0df) || (c >= 0x1f0e0 && c <= 0x1f0f5) // Playing Cards
 		|| (c >= 0x1f1e6 && c <= 0x1f1ff) // Enclosed Alphanumeric Supplement (regional indicators)
-		;
+	;
 }
 
 function isInvalid(c: number): boolean {
@@ -91,7 +91,7 @@ function isInvalid(c: number): boolean {
 		|| c === 0x00ad // soft hyphen
 		|| c === 0xE43 // ใ
 		|| c === 0xE36 // "ึ
-		;
+	;
 }
 
 function isValidForName(c: number): boolean {
@@ -356,7 +356,7 @@ function checkIncognitoMode(wnd: Window) {
 	};
 
 	const detectSafari = (): boolean => {
-		const isSafari = wnd.navigator.userAgent.match(/Version\/([0-9\._]+).*Safari/);
+		const isSafari = wnd.navigator.userAgent.match(/Version\/([0-9\\._]+).*Safari/);
 		if (isSafari) {
 			const testLocalStorage = () => {
 				try {
@@ -529,7 +529,7 @@ export function hasFeatureFlag(flag: keyof ServerFeatureFlags) {
 
 export function hardReload() {
 	unregisterServiceWorker()
-		.then(() => location.reload(true));
+		.then(() => location.reload());
 }
 
 const LOGGING = false;
@@ -549,12 +549,12 @@ export function log(message: string) {
 }
 
 export function isSupporterOrPastSupporter(account: AccountData | undefined) {
-	return !!account && (!!account.supporter || hasFlag(account.flags, AccountDataFlags.PastSupporter));
+	return !!account && (account.supporter !== undefined || hasFlag(account.flags, AccountDataFlags.PastSupporter));
 }
 
 export function supporterTitle(account: AccountData | undefined) {
-	if (account && account.supporter) {
-		return `Supporter Tier ${account.supporter}`;
+	if (account && account.supporter !== undefined) {
+		return `Supporter Tier ${account.supporter.actualLevel}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'Past supporter';
 	} else {
@@ -563,8 +563,8 @@ export function supporterTitle(account: AccountData | undefined) {
 }
 
 export function supporterClass(account: AccountData | undefined) {
-	if (account && account.supporter) {
-		return `supporter-${account.supporter}`;
+	if (account && account.supporter !== undefined) {
+		return `supporter-${account.supporter.actualLevel}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'supporter-past';
 	} else {
@@ -574,11 +574,11 @@ export function supporterClass(account: AccountData | undefined) {
 
 export function supporterRewards(account: AccountData | undefined) {
 	if (account && account.supporter) {
-		return SUPPORTER_REWARDS[account.supporter];
+		return lSupporterRewards[account.supporter.actualLevel];
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
-		return PAST_SUPPORTER_REWARDS;
+		return lPastSupporterRewards;
 	} else {
-		return SUPPORTER_REWARDS[0];
+		return lSupporterRewards[0];
 	}
 }
 

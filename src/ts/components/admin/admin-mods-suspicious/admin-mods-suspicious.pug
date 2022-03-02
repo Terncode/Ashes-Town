@@ -1,3 +1,7 @@
+ng-template(#eventClearModal)
+	.box
+		event-clear-modal((close)="hideModal()" (keydown)="$event.stopPropagation()")
+
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
@@ -26,12 +30,9 @@ ng-template(#duplicatesPopover)
 			fa-icon.mr-1([icon]="syncIcon" size="lg")
 			| clear
 		ng-template([ngIf]="model.isSuperAdmin")
-			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 60 * 60 * 24)" title="Delete all older than 1 day")
+			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
 				fa-icon.mr-1([icon]="clockIcon" size="lg")
-				| 1day
-			button.btn.btn-sm.btn-default.ml-1((click)="removeEvents(1000 * 3)" title="Delete all events")
-				fa-icon.mr-1([icon]="trashIcon" size="lg")
-				| all
+				| Delete events
 		button.btn.btn-sm.btn-default.ml-1((click)="showChat()" title="Show chatlog")
 			fa-icon.mr-1([icon]="commentsIcon" size="lg")
 

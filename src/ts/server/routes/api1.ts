@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { isArray, noop } from 'lodash';
 import { findAllCharacters, findAllVisibleAuths, IAccount, Account } from '../db';
-import { offline, hash, handleJSON } from '../requestUtils';
+import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
 import { createGetAccountData } from '../api/account';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { includes } from '../../common/utils';
@@ -9,6 +9,8 @@ import { AccountData } from '../../common/interfaces';
 import { parseLanguage } from '../playerUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { createReporter } from '../reporter';
+import * as fs from 'fs';
+import { pathTo } from '../paths';
 
 const source = DefinedLocalization.define({
 	default: [
@@ -103,8 +105,8 @@ export default function (server: ServerConfig, settings: Settings) {
 				// Every browser app should contain mozilla in their user agent if it doesn't it probably isn't browser
 				const headers = Object.entries(req.headers);
 				const headersString = headers
-										.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
-										.join('\n');
+					.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
+					.join('\n');
 				if (userAgent) {
 					alreadyReportedStrings.add(userAgent);
 					reporter.warn('Suspicious app', `Suspicious user-agent: ${userAgent}\nHeaders dump:\n${headersString}`, false);
@@ -124,8 +126,8 @@ export default function (server: ServerConfig, settings: Settings) {
 				if ((accountData as { limit: boolean }).limit !== undefined) {
 					handleJSON(server, req, res, accountData);
 				} else {
-				const data = accountData as AccountData;
-				const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
+					const data = accountData as AccountData;
+					const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
 					const definedLocalization = new DefinedLocalization({ language, country: 'US' });
 					data.warningAlert = definedLocalization.get(source);
 				}
@@ -135,6 +137,69 @@ export default function (server: ServerConfig, settings: Settings) {
 			handleJSON(server, req, res, handleAccountRequest(account, userAgent, browserId));
 		}
 	});
+	const changelog = createChangelogs();
+	app.post('/changelog', offline(settings), limit(60, 5 * 60), async (req, res, next) => {
+		const lang = req.query.lang || 'default';
+		const fallback = !!req.query.fallback;
+		try {
+			if (lang.length > 50) throw new Error('Lang to long to query');
+
+			const changelogData = await changelog(lang, fallback);
+			handleJSON(server, req, res, changelogData);
+		} catch (error) {
+			return notFound(req, res, next);
+		}
+	});
 
 	return app;
+}
+
+function createChangelogs() {
+	const changelogsDir = pathTo('src', 'ts', 'generated', 'changelog');
+	const map = new Map<string, string>();
+	const availableChangelogs = fs.readdirSync(changelogsDir);
+
+	for (const file of availableChangelogs) {
+		if (file.endsWith('.json')) {
+			const lastDotJson = file.lastIndexOf('.json');
+			const lang = file.slice(0, lastDotJson);
+			map.set(lang.toLowerCase(), pathTo('src', 'ts', 'generated', 'changelog', file));
+		}
+	}
+
+	return async (lang: string, fallbackToDefault: boolean) => {
+		return new Promise((resolve, reject) => {
+			lang = lang.toLowerCase();
+			let key: string | undefined;
+			if (lang === 'en' || lang === 'en-us') {
+				key = 'default';
+			} else {
+				const possible = [lang, lang.split('-')[0]];
+				for (const l of possible) {
+					if (map.has(l)) {
+						key = l;
+						break;
+					}
+				}
+			}
+			if (!key && fallbackToDefault) {
+				key = 'default';
+			}
+			if (!key || !map.has(key)) {
+				return reject(new Error('Changelog does not exist!'));
+			}
+			fs.readFile(map.get(key)!, {encoding: 'utf8'}, (err, data) => {
+				if (err) {
+					reject(err);
+				} else {
+					try {
+						const jsoninifed = JSON.parse(data);
+						resolve(jsoninifed);
+					} catch (error) {
+						reject(error);
+					}
+				}
+			});
+		});
+	};
 }

@@ -52,7 +52,7 @@ export const lBrightDarkness = definedLocalization.define({
 	ru: ` светлая тьма`
 });
 export const lTranspObstacle = definedLocalization.define({
-	default: `seeing through obstacles`,
+	default: ` seeing through obstacles`,
 	ru: ` просмотр сквозь преграды`
 });
 
@@ -71,7 +71,7 @@ export const lShovel = definedLocalization.define({
 });
 export const lHammer = definedLocalization.define({
 	default: `Hammer: place object\nUse [mouse wheel] to switch objects\nUse [spacebar] to switch type\nHold [shift] to clone objects\nHold [ctrl] to move objects`,
-	ru: `Молоток: расположение предметов\nИспользуйте [колесо мыши] чтобы сменить предмет\nИспользуйте [пробел] чтобы изменить вид предмета\nУдерживайте [ctrl] чтобы двигать предметы`
+	ru: `Молоток: установка предметов\nИспользуйте [колесо мыши] чтобы сменить предмет\nИспользуйте [пробел] чтобы изменить вид предмета\nУдерживайте [ctrl] чтобы двигать предметы`
 });
 export const lScrewdriver = definedLocalization.define({
 	default: `Screwdriver: change object type\nHold [shift] to switch to previous type`,

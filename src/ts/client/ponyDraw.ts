@@ -232,11 +232,11 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(23, 0, [0x91622fff, 0xc02455ff, 0x429a51ff, 0xb9c0d8ff, 0x9e9e9eff, 0x303030ff]), //grenade
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
-	];
 
-	if (DEVELOPMENT && toys.length > (40 + 1)) {
-		console.error('too many toys', toys.length);
-	}
+		set(26, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
+		set(27, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
+		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
+	];
 }
 
 let guns: (PaletteSpriteSet | undefined)[] = [];
@@ -328,6 +328,12 @@ function getWakeColor(swimType: SwimType) {
 const drawEarAccessoriesBehindManes = [3, 4, 5, 10, 11, 12, 13, 18, 20, 21, 22, 25, 35, 36, 39, 43, 45, 46, 47, 49];
 const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58, 62];
+const maneTypeCase0 = [4, 14, 24];
+const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
+const maneTypeCase3 = [0, 16, 33, 34];
+const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
+const maneTypeCase5 = [22, 25];
+
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
 	const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
@@ -434,7 +440,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		if (noMane) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
-//edit
+		//edit
 		if (noEars) {
 			drawSet(batch, sprites.headAccessoriesBehind, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 		}
@@ -498,15 +504,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
 		drawLeg(batch, backBehindX, backBehindY, frame.backFarLeg, sprites.backLegs,
-			sprites.backLegHooves, sprites.backLegAccessories, info.backLegs,
-			flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
-			undefined, false, 0, 0);
+		sprites.backLegHooves, sprites.backLegAccessories,
+		flipped ? info.backLegs : info.backLegRight,
+		flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
+		undefined, false, 0, 0);
 	}
 
 	// far leg front
 	if (draw(options, NoDraw.FrontFarLeg)) {
 		drawLeg(batch, frontBehindX, frontBehindY, frame.frontFarLeg, sprites.frontLegs,
-			frontHooves, sprites.frontLegAccessories, info.frontLegs,
+			frontHooves, sprites.frontLegAccessories,
+			flipped ? info.frontLegs : info.frontLegRight,
 			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, info.frontHooves, frontHoovesInFront, FAR_COLOR,
 			undefined, false, 0, 0);
 	}
@@ -518,12 +526,13 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// far leg front sleeve
 	if (draw(options, NoDraw.FarSleeves) && hasSleeves) {
-		drawSet(batch, at(sprites.frontLegSleeves, frame.frontFarLeg), info.sleeveAccessory, frontBehindX, frontBehindY, FAR_COLOR);
+		drawSet(batch, at(sprites.frontLegSleeves, frame.frontFarLeg),
+		flipped ? info.sleeveAccessory : info.sleeveAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg accessory in front
 	if (draw(options, NoDraw.FrontFarLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessories, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
+		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg armor extra top
@@ -590,7 +599,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs, sprites.backLegHooves, sprites.backLegAccessories,
-			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
 	if (!hasChestAndBack || !chestAccCoat) {
@@ -638,18 +647,37 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.FrontLeg)) {
 		drawLeg(
 			batch, frontX, frontY, frame.frontLeg, sprites.frontLegs, hooves, sprites.frontLegAccessories,
-			info.frontLegs, flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
+			flipped ? info.frontLegRight : info.frontLegs,
+			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
 			undefined, false, 0, 0);
+	}
+
+	//robolegs clipping fix
+	const sleeveType = info.sleeveAccessory ? info.sleeveAccessory.type : -1;
+	const sleeverobocompatible1 = sleeveType === 2 || sleeveType === -1;
+	const sleeverobocompatible2 = sleeveType === 3 || sleeveType === -1;
+	const frontLegAccessoryType = info.frontLegAccessory ? info.frontLegAccessory.type : -1;
+	const roboleg = frontLegAccessoryType === 4;
+	if(roboleg && sleeverobocompatible1) {
+		if (draw(options, NoDraw.FrontLeg)) {
+			drawSet(batch, at(sprites.robolegs1, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		}
+	}
+	if(roboleg && (sleeverobocompatible2)) {
+		if (draw(options, NoDraw.FrontLeg)) {
+			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		}
 	}
 
 	// close legs front sleeves
 	if (draw(options, NoDraw.CloseSleeves) && hasSleeves) {
-		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), info.sleeveAccessory, frontX, frontY, WHITE);
+		drawSet(batch, at(sprites.frontLegSleeves, frame.frontLeg), flipped ? info.sleeveAccessoryRight : info.sleeveAccessory, frontX, frontY, WHITE);
 	}
 
 	// leg accessory in front
 	if (draw(options, NoDraw.FrontLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
-		drawSet(batch, at(sprites.frontLegAccessories, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
+		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 	}
 
 	// close legs front extra
@@ -677,7 +705,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
-			info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegRight : info.backLegs,
+			flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
@@ -699,13 +728,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	// close legs back armor mask
-	if (draw(options, NoDraw.CloseSleeves) && includes(backLegFramesMasked, frame.backLeg)) {
-		drawSet(batch, at(sprites.bottomBackLegArmorAccessoriesMask, frame.backLeg), info.bottomBackLegArmorAccessory, backX, backY, WHITE);
+	if (draw(options, NoDraw.BackLeg) && includes(backLegFramesMasked, frame.backLeg)) {
+		drawSet(batch, at(sprites.bottomBackLegArmorAccessoriesMask, frame.backLeg), flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
 	// neck accessory
 	const hasFrontNeckAccessory = frontNeckAccessory(info.neckAccessory);
 
+
+	if (draw(options, NoDraw.Front)) {
+		drawSet(batch, sprites.masksBehindBehind, info.masks, x, y, WHITE);
+	}
 	if (!hasFrontNeckAccessory) {
 		const neckOffset = at(offsets.neckAccessoryOffsets, body)!;
 		drawSet(batch, neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
@@ -772,122 +805,173 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 47:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 23:
 			case 24:
 			case 62:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 21:
 			case 22:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 25:
 				extraX = 0;
 				extraY = 2;
-			break;
+				break;
 			case 41:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 			case 26:
 			case 27:
 				extraX = 0;
 				extraY = 8;
-			break;
+				break;
 			case 28:
 			case 29:
 				extraX = 0;
 				extraY = 8;
 				inFront = false;
-			break;
+				break;
 			case 30:
 			case 32:
 				extraX = -1;
 				extraY = 5;
-			break;
+				break;
 			case 31:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 33:
 				extraX = -1;
 				extraY = 6;
-			break;
+				break;
 			case 34:
 			case 42:
 			case 43:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 35:
-		//	case 61:
+				//	case 61:
 				extraX = 0;
 				extraY = 5;
 				inFront = false;
-			break;
+				break;
 			case 36:
 			case 37:
 			case 38:
 			case 39:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 40:
 				extraX = 0;
 				extraY = 8;
-			break;
+				break;
 			case 44:
 				extraX = -2;
 				extraY = 4;
-			break;
+				break;
 			case 45:
 				extraX = -1;
 				extraY = 3;
-			break;
+				break;
 			case 46:
 				extraX = -1;
 				extraY = 5;
-			break;
+				break;
 			case 48:
 			case 49:
 			case 50:
 				extraY = 4;
 				extraX = 0;
-			break;
+				break;
 			case 51:
 			case 52:
 				extraX = 0;
 				extraY = 4;
-			break;
+				break;
 			case 53:
 			case 54:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 58:
 				extraX = 0;
 				extraY = 5;
-			break;
+				break;
 			case 55:
 			case 56:
 				extraX = -1;
 				extraY = 7;
-			break;
+				break;
 			case 57:
 				extraX = 0;
 				extraY = 6;
-			break;
+				break;
 			case 59:
 			case 60:
 			case 61:
 				extraX = 0;
 				extraY = 3;
-			break;
+				break;
 		}
 	}
+	const behindToyTypes = [41, 42, 43];
+	const pumpkinToyTypes = [41, 42];
+	//0
+	if (includes(maneTypeCase0, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 0;
+	}
+	//1
+	if (includes(maneTypeCase1, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 1;
+	}
+	//5
+	if (includes(maneTypeCase3, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 5;
+	}
+	//special
+	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 3;
+		extraY = 0;
+	}
+	if (info.mane?.type === 12 && includes([41, 42], options.toy) && !hasNoEarHatAccessory) { //pumpkin and jacko
+		extraX = 4;
+		extraY = 1;
+	}
+	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 3;
+		extraY = -1;
+	}
+	if (info.mane?.type === 49 && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -3;
+		extraY = 3;
+	}
+
+	if (info.mane?.type === 24 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 0;
+		extraY = 1;
+	}
+	if (includes(maneTypeCase4, info.mane?.type) && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraY = 1;
+	}
+	if (includes(maneTypeCase5, info.mane?.type) && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
+		extraY = 0;
+	}
+	if (info.mane?.type === 22 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 2;
+		extraY = 0;
+	}
+	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraY = 1;
+	}
+
+	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
 	if (toy !== undefined) {
 		drawSet(batch, sprites.extraAccessoriesBehind, toy, extraX, extraY, WHITE);
@@ -904,7 +988,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		shouldDrawMouthAfterGun = false;
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options, headFlip, maneOffsetY, !hasGun || !shouldDrawMouthAfterGun);
+	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options,
+		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	const headAccessory = info.headAccessory;
@@ -927,8 +1012,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	}
 
-
-	if (toy !== undefined) {
+	if (toy !== undefined && !shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
 		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
 	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
 		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
@@ -976,7 +1060,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 export function drawHead(
 	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
-	options: Options, flip: boolean, maneOffsetY: number, shouldDrawMouth = true
+	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
@@ -1052,20 +1136,16 @@ export function drawHead(
 	const masks = info.masks;
 	const maskType = info.masks ? info.masks.type : -1;
 	const maskType2 = info.masks ? info.masks.type : 0;
+	const maskEarAboveMane = [6, 7];
 	let showFaceAcc2 = false;
 
 	if (faceAccessory !== undefined) {
 		faceAccessoryType = flip ? flipFaceAccessoryType(faceAccessory.type) : faceAccessory.type;
 		faceAccessoryPattern = flip ? flipFaceAccessoryPattern(faceAccessoryType, faceAccessory.pattern) : faceAccessory.pattern;
-		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType)))) {
+		if (draw(options, NoDraw.FaceAccessory1) && (!faceAccAboveMask || (faceAccAboveMask && !maskType2) || (faceAccAboveMask && includes(masksThatDoNotCoverMouth, maskType))) && !showFaceAcc2) {
 			drawTypePattern(
 				batch, sprites.faceAccessories, faceAccessoryType, faceAccessoryPattern,
 				faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-			// if (info.faceAccessoryExtraPalette) {
-			// 	drawTypePattern(
-			// 		batch, sprites.faceAccessoriesExtra, faceAccessoryType, faceAccessoryPattern,
-			// 		info.faceAccessoryExtraPalette, x, y, WHITE);
-			// }
 		} else {
 			showFaceAcc2 = true;
 		}
@@ -1109,20 +1189,26 @@ export function drawHead(
 		drawSet(batch, sprites.horns, info.horn, x, y, WHITE);
 	}
 
+
+	const toy = att(toys, options.toy);
+	if (toy !== undefined && shouldDrawToyBehind(options.toy, info.headAccessory?.type)) {
+		drawSet(batch, sprites.extraAccessories, toy, extraX, extraY, WHITE);
+	} else if (options.extra && draw(options, NoDraw.Front) && inFront) {
+		drawSet(batch, sprites.extraAccessories, info.extraAccessory, extraX, extraY, WHITE);
+	}
+
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.CloseEar) && !options.noEars && !hasNoEarHatAccessory && !hasNoEarMaskAccessory) {
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
+	}
+
+	if (masks !== undefined && includes(maskEarAboveMane, maskType)) {
+		drawSet(batch, sprites.masks, info.masks, x, y, WHITE);
 	}
 
 	if (faceAccessory !== undefined && draw(options, NoDraw.FaceAccessory2)) {
 		drawTypePattern(
 			batch, sprites.faceAccessories2, faceAccessoryType, faceAccessoryPattern,
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
-
-		// if (info.faceAccessoryExtraPalette) {
-		// 	drawTypePattern(
-		// 		batch, sprites.faceAccessories2Extra, faceAccessoryType, faceAccessoryPattern,
-		// 		info.faceAccessoryExtraPalette, x, y, WHITE);
-		// }
 	}
 
 	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
@@ -1144,7 +1230,7 @@ export function drawHead(
 
 function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity | undefined,
 	expression: Expression | undefined, headFrame: HeadAnimationFrame, animationProperties: HeadAnimationProperties, x: number, y: number) {
-		if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
+	if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
 		const muzzle = getMouthFrame(!(!holding || (holding && holding.type === nightvisionAdmin.type)), expression, headFrame.mouth, info.muzzle, animationProperties);
 		const noses = at(sprites.noses, muzzle);
 		const nose = att(noses, info.nose && info.nose.type)![0];
@@ -1158,6 +1244,18 @@ function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity |
 			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
 		}
 	}
+}
+
+const behindToyTypes = [41, 42, 43];
+const headAccessoriesCoveringEars = [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 53, 54, 55, 56, 57, 57, 59, 60, 61, 62];
+function shouldDrawToyBehind(toy: number, headAccessoriesType?: number) {
+	if (includes(behindToyTypes, toy)) {
+		if (headAccessoriesType && includes(headAccessoriesCoveringEars, headAccessoriesType)) {
+			return false;
+		}
+		return true;
+	}
+	return false;
 }
 
 function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: number) {
@@ -1227,8 +1325,9 @@ function getMouthFrame(holding: boolean, expression: Expression | undefined, hea
 	if (holding) {
 		if (expression) {
 			return getClosedMouth(expression.muzzle);
-		}
-		return Muzzle.Neutral;
+		  } else if(currentMuzzle) {
+			return getClosedMouth(currentMuzzle);
+		  }
 	}
 
 	let applyMuzzle = currentMuzzle;
@@ -1331,15 +1430,15 @@ export function drawToy(batch: PaletteSpriteBatch, toyIndex: number, bufferSize:
 						case 36:
 						case 37:
 							offset.x = 7;
-						break;
+							break;
 						case 38:
 							offset.x = 7;
 							offset.y = 1;
-						break;
-							case 39:
+							break;
+						case 39:
 							offset.x = 2;
 							offset.y = 5;
-						break;
+							break;
 
 					}
 

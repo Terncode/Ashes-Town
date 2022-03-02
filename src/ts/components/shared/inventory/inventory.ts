@@ -315,33 +315,33 @@ export class Inventory implements OnInit, OnDestroy {
 		if (this.drag) {
 			const item = this.items[index];
 			if (y) {
-			const drop = this.canDrop && this.shouldDrop(this.drag.initialY, y);
+				const drop = this.canDrop && this.shouldDrop(this.drag.initialY, y);
 				if (drop) {
-						if (this.dropping)
-							return;
-						const droppingAmount = this.drag.item.quantity;
-						this.dropping = true;
-						const result = await this.dropAction(!this.isInTrash, this.drag.index, oneDrop ? 1 : droppingAmount);
-						this.dropping = false;
+					if (this.dropping)
+						return;
+					const droppingAmount = this.drag.item.quantity;
+					this.dropping = true;
+					const result = await this.dropAction(!this.isInTrash, this.drag.index, oneDrop ? 1 : droppingAmount);
+					this.dropping = false;
 
-						if (!result || !this.drag)
-							return;
-						if (oneDrop) {
-							this.drag.item.quantity -= 1;
-							if (this.drag.item.quantity <= 0) {
-								this.items[this.drag.index] = null;
-								this.generateInventoryRows();
-								this.removeDrag();
-							}
-						} else {
-							if (this.items[this.drag.index] && this.items[this.drag.index]!.quantity <= 0) {
-								this.items[this.drag.index] = null;
-								this.generateInventoryRows();
-							}
-
+					if (!result || !this.drag)
+						return;
+					if (oneDrop) {
+						this.drag.item.quantity -= 1;
+						if (this.drag.item.quantity <= 0) {
+							this.items[this.drag.index] = null;
+							this.generateInventoryRows();
 							this.removeDrag();
 						}
-						return;
+					} else {
+						if (this.items[this.drag.index] && this.items[this.drag.index]!.quantity <= 0) {
+							this.items[this.drag.index] = null;
+							this.generateInventoryRows();
+						}
+
+						this.removeDrag();
+					}
+					return;
 				} else {
 					if (index === -1)
 						return;
@@ -369,8 +369,8 @@ export class Inventory implements OnInit, OnDestroy {
 				}*/
 				this.removeDrag();
 			} else if (item.id === this.drag.item.id) {
-					const maxQuantity = getMaxQuantity(item);
-					const available = maxQuantity - item.quantity;
+				const maxQuantity = getMaxQuantity(item);
+				const available = maxQuantity - item.quantity;
 				if (this.drag.item.quantity < available) {
 					item.quantity += this.drag.item.quantity;
 					if (this.items[this.drag.index] && this.items[this.drag.index]!.quantity <= 0) {
@@ -460,7 +460,7 @@ export class Inventory implements OnInit, OnDestroy {
 					index: dropIndex,
 				};
 			}
-		if (index === dropIndex) {
+			if (index === dropIndex) {
 				return {
 					'box-shadow': '0px 0px 2px 2px rgba(255, 255, 0, 0.25)',
 					'background-color': 'rgba(255, 255, 255, 1)',

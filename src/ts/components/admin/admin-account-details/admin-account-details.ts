@@ -300,7 +300,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	get canAddItem() {
 		if (this.addInventory && this.inventory) {
-			return canAddItemToInventory(this.addInventory, this.inventory, getInventorySlotsCount((this.model.account && this.model.account.supporter) || 0));
+			return canAddItemToInventory(this.addInventory, this.inventory, getInventorySlotsCount((this.model.account && this.model.account.supporter)));
 		}
 		return false;
 	}
@@ -689,7 +689,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			if (number < 0) number = 0;
 
 			this.model.setCounter(this.account._id, counter.key, number)
-			.then(() => this.refresh());
+				.then(() => this.refresh());
 		}
 	}
 	private update() {

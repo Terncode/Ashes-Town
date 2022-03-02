@@ -41,7 +41,11 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				'cave-tunnel',
 			];
 		case MapType.Stable:
-			return [];
+			return [
+				...(holiday === Holiday.Christmas ? [
+					'reachingout',
+				] : []),
+			];
 
 		case MapType.Sewers:
 			return [
@@ -55,32 +59,34 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 				'saloon-dixie',
 				'saloon-fivecardshuffle',
 				...(season === Season.Winter ? [
-					'jinglebelle-rock',
 					'nuclear-winter-wonderland',
+				] : []),
+				...(holiday === Holiday.Christmas ? [
+					'jinglebelle-rock',
 				] : []),
 			];
 		default:
 			return [
+				'ranger',
 				'traveler',
 				'wastelands',
-				'shadows',
+				'highpool',
+				'guardian',
 				...(season !== Season.Winter ? [
-					'guardian',
-					'highpool',
+					'shadows',
 					'needles',
 					'quartz',
 				] : []),
 				...(season === Season.Winter ? [
 					'permafrost',
 					'polarium',
-					'reachingout',
 				] : []),
 				...(holiday === Holiday.Christmas ? [
 					'nuclear-winter',
 					'bittersweet-celebrations',
 				] : []),
 				...(holiday === Holiday.Halloween ? [
-					'ghost',
+					'total-eclipse',
 					'your-last-nightmare',
 					'eternal',
 				] : []),
@@ -136,10 +142,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 			];
 		default:
 			return [
-				...(weather === Weather.None ? [
-					`main-ambience`,
-				] : []),
-				...(weather === Weather.Snow ? [
+				...((weather === Weather.None || weather === Weather.Snow) ? [
 					`main-ambience`,
 				] : []),
 				...(weather === Weather.AutumnWind ? [
@@ -328,7 +331,7 @@ export class TrackPlayer {
 		}
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
-			;
+				;
 		}
 		this.playing = true;
 	}
@@ -340,7 +343,7 @@ export class TrackPlayer {
 		}
 		if (this.tracks.length > 1) {
 			while (!this.switchToTrack(sample(this.tracks)!))
-			;
+				;
 		}
 	}
 	private prepareNext() {

@@ -181,8 +181,8 @@ export async function getAccountInventory(accountId: string): Promise<InventoryO
 		try {
 			const accountStatus = await server.api.accountStatus(accountId);
 			if (accountStatus.online) {
-					const inv = await server.api.inventoryModifier(accountId, false) as InventoryObject;
-					return inv;
+				const inv = await server.api.inventoryModifier(accountId, false) as InventoryObject;
+				return inv;
 			}
 		} catch (error) {
 			// ignored

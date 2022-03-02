@@ -638,7 +638,7 @@ export class FixLengthArray<I = any> {
 	}
 
 	push(...items: I[]) {
-		this.array.push.apply(this.array, items);
+		this.array.push(...items);
 		while (this.array.length > this._length) {
 			this.array.shift();
 		}
@@ -646,7 +646,7 @@ export class FixLengthArray<I = any> {
 		return this.array.length - 1;
 	}
 	unshift(...items: I[]) {
-		this.array.unshift.apply(this.array, items);
+		this.array.unshift(...items);
 		while (this.array.length > this._length) {
 			this.array.pop();
 		}

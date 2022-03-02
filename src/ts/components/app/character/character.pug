@@ -41,14 +41,14 @@ page-loader(*ngIf="!playing")
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
 			tab([title]="getLang(lang.charBody)")
 				.box.character-tab(*tabContent)
-					div(*ngIf="account?.supporter")
-						.row.form-group
+					div(*ngIf="showExport || showHideSupporter")
+						.row.form-group(*ngIf="showHideSupporter")
 							label.col-sm-4.col-form-label.text-supporter
 								| {{getLang(lang.charSuppOptions)}}
 							.col-sm-8.text-muted.pt-2
 								custom-checkbox([(checked)]="pony.hideSupport") {{getLang(lang.charSuppHide)}}
 
-						.row.form-group
+						.row.form-group(*ngIf="showExport")
 							label.col-sm-4.col-form-label.text-supporter {{getLang(lang.charSuppExportOptions)}}
 							.col-sm-8
 								button.btn.btn-sm.btn-default((click)="exportPony()") {{getLang(lang.charSuppExportPony)}}
@@ -73,11 +73,11 @@ page-loader(*ngIf="!playing")
 						.col-sm-8
 							button.btn.btn-sm.btn-default((click)="addBlush()") Add blush
 
-					.row.form-group
+					.row.form-group 
 						label.col-sm-4.col-form-label {{getLang(lang.charImportOptions)}}
 						.col-sm-8
-							//button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
-							//button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
+							//- button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
+							//- button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
 							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.charImportPony)}}
 							input.d-none(#importFile type="file" (change)="importPonies(importFile.files[0])")
 
@@ -153,7 +153,23 @@ page-loader(*ngIf="!playing")
 						[(outlineLocked)]="info.lockCoatOutline" [outlineHidden]="!customOutlines" (change)="changed()")
 					hr
 					set-selection(
+					.w-100
+						.text-center
+							.d-inline-block.text-left.text-muted
 									| {{getLang(lang.charMatchLegPatterns)}}
+								custom-checkbox(
+									[(checked)]="matchFrontLegsPatterns" [disabled]="info.lockLegs")
+									| {{getLang(lang.charMatchFrontLegPatterns)}}
+								custom-checkbox(
+									[(checked)]="matchBackLegsPatterns" [disabled]="info.lockLegs")
+									| {{getLang(lang.charMatchBackLegPatterns)}}
+						br
+						[onlyPatterns]="true" (change)="changed()")
+					set-selection(*ngIf="!matchFrontLegsPatterns"
+						[label]="getLang(lang.charLegsFrontRightPattern)" 
+						[base]="coatFill" [set]="info.frontLegRight" [sets]="frontLegRight" [darken]="darken"
+						[onlyPatterns]="true" (change)="changed()")
+					set-selection(*ngIf="!matchBackLegsPatterns"
 						[label]="getLang(lang.charHorn)" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
@@ -409,9 +425,26 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									[label]="getLang(lang.charChestAccessories)" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								hr
+
+								.form-group.text-center(*ngIf="hasSleeves(info.chestAccessory.type)")
+									label {{getLang(lang.charSleeves)}}
+									custom-checkbox.text-muted([(checked)]="lockSleeves")
+										| {{getLang(lang.charSameSleeves)}}
+
 								set-selection(
-									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeves)" [set]="info.sleeveAccessory" [darken]="darken"
-									[sets]="sleeveAccessories" (change)="changed()")
+									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.charSleeveLeft) : getLang(lang.charMatchedSleeves)"
+									[set]="info.sleeveAccessory" [sets]="sleeveAccessories" [darken]="darken"
+									(change)="changed()"
+								hr
+								)
+								div(*ngIf="info.unlockSleeves")
+									set-selection(
+										*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeveRight)"
+										[set]="info.sleeveAccessoryRight" [sets]="sleeveAccessories" [darken]="darken"
+										(change)="changed()"
+									hr
+									)
 
 						tab([title]="getLang(lang.charBack)")
 							.accessory-tab(*tabContent)

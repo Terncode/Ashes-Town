@@ -18,9 +18,9 @@ function createRegExpFromList(list: string | undefined, wholeWords = false, word
 			return new RegExp(`\\b(${combined})\\b`, 'ui');
 		} else if (wordsInSentience) {
 			const regExp = lines
-								.map(e => e.replace(/\s+/g, ' ').trim()) // remove spaces
-								.map(escapeRegExp) // escape reg
-								.map(s => s.split(' ').map(e => `(?=.*${e})`).join('')).join('|'); // warp with (?=.*word)
+				.map(e => e.replace(/\s+/g, ' ').trim()) // remove spaces
+				.map(escapeRegExp) // escape reg
+				.map(s => s.split(' ').map(e => `(?=.*${e})`).join('')).join('|'); // warp with (?=.*word)
 			//return new RegExp(`\\b(${regExp})\\b`, 'ui');
 			return new RegExp(`${regExp}`, 'ui');
 		} else {

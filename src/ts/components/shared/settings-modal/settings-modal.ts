@@ -108,7 +108,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 
 	get screenEffects() {
-		return this.browser.screenEffects!!;
+		return this.browser.screenEffects!;
 	}
 	set screenEffects(value: boolean) {
 		this.browser.screenEffects = value;

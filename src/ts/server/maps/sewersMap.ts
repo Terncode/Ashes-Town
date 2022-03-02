@@ -48,8 +48,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 		add(entities.jackoOn(39.625, 46.5));
-		add(entities.jackoTrader1(82.09375, 47.25));
-		add(entities.jackoMain1(64.09375, 31.25));
+		add(entities.jackoOn(75.28125, 47.42));
 		add(entities.jackoOn(76.75, 81.25));
 		add(entities.jackoOn(39.625, 99.375));
 	}
@@ -702,7 +701,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.cage1(85.8125, 48.584));
 
 	//void
-		//false = V, true = H
+	//false = V, true = H
 	const hvoid = createHoverVoid(world, map);
 	hvoid(53, 56.75, 4, false);
 	hvoid(54, 56.75, 6, true);
@@ -1161,41 +1160,41 @@ export function createSewersMap(world: World): ServerMap {
 	bubble(42.50, 35.33);
 	bubble(39.72, 34.88);
 	bubble(37.59375, 32);
-	bubble(39.81, 29.13);
+	bubble(39.81, 28.5);
 	bubble(35, 37);
 
 	//teleport arcs
-	add(entities.sewersVoidTall(50, 25));
-	add(entities.sewersVoidTall(51, 25));
-	add(entities.sewersVoidTall(52, 25));
-	add(entities.sewersVoidTall(53, 25));
-	add(entities.sewersVoidTall(54, 25));
-	add(entities.sewersVoidTall(50, 26));
-	add(entities.sewersVoidTall(51, 26));
-	add(entities.sewersVoidTall(52, 26));
-	add(entities.sewersVoidTall(53, 26));
-	add(entities.sewersVoidTall(54, 26));
+	add(entities.sewersVoidTall2(50, 26));
+	add(entities.sewersVoidTall2(51, 26));
+	add(entities.sewersVoidTall2(52, 26));
+	add(entities.sewersVoidTall2(53, 26));
+	add(entities.sewersVoidTall2(54, 26));
 	add(entities.sewersVoidTall(50, 27));
 	add(entities.sewersVoidTall(51, 27));
 	add(entities.sewersVoidTall(52, 27));
 	add(entities.sewersVoidTall(53, 27));
 	add(entities.sewersVoidTall(54, 27));
+	add(entities.sewersVoidTall2(50, 27));
+	add(entities.sewersVoidTall2(51, 27));
+	add(entities.sewersVoidTall2(52, 27));
+	add(entities.sewersVoidTall2(53, 27));
+	add(entities.sewersVoidTall2(54, 27));
 
-	add(entities.sewersVoidTall(81, 79));
-	add(entities.sewersVoidTall(82, 79));
-	add(entities.sewersVoidTall(83, 79));
-	add(entities.sewersVoidTall(84, 79));
-	add(entities.sewersVoidTall(85, 79));
-	add(entities.sewersVoidTall(81, 80));
-	add(entities.sewersVoidTall(82, 80));
-	add(entities.sewersVoidTall(83, 80));
-	add(entities.sewersVoidTall(84, 80));
-	add(entities.sewersVoidTall(85, 80));
+	add(entities.sewersVoidTall2(81, 80));
+	add(entities.sewersVoidTall2(82, 80));
+	add(entities.sewersVoidTall2(83, 80));
+	add(entities.sewersVoidTall2(84, 80));
+	add(entities.sewersVoidTall2(85, 80));
 	add(entities.sewersVoidTall(81, 81));
 	add(entities.sewersVoidTall(82, 81));
 	add(entities.sewersVoidTall(83, 81));
 	add(entities.sewersVoidTall(84, 81));
 	add(entities.sewersVoidTall(85, 81));
+	add(entities.sewersVoidTall2(81, 81));
+	add(entities.sewersVoidTall2(82, 81));
+	add(entities.sewersVoidTall2(83, 81));
+	add(entities.sewersVoidTall2(84, 81));
+	add(entities.sewersVoidTall2(85, 81));
 
 	add(entities.sewersFade(51, 27));
 	add(entities.sewersFade(52, 27));
@@ -1229,7 +1228,7 @@ export function createSewersMap(world: World): ServerMap {
 	//hvoid(67, 27.75, 3, false);
 	placeInColumn(66.8125, 29, 12, 1, entities.sewersSide, add);
 	hvoid(67, 27.75, 13, false);
-/*
+	/*s
 	placeInColumn(66.8125, 29, 10, 1, entities.sewersSideNoCol, world, map);
 
 	hvoid(67, 37.75, 20, true);

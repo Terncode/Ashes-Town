@@ -16,7 +16,7 @@ import {
 import { assignAuth } from './authUtils';
 import { UserError } from './userError';
 import { system, logger } from './logger';
-import { isActive, supporterLevel, isPastSupporter } from '../common/adminUtils';
+import { isActive, supporterData, isPastSupporter } from '../common/adminUtils';
 import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
 import { taskQueue } from './utils/taskQueue';
@@ -260,7 +260,7 @@ export async function removeFriend(accountId: string, friendId: string) {
 export function getCharacterLimit(account: IAccount) {
 	return getCharacterLimitInternal({
 		flags: isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0,
-		supporter: supporterLevel(account),
+		supporter: supporterData(account),
 	});
 }
 
@@ -268,7 +268,7 @@ export function getSupporterInviteLimit(account: IAccount) {
 	return getSupporterInviteLimitInternal({
 		roles: account.roles,
 		flags: isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0,
-		supporter: supporterLevel(account),
+		supporter: supporterData(account),
 	});
 }
 

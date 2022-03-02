@@ -82,22 +82,22 @@ h1(focusTitle) {{getLang(lang.accSettings)}}
 				.form-group
 					h3
 						fa-icon.mr-2([icon]="starIcon" [ngClass]="supporterClass")
-						| Thank you for your support
+						| {{getLang(lang.supThank)}}
 
 				supporter-pony.float-right(#pony (mouseenter)="pony.excite()" (mouseleave)="pony.reset()")
 
 				.form-group
-					p Your reward tier: #[b {{supporterTitle}}]
-					p Your rewards include:
+					p {{getLang(lang.supRewardTier)}} #[b {{supporterTitle}}]
+					p {{getLang(lang.supRewardList)}}
 					ul
 						li(*ngFor="let r of supporterRewards")
-							| {{r}}
+							| {{getLang(r)}}
 
 				p(*ngIf="supporter > 0")
-					| Use <code>/ss hello</code> command to use supporter chat color.
+					| {{getLang(lang.supSupChatColor1a)}} <code>/ss hello</code> {{getLang(lang.supSupChatColor1b)}}
 
 				p(*ngIf="supporter > 1")
-					| Use <code>/s1 hello</code> and <code>/s2 hello</code> commands to use lower tier supporter chat colors.
+					| {{getLang(lang.supSupChatColor2a)}} <code>/s1 hello</code> {{getLang(lang.supSupChatColor2b)}} <code>/s2 hello</code> {{getLang(lang.supSupChatColor2c)}}
 
 
 		div(style="margin-bottom: 100px;")
@@ -111,10 +111,10 @@ h1(focusTitle) {{getLang(lang.accSettings)}}
 				h3 {{getLang(lang.accHiddenPlayers)}}
 
 			div(*ngIf="!hides")
-				.text-muted.text-center.p-4 loading...
+				.text-muted.text-center.p-4 {{getLang(lang.accLoading)}}
 
 			ul.list-unstyled(*ngIf="hides")
-				.text-muted.text-center.p-4(*ngIf="!hides.length") {{getLang(lang.accNoHidden)}}
+				.text-muted.text-center.p-4(*ngIf="!hides.length") 
 				li.item-connected-account.d-flex.align-items-center(*ngFor="let h of hides")
 					b.flex-grow-1 {{h.name}}
 					span.text-muted.mr-2 hidden {{h.date}}

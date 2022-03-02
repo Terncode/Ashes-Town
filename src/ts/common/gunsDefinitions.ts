@@ -1,3 +1,4 @@
+/* eslint-disable */ // TODO: remove eslint-disable
 import * as entities from './entities';
 import { pistol10mmFiring, pistol9mmFiring, smg9mmFiring, smg10mmFiring, magnum44Firing, pistol127mmFiring, diypistolFiring, diyrevolverFiring, laserpistolFiring, plasmapistolFiring, diyscrapFiring, unnamedgun1Firing, unnamedgun3Firing } from './entities';
 import { point } from './utils';

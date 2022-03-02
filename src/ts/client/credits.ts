@@ -73,19 +73,31 @@ export const CREDITS: Credit[] = [
 	{
 		name: '3aHo3a',
 		title: 'Owner / Artist / Programmer',
-		avatarIndex: 3,
+		avatarIndex: 1,
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
 		name: 'Terncode',
 		title: 'Programmer',
-		avatarIndex: 7,
+		avatarIndex: 2,
 		links: ['https://twitter.com/terncode']
+	},
+	{
+		name: 'LexsFled',
+		title: 'Artist',
+		avatarIndex: 6	,
+		links: ['https://twitter.com/LexsFled']
+	},
+	{
+		name: 'Galliard',
+		title: 'Artist',
+		avatarIndex: 5	,
+		links: ['https://twitter.com/JLamapaca']
 	},
 	{
 		name: 'Luka Mynt',
 		title: 'Musician',
-		avatarIndex: 2	,
+		avatarIndex: 3	,
 		links: ['https://soundcloud.com/luka_mynt']
 	}
 ];
@@ -95,19 +107,25 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'Sunberry',
 		title: 'Human Resources / Head Admin',
-		avatarIndex: 5,
+		avatarIndex: 8,
 		links: []
 	},
 	{
 		name: 'Business Dealer',
 		title: 'Public Relations / Admin',
-		avatarIndex: 12,
+		avatarIndex: 10,
 		links: []
 	},
 	{
 		name: 'That Peaceful Person',
 		title: 'Admin',
 		avatarIndex: 9,
+		links: []
+	},
+	{
+		name: 'Mellia',
+		title: 'Admin',
+		avatarIndex: 11,
 		links: []
 	},
 
@@ -261,7 +279,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Alouis',
-				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Yellow Drapis"',
+				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Drapis"',
 				links: ['https://twitter.com/alouisvin']
 			},
 			{
@@ -274,8 +292,8 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://vk.com/ctamina']
 			},
 			{
-			name: 'Wrenn / homebound#2730',
-			title: '"Evergrain" drink',
+				name: 'Wrenn / homebound#2730',
+				title: '"Evergrain" drink',
 			},
 			{
 				name: 'wasabiii',
@@ -303,8 +321,13 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Awokens',
-				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39)',
+				title: 'Ranger hat (hat #61), battle saddle brush gun (gun #39), radio backpack (waist #17)',
 				links: ['https://vk.com/id154306265']
+			},
+			{
+				name: 'Lime Mint',
+				title: 'Improved mane #56',
+				links: ['https://vk.com/lememente']
 			},
 		],
 	},

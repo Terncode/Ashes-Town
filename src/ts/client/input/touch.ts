@@ -67,7 +67,7 @@ export class TouchController implements InputController {
 		window.removeEventListener('blur', this.blur);
 	}
 	update() {
-		const showOrigin = this.touchIsDrag && this.touchId !== -1 && !this.manager.isDisableWalking();
+		const showOrigin = this.touchIsDrag && this.touchId !== -1 && !this.manager.isDisableWalking;
 		const showPosition = this.touchId !== -1;
 
 		if (this.origin && this.position) {

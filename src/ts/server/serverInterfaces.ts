@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -209,7 +209,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mod: RoleState;
 	shadowed: boolean;
 	frozen: boolean;
-	supporterLevel: number;
+	supporterData?: SupporterData;
 	pony: ServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
@@ -411,11 +411,19 @@ export interface ITradeEvent {
 	sell: boolean;
 }
 
-export interface ActiveTrader {
+export interface ActiveIntractableInterface extends Point {
 	id: number;
-	x: number;
-	y: number;
+}
+
+export interface ActiveTrader extends ActiveIntractableInterface {
 	trades: Trade[];
 	message?: number | string;
 	onTrade?: (event: ITradeEvent) => void;
+}
+
+
+export interface ActivePickable extends ActiveIntractableInterface {
+	data: PickableData[];
+	message?: number | string;
+	onInteract?: (event: ITradeEvent) => void;
 }

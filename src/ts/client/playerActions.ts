@@ -303,10 +303,10 @@ export function editorCloneEntities(game: PonyTownGame) {
 		const clone: any = {};
 
 		for (const [key, prop] of Object.entries(entity)) {
-				if (key === 'type' || key === 'x' || key === 'y' || key === 'id') continue;
-				if (typeof prop !== 'function') {
-					clone[key] = prop;
-				}
+			if (key === 'type' || key === 'x' || key === 'y' || key === 'id') continue;
+			if (typeof prop !== 'function') {
+				clone[key] = prop;
+			}
 		}
 		game.send(s => {
 			s.editorAction({ type: 'clone', typeNumber: entity.type, x: entity.x, y: entity.y, props: clone});

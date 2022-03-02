@@ -36,8 +36,13 @@ const traderDialogue: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
 	{ message: 'Hey you! Come over here!', type: MessageType.NPC },
 	{ message: 'What ya lookin\' to buy?', type: MessageType.NPC },
-	//{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	//{ message: 'Brrrr...', type: MessageType.NPCThinking },
+	//{ message: '🎃', type: MessageType.NPC },
+	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
+	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
+	//{ message: '🎄', type: MessageType.NPC },
+	//{ message: 'Happy holidays!', type: MessageType.NPC },
+	//{ message: 'Holiday-themed weapons! Limited time offer!', type: MessageType.NPCRed },
+	//{ message: 'Heard Ping-Pong has a holiday sale!', type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
 	// { message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!', de: 'Hallo du! Komm her!' }), type: MessageType.NPC },
@@ -47,7 +52,7 @@ const traderDialogueWinter: Dialogue[] = [
 	{ message: 'Brrrr...', type: MessageType.NPCThinking },
 ];
 const traderBoop: Dialogue[] = [
-	{message: 'Excuse you?', type: MessageType.NPC}
+	{ message: 'Excuse you?', type: MessageType.NPC}
 ];
 
 export const traderDialogueFull: DialogueDesc = {
@@ -75,11 +80,16 @@ const overmareDialogue: Dialogue[] = [
 
 const overmareDialogueChristmas: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have a nice Hearths Warming Eve!', type: MessageType.NPC },
+	{ message: 'Have a nice Hearth\'s Warming!', type: MessageType.NPC },
+	{ message: 'Happy holidays!', type: MessageType.NPC },
+];
+const overmareDialogueNewYear: Dialogue[] = [
+	...overmareDialogue,
+	{ message: 'Happy New Year!', type: MessageType.NPC },
 ];
 const overmareDialogueHalloween: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have a happy Nightmare Night!', type: MessageType.NPC },
+	{ message: 'Have some fun on Nightmare Night!', type: MessageType.NPC },
 ];
 
 /*const overmareBoop: Dialogue[] = [
@@ -118,39 +128,43 @@ export const overmareDialogueFullChristmas: DialogueDesc = {
 	...overmareDialogueFull,
 	dialogs: overmareDialogueChristmas,
 };
+export const overmareDialogueFullNewYear: DialogueDesc = {
+	...overmareDialogueFull,
+	dialogs: overmareDialogueNewYear,
+};
 export const overmareDialogueFullHalloween: DialogueDesc = {
 	...overmareDialogueFull,
 	dialogs: overmareDialogueHalloween,
 };
 
 export const sihayhamoDialogues: DialogueDesc = {
-		dialogs: [
-			//{message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
-			{message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
-			{message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
-			{message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
-			{message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
-			{message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
-		],
-		minTime: 30,
-		maxTime: 60,
+	dialogs: [
+		{ message: 'Patrolling the Equestria almost makes you wish for nuclear summer.', type: MessageType.NPC},
+		{ message: 'You talk the talk. Do you walk the walk?', type: MessageType.NPC},
+		{ message: 'If we\'re lucky, we do what\'s necessary, then we die.', type: MessageType.NPC},
+		{ message: 'I\'m not stuck down here with you. You\'re stuck down here with me.', type: MessageType.NPC},
+		{ message: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', type: MessageType.NPC, rare: 50},
+		{ message: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', type: MessageType.NPC, rare: 50},
+	],
+	minTime: 30,
+	maxTime: 60,
 };
 
 
 export const nitroExpressDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
-			{message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
-			{message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
-			{message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
+			{ message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
+			{ message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
+			{ message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
 		],
-		[	{message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
-			{message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
+		[	{ message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
+			{ message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
 		],
 		[
-			{message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
-			{message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
-			{message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
+			{ message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
+			{ message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
+			{ message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
 		],
 		[
 			{ message: 'Gas masks don\'t protect you from smoke.', type: MessageType.NPC },
@@ -161,27 +175,52 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
 		],
+		//[
+		//	{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
+		//],
 	],
 	maxTime: 50, // seconds
 	minTime: 20, //
 };
 export const pingPongDialogues: SpeechDialogueDesc = {
 	speech: [
-		[
-			{message: 'muny', type: MessageType.NPC, rare: 75},
+		/*[
+			{ message: 'Nightmare Night!', type: MessageType.NPC },
+			{ message: 'What a fright!', type: MessageType.NPC },
+			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
 		],
 		[
-			{message: 'heh', type: MessageType.NPC, rare: 100},
+			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
+		],
+		[
+			{ message: 'Nightmare Night toys discounts!', type: MessageType.NPCRed },
+		],
+		[
+			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
+			{ message: 'Happy Nightmare Night!', type: MessageType.NPC },
+		],
+		[
+			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
+			{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
+		],*/
+		[
+			{ message: 'muny', type: MessageType.NPC, rare: 75 },
+		],
+		[
+			{ message: 'heh', type: MessageType.NPC, rare: 100 },
+		],
+		[
+			{ message: 'Have you seen that funny cap that no one can reach?', type: MessageType.NPC, rare: 100 },
 		],
 		[
 			{ message: 'You don\'t have to buy all forty one, you know.', type: MessageType.NPC},
-			{ message: 'Oh no, did I say forty one?', type: MessageType.NPCThinking},
-			{ message: 'You can\'t get forty one because there is no forty one.', type: MessageType.NPC},
+			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking},
+			{ message: 'You can\'t get forty one because there is no forty four.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
-		[
-			{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
-		],
+		//[
+		//	{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
+		//],
 		[
 			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC},
 			{ message: 'They used to work in the past, but I pulled out all the explosives.', type: MessageType.NPC},
@@ -190,7 +229,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		],
 		[
 			{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC},
-			{ message: 'She said that you can say "slash toy number" outloud.', type: MessageType.NPC},
+			{ message: 'She said that you can say "slash toy number" outloud and a toy would appear on your head!', type: MessageType.NPC},
 			{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC},
 		],
 		[
@@ -209,7 +248,7 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 export const muffinTimeDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
-			{message: 'Who wants a muffin?', type: MessageType.NPC},
+			{ message: 'Who wants a muffin?', type: MessageType.NPC},
 		],
 		[
 			{ message: 'I baked you a pie. Oh colt, what flavour? Pie, pie, pie! 🎵', type: MessageType.NPC, rare: 50},
@@ -267,7 +306,8 @@ export function createRandomDialogue(options: RandomDialogueOptions): DialogHand
 
 	if (options.boop) {
 		options.entity.boop = boopFunction;
-	} else if (options.onBoop && options.boop) {
+	}
+	if (options.onBoop && !options.boop) {
 		DEVELOPMENT && console.warn('option.onBoop is never going to be called because options.boop does not contain dialogs');
 	}
 

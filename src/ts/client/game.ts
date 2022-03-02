@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -168,7 +168,7 @@ export class PonyTownGame implements Game {
 	placeInQueue = 0;
 	time = performance.now();
 	map = createWorldMap();
-	lightData = createLightData(Season.Summer);
+	lightData = createLightData(Season.Summer, Holiday.None);
 	season = Season.Summer;
 	holiday = Holiday.None;
 	worldFlags = WorldStateFlags.None;
@@ -212,7 +212,7 @@ export class PonyTownGame implements Game {
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
-	onTradeInterface = new Subject<TradeData | undefined>();
+	onInterface = new Subject<IntractableInterface | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
 	lastWhisperFrom: { entityId: number; accountId?: string; } | undefined = undefined;
@@ -323,7 +323,7 @@ export class PonyTownGame implements Game {
 		private zone: NgZone,
 	) {
 		this.mapEditing = new MapEditing(this, storage);
-		this.input.isDisableWalking = this.mapEditing.isDisableWalking;
+		this.input.addWalkDisabler(this.mapEditing.isDisableWalking);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -419,7 +419,7 @@ export class PonyTownGame implements Game {
 			this.changedScale = true;
 		}
 	}
-/*	private toggleDisableLighting() {
+	/*	private toggleDisableLighting() {
 		if (!this.webgl) {
 			return;
 		}
@@ -538,11 +538,11 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(Key.KEY_H, () => turnHeadAction(this));
 			this.input.onPressed(Key.FORWARD_SLASH, () => this.onCommand.next());
 			this.input.onPressed([Key.KEY_B], () => boopAction(this));
-		//	forbids booping on gamepad and mobiles when holding hammer
+			//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed([Key.GAMEPAD_BUTTON_B, Key.TOUCH_SECOND_CLICK], () => {
 				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
 				if (!holdingPlaceTool) {
-				boopAction(this);
+					boopAction(this);
 				}
 			});
 
@@ -575,14 +575,14 @@ export class PonyTownGame implements Game {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = !this.hideText;
 					this.hidePublicChat = false;
-					this.showSystemMessage((this.settings.account.ignoreAllChats ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lAllChat));
+					this.showSystemMessage((this.settings.account.ignoreAllChats ? definedLocalization.get(lang.lDisabled4) : definedLocalization.get(lang.lEnabled4)) + definedLocalization.get(lang.lAllChat));
 				}
 			});
 			this.input.onPressed(Key.F3, () => {
 				if (!this.settings.browser.disableFKeys) {
 					this.hideText = false;
 					this.hidePublicChat = !this.hidePublicChat;
-					this.showSystemMessage((this.settings.account.ignorePublicChat ? definedLocalization.get(lang.lEnabled4) : definedLocalization.get(lang.lDisabled4)) + definedLocalization.get(lang.lPublicChat));
+					this.showSystemMessage((this.settings.account.ignorePublicChat ? definedLocalization.get(lang.lDisabled4) : definedLocalization.get(lang.lEnabled4)) + definedLocalization.get(lang.lPublicChat));
 				}
 			});
 
@@ -596,7 +596,7 @@ export class PonyTownGame implements Game {
 				this.enableDisableUI();
 			});
 
-					this.showSystemMessage((this.settings.browser.disableTapToLook ? definedLocalization.get(lang.lEnabled3) : definedLocalization.get(lang.lDisabled3)) + definedLocalization.get(lang.lDoubleLook));
+					this.showSystemMessage((this.settings.browser.disableTapToLook ? definedLocalization.get(lang.lDisabled3) : definedLocalization.get(lang.lEnabled3)) + definedLocalization.get(lang.lDoubleLook));
 				}
 			});
 			this.input.onPressed(Key.F10, () => {
@@ -609,11 +609,11 @@ export class PonyTownGame implements Game {
 			// building tools
 			this.input.onReleased(Key.KEY_J, () => {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
-						return;
+					return;
 
 				if (this.player!.hold !== changeTileTool.type) {
-						this.send(server => server.action(Action.SwitchToTileTool));
-						this.showSystemMessage(definedLocalization.get(lang.lShovel));
+					this.send(server => server.action(Action.SwitchToTileTool));
+					this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
 					this.send(server => server.action(Action.Remove));
 				}
@@ -748,7 +748,7 @@ export class PonyTownGame implements Game {
 
 				// debug
 				this.input.onReleased(Key.KEY_M, () => this.showMinimap = !this.showMinimap);
-			/*	this.input.onPressed(Key.KEY_G, () => {
+				/*	this.input.onPressed(Key.KEY_G, () => {
 					if (this.input.isPressed(Key.SHIFT)) {
 						let faceDir = 0;
 						let dir = 1;
@@ -1146,7 +1146,7 @@ export class PonyTownGame implements Game {
 				input.disableArrows = true;
 			}
 
-			const canWalk = this.frozen ? false : !this.input.isDisableWalking();
+			const canWalk = this.frozen ? false : !this.input.isDisableWalking;
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
 			this.drunkInput.run();
@@ -1204,7 +1204,7 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this.map);
 
 			const scale = this.getPixelScale();
-		const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+			const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
 			let hover: Point | undefined = clicked;
 
 			if (input.usingTouch &&
@@ -1321,14 +1321,18 @@ export class PonyTownGame implements Game {
 		this.season = state.season;
 		this.holiday = state.holiday;
 		this.worldFlags = state.flags;
-		this.lightData = createLightData(this.season);
+		this.lightData = createLightData(this.season, this.holiday);
 		this.weatherHandler.updateLight(this.lightData);
 		initFeatureFlags(state.featureFlags);
 
 		const baseTime = state.time - performance.now();
 
 		if (initial) {
+			this.baseTime = this.targetBaseTime = this.time = this.frozenTime;
 			this.baseTime = this.targetBaseTime = baseTime;
+			if (isUnfreezingTime) {
+				this.time = baseTime;
+			}
 		} else {
 			this.targetBaseTime = baseTime;
 		}
@@ -1435,25 +1439,25 @@ export class PonyTownGame implements Game {
 			case MapType.Cave:
 				lightColor = CAVE_LIGHT;
 				shadowColor = CAVE_SHADOW;
-			break;
+				break;
 			case MapType.Stable:
 				lightColor = STABLE_LIGHT;
 				shadowColor = STABLE_SHADOW;
-			break;
+				break;
 			case MapType.Sewers:
 				lightColor = SEWERS_LIGHT;
 				shadowColor = SEWERS_SHADOW;
-			break;
+				break;
 			default:
 				lightColor = getLightColor(this.lightData, this.time);
 				shadowColor = getShadowColor(this.lightData, this.time);
-			}
+		}
 
-			if (ghosting) {
-				const hsva = colorToHSVA(shadowColor);
-				hsva.a *= 0.10;
-				shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
-			}
+		if (ghosting) {
+			const hsva = colorToHSVA(shadowColor);
+			hsva.a *= 0.10;
+			shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
+		}
 
 		if (BETA && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);

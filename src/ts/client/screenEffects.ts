@@ -44,7 +44,6 @@ function createUniformValues(max: {[key: string] : number}, multiply: number, mu
 
 export class ScreenEffects {
 	private effectIndex = 0;
-	private active = false;
 	private maxFrequency = {
 		vertical: 12,
 		horizontal: 30,
@@ -125,7 +124,6 @@ export class ScreenEffects {
 	private setFlag(effect: number | undefined, index: EffectShader) {
 		if (effect && !hasFlag(this.effectIndex, index)) {
 			this.effectIndex = setFlag(this.effectIndex, index, true);
-			this.active = true;
 		}
 	}
 	private getPercentage(max: number, value: number) {
@@ -167,7 +165,7 @@ export class ScreenEffects {
 			return;
 		}
 
-		this.active;
+		const gameTime = this.game.timeUnfrozen;
 
 		const gl = this.game.webgl!.gl;
 		const mergeShader = this.mergeShader;
@@ -189,14 +187,14 @@ export class ScreenEffects {
 				this.game.drunkInput.enabled = this.drunkUniforms.max.intensity * 0.5 < this.drunkUniforms.values.intensity;
 
 				this.updateValues(mergeShader, gl, this.drunkUniforms, delta);
-				const time = (this.game.time / 700) % Math.PI;
+				const time = (gameTime / 700) % Math.PI;
 				gl.uniform1f(this.mergeShader.uniforms.dTime, time);
 			} else {
 				this.effectIndex = setFlag(this.effectIndex, EffectShader.Drunk, false);
 				this.game.drunkInput.enabled = false;
 			}
 			if (hueRotating) {
-				let time = (this.game.time / 1000) % 1000;
+				let time = (gameTime / 1000) % 1000;
 				gl.uniform1f(this.mergeShader.uniforms.rTime, time);
 				this.updateValues(mergeShader, gl, this.hueRotationUniforms, delta);
 			} else {

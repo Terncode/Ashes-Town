@@ -8,9 +8,9 @@ import { AddFunction } from './mapUtils';
 
 export function cargo(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {
 	if (red === true && tall === false) {
-	add(entities.cargotopA(x, y));
-	add(entities.cargotopseethruA(x, y));
-	add(entities.cargobottomA(x, y - 3.75));
+		add(entities.cargotopA(x, y));
+		add(entities.cargotopseethruA(x, y));
+		add(entities.cargobottomA(x, y - 3.75));
 	}
 	if (red === false && tall === false) {
 		add(entities.cargotopB(x, y));
@@ -20,12 +20,12 @@ export function cargo(x: number, y: number, red: boolean, door: number, tall: bo
 	if (red === true && tall === true) {
 		add(entities.cargotopATall(x, y));
 		add(entities.cargobottomATall(x, y));
-		}
+	}
 	if (red === false && tall === true) {
 		add(entities.cargotopBTall(x, y));
 		add(entities.cargobottomBTall(x, y));
 	}
-		//door 1 = no door, door 2 = closed doors, door 3 = open doors
+	//door 1 = no door, door 2 = closed doors, door 3 = open doors
 	if (door === 1 && red && !tall) {
 		add(entities.cargonodoorleftA(x, y));
 		add(entities.cargonodoorrightA(x, y));
@@ -134,7 +134,7 @@ export function cargoH(x: number, y: number, red: boolean, tall: boolean, add: A
 		add(entities.cargomidmidATall  (x + 1.21875, y));
 		add(entities.cargomidmidATall  (x + 2.46875, y));
 		add(entities.cargomidrightATall  (x + 3.71875, y));
-		}
+	}
 	if (!red && tall) {
 		add(entities.cargomidleftBTall (x, y));
 		add(entities.cargomidmidBTall  (x + 1.21875, y));
@@ -147,7 +147,7 @@ export function tent1greenlong(x: number, y: number, add: AddFunction) {
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
 	add(entities.tent1topcut1(x, y + 0.042));
-	}
+}
 
 export function tent1bluelong(x: number, y: number, add: AddFunction) {
 	add(entities.tent1top2(x, y));
@@ -618,3 +618,19 @@ export const electrostation = (x: number, y: number, add: AddFunction) => {
 	add(entities.collider4x3nofly(x - 1.75, y - 2.875));
 	add(entities.collider4x1nofly(x - 1.75, y - 0.5));
 };
+
+export function xmasTree(x: number, y: number, add: AddFunction) {
+		add(entities.stablexmastree2(x, y));
+		add(entities.stablexmastreestump(x + 0.03125, y - 0.125));
+		add(entities.toysLightGreen(x - 0.15575, y - 3.667));
+		add(entities.toysLightGreen(x - 0.37475, y - 1.208));
+		add(entities.toysLightGreen(x + 0.96925, y + 0.042));
+		add(entities.toysLightYellow(x + 0.75, y - 1.375));
+		add(entities.toysLightYellow(x - 0.34375, y + 0.292));
+		add(entities.toysLightYellow(x + 0.28125, y - 3.3));
+		add(entities.toysLightYellow(x - 0.93775, y - 1.125));
+		add(entities.toysLightRed(x - 0.59375, y - 2.125));
+		add(entities.toysLightRed(x + 0.40625, y - 0.917));
+		add(entities.toysLightBlue(x - 1.03075, y - 0.167));
+		add(entities.toysLightBlue(x + 0.37525, y - 2.083));
+}

@@ -47,14 +47,13 @@ export class EditorBox {
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
 		this.editorEntities = getEntityNames()
-										.slice()
-										.sort((a, b) => a < b ? -1
-										: 1)
-										.map(e => {
-											const type = getEntityTypesFromName(e);
-											const a = {type: type ? type[0] : undefined, name: e };
-											return a;
-										}).filter(e => e.type) as EntityTypeName[];
+			.slice()
+			.sort((a, b) => a < b ? -1 : 1)
+			.map(e => {
+				const type = getEntityTypesFromName(e);
+				const a = {type: type ? type[0] : undefined, name: e };
+				return a;
+			}).filter(e => e.type) as EntityTypeName[];
 		this.filteredEntities = this.editorEntities.slice();
 		this.game.editor.active = this.showEditor;
 		this.game.mapEditing.setupMap();

@@ -15,7 +15,9 @@ const createSetAt = (width: number, height: number) => <T>(items: T[], x: number
 		items[x + y * width] = value;
 	}
 };
-
+/**
+ * @deprecated Use new WallController instead!
+*/
 export class WallControllerLegacy implements Controller {
 	top = 0;
 	isTall = (_x: number, _y: number) => false;
@@ -176,3 +178,4 @@ export class WallControllerLegacy implements Controller {
 		}
 	}
 }
+

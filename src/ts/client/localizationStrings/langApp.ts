@@ -77,6 +77,10 @@ export const charLegs = definedLocalization.define({
 	default: 'legs',
 	ru: 'ноги',
 });
+export const charLegsCapital = definedLocalization.define({
+	default: 'Legs',
+	ru: 'Ноги',
+});
 
 export const charChest = definedLocalization.define({
 	default: 'chest',
@@ -112,11 +116,31 @@ export const charCoat = definedLocalization.define({
 });
 export const charCoatPattern = definedLocalization.define({
 	default: 'Coat pattern',
-	ru: 'Шерсть (окрас)',
+	ru: 'Шерсть',
 });
-export const charLegsBackPattern = definedLocalization.define({
-	default: 'Back legs pattern',
-	ru: 'Задние ноги (окрас)',
+export const charLegsBackRightPattern = definedLocalization.define({
+	default: 'Back legs right',
+	ru: 'Задняя правая нога',
+});
+export const charLegsBackLeftPattern = definedLocalization.define({
+	default: 'Back legs left',
+	ru: 'Задние левая нога',
+});
+export const charLegsFrontRightPattern = definedLocalization.define({
+	default: 'Front legs right',
+	ru: 'Передняя правая нога',
+});
+export const charLegsFrontLeftPattern = definedLocalization.define({
+	default: 'Front legs left',
+	ru: 'Передняя левая нога',
+});
+export const charLegsBack = definedLocalization.define({
+	default: 'Back legs',
+	ru: 'Задние ноги',
+});
+export const charLegsFront = definedLocalization.define({
+	default: 'Front legs',
+	ru: 'Передние ноги',
 });
 export const charHoovesFront = definedLocalization.define({
 	default: 'Front hooves',
@@ -229,10 +253,6 @@ export const charEyeshadow = definedLocalization.define({
 export const charLegsPattern = definedLocalization.define({
 	default: 'Leg patterns',
 	ru: 'Ноги (окрас)',
-});
-export const charLegsFrontPattern = definedLocalization.define({
-	default: 'Front legs pattern',
-	ru: 'Передние ноги (окрас)',
 });
 export const charEyelashes = definedLocalization.define({
 	default: 'Eyelashes',
@@ -435,6 +455,31 @@ export const charMatchLegPatterns = definedLocalization.define({
 	default: 'Match leg patterns',
 	ru: 'Одинаковые окрасы ног',
 });
+export const charMatchFrontLegPatterns = definedLocalization.define({
+	default: 'Match front legs patterns',
+	ru: 'Одинак. окрасы передних ног',
+});
+export const charMatchBackLegPatterns = definedLocalization.define({
+	default: 'Match back legs patterns',
+	ru: 'Одинак. окрасы задних ног',
+});
+export const charMatchedSleeves = definedLocalization.define({
+	default: 'Both sleeves',
+	ru: 'Одинаковые рукава',
+});
+export const charSleeveLeft = definedLocalization.define({
+	default: 'Left sleeve',
+	ru: 'Левый рукав',
+});
+export const charSleeveRight = definedLocalization.define({
+	default: 'Right sleeve',
+	ru: 'Правый рукав',
+});
+
+export const charSameSleeves = definedLocalization.define({
+	default: 'Use the same sleeves',
+	ru: 'Исп. одинаковые рукава',
+});
 export const charNoFly = definedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',
 	ru: 'Эта комбинация крыльев не позволит вам летать',
@@ -512,10 +557,6 @@ export const charSuppExportOptions = definedLocalization.define({
 });
 export const charSuppExportPony = definedLocalization.define({
 	default: 'Export pony',
-	ru: 'Выгрузить персонажа',
-});
-export const charDescExample = definedLocalization.define({
-	default: 'example: with a hat #oc #winter"',
 	ru: 'Выгрузить персонажа',
 });
 export const charDescHelp1 = definedLocalization.define({
@@ -664,4 +705,42 @@ export const lTermsOfServiceUrl = definedLocalization.define({
 export const lPrivacyPolicyUrl = definedLocalization.define({
 	default: 'privacypolicy.html',
 	ru: 'privacypolicyRU.html',
+});
+export const accLoading = definedLocalization.define({
+	default: 'loading...',
+	ru: 'загрузка...',
+});
+export const supSupChatColor1a = definedLocalization.define({
+	default: 'Use ',
+	ru: 'Используйте команду',
+});
+export const supSupChatColor1b = definedLocalization.define({
+	default: ' command to use supporter chat color.',
+	ru: 'чтобы писать текстом саппортера.',
+});
+
+export const supSupChatColor2a = definedLocalization.define({
+	default: 'Use ',
+	ru: 'Используйте команды ',
+});
+export const supSupChatColor2b = definedLocalization.define({
+	default: ' and ',
+	ru: ' и ',
+});
+export const supSupChatColor2c = definedLocalization.define({
+	default: 'commands to use lower tier supporter chat colors.',
+	ru: 'чтобы писать текстом саппортера уровней ниже.',
+});
+
+export const supRewardTier = definedLocalization.define({
+	default: 'Your reward tier:',
+	ru: 'Ваш уровень награды:',
+});
+export const supRewardList = definedLocalization.define({
+	default: 'Your rewards include:',
+	ru: 'Ваш список включает в себя:',
+});
+export const supThank = definedLocalization.define({
+	default: 'Thank you for your support!',
+	ru: 'Благодарим за Вашу поддержку!',
 });

@@ -12,17 +12,54 @@ import { addHide } from '../db';
 import { HidingStats } from '../../common/adminInterfaces';
 import { getEntityName } from '../entityUtils';
 import { saySystem } from '../chat';
+import { DefinedLocalization } from '../../common/localization';
 
 interface Hide {
 	by: string;
 	who: string;
 }
 
-const hidePlayerLimit = 'Cannot hide any more players.';
-const cannotHidePlayerInParty = 'Cannot hide players from your party.';
-const cannotHideFriends = 'Cannot hide friends.';
-const unhideAllLimit = 'Cannot unhide hidden players, try again later.';
-const unhideAllLimitNote = 'You can only do this once per hour.';
+const hidePlayerLimit = DefinedLocalization.define({
+	default: 'Cannot hide any more players.',
+	ru: 'Достигнут лимит скрытия игроков.'
+});
+const cannotHidePlayerInParty = DefinedLocalization.define({
+	default: 'Cannot hide players from your party.',
+	ru: 'Невозможно скрыть участников вашей пати.'
+});
+const cannotHideFriends = DefinedLocalization.define({
+	default: 'Cannot hide friends.',
+	ru: 'Невозможно скрыть ваших друзей.'
+});
+const unhideAllLimit = DefinedLocalization.define({
+	default: 'Cannot unhide hidden players, try again later.',
+	ru: 'Невозможно раскрыть скрытых игроков, попробуйте позже.'
+});
+const unhideAllLimitNote = DefinedLocalization.define({
+	default: 'You can only do this once per hour.',
+	ru: 'Вы можете делать это только один раз в час.'
+});
+const cannotHideYourself = DefinedLocalization.define({
+	default: 'Cannot hide yourself',
+	ru: 'Невозможно скрыть самого себя'
+});
+const hideConfirmation = DefinedLocalization.define({
+	default: `Are you sure you want to hide <b>#NAME#</b> ?`,
+	ru: `Вы уверены что хотите скрыть <b>#NAME#</b> ?`
+});
+const unhideConfirmation = DefinedLocalization.define({
+	default: 'Are you sure you want to unhide all temporarily hidden players ?',
+	ru: 'Вы уверены что хотите раскрыть всех временно скрытых игроков?'
+});
+const unhideConfirmationNote = DefinedLocalization.define({
+	default: 'You can only do this once per hour. This action will require re-joining the game.',
+	ru: 'Вы можете делать это только раз в час. При раскрытии игроков нужно будет перезайти в игру.'
+});
+const unhideAll = DefinedLocalization.define({
+	default: 'unhide all',
+	ru: 'раскрыть всех'
+});
+
 
 function clientInfo({ accountId, account, characterName }: IClient) {
 	return `${characterName} (${account.name}) [${accountId}]`;
@@ -128,19 +165,19 @@ export class HidingService {
 		const count = hides && hides.size || 0;
 
 		if (requester.accountId === target.accountId) {
-			saySystem(requester, `Cannot hide yourself`);
+			saySystem(requester, requester.localization.get(cannotHideYourself));
 		} else if (requester.party && includes(requester.party.clients, target)) {
-			this.notifications.addNotification(requester, simpleNotification(cannotHidePlayerInParty));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHidePlayerInParty)));
 		} else if (isFriend(requester, target)) {
-			this.notifications.addNotification(requester, simpleNotification(cannotHideFriends));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHideFriends)));
 		} else if (count >= HIDE_LIMIT) {
-			this.notifications.addNotification(requester, simpleNotification(hidePlayerLimit));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(hidePlayerLimit)));
 		} else {
 			this.notifications.addNotification(requester, {
 				id: 0,
 				name: target.pony.name || '',
 				entityId: target.pony.id,
-				message: `Are you sure you want to hide <b>#NAME#</b> ?`,
+				message: requester.localization.get(hideConfirmation),
 				flags: NotificationFlags.Yes | NotificationFlags.No | (target.pony.nameBad ? NotificationFlags.NameBad : 0),
 				accept: () => this.confirmHide(requester, target, timeout),
 			});
@@ -150,13 +187,13 @@ export class HidingService {
 		const unhideTimestamp = this.unhides.get(requester.accountId) || 0;
 
 		if (unhideTimestamp > Date.now()) {
-			this.notifications.addNotification(requester, simpleNotification(unhideAllLimit, unhideAllLimitNote));
+			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(unhideAllLimit), requester.localization.get(unhideAllLimitNote)));
 		} else {
 			this.notifications.addNotification(requester, {
 				id: 0,
 				name: '',
-				message: 'Are you sure you want to unhide all temporarily hidden players ?',
-				note: 'You can only do this once per hour. This action will require re-joining the game.',
+				message: requester.localization.get(unhideConfirmation),
+				note: requester.localization.get(unhideConfirmationNote),
 				flags: NotificationFlags.Yes | NotificationFlags.No,
 				accept: () => this.unhideAll(requester),
 			});
@@ -165,11 +202,9 @@ export class HidingService {
 	confirmHide(requester: IClient, target: IClient, timeout: number) {
 		if (this.hide(requester, target, timeout)) {
 			let message = `${requester.characterName} (${requester.account.name}) hides ${clientInfo(target)}`;
-
 			if (timeout === 0) {
 				message += ' (permanent)';
 			}
-
 			this.log(systemMessage(requester.accountId, message));
 		}
 	}
@@ -249,7 +284,7 @@ export class HidingService {
 			this.unhidesAll.next(by);
 		}
 
-		this.log(systemMessage(by, 'unhide all'));
+		this.log(systemMessage(by, byClient.localization.get(unhideAll)));
 	}
 	merged(target: string, merge: string) {
 		const targetHides = this.hides.get(target);

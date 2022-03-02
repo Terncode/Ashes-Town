@@ -112,7 +112,7 @@ export class WallController implements Controller {
 
 	setWall(x: number, y: number, isXAxis: boolean, wallType: WallType) {
 		if (x < 0 || y < 0 || x >= this.width || y >= this.height)
-		return WallType.None;
+			return WallType.None;
 
 		if (isXAxis) {
 			const wType = this.getHorizontalWallTypeAt(x, y);
@@ -145,7 +145,7 @@ export class WallController implements Controller {
 			let value = 0;
 
 			for (let j = 0; j < 8; j++) {
-				if (!!this.vWalls.get(i + j)) {
+				if (this.vWalls.get(i + j)) {
 					value |= (1 << j);
 					wallTypes.push(this.getVerticalWallTypeHash(i + j));
 				}
@@ -157,7 +157,7 @@ export class WallController implements Controller {
 			let value = 0;
 
 			for (let j = 0; j < 8; j++) {
-				if (!!this.hWalls.get(i + j)) {
+				if (this.hWalls.get(i + j)) {
 					value |= (1 << j);
 					wallTypes.push(this.getHorizontalWallTypeHash(i + j));
 				}

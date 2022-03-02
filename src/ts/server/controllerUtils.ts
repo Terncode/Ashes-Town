@@ -9,7 +9,7 @@ import { setEntityName, updateEntityState } from './entityUtils';
 import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
-import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
 
 export function validateItem(type: number) {
@@ -67,7 +67,7 @@ export function createCoolDownGive(type: number, message?: string) {
 			if (client.pony.options && client.pony.options.hold) {
 				const createInventoryItem = holdableMap.get(client.pony.options.hold);
 				if (createInventoryItem) {
-					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 					return;
 				}
 			}
@@ -89,7 +89,7 @@ export function giveBypassTrade(type: number, message?: string) {
 		if (client.pony.options && client.pony.options.hold) {
 			const createInventoryItem = holdableMap.get(client.pony.options.hold);
 			if (createInventoryItem) {
-				saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 				return;
 			}
 		}
@@ -209,27 +209,27 @@ export function createWoodenFenceMaker(world: World, map: ServerMap) {
 		...repeat(2, entities.woodenFencePole4),
 		entities.woodenFencePole5,
 	], [
-			...repeat(5, entities.woodenFenceBeamH1),
-			...repeat(5, entities.woodenFenceBeamH2),
-			...repeat(5, entities.woodenFenceBeamH3),
-			entities.woodenFenceBeamH4,
-			entities.woodenFenceBeamH5,
-			entities.woodenFenceBeamH6,
-		], [
-			entities.woodenFenceBeamV1,
-			entities.woodenFenceBeamV2,
-			entities.woodenFenceBeamV3,
-		]);
+		...repeat(5, entities.woodenFenceBeamH1),
+		...repeat(5, entities.woodenFenceBeamH2),
+		...repeat(5, entities.woodenFenceBeamH3),
+		entities.woodenFenceBeamH4,
+		entities.woodenFenceBeamH5,
+		entities.woodenFenceBeamH6,
+	], [
+		entities.woodenFenceBeamV1,
+		entities.woodenFenceBeamV2,
+		entities.woodenFenceBeamV3,
+	]);
 }
 
 export function createStoneWallFenceMaker(world: World, map: ServerMap) {
 	return createFenceMaker(world, map, 2, [
 		entities.stoneWallPole1,
 	], [
-			entities.stoneWallBeamH1,
-		], [
-			entities.stoneWallBeamV1,
-		]);
+		entities.stoneWallBeamH1,
+	], [
+		entities.stoneWallBeamV1,
+	]);
 }
 
 export function createWallMaker(
@@ -271,33 +271,33 @@ export function createHoverVoid(world: World, map: ServerMap) {
 
 export function createParkFenceMaker(world: World, map: ServerMap) {
 	return createFenceMaker(world, map, 1, [
-//		...repeat(2, entities.woodenFencePole1),
-//		...repeat(2, entities.woodenFencePole2),
-//		...repeat(2, entities.woodenFencePole3),
-//		...repeat(2, entities.woodenFencePole4),
+		//		...repeat(2, entities.woodenFencePole1),
+		//		...repeat(2, entities.woodenFencePole2),
+		//		...repeat(2, entities.woodenFencePole3),
+		//		...repeat(2, entities.woodenFencePole4),
 		entities.parkFencePole1,
 	], [
-			...repeat(1, entities.parkFenceBeamH2),
-			...repeat(1, entities.parkFenceBeamH3),
-	//		...repeat(5, entities.woodenFenceBeamH3),
-	//		entities.woodenFenceBeamH4,
-	//		entities.woodenFenceBeamH5,
-			entities.parkFenceBeamH1,
-		], [
+		...repeat(1, entities.parkFenceBeamH2),
+		...repeat(1, entities.parkFenceBeamH3),
+		//		...repeat(5, entities.woodenFenceBeamH3),
+		//		entities.woodenFenceBeamH4,
+		//		entities.woodenFenceBeamH5,
+		entities.parkFenceBeamH1,
+	], [
 		//	entities.woodenFenceBeamV1,
 		//	entities.woodenFenceBeamV2,
-			entities.parkFenceBeamV1,
-		]);
+		entities.parkFenceBeamV1,
+	]);
 }
 
 export function createBarberedFence(world: World, map: ServerMap) {
 	return createFenceMaker(world, map, 3, [
 		entities.barberPole,
 	], [
-			entities.barberWireH,
-		], [
-			entities.barberWireV,
-		]);
+		entities.barberWireH,
+	], [
+		entities.barberWireV,
+	]);
 }
 
 export function createWhiteFence(world: World, map: ServerMap) {
@@ -309,8 +309,8 @@ export function createWhiteFence(world: World, map: ServerMap) {
 		...repeat(2, entities.woodenfencebroken2),
 		entities.woodenfence1,
 	], [
-			entities.woodenfencegap,
-		], [
-			entities.woodenfence1,
+		entities.woodenfencegap,
+	], [
+		entities.woodenfence1,
 	]);
 }

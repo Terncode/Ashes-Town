@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
@@ -18,7 +18,6 @@ export class TradeModal implements OnInit, OnDestroy {
 	readonly moneyEmoji = '🍀';
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	@ViewChild('list', { static: true }) list!: ElementRef<HTMLDivElement>;
 	private haveCache = new Map<string, number>();
 	private canAdd = new Map<string, boolean>();
 	selected?: DetailedTrade;
@@ -26,6 +25,7 @@ export class TradeModal implements OnInit, OnDestroy {
 	tradeData: TradeData = { trades: [], id: -1 };
 	private fullInv: boolean | undefined;
 	private subscriptions: Subscription[] = [];
+
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
 		this.tradeData = this.modalService.config.initialState as TradeData;
@@ -186,21 +186,16 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
-			await this.game.socket.server.tradeItem({
-				tradeId: this.tradeData.id,
-				id: trade.id,
-				price,
-				sell
-			});
-				this.haveCache.clear();
-				this.canAdd.clear();
-				if (this.selected && !this.canTrade(this.selected)) {
-					this.selectFirstAvailableTrade();
-				}
-			} catch (error) {
-				DEVELOPMENT && console.error(error);
-				this.error = 'Trade failed';
+			await this.game.socket.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
+			this.haveCache.clear();
+			this.canAdd.clear();
+			if (this.selected && !this.canTrade(this.selected)) {
+				this.selectFirstAvailableTrade();
 			}
+		} catch (error) {
+			DEVELOPMENT && console.error(error);
+			this.error = 'Trade failed';
+		}
 	}
 	getInvButton(trade: DetailedTrade): ItemButtonAction {
 		const inv = getInventoryItemById(trade.id)!;

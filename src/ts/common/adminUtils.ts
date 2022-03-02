@@ -10,6 +10,7 @@ import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from '../client/icons';
 import { element, textNode } from '../client/htmlUtils';
+import { SupporterData } from './interfaces';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -103,7 +104,7 @@ function formatChatLine(l: string): HTMLElement {
 	// 00:00:01 [merged][dev][Autumn Leafs][ignored] hello world
 	// 00:00:01 [merged][dev][main][Autumn Leafs][ignored] hello world
 
-	/* tslint:disable:max-line-length */
+	/* eslint-disable:max-line-length */
 	const regex = /^([0-9:]+) (\[(?:merged|\d+|\d+:merged|[a-z0-9]{24})\])?\[([a-z0-9_-]+)\](?:\[([a-z0-9_-]+)\])?((?:\[.*?\])?)(?:\[(muted|ignored|ignorepub)\])?\t(.*)$/;
 	const m = regex.exec(l);
 
@@ -414,15 +415,22 @@ export function duplicatesCollector(duplicates: string[]) {
 }
 
 export function storedSupporterLevel(account: AccountBase<any>) {
-	return account.supporterTier! & 0xf;
+	return (account.supporterTier! & 0xf);
 }
 
-export function supporterLevel(account: AccountBase<any>) {
+export function supporterData(account: AccountBase<any>): SupporterData | undefined {
 	const flags = account.supporter!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
 	const levelSupporter = storedSupporterLevel(account);
 	const flagsSupporter = flags & 0xf;
-	return Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
+	const level = Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
+	if (level === 0) {
+		return undefined;
+	}
+	return {
+		level,
+		actualLevel: level - 1,
+	};
 }
 
 export function isPastSupporter(account: AccountBase<any>) {

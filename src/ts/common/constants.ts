@@ -75,7 +75,7 @@ export const PARTY_LIMIT = {
 	sup2: 65,
 	sup3: 100,
 };
-export const FRIENDS_LIMIT  = {
+export const FRIENDS_LIMIT = {
 	default: 250,
 	sup2: 300,
 	sup3: 350,
@@ -106,10 +106,11 @@ export const FREE_ITEMS_COOLDOWN = 2 * MINUTE;
 
 export const LATEST_CHARACTER_LIMIT = 10;
 export const BASE_CHARACTER_LIMIT = 1000;
+export const ADDITIONAL_CHARACTERS_SUPPORTER0 = 100;
 export const ADDITIONAL_CHARACTERS_SUPPORTER1 = 200;
 export const ADDITIONAL_CHARACTERS_SUPPORTER2 = 300;
 export const ADDITIONAL_CHARACTERS_SUPPORTER3 = 450;
-export const ADDITIONAL_CHARACTERS_PAST_SUPPORTER = 100;
+export const ADDITIONAL_CHARACTERS_PAST_SUPPORTER = 50;
 
 export const ADDITIONAL_INVENTORY_SUPPORTER1 = 12;
 export const ADDITIONAL_INVENTORY_SUPPORTER2 = 24;
@@ -198,6 +199,7 @@ export const ALERT_EXPIRES = [
 	{ name: '5d', length: 5 * DAY },
 	{ name: '7d', length: 7 * DAY },
 	{ name: '2w', length: 2 * WEEK },
+	{ name: '100y', length: -1 },
 ];
 
 export const MONTH_NAMES_EN = [
@@ -219,60 +221,6 @@ export const OFFLINE_PONY = 'FAKVlZUvLy82QIxojQAn4ADAAYQBQQGCA4ACCIiiKCA=';
 export const SUPPORTER_PONY = 'IAfz9PUFLUnapSD/1wD5aFT/////+e5jAKgpgAJGQlYAIFySAAYABrhnrdCeWGH2ATwBwSgkugAGqFtQtqFtQACA';
 export const DISCORD_PONY = 'IA1yidplAf/U7f/u+P/09vfb8P/h8v8sLjIgIiUvMTY2OT+Xp+Fpa3RnkJBBGIE1ABP/gAHAAPQKANFQ/0xUA2V2P+CKgG6I5/wQDAogCM4ARRgBOKAKogULmfANAXM3f4AkcziCGvz/gNAN0A0N0N0NAN0A0A==';
 export const WHISKEY_SHOT_PONY = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
-
-const SUPPORTER_REWARDS_COMMON = [
-	`In-game supporter tag`,
-	`Supporter chat color`,
-	`Access to pony exports`,
-	`Ability to change party island weather using /weather command`,
-];
-
-const SUPPORTER_REWARDS_MORE = [
-	`Access to private Discord chats`,
-	`Early access to new and experimental features`,
-];
-
-export const SUPPORTER_REWARDS = [
-	[],
-	[
-		...SUPPORTER_REWARDS_COMMON,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER1} additional slots for party members`,
-		`${ADDITIONAL_AFK_SUPPORTER1} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
-	],
-	[
-		...SUPPORTER_REWARDS_COMMON,
-		...SUPPORTER_REWARDS_MORE,
-		`${ADDITIONAL_FRIENDS_SUPPORTER2} additional slots for friends`,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER2} additional slots for party members`,
-		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER2} additional days to preserving existing party`,
-		`${ADDITIONAL_AFK_SUPPORTER2} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
-	],
-	[
-		...SUPPORTER_REWARDS_COMMON,
-		...SUPPORTER_REWARDS_MORE,
-		`${ADDITIONAL_FRIENDS_SUPPORTER3} additional slots for friends`,
-		`${ADDITIONAL_PARTYMEMBERS_SUPPORTER3} additional slots for party members`,
-		`${ADDITIONAL_PARTYPRESERVE_SUPPORTER3} additional days to preserving existing party`,
-		`${ADDITIONAL_AFK_SUPPORTER3} additional minutes to AFK timeout`,
-		`${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
-		`${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
-	],
-];
-
-export const SUPPORTER_REWARDS_LIST = [
-	...SUPPORTER_REWARDS_COMMON,
-	...SUPPORTER_REWARDS_MORE,
-	`Additional slots for saving ponies`,
-	`Additional slots for inventory`,
-];
-
-export const PAST_SUPPORTER_REWARDS = [
-	`${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} additional slots for saving ponies`,
-];
 
 export const GENERAL_RULES = [
 	`Be kind to others`,

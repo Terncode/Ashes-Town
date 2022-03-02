@@ -102,6 +102,7 @@ export function createShelter1(world: World): ServerMap {
 
 	placeInRow(3, 9, 8, 1, entities.shelterWallTop, add);
 
+	add(entities.shelterWallSingleOutline(14, 9));
 	placeInRow(14, 9, 7, 1, entities.shelterWallSingleCover, add);
 	placeInRow(14, 9, 7, 1, entities.shelterWallTop, add);
 

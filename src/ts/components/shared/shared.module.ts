@@ -82,12 +82,13 @@ import { SiteNamePipe } from './pipes/siteName';
 import { VisitPTButton } from './visit-pt-button/visit-pt-button';
 import { VisitPTPony } from './visit-pt-pony/visit-pt-pony';
 import { TradeModal } from './trade-modal/trade-modal';
-import { TradeBox } from './trade-box/trade-box';
+import { InteractionManager } from './interaction-manager/interaction-manager';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { Ng2OdometerModule } from 'ng2-odometer';
+import { PickableModal } from './pickable-modal/pickable-modal';
 
 const declarations = [
 	ActionBar,
@@ -121,8 +122,9 @@ const declarations = [
 	CustomCheckbox,
 	DatePicker,
 	SignInBox,
-	TradeBox,
+	InteractionManager,
 	TradeModal,
+	PickableModal,
 	PonyBox,
 	ModBox,
 	PartyBox,

@@ -12,35 +12,35 @@ const maxExtendedDescriptionLen = 2048;
 
 /* istanbul ignore next */
 const createLogEvent = (config: ServerConfig) =>
-		async (
-			sourceAccount: ID | undefined, account: ID | undefined, pony: ID | undefined, originInfo: IOriginInfo | undefined, type: string,
-			message: string, desc?: string, stack = true, shouldTruncate = true
-		) => {
-			const server = config.id;
+	async (
+		sourceAccount: ID | undefined, account: ID | undefined, pony: ID | undefined, originInfo: IOriginInfo | undefined, type: string,
+		message: string, desc?: string, stack = true, shouldTruncate = true
+	) => {
+		const server = config.id;
 
-			if (desc && shouldTruncate) {
-				desc = truncate(desc, { length: maxDescLength });
-			}
+		if (desc && shouldTruncate) {
+			desc = truncate(desc, { length: maxDescLength });
+		}
 
-			const origin = originInfo && { ip: originInfo.ip, country: originInfo.country };
+		const origin = originInfo && { ip: originInfo.ip, country: originInfo.country };
 
-			try {
-				const event = stack && await Event.findOne({ server, account, pony, type, message, origin }).exec();
-				if (event) {
-					if (!event.desc || ((event.desc.length < maxDescLength || !shouldTruncate) && desc && event.desc.indexOf(desc) === -1)) {
-						const newDescription = truncate(`${desc || ''}\n${event.desc || ''}`.trim(), { length: maxExtendedDescriptionLen });
-						event.desc = newDescription;
-					}
-					return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
-				} else {
-					return Event.create(<IEvent>{ server, account, sourceAccount, pony, type, message, origin, desc });
+		try {
+			const event = stack && await Event.findOne({ server, account, pony, type, message, origin }).exec();
+			if (event) {
+				if (!event.desc || ((event.desc.length < maxDescLength || !shouldTruncate) && desc && event.desc.indexOf(desc) === -1)) {
+					const newDescription = truncate(`${desc || ''}\n${event.desc || ''}`.trim(), { length: maxExtendedDescriptionLen });
+					event.desc = newDescription;
 				}
-			} catch (error) {
-				Logger.logger.error(error);
+				return Event.updateOne({ _id: event._id }, { desc: event.desc, count: event.count + 1 }).exec();
+			} else {
+				return Event.create(<IEvent>{ server, account, sourceAccount, pony, type, message, origin, desc });
 			}
+		} catch (error) {
+			Logger.logger.error(error);
+		}
 
-			return null;
-		};
+		return null;
+	};
 
 const ignoreWarnings = ['Suspicious message', 'Spam'];
 
@@ -78,19 +78,19 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 		Logger.logger.error(error, desc || '');
 	};
 	const system = (message: string, desc?: string, logEvent = true) => {
-		if (logEvent) {
-			log('info', message, desc);
-		}
+			if (logEvent) {
+				log('info', message, desc);
+			}
 
-		Logger.system(accountId, message);
-	},
-	systemLog = (message: string) => {
-		Logger.system(accountId, message);
-		DEVELOPMENT && Logger.logger.log(message);
-	},
-	setPony = (newPony: any) => {
-		pony = newPony;
-	};
+			Logger.system(accountId, message);
+		},
+		systemLog = (message: string) => {
+			Logger.system(accountId, message);
+			DEVELOPMENT && Logger.logger.log(message);
+		},
+		setPony = (newPony: any) => {
+			pony = newPony;
+		};
 
 	const suspicious = (message: string) => {
 		log('Mod-Suspicious', 'Suspicious messages', message);
@@ -103,9 +103,12 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	};
 	const auditLog = (action: AuditLogAction, desc?: string, actionAccount?: IAccount, ponyID?: ID, originInfo?: OriginInfo) => {
 		const actionAccountID = actionAccount ? actionAccount.id : undefined;
-		writeAuditLog(server, action, account!.toString(), actionAccountID, ponyID && ponyID.toString(), originInfo, desc);
+		const data = writeAuditLog(server, action, account!.toString(), actionAccountID, ponyID && ponyID.toString(), originInfo, desc);
 		if (DEVELOPMENT) {
 			Logger.logger.debug('[event]', `[Mod-Audit]`, account);
+		}
+		if (actionAccount) {
+			Logger.log(Logger.formatMessage(actionAccount._id, '[audit-log]', data));
 		}
 	};
 

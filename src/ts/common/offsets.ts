@@ -94,7 +94,7 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 2],
 	[0, 3],
 	[0, 1],
-	[0, 1],
+	[0, 2],
 	[0, 1], // 15
 	[0, 9],
 	[0, 3],
@@ -103,12 +103,12 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3], // 20
 	[0, 3],
 	[0, 2],
-	[0, 3],
+	[0, 2],
 	[0, 3],
 	[0, 3], // 25
 	[0, 2],
 	[0, 3],
-	[-1, 3],
+	[-2, 2],
 	[0, 3],
 	[0, 3], // 30
 	[0, 3],
@@ -120,22 +120,28 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3],
 	[0, 3],
 	[0, 3],
-	[0, 3],
+	[-1, 3], // 40
 	[-1, 5], //griff1
 	[0, 6], //griff2
 	[1, 5], //griffback1
 	[1, 5], //griffback2
-	[0, 4], //dreads1
+	[0, 4], //45 dreads1
 	[0, 4], //dreads2
 	[0, 2], //native
-	[0, 3],
-	[1, 4],
-	[0, 2],
+	[0, 3], //cupcakes
+	[1, 4], //karen
+	[0, 2], //50 nitro experss
 	[0, 6], //short army
-	[0, 3], //new
-	[0, 2], //new
-	[0, 1], //new
-	[0, 0], //new
+	[0, 3], //copy
+	[0, 2], //elvis
+	[0, 1], //elvis short
+	[0, 0], //55 colt
+	[0, 3], //ermelya
+	[-2, 4], //2007
+	[-1, 4], //memegirl
+	[0, 3], //bulochka
+	[-1, 3], //60 horsewife
+	[1, 2], //native
 	//bigger x = more right, bigger y = more down
 ]);
 
@@ -145,11 +151,11 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -5],
 	[0, -4],
 	[0, -4],
-	[0, -4], // 5
-	[0, -4],
+	[0, -6], // 5
+	[0, -6],
 	[1, -4],
 	[0, -4],
-	[0, -3],
+	[0, -5],
 	[0, -4], // 10
 	[0, -4],
 	[0, -3],
@@ -166,34 +172,40 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -5],
 	[0, -4],
 	[1, -3], // 25
-	[0, -4],
+	[0, -5],
 	[0, -4],
 	[0, -4],
 	[0, -4],
 	[0, -4], // 30
-	[0, -3],
+	[0, -4],
 	[0, -5],
 	[0, -3],
 	[0, -3],
-	[0, -3], // 35
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
-	[0, -3],
+	[0, -4], // 35
+	[0, -4],
+	[0, -4],
+	[0, -4],
+	[0, -4],
+	[0, -4], //40
 	[0, -2], //griff1
 	[0, -2], //griff2
 	[0, -2], //griffback1
 	[0, -2], //griffback2
-	[0, -2], //dreads1
-	[0, -2], //dreads2
+	[0, -3], //45 dreads1
+	[0, -3], //dreads2
+	[0, -6], //native
+	[0, -4], //cupcakes
+	[0, -3], //karen
+	[0, -4], //50 nitro express
+	[0, -2], //short army
+	[0, -4], //copy
+	[0, -5], //elvis
+	[0, -6], //elvis short
+	[0, -6], //55 colt
+	[0, -4], //ermelya
+	[0, -4], //2007
+	[0, -4], //memegirl
+	[0, -5], //bulochka
+	[0, -4], //60 horsewife
 	[0, -4], //native
-	[0, -4],
-	[0, -3],
-	[0, -5],
-	[0, -3], //short army
-	[0, -4], //new
-	[0, -5], //new
-	[0, -6], //new
-	[0, -6], //new
 ]);

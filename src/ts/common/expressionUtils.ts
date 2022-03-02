@@ -173,14 +173,14 @@ function any(obj: object) {
 
 const bigEyes = /[O0ÒÓÔÕŌŎQ]/;
 const cryingEye = /[;pqPQTyY]/;
-const tears = "(['`,]?)";
+const tears = '([\'`,]?)';
 const tearsRegex = /['`,]/;
 const verticalRightRegex = new RegExp(`^${any(verticalEyesRight)}${tears}-?${any(muzzlesRight)}$`);
 const verticalLeftRegex = new RegExp(`^${any(muzzlesLeft)}-?${tears}${any(verticalEyesLeft)}$`);
 const horizontalRegex = new RegExp(`^${any(horizontalEyesRight)}(//)?${any(horizontalMuzzles)}(//)?${any(horizontalEyesLeft)}$`);
 
 function matchVertical(
-	text: string, regex: RegExp, flip: boolean, muzzleMap: Dict<Muzzle>, eyesMap: Dict<Eye>, command: boolean = false
+	text: string, regex: RegExp, flip: boolean, muzzleMap: Dict<Muzzle>, eyesMap: Dict<Eye>, command = false
 ): Expression | undefined {
 	if (!command && /^([|]{2,}|BS|8x|x8|x-?x|\d+)$/i.test(text))
 		return undefined;
@@ -207,7 +207,7 @@ function matchVertical(
 	return { right, left, muzzle, rightIris, leftIris, extra };
 }
 
-function matchHorizontal(text: string, command: boolean = false): Expression | undefined {
+function matchHorizontal(text: string, command = false): Expression | undefined {
 	if (!command && /\.\.|--|vv|uu|qq|pp|nn|^\d+$/i.test(text)) {
 		return undefined;
 	}
@@ -299,7 +299,7 @@ function matchOther(text: string): Expression | undefined {
 	}
 }
 
-export function matchExpression(text: string, command: boolean = false): Expression | undefined {
+export function matchExpression(text: string, command = false): Expression | undefined {
 	if (/тот/ui.test(text)) {
 		return undefined;
 	}

@@ -1,0 +1,15 @@
+@import '../../../../styles/partials/variables';
+
+.item {
+    align-items: center;
+    text-align: center;
+    border-radius: 5px;
+    transition: 0.1s background-color;
+    width: 150px;
+    height: 125px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}

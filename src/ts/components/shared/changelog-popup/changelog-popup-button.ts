@@ -2,7 +2,7 @@ import { Component, OnDestroy, ViewChild, TemplateRef, OnInit } from '@angular/c
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { SECOND } from '../../../common/constants';
-import { CHANGELOG } from '../../../generated/changelog';
+import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { PonyTownGame } from '../../../client/game';
 
 @Component({
@@ -28,7 +28,7 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 			return;
 
 		const changelogVersion = this.game.settings.account.changelogVersion;
-		if (changelogVersion !== CHANGELOG[0].version) {
+		if (changelogVersion !== CHANGELOG.default[0].version) {
 			this.openModal();
 		}
 	}

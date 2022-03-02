@@ -129,8 +129,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
-	const grassTiles = isCave ? sprites.caveTiles : isStable ? sprites.stableTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
-	const grassPalette = grassTiles.palettes[(isCave || isStable || isSewers) ? 0 : (isAutumn ? 1 : 0)];
+	const grassTiles = isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 7 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
@@ -534,7 +534,7 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.SewerWater:
 			return TileTypeNumber.SewerWater;
 		case TileType.SaloonWood:
-				return TileTypeNumber.SaloonWood;
+			return TileTypeNumber.SaloonWood;
 		case TileType.ElevatedSaloonWood:
 			return TileTypeNumber.SaloonWood;
 		case TileType.Boat:

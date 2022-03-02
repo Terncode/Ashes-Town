@@ -1,4 +1,109 @@
-#### v1.21.1
+#### v1.21.8 12-25-2021
+- Happy Hearth's Warming!
+- Added holiday weapons to Copper Cap' trades
+- Ping-Pong's toys on sale for the holidays!
+- Added ability to separate front legs patterns
+- Added ability to separate back legs patterns
+- Added ability to separate sleeves
+- Added workbench to house items
+- Improved some sprites
+- Improved some mane patterns
+- Improved main map
+- Improved landmines explosion animation
+- Slightly increased landmines explosion radius
+- Slightly lowered landmines time until detonation
+- Slightly lowered brightness of Stable
+- Fixed being able to switch to same character
+- Fixed expression changing when holding items
+- Fixed using house toolbox removing held item
+- Fixed being able to block entrance to Copper Caps with a campfire
+- Fixed Nitro Express wearing inappropriate clothing for a cold winter
+- Fixed issues with torn sleeves
+- Fixed map errors
+
+#### v1.21.7 12-07-2021
+- Winter!
+- Added drinks selection window to Saloon cabinets and shelves
+- Added 1 new waist accessory
+- Added 2 new patterns to head bandages
+- Added more russian localization
+- Added Stable tiles to placeable house tiles
+- Improved Saloon outerior lights
+- Improved some sprites
+- Fixed Supporter tag not being visible in character editor
+- Fixed animated inventory items sometimes having weird colors
+- Fixed Saloon window light clipping through characters at night
+- Fixed being able to walk away from trader while trading window is open
+- Fixed various typos
+- Fixed map errors
+
+#### v1.21.6 11-22-2021
+- Nightmare Night is over
+- Added ability to enter baths
+- Added /cleanhouse alias to /clearhouse command
+- Improved power armor helmet patterns
+- Improved Help page
+- Fixed colliders sometimes not being removed when removing a house object
+- Fixed layering issues with power armor helmet
+- Fixed issues with power armor mask
+- Fixed some issues with Patreon
+
+#### v1.21.5 10-31-2021
+- Improved some manes
+- Improved some mane patterns
+- Improved some sprites
+- Improved night time light in Saloon
+- Improved radroach waypoints
+- Fixed "Export pony" button not appearing for Tier 0 supporters
+- Fixed various issues when server time is frozen
+- Fixed various issues with manes
+- Fixed issues with front leg gloves patterns
+- Fixed other various issues with character sprites
+- Fixed map errors
+
+#### v1.21.4 10-24-2021
+- Nightmare Night!
+- Added more spookiness!
+- Ping-Pong's toys on sale during Nightmare Night event!
+- Added new Nightmare Night song "Total Eclipse"
+- Added electric prods and scythes
+- Added 6 new manes
+- Added 3 new toys
+- Added 2 new face patterns
+- Added 5 new emojis
+- Added more russian localization
+- Scythes will be available to buy from Copper Caps every day during Nightmare Night
+- Changed day cycle during Nightmare Night event
+- Improved some sprites
+- Improved Nuka and Sparkle sign lights
+- Improved toy and head accessory offsets with some manes
+- Fixed various issues with Patreon rewards
+- Fixed some issues with back legs bottom armor pieces
+- Fixed wearing front leg gloves on one leg making accessory on the other leg to be displayed above chest sleeves
+- Fixed griffon claws being displayed under front leg gloves
+- Fixed ear being displayed under manes when wearing Enclave earless mask
+- Fixed not being able to put campfires near Saloon during night time
+- Fixed being able to put campfires under utility poles
+- Fixed some map errors
+
+#### v1.21.3 10-13-2021
+- Season changed to Autumn!
+- Fixed more Patreon reward issues
+- Fixed supporter rewards list on the account page
+- Fixed disable/enable popup messages being reversed in some cases
+- Fixed various map errors
+- Fixed eyes opening wide when nodding
+
+#### v1.21.2 10-11-2021
+- Added dates to the changelog
+- Added changelog localization
+- Improved the main map
+- Improved some sprites
+- Slowed down walking speed a bit
+- Fixed some issues with trades
+- Fixed Patreon rewards not matching correct tier
+
+#### v1.21.1 09-20-2021
 - Added 1 new (diamond dog) tail
 - Improved walking animation
 - Improved some sprites
@@ -10,7 +115,7 @@
 - Fixed changeling belly lines not being visible
 - Fixed buttmarks being displayed on top of the changeling shell
 
-#### v1.21.0
+#### v1.21.0 09-20-2021
 - Added Terms of Service confirmation popup
 - Added RU localization to: <br>&nbsp;&nbsp;- In-game pop-up messages <br>&nbsp;&nbsp;- Terms of Service <br>&nbsp;&nbsp;- Privacy Policy
 - Added ambient light to Saloon
@@ -47,7 +152,7 @@
 - Updated About page
 - Optimized server performance
 
-#### v1.20.0
+#### v1.20.0 06-25-2021
 - Extended inventory!
 - Updated Patreon rewards: <br>&nbsp;&nbsp;- Added additional inventory slots <br>&nbsp;&nbsp;- Added additional slots for party members <br>&nbsp;&nbsp;- Added additional days to preserve parties <br>&nbsp;&nbsp;- Added additional slots for friends <br>&nbsp;&nbsp;- Added longer AFK timeout <br>&nbsp;&nbsp;(Please see our Patreon page for specific numbers for each tier)
 - Added 1 new hat accessory
@@ -78,7 +183,7 @@
 - Removed light emitted by pickable caps
 - Removed holding caps in mouth when picking them up
 
-#### v1.19.4
+#### v1.19.4 04-13-2021
 - Added store (inventory) action button
 - Added more variations to some house objects: <br>&nbsp;&nbsp;- Bathtub <br>&nbsp;&nbsp;- Sink <br>&nbsp;&nbsp;- Toilet
 - Added more Russian localizations
@@ -90,13 +195,13 @@
 - Fixed not being able to pick up carrots
 - Fixed old vending machine layering issues in the cave
  
-#### v1.19.3
+#### v1.19.3 04-07-2021
 - Improved item storing
 - Changed how picking up items works (items go directly into inventory if not already holding something)
 - Fixed snow patches on island during spring season
 - Fixed inventory not working on mobile
 
-#### v1.19.2
+#### v1.19.2 04-07-2021
 - <code>Any glitched flares that were purchased have been removed from inventory and refunded!</code>
 - It is now Spring!
 - Added 1 new horn
@@ -118,7 +223,7 @@
 - Fixed NPC profile box showing as a normal player in some cases
 - Spelling is magic
 
-#### v1.19.1
+#### v1.19.1 04-02-2021
 - <code>Any caps that were lost during the inventory conversion should now be added back to your account!</code>
 - Added pants with pockets
 - Added rare cap bundle drops
@@ -129,7 +234,7 @@
 - Fixed not being able to read chat message preview over action icons
 - Fixed toy and hat accessory offsets for new manes
 
-#### v1.19.0
+#### v1.19.0 04-01-2021
 - Added inventory system
 - Added inventory system related settings
 - Added being able to drop items on the ground
@@ -195,7 +300,7 @@
 
 
 
-#### v1.18.4
+#### v1.18.4 01-26-2021
 - Added <code>/nod</code> command and action button
 - Added coordinates to statistics (enable in settings)
 - Added tiled wall type for house building
@@ -210,7 +315,7 @@
 - Fixed interaction area of Saloon shelves
 - Fixed watch tower teleports
 
-#### v1.18.3
+#### v1.18.3 01-02-2021
 - The changelog pop-up now properly shows all updates within a major version
 - Improved main map
 - Improved the campfire collider
@@ -218,12 +323,12 @@
 - Fixed presents not spawning during New Years event
 - Fixed the Overmare having an incorrect hat for their icon
 
-#### v1.18.2
+#### v1.18.2 12-28-2020
 - Fixed gift inventory not updating when trading
 - Fixed previously added mouth held gun not being switchable via the action button
 - Fixed various map errors
 
-#### v1.18.1
+#### v1.18.1 12-27-2020
 - Happy Hearth's Warming!
 - Added gifts to collect
 - Added 7 new toys
@@ -255,7 +360,7 @@
 - Removed ability to fly under house roofs and inside watch towers
 - Removed being able to buy or sell gifts from Copper Caps
 
-#### v1.18.0
+#### v1.18.0 12-08-2020
 - Added snow weather
 - Added 1 new mane
 - Added 1 new neck accessory
@@ -273,7 +378,7 @@
 - Fixed being able to place campfires too close to other campfires
 - Fixed map errors
 
-#### v1.17.6
+#### v1.17.6 12-01-2020
 - Improved some sprites
 - Fixed Consume button and its color
 - Fixed incorrectly displayed character names
@@ -283,7 +388,7 @@
 - Fixed Kepler's waypoints
 - Fixed map errors
 
-#### v1.17.5
+#### v1.17.5 11-30-2020
 - Added Consume action button
 - Added <code>/get</code> command that gives you an item from your account inventory
 - Updated Help page
@@ -300,7 +405,7 @@
 - Removed crowbar from melee weapons box
 - Removed three blank back manes
 
-#### v1.17.4
+#### v1.17.4 11-16-2020
 - Added 4 new front leg armor pieces
 - Added 3 new manes
 - Added shelter map
@@ -312,7 +417,7 @@
 - Improved character water wakes
 - Fixed map errors 
 
-#### v1.17.3
+#### v1.17.3 11-07-2020
 - Finished Halloween event
 - Added more edible items
 - Updated landmine mechanic
@@ -320,7 +425,7 @@
 - Improved some sprites
 - Fixed bugs
 
-#### v1.17.2
+#### v1.17.2 10-30-2020
 - Added more edible items
 - Added ability to die from overdosing on Mint-als and alcohol
 - Improved eating and drinking effects
@@ -329,7 +434,7 @@
 - Fixed some issues with landmines
 - Removed water and Mint-als from "switch edibles to hold" action
 
-#### v1.17.1
+#### v1.17.1 10-26-2020
 - Halloween is here!
 - Added fog weather for Halloween
 - Added 2 new Halloween tracks
@@ -353,7 +458,7 @@
 - Fixed some sleeves breaking when kissing
 - Removed raider NPC
 
-#### v1.17.0
+#### v1.17.0 10-16-2020
 - Autumn has arrived!
 - Added 6 new head accessories
 - Added 3 new tails

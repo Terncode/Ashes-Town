@@ -569,7 +569,6 @@ export const enum InteractAction {
 	GiveSpoiledPizza,
 	GiveCookie1,
 	GiveCookie2,
-	GiveAlcohol,
 	GiveMedkit1,
 	GiveMedkit2,
 }
@@ -972,11 +971,37 @@ export interface Trade {
 	name?: string;
 }
 
+export interface IntractableInterfaceBase<T = any> {
+	type: string;
+	data: T;
+}
 export interface TradeData {
 	id: number;
 	trades: DetailedTrade[];
 	message?: string;
 }
+
+export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
+	type: 'trade';
+}
+
+export interface ItemPickableData {
+	id: number;
+	items: PickableData[];
+	message?: string;
+}
+export interface PickableData {
+	id: string;
+	type: number;
+}
+
+
+export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {
+	type: 'pickable';
+}
+
+
+export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface;
 
 export interface AccountData extends AccountDataExtra {
 	id: string;
@@ -985,12 +1010,18 @@ export interface AccountData extends AccountDataExtra {
 	birthyear?: number;
 	settings: AccountSettings;
 	characterCount: number;
-	supporter?: number;
+	supporter?: SupporterData;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
 }
+
+export interface SupporterData {
+	level: SupporterTierFlags;
+	actualLevel: number;
+}
+
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
@@ -1234,6 +1265,7 @@ export interface PlaceableTiles {
 export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
+	{ type: TileType.Stable, name: 'Stable' },
 	{ type: TileType.Wood, name: 'Wood' },
 	{ type: TileType.SaloonWood, name: 'Rustic wood' },
 	{ type: TileType.Grass, name: 'Grass' },
@@ -1680,7 +1712,7 @@ export interface IServerActions {
 	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void>;
+	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
 }
 
 // Pony
@@ -1720,6 +1752,11 @@ export interface PonyInfoBase<T, SET> {
 	wings: SET | undefined;
 	frontHooves: SET | undefined;
 	backHooves: SET | undefined;
+	frontLegRight: SET | undefined;
+	backLegRight: SET | undefined;
+	unlockSleeves: boolean | undefined;
+	matchFrontLegsPatterns: boolean | undefined;
+	matchBackLegsPatterns: boolean | undefined;
 
 	mane: SET | undefined;
 	backMane: SET | undefined;
@@ -1759,6 +1796,7 @@ export interface PonyInfoBase<T, SET> {
 	waistGunAccessory: SET | undefined;
 	chestAccessory: SET | undefined;
 	sleeveAccessory: SET | undefined;
+	sleeveAccessoryRight: SET | undefined;
 	backLegSleeves: SET | undefined;
 	extraAccessory: SET | undefined;
 	bodyExtras: SET | undefined;
@@ -2128,7 +2166,7 @@ export function getClosedMouth(muzzle: Muzzle) {
 		case Muzzle.SmileOpen3: //14
 		case Muzzle.SmilePant: //22
 			return 0;
-	//neutrals
+		//neutrals
 		case Muzzle.Frown: //1
 		case Muzzle.Neutral: //2
 		case Muzzle.FrownOpen: //10

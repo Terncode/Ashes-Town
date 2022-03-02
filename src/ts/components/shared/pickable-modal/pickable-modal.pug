@@ -1,0 +1,19 @@
+.modal-body
+	div.m-2.row
+			h5.modal-title.mr-auto(labelledBy=".modal")
+				| {{message}}
+
+	div.d-flex.flex-wrap
+		div.item( *ngFor="let item of itemPickableData.items" (click)="itemClick(item)")
+			entity-box.test([type]="item.type" resize="2.5" [size]="75" background="#484646")
+			span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;") {{ getEntityName(item.type) }}
+
+	//- .alert.alert-warning.mt-3.mb-0()
+	//- 	| warning
+	//- .alert.alert-danger.mt-3.mb-0()
+	//- 	| error
+
+
+.modal-footer.d-flex
+	button.btn.btn-outline-secondary((click)="close.emit()")
+		|  close

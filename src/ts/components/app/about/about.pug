@@ -24,14 +24,14 @@ h1(focusTitle) About
 		div(*ngIf="credits.length")
 			h2 The Team
 
-			.mb-4
+			.mb-4(id="the-team")
 				.row.team-members
 					.col-md-6(*ngFor="let c of credits")
 						.team-member
 							.team-avatar.float-left(
 								[style.background-image]="c.background"
 								[style.background-position]="c.position"
-								style="background-size: 328px 410px")
+								style="background-size: 344px 430px")
 							b.text-truncate.sno {{c.name}}
 							.text-muted {{c.title}}
 							site-links([links]="c.links")
@@ -39,14 +39,14 @@ h1(focusTitle) About
 		div(*ngIf="gamestaff.length")
 			h2 Game Staff
 
-			.mb-4
+			.mb-4(id="game-staff")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamestaff")
 						.team-member
 							.team-avatar.float-left(
 								[style.background-image]="c.background"
 								[style.background-position]="c.position"
-								style="background-size: 328px 410px")
+								style="background-size: 344px 430px")
 							b.text-truncate.sno {{c.name}}
 							.text-muted {{c.title}}
 							site-links([links]="c.links") 
@@ -56,7 +56,7 @@ h1(focusTitle) About
 
 			h2 Game Moderators
 
-			.mb-4
+			.mb-4(id="game-moderators")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamemoderator")
 						.team-member
@@ -68,7 +68,7 @@ h1(focusTitle) About
 			
 			h2 Game Operators
 
-			.mb-4
+			.mb-4(id="game-operators")
 				.row.team-members
 					.col-md-6(*ngFor="let c of gameoperator")
 						.team-member
@@ -110,9 +110,18 @@ h1(focusTitle) About
 		h2#changelog Changelog
 
 		div(*ngFor="let v of changelog")
-			h4 {{v.version}}
+			h4 {{v.version}} 
+				span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
 			ul
 				li(*ngFor="let c of v.changes" [innerHTML]="c")
+		div.d-flex.justify-content-center
+			button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
+				span(*ngIf="fetchingChangelog")
+					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+					| Loading
+				span(*ngIf="!fetchingChangelog")
+					fa-icon.mr-1([icon]="changelogIcon")
+					| Load more
 
 .text-center.text-muted
 	.tinyface

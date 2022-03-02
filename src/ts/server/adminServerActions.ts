@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData, accountChanged } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -40,7 +40,7 @@ import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
-import { supporterLevel } from '../common/adminUtils';
+import { supporterData } from '../common/adminUtils';
 
 @Socket({
 	id: 'admin',
@@ -358,8 +358,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const result = await removeCharacter(this.adminService, id);
 		if (result) {
 			this.auditLog('Remove pony',
-			`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
-			result && result.account.toString());
+				`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
+				result && result.account.toString());
 		}
 	}
 	@Method({ promise: true })
@@ -402,14 +402,14 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async assignAuth(authId: string, accountId: string) {
 		const auth = await assignAuth(authId, accountId);
 		if (auth) {
-			this.auditLog('Assign auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, accountId);
+			this.auditLog('Assign auth', `Provider: ${auth.provider}\nName: ${auth.name} Url: ${auth.url || 'None'}`, accountId);
 		}
 	}
 	@Method({ promise: true })
 	async removeAuth(id: string) {
 		const auth = await removeAuth(this.adminService, id);
 		if (auth) {
-			this.auditLog('Remove auth', `Provider: ${auth.provider}\nName: ${auth.name}\Url: ${auth.url || 'None'}`, auth.account && auth.account.toString());
+			this.auditLog('Remove auth', `Provider: ${auth.provider}\nName: ${auth.name} Url: ${auth.url || 'None'}`, auth.account && auth.account.toString());
 		}
 	}
 	// accounts
@@ -583,7 +583,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async setAlert(accountId: string, message: string, expiresIn: number) {
-		await setAccountAlert(accountId, message, fromNow(expiresIn));
+		await setAccountAlert(accountId, message, fromNow(expiresIn === -1 ? 3155760000000 : expiresIn));
 		const setType = expiresIn ? 'Set' : 'Unset';
 		system(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
 		if (setType === 'Set') {
@@ -591,6 +591,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		} else {
 			this.auditLog('Clear alert', undefined, accountId);
 		}
+		accountChanged(accountId);
 	}
 	// accounts - origins
 	@Method({ promise: true })
@@ -708,7 +709,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (!account) {
 			throw new Error(`Account does not exist!`);
 		}
-		const slots = getInventorySlotsCount(supporterLevel(account));
+		const slots = getInventorySlotsCount(supporterData(account));
 
 		const item = getInventoryItemById(itemId);
 		if (!item) {

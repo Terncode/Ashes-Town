@@ -242,13 +242,13 @@ export async function getAccountDetails(accountId: ID): Promise<AccountDetails> 
 		invitesSent: invitesSent.map(convertInvite),
 		state: account.state || {},
 	} : {
-			merges: [],
-			banLog: [],
-			supporterLog: [],
-			invitesReceived: [],
-			invitesSent: [],
-			state: {},
-		};
+		merges: [],
+		banLog: [],
+		supporterLog: [],
+		invitesReceived: [],
+		invitesSent: [],
+		state: {},
+	};
 }
 
 export async function getOtherStats(service: AdminService): Promise<OtherStats> {

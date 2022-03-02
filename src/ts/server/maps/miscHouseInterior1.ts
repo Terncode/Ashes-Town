@@ -50,7 +50,7 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.salooncabinet2(8.90625, 3.75));
 	add(entities.cabinetglass2ruined1(8.90625, 3.75));
 
-	add(entities.bed3Left(5.15625, 3.17));
+	add(entities.bedDoubleLeft(5.15625, 3.17));
 	add(entities.skeleton1(4.90625, 3.375));
 	add(entities.nightstand1side(4.625, 5.792));
 	add(entities.shelf1(5.40625, 3.125));
@@ -60,8 +60,8 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.kitchencabinet2(12.8125, 3.375));
 	add(entities.kitchencabinet1(13.75, 3.375));
 
-const topWall = 3;
-const wallController = new WallController(world, map);
+	const topWall = 3;
+	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
 	wallController.top = 3;
 
@@ -77,12 +77,12 @@ const wallController = new WallController(world, map);
 				wallController.toggleWall(x, 8, true, WallType.Interior2);
 			}
 		}
-			//kitchen wall
+		//kitchen wall
 		for (let y = topWall; y < 8; y++) {
 			wallController.toggleWall(10, y, false, WallType.Interior2);
 		}
-			//toilet wall
-			for (let y = topWall; y < 6; y++) {
+		//toilet wall
+		for (let y = topWall; y < 6; y++) {
 			wallController.toggleWall(4, y, false, WallType.Interior2);
 		}
 

@@ -103,7 +103,7 @@ export function itemButtonAction(icon: DrawableInstructions, id: string, count?:
 
 export function entityButtonAction(entity: string | number, title?: string): EntityButtonAction {
 	if (!title && typeof entity === 'string') {
-			title = entity;
+		title = entity;
 	}
 	return { type: 'entity', entity, title };
 }
@@ -272,17 +272,17 @@ export function createDefaultButtonActions(): ButtonActionSlot[] {
 				createExpression(Eye.Neutral2, Eye.Neutral2, Muzzle.Flat, Iris.Right, Iris.Left, ExpressionExtra.Drunk))
 		},
 	] : [
-			{ action: getActionAction('boop') },
-			{ action: getActionAction('down') },
-			{ action: getActionAction('up') },
-			{ action: getActionAction('turn-head') },
-			{ action: getActionAction('magic') },
-			{ action: expressionButtonAction(undefined) },
-			{ action: expressionButtonAction(createExpression(Eye.Closed, Eye.Closed, Muzzle.Smile)) },
-			{ action: expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral3, Muzzle.Smile)) },
-			{ action: expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Scrunch, Iris.Forward, Iris.Up)) },
-			{ action: expressionButtonAction(createExpression(Eye.Angry, Eye.Angry, Muzzle.Scrunch)) },
-		];
+		{ action: getActionAction('boop') },
+		{ action: getActionAction('down') },
+		{ action: getActionAction('up') },
+		{ action: getActionAction('turn-head') },
+		{ action: getActionAction('magic') },
+		{ action: expressionButtonAction(undefined) },
+		{ action: expressionButtonAction(createExpression(Eye.Closed, Eye.Closed, Muzzle.Smile)) },
+		{ action: expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral3, Muzzle.Smile)) },
+		{ action: expressionButtonAction(createExpression(Eye.Neutral, Eye.Neutral, Muzzle.Scrunch, Iris.Forward, Iris.Up)) },
+		{ action: expressionButtonAction(createExpression(Eye.Angry, Eye.Angry, Muzzle.Scrunch)) },
+	];
 }
 
 export function serializeActions(slots: ButtonActionSlot[]): string {
@@ -393,7 +393,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						case 'next-object': {
 							if (!isHoldingInv()) {
 								if (game.player && game.player.hold !== placeEntitiesTool.type) {
-										game.send(s => s.action(Action.SwitchToPlaceTool));
+									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(false);
 							}
@@ -564,7 +564,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const state = { ...createState(), expression: action.expression };
 					const options = { ...defaultDrawPonyOptions(), noEars: true };
 					drawHead(batch, expressionPony, headX, headY, undefined,
-						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0);
+						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false);
 
 					if (action.expression) {
 						const extra = action.expression.extra;
@@ -884,8 +884,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-melee': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel_knife.palettes![0]);
-								batch.drawSprite(sprites.wepmel_knife.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_knife.palettes![0]);
+								batch.drawSprite(sprites.wepmel$sharp_knife.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'switch-gun': {
@@ -914,8 +914,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-campfire': {
-								const palette = mockPaletteManager.addArray(sprites.campfire.palettes![0]);
-								batch.drawSprite(sprites.campfire.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.campfire_campfire.palettes![0]);
+								batch.drawSprite(sprites.campfire_campfire.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'undo': {
@@ -945,8 +945,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'paint-object': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel2_screwdriver.palettes![0]);
-								batch.drawSprite(sprites.wepmel2_screwdriver.color, WHITE, palette, 2, 6);
+								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_screwdriver.palettes![0]);
+								batch.drawSprite(sprites.wepmel$sharp_screwdriver.color, WHITE, palette, 2, 6);
 								break;
 							}
 							case 'move-object': {
@@ -1040,14 +1040,14 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							const y = getY(sprite, action.icon.offset && action.icon.offset.y);
 							batch.drawSprite(action.icon.spriteAnimated.frames[0], WHITE, palette, x, y);
 						} if (action.icon.sprite) {
-								const sprite = action.icon.sprite.color || sprites.missing_texture.color;
-								const x = getX(sprite, action.icon.offset && action.icon.offset.x);
-								const y = getY(sprite, action.icon.offset && action.icon.offset.y);
-								const palettes = action.icon.sprite.palettes!;
-								const selectedPalette = action.icon.palletIndex ? palettes[action.icon.palletIndex] : palettes[0];
-								const palette = mockPaletteManager.addArray(selectedPalette || palettes![0]);
-								batch.drawSprite(sprite, WHITE, palette, x, y);
-							}
+							const sprite = action.icon.sprite.color || sprites.missing_texture.color;
+							const x = getX(sprite, action.icon.offset && action.icon.offset.x);
+							const y = getY(sprite, action.icon.offset && action.icon.offset.y);
+							const palettes = action.icon.sprite.palettes!;
+							const selectedPalette = action.icon.palletIndex ? palettes[action.icon.palletIndex] : palettes[0];
+							const palette = mockPaletteManager.addArray(selectedPalette || palettes![0]);
+							batch.drawSprite(sprite, WHITE, palette, x, y);
+						}
 					}
 				});
 
@@ -1068,22 +1068,22 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				if (!types.length)
 					break;
 
-					const size = bufferSize * scale;
-					const entities = types.map(type => createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, game));
-					// createAnEntity(type, 0, toWorldX(size / 2 - 2), toWorldY(size * 0.75), {}, mockPaletteManager));
+				const size = bufferSize * scale;
+				const entities = types.map(type => createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, game));
+				// createAnEntity(type, 0, toWorldX(size / 2 - 2), toWorldY(size * 0.75), {}, mockPaletteManager));
 
-					const bounds = compact(entities.map(e => e.bounds)).reduce(addRects, rect(0, 0, 0, 0));
-					const center = centerPoint(bounds);
-					const buffer = drawCanvas(size, size, sprites.paletteSpriteSheet, undefined, batch => {
+				const bounds = compact(entities.map(e => e.bounds)).reduce(addRects, rect(0, 0, 0, 0));
+				const center = centerPoint(bounds);
+				const buffer = drawCanvas(size, size, sprites.paletteSpriteSheet, undefined, batch => {
 					//const buffer = drawCanvasCached(`entity:${types.join('|')}`, batch => {
-						for (const entity of entities) {
-							if (entity.draw) {
-								entity.x += toWorldX(size / 2 - 2 - center.x);
-								entity.y += toWorldY(size / 2 - center.y);
-								entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
-							}
+					for (const entity of entities) {
+						if (entity.draw) {
+							entity.x += toWorldX(size / 2 - 2 - center.x);
+							entity.y += toWorldY(size / 2 - center.y);
+							entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
 						}
-					});
+					}
+				});
 
 				context.fillStyle = ENTITY_ITEM_BG;
 				context.fillRect(0, 0, canvas.width, canvas.height);

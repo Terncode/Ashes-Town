@@ -652,7 +652,7 @@ export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: nu
 }
 
 export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
-							considerWalkableAsWater: boolean) {
+	considerWalkableAsWater: boolean) {
 	const tile = getTile(map, x, y);
 	if (tile === TileType.SewerWater)
 		return true;

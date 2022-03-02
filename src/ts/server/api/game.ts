@@ -5,7 +5,7 @@ import { UserError } from '../userError';
 import { InternalGameServerState } from '../../common/adminInterfaces';
 import { JoinResponse } from '../../common/interfaces';
 import { meetsRequirement } from '../../common/accountUtils';
-import { supporterLevel } from '../../common/adminUtils';
+import { supporterData } from '../../common/adminUtils';
 import { isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
 import * as moment from 'moment';
@@ -70,7 +70,7 @@ export const createJoinGame =
 				if (server.state.settings.blockJoining)
 					throw new UserError('Cannot join to the server');
 
-				if (!meetsRequirement({ roles: account.roles, supporter: supporterLevel(account), supporterInvited }, server.state.require))
+				if (!meetsRequirement({ roles: account.roles, supporter: supporterData(account), supporterInvited }, server.state.require))
 					throw new UserError('Server is restricted');
 
 				if (!characterId || typeof characterId !== 'string')

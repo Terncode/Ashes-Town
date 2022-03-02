@@ -27,6 +27,7 @@ import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
 import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
+import { Changelog } from '../../generated/changelog/changelog';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -86,7 +87,7 @@ export function createDefaultPonyObject(): PonyObject {
 export function getPonyTag(pony: PonyObject, account: AccountData | undefined) {
 	if (account) {
 		const tag = canUseTag(account, pony.tag || '') ? pony.tag : undefined;
-		return (!tag && account.supporter && !pony.hideSupport) ? `sup${account.supporter}` : tag;
+		return (!tag && account.supporter?.actualLevel && !pony.hideSupport) ? `sup${account.supporter.actualLevel}` : tag;
 	} else {
 		return undefined;
 	}
@@ -146,6 +147,9 @@ export class Model {
 	updatingTakesLongTime = false;
 	suffix = '';
 	friends: Friend[] | undefined = undefined;
+	private lastChangelog: {lang: string, changelog?: Changelog} = {
+		lang: '',
+	};
 	private _pony: PonyObject = createDefaultPonyObject();
 	constructor(
 		private http: HttpClient,
@@ -274,6 +278,25 @@ export class Model {
 				setTimeout(() => this.fetchFriends(), 5000);
 			});
 	}
+	async fetchChangelog() {
+		const lang = definedLocalization.getLangKeys()[0];
+		if (this.lastChangelog.changelog && lang === this.lastChangelog.lang) {
+			return this.lastChangelog.changelog;
+		}
+		const params = new HttpParams()
+			.set('fallback', true)
+			.set('lang', lang);
+		const data = await observableToPromise(this.http.post<Changelog>('/api1/changelog', {}, { params }));
+		this.lastChangelog.lang = lang;
+		this.lastChangelog.changelog = data;
+		return this.lastChangelog.changelog;
+	}
+	get changelog() {
+		if (this.lastChangelog.changelog) {
+			return this.lastChangelog;
+		}
+		return undefined;
+	}
 	get characterLimit() {
 		return this.account ? getCharacterLimit(this.account) : 0;
 	}
@@ -293,18 +316,18 @@ export class Model {
 		return this._pony;
 	}
 	get supporter() {
-		return this.account && this.account.supporter || 0;
+		return this.account && this.account.supporter;
 	}
 	get missingBirthdate() {
 		return !!this.account && !this.account.birthdate;
 	}
 	get age() {
-		if (!!this.account) {
+		if (this.account) {
 			if (this.account.birthyear) {
 				const year = new Date().getFullYear();
 				return year - this.account.birthyear;
 			}
-			if (!!this.account.birthdate) {
+			if (this.account.birthdate) {
 				const { day, month, year } = parseISODate(this.account.birthdate);
 				const date = createValidBirthDate(day, month, year);
 				if (!date) return undefined;
@@ -519,7 +542,7 @@ export class Model {
 
 		this.pending = true;
 
-		const alert = !!this.accountAlert ? 'y' : '';
+		const alert = this.accountAlert ? 'y' : '';
 
 		return this.post<JoinResponse>('/api/game/join', { version, ponyId, serverId, alert, url: location.href })
 			.finally(() => this.pending = false);

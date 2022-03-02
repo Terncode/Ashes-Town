@@ -6,11 +6,11 @@ import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntitySta
 import { IAccount, ICharacter, IAuth } from './db';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
-import { supporterLevel, isPastSupporter } from '../common/adminUtils';
+import { supporterData, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
-import { halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
+import { deathgripGhost, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
@@ -40,7 +40,7 @@ export function toAccountData(account: IAccount): AccountData {
 		birthdate: birthdate && formatISODate(birthdate) || '',
 		birthyear,
 		settings: cloneDeep(settings || {}),
-		supporter: supporterLevel(account) || undefined,
+		supporter: supporterData(account),
 		roles: (roles && roles.length) ? [...roles] : undefined,
 		flags: (hasFlag(flags, AccountFlags.DuplicatesNotification) ? AccountDataFlags.Duplicates : 0) |
 			(isPastSupporter(account) ? AccountDataFlags.PastSupporter : 0),
@@ -191,6 +191,53 @@ export function spawnGhoul(args: {
 			}, args.presenceTime());
 		};
 		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+	};
+	createRandomTrigger();
+}
+
+export function spawnDeathGrip(args: {
+	world: World,
+	map: ServerMap,
+	points: Point[],
+	reSpawnTime: () => number,
+	presenceTime: () => number
+}) {
+	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
+
+	if (DEVELOPMENT) {
+		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+	}
+	let trigger: ServerEntity | undefined;
+	let lastPoint: Point | undefined;
+	const removeTrigger = () => {
+		if (trigger) {
+			args.world.removeEntity(trigger, args.map);
+			trigger = undefined;
+		}
+	};
+
+	const createRandomTrigger = () => {
+		removeTrigger();
+		lastPoint = sample([...args.points.filter(p => p !== lastPoint)])!;
+		trigger = add(trigger2x2(lastPoint!.x, lastPoint!.y));
+
+		trigger.trigger = (_, client) => {
+			removeTrigger();
+			let x = client.pony.x;
+			let ghost: ServerEntity;
+			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
+				ghost = add(deathgripGhost(x + 1, client.pony.y));
+			} else {
+				ghost = add(deathgripGhost(x - 1, client.pony.y));
+			}
+			setTimeout(() => {
+				args.world.removeEntity(ghost, args.map);
+				setTimeout(() => {
+					createRandomTrigger();
+				}, args.reSpawnTime());
+			}, args.presenceTime());
+		};
+	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
 	};
 	createRandomTrigger();
 }

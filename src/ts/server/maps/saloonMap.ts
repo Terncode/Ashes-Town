@@ -11,15 +11,17 @@ import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
-import { placeInRow } from '../mapBuildings';
+import { placeInRow, xmasTree } from '../mapBuildings';
 import { holdableMap } from '../../common/inventory';
 import { saySystem } from '../chat';
-import { lYouHaveToDropItemBef } from '../langServer';
+import { lYouHaveToDropItemBefPick } from '../langServer';
 import { bartenderDialogueFull, createRandomDialogue } from '../dialogues';
 import { random } from 'lodash';
 import { updateEntityVelocity, updateEntityState, setEntityAnimation } from '../entityUtils';
 import { createTrade, openClientTrade } from '../trade';
 import { alcoholTradeItems } from '../tradeItems';
+import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
+import { DefinedLocalization } from '../../common/localization';
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
@@ -45,7 +47,7 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 	npc.serverUpdate = (delta, now) => {
 		dialogue.update(delta);
 		if (sleepUntil > now)
-		return;
+			return;
 
 		let { x, y } = waypoints[waypoint];
 
@@ -78,6 +80,11 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 	};
 }
 
+const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, DefinedLocalization.define({
+	default: 'Drinks cabinet',
+	ru: 'Шкаф с напитками'
+}));
+
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	//const isWinter = season === Season.Winter;
 	//const isAutumn = season === Season.Autumn;
@@ -98,17 +105,16 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	//}
 
 	if (isHalloween) {
-		add(entities.jackoSaloon1(4.75, 4.75));
-		add(entities.jackoSaloon2(18.65625, 14.625));
+		add(entities.halloweenBannerJackosTall(23.46875, 4.1625));
+		add(entities.halloweenBannerBloodwingsTall(32.375, 4.125));
+		add(entities.jacko75(4.75, 6.625));
+		add(entities.jacko78(18.65625, 14.625));
 	}
 
 	if (isChristmas || isNewYears) {
-		//const boxOfXmas = add(entities.crateXmasWeapons(4.8125, 9.25));
-		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
-
-
-		add(entities.stablexmastree2(15.9375, 15.875));
-		add(entities.stablexmastreestump(16, 15.875));
+		add(entities.xmasTreeTiny1(5.063, 8.792));
+		add(entities.xmasTreeTiny3(25.688, 14.375));
+		xmasTree(15.9375, 15.875, add);
 		add(entities.giftPilePine(15.84375, 16.75));
 		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, add);
 		add(entities.meshura2rightSaloon(10.03125, 8.125));
@@ -181,7 +187,7 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 		drink.interact = (_, client) => {
 			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
 			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 			remove(drink);
 			holdItem(client.pony, drink.type);
@@ -224,7 +230,7 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 		const hold = client.pony.options && client.pony.options.hold || 0;
 		const invItem = holdableMap.get(hold);
 		if (invItem)
-			return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+			return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
@@ -246,7 +252,7 @@ function addInteractTall(add: (entity: ServerEntity) => ServerEntity, remove: (e
 		drink[0].interact = (_, client) => {
 			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
 			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 
 			remove(drink[0]);
 			holdItem(client.pony, drink[1]);
@@ -287,7 +293,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-//	add(entities.terminalOn (29.5, 43.09));
+	//	add(entities.terminalOn (29.5, 43.09));
 	add(entities.poolcue (25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
 	add(entities.poolcueheld (16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type);
 
@@ -332,7 +338,7 @@ export function createSaloonMap(world: World): ServerMap {
 			wallController.toggleWall(4, y,  false, WallType.Saloon); //left
 			wallController.toggleWall(map.width - 4, y, false, WallType.Saloon); //right
 		}
-	//sklad
+		//sklad
 		for (let y = topWall; y < 6; y++) {
 			wallController.toggleWall(10, y,  false, WallType.Saloon);
 		}
@@ -368,17 +374,15 @@ export function createSaloonMap(world: World): ServerMap {
 
 
 	addInteractTall(add, remove, 12.65625, 6.7917);
-	addInteractTall(add, remove, 13.65625, 6.875);
-	addInteractTall(add, remove, 14.65625, 6.875);
-	addInteractTall(add, remove, 15.65625, 6.959);
-	addInteractTall(add, remove, 16.65625, 6.875);
+	addInteractTall(add, remove, 13.65625, 6.84);
+	addInteractTall(add, remove, 14.65625, 6.84);
+	addInteractTall(add, remove, 15.65625, 6.875);
+	addInteractTall(add, remove, 16.65625, 6.84);
 	addInteractTall(add, remove, 17.65625, 6.7917);
 	addInteractTall(add, remove, 18.65625, 6.875);
 	addInteractTall(add, remove, 19.65625, 6.7917);
-	addInteractTall(add, remove, 20.65625, 6.959);
-	//addInteractTall(13.1875, 4.25);
+	addInteractTall(add, remove, 20.65625, 6.875);
 
-	//aaaaaaaaaaaaaaaaa
 
 	const saloonSofa = (x: number, y: number) => {
 		add(entities.saloonsofaback(x, y));
@@ -468,12 +472,16 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.saloonstand1(14.53125, 6.75));
 	add(entities.saloonstand2(20.75, 4.17));
 	add(entities.salooncabinet1 (19.6875, 4.67));
-	add(entities.salooncabinetdrinks1 (19.6875, 4.67));
-	add(entities.salooncabinetdrinks2 (19.6875, 4.67));
+	add(entities.salooncabinetdrinks1(19.6875, 4.67));
+
+	add(entities.salooncabinetdrinks2 (19.6875, 4.67)).interact = shelfInteract(19.6875, 4.67).interact;
 	add(entities.cabinetglass2(19.6875, 4.67));
 	add(entities.salooncabinet1(26.875, 14.625));
+
+
 	add(entities.salooncabinetdrinks1(26.875, 14.625));
-	add(entities.salooncabinetdrinks2(26.875, 14.625));
+	add(entities.salooncabinetdrinks2(26.875, 14.625)).interact = shelfInteract(26.875, 14.625).interact;
+
 	add(entities.cabinetglass2(26.875, 14.625));
 
 	add(entities.saloonCabinetHigh(11.90625, 4.25));
@@ -490,10 +498,9 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(20.3125, 3));
 	add(entities.collider1x3nofly(21.1875, 3));
 
-	add(entities.saloonShelfInteract(12.65625, 4.25));
 	const aa1 = - 0.28125;
 	add(entities.drinksshelf(13.53125, 4.167));
-	add(entities.drinksshelflower(13.53125, 4.167));
+	add(entities.drinksshelflower(13.53125, 4.167)).interact = shelfInteract(13.53125, 4.167).interact;
 	add(entities.collider3x1nofly(12.5, 3.5));
 	add(entities.collider3x1nofly(15.5, 3.5));
 	add(entities.bottle1Tall(16.84375 + aa1, 4.25));
@@ -533,12 +540,12 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.crate2A(6.125, 4.625));
 	add(entities.crate1A(4.844, 7.75));
 	add(entities.crate1B(5.063, 4.958));
-	add(entities.crate1BTall(5.000, 7.875));
+	add(entities.crate1BTall(5, 7.875));
 	add(entities.crate1BTall2(8.8125, 8.0417));
 	add(entities.crate1ATall2(9.344, 5.125));
 	add(entities.crate1B(9.219, 5.083));
 	add(entities.crate1B(4.719, 6.083));
-	add(entities.crate1A(9.250, 7.584));
+	add(entities.crate1A(9.25, 7.584));
 	add(entities.crate1ATall(4.875, 6.625));
 	add(entities.crate3BSideTall(7.281, 7.625));
 	add(entities.crate3ASide(7.281, 7.625));
@@ -555,13 +562,27 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.radio1Tall3(27.375, 14.67));
 
-	add(entities.saloonLightInside(10, 9));
-	add(entities.saloonLightInside(30, 8));
-	add(entities.saloonLightInside(20, 6));
-	add(entities.saloonLightInside(30, 18));
-	add(entities.saloonLightInside(10, 19));
-	add(entities.saloonLightInside(20, 19));
-
+	add(entities.saloonLightInsideBig(16.5, 3));
+	add(entities.saloonLightInsideRound(13, 5));
+	add(entities.saloonLightInsideRound(18, 5));
+	add(entities.saloonLightInsideBig(5, 18));
+	add(entities.saloonLightInsideBig(16, 20));
+	add(entities.saloonLightInsideBig(29, 14));
+	add(entities.saloonLightInsideBig(24, 21));
+	add(entities.saloonLightInsideBig(29, 29));
+	add(entities.saloonLightInsideSquare(5.5625, 10.5));
+	add(entities.saloonLightInsideSquare(11.5625, 10.5));
+	add(entities.saloonLightInsideSquare(17.5625, 10.5));
+	add(entities.saloonLightInsideSquare(23.5625, 10.5));
+	add(entities.saloonLightInsideSquare(24.5, 3.750));
+	add(entities.saloonLightInsideSquare(32.625, 3.750));
+	add(entities.saloonLightInsideSquare(32.625, 13.750));
+	add(entities.saloonLightInsideRound(32.625, 9.209));
+	add(entities.saloonLightInsideRound(32.625, 18.709));
+	add(entities.saloonLightInsideRound(22.65625, 14.709));
+	add(entities.saloonLightInsideRound(15.21875, 14.709));
+	add(entities.saloonLightInsideRound(7.65625, 14.709));
+	add(entities.saloonLightInsideRound(7.65625, 19.709));
 
 	map.controllers.push(new UpdateController(map));
 

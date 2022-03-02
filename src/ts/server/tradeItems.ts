@@ -48,10 +48,14 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invKatana.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
 	{ id: inv.invMachete.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
 
+	{ id: inv.invElectroProd.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 25, max: 35} },
+
 	{ id: inv.invRipper.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 	{ id: inv.invNukaSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 	{ id: inv.invSparkleSign.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 	{ id: inv.invStopSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+
+	{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
 ];
 export const rangedWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invFlareGun.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
@@ -160,8 +164,20 @@ export const fixPriceTradeItems: TradeDescription[] = [
 	{ id: inv.invLantern.id,  sellPrice: { percentage: 0.3 }, buyPrice: { max: 3 } },
 ];
 
+export const fixPriceTradeItemsHoliday: TradeDescription[] = [
+	//holiday items multiply prices by 2 or 3
+	{ id: inv.invXmasBaseballBat.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} }, //3-8
+	{ id: inv.invXmasHockeyStick.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //10-20
+	{ id: inv.invXmasGolfClub.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //10-20
+	{ id: inv.invXmasKnifeSpear.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //5-10
+	{ id: inv.invXmasStopSign.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60 , max: 90} }, //30-50
+	{ id: inv.invXmasCandyCane1.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
+	{ id: inv.invXmasCandyCane2.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
+];
+
 export const lanternTradeItem = fixPriceTradeItems[0];
 export const mintAltsTradeItem = drugTradeItems[0];
+export const holidayTradeItem = fixPriceTradeItemsHoliday[0];
 
 export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,
@@ -173,7 +189,8 @@ export const allTrades: TradeDescription[] = [
 	...alcoholTradeItems,
 
 	...vendingMachineTradeItems,
-	...fixPriceTradeItems
+	...fixPriceTradeItems,
+	//...fixPriceTradeItemsHoliday
 ];
 
 for (const tradeDescription of allTrades) {

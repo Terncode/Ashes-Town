@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { faFilter } from '../../../client/icons';
-import { AdminModel } from '../../services/adminModel';
+import { AdminModel, EventTypes } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
 import { Event } from '../../../common/adminInterfaces';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'admin-mods-reports',
@@ -11,7 +12,9 @@ import { Event } from '../../../common/adminInterfaces';
 export class AdminModsReports extends BaseEventTable {
 	readonly filterIcon = faFilter;
 
-	constructor(model: AdminModel) {
+	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
+	private eventModalRef?: BsModalRef;
+	constructor(model: AdminModel, private modalService: BsModalService) {
 		super('Mod-Report', model);
 
 		this.filterItems = (items: Event[], search: string) => {
@@ -30,5 +33,14 @@ export class AdminModsReports extends BaseEventTable {
 			}
 			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
+	}
+	openModal() {
+		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true , initialState: 'Mod-Report' as EventTypes });
+	}
+	hideModal() {
+		if (this.eventModalRef) {
+			this.eventModalRef.hide();
+			this.eventModalRef = undefined;
+		}
 	}
 }

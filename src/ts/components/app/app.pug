@@ -6,7 +6,7 @@
 	party-list#party-list([hidden]="disabledUI")
 	settings-box#settings-box
 	money-text#money-text([hidden]="disabledUI")
-	trade-box#trade-box([hidden]="disabledUI")
+	interaction-manager#interaction-manager([hidden]="disabledUI")
 	swap-box#swap-box([hidden]="disabledUI")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
 	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI")

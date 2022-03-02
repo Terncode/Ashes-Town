@@ -80,8 +80,8 @@ export class PartyService {
 				if (newLeader) {
 					this.promoteLeader(client, newLeader);
 				} else {
-					const sortedClients = party.clients.sort((c1, c2) => c1.supporterLevel < c2.supporterLevel ? 1 : -1);
-					if (sortedClients.length && sortedClients[0] && sortedClients[0].supporterLevel) {
+					const sortedClients = party.clients.sort((c1, c2) => (c1.supporterData?.actualLevel || 0) < (c2.supporterData?.actualLevel || 0) ? 1 : -1);
+					if (sortedClients.length && sortedClients[0] && sortedClients[0].supporterData?.actualLevel) {
 						if (party.leaderTimeout) {
 							clearTimeout(party.leaderTimeout);
 						}
@@ -230,7 +230,7 @@ export class PartyService {
 	cleanupParties() {
 		const now = Date.now();
 		const dateValidate = (c: IClient) => {
-			if (!c.supporterLevel) return true;
+			if (!c.supporterData) return true;
 			if (c.offline && c.offlineAt) {
 				const targetDate = now + this.getLeaderTimeout(c);
 				return c.offlineAt.getTime() > targetDate;
@@ -252,22 +252,26 @@ export class PartyService {
 		}
 	}
 	private getLeaderTimeout(leader: IClient) {
-		switch (leader.supporterLevel) {
-			case 2:
-				return DAY * 3;
-			case 3:
-				return DAY * 7;
+		if (leader.supporterData) {
+			switch (leader.supporterData.actualLevel) {
+				case 3:
+					return DAY * 3;
+				case 4:
+					return DAY * 7;
+			}
 		}
 		return LEADER_TIMEOUT;
 	}
 	static getPartyLimit(leader: IClient) {
-		switch (leader.supporterLevel) {
-			case 1:
-				return PARTY_LIMIT.sup1;
-			case 2:
-				return PARTY_LIMIT.sup2;
-			case 3:
-				return PARTY_LIMIT.sup3;
+		if (leader.supporterData) {
+			switch (leader.supporterData.actualLevel) {
+				case 2:
+					return PARTY_LIMIT.sup1;
+				case 3:
+					return PARTY_LIMIT.sup2;
+				case 4:
+					return PARTY_LIMIT.sup3;
+			}
 		}
 		return PARTY_LIMIT.default;
 	}

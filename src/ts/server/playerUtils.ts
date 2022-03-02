@@ -3,7 +3,7 @@ import { createBinaryWriter, resetWriter } from 'ag-sockets';
 import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
-import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
+import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
 	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
@@ -43,7 +43,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
-import { lPickupCoolDownMessage, lYouHaveToDropItemBef } from './langServer';
+import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
 
 const notFeelingGood = DefinedLocalization.define({
@@ -123,7 +123,7 @@ export function createClient(
 	client.friends = new Set(friends);
 	client.friendsCRC = undefined;
 	client.accountSettings = { ...account.settings };
-	client.supporterLevel = supporterLevel(account);
+	client.supporterData = supporterData(account);
 	client.mod = getModState(account);
 	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
@@ -521,7 +521,6 @@ function filterTradeItems(type: number, name: string ) {
 //const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
 //const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
-const alcoholTypes = entities.alcohol.map(f => f.type).filter(e => filterTradeItems(e, 'alcoholTypes'));
 const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
 const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
 //const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
@@ -542,7 +541,7 @@ function createFreeItemGive() {
 				if (clientHolding) {
 					const createInventoryItem = holdableMap.get(clientHolding);
 					if (createInventoryItem) {
-						saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+						saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 						return;
 					}
 				}
@@ -577,7 +576,7 @@ function createFreeItemGiveRotating() {
 			if (!hold) {
 				const createInventoryItem = holdableMap.get(clientHolding);
 				if (createInventoryItem) {
-					saySystem(client, client.localization.get(lYouHaveToDropItemBef));
+					saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
 					return;
 				}
 			}
@@ -596,7 +595,6 @@ function createFreeItemGiveRotating() {
 const giveSpoiledPizza = createFreeItemGive();
 const giveCookie1 = createFreeItemGiveRotating();
 const giveCookie2 = createFreeItemGiveRotating();
-//const giveAlcohol = createFreeItemGiveRotating();
 const giveMedkit1 = createFreeItemGive();
 const giveMedkit2 = createFreeItemGive();
 
@@ -624,7 +622,13 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 			const hold = client.pony.options && client.pony.options.hold;
 			switch (target.interactAction) {
 				case InteractAction.Toolbox: {
+					const hold = client.pony.options && client.pony.options.hold || 0;
+					const invItem = holdableMap.get(hold);
+					if (invItem) {
+					return saySystem(client, client.localization.get(lYouHaveToDropItemBefAction));
+					} else {
 					switchTool(client, false);
+					}
 					break;
 				}
 				case InteractAction.GiveSpoiledPizza: {
@@ -635,21 +639,6 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 							holdItem(pony, pizzaSpoiled);
 						}
 					});
-					break;
-				}
-				case InteractAction.GiveAlcohol: {
-					// Not needed because we don't have drinks item in inventory
-					// const isHoldingAlcohol = !!candies1TypesFiltered.find(e => e === hold);
-					// giveAlcohol(client, isHoldingAlcohol, () => {
-					// })
-
-					const hold = client.pony.options && client.pony.options.hold || 0;
-					const invItem = holdableMap.get(hold);
-					if (invItem)
-						return saySystem(client, client.localization.get(lYouHaveToDropItemBef));
-
-					const index = alcoholTypes.indexOf(client.pony.options!.hold || 0) + 1;
-					holdItem(client.pony, alcoholTypes[index % alcoholTypes.length]);
 					break;
 				}
 				case InteractAction.GiveCookie1: {
@@ -948,57 +937,61 @@ const giftTypes = [entities.gift2.type];
 
 export const toys = [
 	// hat
-	{ type: 0, multiplier: 20 },
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 7 }, // pink
+	{ type: 0, multiplier: 20 }, //20, on NMN: 20, on Xmas: 20
+	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
+	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
+	{ type: 0, multiplier: 15 }, // 15, on NMN: 16, on Xmas: 19
 	// snowpony
-	{ type: 0, multiplier: 15 },
-	{ type: 0, multiplier: 10 }, // clothes
-	{ type: 0, multiplier: 3 }, // evil
+	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 17
+	{ type: 0, multiplier: 10 }, // clothes 10, on NMN: 11, on Xmas: 15
+	{ type: 0, multiplier: 3 }, // evil 3, on NMN: 7, on Xmas: 8
 	// gift
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 }, //stable gift
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+	{ type: 0, multiplier: 5 }, //stable gift 5, on NMN: 7, on Xmas: 12
 	// hanging thing
-	{ type: 0, multiplier: 15 }, // bell
-	{ type: 0, multiplier: 15 }, // mistletoe
-	{ type: 0, multiplier: 10 }, // cookie
-	{ type: 0, multiplier: 6 }, // spider
+	{ type: 0, multiplier: 15 }, // bell 15, on NMN: 16, on Xmas: 17
+	{ type: 0, multiplier: 15 }, // mistletoe 15 , on NMN: 16, on Xmas: 17
+	{ type: 0, multiplier: 10 }, // cookie 10, on NMN: 12, on Xmas: 14
+	{ type: 0, multiplier: 6 }, // spider 6, on NMN: 14, on Xmas: 7
 	// teddy
-	{ type: 0, multiplier: 12 }, // brown
-	{ type: 0, multiplier: 12 }, // brown angel
-	{ type: 0, multiplier: 12 }, // black
-	{ type: 0, multiplier: 12 }, // black angel
-	{ type: 0, multiplier: 10 }, // brown clothes
-	{ type: 0, multiplier: 10 }, // black clothes
-	{ type: 0, multiplier: 7 }, // white santa
+	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
+	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
+	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
+	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13 
+	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
+	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
+	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14
 	// xmas tree
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
 	// deer
-	{ type: 0, multiplier: 10 },
-	{ type: 0, multiplier: 5 }, // with clothes
+	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
+	{ type: 0, multiplier: 5 }, // with clothes 5, on NMN: 6, on Xmas: 12
 	// candy horns
-	{ type: 0, multiplier: 15 }, // one
-	{ type: 0, multiplier: 10 }, // two
-	{ type: 0, multiplier: 5 }, // two (alt)
+	{ type: 0, multiplier: 15 }, // one 15, on NMN: 16, on Xmas: 17
+	{ type: 0, multiplier: 10 }, // two 10, on NMN: 11, on Xmas: 13
+	{ type: 0, multiplier: 5 }, // two (alt) 5, on NMN: 6, on Xmas: 10
 	// star
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 14
 	// halo
-	{ type: 0, multiplier: 10 },
+	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 12
 	//kepler
-	{ type: 0, multiplier: 2 }, //stablekitty
-	{ type: 0, multiplier: 1 }, //stablekitty halloween
-	{ type: 0, multiplier: 1 }, //stablekitty xmas
+	{ type: 0, multiplier: 2 }, //stablekitty 2, on NMN: 4, on Xmas: 4
+	{ type: 0, multiplier: 1 }, //stablekitty halloween 1, on NMN: 8, on Xmas: 2
+	{ type: 0, multiplier: 1 }, //stablekitty xmas 1, on NMN: 2, on Xmas: 8
 	// hanging stuff
-	{ type: 0, multiplier: 15 }, //cap
-	{ type: 0, multiplier: 10 }, //landmine
-	{ type: 0, multiplier: 10 }, //grenade
-	{ type: 0, multiplier: 1 }, //raven
-	{ type: 0, multiplier: 1 }, //radroach
+	{ type: 0, multiplier: 15 }, //cap 15, on NMN: 18, on Xmas: 16
+	{ type: 0, multiplier: 10 }, //landmine 10, on NMN: 14, on Xmas: 14
+	{ type: 0, multiplier: 10 }, //grenade 10, on NMN: 14, on Xmas: 14
+	{ type: 0, multiplier: 1 }, //raven 1, on NMN: 4, on Xmas: 3
+	{ type: 0, multiplier: 1 }, //radroach 1, on NMN: 4, on Xmas: 3
+
+	{ type: 0, multiplier: 7 }, //pumpkin 7, on NMN: 8, on Xmas: 7
+	{ type: 0, multiplier: 3 }, //jacko 3, on NMN: 5, on Xmas: 4
+	{ type: 0, multiplier: 1 }, //bloodwing 1, on NMN: 4, on Xmas: 2
 ];
 //rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
 //super rare (1-2): all 3 keplers, raven
@@ -1235,7 +1228,6 @@ export function drinkBeverage(client: IClient) {
 			decreasesDrunk(client, 1);
 			return holdItem(client.pony, entities.emptyglassHeld.type);
 		case entities.lemonade2.type:
-		case entities.lemonade1held.type:
 		case entities.sparklecola1.type:
 		case entities.drinkpink1.type:
 		case entities.drapis1.type:
@@ -1244,7 +1236,6 @@ export function drinkBeverage(client: IClient) {
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
 		case entities.drapis1Inv.type:
-		case entities.waterInv.type:
 			decreasesDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.beermug2.type:
@@ -1435,21 +1426,21 @@ export function eatHeldItem(client: IClient) {
 		case entities.stick1meat1.type:
 		case entities.stick1meat2.type:
 			holdItem(client.pony, entities.stick1empty.type);
-		break;
+			break;
 		case entities.stick2meat1.type:
 		case entities.stick2meat2.type:
 			holdItem(client.pony, entities.stick2empty.type);
-		break;
+			break;
 		case entities.candy1.type:
 			addMintAltEffect(client);
 			unholdItem(client.pony);
-		break;
+			break;
 		case entities.flareOff1.type:
 			holdItem(client.pony, entities.flare1.type);
-		break;
+			break;
 		case entities.flareOff2.type:
 			holdItem(client.pony, entities.flare2.type);
-		break;
+			break;
 		default:
 			return unholdItem(client.pony);
 	}
@@ -1734,19 +1725,19 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 }
 
 export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 	return [
-	`-------------------`,
-	`base: ${base}${!sup ? ' (*)' : ''}`,
-	`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
-	`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
-	`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
+		`-------------------`,
+		`base: ${base}${!sup ? ' (*)' : ''}`,
+		`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
+		`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
+		`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
 	].join('\n');
 }
 
 
 export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 
 	const limits = getMapObjectLimit(map.id);
 	if (!limits) return undefined;
@@ -1764,7 +1755,7 @@ export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
 }
 
 export function mapEditableWallLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterLevel;
+	const sup = client.supporterData?.actualLevel || 0;
 
 	const limits = getMapWallLimit(map.id);
 	if (!limits) return undefined;
@@ -1883,7 +1874,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(inv);
 		},
-		size: () => getInventorySlotsCount(client.supporterLevel),
+		size: () => getInventorySlotsCount(client.supporterData),
 	};
 }
 

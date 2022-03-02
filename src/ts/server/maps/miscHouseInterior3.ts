@@ -44,7 +44,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 		add(entities.bloodSink(11.28125, 5.25));
-		add(entities.jackoStable3(14.09375, 13.417));
+		add(entities.jacko62(14.09375, 13.417));
 	}
 }
 
@@ -87,14 +87,14 @@ export function createHouseInterior3(world: World): ServerMap {
 				wallController.toggleWall(x, 9, true, WallType.Woodboard2);
 			}
 		}
-			//kitchen wall
-			for (let y = topWall; y < 13; y++) {
-				if (y !== 10 && y !== 11) {
+		//kitchen wall
+		for (let y = topWall; y < 13; y++) {
+			if (y !== 10 && y !== 11) {
 				wallController.toggleWall(10, y, false, WallType.Woodboard2);
 			}
 			//toilet wall
 			for (let y = topWall; y < 6; y++) {
-					wallController.toggleWall(6, y, false, WallType.Woodboard2);
+				wallController.toggleWall(6, y, false, WallType.Woodboard2);
 			}
 			for (let y = 7; y < 13; y++) {
 				if (y !== 10 && y !== 11 && y !== 12) {
@@ -137,7 +137,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.salooncabinet2(4.9375, 5.625));
 	add(entities.cabinetglass2ruined1(4.9375, 5.625));
 
-	add(entities.bed3Left(2.21875, 5.25));
+	add(entities.bedDoubleLeft(2.21875, 5.25));
 	add(entities.shelf1(11.28125, 5.167));
 	add(entities.oven(10.6875, 5.25));
 	add(entities.kitchensink1(11.65625, 5.25));

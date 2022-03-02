@@ -255,7 +255,6 @@ export class FreezeService {
 		if (useModCords) {
 			this.moveToMod(frozen, modClient, target);
 		}
-		target.reporter.systemLog(`[${target.id}] frozen by [${modClient.accountId}]`);
 		return true;
 	}
 	freezeMove(modClient: IClient, target: IClient) {
@@ -306,7 +305,6 @@ export class FreezeService {
 			saySystem(modClient, UNABLE_TO_UNFREEZE);
 			return false;
 		}
-		target.reporter.systemLog(`[${target.id}] unfrozen by [${modClient.accountId}]`);
 		this._unfreeze(froze, target);
 		return true;
 	}

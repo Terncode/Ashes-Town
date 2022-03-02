@@ -1,7 +1,7 @@
 import { lerpColors, withAlphaFloat } from './color';
 import { WHITE, SHADOW_COLOR, BLACK } from './colors';
 import { MINUTE } from './constants';
-import { Season } from './interfaces';
+import { Holiday, Season } from './interfaces';
 
 const DAY_START = 5.75; // 05:45
 const DAY_END = 18.25; // 18:15
@@ -54,7 +54,7 @@ export interface LightData {
 	lightStops: number[];
 }
 
-export function createLightData(season: Season): LightData {
+export function createLightData(season: Season, holiday: Holiday): LightData {
 
 	const lightDay = 0xfff5edff;
 
@@ -74,8 +74,27 @@ export function createLightData(season: Season): LightData {
 	const shadowNight = withAlphaFloat(BLACK, 0.2 * shadowAlphaMultiplier);
 	const shadowSunset = withAlphaFloat(BLACK, 0.25 * shadowAlphaMultiplier);
 	const shadowSunrise = withAlphaFloat(BLACK, 0.20 * shadowAlphaMultiplier);
+	const lightPoints = holiday === Holiday.Halloween ? [
+		// night
+		{ time: 0, light: lightNight, shadow: shadowNight },
 
-	const lightPoints = [
+		// transition to day
+		{ time: 5, light: lightNight, shadow: shadowNight },
+		{ time: 6, light: sunrise1, shadow: shadowSunrise },
+		{ time: 7, light: sunrise2, shadow: shadowSunrise },
+		{ time: 8, light: sunrise3, shadow: shadowSunrise },
+		{ time: 9, light: lightDay, shadow: shadowDay },
+
+		// transition to night
+		{ time: 15, light: lightDay, shadow: shadowDay },
+		{ time: 17 + SUN_GAP, light: sunset1, shadow: shadowSunset },
+		{ time: 19, light: sunset2, shadow: shadowSunset },
+		{ time: 21, light: sunset3, shadow: shadowSunset },
+		{ time: 23, light: lightNight, shadow: shadowNight },
+
+		// night
+		{ time: 24, light: lightNight, shadow: shadowNight },
+	] : [
 		// night
 		{ time: 0, light: lightNight, shadow: shadowNight },
 

@@ -1,8 +1,8 @@
 import {
 	BASE_CHARACTER_LIMIT, ADDITIONAL_CHARACTERS_SUPPORTER1, ADDITIONAL_CHARACTERS_SUPPORTER2,
-	ADDITIONAL_CHARACTERS_SUPPORTER3, ADDITIONAL_CHARACTERS_PAST_SUPPORTER
+	ADDITIONAL_CHARACTERS_SUPPORTER3, ADDITIONAL_CHARACTERS_PAST_SUPPORTER, ADDITIONAL_CHARACTERS_SUPPORTER0
 } from './constants';
-import { AccountDataFlags, RoleState } from './interfaces';
+import { AccountDataFlags, RoleState, SupporterData } from './interfaces';
 import { hasFlag } from './utils';
 
 export interface AccountRoles {
@@ -10,7 +10,7 @@ export interface AccountRoles {
 }
 
 export interface AccountSupporter extends AccountRoles {
-	supporter?: number | undefined;
+	supporter?: SupporterData;
 	supporterInvited?: boolean;
 	flags?: AccountDataFlags;
 }
@@ -67,7 +67,8 @@ function meetsSupporterRequirement(account: AccountSupporter, require: string): 
 }
 
 export function getCharacterLimit(account: AccountSupporter) {
-	switch (account.supporter || 0) {
+	switch (account.supporter?.actualLevel || -1) {
+		case 0: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER0;
 		case 1: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER1;
 		case 2: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER2;
 		case 3: return BASE_CHARACTER_LIMIT + ADDITIONAL_CHARACTERS_SUPPORTER3;
@@ -84,7 +85,7 @@ export function getSupporterInviteLimit(account: AccountSupporter) {
 	if (isMod(account) || isDev(account)) {
 		return 100;
 	} else {
-		switch (account.supporter) {
+		switch (account.supporter?.actualLevel) {
 			case 1: return 1;
 			case 2: return 5;
 			case 3: return 10;

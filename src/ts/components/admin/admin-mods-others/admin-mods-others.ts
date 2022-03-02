@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { faFilter } from '../../../client/icons';
-import { AdminModel } from '../../services/adminModel';
+import { AdminModel, EventTypes } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
 import { Event } from '../../../common/adminInterfaces';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'admin-mods-others',
@@ -11,7 +12,9 @@ import { Event } from '../../../common/adminInterfaces';
 export class AdminModsOthers extends BaseEventTable {
 	readonly filterIcon = faFilter;
 
-	constructor(model: AdminModel) {
+	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
+	private eventModalRef?: BsModalRef;
+	constructor(model: AdminModel, private modalService: BsModalService) {
 		super('Mod-Other', model);
 
 		this.filterItems = (items: Event[], search: string) => {
@@ -26,5 +29,14 @@ export class AdminModsOthers extends BaseEventTable {
 	}
 	refreshDuplicates() {
 		this.model.checkDuplicateEntries(true);
+	}
+	openModal() {
+		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true , initialState: 'Mod-Other' as EventTypes });
+	}
+	hideModal() {
+		if (this.eventModalRef) {
+			this.eventModalRef.hide();
+			this.eventModalRef = undefined;
+		}
 	}
 }

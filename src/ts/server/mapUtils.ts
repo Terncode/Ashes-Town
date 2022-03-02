@@ -3,7 +3,7 @@ import { World } from './world';
 import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { /*getEntityType, */ stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
@@ -186,12 +186,12 @@ export function pickUpEntity(client: IClient, entity: number) {
 	if (hold) {
 		const invItemEntity = inv.holdableMap.get(entity);
 		if (invItemEntity) {
-				const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
+			const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
 			if (!added) {
 				saySystem(client, 'Full Inventory and mouth');
 				return false;
 			}
-		// 	holdItem(client.pony, entity);
+			// 	holdItem(client.pony, entity);
 			client.inventory.save(inventory);
 			client.inventory.sync();
 			return true;
@@ -210,7 +210,7 @@ export function pickGift(client: IClient) {
 }
 
 export function pickConfetti(client: IClient) {
-	return pickUpEntity(client, entities.confetti1.type);
+	return pickUpEntity(client, entities.confettiGun.type);
 }
 
 export function pickCap(client: IClient) {
@@ -906,9 +906,43 @@ export function createNpc(x: number, y: number, name: string, type: 'left' | 'ri
 		entitiesToAdd.push(entities.npcCollider(x, y));
 	}
 	for (const e of entitiesToAdd) {
-			add(e);
+		add(e);
 	}
 	return entity as NPC;
+}
+
+interface SkeletonState {
+	state: AnimatedSkeletonAnimation;
+	percentage: number;
+	time: number;
+}
+
+export function createAnimatedSkeleton(x: number, y: number, add: (entity: ServerEntity) => ServerEntity) {
+	const entity = add(entities.haloAnimatedSkeleton(x, y));
+	const stateArray: SkeletonState[] = [
+		{ state: AnimatedSkeletonAnimation.Lying, percentage: 1, time: 200},
+		{ state: AnimatedSkeletonAnimation.Wake, percentage: 1, time: 2},
+		{ state: AnimatedSkeletonAnimation.Turn, percentage: 0.5, time: 2},
+		{ state: AnimatedSkeletonAnimation.Lie, percentage: 1, time: 2},
+	];
+	let stateIndex = 0;
+	const getNextState = (): SkeletonState => {
+		stateIndex = ++stateIndex % stateArray.length;
+		if (Math.random() >= stateArray[stateIndex].percentage) {
+			return getNextState();
+		}
+		return stateArray[stateIndex];
+	};
+	let time = random(200);
+	entity.serverUpdate = (delta) => {
+		if (time < 0) {
+			const newState = getNextState();
+			time = newState.time;
+			setEntityAnimation(entity, newState.state);
+		} else {
+			time -= delta;
+		}
+	};
 }
 
 export function upscaleTiles(oldWidth: number, newWith: number, tiles: number[], defaultTile = 0) {

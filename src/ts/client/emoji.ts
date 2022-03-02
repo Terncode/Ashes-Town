@@ -15,7 +15,7 @@ export const emojis: Emoji[] = [
 
 	// faces
 	['🙂', 'face', 'tiny', 'tinyface', 'slight_smile'],
-	['😵', 'derp', 'dizzy_face'],
+	['😵', 'derp', 'dizzy', 'dizzy_face'],
 	['😠', 'angry'],
 	['😐', 'neutral', 'neutral_face'],
 	['😑', 'expressionless'],
@@ -37,16 +37,16 @@ export const emojis: Emoji[] = [
 	['😼', 'smirk_cat'],
 	['😽', 'kissing_cat'],
 	['🙀', 'scream_cat'],
-	['😿', 'cryingcat', 'crying_cat_face'],
+	['😿', 'crying_cat', 'cryingcat', 'crying_cat_face'],
 	['😾', 'pouting_cat'],
 
 	// hearts
 	['❤', 'heart'],
-	['💙', 'blue_heart', 'meno'],
+	['💙', 'blue_heart', 'meno', 'indu', 'industrialice'],
 	['💚', 'green_heart', 'chira'],
-	['💛', 'yellow_heart'],
+	['💛', 'yellow_heart', 'stuben', 'stubenhocker'],
 	['💜', 'purple_heart'],
-	['🖤', 'black_heart', 'shino'],
+	['🖤', 'black_heart'],
 	['💔', 'broken_heart'],
 	['💖', 'sparkling_heart'],
 	['💗', 'heartpulse'],
@@ -68,9 +68,9 @@ export const emojis: Emoji[] = [
 	['💮', 'flower', 'white_flower'],
 	['🌸', 'cherry_blossom'],
 	['🍬', 'mintals', 'mintal', 'mint_al', 'mint_als'],
-	['🍡', 'candy_cane'],
+	['🍡', 'candy_cane', 'candycane'],
 	['🍭', 'lollipop'],
-	['⭐', 'star'],
+	['⭐', 'star', 'star1'],
 	['🌟', 'star2'],
 	['🌠', 'shooting_star'],
 	['⚡', 'zap'],
@@ -79,9 +79,9 @@ export const emojis: Emoji[] = [
 	['🏀', 'pumpkin'],
 	['🎃', 'jacko', 'jack_o_lantern'],
 	['🌲', 'evergreen_tree', 'pinetree'],
-	['🎄', 'christmas_tree'],
+	['🎄', 'christmas_tree', 'xmas_tree'],
 	['🕯', 'candle'],
-	['🎅', 'santa_hat', 'santa_claus'],
+	['🎅', 'santa_hat', 'santa_claus', 'santa'],
 	['💐', 'holly'],
 	['🌿', 'mistletoe'],
 	['🎲', 'die', 'dice', 'game_die'],
@@ -94,15 +94,15 @@ export const emojis: Emoji[] = [
 	['🎵', 'musical_note'],
 	['🎶', 'notes'],
 	['🌈', 'rainbow'],
-	['🐾', 'feet', 'paw', 'paws'],
+	['🐾', 'paw', 'paws'],
 	['👑', 'crown'],
 	['💎', 'gem'],
-	['☘', 'shamrock', 'clover'],
+	['☘', 'clover', 'shamrock'],
 	['🍀', 'cap'],
 	['🍪', 'cookie'],
 
 	//new
-	['🌒', 'moon1'],
+	['🌒', 'moon', 'moon1'],
 	['🌓', 'moon2'],
 	['🌔', 'moon3'],
 	['🌖', 'moon4'],
@@ -128,6 +128,11 @@ export const emojis: Emoji[] = [
 	['⚗️', 'evergrain'],
 	['🔨', 'hammer', 'sledgehammer'],
 	['🪛', 'screwdriver'],
+	['👍', 'hoovesup', 'thumbsup', 'thumbs_up', 'hoofup','hoof_up', 'hooves_up'],
+	['👎', 'hoovesdown', 'thumbsdown', 'thumbs_down', 'hoofdown', 'hoof_down', 'hooves_down'],
+	['👣', 'hooves', 'feet', 'foot'],
+	['✔️', 'approve'],
+	['⛔', 'deny'],
 
 	//characters
 	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],
@@ -136,7 +141,7 @@ export const emojis: Emoji[] = [
 	['🧛', 'batpony', 'fang', 'fangs'],
 	['🐦', 'griffon', 'gryphon'],
 	['🦗', 'changeling', 'bug'],
-	['🐔', 'wing', 'wings', 'pegasus', 'tern', 'terncode', 'zeleny', '3elehbly', '3elehbln'],
+	['🐔', 'wing', 'wings', 'pegasus', 'tern', 'terncode'],
 
 	// animals
 	['🦋', 'butterfly'],
@@ -152,8 +157,8 @@ export const emojis: Emoji[] = [
 
 	// other
 	['™', 'tm'],
-	['♂', 'male'],
-	['♀', 'female'],
+	['♂', 'male', 'boy'],
+	['♀', 'female', 'girl'],
 	['⚧', 'trans', 'transgender'],
 ].map(createEmoji);
 
