@@ -5135,7 +5135,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock3(36.281, 119.417));
 
 	//snowpatches
-	/*
 	add(entities.snowpatch1(51, 27));
 	add(entities.snowpatch1(3, 22));
 	add(entities.snowpatch2(11, 13));
@@ -5227,7 +5226,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.snowpatch10c(140, 93));
 	add(entities.snowpatch10b(140, 91));
 	add(entities.snowpatch10a(140, 88));
-	*/
 
 
 	function shelter(x: number, y: number) {

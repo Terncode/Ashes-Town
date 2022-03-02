@@ -556,8 +556,18 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	]));
 
 	//snowpatches -- You really should add these with addSeasonalObjects
+	//gotta figure out how to make spring not use summer tiles
+	//and find more differences between spring and summer
 	//add(entities.snowpatch3(44, 24));
 	//add(entities.snowpatch5(10, 33));
+	//more snowpatches
+	add(entities.snowpatch5(16, 47));
+	add(entities.snowpatch9a(9, 31));
+	add(entities.snowpatch9b(9, 33));
+	add(entities.snowpatch1(42, 25));
+	add(entities.snowpatch2(42, 20));
+	add(entities.snowpatch3(26, 17));
+	add(entities.snowpatch5(26, 24));
 
 	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));
