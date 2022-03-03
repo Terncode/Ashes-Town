@@ -133,7 +133,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const grassTiles = isStable ? sprites.stableTiles : isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
 	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 7 : isStable ? 4 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const waterPaletteIndex = isCave ? 6 : (isWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
 	const swampWaterPaletteIndex = isCave ? 3 : isAutumn ? 6 : 5;
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
