@@ -50,7 +50,7 @@ export function meetsRequirement(account: AccountSupporter, require: string | un
 }
 
 function meetsSupporterRequirement(account: AccountSupporter, require: string): boolean {
-	const level = account.supporter || 0;
+	const level = account.supporter?.actualLevel || 0;
 	const modOrDev = isMod(account) || isDev(account);
 
 	if (require === 'inv') {
