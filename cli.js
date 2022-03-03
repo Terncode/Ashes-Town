@@ -541,6 +541,24 @@ async function sueBank() {
 	process.exit();
 }
 
+
+async function resetSupporters() {
+	console.log(`Resetting supporters`);
+	const promises = [];
+	iterate(db.Account.find({ state: { $exists: true } }, '_id supporter'), async doc => {
+		if (typeof doc.supporter === "number") {
+			promises.push(db.Account.updateOne({ _id: doc._id }, {$unset: {supporter:1}}).exec());
+		}
+	}, () => {
+		console.log(`Updating ${promises.length} Accounts`);
+		Promise.all(promises).then(() => {
+			console.log("done");
+			process.exit();
+		})
+
+	});
+}
+
 async function removeHeldItem(entityName, capsRefund) {
 	if (!entityName) {
 		console.error('Specify item!')
@@ -725,6 +743,8 @@ if (argv.settingsstats) {
 	getTotalCaps();
 }  else if (argv.removeheld) {
 	removeHeldItem(argv.removeheld[0], argv.removeheld[1]);
+} else if (argv.resetsupporters) {
+	resetSupporters();
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
 } else {
