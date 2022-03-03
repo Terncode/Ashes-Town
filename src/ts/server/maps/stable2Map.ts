@@ -392,7 +392,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.triggerHouseDoor(36.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
 	//trigger = (_, client) => world.kick(client, 'unstuck');
-	//add(entities.elevatorFloor(61.5, 61.75));
+	add(entities.elevatorFloor(61.5, 61.75));
 	add(entities.elevatorFloor(36.5, 61.75));
 	add(entities.stableElevatorClosed(61, 64));
 	//add(entities.stableElevatorShadow(60.96875, 63.875));
