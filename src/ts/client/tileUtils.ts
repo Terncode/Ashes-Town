@@ -124,25 +124,27 @@ export function updateTileSets(
 }
 
 export function createTileSets(paletteManager: PaletteManager, season: Season, mapType: MapType): TileSets {
-	const isWinter = season === Season.Winter;
+	//const isWinter = season === Season.Winter;
+	//const isSpring = season === Season.Spring;
+	const isSpringOrWinter = season === Season.Spring || Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isCave = mapType === MapType.Cave;
 	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
-	const grassTiles = isStable ? sprites.stableTiles : isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassTiles = isStable ? sprites.stableTiles : isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isSpringOrWinter ? sprites.snowTiles : sprites.grassTiles);
 	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
-	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 6 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const icePaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
+	const waterPaletteIndex = isCave ? 6 : (isSpringOrWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
 	const swampWaterPaletteIndex = isCave ? 3 : isAutumn ? 6 : 5;
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
 
-	const grass2Tiles = isWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
+	const grass2Tiles = isSpringOrWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
 	const grass2Palette = grass2Tiles.palettes[(isAutumn ? 1 : 0)];
 
 
-	const roadPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
+	const roadPaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 
 	const tiledfloorPaletteWhite = isAutumn ? 7 : 0;
 	const tiledfloorPaletteBlack = isAutumn ? 6 : 3;

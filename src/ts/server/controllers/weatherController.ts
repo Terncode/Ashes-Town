@@ -66,7 +66,16 @@ export class WeatherController implements Controller {
 	private currentTime = 0;
 	private initialized = false;
 	private weathers: SeasonWeathers = {
-		spring: [],
+		spring: [
+			{
+				weather: Weather.Rain,
+				probability: 25,
+				times: {
+					minTime: 5,
+					maxTime: 10,
+				}
+			},
+		],
 		summer: [
 			{
 				weather: Weather.RadStorm,
