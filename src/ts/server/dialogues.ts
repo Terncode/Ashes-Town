@@ -213,9 +213,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Have you seen that funny cap that no one can reach?', type: MessageType.NPC, rare: 100 },
 		],
 		[
-			{ message: 'You don\'t have to buy all forty one, you know.', type: MessageType.NPC},
+			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC},
 			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking},
-			{ message: 'You can\'t get forty one because there is no forty four.', type: MessageType.NPC},
+			{ message: 'You can\'t get forty four because there is no forty four.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
 		//[
