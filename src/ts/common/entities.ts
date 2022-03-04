@@ -7545,21 +7545,21 @@ export const stableLabMachine2Anim4 = registerMix(n('stableLabMachine2Anim4'),
 export const stableLabMachine2Anim5 = registerMix(n('stableLabMachine2Anim5'),
 	mixAnimation(sprites.stableLab_machineAnim5, 12, 0, 28), mixOrder(2));
 
-export const stableGymTreadmillTopLeft = doodad(n('stableGymTreadmillTopLeft'), sprites.stableGym_treadmillTopLeft, 0, 24, 0, mixColliderRect(-11, 0, 96, 7));
+export const stableGymTreadmillTopLeft = doodad(n('stableGymTreadmillTopLeft'), sprites.stableGym_treadmillTopLeft, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
 export const stableGymTreadmillBehindLeft = doodad(n('stableGymTreadmillBehindLeft'), sprites.stableGym_treadmillBehindLeft, 0, 34, 0, 
 mixColliders(
 	collider(-10, 3, 96, 2),
-	collider(-10, -6, 39, 30),
+	collider(-10, 12, 39, 12),
 ));
 export const stableGymTreadmillFloorLeft = doodad(n('stableGymTreadmillFloorLeft'), sprites.stableGym_treadmillFloorLeft, 0, -7, 0);
 export const stableGymTreadmillAnimated1Left = registerMix(n('stableGymTreadmillAnimated1Left'), mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 12, 0, -7));
 export const stableGymTreadmillAnimated2Left = registerMix(n('stableGymTreadmillAnimated2Left'), mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 6, 0, -7));
 
-export const stableGymTreadmillTopRight = doodad(n('stableGymTreadmillTopRight'), sprites.stableGym_treadmillTopRight, 1, 24, 0, mixColliderRect(-15+3, 0, 96, 7));
+export const stableGymTreadmillTopRight = doodad(n('stableGymTreadmillTopRight'), sprites.stableGym_treadmillTopRight, 1, 24, 0, mixColliderRect(-12, 0, 96, 7));
 export const stableGymTreadmillBehindRight = doodad(n('stableGymTreadmillBehindRight'), sprites.stableGym_treadmillBehindRight, 0, 34, 0, 
 mixColliders(
-	collider(-28+17, 3, 96, 2),
-	collider(40+6, -6, 39, 30),
+	collider(-11, 3, 96, 2),
+	collider(46, 12, 39, 12),
 ));
 export const stableGymTreadmillFloorRight = doodad(n('stableGymTreadmillFloorRight'), sprites.stableGym_treadmillFloorRight, 1, -7, 0);
 export const stableGymTreadmillAnimated1Right = registerMix(n('stableGymTreadmillAnimated1Right'), mixAnimation(sprites.stableGym_treadmillAnimatedRight, 12, 23, -7));

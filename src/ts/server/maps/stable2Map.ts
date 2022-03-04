@@ -1347,7 +1347,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.collider105x1(65.15625, 64.45833333333333));
 	//add(entities.stableWallDoor(76, 64));
 	// Added: 960 / 1769
-	add(entities.stableGymTreadmillBehindLeft(74.4375, 70.75));
+	add(entities.stableGymTreadmillBehindLeft(74.5625, 70.75));
 	add(entities.stableGymTreadmillTopLeft(74.5625, 71.75));
 	add(entities.stableGymTreadmillFloorLeft(74.5625, 70.25));
 	add(entities.stableGymTreadmillAnimated1Left(75.34375, 70.625));
@@ -1374,7 +1374,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableGymWeight2Table(84.375, 64.5));
 	add(entities.stableGymWeight2Weight(82.1875, 64.625));
 	add(entities.stableGymWeight2Weight(84.34375, 64.625));
-	add(entities.stableGymTreadmillBehindRight(85.34375, 70.75));
+	add(entities.stableGymTreadmillBehindRight(85.21875, 70.75));
 	add(entities.stableGymTreadmillTopRight(85.25, 71.75));
 	add(entities.stableGymTreadmillFloorRight(85.25, 70.25));
 	add(entities.stableGymCarpet3(80, 68));
@@ -1566,7 +1566,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStableNone(65, 76));
 	add(entities.collider4x1(64, 79));
 	add(entities.collider105x1(68, 79));
-	add(entities.stableGymTreadmillBehindLeft(74.4375, 73.79166666666667));
+	add(entities.stableGymTreadmillBehindLeft(74.5625, 73.79166666666667));
 	add(entities.stableGymTreadmillTopLeft(74.5625, 74.79166666666667));
 	add(entities.stableGymTreadmillFloorLeft(74.5625, 73.29166666666667));
 	add(entities.stableGymTreadmillAnimated2Left(75.34375, 73.66666666666667));
@@ -1577,7 +1577,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(74, 74));
 	add(entities.stableWallHalfLeft2(74, 76));
 	add(entities.benchMetal(73.625, 77));
-	add(entities.stableGymTreadmillBehindRight(85.34375, 73.79166666666667));
+	add(entities.stableGymTreadmillBehindRight(85.21875, 73.79166666666667));
 	add(entities.stableGymTreadmillTopRight(85.25, 74.79166666666667));
 	add(entities.stableGymTreadmillFloorRight(85.25, 73.29166666666667));
 	add(entities.stableGymCarpet3(81.5, 74));
