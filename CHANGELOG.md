@@ -1,3 +1,35 @@
+#### v1.22.0 03-05-2021
+- Spring time!
+- New Years event is over
+- Added rain to be present during spring
+- Added new Stable decorations
+- Improved Stable design
+- Updated Stable entrance floor
+- Updated Stable second floor
+- Added new house items: <br>— Doublebeds and their rotated variants <br>— Corner kitchen cabinets and their rotated variants <br>— Rotated variants of kitchen oven, sink and cabinets
+- Added highlighting to friend list to friends who are online
+- Added see-through to wall weapons mount and Stable folding screen
+- Updated balaclava and respirator masks to render their neck parts under neck accessories
+- Updated Contributors page
+- Updated Team page
+- Improved mane #56
+- Improved some sprites
+- Improved cabinets positioning and colliders
+- Renamed "Oven" to "Kitchen oven"
+- Renamed "Oven power table" to "Kitchen oven power table"
+- Removed icy lakes during spring
+- Fixed characters sometimes opening mouths when yawning even if an item was held
+- Fixed island radroach waypoints
+- Fixed front cyber legs clipping through chest accessory sleeves
+- Fixed "Match leg patterns" function not applying to front right leg
+- Fixed some tiled floor tiles missing a corner
+- Fixed some sprites being rendered incorrectly on some mobile devices
+- Fixed Contributors page autoscrolling down
+- Fixed problems with removing/dropping items from inventory
+- Fixed problems with are displayed dates in the changelog
+- Fixed being able to block path to the left of Nitro Express using a campfire
+- Fixed other map errors
+
 #### v1.21.8 12-25-2021
 - Happy Hearth's Warming!
 - Added holiday weapons to Copper Cap' trades
@@ -117,7 +149,7 @@
 
 #### v1.21.0 09-20-2021
 - Added Terms of Service confirmation popup
-- Added RU localization to: <br>&nbsp;&nbsp;- In-game pop-up messages <br>&nbsp;&nbsp;- Terms of Service <br>&nbsp;&nbsp;- Privacy Policy
+- Added RU localization to: <br>— In-game pop-up messages <br>— Terms of Service <br>— Privacy Policy
 - Added ambient light to Saloon
 - Added radroach toy
 - Added new customization option for body section
@@ -154,7 +186,7 @@
 
 #### v1.20.0 06-25-2021
 - Extended inventory!
-- Updated Patreon rewards: <br>&nbsp;&nbsp;- Added additional inventory slots <br>&nbsp;&nbsp;- Added additional slots for party members <br>&nbsp;&nbsp;- Added additional days to preserve parties <br>&nbsp;&nbsp;- Added additional slots for friends <br>&nbsp;&nbsp;- Added longer AFK timeout <br>&nbsp;&nbsp;(Please see our Patreon page for specific numbers for each tier)
+- Updated Patreon rewards: <br>— Added additional inventory slots <br>— Added additional slots for party members <br>— Added additional days to preserve parties <br>— Added additional slots for friends <br>— Added longer AFK timeout <br>&nbsp;&nbsp;(Please see our Patreon page for specific numbers for each tier)
 - Added 1 new hat accessory
 - Added 1 new battlesaddle gun
 - Added sickle, clean and dirty bandages to trader items
@@ -185,11 +217,11 @@
 
 #### v1.19.4 04-13-2021
 - Added store (inventory) action button
-- Added more variations to some house objects: <br>&nbsp;&nbsp;- Bathtub <br>&nbsp;&nbsp;- Sink <br>&nbsp;&nbsp;- Toilet
+- Added more variations to some house objects: <br>— Bathtub <br>— Sink <br>— Toilet
 - Added more Russian localizations
 - Added ability to disable house tools shortcuts in settings
 - Increased the time it takes for carrots to grow
-- Increased the max stack size for some items: <br>&nbsp;&nbsp;- Muffin (1 => 16) <br>&nbsp;&nbsp;- Chicken (1 => 16) <br>&nbsp;&nbsp;- MRE (1 => 16) <br>&nbsp;&nbsp;- Flares (1 => 16) <br>&nbsp;&nbsp;- Chems (1 => 16) <br>&nbsp;&nbsp;- Cigars (1 => 64) 
+- Increased the max stack size for some items: <br>— Muffin (1 => 16) <br>— Chicken (1 => 16) <br>— MRE (1 => 16) <br>— Flares (1 => 16) <br>— Chems (1 => 16) <br>— Cigars (1 => 64) 
 - Improved various sprites
 - Changed scrollbar color
 - Fixed not being able to pick up carrots
@@ -208,7 +240,7 @@
 - Added mobile inventory scrolling
 - Adjusted NPC tag color
 - Adjusted cap/cap bundle spawn rates
-- Adjusted the prices of some purchasable inventory items: <br>&nbsp;&nbsp;- Orange, Banana, Pear, and Mango (3 => 5) <br>&nbsp;&nbsp;- Grapes (5 => 8) <br>&nbsp;&nbsp;- Beer (3 => 8) <br>&nbsp;&nbsp;- Flare Gun (30-50 => 3-5)
+- Adjusted the prices of some purchasable inventory items: <br>— Orange, Banana, Pear, and Mango (3 => 5) <br>— Grapes (5 => 8) <br>— Beer (3 => 8) <br>— Flare Gun (30-50 => 3-5)
 - Reduced all sell prices for every NPC by 40%
 - Updated the Contributors page
 - Fixed sewers spawn from placing you in a wall sometimes
@@ -369,7 +401,7 @@
 - Added 2 new winter tracks to the saloon
 - Added ability to eat chicken and meat on sticks
 - Added item rejection message
-- Added new house items: <br>&nbsp;&nbsp;- targets<br>&nbsp;&nbsp;- vertical wooden doors<br>&nbsp;&nbsp;- horizontal/vertical metal doors
+- Added new house items: <br>— targets<br>— vertical wooden doors<br>— horizontal/vertical metal doors
 - Updated Help page
 - Improved toy positioning with hats
 - Improved main and cave maps
@@ -470,7 +502,7 @@
 - Added water bottles on bowls for Saloon and made them place-able to tables
 - Added disable UI option (in cogwheel in top right OR via <kbd>F6</kbd>)
 - Added new raider NPC on the main map
-- Completely revamped the in-game audio system: <br>&nbsp;&nbsp;- Added separate ambient audio slider<br>&nbsp;&nbsp;- Added 1 new main music track<br>&nbsp;&nbsp;- Added 2 new saloon music tracks<br>&nbsp;&nbsp;- Added 1 new sewers music tracks<br>&nbsp;&nbsp;- Renamed some house tracks<br>&nbsp;&nbsp;- Removed theme and wanderer tracks<br>&nbsp;&nbsp;- Removed all commercial tracks from the house
+- Completely revamped the in-game audio system: <br>— Added separate ambient audio slider<br>— Added 1 new main music track<br>— Added 2 new saloon music tracks<br>— Added 1 new sewers music tracks<br>— Renamed some house tracks<br>— Removed theme and wanderer tracks<br>— Removed all commercial tracks from the house
 - Sorted all house items in alphabetical order
 - Updated one head accessory helmet
 - Updated the help page
