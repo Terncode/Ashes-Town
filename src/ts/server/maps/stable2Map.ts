@@ -580,8 +580,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleBottom(57, 29));
 	add(entities.stableWall(56, 29));
 	add(entities.stableFurnitureDrinkFountainLeft(57.53125, 30.33333333333333));
-	add(entities.cabinetoffice1tall(58.59375, 30.25));
-	add(entities.cabinetoffice1tall(59.21875, 30.25));
+	add(entities.cabinetoffice1tall(58.59375, 30.209));
+	add(entities.cabinetoffice1tall(59.21875, 30.209));
 	// Added: 240 / 1769
 	add(entities.boxPassword(60.09375, 30.54166666666667));
 	add(entities.clipboardLying(59.875, 30.66666666666667));
@@ -844,7 +844,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.intercom(38.5, 46));
 	add(entities.shelterBooks3(38.90625, 40.625));
 	add(entities.shelterBooks3(39, 40.625));
-	add(entities.stableFurnitureCabinetMetalLeft(39.344, 45.458));
+	add(entities.stableFurnitureCabinetMetalLeft(39.344, 45.542));
 	add(entities.stableRailingFrontLeft3(47, 41));
 	add(entities.stableRailingFrontLeft2(47, 41));
 	add(entities.stableRailingFrontRight(53, 41));
@@ -1397,10 +1397,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner2(87.75, 64));
 	add(entities.stableWallTopSide(87.75, 67));
 	add(entities.stableWallTopSide(87.75, 70));
-	add(entities.shelterSofaRight(10.21875, 73.25));
-	add(entities.shelterSofaBack(10.34375, 75.41666666666667));
-	add(entities.shelterSofaLeft(13.71875, 73.25));
-	add(entities.table2metal(12.625, 73.625));
+	add(entities.shelterSofaRight(10.21875, 73.5));
+	add(entities.shelterSofaBack(10.34375, 75.54166666666667));
+	add(entities.shelterSofaLeft(13.71875, 73.5));
+	add(entities.table2metal(12.625, 73.75));
 	// Added: 1010 / 1769
 	add(entities.stableLibraryBookOpen3(12.5, 73.625));
 	add(entities.stableLibraryBook2(12, 74.125));
@@ -1408,17 +1408,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner3(10, 76));
 	add(entities.stableWallTopSide(10, 74));
 	add(entities.stableWallHalfLeft2(10, 76));
-	add(entities.shelterSofaBack(14.75, 75.41666666666667));
-	add(entities.shelterSofaRight(14.625, 73.25));
-	add(entities.shelterSofaLeft(18.09375, 73.25));
-	add(entities.shelterSofaRight(19, 73.25));
+	add(entities.shelterSofaBack(14.75, 75.54166666666667));
+	add(entities.shelterSofaRight(14.625, 73.5));
+	add(entities.shelterSofaLeft(18.09375, 73.5));
+	add(entities.shelterSofaRight(19, 73.5));
 	// Added: 1020 / 1769
-	add(entities.table2metal(17.03125, 73.625));
-	add(entities.table2metal(21.40625, 73.625));
-	add(entities.shelterSofaBack(19.125, 75.41666666666667));
+	add(entities.table2metal(17.03125, 73.75));
+	add(entities.table2metal(21.40625, 73.75));
+	add(entities.shelterSofaBack(19.125, 75.54166666666667));
 	add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333));
 	add(entities.stableLibraryBook1(21.625, 74.20833333333333));
-	add(entities.stableLibraryBookPile1(21.25, 73.83333333333333));
+	add(entities.stableLibraryBookPile1(21.25, 73.95833333333333	));
 	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667));
 	add(entities.stableWallHalf(14, 76));
 	add(entities.stableWallHalf(17, 76));
@@ -1427,7 +1427,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideBehind(15.96875, 79.959));
 	add(entities.stableWallTopSideBehind(19.78125, 79.959));
 	add(entities.shelterSofaBack(23.4375, 75.54166666666667));
-	add(entities.shelterSofaLeft(22.4375, 73.25));
+	add(entities.shelterSofaLeft(22.4375, 73.5));
 	add(entities.stableWallLong(28, 73));
 	add(entities.kitchencabinet1(29.75, 73.29166666666667));
 	add(entities.ovenRotated2(28.78125, 74.959));
@@ -1522,7 +1522,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.crateCover3(69.25, 72.70833333333333));
 	add(entities.crate3ASide(68.375, 72.79166666666667));
 	add(entities.cardboardbox(64.875, 72.16666666666667));
-	add(entities.mrebox(65.8125, 72.5));
+	add(entities.mrebox(65.75, 72.625));
 	add(entities.mreboxTall2(65.03125, 72.959));
 	add(entities.stellar1metal(64.5625, 79.45833333333333));
 	add(entities.stellar1metal(66.03125, 79.45833333333333));
@@ -1936,8 +1936,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleTop(52, 91));
 	add(entities.npcOvermareTable(46.53125, 92.91666666666667));
 	add(entities.npcOvermareChair(46.34375, 92.5));
-	add(entities.locker1metalside(51.65625, 92.25));
-	add(entities.locker1metalside(51.65625, 91.41666666666666));
+	add(entities.locker1metalside(51.65625, 92.542));
+	add(entities.locker1metalside(51.65625, 91.67));
 	// Added: 1520 / 1769
 	add(entities.stellar1metal(53.03125, 91.66666666666666));
 	add(entities.stableWindowLeft(48, 91));
@@ -2153,7 +2153,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWindow2(49, 97));
 	// Added: 1720 / 1769
 	add(entities.stableWindowLeft(48, 97));
-	add(entities.trashbin1(52.84375, 96.45833333333334));
+	add(entities.trashbin1(52.71875, 96.459));
 	add(entities.stableWallTop(48, 97));
 	add(entities.stableWallTop(51, 97));
 	add(entities.stableWallTop(53, 97));

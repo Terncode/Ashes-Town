@@ -8110,7 +8110,7 @@ export const stableRailingFrontRight4 = doodad(n('stableRailingFrontRight4'), sp
 export const stableRailingFrontMiddle = doodad(n('stableRailingFrontMiddle'), sprites.railings_stableFrontMiddle, 0, 26, 0, mixColliderRect(-7, -5, 45, 30));
 export const stableRailingFrontRight = doodad(n('stableRailingFrontRight'), sprites.railings_stableFrontRight, 0, 48, 0,
 	mixColliderRect(23, -26, 17, 51));
-export const stableRailingFrontRight1 = doodad(n('stableRailingFrontRight1'), sprites.railings_stableFrontRight1, 3, 50, 0, mixColliderRect(-9, -29, 47, 30));
+export const stableRailingFrontRight1 = doodad(n('stableRailingFrontRight1'), sprites.railings_stableFrontRight1, 3, 50, 0, mixColliderRect(-10, -29, 48, 30));
 export const stableRailingFrontRight2 = doodad(n('stableRailingFrontRight2'), sprites.railings_stableFrontRight2, 3, 50, 0);
 export const stableRailingFrontRight3 = doodad(n('stableRailingFrontRight3'), sprites.railings_stableFrontRight3, 3, 50, 0, mixColliderRect(-10, -29, 46, 30));
 export const stableRailingSideLeft = doodad(n('stableRailingSideLeft'), sprites.railings_stableSideLeft, 3, 24, 0, mixColliderRect(-9, -2, 17, 21));
