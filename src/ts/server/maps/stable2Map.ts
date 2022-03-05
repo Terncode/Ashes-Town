@@ -940,7 +940,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(72.28125, 40.04166666666667));
 	// Added: 570 / 1769
 	add(entities.table1metal(71.40625, 40.04166666666667));
-	add(entities.pie1(72.5, 40.04166666666667));
 	add(entities.board1Tall(71.34375, 40.91666666666667));
 	add(entities.toolboxFull(70.71875, 40.70833333333333));
 	add(entities.radio2(72.28125, 40.25));
@@ -2070,7 +2069,7 @@ export function createStable2Map(world: World): ServerMap {
 	// Added: 1640 / 1769
 	add(entities.benchMetal(81.90625, 92.58333333333334));
 	add(entities.table1metal(83.1875, 89.04166666666666));
-	add(entities.stableSchoolSit(84.53125, 89.125));
+	add(entities.stableSchoolSit(84.53125, 89.292));
 	//add(entities.stableWallDoorSecurity(82, 95));
 	add(entities.cctv2(80.34375, 95));
 	add(entities.stableSecurityMonitor(83.4375, 89));
