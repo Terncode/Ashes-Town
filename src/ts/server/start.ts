@@ -47,7 +47,9 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createCaveMap(world));
 	world.maps.push(createStableMap(world));
 	world.maps.push(createStable2Map(world));
-	world.maps.push(createStable3Map(world));
+	if (DEVELOPMENT || BETA) {
+		world.maps.push(createStable3Map(world));
+	}
 	world.maps.push(createSaloonMap(world));
 	world.maps.push(createBoatRentalsMap(world));
 	world.maps.push(createSewersMap(world));
