@@ -697,9 +697,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingFrontRight4(50, 38.75));
 	add(entities.stableStairsVertical1(48, 38.75));
 	add(entities.gardenTree1A(47, 38));
-	add(entities.gardenTree1A(51, 38));
-	add(entities.gardenTree1A(47, 35));
+	add(entities.gardenTree1C(51, 38));
+	add(entities.gardenTree2C(47, 35));
 	add(entities.gardenTree1A(51, 35));
+	add(entities.gardenTree3B(47, 49));
+	add(entities.gardenTree2A(51, 49));
+	add(entities.gardenTree1A(47, 52));
+	add(entities.gardenTree2C(51, 52));
+	add(entities.gardenTree3B(53, 40));
+	add(entities.gardenTree1C(53, 47));
+	add(entities.gardenTree2C(45, 40));
+	add(entities.gardenTree1A(45, 47));
 	add(entities.benchMetal(53.46875, 35));
 	//add(entities.stableWallDoor(60, 36));
 
@@ -832,9 +840,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingSideLeft(44, 46));
 	add(entities.stableRailingBackMiddle(45, 45));
 	add(entities.neonStable2(40.09375, 43));
-	add(entities.gardenTree1A(45, 40));
-
-	add(entities.gardenTree1A(45, 47));
 	add(entities.benchMetal2(45.5, 42.04166666666667));
 	add(entities.benchMetal2(45.5, 44.5));
 	add(entities.intercom(38.5, 46));
@@ -862,8 +867,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingFrontLeft1(46, 42));
 	add(entities.stableRailingFrontRight1(51, 42));
 	add(entities.stableStairsVertical2(48, 45.75));
-	add(entities.gardenTree1A(53, 40));
-	add(entities.gardenTree1A(53, 47));
 	add(entities.benchMetal2(52.5, 42));
 	add(entities.benchMetal2(52.5, 44.5));
 	add(entities.stableWallLong(58, 40));
@@ -992,10 +995,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingFrontMiddle(50, 53));
 	add(entities.stableRailingFrontMiddle(51, 53));
 	add(entities.stableRailingFrontMiddle(52, 53));
-	add(entities.gardenTree1A(47, 49));
-	add(entities.gardenTree1A(51, 49));
-	add(entities.gardenTree1A(47, 52));
-	add(entities.gardenTree1A(51, 52));
 	add(entities.benchMetal(53.46875, 49));
 
 	add(entities.stableWallLongNoCover(61, 54));
@@ -1357,9 +1356,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWall(74, 64));
 	add(entities.stableWall(75, 64));
 	add(entities.stableFurnitureDrinkFountainRight(74.5625, 64.25));
-	add(entities.neonStable3(73.84375, 65));
+	add(entities.neonStable3(73.875, 65));
 	add(entities.neonStable2(74.34375, 65));
-	add(entities.neonStable3(73.84375, 71));
+	add(entities.neonStable3(73.875, 71));
 	add(entities.neonStable2(74.34375, 71));
 	add(entities.stableWallLongNoCover(80, 64));
 	add(entities.stableWallLongNoCover(83, 64));
