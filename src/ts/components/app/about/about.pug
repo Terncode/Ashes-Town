@@ -22,9 +22,9 @@ h1(focusTitle) About
 		hr
 		
 		div(*ngIf="credits.length")
-			h2 The Team
+			h2#the-team The Team
 
-			.mb-4(id="the-team")
+			.mb-4
 				.row.team-members
 					.col-md-6(*ngFor="let c of credits")
 						.team-member
@@ -37,9 +37,9 @@ h1(focusTitle) About
 							site-links([links]="c.links")
 
 		div(*ngIf="gamestaff.length")
-			h2 Game Staff
+			h2#game-staff Game Staff
 
-			.mb-4(id="game-staff")
+			.mb-4
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamestaff")
 						.team-member
@@ -54,9 +54,9 @@ h1(focusTitle) About
 				small.text-muted
 					em avatars by #[a.text-muted(href="https://twitter.com/crimmharmony") CrimmHarmony]
 
-			h2 Game Moderators
+			h2#game-moderators Game Moderators
 
-			.mb-4(id="game-moderators")
+			.mb-4
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamemoderator")
 						.team-member
@@ -66,9 +66,9 @@ h1(focusTitle) About
 								site-links([links]="c.links")
 							br
 			
-			h2 Game Operators
+			h2#game-operators Game Operators
 
-			.mb-4(id="game-operators")
+			.mb-4
 				.row.team-members
 					.col-md-6(*ngFor="let c of gameoperator")
 						.team-member
@@ -80,7 +80,7 @@ h1(focusTitle) About
 
 		hr
 
-		h2 Past Team Members
+		h2#past-team-members Past Team Members
 
 		div(*ngFor="let g of paststaffgroup")
 			h3 {{g.group}}
@@ -93,7 +93,7 @@ h1(focusTitle) About
 
 		hr
 		
-		h2 Original PonyTown Contributors
+		h2#original-ponytown-contributors Original PonyTown Contributors
 
 		div(*ngFor="let g of OGcontributors")
 			h3 {{g.group}}
