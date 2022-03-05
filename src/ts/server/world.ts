@@ -311,6 +311,10 @@ export class World {
 		return this.maps.find(v => v.id === 'stable2')!;
 	}
 	
+	getStable3Map() {
+		return this.maps.find(v => v.id === 'stable3')!;
+	}
+
 	getMisc2Map() {
 		return this.maps.find(v => v.id === 'mischouseinterior2')!;
 	}

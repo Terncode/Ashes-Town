@@ -699,7 +699,7 @@ function decreaseNegativeSafe(number: number, delta: number) {
 	return result < 0 ? 0 : result;
 }
 
-export function createStableDoor(x: number, y: number, medical: boolean, world: World, map: ServerMap) {
+export function createStableDoor(x: number, y: number, type: 'medical' | 'security' | '', world: World, map: ServerMap) {
 	const DOOR_CLOSING_TIME = 1;
 	const DOOR_OPEN_TIME = 5; // also includes time of door being opened
 	const door = world.addEntity(entities.stableDoor(x, y), map);
@@ -712,10 +712,18 @@ export function createStableDoor(x: number, y: number, medical: boolean, world: 
 	let light2: ServerEntity | undefined;
 	let closed = true;
 	let doorTimer = 0;
+	let wallEntity = entities.stableWallDoor;
 
-	const wallEntity = medical ? entities.stableWallDoorMedical : entities.stableWallDoor;
-	const wall = world.addEntity(wallEntity(x, y), map);
-	wall.boopX = -1;
+	switch(type) {
+		case 'medical':
+			wallEntity = entities.stableWallDoorMedical;
+			break;
+		case 'security':
+			wallEntity = entities.stableWallDoorSecurity;
+			break;
+	}
+	const wall = world.addEntity(wallEntity(x - 1.5, y), map);
+	wall.boopX = 0.5;
 
 	const kickTrigger = (_: ServerEntity, client: IClient) => {
 		world.kick(client, 'unstuck');
@@ -829,11 +837,22 @@ const lVendingMachine = DefinedLocalization.define({
 	ru: 'Торговый автомат',
 });
 
-export function createVendingMachine(x: number, y: number, world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
+export function createVendingMachine(x: number, y: number, type: 'left' | 'right' |  '', world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
 	const add = (entity: Entity) => world.addEntity(entity, map);
-
-	const vending = add(entities.vending1(x + 0.78125, y));
-	add(entities.vendingGlass(x, y));
+	let vendingEntity = entities.vending1;
+	
+	switch(type) {
+		case '':
+			add(entities.vendingGlass(x, y));
+			break;
+		case 'left':
+			vendingEntity = entities.vendingSideLeft;
+			break;
+		case 'right':
+			vendingEntity = entities.vendingSideRight;
+			break;
+	}
+	const vending = world.addEntity(vendingEntity(x, y), map);
 	setEntityName(vending, 'Vending machine');
 
 	let xOffsets = [0.21875, 0.46875, 0.71875];
@@ -852,7 +871,7 @@ export function createVendingMachine(x: number, y: number, world: World, map: Se
 	}
 }
 
-export function createNpc(x: number, y: number, name: string, info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
+export function createNpc(x: number, y: number, name: string, type: 'left' | 'right' | 'up' | 'down' | 'none', info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
 	const entity = entities.pony(x, y) as NPC;
 	entity.flags |= EntityFlags.NPC;
 	entity.encryptedInfoSafe = encryptInfo(info);
@@ -860,8 +879,26 @@ export function createNpc(x: number, y: number, name: string, info: string, add:
 	setEntityName(entity, name);
 	if (interact) {
 		entity.options.npcInteract = true;
-		entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
+		//entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
 		entity.interact = (_, client) => interact(client);
+
+
+		switch(type) {
+			case 'left':
+				entity.options.npcInteractBounds = rect(20, -50, 70, 52);
+				break;
+			case 'right':
+				entity.options.npcInteractBounds = rect(-20, -50, 70, 52);
+				break;
+			case 'up':
+				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
+				break;
+			case 'down':
+				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
+				break;
+			case 'none':
+				break;
+		}
 	}
 	const entitiesToAdd: Entity[] = [entity];
 

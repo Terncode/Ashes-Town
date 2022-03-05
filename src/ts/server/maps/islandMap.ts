@@ -27,7 +27,7 @@ let islandMapTemplate: ServerMap | undefined;
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
-	//const isSpring = season === Season.Spring;
+	const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
@@ -141,6 +141,16 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowpony1(27.438, 45.625));
 		add(entities.snowpony2(25.875, 46.125));
 		add(entities.snowpony5(33.844, 50.125));
+	}
+
+	if (isSpring) {
+		add(entities.snowpatch5(16, 47));
+		add(entities.snowpatch9a(9, 31));
+		add(entities.snowpatch9b(9, 33));
+		add(entities.snowpatch1(42, 25));
+		add(entities.snowpatch2(42, 20));
+		add(entities.snowpatch3(26, 17));
+		add(entities.snowpatch5(26, 24));
 	}
 }
 
@@ -555,9 +565,6 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		point(21.78, 46.63),
 	]));
 
-	//snowpatches -- You really should add these with addSeasonalObjects
-	//add(entities.snowpatch3(44, 24));
-	//add(entities.snowpatch5(10, 33));
 
 	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));

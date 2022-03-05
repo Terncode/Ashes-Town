@@ -213,9 +213,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Have you seen that funny cap that no one can reach?', type: MessageType.NPC, rare: 100 },
 		],
 		[
-			{ message: 'You don\'t have to buy all forty one, you know.', type: MessageType.NPC},
+			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC},
 			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking},
-			{ message: 'You can\'t get forty one because there is no forty four.', type: MessageType.NPC},
+			{ message: 'You can\'t get forty four because there is no forty four.', type: MessageType.NPC},
 			{ message: 'I assure you.', type: MessageType.NPC},
 		],
 		//[
@@ -236,9 +236,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'No refunds.', type: MessageType.NPC},
 		],
 		[
-			{ message: 'ACCESS DENIED', type: MessageType.NPCRed},
-			{ message: 'That\'s what that hall door says.', type: MessageType.NPC},
-			{ message: 'Did I do good parodying it? 😵', type: MessageType.NPC},
+			{ message: 'I had a dream about a draconequus today.', type: MessageType.NPC},
+			{ message: 'He snapped his... fingers, that\'s how he called them?', type: MessageType.NPC},
+			{ message: 'Anyway, he snapped his fingers and the Stable went upside-down!', type: MessageType.NPC},
 		],
 	],
 	maxTime: 45, // seconds

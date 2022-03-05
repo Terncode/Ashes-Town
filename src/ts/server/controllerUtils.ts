@@ -253,11 +253,19 @@ export function createWallMaker(
 
 
 export function createHoverVoid(world: World, map: ServerMap) {
-	return createWallMaker(world, map, 1, [
-		entities.sewersVoid,
+	if(DEVELOPMENT) {
+		return createWallMaker(world, map, 1, [
+		entities.sewersVoidDev,
 	], [
-		entities.sewersVoid,
+		entities.sewersVoidDev,
 	]);
+	} else {
+		return createWallMaker(world, map, 1, [
+			entities.sewersVoid,
+		], [
+			entities.sewersVoid,
+		]);
+	}
 }
 
 

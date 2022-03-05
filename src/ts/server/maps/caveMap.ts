@@ -20,7 +20,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem } from '../chat';
-import { toys, hasToyUnlocked, unlockToy, killPlayer } from '../playerUtils';
+import { toys, hasToyUnlocked, unlockToy, killPlayer, holdToy } from '../playerUtils';
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
@@ -670,8 +670,9 @@ export function createCaveMap(world: World): ServerMap {
 		};
 
 		const info = 'IBPXqeMApf9wZc2novU3meSYV7UAZt9WSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacuTAJKhEAACGEApIAJ+AAYABulIMkchCDlhgSEGOaFApjhpDAISpbAjBQa58IVAg9MIPQxQCIve+IAYDY2UgAEIJJvA';
-		const npc = createNpc(x, y, 'Ping-Pong', info, add, false, interactMethod);
+		const npc = createNpc(x, y, 'Ping-Pong', 'down', info, add, false, interactMethod);
 		npc.state = setPonyState(npc.state, EntityState.PonySitting);
+		holdToy(npc, 40);
 
 		const dialogue = createSpeechDialogue({ ...pingPongDialogues, entity: npc});
 

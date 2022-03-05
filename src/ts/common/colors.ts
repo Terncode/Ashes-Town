@@ -174,6 +174,7 @@ export function getTileColor(tile: TileType, season: Season) {
 			}
 		case TileType.Water:
 		case TileType.WalkableWater:
+		case TileType.StableWater:
 		case TileType.Boat:
 			return 0x96c3bdff;
 		case TileType.SwampWater:
@@ -212,6 +213,7 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.TiledFloorBlack:
 			return 0x424242ff;
 		case TileType.Concrete:
+		case TileType.ConcreteStable:
 			return 0x4d5351ff;
 		case TileType.SewerWater:
 			return 0x515d4dff;
@@ -228,6 +230,8 @@ export function getTileColor(tile: TileType, season: Season) {
 			return 0x080808ff; //fix
 		case TileType.RoadSeamlessTiles:
 			return 0x000000ff;
+		case TileType.StableDark:
+			return 0xacacacff;
 		case TileType.Stable:
 			return 0xbcbdbcff;
 		case TileType.None:

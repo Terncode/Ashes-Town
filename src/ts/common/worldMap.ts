@@ -657,7 +657,7 @@ export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number,
 	if (tile === TileType.SewerWater)
 		return true;
 
-	return (tile === TileType.Water || tile === TileType.SwampWater ||
+	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater ||
 		considerWalkableAsWater && tile === TileType.WalkableWater)
 			&& isInWater(getTileIndex(map, x, y), x, y, depth);
 }

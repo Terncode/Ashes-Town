@@ -765,7 +765,7 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//objectlimits
-		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'superadmin', ({ world }, _client, message) => {
+		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');
 			}
@@ -781,7 +781,7 @@ export function createCommands(world: World): Command[] {
 				resetTiles(client.map, region);
 			}
 		}),
-		command(['season'], '/season <season> [<holiday>]', 'superadmin', ({ world }, _client, message) => {
+		command(['season'], '/season <season> [<holiday>]', 'admin', ({ world }, _client, message) => {
 			const [s = '', h = ''] = message.split(' ');
 			const season = parseSeason(s);
 			const holiday = parseHoliday(h);
@@ -886,11 +886,11 @@ export function createCommands(world: World): Command[] {
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadmap'], '/loadmap <file name> - load map from file', 'superadmin', ({ world }, client, message) => {
+		command(['loadmap'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savemap'], '/savemap <file name> - save map to file', 'superadmin', (_, client, message) => {
+		command(['savemap'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
@@ -903,15 +903,15 @@ export function createCommands(world: World): Command[] {
 				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
 			});
 		}),
-		DEVELOPMENT && command(['ww'], '/ww <file name> - load map from file', 'superadmin', ({ world }, client, message) => {
+		BETA && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
 
-		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'superadmin', (_, client, message) => {
+		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveMapToFileBinaryAlt(client.map, pathTo('store', `${fileName}.json`)));
 		}),
-		command(['saveentities'], '/saveentities <file name> - save entities to file', 'superadmin', (_, client, message) => {
+		command(['saveentities'], '/saveentities <file name> - save entities to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveEntitiesToFile(client.map, pathTo('store', `${fileName}.txt`)));
 		}),
 		command(['savehides'], '/savehides - save hides to file', 'superadmin', async ({ world }, client) => {
@@ -943,7 +943,7 @@ export function createCommands(world: World): Command[] {
 				}
 			});
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap'], '/experimental.loadmap <id.json> - loads saved map', 'superadmin', async  ( { world }, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
 			if (!message) {
 				return saySystem(client, 'Please provide file');
 			}

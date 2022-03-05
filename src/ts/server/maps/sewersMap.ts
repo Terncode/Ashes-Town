@@ -89,6 +89,13 @@ export function createSewersMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	if (DEVELOPMENT) {
+		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
+		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
+		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
+		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
+	}
+
 	const addLowerTile = (x: number, y: number, side: number, noCollide?: boolean, ) => {
 		if (side === 1 && noCollide) {
 			add(entities.sewerUnderwall1NoCollider(x, y));
