@@ -7950,6 +7950,9 @@ mixColliders(
 export const stableJailBarsDoor = doodad(n('stableJailBarsDoor'), sprites.stableSecurity_jailDoor, 23, 53, 0, mixOrder(2));
 
 export const stableSecurityMonitor = doodad(n('stableSecurityMonitor'), sprites.stableSecurity_monitor, 0, 58, 0, mixColliderRect(-10, 0, 84, 13), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const stableSecurityMonitorShadow = doodad(n('stableSecurityMonitorShadow'), sprites.stableSecurity_monitorShadow, -3, 48, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough));
+export const stableSecurityMonitorScan = registerMix(n('stableSecurityMonitorScan'),
+	mixAnimation(sprites.stableSecurity_monitorScanlines, 6, -3, 48), mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 
 export const gardenLeika1 = doodad(n('gardenLeika1'), sprites.stableGarden_leika1, 19, 20, 0, mixColliderRounded(-16, -14, 36, 18, 5));
 export const gardenLeika2 = doodad(n('gardenLeika2'), sprites.stableGarden_leika2, 14, 20, 0, mixColliderRounded(-21, -14, 36, 18, 5));

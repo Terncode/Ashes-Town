@@ -2073,6 +2073,8 @@ export function createStable2Map(world: World): ServerMap {
 	//add(entities.stableWallDoorSecurity(82, 95));
 	add(entities.cctv2(80.34375, 95));
 	add(entities.stableSecurityMonitor(83.4375, 89));
+	add(entities.stableSecurityMonitorShadow(83.4375, 89));
+	add(entities.stableSecurityMonitorScan(83.4375, 89));
 	add(entities.stableWallTopMiddleSideRight(85.75, 95));
 	// Added: 1650 / 1769
 	add(entities.stableWallTopMiddleSideRight(85.75, 89));
