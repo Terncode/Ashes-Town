@@ -504,7 +504,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
 		drawLeg(batch, backBehindX, backBehindY, frame.backFarLeg, sprites.backLegs,
-		sprites.backLegHooves, sprites.backLegAccessories,
+			sprites.backLegHooves, sprites.backLegAccessories,
 		flipped ? info.backLegs : info.backLegRight,
 		flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
 		undefined, false, 0, 0);

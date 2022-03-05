@@ -300,8 +300,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 			palette: paletteManager.addArray(sprites.stableTiles.palettes[0]),
 		},
 		{ // 33
-		sprites: sprites.stableWater.sprites,
-		palette: paletteManager.addArray(sprites.stableWater.palettes[0]),
+			sprites: sprites.stableWater.sprites,
+			palette: paletteManager.addArray(sprites.stableWater.palettes[0]),
 		},
 		{ // 34
 			sprites: sprites.stableTiles.sprites,

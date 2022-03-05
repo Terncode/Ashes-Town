@@ -625,9 +625,9 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					const hold = client.pony.options && client.pony.options.hold || 0;
 					const invItem = holdableMap.get(hold);
 					if (invItem) {
-					return saySystem(client, client.localization.get(lYouHaveToDropItemBefAction));
+						return saySystem(client, client.localization.get(lYouHaveToDropItemBefAction));
 					} else {
-					switchTool(client, false);
+						switchTool(client, false);
 					}
 					break;
 				}
@@ -960,7 +960,7 @@ export const toys = [
 	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
 	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
 	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
-	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13 
+	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13
 	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
 	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
 	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14

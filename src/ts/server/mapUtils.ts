@@ -840,7 +840,7 @@ const lVendingMachine = DefinedLocalization.define({
 export function createVendingMachine(x: number, y: number, type: 'left' | 'right' |  '', world: World, map: ServerMap, items?: CreateEntityMethod[], tradeDescription?: TradeDescription[]) {
 	const add = (entity: Entity) => world.addEntity(entity, map);
 	let vendingEntity = entities.vending1;
-	
+
 	switch(type) {
 		case '':
 			add(entities.vendingGlass(x, y));

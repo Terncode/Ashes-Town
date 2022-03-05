@@ -150,7 +150,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.giftPile6(150.000, 154.000));
 	add(entities.giftPileInteractive(142.000, 154.000));
 	add(entities.giftPileTree(27.531, 23.417));
-	
+
 
 	//stable door
 
@@ -188,10 +188,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		let light: ServerEntity | undefined;
 
 		const addLight = () => {
-				lightTime = LIGHT_TIME;
-				if(light)
+			lightTime = LIGHT_TIME;
+			if(light)
 				remove(light);
-				light = add(entities.landmineExplosionLight(x, y));
+			light = add(entities.landmineExplosionLight(x, y));
 		};
 		const removeLandMineTrigger = () => {
 			if (triggerOnMap) {

@@ -120,6 +120,7 @@ module.exports = {
 		'build',
 		'tools',
 		'src/scripts',
+		'src/ts/generated/',
 		'node_modules'
 	],
 };

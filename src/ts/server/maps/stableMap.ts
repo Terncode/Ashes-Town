@@ -164,21 +164,21 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal2(31.375, 34.25));
 
 	const hvoid = createHoverVoid(world, map);
-		//false = V, true = H
-		hvoid(14, 36.5, 10, false);
-		hvoid(15, 46.75, 9, false);
-		hvoid(20, 55.75, 4, false);
-		hvoid(32, 48.75, 11, false);
-		hvoid(41, 31.5, 17, false);
-		hvoid(28, 28.5, 6, false);
-		hvoid(38.25, 28.5, 3, false);
-		add(entities.sewersVoid(15.75, 35.5));
+	//false = V, true = H
+	hvoid(14, 36.5, 10, false);
+	hvoid(15, 46.75, 9, false);
+	hvoid(20, 55.75, 4, false);
+	hvoid(32, 48.75, 11, false);
+	hvoid(41, 31.5, 17, false);
+	hvoid(28, 28.5, 6, false);
+	hvoid(38.25, 28.5, 3, false);
+	add(entities.sewersVoid(15.75, 35.5));
 
 	updateStableMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateStableMapSeason;
 
 	//const hvoid = createHoverVoid(world, map);
-		//false = V, true = H
+	//false = V, true = H
 	//hvoid(15.875, 35.5, 1, false);
 
 
