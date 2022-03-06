@@ -98,7 +98,7 @@ function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEnt
 	setEntityName(entity, 'Copper Caps');
 	if (holiday === Holiday.Halloween) {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDM1NTVCMSVSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBfAEJwAoQQBEBhcEIAcA');
-	} else if (season === Season.Winter) {
+	} else if (season === (Season.Spring || Season.Winter)) {
 		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAESwCD4EisUwA8UJImMFCrWKAMRQoLvQwDAYXxAAIA');
 	} else {
 		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
