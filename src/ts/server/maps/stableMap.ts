@@ -225,8 +225,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal2(38, 38.083));
 	add(entities.benchMetal(33.531, 41.083));
 	add(entities.sparklecola1(38.5, 42.125));
-	add(entities.cookiePony(38.563, 42.208)).interact = createCoolDownGive(entities.cookie.type);
-	add(entities.cookies1(38.063, 39.292)).interact = createCoolDownGive(entities.cookie.type);
+	add(entities.cookiePony(38.563, 42.208));
+	add(entities.cookies1(38.063, 39.292));
 	add(entities.drinkpink1(34.531, 41.167));
 	add(entities.lemonade1(34.719, 42.083));
 	add(entities.lemonade1(35.469, 42.167));

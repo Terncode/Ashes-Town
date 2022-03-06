@@ -2621,7 +2621,7 @@ export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade2, 0
 export const mug1 = collectable(n('mug1'), sprites.food2_mug1, 0, mixPickable(28, 45), mixFlags(EntityFlags.Usable));
 export const lemonade1held = collectable(n('lemonade1held'), sprites.drinks2_lemonade1, 0, mixPickable(31, 49), mixFlags(EntityFlags.Usable));
 export const lemonade1 = doodad(n('lemonade1'), sprites.drinks2_lemonade1, 2, 7, 0);
-export const water2 = doodad(n('water2'), sprites.drinks2_water2, 2, 7, 0);
+export const water2 = doodad(n('water2'), sprites.drinks2_water2, 2, 7, 0, mixFlags(EntityFlags.Interactive), mixInteract(-3, -9, 8, 12, 2));
 export const water2held = collectable(n('water2held'), sprites.drinks2_water2, 0, mixPickable(31, 49), mixFlags(EntityFlags.Usable));
 
 export const emptyglass = doodad(n('emptyglass'), sprites.drinks2_emptyglass, 2, 7, 0);
@@ -2665,14 +2665,17 @@ export const bowlwater1 = collectable(n('bowlwater1'), sprites.drinks2_bowl_wate
 export const bowlmug1 = collectable(n('bowlmug1'), sprites.drinks_bowl_mug, 0, mixPickable(23, 45));
 export const bowllemonade1 = collectable(n('bowllemonade1'), sprites.drinks_bowl_lemonade, 0, mixPickable(23, 45));
 
-export const bowlplaced = doodad(n('bowlplaced'), sprites.food_empty, 0, 0, 0);
-export const bowlplaced2 = doodad(n('bowlplaced2'), sprites.food_empty, 0, 0, 0);
-export const bowlStack = doodad(n('bowlStack'), sprites.food_emptyStack, 0, 11, 0, mixOrder(1));
-export const bowlStackCropped = doodad(n('bowlStackCropped'), sprites.food_emptyStackCropped, 0, 22, 0, mixOrder(1));
-export const bowlStackCropped2 = doodad(n('bowlStackCropped2'), sprites.food_emptyStackCropped, 0, 41, 0, mixOrder(1));
-export const bowlplaced2Tall = doodad(n('bowlplaced2Tall'), sprites.food_empty, 0, 5, 0);
-export const bowlplacedTall1 = doodad(n('bowlplacedTall1'), sprites.food_empty, 0, 32, 1, mixOrder(1));
-export const bowlplacedTall2 = doodad(n('bowlplacedTall2'), sprites.food_empty, 0, 42, 1, mixOrder(1));
+export const bowlBlue = doodad(n('bowlBlue'), sprites.food_empty, 0, 0, 0);
+export const bowlGrey = doodad(n('bowlGrey'), sprites.food_empty, 0, 0, 1);
+export const bowlBlueStack = doodad(n('bowlBlueStack'), sprites.food_emptyStack, 0, 11, 0, mixOrder(1));
+export const bowlBlueStackCropped = doodad(n('bowlBlueStackCropped'), sprites.food_emptyStackCropped, 0, 22, 0, mixOrder(1));
+export const bowlBlueStackCropped2 = doodad(n('bowlBlueStackCropped2'), sprites.food_emptyStackCropped, 0, 41, 0, mixOrder(1));
+export const bowlGreyTall = doodad(n('bowlGreyTall'), sprites.food_empty, 0, 5, 1);
+export const bowlGreyTall1 = doodad(n('bowlGreyTall1'), sprites.food_empty, 0, 32, 1, mixOrder(1));
+export const bowlGreyTall2 = doodad(n('bowlGreyTall2'), sprites.food_empty, 0, 42, 1, mixOrder(1));
+export const bowlBlueTall = doodad(n('bowlBlueTall'), sprites.food_empty, 0, 5, 0);
+export const bowlBlueTall1 = doodad(n('bowlBlueTall1'), sprites.food_empty, 0, 32, 0, mixOrder(1));
+export const bowlBlueTall2 = doodad(n('bowlBlueTall2'), sprites.food_empty, 0, 42, 0, mixOrder(1));
 
 
 export const salooninteractible = registerMix(n('salooninteractible'),
@@ -4032,8 +4035,16 @@ export const soup1 = doodad(n('soup1'), sprites.food_soup1, 9, 0, 0);
 export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
 export const pie1 = doodad(n('pie1'), sprites.food_pie1, 8, 2, 0);
-export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 1	, 0);
-export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0);
+export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 1, 0,
+	mixFlags(EntityFlags.Interactive),
+	base => base.interactRange = 5,
+	mixInteractAction(InteractAction.GiveCookie1),
+	mixInteract(-8, 0, 18, 14));
+export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0,
+	mixFlags(EntityFlags.Interactive),
+	base => base.interactRange = 5,
+	mixInteractAction(InteractAction.GiveCookie1),
+	mixInteract(-8, -11, 18, 14));
 
 //export const muffin1 = doodad(n('muffin1'), sprites.food_muffin1, 3, 7, 0, mixPickable(29, 46));
 export const muffin1 = collectable(n('muffin1'), sprites.food_muffin1, 0, mixPickable(29, 47), mixFlags(EntityFlags.Usable));
@@ -4157,7 +4168,7 @@ export const mmWallRight = doodad(n('mmWallRight'), sprites.mainmapHouses_wallri
 export const mmWallDoorway = doodad(n('mmWallDoorway'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115, 48, 117, 0, true));
 export const mmWallMiddle1 = doodad(n('mmWallMiddle1'), sprites.mainmapHouses_wallmiddle1, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 export const mmWallMiddle2 = doodad(n('mmWallMiddle2'), sprites.mainmapHouses_wallmiddle2, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
-export const mmWallMiddle3 = doodad(n('mmWallMiddle3'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115, 27, 103, 0, true));
+export const mmWallMiddle3 = doodad(n('mmWallMiddle3'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 
 export const mmRoofLeft = doodad(n('mmRoofLeft'), sprites.mainmapHouses_roofleft, 18, 170, 0, mixColliderRect(-33, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());
 export const mmRoofRight = doodad(n('mmRoofRight'), sprites.mainmapHouses_roofright, 0, 170, 0, mixColliderRect(0, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());

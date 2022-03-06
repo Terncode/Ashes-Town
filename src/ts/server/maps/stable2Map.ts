@@ -30,18 +30,36 @@ const foodTraderMessage = definedLocalization.define({
 	default: 'Feeling hungry?',
 	ru: 'Как насчёт подкрепиться?'
 });
-const createFoodTrader = (x: number, y: number, add: (serverEntity: ServerEntity) => ServerEntity) => {
+const foodTrader = point(35.90625, 71.5);
+const traderTraderRef = createTrade(foodTrader.x, foodTrader.y);
+traderTraderRef.updateTrades(foodItemTrade, foodTraderMessage);
+const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
 	const trader = createTrade(x, y);
 	trader.updateTrades(foodItemTrade, foodTraderMessage);
-
-	const info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
-	const npc = createNpc(x, y, 'Muffin Time', 'right', info, add,	false, client => openClientTrade(client, trader.trader));
+	let info = '';
+	if (holiday === Holiday.Halloween) {
+		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
+	} else { 
+		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
+	}
+	const npc = createNpc(x, y, 'Muffin Time', 'right', info, add, false, client => openClientTrade(client, traderTraderRef.trader));
 	npc.state = setPonyState(npc.state, EntityState.FacingRight);
 
 	const dialogue = createSpeechDialogue({
 		...muffinTimeDialogues,
 		entity: npc,
 	});
+
+	const region = npc.region;
+	if(region) {
+		const update: EntityUpdateBase ={
+			entity: npc,
+			flags: UpdateFlags.State
+		};
+		for (let i = 0; i < region.clients.length; i++) {
+			pushUpdateEntityToClient(region.clients[i], update);
+		}
+	}
 
 	npc.serverUpdate = (delta) => {
 		dialogue.update(delta);
@@ -81,7 +99,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
 	}
-
+	createFoodTrader(foodTrader.x, foodTrader.y, world.holiday, add);
 	const catWaypoints = [
 		point(49.73, 80.69),
 		point(47.52, 83.39),
@@ -323,6 +341,10 @@ export function createStable2Map(world: World): ServerMap {
 
 	addExtraTrigger(41.53125, 28.375);
 	addExtraTrigger(56.46875, 28.375);
+
+	addExtraTrigger(38.4375, 45.5);
+	addExtraTrigger(38.40625, 45.292);
+	addExtraTrigger(38.71875, 45.5);
 	/*
 	addExtraTrigger(7.40625, 38.25);
 	addExtraTrigger(48.78125, 38);
@@ -334,9 +356,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.triggerStableDoorTall2(38.4375, 16.34)).trigger = (_, client) => world.kick(client, 'unstuck');*/
 
 
-	//npc
-	createFoodTrader(35.90625, 71.5, add);
-
 	//const addStableDoorOpen = (x: number, y: number) => {
 	//	const entity = add(entities.stableDoor(x, y));
 	//	setEntityAnimation(entity, stableDoorAnimation.Open);
@@ -344,8 +363,12 @@ export function createStable2Map(world: World): ServerMap {
 	//addStableDoorOpen(16.5, 22);
 
 	//interactibles
-	add(entities.cookiePony(45.9375, 92.75)).interact = createCoolDownGive(entities.cookie.type);
-	add(entities.cookies1Tall(33.96875, 20.833333333333332)).interact = createCoolDownGive(entities.cookie.type);
+	add(entities.water2(32.53125, 76)).interact = createCoolDownGive(entities.water2held.type);
+	add(entities.water2(44.40625, 78.91666666666667)).interact = createCoolDownGive(entities.water2held.type);
+	add(entities.water2(33.0625, 20.708333333333332)).interact = createCoolDownGive(entities.water2held.type);
+	add(entities.water2(32.71875, 20.833333333333332)).interact = createCoolDownGive(entities.water2held.type);
+	add(entities.cookiePony(45.9375, 92.75));
+	add(entities.cookies1Tall(33.96875, 20.833333333333332));
 	add(entities.teapot1(83.0625, 89.08333333333334)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.teapot1tall(26.40625, 93.08333333333334)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.teapot1(52.71875, 75.25)).interact = createCoolDownGive(entities.teapot1heldFree.type);
@@ -608,7 +631,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableSchoolSit(72.21875, 30.91666666666667));
 	add(entities.terminal1downTall(72.40625, 30.70833333333333));
 	add(entities.table1metal(73.25, 31.625));
-	add(entities.bowlplaced2Tall(73, 31.70833333333333));
+	add(entities.bowlBlueTall(73, 31.70833333333333));
 	add(entities.table1metal(73.25, 30.625));
 
 	add(entities.table1metalstableonly(72.8125, 30.29166666666667));
@@ -923,7 +946,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.rose(66.59375, 43.54166666666667));
 	add(entities.alarmclock(65.1875, 44.41666666666667));
-	add(entities.bowlplaced2Tall(64.96875, 41.375));
+	add(entities.bowlBlueTall(64.96875, 41.375));
 	add(entities.stableWall(72, 46));
 	add(entities.cctv1(73.125, 46));
 
@@ -1179,8 +1202,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortEndTop(23.75, 69));
 
 	add(entities.stableWallTopSideShort(23.75, 70));
-	add(entities.bowlStackCropped2(28.75, 66.75));
-	add(entities.bowlStackCropped(28.65625, 66.75));
+	add(entities.bowlBlueStackCropped2(28.75, 66.75));
+	add(entities.bowlBlueStackCropped(28.65625, 66.75));
 	add(entities.neonStable2(24.09375, 65));
 	add(entities.neonStable2(24.09375, 70));
 	add(entities.drinksStellar2(28.96875, 66.75));
@@ -1218,7 +1241,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mrebox(33.09375, 65.41666666666667));
 	add(entities.neonStable2(37.09375, 69));
 	add(entities.elevatorlamp(36.5, 64));
-	add(entities.bowlStackCropped(30.21875, 66.75));
+	add(entities.bowlBlueStackCropped(30.21875, 66.75));
 	add(entities.neonStable1(32, 64));
 
 	add(entities.drinksStellar(30.4375, 66.75));
@@ -1443,7 +1466,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopMiddleSideRight(23.75, 76));
 	add(entities.stableWallTopSide(23.75, 74));
 	add(entities.stableWallHalfRight2(23, 76));
-	add(entities.bowl2Tall(28.8125, 73.625));
+	add(entities.bowlBlueTall(28.8125, 73.625));
 	add(entities.microwaveTall(29.75, 73.70833333333333));
 	add(entities.benchMetal(24.375, 77));
 	add(entities.neonStable2(28.34375, 76));
@@ -1470,14 +1493,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.bowl1(33.125, 76.04166666666667));
 	add(entities.bowl4(31.1875, 75.959));
 	add(entities.knife(31.0625, 76.5));
-	add(entities.bowlplaced2(31.75, 76.20833333333333));
+	add(entities.bowlBlue(31.75, 76.20833333333333));
 	add(entities.stableWallTopFixMedbay(33.75, 73));
 
-	add(entities.bowl2(32.1875, 75.70833333333333));
-	add(entities.water2(32.53125, 76));
+	add(entities.bowlBlue(32.1875, 75.70833333333333));
 	add(entities.radio1Tall(32.53125, 73.66666666666667));
 	add(entities.neonStable2(37.09375, 76));
-	add(entities.bowlStack(32.65625, 76.29166666666667));
+	add(entities.bowlBlueStack(32.65625, 76.29166666666667));
 	add(entities.broomstanding(33.25, 73.25));
 	add(entities.bucketwater(33.375, 73.79166666666667));
 	add(entities.neonStableNone(34, 76));
@@ -1487,9 +1509,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal(43.4375, 74.5));
 	add(entities.benchMetal(43.4375, 78));
 	add(entities.salad1(44.59375, 78.125));
-	add(entities.water2(44.40625, 78.91666666666667));
-	add(entities.bowl1(45.3125, 72.29166666666667));
-	add(entities.bowlplaced2(45.0625, 75.16666666666667));
+	add(entities.bowlBlue(45.3125, 72.29166666666667));
+	add(entities.bowlBlue(45.0625, 75.16666666666667));
 	add(entities.sparklecola1(45.5, 78.125));
 	add(entities.drinkpink1(44.75, 74.58333333333333));
 
@@ -1686,7 +1707,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfMedSingle(22, 85));
 	add(entities.medTumba2(23.375, 87.959));
 	add(entities.posterHangTall(22.9375, 80));
-	add(entities.bowlplaced2Tall(23.0625, 82.375));
+	add(entities.bowlBlueTall(23.0625, 82.375));
 
 	add(entities.stableWallNoCover(36, 84));
 	add(entities.stableWallLongNoCover(31, 84));
@@ -1918,7 +1939,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWallTopSideShortDouble(41, 93));
 	add(entities.neonStable1(43, 91));
-	add(entities.bowlplaced2Tall(41.46875, 92.625));
+	add(entities.bowlBlueTall(41.46875, 92.625));
 	add(entities.table1metal(41.71875, 92.45833333333334));
 	add(entities.table1metal(41.71875, 93.45833333333334));
 	add(entities.lemonade2Tall2(41.375, 95.20833333333334));
@@ -2298,8 +2319,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWall(32, 22));
 	add(entities.table1metal(33.875, 20.666666666666668));
 
-	add(entities.water2(33.0625, 20.708333333333332));
-	add(entities.water2(32.71875, 20.833333333333332));
 	add(entities.orange(33, 21.25));
 	add(entities.toysBlocks(35.03125, 17.333333333333332));
 	add(entities.toysDrumsticks(33.53125, 17.375));

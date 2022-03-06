@@ -2200,20 +2200,20 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hotdogStand2(102.84375, 53));
 
 
-	add(entities.benchtableTableRuined (88, 64));
-	add(entities.benchtableBenchRuined (88, 64.5));
-	add(entities.benchtableBenchRuined2 (88, 61.75));
+	add(entities.benchtableTableRuined(88, 64));
+	add(entities.benchtableBenchRuined(88, 64.5));
+	add(entities.benchtableBenchRuined2(88, 61.75));
 
-	add(entities.benchtableTableRuined (124, 93));
-	add(entities.benchtableBenchRuined (124, 93.5));
-	add(entities.benchtableBenchRuined2 (124, 90.75));
+	add(entities.benchtableTableRuined(124, 93));
+	add(entities.benchtableBenchRuined(124, 93.5));
+	add(entities.benchtableBenchRuined2(124, 90.75));
 	add(entities.skull2(125.375, 93.875));
-	add(entities.sparkleCola1Tall (125, 93));
-	add(entities.bowl2Tall (123.21875, 93));
+	add(entities.sparkleCola1Tall(125, 93));
+	add(entities.bowlGreyTall(123.21875, 93));
 
-	add(entities.benchtableTableRuined (154, 154));
-	add(entities.benchtableBenchRuined2 (154, 154.5));
-	add(entities.benchtableBenchRuined (154, 151.75));
+	add(entities.benchtableTableRuined(154, 154));
+	add(entities.benchtableBenchRuined2(154, 154.5));
+	add(entities.benchtableBenchRuined(154, 151.75));
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
@@ -2550,7 +2550,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bedrollopen(107.21875, 64.625));
 	add(entities.bedroll(109.96875, 65.042));
 	add(entities.bedroll(110.6875, 65.292));
-	add(entities.bowl2(106.5, 66.584));
+	add(entities.bowlGrey(106.5, 66.584));
 	add(entities.ammobox2(110.34375, 67.625));
 	add(entities.ammobox2(106.8125, 68));
 	add(entities.ammobox3(107.03125, 67.75));
