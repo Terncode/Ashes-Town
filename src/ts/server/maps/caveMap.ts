@@ -1490,15 +1490,15 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveTopTrim2(12.96875, 15.5));
 
 	add(entities.vending2(38.09375, 25.5));
-	add(entities.vendingEmpty1(38.3125, 25.5));
-	add(entities.vendingEmpty1(38.5625, 25.5));
-	add(entities.vendingEmpty1(38.8125, 25.5));
-	add(entities.vendingEmpty2(38.3125, 25.5));
-	add(entities.vendingEmpty2(38.5625, 25.5));
-	add(entities.vendingEmpty2(38.8125, 25.5));
-	add(entities.vendingEmpty3(38.3125, 25.5));
-	add(entities.vendingEmpty3(38.5625, 25.5));
-	add(entities.vendingEmpty3(38.8125, 25.5));
+	add(entities.vendingEmpty1(39.09375, 25.5));
+	add(entities.vendingEmpty1(39.34375, 25.5));
+	add(entities.vendingEmpty1(39.59375, 25.5));
+	add(entities.vendingEmpty2(39.09375, 25.5));
+	add(entities.vendingEmpty2(39.34375, 25.5));
+	add(entities.vendingEmpty2(39.59375, 25.5));
+	add(entities.vendingEmpty3(39.09375, 25.5));
+	add(entities.vendingEmpty3(39.34375, 25.5));
+	add(entities.vendingEmpty3(39.59375, 25.5));
 
 	add(entities.caveTopCorner1B(5.907, 11.959));
 	add(entities.caveTopCorner1(6.845, 13));
