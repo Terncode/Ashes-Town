@@ -413,6 +413,46 @@ export function createStable3Map(world: World): ServerMap {
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 	add(entities.triggerHouseDoor(10.5, 6)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 
+	if(DEVELOPMENT || BETA) {
+		const xxx = -42;
+		const yyy = -55;
+			add(entities.signQuestion(43 + xxx, 59 + yyy));
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+			add(entities.triggerHouseDoor(43 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
+	
+			add(entities.signQuestion(46 + xxx, 59 + yyy));
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			add(entities.triggerHouseDoor(46 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+			
+			add(entities.signQuestion(49 + xxx, 59 + yyy));
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+			add(entities.triggerHouseDoor(49 + xxx, 60 + yyy)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+		}
+
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
