@@ -427,7 +427,7 @@ export function createStable2Map(world: World): ServerMap {
 	if(DEVELOPMENT || BETA) {
 		add(entities.stableElevatorShadow(60.96875, 63.875));
 	}
-	if(!DEVELOPMENT || !BETA) {
+	if(!(DEVELOPMENT || BETA)) {
 		add(entities.stableElevatorClosed(61, 64));
 		add(entities.stableElevatorClosed2(60, 64));
 	}
