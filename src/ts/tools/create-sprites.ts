@@ -1217,7 +1217,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'asphalt2Tiles', file: 'worldconcrete2.png', space: 1, alts: [] },
 		{ name: 'tiledfloor2', file: 'tiled-floor-2-green.png', space: 1, 
 			alts: ['tiled-floor-2-yellow.png'] },
-		{ name: 'RoadSeamlessTiles', file: 'RoadSeamless.png', space: 1, alts: [] },
+		{ name: 'RoadSeamlessTiles', file: 'roadseamless.png', space: 1, alts: [] },
 		{ name: 'concreteStable', file: 'concrete-stable.png', space: 1, alts: [] },
 	];
 
