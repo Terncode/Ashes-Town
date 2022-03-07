@@ -4062,28 +4062,28 @@ export const stick2meat1 = collectable(n('stick2meat1'), sprites.meat_stick2meat
 export const stick1meat2 = collectable(n('stick1meat2'), sprites.meat_stick1meat1, 1, mixPickable(24, 45), mixFlags(EntityFlags.Usable));
 export const stick2meat2 = collectable(n('stick2meat2'), sprites.meat_stick2meat1, 1, mixPickable(25, 45), mixFlags(EntityFlags.Usable));
 
-export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));
-export const pizzaHeld1 = collectable(n('pizzaHeld1'), sprites.food3_pizza1, 0, mixPickable(32, 55), mixFlags(EntityFlags.Usable));
-export const pizzaHeld2 = collectable(n('pizzaHeld2'), sprites.food3_pizza2, 0, mixPickable(32, 55), mixFlags(EntityFlags.Usable));
-export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.food3_pizza3, 0, mixPickable(31, 52), mixFlags(EntityFlags.Usable));
+export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza_pizza, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));
+export const pizzaHeld1 = collectable(n('pizzaHeld1'), sprites.pizza_pizza1, 0, mixPickable(32, 55), mixFlags(EntityFlags.Usable));
+export const pizzaHeld2 = collectable(n('pizzaHeld2'), sprites.pizza_pizza2, 0, mixPickable(32, 55), mixFlags(EntityFlags.Usable));
+export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.pizza_pizza3, 0, mixPickable(31, 52), mixFlags(EntityFlags.Usable));
 
-export const pizzabox1 = doodad(n('pizzabox1'), sprites.food3_pizzabox1, 17, 15, 0,
+export const pizzabox1 = doodad(n('pizzabox1'), sprites.pizza_pizzabox1, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-15, -11, 31, 16, 2));
 
-export const pizzabox2 = doodad(n('pizzabox2'), sprites.food3_pizzabox2, 17, 15, 0,
+export const pizzabox2 = doodad(n('pizzabox2'), sprites.pizza_pizzabox2, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-15, -11, 31, 16, 2),
 	mixInteractAction(InteractAction.GiveSpoiledPizza));
 
-export const pizzabox2nocollider = doodad(n('pizzabox2nocollider'), sprites.food3_pizzabox2, 17, 15, 0,
+export const pizzabox2nocollider = doodad(n('pizzabox2nocollider'), sprites.pizza_pizzabox2, 17, 15, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-15, -11, 31, 16, 2),
 	mixInteractAction(InteractAction.GiveSpoiledPizza));
 
-export const pizzalyingspoiled = registerMix(n('pizzalyingspoiled'), mixAnimation(sprites.spoiledpizza, 12, -5, 10),
+export const pizzalyingspoiled = registerMix(n('pizzalyingspoiled'), mixAnimation(sprites.pizza_spoiledpizza, 12, -5, 10),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(4, 4, 24, 12, 2),
 	mixInteractAction(InteractAction.GiveSpoiledPizza));
