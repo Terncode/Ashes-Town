@@ -708,8 +708,8 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	let bottom: ServerEntity | undefined;
 	let collider: ServerEntity | undefined;
 	let terminal: ServerEntity | undefined;
-	let light: ServerEntity | undefined;
-	let light2: ServerEntity | undefined;
+	let lightGreen: ServerEntity | undefined;
+	let lightAlarm: ServerEntity | undefined;
 	let closed = true;
 	let doorTimer = 0;
 	let wallEntity = entities.stableWallDoor;
@@ -736,19 +736,22 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	setEntityAnimation(door, stableDoorAnimation.Closed);
 	world.addEntity(entities.stableWallDoorArc(x, y), map);
 
-	const toggleLights = (on: boolean) => {
-		light && world.removeEntity(light, map);
-		light2 && world.removeEntity(light2, map);
-		light = light2 = undefined;
+	const toggleAlarm = (on: boolean) => {
+		lightAlarm && world.removeEntity(lightAlarm, map);
+		lightAlarm = undefined;
 		if (on) {
-			light = world.addEntity(entities.stableDoorLight(x - 1.1875, y - 1.25), map);
-			light2 = world.addEntity(entities.stableDoorLightRed(x + 1.25, y - 2.625), map);
+			lightAlarm = world.addEntity(entities.stableDoorLightRed(x + 1.25, y - 2.625), map);
 		}
 	};
 	const toggleTerminal = (on: boolean) => {
 		terminal && world.removeEntity(terminal, map);
 		const entity = on ? entities.terminalDoorOn : entities.terminalDoorOff;
 		terminal = world.addEntity(entity(x - 1.1875, y), map);
+		lightGreen && world.removeEntity(lightGreen, map);
+		lightGreen = undefined;
+		if (on) {
+			lightGreen = world.addEntity(entities.stableDoorLightGreen(x - 1.1875, y - 1.1), map);
+		}
 	};
 
 	const toggleCollider = (on: boolean) => {
@@ -786,7 +789,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	const openDoor = () => {
 		if (!closed || doorTimer)
 			return;
-		toggleLights(true);
+		toggleAlarm(true);
 		toggleTerminal(true);
 		toggleCollider(false);
 		toggleDoorBottom(true);
@@ -808,7 +811,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	const onFullyClosedDoor = () => {
 		setEntityAnimation(door, stableDoorAnimation.Closed);
 		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
-		toggleLights(false);
+		toggleAlarm(false);
 		toggleDoorBottom(false);
 	};
 

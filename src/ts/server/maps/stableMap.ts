@@ -182,7 +182,7 @@ export function createStableMap(world: World): ServerMap {
 	//hvoid(15.875, 35.5, 1, false);
 
 
-	createVendingMachine(28.03125, 34.125, '', world, map, [
+	createVendingMachine(28.03125, 35, '', world, map, [
 		entities.vendingEmpty1,
 		entities.vendingEmpty1,
 		entities.vendingCola,

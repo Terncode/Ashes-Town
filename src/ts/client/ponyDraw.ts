@@ -737,7 +737,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 
 	if (draw(options, NoDraw.Front)) {
-		drawSet(batch, sprites.masksBehindBehind, info.masks, x, y, WHITE);
+		drawSet(batch, sprites.masksBehindBehind, info.masks, headX, headY, WHITE);
 	}
 	if (!hasFrontNeckAccessory) {
 		const neckOffset = at(offsets.neckAccessoryOffsets, body)!;

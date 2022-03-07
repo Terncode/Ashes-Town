@@ -1362,7 +1362,7 @@ export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_c
 export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0, mixPickable(10, 38));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0, mixPickable(-9, 39), mixLightSprite(sprites.light_xmas_knifespear, WHITE, 0, 0));
 export const xmashockeystick = doodad(n('xmashockeystick'), sprites.wepmelxmas_hockeystick, 0, 0, 0, mixPickable(9, 36), mixLightSprite(sprites.light_xmas_hockeystick, WHITE, 0, 0));
-export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-10, 30), mixLightSprite(sprites.light_xmas_stopsign, WHITE, 0, 0));
+export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-10, 31), mixLightSprite(sprites.light_xmas_stopsign, WHITE, 0, 0));
 
 export const newYearBanner = doodad(n('newYearBanner'), sprites.newYears_banner, 66, 66, 0, mixOrder(3));
 export const newYearBannerSaloon = doodad(n('newYearBannerSaloon'), sprites.newYears_banner, 66, 53, 0, mixOrder(3));
@@ -2580,30 +2580,30 @@ export const confettiPile3 = doodad(n('confetti-pile-3'), sprites.newYears$confe
 export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.newYears$confetti_pile_4, 10, 0, 0);
 
 //vending machine
-export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61, 0,
-	mixColliderRect(-34, -2, 69, 27), mixInteract(-24, -36, 47, 59, 2));
+export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61+23, 0,
+	mixColliderRect(-34, -2-23, 69, 27), mixInteract(-24, -36-23, 47, 59, 2));
 
 //export const vending1Dummy = registerMix(n('vending1Dummy'), mixInteract(-23, -36, 47, 59, 2), mixOrder(-1));
 
-export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61, 0,
-	mixColliderRect(-9, -2, 69, 27));
+export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61+23, 0,
+	mixColliderRect(-9, -2-23, 69, 27));
 
 export const vendingSideLeft = doodad(n('vendingSideLeft'), sprites.vending_sideLeft, 19, 97, 0,
 	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 export const vendingSideRight = doodad(n('vendingSideRight'), sprites.vending_sideRight, 19, 97, 0,
 	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 
-export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 25, 31, 0, mixOrder(1));
-export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 25, 20, 0, mixOrder(1));
-export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 25, 9, 0, mixOrder(1));
-export const vendingPink = doodad(n('vendingPink'), sprites.vending_pink, 25, 20, 0, mixOrder(1));
-export const vendingLemon = doodad(n('vendingLemon'), sprites.vending_lemon, 25, 9, 0, mixOrder(1));
+export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 25, 31+23, 0, mixOrder(1));
+export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 25, 20+23, 0, mixOrder(1));
+export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 25, 9+23, 0, mixOrder(1));
+export const vendingPink = doodad(n('vendingPink'), sprites.vending_pink, 25, 20+23, 0, mixOrder(1));
+export const vendingLemon = doodad(n('vendingLemon'), sprites.vending_lemon, 25, 9+23, 0, mixOrder(1));
 
-export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 25, 31, 0, mixOrder(1));
-export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 25, 20, 0, mixOrder(1));
-export const vendingEmpty3 = doodad(n('vendingEmpty3'), sprites.vending_empty, 25, 9, 0, mixOrder(1));
+export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 25, 31+23, 0, mixOrder(1));
+export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 25, 20+23, 0, mixOrder(1));
+export const vendingEmpty3 = doodad(n('vendingEmpty3'), sprites.vending_empty, 25, 9+23, 0, mixOrder(1));
 
-export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19, 31, 0, mixOrder(2));
+export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19, 31+23, 0, mixOrder(2));
 
 export const vendingToyTrader = doodad(n('vendingToyTrader'), sprites.vending_vendortrader, 0, 84, 0,
 	mixColliderRect(-9, -3, 69, 7));
@@ -7846,7 +7846,7 @@ export const terminalDoorOff = doodad(n('terminal-door-off'),
 	sprites.terminal_door_off, 9, 38, 0, mixOrder(3));
 
 //animated stable door
-export const stableDoorLight = registerMix(n('stable-door-light'), mixLight(0x0cff00ff, 0, 0, 50, 50));
+export const stableDoorLightGreen = registerMix(n('stable-door-lightGreen'), mixLight(0x0cff00ff, 0, 0, 50, 50));
 export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
 
 
@@ -7950,6 +7950,7 @@ export const elevatorlamp = registerMix(n('elevatorlamp'),
 
 export const stableElevatorClosed = doodad(n('stableElevatorClosed'), sprites.stableWalls_wallElevatorClosed, 4, 52, 0,
 	mixColliderRect(0, -24, 32, 24, true), mixOrder(1));
+export const stableElevatorClosed2 = doodad(n('stableElevatorClosed2'), sprites.stableWalls_wallElevatorClosed2, -6, 38, 0, mixOrder(1));
 
 
 export const stableJailBarsWall = doodad(n('stableJailBarsWall'), sprites.stableSecurity_jailWall, 0, 73, 0, mixOrder(1),
@@ -8075,7 +8076,9 @@ export const stableLibraryBookPile1Tall = doodad(n('stableLibraryBookPile1Tall')
 export const stableLibraryBookPile2 = doodad(n('stableLibraryBookPile2'), sprites.stableLibrary_bookPile2, 0, 24, 0, mixOrder(1));
 export const stableLibraryBookPile2Tall = doodad(n('stableLibraryBookPile2Tall'), sprites.stableLibrary_bookPile2, 0, 33, 0, mixOrder(1));
 
-export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 32, 76, 0, mixColliderRect(-38, 2, 75, 48, true));
+export const stablePillar = doodad(n('stablePillar'), sprites.stableExtras_pillar, 27, 112, 0);
+export const stablePillarBase = doodad(n('stablePillarBase'), sprites.stableExtras_pillarBase, 32, 3, 0, mixColliderRect(-38, 2, 75, 48, true));
+
 export const stableStairsL1 = doodad(n('stableStairsL1'), sprites.stairs_concreteL1, 0, -1, 0);
 export const stableStairsL2 = doodad(n('stableStairsL2'), sprites.stairs_concreteL2, 0, -1, 0);
 export const stableStairsVertical1 = doodad(n('stableStairsVertical1'), sprites.stairs_concreteV1, 0, -6, 0);
@@ -8162,10 +8165,10 @@ export const electrostationFans = registerMix(n('electrostationFans'),
 export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 7, 145, 0, mixOrder(2));
 
 export const clipboardHanging = doodad(n('clipboardHanging'), sprites.clipboardHanging, 5, -16, 0, mixOrder(1), mixInteract(-6, 16, 11, 13));
-export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-5, -31, 11, 13));
-export const clipboardLying2 = doodad(n('clipboardLying2'), sprites.clipboardLying, 5, 0, 0, mixOrder(1), mixInteract(-5, -1, 11, 13));
-export const clipboardLying3 = doodad(n('clipboardLying3'), sprites.clipboardLying, 5, 13, 0, mixOrder(1), mixInteract(-5, -14, 11, 13));
-export const clipboardLying4 = doodad(n('clipboardLying4'), sprites.clipboardLying, 5, 27, 0, mixOrder(1), mixInteract(-5, -28, 11, 13));
+export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-6, -30, 11, 13));
+export const clipboardLying2 = doodad(n('clipboardLying2'), sprites.clipboardLying, 5, 0, 0, mixOrder(1), mixInteract(-6, 0, 11, 13));
+export const clipboardLying3 = doodad(n('clipboardLying3'), sprites.clipboardLying, 5, 13, 0, mixOrder(1), mixInteract(-6, -13, 11, 13));
+export const clipboardLying4 = doodad(n('clipboardLying4'), sprites.clipboardLying, 5, 27, 0, mixOrder(1), mixInteract(-6, -27, 11, 13));
 
 
 export const table3metal = doodad(n('table3metal'), sprites.table_3metal, 11, 8, 0, mixColliderRect(-17, 1, 34, 20));
