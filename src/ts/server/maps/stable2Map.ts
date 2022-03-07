@@ -302,8 +302,10 @@ export function createStable2Map(world: World): ServerMap {
 	deserializeMap(map, mapData);
 	map.spawns.set('stableFloor2', rect(36, 64.5, 1, 0.25));
 	//map.spawns.set('stableFloor2Left', rect(36, 64.5, 1, 0.25));
-	//map.spawns.set('stableFloor2Right', rect(61, 64.5, 1, 0.25));
-
+	//
+	if(DEVELOPMENT || BETA) {
+		map.spawns.set('stableFloor2Right', rect(61, 64.5, 1, 0.25));
+	}
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	//doors
@@ -422,12 +424,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.elevatorTop(61.5, 63.75));
 	add(entities.elevatorlamp(61.5, 64));
 	add(entities.stableElevatorOpen(60, 64));
-	//add(entities.stableElevatorShadow(60.96875, 63.875));
-	add(entities.stableElevatorClosed(61, 64));
-	add(entities.stableElevatorClosed2(60, 64));
-	//add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1');
-	//trigger = (_, client) => world.kick(client, 'unstuck');
-
+	if(DEVELOPMENT || BETA) {
+		add(entities.stableElevatorShadow(60.96875, 63.875));
+	}
+	if(!DEVELOPMENT || !BETA) {
+		add(entities.stableElevatorClosed(61, 64));
+		add(entities.stableElevatorClosed2(60, 64));
+	}
+	if(DEVELOPMENT || BETA) {
+		//add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+		add(entities.triggerHouseDoor(61.5, 63)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+	}
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
 
