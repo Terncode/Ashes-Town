@@ -7258,6 +7258,9 @@ export const xmasTreeTiny3 = doodad(n('xmasTreeTiny3'), sprites.xmasTreeTiny_1, 
 
 
 export const testmap = doodad(n('testmap'), sprites.testlands_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
+
+export const testmap3 = doodad(n('testmap3'), sprites.testlands_3, 0, 0, 0);
+export const testmap4 = doodad(n('testmap4'), sprites.testlands_4, 0, 0, 0);
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 //mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
 //export const tiletransp1 = doodad(n('tiletransp1'), sprites.testlands_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

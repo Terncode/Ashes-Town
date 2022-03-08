@@ -19,6 +19,7 @@ import { createCaveMap } from './maps/caveMap';
 import { createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createStable3Map } from './maps/stable3Map';
+import { createStable4Map } from './maps/stable4Map';
 import { createSaloonMap } from './maps/saloonMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
@@ -49,6 +50,7 @@ export function start(world: World, server: ServerConfig) {
 	world.maps.push(createStable2Map(world));
 	if (DEVELOPMENT || BETA) {
 		world.maps.push(createStable3Map(world));
+		world.maps.push(createStable4Map(world));
 	}
 	world.maps.push(createSaloonMap(world));
 	world.maps.push(createBoatRentalsMap(world));

@@ -314,6 +314,9 @@ export class World {
 	getStable3Map() {
 		return this.maps.find(v => v.id === 'stable3')!;
 	}
+	getStable4Map() {
+		return this.maps.find(v => v.id === 'stable4')!;
+	}
 
 	getMisc2Map() {
 		return this.maps.find(v => v.id === 'mischouseinterior2')!;
@@ -1131,6 +1134,9 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 				map = createStableMap(world);
 				break;
 			case 'stable3':
+				map = createStableMap(world);
+				break;
+			case 'stable4':
 				map = createStableMap(world);
 				break;
 			case 'copyMainMap':
