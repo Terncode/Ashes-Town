@@ -1209,6 +1209,7 @@ export const enum WallType {
 	Stable = 9,
 	Interior3 = 10,
 	Rusty = 11,
+	Shelter = 12,
 }
 
 export const enum TileType {
@@ -1329,6 +1330,7 @@ export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Woodboard, name: 'Wood (dark)' },
 	{ type: WallType.Woodboard2, name: 'Wood (light)' },
 	{ type: WallType.Stable, name: 'Stable' },
+	{ type: WallType.Shelter, name: 'Shelter' },
 ];
 
 

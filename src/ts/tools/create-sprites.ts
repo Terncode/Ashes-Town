@@ -1105,6 +1105,10 @@ function createWalls(result: Result, rootPath: string) {
 	createWall(result, 'wall_rusty', openPsd(path.join(rootPath, 'rusty.psd')), {
 		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
 	});
+
+	createWall(result, 'wall_shelter', openPsd(path.join(rootPath, 'shelter.psd')), {
+		thickness: 8, fullHeight: 85, halfHeight: 22, fullHeightVertical: 97, halfHeightVertical: 34,
+	});
 }
 
 function createWall(result: Result, name: string, psd: Psd, config: WallConfig) {
