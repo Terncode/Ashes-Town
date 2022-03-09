@@ -1721,6 +1721,7 @@ export const housedoor4 = doodad(n('housedoor4'), sprites.housedoor_4, 16, 65, 0
 export const housedoor5 = doodad(n('housedoor5'), sprites.housedoor_5, 16, 65, 0);
 export const housedoor6 = doodad(n('housedoor6'), sprites.housedoor_6, 16, 65, 0);
 export const housedoor7 = doodad(n('housedoor7'), sprites.housedoor_7, 16, 65, 0);
+
 export const housedoor1metal = doodad(n('housedoor1metal'), sprites.housedoor_1, 16, 65, 1);
 export const housedoor2metal = doodad(n('housedoor2metal'), sprites.housedoor_2, 16, 65, 1);
 export const housedoor3metal = doodad(n('housedoor3metal'), sprites.housedoor_3, 16, 65, 1);
@@ -1728,8 +1729,36 @@ export const housedoor4metal = doodad(n('housedoor4metal'), sprites.housedoor_4,
 export const housedoor5metal = doodad(n('housedoor5metal'), sprites.housedoor_5, 16, 65, 1);
 export const housedoor6metal = doodad(n('housedoor6metal'), sprites.housedoor_6, 16, 65, 1);
 export const housedoor7metal = doodad(n('housedoor7metal'), sprites.housedoor_7, 16, 65, 1);
+
+export const housedoor1Saloon = doodad(n('housedoor1Saloon'), sprites.housedoor_1, 16, 65, 2);
+export const housedoor2Saloon = doodad(n('housedoor2Saloon'), sprites.housedoor_2, 16, 65, 2);
+export const housedoor3Saloon = doodad(n('housedoor3Saloon'), sprites.housedoor_3, 16, 65, 2);
+export const housedoor4Saloon = doodad(n('housedoor4Saloon'), sprites.housedoor_4, 16, 65, 2);
+export const housedoor5Saloon = doodad(n('housedoor5Saloon'), sprites.housedoor_5, 16, 65, 2);
+export const housedoor6Saloon = doodad(n('housedoor6Saloon'), sprites.housedoor_6, 16, 65, 2);
+export const housedoor7Saloon = doodad(n('housedoor7Saloon'), sprites.housedoor_7, 16, 65, 2);
+
+export const housedoor1Woodboards1 = doodad(n('housedoor1Woodboards1'), sprites.housedoor_1, 16, 65, 3);
+export const housedoor2Woodboards1 = doodad(n('housedoor2Woodboards1'), sprites.housedoor_2, 16, 65, 3);
+export const housedoor3Woodboards1 = doodad(n('housedoor3Woodboards1'), sprites.housedoor_3, 16, 65, 3);
+export const housedoor4Woodboards1 = doodad(n('housedoor4Woodboards1'), sprites.housedoor_4, 16, 65, 3);
+export const housedoor5Woodboards1 = doodad(n('housedoor5Woodboards1'), sprites.housedoor_5, 16, 65, 3);
+export const housedoor6Woodboards1 = doodad(n('housedoor6Woodboards1'), sprites.housedoor_6, 16, 65, 3);
+export const housedoor7Woodboards1 = doodad(n('housedoor7Woodboards1'), sprites.housedoor_7, 16, 65, 3);
+
+export const housedoor1Woodboards2 = doodad(n('housedoor1Woodboards2'), sprites.housedoor_1, 16, 65, 4);
+export const housedoor2Woodboards2 = doodad(n('housedoor2Woodboards2'), sprites.housedoor_2, 16, 65, 4);
+export const housedoor3Woodboards2 = doodad(n('housedoor3Woodboards2'), sprites.housedoor_3, 16, 65, 4);
+export const housedoor4Woodboards2 = doodad(n('housedoor4Woodboards2'), sprites.housedoor_4, 16, 65, 4);
+export const housedoor5Woodboards2 = doodad(n('housedoor5Woodboards2'), sprites.housedoor_5, 16, 65, 4);
+export const housedoor6Woodboards2 = doodad(n('housedoor6Woodboards2'), sprites.housedoor_6, 16, 65, 4);
+export const housedoor7Woodboards2 = doodad(n('housedoor7Woodboards2'), sprites.housedoor_7, 16, 65, 4);
+
 export const housedoorV = doodad(n('housedoorV'), sprites.housedoor_vertical, 3, 87, 0);
 export const housedoorVmetal = doodad(n('housedoorVmetal'), sprites.housedoor_vertical, 3, 87, 1);
+export const housedoorVSaloon = doodad(n('housedoorVSaloon'), sprites.housedoor_vertical, 3, 87, 2);
+export const housedoorVWoodboards1 = doodad(n('housedoorVWoodboards1'), sprites.housedoor_vertical, 3, 87, 3);
+export const housedoorVWoodboards2 = doodad(n('housedoorVWoodboards2'), sprites.housedoor_vertical, 3, 87, 4);
 
 export const testobject1 = doodad(n('testobject1'), sprites.testlands_roundedtesting, 0, 0, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -6287,6 +6316,30 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [housedoor6.type]},
 			{ randoms: [housedoor7.type]},
 			{ randoms: [housedoorV.type]},
+			{ randoms: [housedoor1Saloon.type]},
+			{ randoms: [housedoor2Saloon.type]},
+			{ randoms: [housedoor3Saloon.type]},
+			{ randoms: [housedoor4Saloon.type]},
+			{ randoms: [housedoor5Saloon.type]},
+			//{ randoms: [housedoor6Saloon.type]},
+			//{ randoms: [housedoor7Saloon.type]},
+			{ randoms: [housedoorVSaloon.type]},
+			{ randoms: [housedoor1Woodboards1.type]},
+			{ randoms: [housedoor2Woodboards1.type]},
+			{ randoms: [housedoor3Woodboards1.type]},
+			{ randoms: [housedoor4Woodboards1.type]},
+			{ randoms: [housedoor5Woodboards1.type]},
+			//{ randoms: [housedoor6Woodboards1.type]},
+			//{ randoms: [housedoor7Woodboards1.type]},
+			{ randoms: [housedoorVWoodboards1.type]},
+			{ randoms: [housedoor1Woodboards2.type]},
+			{ randoms: [housedoor2Woodboards2.type]},
+			{ randoms: [housedoor3Woodboards2.type]},
+			{ randoms: [housedoor4Woodboards2.type]},
+			{ randoms: [housedoor5Woodboards2.type]},
+			//{ randoms: [housedoor6Woodboards2.type]},
+			//{ randoms: [housedoor7Woodboards2.type]},
+			{ randoms: [housedoorVWoodboards2.type]},
 			{ randoms: [housedoor1metal.type]},
 			{ randoms: [housedoor2metal.type]},
 			{ randoms: [housedoor3metal.type]},
