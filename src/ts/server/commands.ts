@@ -932,13 +932,13 @@ export function createCommands(world: World): Command[] {
 		}),
 		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/exa or /experimental.savemap - saves maps that you are currently on', 'admin', async  (_, client) => {
 			const data = serializeMap(client.map);
-			const file = `${Date.now()}.json`;
+			const file = `${message || Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
 				if (err) {
 					saySystem(client, `An error has occured ${err.message}`);
 					console.error(err);
 				} else {
-					saySystem(client, `Saved to file "${file}"`);
+					saySystem(client, `Saved to file "${fil e}"`);
 
 				}
 			});
