@@ -938,7 +938,7 @@ export function createCommands(world: World): Command[] {
 					saySystem(client, `An error has occured ${err.message}`);
 					console.error(err);
 				} else {
-					saySystem(client, `Saved to file "${fil e}"`);
+					saySystem(client, `Saved to file "${file}"`);
 
 				}
 			});
