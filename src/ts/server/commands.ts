@@ -930,15 +930,15 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
 			const data = serializeMap(client.map);
-			const file = `${Date.now()}.json`;
+			const file = `${message || Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
 				if (err) {
 					saySystem(client, `An error has occured ${err.message}`);
 					console.error(err);
 				} else {
-					saySystem(client, `Saved to file "${file}"`);
+					saySystem(client, `Saved to file "${fil e}"`);
 
 				}
 			});
