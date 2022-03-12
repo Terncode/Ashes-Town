@@ -647,7 +647,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.FrontLeg)) {
 		drawLeg(
 			batch, frontX, frontY, frame.frontLeg, sprites.frontLegs, hooves, sprites.frontLegAccessories,
-			flipped ? info.frontLegRight : info.frontLegs,
+			flipped ? info.frontLegRight || info.frontLegs: info.frontLegs,
 			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
