@@ -930,7 +930,7 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/exa or /experimental.savemap - saves maps that you are currently on', 'admin', async  (_, client) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/exa or /experimental.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
 			const data = serializeMap(client.map);
 			const file = `${message || Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
