@@ -1578,6 +1578,21 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.bloodfloor2(48.34375, 30.417));
 	add(entities.bloodwall4(48.75, 30.167));
 	add(entities.bloodwall5(48.90625, 30.375));
+
+	add(entities.trashCan3(33.469, 24.125));
+	add(entities.trashCan6(33.219, 24.375));
+	add(entities.trashCan5(51.750, 40.5));
+	add(entities.trashbottlebroken2(25.688, 39.042));
+	add(entities.trashBychki3(25.5, 38.125));
+	add(entities.trashBychki1(32.688, 24.625));
+	add(entities.bottle1(36.906, 25.208));
+	add(entities.trashBychki3(46.25, 8.792));
+	add(entities.trashCan2(48.406, 9.167));
+	add(entities.trashCan3(48.656, 9.417));
+	add(entities.trashCan7(47.844, 9.375));
+	add(entities.trashCan9(45.5, 9.167));
+	add(entities.trashCan1(47.719, 8.333));
+
 	spawnGhoul({
 		points: [
 			point(39.65625, 13),

@@ -792,7 +792,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(3, 150.63, 8);
 		addSnowpony(35.09, 151.63, 1);
 		addSnowpony(25.5, 125.5, 2);
-		addSnowpony(15.719, 49.500, 7);
+		addSnowpony(15.719, 49.5, 7);
 		addSnowpony(26.469, 19.625, 3);
 		addSnowpony(52.125, 17.833, 1);
 		addSnowpony(60.938, 8.875, 7);
@@ -1353,7 +1353,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.lightsourceCopperCaps(37.250, 41.625));
+		add(entities.lightsourceCopperCaps(37.25, 41.625));
 		add(entities.lightsourceCopperCapsTree(36.28125, 41.625));
 		add(entities.powergenerator1(39.84375, 41.042));
 		add(entities.lightsourceNitro1(20.719, 13.750));
@@ -5243,6 +5243,65 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock7(33.938, 110.333));
 	add(entities.waterRock7(35.969, 119.125));
 	add(entities.waterRock3(36.281, 119.417));
+
+	add(entities.trashCan1(129.313, 132.25));
+	add(entities.trashBychki4(139.781, 153.5));
+	add(entities.trashCan1(140.938, 154.458));
+	add(entities.bottle1(140.438, 153.750));
+	add(entities.trashBychki3(156.406, 141.042));
+	add(entities.trashCan1(152.938, 138.292));
+	add(entities.trashCan10(153.156, 137.958));
+	add(entities.trashCan1(149.5, 101));
+	add(entities.trashBychki4(143.750, 98.833));
+	add(entities.trashBychki3(148.844, 104.917));
+	add(entities.trashBychki2(146.469, 101.542));
+	add(entities.trashBychki1(150.094, 100.708));
+	add(entities.trashCan5(151.25, 99.25));
+	add(entities.trashCan11(142.25, 108));
+	add(entities.trashCan2(142.125, 107.833));
+	add(entities.trashCan5(151.594, 107.750));
+	add(entities.trashBychki1(150.344, 106.333));
+	add(entities.trashCan6(76.656, 57.375));
+	add(entities.trashBychki1(66.094, 57.125));
+	add(entities.trashCan1(66.156, 57.208));
+	add(entities.trashCan10(15.281, 67.292));
+	add(entities.trashCan1(3.313, 42.25));
+	add(entities.trashCan10(3.5, 42.375));
+	add(entities.trashCan1(48.125, 6.167));
+	add(entities.bottle2(48.281, 6.333));
+	add(entities.drapis1(48.438, 6.125));
+	add(entities.trashBychki4(29.438, 104.792));
+	add(entities.trashCan3(26.688, 107.833));
+	add(entities.trashCan6(26.781, 108.042));
+	add(entities.trashCan7(12.469, 149.792));
+	add(entities.trashCan7(13.406, 157.125));
+	add(entities.trashCan7(18, 155.25));
+	add(entities.trashCan9(6.594, 153.458));
+	add(entities.trashCan9(7.781, 157.792));
+	add(entities.trashPizzaBox(16.281, 158.417));
+	add(entities.trashCan8(12.375, 153.917));
+	add(entities.trashCan4(15.719, 156.625));
+	add(entities.trashCan2(18.156, 155.5));
+	add(entities.trashCan4(3.188, 157.125));
+	add(entities.trashCan3(3, 156.958));
+	add(entities.trashCan1(4.688, 149.458));
+	add(entities.trashCan1(7.563, 158));
+	add(entities.trashCan1(15.406, 159));
+	add(entities.trashCan1(19.469, 150.333));
+	add(entities.trashBychki1(19.25, 150.333));
+	add(entities.trashBychki2(14.25, 149.667));
+	add(entities.trashBychki4(2.563, 148.583));
+	add(entities.trashBychki1(2.938, 157.125));
+	add(entities.trashBychki1(13.844, 157.125));
+	add(entities.trashBychki1(102.375, 125.208));
+	add(entities.trashCan1(96, 120.458));
+	add(entities.trashCan10(98.156, 111.208));
+	add(entities.trashBychki4(84.094, 134.417));
+	add(entities.trashBychki3(82.969, 131.875));
+	add(entities.trashBychki1(81.813, 133.958));
+	add(entities.trashBychki1(84.031, 132.5));
+	add(entities.trashBychki2(81.531, 134.208));
+	add(entities.trashCan1(83.438, 135.208));
 
 
 	function shelter(x: number, y: number) {

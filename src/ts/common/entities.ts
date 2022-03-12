@@ -8042,7 +8042,7 @@ export const gardenApples31 = doodad(n('gardenApples31'), sprites.stableGarden_a
 export const gardenApples32 = doodad(n('gardenApples32'), sprites.stableGarden_apples32, 21, 56+18, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 export const gardenApples33 = doodad(n('gardenApples33'), sprites.stableGarden_apples33, 13, 44+18, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 
-export const trashMusorPizza = doodad(n('trashMusorPizza'), sprites.trash_pizzabox, 19, 3, 0);
+export const trashPizzaBox = doodad(n('trashPizzaBox'), sprites.trash_pizzabox, 19, 3, 0);
 export const trashCan1 = doodad(n('trashCan1'), sprites.trash_can1, 3, 11, 0);
 export const trashCan2 = doodad(n('trashCan2'), sprites.trash_can2, 3, 10, 0);
 export const trashCan3 = doodad(n('trashCan3'), sprites.trash_can3, 7, 10, 0);
