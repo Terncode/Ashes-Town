@@ -127,10 +127,15 @@ function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEnt
 
 // Nitro express
 
-function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
+function createGunsTrader(add: (e: ServerEntity) => ServerEntity, season: Season, _holiday: Holiday) {
 	const { x, y } = gunsTraderPos;
+	let npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==';
+	if (season === Season.Winter || season === Season.Spring ) {
+		// TOFIX: Change info code!
+		npcInfo = 'IBTO5f8BAL+zmW3WvJE9PT2jgmJlU0Hz5asnOF////8nPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIAIwgE1ABPwADAAPIMAMgxkyBgSmOeSGAGNAxoIBFMUAlSlACMFBbGxQA5FFQHwjKdIYAgEEAg'; //
+	}
 	const npc = createNpc(x, y,
-		'Nitro Express', 'down', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
+		'Nitro Express', 'down', npcInfo,
 		add, true, client => openClientTrade(client, gunsTraderRef.trader));
 
 	npc.state = setPonyState(npc.state, EntityState.PonySitting);
@@ -2082,7 +2087,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gunsmithRifle(22.6875, 14.917));
 	add(entities.gunsmithMess(21.53125, 14.5));
 
-	createGunsTrader(add);
+	createGunsTrader(add, world.season, world.holiday);
 
 	createNpcGuard([
 		point(24.5, 16.6),
