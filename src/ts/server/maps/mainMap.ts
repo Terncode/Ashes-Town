@@ -2209,7 +2209,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined2(124, 90.75));
 	add(entities.skull2(125.375, 93.875));
 	add(entities.sparkleCola1Tall(125, 93));
-	add(entities.bowlGreyTall(123.21875, 93));
+	add(entities.bowlGreyTall1(123.21875, 93));
 
 	add(entities.benchtableTableRuined(154, 154));
 	add(entities.benchtableBenchRuined2(154, 154.5));
