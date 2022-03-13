@@ -286,7 +286,7 @@ export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.pizza_pizza1,
+		sprite: sprites.pizza_pizzaMeat,
 	}
 });
 export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru: 'Пицца'}, {
@@ -294,7 +294,7 @@ export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.pizza_pizza2,
+		sprite: sprites.pizza_pizzaPineapple,
 	}
 });
 export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza (spoiled)', ru: 'Пицца (тухлая)'}, {
@@ -302,7 +302,7 @@ export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.pizza_pizza3,
+		sprite: sprites.pizza_pizzaSpoiled,
 	}
 });
 export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', ru: 'Маффин'}, {

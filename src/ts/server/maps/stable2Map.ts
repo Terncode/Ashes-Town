@@ -215,7 +215,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.gingerbreadhouseTall(-18.5, -25.5));
 		add(entities.table1metal(-18.5, -25.75));
 	} else {
-		add(entities.pizzabox1(-18.5, -25.7));
+		add(entities.pizzaBoxPineapple(-18.5, -25.7));
 		add(entities.table1metal(-18.5, -25.75));
 	}
 
@@ -1516,7 +1516,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal(51.4375, 74.5));
 	add(entities.table2metal(52.96875, 74.5));
 	add(entities.lemonade2(52.53125, 72.25));
-	add(entities.pizzabox1(52.96875, 78.45833333333333));
+	add(entities.pizzaBoxMeat(52.96875, 78.45833333333333));
 	add(entities.croissant1(53.40625, 74.54166666666667));
 
 	add(entities.stableWallMiddleNoCollider(61, 77));

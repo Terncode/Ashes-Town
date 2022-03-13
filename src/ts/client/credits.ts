@@ -234,12 +234,12 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood and held pizza sprites, improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved held pizza sprites (deprecated/removed), improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
 				links: ['https://vk.com/id446993696']
 			},
 			{
 				name: 'Shizumi Miller',
-				title: 'Two pizza slices',
+				title: 'Two pizza slices (deprecated/removed)',
 				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
 			},
 			{
@@ -259,7 +259,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Kriss Sandie',
-				title: 'Spoiled pizza slices and pizza box, cave entrance',
+				title: 'Pizza box (pizza sprite deprecated/removed, box kept), spoiled pizza (deprecated/removed), cave entrance (deprecated/removed)',
 				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
 			},
 			{
@@ -279,7 +279,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Alouis',
-				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Drapis"',
+				title: 'Bottled lemonade, "Sugar Bomb" and "Drapis"',
 				links: ['https://twitter.com/alouisvin']
 			},
 			{
