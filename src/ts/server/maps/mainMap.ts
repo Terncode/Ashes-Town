@@ -2185,7 +2185,7 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(65.5, 2, 3, false, true, true);
 	addStoneWall(59.5, 8, 1);
 	addStoneWall(63.5, 8, 1);
-	add(entities.pizzaSpoiledLying(64.75, 2.96));
+	add(entities.pizzaSpoiledLying(64.65625, 2.96));
 
 	/*const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;*/
