@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, Action, EntityFlags, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, Action, EntityFlags, Point, UpdateFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -13,7 +13,7 @@ import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
@@ -21,7 +21,7 @@ import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUt
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, sendAction } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, sendAction, pushUpdateEntityToClient } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -92,7 +92,7 @@ function updateTradesCopperCaps(season: Season) {
 	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
 }
 
-function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
+function spawnCopperCaps(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
 	const { x, y } = copperCapsPos;
 	const entity = add(entities.npcTrader(x, y)) as NPC;
 	setEntityName(entity, 'Copper Caps');
@@ -127,7 +127,7 @@ function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEnt
 
 // Nitro express
 
-function createGunsTrader(add: (e: ServerEntity) => ServerEntity, season: Season, _holiday: Holiday) {
+function spawnNitroExpress(season: Season, _holiday: Holiday, add: (e: ServerEntity) => ServerEntity) {
 	const { x, y } = gunsTraderPos;
 	let npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==';
 	if (season === Season.Winter || season === Season.Spring ) {
@@ -139,6 +139,16 @@ function createGunsTrader(add: (e: ServerEntity) => ServerEntity, season: Season
 		add, true, client => openClientTrade(client, gunsTraderRef.trader));
 
 	npc.state = setPonyState(npc.state, EntityState.PonySitting);
+	const region = npc.region;
+	if (region) {
+		const update: EntityUpdateBase ={
+			entity: npc,
+			flags: UpdateFlags.State
+		};
+		for (let i = 0; i < region.clients.length; i++) {
+			pushUpdateEntityToClient(region.clients[i], update);
+		}
+	}
 
 	const dialogue = createSpeechDialogue({
 		...nitroExpressDialogues,
@@ -675,7 +685,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(138.188, 3.750));
 	}
 
-	addNPCTrader(world.season, world.holiday, add);
+	spawnCopperCaps(world.season, world.holiday, add);
+	spawnNitroExpress(world.season, world.holiday, add);
+
 
 	if (isWinter) {
 		add(entities.snowGraveyard1(149.875, 98.125));
@@ -2086,8 +2098,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.table1wide(22.6875, 14.917));
 	add(entities.gunsmithRifle(22.6875, 14.917));
 	add(entities.gunsmithMess(21.53125, 14.5));
-
-	createGunsTrader(add, world.season, world.holiday);
 
 	createNpcGuard([
 		point(24.5, 16.6),
