@@ -1,6 +1,6 @@
 import {
 	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, MapType
+	Sprite, MapType, TileSprites
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation } from '../common/region';
@@ -123,16 +123,33 @@ export function updateTileSets(
 	return createTileSets(paletteManager, season, mapType);
 }
 
+function getTileSprites(season: Season, mapType: MapType): TileSprites {
+	switch (mapType) {
+		case MapType.Stable:
+			return sprites.stableTiles;
+		case MapType.Cave:
+			return sprites.caveTiles;
+		case MapType.Sewers:
+			return sprites.sewerTiles;
+		default:
+			if(season === Season.Spring || season === Season.Winter) {
+				return sprites.snowTiles;
+			}
+			return sprites.grassTiles;
+	}
+}
+
+
 export function createTileSets(paletteManager: PaletteManager, season: Season, mapType: MapType): TileSets {
 	//const isWinter = season === Season.Winter;
 	//const isSpring = season === Season.Spring;
-	const isSpringOrWinter = season === Season.Spring || Season.Winter;
+	const isSpringOrWinter = season === Season.Spring || season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isCave = mapType === MapType.Cave;
-	const isStable = mapType === MapType.Stable;
+	//const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
-	const grassTiles = isStable ? sprites.stableTiles : isCave ? sprites.caveTiles : isSewers ? sprites.sewerTiles : (isSpringOrWinter ? sprites.snowTiles : sprites.grassTiles);
+	const grassTiles = getTileSprites(season, mapType);
 	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 6 : (isSpringOrWinter ? 2 : (isAutumn ? 1 : 0));
