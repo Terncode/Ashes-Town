@@ -8016,6 +8016,32 @@ export const gardenApples31 = doodad(n('gardenApples31'), sprites.stableGarden_a
 export const gardenApples32 = doodad(n('gardenApples32'), sprites.stableGarden_apples32, 21, 56+18, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 export const gardenApples33 = doodad(n('gardenApples33'), sprites.stableGarden_apples33, 13, 44+18, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 
+
+export const stableGardenPlantGrape1 = doodad(n('stableGardenPlantGrape1'), sprites.stableGarden_plants_grape, 56, 41, 0, mixColliderRect(-62, -8, 123, 14));
+export const stableGardenPlantGrape2 = doodad(n('stableGardenPlantGrape2'), sprites.stableGarden_plants_grape, 56, 41, 1, mixColliderRect(-62, -8, 123, 14));
+export const stableGardenPlantPotato1 = doodad(n('stableGardenPlantPotato1'), sprites.stableGarden_plants_potato1, 10, 21, 0);
+export const stableGardenPlantPotato1Flip = doodad(n('stableGardenPlantPotato1Flip'), sprites.stableGarden_plants_potato1flip, 10, 21, 0);
+export const stableGardenPlantPotatoGrown = doodad(n('stableGardenPlantPotatoGrown'), sprites.stableGarden_plants_potatoGrown, 13, 29, 0);
+export const stableGardenPlantPotatoGrownFlip = doodad(n('stableGardenPlantPotatoGrownFlip'), sprites.stableGarden_plants_potatoGrownFlip, 13, 29, 0);
+export const stableGardenPlantPumpkinsFlower1 = doodad(n('stableGardenPlantPumpkinsFlower1'), sprites.stableGarden_plants_pumpkinsFlower1, 4, 2, 0);
+export const stableGardenPlantPumpkinsFlower2 = doodad(n('stableGardenPlantPumpkinsFlower2'), sprites.stableGarden_plants_pumpkinsFlower2, 4, 2, 0);
+export const stableGardenPlantPumpkinsFlower3 = doodad(n('stableGardenPlantPumpkinsFlower3'), sprites.stableGarden_plants_pumpkinsFlower3, 4, 2, 0);
+export const stableGardenPlantPumpkinsFlower4 = doodad(n('stableGardenPlantPumpkinsFlower4'), sprites.stableGarden_plants_pumpkinsFlower4, 4, 2, 0);
+export const stableGardenPlantPumpkins1 = doodad(n('stableGardenPlantPumpkins1'), sprites.stableGarden_plants_pumpkins1, 4, 4, 0);
+export const stableGardenPlantPumpkins2 = doodad(n('stableGardenPlantPumpkins2'), sprites.stableGarden_plants_pumpkins2, 4, 4, 0);
+export const stableGardenPlantPumpkins3 = doodad(n('stableGardenPlantPumpkins3'), sprites.stableGarden_plants_pumpkins3, 7, 9, 0, mixColliderRounded(-13, -3, 27, 10, 3, false));
+export const stableGardenPlantPumpkins3Flip = doodad(n('stableGardenPlantPumpkins3Flip'), sprites.stableGarden_plants_pumpkins3flip, 7, 9, 0, mixColliderRounded(-13, -3, 27, 10, 3, false));
+export const stableGardenPlantPumpkins4 = doodad(n('stableGardenPlantPumpkins4'), sprites.stableGarden_plants_pumpkins4, 7, 12, 0, mixColliderRounded(-13, -3, 27, 10, 3, false));
+export const stableGardenPlantPumpkinsGrown = doodad(n('stableGardenPlantPumpkinsGrown'), sprites.stableGarden_plants_pumpkinsGrown, 18, 18, 0, mixColliderRounded(-25, -13, 54, 25, 3, false));
+export const stableGardenPlantRadish1 = doodad(n('stableGardenPlantRadish1'), sprites.stableGarden_plants_radish1, 4, 10, 0);
+export const stableGardenPlantRadish1Flip = doodad(n('stableGardenPlantRadish1Flip'), sprites.stableGarden_plants_radish1flip, 4, 10, 0);
+export const stableGardenPlantRadish2 = doodad(n('stableGardenPlantRadish2'), sprites.stableGarden_plants_radish2, 4, 8, 0);
+export const stableGardenPlantRadish2Flip = doodad(n('stableGardenPlantRadish2Flip'), sprites.stableGarden_plants_radish2flip, 4, 8, 0);
+export const stableGardenPlantRadish3 = doodad(n('stableGardenPlantRadish3'), sprites.stableGarden_plants_radish3, 3, 6, 0);
+export const stableGardenPlantSapling = doodad(n('stableGardenPlantSapling'), sprites.stableGarden_plants_sapling, 7, 7, 0);
+
+
+
 export const trashMusorPizza = doodad(n('trashMusorPizza'), sprites.trash_pizzabox, 19, 3, 0);
 export const trashCan1 = doodad(n('trashCan1'), sprites.trash_can1, 3, 11, 0);
 export const trashCan2 = doodad(n('trashCan2'), sprites.trash_can2, 3, 10, 0);
