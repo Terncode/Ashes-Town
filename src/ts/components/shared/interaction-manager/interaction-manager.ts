@@ -21,15 +21,18 @@ type ModalsKeyRef = {
 })
 export class InteractionManager implements OnInit, OnDestroy {
 	@ViewChild('tradeModal', { static: true }) tradeModal!: TemplateRef<any>;
-	@ViewChild('pickableModel', { static: true }) pickableModel!: TemplateRef<any>;
+	@ViewChild('warpModal', { static: true }) warpModal!: TemplateRef<any>;
+	@ViewChild('pickableModal', { static: true }) pickableModel!: TemplateRef<any>;
 	private readonly OPEN_DELAY = SECOND * 2.5;
 	private modals: ModalsRef = {
 		pickable: undefined,
 		trade: undefined,
+		warp: undefined,
 	};
 	private modalMap: ModalsKeyRef = {
 		pickable: () => this.pickableModel,
 		trade: () => this.tradeModal,
+		warp: () => this.warpModal,
 	};
 	private lastOpened = 0;
 	private subscriptions: Subscription[] = [];

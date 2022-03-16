@@ -1,7 +1,7 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
 import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -1097,12 +1097,16 @@ export function goToMap(world: World, client: IClient, id: string, spawn?: strin
 
 	if (map) {
 		const area = spawn && map.spawns.get(spawn) || map.spawnArea;
-		const { x, y } = randomPoint(area);
-		world.switchToMap(client, map, x, y);
+		goToMapByCords(world, map, client, area);
 	} else {
 		logger.warn(`Missing map: ${id}`);
 	}
 }
+export function goToMapByCords(world: World, map: ServerMap, client: IClient, area: Rect) {
+	const { x, y } = randomPoint(area);
+	world.switchToMap(client, map, x, y);
+}
+
 
 function findOrCreateMapInstance(world: World, id: string, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);

@@ -995,14 +995,27 @@ export interface PickableData {
 	id: string;
 	type: number;
 }
-
+export interface WarpData {
+	id: number;
+	name: string;
+	warps: WarpPoint[];
+}
+export interface WarpPoint {
+	id: number;
+	name: string;
+	selected: boolean;
+}
 
 export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {
 	type: 'pickable';
 }
 
+export interface WarpIntractableInterface extends IntractableInterfaceBase<WarpData> {
+	type: 'warp';
+}
 
-export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface;
+
+export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface | WarpIntractableInterface;
 
 export interface AccountData extends AccountDataExtra {
 	id: string;
