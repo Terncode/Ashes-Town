@@ -1,9 +1,11 @@
+
 import { CreateEntityMethod, Point, Rect, WarpData, WarpPoint } from './interfaces';
 import { LocaleIndex, useLocale } from './localization';
 import { goToMap, World } from '../server/world';
 import { IClient, ServerMap } from '../server/serverInterfaces';
 import { randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
+
 
 export interface Warp {
     from: WarpFrom[];
@@ -39,7 +41,6 @@ export function createWarp(warp: WarpDefinition) {
 	const id = definedWarps.push(warp) - 1;
 
 	for (const triggerPoint of warp.warps.from) {
-
 		const triggerEntity = warp.world.addEntity(triggerPoint.trigger(triggerPoint.x, triggerPoint.y), triggerPoint.map);
 		triggerEntity.trigger = (_, client) => {
 			const warps: WarpData['warps'] = [];

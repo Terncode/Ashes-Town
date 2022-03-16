@@ -1,10 +1,9 @@
-.modal-body.panel(*ngIf="warpData")
-	div
+.modal-body.panel
+	div(*ngIf="warpData")
 		h5.modal-title.mr-auto(labelledBy=".modal")
 			| {{warpData.name}}
 	div(*ngFor="let warp of warpData.warps")
 		.warp
-
 			button(*ngIf="!warp.disabled" [ngClass]="warp.selected ? 'select lit' : 'select'" (click)="action(warp)")
 			button.select.disabled(*ngIf="!!warp.disabled" disabled="true")
 			span.ml-2.align {{warp.name}}

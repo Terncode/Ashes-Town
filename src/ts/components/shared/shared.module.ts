@@ -92,6 +92,7 @@ import { PickableModal } from './pickable-modal/pickable-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
 import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
+
 import { WarpModal } from './warp-modal/warp-modal';
 
 const declarations = [

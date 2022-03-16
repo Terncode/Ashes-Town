@@ -595,7 +595,6 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 }
 
-
 const outOfOrder = DefinedLocalization.define({
 	default: 'Out of order',
 	// ru: ''
@@ -614,6 +613,7 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap/*, stable3: S
 
 	const stable2El = linkWarp(
 		createWarpFromPoint(stable2, 36.5, 63, trigger),
+
 		createWarpToPoint('stable2', lStableFloorName[1], 'stableFloor2Left'));
 	from.push(stable2El.from);
 	to.push(stable2El.to);
@@ -639,6 +639,7 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, /*stable3: 
 		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1Right'));
 	from.push(stable1El.from);
 	to.push(stable1El.to);
+
 
 	const stable2El = linkWarp(
 		createWarpFromPoint(stable2, 61.5, 63, trigger),
