@@ -1,3 +1,5 @@
+export type LocaleIndex = number;
+
 export interface Language {
 	iso: string;
 	lang: string;
@@ -53,6 +55,10 @@ export interface ClientLang {
 interface Lang {
 	short: string;
 	full: string;
+}
+
+export function useLocale(indexOrString: LocaleIndex | string, definedLocalization: DefinedLocalization) {
+	return typeof indexOrString === 'number' ? definedLocalization.get(indexOrString) : indexOrString;
 }
 
 const defined: LocalizedText[] = [];

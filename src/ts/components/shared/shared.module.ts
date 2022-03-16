@@ -89,6 +89,7 @@ import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
+import { WarpModal } from './warp-modal/warp-modal';
 
 const declarations = [
 	ActionBar,
@@ -125,6 +126,7 @@ const declarations = [
 	InteractionManager,
 	TradeModal,
 	PickableModal,
+	WarpModal,
 	PonyBox,
 	ModBox,
 	PartyBox,

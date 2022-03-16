@@ -392,8 +392,9 @@ export function createStable3Map(world: World): ServerMap {
 	const stableElevator = add(entities.stableElevatorOpen(9, 7));
 	add(entities.elevatorlamp(10.5, 7));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
-	add(entities.triggerHouseDoor(10.5, 6)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+	//add(entities.triggerHouseDoor(10.5, 6)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 
+	// I whish I knew what I am looking at...Terncode
 	if(DEVELOPMENT || BETA) {
 		const xxx = 2;
 		const yyy = 2;

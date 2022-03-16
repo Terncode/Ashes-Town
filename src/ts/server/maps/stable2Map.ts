@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity, EntityUpdateBase } from '../serverInterfaces';
-import { World, goToMap } from '../world';
+import { World } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, Season, EntityState, UpdateFlags } from '../../common/interfaces';
@@ -419,7 +419,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.elevatorlamp(36.5, 64));
 	add(entities.stableElevatorOpen(35, 64));
 	add(entities.stableElevatorShadow(35.96875, 63.875));
-	add(entities.triggerHouseDoor(36.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1left');
+	//add(entities.triggerHouseDoor(36.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1left');
 
 	add(entities.elevatorFloor(61.5, 61.75));
 	add(entities.elevatorTop(61.5, 63.75));
@@ -434,7 +434,7 @@ export function createStable2Map(world: World): ServerMap {
 	}
 	if(DEVELOPMENT || BETA) {
 		//add(entities.triggerHouseDoor(61.5, 62.75)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
-		add(entities.triggerHouseDoor(61.5, 63)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
+		//add(entities.triggerHouseDoor(61.5, 63)).trigger = (_, client) => goToMap(world, client, 'stable3', 'stableFloor3');
 	}
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H

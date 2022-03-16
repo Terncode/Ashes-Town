@@ -42,6 +42,7 @@ import * as moment from 'moment';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, verifyAndUpdateInventory, inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { shootableGuns } from '../common/gunsDefinitions';
 import { picableInteraction } from './pickableIntractable';
+import { warpInteraction } from '../common/warp';
 
 interface AddedEntity {
 	name: string;
@@ -577,6 +578,10 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 			case 'pickable': {
 				picableInteraction(this.client, intractableId, id);
+				return;
+			}
+			case 'warp' : {
+				warpInteraction(this.client,intractableId, id);
 				return;
 			}
 			default:

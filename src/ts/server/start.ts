@@ -16,7 +16,7 @@ import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
 import { createPaletteMap } from './maps/paletteMap';
 import { createCaveMap } from './maps/caveMap';
-import { createStableMap } from './maps/stableMap';
+import { createStableElevators, createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createStable3Map } from './maps/stable3Map';
 import { createStable4Map } from './maps/stable4Map';
@@ -46,12 +46,13 @@ export function start(world: World, server: ServerConfig) {
 
 	world.maps.push(createMainMap(world));
 	world.maps.push(createCaveMap(world));
-	world.maps.push(createStableMap(world));
-	world.maps.push(createStable2Map(world));
+	const stables = [createStableMap(world), createStable2Map(world)];
 	if (DEVELOPMENT || BETA) {
-		world.maps.push(createStable3Map(world));
+		stables.push(createStable3Map(world));
 		world.maps.push(createStable4Map(world));
+		createStableElevators(world, stables[0], stables[1], stables[2]);
 	}
+	world.maps.push(...stables);
 	world.maps.push(createSaloonMap(world));
 	world.maps.push(createBoatRentalsMap(world));
 	world.maps.push(createSewersMap(world));

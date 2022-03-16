@@ -1,0 +1,12 @@
+.modal-body.panel
+	div(*ngIf="warpData")
+		h5.modal-title.mr-auto(labelledBy=".modal")
+			| {{warpData.name}}
+	div(*ngFor="let warp of warpData.warps")
+		.warp
+			button([ngClass]="warp.selected ? 'select lit' : 'select'" (click)="action(warp)")
+			span.ml-2.align {{warp.name}}
+
+
+//- .modal-footer.d-flex
+//- 	button.btn.btn-outline-secondary((click)="close.emit()") {{getLang(lang.lClose)}}

@@ -13,6 +13,8 @@ import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { holdItem } from '../playerUtils';
+import { DefinedLocalization } from '../../common/localization';
+import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -112,14 +114,14 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableElevatorOpen(40, 26)).interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 	add(entities.elevatorTop(15.5, 25.75));
 	add(entities.elevatorlamp(15.5, 26));
-	add(entities.triggerHouseDoor(15.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
+	//add(entities.triggerHouseDoor(15.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2');
 	add(entities.stableElevatorShadow(14.969, 25.875));
 
 	add(entities.elevatorFloor(41.5, 23.75));
 	add(entities.stableElevatorOpen(14, 26)).interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Left');
 	add(entities.elevatorlamp(41.5, 26));
 	add(entities.elevatorTop(41.5, 25.75));
-	add(entities.triggerHouseDoor(41.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
+	//add(entities.triggerHouseDoor(41.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 	add(entities.stableElevatorShadow(40.969, 25.875));
 
 	add(entities.mug1Tall2(33.875, 21.21)).interact = createCoolDownGive(entities.mug1.type);
@@ -567,4 +569,80 @@ export function createStableMap(world: World): ServerMap {
 	}
 
 	return map;
+}
+
+const lStableEleavator = DefinedLocalization.define({
+	default: 'Stable elevator',
+	'en-gb': 'Stable lift'
+});
+
+const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
+	default: `Floor ${n}`,
+	//ru: `ҒLФФЯ ${n}`,
+}));
+
+export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3: ServerMap) {
+	createWarp({
+		name: lStableEleavator, world,
+		warps: createLeftElevator(stable1, stable2, stable3)
+	});
+
+
+	createWarp({
+		name: lStableEleavator, world,
+		warps: createRightElevator(stable1, stable2, stable3)
+	});
+
+}
+
+const trigger = entities.triggerHouseDoor;
+function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
+	const from: WarpFrom[] = [];
+	const to: WarpTo[] = [];
+
+
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 10.5, 6, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
+
+	const stable2El = linkWarp(
+		createWarpFromPoint(stable2, 36.5, 62.75, trigger),
+		createWarpToPoint('stable2', lStableFloorName[1], 'stableFloor2Left'));
+	from.push(stable2El.from);
+	to.push(stable2El.to);
+
+	const stable1El = linkWarp(
+		createWarpFromPoint(stable1, 15.5, 24.75, trigger),
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1left'));
+	from.push(stable1El.from);
+	to.push(stable1El.to);
+
+	return { from, to };
+}
+
+function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
+	const from: WarpFrom[] = [];
+	const to: WarpTo[] = [];
+
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 36, 5, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
+
+	const stable2El = linkWarp(
+		createWarpFromPoint(stable2, 61.5, 63, trigger),
+		createWarpToPoint('stable2', lStableFloorName[1], 'stableFloor2Right'));
+	from.push(stable2El.from);
+	to.push(stable2El.to);
+
+	const stable1El = linkWarp(
+		createWarpFromPoint(stable1, 41.5, 24.75, trigger),
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloorRight'));
+	from.push(stable1El.from);
+	to.push(stable1El.to);
+
+	return { from, to };
 }
