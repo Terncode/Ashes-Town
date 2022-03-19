@@ -32,12 +32,9 @@
 				fa-icon([icon]="icon(p.id)" [fixedWidth]="true" size="lg")
 				.sr-only Sign in using {{p.name}}
 
-	div(*ngIf="local")
+	div(*ngIf="local && m.length")
 		.btn-group.dropdown(dropdown)
 			button.btn.btn-lg.btn-dark.dropdown-toggle(dropdownToggle)
 				| Mock login
 			.dropdown-menu(*dropdownMenu)
-				//- NOTE: change usernames to ids of accounts you want to use for testing
-				a.dropdown-item(href="/auth/local?password=x&username=5e5a6ca1d42e99067fe413bf" target="_self") Admin
-				a.dropdown-item(href="/auth/local?password=x&username=57ae2332a67f4dc52e123e14" target="_self") Test
-				a.dropdown-item(href="/auth/local?password=x&username=57ae2332a67f4dc52e123e15" target="_self") Other
+				a.dropdown-item(*ngFor="let a of m" [href]="'/auth/local?password=x&username=' + a[0]" target="_self") {{ a[1] }}

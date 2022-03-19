@@ -303,6 +303,17 @@ export function authRoutes(
 	}));
 
 	if (mockLogin) {
+		app.post('/mocks', wrap(server, async () => {
+			const accounts = [
+				await Account.findOne({ roles: [] }),
+				await Account.findOne({ roles: ['superadmin'] }),
+				await Account.findOne({ roles: ['admin'] }),
+				await Account.findOne({ roles: ['mod'] }),
+				await Account.findOne({ roles: ['dev'] })
+			].filter(a => a);
+			const mapped = accounts.map(a => [a!._id, `${a!.name} ${a!.roles.length ? `(${a!.roles.join(' ')})`: ''}`])
+			return mapped;
+		}));
 		use(new LocalStrategy((login, _pass, done) => Account.findById(login, done)));
 		app.get('/local', authenticate('local', { successRedirect: '/', failureRedirect: '/failed-login' }));
 	}
