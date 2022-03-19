@@ -3,12 +3,15 @@ import { PonyTownGame } from '../../../client/game';
 import { clearItemCache, getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { InventoryItem, InventoryObject, ItemButtonAction, LeftToggleSubscription, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod } from '../../../common/utils';
-import { getInventoryItemById, getItemFromHoldable, isOverStack } from '../../../common/inventory';
+import { getInventoryItemById, getItemFromHoldable, isOverStack  } from '../../../common/inventory';
+import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
 import { INVENTORY_ROW_SIZE, SECOND } from '../../../common/constants';
 import { definedLocalization } from '../../../client/gameUtils';
 import { chunk, debounce } from 'lodash';
-import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
+import { isUsingTouch } from '../../../client/data';
+import { getPonyHoldType} from '../../../client/ponyUtils';
 import { ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
+
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
@@ -85,6 +88,7 @@ export class Inventory implements OnInit, OnDestroy {
 					this.diff.delete(this.drag.index);
 				}
 			}
+
 		});
 		this.fullInventoryToggle = this.game.onToggleInv.subscribe((right) => {
 			this.chatOpened = false;
@@ -159,10 +163,11 @@ export class Inventory implements OnInit, OnDestroy {
 				if (this.lastSend + delay > now)
 					return;
 				this.lastSend = now;
+
 				if (this.game.player) {
 					// spoilers
 					// const storable = this.game.player && (getItemFromHoldable(getPonyHoldType(this.game.player)) || getBattleSaddleInvItem(getPonyGunType(this.game.player)));
-					const storable = this.game.player && getItemFromHoldable(getPonyHoldType(this.game.player));
+					const storable = this.game.player && (getItemFromHoldable(getPonyHoldType(this.game.player)));
 					if (storable) {
 						this.game.send(s => s.inventoryItemUse(index));
 					}
@@ -319,7 +324,9 @@ export class Inventory implements OnInit, OnDestroy {
 	set showFullInventory(value: boolean) {
 		this.game.uiState.fullInvOpen = value;
 	}
-
+	moveItem(_start: number, _end: number, _amount: number) {
+		//this.game.send(s => s.inventoryItemMove(start, end, amount));
+	}
 	onMove(releaseMove: ReleaseMove) {
 		if (releaseMove.to) {
 			if (releaseMove.to.index === this.trashIndex) {
@@ -348,7 +355,3 @@ export class Inventory implements OnInit, OnDestroy {
 		}
 	}
 }
-function getPonyHoldType(player: Pony): number {
-	throw new Error('Function not implemented.');
-}
-

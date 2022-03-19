@@ -55,9 +55,18 @@ action-button.empty{
 	border-radius: 2px;
 	box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
 }
+.inv-slot-fixed-size {
+	width: 36px;
+	height: 36px;
+}
 .inv-slot-fake {
+	width: 36px;
+	height: 36px;
 	background-color: transparent;
 	box-shadow: none;
+	margin: 0 2px;
+	border-radius: 2px;
+	flex-shrink: 0;
 }
 
 .inv-icon {
@@ -80,32 +89,6 @@ action-button.empty{
 	transition: transform 0.1s;
 	transition-timing-function: ease-in-out;
 }
-// .inv-icon { // src\ts\components\shared\action-button\action-button.scss
-// 	width: 30px;
-// 	height: 29px;
-// 	border-radius: 4px;
-// 	margin: 4px;
-// 	font-size: 20px;
-// 	text-align: center;
-// 	background: rgba(0, 0, 0, 0.3);
-// 	pointer-events: all;
-// 	justify-content: center;
-// 	align-items: center;
-// 	margin: 3px 5px 2px 5px;
-//     padding: 0px 2px;
-
-// 	&:hover, &:focus:hover {
-// 		box-shadow: 0 0 7px rgba(0, 0, 0, 0.8) !important;
-// 		color: rgba(0, 0, 0, 0.5);
-// 		background-color: rgba(101, 214, 57, 0.5);
-// 	}
-// 	box-shadow: 0 0 3px rgba(0, 0, 0, 0.7), inset 0 0 0 black;
-
-// 	.is-mobile & {
-// 		margin-left: 8px;
-// 		margin-right: 8px;
-// 	}
-// }
 
 .inv-box {
 	position: fixed;
@@ -134,10 +117,12 @@ action-button.empty{
 	font-size: 20px;
 	width: 36px;
 	height: 36px;
-	position: absolute;
 	pointer-events: none;
 	touch-action: none;
 	text-align: center;
+    align-items: center;
+    margin: auto;
+    position: absolute;
 }
 .inv-danger {
 	color: red;

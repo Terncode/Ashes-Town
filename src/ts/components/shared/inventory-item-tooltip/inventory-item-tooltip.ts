@@ -11,7 +11,6 @@ import { getInventoryItemById } from '../../../common/inventory';
 export class InventoryItemTooltip {
 	@Input() item: InvItem = {} as any;
 	@Input() advancedTooltip = DEVELOPMENT;
-	@Input() fixed = false;
 	@Input() x = 0;
 	@Input() y = 0;
 	@ViewChild('tooltip', { static: true }) tooltipDiv!: ElementRef<HTMLDivElement>;
@@ -38,12 +37,10 @@ export class InventoryItemTooltip {
 		} else {
 			return offset;
 		}
-
 	}
 	get tooltipStyle() {
-		const xOffset = this.fixed ? 0 : this.xOffset;
-		const yOffset = this.fixed ? 0 : this.yOffset;
-
+		const xOffset = this.xOffset;
+		const yOffset = this.yOffset;
 		return {
 			left: `${this.x + xOffset}px`,
 			top: `${this.y - yOffset}px`,

@@ -2,7 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, 
 import { SECOND } from '../../../common/constants';
 import { InventoryItem, Point } from '../../../common/interfaces';
 import { getInventoryItemById } from '../../../common/inventory';
-import { distance, getXandYFromDegrees, point, pushUniq, removeItem } from '../../../common/utils';
+import { distance, distanceXY, getXandYFromDegrees, point, pushUniq, removeItem } from '../../../common/utils';
 
 interface TouchMenu {
 	tooltip: Point;
@@ -67,22 +67,28 @@ interface ItemLocationPlusCount extends ItemLocation {
 // TODO: add adding animation!
 export class InventoryItemSlot implements OnInit, OnDestroy  {
 	//private readonly SECOND_ACTION= SECOND;
+	private readonly cancelDistance = 4;
 	@Input() item?: InventoryItem;
 	@Input() index = -1;
 	@Input() advancedTooltip = false;
 	@Input() canMove = true;
 	@Output() released = new EventEmitter<ReleaseMove>();
 	@Output() use = new EventEmitter();
+	@Output() canceledMove = new EventEmitter<Point>();
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
-	@ViewChild('mobileControl', { static: true }) mobileControl!: ElementRef<HTMLDivElement>;
 	private action = Action.None;
+	@ViewChild('mobileControl', { static: true }) mobileControl!: ElementRef<HTMLDivElement>;
 	hidden = false;
 
 	touchMenu?: TouchMenu;
 	hovering?: PointTouch;
 	firstClick?: Point;
+
+	private canceledHold?: Point;
 	private hold?: {
 		timeout: NodeJS.Timeout,
+		x: number,
+		y: number,
 		style: {
 			top: string,
 			left: string,
@@ -113,6 +119,11 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	}
 
 	releaseHover(): boolean {
+		if (this.canceledHold) {
+			this.canceledHold = undefined;
+			this.action = Action.None;
+			return false;
+		}
 		if (this.touchMenu) { // on cancel
 			this.action = Action.None;
 			this.clearHoldTimeout();
@@ -180,6 +191,22 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	}
 
 	onMove(x: number, y: number, touch: boolean, index: number, length: number): boolean {
+		if (this.canceledHold) {
+			const xOffset = this.canceledHold.x - x;
+			const yOffset = this.canceledHold.y - y;
+			this.canceledHold.x = x;
+			this.canceledHold.y = y;
+			this.canceledMove.emit(point(xOffset, yOffset));
+			return true;
+		}
+		if (!this.touchMenu && this.hold) {
+			const dist = distanceXY(this.hold.x, this.hold.y, x, y);
+			if (dist > this.cancelDistance) {
+				this.clearHoldTimeout();
+				this.canceledHold = point(x, y);
+				return true;
+			}
+		}
 		if (!this.touchMenu && !touch && this.action === Action.Use && this.firstClick && distance(point(x, y), this.firstClick) > 10) {
 			this.startHover(x, y, false, Action.TakeAll);
 			this.action = Action.None;
@@ -187,6 +214,8 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 		}
 
 		if (touch && this.touchMenu) {
+			this.touchMenu.tooltip.x = x;
+			this.touchMenu.tooltip.y = y;
 			let define = false;
 			const className = 'inv-touch-hovering';
 			let selected = false;
@@ -302,9 +331,8 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	}
 	onTouchStart = (touchEvent: TouchEvent) => {
 		touchEvent.preventDefault();
-		if (this.item) {
 			if (activeHover)
-			return;
+				return;
 			this.action = Action.Use;
 			const x = touchEvent.touches[0].clientX;
 			const y = touchEvent.touches[0].clientY;
@@ -314,12 +342,8 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				if (activeHover)
 					return;
 
-				this.touchMenu = this.getOptions(x, y);
+				this.touchMenu = this.getTouchMenuSettings(x, y);
 			});
-		} else {
-			this.use.emit();
-			console.log('use 33');
-		}
 	}
 	onMouseDown = (mouseEvent: MouseEvent) => {
 		mouseEvent.preventDefault();
@@ -356,6 +380,8 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				this.clearHoldTimeout();
 				fn();
 			}, this.holdDelay),
+			x,
+			y,
 			style: {
 				top: `${y - 50}px`,
 				left: `${x - 18}px`
@@ -411,13 +437,20 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 		};
 	}
 
-	getOptions(x: number, y: number): TouchMenu {
+	getTouchMenuSettings(x: number, y: number): TouchMenu {
 		const options: TouchOption[] = [];
 		let degrees = 220;
 		let radius = 60;
 		const degreeMultiplayer = 50;
 		const circleSize = 100;
 		const tooltip = point(x, y);
+
+		const shiftX = 25;
+		if (window.innerWidth < x + shiftX) {
+			x -= shiftX;
+		} else if (0 < x - shiftX) {
+			x += shiftX;
+		}
 
 		if (x > window.innerWidth - circleSize) {
 			degrees -= 30;
@@ -504,7 +537,7 @@ function mouseMove(event: MouseEvent) {
 	});
 }
 function touchMove(event: TouchEvent) {
-	const { clientX, clientY} =  event.touches[0];
+	const { clientX, clientY } =  event.touches[0];
 	forEachItemSlot((inventoryItemSlot, index, items) => {
 		return inventoryItemSlot.onMove(clientX, clientY, true, index, items.length);
 	});
@@ -527,4 +560,8 @@ function handleObservers() {
 			window.addEventListener(key, fn);
 		}
 	}
+}
+
+export function isHoveringInventorySlot() {
+	return !!activeHover;
 }
