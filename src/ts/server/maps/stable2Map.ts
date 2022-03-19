@@ -209,14 +209,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jackoSaloon2(5.5, 4.75));
 	}
 
-	if (!isChristmas && !isNewYears) {
-		for (let i = 0; i < catWaypoints.length; i++) {
-			const copyArray = [...catWaypoints];
-			copyArray.splice(0, i).forEach(e => copyArray.push(e));
-			addEntities(createstableKitty(catWaypoints));
-		}
-	}
-
+	createstableKitty(catWaypoints);
 	if (isNewYears) {
 		add(entities.newYearBanner(36.34375, 22.042));
 
