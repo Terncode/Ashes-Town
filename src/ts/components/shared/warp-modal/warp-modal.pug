@@ -1,5 +1,5 @@
-.modal-body.panel
-	div(*ngIf="warpData")
+.modal-body.panel(*ngIf="warpData")
+	div
 		h5.modal-title.mr-auto(labelledBy=".modal")
 			| {{warpData.name}}
 	div(*ngFor="let warp of warpData.warps")
