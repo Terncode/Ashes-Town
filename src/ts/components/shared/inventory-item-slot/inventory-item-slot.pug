@@ -3,7 +3,7 @@
         .option(*ngFor="let menu of touchMenu.options" [ngStyle]="menu.style")
             .option-content
                 span(*ngIf="menu.text") {{ menu.text }}
-        inventory-item-tooltip(*ngIf="item" [x]="touchMenu.tooltip.x" [y]="touchMenu.tooltip.y" [item]="item" fixed="true" ) 
+        inventory-item-tooltip(*ngIf="item" [x]="touchMenu.tooltip.x" [y]="touchMenu.tooltip.y" [item]="item") 
 .waiting(*ngIf="hold" [ngStyle]="hold.style")
     .progress
 

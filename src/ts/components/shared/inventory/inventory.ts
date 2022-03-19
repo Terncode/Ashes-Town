@@ -1,17 +1,27 @@
-import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input, HostListener } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { clearItemCache, getItemButton, getMaxDurability } from '../../../client/buttonActions';
-import { InventoryItem, InventoryObject, ItemButtonAction, LeftToggleSubscription, Point, Subscription } from '../../../common/interfaces';
+import { clearItemCache } from '../../../client/buttonActions';
+import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, isOverStack } from '../../../common/inventory';
 import { isMobile } from '../../../client/data';
 import { INVENTORY_ROW_SIZE, SECOND } from '../../../common/constants';
-import { definedLocalization } from '../../../client/gameUtils';
-import { chunk, debounce } from 'lodash';
+import { debounce, chunk } from 'lodash';
 import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
 import { getPonyHoldType, getPonyGunType } from '../../../client/ponyUtils';
 import { getBattleSaddleInvItem } from '../../../common/battleSaddleMap';
-import { ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
+import { isHoveringInventorySlot, ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
+
+enum AutoScroll {
+	None,
+	Left,
+	Right
+}
+
+interface AutoScrollType {
+	scrollType: AutoScroll;
+	hotBar: boolean;
+}
 
 interface InventoryItemDraggable {
 	item: InventoryItem;
@@ -35,7 +45,8 @@ interface InventoryItemDraggable {
 export class Inventory implements OnInit, OnDestroy {
 	@ViewChild('scroller', { static: true }) scroller!: ElementRef<HTMLDivElement>;
 	@ViewChild('inventoryIconElement', { static: true }) inventoryIconElement!: ElementRef<HTMLDivElement>;
-	@ViewChild('fullInventory', { static: false }) fullInventory!: ElementRef<HTMLDivElement>;
+	@ViewChild('fullInventory', { static: true }) fullInventory!: ElementRef<HTMLDivElement>;
+	@ViewChild('fullInner', { static: true }) fullInner!: ElementRef<HTMLDivElement>;
 	@ViewChild('trashIconRef', { static: true }) trashIconScroller!: ElementRef<HTMLDivElement>;
 	@Input() isHidden = false;
 	readonly trashIcon = faTrash;
@@ -43,12 +54,14 @@ export class Inventory implements OnInit, OnDestroy {
 	readonly inventoryIcon = faBoxOpen;
 	readonly inventoryRowSize = INVENTORY_ROW_SIZE;
 	private diff = new Set();
-	private inventorySubscription?: Subscription;
-	private fullInventoryToggle?: Subscription;
-	private chatOpened: undefined | boolean;
+	private subs: Subscription[] = [];
+	private autoScroll: AutoScrollType = {
+		hotBar: true,
+		scrollType: AutoScroll.None,
+	};
 	trashIndex = -2;
 	dropIndex = -3;
-	private scrollerTimeout:  NodeJS.Timeout | undefined;
+
 	private clickTimeout: NodeJS.Timeout | undefined;
 	private clearItemCache = debounce(() => {
 		clearItemCache();
@@ -66,7 +79,9 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	ngOnInit() {
 		this.inventory = this.game.inventory;
-		this.inventorySubscription = this.game.onInventoryUpdate.subscribe(inv => {
+		this.generateInventoryRows();
+		this.subs.push(this.game.onInventoryUpdate.subscribe(inv => {
+			this.generateInventoryRows();
 			this.clearItemCache();
 			for (let i = 0; i < inv.items.length; i++) {
 				const check1 = inv.items[i] && !this.inventory.items[i];
@@ -75,9 +90,6 @@ export class Inventory implements OnInit, OnDestroy {
 					this.diff.add(i);
 				}
 			}
-			setTimeout(() => {
-				this.diff.clear();
-			}, 100);
 			this.inventory = inv;
 			this.generateInventoryRows();
 			if (this.drag) {
@@ -89,41 +101,72 @@ export class Inventory implements OnInit, OnDestroy {
 				}
 			}
 
-		});
-		this.fullInventoryToggle = this.game.onToggleInv.subscribe((right) => {
-			this.chatOpened = false;
+		}), this.game.onFrame.subscribe(() => {
+			if (this.autoScroll.scrollType !== AutoScroll.None) {
+				const scrollSpeed = 2;
+				if (this.autoScroll.scrollType === AutoScroll.Left) {
+					this.handleScroll(-scrollSpeed, this.autoScroll.hotBar);
+				} else {
+					this.handleScroll(scrollSpeed, this.autoScroll.hotBar);
+				}
+			}
+		}), this.game.onToggleInv.subscribe((right) => {
 			if (right) {
-				const inv = this.fullInventoryContainer;
-				if (inv) {
-					const { left } = inv.getBoundingClientRect();
-					if (left < right) {
-						this.toggleShowFullInventory();
-					}
+				const { left } = this.fullInner.nativeElement.getBoundingClientRect();
+				if (left < right) {
+					this.toggleShowFullInventory();
 				}
 			} else {
 				this.toggleShowFullInventory();
 			}
 
-		});
+		}));
 	}
 	ngOnDestroy() {
-		if (this.inventorySubscription) {
-			this.inventorySubscription.unsubscribe();
-		}
-		if (this.fullInventoryToggle) {
-			this.fullInventoryToggle.unsubscribe();
+		for (const sub of this.subs) {
+			sub.unsubscribe();
 		}
 	}
-	getItemButton(index: number, inventoryItem?: InventoryItem): ItemButtonAction {
-		if (this.drag && this.items[index] && !this.items[index]!.quantity) {
-			const id = this.drag && this.items[this.drag.index] && this.items[this.drag.index]!.id === this.drag.item.id ? 'none' : (inventoryItem && inventoryItem.id) || 'none';
-			return { type: 'item', id };
+	@HostListener('window:touchmove', ['$event'])
+	touchStart(event: TouchEvent) {
+		if (!isHoveringInventorySlot())
+			return;
+		const touch = event.touches[0];
+		const scroll = this.shouldScroll(touch.clientX, touch.clientY, this.scroller.nativeElement, true);
+		if (!scroll) {
+			if (this.showFullInventory) {
+				const set = this.shouldScroll(touch.clientX, touch.clientY, this.fullInner.nativeElement, false);
+				if (!set) {
+					this.autoScroll.scrollType = AutoScroll.None;
+				}
+			} else {
+				this.autoScroll.scrollType = AutoScroll.None;
+			}
 		}
-		return getItemButton(inventoryItem);
 	}
-	getMaxDurability(inventoryItem?: InventoryItem) {
-		return getMaxDurability(inventoryItem);
+	@HostListener('window:touchend')
+	touchEnd() {
+		this.autoScroll.scrollType = AutoScroll.None;
 	}
+	shouldScroll(x: number, y: number, element: HTMLDivElement, hotBar: boolean): boolean {
+		const margin = 20;
+		const bounds = element.getBoundingClientRect();
+		if (bounds.top < y && bounds.bottom > y) {
+			if (bounds.left + margin > x) {
+				this.autoScroll.scrollType = AutoScroll.Left;
+				this.autoScroll.hotBar = hotBar;
+				return true;
+			} else if (bounds.right - margin < x) {
+				this.autoScroll.scrollType = AutoScroll.Right;
+				this.autoScroll.hotBar = hotBar;
+				return true;
+			} else {
+				return false;
+			}
+		}
+		return false;
+	}
+
 	async dropAction(drop: boolean, pos: number, amount = 1) {
 		const socket = this.game.socket;
 		if (socket) {
@@ -141,13 +184,6 @@ export class Inventory implements OnInit, OnDestroy {
 			clearTimeout(this.clickTimeout);
 			this.clickTimeout = undefined;
 		}
-	}
-	getItemName(item?: InventoryItem) {
-		if (this.drag || !item || !item.quantity)  {
-			return undefined;
-		}
-		const createItem = getInventoryItemById(item.id);
-		return createItem ? definedLocalization.get(createItem.displayedName!) : undefined;
 	}
 	moveItem(start: number, end: number, amount: number) {
 		this.game.send(s => s.inventoryItemMove(start, end, amount));
@@ -184,24 +220,11 @@ export class Inventory implements OnInit, OnDestroy {
 				this.scroller.nativeElement.scrollLeft += delta * 20;
 			} else {
 				event.preventDefault();
-				const inv = this.fullInventoryContainer;
+				const inv = this.fullInner.nativeElement;
 				if (inv) {
 					inv.scrollLeft += delta * 20;
 				}
 			}
-		}
-	}
-	generateStyle(x: number, y: number, offset: Point, drop: boolean): InventoryItemDraggable['style'] {
-		return {
-			left: `${x - offset.x}px`,
-			top: `${y - offset.y}px`,
-			opacity: drop ? '0.5' : '1',
-		};
-	}
-	clearScroller = () => {
-		if (this.scrollerTimeout) {
-			clearInterval(this.scrollerTimeout);
-			this.scrollerTimeout = undefined;
 		}
 	}
 	generateInventoryRows() {
@@ -212,103 +235,26 @@ export class Inventory implements OnInit, OnDestroy {
 		this.rowHeight = height * this.rowItems.length;
 	}
 	toggleShowFullInventory() {
-		this.generateInventoryRows();
-		if (this.showInvAnimation) {
-			clearTimeout(this.showInvAnimation);
-			this.showInvAnimation = undefined;
-		}
-
-		if (this.showFullInventory) {
-			this.showFullInventoryAnimation = false;
-
-			if (this.chatOpened) {
-				this.chatOpened = false;
-				this.game.onToggleOverrideChatLog.next(undefined);
-			}
-
-			this.showInvAnimation = setTimeout(() => {
-				this.showFullInventory = false;
-				this.showInvAnimation = undefined;
-			}, 500);
-
-		} else {
-			if (!this.rowItems.length) {
-				this.generateInventoryRows();
-			}
-			this.showFullInventory = true;
-			this.showInvAnimation = setTimeout(() => {
-				this.showFullInventoryAnimation = true;
-				if (this.game.uiState.chatlogClosed) {
-					const bounds = this.scroller.nativeElement.getBoundingClientRect();
-					const obj: LeftToggleSubscription = {left: bounds.left, toggled: false};
-					this.game.onToggleOverrideChatLog.next(obj);
-					if (obj.toggled) {
-						this.chatOpened = true;
-					}
-				}
-
-				this.showInvAnimation = undefined;
-			}, 0);
-		}
-	}
-	getRow(y: number) {
-		if (this.fullInventory) {
-			const elements = this.fullInventory.nativeElement.children as HTMLCollectionOf<HTMLDivElement>;
-			const rows = elements[1].children as HTMLCollectionOf<HTMLDivElement>;
-			const len = rows.length;
-			for (let i = 0; i < len; i++) {
-				const row = rows[i];
-				const bounce = row.getBoundingClientRect();
-				if (bounce.top < y && bounce.bottom > y) {
-					return i + 1;
-				}
-			}
-		}
-		return 0;
+		this.showFullInventory = !this.showFullInventory;
 	}
 	fakeArray(count: number) {
 		return Array(count);
 	}
-	get fullInventoryContainer() {
-		if (this.fullInventory) {
-			const container = this.fullInventory.nativeElement.children[1];
-			return container;
-		}
-		return undefined;
+	get fullInventoryHidden() {
+		return !this.showFullInventory;
 	}
 	get rowStyle() {
-		return this.showFullInventoryAnimation ? { bottom: '50px' } : { bottom: `-${this.rowHeight}px` };
-	}
-	get removePosStyle() {
-		const react = this.scroller.nativeElement.getBoundingClientRect();
-		const width = 25;
-		const isOutSide = react.right + (width * 3) > window.innerWidth;
-		if (!isOutSide) {
-			return {
-				left: `${react.right + width}px`,
-			};
+		if (this.showFullInventory) {
+			return { bottom: '50px' };
 		} else {
-			const right = '5px';
-			if (this.fullInventory) {
-				const b = this.fullInventory.nativeElement.getBoundingClientRect();
-				return {
-					right,
-					bottom: `${b.height + 50}px`,
-				};
-			} else {
-				return {
-					right: '5px',
-					bottom: '95px',
-				};
-
-			}
-
+			const { height } = this.fullInventory.nativeElement.getBoundingClientRect();
+			return { bottom: `-${height}px` };
 		}
 	}
 	get hotbarItems() {
 		return this.inventory.items.slice(0, INVENTORY_ROW_SIZE);
 	}
-	get items () {
+	get items() {
 		return this.inventory.items;
 	}
 	get mobile() {
@@ -320,6 +266,20 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 	set showFullInventory(value: boolean) {
 		this.game.uiState.fullInvOpen = value;
+	}
+	scrollTouch(slide: Point, hotBar: boolean) {
+		this.handleScroll(slide.x, hotBar);
+	}
+	private handleScroll(slide: number, hotBar: boolean) {
+		const multiply = 1;
+		if (hotBar) {
+			this.scroller.nativeElement.scrollLeft += slide * multiply;
+		} else {
+			const inv = this.fullInner.nativeElement;
+			if (inv) {
+				inv.scrollLeft += slide * multiply;
+			}
+		}
 	}
 
 	onMove(releaseMove: ReleaseMove) {
@@ -343,7 +303,6 @@ export class Inventory implements OnInit, OnDestroy {
 				if (this.inventory.items[releaseMove.to.index]?.quantity === 0) {
 					this.inventory.items[releaseMove.to.index] = null;
 				}
-				this.generateInventoryRows();
 				this.moveItem(releaseMove.from.index, releaseMove.to.index, releaseMove.to.count);
 
 			}
