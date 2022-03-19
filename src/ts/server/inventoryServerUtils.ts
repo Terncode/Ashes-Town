@@ -339,11 +339,9 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	item.quantity -= amount;
 
 	removeNegativeItem(inventoryItems, item);
-	const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
+	removeExtraSlots(inventoryItems, client.inventory.size());
 	client.inventory.save(inventoryItems);
-	if (corrected) {
-		client.inventory.sync();
-	}
+	client.inventory.sync();
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
 	return true;
 }
@@ -388,11 +386,9 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	if (result) {
 		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
 		removeNegativeItem(inventoryItems, invItem);
-		const corrected = removeExtraSlots(inventoryItems, client.inventory.size());
+		removeExtraSlots(inventoryItems, client.inventory.size());
 		client.inventory.save(inventoryItems);
-		if (corrected) {
-			client.inventory.sync();
-		}
+		client.inventory.sync();
 		return true;
 	}
 	return false;

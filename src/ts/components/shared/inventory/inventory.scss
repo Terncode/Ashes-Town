@@ -4,6 +4,8 @@
 	width: 100%;
 	display: flex;
 	justify-content: safe center;
+	pointer-events: all;
+	touch-action: auto;
 }
 
 .inventory{
@@ -16,94 +18,65 @@
 	}
 
 	padding: 7px 0;
-
 	overflow: hidden;
-
-	&.is-mobile {
-		overflow-x: scroll;
-		overflow-y: hidden;	
-		pointer-events: auto;
-	}
 }
 
-action-button{
-	touch-action: pan-x;
-	padding: 3px 6px;
-	box-sizing: content-box;
-	pointer-events: auto;
-
-	.is-mobile & {
-		margin-left: 4px;
-		margin-right: 4px;
-	}
-
+.inv-slot {
+	background-color: rgba(0, 0, 0, 0.5);
+	margin: 0 2px;
+	min-width: 36px;
+	min-height: 36px;
+	border-radius: 2px;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+.inv-slot-fake {
+	background-color: transparent;
+	box-shadow: none;
 }
 
-action-button button{
-	background: rgba(0,0,0,.3);
-}
-
-action-button.empty{
-	visibility: visible;
-}
-
-.mock {
-	pointer-events: none;
-	touch-action: none;
-	position: fixed;
-	z-index: 10;
-}
-.inv-ani {
-	transition: transform 0.1s;
-	transition-timing-function: ease-in-out;
-}
-
-.trash-icon-div {
-	touch-action: none;
-	pointer-events: none;
-	position: fixed;
+.inv-icon {
 	text-align: center;
-	bottom: 2px;
-	right: 20px;
-	width: 30px;
-	height: 30px;
-	margin: 10px;
-	z-index: 4;
-}
-.trash-icon {
-	color: red;
-	padding-top: 5px;
-	height: 35px;
-	background-color: rgba(0, 0, 0, 0.3);
-	border-radius: 4px;	
-}
-
-.inv-icon { // src\ts\components\shared\action-button\action-button.scss
-	width: 30px;
-	height: 29px;
-	border-radius: 4px;
-	margin: 4px;
 	font-size: 20px;
-	text-align: center;
-	background: rgba(0, 0, 0, 0.3);
-	pointer-events: all;
-	justify-content: center;
-	align-items: center;
-	margin: 3px 5px 2px 5px;
-    padding: 0px 2px;
-
 	&:hover, &:focus:hover {
-		box-shadow: 0 0 7px rgba(0, 0, 0, 0.8) !important;
 		color: rgba(0, 0, 0, 0.5);
 		background-color: rgba(101, 214, 57, 0.5);
 	}
-	box-shadow: 0 0 3px rgba(0, 0, 0, 0.7), inset 0 0 0 black;
-
 	.is-mobile & {
 		margin-left: 8px;
 		margin-right: 8px;
 	}
 }
+
+.inv-ani {
+	transition: transform 0.1s;
+	transition-timing-function: ease-in-out;
+}
+// .inv-icon { // src\ts\components\shared\action-button\action-button.scss
+// 	width: 30px;
+// 	height: 29px;
+// 	border-radius: 4px;
+// 	margin: 4px;
+// 	font-size: 20px;
+// 	text-align: center;
+// 	background: rgba(0, 0, 0, 0.3);
+// 	pointer-events: all;
+// 	justify-content: center;
+// 	align-items: center;
+// 	margin: 3px 5px 2px 5px;
+//     padding: 0px 2px;
+
+// 	&:hover, &:focus:hover {
+// 		box-shadow: 0 0 7px rgba(0, 0, 0, 0.8) !important;
+// 		color: rgba(0, 0, 0, 0.5);
+// 		background-color: rgba(101, 214, 57, 0.5);
+// 	}
+// 	box-shadow: 0 0 3px rgba(0, 0, 0, 0.7), inset 0 0 0 black;
+
+// 	.is-mobile & {
+// 		margin-left: 8px;
+// 		margin-right: 8px;
+// 	}
+// }
 
 .inv-box {
 	position: fixed;
@@ -124,8 +97,21 @@ action-button.empty{
 .inv-row {
 	display: flex;
 	flex-direction: row;
-	margin: auto;
+	margin: 5px auto;
 	
+}
+
+.inv-slot-icon {
+	font-size: 20px;
+	width: 36px;
+	height: 36px;
+	position: absolute;
+	pointer-events: none;
+	touch-action: none;
+	text-align: center;
+}
+.inv-danger {
+	color: red;
 }
 
 .inv-row-container {
@@ -152,6 +138,5 @@ action-button.empty{
 }
 
 .inv-row-items {
-
 	margin: auto;
 }

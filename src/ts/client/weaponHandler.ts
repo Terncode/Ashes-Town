@@ -4,7 +4,7 @@ import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from '../common/entityUtils';
 import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription, AudioPoint } from '../common/interfaces';
-import { point, removeItem, last, clamp, hasFlag } from '../common/utils';
+import { point, removeItem, last, clamp, hasFlag, getXandYFromDegrees } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
 import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
@@ -496,7 +496,7 @@ export class WeaponHandler {
 			const y = casing.y - offset.y;
 			const ground = pony.y + 2.25;
 			const degrees = flipped ? 135 : 45;
-			const pos = this.getXandYFromDegrees(degrees + 180, radius);
+			const pos = getXandYFromDegrees(degrees + 180, radius);
 			const i0x = x - pos.x ;
 			const i0y = y - pos.y;
 			for (let i = 0; i < circles; i++) {
@@ -569,12 +569,6 @@ export class WeaponHandler {
 		}
 		return undefined;
 	}
-	private getXandYFromDegrees(degrees: number, radius: number) {
-		const radians = degrees * (Math.PI / 180);
-		const x = Math.cos(radians) * radius;
-		const y = Math.sin(radians) * radius;
-		return point(x, y);
-	}
 	private genHalfCircle(x: number, y: number, radius: number, points: Point[], reverse = false, offset = 0, ground = 0) {
 		const half = 180;
 		const inFor = (i: number) => {
@@ -587,7 +581,7 @@ export class WeaponHandler {
 					return true;
 				}
 			}
-			const pos = this.getXandYFromDegrees(i + half, radius);
+			const pos = getXandYFromDegrees(i + half, radius);
 			pos.x += x;
 			pos.y += y;
 			if (pos.y > ground) {

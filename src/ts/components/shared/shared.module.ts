@@ -89,6 +89,9 @@ import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PlayerHud } from './player-hud/player-hud';
+import { InventoryItem } from './inventory-item/inventory-item';
+import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
+import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
 
 const declarations = [
 	ActionBar,
@@ -145,6 +148,9 @@ const declarations = [
 	ChatBox,
 	ChatLog,
 	Inventory,
+	InventoryItem,
+	InventoryItemSlot,
+	InventoryItemTooltip,
 	SiteLinks,
 	AllBars,
 	NotificationItem,

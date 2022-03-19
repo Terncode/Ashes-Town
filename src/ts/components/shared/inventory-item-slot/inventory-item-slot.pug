@@ -1,0 +1,12 @@
+.touch-select(#mobileControl)
+    ng-template([ngIf]="touchMenu")
+        .option(*ngFor="let menu of touchMenu.options" [ngStyle]="menu.style")
+            .option-content
+                span(*ngIf="menu.text") {{ menu.text }}
+        inventory-item-tooltip(*ngIf="item" [x]="touchMenu.tooltip.x" [y]="touchMenu.tooltip.y" [item]="item" fixed="true" ) 
+.waiting(*ngIf="hold" [ngStyle]="hold.style")
+    .progress
+
+.item-slot(#ref (mousedown)="onMouseDown($event)" (contextmenu)="$event.preventDefault()" (touchstart)="onTouchStart($event)")
+    inventory-item.inv-top(*ngIf="hovering" [ngStyle]="invItemStyle" [item]="hovering.hoverItem" [advancedTooltip]="advancedTooltip" [showTooltip]="showTooltip")
+    inventory-item(*ngIf="item" [item]="item" [advancedTooltip]="advancedTooltip" [showTooltip]="showTooltip" [hidden]="hidden")
