@@ -2,7 +2,7 @@ import { Injectable, NgZone, ErrorHandler } from '@angular/core';
 import { merge } from 'lodash';
 import { createClientSocket, SocketService, ClientOptions, ClientErrorHandler } from 'ag-sockets/dist/browser';
 import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces';
-import { RequestError, findById, includes } from '../../common/utils';
+import { RequestError, findById, includes, delay } from '../../common/utils';
 import { OFFLINE_ERROR, PROTECTION_ERROR, BROWSER_NOT_SUPPORTED_ERROR, VERSION_ERROR } from '../../common/errors';
 import { startGameLoop, GameLoop } from '../../client/gameLoop';
 import { ClientActions } from '../../client/clientActions';
@@ -59,7 +59,20 @@ export class GameService {
 		private errorReporter: ErrorReporter,
 		private storage: StorageService,
 	) {
-		this.pollStatus();
+		this.pollStatus().then(async () => {
+			if (DEVELOPMENT) {
+				const queryParams = new URLSearchParams(location.search);
+				if (queryParams.has('autojoin')) {
+					while(true) {
+						if(this.server && this.model.pony.id) {
+							this.join(this.model.pony.id)
+							break;
+						}
+						await delay(1);
+					}
+				}
+			}	
+		})
 	}
 	get selected() {
 		return this.game.selected;
