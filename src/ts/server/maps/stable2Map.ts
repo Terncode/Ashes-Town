@@ -222,6 +222,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.stablexmastree2(-14.40625, -16.625));
 		//stableKittyxmas
+
 		addEntities(createstableKittyXmas(catWaypoints));
 		//left column
 		add(entities.meshura2left(-28.28125, -7.579999999999998));
@@ -238,7 +239,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (!isChristmas && !isNewYears) {
-		addEntities(createstableKitty(catWaypoints));
+		for (let i = 0; i < catWaypoints.length; i++) {
+			const copyArray = [...catWaypoints];
+			copyArray.splice(0, i).forEach(e => copyArray.push(e));
+			addEntities(createstableKitty(catWaypoints));
+		}
 	}
 
 	if (isNewYears) {

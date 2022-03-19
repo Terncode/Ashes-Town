@@ -1,0 +1,5 @@
+.inv-tooltip(#tooltip [ngStyle]="tooltipStyle") 
+	.inv-tooltip-inner
+		| {{ tooltipName }}
+		span(*ngIf="advancedTooltip && additionalInfo") {{ additionalInfo }}
+		span.text-muted(*ngIf="advancedTooltip") {{ tooltipId }}

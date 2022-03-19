@@ -257,7 +257,6 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	removeExtraSlots(inventoryItems, client.inventory.size());
 	client.inventory.save(inventoryItems);
 	client.inventory.sync();
-
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
 	return true;
 }

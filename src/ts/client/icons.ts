@@ -8,6 +8,7 @@ import {
 } from '../generated/fa-icons';
 
 export {
+	faMousePointer,
 	faHashtag,
 	faCog,
 	faCogs,

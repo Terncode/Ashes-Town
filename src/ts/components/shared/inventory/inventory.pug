@@ -1,50 +1,39 @@
-action-button.mock(
-	*ngIf="drag" 
-	[action]="getItemButton(-1, drag.item)"
-	[maxDurability]="getMaxDurability(item)"
-	[ngStyle]="drag.style"
-)
-.trash-icon-div(#trashIconRef [ngStyle]="removePosStyle")
-	.trash-icon(*ngIf="drag" [ngStyle]="removeStyle")
-		fa-icon([icon]="trashIcon" [fixedWidth]="true")
-
 .inventory(
 		[class.is-using-touch]="isUsingTouch"
 		#scroller (wheel)="scroll($event, true)"
 	)
-	action-button.inv-ani(
-		*ngFor="let item of hotbarItems; index as i;"
-		[ngStyle]="getStyle(i)"
-		[ngClass]="isHidden ? 'd-none' : ''"
-		[action]="getItemButton(i, item)"
-		[damage]="item && item.damage"
-		[maxDurability]="getMaxDurability(item)"
-		(mousedown)="mouseDown($event, i)"
-		(touchstart)="touchStart($event, i)"
-		(touchend)="touchEnd($event, i)"
-		(contextmenu)="$event.preventDefault()"
-		[tooltip]="!isUsingTouch && getItemName(item)"
-		(use)="useAction(i)"
-		(drag)="dragging($event, item, i)"
-	)
-	.inv-icon(#inventoryIconElement)
-		fa-icon([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
+	.inv-slot(*ngFor="let item of hotbarItems; index as i;")
+		inventory-item-slot.inv-ani(
+				[item]="item"
+				[index]="i"
+				(released)="onMove($event)"
+				(use)="useAction(i)"
+		)
+	.inv-slot.inv-icon(#inventoryIconElement)
+		fa-icon.mt-2([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
 
 .inv-box(*ngIf="showFullInventory" [ngStyle]="rowStyle" #fullInventory)
 	.inv-center-fix
-	.inv-row-container([class.is-using-touch]="isUsingTouch" (wheel)="scroll($event, false)")
+	.inv-row-container([class.is-mobile]="mobile" (wheel)="scroll($event, false)")
+		.inv-row
+			.inv-slot
+				fa-icon.inv-slot-icon.text-warning([icon]="dropIcon" [fixedWidth]="true")
+				inventory-item-slot(
+					[index]="dropIndex"
+					(released)="onMove($event)"
+				)
+			.inv-slot.inv-slot-fake(*ngFor="let row of fakeArray(inventoryRowSize - 2)")
+			.inv-slot 
+				fa-icon.inv-slot-icon.text-danger([icon]="trashIcon" [fixedWidth]="true")
+				inventory-item-slot(
+					[index]="trashIndex"
+					(released)="onMove($event)"
+				)
 		.inv-row(*ngFor="let row of rowItems; index as rowIndex")
-			action-button.inv-ani(
-				*ngFor="let item of row; index as i; "
-				[ngStyle]="getStyle(i + (inventoryRowSize * (rowIndex + 1)))"
-				[action]="getItemButton(i + (inventoryRowSize * (rowIndex + 1)), item)"
-				[damage]="item && item.damage"
-				[maxDurability]="getMaxDurability(item)"
-				(mousedown)="mouseDown($event, i + (inventoryRowSize * (rowIndex + 1)))"
-				(touchstart)="touchStart($event, i + (inventoryRowSize * (rowIndex + 1)))"
-				(touchend)="touchEnd($event, i + (inventoryRowSize * (rowIndex + 1)))"
-				(contextmenu)="$event.preventDefault()"
-				[tooltip]="!isUsingTouch && !showInvAnimation && getItemName(item)"
-				(use)="useAction(i + (inventoryRowSize * (rowIndex + 1)))"
-				(drag)="dragging($event, item, i + (inventoryRowSize * (rowIndex + 1)))"
-			)
+			.inv-slot(*ngFor="let item of row; index as i; ")
+				inventory-item-slot.inv-ani(
+					[item]="item"
+					[index]="i + (inventoryRowSize * (rowIndex + 1))"
+					(released)="onMove($event)"
+					(use)="useAction(i + (inventoryRowSize * (rowIndex + 1)))"
+				)

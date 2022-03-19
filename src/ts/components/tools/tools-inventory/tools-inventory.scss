@@ -1,4 +1,11 @@
-.list {
+.item {
     display: flex;
     flex-direction: column;
+    white-space: initial;
+    border: 5px;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    border: 2px solid #c6c6c6;
+    background-color: #8b8b8b;
 }

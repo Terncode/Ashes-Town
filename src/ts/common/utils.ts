@@ -625,6 +625,12 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
+export function getXandYFromDegrees(degrees: number, radius: number) {
+	const radians = degrees * (Math.PI / 180);
+	const x = Math.cos(radians) * radius;
+	const y = Math.sin(radians) * radius;
+	return point(x, y);
+}
 
 
 export class FixLengthArray<I = any> {
