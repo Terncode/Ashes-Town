@@ -17,7 +17,7 @@ export class InventoryItemTooltip {
 	@ViewChild('tooltip', { static: true }) tooltipDiv!: ElementRef<HTMLDivElement>;
 
 	get xOffset() {
-		const w  = window.innerWidth;
+		const w = window.innerWidth;
 		const offset = 20;
 		const safe = offset + (this.tooltipDiv.nativeElement.getBoundingClientRect().width + 5);
 		const x = this.x || 0;
@@ -28,7 +28,17 @@ export class InventoryItemTooltip {
 		}
 	}
 	get yOffset() {
-		return this.advancedTooltip ? 40 : 20;
+		const h = window.innerHeight;
+		const offset = this.advancedTooltip ? 40 : 20;
+		const height = this.tooltipDiv.nativeElement.getBoundingClientRect().height;
+		const safe = offset + height;
+		const y = this.y || 0;
+		if (y + safe > h ) {
+			return this.tooltipDiv.nativeElement.getBoundingClientRect().height;
+		} else {
+			return offset;
+		}
+
 	}
 	get tooltipStyle() {
 		const xOffset = this.fixed ? 0 : this.xOffset;
