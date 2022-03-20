@@ -67,7 +67,7 @@ interface ItemLocationPlusCount extends ItemLocation {
 // TODO: add adding animation!
 export class InventoryItemSlot implements OnInit, OnDestroy  {
 	//private readonly SECOND_ACTION= SECOND;
-	private readonly cancelDistance = 4;
+	private readonly cancelDistance = 10;
 	@Input() item?: InventoryItem;
 	@Input() index = -1;
 	@Input() advancedTooltip = false;
@@ -215,7 +215,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 
 		if (touch && this.touchMenu) {
 			this.touchMenu.tooltip.x = x;
-			this.touchMenu.tooltip.y = y;
+			this.touchMenu.tooltip.y = y - 45;
 			let define = false;
 			const className = 'inv-touch-hovering';
 			let selected = false;
