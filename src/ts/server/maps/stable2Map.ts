@@ -395,6 +395,26 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pan2(29.15625, 75.5)).interact = createCoolDownGive(entities.pan2.type);
 	add(entities.baton(83.15625, 89.58333333333334)).interact = createCoolDownGive(entities.baton.type);
 	add(entities.wallsweapons2(82.0625, 89)).interact = createCoolDownGive(entities.baton.type);
+
+	add(entities.stableLibraryBookOpen1(73.03125, 30.75)).interact = createCoolDownGive(entities.bookHeldRed.type);
+	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile2Tall(20.78125, 63.83333333333333)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookOpen3(12.5, 73.75)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBook2(12, 74.125)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333)).interact = createCoolDownGive(entities.bookHeldRed.type);
+	add(entities.stableLibraryBook1(21.625, 74.20833333333333)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1(21.25, 73.95833333333333)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBook2Tall(47.625, 20.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBook1Tall(45.40625, 18.416666666666668)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookOpen3Tall(45.3125, 23.375)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	//extinguishers
 	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(57.5, 29)).interact = extinguisherGive;
@@ -644,7 +664,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(73.25, 30.625));
 
 	add(entities.table1metalstableonly(72.8125, 30.29166666666667));
-	add(entities.stableLibraryBookOpen1(73.03125, 30.75));
 	add(entities.stableWallTopCorner2(73.75, 30));
 	add(entities.stableWallLongNoCover(71, 30));
 	add(entities.table1metalstableonly(71.0625, 30.29166666666667));
@@ -811,7 +830,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWall(25, 46));
 	add(entities.floorhanger(27.3125, 40.5));
 	add(entities.posterVictoryTall(28, 40));
-	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667));
 	add(entities.stableWallLong(37, 40));
 	add(entities.stableWallLong(34, 40));
 	add(entities.stableWall(24, 40));
@@ -853,7 +871,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metal(32.59375, 41.125));
 	add(entities.tablefan2tall(32.59375, 44.625));
 	add(entities.terminalStableOnline(35.09375, 40));
-	add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667));
 	add(entities.stableWall(39, 46));
 	add(entities.stellar1metal(38.96875, 40.625));
 	add(entities.stableWallTopCorner4(39.75, 46));
@@ -1067,14 +1084,25 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableWallLongNoCover(18, 60));
 	add(entities.stableWallLongNoCover(21, 60));
-	add(entities.stableLibraryBookshelfLong3(20.46875, 60.5));
-	add(entities.stableLibraryBookshelfSide2(18.03125, 61.41666666666667));
 	add(entities.stableWallTopCorner1(17.75, 60));
 	add(entities.stableWallTopSide(17.75, 63));
-	add(entities.stableLibraryBookPile2Tall(20.78125, 63.83333333333333));
 	add(entities.stableStandLibrary2(19.84375, 63.58333333333333));
 	add(entities.stableStandLibrary1(18, 63.58333333333333));
+	add(entities.stableLibraryBookshelfLong3(20.46875, 60.5));
+	add(entities.stableLibraryBookshelfSide2(18.03125, 61.41666666666667));
 	add(entities.stableLibraryBookshelf3(18.71875, 60.5));
+	add(entities.stableLibraryBookshelfLong1(10.96875, 64.5));
+	add(entities.stableLibraryBookshelfSideLong2(10.28125, 65));
+	add(entities.stableLibraryBookshelfLong1(10.96875, 68.04166666666667));
+	add(entities.stableLibraryBookshelfSideLong2(10.28125, 68.66666666666667));
+	add(entities.stableLibraryBookshelfLong1(10.96875, 71.70833333333333));
+	add(entities.stableLibraryBookshelfLong1(14.25, 64.5));
+	add(entities.stableLibraryBookshelfLong3(14.25, 68.04166666666667));
+	add(entities.stableLibraryBookshelfLong2(14.25, 71.70833333333333));
+	add(entities.stableLibraryBookshelfSide(23.125, 71.54166666666667));
+	add(entities.stableLibraryBookshelfLong2(58.53125, 13.583333333333334));
+	add(entities.stableLibraryBookshelfLong1(62.28125, 13.583333333333334));
+	
 
 	add(entities.stableWallNoCover(27, 60));
 	add(entities.retrochairrightA(23, 62.29166666666667));
@@ -1168,27 +1196,18 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner2(80, 60));
 	add(entities.stableWallTopSideShortDouble(80, 62));
 	add(entities.locker2metal(79.53125, 60.54166666666667));
-	add(entities.stableLibraryBookshelfLong1(10.96875, 64.5));
-
-	add(entities.stableLibraryBookshelfSideLong2(10.28125, 65));
-	add(entities.stableLibraryBookshelfLong1(10.96875, 68.04166666666667));
-	add(entities.stableLibraryBookshelfSideLong2(10.28125, 68.66666666666667));
 	add(entities.stableWallLongNoCover(10, 64));
 	add(entities.stableWallLongNoCover(13, 64));
 	add(entities.stableWallTopSide(10, 71));
 	add(entities.stableWallTopSide(10, 68));
 	add(entities.stableWallTopCorner1(10, 64));
 	add(entities.stableWallTopSideShort(10, 65));
-	add(entities.stableLibraryBookshelfLong1(10.96875, 71.70833333333333));
-
+	
 	add(entities.stableWallLongNoCover(15, 64));
 	add(entities.stableWallTopCorner4(17.75, 64));
-	add(entities.stableLibraryBookshelfLong1(14.25, 64.5));
-	add(entities.stableLibraryBookshelfLong3(14.25, 68.04166666666667));
+	
 	add(entities.trashbin2b(17.8125, 64.70833333333333));
-	add(entities.stableLibraryBookshelfLong2(14.25, 71.70833333333333));
 	add(entities.stableWallMiddle(23.75, 66));
-	add(entities.stableLibraryBookshelfSide(23.125, 71.54166666666667));
 	add(entities.stellar1metal(28.96875, 66.75));
 	add(entities.stellar1metal(28.96875, 69.29166666666667));
 
@@ -1415,8 +1434,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.shelterSofaLeft(13.71875, 73.5));
 	add(entities.table2metal(12.625, 73.75));
 
-	add(entities.stableLibraryBookOpen3(12.5, 73.625));
-	add(entities.stableLibraryBook2(12, 74.125));
 	add(entities.stableWallHalf(11, 76));
 	add(entities.stableWallTopCorner3(10, 76));
 	add(entities.stableWallTopSide(10, 74));
@@ -1429,10 +1446,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table2metal(17.03125, 73.75));
 	add(entities.table2metal(21.40625, 73.75));
 	add(entities.shelterSofaBack(19.125, 75.54166666666667));
-	add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333));
-	add(entities.stableLibraryBook1(21.625, 74.20833333333333));
-	add(entities.stableLibraryBookPile1(21.25, 73.95833333333333	));
-	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667));
 	add(entities.stableWallHalf(14, 76));
 	add(entities.stableWallHalf(17, 76));
 
@@ -1675,7 +1688,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cabinetglass1(18.90625, 80.5));
 	add(entities.bedRight(22.5625, 83.29166666666667));
 	add(entities.table3metal(23.375, 82.33333333333333));
-	add(entities.stableLibraryBookPile2(22.125, 85.292));
 	add(entities.ventFanOn(29.5, 84));
 	add(entities.cctv1(28.25, 84));
 	add(entities.table1metalstableonly(22.8125, 85.25));
@@ -1946,7 +1958,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.drapis1Tall2(41.34375, 95.20833333333334));
 	add(entities.stableSchoolSit(42.96875, 93));
 
-	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334));
 	add(entities.stableWallTopMiddleTop(52, 91));
 	add(entities.npcOvermareTable(46.53125, 92.91666666666667));
 	add(entities.npcOvermareChair(46.34375, 92.5));
@@ -2259,7 +2270,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(44, 11));
 	add(entities.stableWallNoCover(43, 11));
 	add(entities.terminal1diag1(44.71875, 13.9592));
-	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875));
 	add(entities.neonStable2(43.09375, 13));
 
 	add(entities.stableWallLongNoCover(40, 15));
@@ -2284,16 +2294,13 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.ventFanOn(53.5, 11));
 	add(entities.ducttapeTall1(54.1875, 11.75));
 
-	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875));
 	add(entities.board1Tall2(53.625, 11.791666666666666));
 	add(entities.board1Tall3(53.5, 11.75));
 	add(entities.medkitShelf1(54.21875, 11.75));
 	add(entities.shelterFlagTall(51.28125, 11));
 	add(entities.stableWallLongNoCover(58, 13));
 	add(entities.stableWallLongNoCover(61, 13));
-	add(entities.stableLibraryBookshelfLong2(58.53125, 13.583333333333334));
 	add(entities.stableWallTopCorner1(57.75, 13));
-	add(entities.stableLibraryBookshelfLong1(62.28125, 13.583333333333334));
 
 	add(entities.stableWallTopCorner4(57.75, 15));
 	add(entities.stableWallTopMiddleSideRight(57.75, 15));
@@ -2327,7 +2334,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableFurnitureDrinkFountainRight(32.53125, 22.375));
 
 	add(entities.neonStable2(32.34375, 23));
-	add(entities.stableLibraryBook1Tall(45.40625, 18.416666666666668));
 	add(entities.table3metal(45.65625, 18.416666666666668));
 	add(entities.table3metal(45.71875, 20.875));
 	add(entities.stableSchoolSit(45.625, 19.208333333333332));
@@ -2349,7 +2355,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table3metal(47.875, 20.875));
 
 	add(entities.stableSchoolSit(47.8125, 19.208333333333332));
-	add(entities.stableLibraryBook2Tall(47.625, 20.875));
 	add(entities.stableSchoolSit(45.625, 16.833333333333332));
 	add(entities.stableSchoolSit(47.8125, 16.833333333333332));
 	add(entities.locker1metalside(43.3125, 21.333333333333332));
@@ -2367,7 +2372,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table3metal(47.84375, 23.333333333333332));
 	add(entities.stableSchoolSit(47.90625, 21.708333333333332));
 	add(entities.stableLabPencil(47.84375, 23.375));
-	add(entities.stableLibraryBookOpen3Tall(45.3125, 23.375));
 	add(entities.neonStable3(42.625, 19));
 
 	add(entities.table3metal(49.96875, 18.458333333333332));
@@ -2378,7 +2382,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableSchoolSit(52.1875, 19.208333333333332));
 	add(entities.stableSchoolSit(50, 21.666666666666668));
 	add(entities.stableSchoolSit(52.1875, 21.666666666666668));
-	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668));
 	add(entities.stableWallTopSide(55, 20));
 
 	add(entities.stableWallTopSideShort(55, 21));
@@ -2397,7 +2400,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table3metal(49.9375, 16.041666666666668));
 	add(entities.table3metal(52.125, 16.041666666666668));
 	add(entities.apple(52.28125, 16.166666666666668));
-	add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668));
 	add(entities.table3metal(50, 23.375));
 	add(entities.table3metal(52.125, 23.333333333333332));
 	add(entities.stableSchoolSit(45.78125, 24.166666666666668));

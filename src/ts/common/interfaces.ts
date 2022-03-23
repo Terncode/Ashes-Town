@@ -571,6 +571,7 @@ export const enum InteractAction {
 	GiveCookie2,
 	GiveMedkit1,
 	GiveMedkit2,
+	GiveBook,
 }
 
 export interface EntityPart {

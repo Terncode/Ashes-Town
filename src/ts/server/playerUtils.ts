@@ -523,6 +523,7 @@ function filterTradeItems(type: number, name: string ) {
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
 const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
 const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
+const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
 //const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
 
 function createFreeItemGive() {
@@ -597,6 +598,7 @@ const giveCookie1 = createFreeItemGiveRotating();
 const giveCookie2 = createFreeItemGiveRotating();
 const giveMedkit1 = createFreeItemGive();
 const giveMedkit2 = createFreeItemGive();
+const giveBook = createFreeItemGiveRotating();
 
 
 const medkit1 = validateItem(entities.heldMedkit1.type);
@@ -685,6 +687,19 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 						} else {
 							holdItem(pony, medkit2);
 						}
+					});
+					break;
+				}
+				case InteractAction.GiveBook: {
+					const isHoldingBook = !!bookHeldTypesFiltered.find(e => e === hold);
+					giveBook(client, isHoldingBook, () => {
+						const hold = client.pony.options!.hold;
+						let book = hold;
+
+						while (hold === book) {
+							book = sample(bookHeldTypesFiltered)!;
+						}
+						holdItem(client.pony, book!);
 					});
 					break;
 				}
