@@ -132,7 +132,9 @@ function spawnNitroExpress(season: Season, _holiday: Holiday, add: (e: ServerEnt
 	let npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==';
 	if (season === Season.Winter || season === Season.Spring ) {
 		// TOFIX: Change info code!
-		npcInfo = 'IBTO5f8BAL+zmW3WvJE9PT2jgmJlU0Hz5asnOF////8nPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIAIwgE1ABPwADAAPIMAMgxkyBgSmOeSGAGNAxoIBFMUAlSlACMFBbGxQA5FFQHwjKdIYAgEEAg'; //
+		npcInfo = 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAICmAEowUFLZFADUUVAc+EZTgigHRc5IQQCA'; //
+	} else {
+		npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';
 	}
 	const npc = createNpc(x, y,
 		'Nitro Express', 'down', npcInfo,
