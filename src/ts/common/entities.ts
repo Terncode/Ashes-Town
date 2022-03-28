@@ -7692,6 +7692,12 @@ export const stableWallHalfMedRight2 = doodad(n('stableWallHalfMedRight2'), spri
 export const stableWallHalfSecurityLeft2 = doodad(n('stableWallHalfSecurityLeft2'), sprites.stableWalls$half_wallHalfLeft2, 0, 72, 1, stableWallCollider, stableWallTopHalfLeft2);
 export const stableWallHalfSecurityRight2 = doodad(n('stableWallHalfSecurityRight2'), sprites.stableWalls$half_wallHalfRight2, 0, 72, 1, stableWallCollider, stableWallTopHalfRight2);
 
+export const stableWallHalfSide = doodad(n('stableWallHalfSide'), sprites.stableWalls$half_wallHalfSide, 0, 72 + 48, 0, mixOrder(1), mixColliderRect(-8, -120, wallsideWidth, 72, true));
+export const stableWallHalfSideShort = doodad(n('stableWallHalfSideShort'), sprites.stableWalls$half_wallHalfSideShort, 0, 72, 0, mixColliderRect(-8, -72, wallsideWidth, 24, true), mixOrder(1));
+export const stableWallHalfSideToTop = doodad(n('stableWallHalfSideToTop'), sprites.stableWalls$half_wallHalfSideToTop, 0, 120, 0, mixOrder(1), mixColliderRect(-8, -120, wallsideWidth, 72, true));
+export const stableWallHalfSideMiddle = doodad(n('stableWallHalfSideMiddle'), sprites.stableWalls$half_wallHalfMiddle, 0, 24, 0, mixColliderRounded(-8, -24, wallsideWidth, 24, 0, true), mixOrder(1));
+export const stableWallHalfSideMiddleLeft = doodad(n('stableWallHalfSideMiddleLeft'), sprites.stableWalls$half_wallHalfMiddleLeft, 0, 24, 0, mixColliderRounded(-8, -24, wallsideWidth, 24, 0, true), mixOrder(1));
+
 export const stableWallTopMiddleCenterTop = doodad(n('stable-wall-middle-center-top'), sprites.stableWalls$tops_middleCenterTop, 16, 78, 0, mixOrder(2));
 export const stableWallMiddle = doodad(n('stable-wall-middle-center-bottom'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2), stableWallMiddleСollider);
 export const stableWallMiddle2 = doodad(n('stable-wall-middle-center-bottom2'), sprites.stableWalls$palettes_wallMiddleCenterBottom2, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2), stableWallMiddleСollider);
