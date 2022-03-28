@@ -578,7 +578,7 @@ const lStableEleavator = DefinedLocalization.define({
 
 const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
 	default: `Floor ${n}`,
-	//ru: `ҒLФФЯ ${n}`,
+	ru: `Этаж ${n}`,
 }));
 
 export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3: ServerMap) {
@@ -600,12 +600,11 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: Ser
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
-
-	const stable3El = linkWarp(
-		createWarpFromPoint(stable3, 10.5, 6, trigger),
-		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
-	from.push(stable3El.from);
-	to.push(stable3El.to);
+	const stable1El = linkWarp(
+		createWarpFromPoint(stable1, 15.5, 24.75, trigger),
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1left'));
+	from.push(stable1El.from);
+	to.push(stable1El.to);
 
 	const stable2El = linkWarp(
 		createWarpFromPoint(stable2, 36.5, 62.75, trigger),
@@ -613,11 +612,11 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: Ser
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	const stable1El = linkWarp(
-		createWarpFromPoint(stable1, 15.5, 24.75, trigger),
-		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1left'));
-	from.push(stable1El.from);
-	to.push(stable1El.to);
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 10.5, 6, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
 
 	return { from, to };
 }
@@ -626,11 +625,11 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: Se
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
-	const stable3El = linkWarp(
-		createWarpFromPoint(stable3, 36, 5, trigger),
-		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
-	from.push(stable3El.from);
-	to.push(stable3El.to);
+	const stable1El = linkWarp(
+		createWarpFromPoint(stable1, 41.5, 24.75, trigger),
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloorRight'));
+	from.push(stable1El.from);
+	to.push(stable1El.to);
 
 	const stable2El = linkWarp(
 		createWarpFromPoint(stable2, 61.5, 63, trigger),
@@ -638,11 +637,11 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: Se
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	const stable1El = linkWarp(
-		createWarpFromPoint(stable1, 41.5, 24.75, trigger),
-		createWarpToPoint('stable', lStableFloorName[0], 'stableFloorRight'));
-	from.push(stable1El.from);
-	to.push(stable1El.to);
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 36, 5, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
 
 	return { from, to };
 }
