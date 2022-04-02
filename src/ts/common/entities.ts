@@ -6669,7 +6669,7 @@ export const pierAnchor = doodad(n('pierAnchor'), sprites.pier_anchor, 0, 17, 0,
 	mixColliderRect(0, -7, 17, 10, false), mixFlags(EntityFlags.StaticY));
 
 export const pierPier = doodad(n('pierPier'), sprites.pier_pier, 0, -5, 0,
-	mixColliderRect(-15, -1, 131, 40, false), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-15, -1, 163, 40, false), mixFlags(EntityFlags.StaticY));
 
 export const pierWake = registerMix(n('pierWake'),
 	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, -21),

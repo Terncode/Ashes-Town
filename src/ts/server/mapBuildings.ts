@@ -328,51 +328,51 @@ export function pierBridge(x: number, y: number, pier: boolean, boat: boolean, a
 	add(entities.pierPlanks1(x, y - jja + jjj * 20));
 
 	add(entities.pierAnchor(x + 0.1875, y + 3.75));
-	add(entities.pierAnchor(x + 2.4375, y + 3.75));
+	add(entities.pierAnchor(x + 3.4375, y + 3.75));
 	add(entities.pierAnchor(x + 0.1875, y + 6.125));
-	add(entities.pierAnchor(x + 2.4375, y + 6.125));
+	add(entities.pierAnchor(x + 3.4375, y + 6.125));
 
-	add(entities.pierLeft(x - 0.0625, y + 1.25));
-	add(entities.pierRight(x + 15.5625 - 12.4375, y + 1.25));
+	add(entities.pierLeft(x - 0.0625, y + 0.25));
+	add(entities.pierRight(x + 16.5625 - 12.4375, y + 0.25));
 	add(entities.pierLeft(x - 0.0625, y + 2.75));
-	add(entities.pierRight(x + 15.5625 - 12.4375, y + 2.75));
+	add(entities.pierRight(x + 16.5625 - 12.4375, y + 2.75));
 
 	add(entities.collider1x3(x - 0.90625, y + 0.375));
 	add(entities.collider1x3(x - 0.90625, y + 3));
 	add(entities.collider1x3(x - 0.4375, y + 0.375));
 	add(entities.collider1x3(x - 0.4375, y + 3));
 
-	add(entities.collider1x3(x + 2.5625, y + 0.375));
-	add(entities.collider1x3(x + 2.5625, y + 3));
-	add(entities.collider1x3(x + 2.96875, y + 0.375));
-	add(entities.collider1x3(x + 2.96875, y + 3));
+	add(entities.collider1x3(x + 3.5625, y + 0.375));
+	add(entities.collider1x3(x + 3.5625, y + 3));
+	add(entities.collider1x3(x + 3.96875, y + 0.375));
+	add(entities.collider1x3(x + 3.96875, y + 3));
 
 	if (pier) {
 		add(entities.pierPier(x - 0.0625, y + 6.125));
 		add(entities.pierWake(x + 0.25, y + 6.125));
-		add(entities.pierWake(x + 2.90625, y + 6.125));
+		add(entities.pierWake(x + 3.90625, y + 6.125));
 	}
 
 	if (boat) {
-		add(entities.collider1x1(x + 2.96875, y + 5.25));
+		add(entities.collider1x1(x + 3.96875 - 0.5, y + 5.25));
 
-		add(entities.collider1x1(x - 2.5, y + 6.625));
-		add(entities.collider1x1(x - 2.5, y + 6.875));
-		add(entities.collider1x1(x + 4.34375, y + 6.625));
-		add(entities.collider1x1(x + 4.34375, y + 6.875));
-		add(entities.collider1x1(x + 2.75, y + 8));
-		add(entities.collider4x1(x - 0.9375, y + 8));
-		add(entities.collider4x1(x - 0.9375, y + 7.75));
-		add(entities.collider1x1SE(x - 2.125, y + 5.625));
-		add(entities.collider1x1SW(x + 3.9375, y + 5.625));
-		add(entities.collider1x1NE(x - 2.1875, y + 7.875));
-		add(entities.collider1x1NW(x + 4, y + 7.875));
-		add(entities.collider1x2(x - 0.4375, y + 6.125));
-		add(entities.collider1x2(x + 2.8125, y + 6.125));
-		add(entities.collider2x2(x - 1.90625, y + 6));
-		add(entities.collider1x1(x + 3.59375, y + 6.75));
+		add(entities.collider1x1(x - 1.5 - 0.5, y + 6.625));
+		add(entities.collider1x1(x - 1.5 - 0.5, y + 6.875));
+		add(entities.collider1x1(x + 5.34375 - 0.5, y + 6.625));
+		add(entities.collider1x1(x + 5.34375 - 0.5, y + 6.875));
+		add(entities.collider1x1(x + 3.75 - 0.5, y + 8));
+		add(entities.collider4x1(x + 0.0625 - 0.5, y + 8));
+		add(entities.collider4x1(x + 0.0625 - 0.5, y + 7.75));
+		add(entities.collider1x1SE(x - 1.125 - 0.5, y + 5.625));
+		add(entities.collider1x1SW(x + 4.9375 - 0.5, y + 5.625));
+		add(entities.collider1x1NE(x - 1.1875 - 0.5, y + 7.875));
+		add(entities.collider1x1NW(x + 5 - 0.5, y + 7.875));
+		add(entities.collider1x2(x - 0.5625 - 0.5, y + 6.125));
+		add(entities.collider1x2(x + 3.8125 - 0.5, y + 6.125));
+		add(entities.collider2x2(x - 0.90625 - 0.5, y + 6));
+		add(entities.collider1x1(x + 4.59375 - 0.5, y + 6.75));
 
-		addEntities(entities.fullBoat(x + 1.3125, y + 6.825));
+		addEntities(entities.fullBoat(x + 2.3125 - 0.5, y + 6.825));
 	}
 }
 

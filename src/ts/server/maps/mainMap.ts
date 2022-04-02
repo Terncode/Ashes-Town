@@ -730,7 +730,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.snowBarrel(2.9375, 70.417));
 		add(entities.snowBarrel(14.4375, 65.917));
-		add(entities.snowBarrel(9.125, 74.17));
+		add(entities.snowBarrel(9.3125, 74.17));
 		add(entities.snowBarrel(117.28125, 139.125));
 		add(entities.snowBarrel(150.875, 139));
 		add(entities.snowBarrel(18.28125, 155));
@@ -1451,7 +1451,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawnArea = rect(73, 33, 4, 2);
 
-	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
+	map.spawns.set('harbor', rect(13.25, 80, 1.5, 1));
 	map.spawns.set('cave', rect(74, 32.5, 2, 2));
 	map.spawns.set('house', rect(131, 16.5, 2, 0.75));
 	map.spawns.set('mischouseinterior2exit', rect(146.75, 140, 1, 1));
@@ -2339,24 +2339,24 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider3x05(110.15625, 36.5));
 	add(entities.collider3x05(110.03125, 39.042));*/
 
-	add(entities.pierMetal(6.0625, 77.209));
+	add(entities.pierMetal(6.0625, 77.209 - 0.5));
 
-	pierBridge(4.375, 75.084, true, false, add);
-	pierBridge(12.40625, 76.175, false, true, add);
-	add(entities.triggerBoat(13.9375, 83.67)).trigger = (_, client) => goToMap(world, client, 'island');
+	pierBridge(4.375 - 0.5, 75.084 - 0.5, true, false, add);
+	pierBridge(12.40625 - 0.5, 75.209, false, true, add);
+	add(entities.triggerBoat(13.9375, 82.875)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
 	add(entities.crate1A(10.188, 73.292));
-	add(entities.crate1B(9.094, 74.125));
+	add(entities.crate1B(9.4375, 74.125));
 	add(entities.crate1BTall(10.313, 73.875));
 	add(entities.crateCover4(10.188, 73.292));
 	add(entities.crateCover2Tall(10.313, 73.875));
-	add(entities.crateCover3(9.094, 74.125));
-	add(entities.crate2A(5.719, 81.125));
+	add(entities.crateCover3(9.4375, 74.125));
+	add(entities.crate2A(5.719, 80.625));
 	add(entities.crate2B(10.844, 73.875));
-	add(entities.crate3A(8.625, 74.792));
-	add(entities.crate1B(5.219, 80.5));
+	add(entities.crate3A(9.90625, 74.792));
+	add(entities.crate1B(5.219, 80));
 
 	add(entities.barrel1red(4.063, 70.292));
 	add(entities.barrelburied1yellow(3.531, 71.833));
@@ -2720,7 +2720,7 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(29.34, 66.25, 1));
 	addEntities(entities.tree4(25.59, 84.79, 2));
 	addEntities(entities.pine4(10.625, 74, 0));
-	add(entities.tree2(7.40625, 74.5));
+	add(entities.tree2(7.59375, 74.5));
 	add(entities.tree3(14.75, 68));
 	addEntities(entities.pine4(10.81, 99.63, 0));
 	addEntities(entities.pine4(19.47, 127.13, 0));
@@ -3884,15 +3884,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock3(108, 83.25));
 
 	// sea
-	add(entities.waterRock1(3.875, 76));
-	add(entities.waterRock1(9.09375, 77.125));
+	add(entities.waterRock1(3.34375, 76));
+	add(entities.waterRock1(8.78125, 77.125));
 	add(entities.waterRock1(5.34, 95.42));
 	add(entities.waterRock3(4.91, 95.71));
 	add(entities.waterRock4(9.5625, 88.5));
 	add(entities.waterRock10(9.96875, 88.25));
-	add(entities.waterRock4(12.125, 77.58));
+	add(entities.waterRock4(11.6875, 76.75));
 	add(entities.waterRock5(7.22, 90.79));
-	add(entities.waterRock6(11.71875, 78.04));
+	add(entities.waterRock6(11.40625, 77.209));
 	add(entities.waterRock3(15.44, 85.79));
 	add(entities.waterRock2(15.97, 86));
 	add(entities.waterRock7(15.25, 86.38));
