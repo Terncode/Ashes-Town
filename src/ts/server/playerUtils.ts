@@ -917,11 +917,11 @@ export function unholdItem(entity: ServerEntity) {
 }
 
 export function holdUnholdItem(entity: ServerEntity, hold: number) {
-	if (entity.options && entity.options.hold !== hold) {
-		updateEntityOptions(entity, { hold });
-	} else if (entity.options && entity.options.hold) {
-		updateEntityOptions(entity, { hold: 0 });
-		delete entity.options.hold;
+	validateItem(hold);
+	if (entity.options && entity.options.hold === hold) {
+		unholdItem(entity);
+	} else if (entity.options && !entity.options.hold) {
+		holdItem(entity, hold);
 	}
 }
 
