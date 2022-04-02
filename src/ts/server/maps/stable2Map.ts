@@ -39,7 +39,7 @@ const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEn
 	let info = '';
 	if (holiday === Holiday.Halloween) {
 		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
-	} else { 
+	} else {
 		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
 	}
 	const npc = createNpc(x, y, 'Muffin Time', 'right', info, add, false, client => openClientTrade(client, traderTraderRef.trader));
@@ -397,24 +397,24 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.wallsweapons2(82.0625, 89)).interact = createCoolDownGive(entities.baton.type);
 
 	add(entities.stableLibraryBookOpen1(73.03125, 30.75)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldRed.type);
-add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-add(entities.stableLibraryBookPile2Tall(20.78125, 63.83333333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
-add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-add(entities.stableLibraryBookPile2(22.125, 85.292)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
-add(entities.stableLibraryBookOpen3(12.5, 73.75)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
-add(entities.stableLibraryBook2(12, 74.125)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldRed.type);
-add(entities.stableLibraryBook1(21.625, 74.20833333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-add(entities.stableLibraryBookPile1(21.25, 73.95833333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
-add(entities.stableLibraryBook2Tall(47.625, 20.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
-add(entities.stableLibraryBook1Tall(45.40625, 18.416666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-add(entities.stableLibraryBookOpen3Tall(45.3125, 23.375)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
-add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile2Tall(20.78125, 63.83333333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookOpen3(12.5, 73.75)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBook2(12, 74.125)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldRed.type);
+	add(entities.stableLibraryBook1(21.625, 74.20833333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1(21.25, 73.95833333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBook2Tall(47.625, 20.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
+	add(entities.stableLibraryBook1Tall(45.40625, 18.416666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookOpen3Tall(45.3125, 23.375)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
 	//extinguishers
 	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(57.5, 29)).interact = extinguisherGive;
@@ -1102,7 +1102,7 @@ add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact=
 	add(entities.stableLibraryBookshelfSide(23.125, 71.54166666666667));
 	add(entities.stableLibraryBookshelfLong2(58.53125, 13.583333333333334));
 	add(entities.stableLibraryBookshelfLong1(62.28125, 13.583333333333334));
-	
+
 
 	add(entities.stableWallNoCover(27, 60));
 	add(entities.retrochairrightA(23, 62.29166666666667));
@@ -1202,10 +1202,10 @@ add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact=
 	add(entities.stableWallTopSide(10, 68));
 	add(entities.stableWallTopCorner1(10, 64));
 	add(entities.stableWallTopSideShort(10, 65));
-	
+
 	add(entities.stableWallLongNoCover(15, 64));
 	add(entities.stableWallTopCorner4(17.75, 64));
-	
+
 	add(entities.trashbin2b(17.8125, 64.70833333333333));
 	add(entities.stableWallMiddle(23.75, 66));
 	add(entities.stellar1metal(28.96875, 66.75));
@@ -1743,7 +1743,7 @@ add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact=
 	add(entities.stablePillar(45, 83.5));
 	add(entities.stablePillar(53, 68.5));
 	add(entities.stablePillar(45, 68.5));
-	
+
 	add(entities.neonStable2(45.9375, 83));
 	add(entities.neonStable3(52.03125, 83));
 	add(entities.neonStable2(53.9375, 83));
