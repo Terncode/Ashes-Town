@@ -1,4 +1,36 @@
-#### v1.22.0 03-05-2021
+#### v1.22.1 04-02-2022
+- Added pickable books to Stable
+- Added new house items: <br>— Light, dark and rustic wooden doors <br>— Pineapple pizza box
+- Added shelter walls to house walls
+- Added more littering to main, sewers and cave maps
+- Made dock planks wider
+- Improved mug and pizza sprites
+- Improved sitting up and down animations
+- Improved shelter map
+- Fixed problems with NPC seasonal outfits
+- Fixed characters missing front right leg in some cases
+- Fixed problems with house wall sprites
+- Fixed stop and holiday stop signs not matching positions when held
+- Fixed Stable doors' green light "lagging behind" its terminal
+- Fixed neck parts of masks not following the body when sitting or lying down
+- Fixed some colors missing from some chest accessories when walking
+- Fixed not being able to get cookies from Stable
+- Fixed not being able to get water glasses from Stable
+- Fixed bowls that were supposed to be grey being blue
+- Fixed being able to clip through some houses
+- Fixed map errors
+
+#### v1.4.22 04-01-2022
+- Added tank ponies
+- Added RTX support
+- Added elastic camera
+- Added 6 more languages
+- Added free caps button to Main page
+- Added spawn sound
+- Added tank vibrations
+- Removed Shadow pony 
+
+#### v1.22.0 03-05-2022
 - Spring time!
 - New Years event is over
 - Added rain to be present during spring
