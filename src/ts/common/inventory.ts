@@ -254,7 +254,7 @@ export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.cookie,
+		sprite: sprites.candy_cookie,
 	}
 });
 export const invCookie2 = describeInventoryItem('cookie2', { default: 'Cookie pony', ru: 'Печенюшечная пони'}, {
@@ -262,7 +262,7 @@ export const invCookie2 = describeInventoryItem('cookie2', { default: 'Cookie po
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.cookie_pony,
+		sprite: sprites.candy_cookiePony,
 	}
 });
 export const invCandyCane = describeInventoryItem('candy_cane', { default: 'Candy cane', ru: 'Леденец'}, {
@@ -270,7 +270,7 @@ export const invCandyCane = describeInventoryItem('candy_cane', { default: 'Cand
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.candy_cane_1,
+		sprite: sprites.candy_candyCane1,
 	}
 });
 export const invCandyCane2 = describeInventoryItem('candy_cane2', { default: 'Candy cane', ru: 'Леденец'}, {
@@ -278,7 +278,7 @@ export const invCandyCane2 = describeInventoryItem('candy_cane2', { default: 'Ca
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.candy_cane_2,
+		sprite: sprites.candy_candyCane2,
 	}
 });
 export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru: 'Пицца'}, {
@@ -392,7 +392,7 @@ export const invMug = describeInventoryItem('mug', { default: 'Mug', ru: 'Чаш
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.food2_mug1,
+		sprite: sprites.drinks2_mug1,
 	}
 });
 export const invMRE = describeInventoryItem('mre', { default: 'MRE', ru: 'ИРП'}, {
@@ -1152,7 +1152,7 @@ export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-al
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.candy1,
+		sprite: sprites.mintal1,
 	}
 });
 export const invWater = describeInventoryItem('water', { default: 'Water', ru: 'Вода'}, {
@@ -1160,7 +1160,7 @@ export const invWater = describeInventoryItem('water', { default: 'Water', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks2_water,
+		sprite: sprites.drinks_water,
 	}
 });
 export const invBeer = describeInventoryItem('beer', { default: 'Beer', ru: 'Пиво'}, {
@@ -1200,7 +1200,7 @@ export const invEvergrain = describeInventoryItem('evergrain', { default: 'Everg
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks2_everclear,
+		sprite: sprites.drinks_everclear,
 	}
 });
 
@@ -1295,7 +1295,7 @@ export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemona
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks_lemonade2,
+		sprite: sprites.drinks_lemonade,
 	}
 });
 export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru: 'Драпис'}, {
