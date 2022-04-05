@@ -38,7 +38,7 @@ ng-template(#duplicatesPopover)
 
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
-		[directionLinks]="false")
+		[directionLinks]="false" [boundaryLinks]="true")
 
 events-table(
 	[events]="filteredOnPage" noBadge="true" (showChat)="showChat($event)" (addChat)="addChat($event)"

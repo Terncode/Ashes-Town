@@ -29,6 +29,6 @@ ng-template(#searchTooltip)
 				| Delete events
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
-		[directionLinks]="false")
+		[directionLinks]="false" [boundaryLinks]="true")
 
 events-table([events]="filteredOnPage" [sourceAccountTableName]="'Reporter'" noBadge="true")
