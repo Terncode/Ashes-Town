@@ -51,6 +51,7 @@
     "update-angular": "npm update @angular/common @angular/compiler @angular/core @angular/forms @angular/platform-browser @angular/platform-browser-dynamic @angular/router @angular/animations @angular/compiler-cli @angular/platform-server @angular/cdk --save",
     "latest-angular": "npm i @angular/common@latest @angular/compiler@latest @angular/core@latest @angular/forms@latest @angular/platform-browser@latest @angular/platform-browser-dynamic@latest @angular/router@latest @angular/animations@latest @angular/compiler-cli@latest @angular/platform-server@latest @angular/cdk@latest --save",
     "update-fontawesome": "npm update @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-solid-svg-icons @fortawesome/angular-fontawesome --save",
+    "linux-kde-dev": "konsole --tabs-from-file terminal-tabs",
     "lazy": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev\"",
     "lazy-m": "concurrently --prefix \"[{name}]\" --names \"TS,WDS,SERVER\" -c \"bgRed.bold,bgGreen.bold,bgBlue.bold\" \"npm run ts-watch\" \"npm run wds\" \"npm run dev-m\""
   },
