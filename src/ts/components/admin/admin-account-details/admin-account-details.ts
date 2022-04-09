@@ -16,7 +16,7 @@ import {
 import { flagsToString, includes, flatten, removeItem, writeClipboard, clamp } from '../../../common/utils';
 import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
-import { SECOND } from '../../../common/constants';
+import { MIN_ADULT_AGE, SECOND } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
 import { canAddItemToInventory, getInventorySlotsCount, inventoryItems } from '../../../common/inventory';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
@@ -655,7 +655,18 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	setAge(age: number) {
 		if (this.account) {
+			const isUser = age < MIN_ADULT_AGE;
+			if (isUser && !confirm([
+				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
+				`Are you sure you want to continue?`,
+			].join('\n'))) {
+			 	return;
+			}
+			this.model.kick(this.account._id, '');
 			this.model.setAge(this.account._id, age);
+			if (isUser) {
+				this.clearSessions();
+			}
 		}
 	}
 	addEmail() {
