@@ -262,4 +262,10 @@ export const PARTY_MAP_HOUSE_LIMITS = {
 	supporter3: 400,
 };
 
+export const MOVING = {
+	walk: 0.15,
+	trot: 0.4,
+	sprint: 0.9
+} ;
+
 export const TOSDate = 'June 11, 2021';

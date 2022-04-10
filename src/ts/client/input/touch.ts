@@ -1,8 +1,8 @@
 import { Key, InputController } from './input';
 import { Point } from '../../common/interfaces';
-import { setTransform } from '../../common/utils';
+import { lengthOfXY, setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
-import { SECOND } from '../../common/constants';
+import { MOVING, SECOND } from '../../common/constants';
 
 function getTouch(e: TouchEvent, id: number) {
 	if (id !== -1) {
@@ -29,7 +29,9 @@ export class TouchController implements InputController {
 	private touchCurrent: Point = { x: 0, y: 0 };
 	private touchIsDrag = false;
 	private tapInvalidated = false;
-	private origin?: HTMLElement;
+	private originWalk?: HTMLElement;
+	private originTrot?: HTMLElement;
+	private originSprint?: HTMLElement;
 	private position?: HTMLElement;
 	private originShown = false;
 	private originTransform?: string;
@@ -43,7 +45,9 @@ export class TouchController implements InputController {
 		if (!this.initialized) {
 			this.initialized = true;
 			this.element = element;
-			this.origin = document.getElementById('touch-origin')!;
+			this.originWalk = document.getElementById('touch-origin-walk')!;
+			this.originTrot = document.getElementById('touch-origin-trot')!;
+			this.originSprint = document.getElementById('touch-origin-sprint')!;
 			this.position = document.getElementById('touch-position')!;
 
 			element.addEventListener('touchstart', this.touchstart);
@@ -73,7 +77,7 @@ export class TouchController implements InputController {
 		if (this.origin && this.position) {
 			if (this.originShown !== showOrigin) {
 				this.originShown = showOrigin;
-				this.origin.style.display = showOrigin ? 'block' : 'none';
+				this.setDisplay(showOrigin);
 			}
 
 			if (this.positionShown !== showPosition) {
@@ -82,11 +86,14 @@ export class TouchController implements InputController {
 			}
 
 			if (showOrigin) {
-				const transform = `translate3d(${this.touchStart.x - 50}px, ${this.touchStart.y - 50}px, 0px)`;
+				const transform = (offset: number) => `translate3d(${this.touchStart.x - 40 + offset}px, ${this.touchStart.y - 40 + offset}px, 0px)`;
 
-				if (this.originTransform !== transform) {
-					this.originTransform = transform;
-					setTransform(this.origin, transform);
+				if (this.originTransform !== transform(0)) {
+					this.originTransform = transform(0);
+
+					setTransform(this.originWalk, transform(0));
+					setTransform(this.originTrot, transform(-40));
+					setTransform(this.originSprint, transform(-80));
 				}
 			}
 
@@ -100,6 +107,37 @@ export class TouchController implements InputController {
 			}
 		}
 	}
+	private updateOriginRange(x: number, y: number) {
+		if (this.originWalk && this.originTrot && this.originSprint) {
+			this.originWalk.style.backgroundColor = this.originTrot.style.backgroundColor = this.originSprint.style.backgroundColor = '';
+			this.originWalk.style.border = this.originTrot.style.border = this.originSprint.style.border = '1px solid white';
+			//const dist = distanceXY(this.touchStart.x, this.touchStart.y, x, y);
+			const dist = lengthOfXY(x, y);
+			const backgroundColor = 'rgba(0, 0, 0, 0.5)';
+			const border = '4px solid white';
+			if (dist > MOVING.sprint) {
+				this.originSprint.style.backgroundColor = backgroundColor;
+				this.originSprint.style.border = border;
+			} else if (dist > MOVING.trot) {
+				this.originTrot.style.backgroundColor = backgroundColor;
+				this.originTrot.style.border = border;
+			} else if (dist > 0) {
+				this.originWalk.style.backgroundColor = backgroundColor;
+				this.originWalk.style.border = border;
+			}
+		}
+	}
+
+	private setDisplay(visible: boolean) {
+		this.originWalk!.style.display = visible ? 'block' : 'none';
+		this.originTrot!.style.display = visible ? 'block' : 'none';
+		this.originSprint!.style.display = visible ? 'block' : 'none';
+	}
+	get origin() {
+		return this.originWalk && this.originTrot && this.originSprint;
+	}
+
+
 	clear() {
 	}
 	private reset() {
@@ -119,15 +157,18 @@ export class TouchController implements InputController {
 		const dx = this.touchStart.x - this.touchCurrent.x;
 		const theta = Math.atan2(dy, dx);
 		const dist = Math.sqrt(dy * dy + dx * dx);
-
 		if (dist > TOUCH_DEADZONE) {
 			const scaledDist = Math.min((dist - TOUCH_DEADZONE) / (TOUCH_MAX - TOUCH_DEADZONE), 1);
 			this.touchIsDrag = true;
-			this.manager.setValue(Key.GAMEPAD_AXIS1_X, -Math.cos(theta) * scaledDist);
-			this.manager.setValue(Key.GAMEPAD_AXIS1_Y, -Math.sin(theta) * scaledDist);
+			const x = -Math.cos(theta) * scaledDist;
+			const y = -Math.sin(theta) * scaledDist;
+			this.manager.setValue(Key.GAMEPAD_AXIS1_X, x);
+			this.manager.setValue(Key.GAMEPAD_AXIS1_Y, y);
+			this.updateOriginRange(x, y);
 		} else {
 			this.manager.setValue(Key.GAMEPAD_AXIS1_X, 0);
 			this.manager.setValue(Key.GAMEPAD_AXIS1_Y, 0);
+			this.updateOriginRange(0, 0);
 		}
 	}
 	private touchstart = (e: any) => {
