@@ -63,14 +63,6 @@ export const lPreferWalkingToRunningHelp = definedLocalization.define({
 	default: 'Uses walking speed by default and run when pressing shift key',
 	ru: 'По умолчанию будет использоваться ходьба, а бег включается при нажатии клавиши Shift',
 });
-export const lFixForConstantSprinting = definedLocalization.define({
-	default: 'Fix for constant sprinting',
-	ru: 'Исправление постоянного спринта',
-});
-export const lFixForConstantSprintingHelp = definedLocalization.define({
-	default: 'Enable this if you\'re on a desktop/laptop and are stuck sprinting',
-	ru: 'Включите это если вы используете компьютер/ноутбук и у вас не выключается спринт',
-});
 
 //Tab 2 - Graphic
 
