@@ -94,6 +94,13 @@ interface PointDrag extends Point {
 	draggingStart?: Point;
 }
 
+interface SprintActivator {
+	wasWaking: boolean;
+	doublePressToSprint?: NodeJS.Timeout;
+	presses: number;
+	sprintActivated: boolean;
+}
+
 const LOG_POSITION = false;
 const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
@@ -306,6 +313,13 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+
+	private sprintActivator: SprintActivator = {
+		wasWaking: false,
+		presses: 0,
+		sprintActivated: false,
+	}
+
 	inventory: InventoryObject = {
 		items: [],
 	};
@@ -1145,6 +1159,27 @@ export class PonyTownGame implements Game {
 				input.disableArrows = true;
 			}
 
+
+			if (input.isMovementFromButtons) {
+				if (!this.sprintActivator.wasWaking) {
+					if(this.sprintActivator.doublePressToSprint) {
+						clearTimeout(this.sprintActivator.doublePressToSprint);
+					}
+					this.sprintActivator.presses++;
+					if(this.sprintActivator.presses > 1) {
+						this.sprintActivator.sprintActivated = true;
+					}
+					this.sprintActivator.doublePressToSprint = setTimeout(() => {
+						this.sprintActivator.presses = 0;
+					}, 250);
+				}
+				this.sprintActivator.wasWaking = true;
+
+			} else if (this.sprintActivator.wasWaking) {
+				this.sprintActivator.wasWaking = false;
+				this.sprintActivator.sprintActivated = false;
+			}
+
 			const canWalk = this.frozen ? false : !this.input.isDisableWalking;
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
@@ -1153,8 +1188,9 @@ export class PonyTownGame implements Game {
 			const y = this.fullyLoaded && canWalk ? this.drunkInput.enabled ? this.drunkInput.axisY : input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
-			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? shift : !shift) : false;
-			const flags = getMovementFlag(x, y, walk, space, input.isMovementFromButtons);
+			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
+			const sprint = this.sprintActivator.sprintActivated || (input.isMovementFromButtons ? space : false);
+			const flags = getMovementFlag(x, y, walk, sprint, input.isMovementFromButtons);
 			const speed = flagsToSpeed(flags);
 			const vx = vec.x * speed;
 			const vy = vec.y * speed;
