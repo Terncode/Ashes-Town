@@ -32,11 +32,6 @@
 						[(checked)]="browser.walkByDefault"
 						[help]="getLang(lang.lPreferWalkingToRunningHelp)")
 						| {{getLang(lang.lPreferWalkingToRunning)}}
-				.form-group
-					custom-checkbox(
-						[(checked)]="browser.isDesktop"
-						[help]="getLang(lang.lFixForConstantSprintingHelp)")
-						| {{getLang(lang.lFixForConstantSprinting)}}
 
 		tab([title]="getLang(lang.lGraphics)" [icon]="graphicsIcon")
 			div(*tabContent)

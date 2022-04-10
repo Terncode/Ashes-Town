@@ -13,7 +13,7 @@ import {
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
 	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
-	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING
+	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
@@ -130,18 +130,17 @@ function integerPixelRatio() {
 	return Math.max(1, Math.floor(pixelRatio()));
 }
 
-function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean, isDesktop: boolean) {
-	const len = lengthOfXY(x, y);
-	const walk = len < 0.4 || walkKey;
-
-	if (isUsingTouch && !isDesktop) {
-		const sprint = len > 0.9;
-
-		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
+function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: boolean, isWalkingWithKeyboard: boolean) {
+	if (x || y) {
+		const len = lengthOfXY(x, y);
+		if (sprintKey || (!isWalkingWithKeyboard && len > MOVING.sprint)) {
+			return EntityState.PonySprinting;
+		} else if (walkKey || (!isWalkingWithKeyboard && len > MOVING.trot)) {
+			return EntityState.PonyTrotting;
+		}
+		return EntityState.PonyWalking;
 	} else {
-		const sprint = sprintKey;
-
-		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
+		return EntityState.None;
 	}
 }
 
@@ -1154,10 +1153,8 @@ export class PonyTownGame implements Game {
 			const y = this.fullyLoaded && canWalk ? this.drunkInput.enabled ? this.drunkInput.axisY : input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
-			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
-			const sprint = space;
-			const desktop = this.settings.browser.isDesktop === true;
-			const flags = getMovementFlag(x, y, walk, sprint, desktop);
+			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? shift : !shift) : false;
+			const flags = getMovementFlag(x, y, walk, space, input.isMovementFromButtons);
 			const speed = flagsToSpeed(flags);
 			const vx = vec.x * speed;
 			const vy = vec.y * speed;

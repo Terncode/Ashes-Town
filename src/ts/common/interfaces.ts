@@ -883,7 +883,6 @@ export interface BrowserSettings {
 	powerSaving?: boolean;
 	scale?: number;
 	walkByDefault?: boolean;
-	isDesktop?: boolean;
 	brightNight?: boolean;
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
