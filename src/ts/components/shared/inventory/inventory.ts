@@ -4,7 +4,7 @@ import { clearItemCache, getItemButton, getMaxDurability } from '../../../client
 import { InventoryItem, InventoryObject, ItemButtonAction, LeftToggleSubscription, Point, Subscription } from '../../../common/interfaces';
 import { attachDebugMethod, clamp, point } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, getMaxQuantity } from '../../../common/inventory';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { INVENTORY_ROW_SIZE, SECOND } from '../../../common/constants';
 import { SettingsService } from '../../services/settingsService';
 import { canPickup } from '../../../client/clientUtils';
@@ -676,8 +676,8 @@ export class Inventory implements OnInit, OnDestroy {
 	get items () {
 		return this.inventory.items;
 	}
-	get mobile() {
-		return isMobile;
+	get isUsingTouch() {
+		return isUsingTouch;
 	}
 
 	get showFullInventory() {

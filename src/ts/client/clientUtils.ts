@@ -6,7 +6,7 @@ import {
 	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
 } from '../common/constants';
 import { matcher, isSurrogate, fromSurrogate, isLowSurrogate } from '../common/stringUtils';
-import { oauthProviders } from './data';
+import { oauthProviders, isUsingTouch } from './data';
 import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';

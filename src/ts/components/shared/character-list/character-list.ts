@@ -3,7 +3,7 @@ import { uniq } from 'lodash';
 import { Key } from '../../../client/input/input';
 import { PonyObject } from '../../../common/interfaces';
 import { clamp, flatten } from '../../../common/utils';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { Model } from '../../services/model';
 import { LATEST_CHARACTER_LIMIT } from '../../../common/constants';
 import { faHashtag } from '../../../client/icons';
@@ -80,7 +80,7 @@ export class CharacterList implements OnInit {
 			.filter(x => /^#/.test(x)))
 			.sort();
 
-		if (!isMobile) {
+		if (!isUsingTouch) {
 			setTimeout(() => this.searchInput.nativeElement.focus());
 		}
 	}

@@ -289,7 +289,7 @@ $argentina-blue: #74acdf;
 		}
 }
 
-.is-mobile action-button, action-button.draggable-dragging {
+.is-using-touch action-button, action-button.draggable-dragging {
 	.shortcut {
 		display: none;
 	}
@@ -314,7 +314,7 @@ $argentina-blue: #74acdf;
     }
 }
 
-.is-mobile.actions-modal-opened {
+.is-using-touch.actions-modal-opened {
     .modal-backdrop, .modal {
        bottom: 85px;
     }

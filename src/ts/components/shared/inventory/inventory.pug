@@ -9,7 +9,7 @@ action-button.mock(
 		fa-icon([icon]="trashIcon" [fixedWidth]="true")
 
 .inventory(
-		[class.is-mobile]="mobile"
+		[class.is-using-touch]="isUsingTouch"
 		#scroller (wheel)="scroll($event, true)"
 	)
 	action-button.inv-ani(
@@ -23,7 +23,7 @@ action-button.mock(
 		(touchstart)="touchStart($event, i)"
 		(touchend)="touchEnd($event, i)"
 		(contextmenu)="$event.preventDefault()"
-		[tooltip]="!mobile && getItemName(item)"
+		[tooltip]="!isUsingTouch && getItemName(item)"
 		(use)="useAction(i)"
 		(drag)="dragging($event, item, i)"
 	)
@@ -32,7 +32,7 @@ action-button.mock(
 
 .inv-box(*ngIf="showFullInventory" [ngStyle]="rowStyle" #fullInventory)
 	.inv-center-fix
-	.inv-row-container([class.is-mobile]="mobile" (wheel)="scroll($event, false)")
+	.inv-row-container([class.is-using-touch]="isUsingTouch" (wheel)="scroll($event, false)")
 		.inv-row(*ngFor="let row of rowItems; index as rowIndex")
 			action-button.inv-ani(
 				*ngFor="let item of row; index as i; "
@@ -44,7 +44,7 @@ action-button.mock(
 				(touchstart)="touchStart($event, i + (inventoryRowSize * (rowIndex + 1)))"
 				(touchend)="touchEnd($event, i + (inventoryRowSize * (rowIndex + 1)))"
 				(contextmenu)="$event.preventDefault()"
-				[tooltip]="!mobile && !showInvAnimation && getItemName(item)"
+				[tooltip]="!isUsingTouch && !showInvAnimation && getItemName(item)"
 				(use)="useAction(i + (inventoryRowSize * (rowIndex + 1)))"
 				(drag)="dragging($event, item, i + (inventoryRowSize * (rowIndex + 1)))"
 			)

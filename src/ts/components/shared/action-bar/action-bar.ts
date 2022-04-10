@@ -2,7 +2,7 @@ import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { ButtonAction } from '../../../common/interfaces';
 import { PonyTownGame } from '../../../client/game';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { useAction, serializeActions } from '../../../client/buttonActions';
 import { SettingsService } from '../../services/settingsService';
 import { ACTIONS_LIMIT } from '../../../common/constants';
@@ -45,14 +45,14 @@ export class ActionBar {
 	get actions() {
 		return this.game.actions;
 	}
-	get mobile() {
-		return isMobile;
+	get isUsingTouch() {
+		return isUsingTouch;
 	}
 	get hasScroller() {
-		return this.editable && isMobile;
+		return this.editable && isUsingTouch;
 	}
 	get blurCount() {
-		const boxWidth = isMobile ? 50 : 40;
+		const boxWidth = isUsingTouch ? 50 : 40;
 		const width = 400 + this.scroller.nativeElement.scrollLeft;
 		return Math.floor(width / boxWidth);
 	}

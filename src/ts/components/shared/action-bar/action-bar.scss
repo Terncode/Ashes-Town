@@ -19,7 +19,7 @@
 		//max-width: calc(100vw - 50px);  //all bars
 	flex-direction: row;
 
-	&.is-mobile {
+	&.is-using-touch {
 		overflow-x: scroll;
 		overflow-y: hidden;	
 		pointer-events: auto;
@@ -29,11 +29,11 @@
 		filter: blur(3px);
 	}
 
-	&.is-blurred:not(.is-mobile) > :nth-child(-n+10) {
+	&.is-blurred:not(.is-using-touch) > :nth-child(-n+10) {
 		filter: blur(3px);
 	}
 
-	&.is-blurred.is-mobile > :nth-child(-n+8) {
+	&.is-blurred.is-using-touch > :nth-child(-n+8) {
 		filter: blur(3px);
 	}
 
@@ -79,7 +79,7 @@ action-button, .action-settings {
 	pointer-events: auto;
 	margin: 3px 6px;
 
-	.is-mobile & {
+	.is-using-touch & {
 		margin-left: 10px;
 		margin-right: 10px;
 		margin-top: 15px;

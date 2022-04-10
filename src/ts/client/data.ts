@@ -17,7 +17,7 @@ function json<T>(id: string, def: string): T {
 	return JSON.parse(data(id) || def);
 }
 
-export let isMobile = false;
+export let isUsingTouch = false;
 export const sw = attr('data-sw') === 'true';
 export const host = attr('data-host')!;
 export const local = attr('data-local') === 'true';
@@ -51,16 +51,16 @@ export function socketOptions(): ClientOptions {
 }
 
 /* istanbul ignore next */
-function setMobile() {
-	isMobile = true;
-	window.removeEventListener('touchstart', setMobile);
-	document.body.classList.add('is-mobile');
+function setTouch() {
+	isUsingTouch = true;
+	window.removeEventListener('touchstart', setTouch);
+	document.body.classList.add('is-using-touch');
 }
 
 /* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	if (!/windows/i.test(navigator.userAgent)) {
-		window.addEventListener('touchstart', setMobile);
+		window.addEventListener('touchstart', setTouch);
 	}
 
 	if (/Trident/.test(navigator.userAgent)) {

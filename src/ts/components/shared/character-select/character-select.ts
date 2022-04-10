@@ -9,7 +9,7 @@ import { Dropdown } from '../directives/dropdown';
 import { faSpinner, faTrash, faTimes, faCheck } from '../../../client/icons';
 import { focusElementAfterTimeout } from '../../../client/htmlUtils';
 import { delay } from '../../../common/utils';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 
 @Component({
 	selector: 'character-select',
@@ -117,7 +117,7 @@ export class CharacterSelect {
 		}
 	}
 	private focusName() {
-		if (!isMobile) {
+		if (!isUsingTouch) {
 			this.nameInput.nativeElement.focus();
 		}
 	}

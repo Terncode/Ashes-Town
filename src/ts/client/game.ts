@@ -29,7 +29,7 @@ import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat } from '../graphics/graphicsUtils';
 import { Key } from './input/input';
 import { loadAndInitSpriteSheets } from './spriteUtils';
-import { version, isMobile } from './data';
+import { version, isUsingTouch } from './data';
 import { Game } from './gameLoop';
 import { Audio } from '../components/services/audio';
 import { getPixelRatio } from './canvasUtils';
@@ -134,7 +134,7 @@ function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: bool
 	const len = lengthOfXY(x, y);
 	const walk = len < 0.4 || walkKey;
 
-	if (isMobile && !isDesktop) {
+	if (isUsingTouch && !isDesktop) {
 		const sprint = len > 0.9;
 
 		return (x || y) ? (sprint ? EntityState.PonySprinting : walk ? EntityState.PonyWalking : EntityState.PonyTrotting) : EntityState.None;
@@ -945,7 +945,7 @@ export class PonyTownGame implements Game {
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {
 			// disabling default on mobile because balloons  could cause performance decrease on mobile
-			this.settings.browser.showTypingBubble = !isMobile;
+			this.settings.browser.showTypingBubble = !isUsingTouch;
 			this.settings.saveBrowserSettings();
 		}
 
@@ -1921,7 +1921,7 @@ export class PonyTownGame implements Game {
 		TIMING && timeEnd();
 	}
 	private updateCameraShift() {
-		if (isMobile) {
+		if (isUsingTouch) {
 			const isKeyboardOpen = !!document.activeElement && /input/i.test(document.activeElement.tagName);
 
 			if (this.lastIsKeyboardOpen !== isKeyboardOpen) {

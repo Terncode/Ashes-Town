@@ -14,7 +14,7 @@ import { sampleMessages } from '../../../common/debugData';
 import { findEntityById } from '../../../common/worldMap';
 import { colorToRGBA, rgb2hsl, HSL, hsl2CSS } from '../../../common/color';
 import * as moment from 'moment';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localizationStrings/langChatLog';
 
@@ -338,7 +338,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	}
 	ngOnInit() {
 		if (this.settings.chatlogClosed === undefined) {
-			this.game.uiState.chatlogClosed = !isMobile; // closed by default on mobile
+			this.game.uiState.chatlogClosed = !isUsingTouch; // closed by default on mobile
 		} else {
 			this.game.uiState.chatlogClosed = this.settings.chatlogClosed;
 		}

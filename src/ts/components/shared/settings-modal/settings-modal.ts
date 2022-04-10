@@ -13,7 +13,7 @@ import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, f
 import * as lang from '../../../client/localizationStrings/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localizationStrings/langApp';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 
 
 @Component({
@@ -212,7 +212,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.browser.showTypingBubble = true;
 		}
 		if (this.browser.hideHud === undefined) {
-			this.browser.hideHud = isMobile ? true : false;
+			this.browser.hideHud = isUsingTouch ? true : false;
 		}
 	}
 	export() {

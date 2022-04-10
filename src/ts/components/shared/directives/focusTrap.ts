@@ -1,6 +1,6 @@
 import { Directive, Input, OnDestroy, ElementRef, OnInit } from '@angular/core';
 import { isParentOf, focusFirstElement, findFocusableElements } from '../../../client/htmlUtils';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 
 @Directive({
 	selector: '[focusTrap]',
@@ -23,7 +23,7 @@ export class FocusTrap implements OnInit, OnDestroy {
 		this.focusTrap = false;
 	}
 	private update() {
-		if (!isMobile) {
+		if (!isUsingTouch) {
 			if (this.on) {
 				this.lastActiveElement = document.activeElement as HTMLElement;
 				document.addEventListener('focusin', this.focus);
