@@ -5,7 +5,7 @@ import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
-	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage
+	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
@@ -56,7 +56,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		id, type = 0, x = 0, y = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
 		name, filterName, info, crc = 0, action // , expression
 	} = update;
-
 	let entity: Entity | Pony;
 	const filteredName = filterEntityName(game, name, filterName);
 	if (options.npc && info) {
@@ -72,6 +71,9 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		entity = pony;
 	} else {
 		entity = createEntityOrPony(game, type, id, x, y, options, crc, filteredName, info, state);
+		if(options.editable) {
+			entity.flags |= EntityFlags.HouseRemovable;
+		}
 	}
 
 	entity.id = id;

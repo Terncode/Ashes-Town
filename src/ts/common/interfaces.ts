@@ -181,6 +181,7 @@ export const enum EntityFlags {
 	BobbingWater = 262144,
 	WalkableWater = 524288,
 	NPC = 1048576,
+	HouseRemovable = 2097152,
 }
 
 export const enum EntityState {
@@ -2401,8 +2402,12 @@ export interface ItemsOptions {
 	flying?: Flying;
 }
 
+export interface EntityOpts {
+	editable?: boolean;
+}
+
 export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity;
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity & EntityOpts;
 
 export interface EntityWorldState {
 	season: Season;

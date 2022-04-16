@@ -331,6 +331,10 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 
 				if (loadOptions.loadEntitiesAsEditable) {
 					entity.state |= EntityState.Editable;
+					if (!entity.options) {
+						entity.options = {};
+					}
+					entity.options.editable = true;
 				}
 
 				world.addEntity(entity, map);
