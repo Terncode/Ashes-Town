@@ -113,8 +113,8 @@ export class TouchController implements InputController {
 			this.originWalk.style.border = this.originTrot.style.border = this.originSprint.style.border = '1px solid white';
 			//const dist = distanceXY(this.touchStart.x, this.touchStart.y, x, y);
 			const dist = lengthOfXY(x, y);
-			const backgroundColor = 'rgba(0, 0, 0, 0.5)';
-			const border = '4px solid white';
+			const backgroundColor = 'rgba(0, 0, 0, 0.33)';
+			const border = '3px solid white';
 			if (dist > MOVING.sprint) {
 				this.originSprint.style.backgroundColor = backgroundColor;
 				this.originSprint.style.border = border;
