@@ -6006,7 +6006,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Mug', types: [mug1.type] },
 	{ name: 'MRE', types: [mre1.type] },
 	{ name: 'Condensed Milk', types: [sgushenkaPlaced.type] },
-	{ name: 'Pizza box (🪛)', types: [pizzabox1.type] },
+	{ name: 'Pizza box (🪛)', types: [pizzaBoxMeat.type] },
 	//	{ name: 'Pizza box (spoiled)', types: [pizzabox2.type] },
 	{ name: 'Flowerpot', types: [flowerpot1.type] },
 	{ name: 'CCTV (🪛)', types: [cctv1.type] },
