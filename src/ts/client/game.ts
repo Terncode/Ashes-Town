@@ -1188,7 +1188,7 @@ export class PonyTownGame implements Game {
 			const y = this.fullyLoaded && canWalk ? this.drunkInput.enabled ? this.drunkInput.axisY : input.axisY : 0;
 			const dir = vectorToDir(x, y);
 			const vec = (x || y) ? dirToVector(dir) : { x: 0, y: 0 };
-			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? !shift : shift) : false;
+			const walk = input.isMovementFromButtons ? (this.settings.browser.walkByDefault ? shift : !shift) : false;
 			const sprint = this.sprintActivator.sprintActivated || (input.isMovementFromButtons ? space : false);
 			const flags = getMovementFlag(x, y, walk, sprint, input.isMovementFromButtons);
 			const speed = flagsToSpeed(flags);
