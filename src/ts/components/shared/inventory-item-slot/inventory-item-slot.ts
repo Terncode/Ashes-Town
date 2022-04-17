@@ -342,6 +342,10 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				if (activeHover)
 					return;
 
+				if (this.item?.quantity === 1) {
+					this.startHover(x, y, true, Action.TakeOne);
+					return;
+				}
 				this.touchMenu = this.getTouchMenuSettings(x, y);
 			});
 	}

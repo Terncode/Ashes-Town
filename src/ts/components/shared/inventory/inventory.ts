@@ -282,28 +282,38 @@ export class Inventory implements OnInit, OnDestroy {
 		}
 	}
 
+	private correctAfterMove(releaseMove: ReleaseMove) {
+		if (this.inventory.items[releaseMove.from.index]?.quantity === 0) {
+			this.inventory.items[releaseMove.from.index] = null;
+		}
+		if (releaseMove.to && this.inventory.items[releaseMove.to.index]?.quantity === 0) {
+			this.inventory.items[releaseMove.to.index] = null;
+		}
+	}
+
 	onMove(releaseMove: ReleaseMove) {
 		if (releaseMove.to) {
 			if (releaseMove.to.index === this.trashIndex) {
+				if (this.inventory.items[releaseMove.from.index]) {
+					this.inventory.items[releaseMove.from.index]!.quantity -= releaseMove.to.count;
+				}
 				this.dropAction(false, releaseMove.from.index, releaseMove.to.count);
 			} else if (releaseMove.to.index === this.dropIndex) {
+				this.correctAfterMove(releaseMove);
 				this.dropAction(true, releaseMove.from.index, releaseMove.to.count);
-				console.log('removing');
 			} else {
 				if (releaseMove.from.item && isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
 				if (releaseMove.to.item && isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
-
+				const firstItem = this.inventory.items[releaseMove.from.index]?.quantity || 0;
 				const createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
 				this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
 				this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
 
-				if (this.inventory.items[releaseMove.from.index]?.quantity === 0) {
-					this.inventory.items[releaseMove.from.index] = null;
-				}
-				if (this.inventory.items[releaseMove.to.index]?.quantity === 0) {
-					this.inventory.items[releaseMove.to.index] = null;
-				}
-				this.moveItem(releaseMove.from.index, releaseMove.to.index, releaseMove.to.count);
+				this.correctAfterMove(releaseMove);
+
+				const diff = firstItem - releaseMove.from.count;
+				this.generateInventoryRows();
+				this.moveItem(releaseMove.from.index, releaseMove.to.index, diff);
 
 			}
 		}
