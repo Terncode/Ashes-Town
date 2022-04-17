@@ -4,7 +4,7 @@
   "description": "A custom Pony Town server set in a post apocalyptic world!",
   "main": "pony-town.js",
   "scripts": {
-    "start": "node --trace-warnings pony-town.js --login --admin --game",
+    "start": "node pony-town.js --login --admin --game",
     "startlocal": "node pony-town.js --login --admin --game --local",
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
     "lint": "eslint -c .eslintrc.js --ext .ts src/ts/",
