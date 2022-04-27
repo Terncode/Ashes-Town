@@ -99,12 +99,14 @@ action-button.empty{
 	display: flex;
     flex-direction: row;
 	//transition: bottom 0.5s cubic-bezier(1.275, 0.32, 0.885, 0.175);
-	transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
 	//transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 	// cubic-bezier(0.175, 0.885, 0.32, 1.275);
 	// cubic-bezier(1.275, 0.32, 0.885, 0.175    0.175, 0.885, 0.32, 1.275); 
 }
-
+.inv-hidden {
+	display: none;
+}
 
 .inv-row {
 	display: flex;

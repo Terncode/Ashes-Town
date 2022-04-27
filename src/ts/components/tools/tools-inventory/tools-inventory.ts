@@ -99,7 +99,7 @@ export class ToolsInventory implements OnInit, OnDestroy {
 		this.inventoryItems.sort(() => Math.random() > 0.5 ? 1 : -1);
 	}
 
-	private createSpecialItem(createInventoryItem: CreateInventoryItem<undefined>, quantity: number): Item {
+	private createSpecialItem(createInventoryItem: CreateInventoryItem, quantity: number): Item {
 		const item: Item = {
 			quantity,
 			icon: createInventoryItem.icon,

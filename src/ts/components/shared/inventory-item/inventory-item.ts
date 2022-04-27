@@ -31,7 +31,7 @@ export class InventoryItem implements  OnInit, OnDestroy {
 			sprite: missing_texture,
 		}
 	};
-	private itemRef: CreateInventoryItem<undefined> | undefined;
+	private itemRef: CreateInventoryItem | undefined;
 
 	constructor() {
 	}

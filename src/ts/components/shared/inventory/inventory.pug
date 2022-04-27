@@ -14,7 +14,7 @@
 		fa-icon.mt-2([icon]="inventoryIcon" [fixedWidth]="true" (click)="toggleShowFullInventory()")
 .inv-box([ngStyle]="rowStyle" #fullInventory)
 	.inv-center-fix
-	.inv-row-container([class.is-mobile]="mobile" (wheel)="scroll($event, false)" #fullInner)
+	.inv-row-container([class.is-using-touch]="touch" (wheel)="scroll($event, false)" #fullInner)
 		.inv-row
 			.inv-slot.inv-slot-fixed-size
 				.position-relative
