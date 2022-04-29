@@ -201,7 +201,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 export const invOrange = describeInventoryItem('orange', { default: 'Orange', ru: 'Апельсин'}, {
 	holdableType: [entities.orange.type, entities.orange2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.foodFruit_orange,
 	}
@@ -851,7 +851,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.cigar1,
 	}
@@ -859,7 +859,7 @@ export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru:
 export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_cigar2,
 	}
@@ -867,7 +867,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.cigar3,
 	}
@@ -917,7 +917,7 @@ export const invRope = describeInventoryItem('rope', { default: 'Rope', ru: 'В�
 export const invLantern = describeInventoryItem('lantern', { default: 'Lantern', ru: 'Фонарь'}, {
 	holdableType: [entities.lanternOn.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_lantern,
 	}
@@ -1141,7 +1141,7 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 export const invGift = describeInventoryItem('gift', { default: 'Gift', ru: 'Подарок'}, {
 	holdableType: [entities.gift2.type, entities.gift1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.gift_1,
 	}
@@ -1149,7 +1149,7 @@ export const invGift = describeInventoryItem('gift', { default: 'Gift', ru: 'П�
 export const invConfetti = describeInventoryItem('confetti', { default: 'Confetti', ru: 'Конфетти'}, {
 	holdableType: [entities.confettiGun.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.gun_confetti,
 	}
@@ -1157,7 +1157,7 @@ export const invConfetti = describeInventoryItem('confetti', { default: 'Confett
 export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-als', ru: 'Минт-алки'}, {
 	holdableType: [entities.candy1.type, entities.candy2.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.mintal1,
 	}
@@ -1165,7 +1165,7 @@ export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-al
 export const invWater = describeInventoryItem('water', { default: 'Water', ru: 'Вода'}, {
 	holdableType: [entities.waterInv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_water,
 	}
@@ -1173,7 +1173,7 @@ export const invWater = describeInventoryItem('water', { default: 'Water', ru: '
 export const invBeer = describeInventoryItem('beer', { default: 'Beer', ru: 'Пиво'}, {
 	holdableType: [entities.bottle1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_green1,
 	}
@@ -1181,7 +1181,7 @@ export const invBeer = describeInventoryItem('beer', { default: 'Beer', ru: 'П�
 export const invBeer2 = describeInventoryItem('beer2', { default: 'Beer', ru: 'Пиво'}, {
 	holdableType: [entities.bottle2Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_brown1,
 	}
@@ -1189,7 +1189,7 @@ export const invBeer2 = describeInventoryItem('beer2', { default: 'Beer', ru: '�
 export const invWhiskey = describeInventoryItem('whiskey', { default: 'Whiskey', ru: 'Виски'}, {
 	holdableType: [entities.whiskey1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_whiskey1,
 	}
@@ -1197,7 +1197,7 @@ export const invWhiskey = describeInventoryItem('whiskey', { default: 'Whiskey',
 export const invVodka = describeInventoryItem('vodka', { default: 'Vodka', ru: 'Водка'}, {
 	holdableType: [entities.vodka1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_vodka1,
 	}
@@ -1205,7 +1205,7 @@ export const invVodka = describeInventoryItem('vodka', { default: 'Vodka', ru: '
 export const invEvergrain = describeInventoryItem('evergrain', { default: 'Evergrain', ru: 'Эвергрейн'}, {
 	holdableType: [entities.evergrain1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_everclear,
 	}
@@ -1214,7 +1214,7 @@ export const invEvergrain = describeInventoryItem('evergrain', { default: 'Everg
 export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick1empty.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.meat_stick1empty,
 		offset: {
@@ -1225,7 +1225,7 @@ export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { d
 export const invMeatStick2Empty = describeInventoryItem('meat_stick_empty_2', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick2empty.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.meat_stick2empty,
 		offset: {
@@ -1284,7 +1284,7 @@ export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { d
 export const invSparkleCola = describeInventoryItem('sparklecola1', { default: 'Sparkle-Cola', ru: 'Спаркл-Кола'}, {
 	holdableType: [entities.sparklecola1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_sparklecola1,
 	}
@@ -1292,7 +1292,7 @@ export const invSparkleCola = describeInventoryItem('sparklecola1', { default: '
 export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Sugar Bomb', ru: 'Сахарная Бомба'}, {
 	holdableType: [entities.drinkpink1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_pink1,
 	}
@@ -1300,7 +1300,7 @@ export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Suga
 export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemonade', ru: 'Лимонад'}, {
 	holdableType: [entities.lemonade2Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_lemonade,
 	}
@@ -1308,7 +1308,7 @@ export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemona
 export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru: 'Драпис'}, {
 	holdableType: [entities.drapis1Inv.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 63,
+	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_beer1,
 	}
