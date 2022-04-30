@@ -48,16 +48,16 @@ div(*ngIf="account")
 				button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2(*ngIf="inventory")
-				button.btn.btn-success.btn-sm.m-1(*ngIf="!adminStorage.length" (click)="activateAdminStorage()") Open infinity storage
-				.border.border-warning.overflow.b-2.m-2(*ngIf="adminStorage.length")
-					h3.m-2 Infinity storage
-					.d-flex.m-2(*ngFor="let row of adminStorage; index as rowIndex; ")
+				.border.border-success.overflow.b-2.m-2
+					h3.m-2 {{account.name}} Inventory
+					.d-flex.m-2(*ngFor="let row of inventoryRow; index as rowIndex; ")
 						inventory-item-slot.inv-slot(
 							*ngFor="let item of row; index as i; "
 							[item]="item"
-							[index]="(((i + inventoryRowSize * (rowIndex))) * -1) - 1"
+							[index]="i + (inventoryRowSize * (rowIndex))"
 							(released)="onMove($event)"
 						)
+				button.btn.btn-danger.btn-sm.m-1(*ngIf="invChanged" (click)="updateInventory()") Update inventory
 				.border.border-secondary.overflow.b-2.m-2
 					h3.m-2 Admin inventory
 					.d-flex.m-2
@@ -77,16 +77,17 @@ div(*ngIf="account")
 									(released)="onMove($event)"
 									)
 
-				.border.border-success.overflow.b-2.m-2
-					h3.m-2 {{account.name}} Inventory
-					.d-flex.m-2(*ngFor="let row of inventoryRow; index as rowIndex; ")
+		
+				button.btn.btn-success.btn-sm.m-1(*ngIf="!adminStorage.length" (click)="activateAdminStorage()") Open infinity storage
+				.border.border-warning.overflow.b-2.m-2(*ngIf="adminStorage.length")
+					h3.m-2 Infinity storage
+					.d-flex.m-2(*ngFor="let row of adminStorage; index as rowIndex; ")
 						inventory-item-slot.inv-slot(
 							*ngFor="let item of row; index as i; "
 							[item]="item"
-							[index]="i + (inventoryRowSize * (rowIndex))"
+							[index]="(((i + inventoryRowSize * (rowIndex))) * -1) - 1"
 							(released)="onMove($event)"
 						)
-				button.btn.btn-danger.btn-sm.m-1(*ngIf="invChanged" (click)="updateInventory()") Update inventory
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Counters
