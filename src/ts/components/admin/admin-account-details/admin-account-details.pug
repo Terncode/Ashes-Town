@@ -44,55 +44,49 @@ div(*ngIf="account")
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Inventory
-				div
-					button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
-						fa-icon([icon]="syncIcon" [fixedWidth]="true")
+		
+				button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
+					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2(*ngIf="inventory")
-				button.btn.btn-success.btn-sm.m-1(*ngIf="!addInventory" (click)="addInventoryItem()") Add 
-				div.d-flex.border.m-2(*ngIf="addInventory")
-					action-button.m-1(
-						[action]="getItemButton(addInventory)"
-						[damage]="addInventory && addInventory.damage"
-						[maxDurability]="getMaxDurability(addInventory)"
-					)
-					.form-inline
-						select.form-control.mr-2(placeholder="inventoryItem" [(ngModel)]="selectedItem" (change)="selectInvItemChange()")
-							option(*ngFor="let inv of inventories" [ngValue]="inv")  {{ inv.id }}
-						input( 
-								#quantityInput
-								*ngIf="!selectedItem.maxDurability"
-								type="number"
-								min=1
-								[max]="selectedItem.maxQuantity"
-								(input)="addItemQuantityChange(quantityInput.value)"
-								[value]="addInventory.quantity"
+				button.btn.btn-success.btn-sm.m-1(*ngIf="!adminStorage.length" (click)="activateAdminStorage()") Open infinity storage
+				.border.border-warning.overflow.b-2.m-2(*ngIf="adminStorage.length")
+					h3.m-2 Infinity storage
+					.d-flex.m-2(*ngFor="let row of adminStorage; index as rowIndex; ")
+						inventory-item-slot.inv-slot(
+							*ngFor="let item of row; index as i; "
+							[item]="item"
+							[index]="(((i + inventoryRowSize * (rowIndex))) * -1) - 1"
+							(released)="onMove($event)"
 						)
-						input(
-								#durabilityInput
-								*ngIf="selectedItem.maxDurability"
-								type="number"
-								min=1
-								[max]="selectedItem.maxDurability"
-								(input)="addItemDamageChange(durabilityInput.value)"
-								[value]="addInventory.damage"	
-							 )
-						button.btn.btn-success.m-2.btn-sm.m-1(*ngIf="canAddItem" (click)="addInventoryItem()") Add
-				button.btn.btn-danger.btn-sm.m-1(*ngIf="removeInventory === undefined" (click)="removeInventoryItem()") Remove 
-				div.d-flex.border.m-2(*ngIf="removeInventory !== undefined")
-					action-button.m-1(
-						[action]="getItemButton(inventory.items[removeInventory])"
-						[damage]="inventory.items[removeInventory] && inventory.items[removeInventory].damage"
-						[maxDurability]="getMaxDurability(inventory.items[removeInventory])"
-					)
-					button.btn.btn-danger.btn-sm.m-1((click)="removeInventoryItem(undefined, true)" [title]="removeInventory") Remove 
-				.d-flex.flex-wrap.border.m-2
-					action-button.m-1(
-						*ngFor="let item of inventory.items; let i = index;"
-						[action]="removeInventory !== i && getItemButton(item)"
-						[damage]="item && item.damage"
-						(use)="removeInventory !== undefined && removeInventoryItem(i)"
-						[maxDurability]="getMaxDurability(item)"
-					)
+				.border.border-secondary.overflow.b-2.m-2
+					h3.m-2 Admin inventory
+					.d-flex.m-2
+						inventory-item-slot.inv-slot(
+							*ngFor="let item of helperInv; index as i; "
+							[item]="item"
+							[index]="i + tempNumber"
+							(released)="onMove($event)"
+						)
+						.inv-slot.inv-slot-fixed-size(style="background-color: rgba(255, 0, 0, 0.75)")
+							.position-relative
+								fa-icon.inv-slot-icon.text-danger([icon]="trashIcon" [fixedWidth]="true")
+							div(style="margin-top: -20px;")
+								inventory-item-slot(
+									[index]="trashIndex"
+									(canceledMove)="scrollTouch($event, false)" 
+									(released)="onMove($event)"
+									)
+
+				.border.border-success.overflow.b-2.m-2
+					h3.m-2 {{account.name}} Inventory
+					.d-flex.m-2(*ngFor="let row of inventoryRow; index as rowIndex; ")
+						inventory-item-slot.inv-slot(
+							*ngFor="let item of row; index as i; "
+							[item]="item"
+							[index]="i + (inventoryRowSize * (rowIndex))"
+							(released)="onMove($event)"
+						)
+				button.btn.btn-danger.btn-sm.m-1(*ngIf="invChanged" (click)="updateInventory()") Update inventory
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Counters

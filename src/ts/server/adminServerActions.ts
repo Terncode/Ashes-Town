@@ -1,6 +1,6 @@
 import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
-import { AccountCounters, InventoryObject, Subscription } from '../common/interfaces';
+import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces';
 import { HOUR } from '../common/constants';
 import { fromNow, removeItem, formatDuration, pushUniq } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, setAccountInventory, getClientData, accountChanged } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, getClientData, accountChanged, setAccountInventory } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -39,7 +39,6 @@ import { removeAuth, assignAuth } from './api/admin-auths';
 import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
-import { addItemToInventory } from './inventoryServerUtils';
 import { supporterData } from '../common/adminUtils';
 
 @Socket({
@@ -702,47 +701,41 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return inv;
 	}
 	@Method({ promise: true })
-	async addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject> {
+	async updateInventory(accountId: string, inventoryObject: InventoryObject): Promise<InventoryObject> {
 		const inv = await getAccountInventory(accountId);
-
 		const account = await findAccount(accountId);
 		if (!account) {
 			throw new Error(`Account does not exist!`);
 		}
 		const slots = getInventorySlotsCount(supporterData(account));
 
-		const item = getInventoryItemById(itemId);
-		if (!item) {
-			throw new Error(`Item "${itemId}" does not exist!`);
-		}
+		if (inventoryObject.items.length !== slots) throw new Error(`Got inventory slots than expected`);
 
-		for (let i = 0; i < quantity; i++) {
-			const createdItem = item(1, damage);
-			const added = addItemToInventory(createdItem, inv, slots);
-			if (!added) {
-				const newInventory = await getAccountInventory(accountId);
-				return newInventory;
+		const strItem = (inv?: InventoryItem | null) => inv ? `${inv.id}(${(inv.quantity)})${inv.damage && inv.damage > 0 ? `[${inv.damage}]` : ''}` : 'empty';
+
+		let createLog = '';
+		for (let i = 0; i < inv.items.length; i++) {
+			if (inv.items[i]?.id !== inventoryObject.items[i]?.id || inv.items[i]?.quantity !== inventoryObject.items[i]?.quantity || inv.items[i]?.damage !== inventoryObject.items[i]?.damage) {
+				createLog += `[${[i]}] ${strItem(inv.items[i]!)} -> ${strItem(inventoryObject.items[i])}\n`;
+				if (inventoryObject.items[i]) {
+					const item = getInventoryItemById(inventoryObject.items[i]!.id);
+					if (!item) {
+						throw new Error(`Item "${inventoryObject.items[i]!.id}" does not exist!`);
+					}
+					if (!('quantity' in inventoryObject.items[i]!) || inventoryObject.items[i]!.quantity <= 0 || inventoryObject.items[i]!.quantity > item.maxQuantity!) {
+						throw new Error(`Item "${inventoryObject.items[i]!.id}" invalid item quantity!`);
+					}
+					if (item.maxDurability && !('damage' in inventoryObject.items[i]!) || inventoryObject.items[i]!.damage! <= 0 || inventoryObject.items[i]!.damage! > item.maxDurability!) {
+						throw new Error(`Item "${inventoryObject.items[i]!.id}" invalid item durability!`);
+					}
+				}
+				inv.items[i] = inventoryObject.items[i];
 			}
 		}
+		if (!createLog)
+			return inv;
 		await setAccountInventory(accountId, inv);
-		this.auditLog('Inventory update', `Added ${itemId}(${quantity})${(damage || '') && `with damage ${damage}`}`, accountId);
-		return inv;
-	}
-	@Method({ promise: true })
-	async removeItemFromInventory(accountId: string, itemPos: number, itemId: string, quantity: number, damage?: number): Promise<InventoryObject> {
-		damage = damage ? damage : undefined;
-		const inv = await getAccountInventory(accountId);
-		const item = getInventoryItemById(itemId);
-		if (!item) {
-			throw new Error(`Item "${itemId}" does not exist!`);
-		}
-		const deletingItem = inv.items[itemPos];
-		if (deletingItem && deletingItem.id === itemId && deletingItem.quantity === quantity && deletingItem.damage === damage) {
-			inv.items[itemPos] = null;
-			await setAccountInventory(accountId, inv);
-			const desc = `Removed ${itemId}(${quantity}) ${(damage || '') && `with damage(${damage})`}`;
-			this.auditLog('Inventory update', desc, accountId);
-		}
+		this.auditLog('Inventory update', createLog, accountId);
 		return inv;
 	}
 	@Method({ promise: true })

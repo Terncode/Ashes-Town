@@ -938,8 +938,7 @@ export interface IAdminServerActions {
 	getAllDuplicates(accountId: string): Promise<DuplicateResult[]>;
 	getDuplicateEntries(force: boolean): Promise<string[]>;
 	getAccountInventory(accountId: string): Promise<InventoryObject>;
-	addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
-	removeItemFromInventory(accountId: string, itemPos: number, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
+	updateInventory(accountId: string, inventory: InventoryObject): Promise<InventoryObject>;
 	clearSessions(accountId: string): Promise<void>;
 	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	// other

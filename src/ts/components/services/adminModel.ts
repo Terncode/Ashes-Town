@@ -4,7 +4,7 @@ import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
 import { fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
-import { AccountData, AccountCounters } from '../../common/interfaces';
+import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
 	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
@@ -416,11 +416,8 @@ export class AdminModel {
 	getAccountInventory(accountId: string) {
 		return this.checkError(this.server.getAccountInventory(accountId));
 	}
-	addItemToAccountInventory(accountId: string, itemId: string, quantity: number, damage?: number) {
-		return this.checkError(this.server.addItemIntoInventory(accountId, itemId, quantity, damage));
-	}
-	removeItemFromInventory(accountId: string, pos: number, itemId: string, quantity: number, damage?: number) {
-		return this.checkError(this.server.removeItemFromInventory(accountId, pos, itemId, quantity, damage));
+	updateInventory(accountId: string, inventory: InventoryObject) {
+		return this.checkError(this.server.updateInventory(accountId, inventory));
 	}
 	getAccountHidden(accountId: string) {
 		return this.checkError(this.server.getAccountHidden(accountId));
