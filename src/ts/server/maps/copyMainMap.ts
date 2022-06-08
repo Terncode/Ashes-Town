@@ -2275,9 +2275,19 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.docksUnderwall3(152, 29));
 
 	add(entities.pierAnchor(146.25, 30.5));
-	add(entities.pierAnchor(146.25, 35.5));
 	add(entities.pierAnchor(149.25, 30.5));
-	add(entities.pierAnchor(149.25, 35.5));
+
+	add(entities.buildingDockBoat1(138.500, 37.375));
+	add(entities.buildingDockBoat1Rust(138.500, 37.375));
+	add(entities.buildingDockBoat1Under(134.500, 34.500));
+	add(entities.buildingDockCrate(144.969, 28.542));
+	add(entities.buildingDockRailing1(148.031, 35.667));
+	add(entities.buildingDockSign2(151.406, 28.625));
+	add(entities.buildingDockSignPost(143.000, 28.5));
+	add(entities.polebase(137.438, 28.333));
+	add(entities.polelamplit(137.438, 28.333));
+	add(entities.polebase(149.563, 35.167));
+	add(entities.polelamplit(149.563, 35.167));
 
 	placeInColumn(137, 16.5, 13, 1, entities.tileWaterStatic2, add);
 	placeInColumn(140, 30.6, 3, 1, entities.tileWaterStatic2, add);
@@ -2300,9 +2310,9 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	add(entities.collider4x3nofly(145.5, 19.25));
 	add(entities.collider4x4nofly(145.5, 21.75));
-	add(entities.collider2x3nofly(149.5, 19.25));
-	add(entities.collider2x3nofly(149.5, 22));
-	add(entities.collider2x1nofly(149.5, 24.75));
+	add(entities.collider3x3nofly(149.5, 19.25));
+	add(entities.collider3x3nofly(149.5, 22));
+	add(entities.collider3x1nofly(149.5, 24.75));
 
 	add(entities.barrel1red(145.063, 23.917));
 	add(entities.barrel1red(137.719, 27.708));
