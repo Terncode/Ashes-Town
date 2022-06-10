@@ -1,7 +1,7 @@
 div.inv-item(
 	(mouseenter)="mouseOver($event)"
 	(mousemove)="mouseOver($event)"
-	(mouseleave)="mouseLeave($event)"
+	(mouseleave)="mouseLeave()"
 	)
 	inventory-item-tooltip(*ngIf="tooltip && item" [x]="tooltip.x" [y]="tooltip.y" [item]="item" ) 
 	.count(*ngIf="!renderDamage  && quantity !== 1") {{ quantity }}

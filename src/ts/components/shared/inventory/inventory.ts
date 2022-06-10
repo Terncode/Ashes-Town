@@ -256,7 +256,7 @@ export class Inventory implements OnInit, OnDestroy {
 	get items() {
 		return this.inventory.items;
 	}
-	get touch() {
+	get isUsingTouch() {
 		return isUsingTouch;
 	}
 

@@ -85,7 +85,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	firstClick?: Point;
 
 	private canceledHold?: Point;
-	private hold?: {
+	hold?: {
 		timeout: NodeJS.Timeout,
 		x: number,
 		y: number,
@@ -331,23 +331,23 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	}
 	onTouchStart = (touchEvent: TouchEvent) => {
 		touchEvent.preventDefault();
+		if (activeHover)
+			return;
+		this.action = Action.Use;
+		const x = touchEvent.touches[0].clientX;
+		const y = touchEvent.touches[0].clientY;
+		this.firstClick = point(x, y);
+		this.definedLongClick(x, y, () => {
+			this.action = Action.None;
 			if (activeHover)
 				return;
-			this.action = Action.Use;
-			const x = touchEvent.touches[0].clientX;
-			const y = touchEvent.touches[0].clientY;
-			this.firstClick = point(x, y);
-			this.definedLongClick(x, y, () => {
-				this.action = Action.None;
-				if (activeHover)
-					return;
 
-				if (this.item?.quantity === 1) {
-					this.startHover(x, y, true, Action.TakeOne);
-					return;
-				}
-				this.touchMenu = this.getTouchMenuSettings(x, y);
-			});
+			if (this.item?.quantity === 1) {
+				this.startHover(x, y, true, Action.TakeOne);
+				return;
+			}
+			this.touchMenu = this.getTouchMenuSettings(x, y);
+		});
 	}
 	onMouseDown = (mouseEvent: MouseEvent) => {
 		mouseEvent.preventDefault();
