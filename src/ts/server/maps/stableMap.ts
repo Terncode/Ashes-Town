@@ -576,7 +576,7 @@ const lStableEleavator = DefinedLocalization.define({
 	'en-gb': 'Stable lift'
 });
 
-const lStableFloorName = [1, 2/*, 3*/].map(n => DefinedLocalization.define({
+const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
 	default: `Floor ${n}`,
 	ru: `Этаж ${n}`,
 }));
@@ -595,6 +595,12 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 }
 
+
+const outOfOrder = DefinedLocalization.define({
+	default: 'Out of order',
+	// ru: ''
+});
+
 const trigger = entities.triggerHouseDoor;
 function createLeftElevator(stable1: ServerMap, stable2: ServerMap/*, stable3: ServerMap*/): Warp {
 	const from: WarpFrom[] = [];
@@ -612,11 +618,14 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap/*, stable3: S
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	/*const stable3El = linkWarp(
-		createWarpFromPoint(stable3, 10.5, 6, trigger),
-		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
+	const stable3El = linkWarp(
+		// warping back to stable2 since stable3 is not ready
+		createWarpFromPoint(stable2, 10.5, 6, trigger),
+		//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
+		createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Left'));
+	stable3El.to.disabled = outOfOrder;
 	from.push(stable3El.from);
-	to.push(stable3El.to);*/
+	to.push(stable3El.to);
 
 	return { from, to };
 }
@@ -637,11 +646,14 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, /*stable3: 
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	/*const stable3El = linkWarp(
-		createWarpFromPoint(stable3, 36, 5, trigger),
-		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
+	const stable3El = linkWarp(
+		// warping back to stable2 since stable3 is not ready
+		createWarpFromPoint(stable2, 36, 5, trigger),
+		//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
+		createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Right'));
+	stable3El.to.disabled = outOfOrder;
 	from.push(stable3El.from);
-	to.push(stable3El.to);*/
+	to.push(stable3El.to);
 
 	return { from, to };
 }
