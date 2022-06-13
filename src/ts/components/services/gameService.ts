@@ -65,14 +65,14 @@ export class GameService {
 				if (queryParams.has('autojoin')) {
 					while(true) {
 						if(this.server && this.model.pony.id) {
-							this.join(this.model.pony.id)
+							this.join(this.model.pony.id);
 							break;
 						}
 						await delay(1);
 					}
 				}
-			}	
-		})
+			}
+		});
 	}
 	get selected() {
 		return this.game.selected;
