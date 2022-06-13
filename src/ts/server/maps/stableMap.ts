@@ -411,7 +411,7 @@ export function createStableMap(world: World): ServerMap {
 	return map;
 }
 
-const lStableEleavator = DefinedLocalization.define({
+const lStableElevator = DefinedLocalization.define({
 	default: 'Stable elevator',
 	'en-gb': 'Stable lift'
 });
@@ -423,14 +423,14 @@ const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
 
 export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3: ServerMap) {
 	createWarp({
-		name: lStableEleavator, world,
-		warps: createLeftElevator(stable1, stable2, stable3)
+		name: lStableElevator, world,
+		warps: createLeftElevator(stable1, stable2, /*stable3*/)
 	});
 
 
 	createWarp({
-		name: lStableEleavator, world,
-		warps: createRightElevator(stable1, stable2, stable3)
+		name: lStableElevator, world,
+		warps: createRightElevator(stable1, stable2, /*stable3*/)
 	});
 
 }
