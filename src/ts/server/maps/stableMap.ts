@@ -435,6 +435,12 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 }
 
+
+const outOfOrder = DefinedLocalization.define({
+	default: 'Out of order',
+	// ru: ''
+});
+
 const trigger = entities.triggerHouseDoor;
 function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
 	const from: WarpFrom[] = [];
