@@ -5,25 +5,25 @@ import { definedLocalization } from '../gameUtils';
 
 export const lBuy = definedLocalization.define({
 	default: 'Buy',
-	// ru: '',
+	 ru: 'Купить',
 });
 
 export const lSell = definedLocalization.define({
 	default: 'Sell',
-	// ru: '',
+	 ru: 'Продать',
 });
 
 export const lClose = definedLocalization.define({
 	default: 'Close',
-	// ru: '',
+	 ru: 'Закрыть',
 });
 
 export const lHave = definedLocalization.define({
 	default: 'Have',
-	// ru: '',
+	 ru: 'У Вас',
 });
 
 export const lInventoryFull = definedLocalization.define({
 	default: 'Inventory full',
-	// ru: '',
+	 ru: 'Инвентарь полон',
 });
