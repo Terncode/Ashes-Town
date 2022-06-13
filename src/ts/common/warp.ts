@@ -98,13 +98,17 @@ export function warpInteraction(client: IClient, intractableId: number, id: stri
 		return saySystem(client, 'Unavailable');
 	}
 
-	if(isLocationWarpTo(to)) {
-		goToMap(warp.world, client, to.map, to.spawn);
+	if (isLocationWarpTo(to)) {
+		if (client.map.id !== to.map) {
+			goToMap(warp.world, client, to.map, to.spawn);
+		}
 	} else {
 		const  map = warp.world.maps.find(m => m.id === to.map);
 		if (map) {
-			const { x, y } = randomPoint(to);
-			warp.world.switchToMap(client, map, x, y);
+			if (map !== client.map) {
+				const { x, y } = randomPoint(to);
+				warp.world.switchToMap(client, map, x, y);
+			}
 		} else {
 			return saySystem(client, 'Unavailable');
 		}
