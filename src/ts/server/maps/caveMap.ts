@@ -28,12 +28,14 @@ import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
 import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
+//TODO: Fix for hardcoded season lang
 const toyTraderMessage = DefinedLocalization.define({
-	//default: 'I have toys that everyone enjoys!',
-	//ru: 'Смешные игрушки на ваши макушки!'
-	default: 'Holidays sale!',
-	ru: 'Праздничные скидки!'
+	default: 'I have toys that everyone enjoys!',
+	ru: 'Смешные игрушки на ваши макушки!'
+	// default: 'Holidays sale!',
+	// ru: 'Праздничные скидки!'
 });
+
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
