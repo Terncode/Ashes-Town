@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
@@ -13,9 +13,14 @@ import * as lang from '../../../client/localizationStrings/langTradeModal';
 })
 export class WarpModal implements OnInit, OnDestroy {
 	readonly lang = lang;
-	warpData?:WarpData;
+	private highlightedWarp?: WarpPoint;
+	warpData?: WarpData;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
+	private readonly downKeys = ['KeyS', 'ArrowDown'];
+	private readonly upKeys = ['KeyW', 'ArrowUp'];
+	private readonly confirmKeys = ['Space', 'Enter'];
+	private activate = false;
 	private subscriptions: Subscription[] = [];
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
@@ -25,6 +30,7 @@ export class WarpModal implements OnInit, OnDestroy {
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
+		setTimeout(() => this.activate = true, 500);
 	}
 
 	ngOnDestroy() {
@@ -33,6 +39,59 @@ export class WarpModal implements OnInit, OnDestroy {
 		}
 		this.notify.emit();
 	}
+	selectNext(up: boolean) {
+		const warpData = this.warpData!;
+		const index = this.highlightedWarp === undefined ? 0 : warpData.warps.indexOf(this.highlightedWarp);
+		const len = warpData.warps.length;
+		const isOk = (warpPoint: WarpPoint) => !warpPoint.selected && !warpPoint.disabled;
+		if (up) {
+			for (let i = 0; i < len; i++) {
+				let nextIndex = (index - 1 - i) % len;
+				if (nextIndex < 0) {
+					nextIndex = len - 1 + nextIndex;
+				}
+				const next = this.warpData!.warps[nextIndex];
+				if (isOk(next)) {
+					return next;
+				}
+			}
+		} else {
+			for (let i = 0; i < len; i++) {
+				const nextIndex = (index + 1 + i) % len;
+				const next = this.warpData!.warps[nextIndex];
+				if (isOk(next)) {
+					return next;
+				}
+			}
+		}
+		return this.warpData!.warps[index];
+	}
+
+	@HostListener('window:keyup', ['$event'])
+	onKeyDown(event: KeyboardEvent) {
+		if (!this.activate)
+			return;
+
+		if (this.warpData?.warps?.length) {
+			const code = event.code;
+			event.preventDefault();
+			event.stopPropagation();
+			if (this.downKeys.includes(code)) {
+				this.highlightedWarp = this.selectNext(false);
+			} else if (this.upKeys.includes(code)) {
+				this.highlightedWarp = this.selectNext(true);
+			} else if (this.confirmKeys.includes(code)) {
+				if (!this.highlightedWarp) {
+					this.highlightedWarp = this.warpData.warps[0];
+				} else {
+					this.close.emit();
+					this.game.onToggleChat.next(false);
+					this.action(this.highlightedWarp);
+				}
+			}
+		}
+	}
+
 	// getLang(index: number) {
 	// 	return definedLocalization.get(index);
 	// }
@@ -50,6 +109,13 @@ export class WarpModal implements OnInit, OnDestroy {
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
+	}
+	getWarpClass(warp: WarpPoint) {
+		if (this.highlightedWarp === warp) {
+			return 'warp highlighted';
+		} else {
+			return 'warp';
+		}
 	}
 }
 
