@@ -74,7 +74,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	constructor(private game: PonyTownGame, zone: NgZone) {
 		this.subscriptions = [
 			this.game.onChat.subscribe(() => zone.run(() => this.chat(undefined))),
-			this.game.onToggleChat.subscribe(() => zone.run((toggle) => this.toggle(toggle))),
+			this.game.onToggleChat.subscribe((toggle) => zone.run(() => this.toggle(toggle as any))),
 			this.game.onCommand.subscribe(() => zone.run(() => this.command())),
 			this.game.onLeft.subscribe(() => {
 				this.chatType = ChatType.Say;
@@ -397,9 +397,9 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	}
 	toggle(openClose?: boolean) {
 		if (typeof openClose === 'boolean') {
-			if (openClose && this.isOpen) {
+			if (!openClose && this.isOpen) {
 				this.close();
-			} else if (!openClose && !this.isOpen) {
+			} else if (openClose && !this.isOpen) {
 				this.open();
 			}
 		} else {

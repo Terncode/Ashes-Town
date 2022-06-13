@@ -206,7 +206,7 @@ export class PonyTownGame implements Game {
 		fullInvOpen: false,
 	};
 	onChat = new Subject<void>();
-	onToggleChat = new Subject<void>();
+	onToggleChat = new Subject<void | boolean>();
 	onToggleOverrideChatLog = new Subject<LeftToggleSubscription | undefined>();
 	onToggleInv = new Subject<number | undefined>();
 	onToggleBars = new Subject<{relative?: boolean, number: number}>();
