@@ -202,6 +202,11 @@ export const charFacePattern = definedLocalization.define({
 	default: 'Markings',
 	ru: 'Лицо',
 });
+export const charFaceMarkings = definedLocalization.define({
+	default: 'Second face marking',
+	// ru: '',
+});
+
 export const charFacialHair = definedLocalization.define({
 	default: 'Facial hair',
 	ru: 'Лицевая растительность',

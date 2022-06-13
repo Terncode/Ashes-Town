@@ -38,6 +38,10 @@ import { bitWriter } from '../common/bitUtils';
 const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30, 31, 33]; // regular (right facing)
 const head1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19, 21, 20, 23, 25, 27, 29, 30, 32, 34]; // clipped (left facing, displayed in char creator)
 
+// face markings2
+const headMarkings0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30, 31, 33];
+const headMarkings1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19, 21, 20, 23, 25, 27, 29, 30, 32, 34];
+
 const MAX_PALETTE_SIZE = 128;
 const { assetsPath } = require('../../../config.json');
 const rootPath = path.join(__dirname, '..', '..', '..');
@@ -991,8 +995,10 @@ export const head1 = [
 	undefined,
 	[[${head1Indices.join(', ')}].map(i => head[1]![0]![i])],
 ];
-	`;
 
+export const headMarkings0 = headMarkings.filter((_e, i) => [${headMarkings0Indices.join(', ')}].includes(i));
+export const headMarkings1 = headMarkings.filter((_e, i) => [${headMarkings1Indices.join(', ')}].includes(i));
+	`;
 	fs.writeFileSync(dest, ts.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n'), 'utf8');
 }
 

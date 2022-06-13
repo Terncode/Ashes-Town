@@ -189,6 +189,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
+	{ name: 'headMarkings', sets: sprites.headMarkings!},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [

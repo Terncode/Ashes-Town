@@ -1749,6 +1749,7 @@ export interface SpriteSet<T> extends SpriteSetBase {
 export interface PonyInfoBase<T, SET> {
 	//body: SET | undefined;
 	head: SET | undefined;
+	headMarkings: SET | undefined;
 	nose: SET | undefined;
 	ears: SET | undefined;
 	horn: SET | undefined;

@@ -360,6 +360,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const wing = at(wings, frame.wing);
 	const flipped = options.flipped;
 
+	const headMarkings = headFlip ? sprites.headMarkings0 : sprites.headMarkings1;
 	const headOffset = clamp(state.headTurn, 0, headOffsetsX.length - 1);
 	const headOffsetX = headOffsetsX[headOffset];
 	const headOffsetY = headOffsetsY[headOffset];
@@ -988,7 +989,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		shouldDrawMouthAfterGun = false;
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options,
+	drawHead(batch, info, 0, 0, headSprite, headMarkings, headFrame, headAnimationProperties, state, options,
 		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
@@ -1058,13 +1059,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 }
 
 export function drawHead(
-	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
+	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, markings: ColorExtraSets | undefined, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
 			drawSet(batch, headSprites, info.head, x, y, WHITE);
+		}
+
+		if (draw(options, NoDraw.Head)) {
+			drawSet(batch, markings, info.headMarkings, x, y, WHITE);
 		}
 
 		let eyeLeftBase = -1;

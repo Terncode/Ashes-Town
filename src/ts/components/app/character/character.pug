@@ -308,6 +308,12 @@ page-loader(*ngIf="!playing")
 						[label]="getLang(lang.charFacePattern)" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
 					hr
+
+					set-selection(
+						[label]="getLang(lang.charFaceMarkings)" [base]="coatFill" [set]="info.headMarkings" [sets]="headMarkings" [compact]="true" (change)="changed()"
+						 [darken]="darken")
+
+					hr
 					.row.form-group
 						label#fangs.col-sm-4.col-form-label {{getLang(lang.charFangs)}}
 						.col-sm-8

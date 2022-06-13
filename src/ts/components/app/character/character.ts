@@ -5,7 +5,7 @@ import {
 	PonyInfo, PonyObject, PonyState, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
 } from '../../../common/interfaces';
-import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
+import { findById, toInt, cloneDeep, delay, attachDebugMethod } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, canFly, mergedFrontLegAccessories
@@ -120,6 +120,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly eyesRight: ColorExtraSet = sprites.eyeRight.map(e => e && e[0]).map(eyeSprite);
 	readonly noses = noses;
 	readonly heads = sprites.head1[1];
+	readonly headMarkings = sprites.headMarkings0;
 	readonly frontLegRight = sprites.frontLegs[1];
 	readonly backLegRight = sprites.backLegs[1];
 	readonly buttMarkState: ButtMarkEditorState = {

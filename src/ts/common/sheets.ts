@@ -583,6 +583,17 @@ export const sheets: (Sheet | Spacer)[] = [
 		],
 	},
 	{
+		...headSheet,
+		name: 'head - markings',
+		file: 'head-markings',
+		fieldName: 'headMarkings',
+		single: true,
+		wrap: 8,
+		layers: [
+			{ name: 'front', set: 'headMarkings' , options: { no: NoDraw.Front }}
+		],
+	},
+	{
 		...singleFrameSheet,
 		name: 'head - ears',
 		file: 'ears',

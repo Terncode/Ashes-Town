@@ -563,7 +563,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				const buffer = drawCanvas(bufferSize, bufferSize, sprites.paletteSpriteSheet, undefined, batch => {
 					const state = { ...createState(), expression: action.expression };
 					const options = { ...defaultDrawPonyOptions(), noEars: true };
-					drawHead(batch, expressionPony, headX, headY, undefined,
+					drawHead(batch, expressionPony, headX, headY, undefined, undefined,
 						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false);
 
 					if (action.expression) {
