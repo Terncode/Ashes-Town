@@ -303,6 +303,9 @@ export const trigger4x3 = registerMix(n('trigger-4x3'),
 export const trigger4x4 = registerMix(n('trigger-4x4'),
 	mixTrigger(0, 0, 32 * 4, 24 * 4, true));
 
+export const trigger4x1 = registerMix(n('trigger-4x1'),
+	mixTrigger(0, 0, 32 * 4, 24, true));
+
 export const trigger5x4 = registerMix(n('trigger-5x4'),
 	mixTrigger(0, 0, 32 * 5, 24 * 4, true));
 
@@ -2725,6 +2728,7 @@ export const salooninteractibleTall = registerMix(n('salooninteractibleTall'),
 	mixInteract(-9, -50, 18, 16, 3));
 
 export const sparkleCola1Tall = doodad(n('sparkleCola1Tall'), sprites.drinks_sparklecola1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 15, 2), mixOrder(1));
+export const sparkleCola1Tall3 = doodad(n('sparkleCola1Tall3'), sprites.drinks_sparklecola1, 2, 40, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const whiskey1Tall = doodad(n('whiskey1Tall'), sprites.drinks_whiskey1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 13, 2), mixOrder(1));
 export const bottle1Tall = doodad(n('bottle1Tall'), sprites.drinks_green1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 15, 2), mixOrder(1));
 export const bottle1Tall3 = doodad(n('bottle1Tall3'), sprites.drinks_green1, 2, 42, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -42, 6, 15, 2), mixOrder(2));
@@ -4078,11 +4082,16 @@ export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 1, 0,
 	base => base.interactRange = 5,
 	mixInteractAction(InteractAction.GiveCookie1),
 	mixInteract(-8, 0, 18, 14));
-export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0,
+	export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0,
 	mixFlags(EntityFlags.Interactive),
 	base => base.interactRange = 5,
 	mixInteractAction(InteractAction.GiveCookie1),
 	mixInteract(-8, -11, 18, 14));
+export const cookies1Tall2 = doodad(n('cookies1Tall2'), sprites.food_cookies, 9, 35, 0,
+	mixFlags(EntityFlags.Interactive),
+	base => base.interactRange = 5,
+	mixInteractAction(InteractAction.GiveCookie1),
+	mixInteract(-8, -34, 18, 14));
 
 //export const muffin1 = doodad(n('muffin1'), sprites.food_muffin1, 3, 7, 0, mixPickable(29, 46));
 export const muffin1 = collectable(n('muffin1'), sprites.food_muffin1, 0, mixPickable(29, 47), mixFlags(EntityFlags.Usable));
@@ -4465,6 +4474,7 @@ export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), 
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixOrder(1));
 
 export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.tile_none, 0, 90), mixFlags(EntityFlags.StaticY));
+export const sewersVoidThin = registerMix(n('sewersVoidThin'), mixDraw(sprites.tile_noneThin, 0, 90), mixFlags(EntityFlags.StaticY));
 export const sewersVoidDev = registerMix(n('sewersVoidDev'), mixDraw(sprites.tile, 0, 90), mixFlags(EntityFlags.StaticY));
 export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.tile_none, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersVoidTall2 = registerMix(n('sewersVoidTall2'), mixDraw(sprites.tile_none, 0, 120), mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -7739,6 +7749,7 @@ export const stableWallHalfSecurityRight2 = doodad(n('stableWallHalfSecurityRigh
 
 export const stableWallTopMiddleCenterTop = doodad(n('stable-wall-middle-center-top'), sprites.stableWalls$tops_middleCenterTop, 16, 78, 0, mixOrder(2));
 export const stableWallMiddle = doodad(n('stable-wall-middle-center-bottom'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2), stableWallMiddleСollider);
+export const stableWallMiddle2 = doodad(n('stable-wall-middle-center-bottom2'), sprites.stableWalls$palettes_wallMiddleCenterBottom2, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2), stableWallMiddleСollider);
 export const stableWallMiddleBehind = doodad(n('stableWallMiddleBehind'), sprites.stableWalls$palettes_wallMiddleBehind, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(-1), stableWallMiddleСollider);
 export const stableWallMiddleNoCollider = doodad(n('stable-wall-middle-center-bottom-nocollider'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 0, mixOrder(2));
 
@@ -7772,6 +7783,8 @@ export const stableWallTopMiddleSideRight = doodad(n('stable-wall-middle-side-ri
 		//collider(-32, 8, 32 + 15, 0),
 		collider(-8, -48, wallsideWidth, 72)
 	));
+export const stableWallTopMiddleSideLeftNoCol = doodad(n('stable-wall-middle-side-leftNoCol'), sprites.stableWalls$tops_middleSideRight, 0, 96, 0, mixOrder(3));
+export const stableWallTopMiddleSideRightNoCol = doodad(n('stable-wall-middle-side-rightNoCol'), sprites.stableWalls$tops_middleSideLeft, 0, 96, 0, mixOrder(3));
 export const stableWallTopFixMedbay = doodad(n('stableWallTopFixMedbay'), sprites.stableWalls$tops_fixMedbay, 0, 96, 0, mixOrder(5));
 
 export const stableWallLong = doodad(n('stableWallLong'), sprites.stableWalls$palettes_wall, 0, 72, 0, stableWallLongCover, stableWallLongCollider, stableWallSeeThrough, stableWallTopChildLong);
@@ -7914,6 +7927,15 @@ export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stableWalls$p
 	mixCover(0, -72, 0, 0),
 	mixInteract(1, -38, 17, 19, 2),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough | EntityFlags.Interactive), mixOrder(1), stableWallTopChildLong);
+
+export const stableWallDoorNoCol = doodad(n('stable-wallDoorNoCol'), sprites.stableWalls$palettes_wallDoor, 0, 72, 0,
+	mixColliders(
+		collider(12, 0, 10, 0, true),
+		collider(81, 0, 10, 0, true),
+	),
+	mixCover(0, -72, 0, 0),
+	mixInteract(1, -38, 17, 19, 2),
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1), stableWallTopChildLong);
 
 export const stableWallDoorNoCover = doodad(n('stableWallDoorNoCover'), sprites.stableWalls$palettes_wallDoor, 0, 72, 0,
 	mixColliders(
@@ -8250,6 +8272,8 @@ export const stableStandSecurity1 = doodad(n('stableStandSecurity1'), sprites.st
 export const stableStandSecurity2 = doodad(n('stableStandSecurity2'), sprites.standsStable_security2, 15, 27, 0, mixColliderRect(-21, -6, 43, 68));
 export const stableStandSecurity3 = doodad(n('stableStandSecurity3'), sprites.standsStable_security3, 15, 35, 0, mixColliderRect(-21, 4, 43, 11));
 export const stableStandSchool = doodad(n('stableStandSchool'), sprites.standsStable_school, 0, 27, 0, mixColliderRect(2, -6, 116, 21));
+export const stableStandOffice1 = doodad(n('stableStandOffice1'), sprites.standsStable_office1, 15, 14, 0, mixColliderRect(-21, -6, 43, 81));
+export const stableStandOffice2 = doodad(n('stableStandOffice2'), sprites.standsStable_office2, 15, 27, 0);
 
 
 export const bandagesHeldClean = collectable(n('bandagesHeldClean'), sprites.misc7_bandages_clean, 0, mixPickable(32, 53));
