@@ -95,8 +95,8 @@ export function createStableMap(world: World): ServerMap {
 
 	deserializeMap(map, mapData);
 	map.spawns.set('stableFloor1cave', rect(27.5, 45, 2, 0.75));
-	map.spawns.set('stableFloor1left', rect(15, 27, 1, 1));
-	map.spawns.set('stableFloor1right', rect(41, 27, 1, 1));
+	map.spawns.set('stableFloor1Left', rect(15, 27, 1, 1));
+	map.spawns.set('stableFloor1Right', rect(41, 27, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
@@ -255,7 +255,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallLeftNoCover(36, 16));
 	add(entities.stableWallTopCorner2(36, 15));
 	add(entities.stableWallTopCorner3(36, 16));
-	add(entities.neonStable3(36.84375, 18));
+	add(entities.neonStable3(36.875, 18));
 	add(entities.stellar1metal(35.21875, 15.75));
 	add(entities.crate1A(36.5, 19.5414));
 	add(entities.crate1A(36.09375, 20.6664));
@@ -387,10 +387,10 @@ export function createStableMap(world: World): ServerMap {
 	// Added: 180 / 337
 	add(entities.bowlBlueTall(35.9375, 25));
 	add(entities.lemonade1Tall1(36.625, 26.459));
-	add(entities.sparkleCola1Tall(36.78125, 22.209));
+	add(entities.sparkleCola1Tall3(36.78125, 21.95));
 	add(entities.sparkleCola1Tall(36.34375, 21.917));
-	add(entities.bottle1Tall(36.53125, 22.25));
-	add(entities.bowlBlueTall1(35.28125, 21.584));
+	add(entities.bottle1Tall3(36.5625, 21.625));
+	add(entities.cookies1Tall2(35.5625, 21.584));
 	add(entities.stableWallTopCorner2(46, 27));
 	add(entities.stableWallTopCorner2(45, 26));
 	add(entities.stableWallLeftNoCover(45, 27));
@@ -576,33 +576,33 @@ const lStableEleavator = DefinedLocalization.define({
 	'en-gb': 'Stable lift'
 });
 
-const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
+const lStableFloorName = [1, 2/*, 3*/].map(n => DefinedLocalization.define({
 	default: `Floor ${n}`,
 	ru: `Этаж ${n}`,
 }));
 
-export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3: ServerMap) {
+export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap/*, stable3: ServerMap*/) {
 	createWarp({
 		name: lStableEleavator, world,
-		warps: createLeftElevator(stable1, stable2, stable3)
+		warps: createLeftElevator(stable1, stable2, /*stable3*/)
 	});
 
 
 	createWarp({
 		name: lStableEleavator, world,
-		warps: createRightElevator(stable1, stable2, stable3)
+		warps: createRightElevator(stable1, stable2, /*stable3*/)
 	});
 
 }
 
 const trigger = entities.triggerHouseDoor;
-function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
+function createLeftElevator(stable1: ServerMap, stable2: ServerMap/*, stable3: ServerMap*/): Warp {
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
 	const stable1El = linkWarp(
 		createWarpFromPoint(stable1, 15.5, 24.75, trigger),
-		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1left'));
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1Left'));
 	from.push(stable1El.from);
 	to.push(stable1El.to);
 
@@ -612,22 +612,22 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: Ser
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	const stable3El = linkWarp(
+	/*const stable3El = linkWarp(
 		createWarpFromPoint(stable3, 10.5, 6, trigger),
 		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
 	from.push(stable3El.from);
-	to.push(stable3El.to);
+	to.push(stable3El.to);*/
 
 	return { from, to };
 }
 
-function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
+function createRightElevator(stable1: ServerMap, stable2: ServerMap, /*stable3: ServerMap*/): Warp {
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
 	const stable1El = linkWarp(
 		createWarpFromPoint(stable1, 41.5, 24.75, trigger),
-		createWarpToPoint('stable', lStableFloorName[0], 'stableFloorRight'));
+		createWarpToPoint('stable', lStableFloorName[0], 'stableFloor1Right'));
 	from.push(stable1El.from);
 	to.push(stable1El.to);
 
@@ -637,11 +637,11 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: Se
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	const stable3El = linkWarp(
+	/*const stable3El = linkWarp(
 		createWarpFromPoint(stable3, 36, 5, trigger),
 		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
 	from.push(stable3El.from);
-	to.push(stable3El.to);
+	to.push(stable3El.to);*/
 
 	return { from, to };
 }

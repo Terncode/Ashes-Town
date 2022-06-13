@@ -2690,6 +2690,7 @@ export const salooninteractibleTall = registerMix(n('salooninteractibleTall'),
 	mixInteract(-9, -50, 18, 16, 3));
 
 export const sparkleCola1Tall = doodad(n('sparkleCola1Tall'), sprites.drinks_sparklecola1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 15, 2), mixOrder(1));
+export const sparkleCola1Tall3 = doodad(n('sparkleCola1Tall3'), sprites.drinks_sparklecola1, 2, 40, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const whiskey1Tall = doodad(n('whiskey1Tall'), sprites.drinks_whiskey1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 13, 2), mixOrder(1));
 export const bottle1Tall = doodad(n('bottle1Tall'), sprites.drinks_green1, 2, 50, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50, 6, 15, 2), mixOrder(1));
 export const bottle1Tall3 = doodad(n('bottle1Tall3'), sprites.drinks_green1, 2, 42, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -42, 6, 15, 2), mixOrder(2));
@@ -4048,6 +4049,11 @@ export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 1
 	base => base.interactRange = 5,
 	mixInteractAction(InteractAction.GiveCookie1),
 	mixInteract(-8, -11, 18, 14));
+export const cookies1Tall2 = doodad(n('cookies1Tall2'), sprites.food_cookies, 9, 35, 0,
+	mixFlags(EntityFlags.Interactive),
+	base => base.interactRange = 5,
+	mixInteractAction(InteractAction.GiveCookie1),
+	mixInteract(-8, -34, 18, 14));
 
 //export const muffin1 = doodad(n('muffin1'), sprites.food_muffin1, 3, 7, 0, mixPickable(29, 46));
 export const muffin1 = collectable(n('muffin1'), sprites.food_muffin1, 0, mixPickable(29, 47), mixFlags(EntityFlags.Usable));
