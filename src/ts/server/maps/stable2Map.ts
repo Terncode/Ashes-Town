@@ -239,11 +239,12 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (!isChristmas && !isNewYears) {
-		for (let i = 0; i < catWaypoints.length; i++) {
-			const copyArray = [...catWaypoints];
-			copyArray.splice(0, i).forEach(e => copyArray.push(e));
-			addEntities(createstableKitty(catWaypoints));
-		}
+		addEntities(createstableKitty(catWaypoints));
+		// for (let i = 0; i < catWaypoints.length; i++) {
+		// 	const copyArray = [...catWaypoints];
+		// 	copyArray.splice(0, i).forEach(e => copyArray.push(e));
+		// 	addEntities(createstableKitty(catWaypoints));
+		// }
 	}
 
 	if (isNewYears) {
