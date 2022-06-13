@@ -1,9 +1,9 @@
-import { saySystem } from '../server/chat';
-import { IClient, ServerMap } from '../server/serverInterfaces';
-import { goToMap, World } from '../server/world';
-import { CreateEntityMethod, Point, Rect, WarpData } from './interfaces';
+import { CreateEntityMethod, Point, Rect, WarpData, WarpPoint } from './interfaces';
 import { LocaleIndex, useLocale } from './localization';
+import { goToMap, World } from '../server/world';
+import { IClient, ServerMap } from '../server/serverInterfaces';
 import { randomPoint, removeItem } from './utils';
+import { saySystem } from '../server/chat';
 
 export interface Warp {
     from: WarpFrom[];
@@ -15,6 +15,7 @@ interface WarpBase {
     map: string;
     name: string | LocaleIndex;
     ref?: WarpFrom;
+	disabled?: string | LocaleIndex;
 }
 
 interface WarpCords extends Rect, WarpBase {}
@@ -38,15 +39,20 @@ export function createWarp(warp: WarpDefinition) {
 	const id = definedWarps.push(warp) - 1;
 
 	for (const triggerPoint of warp.warps.from) {
+
 		const triggerEntity = warp.world.addEntity(triggerPoint.trigger(triggerPoint.x, triggerPoint.y), triggerPoint.map);
 		triggerEntity.trigger = (_, client) => {
 			const warps: WarpData['warps'] = [];
 			for (let i = 0; i < warp.warps.to.length; i++) {
-				warps.push({
+				const warpPoint: WarpPoint = {
 					id: i,
 					name: useLocale(warp.warps.to[i].name, client.localization),
-					selected: warp.warps.to[i].ref === triggerPoint
-				});
+					selected: warp.warps.to[i].ref === triggerPoint,
+				};
+				if (warp.warps.to[i].disabled) {
+					warpPoint.disabled = useLocale(warp.warps.to[i].disabled!, client.localization);
+				}
+				warps.push(warpPoint);
 			}
 
 			client.interactableInterface({
@@ -85,6 +91,9 @@ export function warpInteraction(client: IClient, intractableId: number, id: stri
 	}
 	const to = warp.warps.to[parseInt(id, 10)];
 	if (!to) {
+		return saySystem(client, 'Unavailable');
+	}
+	if (to.disabled) {
 		return saySystem(client, 'Unavailable');
 	}
 

@@ -1004,6 +1004,7 @@ export interface WarpPoint {
 	id: number;
 	name: string;
 	selected: boolean;
+	disabled?: string;
 }
 
 export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {

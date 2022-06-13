@@ -3,8 +3,8 @@ import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { WarpData, WarpPoint } from '../../../common/interfaces';
-// import * as lang from '../../../client/localizationStrings/langTradeModal';
-// import { definedLocalization } from '../../../client/gameUtils';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localizationStrings/langTradeModal';
 
 @Component({
 	selector: 'warp-modal',
@@ -12,7 +12,7 @@ import { WarpData, WarpPoint } from '../../../common/interfaces';
 	templateUrl: 'warp-modal.pug',
 })
 export class WarpModal implements OnInit, OnDestroy {
-	//readonly lang = lang;
+	readonly lang = lang;
 	warpData?:WarpData;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
@@ -47,6 +47,9 @@ export class WarpModal implements OnInit, OnDestroy {
 
 		}
 		this.close.emit();
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }
 

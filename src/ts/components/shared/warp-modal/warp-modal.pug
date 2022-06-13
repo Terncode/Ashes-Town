@@ -4,9 +4,12 @@
 			| {{warpData.name}}
 	div(*ngFor="let warp of warpData.warps")
 		.warp
-			button([ngClass]="warp.selected ? 'select lit' : 'select'" (click)="action(warp)")
+
+			button(*ngIf="!warp.disabled" [ngClass]="warp.selected ? 'select lit' : 'select'" (click)="action(warp)")
+			button.select.disabled(*ngIf="!!warp.disabled" disabled="true")
 			span.ml-2.align {{warp.name}}
+			.button-message(*ngIf="!!warp.disabled") {{warp.disabled}}
 
 
-//- .modal-footer.d-flex
-//- 	button.btn.btn-outline-secondary((click)="close.emit()") {{getLang(lang.lClose)}}
+.modal-footer.d-flex
+	button.btn.btn-outline-secondary((click)="close.emit()") {{getLang(lang.lClose)}}
