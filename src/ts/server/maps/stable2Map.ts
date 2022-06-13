@@ -393,8 +393,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mug1(34.96875, 78.625)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(35.53125, 79.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall2(63.65625, 93.58333333333334)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall2(25.96875, 93.16666666666666)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall2(26.15625, 93.41666666666666)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1Tall2(25.9375, 93.09)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1Tall2(26.09375, 93.34)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall1(41.96875, 93.91666666666666)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(83.5, 89.25)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.pan1(32.21875, 79.5)).interact = createCoolDownGive(entities.pan2.type);
