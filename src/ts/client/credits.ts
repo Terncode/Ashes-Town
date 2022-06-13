@@ -368,9 +368,9 @@ export const PROGRAMMERS: Contributors[] = [
 				links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/']
 			},
 			{
-				name: 'Neon Shy',
+				name: 'Neon',
 				title: 'Contributed part of a code for screen effects',
-				links: ['https://twitter.com/neonshy02']
+				links: ['https://twitter.com/neonn02']
 			}
 		],
 	},
