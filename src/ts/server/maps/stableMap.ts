@@ -573,6 +573,7 @@ export function createStableMap(world: World): ServerMap {
 
 const lStableElevator = DefinedLocalization.define({
 	default: 'Stable elevator',
+	ru: 'Лифт Стойла',
 	'en-gb': 'Stable lift'
 });
 
