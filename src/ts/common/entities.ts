@@ -1392,9 +1392,9 @@ export const halloweenBannerJackosLow = doodad(n('halloweenBannerJackosLow'), sp
 export const cigar1 = doodad(n('cigar1'), sprites.cigar1, 0, 0, 0, mixPickable(24, 41), mixFlags(EntityFlags.Usable));
 
 export const cigar2 = registerMix(n('cigar2'),
-	mixAnimation(sprites.cigar2, 5, 0, 0),
-	mixPickable(24, 41),
-	mixLightSprite(sprites.light_pixel, 0x656565ff, 0, 0), mixFlags(EntityFlags.Usable));
+	mixAnimation(sprites.cigar2, 10, 0, 0),
+	mixPickable(22, 21),
+	mixLightSprite(sprites.light_cigar2, 0x656565ff, -2, -20), mixFlags(EntityFlags.Usable));
 
 export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0, mixPickable(25, 41));
 
