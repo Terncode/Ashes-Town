@@ -49,6 +49,8 @@ export function start(world: World, server: ServerConfig) {
 	if (DEVELOPMENT || BETA) {
 		world.maps.push(createStable3Map(world));
 		stables.push(createStable3Map(world));
+		createStableElevators(world, stables[0], stables[1], stables[2]);
+	} else {
 		createStableElevators(world, stables[0], stables[1]/*, stables[2]*/);
 	}
 	world.maps.push(...stables);
