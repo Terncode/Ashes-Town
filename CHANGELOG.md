@@ -1,3 +1,23 @@
+#### v1.22.2 06-14-2022
+- <b>It's now Summer!</b>
+- Added double press to sprint
+- Added UI to Stable elevators
+- Added being able to use keyboard with Stable elevators UI
+- Added smoke animation to lit cigarette
+- Added more russian localization
+- Updated Stable entrance floor
+- Updated inventory UI
+- Updated Team section
+- Improved inventory item UI tooltip
+- Improved inventory support for mobile
+- Improved mobile controls UI
+- Fixed pizza box variants missing from house items
+- Fixed unable to remove some objects from house
+- Fixed some issues with sprinting
+- Fixed issues with some accessory patterns
+- Fixed issues with some mane patterns
+- Fixed map errors
+
 #### v1.22.1 04-02-2022
 - Added pickable books to Stable
 - Added new house items: <br>— Light, dark and rustic wooden doors <br>— Pineapple pizza box
@@ -19,16 +39,6 @@
 - Fixed bowls that were supposed to be grey being blue
 - Fixed being able to clip through some houses
 - Fixed map errors
-
-#### v1.4.22 04-01-2022
-- Added tank ponies
-- Added RTX support
-- Added elastic camera
-- Added 6 more languages
-- Added free caps button to Main page
-- Added spawn sound
-- Added tank vibrations
-- Removed Shadow pony 
 
 #### v1.22.0 03-05-2022
 - Spring time!
