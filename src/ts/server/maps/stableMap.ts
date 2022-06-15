@@ -90,11 +90,11 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 6, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(27.5, 29, 3, 2);
+	map.spawnArea = rect(27, 29, 3, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor1cave', rect(27.5, 45, 2, 0.75));
+	map.spawns.set('stableFloor1Cave', rect(27.5, 45, 2, 0.75));
 	map.spawns.set('stableFloor1Left', rect(15, 27, 1, 1));
 	map.spawns.set('stableFloor1Right', rect(41, 27, 1, 1));
 
@@ -107,7 +107,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.terminalDoorOff(27.3125, 35));
 
 	add(entities.vaultdoorInside (24.4375, 59));
-	add(entities.trigger4x1(26.5, 46.5)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
+	add(entities.trigger4x1(26.5, 46.5)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntranceCave');
 
 	//elevators
 	add(entities.elevatorFloor(15.5, 23.75));

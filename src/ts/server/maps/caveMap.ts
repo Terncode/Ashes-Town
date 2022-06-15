@@ -103,7 +103,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableEntrance', rect(9, 8, 4, 2));
+	map.spawns.set('stableEntranceCave', rect(9.5, 8, 3, 1.5));
 	map.spawns.set('toys', rect(17, 14, 0.5, 0.5));
 
 	// for (let y = 0; y < map.height; y++) {
@@ -1453,8 +1453,8 @@ export function createCaveMap(world: World): ServerMap {
 
 
 	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));
-	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
-	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable');
+	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
+	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
 	add(entities.collider3x1nofly(8.5, 5.75));
 	add(entities.collider3x1nofly(11.28125, 5.875));
 	add(entities.collider3x3nofly(9.3125, 3));
