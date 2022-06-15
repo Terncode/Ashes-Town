@@ -39,7 +39,7 @@ export class TouchController implements InputController {
 	private positionTransform?: string;
 	private element?: HTMLElement;
 	private longTouchTimeout?: NodeJS.Timeout;
-	constructor(private manager: InputManager) {
+	constructor(private manager: InputManager, private advancedHud: () => boolean) {
 	}
 	initialize(element: HTMLElement) {
 		if (!this.initialized) {
@@ -115,16 +115,26 @@ export class TouchController implements InputController {
 			const dist = lengthOfXY(x, y);
 			const backgroundColor = 'rgba(0, 0, 0, 0.33)';
 			const border = '3px solid white';
-			if (dist > MOVING.sprint) {
-				this.originSprint.style.backgroundColor = backgroundColor;
-				this.originSprint.style.border = border;
-			} else if (dist > MOVING.trot) {
-				this.originTrot.style.backgroundColor = backgroundColor;
-				this.originTrot.style.border = border;
-			} else if (dist > 0) {
+			if (this.advancedHud()) {
+				if (dist > MOVING.sprint) {
+					this.originSprint.style.backgroundColor = backgroundColor;
+					this.originSprint.style.border = border;
+				} else if (dist > MOVING.trot) {
+					this.originTrot.style.backgroundColor = backgroundColor;
+					this.originTrot.style.border = border;
+				} else if (dist > 0) {
+					this.originWalk.style.backgroundColor = backgroundColor;
+					this.originWalk.style.border = border;
+				}
+				this.originSprint.hidden = false;
+				this.originTrot.hidden = false;
+			} else {
+				this.originSprint.hidden = true;
+				this.originTrot.hidden = true;
 				this.originWalk.style.backgroundColor = backgroundColor;
 				this.originWalk.style.border = border;
 			}
+
 		}
 	}
 

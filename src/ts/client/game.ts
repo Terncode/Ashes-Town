@@ -268,7 +268,7 @@ export class PonyTownGame implements Game {
 	private drawOptions: DrawOptions = {
 		...defaultDrawOptions,
 	};
-	input = new InputManager();
+	input = new InputManager(() => !this.settings.browser.disableAdvancedMobileHud);
 	drunkInput = new DrunkInput(this.input);
 	socket?: ClientSocketService;
 	canvas?: HTMLCanvasElement;

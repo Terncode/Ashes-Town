@@ -80,6 +80,11 @@
 						[(checked)]="browser.hideHud"
 						[help]="getLang(lang.lHideHudHelp)")
 						| {{getLang(lang.lHideHud)}}
+				.form-group(*ngIf="isUsingTouch") 
+					custom-checkbox(
+						[(checked)]="browser.disableAdvancedMobileHud"
+						[help]="getLang(lang.lTouchHudHelp)")
+						| {{getLang(lang.lTouchHud)}}			 
 
 		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")
 			div(*tabContent)

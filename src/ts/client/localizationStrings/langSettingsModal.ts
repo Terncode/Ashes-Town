@@ -141,6 +141,17 @@ export const lHideHudHelp = definedLocalization.define({
 	ru: 'Скрыть количество собранных крышек в верхнем правом углу',
 });
 
+export const lTouchHud = definedLocalization.define({
+	default: 'Disable advanced touch HUD',
+	// ru: '',
+});
+
+export const lTouchHudHelp = definedLocalization.define({
+	default: 'Enables/Disables advacned touch joystick HUD',
+	// ru: '',
+});
+
+
 //Tab 3 - Chat
 
 export const lChat = definedLocalization.define({

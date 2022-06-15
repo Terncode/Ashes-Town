@@ -23,7 +23,7 @@ export class InputManager {
 	private controllers: InputController[] = [];
 	private disabledWalkings: WalkDisable[] = [];
 
-	constructor() {
+	constructor(private advancedHud: () => boolean) {
 		this.state = array(KEYS, 0);
 		this.prevState = array(KEYS, 0);
 		this.actions = times(KEYS, () => []);
@@ -71,7 +71,7 @@ export class InputManager {
 		this.controllers = [
 			new KeyboardController(this),
 			new MouseController(this),
-			new TouchController(this),
+			new TouchController(this, this.advancedHud),
 			new GamePadController(this),
 		];
 

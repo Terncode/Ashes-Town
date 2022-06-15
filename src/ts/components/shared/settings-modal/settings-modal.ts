@@ -237,4 +237,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
+	get isUsingTouch() {
+		return isUsingTouch;
+	}
 }

@@ -888,6 +888,7 @@ export interface BrowserSettings {
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
 	disableDoublePressSprint?: boolean;
+	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
 	timestamp?: '24' | '12';
 }
