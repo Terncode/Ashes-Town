@@ -135,7 +135,7 @@ export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Yakira Kimyra' },
 	{ name: 'Shyclone' },
-	{ name: 'Starfire', links: [`https://twitter.com/Vavalonian_Jeep`] },
+	{ name: 'Starfire' },
 	{ name: 'Mellia' },
 ];
 
