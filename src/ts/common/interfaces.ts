@@ -887,6 +887,7 @@ export interface BrowserSettings {
 	brightNight?: boolean;
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
+	disableDoublePressSprint?: boolean;
 	disableHouseToolsShortcuts?: boolean;
 	timestamp?: '24' | '12';
 }

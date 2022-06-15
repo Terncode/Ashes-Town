@@ -174,6 +174,12 @@
 						| {{getLang(lang.lDisableHouseToolsShortcuts)}}
 				.form-group
 					custom-checkbox(
+						[(checked)]="browser.disableDoublePressSprint"
+						[help]="getLang(lang.lDisableDoubleTapToSprintHelp)")
+						| {{getLang(lang.lDisableDoubleTapToSprint)}}
+
+				.form-group
+					custom-checkbox(
 						[(checked)]="account.disableInvItemRendering"
 						[help]="getLang(lang.lDisableInvItemRenderingHelp)")
 						| {{getLang(lang.lDisableInvItemRendering)}}

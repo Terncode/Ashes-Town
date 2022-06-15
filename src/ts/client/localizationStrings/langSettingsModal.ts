@@ -320,3 +320,12 @@ export const lDisableInvItemRenderingHelp = definedLocalization.define({
 	ru: 'Включает/выключает отображение выброшенных на землю предметов инвентаря',
 });
 
+export const lDisableDoubleTapToSprint = definedLocalization.define({
+	default: 'Disable qucik sprint',
+	// ru: '',
+});
+
+export const lDisableDoubleTapToSprintHelp = definedLocalization.define({
+	default: 'Enables/Disables double press to sprint',
+	// ru: '',
+});
