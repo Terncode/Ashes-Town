@@ -386,7 +386,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mug1(33.96875, 78.625)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(34.34375, 78.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall2(26.53125, 40.70833333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall1(21.96875, 75.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1(22.0625, 74.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(33.90625, 79.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(34.34375, 79)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(35.15625, 79)).interact = createCoolDownGive(entities.mug1.type);
@@ -405,7 +405,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableLibraryBookOpen1(73.03125, 30.75)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldRed.type);
 	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
 	add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile2Tall(20.78125, 63.83333333333333)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile2Tall(20.78125, 63.75)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
 	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldGreen.type);
 	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact= (_, { pony }) => holdUnholdItem(pony, entities.bookHeldBlue.type);
@@ -563,7 +563,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.ducttapeTall1(24.375, 31.5));
 	add(entities.wrench(25.313, 31.5));
 	add(entities.screwdriverFlippedTall(24.563, 32.125));
-	add(entities.tablefan2tall(24.969, 31.5));
+	add(entities.tablefan2tall(24.969, 31.459));
 	add(entities.powergenerator1(25.844, 31.167));
 
 	add(entities.stableWallLongNoCover(34, 30));
