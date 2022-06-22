@@ -3196,7 +3196,7 @@ const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 const stableKittyRun = [8, 9, 10, 11];
 
 export const stableKitty = registerMix(n('stableKitty'),
-	mixAnimation(sprites.stablekitty, 14, 8, 15, {
+	mixAnimation(sprites.stableKitty, 14, 8, 15, {
 		animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
 	}),
 	mixFlags(EntityFlags.Movable));
@@ -3214,13 +3214,13 @@ const stableKittyXmasIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat
 const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 
 export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
-	mixAnimation(sprites.stablekittyxmas, 14, 11, 18, {
+	mixAnimation(sprites.stableKittyXmas, 14, 11, 18, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
 
 export const stableKittyHalloween = registerMix(n('stableKittyHalloween'),
-	mixAnimation(sprites.stablekittyhalloween, 14, 9, 17, {
+	mixAnimation(sprites.stableKittyHalloween, 14, 9, 17, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
@@ -7596,10 +7596,10 @@ export const stableGymWeight1 = doodad(n('stableGymWeight1'), sprites.stableGym_
 export const stableGymWeight2Table = doodad(n('stableGymWeight2Table'), sprites.stableGym_weight2table, 11, 8, 0, mixColliderRect(-19, -1, 38, 46));
 export const stableGymWeight2Weight = doodad(n('stableGymWeight2Weight'), sprites.stableGym_weight2weight, 30, 30, 0, mixColliderRect(-38, -8, 82, 16));
 
-export const stablePoolLadder = doodad(n('stablePoolLadder'), sprites.stableGym_ladder, 0, 5, 0, mixOrder(1));
-export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stableGym_watertile, 0, -6, 0);
-export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stableGym_watertileBorder, 1, -6, 0);
-export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stableGym_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
+export const stablePoolLadder = doodad(n('stablePoolLadder'), sprites.stablePool_ladder, 0, 5, 0, mixOrder(1));
+export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -6, 0);
+export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stablePool_watertileBorder, 1, -6, 0);
+export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower_generator2, 0, 78, 0, mixColliderRect(-12, -34, 108, 48));
@@ -7932,7 +7932,7 @@ const stableDoorClosed = [0];
 
 export const stableDoor = registerMix(n('stableDoor'),
 	//mixCover(-48, -72, 96, 72),
-	mixAnimation(sprites.stable_door, 26, 21, 55, {
+	mixAnimation(sprites.stableDoor, 26, 21, 55, {
 		repeat: false,
 		animations: [ stableDoorClosing, stableDoorOpening, stableDoorClosed ]
 	}),
@@ -7950,7 +7950,7 @@ const stableDoorAlarmOn = [2, 3, 4, 3, 2, 1];
 
 export const stableDoorAlarm = registerMix(n('stableDoorAlarm'),
 	mixOrder(2),
-	mixAnimation(sprites.stable_door_alarm, 8, -35, 69, {
+	mixAnimation(sprites.stableDoorAlarm, 8, -35, 69, {
 		repeat: true,
 		animations: [ stableDoorAlarmBlank, stableDoorAlarmOn ]
 	}),
