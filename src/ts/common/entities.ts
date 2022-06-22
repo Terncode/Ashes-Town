@@ -7622,11 +7622,14 @@ const stablePipesCollider = mixColliderRect(-11, -1, 24, 10);
 export const stablePipes1 = doodad(n('stablePipes1'), sprites.stablePipes_pipes1, 8, 54, 0, stablePipesCollider, mixOrder(1));
 export const stablePipes2 = doodad(n('stablePipes2'), sprites.stablePipes_pipes2, 17, 69, 0, mixColliderRect(-21, -1, 42, 10), mixOrder(1));
 export const stablePipes3 = doodad(n('stablePipes3'), sprites.stablePipes_pipes3, 5, 73, 0, stablePipesCollider, mixOrder(1));
-export const stablePipes4 = doodad(n('stablePipes4'), sprites.stablePipes_pipes4, 4, 72, 0, mixOrder(1), mixOrder(1));
-export const stablePipes5 = doodad(n('stablePipes5'), sprites.stablePipes_pipes5, 4, 62, 0, mixOrder(1), mixOrder(1));
+export const stablePipes4 = doodad(n('stablePipes4'), sprites.stablePipes_pipes4, 4, 72, 0, mixOrder(1));
+export const stablePipes5 = doodad(n('stablePipes5'), sprites.stablePipes_pipes5, 4, 62, 0, mixOrder(1));
 export const stablePipesHorizontal1 = doodad(n('stablePipesHorizontal1'), sprites.stablePipes_pipesHorizontal1, -2, 66, 0, mixOrder(1));
 export const stablePipesHorizontal2 = doodad(n('stablePipesHorizontal2'), sprites.stablePipes_pipesHorizontal2, 0, 66, 0, mixOrder(1));
 export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprites.stablePipes_pipesHorizontal3, 91, 66, 0, mixOrder(1));
+
+export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1, 12, -6, 0);
+export const stableDrain2 = doodad(n('stableDrain2'), sprites.stablePipes_drain2, 6, -6, 0);
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower_generator2, 0, 78, 0, mixColliderRect(-12, -34, 108, 48));
