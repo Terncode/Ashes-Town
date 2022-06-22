@@ -457,6 +457,11 @@ export function createStable3Map(world: World): ServerMap {
 		add(entities.stableElevatorOpen(35, 5))
 		add(entities.stableElevatorOpen(60, 5));
 		add(entities.testmap3(14, 3));
+
+		add(entities.stableWallArcDecontamination(18, 11));
+		add(entities.stableDoorAlarmDecontamination(18, 11));
+		add(entities.trigger15x1(18, 10.417));
+		//add(entities.testmap3(18, 11));
 	}
 
 	if (DEVELOPMENT) {
