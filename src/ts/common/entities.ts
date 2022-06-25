@@ -7785,6 +7785,7 @@ export const stableWallLongSecurity = doodad(n('stableWallLongSecurity'), sprite
 export const stableWallLongSecurityNoCover = doodad(n('stableWallLongSecurityNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 1, stableWallLongCollider, stableWallTopChildLong);
 
 export const stableWallNoBorders = doodad(n('stableWallNoBorders'), sprites.stableWalls$palettes_wallSingleNoBorders, 0, 72, 0, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
+export const stableWallNoBordersNoCover = doodad(n('stableWallNoBordersNoCover'), sprites.stableWalls$palettes_wallSingleNoBorders, 0, 72, 0, stableWallCollider, stableWallTopChild);
 
 export const stableWall = doodad(n('stableWall'), sprites.stableWalls$palettes_wallSingle, 0, 72, 0, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
 export const stableWallMedical = doodad(n('stableWallMedical'), sprites.stableWalls$palettes_wallSingle, 0, 72, 2, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
