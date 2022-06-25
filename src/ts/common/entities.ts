@@ -7603,6 +7603,8 @@ export const stableGymWeight2Weight = doodad(n('stableGymWeight2Weight'), sprite
 
 export const stablePoolLadder = doodad(n('stablePoolLadder'), sprites.stablePool_ladder, 0, 5, 0, mixOrder(1));
 export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -12, 0);
+export const stablePoolWatertileLeft = doodad(n('stablePoolWatertileLeft'), sprites.stablePool_watertileLeft, 0, -12, 0);
+export const stablePoolWatertileRight = doodad(n('stablePoolWatertileRight'), sprites.stablePool_watertileRight, 0, -12, 0);
 export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stablePool_watertileBorder, 1, -6, 0);
 export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
