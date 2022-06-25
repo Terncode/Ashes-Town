@@ -263,7 +263,7 @@ export function createStable3Map(world: World): ServerMap {
 			add(entities.stableWallTopSide(22 + gardenX, 61 + gardenY));
 			add(entities.stableWallTopSideShort(22 + gardenX, 62 + gardenY));
 			add(entities.stableWallTopSideBehind(22 + gardenX, 63 + gardenY));
-			add(entities.stableWallDiagCorner(3 + gardenX, 59 + gardenY));
+			//add(entities.stableWallDiagCorner(3 + gardenX, 59 + gardenY));
 			add(entities.locker2metal(18.90625 + gardenX, 59.458 + gardenY));
 			add(entities.locker2metal(19.563 + gardenX, 59.458 + gardenY));
 			add(entities.locker1metal(20.219 + gardenX, 59.458 + gardenY));
@@ -463,6 +463,46 @@ export function createStable3Map(world: World): ServerMap {
 		add(entities.trigger15x1(18, 10.417));
 		//add(entities.testmap3(18, 11));
 	}
+
+	add(entities.stableDrain1(10, 16));
+	add(entities.stablePoolWatertile(10, 16));
+	add(entities.stableWallHalf(4, 17));
+	add(entities.stableWallHalfSideMiddleLeft(7, 18));
+	add(entities.stableWallHalfSideCornerRight(7, 17));
+	add(entities.stableWallHalfSideCornerRight(8.000, 15.000));
+	add(entities.stableWallHalfSideMiddle(8.000, 16.000));
+	add(entities.stableWallHalfSecurity(8.250, 15.000));
+
+	add(entities.stableWallNoCover(16, 15));
+	add(entities.stableWallNoCover(18, 15));
+	add(entities.stableWallNoCover(20, 15));
+	add(entities.stableWallNoCover(22, 15));
+	add(entities.stableWallNoCover(24, 15));
+	add(entities.stableWallNoCover(26, 15));
+	add(entities.stableWallNoCover(28, 15));
+
+	add(entities.stablePipes1(16, 15));
+	add(entities.stablePipes2(18, 15));
+	add(entities.stablePipes3(20, 15));
+	add(entities.stablePipes4(22, 15));
+	add(entities.stablePipes5(24, 15));
+
+	add(entities.stableWallHalfLeftCorner1(8.000, 20.000));
+	add(entities.stableWallHalfRightCorner1(10.000, 20.000));
+	add(entities.stableWallHalfSideMiddleLeft(8.750, 21.000));
+	add(entities.stableWallHalfSideMiddle(10.000, 21.000));
+
+	add(entities.stablePoolWatertile(20.000, 19.000));
+	add(entities.stablePoolWatertileLeft(21.000, 19.000));
+	add(entities.stablePoolWatertileRight(19.000, 19.000));
+
+	add(entities.stableWallDiag1(14.000, 21.000));
+	add(entities.stableWallDiag2(18.000, 21.000));
+	add(entities.stableWall(13.000, 21.000));
+	add(entities.stableWall(21.000, 21.000));
+	add(entities.stableWallTall(17.000, 21.000));
+
+	add(entities.superlight(6, 12));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
