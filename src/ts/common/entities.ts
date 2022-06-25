@@ -7602,9 +7602,9 @@ export const stableGymWeight2Table = doodad(n('stableGymWeight2Table'), sprites.
 export const stableGymWeight2Weight = doodad(n('stableGymWeight2Weight'), sprites.stableGym_weight2weight, 30, 30, 0, mixColliderRect(-38, -8, 82, 16));
 
 export const stablePoolLadder = doodad(n('stablePoolLadder'), sprites.stablePool_ladder, 0, 5, 0, mixOrder(1));
-export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -12, 0);
-export const stablePoolWatertileLeft = doodad(n('stablePoolWatertileLeft'), sprites.stablePool_watertileLeft, 0, -12, 0);
-export const stablePoolWatertileRight = doodad(n('stablePoolWatertileRight'), sprites.stablePool_watertileRight, 0, -12, 0);
+export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -19, 0, mixOrder(-1));
+export const stablePoolWatertileLeft = doodad(n('stablePoolWatertileLeft'), sprites.stablePool_watertileLeft, 0, -12, 0, mixOrder(-1));
+export const stablePoolWatertileRight = doodad(n('stablePoolWatertileRight'), sprites.stablePool_watertileRight, 0, -12, 0, mixOrder(-1));
 export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stablePool_watertileBorder, 1, -6, 0);
 export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
@@ -7783,6 +7783,8 @@ export const stableWallLongMedical = doodad(n('stableWallLongMedical'), sprites.
 export const stableWallLongMedicalNoCover = doodad(n('stableWallLongMedicalNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 2, stableWallLongCollider, stableWallTopChildLong);
 export const stableWallLongSecurity = doodad(n('stableWallLongSecurity'), sprites.stableWalls$palettes_wall, 0, 72, 1, stableWallLongCover, stableWallLongCollider, stableWallSeeThrough, stableWallTopChildLong);
 export const stableWallLongSecurityNoCover = doodad(n('stableWallLongSecurityNoCover'), sprites.stableWalls$palettes_wall, 0, 72, 1, stableWallLongCollider, stableWallTopChildLong);
+
+export const stableWallNoBorders = doodad(n('stableWallNoBorders'), sprites.stableWalls$palettes_wallSingleNoBorders, 0, 72, 0, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
 
 export const stableWall = doodad(n('stableWall'), sprites.stableWalls$palettes_wallSingle, 0, 72, 0, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
 export const stableWallMedical = doodad(n('stableWallMedical'), sprites.stableWalls$palettes_wallSingle, 0, 72, 2, stableWallCover, stableWallCollider, stableWallSeeThrough, stableWallTopChild);
