@@ -7602,7 +7602,7 @@ export const stableGymWeight2Table = doodad(n('stableGymWeight2Table'), sprites.
 export const stableGymWeight2Weight = doodad(n('stableGymWeight2Weight'), sprites.stableGym_weight2weight, 30, 30, 0, mixColliderRect(-38, -8, 82, 16));
 
 export const stablePoolLadder = doodad(n('stablePoolLadder'), sprites.stablePool_ladder, 0, 5, 0, mixOrder(1));
-export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -6, 0);
+export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -12, 0);
 export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stablePool_watertileBorder, 1, -6, 0);
 export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
@@ -7614,21 +7614,23 @@ export const stablePoolHooks = doodad(n('stablePoolHooks'), sprites.stablePool_h
 export const stablePoolNotes1 = doodad(n('stablePoolNotes1'), sprites.stablePool_notes1, -6, 48, 0, mixOrder(1));
 export const stablePoolNotes2 = doodad(n('stablePoolNotes2'), sprites.stablePool_notes2, -1, 43, 0, mixOrder(1));
 export const stablePoolSignWetFloor = doodad(n('stablePoolSignWetFloor'), sprites.stablePool_signWetFloor, 10, 14, 0, mixColliderRect(-16, 1, 32, 11));
-export const stablePoolTowel1 = doodad(n('stablePoolTowel1'), sprites.stablePool_towel1, 9, 4, 0, mixOrder(1));
-export const stablePoolTowel2 = doodad(n('stablePoolTowel2'), sprites.stablePool_towel2, 14, -6, 0, mixOrder(1));
-export const stablePoolTowel3 = doodad(n('stablePoolTowel3'), sprites.stablePool_towel3, 8, 3, 0, mixOrder(1));
+export const stablePoolTowel1 = doodad(n('stablePoolTowel1'), sprites.stablePool_towel1, 9, 4, 0, mixOrder(2));
+export const stablePoolTowel1Tall = doodad(n('stablePoolTowel1Tall'), sprites.stablePool_towel1, 9, 12, 0, mixOrder(2));
+export const stablePoolTowel2 = doodad(n('stablePoolTowel2'), sprites.stablePool_towel2, 14, -6, 0, mixOrder(2));
+export const stablePoolTowel2Tall = doodad(n('stablePoolTowel2Tall'), sprites.stablePool_towel2, 14, 8, 0, mixOrder(2));
+export const stablePoolTowel3 = doodad(n('stablePoolTowel3'), sprites.stablePool_towel3, 8, 2, 0, mixOrder(2));
 
 const stablePipesCollider = mixColliderRect(-11, -1, 24, 10);
-export const stablePipes1 = doodad(n('stablePipes1'), sprites.stablePipes_pipes1, 8, 54, 0, stablePipesCollider, mixOrder(1));
-export const stablePipes2 = doodad(n('stablePipes2'), sprites.stablePipes_pipes2, 17, 69, 0, mixColliderRect(-21, -1, 42, 10), mixOrder(1));
-export const stablePipes3 = doodad(n('stablePipes3'), sprites.stablePipes_pipes3, 5, 73, 0, stablePipesCollider, mixOrder(1));
-export const stablePipes4 = doodad(n('stablePipes4'), sprites.stablePipes_pipes4, 4, 72, 0, mixOrder(1));
-export const stablePipes5 = doodad(n('stablePipes5'), sprites.stablePipes_pipes5, 4, 62, 0, mixOrder(1));
-export const stablePipesHorizontal1 = doodad(n('stablePipesHorizontal1'), sprites.stablePipes_pipesHorizontal1, -2, 66, 0, mixOrder(1));
-export const stablePipesHorizontal2 = doodad(n('stablePipesHorizontal2'), sprites.stablePipes_pipesHorizontal2, 0, 66, 0, mixOrder(1));
-export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprites.stablePipes_pipesHorizontal3, 91, 66, 0, mixOrder(1));
+export const stablePipes1 = doodad(n('stablePipes1'), sprites.stablePipes_pipes1, -7, 54, 0, stablePipesCollider, mixOrder(5));
+export const stablePipes2 = doodad(n('stablePipes2'), sprites.stablePipes_pipes2, 2, 71, 0, mixColliderRect(-21, -1, 42, 10), mixOrder(5));
+export const stablePipes3 = doodad(n('stablePipes3'), sprites.stablePipes_pipes3, -5, 71, 0, stablePipesCollider, mixOrder(5));
+export const stablePipes4 = doodad(n('stablePipes4'), sprites.stablePipes_pipes4, -10, 71, 0, mixOrder(5));
+export const stablePipes5 = doodad(n('stablePipes5'), sprites.stablePipes_pipes5, -3, 62, 0, mixOrder(5));
+export const stablePipesHorizontal1 = doodad(n('stablePipesHorizontal1'), sprites.stablePipes_pipesHorizontal1, -2, 66, 0, mixOrder(5));
+export const stablePipesHorizontal2 = doodad(n('stablePipesHorizontal2'), sprites.stablePipes_pipesHorizontal2, 0, 66, 0, mixOrder(5));
+export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprites.stablePipes_pipesHorizontal3, 91, 66, 0, mixOrder(5));
 
-export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1, 12, -6, 0);
+export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1, 12, -7, 0);
 export const stableDrain2 = doodad(n('stableDrain2'), sprites.stablePipes_drain2, 6, -6, 0);
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
@@ -7720,6 +7722,8 @@ export const stableWallHalfMedLeft1 = doodad(n('stableWallHalfMedLeft1'), sprite
 export const stableWallHalfMedRight1 = doodad(n('stableWallHalfMedRight1'), sprites.stableWalls$half_wallHalfRight1, 0, 72, 2, stableWallCollider, stableWallTopHalfRight1);
 export const stableWallHalfSecurityLeft1 = doodad(n('stableWallHalfSecurityLeft1'), sprites.stableWalls$half_wallHalfLeft1, 0, 72, 1, stableWallCollider, stableWallTopHalfLeft1);
 export const stableWallHalfSecurityRight1 = doodad(n('stableWallHalfSecurityRight1'), sprites.stableWalls$half_wallHalfRight1, 0, 72, 1, stableWallCollider, stableWallTopHalfRight1);
+export const stableWallHalfLeftCorner1 = doodad(n('stableWallHalfLeftCorner1'), sprites.stableWalls$half_wallHalfLeftCorner1, 0, 72, 0, stableWallCollider, stableWallTopHalfLeft1);
+export const stableWallHalfRightCorner1 = doodad(n('stableWallHalfRightCorner1'), sprites.stableWalls$half_wallHalfRightCorner1, 0, 72, 0, stableWallCollider, stableWallTopHalfRight1);
 
 export const stableWallHalfLeft2 = doodad(n('stableWallHalfLeft2'), sprites.stableWalls$half_wallHalfLeft2, 0, 72, 0, stableWallCollider, stableWallTopHalfLeft2);
 export const stableWallHalfRight2 = doodad(n('stableWallHalfRight2'), sprites.stableWalls$half_wallHalfRight2, 0, 72, 0, stableWallCollider, stableWallTopHalfRight2);
@@ -7733,6 +7737,9 @@ export const stableWallHalfSideShort = doodad(n('stableWallHalfSideShort'), spri
 export const stableWallHalfSideToTop = doodad(n('stableWallHalfSideToTop'), sprites.stableWalls$half_wallHalfSideToTop, 0, 120, 0, mixOrder(1), mixColliderRect(-8, -120, wallsideWidth, 72, true));
 export const stableWallHalfSideMiddle = doodad(n('stableWallHalfSideMiddle'), sprites.stableWalls$half_wallHalfMiddle, 0, 24, 0, mixColliderRounded(-8, -24, wallsideWidth, 24, 0, true), mixOrder(1));
 export const stableWallHalfSideMiddleLeft = doodad(n('stableWallHalfSideMiddleLeft'), sprites.stableWalls$half_wallHalfMiddleLeft, 0, 24, 0, mixColliderRounded(-8, -24, wallsideWidth, 24, 0, true), mixOrder(1));
+
+export const stableWallHalfSideCornerLeft = doodad(n('stableWallHalfSideCornerLeft'), sprites.stableWalls$half_wallHalfCornerLeft, 0, 18, 0, mixOrder(1));
+export const stableWallHalfSideCornerRight = doodad(n('stableWallHalfSideCornerRight'), sprites.stableWalls$half_wallHalfCornerRight, 0, 18, 0, mixOrder(1));
 
 export const stableWallTopMiddleCenterTop = doodad(n('stable-wall-middle-center-top'), sprites.stableWalls$tops_middleCenterTop, 16, 78, 0, mixOrder(2));
 export const stableWallMiddle = doodad(n('stable-wall-middle-center-bottom'), sprites.stableWalls$palettes_wallMiddleCenterBottom, 0, 72, 0, mixColliderRounded(-4, -72, 16, 72, 0, true), mixOrder(2), stableWallMiddleСollider);
@@ -7995,8 +8002,7 @@ export const stableDoorAlarmDecontamination = registerMix(n('stableDoorAlarmDeco
 	mixAnimation(sprites.stableDoorAlarmDecontamination, 8, 16, 73, {
 		repeat: false,
 		animations: [ stableDoorAlarmBlank, stableDoorAlarmOnDecontamination ]
-	}),
-	mixFlags(EntityFlags.SeeThrough));
+	}));
 
 export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stableWalls_wallElevator, 0, 72, 0,
 	mixColliders(
