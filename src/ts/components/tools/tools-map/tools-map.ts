@@ -17,7 +17,7 @@ import { createCamera } from '../../../common/camera';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { isCritter } from '../../../common/entityUtils';
 import {
-	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, bunny
+	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, bunny, sewersVoidDev, stableDoor
 } from '../../../common/entities';
 import { drawMap } from '../../../client/draw';
 import { includes, observableToPromise, hasFlag } from '../../../common/utils';
@@ -52,8 +52,7 @@ export class ToolsMap implements OnInit {
 	grid = false;
 	private map?: WorldMap;
 	private info?: ToolsMapOtherInfo;
-	constructor(private http: HttpClient, private storage: StorageService) {
-	}
+	constructor(private http: HttpClient, private storage: StorageService) { }
 	get scale() {
 		return this.storage.getInt('tools-map-scale') || 1;
 	}
@@ -142,8 +141,9 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 		};
 
 		const ignoreTypes = [
-			cloud, pony, apple, apple2, appleGreen, appleGreen2, orange, orange2, candy, gift1, gift2, bunny
+			cloud, pony, apple, apple2, appleGreen, appleGreen2, orange, orange2, candy, gift1, gift2, bunny, sewersVoidDev
 		].map(e => e.type);
+
 
 		const shouldDraw = (e: Entity) => {
 			return !hasFlag(e.flags, EntityFlags.Debug) && !isCritter(e) && !includes(ignoreTypes, e.type);
@@ -153,6 +153,22 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			.map(({ type, id, x, y }) => createAnEntity(type, id, x, y, {}, mockPaletteManager, { season: info.season, holiday: 0 }))
 			.filter(shouldDraw);
 
+		const children = map.entitiesDrawable.filter(e => e.children);
+		children.forEach(parent => parent.children!.forEach(child => map.entitiesDrawable.push(child)))
+		
+		// Time offset for entities
+		// shiftTime.set(DESIRED_ENTITY.type, TIME_SHIFT);
+		const shiftTime = new Map<number, number>();
+		shiftTime.set(stableDoor.type, 1); // We want closed doors
+
+		for (const entity of map.entitiesDrawable) {
+			if (entity.update) {
+				const time = shiftTime.get(entity.type);
+				if (time) {
+					entity.update(time, drawOptions.gameTime);
+				}
+			}
+		}
 		updateMap(map, 0);
 		drawMap(batch, map, camera, {} as any, drawOptions, tileSets, []);
 	});
