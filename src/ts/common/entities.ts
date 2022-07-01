@@ -4790,6 +4790,10 @@ export const collider4x3nofly = registerMix(n('collider-4x3nofly'), mixColliderR
 export const collider4x4nofly = registerMix(n('collider-4x4nofly'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, true, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider4x4 = registerMix(n('collider-4x4'), mixColliderRect(0, 0, 4 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
 
+export const collider4x125 = registerMix(n('collider-4x125'), mixColliderRect(0, 0, 4 * tileWidth, 30, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
+export const collider4x09 = registerMix(n('collider-4x09'), mixColliderRect(0, 0, 4 * tileWidth, 9, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
+export const collider2x105 = registerMix(n('collider-2x105'), mixColliderRect(0, 0, 2 * tileWidth, 36, false, true), mixBounds(0, 0, 4 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
+
 export const collider125x1nofly = registerMix(n('collider-125x1nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 1 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider125x2nofly = registerMix(n('collider-125x2nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 2 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 2 * tileHeight), mixFlags(EntityFlags.StaticY));
 export const collider125x3nofly = registerMix(n('collider-125x3nofly'), mixColliderRect(0, 0, 1.25 * tileWidth, 3 * tileHeight, true, true), mixBounds(0, 0, 1.5 * tileWidth, 3 * tileHeight), mixFlags(EntityFlags.StaticY));
@@ -8239,6 +8243,11 @@ export const stableRailingFrontEntranceLeft = doodad(n('stableRailingFrontEntran
 export const stableRailingFrontEntranceRight = doodad(n('stableRailingFrontEntranceRight'), sprites.railings_stableFrontEntranceRight, 0, 27, 0);
 export const stableRailingFrontEntranceLeft2 = doodad(n('stableRailingFrontEntranceLeft2'), sprites.railings_stableFrontLeft4, 2, 23, 0, mixColliderRect(-9, 5, 17, 14));
 export const stableRailingFrontEntranceRight2 = doodad(n('stableRailingFrontEntranceRight2'), sprites.railings_stableFrontRight4, 4, 23, 0, mixColliderRect(-9, 5, 17, 14));
+
+export const stableRailingFrontMechanicusLeft = doodad(n('stableRailingFrontMechanicusLeft'), sprites.railings_stableFrontMechanicusLeft, 0, 26, 0, mixColliderRect(-7, -5, 45 + 5, 30));
+export const stableRailingFrontMechanicusLeft2 = doodad(n('stableRailingFrontMechanicusLeft2'), sprites.railings_stableFrontMechanicusLeft2, 0, 26, 0, mixColliderRect(-7 + 3, -5, 45, 30));
+export const stableRailingFrontMechanicusRight = doodad(n('stableRailingFrontMechanicusRight'), sprites.railings_stableFrontMechanicusRight, 0, 26, 0, mixColliderRect(-7, -5, 45 + 5, 30));
+export const stableRailingFrontMechanicusRight2 = doodad(n('stableRailingFrontMechanicusRight2'), sprites.railings_stableFrontMechanicusRight2, 0, 26, 0, mixColliderRect(-7, -5, 45, 30));
 
 
 const stableFurDresCol1 = mixColliderRect(-24, -4, 47, 16);
