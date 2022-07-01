@@ -3234,7 +3234,7 @@ const stableKittyWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 const stableKittyRun = [8, 9, 10, 11];
 
 export const stableKitty = registerMix(n('stableKitty'),
-	mixAnimation(sprites.stablekitty, 14, 8, 15, {
+	mixAnimation(sprites.stableKitty, 14, 8, 15, {
 		animations: [stableKittyStill, stableKittyIdle, stableKittyWalk, stableKittyRun],
 	}),
 	mixFlags(EntityFlags.Movable));
@@ -3252,13 +3252,13 @@ const stableKittyXmasIdle = [0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, ...repeat
 const stableKittyXmasWalk = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
 
 export const stableKittyXmas = registerMix(n('stableKitty-xmas'),
-	mixAnimation(sprites.stablekittyxmas, 14, 11, 18, {
+	mixAnimation(sprites.stableKittyXmas, 14, 11, 18, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
 
 export const stableKittyHalloween = registerMix(n('stableKittyHalloween'),
-	mixAnimation(sprites.stablekittyhalloween, 14, 9, 17, {
+	mixAnimation(sprites.stableKittyHalloween, 14, 9, 17, {
 		animations: [stableKittyXmasStill, stableKittyXmasIdle, stableKittyXmasWalk],
 	}),
 	mixFlags(EntityFlags.Movable));
