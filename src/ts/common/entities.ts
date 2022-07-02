@@ -8249,6 +8249,14 @@ export const stableRailingFrontMechanicusLeft2 = doodad(n('stableRailingFrontMec
 export const stableRailingFrontMechanicusRight = doodad(n('stableRailingFrontMechanicusRight'), sprites.railings_stableFrontMechanicusRight, 0, 26, 0, mixColliderRect(-7, -5, 45 + 5, 30));
 export const stableRailingFrontMechanicusRight2 = doodad(n('stableRailingFrontMechanicusRight2'), sprites.railings_stableFrontMechanicusRight2, 0, 26, 0, mixColliderRect(-7, -5, 45, 30));
 
+export const stableBorderVertical = doodad(n('stableBorderVertical'), sprites.stableExtras_borderVertical, 0, -9, 0);
+export const stableBorderHorizontal = doodad(n('stableBorderHorizontal'), sprites.stableExtras_borderHorizontal, 0, -8, 0);
+export const stableBorderZig1 = doodad(n('stableBorderZig1'), sprites.stableExtras_borderZig1, 0, -8, 0, mixOrder(1));
+export const stableBorderZig2 = doodad(n('stableBorderZig2'), sprites.stableExtras_borderZig2, 0, -8, 0, mixOrder(1));
+export const stableBorderCorner1 = doodad(n('stableBorderCorner1'), sprites.stableExtras_borderCorner1, 0, -8, 0);
+export const stableBorderCorner2 = doodad(n('stableBorderCorner2'), sprites.stableExtras_borderCorner2, 0, -8, 0);
+export const stableBorderCorner3 = doodad(n('stableBorderCorner3'), sprites.stableExtras_borderCorner3, 0, -9, 0);
+export const stableBorderCorner4 = doodad(n('stableBorderCorner4'), sprites.stableExtras_borderCorner4, 0, -9, 0);
 
 const stableFurDresCol1 = mixColliderRect(-24, -4, 47, 16);
 const stableFurDresCol2 = mixColliderRect(-16, -4, 34, 36);
