@@ -8257,6 +8257,8 @@ export const stableBorderCorner1 = doodad(n('stableBorderCorner1'), sprites.stab
 export const stableBorderCorner2 = doodad(n('stableBorderCorner2'), sprites.stableExtras_borderCorner2, 0, -8, 0);
 export const stableBorderCorner3 = doodad(n('stableBorderCorner3'), sprites.stableExtras_borderCorner3, 0, -9, 0);
 export const stableBorderCorner4 = doodad(n('stableBorderCorner4'), sprites.stableExtras_borderCorner4, 0, -9, 0);
+export const stableBorderCorner1B = doodad(n('stableBorderCorner1B'), sprites.stableExtras_borderCorner1B, 0, -8, 0);
+export const stableBorderCorner2B = doodad(n('stableBorderCorner2B'), sprites.stableExtras_borderCorner2B, 0, -8, 0);
 
 const stableFurDresCol1 = mixColliderRect(-24, -4, 47, 16);
 const stableFurDresCol2 = mixColliderRect(-16, -4, 34, 36);
