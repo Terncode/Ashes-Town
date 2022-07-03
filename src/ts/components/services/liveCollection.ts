@@ -28,7 +28,7 @@ export class LiveCollection<T extends Document> {
 		private getKey: (item: T) => string,
 		private options: Options<T>,
 		private socket: SocketService<ClientAdminActions, IAdminServerActions>,
-		private timestamp = (new Date(0)).toISOString(),
+		public timestamp = (new Date(0)).toISOString(),
 		private logError = (e: Error) => console.error(e.stack),
 	) {
 	}

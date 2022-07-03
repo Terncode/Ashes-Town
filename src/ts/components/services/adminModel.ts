@@ -102,7 +102,7 @@ export class AdminModel {
 		'Mod-Report': [],
 		'Mod-Other': [],
 	};
-
+	private liveCollectionTimeStamp = (new Date(0)).toISOString();
 	private liveEvents: LiveCollection<Event>;
 	private handleError = (error: Error) => {
 		console.error(error);
@@ -120,6 +120,11 @@ export class AdminModel {
 		});
 	}
 	constructor(private sanitizer: DomSanitizer, private storage: StorageService, zone: NgZone) {
+		const search = new URLSearchParams(location.search);
+
+		if (search.has('now')) {
+			this.liveCollectionTimeStamp = (new Date()).toISOString();
+		}
 		this.initAccountPromise();
 		this.socket = createClientSocket<ClientAdminActions, IAdminServerActions>(
 			{ ...socketOptions() }, token, undefined, zone.run.bind(zone));
@@ -214,11 +219,18 @@ export class AdminModel {
 
 			},
 			onDelete: () => this.updateTitle(),
-		}, this.socket);
+		}, this.socket, this.liveCollectionTimeStamp);
 
 		if (!this.socket) {
 			this.initialize(true);
 		}
+	}
+	get timeOffset() {
+		return this.liveCollectionTimeStamp;
+	}
+	resetOffsets() {
+		this.liveCollectionTimeStamp = new Date(0).toISOString();
+		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
 		return this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Report'].length + this.modEvents['Mod-Other'].length;

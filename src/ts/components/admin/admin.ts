@@ -8,6 +8,7 @@ import {
 	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment
 } from '../../client/icons';
 import { StorageService } from '../../components/services/storageService';
+import * as moment from 'moment';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -36,9 +37,25 @@ export class AdminApp {
 	readonly originsIcon = faMapMarkerAlt;
 	readonly reportsIcon = faChartPie;
 	readonly otherIcon = faCog;
+	readonly startOffset = (new Date(0)).toISOString();
+
 	constructor(public model: AdminModel, private router: Router, private storage: StorageService) {
 		storage.setBoolean('4th-wall', true);
 	}
+	get timeOffset() {
+		if (this.model.timeOffset === this.startOffset) {
+			return undefined;
+		} else {
+			const momentDate = moment(new Date(this.model.timeOffset));
+			moment.locale(window.navigator?.language);
+			return momentDate.format('lll');
+		}
+	}
+	resetOffset() {
+		this.model.resetOffsets();
+		this.router.navigate([], { queryParams: {'now': null}});
+	}
+
 	@HostListener('window:keyup', ['$event'])
 	changeSettings(ev: KeyboardEvent) {
 		if (ev.key === 'F4') {
