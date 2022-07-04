@@ -61,6 +61,8 @@ import { AdminModsReports } from './admin-mods-reports/admin-mods-reports';
 import { AdminModsOthers } from './admin-mods-others/admin-mods-others';
 import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { EventClearModal } from './shared/event-clear/event-clear-modal';
+import { AdminReportsPerfGraphs } from './admin-reports/admin-reports-perf/admin-reports-perf-graphs';
+import { AdminReportsPerfGraph } from './admin-reports/admin-reports-perf/admin-reports-perf-graph';
 
 export const routes: Routes = [
 	{ path: '', component: AdminState },
@@ -150,6 +152,8 @@ export const routes: Routes = [
 		AdminPonies,
 		AdminReports,
 		AdminReportsPerf,
+		AdminReportsPerfGraph,
+		AdminReportsPerfGraphs,
 		AdminOrigins,
 		AdminOriginDetails,
 		AdminSignIn,

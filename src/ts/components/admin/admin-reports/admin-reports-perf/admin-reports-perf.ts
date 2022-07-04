@@ -91,6 +91,7 @@ export class AdminReportsPerf {
 			const result = await self.model.getWorldPerfStats(self.server);
 			if (result) {
 				self.worldPerfStats = result as WorldPerfStats;
+				this.model.eventPrefUpdate.next(self.worldPerfStats);
 			}
 		}
 		else {

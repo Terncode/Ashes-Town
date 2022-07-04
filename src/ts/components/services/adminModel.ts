@@ -8,7 +8,7 @@ import { AccountData, AccountCounters, InventoryObject } from '../../common/inte
 import {
 	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection } from './liveCollection';
@@ -24,6 +24,7 @@ import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
+import { Subject } from 'rxjs';
 
 let initializedSprites = false;
 
@@ -95,6 +96,7 @@ export class AdminModel {
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
 	events: Event[] = [];
+	eventPrefUpdate = new Subject<WorldPerfStats>();
 	auditLog: AuditLog = {
 		events: []
 	};
