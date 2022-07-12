@@ -850,7 +850,7 @@ function checkSuspiciousSitting(client: IClient) {
 		client.sitCount++;
 
 		if (client.sitCount > SIT_MAX_COUNT) {
-			client.reporter.warn(`Suspicious sitting`);
+			client.reporter.mod.other(`Suspicious sitting`);
 			client.sitCount = 0;
 		}
 	} else {
