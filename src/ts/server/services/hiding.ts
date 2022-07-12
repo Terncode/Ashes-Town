@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { Subject } from 'rxjs';
 import { HIDE_LIMIT, MINUTE } from '../../common/constants';
-import { NotificationFlags } from '../../common/interfaces';
+import { NotificationFlags, RoleState } from '../../common/interfaces';
 import { IClient, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
@@ -10,7 +10,7 @@ import { isFriend } from './friends';
 import { pathTo } from '../paths';
 import { addHide } from '../db';
 import { HidingStats } from '../../common/adminInterfaces';
-import { getEntityName } from '../entityUtils';
+import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
 import { DefinedLocalization } from '../../common/localization';
 
@@ -205,6 +205,13 @@ export class HidingService {
 			if (timeout === 0) {
 				message += ' (permanent)';
 			}
+			if (requester.mod <= RoleState.Op) {
+				pushRemoveEntityToClient(requester, target.pony);
+			}
+			if (target.mod <= RoleState.Op) {
+				pushRemoveEntityToClient(target, requester.pony);
+			}
+
 			this.log(systemMessage(requester.accountId, message));
 		}
 	}

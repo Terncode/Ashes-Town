@@ -15,10 +15,10 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition } from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient } from './entityUtils';
 import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
@@ -198,6 +198,12 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
 
+				if (mod <= RoleState.Op && isHiddenBy(this.client, entity.client)) {
+					this.client.reporter.mod.other('Selected hidden player', `User does not met requirements to select hidden player. Selected player: [${entity.client.accountId}]`);
+					pushRemoveEntityToClient(this.client, entity);
+					this.client.updateSelection(entityId, 0);
+					return;
+				}
 				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client, this.freezeService) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 

@@ -1,13 +1,13 @@
 import {
 	BinaryWriter, writeUint32, writeUint16, writeUint8, writeObject, writeUint8Array, writeLength
 } from 'ag-sockets/dist/browser';
-import { UpdateFlags, EntityPlayerState, Action } from '../interfaces';
+import { UpdateFlags, EntityPlayerState, Action, RoleState } from '../interfaces';
 import { writeBinary } from '../binaryUtils';
 import { ServerEntity, IClient, ServerRegion } from '../../server/serverInterfaces';
 import { isEntityShadowed } from '../../server/entityUtils';
 import { getRegionTiles } from '../../server/serverRegion';
 import { writeCoordX, writeVelocity, writeCoordY } from './updateDecoder';
-import { getPlayerState } from '../../server/playerUtils';
+import { getPlayerState, isHiddenBy } from '../../server/playerUtils';
 import { logger } from '../../server/logger';
 
 function getOptionsOrUndefined(entity: ServerEntity) {
@@ -142,9 +142,8 @@ export function writeRegion(writer: BinaryWriter, region: ServerRegion, client: 
 
 	writeUint16(writer, x);
 	writeUint16(writer, y);
-
 	for (const entity of entities) {
-		if (!isEntityShadowed(entity) || entity === client.pony) {
+		if ((!isEntityShadowed(entity) || entity === client.pony) &&  (!entity.client || client.mod >= RoleState.Op || !isHiddenBy(client, entity.client))) {
 			writeOneEntity(writer, entity, client);
 		}
 	}
