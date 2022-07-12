@@ -199,7 +199,6 @@ export class ServerActions implements IServerActions, SocketServer {
 			if (flags) {
 
 				if (mod <= RoleState.Op && isHiddenBy(this.client, entity.client)) {
-					this.client.reporter.mod.other('Selected hidden player', `User does not met requirements to select hidden player. Selected player: [${entity.client.accountId}]`);
 					pushRemoveEntityToClient(this.client, entity);
 					this.client.updateSelection(entityId, 0);
 					return;
