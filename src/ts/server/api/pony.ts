@@ -88,7 +88,11 @@ export const createSavePony =
 				character.name = data.name;
 				character.tag = data.tag;
 				character.site = auth ? auth._id : null;
+				const edited = character.info !== info;
 				character.info = info;
+				if (edited) {
+					character.lastEdited = new Date();
+				}
 				character.flags = flags;
 				character.lastUsed = new Date();
 			} catch (error) {

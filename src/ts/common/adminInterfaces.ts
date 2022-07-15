@@ -451,6 +451,7 @@ export interface CharacterBase<ID> extends TimestampsBase {
 	flags: CharacterFlags;
 	lastUsed?: Date;
 	creator?: string;
+	lastEdited?: Date;
 	state?: { [key: string]: CharacterState | undefined; };
 }
 

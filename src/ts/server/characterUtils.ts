@@ -1,17 +1,17 @@
 import { last, repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
-import { PonyOptions, EntityState, UpdateFlags } from '../common/interfaces';
+import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
 import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './db';
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
-import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep } from '../common/utils';
+import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
-import { PONY_INFO_KEY, SWAP_TIMEOUT } from '../common/constants';
+import { PONY_INFO_KEY, SECOND, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
@@ -198,7 +198,11 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 	log(systemMessage(`${account}`, `removed pony [${_id}] "${name}" ${info}`));
 }
 
-export async function swapCharacter(client: IClient, { server, offlineClients }: World, query: MongoQuery<ICharacter>) {
+const COPY_DISTANCE = 5;
+const COPY_DETECTION = SECOND * 30;
+const COPY_MATCH = 0.5; // 80%
+export async function swapCharacter(client: IClient, world: World, query: MongoQuery<ICharacter>) {
+	const { server, offlineClients } = world;
 	if (client.isSwitchingMap)
 		return;
 
@@ -243,6 +247,20 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 
 	if (isPonyFlying(client.pony) && !canFly(decompressPony(character.info || ''))) {
 		return saySystem(client, `Can't swap to that character in-flight`);
+	}
+
+	if (character.lastEdited) {
+		const accountDate = (new Date(character.lastEdited)).getTime();
+		if (accountDate > client.connectedTime) { // character has been modified in while player being in game
+			const now = Date.now();
+			const diff = now - accountDate;
+			if (diff < COPY_DETECTION) {
+				if (isCopyingCharacter(client, world, character)) {
+					// client.shadowed = true; // should we temporarily shadow cloner?
+					// return saySystem(client, `Cloning detected`); // should we block switching?
+				}
+			}
+		}
 	}
 	const characterState = getCharacterState(character, server.id, client.map);
 	if (characterState && isPonyFlying(client.pony) && isDrunk(characterState.drunk)) {
@@ -304,4 +322,78 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 	client.reporter.systemLog(`Swapped to "${client.characterName}"`);
 	client.lastSwap = Date.now();
+}
+function getSimilarityScore(obj: any, obj2: any): number {
+	const obj1Type = typeof obj;
+	const obj2Type = typeof obj2;
+
+	if (obj1Type !== obj2Type) {
+		return 0;
+	}
+	switch (obj1Type) {
+		case 'boolean':
+		case 'string':
+		case 'number': {
+			return obj === obj2 ? 1 : 0;
+		}
+		case 'object': {
+			if (obj === null && obj2 === null) {
+				return 1;
+			} else if (obj2 === null) {
+				return 0;
+			} else if (obj === null) {
+				return 0;
+			} else {
+				const keys = Object.keys(obj);
+				let total = 0;
+				let score = 0;
+
+				for (let i = 0; i < keys.length; i++) {
+					total++;
+					score += getSimilarityScore(obj[keys[i]], obj2[keys[i]]);
+				}
+				return total ? score / total : 0;
+			}
+		}
+	}
+	return 0;
+}
+
+
+function getScore(clientPonyInfo: PonyInfoNumber, characterInfo: string, victim: IClient) {
+	if (!victim.character.info)
+		return 0;
+	if (characterInfo === victim.character.info) {
+		return 1;
+	}
+	return getSimilarityScore(clientPonyInfo, decompressPony(victim.character.info));
+}
+
+function isCopyingCharacter(client: IClient, world: World, character: ICharacter) {
+	if (!character.info)
+		return false;
+	const clientPonyInfo = decompressPony(character.info);
+	const target = client.selected;
+	const reportFunction = (victim: IClient, score: number) => {
+		client.reporter.mod.other(
+			'Potential character copy detected!',
+			`Victim [${victim.accountName}] [${victim.accountId}]\n Match score: ${Math.round(score * 100)}%\n Details:\nV:[${victim.character.info}] -> C:[${character.info}]`);
+	};
+
+	if (target && target.client) {
+		const score = getScore(clientPonyInfo, character.info, target.client);
+		if (score > COPY_MATCH) {
+			reportFunction(target.client, score);
+			return true;
+		}
+	}
+	const victims = world.clients.filter(c => c !== client && c.map === client.map && distance(client.pony, c.pony) < COPY_DISTANCE);
+	for (const victim of victims) {
+		const score = getScore(clientPonyInfo, character.info, victim);
+		if (score > COPY_MATCH) {
+			reportFunction(victim, score);
+			return true;
+		}
+	}
+	return false;
 }
