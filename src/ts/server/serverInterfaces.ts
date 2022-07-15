@@ -189,7 +189,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// browser info
 	incognito?: boolean;
 	supportsWasm?: boolean;
-	supportsLetAndConst?: boolean;
+	automatedBrowser?: boolean;
 
 	// quick access account fields
 	accountId: string;

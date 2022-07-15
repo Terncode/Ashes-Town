@@ -1634,7 +1634,7 @@ export const enum InfoFlags {
 	None = 0,
 	Incognito = 1,
 	SupportsWASM = 2,
-	SupportsLetAndConst = 4,
+	AutomatedBrowser = 4,
 }
 
 export function isExpressionAction(action: Action) {

@@ -258,6 +258,16 @@ export const isBrowserOutdated = (() => {
 	return false;
 })();
 
+/* istanbul ignore next */
+function supportsLetAndConst() {
+	try {
+		return (new Function('let x = true; return x;'))();
+	} catch {
+		return false;
+	}
+}
+
+/* istanbul ignore next */
 export function getLocale() {
 	return (navigator.languages ? navigator.languages[0] : navigator.language) || 'en-US';
 }
@@ -428,12 +438,12 @@ export function isStandalone() {
 }
 
 /* istanbul ignore next */
-export function supportsLetAndConst() {
-	try {
-		return (new Function('let x = true; return x;'))();
-	} catch {
-		return false;
+export function isAutomatedBrowser() {
+	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
+	if (!(webdriver in navigator) || navigator[webdriver] || Object.getOwnPropertyDescriptor(navigator, webdriver)) {
+		return true;
 	}
+	return false;
 }
 
 /* istanbul ignore next */

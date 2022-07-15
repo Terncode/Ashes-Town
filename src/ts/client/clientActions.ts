@@ -9,7 +9,7 @@ import { createPony, isPony } from '../common/pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
-import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
+import { isAutomatedBrowser, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
 import { updateParty } from './partyUtils';
 import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
@@ -52,7 +52,7 @@ export class ClientActions implements SocketClient {
 		const info = 0 |
 			(isInIncognitoMode ? InfoFlags.Incognito : 0) |
 			(supportsWasm ? InfoFlags.SupportsWASM : 0) |
-			(supportsLetAndConst() ? InfoFlags.SupportsLetAndConst : 0);
+			(isAutomatedBrowser() ? InfoFlags.AutomatedBrowser : 0);
 
 		this.game.send(server => server.actionParam2(Action.Info, info));
 	}

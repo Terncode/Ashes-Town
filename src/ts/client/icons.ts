@@ -129,6 +129,7 @@ export {
 	faBoxOpen,
 	faGlasses,
 	faList,
+	faRobot,
 } from '../generated/fa-icons';
 
 import {

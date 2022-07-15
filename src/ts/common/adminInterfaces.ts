@@ -503,6 +503,7 @@ export interface AccountStatus {
 	server?: string;
 	map?: string;
 	incognito?: boolean;
+	automatedBrowser?: boolean;
 	character?: string;
 	x?: number;
 	y?: number;
