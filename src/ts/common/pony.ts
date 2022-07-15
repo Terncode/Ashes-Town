@@ -47,6 +47,7 @@ import { withAlpha } from './color';
 import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
+import { symGameMap, symPalettePonyInfo } from './symbols';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -94,7 +95,8 @@ export function createPony(
 		site: undefined,
 		modInfo: undefined,
 		hold: 0,
-		palettePonyInfo: undefined,
+		[symPalettePonyInfo]: undefined,
+		[symPalettePonyInfo]: undefined,
 		headAnimation: undefined,
 		batch: undefined,
 		discardBatch: false,
@@ -154,7 +156,7 @@ export function releasePony(pony: Pony) {
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
-	return !!pony.palettePonyInfo && canFly(pony.palettePonyInfo) && canFly2(pony, map) && !isPonyDrunk(pony);
+	return !!pony[symPalettePonyInfo] && canFly(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
@@ -192,7 +194,7 @@ export function getPonyChatHeight(pony: Pony) {
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
 
-	if (pony.palettePonyInfo !== undefined) {
+	if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
 		releasePalettePonyInfo(pony);
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
@@ -208,23 +210,25 @@ export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IM
 }
 
 export function isPonyBug(pony: Pony) {
-	if (pony.info === undefined || pony.palettePonyInfo === undefined) {
+	if (pony.info === undefined || pony[symPalettePonyInfo] === undefined) {
 		return false;
 	}
-	const wingType = pony.palettePonyInfo.wings && pony.palettePonyInfo.wings.type || 0;
+	const wingType = pony[symPalettePonyInfo]!.wings && pony[symPalettePonyInfo]!.wings!.type || 0;
 	return wingType === 4;
 }
 
 export function ensurePonyInfoDecoded(pony: Pony) {
-	if (pony.info !== undefined && pony.palettePonyInfo === undefined) {
-		pony.palettePonyInfo = decodePonyInfo(pony.info, pony.paletteManager);
-		const wingType = pony.palettePonyInfo.wings && pony.palettePonyInfo.wings.type || 0;
+	if (pony.info && (pony[symPalettePonyInfo] === undefined || pony[symPalettePonyInfo] === undefined)) {
+		const palettePonyInfo = pony[symPalettePonyInfo] = decodePonyInfo(pony.info, pony.paletteManager);
+		pony.info = null; // we don't need this after we decode info
+		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
 		pony.animator.variant = wingType === 4 ? 'bug' : '';
-		pony.ponyState.blushColor = blushColor(pony.palettePonyInfo.coatPalette.colors[1]);
-		pony.magicColor = withAlpha(pony.palettePonyInfo.magicColorValue, MAGIC_ALPHA);
+		pony.ponyState.blushColor = palettePonyInfo.unlockBlushColor ? palettePonyInfo.blushColorValue :
+			blushColor(palettePonyInfo.coatPalette.colors[1]);
+		pony.magicColor = withAlpha(palettePonyInfo.magicColorValue, MAGIC_ALPHA);
 	}
 
-	return pony.palettePonyInfo!;
+	return pony[symPalettePonyInfo]!;
 }
 
 export function invalidatePalettesForPony(pony: Pony) {
@@ -250,10 +254,10 @@ export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 	if (pony.swimming && pony.lastBoopSplash < performance.now()) {
 
 		if (isFacingRight(pony)) {
-			const splashRight = getSplash(game.map, pony, true);
+			const splashRight = getSplash(game[symGameMap], pony, true);
 			playEffect(game, pony, splashRight.type);
 		} else {
-			const splashLeft = getSplash(game.map, pony, false);
+			const splashLeft = getSplash(game[symGameMap], pony, false);
 			playEffect(game, pony, splashLeft.type);
 		}
 
@@ -294,7 +298,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 	if (pony.batch !== undefined) {
 		batch.patchBatchDepth(pony.batch);
 		batch.drawBatch(pony.batch);
-	} else if (pony.palettePonyInfo !== undefined) {
+	} else if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
 		let swimming = false;
 
 		if (isSwimmingState(pony.animator.state)) {
@@ -328,7 +332,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		drawPony(batch, pony.palettePonyInfo, ponyState, 0, 0, options);
+		drawPony(batch, pony[symPalettePonyInfo]! || pony[symPalettePonyInfo], ponyState, 0, 0, options);
 
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
@@ -640,8 +644,8 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLightSprite1 = hasLightSprite(pony);
 
 	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
-	addOrRemoveFromEntityList(game.map.entitiesLight, pony, hadLight, hasLight);
-	addOrRemoveFromEntityList(game.map.entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
+	addOrRemoveFromEntityList(game[symGameMap].entitiesLight, pony, hadLight, hasLight);
+	addOrRemoveFromEntityList(game[symGameMap].entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }
 
 function filterExpression(expression: Expression) {
@@ -732,9 +736,11 @@ function transformBatch(batch: SpriteBatch | PaletteSpriteBatch, entity: Entity)
 }
 
 function releasePalettePonyInfo(pony: Pony) {
-	if (pony.palettePonyInfo !== undefined) {
-		releasePalettes(pony.palettePonyInfo);
-		pony.palettePonyInfo = undefined;
+	if (pony[symPalettePonyInfo] !== undefined) {
+		releasePalettes(pony[symPalettePonyInfo]!);
+		if (!pony.selected) {
+			pony[symPalettePonyInfo] = undefined;
+		}
 	}
 }
 

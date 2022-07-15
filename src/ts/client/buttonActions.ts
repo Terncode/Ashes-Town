@@ -33,6 +33,7 @@ import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
+import { symGameMap } from '../common/symbols';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -1150,7 +1151,7 @@ function getUpDrawFunc(game: PonyTownGame) {
 			return 'sit';
 		} else if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			return 'stand';
-		} else if (isPonyStanding(player) && canPonyFly(player, game.map) && !isPonyDrunk(player)) {
+		} else if (isPonyStanding(player) && canPonyFly(player, game[symGameMap]) && !isPonyDrunk(player)) {
 			return 'fly';
 		}
 	}

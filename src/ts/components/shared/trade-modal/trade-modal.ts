@@ -7,6 +7,7 @@ import { canAddItemToInventory, countItemInInventory, getInventoryItemById, getI
 import * as lang from '../../../client/localizationStrings/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
+import { symGameSocket } from '../../../common/symbols';
 
 @Component({
 	selector: 'trade-modal',
@@ -181,12 +182,12 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 	}
 	async trade(trade: DetailedTrade, sell: boolean) {
-		if ((!this.game.socket || !this.game.socket.isConnected)) {
+		if ((!this.game[symGameSocket] || !this.game[symGameSocket]!.isConnected)) {
 			return this.close.emit();
 		}
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
-			await this.game.socket.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
+			await this.game[symGameSocket]!.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
 			this.haveCache.clear();
 			this.canAdd.clear();
 			if (this.selected && !this.canTrade(this.selected)) {

@@ -10,6 +10,7 @@ import { debounce, chunk } from 'lodash';
 import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
 import { getPonyHoldType } from '../../../client/ponyUtils';
 import { isHoveringInventorySlot, ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
+import { symGameSocket } from '../../../common/symbols';
 
 enum AutoScroll {
 	None,
@@ -167,7 +168,7 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 
 	async dropAction(drop: boolean, pos: number, amount = 1) {
-		const socket = this.game.socket;
+		const socket = this.game[symGameSocket];
 		if (socket) {
 			try {
 				const result = await socket.server.inventoryItemRemove(pos, amount, drop);

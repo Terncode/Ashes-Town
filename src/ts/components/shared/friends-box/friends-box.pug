@@ -30,7 +30,7 @@
 				[focusOnOpen]="false"
 				[focusOnClose]="false")
 				button.d-flex(dropdownToggle)
-					portrait-box.mr-2([pony]="f.ponyInfo" size="small" [noBorder]="true")
+					portrait-box.mr-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
 					.flex-grow-1.friends-item-details
 						.friends-item-name {{f.actualName}}&#160;
 						.friends-item-more

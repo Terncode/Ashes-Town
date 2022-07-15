@@ -14,6 +14,7 @@ import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
+import { symModelSavePony } from '../../../common/symbols';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -143,7 +144,7 @@ export class PlayBox implements OnInit {
 			const delayTime = (!DEVELOPMENT && this.gameService.wasPlaying) ? 1500 : 10;
 
 			delay(delayTime) // delay joing if user reloaded the game instead of leaving cleanly
-				.then(() => this.model.savePony(this.model.pony))
+				.then(() => this.model[symModelSavePony](this.model.pony))
 				.then(pony => this.joining ? this.gameService.join(pony.id) : Promise.resolve())
 				.catch((e: RequestError) => {
 					if (!/^Cancelled/.test(e.message)) {

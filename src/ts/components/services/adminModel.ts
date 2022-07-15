@@ -23,6 +23,7 @@ import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
+import { symPonyInfo } from '../../common/symbols';
 
 let initializedSprites = false;
 
@@ -355,7 +356,7 @@ export class AdminModel {
 			.then(data => {
 				if (data) {
 					pony.info = data.info;
-					pony.ponyInfo = decompressPonyString(data.info, false);
+					pony[symPonyInfo] = decompressPonyString(data.info, false);
 					pony.lastUsed = data.lastUsed ? new Date(data.lastUsed) : undefined;
 					pony.creator = data.creator;
 				}

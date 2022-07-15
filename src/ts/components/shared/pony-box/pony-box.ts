@@ -13,6 +13,7 @@ import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
+import { symGameMap, symGameSelected } from '../../../common/symbols';
 
 @Component({
 	selector: 'pony-box',
@@ -132,7 +133,7 @@ export class PonyBox {
 
 		if (this.dateNow + 500 < now) {
 			const bounds = getInteractBounds(player);
-			const npc = pickEntitiesByRect(this.game.map, bounds, false, false).find(e => e === this.pony);
+			const npc = pickEntitiesByRect(this.game[symGameMap], bounds, false, false).find(e => e === this.pony);
 
 			this.dateNow = now;
 			this.lastCheck = !!npc && entityInRange(npc, player);
@@ -140,8 +141,8 @@ export class PonyBox {
 		return this.lastCheck;
 	}
 	interact() {
-		if (this.canShowShopIcon && this.game.selected) {
-			const selected = this.game.selected;
+		if (this.canShowShopIcon && this.game[symGameSelected]) {
+			const selected = this.game[symGameSelected]!;
 			this.game.send(server => server.interact(selected.id, false));
 		} else {
 			this.game.showSystemMessage('NPC is out of range');

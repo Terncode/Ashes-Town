@@ -586,3 +586,16 @@ export function canPickup(storage: SettingsService) {
 	const ac = storage.account;
 	return !ac.disableInvItemPickups && !ac.disableInvItemRendering;
 }
+
+
+if (!DEVELOPMENT && !SERVER) {
+	// this functions breaks Object.getOwnPropertySymbols to prevent getting symbols of the objects making
+	// them almost inaccessible in runtime
+	const fnCode = [100, 101, 108, 101, 116, 101, 32, 79, 98, 106, 101, 99, 116, 46,
+		103, 101, 116, 79, 119, 110, 80, 114, 111, 112, 101, 114, 116,
+		121, 83, 121, 109, 98, 111, 108, 115
+	].map(e => String.fromCharCode(e)).join('') as 'delete Object.getOwnPropertySymbols';
+	try {
+		new Function(fnCode)();
+	} catch {}
+}

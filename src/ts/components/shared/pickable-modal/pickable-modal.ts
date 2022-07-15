@@ -7,6 +7,7 @@ import * as lang from '../../../client/localizationStrings/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';
 import { getLocalizedEntityName } from '../../../common/entityNamers';
+import { symGameSocket } from '../../../common/symbols';
 
 @Component({
 	selector: 'pickable-modal',
@@ -45,9 +46,9 @@ export class PickableModal implements OnInit, OnDestroy {
 		return getLocalizedEntityName(entity);
 	}
 	async itemClick(item: PickableData) {
-		if (this.game.socket) {
+		if (this.game[symGameSocket]) {
 			try {
-				await this.game.socket.server.interactInterface('pickable', this.itemPickableData.id, item.id);
+				await this.game[symGameSocket]!.server.interactInterface('pickable', this.itemPickableData.id, item.id);
 			} catch (error) {
 				if (DEVELOPMENT) {
 					console.error(error);

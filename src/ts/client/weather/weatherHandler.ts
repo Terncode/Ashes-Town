@@ -9,6 +9,7 @@ import { LightData } from '../../common/timeUtils';
 import { Snow } from './snow';
 import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
+import { symGameMap } from '../../common/symbols';
 
 export const WEATHER_ENTITIES = [
 	entities.rain.type,
@@ -41,8 +42,8 @@ export class WeatherHandler {
 		this.leafWind = new Wind(game, [entities.canada, entities.canada2]);
 		this.snow = new Snow(game);
 
-		this.weather = game.map.state.weather;
-		this.indoor = this.isIndoor(game.map.type);
+		this.weather = game[symGameMap].state.weather;
+		this.indoor = this.isIndoor(game[symGameMap].type);
 	}
 	tick (delta: number) {
 		if (!this.indoor) {
@@ -130,7 +131,7 @@ export class WeatherHandler {
 		}
 	}
 	private updateTracks() {
-		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
+		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
 		this.game.audio.playNextIfNotSameAll();
 	}
 	private canDoTransition(weather: Weather): boolean {
@@ -164,9 +165,9 @@ export class WeatherHandler {
 		return false;
 	}
 	private get mapWeather() {
-		return this.game.map.state.weather;
+		return this.game[symGameMap].state.weather;
 	}
 	private get mapType() {
-		return this.game.map.type;
+		return this.game[symGameMap].type;
 	}
 }

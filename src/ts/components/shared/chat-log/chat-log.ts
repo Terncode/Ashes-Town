@@ -17,6 +17,7 @@ import * as moment from 'moment';
 import { isUsingTouch } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localizationStrings/langChatLog';
+import { symGameMap, symPalettePonyInfo } from '../../../common/symbols';
 
 interface IndexEntryUser {
 	id: number;
@@ -565,10 +566,10 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	}
 	private getCharacterColors(id: number | undefined) {
 		if (!id) return;
-		const entity = findEntityById(this.game.map, id) as Pony;
-		if (!entity || !entity.palettePonyInfo) return;
+		const entity = findEntityById(this.game[symGameMap], id) as Pony;
+		if (!entity || !entity[symPalettePonyInfo]) return;
 		let colors = [];
-		let { body, mane } = entity.palettePonyInfo;
+		let { body, mane } = entity[symPalettePonyInfo]!;
 		if (body && body.palette && body.palette.colors[1]) {
 			const rgb = colorToRGBA(body.palette.colors[1]);
 			const hsl = rgb2hsl(rgb);

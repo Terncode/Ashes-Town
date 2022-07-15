@@ -10,12 +10,13 @@ import { addEntity, removeEntity } from '../../common/worldMap';
 import { PonyTownGame } from '../game';
 import { weaponDescriptions } from '../../common/gunsDefinitions';
 import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
+import { symGameMap } from '../../common/symbols';
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
 export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
-	const map = game.map;
+	const map = game[symGameMap];
 	const weapon = weaponDescriptions[weaponType];
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${weaponType}`);

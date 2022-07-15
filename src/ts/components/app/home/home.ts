@@ -6,6 +6,7 @@ import { OAuthProvider, PonyObject } from '../../../common/interfaces';
 import { stand } from '../../../client/ponyAnimations';
 import { urlRegexTexts } from '../../../common/filterUtils';
 import { getTimer } from '../../../common/utils';
+import { symPonyInfo } from '../../../common/symbols';
 
 @Component({
 	selector: 'home',
@@ -67,7 +68,7 @@ export class Home {
 		return this.model.pony;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony.ponyInfo : this.pony.ponyInfo;
+		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;

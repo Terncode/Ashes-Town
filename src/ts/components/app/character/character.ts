@@ -30,6 +30,7 @@ import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-edi
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localizationStrings/langApp';
+import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -197,7 +198,7 @@ export class Character implements OnInit, OnDestroy {
 		return this.gameService.playing;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony.ponyInfo : this.pony.ponyInfo;
+		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;
@@ -218,7 +219,7 @@ export class Character implements OnInit, OnDestroy {
 		this.model.selectPony(value);
 	}
 	get info() {
-		return this.pony.ponyInfo!;
+		return this.pony[symPonyInfo]!;
 	}
 	get maneFill() {
 		return getBaseFill(this.info.mane);
@@ -426,7 +427,7 @@ export class Character implements OnInit, OnDestroy {
 			this.deleting = false;
 			this.savingLocked = true;
 
-			this.model.savePony(this.pony)
+			this.model[symModelSavePony](this.pony)
 				.catch((e: Error) => this.error = e.message)
 				.then(() => delay(2000))
 				.then(() => this.savingLocked = false);
@@ -490,7 +491,7 @@ export class Character implements OnInit, OnDestroy {
 	}
 	private importPony(data: string) {
 		if (DEVELOPMENT) {
-			this.pony.ponyInfo = decompressPonyString(data, true);
+			this.pony[symPonyInfo] = decompressPonyString(data, true);
 			const t = decompressPonyString(data, false);
 			console.log(JSON.stringify(t, undefined, 2));
 		}
@@ -555,10 +556,10 @@ export class Character implements OnInit, OnDestroy {
 							id: '',
 							info,
 							desc,
-							ponyInfo: decompressPonyString(info, true),
+							[symPonyInfo]: decompressPonyString(info, true),
 						};
 
-						await this.model.savePony(pony, true);
+						await this.model[symModelSavePony](pony, true);
 						imported++;
 					}
 				} catch (e) {

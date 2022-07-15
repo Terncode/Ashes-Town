@@ -2,6 +2,7 @@ import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { Animator } from './animator';
 import { Language } from './localization';
+import { symPalettePonyInfo, symPonyInfo } from './symbols';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -722,7 +723,7 @@ export const enum DoAction {
 }
 
 export interface Pony extends Entity {
-	info: string | Uint8Array | undefined;
+	info: string | Uint8Array | undefined | null;
 	expr: number;
 	currentExpression: number;
 	extra: boolean;
@@ -730,7 +731,8 @@ export interface Pony extends Entity {
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
-	palettePonyInfo: PalettePonyInfo | undefined;
+	//palettePonyInfo: PalettePonyInfo | undefined;
+	[symPalettePonyInfo]: PalettePonyInfo | undefined
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
 	discardBatch: boolean;
@@ -1745,7 +1747,7 @@ export interface PonyObject {
 	desc?: string;
 	lastUsed?: string;
 	creator?: string;
-	ponyInfo?: PonyInfo;
+	[symPonyInfo]?: PonyInfo;
 	hideSupport?: boolean;
 	respawnAtSpawn?: boolean;
 }

@@ -1,6 +1,6 @@
 ng-template(#tooltip)
 	.character-tooltip(style="position: relative")
-		character-preview([pony]="pony?.ponyInfo" [passive]="true")
+		character-preview([pony]="ponyInfo" [passive]="true")
 		.character-tooltip-indicator(*ngIf="isBadCM") &bull;
 		.character-tooltip-date
 			from-now([time]="pony?.lastUsed")

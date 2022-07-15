@@ -28,12 +28,13 @@ import * as moment from 'moment';
 import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
+import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
 
 export interface Friend extends FriendData {
 	entityId: number;
 	crc: number;
 	online: boolean;
-	ponyInfo: PalettePonyInfo | undefined;
+	[symPonyInfo]: PalettePonyInfo | undefined;
 	actualName: string;
 }
 
@@ -80,7 +81,7 @@ export function createDefaultPonyObject(): PonyObject {
 		id: '',
 		name: '',
 		info: '',
-		ponyInfo: createDefaultPony(),
+		[symPonyInfo]: createDefaultPony(),
 	};
 }
 
@@ -146,7 +147,7 @@ export class Model {
 	updating = false;
 	updatingTakesLongTime = false;
 	suffix = '';
-	friends: Friend[] | undefined = undefined;
+	[symModelFriends]: Friend[] | undefined = undefined;
 	private lastChangelog: {lang: string, changelog?: Changelog} = {
 		lang: '',
 	};
@@ -186,7 +187,7 @@ export class Model {
 		this.loadingError = undefined;
 		this.accountAlert = undefined;
 		this.ponies = [];
-		this.friends = undefined;
+		this[symModelFriends] = undefined;
 		this.sites = [noneSite];
 		this._pony = createDefaultPonyObject();
 		this.storage.setItem('bid', this.storage.getItem('bid') || randomString(20));
@@ -222,7 +223,7 @@ export class Model {
 				}
 				this.sites = [noneSite, ...(account.sites || []).map(toSocialSiteInfo)];
 				this.ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
-				this.friends = undefined;
+				this[symModelFriends] = undefined;
 
 				let defaultPony = getDefaultPony(this.ponies);
 				if (this.ponies.length === 0) {
@@ -264,14 +265,17 @@ export class Model {
 	private fetchFriends() {
 		this.getFriends()
 			.then(friends => {
-				this.friends = friends.map(f => ({
+				this[symModelFriends] = friends.map(f => ({
 					...f,
 					online: false,
 					entityId: 0,
 					crc: 0,
-					ponyInfo: f.pony && decodePonyInfo(f.pony, mockPaletteManager) || undefined,
+					[symPonyInfo]: f.pony && decodePonyInfo(f.pony, mockPaletteManager) || undefined,
 					actualName: '',
 				})).sort(compareFriends);
+				for (const friend of this[symModelFriends]!) {
+					delete friend.pony;
+				}
 			})
 			.catch(e => {
 				DEVELOPMENT && console.error(e);
@@ -344,12 +348,12 @@ export class Model {
 	}
 
 	computeFriendsCRC() {
-		return this.friends ? computeFriendsCRC(this.friends.map(f => f.accountId)) : 0;
+		return this[symModelFriends] ? computeFriendsCRC(this[symModelFriends]!.map(f => f.accountId)) : 0;
 	}
 	parsePonyObject(pony: PonyObject): PonyObject {
 		try {
 			const ponyInfo = decompressPonyString(pony.info, true);
-			return { ponyInfo, ...pony };
+			return { [symPonyInfo]: ponyInfo, ...pony };
 		} catch (e) {
 			this.errorReporter.reportError(e, { ponyInfo: pony.info });
 			this.errorReporter.reportError('Pony info reading error', { originalError: e.message, ponyInfo: pony.info });
@@ -358,7 +362,7 @@ export class Model {
 	}
 	selectPony(pony: PonyObject) {
 		const copy = this.parsePonyObject(pony);
-		copy.ponyInfo && syncLockedPonyInfo(copy.ponyInfo);
+		copy[symPonyInfo] && syncLockedPonyInfo(copy[symPonyInfo]!);
 		this._pony = copy;
 	}
 	// account
@@ -427,7 +431,7 @@ export class Model {
 		return this.post<FriendData[]>('/api/get-friends', {});
 	}
 	// ponies
-	savePony(pony: PonyObject, fast = false) {
+	[symModelSavePony](pony: PonyObject, fast = false) {
 		return Promise.resolve()
 			.then(() => {
 				if (this.pending) {
@@ -441,8 +445,8 @@ export class Model {
 					throw new Error(NAME_ERROR);
 				}
 
-				if (pony.ponyInfo) {
-					pony.info = compressPonyString(pony.ponyInfo);
+				if (pony[symPonyInfo]) {
+					pony.info = compressPonyString(pony[symPonyInfo]!);
 				}
 
 				const { id, name, desc, site, tag, info, hideSupport, respawnAtSpawn } = pony;

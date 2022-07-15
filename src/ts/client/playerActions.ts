@@ -11,6 +11,7 @@ import { randomString } from '../common/stringUtils';
 import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
+import { symGameMap } from '../common/symbols';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -98,7 +99,7 @@ export function downAction(game: PonyTownGame) {
 }
 
 export function sitAction(player: Pony, game: PonyTownGame) {
-	if (canPonySit(player, game.map) && game.send(server => server.action(Action.Sit))) {
+	if (canPonySit(player, game[symGameMap]) && game.send(server => server.action(Action.Sit))) {
 		if (isPonyDrunk(player)) {
 			player.state = setPonyState(player.state, EntityState.PonyDrunkSitting);
 			game.stateOverride = EntityState.PonyDrunkSitting;
@@ -113,7 +114,7 @@ export function sitAction(player: Pony, game: PonyTownGame) {
 export function standAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyStand(player, game.map) && game.send(server => server.action(Action.Stand))) {
+	if (canPonyStand(player, game[symGameMap]) && game.send(server => server.action(Action.Stand))) {
 		if (isPonyDrunk(player)) {
 			player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
 			game.stateOverride = EntityState.PonyDrunkStanding;
@@ -128,7 +129,7 @@ export function standAction(player: Pony, game: PonyTownGame) {
 export function lieAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyLie(player, game.map) && game.send(server => server.action(Action.Lie))) {
+	if (canPonyLie(player, game[symGameMap]) && game.send(server => server.action(Action.Lie))) {
 		player.state = setPonyState(player.state, EntityState.PonyLying);
 		game.stateOverride = EntityState.PonyLying;
 		game.onActionsUpdate.next();
@@ -138,7 +139,7 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 export function flyAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyFlyUp(player, game.map) && game.send(server => server.action(Action.Fly))) {
+	if (canPonyFlyUp(player, game[symGameMap]) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;
 		game.stateOverride = EntityState.PonyFlying;
@@ -179,7 +180,7 @@ export function interact(game: PonyTownGame, shift: boolean) {
 
 	if (player) {
 		const bounds = getInteractBounds(player);
-		const entities = pickEntitiesByRect(game.map, bounds, false, false).filter(e => {
+		const entities = pickEntitiesByRect(game[symGameMap], bounds, false, false).filter(e => {
 			if (!isPony(e)) return true;
 			return e.npc;
 		});
@@ -202,10 +203,10 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const yh = rect.y + rect.h;
 
 	game.apply(() => {
-		let entities = game.map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		let entities = game[symGameMap].entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
 		if (!shift) {
 			if (!entities.length) {
-				const pickedEntities = pickAnyEntities(game.map, rect);
+				const pickedEntities = pickAnyEntities(game[symGameMap], rect);
 				let entity = pickedEntities[0];
 				if (game.editor.selectedEntities.length === 1) {
 					entity = pickedEntities[Math.max((pickedEntities.indexOf(game.editor.selectedEntities[0]!) + 1) % pickedEntities.length, 0)];

@@ -1,0 +1,11 @@
+export const symGameMap = Symbol(DEVELOPMENT ? 'map'  : undefined);
+export const symGameSelected = Symbol(DEVELOPMENT ? 'selected'  : undefined);
+export const symGameSocket = Symbol(DEVELOPMENT ? 'socket'  : undefined);
+
+export const symGameServiceSelected = Symbol(DEVELOPMENT ? 'selected'  : undefined);
+
+export const symModelSavePony = Symbol(DEVELOPMENT ? 'savePony'  : undefined);
+export const symModelFriends = Symbol(DEVELOPMENT ? 'friends'  : undefined);
+
+export const symPonyInfo = Symbol(DEVELOPMENT ? 'ponyInfo'  : undefined);
+export const symPalettePonyInfo = Symbol(DEVELOPMENT ? 'palettePonyInfo'  : undefined);

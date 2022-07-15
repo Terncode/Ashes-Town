@@ -3,6 +3,7 @@ import {
 	Subscription, InventoryObject, InventoryItem, SupporterTierFlags
 } from './interfaces';
 import { Language } from './localization';
+import { symPonyInfo } from './symbols';
 
 export const ITEM_LIMIT = 1000;
 
@@ -559,7 +560,7 @@ export interface Auth extends AuthBase<string>, Document {
 }
 
 export interface Character extends CharacterBase<string>, Document {
-	ponyInfo?: PonyInfo;
+	[symPonyInfo]?: PonyInfo;
 	deleted?: boolean;
 }
 

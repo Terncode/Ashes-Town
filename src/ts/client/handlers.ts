@@ -43,6 +43,7 @@ import * as sprites from '../generated/sprites';
 import { WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
+import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
 
 
 function log(message: string) {
@@ -83,7 +84,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.vy = vy;
 	entity.playerState = playerState || EntityPlayerState.None;
 
-	addEntityToMapRegion(game.map, region, entity);
+	addEntityToMapRegion(game[symGameMap], region, entity);
 
 	if (isPony(entity)) {
 		if (id === game.playerId) {
@@ -126,11 +127,11 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 		if (x !== undefined && y !== undefined) {
 			if (switchRegion) {
-				if (DEVELOPMENT && isPlayer && !getRegionGlobal(game.map, x, y)) {
+				if (DEVELOPMENT && isPlayer && !getRegionGlobal(game[symGameMap], x, y)) {
 					console.error(`Switching player to unsubscribed region`);
 				}
 
-				switchEntityRegion(game.map, entity, x, y);
+				switchEntityRegion(game[symGameMap], entity, x, y);
 			}
 
 			if (!isPlayer) {
@@ -142,15 +143,15 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 				entity.x = x;
 				entity.y = y;
-				updateEntityVelocity(game.map, entity, vx, vy);
+				updateEntityVelocity(game[symGameMap], entity, vx, vy);
 
 				if (canCollideWith(entity)) {
-					const rx = worldToRegionX(entity.x, game.map);
-					const ry = worldToRegionY(entity.y, game.map);
+					const rx = worldToRegionX(entity.x, game[symGameMap]);
+					const ry = worldToRegionY(entity.y, game[symGameMap]);
 
 					for (let y = -1; y <= 1; y++) {
 						for (let x = -1; x <= 1; x++) {
-							const region = getRegionUnsafe(game.map, rx + x, ry + y);
+							const region = getRegionUnsafe(game[symGameMap], rx + x, ry + y);
 
 							if (region) {
 								region.colliderDirty = true;
@@ -189,12 +190,13 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			game.screenEffects.onOptionsUpdate(!!info);
 		}
 
-		if (info !== undefined && !isPlayer) {
+		if (info && !isPlayer) {
 			const ponyInfo = bitmask(info, PONY_INFO_KEY);
 
 			if (entity.fake) {
-				(entity as Pony).palettePonyInfo = decodePonyInfo(ponyInfo, mockPaletteManager);
+				(entity as Pony)[symPalettePonyInfo] = decodePonyInfo(ponyInfo, mockPaletteManager);
 			} else {
+				console.log('info exist updating');
 				updatePonyInfoWithPoof(game, entity, ponyInfo, crc);
 			}
 		}
@@ -206,7 +208,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			if (entity.children) {
 				if (entity.children) {
 					for (let i = 0; i < entity.children.length; i++) {
-						removeItem(game.map.entitiesDrawable, entity.children[i]);
+						removeItem(game[symGameMap].entitiesDrawable, entity.children[i]);
 					}
 				}
 			}
@@ -216,7 +218,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
 			const oldColliders = canCollideWith(entity);
 			const newColliders = canCollideWith(newEntity);
-			const targetRegion = getRegionGlobal(game.map, entity.x, entity.y);
+			const targetRegion = getRegionGlobal(game[symGameMap], entity.x, entity.y);
 			assignAndClean(entity, newEntity);
 			if (entity.children) {
 				if (entity.bindChildren) {
@@ -224,18 +226,18 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				}
 
 				for (let i = 0; i < entity.children.length; i++) {
-					game.map.entitiesDrawable.push(entity.children[i]);
+					game[symGameMap].entitiesDrawable.push(entity.children[i]);
 				}
 			}
 
-			forEachRegion(game.map, region => {
+			forEachRegion(game[symGameMap], region => {
 				if (updateWalkable) {
 					region.walkableMapDirty = true;
 				}
 				if (oldColliders) {
 					removeItem(region.colliders, entity);
 				}
-				invalidateRegionsCollider(region, game.map);
+				invalidateRegionsCollider(region, game[symGameMap]);
 			});
 			if (targetRegion && newColliders) {
 				pushUniq(targetRegion.colliders, entity);
@@ -290,7 +292,7 @@ function createPonyEntity(
 
 		if (game.playerInfo) {
 			pony.crc = game.playerCRC;
-			updatePonyInfo(pony, game.playerInfo, game.map, game.applyChanges);
+			updatePonyInfo(pony, game.playerInfo, game[symGameMap], game.applyChanges);
 		}
 	}
 
@@ -476,8 +478,8 @@ function updateEntityStateInternal(game: PonyTownGame, entity: Entity, state: En
 	const hasLight = hasDrawLight(entity);
 	const hasLightSprite1 = hasLightSprite(entity);
 
-	addOrRemoveFromEntityList(game.map.entitiesLight, entity, hadLight, hasLight);
-	addOrRemoveFromEntityList(game.map.entitiesLightSprite, entity, hadLightSprite, hasLightSprite1);
+	addOrRemoveFromEntityList(game[symGameMap].entitiesLight, entity, hadLight, hasLight);
+	addOrRemoveFromEntityList(game[symGameMap].entitiesLightSprite, entity, hadLightSprite, hasLightSprite1);
 }
 
 function updateEntityPlayerStateInternal(game: PonyTownGame, entity: Entity, playerState: EntityPlayerState) {
@@ -493,10 +495,10 @@ function updateEntityPlayerStateInternal(game: PonyTownGame, entity: Entity, pla
 }
 
 function findEntityByIdInGame(game: PonyTownGame, id: number) {
-	let entity = findEntityById(game.map, id);
+	let entity = findEntityById(game[symGameMap], id);
 
 	if (!entity && isSelected(game, id)) {
-		entity = game.selected;
+		entity = game[symGameSelected];
 	}
 
 	return entity;
@@ -521,7 +523,7 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 			case UpdateType.AddEntity: {
 				const update = readOneUpdate(reader)!;
 				const { x = 0, y = 0 } = update;
-				const region = getRegionGlobal(game.map, x, y);
+				const region = getRegionGlobal(game[symGameMap], x, y);
 
 				if (region) {
 					handleAddEntity(game, region, update, false);
@@ -544,7 +546,7 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 				const x = readUint16(reader);
 				const y = readUint16(reader);
 				const type = readUint8(reader);
-				setTile(game.map, x, y, type);
+				setTile(game[symGameMap], x, y, type);
 				break;
 			}
 			default:
@@ -556,7 +558,7 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info: string | Uint8Array, crc: number) {
 	const update = (pony: Pony) => {
 		pony.crc = crc;
-		updatePonyInfo(pony, info, game.map, game.applyChanges);
+		updatePonyInfo(pony, info, game[symGameMap], game.applyChanges);
 		game.onPonyAddOrUpdate.next(pony);
 	};
 
@@ -571,10 +573,10 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 }
 
 export function handleRemoveEntity(game: PonyTownGame, id: number) {
-	const entity = findEntityById(game.map, id);
+	const entity = findEntityById(game[symGameMap], id);
 
 	if (entity) {
-		removeEntity(game.map, entity);
+		removeEntity(game[symGameMap], entity);
 	} else {
 		log(`handleRemoveEntity: Missing entity: ${id}`);
 	}
@@ -602,7 +604,7 @@ function findPonyById(map: WorldMap, id: number) {
 }
 
 export function handleAction(game: PonyTownGame, id: number, action: Action) {
-	const pony = findPonyById(game.map, id);
+	const pony = findPonyById(game[symGameMap], id);
 
 	if (pony) {
 		switch (action) {
@@ -673,8 +675,8 @@ export function playEffect(game: PonyTownGame, target: Entity, type: number) {
 
 	try {
 		const entity = createAnEntity(type, 0, target.x, target.y, {}, game.paletteManager, game);
-		addEntity(game.map, entity);
-		setTimeout(() => removeEntityDirectly(game.map, entity), 1000);
+		addEntity(game[symGameMap], entity);
+		setTimeout(() => removeEntityDirectly(game[symGameMap], entity), 1000);
 	} catch (e) {
 		DEVELOPMENT && console.error(e);
 	}
@@ -685,7 +687,7 @@ export function findEntityOrMockByAnyMeans(game: PonyTownGame, id: number) {
 		return undefined;
 	}
 
-	let entity: Entity | FakeEntity | undefined = findEntityById(game.map, id);
+	let entity: Entity | FakeEntity | undefined = findEntityById(game[symGameMap], id);
 
 	if (!entity && game.party) {
 		const member = findById(game.party.members, id);
@@ -693,7 +695,7 @@ export function findEntityOrMockByAnyMeans(game: PonyTownGame, id: number) {
 	}
 
 	if (!entity) {
-		const friend = game.model.friends && game.model.friends.find(f => f.entityId === id);
+		const friend = game.model[symModelFriends] && game.model[symModelFriends]!.find(f => f.entityId === id);
 
 		if (friend) {
 			entity = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.actualName, crc: friend.crc };
@@ -710,8 +712,8 @@ export function findEntityOrMockByAnyMeans(game: PonyTownGame, id: number) {
 export function findBestEntityByName(game: PonyTownGame, name: string): Entity | FakeEntity | undefined {
 	const regex = new RegExp(`^${escapeRegExp(name)}$`, 'i');
 
-	if (game.model.friends) {
-		for (const friend of game.model.friends) {
+	if (game.model[symModelFriends]) {
+		for (const friend of game.model[symModelFriends]!) {
 			if (friend.online && friend.entityId && regex.test(friend.actualName)) {
 				return { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.actualName, crc: friend.crc };
 			}
@@ -721,7 +723,7 @@ export function findBestEntityByName(game: PonyTownGame, name: string): Entity |
 	let result: Entity | FakeEntity | undefined = undefined;
 
 	if (game.player) {
-		for (const entity of game.map.entities) {
+		for (const entity of game[symGameMap].entities) {
 			if (entity.type === PONY_TYPE && entity.id !== game.playerId && !isHidden(entity) && entity.name && regex.test(entity.name)) {
 				if (!result || (distance(game.player, entity) < distance(game.player, result))) {
 					result = entity;
@@ -742,8 +744,8 @@ export function findMatchingEntityNames(game: PonyTownGame, match: string): stri
 	const ids = new Set<number>();
 	const regex = new RegExp(`^${escapeRegExp(match)}`, 'i');
 
-	if (game.model.friends) {
-		for (const friend of game.model.friends) {
+	if (game.model[symModelFriends]) {
+		for (const friend of game.model[symModelFriends]!) {
 			if (friend.online && friend.entityId && friend.actualName && regex.test(friend.actualName)) {
 				ids.add(friend.entityId);
 				result.push(friend.actualName);
@@ -751,7 +753,7 @@ export function findMatchingEntityNames(game: PonyTownGame, match: string): stri
 		}
 	}
 
-	for (const entity of game.map.entities) {
+	for (const entity of game[symGameMap].entities) {
 		if (
 			entity.type === PONY_TYPE &&
 			entity.id !== game.playerId &&
@@ -798,8 +800,8 @@ export function handleSays(game: PonyTownGame, id: number, message: string, type
 }
 
 function isFriendEntityId(game: PonyTownGame, id: number) {
-	if (game.model.friends) {
-		for (const friend of game.model.friends) {
+	if (game.model[symModelFriends]) {
+		for (const friend of game.model[symModelFriends]!) {
 			if (friend.entityId === id) {
 				return true;
 			}
@@ -880,7 +882,7 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 			const time = 3;
 
 			if (saysType === undefined || (isTypingMessage(saysType) && saysType !== saysType)) {
-				addChatBubble(game.map, entity, { message, type, total : time, timer: time, typingTime: 0, created: Date.now() });
+				addChatBubble(game[symGameMap], entity, { message, type, total : time, timer: time, typingTime: 0, created: Date.now() });
 			} else if (entity.says && isTypingMessage(saysType)) {
 				if (entity.says.type === saysType) {
 					entity.says.timer = entity.says.total! * 0.9; // extend time by skipping popup animation
@@ -891,9 +893,9 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		const bubbleEntity = isWhisperTo(type) ? game.player : entity;
 		const friend = game.model.friends && game.model.friends.find(f => f.entityId === entity.id);
 
-		if (bubbleEntity && !bubbleEntity.fake && game.map.entitiesById.has(bubbleEntity.id)) {
+		if (bubbleEntity && !bubbleEntity.fake && game[symGameMap].entitiesById.has(bubbleEntity.id)) {
 			const total = getSaysTime(message);
-			addChatBubble(game.map, bubbleEntity, { message, type, total, timer: total, created: Date.now() });
+			addChatBubble(game[symGameMap], bubbleEntity, { message, type, total, timer: total, created: Date.now() });
 		}
 
 		if (isWhisper(type)) {
@@ -929,7 +931,7 @@ export function subscribeRegion(game: PonyTownGame, data: Uint8Array) {
 	const { x, y, updates, tileData } = decodeUpdate(data);
 	const region = createRegion(x, y, tileData!);
 	const initial = !game.loaded;
-	setRegion(game.map, x, y, region);
+	setRegion(game[symGameMap], x, y, region);
 
 	for (const update of updates) {
 		handleAddEntity(game, region, update, initial);
@@ -993,15 +995,15 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 }
 
 export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusData[], removeMissing: boolean) {
-	if (!game.model.friends)
+	if (!game.model[symModelFriends])
 		return;
 
 	for (const { accountId, accountName, status, entityId, name, info, crc, nameBad = false } of friends) {
-		let friend = game.model.friends.find(f => f.accountId === accountId);
+		let friend = game.model[symModelFriends]!.find(f => f.accountId === accountId);
 
 		if (hasFlag(status, FriendStatusFlags.Remove)) {
 			if (friend) {
-				removeItem(game.model.friends, friend);
+				removeItem(game.model[symModelFriends]!, friend);
 			}
 		} else {
 			if (!friend) {
@@ -1014,11 +1016,11 @@ export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusDat
 					pony: undefined,
 					entityId: 0,
 					crc: 0,
-					ponyInfo: undefined,
+					[symPonyInfo]: undefined,
 					actualName: '',
 				};
 
-				game.model.friends.push(friend);
+				game.model[symModelFriends]!.push(friend);
 			}
 
 			friend.online = hasFlag(status, FriendStatusFlags.Online);
@@ -1049,7 +1051,7 @@ export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusDat
 
 			if (info !== undefined) {
 				friend.pony = info;
-				friend.ponyInfo = decodePonyInfo(info, mockPaletteManager);
+				friend[symPonyInfo] = decodePonyInfo(info, mockPaletteManager);
 			}
 
 			if (friend.entityId && game.whisperTo && game.whisperTo.id === friend.entityId) {
@@ -1060,15 +1062,15 @@ export function handleUpdateFriends(game: PonyTownGame, friends: FriendStatusDat
 	}
 
 	if (removeMissing) {
-		for (let i = game.model.friends.length - 1; i >= 0; i--) {
-			if (!friends.find(f => f.accountId === game.model.friends![i].accountId)) {
-				game.model.friends.splice(i, 1);
+		for (let i = game.model[symModelFriends]!.length - 1; i >= 0; i--) {
+			if (!friends.find(f => f.accountId === game.model[symModelFriends]![i].accountId)) {
+				game.model[symModelFriends]!.splice(i, 1);
 			}
 		}
 
 		DEVELOPMENT && console.log('Refreshing friend list');
 	}
 
-	game.model.friends.sort(compareFriends);
+	game.model[symModelFriends]!.sort(compareFriends);
 	game.apply(() => { });
 }

@@ -24,6 +24,7 @@ import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
+import { symGameMap } from '../common/symbols';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -41,7 +42,7 @@ export class ClientActions implements SocketClient {
 	private apply: Apply = func => this.zone.run(func);
 	connected() {
 		resetGameFields(this.game);
-		this.game.map = createWorldMap();
+		this.game[symGameMap] = createWorldMap();
 		this.game.inventory = { items: [] };
 		this.game.player = undefined;
 		this.game.joined();
@@ -73,7 +74,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [Bin.Obj, Bin.Obj] })
 	mapState(info: MapInfo, state: MapState) {
-		this.game.map = createWorldMap(info, state);
+		this.game[symGameMap] = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
@@ -82,7 +83,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		this.game.map.state = state;
+		this.game[symGameMap].state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
@@ -122,7 +123,7 @@ export class ClientActions implements SocketClient {
 			this.game.onPartyUpdate.next();
 		}
 
-		const entity = findEntityById(this.game.map, id) as Pony | undefined;
+		const entity = findEntityById(this.game[symGameMap], id) as Pony | undefined;
 
 		if (entity) {
 			entity.name = name;
@@ -133,7 +134,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(unsubscribes: number[], subscribes: Uint8Array[], updates: Uint8Array | null, regions: Uint8Array[], says: SayData[]) {
-		removeRegions(this.game.map, unsubscribes, this.game.weatherHandler);
+		removeRegions(this.game[symGameMap], unsubscribes, this.game.weatherHandler);
 
 		for (const subscribe of subscribes) {
 			subscribeRegion(this.game, subscribe);
@@ -159,7 +160,7 @@ export class ClientActions implements SocketClient {
 			}
 
 			for (const tile of tiles) {
-				setTileAtRegion(this.game.map, x, y, tile.x, tile.y, tile.type);
+				setTileAtRegion(this.game[symGameMap], x, y, tile.x, tile.y, tile.type);
 			}
 
 			if (tiles.length) {
@@ -220,7 +221,7 @@ export class ClientActions implements SocketClient {
 				this.gameService.leftMessage = string;
 				break;
 			case Action.Shoot:
-				const pony = this.game.map.entitiesById.get(id);
+				const pony = this.game[symGameMap].entitiesById.get(id);
 				if (pony && isPony(pony)) {
 					shoot(this.game, pony, param as number);
 				}
@@ -232,7 +233,7 @@ export class ClientActions implements SocketClient {
 	@Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.game.player = undefined;
-		this.game.map = createWorldMap();
+		this.game[symGameMap] = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
@@ -242,7 +243,7 @@ export class ClientActions implements SocketClient {
 		const createOrUseDefaultCharacter = () => {
 			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo, mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
-		const pony = (entityId && findPonyById(this.game.map, entityId)) || createOrUseDefaultCharacter();
+		const pony = (entityId && findPonyById(this.game[symGameMap], entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
 
@@ -255,14 +256,14 @@ export class ClientActions implements SocketClient {
 	@Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(currentId: number, newId: number) {
 		if (isSelected(this.game, currentId)) {
-			this.game.select(newId ? findPonyById(this.game.map, newId) : undefined);
+			this.game.select(newId ? findPonyById(this.game[symGameMap], newId) : undefined);
 		}
 	}
 	@Method({ binary: [[BinEntityId, Bin.U8]] })
 	updateParty(party: [number, PartyFlags][] | undefined) {
 		const members = party && party.map<PartyMember>(([id, flags]) => ({
 			id,
-			pony: findPonyById(this.game.map, id) || this.game.fallbackPonies.get(id),
+			pony: findPonyById(this.game[symGameMap], id) || this.game.fallbackPonies.get(id),
 			self: id === this.game.playerId,
 			leader: hasFlag(flags, PartyFlags.Leader),
 			pending: hasFlag(flags, PartyFlags.Pending),

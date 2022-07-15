@@ -26,6 +26,7 @@ import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
 import { updateBullets } from '../client/guns/gunsLogic';
+import { symGameMap, symPalettePonyInfo } from './symbols';
 
 
 const defaultMapInfo: MapInfo = {
@@ -409,7 +410,7 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 		map.entitiesById.set(entity.id, entity);
 	}
 
-	if (isPony(entity) && entity.palettePonyInfo === undefined) {
+	if (isPony(entity) && entity[symPalettePonyInfo] === undefined) {
 		map.poniesToDecode.push(entity);
 	}
 
@@ -676,7 +677,7 @@ export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): bool
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
-	const map = game.map;
+	const map = game[symGameMap];
 
 	for (const entity of map.entitiesMoving) {
 		updatePosition(entity, delta, map);
@@ -814,7 +815,7 @@ export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, 
 	}
 
 	map.poniesToDecode = poniesToDecode.filter((pony, i) => {
-		if (pony.palettePonyInfo !== undefined) {
+		if (pony[symPalettePonyInfo] !== undefined) {
 			return false;
 		} else if (decode.has(i)) {
 			ensurePonyInfoDecoded(pony);

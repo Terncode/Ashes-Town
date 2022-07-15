@@ -7,6 +7,7 @@ import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
 import * as lang from './../../../client/localizationStrings/langFriendsBox';
 import { definedLocalization } from '../../../client/gameUtils';
+import { symModelFriends, symPonyInfo } from '../../../common/symbols';
 
 @Component({
 	selector: 'friends-box',
@@ -25,7 +26,7 @@ export class FriendsBox {
 	constructor(private settings: SettingsService, private model: Model, private game: PonyTownGame) {
 	}
 	get friends() {
-		return this.model.friends;
+		return this.model[symModelFriends];
 	}
 	get hidden() {
 		return !!this.settings.account.hidden;
@@ -50,10 +51,10 @@ export class FriendsBox {
 		this.removing = undefined;
 	}
 	confirmRemove() {
-		if (this.removing && this.model.friends) {
+		if (this.removing && this.model[symModelFriends]) {
 			const { accountId } = this.removing;
 			this.game.send(server => server.actionParam(Action.RemoveFriend, accountId));
-			removeItem(this.model.friends, this.removing);
+			removeItem(this.model[symModelFriends]!, this.removing);
 			this.removing = undefined;
 		}
 	}
@@ -63,5 +64,8 @@ export class FriendsBox {
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
+	}
+	getPonyInfo(friend: Friend) {
+		return friend[symPonyInfo];
 	}
 }

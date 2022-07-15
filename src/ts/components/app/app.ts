@@ -21,6 +21,7 @@ import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
 import * as lang from '../../client/localizationStrings/langApp';
 import { definedLocalization } from '../../client/gameUtils';
+import { symGameMap, symGameServiceSelected } from '../../common/symbols';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -96,7 +97,7 @@ export class App implements OnInit, OnDestroy {
 		return this.game.notifications;
 	}
 	get selected() {
-		return this.gameService.selected;
+		return this.gameService[symGameServiceSelected];
 	}
 	get playing() {
 		return this.gameService.playing;
@@ -195,7 +196,7 @@ export class App implements OnInit, OnDestroy {
 			return;
 		}
 
-		let entity = findEntityById(this.game.map, message.entityId);
+		let entity = findEntityById(this.game[symGameMap], message.entityId);
 
 		if (entity && (!isPony(entity) || entity === this.game.player)) {
 			return;
