@@ -198,7 +198,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 	log(systemMessage(`${account}`, `removed pony [${_id}] "${name}" ${info}`));
 }
 
-const COPY_DISTANCE = 5;
+const COPY_DISTANCE = 20;
 const COPY_DETECTION = SECOND * 30;
 const COPY_MATCH = 0.5; // 80%
 export async function swapCharacter(client: IClient, world: World, query: MongoQuery<ICharacter>) {
