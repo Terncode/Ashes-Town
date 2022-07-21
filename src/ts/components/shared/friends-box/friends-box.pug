@@ -21,35 +21,36 @@
 							| {{getLang(lang.lShowAsOffline)}}
 		.friends-list(*ngIf="friends && friends.length; else noFriends")
 			//- [itemSize]="42")
-			.friends-item(
-				dropdown
-				*ngFor="let f of friends"
-				[ngClass]="f.online ? 'online' : 'offline'"
-				[useOutlet]="true"
-				[hookToCanvas]="true"
-				[focusOnOpen]="false"
-				[focusOnClose]="false")
-				button.d-flex(dropdownToggle)
-					portrait-box.mr-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
-					.flex-grow-1.friends-item-details
-						.friends-item-name {{f.actualName}}&#160;
-						.friends-item-more
-							.text-success.float-right.ml-2(*ngIf="f.online") {{getLang(lang.lOnline)}}
-							.text-muted.float-right.ml-2(*ngIf="!f.online") {{getLang(lang.lOffline)}}
-							.text-muted.friends-item-account {{f.accountName}}
-				.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
-					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
-						| {{getLang(lang.lCancel)}}
-					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
-						| {{getLang(lang.lConfirmRemove)}}
-				//- span.badge.badge-none.friends-item-server PG
-				.options-dropdown-menu.dropdown-menu(*dropdownMenu)
-					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") {{getLang(lang.lSendWhisper)}}
-					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") {{getLang(lang.lInviteToParty)}}
-					.dropdown-divider
-					button.dropdown-item((click)="remove(f)") {{getLang(lang.lRemove)}}
-		ng-template(#noFriends)
-			.text-center.text-muted.p-2(*ngIf="friends")
-				| {{getLang(lang.lSelectPlayer1)}} #[fa-icon([icon]="userOptionsIcon")] {{getLang(lang.lSelectPlayer2)}}
-			.text-center.text-muted.p-2(*ngIf="!friends")
-				| {{getLang(lang.lLoading)}}
+			virtual-list.friends-list([itemSize]="42")
+				.friends-item(
+					dropdown
+					*virtualFor="let f of friends; index as i; count as c"
+					[ngClass]="f.online ? 'online' : 'offline'"
+					[useOutlet]="true"
+					[hookToCanvas]="true"
+					[focusOnOpen]="false"
+					[focusOnClose]="false")
+					button.d-flex(dropdownToggle)
+						portrait-box.mr-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
+						.flex-grow-1.friends-item-details
+							.friends-item-name {{f.actualName}}&#160;
+							.friends-item-more
+								.text-success.float-right.ml-2(*ngIf="f.online") {{getLang(lang.lOnline)}}
+								.text-muted.float-right.ml-2(*ngIf="!f.online") {{getLang(lang.lOffline)}}
+								.text-muted.friends-item-account {{f.accountName}}
+					.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
+						button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
+							| {{getLang(lang.lCancel)}}
+						button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
+							| {{getLang(lang.lConfirmRemove)}}
+					//- span.badge.badge-none.friends-item-server PG
+					.options-dropdown-menu.dropdown-menu(*dropdownMenu)
+						button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") {{getLang(lang.lSendWhisper)}}
+						button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") {{getLang(lang.lInviteToParty)}}
+						.dropdown-divider
+						button.dropdown-item((click)="remove(f)") {{getLang(lang.lRemove)}}
+			ng-template(#noFriends)
+				.text-center.text-muted.p-2(*ngIf="friends")
+					| {{getLang(lang.lSelectPlayer1)}} #[fa-icon([icon]="userOptionsIcon")] {{getLang(lang.lSelectPlayer2)}}
+				.text-center.text-muted.p-2(*ngIf="!friends")
+					| {{getLang(lang.lLoading)}}
