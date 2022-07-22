@@ -10,11 +10,62 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
+import { DefinedLocalization } from '../../common/localization';
 
 export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;
 export const INVITE_REJECTED_LIMIT = 5;
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
+
+const lReachedInviteRejectionLimit = DefinedLocalization.define({
+	default: 'Reached invite rejection limit',
+	//ru: '',
+});
+
+const lCannotInvite = DefinedLocalization.define({
+	default: 'Cannot invite',
+	ru: 'nanaa',
+});
+
+const lYouNeedToBePartyLeader = DefinedLocalization.define({
+	default: 'You need to be party leader',
+	//ru: '',
+});
+
+const lPartyIsFull = DefinedLocalization.define({
+	default: 'Party is full',
+	//ru: '',
+});
+
+const lAlreadyInAParty = DefinedLocalization.define({
+	default: 'Already in a party',
+	//ru: '',
+});
+const lAlreadyInvited = DefinedLocalization.define({
+	default: 'Already invited',
+	//ru: '',
+});
+
+const lTooManyPendingInvites = DefinedLocalization.define({
+	default:  'Too many pending invites',
+	//ru: '',
+});
+
+const lPlayerIsOffline = DefinedLocalization.define({
+	default:  'Player is offline',
+	//ru: '',
+});
+
+
+const lNotInTheParty = DefinedLocalization.define({
+	default:  'Not in the party',
+	//ru: '',
+});
+
+const lPartyNotification = DefinedLocalization.define({
+	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a party`,
+	//ru: `<div class="text-party"><b>RUSSIAN TEXT</b></div><b>#NAME#</b> RUSSIAN TEXT`, // Keep formatting
+});
 
 function toPartyMember(client: IClient, pending: boolean, leader: boolean): [number, PartyFlags] {
 	const flags = (pending ? PartyFlags.Pending : 0)
@@ -140,34 +191,34 @@ export class PartyService {
 		const can = this.limiter.canExecute(leader, client);
 
 		if (can === LimiterResult.LimitReached) {
-			return saySystem(leader, 'Reached invite rejection limit');
+			return saySystem(leader, leader.localization.get(lReachedInviteRejectionLimit));
 		} else if (can !== LimiterResult.Yes) {
-			return saySystem(leader, 'Cannot invite');
+			return saySystem(leader, leader.localization.get(lCannotInvite));
 		}
 
 		if (client.shadowed)
-			return saySystem(leader, 'Cannot invite');
+			return saySystem(leader, leader.localization.get(lCannotInvite));
 
 		if (hasFlag(leader.account.flags, AccountFlags.BlockPartyInvites))
-			return saySystem(leader, 'Cannot invite');
+			return saySystem(leader, leader.localization.get(lCannotInvite));
 
 		if (party && party.leader !== leader)
-			return saySystem(leader, 'You need to be party leader');
+			return saySystem(leader, leader.localization.get(lYouNeedToBePartyLeader));
 
 		if (party && (party.clients.length + party.pending.length) >= PartyService.getPartyLimit(leader))
-			return saySystem(leader, 'Party is full');
+			return saySystem(leader, leader.localization.get(lPartyIsFull));
 
 		if (client.party)
-			return saySystem(leader, 'Already in a party');
+			return saySystem(leader, leader.localization.get(lAlreadyInAParty));
 
 		if (party && party.pending.some(p => p.client === client))
-			return saySystem(leader, 'Already invited');
+			return saySystem(leader, leader.localization.get(lAlreadyInvited));
 
 		if (client.accountSettings.ignorePartyInvites && !isFriend(client, leader))
-			return saySystem(leader, 'Cannot invite');
+			return saySystem(leader, leader.localization.get(lCannotInvite));
 
 		if (this.parties.reduce((sum, p) => sum + p.pending.filter(x => x.client === client).length, 0) >= INVITE_LIMIT)
-			return saySystem(leader, 'Too many pending invites');
+			return saySystem(leader, leader.localization.get(lTooManyPendingInvites));
 
 		const partyExisted = !!leader.party;
 
@@ -187,7 +238,7 @@ export class PartyService {
 				removeItem(this.parties, party);
 			}
 
-			return saySystem(leader, 'Cannot invite');
+			return saySystem(leader, leader.localization.get(lCannotInvite));
 		}
 
 		party.pending.push({ client, notificationId });
@@ -213,13 +264,13 @@ export class PartyService {
 			return;
 
 		if (client.offline)
-			return saySystem(leader, 'Player is offline');
+			return saySystem(leader, leader.localization.get(lPlayerIsOffline));
 
 		if (party.leader !== leader)
-			return saySystem(leader, 'You need to be party leader');
+			return saySystem(leader, leader.localization.get(lYouNeedToBePartyLeader));
 
 		if (!includes(party.clients, client))
-			return saySystem(leader, 'Not in the party');
+			return saySystem(leader, leader.localization.get(lNotInTheParty));
 
 		party.leader = client;
 		if (client.map.usage === MapUsage.Party) {
@@ -354,7 +405,7 @@ export class PartyService {
 			sender: leader,
 			name: leader.pony.name || '',
 			entityId: leader.pony.id,
-			message: `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a party`,
+			message: client.localization.get(lPartyNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
 			accept: () => this.acceptInvitation(party, client, leader),
