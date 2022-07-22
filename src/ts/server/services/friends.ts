@@ -8,7 +8,7 @@ import { saySystem } from '../chat';
 import { logger } from '../logger';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { updateEntityPlayerState } from '../playerUtils';
+import { isHiddenBy, updateEntityPlayerState } from '../playerUtils';
 import { getEntityName } from '../entityUtils';
 
 export const PENDING_LIMIT = 2;
@@ -159,6 +159,12 @@ export class FriendsService {
 	}
 
 	private acceptInvitation(client: IClient, friend: IClient, notificationId: number) {
+		if (isHiddenBy(client, friend)) {
+			this.removePending(client, friend);
+			client.reporter.systemLog(`Friend request failed due to being hidden`);
+			return;
+		}
+
 		client.reporter.systemLog(`Friend request accepted by [${friend.accountId}]`);
 		saySystem(client, `Friend request accepted by ${getEntityName(friend.pony, client)}`);
 

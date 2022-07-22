@@ -226,6 +226,11 @@ export class HidingService {
 		return this.isHidden(who.accountId, from.accountId);
 	}
 	hide(byClient: IClient, whoClient: IClient, timeout: number) {
+		if (byClient.friends.has(whoClient.accountId)) {
+			saySystem(byClient, byClient.localization.get(cannotHideFriends));
+			return false;
+		}
+
 		const by = byClient.accountId;
 		const who = whoClient.accountId;
 
