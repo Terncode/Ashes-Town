@@ -10,10 +10,66 @@ import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { isHiddenBy, updateEntityPlayerState } from '../playerUtils';
 import { getEntityName } from '../entityUtils';
+import { DefinedLocalization } from '../../common/localization';
 
 export const PENDING_LIMIT = 2;
 export const REJECTED_LIMIT = 5;
 export const REJECTED_TIMEOUT = 2 * HOUR;
+
+const lRejectionLimitReached = DefinedLocalization.define({
+	default: 'Reached request rejection limit',
+	// ru: ''
+});
+const lCannotSendRequest = DefinedLocalization.define({
+	default: 'Cannot send request',
+	// ru: ''
+});
+
+const lAlreadySentRequest = DefinedLocalization.define({
+	default: 'Already sent request',
+	// ru: ''
+});
+
+const lTooManyPendingRequests = DefinedLocalization.define({
+	default: 'Too many pending requests',
+	// ru: ''
+});
+
+
+const lTargetPlayerFriendListIsFull = DefinedLocalization.define({
+	default: 'Target player friend list is full',
+	// ru: ''
+});
+
+const lYourFriendListIsFull = DefinedLocalization.define({
+	default: 'Your friend list is full',
+	// ru: ''
+});
+
+const lAlreadyOnFriendsList = DefinedLocalization.define({
+	default: 'Already on friends list',
+	// ru: ''
+});
+
+const lFriendRequestSentTo = DefinedLocalization.define({
+	default: 'Friend request sent to $NAME',
+	// ru: ''
+});
+
+const lFriendRequestAcceptedBy = DefinedLocalization.define({
+	default: 'Friend request accepted by $NAME',
+	// ru: ''
+});
+
+const lFriendRequestRejectedBy = DefinedLocalization.define({
+	default: 'Friend request rejected by $NAME',
+	// ru: ''
+});
+
+const lFriendRequestNotification = DefinedLocalization.define({
+	default: `<div class="text-friends"><b>Friend request</b></div><b>#NAME#</b> wants to add you to their friends`,
+	//ru: `<div class="text-friends"><b> RUSSIAN TEXT </b></div><b>#NAME#</b> RUSSIAN TEXT` // Keep formatting
+});
 
 export function isFriend(client: IClient, friend: IClient) {
 	return client.friends.has(friend.accountId);
@@ -104,45 +160,45 @@ export class FriendsService {
 		const can = this.limiter.canExecute(client, target);
 
 		if (can === LimiterResult.LimitReached) {
-			return saySystem(client, 'Reached request rejection limit');
+			return saySystem(client, client.localization.get(lRejectionLimitReached));
 		} else if (can !== LimiterResult.Yes) {
-			return saySystem(client, 'Cannot send request');
+			return saySystem(client, client.localization.get(lCannotSendRequest));
 		}
 
 		const pending = this.pending.get(client.accountId) || new Set();
 
 		if (pending.has(target.accountId))
-			return saySystem(client, 'Already sent request');
+			return saySystem(client, client.localization.get(lAlreadySentRequest));
 
 		if (isFriend(client, target))
-			return saySystem(client, 'Already on friends list');
+			return saySystem(client, client.localization.get(lAlreadyOnFriendsList));
 
 		if (client.friends.size >= this.getFriendsListLimit(client))
-			return saySystem(client, 'Your friend list is full');
+			return saySystem(client, client.localization.get(lYourFriendListIsFull));
 
 		if (target.friends.size >= this.getFriendsListLimit(target))
-			return saySystem(client, 'Target player friend list is full');
+			return saySystem(client, client.localization.get(lTargetPlayerFriendListIsFull));
 
 		if (hasFlag(client.account.flags, AccountFlags.BlockFriendRequests))
-			return saySystem(client, 'Cannot send request');
+			return saySystem(client, client.localization.get(lCannotSendRequest));
 
 		if (target.accountSettings.ignoreFriendInvites)
-			return saySystem(client, 'Cannot send request');
+			return saySystem(client, client.localization.get(lCannotSendRequest));
 
 		if (pending.size >= PENDING_LIMIT)
-			return saySystem(client, 'Too many pending requests');
+			return saySystem(client, client.localization.get(lTooManyPendingRequests));
 
 		const notificationId = this.addInviteNotification(client, target);
 
 		if (!notificationId) {
-			return saySystem(client, 'Cannot send request');
+			return saySystem(client, client.localization.get(lCannotSendRequest));
 		}
 
 		pending.add(target.accountId);
 		this.pending.set(client.accountId, pending);
 		client.reporter.systemLog(`Friend request [${target.accountId}]`);
 
-		saySystem(client, `Friend request sent to ${getEntityName(target.pony, client)}`);
+		saySystem(client, client.localization.get(lFriendRequestSentTo).replace(/\$NAME/g, getEntityName(target.pony, client) || ''));
 	}
 	private getFriendsListLimit(client: IClient) {
 		if (client.supporterData) {
@@ -162,11 +218,12 @@ export class FriendsService {
 		if (isHiddenBy(client, friend)) {
 			this.removePending(client, friend);
 			client.reporter.systemLog(`Friend request failed due to being hidden`);
+			saySystem(client, client.localization.get(lFriendRequestRejectedBy).replace(/\$NAME/g, getEntityName(friend.pony, client) || ''));
 			return;
 		}
 
 		client.reporter.systemLog(`Friend request accepted by [${friend.accountId}]`);
-		saySystem(client, `Friend request accepted by ${getEntityName(friend.pony, client)}`);
+		saySystem(client, client.localization.get(lFriendRequestAcceptedBy).replace(/\$NAME/g, getEntityName(friend.pony, client) || ''));
 
 		addFriend(client.accountId, friend.accountId)
 			.catch(e => {
@@ -188,7 +245,8 @@ export class FriendsService {
 	}
 	private rejectInvitation(client: IClient, friend: IClient, notificationId: number) {
 		client.reporter.systemLog(`Friend request rejected by [${friend.accountId}]`);
-		saySystem(client, `Friend request rejected by ${getEntityName(friend.pony, client)}`);
+
+		saySystem(client, client.localization.get(lFriendRequestRejectedBy).replace(/\$NAME/g, getEntityName(friend.pony, client) || ''));
 		this.removePending(client, friend);
 		this.notificationService.removeNotification(friend, notificationId);
 		this.countReject(client);
@@ -217,7 +275,7 @@ export class FriendsService {
 			sender: client,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
-			message: `<div class="text-friends"><b>Friend request</b></div><b>#NAME#</b> wants to add you to their friends`,
+			message: friend.localization.get(lFriendRequestNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
 			accept: () => this.acceptInvitation(client, friend, notificationId),
