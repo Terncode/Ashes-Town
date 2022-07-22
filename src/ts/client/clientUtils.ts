@@ -12,7 +12,7 @@ import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
-import { lPastSupporterRewards, lSupporterRewards } from './localizationStrings/langSupporter';
+import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);

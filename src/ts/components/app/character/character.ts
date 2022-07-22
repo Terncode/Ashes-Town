@@ -29,7 +29,7 @@ import { emptyTag, getAvailableTags } from '../../../common/tags';
 import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-editor';
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langApp';
+import * as lang from '../../../client/localization/langApp';
 import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];

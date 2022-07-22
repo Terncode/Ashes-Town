@@ -12,7 +12,7 @@ import {
 } from '../../../client/icons';
 import { SettingsService } from '../../services/settingsService';
 import { Audio } from '../../services/audio';
-import * as lang from '../../../client/localizationStrings/langSettingsBox';
+import * as lang from '../../../client/localization/langSettingsBox';
 import { definedLocalization } from '../../../client/gameUtils';
 
 

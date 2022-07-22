@@ -4,7 +4,7 @@ import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { DetailedTrade, EntityButtonAction, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
 import { canAddItemToInventory, countItemInInventory, getInventoryItemById, getInventorySlotsCount } from '../../../common/inventory';
-import * as lang from '../../../client/localizationStrings/langTradeModal';
+import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
 import { symGameSocket } from '../../../common/symbols';

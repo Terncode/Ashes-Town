@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { ItemPickableData, PickableData } from '../../../common/interfaces';
-import * as lang from '../../../client/localizationStrings/langTradeModal';
+import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';
 import { getLocalizedEntityName } from '../../../common/entityNamers';

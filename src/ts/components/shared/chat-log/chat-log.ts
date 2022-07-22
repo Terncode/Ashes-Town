@@ -16,7 +16,7 @@ import { colorToRGBA, rgb2hsl, HSL, hsl2CSS } from '../../../common/color';
 import * as moment from 'moment';
 import { isUsingTouch } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langChatLog';
+import * as lang from '../../../client/localization/langChatLog';
 import { symGameMap, symPalettePonyInfo } from '../../../common/symbols';
 
 interface IndexEntryUser {

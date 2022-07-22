@@ -4,7 +4,7 @@ import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { WarpData, WarpPoint } from '../../../common/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langTradeModal';
+import * as lang from '../../../client/localization/langTradeModal';
 import { symGameSocket } from '../../../common/symbols';
 
 @Component({

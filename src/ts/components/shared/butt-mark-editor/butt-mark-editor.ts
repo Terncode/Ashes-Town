@@ -4,7 +4,7 @@ import { PonyInfo } from '../../../common/interfaces';
 import { CM_SIZE } from '../../../common/constants';
 import { faTrash, faEraser, faPaintBrush, faEyeDropper } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langApp';
+import * as lang from '../../../client/localization/langApp';
 
 export interface ButtMarkEditorState {
 	brushType: string;

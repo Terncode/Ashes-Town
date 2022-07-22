@@ -5,7 +5,7 @@ import { PonyTownGame } from '../../../client/game';
 import { PlayerAction, Action } from '../../../common/interfaces';
 import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
-import * as lang from './../../../client/localizationStrings/langFriendsBox';
+import * as lang from './../../../client/localization/langFriendsBox';
 import { definedLocalization } from '../../../client/gameUtils';
 import { symModelFriends, symPonyInfo } from '../../../common/symbols';
 

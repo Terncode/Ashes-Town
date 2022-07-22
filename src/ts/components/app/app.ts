@@ -19,7 +19,7 @@ import { isPony } from '../../common/pony';
 import { findEntityById } from '../../common/worldMap';
 import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
-import * as lang from '../../client/localizationStrings/langApp';
+import * as lang from '../../client/localization/langApp';
 import { definedLocalization } from '../../client/gameUtils';
 import { symGameMap, symGameServiceSelected } from '../../common/symbols';
 

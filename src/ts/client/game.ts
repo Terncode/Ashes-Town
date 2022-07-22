@@ -73,7 +73,7 @@ import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
 import { holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
-import * as lang from './localizationStrings/langIngameNotifications';
+import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drinkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';

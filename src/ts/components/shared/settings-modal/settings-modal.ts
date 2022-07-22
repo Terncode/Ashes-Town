@@ -10,9 +10,9 @@ import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
-import * as lang from '../../../client/localizationStrings/langSettingsModal';
+import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
-import { Lang, languages } from '../../../client/localizationStrings/langApp';
+import { Lang, languages } from '../../../client/localization/langApp';
 import { isUsingTouch } from '../../../client/data';
 
 
