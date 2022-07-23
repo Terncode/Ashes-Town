@@ -14,6 +14,8 @@ import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange 
 import { setFlag, clamp } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
 import { symGameMap, symGameSelected } from '../../../common/symbols';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langPonyBox';
 
 @Component({
 	selector: 'pony-box',
@@ -21,6 +23,7 @@ import { symGameMap, symGameSelected } from '../../../common/symbols';
 	styleUrls: ['pony-box.scss'],
 })
 export class PonyBox {
+	readonly lang = lang;
 	readonly leaderIcon = partyLeaderIcon;
 	readonly inviteIcon = faUserPlus;
 	readonly removeIcon = faUserTimes;
@@ -165,5 +168,17 @@ export class PonyBox {
 				server.playerAction(ponyId, PlayerAction.TransferMoney, this.moneyCount);
 			});
 		}
+	}
+	get ignoredText() {
+		return isIgnored(this.pony!) ? this.getLang(this.lang.lUnignorePlayer) : this.getLang(this.lang.lIgnorePlayer);
+	}
+	get giveItemText() {
+		return `${this.getLang(this.lang.lGiveItem)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get transferMoneyText() {
+		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

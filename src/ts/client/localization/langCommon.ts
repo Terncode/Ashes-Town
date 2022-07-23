@@ -60,3 +60,13 @@ export const lSwap = definedLocalization.define({
 	default: 'Swap',
 	ru: 'Сменить',
 });
+
+export const lYes = definedLocalization.define({
+	default: 'Yes',
+	// ru: '',
+});
+
+export const lNo = definedLocalization.define({
+	default: 'No',
+	// ru: '',
+});
