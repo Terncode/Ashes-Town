@@ -1,10 +1,10 @@
 ng-template(#descriptionTooltip)
 	.text-left
-		p {{getLang(lang.charDescHelp1)}}
-		p {{getLang(lang.charDescHelp2)}}
+		p {{getLang(lang.lCharDescHelp1)}}
+		p {{getLang(lang.lCharDescHelp2)}}
 		p
-			| {{getLang(lang.charDescHelp3)}}
-			| {{getLang(lang.charDescHelp4)}}
+			| {{getLang(lang.lCharDescHelp3)}}
+			| {{getLang(lang.lCharDescHelp4)}}
 
 page-loader(*ngIf="!playing")
 
@@ -27,11 +27,11 @@ page-loader(*ngIf="!playing")
 
 			.form-group.text-center
 				button.btn.btn-lg.btn-default([disabled]="!canDuplicate" (click)="duplicate()" aria-label="Duplicate character")
-					| {{getLang(lang.charDuplicate)}}
+					| {{getLang(lang.lCharDuplicate)}}
 				button.btn.btn-lg.btn-default.ml-2([disabled]="!canRevert" (click)="revert()" aria-label="Revert changes")
-					| {{getLang(lang.charRevert)}}
+					| {{getLang(lang.lCharRevert)}}
 				button.btn.btn-lg.btn-default.ml-2([disabled]="!canSave" (click)="save()" aria-label="Save character")
-					| {{getLang(lang.charSave)}}
+					| {{getLang(lang.lCharSave)}}
 
 			play-box(label="Save & Play" [(error)]="error")
 			play-notice
@@ -39,34 +39,34 @@ page-loader(*ngIf="!playing")
 	.col-lg-6.character-tabs([setOutlineHidden]="!customOutlines" [class.character-tab-warning]="updateWarning")
 		h2.sr-only Character customization
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
-			tab([title]="getLang(lang.charBody)")
+			tab([title]="getLang(lang.lCharBody)")
 				.box.character-tab(*tabContent)
 					div(*ngIf="showExport || showHideSupporter")
 						.row.form-group(*ngIf="showHideSupporter")
 							label.col-sm-4.col-form-label.text-supporter
-								| {{getLang(lang.charSuppOptions)}}
+								| {{getLang(lang.lCharSuppOptions)}}
 							.col-sm-8.text-muted.pt-2
-								custom-checkbox([(checked)]="pony.hideSupport") {{getLang(lang.charSuppHide)}}
+								custom-checkbox([(checked)]="pony.hideSupport") {{getLang(lang.lCharSuppHide)}}
 
 						.row.form-group(*ngIf="showExport")
-							label.col-sm-4.col-form-label.text-supporter {{getLang(lang.charSuppExportOptions)}}
+							label.col-sm-4.col-form-label.text-supporter {{getLang(lang.lCharSuppExportOptions)}}
 							.col-sm-8
-								button.btn.btn-sm.btn-default((click)="exportPony()") {{getLang(lang.charSuppExportPony)}}
+								button.btn.btn-sm.btn-default((click)="exportPony()") {{getLang(lang.lCharSuppExportPony)}}
 						hr.my-2
 
 					.row.form-group
-						label.col-sm-4.col-form-label {{getLang(lang.charAdvanced)}}
+						label.col-sm-4.col-form-label {{getLang(lang.lCharAdvanced)}}
 						.col-sm-8.text-muted.pt-1
 							custom-checkbox([(checked)]="pony.respawnAtSpawn")
-								| {{getLang(lang.charRespawn)}}
+								| {{getLang(lang.lCharRespawn)}}
 							custom-checkbox([(checked)]="info.customOutlines")
-								| {{getLang(lang.charOutlines)}}
+								| {{getLang(lang.lCharOutlines)}}
 							custom-checkbox([(checked)]="info.freeOutlines" (checkedChange)="freeOutlinesChanged($event)")
-								| {{getLang(lang.charDarkenOutlines)}}
+								| {{getLang(lang.lCharDarkenOutlines)}}
 							custom-checkbox(
 								[(checked)]="info.darkenLockedOutlines" [disabled]="!info.freeOutlines"
 								(checkedChange)="darkenLockedOutlinesChanged($event)")
-								| {{getLang(lang.charDontDarkenOutlines)}}
+								| {{getLang(lang.lCharDontDarkenOutlines)}}
 
 					.row.form-group(*ngIf="debug")
 						label.col-sm-4.col-form-label Debug options
@@ -74,15 +74,15 @@ page-loader(*ngIf="!playing")
 							button.btn.btn-sm.btn-default((click)="addBlush()") Add blush
 
 					.row.form-group 
-						label.col-sm-4.col-form-label {{getLang(lang.charImportOptions)}}
+						label.col-sm-4.col-form-label {{getLang(lang.lCharImportOptions)}}
 						.col-sm-8
 							//- button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
 							//- button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
-							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.charImportPony)}}
+							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.lCharImportPony)}}
 							input.d-none(#importFile type="file" (change)="importPonies(importFile.files[0])")
 
 					.row.form-group
-						label#social-site-label.col-sm-4.col-form-label {{getLang(lang.charShowSocial)}}
+						label#social-site-label.col-sm-4.col-form-label {{getLang(lang.lCharShowSocial)}}
 						.col-sm-8
 							.dropdown.btn-group(dropdown)
 								button.btn.btn-default.dropdown-toggle(
@@ -108,19 +108,19 @@ page-loader(*ngIf="!playing")
 										strong(*ngIf="!t.id") {{t.name}}
 
 							#social-site-help.text-muted.mt-1
-								| {{getLang(lang.charShowSocialDesc)}}
+								| {{getLang(lang.lCharShowSocialDesc)}}
 
 					.row.form-group
 						label.col-sm-4.col-form-label(for="description")
-							| {{getLang(lang.charDesc)}}
+							| {{getLang(lang.lCharDesc)}}
 							fa-icon.text-muted.ml-2([icon]="infoIcon" [tooltip]="descriptionTooltip" containerClass="tooltip-desc")
 						.col-sm-8
 							input.form-control#description(
-								[(ngModel)]="pony.desc" placeholder="{{getLang(lang.charTagsExample)}}" [maxlength]="maxDescLength")
+								[(ngModel)]="pony.desc" placeholder="{{getLang(lang.lCharTagsExample)}}" [maxlength]="maxDescLength")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label(for="frame-input") {{getLang(lang.charAnim)}}
+							label(for="frame-input") {{getLang(lang.lCharAnim)}}
 							check-box.lock-box([icon]="playIcon" [(checked)]="playAnimation" label="Play animation")
 						.col-sm-8
 							.input-group
@@ -139,7 +139,7 @@ page-loader(*ngIf="!playing")
 
 								.input-group-append.dropdown(dropdown)
 									button.btn.btn-default(
-										*ngIf="canSaveFiles" (click)="export(activeAnimation)" [title]="getLang(lang.charPNG)" aria-label="Save as PNG")
+										*ngIf="canSaveFiles" (click)="export(activeAnimation)" [title]="getLang(lang.lCharPNG)" aria-label="Save as PNG")
 										fa-icon([icon]="saveIcon")
 									button.btn.btn-default.dropdown-toggle(dropdownToggle style="min-width: 80px")
 										strong {{animations[activeAnimation]().name}}
@@ -149,50 +149,50 @@ page-loader(*ngIf="!playing")
 
 					hr
 					fill-outline(
-						[label]="getLang(lang.charCoat)" [(fill)]="info.coatFill" [(outline)]="info.coatOutline"
+						[label]="getLang(lang.lCharCoat)" [(fill)]="info.coatFill" [(outline)]="info.coatOutline"
 						[(outlineLocked)]="info.lockCoatOutline" [outlineHidden]="!customOutlines" (change)="changed()")
 					hr
 					set-selection(
 					.w-100
 						.text-center
 							.d-inline-block.text-left.text-muted
-									| {{getLang(lang.charMatchLegPatterns)}}
+									| {{getLang(lang.lCharMatchLegPatterns)}}
 								custom-checkbox(
 									[(checked)]="matchFrontLegsPatterns" [disabled]="info.lockLegs")
-									| {{getLang(lang.charMatchFrontLegPatterns)}}
+									| {{getLang(lang.lCharMatchFrontLegPatterns)}}
 								custom-checkbox(
 									[(checked)]="matchBackLegsPatterns" [disabled]="info.lockLegs")
-									| {{getLang(lang.charMatchBackLegPatterns)}}
+									| {{getLang(lang.lCharMatchBackLegPatterns)}}
 						br
 						[onlyPatterns]="true" (change)="changed()")
 					set-selection(*ngIf="!matchFrontLegsPatterns"
-						[label]="getLang(lang.charLegsFrontRightPattern)" 
+						[label]="getLang(lang.lCharLegsFrontRightPattern)" 
 						[base]="coatFill" [set]="info.frontLegRight" [sets]="frontLegRight" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
 					set-selection(*ngIf="!matchBackLegsPatterns"
-						[label]="getLang(lang.charHorn)" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
+						[label]="getLang(lang.lCharHorn)" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					.row.form-group
-						label.col-sm-4.col-form-label {{getLang(lang.charMagic)}}
+						label.col-sm-4.col-form-label {{getLang(lang.lCharMagic)}}
 						.col-sm-8
-							color-picker([(color)]="info.magicColor" [label]="getLang(lang.charMagic)")
+							color-picker([(color)]="info.magicColor" [label]="getLang(lang.lCharMagic)")
 					hr
-							| {{getLang(lang.charMatchWings)}}
-						label {{getLang(lang.charNoFly)}}
+							| {{getLang(lang.lCharMatchWings)}}
+						label {{getLang(lang.lCharNoFly)}}
 					set-selection(
-						[label]="info.unlockWings ? getLang(lang.charWingLeft) : getLang(lang.charWings)" [base]="coatFill" [set]="info.wings" [sets]="wings" [compact]="true" (change)="changed()"
-						[label]="getLang(lang.charWingRight)" [base]="coatFill" [set]="info.wingRight" [sets]="wings" [compact]="true" (change)="changed()"
+						[label]="info.unlockWings ? getLang(lang.lCharWingLeft) : getLang(lang.lCharWings)" [base]="coatFill" [set]="info.wings" [sets]="wings" [compact]="true" (change)="changed()"
+						[label]="getLang(lang.lCharWingRight)" [base]="coatFill" [set]="info.wingRight" [sets]="wings" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
-								| {{getLang(lang.charMatchEars)}}
+								| {{getLang(lang.lCharMatchEars)}}
 					set-selection(
-						[label]="info.unlockEars ? getLang(lang.charEarLeft) : getLang(lang.charEars)" [base]="coatFill" [set]="info.ears" [sets]="ears" [compact]="true" (change)="changed()"
-						[label]="getLang(lang.charEarRight)" [base]="coatFill" [set]="info.earRight" [sets]="ears" [compact]="true" (change)="changed()"
+						[label]="info.unlockEars ? getLang(lang.lCharEarLeft) : getLang(lang.lCharEars)" [base]="coatFill" [set]="info.ears" [sets]="ears" [compact]="true" (change)="changed()"
+						[label]="getLang(lang.lCharEarRight)" [base]="coatFill" [set]="info.earRight" [sets]="ears" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					set-selection(
-						[label]="getLang(lang.charBodyExtras)" [set]="info.bodyExtras" [sets]="bodyExtras" (change)="changed()")
+						[label]="getLang(lang.lCharBodyExtras)" [set]="info.bodyExtras" [sets]="bodyExtras" (change)="changed()")
 					hr
 					set-selection(
 						label="Front hooves" [base]="coatFill" [set]="info.frontHooves" [sets]="frontHooves" [compact]="true"
@@ -204,56 +204,56 @@ page-loader(*ngIf="!playing")
 					hr
 					butt-mark-editor([info]="info" [state]="buttMarkState")
 
-			tab([title]="getLang(lang.charMane)")
+			tab([title]="getLang(lang.lCharMane)")
 				.box.character-tab(*tabContent)
 					set-selection(
-						[label]="getLang(lang.charMane2)" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
+						[label]="getLang(lang.lCharMane2)" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
 						[darken]="darken" (change)="changed()")
 					hr
 					set-selection(
-						[label]="getLang(lang.charManeBack)" [base]="maneFill" [set]="info.backMane" [sets]="backManes"
+						[label]="getLang(lang.lCharManeBack)" [base]="maneFill" [set]="info.backMane" [sets]="backManes"
 						[darken]="darken" (change)="changed()")
 
-			tab([title]="getLang(lang.charTail)")
+			tab([title]="getLang(lang.lCharTail)")
 				.box.character-tab(*tabContent)
 					set-selection(
-						[label]="getLang(lang.charTail2)" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
+						[label]="getLang(lang.lCharTail2)" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
 					.form-group.text-center
 						button.btn.btn-sm.btn-default((click)="copyCoatColorToTail()" [disabled]="info.tail.lockFills[0]")
 							| Use body color
 
-			tab([title]="getLang(lang.charFace)")
+			tab([title]="getLang(lang.lCharFace)")
 				.box.character-tab(*tabContent)
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eye-color {{getLang(lang.charEyeColor)}}
+							label#eye-color {{getLang(lang.lCharEyeColor)}}
 							check-box.lock-box(
 								[(checked)]="info.lockEyeColor" [icon]="lockIcon" (checkedChange)="eyeColorLockChanged($event)"
 								label="Lock color for both eyes" title="Lock color for both eyes")
 						.col-sm-8
 							color-picker([(color)]="info.eyeColorRight" (colorChange)="changed()" labelledBy="eye-color")
 					.row.form-group(*ngIf="!info.lockEyeColor")
-						label#eye-color-left.col-sm-4.col-form-label {{getLang(lang.charEyeColorLeft)}}
+						label#eye-color-left.col-sm-4.col-form-label {{getLang(lang.lCharEyeColorLeft)}}
 						.col-sm-8
 							color-picker([(color)]="info.eyeColorLeft" labelledBy="eye-color-left")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eye-whites-label {{getLang(lang.charEyeSclera)}}
+							label#eye-whites-label {{getLang(lang.lCharEyesclera)}}
 							check-box.lock-box(
 								[(checked)]="lockEyeWhites" [icon]="lockIcon" (checkedChange)="eyeWhiteLockChanged($event)"
 								label="Lock left eye white for both eyes" title="Lock left eye white for both eyes")
 						.col-sm-8
 							color-picker([(color)]="info.eyeWhites" (colorChange)="changed()" labelledBy="eye-whites-label")
 					.row.form-group(*ngIf="info.unlockEyeWhites")
-						label#eye-whites-label-left.col-sm-4.col-form-label {{getLang(lang.charEyeScleraLeft)}}
+						label#eye-whites-label-left.col-sm-4.col-form-label {{getLang(lang.lCharEyescleraLeft)}}
 						.col-sm-8
 							color-picker([(color)]="info.eyeWhitesLeft" labelledBy="eye-whites-label-left")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eyes {{info.lockEyes ? getLang(lang.charEyes) : getLang(lang.charEyeRight)}}
+							label#eyes {{info.lockEyes ? getLang(lang.lCharEyes) : getLang(lang.lCharEyeRight)}}
 							check-box.lock-box(
 								[(checked)]="info.lockEyes" [icon]="lockIcon" (checkedChange)="eyeOpennessChanged($event)"
 								label="Lock both eyes" title="Lock both eyes")
@@ -264,7 +264,7 @@ page-loader(*ngIf="!playing")
 								(selectedChange)="eyeOpennessChanged(info.lockEyes)" aria-labelledby="eyes")
 					.row.form-group(*ngIf="!info.lockEyes")
 						.col-sm-4
-							label#left-eye {{getLang(lang.charEyeLeft)}}
+							label#left-eye {{getLang(lang.lCharEyeLeft)}}
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.eyeOpennessLeft" [sprites]="eyesLeft" [fill]="info.eyeColorLeft" [darken]="darken"
@@ -272,7 +272,7 @@ page-loader(*ngIf="!playing")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label {{getLang(lang.charEyeshadow)}}
+							label {{getLang(lang.lCharEyeshadow)}}
 							check-box.lock-box(
 								[(checked)]="info.eyeshadow" (checkedChange)="characterPreview.blink()"
 								label="Use eye shadow" title="Use eye shadow")
@@ -280,7 +280,7 @@ page-loader(*ngIf="!playing")
 							color-picker([(color)]="info.eyeshadowColor" [isDisabled]="!info.eyeshadow" label="Eyeshadow color")
 
 					.row.form-group
-						label#eyelashes.col-sm-4.col-form-label {{getLang(lang.charEyelashes)}}
+						label#eyelashes.col-sm-4.col-form-label {{getLang(lang.lCharEyelashes)}}
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.eyelashes" [sprites]="eyelashes" [fill]="info.eyeColorRight" [darken]="darken"
@@ -288,242 +288,242 @@ page-loader(*ngIf="!playing")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eyelashes-label {{getLang(lang.charEyelashesColor)}}
+							label#eyelashes-label {{getLang(lang.lCharEyelashesColor)}}
 							check-box.lock-box(
 								[(checked)]="lockEyelashColor" [icon]="lockIcon" (checkedChange)="eyelashLockChanged($event)"
 								label="Lock eyelash color for both eyes" title="Lock eyelash color for both eyes")
 						.col-sm-8
 							color-picker([(color)]="info.eyelashColor" (colorChange)="changed()" labelledBy="eyelashes-label")
 					.row.form-group(*ngIf="!lockEyelashColor")
-						label#eyelashes-label-left.col-sm-4.col-form-label {{getLang(lang.charEyelashesColorRight)}}
+						label#eyelashes-label-left.col-sm-4.col-form-label {{getLang(lang.lCharEyelashesColorRight)}}
 						.col-sm-8
 							color-picker([(color)]="info.eyelashColorLeft" labelledBy="eyelashes-label-left")
 
 					hr
 					set-selection(
-						[label]="getLang(lang.charMuzzle)" base="info.coatFill" [set]="info.nose" [sets]="noses" [darken]="darken"
+						[label]="getLang(lang.lCharMuzzle)" base="info.coatFill" [set]="info.nose" [sets]="noses" [darken]="darken"
 						[compact]="true" (change)="changed(); updateMuzzles()")
 					hr
 					set-selection(
-						[label]="getLang(lang.charFacePattern)" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
+						[label]="getLang(lang.lCharFacePattern)" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
 					hr
 					.row.form-group
-						label#fangs.col-sm-4.col-form-label {{getLang(lang.charFangs)}}
+						label#fangs.col-sm-4.col-form-label {{getLang(lang.lCharFangs)}}
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.fangs" [sprites]="fangs" [fill]="info.nose.fills" [darken]="darken"
 								[outline]="info.nose.outlines" [circle]="info.coatFill" aria-labelledby="fangs")
 					.row.form-group
-						label#expression.col-sm-4.col-form-label(for="#expression-selection") {{getLang(lang.charMouth)}}
+						label#expression.col-sm-4.col-form-label(for="#expression-selection") {{getLang(lang.lCharMouth)}}
 						.col-sm-8
 							sprite-selection#expression-selection(
 								[(selected)]="info.muzzle" [sprites]="muzzles" [fill]="info.nose.fills" [darken]="darken"
 								[outline]="info.nose.outlines" [circle]="info.coatFill" [limit]="9" aria-labelledby="expression")
 					hr
 					set-selection(
-						[label]="getLang(lang.charFacialHair)" [base]="maneFill" [set]="info.facialHair" [sets]="facialHair" [darken]="darken"
+						[label]="getLang(lang.lCharFacialHair)" [base]="maneFill" [set]="info.facialHair" [sets]="facialHair" [darken]="darken"
 						(change)="changed()")
 					hr
 					set-selection(
-						[label]="getLang(lang.charMasks)" [base]="maneFill" [set]="info.masks" [sets]="masks" [darken]="darken"
+						[label]="getLang(lang.lCharMasks)" [base]="maneFill" [set]="info.masks" [sets]="masks" [darken]="darken"
 						(change)="changed()")
 					.form-group.d-flex.justify-content-center.pt-2
 						custom-checkbox([(checked)]="info.faceAccAboveMask" (change)="changed()")
-							| {{getLang(lang.charMaskAccessoriesAbove)}}
+							| {{getLang(lang.lCharMaskAccessoriesAbove)}}
 					hr
 
-			tab([title]="getLang(lang.charItems)")
+			tab([title]="getLang(lang.lCharItems)")
 				.box.character-tab(*tabContent)
 					tabset.accessories-tabset(saveActiveTab="character-active-accessory-tab" label="Character accessories")
-						tab([title]="getLang(lang.charHead)")
+						tab([title]="getLang(lang.lCharHead)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charHeadAccessories)" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharHeadAccessories)" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								set-selection(
-									[label]="getLang(lang.charEarAccessories)" [set]="info.earAccessory" [sets]="earAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharEarAccessories)" [set]="info.earAccessory" [sets]="earAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								set-selection(
-									[label]="getLang(lang.charFaceAccessories)" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharFaceAccessories)" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								.form-group.d-flex.justify-content-center.pt-2
 									custom-checkbox([(checked)]="info.faceAccAboveMask" (change)="changed()")
-										| {{getLang(lang.charFaceAccessoriesAbove)}}
+										| {{getLang(lang.lCharFaceAccessoriesAbove)}}
 								hr
 								.form-group.d-flex.justify-content-center.pt-2
-									custom-checkbox([(checked)]="previewExtra") {{getLang(lang.charShowPreview)}}
+									custom-checkbox([(checked)]="previewExtra") {{getLang(lang.lCharShowPreview)}}
 									em.text-muted.ml-2
-										| {{getLang(lang.charShowPreview2)}}
+										| {{getLang(lang.lCharShowPreview2)}}
 								set-selection(
-									[label]="getLang(lang.charToys)" [set]="info.extraAccessory" [sets]="extraAccessories"
+									[label]="getLang(lang.lCharToys)" [set]="info.extraAccessory" [sets]="extraAccessories"
 									[darken]="darken" (change)="changed()")
 
-						tab([title]="getLang(lang.charNeck)")
+						tab([title]="getLang(lang.lCharNeck)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charNeckAccessories)" [set]="info.neckAccessory" [sets]="neckAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharNeckAccessories)" [set]="info.neckAccessory" [sets]="neckAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab([title]="getLang(lang.charLegs)")
+						tab([title]="getLang(lang.lCharLegs)")
 							.accessory-tab(*tabContent)
 								.row.form-group
-									label.col-sm-4.col-form-label {{getLang(lang.charSameAccessory)}}
+									label.col-sm-4.col-form-label {{getLang(lang.lCharSameAccessory)}}
 									.col-sm-8.text-muted.pt-1
 										.mb-2
 											custom-checkbox([(checked)]="info.lockBackLegAccessory")
-												| {{getLang(lang.charFrontAndBackLegs)}}
+												| {{getLang(lang.lCharFrontAndBackLegs)}}
 										.mb-2
 											custom-checkbox([(checked)]="lockFrontLegAccessory")
-												| {{getLang(lang.charBothFrontLegs)}}
+												| {{getLang(lang.lCharBothFrontLegs)}}
 										.mb-2
 											custom-checkbox([(checked)]="lockBackLegAccessory" [disabled]="info.lockBackLegAccessory")
-												| {{getLang(lang.charBothBackLegs)}}
+												| {{getLang(lang.lCharBothBackLegs)}}
 										.mb-2
 											custom-checkbox([(checked)]="lockFrontLegExtraAccessory")
-												| {{getLang(lang.charBothFrontLegsExtra)}}
+												| {{getLang(lang.lCharBothFrontLegsExtra)}}
 
 								set-selection(
-									[label]="info.lockFrontLegAccessories ? getLang(lang.charFrontLegAccessory) : getLang(lang.charFrontLegAccessoryLeft)"
+									[label]="info.lockFrontLegAccessories ? getLang(lang.lCharFrontLegAccessory) : getLang(lang.lCharFrontLegAccessoryLeft)"
 									[set]="info.frontLegAccessory" [sets]="frontLegAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								div(*ngIf="info.unlockFrontLegAccessory")
 									set-selection(
-										[label]="getLang(lang.charFrontLegAccessoryRight)"
+										[label]="getLang(lang.lCharFrontLegAccessoryRight)"
 										[set]="info.frontLegAccessoryRight" [sets]="frontLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 									hr
 								set-selection(
-									[label]="info.lockFrontLegExtraAccessories ? getLang(lang.charFrontLegExtraAccessory) : getLang(lang.charFrontLegExtraAccessoryLeft)"
+									[label]="info.lockFrontLegExtraAccessories ? getLang(lang.lCharFrontLegExtraAccessory) : getLang(lang.lCharFrontLegExtraAccessoryLeft)"
 									[set]="info.frontLegExtraAccessory" [sets]="frontLegExtraAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								div(*ngIf="info.unlockFrontLegExtraAccessory")
 									set-selection(
-										[label]="getLang(lang.charFrontLegExtraAccessoryRight)"
+										[label]="getLang(lang.lCharFrontLegExtraAccessoryRight)"
 										[set]="info.frontLegExtraAccessoryRight" [sets]="frontLegExtraAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 								//- .form-group.d-flex.justify-content-center
 									custom-checkbox([(checked)]="info.lockBackLegAccessory") use the same accessory for back legs
 								div(*ngIf="!info.lockBackLegAccessory")
 									set-selection(
-										[label]="info.lockBackLegAccessories ? getLang(lang.charBackLegAccessory) : getLang(lang.charBackLegAccessoryLeft)"
+										[label]="info.lockBackLegAccessories ? getLang(lang.lCharBackLegAccessory) : getLang(lang.lCharBackLegAccessoryLeft)"
 										[set]="info.backLegAccessory" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 									hr
 								div(*ngIf="!info.lockBackLegAccessory && info.unlockBackLegAccessory")
 									set-selection(
-										[label]="getLang(lang.charBackLegAccessoryRight)"
+										[label]="getLang(lang.lCharBackLegAccessoryRight)"
 										[set]="info.backLegAccessoryRight" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 
-						tab([title]="getLang(lang.charChest)")
+						tab([title]="getLang(lang.lCharChest)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charChestAccessories)" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharChestAccessories)" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 
 								.form-group.text-center(*ngIf="hasSleeves(info.chestAccessory.type)")
-									label {{getLang(lang.charSleeves)}}
+									label {{getLang(lang.lCharSleeves)}}
 									custom-checkbox.text-muted([(checked)]="lockSleeves")
-										| {{getLang(lang.charSameSleeves)}}
+										| {{getLang(lang.lCharSameSleeves)}}
 
 								set-selection(
-									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.charSleeveLeft) : getLang(lang.charMatchedSleeves)"
+									*ngIf="hasSleeves(info.chestAccessory.type)" [label]="info.unlockSleeves ? getLang(lang.lCharSleeveLeft) : getLang(lang.lCharMatchedSleeves)"
 									[set]="info.sleeveAccessory" [sets]="sleeveAccessories" [darken]="darken"
 									(change)="changed()"
 								hr
 								)
 								div(*ngIf="info.unlockSleeves")
 									set-selection(
-										*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.charSleeveRight)"
+										*ngIf="hasSleeves(info.chestAccessory.type)" [label]="getLang(lang.lCharSleeveRight)"
 										[set]="info.sleeveAccessoryRight" [sets]="sleeveAccessories" [darken]="darken"
 										(change)="changed()"
 									hr
 									)
 
-						tab([title]="getLang(lang.charBack)")
+						tab([title]="getLang(lang.lCharBack)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charBackAccessories)" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharBackAccessories)" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								set-selection(
 									*ngIf="hasBackSleeves(info.backAccessory.type)" label="Sleeves" [set]="info.backLegSleeves" [darken]="darken"
 									[sets]="backSleeveAccessories" (change)="changed()")
 
-						tab([title]="getLang(lang.charWaist)")
+						tab([title]="getLang(lang.lCharWaist)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charWaistAccessories)" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharWaistAccessories)" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 						
-						tab([title]="getLang(lang.charOther)")
+						tab([title]="getLang(lang.lCharOther)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.charBattleSaddles)" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
+									[label]="getLang(lang.lCharBattleSaddles)" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								set-selection(
-									*ngIf="hasGun(info.waistBattleAccessory.type)" label="{{getLang(lang.charWeapons)}}" [set]="info.waistGunAccessory" [darken]="darken"
+									*ngIf="hasGun(info.waistBattleAccessory.type)" label="{{getLang(lang.lCharWeapons)}}" [set]="info.waistGunAccessory" [darken]="darken"
 									[showColorPickers]="false"
 									[sets]="waistGunAccessories" (change)="changed()")
 								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasGun(info.waistBattleAccessory.type)")
 									em.text-muted.ml-2
 								hr
 								.row.form-group
-									label.col-sm-4.col-form-label {{getLang(lang.charSameAccessory)}}
+									label.col-sm-4.col-form-label {{getLang(lang.lCharSameAccessory)}}
 									.col-sm-8.text-muted.pt-1
 										.mb-2
 											custom-checkbox([(checked)]="lockFrontLegArmorAccessory")
-												| {{getLang(lang.charBothFrontLegsTop)}}
+												| {{getLang(lang.lCharBothFrontLegsTop)}}
 										.mb-2
 											custom-checkbox([(checked)]="lockBottomFrontLegArmorAccessory")
-												| {{getLang(lang.charBothFrontLegsBottom)}}
+												| {{getLang(lang.lCharBothFrontLegsBottom)}}
 								set-selection(
-									[label]="info.unlockFrontLegArmorAccessory ? getLang(lang.charLegFrontArmorTopLeft) : getLang(lang.charLegFrontArmorTop)"
+									[label]="info.unlockFrontLegArmorAccessory ? getLang(lang.lCharLegFrontArmorTopLeft) : getLang(lang.lCharLegFrontArmorTop)"
 									[set]="info.frontLegArmorAccessory" [sets]="frontLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
 								hr(*ngIf='info.unlockFrontLegArmorAccessories')
 								set-selection(*ngIf="info.unlockFrontLegArmorAccessory"
-										[label]="getLang(lang.charLegFrontArmorTopRight)"
+										[label]="getLang(lang.lCharLegFrontArmorTopRight)"
 										[set]="info.frontLegArmorAccessoryRight" [sets]="frontLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
 								set-selection(
-									[label]="info.unlockBottomFrontLegArmorAccessory ? getLang(lang.charLegFrontArmorBottomLeft) : getLang(lang.charLegFrontArmorBottom)"
+									[label]="info.unlockBottomFrontLegArmorAccessory ? getLang(lang.lCharLegFrontArmorBottomLeft) : getLang(lang.lCharLegFrontArmorBottom)"
 									[set]="info.bottomFrontLegArmorAccessory" [sets]="bottomFrontLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
 								hr(*ngIf='info.unlockBottomFrontLegArmorAccessories')
 								set-selection(*ngIf="info.unlockBottomFrontLegArmorAccessory"
-										[label]="getLang(lang.charLegFrontArmorBottomRight)"
+										[label]="getLang(lang.lCharLegFrontArmorBottomRight)"
 										[set]="info.bottomFrontLegArmorAccessoryRight" [sets]="bottomFrontLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
 								.row.form-group
-									label.col-sm-4.col-form-label {{getLang(lang.charSameAccessory)}}
+									label.col-sm-4.col-form-label {{getLang(lang.lCharSameAccessory)}}
 									.col-sm-8.text-muted.pt-1
 										.mb-2
 											custom-checkbox([(checked)]="lockBackLegArmorAccessory")
-												| {{getLang(lang.charBothBackLegsTop)}}
+												| {{getLang(lang.lCharBothBackLegsTop)}}
 										.mb-2
 											custom-checkbox([(checked)]="lockBottomBackLegArmorAccessory")
-												| {{getLang(lang.charBothBackLegsBottom)}}
+												| {{getLang(lang.lCharBothBackLegsBottom)}}
 								set-selection(
-									[label]="info.unlockBackLegArmorAccessory ? getLang(lang.charLegBackArmorTopLeft) : getLang(lang.charLegBackArmorTop)"
+									[label]="info.unlockBackLegArmorAccessory ? getLang(lang.lCharLegBackArmorTopLeft) : getLang(lang.lCharLegBackArmorTop)"
 									[set]="info.backLegArmorAccessory" [sets]="backLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
 								hr(*ngIf='info.unlockBackLegArmorAccessories')
 								set-selection(*ngIf="info.unlockBackLegArmorAccessory"
-										[label]="getLang(lang.charLegBackArmorTopRight)"
+										[label]="getLang(lang.lCharLegBackArmorTopRight)"
 										[set]="info.backLegArmorAccessoryRight" [sets]="backLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
 								set-selection(
-									[label]="info.unlockBottomBackLegArmorAccessory ? getLang(lang.charLegBackArmorBottomLeft) : getLang(lang.charLegBackArmorBottom)"
+									[label]="info.unlockBottomBackLegArmorAccessory ? getLang(lang.lCharLegBackArmorBottomLeft) : getLang(lang.lCharLegBackArmorBottom)"
 									[set]="info.bottomBackLegArmorAccessory" [sets]="bottomBackLegArmorAccessories" [darken]="darken" [compact]="true"
 									[nonLockable]="true" (change)="changed()")
 								hr(*ngIf='info.unlockBottomBackLegArmorAccessories')
 								set-selection(*ngIf="info.unlockBottomBackLegArmorAccessory"
-										[label]="getLang(lang.charLegBackArmorBottomRight)"
+										[label]="getLang(lang.lCharLegBackArmorBottomRight)"
 										[set]="info.bottomBackLegArmorAccessoryRight" [sets]="bottomBackLegArmorAccessories" [darken]="darken" [compact]="true"
 										[nonLockable]="true" (change)="changed()")
