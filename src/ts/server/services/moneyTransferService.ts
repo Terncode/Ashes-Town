@@ -1,5 +1,5 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { HOUR, TRADE_RANGE, MINUTE, MAX_MONEY_TRANSFER } from '../../common/constants';
+import { HOUR, TRADE_RANGE as TRANSFER_RANGE, MINUTE, MAX_MONEY_TRANSFER } from '../../common/constants';
 import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
@@ -7,6 +7,9 @@ import { NotificationService } from './notification';
 import { NotificationFlags } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { getCapsCounter } from '../serverUtils';
+import { lCannotTransfer, lSendTransferRequest, lSendTransferRequestBadName, lTargetPlayerIsTooFarAway, lTransferFailedPlayerOffline, lTransferMoneyNotification, lTransferred, lTransferredFailedSenderNotEnoughCaps, lTransferredFailedYouDoNotHaveEnoughCaps, lTransferRejected, lTransferRejectedBadName, lYouDonNotHaveEnough } from '../localization/langMoneyTransfer';
+import { lRejectionLimitReached } from '../localization/langFriends';
+import { lPlayerIsOffline } from '../localization/langParty';
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
@@ -44,7 +47,7 @@ export class MoneyTransferService {
 			sender: client,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
-			message: `<div class="text-item"><b>Transferring ${this.currencyName}</b></div><b>#NAME#</b> is transferring you ${amount} ${this.currencyName}`,
+			message: target.localization.get(lTransferMoneyNotification).replace(/\$AMOUNT/g, amount.toString()),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
 			accept: notificationId => this.acceptTransfer(notificationId, client, target, amount),
@@ -62,13 +65,16 @@ export class MoneyTransferService {
 			this.clearExpiration(requestId);
 		};
 
-		const recipient = target.pony.nameBad ? '' : ` to ${target.pony.name}`;
-		saySystem(client, `Sent transfer request${recipient}`);
+		const message = target.pony.nameBad ?
+			target.localization.get(lSendTransferRequestBadName) :
+			target.localization.get(lSendTransferRequest).replace(/\$NAME/g, target.pony.name || '');
+
+		saySystem(client, message);
 		client.reporter.systemLog(`Transfer ${amount} ${this.currencyName} request to [${target.accountId}]`);
 	}
 
 	private getRefusal(client: IClient, target: IClient, amount: number): string | undefined {
-		const notAllowed = `Cannot transfer ${this.currencyName}`;
+		const notAllowed = client.localization.get(lCannotTransfer);
 		const acceptsRequests = !target.accountSettings.ignoreItemGifts || isFriend(client, target);
 
 		if (!acceptsRequests || isHiddenBy(client, target)) {
@@ -76,25 +82,25 @@ export class MoneyTransferService {
 		}
 
 		if (!this.hasEnoughCaps(client, amount)) {
-			return `You don't enough ${this.currencyName}`;
+			return client.localization.get(lYouDonNotHaveEnough);
 		}
 
 		switch (this.declines.canExecute(client, target)) {
 			case LimiterResult.Yes:
 				break;
 			case LimiterResult.LimitReached:
-				return 'Reached rejection limit';
+				return client.localization.get(lRejectionLimitReached);
 			default:
 				return notAllowed;
 		}
 
 		const gap = Math.hypot(target.pony.x - client.pony.x, target.pony.y - client.pony.y);
 
-		if (client.map !== target.map || gap > TRADE_RANGE) {
-			return 'Target player is too far away';
+		if (client.map !== target.map || gap > TRANSFER_RANGE) {
+			return client.localization.get(lTargetPlayerIsTooFarAway);
 		}
 
-		return client.offline ? 'Player is offline' : undefined;
+		return client.offline ? client.localization.get(lPlayerIsOffline) : undefined;
 	}
 
 	private acceptTransfer(id: number, sender: IClient, receiver: IClient, amount: number) {
@@ -102,10 +108,10 @@ export class MoneyTransferService {
 		sender.cancelTransfer = undefined;
 
 		if (sender.offline && !receiver.offline) {
-			saySystem(receiver, `Transfer failed. Player is offline`);
+			saySystem(receiver, receiver.localization.get(lTransferFailedPlayerOffline));
 		}
 		if (!sender.offline && receiver.offline) {
-			saySystem(sender, `Transfer failed. Player is offline`);
+			saySystem(sender, sender.localization.get(lTransferFailedPlayerOffline));
 		}
 
 		if (sender.offline || receiver.offline) {
@@ -120,16 +126,16 @@ export class MoneyTransferService {
 			sender.money.set(newSenderMoney);
 			receiver.money.set(newReceiverMoney);
 
-			saySystem(sender, `Transferred ${amount} ${this.currencyName}`);
-			saySystem(receiver, `Transferred ${amount} ${this.currencyName}`);
+			saySystem(sender, sender.localization.get(lTransferred).replace(/\$AMOUNT/g, amount.toString()));
+			saySystem(receiver, sender.localization.get(lTransferred).replace(/\$AMOUNT/g, amount.toString()));
 
 			sender.reporter.systemLog(`Transfer accepted by [${receiver.accountId}](${amount}). Caps ${senderMoney} -> ${newSenderMoney}`);
 			receiver.reporter.systemLog(`Received ${amount} ${this.currencyName} from [${sender.accountId}]. ${receiverMoney} -> ${newReceiverMoney}`);
 		}
 		else {
 			receiver.reporter.systemLog(`Cancelled transfer ${amount} ${this.currencyName} from [${sender.accountId}] due to decreased amount of ${this.currencyName}`);
-			saySystem(sender, `Transferred failed. You do not have enough ${this.currencyName}!`);
-			saySystem(receiver, `Transferred failed. Sender dose not have enough ${this.currencyName}!`);
+			saySystem(sender, sender.localization.get(lTransferredFailedYouDoNotHaveEnoughCaps));
+			saySystem(receiver, receiver.localization.get(lTransferredFailedSenderNotEnoughCaps));
 		}
 	}
 
@@ -137,12 +143,10 @@ export class MoneyTransferService {
 		this.clearExpiration(id);
 		sender.cancelTransfer = undefined;
 		sender.reporter.systemLog(`Transfer request ${this.currencyName} transfer`);
-		let message = '';
-		if (!receiver.pony.nameBad) {
-			message += `${receiver.pony.name} rejected ${this.currencyName} transfer`;
-		} else {
-			message += `Transfer ${this.currencyName} request rejected`;
-		}
+		const message = receiver.pony.nameBad ?
+			receiver.localization.get(lTransferRejectedBadName) :
+			receiver.localization.get(lTransferRejected).replace(/\$NAME/g, receiver.pony.name || '');
+
 		saySystem(sender, message);
 
 		if (this.declines.count(sender) >= DECLINE_LIMIT) {
