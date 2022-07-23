@@ -12,53 +12,12 @@ import { addHide } from '../db';
 import { HidingStats } from '../../common/adminInterfaces';
 import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
-import { DefinedLocalization } from '../../common/localization';
+import { cannotHideYourself, cannotHidePlayerInParty, cannotHideFriends, hidePlayerLimit, hideConfirmation, unhideAllLimit, unhideAllLimitNote, unhideConfirmation, unhideConfirmationNote, unhideAll } from '../localization/langHidding';
 
 interface Hide {
 	by: string;
 	who: string;
 }
-
-const hidePlayerLimit = DefinedLocalization.define({
-	default: 'Cannot hide any more players.',
-	ru: 'Достигнут лимит скрытия игроков.'
-});
-const cannotHidePlayerInParty = DefinedLocalization.define({
-	default: 'Cannot hide players from your party.',
-	ru: 'Невозможно скрыть участников вашей пати.'
-});
-const cannotHideFriends = DefinedLocalization.define({
-	default: 'Cannot hide friends.',
-	ru: 'Невозможно скрыть ваших друзей.'
-});
-const unhideAllLimit = DefinedLocalization.define({
-	default: 'Cannot unhide hidden players, try again later.',
-	ru: 'Невозможно раскрыть скрытых игроков, попробуйте позже.'
-});
-const unhideAllLimitNote = DefinedLocalization.define({
-	default: 'You can only do this once per hour.',
-	ru: 'Вы можете делать это только один раз в час.'
-});
-const cannotHideYourself = DefinedLocalization.define({
-	default: 'Cannot hide yourself',
-	ru: 'Невозможно скрыть самого себя'
-});
-const hideConfirmation = DefinedLocalization.define({
-	default: `Are you sure you want to hide <b>#NAME#</b> ?`,
-	ru: `Вы уверены что хотите скрыть <b>#NAME#</b> ?`
-});
-const unhideConfirmation = DefinedLocalization.define({
-	default: 'Are you sure you want to unhide all temporarily hidden players ?',
-	ru: 'Вы уверены что хотите раскрыть всех временно скрытых игроков?'
-});
-const unhideConfirmationNote = DefinedLocalization.define({
-	default: 'You can only do this once per hour. This action will require re-joining the game.',
-	ru: 'Вы можете делать это только раз в час. При раскрытии игроков нужно будет перезайти в игру.'
-});
-const unhideAll = DefinedLocalization.define({
-	default: 'unhide all',
-	ru: 'раскрыть всех'
-});
 
 
 function clientInfo({ accountId, account, characterName }: IClient) {

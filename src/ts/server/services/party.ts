@@ -10,62 +10,12 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { DefinedLocalization } from '../../common/localization';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPlayerIsOffline, lNotInTheParty, lPartyNotification } from '../localization/langParty';
 
 export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;
 export const INVITE_REJECTED_LIMIT = 5;
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
-
-const lReachedInviteRejectionLimit = DefinedLocalization.define({
-	default: 'Reached invite rejection limit',
-	//ru: '',
-});
-
-const lCannotInvite = DefinedLocalization.define({
-	default: 'Cannot invite',
-	ru: 'nanaa',
-});
-
-const lYouNeedToBePartyLeader = DefinedLocalization.define({
-	default: 'You need to be party leader',
-	//ru: '',
-});
-
-const lPartyIsFull = DefinedLocalization.define({
-	default: 'Party is full',
-	//ru: '',
-});
-
-const lAlreadyInAParty = DefinedLocalization.define({
-	default: 'Already in a party',
-	//ru: '',
-});
-const lAlreadyInvited = DefinedLocalization.define({
-	default: 'Already invited',
-	//ru: '',
-});
-
-const lTooManyPendingInvites = DefinedLocalization.define({
-	default:  'Too many pending invites',
-	//ru: '',
-});
-
-const lPlayerIsOffline = DefinedLocalization.define({
-	default:  'Player is offline',
-	//ru: '',
-});
-
-
-const lNotInTheParty = DefinedLocalization.define({
-	default:  'Not in the party',
-	//ru: '',
-});
-
-const lPartyNotification = DefinedLocalization.define({
-	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a party`,
-	//ru: `<div class="text-party"><b>RUSSIAN TEXT</b></div><b>#NAME#</b> RUSSIAN TEXT`, // Keep formatting
-});
 
 function toPartyMember(client: IClient, pending: boolean, leader: boolean): [number, PartyFlags] {
 	const flags = (pending ? PartyFlags.Pending : 0)

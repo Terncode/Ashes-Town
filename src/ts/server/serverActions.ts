@@ -35,7 +35,6 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { trade } from './trade';
 import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
-import { DefinedLocalization } from '../common/localization';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
@@ -43,6 +42,7 @@ import { shootableGuns } from '../common/gunsDefinitions';
 import { picableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
+import { lBanMessageText } from './localization/langServerActions';
 
 interface AddedEntity {
 	name: string;
@@ -53,10 +53,6 @@ const enum ObjectPermission {
 	Allowed,
 	Forbidden,
 }
-
-const banMessageText = DefinedLocalization.define({
-	default: 'You have been banned. Reason: %r',
-});
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -798,7 +794,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 		if (field === 'ban' && reason && value) {
 			await this.accountService.update(target.accountId, { alert: {
-				message: target.localization.get(banMessageText).replace('%r', reason),
+				message: target.localization.get(lBanMessageText).replace('%r', reason),
 				expires: value === -1 ? fromNow(YEAR * 10) : fromNow(value),
 			}});
 		}
