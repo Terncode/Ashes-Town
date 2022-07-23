@@ -710,24 +710,24 @@ export const lAccLoading = definedLocalization.define({
 	default: 'loading...',
 	ru: 'загрузка...',
 });
-export const lSupSupChatColor1a = definedLocalization.define({
+export const lSupChatColor1a = definedLocalization.define({
 	default: 'Use ',
 	ru: 'Используйте команду',
 });
-export const lSupSupChatColor1b = definedLocalization.define({
+export const lSupChatColor1b = definedLocalization.define({
 	default: ' command to use supporter chat color.',
 	ru: 'чтобы писать текстом саппортера.',
 });
 
-export const lSupSupChatColor2a = definedLocalization.define({
+export const lSupChatColor2a = definedLocalization.define({
 	default: 'Use ',
 	ru: 'Используйте команды ',
 });
-export const lSupSupChatColor2b = definedLocalization.define({
+export const lSupChatColor2b = definedLocalization.define({
 	default: ' and ',
 	ru: ' и ',
 });
-export const lSupSupChatColor2c = definedLocalization.define({
+export const lSupChatColor2c = definedLocalization.define({
 	default: 'commands to use lower tier supporter chat colors.',
 	ru: 'чтобы писать текстом саппортера уровней ниже.',
 });
