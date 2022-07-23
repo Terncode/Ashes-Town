@@ -91,10 +91,21 @@ export class DefinedLocalization {
 				throw new Error('Trying to add missing localization!');
 			}
 		}
-		const found = defined.find(e => e.default === definedPartial.default);
+		const found = defined.find(e => {
+			if (e.default === definedPartial.default) {
+				const definedPartialV = Object.keys(definedPartial);
+				for (const key of definedPartialV) {
+					if (e[key] !== definedPartial[key]) {
+						return false;
+					}
+				}
+				return true;
+			}
+			return false;
+		});
 		if (found) {
+			DEVELOPMENT && console.warn(`Localization "${definedPartial.default}" already exist!`, definedPartial);
 			return defined.indexOf(found);
-			// console.warn(`Localization "${definedPartial.default}" already exist!`);
 		}
 
 		const index = defined.push(definedPartial as LocalizedText);

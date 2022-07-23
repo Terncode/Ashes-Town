@@ -2,15 +2,15 @@
 import { definedLocalization } from '../gameUtils';
 
 export const lDisabled1 = definedLocalization.define({
-	default: `Disаbled`,
+	default: `Disabled`,
 	ru: `Выключен`,
 });
 export const lDisabled2 = definedLocalization.define({
-	default: `Disablеd`,
+	default: `Disabled`,
 	ru: `Выключена`,
 });
 export const lDisabled3 = definedLocalization.define({
-	default: `Disаblеd`,
+	default: `Disabled`,
 	ru: `Выключено`,
 });
 export const lDisabled4 = definedLocalization.define({
@@ -19,21 +19,22 @@ export const lDisabled4 = definedLocalization.define({
 });
 
 export const lEnabled1 = definedLocalization.define({
-	default: `Еnabled`,
+	default: `Enabled`,
 	ru: `Включён`,
 });
 export const lEnabled2 = definedLocalization.define({
-	default: `Еnаbled`,
+	default: `Enabled`,
 	ru: `Включена`,
 });
 export const lEnabled3 = definedLocalization.define({
-	default: `Еnablеd`,
+	default: `Enabled`,
 	ru: `Включено`,
 });
 export const lEnabled4 = definedLocalization.define({
-	default: `Enаblеd`,
+	default: `Enabled`,
 	ru: `Включены`,
 });
+
 
 export const lAllChat = definedLocalization.define({
 	default: ` all chat messages`,
