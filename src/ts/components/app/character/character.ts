@@ -5,7 +5,7 @@ import {
 	PonyInfo, PonyObject, PonyState, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
 } from '../../../common/interfaces';
-import { findById, toInt, cloneDeep, delay, attachDebugMethod } from '../../../common/utils';
+import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, canFly, mergedFrontLegAccessories
