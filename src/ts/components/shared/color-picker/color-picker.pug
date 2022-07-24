@@ -1,7 +1,10 @@
 .color-picker.dropdown(
 	[class.disabled]="isDisabled" [class.open]="isOpen" [class.show]="isOpen")
 	//-[class.indicator]="indicatorColor"
-	.color-picker-box([style.background-color]="bg")
+	.color-picker-box.color-picker-box-transparent(*ngIf="t > 0")
+		.color-picker-box-color([style.background-color]="bg")
+
+	.color-picker-box(*ngIf="t === 0" [style.background-color]="bg")
 	input.form-control.color-picker-input(
 		#input
 		type="text"

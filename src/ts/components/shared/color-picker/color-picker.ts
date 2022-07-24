@@ -50,7 +50,7 @@ export class ColorPicker {
 		}
 	}
 	get bg() {
-		return colorToCSS(parseColorFast(this.inputColor));
+		return colorToCSS(parseColorFast(this.inputColor, this.allowTransparent ? 1 - this.t : 1));
 	}
 	get svLeft() {
 		this.updateRenderer();
