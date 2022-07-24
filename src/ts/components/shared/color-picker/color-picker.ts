@@ -1,7 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { clamp } from '../../../common/utils';
-import { parseColorFast, colorToCSS, colorFromHSVA, colorToHSVA, colorToHexRGB } from '../../../common/color';
 import { AgDragEvent } from '../directives/agDrag';
+import { clamp } from '../../../common/utils';
+import { colorFromHSVA, colorToCSS, colorToHexRGB, colorToHSVA, parseColorFast } from '../../../common/color';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { faChevronDown } from '../../../client/icons';
 
 const SIZE = 175;
@@ -15,6 +15,7 @@ export class ColorPicker {
 	readonly chevronIcon = faChevronDown;
 	@Input() isOpen = false;
 	@Input() isDisabled = false;
+	@Input() allowTransparent = false;
 	@Input() disabledColor = '';
 	@Input() color = '';
 	@Input() indicatorColor = '';
@@ -24,10 +25,24 @@ export class ColorPicker {
 	s = 0;
 	v = 0;
 	h = 0;
+	t = 0;
+	private showTransparent = false;
 	private lastColor = '';
+	private hex = 'ffffff';
 	private closeHandler = () => this.close();
+	get transparentHex() {
+		if (this.t && this.color.length === 6) {
+			const max = 255;
+			let tHex = (max - Math.round(this.t * max)).toString(16);
+			if	(tHex.length === 1)
+				tHex = `0${tHex}`;
+			return `${this.color}${tHex}`;
+		} else {
+			return this.color;
+		}
+	}
 	get inputColor() {
-		return this.isDisabled && this.disabledColor ? this.disabledColor : this.color;
+		return this.isDisabled && this.disabledColor ? this.disabledColor : this.allowTransparent && this.showTransparent ? this.transparentHex : this.color;
 	}
 	set inputColor(value) {
 		if (!this.isDisabled) {
@@ -38,20 +53,26 @@ export class ColorPicker {
 		return colorToCSS(parseColorFast(this.inputColor));
 	}
 	get svLeft() {
-		this.updateHsv();
+		this.updateRenderer();
 		return this.s * 100;
 	}
 	get svTop() {
-		this.updateHsv();
+		this.updateRenderer();
 		return (1 - this.v) * 100;
 	}
 	get hueTop() {
-		this.updateHsv();
+		this.updateRenderer();
 		return this.h * 100 / 360;
 	}
 	get hue() {
-		this.updateHsv();
+		this.updateRenderer();
 		return colorToCSS(colorFromHSVA(this.h, 1, 1, 1));
+	}
+	get transparent() {
+		return this.t * 100;
+	}
+	get transparentGradient() {
+		return `linear-gradient(#${this.hex}, transparent)`;
 	}
 	focus(e: Event) {
 		this.isOpen = true;
@@ -60,7 +81,7 @@ export class ColorPicker {
 	dragSV({ event, x, y }: AgDragEvent) {
 		event.preventDefault();
 
-		this.updateHsv();
+		this.updateRenderer();
 		this.s = clamp(x / SIZE, 0, 1);
 		this.v = 1 - clamp(y / SIZE, 0, 1);
 		this.updateColor();
@@ -68,30 +89,45 @@ export class ColorPicker {
 	dragHue({ event, y }: AgDragEvent) {
 		event.preventDefault();
 
-		this.updateHsv();
+		this.updateRenderer();
 		this.h = clamp(360 * y / SIZE, 0, 360);
 		this.updateColor();
 	}
-	updateHsv() {
+	dragTran({ event, y }: AgDragEvent) {
+		event.preventDefault();
+
+		this.updateRenderer();
+		this.t = clamp(y / SIZE, 0, 1);
+		this.updateColor(true);
+	}
+	updateRenderer() {
 		if (this.lastColor !== this.color) {
 			const { h, s, v } = colorToHSVA(parseColorFast(this.color), this.h);
 			this.h = h;
 			this.s = s;
 			this.v = v;
 			this.lastColor = this.color;
+			this.showTransparent = true;
+		}
+		if (this.allowTransparent) {
+			this.hex = colorToHexRGB(colorFromHSVA(this.h, this.s, this.v, 1));
 		}
 	}
-	updateColor() {
+	updateColor(changed = false) {
 		const color = colorToHexRGB(colorFromHSVA(this.h, this.s, this.v, 1));
-		const changed = this.color !== color;
-		this.lastColor = this.color = color;
-
+		changed = changed || this.color !== color;
+		this.lastColor = this.hex = this.color = color;
 		if (changed) {
-			this.colorChange.emit(color);
+			this.colorChange.emit(this.allowTransparent ? this.transparentHex : color);
 		}
 	}
 	inputChanged(value: string) {
 		this.color = value;
+		this.t = 0;
+		if (value.length === 8) {
+			const a = parseInt(value.slice(6, 8), 16);
+			this.t = Math.abs(clamp(a, 0, 255) / 255);
+		}
 		this.colorChange.emit(this.color);
 	}
 	stopEvent(e: Event) {
