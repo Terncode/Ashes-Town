@@ -311,7 +311,7 @@ page-loader(*ngIf="!playing")
 
 					set-selection(
 						[label]="getLang(lang.charFaceMarkings)" [base]="coatFill" [set]="info.headMarkings" [sets]="headMarkings" [compact]="true" (change)="changed()"
-						 [darken]="darken")
+						 [darken]="darken" allowTransparent="true")
 
 					hr
 					.row.form-group
