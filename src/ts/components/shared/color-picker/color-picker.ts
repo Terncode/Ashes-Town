@@ -1,6 +1,6 @@
 import { AgDragEvent } from '../directives/agDrag';
 import { clamp } from '../../../common/utils';
-import { colorFromHSVA, colorToCSS, colorToHexRGB, colorToHSVA, parseColorFast } from '../../../common/color';
+import { colorFromHSVA, colorToCSS, colorToHexRGB, colorToHSVA, parseColor, parseColorFast } from '../../../common/color';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { faChevronDown } from '../../../client/icons';
 
@@ -50,7 +50,7 @@ export class ColorPicker {
 		}
 	}
 	get bg() {
-		return colorToCSS(parseColorFast(this.inputColor, this.allowTransparent ? 1 - this.t : 1));
+		return colorToCSS(this.allowTransparent ? parseColor(this.inputColor) : parseColorFast(this.inputColor));
 	}
 	get svLeft() {
 		this.updateRenderer();
@@ -102,7 +102,7 @@ export class ColorPicker {
 	}
 	updateRenderer() {
 		if (this.lastColor !== this.color) {
-			const { h, s, v } = colorToHSVA(parseColorFast(this.color), this.h);
+			const { h, s, v } = colorToHSVA(parseColor(this.color), this.h);
 			this.h = h;
 			this.s = s;
 			this.v = v;
