@@ -7,14 +7,14 @@ import { BLACK, WHITE, TRANSPARENT } from './colors';
 import { at, toInt, pushUniq, array, clamp, includes, att } from './utils';
 import { getColorCount } from '../client/spriteUtils';
 import * as sprites from '../generated/sprites';
-import { parseColorFast, colorToHexRGB } from './color';
+import { colorToHexRGB, parseColor } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
-export const VERSION = 7;
+export const VERSION = 9;
 
 const VERSION_BITS = 6; // max 63
 const COLORS_LENGTH_BITS = 10; // max 1024
@@ -40,6 +40,7 @@ interface SetDefinition extends FieldDefinition<PrecompressedSet> {
 	preserveOnZero?: boolean;
 	sets: ColorExtraSet[];
 	minColors?: number;
+	allowAlpha?: boolean;
 	// defaultLockFills?: boolean[];
 	// defaultLockOutlines?: boolean[];
 }
@@ -189,7 +190,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
-	{ name: 'headMarkings', sets: sprites.headMarkings!},
+	{ name: 'headMarkings', sets: sprites.headMarkings!, allowAlpha: true},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -385,22 +386,22 @@ export function precompressSet<T>(
 	const fills = precompressColorSet(set.fills, colors, fillLocks, defaultColor, addColor);
 	const outlineLocks = customOutlines ? compressLockSet(set.lockOutlines, colors) : 0;
 	const outlines = customOutlines ? precompressColorSet(set.outlines, colors, outlineLocks, defaultColor, addColor) : [];
-
 	return { type, pattern, colors, fillLocks, fills, outlineLocks, outlines };
 }
 
 export function postdecompressSet<T>(
-	set: PrecompressedSet, _def: SetDefinition, customOutlines: boolean, colorList: number[], parseColor: (color: number) => T
+	set: PrecompressedSet, def: SetDefinition, customOutlines: boolean, colorList: number[], parseColor: (color: number, alpha?: boolean) => T
 ): SpriteSet<T> | undefined {
+
 	return {
 		type: set.type,
 		pattern: set.pattern,
 		lockFills: decompressLockSet(set.fillLocks, set.colors, /*def.defaultLockFills ||*/ ALL_UNLOCKED),
-		fills: postdecompressColorSet(set.fills, set.colors, set.fillLocks, colorList, parseColor),
+		fills: postdecompressColorSet(set.fills, set.colors, set.fillLocks, colorList, def.allowAlpha ? (a) => parseColor(a, def.allowAlpha) : parseColor),
 		lockOutlines: customOutlines ?
 			decompressLockSet(set.outlineLocks, set.colors, /*def.defaultLockOutlines ||*/ ALL_LOCKED) :
 			ALL_LOCKED,
-		outlines: customOutlines ? postdecompressColorSet(set.outlines, set.colors, set.outlineLocks, colorList, parseColor) : [],
+		outlines: customOutlines ? postdecompressColorSet(set.outlines, set.colors, set.outlineLocks, colorList, def.allowAlpha ? (a) => parseColor(a, def.allowAlpha) : parseColor) : [],
 	};
 }
 
@@ -509,7 +510,7 @@ export function createPostDecompressPony() {
 export const fastPostdecompressPony = createPostDecompressPony()(
 	postdecompressSet, setFields, omittableFields, fixVersion);
 
-export function postdecompressPony<T>(data: Precompressed, parseColor: (color: number) => T): Info<T> {
+export function postdecompressPony<T>(data: Precompressed, parseColor: (color: number, alpha?: boolean) => T): Info<T> {
 	// NOTE: when updating also update createPostDecompressPony()
 
 	const result: Info<T> = {} as any;
@@ -600,7 +601,7 @@ export function writePony(write: WriteBits, data: Precompressed) {
 	const typeBits = data.version < 5 ? 5 : SET_TYPE_BITS;
 	const patternBits = data.version < 6 ? 4 : SET_PATTERN_BITS;
 	write(data.version, VERSION_BITS);
-	writeFields(write, COLORS_LENGTH_BITS, data.colors, x => write(x >> 8, 24));
+	writeFields(write, COLORS_LENGTH_BITS, data.colors, data.version <= 8 ? x => write(x >> 8, 24) : x => write(x, 32));
 	writeFields(write, BOOLEAN_FIELDS_LENGTH_BITS, data.booleanFields, x => write(x ? 1 : 0, 1));
 	writeFields(write, NUMBER_FIELDS_LENGTH_BITS, data.numberFields, x => write(x, NUMBERS_BITS));
 	writeFields(write, COLOR_FIELDS_LENGTH_BITS, data.colorFields, x => write(x, colorBits));
@@ -610,6 +611,7 @@ export function writePony(write: WriteBits, data: Precompressed) {
 }
 
 const readColorValue = (read: ReadBits) => ((read(24) << 8) | 0xff) >>> 0;
+const readColorValueNew = (read: ReadBits) => (read(32)) >>> 0;
 const readBoolean = (read: ReadBits) => !!read(1);
 const readBits = (bits: number) => (read: ReadBits) => read(bits);
 const readNumber = readBits(NUMBERS_BITS);
@@ -623,7 +625,7 @@ export function readPony(read: ReadBits): Precompressed {
 
 	const typeBits = version < 5 ? 5 : SET_TYPE_BITS;
 	const patternBits = version < 7 ? 4 : SET_PATTERN_BITS;
-	const colors = readFields(read, COLORS_LENGTH_BITS, readColorValue);
+	const colors = readFields(read, COLORS_LENGTH_BITS, version <= 8 ? readColorValue : readColorValueNew);
 	const colorBits = Math.max(numberToBitCount(colors.length), 1);
 	const readColor = readBits(colorBits);
 	const booleanFields = readFields(read, BOOLEAN_FIELDS_LENGTH_BITS, readBoolean);
@@ -670,16 +672,16 @@ export function decompressPony(info: string | Uint8Array): PonyInfoNumber {
 
 // compress (string)
 
-function parseColorFastSafe(color: string): number {
-	return color ? parseColorFast(color) : TRANSPARENT;
+function parseColorSafe(color: string): number {
+	return color ? parseColor(color) : TRANSPARENT;
 }
 
-function colorToString(color: number): string {
-	return color ? colorToHexRGB(color) : '';
+function colorToString(color: number, alpha?: boolean): string {
+	return color ? colorToHexRGB(color, alpha) : '';
 }
 
 export function compressPonyString(info: PonyInfo): string {
-	return writePonyToString(precompressPony(info, '000000', parseColorFastSafe));
+	return writePonyToString(precompressPony(info, '000000', parseColorSafe));
 }
 
 export function decompressPonyString(info: string, editable = false): PonyInfo {

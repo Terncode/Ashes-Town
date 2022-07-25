@@ -6,7 +6,7 @@ import {
 } from './interfaces';
 import { toInt, array, includes, att } from './utils';
 import { CM_SIZE } from './constants';
-import { parseColorFast, colorToHexRGB, darkenForOutline } from './color';
+import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor } from './color';
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
@@ -413,8 +413,8 @@ export function syncLockedPonyInfoNumber(info: PonyInfoNumber): PonyInfoNumber {
 
 // PalettePonyInfo
 
-function parseFast(color: string | undefined): number {
-	return color ? parseColorFast(color) : BLACK;
+function parseFastIfPossible(color: string | undefined): number {
+	return color ? color.length === 8 ? parseColor(color) : parseColorFast(color) : BLACK;
 }
 
 function parseCMColor(color: string): number {
@@ -425,7 +425,7 @@ export function toColorList(colors: (string | undefined)[]): Uint32Array {
 	const result = new Uint32Array(colors.length + 1);
 
 	for (let i = 0; i < colors.length; i++) {
-		result[i + 1] = parseFast(colors[i]);
+		result[i + 1] = parseFastIfPossible(colors[i]);
 	}
 
 	return result;
@@ -440,7 +440,6 @@ function getColorsGeneric(
 
 	for (let i = 0; i < length; i++) {
 		colors[i * 2] = fills[i] || defaultColor;
-
 		if (darken) {
 			colors[i * 2 + 1] = outlines[i] ? colorToHexRGB(darkenForOutline(parseColorFast(outlines[i]!))) : defaultColor;
 		} else {
@@ -559,7 +558,7 @@ export function toPaletteGeneric<T>(
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
-		headMarkings: toSet(info.headMarkings || defaultSet, sprites.headMarkings0),
+		/*    */ headMarkings: toSet(info.headMarkings || defaultSet, sprites.headMarkings0),
 		nose: toSet(info.nose, sprites.noses[0]),
 		ears: toSet(info.ears || defaultSet, sprites.ears),
 		horn: toSet(info.horn, sprites.horns),
