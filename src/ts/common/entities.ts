@@ -7640,6 +7640,8 @@ export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1
 export const stableDrain2 = doodad(n('stableDrain2'), sprites.stablePipes_drain2, 6, -6, 0);
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
+export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.stablePower_arttable2, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
+export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 78, 0, mixColliderRect(-12, -34, 108, 48));
 export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower2_generatorGlass, 0, 11, 0, mixOrder(2));
 export const stablePowerGeneratorGem = registerMix(n('stablePowerGeneratorGem'), mixAnimation(sprites.stablePower_gem, 2, -3, 11), mixOrder(1), mixLight(0xff000080, -7, 0, 100, 100));
