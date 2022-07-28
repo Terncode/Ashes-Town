@@ -1,7 +1,9 @@
-import { AgDragEvent } from '../directives/agDrag';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { clamp } from '../../../common/utils';
-import { colorFromHSVA, colorToCSS, colorToHexRGB, colorToHSVA, parseColor, parseColorFast } from '../../../common/color';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AgDragEvent } from '../directives/agDrag';
+import { colorFromHSVA, colorNames, colorToCSS, colorToHexRGB, colorToHSVA, getAlpha, parseColor, parseColorFast } from '../../../common/color';
+
+
 import { faChevronDown } from '../../../client/icons';
 
 const SIZE = 175;
@@ -15,34 +17,22 @@ export class ColorPicker {
 	readonly chevronIcon = faChevronDown;
 	@Input() isOpen = false;
 	@Input() isDisabled = false;
-	@Input() allowTransparent = false;
 	@Input() disabledColor = '';
 	@Input() color = '';
 	@Input() indicatorColor = '';
 	@Input() label?: string = undefined;
 	@Input() labelledBy?: string = undefined;
+	@Input() allowTransparent?: boolean = false;
 	@Output() colorChange = new EventEmitter<string>();
 	s = 0;
 	v = 0;
 	h = 0;
 	t = 0;
-	private showTransparent = false;
 	private lastColor = '';
-	private hex = 'ffffff';
+	private hexNoTransparent = 'ffffff';
 	private closeHandler = () => this.close();
-	get transparentHex() {
-		if (this.t && this.color.length === 6) {
-			const max = 255;
-			let tHex = (max - Math.round(this.t * max)).toString(16);
-			if	(tHex.length === 1)
-				tHex = `0${tHex}`;
-			return `${this.color}${tHex}`;
-		} else {
-			return this.color;
-		}
-	}
 	get inputColor() {
-		return this.isDisabled && this.disabledColor ? this.disabledColor : this.allowTransparent && this.showTransparent ? this.transparentHex : this.color;
+		return this.isDisabled && this.disabledColor ? this.disabledColor : this.color;
 	}
 	set inputColor(value) {
 		if (!this.isDisabled) {
@@ -69,10 +59,11 @@ export class ColorPicker {
 		return colorToCSS(colorFromHSVA(this.h, 1, 1, 1));
 	}
 	get transparent() {
-		return this.t * 100;
+		this.updateRenderer();
+		return 100 - (this.t * 100);
 	}
 	get transparentGradient() {
-		return `linear-gradient(#${this.hex}, transparent)`;
+		return `linear-gradient(#${this.hexNoTransparent}, transparent)`;
 	}
 	focus(e: Event) {
 		this.isOpen = true;
@@ -97,38 +88,42 @@ export class ColorPicker {
 		event.preventDefault();
 
 		this.updateRenderer();
-		this.t = clamp(y / SIZE, 0, 1);
+		this.t = 1 - clamp(y / SIZE, 0, 1);
 		this.updateColor(true);
 	}
 	updateRenderer() {
 		if (this.lastColor !== this.color) {
-			const { h, s, v } = colorToHSVA(parseColor(this.color), this.h);
+			const parsedColor = this.allowTransparent ? parseColor(this.color) : parseColorFast(this.color);
+			const { h, s, v } = colorToHSVA(parsedColor, this.h);
 			this.h = h;
 			this.s = s;
 			this.v = v;
+			if (this.allowTransparent) {
+				this.t = getAlpha(parsedColor) / 255;
+				this.hexNoTransparent = colorToHexRGB(parseColor(this.color));
+			}
 			this.lastColor = this.color;
-			this.showTransparent = true;
-		}
-		if (this.allowTransparent) {
-			this.hex = colorToHexRGB(colorFromHSVA(this.h, this.s, this.v, 1));
 		}
 	}
 	updateColor(changed = false) {
-		const color = colorToHexRGB(colorFromHSVA(this.h, this.s, this.v, 1));
+		const colorHSVA = colorFromHSVA(this.h, this.s, this.v, this.allowTransparent ? this.t : 1);
+		const color = colorToHexRGB(colorHSVA, this.allowTransparent);
 		changed = changed || this.color !== color;
-		this.lastColor = this.hex = this.color = color;
+		this.lastColor = this.color = color;
+		if(this.allowTransparent) {
+			this.hexNoTransparent = colorToHexRGB(colorHSVA, false);
+		}
 		if (changed) {
-			this.colorChange.emit(this.allowTransparent ? this.transparentHex : color);
+			this.colorChange.emit(this.color);
 		}
 	}
 	inputChanged(value: string) {
 		this.color = value;
-		this.t = 0;
-		if (value.length === 8) {
-			const a = parseInt(value.slice(6, 8), 16);
-			this.t = Math.abs(clamp(a, 0, 255) / 255);
+		let color = this.color;
+		if (this.color.length >= 6 && this.color.length <= 8  && !this.allowTransparent && !colorNames[color]) {
+			color = colorToHexRGB(parseColorFast(this.color));
 		}
-		this.colorChange.emit(this.color);
+		this.colorChange.emit(color);
 	}
 	stopEvent(e: Event) {
 		e.stopPropagation();
