@@ -7527,6 +7527,7 @@ export const stableLabPencil = doodad(n('stableLabPencil'), sprites.stableLab_pe
 export const stableLabPencil2 = doodad(n('stableLabPencil2'), sprites.stableLab_pencil, 0, 8, 0, mixOrder(1));
 export const stableLabShelf = doodad(n('stableLabShelf'), sprites.stableLab_shelf, 0, 41, 0, mixColliderRect(-6, 0, 67, 8));
 export const stableLabTable = doodad(n('stableLabTable'), sprites.stableLab_table, 0, 12, 0, mixColliderRect(-8, 2, 95, 38));
+export const stableLabTable2 = doodad(n('stableLabTable2'), sprites.stableLab_table2, 0, 12, 0, mixColliderRect(-8, 2, 57, 62));
 export const stableLabWhiteboard = doodad(n('stableLabWhiteboard'), sprites.stableLab_whiteboard, 52, 72, 0, mixColliderRect(-64, -3, 129, 17));
 export const stableLabPotionMixing = doodad(n('stableLabPotionMixing'), sprites.stableLab_potionsMixing, 0, 25, 0, mixOrder(1));
 export const stableLabGorelka = doodad(n('stableLabGorelka'), sprites.stableLab_gorelka, 0, 0, 0, mixOrder(1));
@@ -7636,13 +7637,25 @@ export const stablePipesHorizontal1 = doodad(n('stablePipesHorizontal1'), sprite
 export const stablePipesHorizontal2 = doodad(n('stablePipesHorizontal2'), sprites.stablePipes_pipesHorizontal2, 0, 66, 0, mixOrder(5));
 export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprites.stablePipes_pipesHorizontal3, 91, 66, 0, mixOrder(5));
 
+export const stablePipesVentilation1 = doodad(n('stablePipesVentilation1'), sprites.stablePipes_pipeVentilation1, 0, 60, 0, mixOrder(5));
+export const stablePipesVentilation2 = doodad(n('stablePipesVentilation2'), sprites.stablePipes_pipeVentilation2, 0, 60, 0, mixOrder(5));
+export const stablePipesVentilation3 = doodad(n('stablePipesVentilation3'), sprites.stablePipes_pipeVentilation3, 0, 60, 0, mixOrder(5));
+export const stablePipesVentilation4 = doodad(n('stablePipesVentilation4'), sprites.stablePipes_pipeVentilation4, 0, 60, 0, mixOrder(5));
+export const stablePipesVentilationZig1 = doodad(n('stablePipesVentilationZig1'), sprites.stablePipes_pipeVentilationZig1, 0, 66, 0, mixOrder(5));
+export const stablePipesVentilationZig2 = doodad(n('stablePipesVentilationZig2'), sprites.stablePipes_pipeVentilationZig2, 0, 66, 0, mixOrder(5));
+export const stablePipesVentilationCorner1 = doodad(n('stablePipesVentilationCorner1'), sprites.stablePipes_pipeVentilationCorner1, 0, 68, 0, mixOrder(5));
+export const stablePipesVentilationCorner2 = doodad(n('stablePipesVentilationCorner2'), sprites.stablePipes_pipeVentilationCorner2, 0, 68, 0, mixOrder(5));
+export const stablePipesVentilationCorner3 = doodad(n('stablePipesVentilationCorner3'), sprites.stablePipes_pipeVentilationCorner3, 0, 62, 0, mixOrder(5));
+export const stablePipesVentilationCorner4 = doodad(n('stablePipesVentilationCorner4'), sprites.stablePipes_pipeVentilationCorner4, 0, 62, 0, mixOrder(5));
+
 export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1, 12, -7, 0);
 export const stableDrain2 = doodad(n('stableDrain2'), sprites.stablePipes_drain2, 6, -6, 0);
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
 export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.stablePower_arttable2, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
-export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 78, 0, mixColliderRect(-12, -34, 108, 48));
+export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
+export const stablePowerGenerator2b = doodad(n('stablePowerGenerator2b'), sprites.stablePower2_generator2b, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
 export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower2_generatorGlass, 0, 11, 0, mixOrder(2));
 export const stablePowerGeneratorGem = registerMix(n('stablePowerGeneratorGem'), mixAnimation(sprites.stablePower_gem, 2, -3, 11), mixOrder(1), mixLight(0xff000080, -7, 0, 100, 100));
 
@@ -7650,20 +7663,36 @@ export const stablePowerPasteIns = doodad(n('stablePowerPasteIns'), sprites.stab
 export const stablePowerPasteIn = doodad(n('stablePowerPasteIn'), sprites.stablePower2_pastein, 3, 31, 0, mixColliderRect(-6, -18, 15, 23));
 export const stablePowerPasteInSide = doodad(n('stablePowerPasteInSide'), sprites.stablePower2_pasteinSide, 14, 18, 0, mixColliderRect(-17, -6, 34, 9));
 
-export const stablePowerGeneratorMonitor = doodad(n('stablePowerGeneratorMonitor'), sprites.stablePower2_monitor, 66, 110, 0, mixColliders(
+export const stablePowerGeneratorMonitor = doodad(n('stablePowerGeneratorMonitor'), sprites.stablePower2_monitor, 74, 110, 0, mixColliders(
 	collider(-76, -62, 138, 46),
 	collider(62, -42, 10, 20),
 	collider(-58, -16, 120, 10),
 	collider(-10, -5, 54, 12),
 ));
+export const stablePowerGeneratorMonitorB = doodad(n('stablePowerGeneratorMonitorB'), sprites.stablePower2_monitorb, 74, 110, 0, mixColliders(
+	collider(-76, -62, 138, 46),
+	collider(62, -42, 10, 20),
+	collider(-58, -16, 120, 10),
+	collider(-10, -5, 54, 12),
+));
+//export const stablePowerGeneratorMonitorScan = registerMix(n('stablePowerGeneratorMonitorScan'),
+//	mixAnimation(sprites.stablePower2_monitorScan, 6, -3, 48), mixOrder(2));
 
 export const stablePowerGenerator1 = doodad(n('stablePowerGenerator1'), sprites.stablePower_generator1, 48, 80, 0);
 //export const stablePowerMainframe1 = doodad(n('stablePowerMainframe1'), sprites.stablePower_mainframe1, 22, 60, 0);
 //export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.stablePower_mainframe2, 22, 60, 0);
 
 export const stablePowerPipe = doodad(n('stablePowerPipe'), sprites.stablePower_pipe, 6, 64, 0, mixColliderRect(-9, -11, 20, 14));
-export const stablePowerTerminal = doodad(n('stablePowerTerminal'), sprites.stablePower_terminal, 19, 55, 0, mixColliderRect(-24, -19, 54, 24));
+export const stablePowerTerminal = doodad(n('stablePowerTerminal'), sprites.stablePower_terminal, 19, 55, 0, mixColliderRect(-24, -19, 54, 24),
+	//mixChildrenDraw([
+	//	{ drawMix: mixAnimation(sprites.stablePower_terminalScan, 24, 6, 20)},
+	//]));
+);
 export const stablePowerTerminalPipes = doodad(n('stablePowerTerminalPipes'), sprites.stablePower_terminalPipes, 12, 64, 0, mixColliderRect(-17, -19, 39, 24));
+/*export const stablePowerTerminalScan = registerMix(n('stablePowerTerminalScan'),
+	mixAnimation(sprites.stablePower_terminalScan, 6, -3, 48), mixOrder(2));
+export const stablePowerTerminalPixels = registerMix(n('stablePowerTerminalPixels'),
+	mixAnimation(sprites.stablePower_terminalPixels, 6, -3, 48), mixOrder(2));*/
 
 export const stablePowerMainframe = doodad(n('stablePowerMainframe'), sprites.stablePower_mainframe, 76, 82, 0, mixColliderRect(-88, -16, 174, 21));
 export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.stablePower_mainframe2, 11, 75, 0, mixColliderRect(-20, -11, 41, 16));
@@ -8056,7 +8085,9 @@ export const stableSecurityMonitorShadow = doodad(n('stableSecurityMonitorShadow
 export const stableSecurityMonitorScan = registerMix(n('stableSecurityMonitorScan'),
 	mixAnimation(sprites.stableSecurity_monitorScanlines, 6, -3, 48), mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 
-export const stableGardenUVlight = doodad(n('gardenUVlight'), sprites.stablePower_uvlight, 74, 61, 0, mixColliderRect(-79, -24, 159, 29));
+export const stableGardenUVlight = doodad(n('gardenUVlight'), sprites.stablePower_uvlight, 74, 62, 0, mixColliderRect(-79, -24, 159, 29));
+export const stableGardenUVlightVertical1 = doodad(n('stableGardenUVlightVertical1'), sprites.stablePower_uvlightVertical1, 22, 138, 0, mixColliderRect(-25, -2, 47, 10));
+export const stableGardenUVlightVertical2 = doodad(n('stableGardenUVlightVertical2'), sprites.stablePower_uvlightVertical2, 10, 39, 0, mixColliderRect(-25, -2, 47, 10));
 
 export const gardenLeika1 = doodad(n('gardenLeika1'), sprites.stableGarden_leika1, 19, 20, 0, mixColliderRounded(-16, -14, 36, 18, 5));
 export const gardenLeika2 = doodad(n('gardenLeika2'), sprites.stableGarden_leika2, 14, 20, 0, mixColliderRounded(-21, -14, 36, 18, 5));
