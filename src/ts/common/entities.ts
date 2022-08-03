@@ -7639,8 +7639,6 @@ export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprite
 
 export const stablePipesVentilation1 = doodad(n('stablePipesVentilation1'), sprites.stablePipes_pipeVentilation1, 0, 60, 0, mixOrder(5));
 export const stablePipesVentilation2 = doodad(n('stablePipesVentilation2'), sprites.stablePipes_pipeVentilation2, 0, 60, 0, mixOrder(5));
-export const stablePipesVentilation3 = doodad(n('stablePipesVentilation3'), sprites.stablePipes_pipeVentilation3, 0, 60, 0, mixOrder(5));
-export const stablePipesVentilation4 = doodad(n('stablePipesVentilation4'), sprites.stablePipes_pipeVentilation4, 0, 60, 0, mixOrder(5));
 export const stablePipesVentilationZig1 = doodad(n('stablePipesVentilationZig1'), sprites.stablePipes_pipeVentilationZig1, 0, 66, 0, mixOrder(5));
 export const stablePipesVentilationZig2 = doodad(n('stablePipesVentilationZig2'), sprites.stablePipes_pipeVentilationZig2, 0, 66, 0, mixOrder(5));
 export const stablePipesVentilationCorner1 = doodad(n('stablePipesVentilationCorner1'), sprites.stablePipes_pipeVentilationCorner1, 0, 68, 0, mixOrder(5));
