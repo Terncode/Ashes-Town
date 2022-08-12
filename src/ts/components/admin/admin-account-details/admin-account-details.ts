@@ -755,7 +755,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 
 			// admin storage
 			if (releaseMove.from.index < 0) {
-				console.log("ok22233");
 				const actualIndex = Math.abs(releaseMove.from.index + 1);
 				const index = actualIndex % INVENTORY_ROW_SIZE;
 				const row = Math.floor(actualIndex / INVENTORY_ROW_SIZE);
@@ -778,7 +777,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				}
 				// if index is bigger tempNumber we are moving item to temporary inventory
 			} else if (releaseMove.to.index >= this.tempNumber) {
-				console.log("ok222");
 				// move item to pos
 				if (this.helperInv[tempIndexTo]) {
 					this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
@@ -806,7 +804,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 					}
 				}
 			} else if (releaseMove.from.index >= this.tempNumber) {
-				console.log("ok2");
 				if (this.inventory.items[releaseMove.to.index]) {
 					this.inventory.items[releaseMove.to.index]!.quantity = releaseMove.to.count;
 					this.invChanged = true;
@@ -822,7 +819,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 					}
 				}
 			} else {
-				console.log("ok");
 				if (releaseMove.from.item && isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
 				if (releaseMove.to.item && isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
 
