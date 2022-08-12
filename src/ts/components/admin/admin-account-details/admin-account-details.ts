@@ -630,16 +630,16 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	setAge(age: number) {
 		if (this.account) {
-			const isUser = age < MIN_ADULT_AGE;
-			if (isUser && !confirm([
+			const isUserUnderage = age < MIN_ADULT_AGE;
+			if (isUserUnderage && !confirm([
 				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
 				`Are you sure you want to continue?`,
 			].join('\n'))) {
 			 	return;
 			}
-			this.model.kick(this.account._id, '');
 			this.model.setAge(this.account._id, age);
-			if (isUser) {
+			if (isUserUnderage) {
+				this.model.kick(this.account._id, '');
 				this.clearSessions();
 			}
 		}
