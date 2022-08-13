@@ -13,7 +13,7 @@ export class SeededMath {
 			max = temp;
 		}
 
-		const number = Math.random() * (max - min) + min;
+		const number = (this.random() * (max - min)) + min;
 		if (float) {
 			return number;
 		}
