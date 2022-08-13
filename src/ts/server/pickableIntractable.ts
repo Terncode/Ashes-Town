@@ -2,9 +2,9 @@ import { bowlwhiskey1, bowlbottle1, bowlbottle2, bowlvodka1, bowlevergrain1, bow
 	bowlpink1, bowldrapis1, bowlsparklecola1, bowllemonade1, bowllemonade2, bowlmug1 } from '../common/entities';
 import { ItemPickableData, PickableData } from '../common/interfaces';
 import { holdableMap } from '../common/inventory';
-import { DefinedLocalization } from '../common/localization';
 import { distance, removeItem } from '../common/utils';
 import { saySystem } from './chat';
+import { lYouAlreadyHoldingInventoryItem, lNotAvailableAnymore, lTooFarAway } from './localization/langMisc';
 import { holdItem } from './playerUtils';
 import { ActivePickable, IClient, ServerEntity } from './serverInterfaces';
 
@@ -50,46 +50,29 @@ export function picableInteraction(client: IClient, picableId: number, id: strin
 	const pickable =  activePickables.find(t => t.id === picableId);
 	if (!pickable) {
 		client.interactableInterface(undefined);
-		return saySystem(client, client.localization.get(notExisting));
+		return saySystem(client, client.localization.get(lNotAvailableAnymore));
 	}
 
 	const maxDistance = 7;
 	const tooFar = distance(client.pony, pickable) > maxDistance;
 	if (tooFar) {
 		client.interactableInterface(undefined);
-		return saySystem(client, client.localization.get(tooFarAway));
+		return saySystem(client, client.localization.get(lTooFarAway));
 	}
 
 
 	const inv = holdableMap.get(client.pony.options!.hold!);
 	if (inv) {
-		return saySystem(client, client.localization.get(inventoryItem));
+		return saySystem(client, client.localization.get(lYouAlreadyHoldingInventoryItem));
 	}
 	const item = pickable.data.find(i => i.id === id);
 	if (item) {
 		holdItem(client.pony, item.type);
 	} else {
-		return saySystem(client, client.localization.get(notExisting));
+		return saySystem(client, client.localization.get(lNotAvailableAnymore));
 	}
 
 }
-
-
-const notExisting = DefinedLocalization.define({
-	default: 'Not available anymore',
-	ru: 'Действие более недоступно'
-});
-
-const inventoryItem = DefinedLocalization.define({
-	default: 'You are holding inventory item',
-	ru: 'Вы держите предмет инвентаря'
-});
-
-const tooFarAway = DefinedLocalization.define({
-	default: 'You are too far away',
-	ru: 'Вы находитесь слишком далеко'
-});
-
 
 // NOTE: file "src\ts\common\entityNamers.ts" has to be updated for new names
 export const alcoholShelfItems: PickableData[] = [

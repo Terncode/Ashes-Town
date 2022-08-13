@@ -8,7 +8,8 @@ import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inve
 import { getInventoryItemById } from '../common/inventory';
 import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
 import { SeededMath } from './seededMath';
-import { DefinedLocalization } from '../common/localization';
+import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAway, lTradeDoesNotExist } from './localization/langTrade';
+import { lYouDonNotHaveEnoughMoney } from './localization/langMisc';
 
 let tradeId = 0;
 export interface TraderMethods {
@@ -57,35 +58,6 @@ function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[
 	trader.message = message;
 }
 
-const notExisting = DefinedLocalization.define({
-	default: 'Trader no longer exist',
-	ru : 'Торговца более не существует'
-});
-const tooFarAway = DefinedLocalization.define({
-	default: 'You are too far away from trader',
-	ru : 'Вы находитесь слишком далеко от торговца'
-});
-const tradeDoesNotExist = DefinedLocalization.define({
-	default: 'Trade does not exist anymore',
-	ru : 'Список товаров был обновлён'
-});
-const itemCannotBeSold = DefinedLocalization.define({
-	default: 'You cannot sell this item',
-	ru : 'Вы не можете продать данный предмет'
-});
-const itemCannotBeBought = DefinedLocalization.define({
-	default: 'You cannot buy this item',
-	ru : 'Вы не можете купить данный предмет'
-});
-const notEnoughCaps = DefinedLocalization.define({
-	default: 'You don\'t have enough caps',
-	ru : 'У вас недостаточно крышек'
-});
-// const doesNotHaveItem = DefinedLocalization.define({
-// 	default: 'You don\'t have this item',
-// 	ru : 'У вас нет этого предмета'
-// });
-
 export function openClientTrade(client: IClient, trader: ActiveTrader) {
 	let message: string | undefined;
 	if (trader.message) {
@@ -119,25 +91,25 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 	const trader =  traders.find(t => t.id === tradeID);
 	if (!trader) {
 		client.interactableInterface(undefined);
-		return saySystem(client, client.localization.get(notExisting));
+		return saySystem(client, client.localization.get(lTraderNoLongerExist));
 	}
 
 	const maxDistance = 7;
 	const tooFar = distance(client.pony, trader) > maxDistance;
 	if (tooFar) {
 		client.interactableInterface(undefined);
-		return saySystem(client, client.localization.get(tooFarAway));
+		return saySystem(client, client.localization.get(lToFarAway));
 	}
 
 	const trade = trader.trades.find(t => t.id === id);
 	if (!trade) {
 		openClientTrade(client, trader);
-		return saySystem(client, client.localization.get(tradeDoesNotExist));
+		return saySystem(client, client.localization.get(lTradeDoesNotExist));
 	}
 	const caps = client.money.get();
 	if (sell) {
 		if (trade.sellPrice === 0) {
-			return saySystem(client, client.localization.get(itemCannotBeSold));
+			return saySystem(client, client.localization.get(lItemCannotBeSold));
 		} else if (trade.sellPrice !== price) {
 			openClientTrade(client, trader);
 		} else {
@@ -167,12 +139,12 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 		}
 	} else {
 		if (trade.buyPrice === 0) {
-			return saySystem(client, client.localization.get(itemCannotBeBought));
+			return saySystem(client, client.localization.get(lItemCannotBeBought));
 		} else if (trade.buyPrice !== price) {
 			openClientTrade(client, trader);
 		} else {
 			if (trade.buyPrice > caps) {
-				return saySystem(client, client.localization.get(notEnoughCaps));
+				return saySystem(client, client.localization.get(lYouDonNotHaveEnoughMoney));
 			}
 			if (trader.onTrade) {
 				const event = new TradeEvent(trade, client, sell);

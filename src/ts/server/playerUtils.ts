@@ -45,12 +45,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-
-const notFeelingGood = DefinedLocalization.define({
-	default: 'I don\'t feel so good...',
-	ru: 'Что-то мне нехорошо...',
-});
-
+import { lNotFeelingGood } from './localization/langMisc';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1338,7 +1333,7 @@ export function increaseDrunk(client: IClient, level?: number) {
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
-			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(lNotFeelingGood), MessageType.Thinking);
 		}
 	}
 
@@ -1480,7 +1475,7 @@ export function addMintAltEffect(client: IClient) {
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
-			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(lNotFeelingGood), MessageType.Thinking);
 		}
 		mintAls = MAX_MINT_ALS_LEVEL;
 	}

@@ -18,7 +18,7 @@ import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
 import { createTrade, openClientTrade } from '../trade';
 import { createRandomDialogue, overmareDialogueFullHalloween, overmareDialogueFullChristmas, overmareDialogueFull,  createSpeechDialogue, muffinTimeDialogues, overmareDialogueFullNewYear  } from '../dialogues';
-import { definedLocalization } from '../../client/gameUtils';
+import { lFoodTraderMessage } from '../localization/langMaps';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -26,16 +26,13 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 //trader
-const foodTraderMessage = definedLocalization.define({
-	default: 'Feeling hungry?',
-	ru: 'Как насчёт подкрепиться?'
-});
+
 const foodTrader = point(35.90625, 71.5);
 const traderTraderRef = createTrade(foodTrader.x, foodTrader.y);
-traderTraderRef.updateTrades(foodItemTrade, foodTraderMessage);
+traderTraderRef.updateTrades(foodItemTrade, lFoodTraderMessage);
 const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
 	const trader = createTrade(x, y);
-	trader.updateTrades(foodItemTrade, foodTraderMessage);
+	trader.updateTrades(foodItemTrade, lFoodTraderMessage);
 	let info = '';
 	if (holiday === Holiday.Halloween) {
 		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';

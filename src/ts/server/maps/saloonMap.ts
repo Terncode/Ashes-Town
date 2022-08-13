@@ -21,20 +21,17 @@ import { updateEntityVelocity, updateEntityState, setEntityAnimation } from '../
 import { createTrade, openClientTrade } from '../trade';
 import { alcoholTradeItems } from '../tradeItems';
 import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
-import { DefinedLocalization } from '../../common/localization';
-import { definedLocalization } from '../../client/gameUtils';
+import { lBartenderMessage, lDrinksCabinet } from '../localization/langMaps';
+
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
-const traderMessage = definedLocalization.define({
-	default: 'Pick your poison.',
-	ru: 'Выбирай, чем будешь травиться сегодня.'
-});
+
 export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) => ServerEntity) {
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
-	
-	traderMethods.updateTrades(alcoholTradeItems, traderMessage);
+
+	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);
 	const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
 	const npc = createNpc(x, y, 'Whiskey Shot', 'down', info, add, false, client => openClientTrade(client, traderMethods.trader));
 	//npc.options!.npcInteractBounds = rect(-20, -50, 50, 100);
@@ -85,10 +82,7 @@ export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) =>
 	};
 }
 
-const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, DefinedLocalization.define({
-	default: 'Drinks cabinet',
-	ru: 'Шкаф с напитками'
-}));
+const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, lDrinksCabinet);
 
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	//const isWinter = season === Season.Winter;

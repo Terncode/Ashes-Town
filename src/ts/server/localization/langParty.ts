@@ -34,12 +34,6 @@ export const lTooManyPendingInvites = DefinedLocalization.define({
 	//ru: '',
 });
 
-export const lPlayerIsOffline = DefinedLocalization.define({
-	default:  'Player is offline',
-	//ru: '',
-});
-
-
 export const lNotInTheParty = DefinedLocalization.define({
 	default:  'Not in the party',
 	//ru: '',

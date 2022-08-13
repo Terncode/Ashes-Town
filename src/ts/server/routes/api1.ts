@@ -11,25 +11,7 @@ import { DefinedLocalization } from '../../common/localization';
 import { createReporter } from '../reporter';
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-
-const source = DefinedLocalization.define({
-	default: [
-		`Warning! You are using an unauthorized app!`,
-		`This app cannot be trusted, may track your activity,`,
-		`have malicious code, and show you unwanted advertisements`,
-		`that prevent you from playing comfortably.`,
-		`Access to the game using this app is restricted.`,
-		`Please use your browser instead.`,
-	].join('\n'),
-	ru: [
-		`Вы используете постороннее приложение для игры!`,
-		`Данному приложению нельзя доверять,`,
-		`оно может отслеживать ваши действия, а также`,
-		`может показывать нежелательную рекламу.`,
-		`Вход в игру через данное приложение заблокирован.`,
-		`Пожалуйста, используйте браузер.`,
-	].join('\n'),
-});
+import { lUnauthorizedApp } from '../localization/langMisc';
 
 
 const blockApps: string[] = [
@@ -129,7 +111,7 @@ export default function (server: ServerConfig, settings: Settings) {
 					const data = accountData as AccountData;
 					const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
 					const definedLocalization = new DefinedLocalization({ language, country: 'US' });
-					data.warningAlert = definedLocalization.get(source);
+					data.warningAlert = definedLocalization.get(lUnauthorizedApp);
 				}
 				handleJSON(server, req, res, accountData);
 			});

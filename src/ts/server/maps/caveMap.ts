@@ -24,17 +24,9 @@ import { toys, hasToyUnlocked, unlockToy, killPlayer, holdToy } from '../playerU
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
+import { lToyTraderMessage } from '../localization/langMaps';
 //import { definedLocalization } from '../../client/gameUtils';
-import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
-
-//TODO: Fix for hardcoded season lang
-const toyTraderMessage = DefinedLocalization.define({
-	default: 'I have toys that everyone enjoys!',
-	ru: 'Смешные игрушки на ваши макушки!'
-	// default: 'Holidays sale!',
-	// ru: 'Праздничные скидки!'
-});
 
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
@@ -538,7 +530,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	const createToyTrader = (x: number, y: number) => {
 		const traderMethods = createTrade(x, y);
-		const msg = toyTraderMessage;
+		const msg = lToyTraderMessage;
 		traderMethods.trader.message = msg;
 
 		const trades: Trade[] = traderMethods.trader.trades = [
@@ -640,7 +632,7 @@ export function createCaveMap(world: World): ServerMap {
 				id: traderMethods.trader.id,
 				trades: filteredToys,
 			};
-			tradeData.message = client.localization.get(toyTraderMessage);
+			tradeData.message = client.localization.get(lToyTraderMessage);
 			const interactableData: TradeIntractableInterface = {
 				type: 'trade',
 				data: tradeData

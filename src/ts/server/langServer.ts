@@ -12,7 +12,3 @@ export const lYouHaveToDropItemBefAction = DefinedLocalization.define({
 	default: 'You have to drop or store item in your mouth to use this action',
 	ru: 'Вам нужно выбросить или убрать удерживаемую вами вещь перед тем как воспользоваться этим'
 });
-export const lHoldingInventoryItem = DefinedLocalization.define({
-	default: 'You are holding inventory item',
-	ru: 'Вы держите предмет инвентаря'
-});

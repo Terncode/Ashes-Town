@@ -35,10 +35,10 @@ import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsHoliday } from '../tradeItems';
-import { definedLocalization } from '../../client/gameUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
+import { lGunsTraderMessage, lTraderMessage } from '../localization/langMaps';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -57,10 +57,7 @@ const copperCapsPos = point(38.375, 41.625);
 
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
 const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
-const traderMessage = definedLocalization.define({
-	default: 'Here is what I have for sale today!',
-	ru: 'Во, глянь, чё у меня есть сёдня!'
-});
+
 
 function updateTradesCopperCaps(season: Season) {
 	const trades = traderCooperCapsRef.trader.trades;
@@ -89,7 +86,7 @@ function updateTradesCopperCaps(season: Season) {
 
 
 	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...seasonTrades];
-	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
+	traderCooperCapsRef.updateTrades(newTrades, lTraderMessage, seededRandomizer);
 }
 
 function spawnCopperCaps(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
@@ -177,10 +174,6 @@ function spawnNitroExpress(season: Season, _holiday: Holiday, add: (e: ServerEnt
 
 // Nitro express
 const gunsTraderPos = point(22.5, 14.875);
-const gunsTraderMessage = definedLocalization.define({
-	default: 'There\'s no such thing as "too many guns".',
-	ru: 'Пушек много не бывает.'
-});
 
 
 const gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y);
@@ -196,7 +189,7 @@ function updateGunsTrades() {
 	ranged.length = 4;
 	explosive.length = 2;
 
-	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], gunsTraderMessage, seededRandomizer);
+	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], lGunsTraderMessage, seededRandomizer);
 }
 
 // Sihayhamo

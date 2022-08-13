@@ -7,9 +7,13 @@ import { NotificationService } from './notification';
 import { NotificationFlags } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { getCapsCounter } from '../serverUtils';
-import { lCannotTransfer, lSendTransferRequest, lSendTransferRequestBadName, lTargetPlayerIsTooFarAway, lTransferFailedPlayerOffline, lTransferMoneyNotification, lTransferred, lTransferredFailedSenderNotEnoughCaps, lTransferredFailedYouDoNotHaveEnoughCaps, lTransferRejected, lTransferRejectedBadName, lYouDonNotHaveEnough } from '../localization/langMoneyTransfer';
+import { lCannotTransfer, lSendTransferRequest, lSendTransferRequestBadName,
+	lTransferFailedPlayerOffline, lTransferMoneyNotification,
+	lTransferred, lTransferredFailedSenderNotEnoughCaps, lTransferredFailedYouDoNotHaveEnoughCaps,
+	lTransferRejected, lTransferRejectedBadName } from '../localization/langMoneyTransfer';
 import { lRejectionLimitReached } from '../localization/langFriends';
-import { lPlayerIsOffline } from '../localization/langParty';
+import { lPlayerIsOffline, lYouDonNotHaveEnoughMoney, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
+
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
@@ -82,7 +86,7 @@ export class MoneyTransferService {
 		}
 
 		if (!this.hasEnoughCaps(client, amount)) {
-			return client.localization.get(lYouDonNotHaveEnough);
+			return client.localization.get(lYouDonNotHaveEnoughMoney);
 		}
 
 		switch (this.declines.canExecute(client, target)) {

@@ -10,7 +10,8 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPlayerIsOffline, lNotInTheParty, lPartyNotification } from '../localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty } from '../localization/langParty';
+import { lPlayerIsOffline } from '../localization/langMisc';
 
 export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;

@@ -1,0 +1,69 @@
+import { DefinedLocalization } from '../../common/localization';
+import { currencyName } from './langMoneyTransfer';
+
+export const lUnauthorizedApp = DefinedLocalization.define({
+	default: [
+		`Warning! You are using an unauthorized app!`,
+		`This app cannot be trusted, may track your activity,`,
+		`have malicious code, and show you unwanted advertisements`,
+		`that prevent you from playing comfortably.`,
+		`Access to the game using this app is restricted.`,
+		`Please use your browser instead.`,
+	].join('\n'),
+	ru: [
+		`Вы используете постороннее приложение для игры!`,
+		`Данному приложению нельзя доверять,`,
+		`оно может отслеживать ваши действия, а также`,
+		`может показывать нежелательную рекламу.`,
+		`Вход в игру через данное приложение заблокирован.`,
+		`Пожалуйста, используйте браузер.`,
+	].join('\n'),
+});
+
+
+export const lShrunkInventory = DefinedLocalization.define({
+	default: 'You have lost your supporter inventory slots, removing any item from them will shrink your inventory.',
+	ru: 'Вы потеряли свои саппортерские слоты инвентаря, удаление предметов из дополнительных слотов приведёт к уменьшению вашего инвентаря.'
+});
+
+// Player is about to die due to being high or drunk
+export const lNotFeelingGood = DefinedLocalization.define({
+	default: 'I don\'t feel so good...',
+	ru: 'Что-то мне нехорошо...',
+});
+
+
+export const lNotAvailableAnymore = DefinedLocalization.define({
+	default: 'Not available anymore',
+	ru: 'Действие более недоступно'
+});
+
+export const lYouAlreadyHoldingInventoryItem = DefinedLocalization.define({
+	default: 'You are holding inventory item',
+	ru: 'Вы держите предмет инвентаря'
+});
+
+export const lTooFarAway = DefinedLocalization.define({
+	default: 'You are too far away',
+	ru: 'Вы находитесь слишком далеко'
+});
+
+export const lPlayerIsOffline = DefinedLocalization.define({
+	default:  'Player is offline',
+	//ru: '',
+});
+
+export const lYouDonNotHaveEnoughMoney = DefinedLocalization.define({
+	default: `You don't have enough ${currencyName}`,
+	//ru: `You don't have enough ${currencyNameRu}`,
+});
+
+export const lReachedRejectionLimit = DefinedLocalization.define({
+	default: `Reached rejection limit`,
+	//ru: ''
+});
+
+export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
+	default: 'Target player is too far away',
+	//ru: ''
+});

@@ -1,37 +1,15 @@
 import { DefinedLocalization } from '../../common/localization';
 
-const currencyName = 'caps';
+import { lAlreadyInAParty } from './langParty';
+
+export const currencyName = 'caps';
 //const currencyNameRu = 'RUSSIAN_TEXT';
 
-export const lYouNeedToBePartyLeader = DefinedLocalization.define({
-	default: 'You need to be party leader',
-	//ru: '',
-});
-
+export const lYouNeedToBePartyLeader = lAlreadyInAParty;
 
 export const lCannotTransfer = DefinedLocalization.define({
 	default: `Cannot transfer ${currencyName}`,
 	//ru: `Cannot transfer ${currencyNameRu}`
-});
-
-export const lYouDonNotHaveEnough = DefinedLocalization.define({
-	default: `You don't have enough ${currencyName}`,
-	//ru: ''
-});
-
-export const lReachedRejectionLimit = DefinedLocalization.define({
-	default: `Reached rejection limit`,
-	//ru: ''
-});
-
-export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
-	default: `Target player is too far away`,
-	//ru: ''
-});
-
-export const lPlayerOffline = DefinedLocalization.define({
-	default: 'Player is offline',
-	//ru: ''
 });
 
 export const lTransferMoneyNotification = DefinedLocalization.define({

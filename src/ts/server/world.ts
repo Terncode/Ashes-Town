@@ -61,7 +61,7 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { DefinedLocalization } from '../common/localization';
+import { lShrunkInventory } from './localization/langMisc';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -77,10 +77,6 @@ interface ReservedID {
 
 const MAP_SOFT_LIMIT = 10000;
 
-const shrunkInventory = DefinedLocalization.define({
-	default: 'You have lost your supporter inventory slots, removing any item from them will shrink your inventory.',
-	ru: 'Вы потеряли свои саппортерские слоты инвентаря, удаление предметов из дополнительных слотов приведёт к уменьшению вашего инвентаря.'
-});
 
 export class World {
 	season = Season.Summer;
@@ -807,7 +803,7 @@ export class World {
 				name: '',
 				ponyInfo: client.pony.info,
 				entityId: client.pony.id,
-				message: client.localization.get(shrunkInventory),
+				message: client.localization.get(lShrunkInventory),
 				flags: NotificationFlags.Accept,
 				accept : () => {
 					this.notifications.removeNotification(client, id);

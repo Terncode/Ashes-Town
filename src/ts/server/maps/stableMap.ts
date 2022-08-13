@@ -13,8 +13,8 @@ import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { holdItem } from '../playerUtils';
-import { DefinedLocalization } from '../../common/localization';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
+import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -571,17 +571,6 @@ export function createStableMap(world: World): ServerMap {
 	return map;
 }
 
-const lStableElevator = DefinedLocalization.define({
-	default: 'Stable elevator',
-	ru: 'Лифт Стойла',
-	'en-gb': 'Stable lift'
-});
-
-const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
-	default: `Floor ${n}`,
-	ru: `Этаж ${n}`,
-}));
-
 export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap) {
 	createWarp({
 		name: lStableElevator, world,
@@ -596,10 +585,6 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 }
 
-const outOfOrder = DefinedLocalization.define({
-	default: 'Out of order',
-	// ru: ''
-});
 
 const trigger = entities.triggerHouseDoor;
 function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap): Warp {
@@ -631,7 +616,7 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 			createWarpFromPoint(stable2, 10.5, 6, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Left'));
-		stable3El.to.disabled = outOfOrder;
+		stable3El.to.disabled = lOutOfOrder;
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	}
@@ -668,7 +653,7 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 			createWarpFromPoint(stable2, 36, 5, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Right'));
-		stable3El.to.disabled = outOfOrder;
+		stable3El.to.disabled = lOutOfOrder;
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	}

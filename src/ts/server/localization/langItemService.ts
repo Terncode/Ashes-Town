@@ -10,16 +10,6 @@ export const lCannotGiveItem = DefinedLocalization.define({
 	//ru: ''
 });
 
-export const lReachedRejectionLimit = DefinedLocalization.define({
-	default: 'Reached rejection limit',
-	//ru: ''
-});
-
-export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
-	default: 'Target player is too far away',
-	//ru: ''
-});
-
 export const lGivingItemNotification = DefinedLocalization.define({
 	default: `<div class="text-item"><b>Giving item</b></div><b>#NAME#</b> is giving you an item`,
 	//ru: ''
