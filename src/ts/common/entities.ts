@@ -7715,6 +7715,7 @@ const stableWallMiddleСollider = mixColliderRect(-8, -72, wallsideWidth, 72, tr
 const stableWallHalfCollider = mixColliderRounded(0, 0, 96, 0, 0, true);
 const stableWallHalfSingleCollider = mixColliderRounded(0, 0, 32, 0, 0, true);
 const stableDrinkFountainCollider = mixColliderRounded(-12, -2, 28, 11, 1, true);
+const stableDrinkFountainInteract = mixInteract(-7, -27, 19, 33, 1);
 //const stableWallCover, stableWallCollider, stableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [stableWallCover, stableWallCollider, stableWallSeeThrough].forEach(m => m(e, o, s));
 
 
@@ -8230,8 +8231,25 @@ export const stableFurnitureCabinetWood2 = doodad(n('stableFurnitureCabinetWood2
 export const stableFurnitureCabinetMetalLeft = doodad(n('stableFurnitureCabinetMetalLeft'), sprites.stableFurniture_cabinetLeft1, 12, 99, 0, mixColliderRect(-21, -40, 44, 46));
 export const stableFurnitureCabinetMetalRight = doodad(n('stableFurnitureCabinetMetalRight'), sprites.stableFurniture_cabinetRight1, 12, 99, 0, mixColliderRect(-23, -40, 44, 46));
 
-export const stableFurnitureDrinkFountainLeft = doodad(n('stableFurnitureDrinkFountainLeft'), sprites.stableFurniture_drinkingfountainLeft, 5, 26, 0, stableDrinkFountainCollider);
-export const stableFurnitureDrinkFountainRight = doodad(n('stableFurnitureDrinkFountainRight'), sprites.stableFurniture_drinkingfountainRight, 8, 26, 0, stableDrinkFountainCollider);
+export const stableFurnitureDrinkFountainLeft = doodad(n('stableFurnitureDrinkFountainLeft'), sprites.stableFurniture_drinkingfountainLeft, 6, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
+export const stableFurnitureDrinkFountainRight = doodad(n('stableFurnitureDrinkFountainRight'), sprites.stableFurniture_drinkingfountainRight, 7, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
+
+export const enum stableFurnitureDrinkFountainAnimation {
+		nowater = 0,
+		water = 1,
+}
+const water = [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4, 5, 6];
+const nowater = [6];
+export const stableFurnitureDrinkFountainWaterRight = registerMix(n('stableFurnitureDrinkFountainWaterRight'),
+	mixAnimation(sprites.stableFurniture_drinkingfountainWaterRight, 12, 0, 22, {
+		repeat: false,
+		animations: [ nowater, water ]
+	}), mixOrder(1));
+export const stableFurnitureDrinkFountainWaterLeft = registerMix(n('stableFurnitureDrinkFountainWaterLeft'),
+	mixAnimation(sprites.stableFurniture_drinkingfountainWaterLeft, 12, -2, 22, {
+		repeat: false,
+		animations: [ nowater, water ]
+	}), mixOrder(1));
 
 
 export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
