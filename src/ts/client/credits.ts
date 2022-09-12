@@ -154,7 +154,7 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 	{
 		group: 'Artists',
 		paststaffgroup: [
-			{ name: 'Suri Moon', links: ['https://twitter.com/SuriTheMoon/'] },
+			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 			{ name: '3eLEHblN' },
