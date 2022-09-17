@@ -4082,7 +4082,7 @@ export const cookies1 = doodad(n('cookies1'), sprites.food_cookies, 9, 1, 0,
 	base => base.interactRange = 5,
 	mixInteractAction(InteractAction.GiveCookie1),
 	mixInteract(-8, 0, 18, 14));
-	export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0,
+export const cookies1Tall = doodad(n('cookies1Tall'), sprites.food_cookies, 9, 12, 0,
 	mixFlags(EntityFlags.Interactive),
 	base => base.interactRange = 5,
 	mixInteractAction(InteractAction.GiveCookie1),

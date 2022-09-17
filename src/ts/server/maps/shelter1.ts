@@ -80,12 +80,12 @@ export function createShelter1(world: World): ServerMap {
 
 	if (wallController.toggleWall) {
 		for (let x = 3; x < 21; x++) {
-				wallController.toggleWall(x, 4, true, WallType.Shelter); //top
+			wallController.toggleWall(x, 4, true, WallType.Shelter); //top
 		}
 		for (let x = 3; x < 21; x++) {
-				wallController.toggleWall(x, 14, true, WallType.Shelter); //bottom
+			wallController.toggleWall(x, 14, true, WallType.Shelter); //bottom
 		}
-		
+
 		for (let x = 3; x < 21; x++) {
 			if (x !== 11 && x !== 12 && x !== 13) {
 				wallController.toggleWall(x, 9, true, WallType.Shelter); //long horiz middle
@@ -97,7 +97,7 @@ export function createShelter1(world: World): ServerMap {
 			wallController.toggleWall(21, y, false, WallType.Shelter); //right
 		}
 
-		for (let y = 4; y < 9; y++) { //bedroom 
+		for (let y = 4; y < 9; y++) { //bedroom
 			if (y !== 5 && y !== 6) {
 				wallController.toggleWall(16, y, false, WallType.Shelter);
 			}
@@ -112,7 +112,7 @@ export function createShelter1(world: World): ServerMap {
 		for (let y = 9; y < 12; y++) {
 			wallController.toggleWall(18, y, false, WallType.Shelter);
 		}
-	
+
 
 	}
 	wallController.lockOuterWalls = true;
