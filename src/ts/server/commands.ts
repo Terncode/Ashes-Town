@@ -1053,6 +1053,11 @@ export function createCommands(world: World): Command[] {
 					const durability = randomItem.maxDurability ? 1 : undefined;
 					inventory.items[i] = randomItem(randomItem.maxQuantity!, durability);
 				}
+			} else if (message.toLowerCase() === 'clear') {
+				client.inventory.save(inventory);
+				client.inventory.sync();
+				saySystem(client, 'Inventory cleared');
+				return;
 			} else {
 				for (let i = 0; i < inventory.items.length - 1; i++) {
 					const randomItem = sample(items)!;

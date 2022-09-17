@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, IntractableInterface
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -25,6 +25,7 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
+import { decodeInventory } from '../common/encoders/inventoryEncoder';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -312,8 +313,9 @@ export class ClientActions implements SocketClient {
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
-	@Method({ binary: [Bin.Obj] })
-	syncInventory(inventory: InventoryObject) {
+	@Method({ binary: [Bin.U8Array] })
+	syncInventory(inventoryBuffer: Uint8Array) {
+		const inventory = decodeInventory(inventoryBuffer);
 		this.game.inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');

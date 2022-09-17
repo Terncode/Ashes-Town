@@ -21,6 +21,7 @@ import { getSizeOfMap } from '../serverMap';
 import { teleportTo } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
 import { InventoryObject } from '../../common/interfaces';
+import { encodeInventory } from '../../common/encoders/inventoryEncoder';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>
@@ -313,8 +314,8 @@ export const createInventoryModifier =
 						world.inventories.storeInventory(accountId, inventory);
 						const client = findClientByAccountId(world, accountId);
 						if (client) {
-							const updateInv = await world.inventories.getClientInventory(client);
-							client.syncInventory(updateInv);
+							const updateInv = world.inventories.getClientInventory(client);
+							client.syncInventory(encodeInventory(updateInv));
 						}
 					}
 					return undefined;

@@ -96,7 +96,7 @@ export const SUPPORTED_INV_ROWS = {
 	default: 2,
 	supporter1: 3,
 	supporter2: 4,
-	supporter3: 5,
+	supporter3: 5, // NOTE: update inventory encoder
 };
 
 export const INV_DEFAULT_STACK = 1;

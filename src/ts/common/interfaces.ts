@@ -1547,6 +1547,7 @@ export interface CreateInventoryItem extends InvItemDes {
 export interface InvItemDes {
 	id: string;
 	invAction: InvAction;
+	hash: number;
 	flags?: InventoryItemFlags;
 	maxQuantity?: number;
 	holdableType?: number[];

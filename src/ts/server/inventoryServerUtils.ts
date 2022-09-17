@@ -432,8 +432,9 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 }
 
 export function moveItemInInventoryClient(client: IClient, firstInvIndex: number, secondInvIndex: number, amount: number) {
-	if (firstInvIndex === secondInvIndex) {
-		DEVELOPMENT && console.warn('Well that\'s stupid');
+	if (firstInvIndex === secondInvIndex || amount <= 0) {
+		DEVELOPMENT && console.warn('Tried to move same or 0 items');
+		client.inventory.sync();
 		return;
 	}
 
@@ -442,38 +443,29 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 	const secondItem = inventoryObject.items[secondInvIndex];
 
 	if (!firstItem) { // first item always have to be presented!
-		DEVELOPMENT && console.log('Missing first item');
-		client.inventory.sync();
-		return;
+		return revertInventoryAndLog(client, 'Missing first item');
 	}
 
 	const createInvItem =  getInventoryItemById(firstItem.id);
-	if (!createInvItem) {
-		client.reporter.warn(`MoveItemValidator: Has ${firstItem.id} item that is not available in player inventory!`);
-		client.inventory.sync();
-		return;
+	if (!createInvItem) { // Should not happen but if it does
+		return revertInventoryAndLog(client, `MoveItemValidator: Has ${firstItem.id} item that is not available in player inventory!`);
 	}
 
 	if (firstItem && secondItem) {
 		if (firstItem.id !== secondItem.id) { // item merging has to have same id
-			client.reporter.systemLog(`MoveItemValidator: Tried to merge item ${firstItem.id} to ${secondItem.id}`);
-			client.inventory.sync();
-			return;
+			return revertInventoryAndLog(client, `MoveItemValidator: Tried to merge item ${firstItem.id} to ${secondItem.id}`);
 		}
 	}
 
 	if (firstItem.quantity < amount) {
-		client.reporter.systemLog('MoveItemValidator: Tried to move more item that are in inventory');
-		client.inventory.sync();
-		return;
+		return revertInventoryAndLog(client, 'MoveItemValidator: Tried to move more item that are in inventory');
 	}
 	const secondItemQuantity = (secondItem && secondItem.quantity) || 0;
+
 	const endQuantity = secondItemQuantity + amount;
 
 	if (endQuantity > createInvItem.maxQuantity!) {
-		client.reporter.systemLog('MoveItemValidator: Exceeded stack limit');
-		client.inventory.sync();
-		return;
+		return revertInventoryAndLog(client, 'MoveItemValidator: Exceeded stack limit');
 	}
 	firstItem.quantity -= amount;
 
@@ -482,7 +474,6 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 	} else {
 		inventoryObject.items[secondInvIndex] = createInvItem(amount);
 	}
-
 	removeNegativeItem(inventoryObject, firstItem);
 	client.inventory.sync();
 }

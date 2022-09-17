@@ -46,6 +46,7 @@ import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
 import { lNotFeelingGood } from './localization/langMisc';
+import { encodeInventory } from '../common/encoders/inventoryEncoder';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1891,7 +1892,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 		save: (inv: InventoryObject) => inventoriesHandler.storeInventoryClient(client, inv),
 		sync: () => {
 			const inv = inventoriesHandler.getClientInventory(client);
-			client.syncInventory(inv);
+			client.syncInventory(encodeInventory(inv));
 		},
 		size: () => getInventorySlotsCount(client.supporterData),
 	};

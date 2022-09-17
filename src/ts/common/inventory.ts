@@ -7,11 +7,13 @@ import { definedLocalization } from '../client/gameUtils';
 import { LocalizedText } from './localization';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
+export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
 export const holdableMap = new Map<number, CreateInventoryItem>();
 
+let hash = 0;
 // Function return function for creating an inventory item and binds inventory item properties to function
-function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id'>): CreateInventoryItem {
-
+function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id' | 'hash'>): CreateInventoryItem {
+	const itemHash = ++hash;
 	// checks if id is lowercase other wise it will convert
 	if (id.toLowerCase() !== id) {
 		id = id.toLowerCase();
@@ -41,6 +43,10 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 			quantity,
 		};
 		if (invItem.maxDurability) {
+			if (invItem.maxDurability > 0xFF) {
+				// update inventory encoder src/ts/common/encoders/inventoryEncoder.ts
+				console.error(`Exceeded durability for item ${locale.default}`);
+			}
 			if (damaged) {
 				item.damage = damaged;
 			} else {
@@ -55,13 +61,18 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 
 	// binds maxQuantity to function if is not provided the default value is used. if maxDurability exist item is not stackable
 	const maxQuantity = method.maxQuantity = invItem.maxQuantity || (invItem.maxDurability ? 1 : INV_DEFAULT_STACK);
-
+	if (maxQuantity > 0xFF) {
+		// update inventory encoder src/ts/common/encoders/inventoryEncoder.ts
+		throw new Error(`Exceeded max stack to high for item ${locale.default}`);
+	}
 	// binds inventory action to function if doesn't exist it binds None
 	method.invAction = invItem.invAction || InvAction.None;
 
 	// binds inventory flags to function if doesn't exist it binds None
 	method.flags = invItem.flags || InventoryItemFlags.None;
 
+	// hash
+	method.hash = itemHash;
 	// binds max durability if it exist to function
 	if (invItem.maxDurability) {
 		if (maxQuantity > 1) {
@@ -94,11 +105,15 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 	}
 
 	inventoryItems.set(id, method as CreateInventoryItem);
+	inventoryItemsHash.set(itemHash, method as CreateInventoryItem);
 	return method as CreateInventoryItem;
 }
 
 export function getInventoryItemById(id: string): CreateInventoryItem | undefined {
 	return inventoryItems.get(id);
+}
+export function getInventoryItemByHash(hash: number): CreateInventoryItem | undefined {
+	return inventoryItemsHash.get(hash);
 }
 
 export function isOverStack(item: InventoryItem, count?: number) {
