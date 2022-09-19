@@ -3,8 +3,9 @@ import { INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS } from '../constants';
 import { InventoryObject } from '../interfaces';
 import { getInventoryItemByHash, getInventoryItemById } from '../inventory';
 
+const BUFFER_SIZE = (SUPPORTED_INV_ROWS.supporter3 + 1) * INVENTORY_ROW_SIZE * 3/* 2(unit16) + 1(unit1) */ + 1;
 export function encodeInventory(inventory: InventoryObject) {
-	const writer = createBinaryWriter(SUPPORTED_INV_ROWS.supporter3 * INVENTORY_ROW_SIZE * 2 + 1); // total inventory * inventory-data + length
+	const writer = createBinaryWriter(BUFFER_SIZE);
 
 	writeUint8(writer, inventory.items.length);
 
@@ -12,8 +13,8 @@ export function encodeInventory(inventory: InventoryObject) {
 		const item = inventory.items[i];
 		if (item) {
 			const des = getInventoryItemById(item.id)!;
-			writeUint16(writer, des.hash);
-			writeUint8(writer, des.maxDurability ? item.damage! : item.quantity); // count or durability
+			writeUint16(writer, des.hash); // offset 2
+			writeUint8(writer, des.maxDurability ? item.damage! : item.quantity); // count or durability ); // offset 1
 		} else {
 			writeUint16(writer, 0);
 			writeUint8(writer, 0);
