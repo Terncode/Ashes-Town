@@ -26,6 +26,8 @@ import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
+import { toWorldX, toWorldY } from '../common/positionUtils';
+import { centerCameraOn } from '../common/camera';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -182,8 +184,13 @@ export class ClientActions implements SocketClient {
 		const player = this.game.player;
 
 		if (player) {
+			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
 			player.x = x;
 			player.y = y;
+			if (correctCam) {
+				centerCameraOn(this.game.camera.current, player);
+				this.game.animateCamera();
+			}
 			savePlayerPosition();
 		}
 

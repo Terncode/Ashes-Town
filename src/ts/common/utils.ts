@@ -625,6 +625,29 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
+
+export function animateVariable(ctl: number, anm: number, multiply: number, lowCamp = 0.1) {
+	const dis = (Math.max(ctl, anm) - Math.min(ctl, anm)) * 0.01 || 0;
+	if (dis < lowCamp)
+		return ctl;
+
+	multiply *= dis;
+	if (ctl > anm) {
+		anm += multiply;
+		if (ctl < anm) {
+			return ctl;
+		}
+		return anm;
+	} else if (ctl < anm) {
+		anm -= multiply;
+		if (ctl > anm) {
+			return ctl;
+		}
+		return anm;
+	}
+	return ctl;
+}
+
 export function getXandYFromDegrees(degrees: number, radius: number) {
 	const radians = degrees * (Math.PI / 180);
 	const x = Math.cos(radians) * radius;

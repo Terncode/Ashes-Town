@@ -821,7 +821,7 @@ function shouldShowChatMessage(game: PonyTownGame, entity: Entity | FakeEntity, 
 	if (isWhisper(type) && isFriendEntityId(game, entity.id))
 		return true;
 
-	if (isPublicMessage(type) && !entity.fake && !isChatVisible(game.camera, entity))
+	if (isPublicMessage(type) && !entity.fake && !isChatVisible(game.camera.animator, entity))
 		return false;
 
 	if (isNonIgnorableMessage(type))

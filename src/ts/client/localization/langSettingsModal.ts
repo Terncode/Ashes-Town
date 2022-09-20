@@ -340,3 +340,13 @@ export const lDisableDoubleTapToSprintHelp = definedLocalization.define({
 	default: 'Enables/Disables double press to sprint',
 	// ru: '',
 });
+
+export const lSmoothCamHelp = definedLocalization.define({
+	default: 'Enables/Disables camera movemnt animation',
+	// ru: '',
+});
+
+export const lSmoothCam = definedLocalization.define({
+	default: 'Smooth camera',
+	// ru: '',
+});

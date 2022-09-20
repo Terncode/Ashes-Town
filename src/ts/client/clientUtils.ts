@@ -489,14 +489,14 @@ export function unregisterServiceWorker() {
 }
 
 /* istanbul ignore next */
-export function updateRangeIndicator(range: number | undefined, { player, scale, camera }: PonyTownGame) {
+export function updateRangeIndicator(range: number | undefined, { player, zoom, camera }: PonyTownGame) {
 	const e = document.getElementById('range-indicator')!;
 
 	if (player && !isChatlogRangeUnlimited(range)) {
-		const x = (toScreenX(player.x) - camera.x) * scale;
-		const y = (toScreenY(player.y) - camera.actualY) * scale;
-		const w = toScreenX(range!) * scale * 2;
-		const h = toScreenY(range!) * scale * 2;
+		const x = (toScreenX(player.x) - camera.animator.x) * zoom;
+		const y = (toScreenY(player.y) - camera.animator.actualY) * zoom;
+		const w = toScreenX(range!) * zoom * 2;
+		const h = toScreenY(range!) * zoom * 2;
 		e.style.width = `${w}px`;
 		e.style.height = `${h}px`;
 		e.style.left = `${-w / 2}px`;
