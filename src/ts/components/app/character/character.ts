@@ -534,18 +534,20 @@ export class Character implements OnInit, OnDestroy {
 	}
 	exportPony() {
 		const data = ponyToExport(this.pony) + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes_${this.pony.name}.txt`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes_${this.pony.name}.at`);
 	}
 	exportPonies() {
 		const data = this.ponies.map(ponyToExport).join('\r\n') + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.txt');
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.at');
 	}
 	async importPonies(file: File | undefined) {
-		if (file!.name.includes('ashes') && file !== undefined) {
+		const name = file ? file.name.toLowerCase() : '';
+
+		if (file && (name.startsWith('ashes') || name.endsWith('.at'))) {
 			const text = await readFileAsText(file);
 			const lines = text.split(/\r?\n/g);
 			let imported = 0;
-
+			let failed = 0;
 			for (const line of lines) {
 				try {
 					const [name, info, desc = ''] = line.split(/\t/g);
@@ -563,11 +565,21 @@ export class Character implements OnInit, OnDestroy {
 						imported++;
 					}
 				} catch (e) {
+					failed++;
 					DEVELOPMENT && console.error(e);
 				}
 			}
-
-			alert(`Imported ${imported} ponies`);
+			if (failed) {
+				if (imported) {
+					alert(`✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
+				} else {
+					alert(`✖️ Failed to import ponies`);
+				}
+			} else {
+				alert(`✔️ Imported ${imported} ponies`);
+			}
+		} else {
+			alert(`✖️ Failed to import ponies`);
 		}
 	}
 	get showHideSupporter() {
