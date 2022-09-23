@@ -369,6 +369,101 @@ export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape
 		sprite: sprites.grapes_one,
 	}
 });
+
+export const invGrapesGreenEaten1 = describeInventoryItem('grapes_green_eaten1', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[1].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_2,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten2 = describeInventoryItem('grapes_green_eaten2', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[2].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_3,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten3 = describeInventoryItem('grapes_green_eaten3', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[3].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_4,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten4 = describeInventoryItem('grapes_green_eaten4', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[4].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_5,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten5 = describeInventoryItem('grapes_green_eaten5', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[5].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_6,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten6 = describeInventoryItem('grapes_green_eaten6', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[6].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_7,
+		palletIndex: 1,
+	}
+});
+export const invGrapesPurpleEaten1 = describeInventoryItem('grapes_purple_eaten1', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[1].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_2,
+	}
+});
+export const invGrapesPurpleEaten2 = describeInventoryItem('grapes_purple_eaten2', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[2].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_3,
+	}
+});
+export const invGrapesPurpleEaten3 = describeInventoryItem('grapes_purple_eaten3', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[3].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_4,
+	}
+});
+export const invGrapesPurpleEaten4 = describeInventoryItem('grapes_purple_eaten4', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[4].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_5,
+	}
+});
+export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[5].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_6,
+	}
+});
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held.type],
 	invAction: InvAction.Hold,

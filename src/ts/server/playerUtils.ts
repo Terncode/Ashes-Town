@@ -1461,6 +1461,26 @@ export function eatHeldItem(client: IClient) {
 		case entities.flareOff2.type:
 			holdItem(client.pony, entities.flare2.type);
 			break;
+		case entities.grapesGreen[0].type:
+		case entities.grapesGreen[1].type:
+		case entities.grapesGreen[2].type:
+		case entities.grapesGreen[3].type:
+		case entities.grapesGreen[4].type:
+		case entities.grapesGreen[5].type:
+			holdItem(client.pony, greenGrapeTypes[greenGrapeTypes.indexOf(client.pony.options!.hold || 0) + 1]);
+			break;
+		case entities.grapesPurple[0].type:
+		case entities.grapesPurple[1].type:
+		case entities.grapesPurple[2].type:
+		case entities.grapesPurple[3].type:
+		case entities.grapesPurple[4].type:
+		case entities.grapesPurple[5].type:
+			holdItem(client.pony, purpleGrapeTypes[purpleGrapeTypes.indexOf(client.pony.options!.hold || 0) + 1]);
+			break;
+		case entities.grapesGreen[6].type:
+		case entities.grapesPurple[6].type:
+			unholdItem(client.pony);
+			break;
 		default:
 			return unholdItem(client.pony);
 	}
