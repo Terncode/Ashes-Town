@@ -7802,7 +7802,12 @@ export const bsPaciencia = doodad(n('bsPaciencia'), sprites.weapons_paciencia, 0
 
 //NEW WEAPONS
 //mouth
-export const mgKlykys = collectable(n('mgKlykys'), sprites.weaponsNew_b_klykys, 0, mixPickable(24, 46));
+export const mgZigZag = collectable(n('mgZigZag'), sprites.weaponsNewMouth_z_zigzag, 0, mixPickable(24, 46));
+export const mgUnnamed1 = collectable(n('mgUnnamed1'), sprites.weaponsNewMouth_mouth_unnamed1, 0, mixPickable(24, 46));
+export const mgUnnamed2 = collectable(n('mgUnnamed2'), sprites.weaponsNewMouth_mouth_unnamed2, 0, mixPickable(24, 46));
+export const mgUnnamed3 = collectable(n('mgUnnamed3'), sprites.weaponsNewMouth_mouth_unnamed3, 0, mixPickable(24, 46));
+export const mgKlykys = collectable(n('mgKlykys'), sprites.weaponsNewMouth_b_klykys, 0, mixPickable(24, 46));
+export const mgBlaster = doodad(n('mgBlaster'), sprites.weaponsNewMouth_tinyblaster, 0, 0, 0, mixPickable(22, 47));
 //battlesaddle
 export const bsWonderthunder = doodad(n('bsWonderthunder'), sprites.weaponsNew_p_wonderthunder, 0, 0, 0, mixPickable(21, 45));
 export const bsZdrada = doodad(n('bsZdrada'), sprites.weaponsNew_z_zdrada, 0, 0, 0, mixPickable(17, 46));
@@ -7813,7 +7818,27 @@ export const bsCheeselegs = doodad(n('bsCheeselegs'), sprites.weaponsNew_g_chees
 export const bsLullaby = doodad(n('bsLullaby'), sprites.weaponsNew_b_lullaby, 0, 0, 0, mixPickable(22, 47));
 export const bsBeaklaw = doodad(n('bsBeaklaw'), sprites.weaponsNew_g_beaklaw, 0, 0, 0, mixPickable(22, 47));
 
+export const bsUnnamed1 = doodad(n('bsUnnamed1'), sprites.weaponsNew_unnamed1, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed2 = doodad(n('bsUnnamed2'), sprites.weaponsNew_unnamed2, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed3 = doodad(n('bsUnnamed3'), sprites.weaponsNew_unnamed3, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed4 = doodad(n('bsUnnamed4'), sprites.weaponsNew_unnamed4, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed5 = doodad(n('bsUnnamed5'), sprites.weaponsNew_unnamed5, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed6 = doodad(n('bsUnnamed6'), sprites.weaponsNew_unnamed6, 0, 0, 0, mixPickable(22, 47));
+//export const bsUnnamed7 = doodad(n('bsUnnamed7'), sprites.weaponsNew_unnamed7, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed8 = doodad(n('bsUnnamed8'), sprites.weaponsNew_unnamed8, 0, 0, 0, mixPickable(22, 47));
+//export const bsUnnamed9 = doodad(n('bsUnnamed9'), sprites.weaponsNew_unnamed9, 0, 0, 0, mixPickable(22, 47));
+//export const bsUnnamed10 = doodad(n('bsUnnamed10'), sprites.weaponsNew_unnamed10, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed11 = doodad(n('bsUnnamed11'), sprites.weaponsNew_unnamed11, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed12 = doodad(n('bsUnnamed12'), sprites.weaponsNew_unnamed12, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed13 = doodad(n('bsUnnamed13'), sprites.weaponsNew_unnamed13, 0, 0, 0, mixPickable(22, 47));
+//export const bsUnnamed14 = doodad(n('bsUnnamed14'), sprites.weaponsNew_unnamed14, 0, 0, 0, mixPickable(22, 47));
+//export const bsUnnamed15 = doodad(n('bsUnnamed15'), sprites.weaponsNew_unnamed15, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed16 = doodad(n('bsUnnamed16'), sprites.weaponsNew_unnamed16, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed17 = doodad(n('bsUnnamed17'), sprites.weaponsNew_unnamed17, 0, 0, 0, mixPickable(22, 47));
 export const bsMcclean = doodad(n('bsMcclean'), sprites.weaponsNew_unnamed18, 0, 0, 0, mixPickable(18, 47));
+export const bsUnnamed19 = doodad(n('bsUnnamed19'), sprites.weaponsNew_unnamed19, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed20 = doodad(n('bsUnnamed20'), sprites.weaponsNew_unnamed20, 0, 0, 0, mixPickable(22, 47));
+export const bsUnnamed21Gauss = doodad(n('bsUnnamed21Gauss'), sprites.weaponsNew_gauss, 0, 0, 0, mixPickable(22, 47));
 
 export const bsRifleFalFiring = doodad(n('bsRifleFalFiring'), sprites.weaponsFired_riflefal, 0, 0, 0, mixPickable(20, 46));
 export const bsMinigunSpinning = registerMix(n('bsMinigunSpinning'),  mixAnimation(sprites.weapons_mini_gun_spinning, 10, 0, 0, { repeat: true}), mixPickable(15, 48));

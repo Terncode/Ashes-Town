@@ -1704,7 +1704,7 @@ export const invKlykys = describeInventoryItem<WeaponData>('klykys', { default: 
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.weaponsNew_b_klykys,
+		sprite: sprites.weaponsNewMouth_b_klykys,
 	}
 }, InventoryAdditionalData.WeaponData);
 

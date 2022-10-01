@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright,
+	pickCandy, pickCap, createDogBright, createNpc,
 } from '../mapUtils';
 import {
 	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
@@ -674,6 +674,37 @@ const createFoodTrader = (x: number, y: number) => {
 	entities.forEach(e => add(e));
 };
 
+
+const createNpcGunsZ = (x: number, y: number) => {
+	createNpc(x, y,
+			'Stria', 'IBTPz8//tQB3d4NkZGSXl5d5eXk5LSL0uCZYRznf399OTk6tra1PT09QUFA1cy7Mr290clZ9ZFB4doNpa3R/sJUIcAAJggEAA3oAJ/8AADwAAPrDVCFKb+wGVKX8kMKUpPg5iIdGTgAnBDQBqGEY/4omC2Nd8UAHpIUEvT4IoBJzph+AhiMY/EEA4IUIxlyAHAZhmGc/+AUAClAAoClAUoCgAUoAFA==', add
+		);
+};
+const createNpcGunsE = (x: number, y: number) => {
+	createNpc(x, y,
+			'Ironshod', 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAICmAEowUFLZFADUUVAc+EZTgigHRc5IQQCA', add
+		);
+};
+const createNpcGunsB = (x: number, y: number) => {
+	createNpc(x, y,
+			'Tenebra', 'IA0+PEgBwFIQRFkZnngiICz/4LA1JBFAKhBeQiFAQEAArhREREQwMDB7IJUIIAEhhAgA24AJ+AAYIBvABKwBtgFCAVQmgBVMAMjAB4oAhCChMNBFGwwQQqvCCwq80AA=', add
+		);
+};
+const createNpcGunsG = (x: number, y: number) => {
+	createNpc(x, y,
+			'Lintuleijona', 'IBpHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICB+gJIAdAgEOaACf/BABMQKBTH+QbBCVL/GQjG9ETAJXP9DCQMOGAhCcIABhYCSMsigCeiElK8sLqVvgAC+A2AxnGM/EEKM9cgAAMCCElaaCElaYA==', add
+		);
+};
+const createNpcGunsQ = (x: number, y: number) => {
+	createNpc(x, y,
+			'Unknown', 'IAeZ33wLxUAnKinHAIKEMpk5K3AAAAB7EJIIEyErABPwADAANUAOCAYIBAJIAgQhkuhhLrj/jgDgfgAAAcA=', add
+		);
+};
+createNpcGunsZ(51, 8);
+createNpcGunsE(53, 8);
+createNpcGunsG(55, 8);
+createNpcGunsB(57, 8);
+createNpcGunsQ(59, 8);
 
 createInventoryTrader(42, 29);
 createCustomTrader(45, 29);
@@ -2411,16 +2442,31 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 	dropInventoryItem(invItem(1), gunSign.x - 0.75 , gunSign.y + 0.25, world, map, f);
 }, entities.testlandsItemgiverWall));
 
-add(createSignWithText(51, 10, 'LOW ACC, LOW RNG', `gun`, entities.bsWonderthunder));
-add(createSignWithText(51, 11, '-', `gun`, entities.bsZdrada));
-add(createSignWithText(51, 12, 'HGH DMG, SLW RLD, HGH RNG', `gun`, entities.bsVdokh));
-add(createSignWithText(51, 13, '-', `gun`, entities.bsScavvy));
-
-add(createSignWithText(52.25, 10, '-', `gun`, entities.bsKrylorez));
-add(createSignWithText(52.25, 11, '-', `gun`, entities.bsMcclean));
-add(createSignWithText(52.25, 12, '-', `gun`, entities.bsCheeselegs));
-
-add(createSignWithText(55, 10, '-', `gun`, entities.mgKlykys));
+//zebra
+add(createSignWithText(50.5, 8.5, 'HGH DMG, SLW RLD, HGH RNG', `gun`, entities.bsVdokh));
+add(createSignWithText(50.5, 9.5, '-', `gun`, entities.bsZdrada));
+add(createSignWithText(50.5, 10.5, '-', `gun`, entities.bsKrylorez));
+add(entities.mgZigZag(51, 11.75));
+add(entities.bsUnnamed21Gauss(50.5, 12.5));
+//griffon
+add(entities.bsBeaklaw(54.5, 8.5));
+//pony
+add(createSignWithText(52.5, 8.5, 'LOW ACC, LOW RNG', `gun`, entities.bsWonderthunder));
+add(createSignWithText(52.5, 9.5, '-', `gun`, entities.bsCheeselegs));
+//bat
+add(createSignWithText(57, 9, '-', `gun`, entities.mgKlykys));
+add(entities.bsLullaby(56.5, 9.5));
+//unknown
+add(createSignWithText(58.5, 8.5, '-', `gun`, entities.bsScavvy));
+add(entities.mgBlaster(58.75, 9.5));
+//unsorted
+add(createSignWithText(61, 8.5, '-', `gun`, entities.bsMcclean));
+add(entities.bsUnnamed1(61, 8.5));
+add(entities.bsUnnamed2(61, 9.5));
+add(entities.bsUnnamed3(61, 10.5));
+add(entities.bsUnnamed4(61, 11.5));
+add(entities.bsUnnamed5(61, 12.5));
+add(entities.bsUnnamed6(61, 13.5));
 
 createAudioArea(world, map);
 
