@@ -440,7 +440,7 @@ export function isStandalone() {
 /* istanbul ignore next */
 export function isAutomatedBrowser() {
 	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
-	if (!(webdriver in navigator) || navigator[webdriver] || Object.getOwnPropertyDescriptor(navigator, webdriver)) {
+	if (!(webdriver in navigator) || Object.getOwnPropertyDescriptor(navigator, webdriver) || navigator[webdriver]) {
 		return true;
 	}
 	return false;
