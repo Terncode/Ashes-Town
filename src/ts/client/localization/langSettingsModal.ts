@@ -151,6 +151,10 @@ export const lTouchHudHelp = definedLocalization.define({
 	// ru: '',
 });
 
+export const lGpu = definedLocalization.define({ // is this even translateable?
+	default: 'GPU',
+	// ru: '',
+});
 
 //Tab 3 - Chat
 

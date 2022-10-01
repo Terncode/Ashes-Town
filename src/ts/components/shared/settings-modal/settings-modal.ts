@@ -43,6 +43,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	browser: BrowserSettings = {};
 	accountBackup: AccountSettings = {};
 	browserBackup: BrowserSettings = {};
+	private _gpu = '';
 	private done = false;
 	private subscription?: Subscription;
 	constructor(
@@ -230,6 +231,22 @@ export class SettingsModal implements OnInit, OnDestroy {
 			Object.assign(this.browser, browser);
 		}
 	}
+	get gpu(): string {
+		if (this._gpu) {
+			return this._gpu;
+		}
+		if (this.game.webgl) {
+			const gl = this.game.webgl!.gl;
+			const debugInfo = gl.getExtension('webgl_debug_renderer_info');
+			const data = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+			if(typeof data === 'string') {
+				this._gpu = data;
+			}
+			return this._gpu;
+		}
+		return '';
+	}
+
 	langChange() {
 		this.account.language = this.language.short;
 		definedLocalization.setLang(this.language.short);

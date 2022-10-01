@@ -84,7 +84,12 @@
 					custom-checkbox(
 						[(checked)]="browser.disableAdvancedMobileHud"
 						[help]="getLang(lang.lTouchHudHelp)")
-						| {{getLang(lang.lTouchHud)}}			 
+						| {{getLang(lang.lTouchHud)}}	
+				div(*ngIf="gpu")
+					small.form-text.text-muted.mt-0 
+						div 
+							b {{getLang(lang.lGpu)}}: 
+						span {{gpu}}	 
 
 		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")
 			div(*tabContent)
