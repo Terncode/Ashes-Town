@@ -18,7 +18,7 @@ export class UpdateController implements Controller {
 		}
 	}
 	update(delta: number, now: number) {
-		timingStart('LightController.update()');
+		timingStart('UpdateController.update()');
 
 		for (const entity of this.updatables) {
 			entity.serverUpdate!(delta, now);
