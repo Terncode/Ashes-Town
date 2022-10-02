@@ -45,6 +45,7 @@ import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
 import { getItemFromHoldable } from '../../common/inventory';
 import { getBattleSaddleInvItem } from '../../common/battleSaddleMap';
 import { dropInventoryItem } from '../inventoryServerUtils';
+import { createExperimentalAINpc } from '../experiments/npcAI';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -543,6 +544,9 @@ const createToyTrader = (x: number, y: number) => {
 		);
 
 	entities.forEach(e => add(e));
+
+	const noAi = true;
+	createExperimentalAINpc(62, 48, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, noAi);
 };
 
 
