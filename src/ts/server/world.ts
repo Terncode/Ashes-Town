@@ -236,6 +236,10 @@ export class World {
 				console.error(`Entity already added to the world ${getEntityTypeName(entity.type)} [${entity.id}]`);
 			}
 		}
+		if (entity.client) {
+			map.clientCount++;
+		}
+
 
 		entity.id = entity.id || this.getNewEntityId();
 		entity.timestamp = this.now / 1000;
@@ -256,6 +260,9 @@ export class World {
 		if (entity.despawnTimeout) {
 			clearTimeout(entity.despawnTimeout);
 			entity.despawnTimeout = undefined;
+		}
+		if (entity.client && removed) {
+			map.clientCount--;
 		}
 
 		this.entityById.delete(entity.id);
@@ -335,8 +342,6 @@ export class World {
 		}
 
 		this.mapSwitchQueue.push({ client, map, x, y });
-
-		client.map.clientCount--;
 		client.isSwitchingMap = true;
 		client.mapUndo = undefined;
 		client.pony.vx = 0;
@@ -348,6 +353,7 @@ export class World {
 		unsubscribeFromAllRegions(client, false);
 
 		if (client.pony.region) {
+			client.map.clientCount--;
 			removeFromRegion(client.pony, client.pony.region, client.map);
 		}
 
@@ -370,10 +376,10 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
-		client.map.clientCount++;
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
+		map.clientCount++;
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id || 'main'}]`);
@@ -776,7 +782,7 @@ export class World {
 		}
 
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
-		map.clientCount++;
+
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {
 				const { x, y } = randomPoint(map.spawnArea);
@@ -919,11 +925,13 @@ export class World {
 
 		if (!this.removeEntity(client.pony, client.map)) {
 			const map = this.removeEntityFromAnyMap(client.pony);
-			client.reporter.systemLog(`Removing from any map (` +
-				`expected: ${client.map && client.map.id} [${client.map && client.map.instance}], ` +
-				`actual: ${map && map.id} [${map && map.instance}])`);
+			const expected = client.map && client.map.id;
+			const expectedInstance = `${client.map && client.map.instance || 'None'}`;
+			const actual = map && map.id || 'None';
+			const actualInstance = map && map.id || 'None';
+
+			client.reporter.systemLog(`Removing from any map (expected: ${expected} [${expectedInstance}], actual: ${actual} [${actualInstance}])`);
 		}
-		client.map.clientCount--;
 
 		unsubscribeFromAllRegions(client, true);
 		removeItem(this.joinQueue, client);
