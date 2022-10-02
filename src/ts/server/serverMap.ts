@@ -10,7 +10,7 @@ import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitie
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient, MapId } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
@@ -61,7 +61,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: string, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;

@@ -31,6 +31,7 @@ import { createShelter1 } from './maps/shelter1';
 //import { signQuestion } from '../common/entities';
 import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
+import { MapIdPublic, ServerMap } from './serverInterfaces';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -43,25 +44,26 @@ export function start(world: World, server: ServerConfig) {
 
 	initializeTileHeightmaps();
 
-	world.maps.push(createMainMap(world));
-	world.maps.push(createCaveMap(world));
+	pushPublicMap(createMainMap(world), world);
+	pushPublicMap(createCaveMap(world), world);
 	const stables = [createStableMap(world), createStable2Map(world)];
 	if (DEVELOPMENT || BETA) {
-		world.maps.push(createStable3Map(world));
 		stables.push(createStable3Map(world));
 		createStableElevators(world, stables[0], stables[1], stables[2]);
 	} else {
 		createStableElevators(world, stables[0], stables[1]/*, stables[2]*/);
 	}
-	world.maps.push(...stables);
-	world.maps.push(createSaloonMap(world));
-	world.maps.push(createBoatRentalsMap(world));
-	world.maps.push(createSewersMap(world));
-	world.maps.push(createHouseInterior1(world));
-	world.maps.push(createHouseInterior2(world));
-	world.maps.push(createHouseInterior3(world));
-	world.maps.push(createJailMap(world));
-	world.maps.push(createShelter1(world));
+	for (const stable of stables) {
+		pushPublicMap(stable, world);
+	}
+	pushPublicMap(createSaloonMap(world), world);
+	pushPublicMap(createBoatRentalsMap(world), world);
+	pushPublicMap(createSewersMap(world), world);
+	pushPublicMap(createHouseInterior1(world), world);
+	pushPublicMap(createHouseInterior2(world), world);
+	pushPublicMap(createHouseInterior3(world), world);
+	pushPublicMap(createJailMap(world), world);
+	pushPublicMap(createShelter1(world), world);
 
 	//	// custom map
 	//	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
@@ -139,4 +141,9 @@ export function start(world: World, server: ServerConfig) {
 	}, 1000 / SERVER_FPS);
 
 	return world;
+}
+
+function pushPublicMap(map: ServerMap, world: World) {
+	world.publicMaps[map.id as MapIdPublic] = map;
+	world.maps.push(map);
 }

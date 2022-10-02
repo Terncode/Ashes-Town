@@ -405,7 +405,7 @@ function getMapStats(world: World): StatsTable {
 			const { entities, memory } = getSizeOfMap(map);
 
 			return [
-				map.id || 'main',
+				map.id,
 				map.instance || '',
 				entities.toString(),
 				`${world.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString()} (d${map.clientCount})`,

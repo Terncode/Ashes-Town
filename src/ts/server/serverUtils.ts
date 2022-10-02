@@ -190,7 +190,7 @@ export function spawnGhoul(args: {
 				}, args.reSpawnTime());
 			}, args.presenceTime());
 		};
-		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id}`);
 	};
 	createRandomTrigger();
 }
@@ -237,7 +237,7 @@ export function spawnDeathGrip(args: {
 				}, args.reSpawnTime());
 			}, args.presenceTime());
 		};
-	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id}`);
 	};
 	createRandomTrigger();
 }

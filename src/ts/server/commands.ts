@@ -952,7 +952,7 @@ export function createCommands(world: World): Command[] {
 				const data: any = JSON.parse(file) as SerializedMap;
 				const map = client.map;
 				if (data.id !== map.id)
-					throw new Error(`This map save is for map "${data.id || 'main'}"`);
+					throw new Error(`This map save is for map "${data.id}"`);
 
 				deserializeMap(world, client.map, data);
 			} catch (error) {

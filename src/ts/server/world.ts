@@ -10,7 +10,7 @@ import {
 	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
 } from '../common/constants';
 import {
-	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
+	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic
 } from './serverInterfaces';
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
@@ -78,11 +78,17 @@ interface ReservedID {
 const MAP_SOFT_LIMIT = 10000;
 
 
+type MapDef = {
+	[key in Exclude<MapIdPublic, ''>]: ServerMap;
+};
+
+
 export class World {
 	season = Season.Summer;
 	holiday = Holiday.None;
 	maps: ServerMap[] = [];
 	controllers: Controller[] = [];
+	publicMaps: MapDef = {} as MapDef;
 	options = {
 		restoreTerrain: !DEVELOPMENT,
 	};
@@ -293,41 +299,8 @@ export class World {
 	getMainMap() {
 		return this.maps[0];
 	}
-
-	getCopyMainMap() {
-		return this.maps.find(v => v.id === 'secondmap')!;
-	}
-
-	getCaveMap() {
-		return this.maps.find(v => v.id === 'cave')!;
-	}
-
-	getSewersMap() {
-		return this.maps.find(v => v.id === 'sewers')!;
-	}
-
-	getStableMap() {
-		return this.maps.find(v => v.id === 'stable')!;
-	}
-
-	getStable2Map() {
-		return this.maps.find(v => v.id === 'stable2')!;
-	}
-	
-	getStable3Map() {
-		return this.maps.find(v => v.id === 'stable3')!;
-	}
-
-	getMisc2Map() {
-		return this.maps.find(v => v.id === 'mischouseinterior2')!;
-	}
-
-	getMisc3Map() {
-		return this.maps.find(v => v.id === 'mischouseinterior3')!;
-	}
-
-	getJailMap() {
-		return this.maps.find(v => v.id === 'jailMap')!;
+	getPublicMap(mapType:MapIdPublic) {
+		return this.publicMaps[mapType];
 	}
 
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
@@ -382,7 +355,7 @@ export class World {
 		map.clientCount++;
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
-		client.reporter.systemLog(`Switched map to [${client.map.id || 'main'}]`);
+		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
 	// main
 	initialize(now: number) {
@@ -1121,6 +1094,8 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 		// if (!pool) {
 		// 	throw new Error(`Invalid map id: ${id}`);
 		// }
+
+		// NOTE: Check if this giant switch statement is really needed
 
 		switch (id) {
 			case 'house':
