@@ -2443,30 +2443,30 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 }, entities.testlandsItemgiverWall));
 
 //zebra
-add(createSignWithText(50.5, 8.5, 'HGH DMG, SLW RLD, HGH RNG', `gun`, entities.bsVdokh));
-add(createSignWithText(50.5, 9.5, '-', `gun`, entities.bsZdrada));
-add(createSignWithText(50.5, 10.5, '-', `gun`, entities.bsKrylorez));
-add(entities.mgZigZag(51, 11.75));
-add(entities.bsUnnamed21Gauss(50.5, 12.5));
+add(createSignWithText(50.5, 8.5, 'HGH DMG, SLW RLD, HGH RNG', `gun`, entities.wpn_batsad_Vdokh));
+add(createSignWithText(50.5, 9.5, '-', `gun`, entities.wpn_batsad_Zdrada));
+add(createSignWithText(50.5, 10.5, '-', `gun`, entities.wpn_batsad_Krylorez));
+add(entities.wpn_mouth_ZigZag(51, 11.75));
+add(entities.wpn_batsad_Unnamed21Gauss(50.5, 12.5));
 //griffon
-add(entities.bsBeaklaw(54.5, 8.5));
+add(entities.wpn_batsad_Beaklaw(54.5, 8.5));
 //pony
-add(createSignWithText(52.5, 8.5, 'LOW ACC, LOW RNG', `gun`, entities.bsWonderthunder));
-add(createSignWithText(52.5, 9.5, '-', `gun`, entities.bsCheeselegs));
+add(createSignWithText(52.5, 8.5, 'LOW ACC, LOW RNG', `gun`, entities.wpn_batsad_Wonderthunder));
+add(createSignWithText(52.5, 9.5, '-', `gun`, entities.wpn_batsad_Cheeselegs));
 //bat
-add(createSignWithText(57, 9, '-', `gun`, entities.mgKlykys));
-add(entities.bsLullaby(56.5, 9.5));
+add(createSignWithText(57, 9, '-', `gun`, entities.wpn_mouth_Klykys));
+add(entities.wpn_batsad_Lullaby(56.5, 9.5));
 //unknown
-add(createSignWithText(58.5, 8.5, '-', `gun`, entities.bsScavvy));
-add(entities.mgBlaster(58.75, 9.5));
+add(createSignWithText(58.5, 8.5, '-', `gun`, entities.wpn_batsad_Scavvy));
+add(entities.wpn_mouth_Blaster(58.75, 9.5));
 //unsorted
-add(createSignWithText(61, 8.5, '-', `gun`, entities.bsMcclean));
-add(entities.bsUnnamed1(61, 8.5));
-add(entities.bsUnnamed2(61, 9.5));
-add(entities.bsUnnamed3(61, 10.5));
-add(entities.bsUnnamed4(61, 11.5));
-add(entities.bsUnnamed5(61, 12.5));
-add(entities.bsUnnamed6(61, 13.5));
+add(createSignWithText(61, 8.5, '-', `gun`, entities.wpn_batsad_Mcclean));
+add(entities.wpn_batsad_Unnamed1(61, 8.5));
+add(entities.wpn_batsad_Unnamed2(61, 9.5));
+add(entities.wpn_batsad_Unnamed3(61, 10.5));
+add(entities.wpn_batsad_Unnamed4(61, 11.5));
+add(entities.wpn_batsad_Unnamed5(61, 12.5));
+add(entities.wpn_batsad_Unnamed6(61, 13.5));
 
 createAudioArea(world, map);
 

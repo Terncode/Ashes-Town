@@ -2,14 +2,14 @@ export type SpriteAudio = [number, number];
 
 export interface AudioFile {
 	sprite: {
-		'22Mmsound_wpnPistol22Fire2D': SpriteAudio;
-		'22Mmsound_wpnSilenced22SmgFire2D': SpriteAudio;
+		'22mmsound_wpnPistol22Fire2D': SpriteAudio;
+		'22mmsound_wpnSilenced22SmgFire2D': SpriteAudio;
 		'22Smgsil_wpnSilenced22Smg': SpriteAudio;
 		'357Revolver_wpn357RevolverReload': SpriteAudio;
 		'357Revolver_wpnFire357Revolver': SpriteAudio;
 		'45Smg_wpn45Smg': SpriteAudio;
-		'9MmSmg_wpn9Mm': SpriteAudio;
-		'9MmSmg_wpn9MmReload': SpriteAudio;
+		'9mmSmg_wpn9mm': SpriteAudio;
+		'9mmSmg_wpn9mmReload': SpriteAudio;
 		'alienblaster_impacts_fxLaserImpactLibertyprime01': SpriteAudio;
 		'alienblaster_impacts_fxLaserImpactLibertyprime02': SpriteAudio;
 		'alienblaster_reload_reload1': SpriteAudio;
@@ -50,26 +50,26 @@ export interface AudioFile {
 		'laserrifle_wpnRiflelaserReloadinout': SpriteAudio;
 		'lightmachinegun_wpnLightmachgun': SpriteAudio;
 		'lightmachinegun_wpnLightmachgunReload': SpriteAudio;
-		'm79_40Mmthump': SpriteAudio;
+		'm79_40mmthump': SpriteAudio;
 		'm79_barrelup': SpriteAudio;
 		'm79_m79Close': SpriteAudio;
 		'm79_m79Draw': SpriteAudio;
 		'm79_xmInsert': SpriteAudio;
 		'minigun_wpnMinigunFire': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmEquip': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmFire2D': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmFire3D': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmFiredry': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmReload': SpriteAudio;
-		'pistol10Mm_wpnPistol10MmSilenced': SpriteAudio;
-		'pistol22Mm_wpnSilenced22Pistol': SpriteAudio;
+		'pistol10mm_wpnPistol10mmEquip': SpriteAudio;
+		'pistol10mm_wpnPistol10mmFire2D': SpriteAudio;
+		'pistol10mm_wpnPistol10mmFire3D': SpriteAudio;
+		'pistol10mm_wpnPistol10mmFiredry': SpriteAudio;
+		'pistol10mm_wpnPistol10mmReload': SpriteAudio;
+		'pistol10mm_wpnPistol10mmSilenced': SpriteAudio;
+		'pistol22mm_wpnSilenced22Pistol': SpriteAudio;
 		'pistol32_wpnPistol32Fire': SpriteAudio;
 		'pistol32_wpnPistol32Reload': SpriteAudio;
 		'pistol44Magnum_wpn44RevolvReload': SpriteAudio;
 		'pistol44Magnum_wpn44Revolver': SpriteAudio;
 		'pistol44Magnum_wpn44RevolverReload': SpriteAudio;
-		'pistol9Mm_wpn9MmFire2D': SpriteAudio;
-		'pistol9Mm_wpn9MmReload': SpriteAudio;
+		'pistol9mm_wpn9mmFire2D': SpriteAudio;
+		'pistol9mm_wpn9mmReload': SpriteAudio;
 		'pistolchinese_wpnChinesepistol': SpriteAudio;
 		'pistolhunting_wpnFireHuntingrevolver': SpriteAudio;
 		'pistollaser_wpnPistollaserFire': SpriteAudio;
@@ -213,11 +213,11 @@ export interface AudioFile {
 }
 export const audioFiles: AudioFile = {
 	'sprite': {
-		'22Mmsound_wpnPistol22Fire2D': [
+		'22mmsound_wpnPistol22Fire2D': [
 			0,
 			850.3401360544217
 		],
-		'22Mmsound_wpnSilenced22SmgFire2D': [
+		'22mmsound_wpnSilenced22SmgFire2D': [
 			2000,
 			293.8321995464852
 		],
@@ -237,11 +237,11 @@ export const audioFiles: AudioFile = {
 			13000,
 			2220.408163265306
 		],
-		'9MmSmg_wpn9Mm': [
+		'9mmSmg_wpn9mm': [
 			17000,
 			1079.0929705215433
 		],
-		'9MmSmg_wpn9MmReload': [
+		'9mmSmg_wpn9mmReload': [
 			20000,
 			415.64625850340065
 		],
@@ -405,7 +405,7 @@ export const audioFiles: AudioFile = {
 			151000,
 			1923.9909297052122
 		],
-		'm79_40Mmthump': [
+		'm79_40mmthump': [
 			154000,
 			1063.219954648531
 		],
@@ -429,31 +429,31 @@ export const audioFiles: AudioFile = {
 			165000,
 			1748.2993197278915
 		],
-		'pistol10Mm_wpnPistol10MmEquip': [
+		'pistol10mm_wpnPistol10mmEquip': [
 			168000,
 			738.6848072562486
 		],
-		'pistol10Mm_wpnPistol10MmFire2D': [
+		'pistol10mm_wpnPistol10mmFire2D': [
 			170000,
 			1154.1950113378618
 		],
-		'pistol10Mm_wpnPistol10MmFire3D': [
+		'pistol10mm_wpnPistol10mmFire3D': [
 			173000,
 			2125.895691609969
 		],
-		'pistol10Mm_wpnPistol10MmFiredry': [
+		'pistol10mm_wpnPistol10mmFiredry': [
 			177000,
 			323.174603174607
 		],
-		'pistol10Mm_wpnPistol10MmReload': [
+		'pistol10mm_wpnPistol10mmReload': [
 			179000,
 			1188.5714285714357
 		],
-		'pistol10Mm_wpnPistol10MmSilenced': [
+		'pistol10mm_wpnPistol10mmSilenced': [
 			182000,
 			459.8185941043198
 		],
-		'pistol22Mm_wpnSilenced22Pistol': [
+		'pistol22mm_wpnSilenced22Pistol': [
 			184000,
 			487.0294784580551
 		],
@@ -477,11 +477,11 @@ export const audioFiles: AudioFile = {
 			202000,
 			2692.244897959171
 		],
-		'pistol9Mm_wpn9MmFire2D': [
+		'pistol9mm_wpn9mmFire2D': [
 			206000,
 			1415.2834467120101
 		],
-		'pistol9Mm_wpn9MmReload': [
+		'pistol9mm_wpn9mmReload': [
 			209000,
 			1395.238095238085
 		],

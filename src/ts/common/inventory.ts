@@ -1700,7 +1700,7 @@ export const invScavvy = describeInventoryItem<WeaponData>('scavvy', { default: 
 	}
 }, InventoryAdditionalData.WeaponData);
 export const invKlykys = describeInventoryItem<WeaponData>('klykys', { default: 'NM-33 "Klykys"', /*ru: '' */}, {
-	holdableType: [entities.mgKlykys.type],
+	holdableType: [entities.wpn_mouth_Klykys.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
