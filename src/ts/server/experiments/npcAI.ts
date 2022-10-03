@@ -27,7 +27,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
         sayToAll(npc, msg, msg, MessageType.NPCRed, {})
     }
 
-    const findClosesClient = () => {
+    const findClosestClient = () => {
         const clients: IClient[] = [];
         serverMap.regions.forEach(r => r.clients.forEach(c => (npc as ServerEntity).client !== c && clients.push(c)))
         const sorted = clients.sort((a, b) => distance(a.pony, npc) > distance(b.pony, npc) ? 1 : -1);
@@ -188,15 +188,15 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
             return;
         }
 
-        const closet = findClosesClient();
-        if (!closet) return;
+        const closest = findClosestClient();
+        if (!closest) return;
 
         if (!following) {
             npcSay(sample(['Auch', 'huh?', 'f***','What the hay', 'BRING IT ON!'])!);
             holdGun(npc, gunType);
             cancelEntityExpression(npc);
             following = true;
-            follow(closet);
+            follow(closest);
         } else {
             if(Math.random() > 0.9) {
                 npcSay(sample([
