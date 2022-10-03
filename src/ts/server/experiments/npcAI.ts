@@ -14,15 +14,17 @@ import { battleSaddleWeapons } from '../../common/gunsDefinitions';
 import { battleSaddleAssaultRifle } from '../../common/battleSaddleMap';
 
 // THIS IS EXPERIMENTAL FUNCTION DO NOT ATTEMPT TO USE IT IN PROD
-export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, noAi: boolean) {
+export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, noAi: boolean, sleeping: boolean) {
     if (!DEVELOPMENT) throw new Error('Experimental NPC AI is not allowed in production')
     const npc = createNpc(x,y,name, info, entity => entity);
-    updateEntityState(npc, setPonyState(npc.state, EntityState.PonyLying));
-    playerSleep(npc);
+    if(sleeping) {
+        updateEntityState(npc, setPonyState(npc.state, EntityState.PonyLying));
+        playerSleep(npc);
+    }
 
     const emptySet = new Set;
     const npcSay = (msg: string) => {
-        sayToAll(npc, msg, msg, MessageType.Chat, {})
+        sayToAll(npc, msg, msg, MessageType.NPCRed, {})
     }
 
     const findClosesClient = () => {
@@ -190,7 +192,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
         if (!closet) return;
 
         if (!following) {
-            npcSay(sample(['Auch', 'huh?', 'f***','What the hay'])!);
+            npcSay(sample(['Auch', 'huh?', 'f***','What the hay', 'BRING IT ON!'])!);
             holdGun(npc, gunType);
             cancelEntityExpression(npc);
             following = true;
@@ -198,11 +200,12 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
         } else {
             if(Math.random() > 0.9) {
                 npcSay(sample([
-                    'Your aim suck',
+                    'Your aim sucks',
                     'Your entire life has been a mathematical error', 
                     'You should learn how to hold your gun properly',
                     'You know the rules are so do I',
-                    'You are dead', 
+                    'You are dead',
+                    'BLOOD FOR THE BLOOD GOD',
                 ])!);
             }
         }
