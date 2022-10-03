@@ -59,13 +59,6 @@ function createCookieTable(x: number, y: number) {
 //	return entities.cookieTable2(x, y + 0.5) as ServerEntity;
 //}
 
-function createToyStash(x: number, y: number) {
-	return [
-		entities.giftPileSign(x, y - 0.1),
-		createSign(x, y, 'Toy Stash', (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client)), entities.sign),
-	];
-}
-
 // function donateGift(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.gifts) {
 // 		let count = 0;
@@ -537,7 +530,7 @@ const createToyTrader = (x: number, y: number) => {
 			interactMethod(client);
 		}
 	};
-
+/////////////// test arena
 	const entities = createTradeNpc(x, y,
 		'The toy trader', 'IAdNOAb/cwDgtXxCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBAJwAgRQElgAGAwuCEAOA',
 			interactMethod
@@ -546,8 +539,58 @@ const createToyTrader = (x: number, y: number) => {
 	entities.forEach(e => add(e));
 
 	const noAi = true;
-	createExperimentalAINpc(62, 48, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, noAi);
+	createExperimentalAINpc(69, 16.5, 'Ouch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
+	createExperimentalAINpc(69, 18.5, 'Auch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
+	createExperimentalAINpc(18.5, 23.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, false, true);
 };
+
+const topWall = 9;
+const wallController = new WallController(world, map);
+map.controllers.push(wallController);
+wallController.isTall = (x, y) => {
+	if (x > 3 && y > 18) {
+		return false;
+	}
+	return true;
+};
+wallController.top = 9;
+if (wallController.toggleWall) {
+	for (let x = 4; x < 33; x++) {
+		wallController.toggleWall(x, 9,  true, WallType.Stable); //top
+		wallController.toggleWall(x, 40, true, WallType.Stable); //bottom
+	}
+
+	for (let y = topWall; y < 40; y++) {
+		if (y !== 15 && y !== 16 && y !== 17 && y !== 18) {
+			wallController.toggleWall(33, y, false, WallType.Stable); //entrance
+		}
+		wallController.toggleWall(4, y,  false, WallType.Stable); //left
+	}
+}
+add(entities.crate1A(11.000, 21.000));
+add(entities.crate1A(24.094, 16.750));
+add(entities.crate1A(25.938, 28.833));
+add(entities.crate1BTall(25.969, 29.292));
+add(entities.crate1B(20.406, 32.833));
+add(entities.barrel1blue(10.344, 29.375));
+add(entities.barrel1red(19.094, 13.833));
+add(entities.barrel1yellowTall(19.063, 14.083));
+add(entities.bloodwall2(26.469, 9.125));
+add(entities.bloodwall3(12.000, 9.208));
+add(entities.bloodfloor3(23.188, 21.542));
+add(entities.bloodfloor2(7.563, 23.208));
+add(entities.bloodfloor1(11.500, 37.083));
+add(entities.crateCover4(11.000, 21.000));
+add(entities.deadGoo(13.625, 18.417));
+add(entities.deadChar2(26.500, 9.583));
+add(entities.deadChar1(16.625, 37.458));
+add(entities.shells6(20.406, 20.208));
+add(entities.shells5(28.250, 30.000));
+add(entities.shells2(8.063, 15.458));
+add(entities.shells1(27.594, 17.000));
+add(entities.shells7(14.969, 28.167));
+add(entities.knife(25.438, 9.958));
+///////////////
 
 
 // Highly experimental code
@@ -728,34 +771,6 @@ createFoodTrader(51, 29);
 // 	}
 // }
 
-
-const wallController = new WallController(world, map);
-	map.controllers.push(wallController);
-	wallController.top = 6 && 36;
-
-	if (wallController.toggleWall) {
-		for (let x = 5; x < 9; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Interior2);
-		}
-		for (let x = 9; x < 13; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Interior3);
-		}
-		for (let x = 13; x < 17; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Rusty);
-		}
-		for (let x = 44; x < 46; x++) {
-			wallController.toggleWall(x, 36, true, WallType.Stable);
-		}
-	}
-	add(entities.medkitGround1(44.5, 38));
-	add(entities.medkitGround2(45.5, 38));
-	add(entities.medkitWall1(44.5, 36.125));
-	add(entities.medkitWall2(45.5, 36.125));
-
-	add(entities.roadblock1 (113, 53.25));
-	add(entities.poolcue (117.25, 52)).interact = giveMethod(entities.poolcueheld.type);
-	add(entities.dartswall1 (117, 51));
-	add(entities.pooltable (114, 50));
 
 	const addNPCRobot = (x: number, y: number) => {
 		const entity = add(entities.npcRobot(x, y));
@@ -938,8 +953,8 @@ const wallController = new WallController(world, map);
 		add(entities.bed3Right(89, 47));
 		add(entities.bed3Up(85, 47));
 
-		add(entities.tenttop(70, 27));
-		add(entities.tentbottom(67.8125, 24.917));
+		add(entities.tenttop(90, 27));
+		add(entities.tentbottom(87.8125, 24.917));
 
 		//add(createSignWithText(70.5, 70.5, 'text', '      Line1\nLine2', entities.sign));
 
@@ -1104,7 +1119,8 @@ const wallController = new WallController(world, map);
 		add(entities.jackoLanternOn(x + 0.5, 19.4 + y - 18.5));
 		add(entities.jackoLanternOn(x - 0.9, 19.2 + y - 18.5));
 	};
-
+	add(createSign(65, 58, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
+	add(createSign(65, 60, 'Toy Stash', (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client)), entities.sign));
 	if (isHalloween) {
 		//const donateX = 64, donateY = 79;
 		//add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
@@ -1150,7 +1166,6 @@ const wallController = new WallController(world, map);
 	}
 
 	if (isChristmas) {
-		addEntities(createToyStash(103.87, 86.12));
 
 		//const donateX = 64, donateY = 79;
 		//add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
@@ -1239,10 +1254,12 @@ export function createCopyMainMap(world: World): ServerMap {
 	map.spawns.set('pumpkins', rect(71, 125, 3, 3));
 
 	map.spawns.set('center', rect(74, 74, 2, 2));
-	map.spawns.set('topleft', rect(17, 10, 3, 3));
+	map.spawns.set('topleft', rect(35, 10, 3, 3));
 	map.spawns.set('topright', rect(131, 17, 3, 3));
 	map.spawns.set('bottomleft', rect(17, 149, 3, 3));
 	map.spawns.set('bottomright', rect(154, 140, 3, 3));
+
+	map.spawns.set('arena', rect(17, 22, 3, 3));
 
 	// tiles
 
@@ -1348,11 +1365,6 @@ const wewew2 = 7;
 //	add(entities.mm2broke2(69.90625, 54));
 //	add(entities.mm2broke3(71.875, 54));
 
-add(entities.terminal1down(57, 39));
-add(entities.terminal1up(58, 39));
-add(entities.terminal1left(59, 39));
-add(entities.terminal1right(60, 39));
-add(entities.terminalStableOnline(61, 39));
 
 	// bridge
 	add(plank()(110.7, 36.60));
@@ -1377,8 +1389,6 @@ add(entities.terminalStableOnline(61, 39));
 
 
 	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
-
-	addEntities(createToyStash(30, 36));
 
 
 	//addEntities(entities.pine3(72.78, 64.13, 0));
@@ -1491,8 +1501,6 @@ add(entities.terminalStableOnline(61, 39));
 	//addJacko(45, 48);
 	//add(entities.treeStump1(70, 62.5));
 
-	add(createSign(26, 36, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
-
 //	if (world.featureFlags.test) {
 //		add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
 //		add(createSignWithText(60.7, 60.2, 'Pickable items', `Click on the item to carry it around`, entities.signDebug));
@@ -1509,8 +1517,8 @@ add(entities.terminalStableOnline(61, 39));
 			entities.rope,
 		].map(e => e.type);
 
-		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', giveMethod(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
-		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
+		add(createSign(63, 58, 'Jack-o-Lanterns', giveMethod(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
+		add(createSign(63, 60, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 	}
 
 	// new added on Halloween
@@ -1572,11 +1580,6 @@ add(entities.terminalStableOnline(61, 39));
 		};
 	};
 	addDogDark(27, 55);
-
-	add(entities.kuler(115, 54));
-
-	tent1brownshort(19, 15, add);
-
 
 	const lamppostLeft = (x: number, y: number) => {
 	add(entities.lamppostPole(x, y));
@@ -1666,7 +1669,7 @@ const wewew3 = 56;
 	};
 };
 key1(15, 52.959);
-add(entities.key1test (17.5, 54)).interact = giveMethod(entities.key1test.type);
+add(entities.key1test (19, 52)).interact = giveMethod(entities.key1test.type);
 add(entities.collider4x1nofly(11, 50));
 add(entities.collider3x1nofly(15, 50));
 add(entities.collider4x1nofly(11, 52));
@@ -1792,12 +1795,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 			e: [toTownCenter, toLake],
 		}));
 
-		addEntities(createDirectionSign(24.86, 9.98, {
-			r: 1,
-			e: [toBridge, toMines, toLake],
-			s: [toHarbor, toPineForest],
-		}));
-
 /*		addEntities(createDirectionSign(54.38, 39.29, {
 			r: 1,
 			n: [toSpawn],
@@ -1840,12 +1837,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		addEntities(createDirectionSign(90.17, 5.35, {
 			w: [toHarbor, toPineForest],
 			s: [toBridge, toMines, toLake],
-		}));
-
-		addEntities(createDirectionSign(78.41, 96.46, {
-			w: [toTownCenter, toHarbor],
-			e: [toForest, toLake],
-			s: [toPumpkinFarm, toPineForest],
 		}));
 
 		addEntities(createDirectionSign(106.80, 95.46, {
@@ -2167,8 +2158,8 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.tombstone4(grv1 + grv3 * 3, grv2));
 	add(entities.tombstone5(grv1 + grv3 * 4, grv2));
 
-	add(entities.bedBunk1Left(66, 18));
-	add(entities.bedBunk2Left(70, 18));
+	add(entities.bedBunk1Left(90, 30));
+	add(entities.bedBunk2Left(94, 18));
 
 	add(entities.cardboardbox(44, 72));
 	add(entities.saloonCabinetHigh(46, 72));
@@ -2205,14 +2196,14 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 
 	spawnGhoul({
 		points: [
-			point(71.47, 6.58),
-		point(71.5, 10.46),
-		point(69.88, 11.79),
-		point(66.75, 11.75),
-		point(64.44, 9),
-		point(64.91, 6.54),
-		point(66.94, 4.92),
-		point(69.97, 4.88),
+			point(81.47, 23.58),
+			point(81.5, 27.46),
+			point(79.88, 28.79),
+			point(76.75, 28.75),
+			point(74.44, 27),
+			point(74.91, 23.54),
+			point(76.94, 21.92),
+			point(79.97, 21.88),
 		],
 		map,
 		world,
