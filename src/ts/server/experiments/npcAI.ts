@@ -7,7 +7,7 @@ import { MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, SECOND
 import { clamp, random, sample } from 'lodash';
 import { World } from '../world';
 import { createNpc } from '../mapUtils';
-import { sayToAll } from '../chat';
+import { saySystem, sayToAll } from '../chat';
 import { distance, point } from '../../common/utils';
 import { updatePosition } from '../../common/collision';
 import { battleSaddleWeapons } from '../../common/gunsDefinitions';
@@ -15,8 +15,9 @@ import { battleSaddleAssaultRifle } from '../../common/battleSaddleMap';
 
 // THIS IS EXPERIMENTAL FUNCTION DO NOT ATTEMPT TO USE IT IN PROD
 export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, noAi: boolean, sleeping: boolean) {
-	if (!DEVELOPMENT) throw new Error('Experimental NPC AI is not allowed in production');
+	if (!BETA) throw new Error('Experimental NPC AI is not allowed in production');
 	const npc = createNpc(x, y, name, info, entity => entity);
+	const range = 22;
 	if (sleeping) {
 		updateEntityState(npc, setPonyState(npc.state, EntityState.PonyLying));
 		playerSleep(npc);
@@ -34,32 +35,39 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		return sorted[0];
 	};
 
-	let following = false;
-	let timeout: number;
+	let following: IClient | undefined;
 
-	let respawn = () => {
+	let respawn = (killExpression = false) => {
 		if (noAi) {
 			health.set(100);
 			return;
 		}
-		if (timeout) {
-			clearTimeout(timeout);
-		}
-		following = false;
+		following = undefined;
 		updateEntityVelocity(npc, 0, 0, Date.now());
 		setEntityAnimation(npc, EntityState.PonyStanding);
-		const e: Expression = {
-			left: Eye.X,
-			leftIris: Iris.Shocked,
-			right: Eye.X,
-			rightIris: Iris.Shocked,
-			muzzle: Muzzle.Neutral,
-			extra: ExpressionExtra.None,
-		};
-		setEntityExpression(npc, e);
+		if (killExpression) {
+			const e: Expression = {
+				left: Eye.X,
+				leftIris: Iris.Shocked,
+				right: Eye.X,
+				rightIris: Iris.Shocked,
+				muzzle: Muzzle.Neutral,
+				extra: ExpressionExtra.None,
+			};
+			setEntityExpression(npc, e);
+			npcSay('AAAAAAA');
+		} else {
+			const e: Expression = {
+				left: Eye.Neutral,
+				leftIris: Iris.Forward,
+				right: Eye.Neutral,
+				rightIris: Iris.Forward,
+				muzzle: Muzzle.Neutral,
+				extra: ExpressionExtra.None,
+			};
+			setEntityExpression(npc, e);
+		}
 		unholdGun(npc);
-
-		npcSay('AAAAAAA');
 		setTimeout(() => {
 			world.removeEntity(npc, serverMap);
 			setTimeout(() => {
@@ -73,27 +81,30 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 			}, SECOND);
 		}, SECOND);
 	};
-
-
+	const gunType = battleSaddleAssaultRifle.type;
+	const xy = point(x, y);
+	let shoot = Date.now();
 	npc.serverUpdate = (delta) => {
 		updatePosition(npc, delta, serverMap);
-	};
-	const gunType = battleSaddleAssaultRifle.type;
 
-	const follow = (client: IClient) => {
 		if (!following) return;
-		if (timeout) clearTimeout(timeout);
-		if (client.offline && client.map !== serverMap) {
-			following = false;
+		if (following.offline && following.map !== serverMap) {
+			following = undefined;
 			respawn();
 			return;
 		}
 
-		const pony = client.pony;
+		const pony = following.pony;
 		let iris: Iris = Iris.Forward;
+		if (distance(npc, xy) > range || distance(pony, xy) > range) {
+			saySystem(following, 'AI: Escape detected! Respawning NPC');
+			following = undefined;
+			respawn();
+			return;
+		}
+
 		const distX = Math.max(npc.x, pony.x) - Math.min(npc.x, pony.x);
 		const distY = Math.max(npc.y, pony.y) - Math.min(npc.y, pony.y);
-
 
 		if (distY > 10) {
 			if (npc.y > pony.y) {
@@ -110,7 +121,11 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		}
 
 		if (distY < 1) {
-			summonBullet((npc as ServerEntity).client as IClient, world, battleSaddleWeapons[gunType], false);
+			const now = Date.now();
+			if (now - shoot > battleSaddleWeapons[gunType].specifications.fireRate) {
+				summonBullet((npc as ServerEntity).client as IClient, world, battleSaddleWeapons[gunType], false);
+				shoot = now;
+			}
 		}
 
 		const e: Expression = {
@@ -177,9 +192,6 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 				}
 			}
 		}
-
-
-		timeout = setTimeout(follow, SECOND  * 0.25, client);
 	};
 
 	const health = createNpcHealthHandler(npc, () => {
@@ -195,8 +207,8 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 			npcSay(sample(['Auch', 'huh?', 'f***', 'What the hay', 'BRING IT ON!'])!);
 			holdGun(npc, gunType);
 			cancelEntityExpression(npc);
-			following = true;
-			follow(closest);
+			following = closest;
+			saySystem(following, 'AI: player locked');
 		} else {
 			if (Math.random() > 0.9) {
 				npcSay(sample([
@@ -209,7 +221,6 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 				])!);
 			}
 		}
-
 	}, () => {
 		// on Kill
 		if (noAi) {

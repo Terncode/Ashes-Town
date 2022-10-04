@@ -538,7 +538,7 @@ const createToyTrader = (x: number, y: number) => {
 
 	entities.forEach(e => add(e));
 
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const noAi = true;
 		createExperimentalAINpc(69, 16.5, 'Ouch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
 		createExperimentalAINpc(69, 18.5, 'Auch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
