@@ -85,7 +85,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	firstClick?: Point;
 
 	private canceledHold?: Point;
-	private hold?: {
+	hold?: {
 		timeout: NodeJS.Timeout,
 		x: number,
 		y: number,
