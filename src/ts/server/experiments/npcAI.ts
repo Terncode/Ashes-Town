@@ -228,7 +228,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 				health.set(100);
 			});
 		} else {
-			respawn();
+			respawn(true);
 		}
 	});
 
