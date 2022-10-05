@@ -7741,6 +7741,12 @@ export const wpn_mouth_laserpistolFiring = registerMix(n('wpn_mouth_laserpistolF
 export const wpn_mouth_plasmapistolFiring = registerMix(n('wpn_mouth_plasmapisto	lFiring'), mixAnimation(sprites.guns_plasmapistolFiring, 30, 0, 0, {repeat: false}), mixPickable(15, 36));
 export const wpn_mouth_diyscrapFiring = registerMix(n('wpn_mouth_diyscrapFiring'), mixAnimation(sprites.guns_scrapFiring, 32, 0, 0, {repeat: false}), mixPickable(15, 37));
 
+export const wpn_mouth_meleeSwingTest: CreateMirrorEntity = createMirror(
+	registerMix(n('wpn_mouth_meleeSwingTest'), mixAnimation(sprites.weapons_test_melee_swing, 24, 11, 40, {repeat: false, lightSprite: sprites.light_gunCase}), mixOrder(1)),
+	registerMix(n('wpn_mouth_meleeSwingTest-m'), mixAnimation(sprites.weapons_test_melee_swing, 24, 11, 40, {repeat: false, flipped: true}), mixOrder(1))
+);
+
+
 //do not delete
 //export const unnamedgun1 = collectable(n('unnamedgun1'), sprites.weprang_unnamedgun, 0, mixPickable(25, 45));
 //export const unnamedgun2 = collectable(n('unnamedgun2'), sprites.weprang_unnamedgun2, 0, mixPickable(26, 46));

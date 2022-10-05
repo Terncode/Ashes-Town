@@ -630,7 +630,7 @@ export const invFireAxe = describeInventoryItem('fire_axe', { default: 'Fire axe
 		sprite: sprites.wepmel_fireaxe,
 		offset: {	x: 8 }
 	}
-});
+}, InventoryAdditionalData.WeaponData);
 export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf club', ru: 'Клюшка для гольфа'}, {
 	holdableType: [entities.golfclub.type],
 	invAction: InvAction.Hold,

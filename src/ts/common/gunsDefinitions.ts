@@ -574,6 +574,28 @@ battleSaddleWeapons[battleSaddleCheeselegs.type] = {
 		magAmmo: 50,
 	},
 };
+//melee mock test
+holdWeapons[entities.fireaxe.type] = {
+	magazine: invMagazine, //remove magazines being used
+	bullet: {
+		entity: [ entities.wpn_mouth_meleeSwingTest ],
+		speed: 0,
+		lifeTime: 0.3, // NEEDS LIFETIME NOT WORKING FIXED FIRST
+	},
+	barrel: point(0.75, 0),
+	firingModes: FiringMode.SingleShot,
+	specifications: {
+		damage: 20,
+		force: -20,
+		fireRate: 2000,
+		reloadTime: 0,
+		accuracy: 80,
+		magAmmo: 999, //remove magazines being used
+	},
+	sounds: {
+		fire: ['propsDane_generic_large_swing0']
+	}
+};
 
 function funCreateRef(gunType: number, battleSaddle: boolean) {
 	const descriptor = battleSaddle ? battleSaddleWeapons : holdWeapons;
