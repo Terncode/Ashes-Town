@@ -15,7 +15,7 @@ import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
 } from './animationPlayer';
-import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR } from './colors';
+import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from './colors';
 import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ, toScreenY } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
@@ -49,6 +49,7 @@ import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { vibrate } from '../client/vibrate';
 import { getBattleSaddleEntity } from './battleSaddleMap';
+import { random } from 'lodash';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -130,6 +131,7 @@ export function createPony(
 		lastBoopSplash: 0,
 		magicColor: 0,
 		healthBar: {
+			numbers: [],
 			time: 0,
 			diff: 0,
 			health: MAX_HEALTH
@@ -700,10 +702,18 @@ export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions
 	}
 }
 export function updateHealthBar(entity: Entity, game: PonyTownGame) {
-	const healthBar: Partial<HealthBar> = entity.healthBar || {};
+	const healthBar: Partial<HealthBar> = entity.healthBar || {
+		numbers: [],
+	};
 	const newHealth = entity.health || MAX_HEALTH;
 	const oldHealth = healthBar.health || MAX_HEALTH;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	healthBar.numbers!.push({
+		time: 0,
+		color: oldHealth > newHealth ? RED : GREEN,
+		value: oldHealth > newHealth ? healthBar.diff.toString() : `+${healthBar.diff}`,
+		offset: random(0, 45),
+	});
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }

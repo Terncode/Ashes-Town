@@ -548,8 +548,15 @@ export interface Says {
 	total?: number;
 	typingTime?: number;
 }
+export interface HealthBarFloatingNumber {
+	time: number;
+	color: number;
+	value: string;
+	offset: number;
+}
 
 export interface HealthBar {
+	numbers: HealthBarFloatingNumber[];
 	health: number;
 	time: number;
 	diff: number;

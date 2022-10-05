@@ -774,13 +774,20 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 
 	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
 		const entity = map.entitiesWithHealth[i];
-		const says = entity.healthBar!;
+		const healthBar = entity.healthBar!;
 
-		says.time += delta * 2;
-		if (says.time > 10) {
+		healthBar.time += delta * 2;
+		if (healthBar.time > 10) {
 			entity.healthBar!.diff = 0;
 			map.entitiesWithHealth.splice(i, 1);
 		}
+		for (let j = healthBar.numbers.length - 1; j >= 0; j--) {
+			healthBar.numbers[j].time += delta * 25;
+			if (healthBar.numbers[j]!.time > 50) {
+				healthBar.numbers.splice(j, 1);
+			}
+		}
+
 	}
 
 	TIMING && timeEnd();

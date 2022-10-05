@@ -453,17 +453,25 @@ export function drawNames(
 	}
 }
 
-export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], player: Pony | undefined, camera: Camera, drawHidden: boolean) {
+export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], player: Pony | undefined, camera: Camera, common: CommonPalettes, drawHidden: boolean) {
 	sortEntities(entities);
-
+	const textOptions: TextOptions = {
+		palette: common.mainFont.white,
+	};
 	for (const e of entities) {
-		if ((!isHidden(e) || drawHidden) && e.name && e !== player) {
+		const self = e === player;
+		if ((!isHidden(e) || drawHidden) && e.name) {
+			const healthBar = e.healthBar!;
+			if (!healthBar.numbers.length && self) {
+				continue;
+			}
 			let { x, y} = getHealthBarXY(e, camera);
 			const ax = x + healthBarTaperOffset.x;
 			const ay = y + healthBarTaperOffset.y;
 			const bx = healthBarTaperOffset.w;
 			const by = healthBarTaperOffset.h;
-			const healthBar = e.healthBar!;
+			const numbers = healthBar.numbers;
+
 
 			drawOutline(batch, 0x000000d9, ax, ay, bx, by);
 
@@ -497,6 +505,10 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 				batch.drawRect(healthBackground, ax + healthWidth, ay, bx - healthWidth, by);
 			}
 
+			for (const number of numbers) {
+				const color = makeTransparent(number.color, 1 - number.time / 50);
+				drawText(batch, number.value, fontPal, color, ax + number.offset + Math.sin(number.time / 4) * 2, ay - number.time - by - 2, textOptions);
+			}
 		}
 	}
 }

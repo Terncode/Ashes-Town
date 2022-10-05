@@ -1660,7 +1660,7 @@ export class PonyTownGame implements Game {
 		paletteBatch.begin();
 
 		if (this.drawHealthBars) {
-			drawHealthBars(paletteBatch, this.map.entitiesWithHealth, this.player, this.camera, !!this.mod);
+			drawHealthBars(paletteBatch, this.map.entitiesWithHealth, this.player, this.camera, palettes, !!this.mod);
 		}
 
 		if (!this.hideText) {
