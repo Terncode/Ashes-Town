@@ -307,12 +307,13 @@ holdWeapons[entities.plasmapistol.type] = {
 	shootingGun: wpn_mouth_plasmapistolFiring.type,
 	bullet: {
 		entity: [entities.wpn_bullet_Plasma1, entities.wpn_bullet_Plasma2, entities.wpn_bullet_Plasma3 ],
-		speed: 10,
+		speed: 8,
 		lifeTime: 1.2,
-		offset: point(1, 70),
+		//offset: point(1, 70),
+		offset: point(0.5, 0.9),
 	},
-	barrel: point(0.8125, 0),
-	firingModes: FiringMode.Laser,
+	barrel: point(0.75, 0),
+	firingModes: FiringMode.SingleShot,
 	specifications: {
 		damage: 10,
 		force: 1,
