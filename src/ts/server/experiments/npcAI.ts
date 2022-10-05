@@ -8,10 +8,12 @@ import { clamp, random, sample } from 'lodash';
 import { World } from '../world';
 import { createNpc } from '../mapUtils';
 import { saySystem, sayToAll } from '../chat';
-import { distance, point } from '../../common/utils';
+import { distance, distanceXY, point, setFlag } from '../../common/utils';
 import { updatePosition } from '../../common/collision';
 import { battleSaddleWeapons } from '../../common/gunsDefinitions';
 import { battleSaddleAssaultRifle } from '../../common/battleSaddleMap';
+import { poof } from '../../common/entities';
+import { moveEntity } from '../serverMap';
 
 // THIS IS EXPERIMENTAL FUNCTION DO NOT ATTEMPT TO USE IT IN PROD
 export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, noAi: boolean, sleeping: boolean) {
@@ -36,14 +38,22 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 	};
 
 	let following: IClient | undefined;
+	let dying = false;
+
+	let lastX = -1;
+	let lastY = -1;
+	let stuckCounter = 0;
 
 	let respawn = (killExpression = false) => {
+		if (dying) return;
+		dying = true;
 		if (noAi) {
 			health.set(100);
 			return;
 		}
 		following = undefined;
 		updateEntityVelocity(npc, 0, 0, Date.now());
+		updateEntityState(npc, setFlag(npc.state, EntityState.Magic, false));
 		setEntityAnimation(npc, EntityState.PonyStanding);
 		if (killExpression) {
 			const e: Expression = {
@@ -71,13 +81,17 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		setTimeout(() => {
 			world.removeEntity(npc, serverMap);
 			setTimeout(() => {
+				lastX = -1;
+				lastY = -1;
 				npc.x = x;
 				npc.y = y;
+				stuckCounter = 0;
 				npc.timestamp =  Date.now();
 				health.set(100);
 				updateEntityState(npc, setPonyState(npc.state, EntityState.PonyLying));
 				playerSleep(npc);
 				world.addEntity(npc, serverMap);
+				dying = false;
 			}, SECOND);
 		}, SECOND);
 	};
@@ -85,6 +99,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 	const xy = point(x, y);
 	let shoot = Date.now();
 	npc.serverUpdate = (delta) => {
+		if (dying) return;
 		updatePosition(npc, delta, serverMap);
 
 		if (!following) return;
@@ -138,16 +153,20 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		};
 
 		const h = health.get();
-		if (h < 100 && Math.random() > 0.5) {
-			health.set(clamp(h + 1, 0, 100));
+		if (h < 60 && Math.random() > 0.60) {
+			health.set(clamp(h + random(1, 2), 0, 100));
+			updateEntityState(npc, setFlag(npc.state, EntityState.Magic, true));
+		} else if (h >= 60) {
+			updateEntityState(npc, setFlag(npc.state, EntityState.Magic, false));
 		}
 
-		const offset = 2;
-		const walkX = npc.x > pony.x ? pony.x + offset : pony.x - offset;
-		const walkY = pony.y - 1;
+		const offsetX = 2;
+		const offsetY = 1;
+		const walkX = npc.x > pony.x ? pony.x + offsetX : pony.x - offsetX;
+		const walkY = pony.y - offsetY;
 
 		const right = isFacingRight(npc);
-		if (distX < offset + 0.2 && distY < 1) {
+		if (distX < offsetX + 0.2 && distY < 1 && npc.y - pony.y < 0 ) {
 			if ((npc.x > pony.x && right) || (npc.x < pony.x && !right)) {
 				updateEntityState(npc, npc.state ^ EntityState.FacingRight);
 			}
@@ -169,6 +188,30 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 
 		setEntityExpression(npc, e);
 
+		if (distanceXY(lastX, lastY, npc.x, npc.y) < 0.1 && distance(npc, pony) > 5) {
+			stuckCounter++;
+		} else {
+			stuckCounter = 0;
+		}
+		if (stuckCounter > 10) {
+			updateEntityState(npc, setFlag(npc.state, EntityState.Magic, true));
+			setTimeout(() => {
+				if (dying) return;
+				const p = world.addEntity(poof(npc.x, npc.y), serverMap);
+				moveEntity(npc, pony.x, pony.y, serverMap);
+				updateEntityState(npc, setFlag(npc.state, EntityState.Magic, false));
+				setTimeout(() => {
+					if (dying) {
+						stuckCounter = 0;
+					}
+					world.removeEntity(p, serverMap);
+				}, SECOND);
+			}, SECOND);
+			stuckCounter = Number.MIN_SAFE_INTEGER;
+		}
+
+		lastX = npc.x;
+		lastY = npc.y;
 
 		const head = hasHeadTurned(npc);
 		if (pony.x > npc.x) {
@@ -199,6 +242,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		if (noAi) {
 			return;
 		}
+		if (dying) return;
 
 		const closest = findClosestClient();
 		if (!closest) return;
