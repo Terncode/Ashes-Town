@@ -287,7 +287,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 		createLandMineTriggerZone();
 	};
-	createLandmine(40, 36);
+	createLandmine(89, 33);
 
 
 const addInteract = (x: number, y: number) => {
@@ -385,7 +385,7 @@ const addCHEATER = (x: number, y: number) => {
 // const addCHEATER2 = (x: number, y: number) => {
 // 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
 // };
-addCHEATER(39.5, 30);
+addCHEATER(83, 42);
 //addCHEATER2(61.5, 24.5);
 
 
@@ -543,7 +543,30 @@ const createToyTrader = (x: number, y: number) => {
 		createExperimentalAINpc(69, 16.5, 'Ouch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, 0, noAi, false);
 		createExperimentalAINpc(69, 18.5, 'Auch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, 0, noAi, false);
 		createExperimentalAINpc(18.5, 23.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, 22, false, true);
-		createExperimentalAINpc(18.5, 27.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, 5, false, true);
+
+		const work = 'IAhvvzSi5Yn///9AWX25t1M2W36/s04E/wR7AJUIEAAUxAm4AJ+AAYABjBhiM4IUDIoIYEzIoIBBMABJwSIoQgoM7wACCEAIuAEAAREBAQEAEAABAA==';
+		const nowork = 'IArzR1X4s7W8foD2iI1AWX25t1M2W36/s04E/wTysrZ7AJUI8AAExAm4AJ+AAYAB4EIRziFOYQpgTQAicEisEIKDxEAAghACbgFAABQBQUFBVUABQA==';
+		createExperimentalAINpc(123.5, 9.5, 'I work! :D', work, map, world, 0, noAi, false);
+		createExperimentalAINpc(126.5, 9.5, 'I don\'t :(', nowork, map, world, 0, noAi, false);
+
+
+
+		createExperimentalAINpc(123.5, 14.5, 'Normal chase range', work, map, world, 20, false, true);
+		createExperimentalAINpc(123.5, 17.5, 'Short chase range', work, map, world, 5, false, true);
+
+		createExperimentalAINpc(123.5, 20.5, 'Normal attack range (gun)', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 23.5, 'Short attack range (melee)', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 26.5, 'Health', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 29.5, 'Wake up range', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 32.5, 'Trigger attack range', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 35.5, 'Trigger attack', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(123.5, 38.5, 'Trigger stop attack', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 14.5, 'Focus Attacker', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 17.5, 'Focus Closest', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 20.5, 'Focus Closest lock', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 23.5, 'Continue attacking when target killed', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 26.5, 'Stop attacking when target killed', nowork, map, world, 5, true, true);
+		createExperimentalAINpc(136.5, 29.5, 'Dodger', nowork, map, world, 5, true, true);
 	}
 };
 
@@ -756,10 +779,10 @@ createNpcGunsG(55, 8);
 createNpcGunsB(57, 8);
 createNpcGunsQ(59, 8);
 
-createInventoryTrader(42, 29);
-createCustomTrader(45, 29);
-createToyTrader(48, 29);
-createFoodTrader(51, 29);
+createInventoryTrader(71, 39);
+createCustomTrader(74, 39);
+createToyTrader(77, 39);
+createFoodTrader(80, 39);
 
 // function donateCaps(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.caps) {
@@ -811,31 +834,29 @@ createFoodTrader(51, 29);
 			}
 		};
 	};
-	addNPCRobot(52, 30);
+	addNPCRobot(83, 40);
 
 	add(createSign(146, 143, 'Teleport back', (_, client) => teleportTo(client, 45, 19)));
-	add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
-	add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
-	add(createSign(51, 38, 'Seeded random test', (_, client) => {
+	add(createSign(83, 38, 'Seeded random test', (_, client) => {
 		const randomOne = a.randomInteger(10, 200) ;
 		const randomTwo = b.randomInteger(10, 200) ;
 		const workingMessage = randomOne === randomTwo ? ': seeded randomizer is working!' : ': seeded randomizer is NOT working!';
 		saySystem(client, `Seeded random ${DEFINED_RANDOM_SEED} ? ${randomOne} === ${randomTwo} ${workingMessage}`);
 	}));
 
-	add(entities.flare1 (41, 22.25));
-
 	add(createSign(48.5, 20, 'Jail', (_, client) => goToMap(world, client, 'jail')));
 
-	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
-	add(entities.testlandsTeleporter(61, 22));
-	add(entities.trigger2x2(62, 23)).trigger = (_, client) => goToMap(world, client, '', 'test');
+	add(createSignWithText(38.5, 14.5, 'Main map', `Main map`, entities.sewerSign));
+	add(entities.testlandsTeleporter(37, 12));
+	add(entities.trigger2x2(38, 13)).trigger = (_, client) => goToMap(world, client, '', 'test');
 
-
-	add(entities.chemlightBlue(53.75, 21));
-	add(entities.chemlightBlue(58.75, 26));
-	add(entities.chemlightGreen(53.75, 26));
-	add(entities.chemlightGreen(58.75, 21));
+	add(createSignWithText(42.5, 23.5, 'NPC playground', `NPC playground`, entities.sewerSign));
+	add(entities.testlandsTeleporter(41, 21));
+	add(entities.trigger2x2(42, 22)).trigger = (_, client) => teleportTo(client, 108, 18);
+	add(createSignWithText(108.5, 11.5, 'Go back', `Go back`, entities.sewerSign));
+	add(entities.testlandsTeleporter(107, 9));
+	add(entities.trigger2x2(108, 10)).trigger = (_, client) => teleportTo(client, 37, 22);
+	
 
 	farmhouse(53, 66, add);
 	electrostation(76, 15, add);
@@ -897,7 +918,6 @@ createFoodTrader(51, 29);
 	add(entities.metalsheet1(wew + waw * 4, 54.875));
 	add(entities.metalsheet1(wew + waw * 5, 54.875));
 	add(entities.metalsheetB(wew + waw * 6, 54.875));
-	add(entities.collider1x1nofly(67.4375, 54));
 
 
 	add(entities.ladderInteractible(93.78125, 54)).trigger = (_, client) => teleportTo(client, 93.515625, 55.5);
@@ -1246,23 +1266,23 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	// spawns
 
-	map.spawnArea = rect(55, 22, 3, 3);
+	map.spawnArea = rect(36, 21, 2, 2);
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 
 	map.spawns.set('lake', rect(134, 68, 2, 1));
-	map.spawns.set('bridge', rect(107, 37, 2, 2));
 	map.spawns.set('forest', rect(105, 91, 3, 3));
 	map.spawns.set('graveyard', rect(146, 101, 3, 3));
 	map.spawns.set('pumpkins', rect(71, 125, 3, 3));
 
 	map.spawns.set('center', rect(74, 74, 2, 2));
 	map.spawns.set('topleft', rect(35, 10, 3, 3));
-	map.spawns.set('topright', rect(131, 17, 3, 3));
+	map.spawns.set('topright', rect(107, 17, 2, 2));
 	map.spawns.set('bottomleft', rect(17, 149, 3, 3));
 	map.spawns.set('bottomright', rect(154, 140, 3, 3));
 
 	map.spawns.set('arena', rect(17, 22, 3, 3));
+	map.spawns.set('npc', rect(107, 17, 2, 2));
 
 	// tiles
 
@@ -1311,10 +1331,6 @@ export function createCopyMainMap(world: World): ServerMap {
 		addEntities(entities.tree(x, y, variant, web, spider && !isWinter));
 	}
 
-	const plank = () => sample(entities.planks)!;
-	const shortPlank = () => sample(entities.planksShort)!;
-
-
 	/*function fence1a(x: number, y: number) {
 		add(entities.woodenfence1(x, y));
 		add(entities.woodenfencegap(x + 0.21875, y));
@@ -1339,9 +1355,6 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 
-	//add(createBoxOfLanterns(79.84, 29.00));
-
-	add(entities.tree5Stump(78.53, 30.04));
 
 const wewew1 = 56;
 const wewew2 = 7;
@@ -1370,7 +1383,9 @@ const wewew2 = 7;
 
 
 	// bridge
-	add(plank()(110.7, 36.60));
+	/*add(plank()(110.7, 36.60));
+	const plank = () => sample(entities.planks)!;
+	const shortPlank = () => sample(entities.planksShort)!;
 	add(shortPlank()(112.56, 36.60));
 	add(shortPlank()(110.18, 37.08));
 	add(plank()(112.06, 37.08));
@@ -1384,7 +1399,7 @@ const wewew2 = 7;
 	add(entities.pierLeg(111.46, 38.50));
 
 	add(entities.collider3x1(110, 36));
-	add(entities.collider3x1(110, 39));
+	add(entities.collider3x1(110, 39));*/
 
 	// pier
 	add(createSignWithText(25.90625, 83.5, 'Party Island',
@@ -1597,56 +1612,8 @@ const wewew2 = 7;
 	lamppostLeft(26, 60);
 	lamppostRight(30, 60);
 
-	//housing
-	/*add(entities.mmWallMiddle1(126.09375, 152.95833333333334));
-	add(entities.mmWallMiddle1(120.875, 153));
-	add(entities.mmWallMiddle1(124.71875, 153.08333333333334));
-	add(entities.mmWallMiddle1(123.125, 152.95833333333334));
-	add(entities.mmWallMiddle1(112.09375, 162.79166666666666));
-	add(entities.mmWallMiddle1(114.65625, 162.70833333333334));
-	add(entities.mmWallMiddle1(125.46875, 162.79166666666666));
-	add(entities.mmWallMiddle1(123.46875, 162.5));
-	add(entities.mmWallMiddle1(122, 162.66666666666666));
-	add(entities.mmWallMiddle1(102.1875, 170.79166666666666));
-	add(entities.mmWallMiddle1(100.21875, 170.54166666666666));
-	add(entities.mmWallMiddle1(104.09375, 171));
-	add(entities.mmWallMiddle1(113.90625, 171.54166666666666));
-	add(entities.mmWallMiddle1(119.375, 171.75));
-	add(entities.mmWallMiddle1(112.5, 171.54166666666666));
-	add(entities.mmWallMiddle1(125, 171.75));
-	add(entities.mmWallMiddle1(123.59375, 171.75));
-	add(entities.mmWallMiddle1(122.1875, 171.75));
-	add(entities.mmWallMiddle1(120.78125, 171.75));
-	add(entities.bloodwall2(107.375, 167.79166666666666));
-	add(entities.mmWallLeft(111.125, 171.54166666666666));
-	add(entities.mmRoofLeft(109.9375, 172.08333333333334));
-	add(entities.mmRoofLeft(117.875, 172.29166666666666));
-	add(entities.mmRoofMiddle(111.90625, 172.08333333333334));
-	add(entities.mmRoofMiddle(110.78125, 172.08333333333334));
-	add(entities.mmRoofMiddle(119.09375, 172.29166666666666));
-	add(entities.mmRoofMiddle(121.71875, 172.29166666666666));
-	add(entities.mmRoofMiddle(123.96875, 172.29166666666666));
-	add(entities.bloodwall1(111.5, 171.625));
-	add(entities.bloodwall3(108.75, 173.375));
-	add(entities.mmWallLeft(118, 171.75));
-	add(entities.mmWallRight(115.3125, 171.54166666666666));
-	add(entities.mmWallRight(126.40625, 171.75));
-	add(entities.mmRoofRight(114.59375, 172.08333333333334));
-	add(entities.mmRoofRight(126.65625, 172.29166666666666));*/
-
-	//military base
-	add(entities.fencemetalleft(31, 50.875));
-	add(entities.fencemetalcenter1(31.8125, 50.875));
-	add(entities.fencemetalcenter2(34.3125, 50.875));
-	add(entities.fencemetalcenter3(36.8125, 50.875));
-	add(entities.fencemetalright(39.25, 50.875));
-
 	//woodpikes testing
-	add(entities.woodpikes(43.25, 33));
-	add(entities.woodpikes(46.5625, 33));
-	add(entities.woodpikes(52, 33));
-	add(entities.woodpikes(55.28125, 33));
-	add(entities.woodpikes(58.5625, 33));
+	add(entities.woodpikes(26, 49));
 
 const wewew3 = 56;
 	add(entities.window1(56 + wewew3, 74));
@@ -1780,9 +1747,7 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		const toMountains = { icon: SignIcon.Mountains, name: 'Mountains' };
 		const toForest = { icon: SignIcon.Forest, name: 'Forest' };
 		const toPumpkinFarm = { icon: SignIcon.Pumpkins, name: 'Pumpkin Farm' };
-		const toFlowerField = { icon: SignIcon.Fields, name: 'Flower Field' };
 		const toMines = { icon: SignIcon.Mines, name: 'Mines' };
-		const toBridge = { icon: SignIcon.Bridge, name: 'Bridge' };
 		const toCarrots = { icon: SignIcon.Carrots, name: 'Carrot farm' };
 
 		addEntities(createDirectionSign(77, 72, {
@@ -1792,65 +1757,10 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 		}));
 
 		addEntities(createDirectionSign(54.33, 70.58, {
-			r: 1,
+			r: 1, //direction (left/right) of signs on the back
 			n: [toSpawn, toMines],
 			w: [toPineForest, toHarbor, toMountains],
 			e: [toTownCenter, toLake],
-		}));
-
-/*		addEntities(createDirectionSign(54.38, 39.29, {
-			r: 1,
-			n: [toSpawn],
-			e: [toMines, toBridge, toLake],
-			s: [toTownCenter, toHarbor],
-		}));
-*/
-		addEntities(createDirectionSign(99.00, 40.15, {
-			n: [toMountains],
-			w: [toSpawn, toMines, toHarbor],
-			e: [toBridge, toCarrots],
-			s: [toLake, toTownCenter, toForest],
-		}));
-
-		addEntities(createDirectionSign(122.75, 37.00, {
-			r: 1,
-			w: [toTownCenter, toSpawn, toMines],
-			n: [toCarrots],
-		}));
-
-		addEntities(createDirectionSign(128.16, 102.13, {
-			w: [toSpawn, toTownCenter, toHarbor],
-			e: [toLake],
-			s: [toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(129.53, 140.75, {
-			w: [toPumpkinFarm, toPineForest, toHarbor],
-			e: [toFlowerField],
-			n: [toForest, toLake, toTownCenter],
-		}));
-
-		addEntities(createDirectionSign(70.98, 135.85, {
-			r: 1,
-			n: [toSpawn, toTownCenter, toHarbor, toMines],
-			w: [undefined, toPineForest],
-			e: [toForest, undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(90.17, 5.35, {
-			w: [toHarbor, toPineForest],
-			s: [toBridge, toMines, toLake],
-		}));
-
-		addEntities(createDirectionSign(106.80, 95.46, {
-			r: 1,
-			w: [toTownCenter, toPumpkinFarm, toHarbor],
-			n: [toLake, toMines, toCarrots],
-			e: [undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(17.67, 138.90, {
-			n: [toHarbor, toMountains, toTownCenter],
 		}));
 	}
 
@@ -1946,9 +1856,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.floorlamp(50, 142));
 	add(entities.brick(51, 142));
 
-	add(entities.window8broken(65, 55));
-	add(entities.window8broken2(68, 55));
-
 	const f1 = 140;
 	const f2 = 2.5;
 	add(entities.fencemetalleft(31, f1));
@@ -2039,48 +1946,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	addEntities(entities.tree5(180.18, 100.04, 0));
 	addEntities(entities.tree5(185.18, 100.04, 1));
 
-
-	const woodenbridge = (x: number, y: number) => {
-		const a = 1.334;
-		const b = 0.125;
-		add(entities.bridgeplanks(x, y - b));
-		add(entities.bridgeplanks(x, y - b + a));
-		add(entities.bridgeplanks(x, y - b + a * 2));
-		add(entities.bridgeplanks(x, y - b + a * 3));
-		add(entities.bridgeplanks(x, y - b + a * 4));
-		add(entities.bridgeplanks(x, y - b + a * 5));
-		add(entities.bridgeplanks(x, y - b + a * 6));
-		add(entities.bridgeplanksbottom(x, y + 9.209));
-
-	add(entities.bridgeperila(x - 0.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x - 0.375, y - 0.25));
-	add(entities.bridgebottom(x - 0.3125, y + 8.917));
-	add(entities.bridgebottomright(x - 0.0625, y - 0.25));
-
-	add(entities.bridgeperila(x + 3.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x + 3.25, y - 0.25));
-	add(entities.bridgebottom(x + 3.3125, y + 8.917));
-	add(entities.bridgebottomright(x + 3.5625, y - 0.25));
-
-	add(entities.bridge1hole1(x + 2.40625, y + 0.459));
-	add(entities.bridge1hole2(x + 0.25, y + 1.792));
-	add(entities.bridge1hole3(x + 1.125, y + 5.584));
-	add(entities.bridge1hole4(x + 2.5625, y + 4.542));
-	add(entities.bridge1hole4(x + 0.1875, y + 8.209));
-
-	add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
-	add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 7));
-
-	add(entities.collider2x3nofly(x + 2.5, y - 0.25));
-	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 7));
-
-	};
-	woodenbridge(48, 43.25);
-
 	add(entities.stableWorkbench (31, 70));
 	add(entities.clothesrack1 (35, 70));
 	add(entities.chems (39, 70));
@@ -2099,56 +1964,6 @@ add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) a
 	add(entities.movecart(33, 78));
 	add(entities.movecart(37, 78));
 	add(entities.movecartBlood(37, 78));
-
-	const pierBridge = (x: number, y: number, pier: boolean)  => {
-	const jjj = 0.2916666669;
-	add(entities.pierPlanks1(x, y));
-	add(entities.pierPlanks2(x, y + jjj * 1));
-	add(entities.pierPlanks2(x, y + jjj * 2));
-	add(entities.pierPlanks3(x, y + jjj * 3));
-	add(entities.pierPlanks1(x, y + jjj * 4));
-	add(entities.pierPlanks4(x, y + jjj * 5));
-	add(entities.pierPlanks2(x, y + jjj * 6));
-	add(entities.pierPlanks3(x, y + jjj * 7));
-	add(entities.pierPlanks4(x, y + jjj * 8));
-	add(entities.pierPlanks1(x, y + jjj * 9));
-	add(entities.pierPlanks4(x, y + jjj * 10));
-	add(entities.pierPlanks3(x, y + jjj * 11));
-	add(entities.pierPlanks3(x, y + jjj * 12));
-	add(entities.pierPlanks2(x, y + jjj * 13));
-	add(entities.pierPlanks3(x, y + jjj * 14));
-	add(entities.pierPlanks4(x, y + jjj * 15));
-	add(entities.pierPlanks1(x, y + jjj * 16));
-	add(entities.pierPlanks1(x, y + jjj * 17));
-	add(entities.pierPlanks3(x, y + jjj * 18));
-	add(entities.pierPlanks4(x, y + jjj * 19));
-	add(entities.pierPlanks1(x, y + jjj * 20));
-
-	add(entities.pierAnchor(x + 0.1875, y + 3.75));
-	add(entities.pierAnchor(x + 2.4375, y + 3.75));
-	add(entities.pierAnchor(x + 0.1875, y + 6.125));
-	add(entities.pierAnchor(x + 2.4375, y + 6.125));
-
-	add(entities.collider1x3(x - 0.90625, y + 0.375));
-	add(entities.collider1x3(x - 0.90625, y + 3));
-	add(entities.collider1x3(x - 0.4375, y + 0.375));
-	add(entities.collider1x3(x - 0.4375, y + 3));
-
-	add(entities.collider1x3(x + 2.5625, y + 0.375));
-	add(entities.collider1x3(x + 2.5625, y + 3));
-	add(entities.collider1x3(x + 2.96875, y + 0.375));
-	add(entities.collider1x3(x + 2.96875, y + 3));
-
-	if (pier) {
-		add(entities.pierPier(x - 0.0625, y + 6.125));
-		add(entities.pierWake(x + 0.25, y + 6.125));
-		add(entities.pierWake(x + 2.90625, y + 6.125));
-
-		}
-	};
-
-	pierBridge(14.40625, 83.375, true);
-	pierBridge(22.4375, 83.375, false);
 
 	add(entities.towerlamp(95.59375, 51.084));
 
@@ -2503,9 +2318,9 @@ export function createAudioArea(world: World, map: ServerMap) {
 		entity.x = x + result.x;
 		entity.y = y + result.y;
 	};
-	add(createSignWithText(45.5, 24.5, 'Audio playground', `Audio playground`, entities.sewerSign));
-	add(entities.testlandsTeleporter(44, 22));
-	add(entities.trigger2x2(45, 23)).trigger = (_, client) => teleportTo(client, x, y);
+	add(createSignWithText(35.5, 14.5, 'Audio playground', `Audio playground`, entities.sewerSign));
+	add(entities.testlandsTeleporter(34, 12));
+	add(entities.trigger2x2(35, 13)).trigger = (_, client) => teleportTo(client, x, y);
 	add(createSignWithText(146.5, 148.5, 'Go back', `Go back`, entities.sewerSign));
 	add(entities.testlandsTeleporter(145, 146));
 	add(entities.trigger2x2(146, 147)).trigger = (_, client) => teleportTo(client, 56.5, 23.5);
