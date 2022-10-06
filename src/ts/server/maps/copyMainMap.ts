@@ -540,9 +540,10 @@ const createToyTrader = (x: number, y: number) => {
 
 	if (BETA) {
 		const noAi = true;
-		createExperimentalAINpc(69, 16.5, 'Ouch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
-		createExperimentalAINpc(69, 18.5, 'Auch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, noAi, false);
-		createExperimentalAINpc(18.5, 23.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, false, true);
+		createExperimentalAINpc(69, 16.5, 'Ouch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, 0, noAi, false);
+		createExperimentalAINpc(69, 18.5, 'Auch', 'IATOjj9VNg2kcjGddDZ/hLUAYAAKSECAENABP/gAHAAOEAHggHBAO4EAAQEQUAQAEA==', map, world, 0, noAi, false);
+		createExperimentalAINpc(18.5, 23.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, 22, false, true);
+		createExperimentalAINpc(18.5, 27.5, 'Littlepip', 'IAm/xtc9xEicXxw2W36/s04E/wRLS0sreTqUFxd7AJIIIxAm4AJ+AAYABhAA5QBkgGCAQAIQUEVYABBCADZB3d3iId4iHeIh3mZc', map, world, 5, false, true);
 	}
 };
 

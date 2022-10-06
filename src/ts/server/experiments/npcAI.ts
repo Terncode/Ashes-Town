@@ -16,10 +16,10 @@ import { poof } from '../../common/entities';
 import { moveEntity } from '../serverMap';
 
 // THIS IS EXPERIMENTAL FUNCTION DO NOT ATTEMPT TO USE IT IN PROD
-export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, noAi: boolean, sleeping: boolean) {
+export function createExperimentalAINpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World, stopAttackingRange:number, noAi: boolean, sleeping: boolean) {
 	if (!BETA) throw new Error('Experimental NPC AI is not allowed in production');
 	const npc = createNpc(x, y, name, info, entity => entity);
-	const range = 22;
+
 	if (sleeping) {
 		updateEntityState(npc, setPonyState(npc.state, EntityState.PonyLying));
 		playerSleep(npc);
@@ -111,7 +111,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 
 		const pony = following.pony;
 		let iris: Iris = Iris.Forward;
-		if (distance(npc, xy) > range || distance(pony, xy) > range) {
+		if (distance(npc, xy) > stopAttackingRange || distance(pony, xy) > stopAttackingRange) {
 			saySystem(following, 'AI: Escape detected! Respawning NPC');
 			following = undefined;
 			respawn();
