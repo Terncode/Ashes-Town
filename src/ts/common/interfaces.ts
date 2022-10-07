@@ -2602,6 +2602,8 @@ export const enum FiringMode {
 	Laser = 16,
 	Torch = 32,
 }
+
+export const AUTOMATIC_MODES: FiringMode = FiringMode.Automatic | FiringMode.Burst | FiringMode.DoubleShot | FiringMode.Torch;
 export interface WeaponBulletBase {
 	entity: CreateMirrorEntity[];
 	lifeTime: number;
@@ -2731,5 +2733,11 @@ export interface AnimatedRenderable {
 	frames: Sprite[];
 	shadow?: Sprite;
 	palette: Uint32Array;
+}
+
+export interface FirearmState {
+	type: ShootType;
+	reloading: boolean;
+	rapidShooting: boolean;
 }
 

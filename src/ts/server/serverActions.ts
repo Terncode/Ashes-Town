@@ -153,7 +153,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.freezeService.clientDisconnected(this.client);
-		this.weaponService.clientDisconnected(this.client, this.world);
+		this.weaponService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		await Promise.all([
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
@@ -476,13 +476,13 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	@Method({ binary: [Bin.Bool, Bin.I16, Bin.Bool], promise: true })
-	async shoot(mouth: boolean, firingMode: FiringMode, value: boolean) {
+	async shoot(mouth: boolean, firingMode: FiringMode, keyDown: boolean) {
 		if (BETA) {
 			validateBoolean(mouth, 'mouth');
 			validateNumber(firingMode, 'firingMode');
-			validateBoolean(value, 'value');
+			validateBoolean(keyDown, 'value');
 			this.updateLastAction();
-			return this.weaponService.ponyShoot(this.client, this.world, mouth, firingMode, value);
+			return this.weaponService.ponyShoot(this.client, mouth, keyDown, firingMode);
 		}
 		return false;
 	}

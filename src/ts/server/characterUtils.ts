@@ -229,7 +229,7 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (client.isSwitchingMap)
 		return;
 
-	if (client.reloading)
+	if (!client.firearmState.state.reloading || !client.firearmState.state.rapidShooting)
 		return;
 
 	if (client.death)

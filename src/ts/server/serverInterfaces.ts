@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData, MapFirearmUsage as MapFirearmFirearmUsage
+	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData, MapFirearmUsage as MapFirearmFirearmUsage, FirearmState
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -235,8 +235,11 @@ export interface IClient extends ClientActions, ClientExtensions {
 		lastUpdate: number;
 		lastTakenDamage: number;
 	};
+	firearmState: {
+		sync: () => void;
+		state: FirearmStateServer;
+	};
 	shooting: boolean;
-	reloading: boolean;
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;
@@ -437,4 +440,8 @@ export interface ActiveTrader {
 	trades: Trade[];
 	message?: number | string;
 	onTrade?: (event: ITradeEvent) => void;
+}
+
+export interface FirearmStateServer extends FirearmState {
+	lastShot: number;
 }

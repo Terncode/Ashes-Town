@@ -331,6 +331,11 @@ export class ClientActions implements SocketClient {
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
 	}
+	@Method({ binary: [Bin.U8, Bin.Bool, Bin.Bool] })
+	syncFirearmState(_type: number, reloading: boolean, rapidShooting: boolean) {
+		this.game.weaponHandler.active = rapidShooting;
+		this.game.weaponHandler.reloading = reloading;
+	}
 	@Method({ binary: [Bin.Obj] })
 	testPositions(data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {
 		if (DEVELOPMENT) {

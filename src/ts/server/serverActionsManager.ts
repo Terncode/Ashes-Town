@@ -55,11 +55,11 @@ export function createServerActionsFactory(
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
-	const weaponService =  new WeaponService();
 
 	const ignorePlayer = createIgnorePlayer(updateAccount);
 	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
 	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats);
+	const weaponService =  new WeaponService(world);
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
 	const swearsCounter = new CounterService<string>(2 * HOUR);

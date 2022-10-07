@@ -3,7 +3,7 @@ import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity, poof } from '../common/entities';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isSittingState } from '../common/entityUtils';
-import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription, AudioPoint } from '../common/interfaces';
+import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, InventoryItem, MuzzleFlash, Point, Pony, Shoot, ShootDes, ShootType, WeaponData, WeaponDescription, AudioPoint, AUTOMATIC_MODES } from '../common/interfaces';
 import { point, removeItem, last, clamp, hasFlag, getXandYFromDegrees } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
@@ -19,6 +19,10 @@ export class WeaponHandler {
 	private _selectedShootType = ShootType.None;
 	private _active = false;
 	private _reloading = false;
+	private activeTimeout: NodeJS.Timeout | undefined;
+	private startReload = 0;
+	private endReload = 0;
+
 
 	constructor(private game: PonyTownGame) {}
 
@@ -310,8 +314,16 @@ export class WeaponHandler {
 	get reloading() {
 		return this._reloading;
 	}
+	set reloading(value: boolean) {
+		if (value === false) {
+			this.startReload = 0;
+			this.endReload = 0;
+		}
+		this._reloading = value;
+	}
 
-	reload() {
+
+	async reload() {
 		if (this._reloading) {
 			return false;
 		}
@@ -348,12 +360,31 @@ export class WeaponHandler {
 			const inv = this.game.inventory.items.find(i => i && i.id === gunDesc!.magazine.id);
 			if (inv) {
 				if (this.game.socket && this.game.socket.isConnected) {
-					this.game.socket.server.reload(mouth);
-					return true;
+					this._reloading = true;
+					const reloading = await this.game.socket.server.reload(mouth);
+					if (reloading) {
+						this.startReload = Date.now();
+						this.endReload = this.startReload + gunDesc.specifications.reloadTime;
+						return true;
+					} else {
+						this._reloading = false;
+						return false;
+					}
 				}
 			}
 		}
 		return false;
+	}
+
+	get reloadingProgress() {
+		if (this.endReload <= this.startReload) return 0;
+		const res = (Date.now() - this.startReload) / (this.endReload - this.startReload);
+		if (res > 1) {
+			this.endReload = 0;
+			this.startReload = 0;
+			return 0;
+		}
+		return res;
 	}
 
 	private getFiringMode(mouth: boolean) {
@@ -435,6 +466,17 @@ export class WeaponHandler {
 	get active() {
 		return this._active;
 	}
+	set active(value: boolean) {
+		this.clearActiveTimeout();
+		this._active = value;
+	}
+	private clearActiveTimeout() {
+		if (this.activeTimeout) {
+			clearTimeout(this.activeTimeout);
+			this.activeTimeout = undefined;
+		}
+	}
+
 	private removeLaserMuzzleFlashes(pony: Pony, isMouth: boolean, weaponDef: WeaponDescription) {
 		const muzzleFlashes = isMouth ? pony.ponyState.muzzleFlashesMouth : pony.ponyState.muzzleFlashesBattleSaddle;
 		while (true) {
@@ -635,19 +677,21 @@ export class WeaponHandler {
 			return false;
 		}
 
-		if (!this.game.socket)
-			return false;
-
 		if (this.game.socket && this.game.socket.isConnected) {
 			if (!value && (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch)) {
 				return true;
 			}
-
-			if (value) {
-				this._active = true;
-			}
+			this._active = true;
 			const result = await this.game.socket.server.shoot(mouth, firingMode, value);
-			if (value) {
+			if (result && value) {
+				this._active = true;
+				if (!hasFlag(AUTOMATIC_MODES, firingMode)) {
+					this.clearActiveTimeout();
+					this.activeTimeout =  setTimeout(() => {
+						this._active = false;
+					}, weaponDef.specifications.fireRate);
+				}
+			} else {
 				this._active = false;
 			}
 			return result;

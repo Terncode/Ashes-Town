@@ -1,6 +1,6 @@
 import { sample } from 'lodash';
 import { createBinaryWriter, resetWriter } from 'ag-sockets';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, FirearmStateServer } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterLevel } from '../common/adminUtils';
@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony, ShootType
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
@@ -137,6 +137,7 @@ export function createClient(
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
 	client.health = createHealthHandler(client);
+	client.firearmState = createWeaponStateHandler(client);
 	client.shooting = false;
 
 	client.notifications = [];
@@ -927,7 +928,7 @@ export function expressionAction(client: IClient, action: Action) {
 
 export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
-		if (entity.client && entity.client.reloading)
+		if (entity.client && !entity.client.firearmState.state.reloading && !entity.client.firearmState.state.rapidShooting)
 			return;
 
 		const currentHold = entity.options.hold;
@@ -946,7 +947,7 @@ export function holdItem(entity: ServerEntity, entityType: number, additionalDat
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
-		if (entity.client && entity.client.reloading)
+		if (entity.client && !entity.client.firearmState.state.reloading && !entity.client.firearmState.state.rapidShooting)
 			return;
 
 
@@ -973,7 +974,7 @@ export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
 // battle saddle "gun"
 export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
-		if (entity.client && entity.client.reloading)
+		if (entity.client && entity.client.firearmState.state.reloading && entity.client.firearmState.state.rapidShooting)
 			return;
 
 		const currentBattleSaddle = entity.options.gun;
@@ -994,7 +995,7 @@ export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?:
 }
 
 export function unholdGun(entity: ServerEntity) {
-	if (entity.client && entity.client.reloading)
+	if (entity.client && entity.client.firearmState.state.reloading && entity.client.firearmState.state.rapidShooting)
 		return;
 
 	if (entity.gunData) {
@@ -2034,5 +2035,21 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 		lastUpdate: 0,
 	};
 	return ref;
+}
+
+export function createWeaponStateHandler(client: IClient): IClient['firearmState'] {
+	const state: FirearmStateServer = {
+		type: ShootType.None,
+		rapidShooting: false,
+		reloading: false,
+		lastShot: 0,
+	};
+
+	return {
+		sync: () => {
+			client.syncFirearmState(state.type, state.reloading, state.rapidShooting);
+		},
+		state
+	};
 }
 
