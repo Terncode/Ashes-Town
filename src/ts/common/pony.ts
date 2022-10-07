@@ -708,12 +708,14 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	const newHealth = entity.health || MAX_HEALTH;
 	const oldHealth = healthBar.health || MAX_HEALTH;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
-	healthBar.numbers!.push({
-		time: 0,
-		color: oldHealth > newHealth ? RED : GREEN,
-		value: oldHealth > newHealth ? healthBar.diff.toString() : `+${healthBar.diff}`,
-		offset: random(0, 45),
-	});
+	if (healthBar.diff !== 0) {
+		healthBar.numbers!.push({
+			time: 0,
+			color: oldHealth > newHealth ? RED : GREEN,
+			value: oldHealth > newHealth ? healthBar.diff.toString() : `+${healthBar.diff}`,
+			offset: random(0, 45),
+		});
+	}
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }

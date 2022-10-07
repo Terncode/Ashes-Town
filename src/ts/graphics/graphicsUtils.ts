@@ -506,8 +506,10 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 			}
 
 			for (const number of numbers) {
-				const color = makeTransparent(number.color, 1 - number.time / 50);
-				drawText(batch, number.value, fontPal, color, ax + number.offset + Math.sin(number.time / 4) * 2, ay - number.time - by - 2, textOptions);
+				const percentage = number.time / 50;
+				const color = makeTransparent(number.color, 1 - percentage);
+				const outline = makeTransparent(OUTLINE_COLOR, (1 - percentage) * 0.2);
+				drawOutlinedText(batch, number.value, fontPal, color, outline, ax + number.offset + Math.sin(number.time / 4) * 2, ay - number.time - by - 2, textOptions);
 			}
 		}
 	}
