@@ -2,8 +2,36 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH } from '../../../common/constants';
-import { FiringMode, ShootType } from '../../../common/interfaces';
+import { battleSaddleWeapons, gunDefIterator, holdWeapons } from '../../../common/gunsDefinitions';
+import { FiringMode, ShootType, WeaponDescription } from '../../../common/interfaces';
 import { attachDebugMethod, hasFlag } from '../../../common/utils';
+
+
+let maxAccuracy = 0;
+let maxDamage = 0;
+let maxFireRate = 0;
+let maxForce = 0;
+let maxMagAmmo = 0;
+let maxReloadTime = 0;
+
+gunDefIterator((type, isBattleSaddle) => {
+	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
+	const a = descriptor[type];
+
+	maxAccuracy = Math.max(maxAccuracy,	a.specifications.accuracy);
+	maxDamage = Math.max(maxDamage,	a.specifications.damage);
+	maxFireRate = Math.max(maxFireRate,	a.specifications.fireRate);
+	maxForce = Math.max(maxForce,	a.specifications.force);
+	maxMagAmmo = Math.max(maxMagAmmo,	a.specifications.magAmmo);
+	maxReloadTime = Math.max(maxReloadTime,	a.specifications.reloadTime);
+});
+
+interface SpecShow {
+	name: string;
+	value: number;
+	max: number;
+	percentage: number;
+}
 
 @Component({
 	selector: 'player-hud',
@@ -15,6 +43,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 	private shakeTimeout?: NodeJS.Timeout;
 	private subscription?: Subscription;
 	private _currentHealth = 100;
+	showDetails = false;
 	readonly firingModes = [
 		{name: 'Safe', value: FiringMode.Safe},
 		{name: 'Auto', value: FiringMode.Automatic},
@@ -194,9 +223,46 @@ export class PlayerHud implements OnInit, OnDestroy {
 		}
 		return false;
 	}
+	get reloadingProgress() {
+		const reloading = this.weaponHandler.reloadingProgress;
+		if (reloading) {
+			return `width: ${this.weaponHandler.reloadingProgress * 100}%`;
+		}
+		return '';
+	}
 	reload() {
 		if (this.canReload) {
 			this.weaponHandler.reload();
 		}
 	}
+	private cache = new Map<WeaponDescription, SpecShow[]>();
+	get specs(): SpecShow[] {
+		let weaponDef: WeaponDescription | undefined;
+		if (this.game.weaponHandler.selectedShootType === ShootType.Mouth) {
+			weaponDef = this.heldGun;
+		} else if (this.game.weaponHandler.selectedShootType === ShootType.BattleSaddle) {
+			weaponDef = this.battleSaddleGun;
+		}
+		if (weaponDef) {
+			const c = this.cache.get(weaponDef);
+			if (c) {
+				return c;
+			}
+			const specs = weaponDef.specifications;
+			const cache: SpecShow[] = [
+				{ name: 'Accuracy',    value: specs.accuracy,   max: maxAccuracy, 	percentage: specs.accuracy / maxAccuracy 		},
+				{ name: 'Damage',      value: specs.damage,     max: maxDamage, 	percentage: specs.damage / maxDamage 			},
+				{ name: 'Fire rate',   value: specs.fireRate,   max: maxFireRate, 	percentage: specs.fireRate / maxFireRate 		},
+				{ name: 'Push force',  value: specs.force,      max: maxForce, 		percentage: specs.force / maxForce 				},
+				{ name: 'Ammo',        value: specs.magAmmo,    max: maxMagAmmo, 	percentage: specs.magAmmo / maxMagAmmo 			},
+				{ name: 'Reload time', value: specs.reloadTime, max: maxReloadTime, percentage: specs.reloadTime / maxReloadTime 	},
+			];
+			this.cache.set(weaponDef, cache);
+		}
+		return [];
+	}
+	getFill(spec: SpecShow) {
+		return `width: ${spec.percentage * 100}%`;
+	}
 }
+

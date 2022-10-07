@@ -49,6 +49,19 @@ $width: 150px;
     //animation-iteration-count: infinite;
 }
 
+.bar-weapon {
+    width: 100px;
+    height: 10px;
+    border: 1px solid green;
+    border-radius: 0px;
+    margin: 2px;
+}
+
+.bar-weapon-fill {
+    background-color: green;
+    height: 10px;
+}
+
 @keyframes shake {
     0% { transform: translate(1px, 1px) rotate(0deg); }
     10% { transform: translate(-1px, -2px) rotate(-1deg); }
@@ -102,4 +115,16 @@ $width: 150px;
 .mode-button-selected {
     background: rgba(255, 255, 255, 1);
     color: rgba(0, 0, 0, 1);
+}
+
+.reloading-progress {
+    width: 100%;
+    height: 10px;
+    border: 1px solid white;
+}
+
+.reloading-progress-bar {
+    background-color: green;
+    width: 0px;
+    height: 8px;
 }

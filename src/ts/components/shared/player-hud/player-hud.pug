@@ -30,6 +30,20 @@
         button.mode-button(
                 (click)="reload()"
                 [disabled]="!canReload"
-            ) reload
+            ) 
+            .reloading-progress(*ngIf="reloadingProgress")
+                .reloading-progress-bar([style]="reloadingProgress")
+            | reload
         div(*ngIf="ammoStatus")
-            | {{ammoStatus.current}} / {{ammoStatus.max}} 
+            | {{ammoStatus.current}} / {{ammoStatus.max}}    
+    
+    
+    button.btn.btn-sm.mode-button([tooltip]="showDetails ? 'Hide details' : 'Show details'" (click)="showDetails = !showDetails") Debug stats
+    div.m-2(*ngIf="showDetails")
+        div(*ngFor="let spec of specs")
+            span {{spec.name}} | 
+            span([tooltip]="'Current value'") {{spec.value}} / 
+            span([tooltip]="'Max value (All guns calculated)'") {{spec.max}}
+                
+            div.bar-weapon([tooltip]="spec * 100")
+                div.bar-weapon-fill([style]="getFill(spec)")
