@@ -947,7 +947,7 @@ export function holdItem(entity: ServerEntity, entityType: number, additionalDat
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
-		if (entity.client && !entity.client.firearmState.state.reloading && !entity.client.firearmState.state.rapidShooting)
+		if (!entity.client)
 			return;
 
 
@@ -974,7 +974,7 @@ export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
 // battle saddle "gun"
 export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
-		if (entity.client && entity.client.firearmState.state.reloading && entity.client.firearmState.state.rapidShooting)
+		if (!entity.client)
 			return;
 
 		const currentBattleSaddle = entity.options.gun;
@@ -995,7 +995,7 @@ export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?:
 }
 
 export function unholdGun(entity: ServerEntity) {
-	if (entity.client && entity.client.firearmState.state.reloading && entity.client.firearmState.state.rapidShooting)
+	if (!entity.client)
 		return;
 
 	if (entity.gunData) {
