@@ -22,7 +22,8 @@ export function registerBattleSaddleWeapons() {
 		.specification.setReloadTime(1500)
 		.specification.setAccuracy(60)
 		.specification.setMagAmmo(30)
-		.sounds.addFire('rifleassaultcarbine_wpnAssaultcarbine');
+		.sounds.addFire('rifleassaultcarbine_wpnAssaultcarbine')
+		.registerAsBattleSaddleWeapon();
 
 	new WeaponBuilder(battleSaddles.battleSaddleZdrada)
 		.setMagazine(invMagazine)

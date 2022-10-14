@@ -7,7 +7,6 @@ import { registerBattleSaddleWeapons } from './weaponBattleSaddleDef';
 import { registerHeldWeapons } from './weaponHeldDef';
 
 export const bulletEntities = new Set<number>();
-
 export const holdWeapons = new Map<number, WeaponDescription>();
 export const battleSaddleWeapons = new Map<number, WeaponDescription>();
 
@@ -125,9 +124,9 @@ export class WeaponBuilder {
 	private base: Partial<WeaponDescription> = {};
 	private _specification = new WeaponSpecificatorBuilder(this);
 	private _sounds = new WeaponSoundBuilder(this);
-	private _type: number;
+	private type: number;
 	constructor(entity: CreateEntityMethod | BattleSaddleGun, shooting?: CreateEntityMethod) {
-		this._type = entity.type;
+		this.type = entity.type;
 		if (shooting) {
 			this.base.shootingGun = shooting.type;
 		}
@@ -209,10 +208,6 @@ export class WeaponBuilder {
 			}
 		});
 		return this.base as WeaponDescription;
-	}
-
-	get type() {
-		return this._type;
 	}
 }
 

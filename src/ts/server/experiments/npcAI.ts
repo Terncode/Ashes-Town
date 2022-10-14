@@ -95,7 +95,9 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 			}, SECOND);
 		}, SECOND);
 	};
-	const gunType = battleSaddleAssaultRifle.type;
+	const weaponType = battleSaddleAssaultRifle.type;
+	const weapon = battleSaddleWeapons.get(battleSaddleAssaultRifle.type);
+	if (!weapon) throw new Error('Weapon does not exist');
 	const xy = point(x, y);
 	let shoot = Date.now();
 	npc.serverUpdate = (delta) => {
@@ -137,8 +139,8 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 
 		if (distY < 1) {
 			const now = Date.now();
-			if (now - shoot > battleSaddleWeapons.get(gunType)!.specifications.fireRate) {
-				summonBullet((npc as ServerEntity).client as IClient, world, battleSaddleWeapons.get(gunType)!, false);
+			if (now - shoot > weapon.specifications.fireRate) {
+				summonBullet((npc as ServerEntity).client as IClient, world, weapon, false);
 				shoot = now;
 			}
 		}
@@ -249,7 +251,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 
 		if (!following) {
 			npcSay(sample(['Auch', 'huh?', 'f***', 'What the hay', 'BRING IT ON!'])!);
-			holdGun(npc, gunType);
+			holdGun(npc, weaponType);
 			cancelEntityExpression(npc);
 			following = closest;
 			saySystem(following, 'AI: player locked');
