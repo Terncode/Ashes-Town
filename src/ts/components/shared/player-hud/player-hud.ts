@@ -182,11 +182,13 @@ export class PlayerHud implements OnInit, OnDestroy {
 		return 'mode-button';
 	}
 	selectFiringMode(firingMode: FiringMode) {
-		const shootType = this.game.weaponHandler.selectedShootType;
-		if (shootType === ShootType.Mouth) {
-			this.weaponHandler.mouthFiringMode = firingMode;
-		} else if (shootType === ShootType.BattleSaddle) {
-			this.weaponHandler.battleSaddleFiringMode = firingMode;
+		if (!this.weaponHandler.reloading) {
+			const shootType = this.game.weaponHandler.selectedShootType;
+			if (shootType === ShootType.Mouth) {
+				this.weaponHandler.mouthFiringMode = firingMode;
+			} else if (shootType === ShootType.BattleSaddle) {
+				this.weaponHandler.battleSaddleFiringMode = firingMode;
+			}
 		}
 	}
 	getTabClass(mouth: boolean) {
