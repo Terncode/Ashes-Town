@@ -48,7 +48,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { getBattleSaddleFromName, getBattleSaddleFromType, getBattleSaddleInvItem } from '../common/battleSaddleMap';
-import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
+import { battleSaddleWeapons, holdWeapons } from '../common/weapons/weaponCommon';
 
 const itemType = entities.item.type;
 
@@ -1139,7 +1139,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 					const ran = random(0, 2);
 					if (ran) {
 						const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
-						const holdWeapon = holdWeapons[holdKey]!;
+						const holdWeapon = holdWeapons.get(holdKey)!;
 						const invItem = getItemFromHoldable(holdKey)!;
 						if (!invItem)
 							continue;
@@ -1150,7 +1150,7 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 						}
 					} else {
 						const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
-						const holdWeapon = battleSaddleWeapons[holdKey]!;
+						const holdWeapon = battleSaddleWeapons.get(holdKey)!;
 						const invItem = getBattleSaddleInvItem(holdKey)!;
 						if (!invItem)
 							continue;

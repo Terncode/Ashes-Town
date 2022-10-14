@@ -2,7 +2,7 @@ import { random } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
 import { REGION_SIZE } from '../../common/constants';
 import { isFacingRight } from '../../common/entityUtils';
-import { bulletEntities } from '../../common/gunsDefinitions';
+import { bulletEntities } from '../../common/weapons/weaponCommon';
 import { MapFirearmUsage, Point, WeaponDescription } from '../../common/interfaces';
 import { attachDebugMethod, clamp, distance, distanceXY, pushUniq, removeItem } from '../../common/utils';
 import { getEntityNameFromType } from '../../components/services/model';

@@ -2589,10 +2589,6 @@ export interface LeftToggleSubscription {
 	toggled: boolean;
 }
 
-export interface WeaponDescriptions {
-	[type: number]: WeaponDescription;
-}
-
 export const enum FiringMode {
 	Safe = 0,
 	Automatic = 1,
@@ -2617,30 +2613,36 @@ export interface WeaponCasing extends WeaponBulletBase {
 	trajectoryCircle?: Point;
 }
 export interface WeaponDescription {
-	shootingGun?: number;
 	magazine: CreateInventoryItem<undefined>;
-	bullet: WeaponBullet;
-	casing?: WeaponCasing;
-	barrel: Point;
-	muzzleFlash?: {
-		entities: CreateMirrorEntity[]
-		offset: Point,
-	};
-	gunDamage?: {
-		min?: number,
-		max: number,
-	};
 	firingModes: FiringMode;
 	specifications: WeaponSpeciation;
-	sounds?: {
-		fire?: Playable[],
-		reload?: Playable[],
-		modeSwitch?: Playable[],
-		empty?: Playable[],
-	};
+	barrel: Point;
+	bullet: WeaponBullet;
+	shootingGun?: number;
+	casing?: WeaponCasing;
+	muzzleFlash?: MuzzleFlashDef;
+	weaponDamage?: WeaponDamage;
+	sounds?: WeaponSound;
 }
 
-interface WeaponSpeciation {
+export interface WeaponSound {
+	fire?: Playable[];
+	reload?: Playable[];
+	modeSwitch?: Playable[];
+	empty?: Playable[];
+}
+export interface MuzzleFlashDef {
+	entities: CreateMirrorEntity[];
+	offset: Point;
+}
+
+export interface WeaponDamage {
+	min?: number;
+	max: number;
+}
+
+
+export interface WeaponSpeciation {
 	damage: number;
 	force: number;
 	fireRate: number;

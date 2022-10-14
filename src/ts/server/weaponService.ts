@@ -1,7 +1,7 @@
 import { random, sample } from 'lodash';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entityUtils';
-import { holdWeapons, battleSaddleWeapons } from '../common/gunsDefinitions';
+import { holdWeapons, battleSaddleWeapons } from '../common/weapons/weaponCommon';
 import { Action, AUTOMATIC_MODES, FiringMode, MapFirearmUsage, WeaponDescription } from '../common/interfaces';
 import { getItemFromHoldable } from '../common/inventory';
 import { DefinedLocalization } from '../common/localization';
@@ -122,14 +122,14 @@ export class WeaponService {
 		let broke = false;
 		const weaponDefinitions = mouth ? holdWeapons : battleSaddleWeapons;
 		// If gun does not exist client is probably out of sync
-		if (!hold || !weaponDefinitions[hold]) {
+		if (!hold || !weaponDefinitions.get(hold)) {
 			client.firearmState.sync();
 			client.reporter.warn('Weapon service',
 			`Trying to shot with none existing gun type ${mouth ? '"mouth"' : '"battle saddle"' } (${(hold) || 'empty'})`);
 			return true;
 		}
 		// get weapon definition
-		const weaponDef = weaponDefinitions[hold];
+		const weaponDef = weaponDefinitions.get(hold)!;
 
 		// Check if weapon has firing mode. firing mode is undefined on recursion and cannot be sent by client
 		if (firingMode !== undefined && !hasFlag(weaponDef.firingModes, firingMode)) {
@@ -216,10 +216,10 @@ export class WeaponService {
 				return TickProgress.EmptyMag;
 			}
 		}
-		if (weaponDef.gunDamage) {
+		if (weaponDef.weaponDamage) {
 			const inv = getItemFromHoldable(hold);
 			if (inv && inv.maxDurability) {
-				holdData!!.damage += this.calculateRandomDamage(holdWeapons[hold]);
+				holdData!!.damage += this.calculateRandomDamage(holdWeapons.get(hold)!);
 				if (holdData!!.damage > inv.maxDurability ) {
 					const unhold = mouth ? unholdItem : unholdGun;
 					const item = weaponDef.magazine(1, weaponDef.magazine.maxDurability! - holdData.magazine);
@@ -327,13 +327,14 @@ export class WeaponService {
 		const hold = mouth ? pony.options.hold : pony.options.gun;
 		const rawData = mouth ? pony.holdData : pony.gunData;
 		const updateType = mouth ? Action.HoldUpdate : Action.GunHoldUpdate;
-		const weaponDefinition = mouth ? holdWeapons : battleSaddleWeapons;
-		if (!hold || !weaponDefinition[hold] || !rawData) {
+		const weaponDefinitionType = mouth ? holdWeapons : battleSaddleWeapons;
+		const weaponDef = hold ? weaponDefinitionType.get(hold) : undefined;
+		if (!hold || !weaponDef || !rawData) {
 			client.reporter.warn('Missing data');
 			return false;
 		}
 		const data = { ...rawData };
-		const mag = weaponDefinition[hold].magazine;
+		const mag = weaponDef.magazine;
 		if (!mag.maxDurability) {
 			if (DEVELOPMENT) {
 				console.warn('Magazine does not have max durability');
@@ -371,7 +372,7 @@ export class WeaponService {
 				client.firearmState.sync();
 				client.actionParam(-1, updateType, data);
 			}
-		}, weaponDefinition[hold].specifications.reloadTime);
+		}, weaponDef.specifications.reloadTime);
 		return true;
 	}
 
@@ -443,8 +444,8 @@ export class WeaponService {
 		}
 	}
 	private calculateRandomDamage(desc: WeaponDescription) {
-		if (desc.gunDamage) {
-			return random(desc.gunDamage.min || desc.gunDamage.max, desc.gunDamage.max);
+		if (desc.weaponDamage) {
+			return random(desc.weaponDamage.min || desc.weaponDamage.max, desc.weaponDamage.max);
 		}
 		return 0;
 	}

@@ -41,7 +41,7 @@ import { compressPony, compressPonyString, decompressPony, decompressPonyString 
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { audioFiles } from '../../generated/audioFiles';
-import { battleSaddleWeapons, holdWeapons } from '../../common/gunsDefinitions';
+import { battleSaddleWeapons, holdWeapons } from '../../common/weapons/weaponCommon';
 import { getItemFromHoldable } from '../../common/inventory';
 import { getBattleSaddleInvItem } from '../../common/battleSaddleMap';
 import { dropInventoryItem } from '../inventoryServerUtils';
@@ -2196,9 +2196,9 @@ const ammoSignEntity = add(createSign(ammoSign.x, ammoSign.y, `Get ammo`, (_, cl
 		return;
 	}
 
-	const holdWeaponsKeys = Object.keys(holdWeapons);
-	const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
-	const holdWeapon = holdWeapons[holdKey]!;
+	const holdWeaponsKeys = Array.from(holdWeapons).map(a => a[0]);
+	const holdKey = sample(holdWeaponsKeys)!;
+	const holdWeapon = holdWeapons.get(holdKey)!;
 	const invItem = getItemFromHoldable(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');
@@ -2209,7 +2209,7 @@ const ammoSignEntity = add(createSign(ammoSign.x, ammoSign.y, `Get ammo`, (_, cl
 	dropInventoryItem(holdWeapon.magazine(3), ammoSign.x - 0.75, ammoSign.y + 0.25, world, map, f);
 }, entities.testlandsItemgiverWall));
 
-const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth gun (${Object.keys(holdWeapons).length})`, (_, client) => {
+const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth gun (${holdWeapons.size})`, (_, client) => {
 	const items = gunSignEntity.region!.entities.filter(e => e.type === entities.item.type);
 	let itemCount = 0;
 	for (const item of items) {
@@ -2220,8 +2220,8 @@ const gunSignEntity = add(createSign(mouthGunSign.x, mouthGunSign.y, `Get mouth 
 		return;
 	}
 
-	const holdWeaponsKeys = Object.keys(holdWeapons);
-	const holdKey = parseInt(sample(holdWeaponsKeys)!, 10);
+	const holdWeaponsKeys = Array.from(holdWeapons).map(e => e[0]);
+	const holdKey = sample(holdWeaponsKeys)!;
 	const invItem = getItemFromHoldable(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');
@@ -2244,8 +2244,8 @@ add(createSign(gunSign.x, gunSign.y, `Get battle saddle gun (${Object.keys(battl
 	}
 
 
-	const battleSaddleWeaponsKeys = Object.keys(battleSaddleWeapons);
-	const holdKey = parseInt(sample(battleSaddleWeaponsKeys)!, 10);
+	const battleSaddleWeaponsKeys = Array.from(battleSaddleWeapons).map(e => e[0]);
+	const holdKey = sample(battleSaddleWeaponsKeys)!;
 	const invItem = getBattleSaddleInvItem(holdKey)!;
 	if (!invItem) {
 		saySystem(client, 'Something went wrong');

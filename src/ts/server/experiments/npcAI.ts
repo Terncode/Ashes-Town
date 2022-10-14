@@ -10,7 +10,7 @@ import { createNpc } from '../mapUtils';
 import { saySystem, sayToAll } from '../chat';
 import { distance, distanceXY, point, setFlag } from '../../common/utils';
 import { updatePosition } from '../../common/collision';
-import { battleSaddleWeapons } from '../../common/gunsDefinitions';
+import { battleSaddleWeapons } from '../../common/weapons/weaponCommon';
 import { battleSaddleAssaultRifle } from '../../common/battleSaddleMap';
 import { poof } from '../../common/entities';
 import { moveEntity } from '../serverMap';
@@ -137,8 +137,8 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 
 		if (distY < 1) {
 			const now = Date.now();
-			if (now - shoot > battleSaddleWeapons[gunType].specifications.fireRate) {
-				summonBullet((npc as ServerEntity).client as IClient, world, battleSaddleWeapons[gunType], false);
+			if (now - shoot > battleSaddleWeapons.get(gunType)!.specifications.fireRate) {
+				summonBullet((npc as ServerEntity).client as IClient, world, battleSaddleWeapons.get(gunType)!, false);
 				shoot = now;
 			}
 		}

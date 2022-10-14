@@ -928,7 +928,7 @@ export function expressionAction(client: IClient, action: Action) {
 
 export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
 	if (entity.options) {
-		if (entity.client && !entity.client.firearmState.state.reloading && !entity.client.firearmState.state.rapidShooting)
+		if (!entity.client)
 			return;
 
 		const currentHold = entity.options.hold;

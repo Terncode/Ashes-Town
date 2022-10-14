@@ -7,7 +7,7 @@ import { AdditionalHoldData, Casing, Entity, FiringMode, HoldingGunState, Invent
 import { point, removeItem, last, clamp, hasFlag, getXandYFromDegrees } from '../common/utils';
 import { addEntity, removeEntity } from '../common/worldMap';
 import { PonyTownGame } from './game';
-import { battleSaddleWeapons, holdWeapons } from '../common/gunsDefinitions';
+import { battleSaddleWeapons, holdWeapons } from '../common/weapons/weaponCommon';
 import { vibrate } from './vibrate';
 import { savePlayerPosition } from './sec';
 import { toWorldX, toWorldY } from '../common/positionUtils';
@@ -36,7 +36,7 @@ export class WeaponHandler {
 
 	shoot(pony: Pony, shootDes: ShootDes) {
 		const isMouth = shootDes.shootType === ShootType.Mouth;
-		const weapon = isMouth ? holdWeapons[shootDes.type] : battleSaddleWeapons[shootDes.type] ;
+		const weapon = isMouth ? holdWeapons.get(shootDes.type)! : battleSaddleWeapons.get(shootDes.type)!;
 
 		if (!weapon) {
 			DEVELOPMENT && console.warn(`Missing gun definition for entity type ${shootDes.type}` +
@@ -222,7 +222,7 @@ export class WeaponHandler {
 		if (!actualHold)
 			return false;
 
-		const def = holdWeapons[actualHold.type || 0];
+		const def = holdWeapons.get(actualHold.type || 0);
 		if (!def)
 			return false;
 
@@ -237,7 +237,7 @@ export class WeaponHandler {
 		if (!actualHold)
 			return false;
 
-		const def = battleSaddleWeapons[actualHold];
+		const def = battleSaddleWeapons.get(actualHold);
 		if (!def)
 			return false;
 
@@ -257,10 +257,10 @@ export class WeaponHandler {
 	}
 
 	get battleSaddleGun() {
-		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons[this.game.player.gun];
+		return !this.game.player || !this.game.player.gun ? undefined : battleSaddleWeapons.get(this.game.player.gun);
 	}
 	get mouthGun() {
-		return !this.game.player || !this.game.player.hold ? undefined : holdWeapons[this.game.player.hold];
+		return !this.game.player || !this.game.player.hold ? undefined : holdWeapons.get(this.game.player.hold);
 	}
 	get selectedShootType(): ShootType {
 		if (this._selectedShootType === ShootType.Mouth && this.mouthGun) {

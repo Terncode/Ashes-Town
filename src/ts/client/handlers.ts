@@ -45,7 +45,7 @@ import * as sprites from '../generated/sprites';
 import { WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
-import { bulletEntities } from '../common/gunsDefinitions';
+import { bulletEntities } from '../common/weapons/weaponCommon';
 
 
 function log(message: string) {

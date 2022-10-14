@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH } from '../../../common/constants';
-import { battleSaddleWeapons, gunDefIterator, holdWeapons } from '../../../common/gunsDefinitions';
+import { weaponDefIterator } from '../../../common/weapons/weaponCommon';
 import { FiringMode, ShootType, WeaponDescription } from '../../../common/interfaces';
 import { attachDebugMethod, hasFlag } from '../../../common/utils';
 
@@ -14,16 +14,14 @@ let maxForce = 0;
 let maxMagAmmo = 0;
 let maxReloadTime = 0;
 
-gunDefIterator((type, isBattleSaddle) => {
-	const descriptor = isBattleSaddle ? battleSaddleWeapons : holdWeapons;
-	const a = descriptor[type];
+weaponDefIterator((weaponDescription: WeaponDescription) => {
 
-	maxAccuracy = Math.max(maxAccuracy,	a.specifications.accuracy);
-	maxDamage = Math.max(maxDamage,	a.specifications.damage);
-	maxFireRate = Math.max(maxFireRate,	a.specifications.fireRate);
-	maxForce = Math.max(maxForce,	a.specifications.force);
-	maxMagAmmo = Math.max(maxMagAmmo,	a.specifications.magAmmo);
-	maxReloadTime = Math.max(maxReloadTime,	a.specifications.reloadTime);
+	maxAccuracy = Math.max(maxAccuracy,	weaponDescription.specifications.accuracy);
+	maxDamage = Math.max(maxDamage,	weaponDescription.specifications.damage);
+	maxFireRate = Math.max(maxFireRate,	weaponDescription.specifications.fireRate);
+	maxForce = Math.max(maxForce,	weaponDescription.specifications.force);
+	maxMagAmmo = Math.max(maxMagAmmo,	weaponDescription.specifications.magAmmo);
+	maxReloadTime = Math.max(maxReloadTime,	weaponDescription.specifications.reloadTime);
 });
 
 interface SpecShow {
