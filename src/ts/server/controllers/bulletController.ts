@@ -11,18 +11,19 @@ import { getExpectedRegion, transferToRegion } from '../regionUtils';
 import { BulletServerEntity, Controller, IClient, ServerEntity, ServerMap, ServerParty, ServerRegion } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
-
 export interface LaserWeapon {
 	client: IClient;
 	weaponDef: WeaponDescription;
 }
 
 export class BulletController implements Controller {
-	private readonly killDistance = 0.75;
+	private readonly minKillDistance = 0.8;
+	private readonly additionalKillDistance = 2;
 	private readonly laserKillDistance = 0.75;
+	//private readonly regionPadding = REGION_SIZE * 0.1;
 	// How many clients are allowed in region before optimization kicks in
 	// setting this to lower value also reduces victim checking
-	private readonly regionLimitOptimization = 3;
+	private readonly regionLimitOptimization = 10;
 	private bullets: BulletServerEntity[] = [];
 	private lasers: LaserWeapon[] = [];
 
@@ -60,7 +61,6 @@ export class BulletController implements Controller {
 	}
 
 	addMovingBullet(bullet: ServerEntity, initialPos: Point, def: WeaponDescription, map: ServerMap, owner: ServerEntity, party?: ServerParty) {
-		this.world.addEntity(bullet, map);
 		if (DEVELOPMENT && !bulletEntities.has(bullet.type)) {
 			throw new Error(`Entity "${getEntityNameFromType(bullet.type)}" is not bullet type`);
 		}
@@ -72,9 +72,11 @@ export class BulletController implements Controller {
 		bulletServerEntity.map = map;
 		bulletServerEntity.owner = owner;
 		bulletServerEntity.initialPos = initialPos;
-
-		this.updateBulletRegionChecker(bulletServerEntity);
-		pushUniq(this.bullets, bullet);
+		bulletServerEntity.lifeTime = def.bullet.lifeTime;
+		if (!this.updateBullet(0, bulletServerEntity)) {
+			this.world.addEntity(bullet, map);
+			pushUniq(this.bullets, bulletServerEntity);
+		}
 	}
 	addLasterBullet(client: IClient, weaponDef: WeaponDescription) {
 		const exist = this.lasers.find(l => l.client === client);
@@ -134,102 +136,79 @@ export class BulletController implements Controller {
 			return true;
 		}
 
+		bullet.lifeTime -= delta;
+		if (bullet.lifeTime < 0) {
+			return true;
+		}
 		const targetRegion = getExpectedRegion(bullet, map);
 		const regionChanged = currentRegion !== targetRegion;
 
 		if (regionChanged) {
 			transferToRegion(bullet, targetRegion, map);
-			this.updateBulletRegionChecker(bullet);
+
 		} else {
 			//updateEntity(entity, regionChanged);
 			//updateRegion(entity, map);
 		}
-		const len = bullet.regions.length;
+
+		const right = bullet.vx > 0;
+		const index = right ? map.regions.length + targetRegion.arrayIndex : targetRegion.arrayIndex;
+		const checkers = map.regionOptChecks[index];
+		const len = checkers.length;
 		if (!(Math.random() < bullet.weaponDef.specifications.accuracy / 100)) {
 			return false;
 		}
+		const killDist = (this.minKillDistance + (bullet.weaponDef.bullet.speed / 20 ) * this.additionalKillDistance);
 		for (let i = 0; i < len; i++) {
-			if (bullet.regions[i]) {
-				const lenPonies = bullet.regions[i]!.clientPonies.length;
 
-				// if are too many clients in region the for loop is going to shrink itself
-				// for skipping some of clients checking
-				const optimizationSkipping = Math.ceil(lenPonies / this.regionLimitOptimization) || 1;
-				for (let j = random(0, optimizationSkipping - 1); j < lenPonies; j += optimizationSkipping) {
-					if (bullet.regions[i]!.clientPonies[j].pony === bullet.owner)
+			const lenPonies = checkers[i]!.clientPonies.length;
+			// if are too many clients in region the for loop is going to shrink itself
+			// for skipping some of clients checking
+			const optimizationSkipping = Math.ceil(lenPonies / this.regionLimitOptimization) || 1;
+			let offset = random(0, lenPonies);
+			for (let j = 0; j < lenPonies; j += optimizationSkipping) {
+				const jj = offset % lenPonies;
+				if (checkers[i]!.clientPonies[jj].pony === bullet.owner)
+					continue;
+
+				if (bullet.party) {
+					if (!checkers[i]!.clientPonies[jj].party) {
 						continue;
-					if (bullet.party) {
-						if (!bullet.regions[i]!.clientPonies[j].party) {
-							continue;
-						}
-						if (bullet.regions[i]!.clientPonies[j].party!.id !== bullet.party.id) {
-							continue;
-						}
 					}
-					const dis = distance(bullet.regions[i]!.clientPonies[j].pony, bullet);
-					if (dis < this.killDistance) {
-						const bulletDistance = distance(bullet.initialPos, bullet);
-						const distanceDamage = 1 - (bulletDistance / 20);
-						const bulletDamage = Math.floor(bullet.weaponDef.specifications.damage * distanceDamage);
-						if (bulletDamage) {
-							const randomDamage = random(bulletDamage * 0.75, bulletDamage || 1);
-							const health = bullet.regions[i]!.clientPonies[j].health.get();
-							bullet.regions[i]!.clientPonies[j].health.set(Math.round(health - randomDamage));
-						}
-						return true;
+					if (checkers[i]!.clientPonies[jj].party!.id !== bullet.party.id) {
+						continue;
 					}
 				}
+				const dis = distance(checkers[i]!.clientPonies[jj].pony, bullet);
+				if (dis < killDist) {
+					const bulletDistance = distance(bullet.initialPos, bullet);
+					const distanceDamage = 1 - (bulletDistance / 20);
+					const bulletDamage = Math.floor(bullet.weaponDef.specifications.damage * distanceDamage);
+					if (bulletDamage) {
+						const randomDamage = random(bulletDamage * 0.75, bulletDamage || 1);
+						const health = checkers[i]!.clientPonies[jj].health.get();
+						checkers[i]!.clientPonies[jj].health.set(Math.round(health - randomDamage));
+					}
+					return true;
+				}
 			}
+
+			// // skipping region checking if the bullet is in the middle of the region
+			// if (i === 0) {
+			// 	const minX = (checkers[i].x * REGION_SIZE) + this.regionPadding;
+			// 	const minY = (checkers[i].y * REGION_SIZE) + this.regionPadding;
+			// 	const maxX = (checkers[i].x * REGION_SIZE + REGION_SIZE) - this.regionPadding;
+			// 	const maxY = (checkers[i].y * REGION_SIZE + REGION_SIZE) - this.regionPadding;
+			// 	if (bullet.x > minX && bullet.y > minY && bullet.x < maxX && bullet.y < maxY) {
+			// 		break;
+			// 	}
+			// }
 		}
 		return false;
-	}
-	private updateBulletRegionChecker(bullet: BulletServerEntity) {
-		bullet.regions = this.getCrossRegions(bullet.x, bullet.y, bullet.map, bullet.vx > 0);
 	}
 	private getRegionIndex(x: number, y: number, map: ServerMap) {
 		const rx = clamp(Math.floor(x / REGION_SIZE), 0, map.regionsX - 1) | 0;
 		const ry = clamp(Math.floor(y / REGION_SIZE), 0, map.regionsY - 1) | 0;
 		return (rx + ((ry * map.regionsX) | 0)) | 0;
-	}
-	private getCrossRegions(x: number, y: number, map: ServerMap, right: boolean): (ServerRegion | undefined)[] {
-		/*
-			It might be impossible to detect distance of some of the victims being of the edge of a region
-			in this case we are giving attritional 5 regions around the the region itself to increase search region
-
-			:Map example
-			_ _ _ _ _
-			_ L O R _
-			_ L X R _
-			_ L O R _
-			_ _ _ _ _
-
-			_ Region that we don't care about it
-			X Target region
-			O Region that should always be checked
-			L Region left
-			R Region right
-		*/
-		const centerRegionIndex = this.getRegionIndex(x, y, map);
-		const regionCenter = map.regions[centerRegionIndex];
-		const regionTop = map.regions[centerRegionIndex - map.regionsX];
-		const regionBottom = map.regions[centerRegionIndex + map.regionsX];
-		let sideRegion1: ServerRegion | undefined = undefined;
-		let sideRegion2: ServerRegion | undefined = undefined;
-		let sideRegion3: ServerRegion | undefined = undefined;
-
-		if (right) {
-			if (regionCenter.x < map.regionsX - 1) {
-				sideRegion1 = map.regions[centerRegionIndex + 1 - map.regionsX];
-				sideRegion2 = map.regions[centerRegionIndex + 1];
-				sideRegion3 = map.regions[centerRegionIndex + 1 + map.regionsX];
-			}
-		} else {
-			if (regionCenter.x > 0) {
-				sideRegion1 = map.regions[centerRegionIndex - 1 - map.regionsX];
-				sideRegion2 = map.regions[centerRegionIndex - 1];
-				sideRegion3 = map.regions[centerRegionIndex - 1 + map.regionsX];
-			}
-		}
-		return [regionTop, regionCenter, regionBottom, sideRegion1, sideRegion2, sideRegion3];
 	}
 }

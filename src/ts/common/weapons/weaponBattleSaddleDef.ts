@@ -10,7 +10,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleAssaultRifle)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 1.2)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.75, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -27,7 +27,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleZdrada)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 1.2)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1.2, point(0.03, 1.25))
 		.setBarrel(0.78125, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -43,7 +43,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleVdokh)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 15, 3)
+		.setBullet([entities.wpn_bullet_bullet5], 15, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.75, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -59,7 +59,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleScavvy)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 0.2)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.75, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -75,7 +75,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleKrylorez)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 1.5)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.6875, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -91,7 +91,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleMcclean)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 1.2)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.75, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))
@@ -107,7 +107,7 @@ export function registerBattleSaddleWeapons() {
 
 	new WeaponBuilder(battleSaddles.battleSaddleCheeselegs)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_bullet_bullet5], 10, 1)
+		.setBullet([entities.wpn_bullet_bullet5], 10, 4)
 		.setCasing([entities.wpn_effect_caseAnim], 1, point(0.03, 1.25))
 		.setBarrel(0.75, 0.4)
 		.setMuzzleFlash([entities.wpn_effect_animshot3], point(15, 80))

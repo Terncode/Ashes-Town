@@ -103,6 +103,7 @@ export interface QueuedSay {
 }
 
 export interface ServerRegion extends Region {
+	arrayIndex: number;
 	tiles: Uint8Array;
 	entities: ServerEntity[];
 	movables: ServerEntity[];
@@ -138,6 +139,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	id: string;
 	usage: MapUsage;
 	flags: MapFlags;
+	regionOptChecks: ServerRegion[][];
 	firearmUsage: MapFirearmFirearmUsage;
 	readonly type: MapType;
 	readonly width: number;
@@ -367,7 +369,7 @@ export interface BulletServerEntity extends ServerEntity {
 	map: ServerMap;
 	owner: ServerEntity;
 	initialPos: Point;
-	regions: (ServerRegion | undefined)[];
+	lifeTime: number;
 	party?: ServerParty;
 }
 
