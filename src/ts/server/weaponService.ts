@@ -5,13 +5,15 @@ import { holdWeapons, battleSaddleWeapons } from '../common/weapons/weaponCommon
 import { Action, AUTOMATIC_MODES, FiringMode, MapFirearmUsage, WeaponDescription } from '../common/interfaces';
 import { getItemFromHoldable } from '../common/inventory';
 import { DefinedLocalization } from '../common/localization';
-import { attachDebugMethod, hasFlag, point } from '../common/utils';
+import { attachDebugMethod, delay, distanceXY, hasFlag, point } from '../common/utils';
 import { saySystem } from './chat';
 import { LaserWeapon } from './controllers';
 import { addItemToInventoryClient, dropInventoryItem } from './inventoryServerUtils';
-import { unholdGun, unholdItem } from './playerUtils';
+import { turnHead, unholdGun, unholdItem } from './playerUtils';
 import { IClient, ServerEntity, ServerMap } from './serverInterfaces';
 import { World } from './world';
+import { SECOND } from '../common/constants';
+
 
 const forbiddenMapUsage  = DefinedLocalization.define({
 	default: 'You cannot use firearms on this map'
@@ -48,11 +50,10 @@ export class WeaponService {
 		attachDebugMethod('WeaponService', this);
 	}
 
-	ponyShoot(client: IClient, mouth: boolean, keyDown: boolean, firingMode?: FiringMode) {
+	ponyShoot(client: IClient, mouth: boolean, keyDown: boolean, firingMode: FiringMode) {
 		if (client.isSwitchingMap || client.offline || client.firearmState.state.reloading) {
 			return false;
 		}
-
 
 		const shootingRoller = this.shooting.get(client);
 		if (shootingRoller) {
@@ -134,7 +135,7 @@ export class WeaponService {
 		// Check if weapon has firing mode. firing mode is undefined on recursion and cannot be sent by client
 		if (firingMode !== undefined && !hasFlag(weaponDef.firingModes, firingMode)) {
 			client.firearmState.sync();
-			throw new Error(`Gun does not have firing mode type ${firingMode}`);
+			throw new Error(`wea[pm] does not have firing mode type ${firingMode}`);
 		}
 
 		const last = client.firearmState.state.lastShot;
@@ -144,9 +145,14 @@ export class WeaponService {
 			return false;
 		}
 
+		if (firingMode === FiringMode.Melee) {
+			this.swingMelee(weaponDef, hold, client, mouth, firingMode);
+			return true;
+		}
+
 		//TODO: Make torch reducing the value
 		if (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) {
-			this.wearOff(weaponDef, mouth, client);
+			this.wearOff(weaponDef, mouth, client, firingMode);
 		}
 		// handles gun bullet roller
 		if (firingMode && hasFlag(this.rollerModes, firingMode)) {
@@ -156,7 +162,7 @@ export class WeaponService {
 				client.firearmState.sync();
 				const shooterRoller = {fireRate: weaponDef.specifications.fireRate } as Partial<ShootingRoller>;
 				timeOutValue = this.createTimeoutFn(shooterRoller as ShootingRoller, client, weaponDef.specifications.fireRate, true, () => {
-					const result = this.wearOff(weaponDef, mouth, client);
+					const result = this.wearOff(weaponDef, mouth, client, firingMode);
 					if (result === TickProgress.None) {
 						this.fire(mouth, firingMode, isLaser, map, client, weaponDef);
 						client.actionParam(-1, updateType, data);
@@ -192,7 +198,7 @@ export class WeaponService {
 		return true;
 
 	}
-	private wearOff(weaponDef: WeaponDescription, mouth: boolean, client: IClient): TickProgress {
+	private wearOff(weaponDef: WeaponDescription, mouth: boolean, client: IClient, firingMode: FiringMode): TickProgress {
 		const pony = client.pony;
 		if (!pony.options)
 			return TickProgress.EmptyMag;
@@ -209,7 +215,7 @@ export class WeaponService {
 			return TickProgress.EmptyMag;
 		}
 
-		if (holdData.magazine) {
+		if (holdData.magazine && firingMode !== FiringMode.Melee) {
 			holdData.magazine--;
 
 			if (holdData.magazine < 0) {
@@ -333,6 +339,8 @@ export class WeaponService {
 			client.reporter.warn('Missing data');
 			return false;
 		}
+		if (weaponDef?.firingModes === FiringMode.Melee)
+			return false;
 		const data = { ...rawData };
 		const mag = weaponDef.magazine;
 		if (!mag.maxDurability) {
@@ -486,5 +494,54 @@ export class WeaponService {
 		const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
 		const bullet = bulletEntityMethod(weapon.barrel.x, weapon.barrel.y);
 		return bullet;
+	}
+	private async animateSwingHead(client: IClient) {
+		const pony = client.pony;
+		if (hasHeadTurned(pony)) {
+			turnHead(client);
+		} else {
+			turnHead(client);
+			await delay(SECOND  * 0.1);
+			if (client.offline)
+				return;
+
+			turnHead(client);
+		}
+		await delay(SECOND  * 0.1);
+	}
+	private swingMelee(weaponDef: WeaponDescription, hold: number, client: IClient, mouth: boolean, firingMode: FiringMode) {
+		const minSwingDistance = 0.5;
+		const pony = client.pony;
+		const right = isFacingRight(pony);
+		this.animateSwingHead(client);
+		if (client.offline)
+			return false;
+
+		const map = client.map;
+		const offset = 1;
+		const xOff = right ? -offset : offset;
+		const x = pony.x - xOff;
+		const y = pony.y;
+		const targetRegion = client.pony.region!;
+		const index = right ? map.regions.length + targetRegion.arrayIndex : targetRegion.arrayIndex;
+		const checkers = client.map.regionOptChecks[index];
+
+		for (let i = 0; i < checkers.length; i++) {
+			const clientLen = checkers[i].clientPonies.length;
+				for (let j = 0; j < clientLen; j++) {
+					let offset = random(0, clientLen);
+					const dist = distanceXY(checkers[i].clientPonies[j].pony.x , checkers[i].clientPonies[j].pony.y, x, y);
+					if (dist < minSwingDistance) {
+					const jj = (offset + j) % clientLen;
+					const damage = this.world.bulletController.getRandomDamage(weaponDef.specifications.damage);
+					this.world.bulletController.damageClient(checkers[i].clientPonies[jj], damage);
+					const wear = this.wearOff(weaponDef, mouth, client, firingMode);
+					this.updateObservableClients(client.pony, hold, mouth, wear === TickProgress.Break);
+					return true;
+				}
+			}
+		}
+		this.updateObservableClients(client.pony, hold, mouth, false);
+		return false;
 	}
 }

@@ -26,7 +26,7 @@
             [ngClass]="getButtonFiringState()"
             )
 
-    div.d-flex.flex-column
+    div.d-flex.flex-column(*ngIf="renderReload")
         button.mode-button(
                 (click)="reload()"
                 [disabled]="!canReload"

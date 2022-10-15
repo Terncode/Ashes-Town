@@ -198,9 +198,10 @@ export function registerHeldWeapons() {
 
 	new WeaponBuilder(entities.fireaxe)
 		.setMagazine(invMagazine)
-		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0.3)
+		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
 		.setBarrel(0.71875, 0)
-		.setFireModeFlag(FiringMode.SingleShot)
+		.setFireModeFlag(FiringMode.Melee)
 		.specification.setForce(0)
 		.specification.setDamage(20)
 		.specification.setFireRate(2000)

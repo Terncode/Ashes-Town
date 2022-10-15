@@ -183,9 +183,8 @@ export class BulletController implements Controller {
 					const distanceDamage = 1 - (bulletDistance / 20);
 					const bulletDamage = Math.floor(bullet.weaponDef.specifications.damage * distanceDamage);
 					if (bulletDamage) {
-						const randomDamage = random(bulletDamage * 0.75, bulletDamage || 1);
-						const health = checkers[i]!.clientPonies[jj].health.get();
-						checkers[i]!.clientPonies[jj].health.set(Math.round(health - randomDamage));
+						const randomDamage = this.getRandomDamage(bulletDamage);
+						this.damageClient(checkers[i]!.clientPonies[jj], randomDamage);
 					}
 					return true;
 				}
@@ -203,6 +202,15 @@ export class BulletController implements Controller {
 			// }
 		}
 		return false;
+	}
+	getRandomDamage(maxDamage: number) {
+		return random(maxDamage * 0.75, maxDamage || 1);
+	}
+	damageClient(client: IClient, damage: number) {
+		if (damage) {
+			const health = client.health.get();
+			client.health.set(Math.round(health - damage));
+		}
 	}
 	private getRegionIndex(x: number, y: number, map: ServerMap) {
 		const rx = clamp(Math.floor(x / REGION_SIZE), 0, map.regionsX - 1) | 0;

@@ -2597,6 +2597,7 @@ export const enum FiringMode {
 	DoubleShot = 8,
 	Laser = 16,
 	Torch = 32,
+	Melee = 64,
 }
 
 export const AUTOMATIC_MODES: FiringMode = FiringMode.Automatic | FiringMode.Burst | FiringMode.DoubleShot | FiringMode.Torch;
@@ -2613,6 +2614,7 @@ export interface WeaponCasing extends WeaponBulletBase {
 	trajectoryCircle?: Point;
 }
 export interface WeaponDescription {
+	type: number;
 	magazine: CreateInventoryItem<undefined>;
 	firingModes: FiringMode;
 	specifications: WeaponSpeciation;

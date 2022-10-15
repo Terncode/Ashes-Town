@@ -50,6 +50,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 		{name: 'DoubleShot', value: FiringMode.DoubleShot},
 		{name: 'Laser', value: FiringMode.Laser},
 		{name: 'Torch', value: FiringMode.Torch},
+		{name: 'Melee', value: FiringMode.Melee},
 	];
 	constructor(private game: PonyTownGame) {
 		attachDebugMethod('playerHud', this);
@@ -143,10 +144,10 @@ export class PlayerHud implements OnInit, OnDestroy {
 		return !!(this.heldGun || this.battleSaddleGun);
 	}
 	get heldGun() {
-		return this.weaponHandler.mouthGun;
+		return this.weaponHandler.mouthWeapon;
 	}
 	get battleSaddleGun() {
-		return this.weaponHandler.battleSaddleGun;
+		return this.weaponHandler.battleSaddleWeapon;
 	}
 	shoot(value: boolean) {
 		if (this.weaponHandler.selectedShootType === ShootType.Mouth && this.weaponHandler.mouthFiringMode === FiringMode.Safe)
@@ -162,24 +163,26 @@ export class PlayerHud implements OnInit, OnDestroy {
 			return false;
 
 		const weapon = shootType === ShootType.Mouth ? this.heldGun : this.battleSaddleGun;
-
-		return weapon ? hasFlag(weapon.firingModes, firingMode) : false;
+		if (weapon) {
+			if (weapon.firingModes === FiringMode.Melee) {
+				if (firingMode === FiringMode.Melee) {
+					return true;
+				} else {
+					return false;
+				}
+			}
+			return hasFlag(weapon.firingModes, firingMode);
+		}
+		return false;
 	}
-
-
 	get weaponHandler() {
 		return this.game.weaponHandler;
 	}
+	get renderReload() {
+		return this.weaponHandler.firingMode !== FiringMode.Melee;
+	}
 	modeButtonClass(firingMode: FiringMode) {
-		const shootType = this.game.weaponHandler.selectedShootType;
-		if (shootType === ShootType.None) {
-			return 'mode-button';
-		} else if (shootType === ShootType.Mouth && this.weaponHandler.mouthFiringMode === firingMode) {
-			return 'mode-button mode-button-selected';
-		} else if (shootType === ShootType.BattleSaddle && this.weaponHandler.battleSaddleFiringMode === firingMode) {
-			return 'mode-button mode-button-selected';
-		}
-		return 'mode-button';
+		return this.weaponHandler.firingMode === firingMode ? 'mode-button mode-button-selected' : 'mode-button';
 	}
 	selectFiringMode(firingMode: FiringMode) {
 		if (!this.weaponHandler.reloading) {
