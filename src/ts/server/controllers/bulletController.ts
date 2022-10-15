@@ -11,14 +11,15 @@ import { getExpectedRegion, transferToRegion } from '../regionUtils';
 import { BulletServerEntity, Controller, IClient, ServerEntity, ServerMap, ServerParty, ServerRegion } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
+
 export interface LaserWeapon {
 	client: IClient;
 	weaponDef: WeaponDescription;
 }
 
 export class BulletController implements Controller {
-	private readonly minKillDistance = 0.8;
-	private readonly additionalKillDistance = 2;
+	private readonly minKillDistance = 0.7;
+	private readonly additionalKillDistance = 0.25;
 	private readonly laserKillDistance = 0.75;
 	//private readonly regionPadding = REGION_SIZE * 0.1;
 	// How many clients are allowed in region before optimization kicks in
@@ -127,7 +128,6 @@ export class BulletController implements Controller {
 		}
 		return false;
 	}
-
 	private updateBullet(delta: number, bullet: BulletServerEntity) {
 		const map = bullet.map;
 		const currentRegion = getExpectedRegion(bullet, map);
@@ -150,7 +150,6 @@ export class BulletController implements Controller {
 			//updateEntity(entity, regionChanged);
 			//updateRegion(entity, map);
 		}
-
 		const right = bullet.vx > 0;
 		const index = right ? map.regions.length + targetRegion.arrayIndex : targetRegion.arrayIndex;
 		const checkers = map.regionOptChecks[index];
@@ -160,14 +159,13 @@ export class BulletController implements Controller {
 		}
 		const killDist = (this.minKillDistance + (bullet.weaponDef.bullet.speed / 20 ) * this.additionalKillDistance);
 		for (let i = 0; i < len; i++) {
-
 			const lenPonies = checkers[i]!.clientPonies.length;
 			// if are too many clients in region the for loop is going to shrink itself
 			// for skipping some of clients checking
 			const optimizationSkipping = Math.ceil(lenPonies / this.regionLimitOptimization) || 1;
 			let offset = random(0, lenPonies);
 			for (let j = 0; j < lenPonies; j += optimizationSkipping) {
-				const jj = offset % lenPonies;
+				const jj = (offset + j) % lenPonies;
 				if (checkers[i]!.clientPonies[jj].pony === bullet.owner)
 					continue;
 
