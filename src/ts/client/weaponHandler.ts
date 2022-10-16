@@ -49,7 +49,6 @@ export class WeaponHandler {
 			return;
 		}
 
-		console.log(shootDes);
 		const map = this.game.map;
 
 		if (!pony.vx) {
