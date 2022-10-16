@@ -361,6 +361,11 @@ export function randomPoint({ x, y, w, h }: Rect): Point {
 	};
 }
 
+export function distanceX(dx: number, dy: number): number {
+	return Math.max(dx, dy) - Math.min(dx, dy);
+}
+
+
 export function lengthOfXY(dx: number, dy: number): number {
 	return Math.sqrt(dx * dx + dy * dy);
 }

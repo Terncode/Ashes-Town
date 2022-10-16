@@ -12,7 +12,7 @@ import * as entities from '../../common/entities';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
 export function createHouseInterior1(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior1', MapType.House, 2, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('mischouseinterior1', world, MapType.House, 2, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(12, 11.25, 2, 1);
 	map.tilesLocked = true;

@@ -68,7 +68,6 @@ export const battleSaddleCheeselegs = createBattleSaddleGun(n('cheeselegs'), ent
 export const battleSaddleMcclean = createBattleSaddleGun(n('mcclean'), entities.wpn_batsad_Mcclean, inv.invMcclean);
 
 
-
 // export const battleSaddleMiniGun = createBattleSaddleGun(n('minigun'), entities.wpn_batsad_MiniGun);
 // export const battleSaddleMiniGunSpinning = createBattleSaddleGun(n('minigunSpinning'), entities.wpn_batsad_MiniGunSpinning);
 

@@ -232,8 +232,10 @@ export async function swapCharacter(client: IClient, { server, offlineClients }:
 	if (!client.firearmState.state.reloading || !client.firearmState.state.rapidShooting)
 		return;
 
-	if (client.death)
+	if (client.dead) {
+		saySystem(client, 'You have to respawn before switching character!');
 		return;
+	}
 
 	const now = Date.now();
 

@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, EntityFlags, Point, MapFirearmUsage } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, EntityFlags, Point, MapFirearmUsage } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -18,7 +18,7 @@ import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	animatedskeletonAnimation, caveeyesAnimation, ParticleRadiationAnimation,
 	TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, getHoldItemType } from '../playerUtils';
+import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, getHoldItemType, lDeathLandMine, lDeathAnnounceLandMine } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
@@ -1417,7 +1417,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 
 export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
-	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
+	const map = createServerMap('', world, MapType.None, mapSize, mapSize, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.tileChangeRange = 20;
@@ -5089,7 +5089,7 @@ export function createMainMap(world: World): ServerMap {
 				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
 			}
 			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
+				killPlayer(client, lDeathLandMine, lDeathAnnounceLandMine);
 			};
 		};
 		landmine.serverUpdate = delta => {

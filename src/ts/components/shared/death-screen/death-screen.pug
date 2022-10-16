@@ -1,0 +1,7 @@
+.death-screen(*ngIf="render")
+	.content
+		h1 YOU DIED!
+		div {{ deathMessage }}
+		div 
+			button.btn.btn-secondary.m-2((click)="respawn()" [disabled]="!canRespawn") Respawn{{respawnTime}}
+			button.btn.btn-secondary.m-2((click)="quit()") Quit{{quitTimer}}

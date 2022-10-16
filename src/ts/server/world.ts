@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebu
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, MAX_HEALTH, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, MAX_HEALTH, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, AFK_DEAD_TIMEOUT
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
@@ -495,37 +495,32 @@ export class World {
 
 		timingStart('timeoutEntityExpression + inTheAirDelay + effect update + health update');
 		for (const client of this.clients) {
-			// timeout expressions
-			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
-				setEntityExpression(client.pony, undefined); // NOTE: creates updates
-				applyDrunkExpression(client);
-			}
+			if (!client.dead) {
+				// timeout expressions
+				if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
+					setEntityExpression(client.pony, undefined); // NOTE: creates updates
+					applyDrunkExpression(client);
+				}
 
-			// count down in-the-air delay
-			if (client.pony.inTheAirDelay !== undefined && client.pony.inTheAirDelay > 0) {
-				client.pony.inTheAirDelay -= deltaSeconds;
-			}
+				// count down in-the-air delay
+				if (client.pony.inTheAirDelay !== undefined && client.pony.inTheAirDelay > 0) {
+					client.pony.inTheAirDelay -= deltaSeconds;
+				}
 
-			if (client.drunkTimeout !== undefined && client.drunkTimeout  <= 0) {
-				decreasesDrunk(client);
-			} else if (client.drunkTimeout !== undefined) {
-				client.drunkTimeout--;
-			}
-			if (client.mintAlsTimeout !== undefined && client.mintAlsTimeout <= 0) {
-				removeMintAltEffect(client);
-			} else if (client.mintAlsTimeout !== undefined) {
-				client.mintAlsTimeout--;
-			}
-			if (client.death !== undefined && client.death.time  <= 0) {
-				client.map = this.getMainMap();
-				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason, false, client.death.reason);
-			} else if (client.death !== undefined) {
-				client.death.time--;
-			}
-			const h = client.health.get();
-			if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
-				client.health.set(h + random(2, 6));
+				if (client.drunkTimeout !== undefined && client.drunkTimeout  <= 0) {
+					decreasesDrunk(client);
+				} else if (client.drunkTimeout !== undefined) {
+					client.drunkTimeout--;
+				}
+				if (client.mintAlsTimeout !== undefined && client.mintAlsTimeout <= 0) {
+					removeMintAltEffect(client);
+				} else if (client.mintAlsTimeout !== undefined) {
+					client.mintAlsTimeout--;
+				}
+				const h = client.health.get();
+				if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+					client.health.set(h + random(2, 6));
+				}
 			}
 		}
 		timingEnd();
@@ -615,7 +610,10 @@ export class World {
 
 		timingStart('kick afk clients');
 		for (const client of this.clients) {
-			if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
+			if (client.dead && now - client.dead > AFK_DEAD_TIMEOUT) {
+				this.resetToSpawn(client);
+				this.kick(client, 'afk on death screen');
+			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
 				this.kick(client, 'afk');
 			}
 		}

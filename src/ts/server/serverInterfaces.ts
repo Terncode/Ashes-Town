@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData, MapFirearmUsage as MapFirearmFirearmUsage, FirearmState
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, WeaponDescription, AdditionalHoldData, MapFirearmUsage as MapFirearmFirearmUsage, FirearmState
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -167,7 +167,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
-
+	world: World;
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
 
@@ -309,7 +309,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mintAlsTimeout?: number;
 	mintAlsDeathIncoming?: boolean;
 
-	death?: {leaveReason: LeaveReason, reason: string, time: number };
+	dead?: number;
 
 	mapUndo?: MapUndo;
 }

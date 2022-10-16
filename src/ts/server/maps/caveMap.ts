@@ -20,7 +20,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem } from '../chat';
-import { toys, hasToyUnlocked, unlockToy, killPlayer } from '../playerUtils';
+import { toys, hasToyUnlocked, unlockToy } from '../playerUtils';
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
@@ -124,7 +124,7 @@ export function updateCaveMapSeason(world: World, map: ServerMap, _season: Seaso
 }
 
 export function createCaveMap(world: World): ServerMap {
-	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
+	const map = createServerMap('cave', world, MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(34.0625, 25.75, 2, 0.5);
 	map.tilesLocked = true;
@@ -973,12 +973,14 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lightsourceToyTrader2(17.28125, 13.5));
 	add(entities.lightsourceToyTrader3(21.625, 13.375));
 
-	add(entities.trigger3x3(18.5, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
+	const outOfBounds = (_: any, client: IClient) => {
+		world.resetToSpawn(client);
+		const msg = 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.';
+		world.kick(client, msg, LeaveReason.Custom);
 	};
-	add(entities.trigger3x3(21.40625, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
-	};
+
+	add(entities.trigger3x3(18.5, 10.125)).trigger = outOfBounds;
+	add(entities.trigger3x3(21.40625, 10.125)).trigger = outOfBounds;
 
 	add(entities.powergenerator1(22.15625, 14.125));
 	add(entities.crate1A(20.34375, 13.25));

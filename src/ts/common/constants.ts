@@ -172,6 +172,9 @@ export const MAX_EDITOR_BRUSH_SIZE = 2;
 export const WATER_SURFACE_DEPTH = 2;
 export const MAX_MONEY_TRANSFER = 100;
 
+export const RESPAWN_TIME = SECOND * 5;
+export const AFK_DEAD_TIMEOUT = MINUTE;
+
 export const TIMEOUTS = [
 	{ value: MINUTE * 10, label: '10 minutes' },
 	{ value: MINUTE * 30, label: '30 minutes' },

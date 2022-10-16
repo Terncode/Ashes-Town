@@ -1182,12 +1182,8 @@ command(['giveadmin'], '/giveadmin <name> - hold item', 'admin', ({ }, client, m
 			inventoryStoreGunItem(client);
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {
-			if (message.includes('instant')) {
-				killPlayer(client, LeaveReason.None, true);
-			} else {
-				killPlayer(client, LeaveReason.None);
-			}
+		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
+			killPlayer(client, 'Killed by the system', '%name killed by the system');
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));

@@ -2,11 +2,11 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, AudioPoint
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, InventoryObject, TradeData, ShootType, ShootDes, AudioPoint, MessageType
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, removeEntity } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
@@ -388,6 +388,23 @@ export class ClientActions implements SocketClient {
 			this.game.audioEngine.playOnPos(playable, audioPoint, volume);
 		} else {
 			this.game.audioEngine.playStatic(playable, volume);
+		}
+	}
+	@Method({binary: [BinEntityId, Bin.Str]})
+	announceDeath(id: number, message?: string) {
+		const self = this.game.player && this.game.player.id === id;
+		if (self) {
+			this.game.triggerDeadScreen(message);
+		}
+		const entity = this.game.map.entitiesById.get(id);
+		if (entity) {
+			removeEntity(this.game.map, entity);
+			if (message && isPony(entity) && !self) {
+				this.game.onMessage.next({
+					id: 1, crc: 1, name: 'System', type: MessageType.System, isPersonal: false, isFromFriend: false,
+					message,
+				});
+			}
 		}
 	}
 }

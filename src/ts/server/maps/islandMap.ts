@@ -116,7 +116,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const map = (instanced && islandMapTemplate) ?
 		serverMapInstanceFromTemplate(islandMapTemplate) :
-		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
+		createServerMap('island', world, MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(38.1875, 35.875, 1.5, 0.5);

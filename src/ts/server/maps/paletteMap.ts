@@ -9,7 +9,7 @@ import { ServerEntity } from '../serverInterfaces';
 import { setEntityName } from '../entityUtils';
 
 export function createPaletteMap(world: World) {
-	const map = createServerMap('palette', MapType.None, 10, 10, TileType.Grass);
+	const map = createServerMap('palette', world, MapType.None, 10, 10, TileType.Grass);
 
 	map.spawnArea = rect(map.width / 2, map.height / 2, 0, 0);
 

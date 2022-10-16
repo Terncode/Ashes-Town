@@ -20,7 +20,7 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation, knife } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys, getHoldItemType } from '../playerUtils';
+import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys, getHoldItemType, lDeathLandMine, lDeathAnnounceLandMine } from '../playerUtils';
 import { distance, hasFlag, point, pushUniq, removeItem } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
@@ -216,7 +216,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			exploded = false;
 
 			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
+				killPlayer(client, lDeathLandMine, lDeathAnnounceLandMine);
 				if (exploded)
 					return;
 				exploded = true;
@@ -1259,7 +1259,7 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 
 export function createCopyMainMap(world: World): ServerMap {
 	const mapSize = 25;
-	const map = createServerMap('secondmap', MapType.None, mapSize, 20, TileType.Grass);
+	const map = createServerMap('secondmap', world, MapType.None, mapSize, 20, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass;
 	map.firearmUsage = MapFirearmUsage.Allowed;

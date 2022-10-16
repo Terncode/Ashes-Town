@@ -58,7 +58,7 @@ function updateMisc3MapSeason(world: World, map: ServerMap, season: Season, holi
 }
 
 export function createHouseInterior3(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior3', MapType.House, 2, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('mischouseinterior3', world, MapType.House, 2, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(4.25, 11, 1.5, 1);
 	map.tilesLocked = true;

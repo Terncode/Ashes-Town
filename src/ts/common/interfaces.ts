@@ -1104,7 +1104,6 @@ export interface PonyOptions {
 	hueRotating?: number;
 	blur?: number;
 	vignette?: number;
-	dead?: boolean;
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -1152,11 +1151,7 @@ export const enum ModAction {
 export const enum LeaveReason {
 	None,
 	Swearing,
-	LandMine,
-	AlcoholOverdose,
-	MintAlsOverdose,
 	Outbounds,
-	Health,
 
 	Custom,
 }
@@ -1755,6 +1750,7 @@ export interface IServerActions {
 	leave(): void;
 	editorAction(action: EditorAction): void;
 	tradeItem(obj: {tradeId: number, id: string, price: number, sell: boolean}): Promise<void>;
+	respawn(): void;
 }
 
 // Pony
@@ -2745,3 +2741,6 @@ export interface FirearmState {
 	rapidShooting: boolean;
 }
 
+export interface DeathScreen {
+	message: string;
+}

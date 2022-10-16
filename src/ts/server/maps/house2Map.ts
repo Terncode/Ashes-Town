@@ -17,7 +17,7 @@ const toolboxX = 2.125;
 const toolboxY = 15.41;
 
 export function createHouse2Map(world: World, _template = false): ServerMap {
-	const map = createServerMap('house2', MapType.House, 2, 2, TileType.Wood, MapUsage.Party);
+	const map = createServerMap('house2', world, MapType.House, 2, 2, TileType.Wood, MapUsage.Party);
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {

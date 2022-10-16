@@ -169,6 +169,9 @@ export class BulletController implements Controller {
 				if (checkers[i]!.clientPonies[jj].pony === bullet.owner)
 					continue;
 
+				if (checkers[i]!.clientPonies[jj].dead)
+					continue;
+
 				if (bullet.party) {
 					if (!checkers[i]!.clientPonies[jj].party) {
 						continue;

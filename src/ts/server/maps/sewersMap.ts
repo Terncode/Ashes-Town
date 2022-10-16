@@ -66,7 +66,7 @@ function updateSewersMapSeason(world: World, map: ServerMap, season: Season, hol
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
-	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
+	const map = createServerMap('sewers', world, MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
 
 	// initialize tiles
 	map.tilesLocked = true;

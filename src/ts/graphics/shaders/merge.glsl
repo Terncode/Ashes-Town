@@ -45,6 +45,15 @@ varying vec2 textureCoord;
 	uniform float vignette;
 #endif
 
+const float SAMPLES = 24.; 
+
+
+// 2x1 hash. Used to jitter the samples.
+float hash( vec2 p ){ return fract(sin(dot(p, vec2(41, 289)))*45758.5453); }
+
+
+
+
 void main() {
 	vec4 final;
 	#ifdef DRUNK

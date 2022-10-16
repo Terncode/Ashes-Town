@@ -44,7 +44,6 @@ function createUniformValues(max: {[key: string] : number}, multiply: number, mu
 
 export class ScreenEffects {
 	private effectIndex = 0;
-	private active = false;
 	private maxFrequency = {
 		vertical: 12,
 		horizontal: 30,
@@ -53,7 +52,7 @@ export class ScreenEffects {
 	private drunkUniforms = createUniformValues({ intensity: 0.015, frequency: this.maxFrequency.horizontal, speed: 1 }, 0.00001, { frequency: 0.1, speed: 0 });
 	private hueRotationUniforms = createUniformValues({ rotating: 1 }, 0);
 	private vignetteUniforms = createUniformValues({ vignette: 5 }, 0.001);
-	private vignetteFastUniforms = createUniformValues({ vignette: 5 }, 0.01);
+	private vignetteFastUniforms = createUniformValues({ vignette: 2 }, 0.01);
 
 	constructor(private game: PonyTownGame) {
 		attachDebugMethod('shaderEffect', this);
@@ -125,7 +124,6 @@ export class ScreenEffects {
 	private setFlag(effect: number | undefined, index: EffectShader) {
 		if (effect && !hasFlag(this.effectIndex, index)) {
 			this.effectIndex = setFlag(this.effectIndex, index, true);
-			this.active = true;
 		}
 	}
 	private getPercentage(max: number, value: number) {
@@ -167,7 +165,6 @@ export class ScreenEffects {
 			return;
 		}
 
-		this.active;
 
 		const gl = this.game.webgl!.gl;
 		const mergeShader = this.mergeShader;

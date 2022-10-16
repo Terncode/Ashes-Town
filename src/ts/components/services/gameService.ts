@@ -2,7 +2,7 @@ import { Injectable, NgZone, ErrorHandler } from '@angular/core';
 import { merge } from 'lodash';
 import { createClientSocket, SocketService, ClientOptions, ClientErrorHandler } from 'ag-sockets/dist/browser';
 import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces';
-import { RequestError, findById, includes, delay } from '../../common/utils';
+import { RequestError, findById, includes } from '../../common/utils';
 import { OFFLINE_ERROR, PROTECTION_ERROR, BROWSER_NOT_SUPPORTED_ERROR, VERSION_ERROR } from '../../common/errors';
 import { startGameLoop, GameLoop } from '../../client/gameLoop';
 import { ClientActions } from '../../client/clientActions';
@@ -59,20 +59,7 @@ export class GameService {
 		private errorReporter: ErrorReporter,
 		private storage: StorageService,
 	) {
-		this.pollStatus().then(async () => {
-			if (DEVELOPMENT) {
-				const queryParams = new URLSearchParams(location.search);
-				if (queryParams.has('autojoin')) {
-					while(true) {
-						if(this.server && this.model.pony.id) {
-							this.join(this.model.pony.id)
-							break;
-						}
-						await delay(1);
-					}
-				}
-			}	
-		})
+		this.pollStatus();
 	}
 	get selected() {
 		return this.game.selected;
@@ -196,15 +183,7 @@ export class GameService {
 		if (reason === LeaveReason.Swearing) {
 			this.leftMessage = 'Kicked for swearing or inappropriate language';
 			this.locked = true;
-		} else if (reason === LeaveReason.LandMine) {
-			this.leftMessage = 'You died from stepping on a landmine! Watch your step next time.';
-		} else if (reason === LeaveReason.AlcoholOverdose) {
-			this.leftMessage = 'You died from drinking way more than necessary!';
-		} else if (reason === LeaveReason.MintAlsOverdose) {
-			this.leftMessage = 'You died from a Mint-als overdose!';
-		} else if (reason === LeaveReason.Health) {
-			this.leftMessage = 'You ran out of health!';
-		} else if (reason === LeaveReason.Custom) {
+		} if (reason === LeaveReason.Custom) {
 			// do nothing
 		} else if (reason === LeaveReason.Outbounds) {
 			this.leftMessage = 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.';

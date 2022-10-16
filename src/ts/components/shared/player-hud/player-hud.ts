@@ -57,7 +57,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 
 	}
 	ngOnInit() {
-		this._currentHealth = (this.game.player && this.game.player.health) || 100;
+		this._currentHealth = this.currentHealth;
 		this.subscription = this.game.onHealthUpdate.subscribe(value => {
 			this.currentHealth = value;
 		});
@@ -102,9 +102,9 @@ export class PlayerHud implements OnInit, OnDestroy {
 		}
 
 	}
-
 	get currentHealth() {
-		return this.game.player && this.game.player.health || 100;
+		const h = this.game.player && this.game.player.health;
+		return h === undefined ? 100 : h || 0;
 	}
 	get percentageHealth() {
 		return this.currentHealth / this.maxHealth;

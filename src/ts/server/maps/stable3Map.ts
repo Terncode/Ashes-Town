@@ -13,7 +13,7 @@ import { createSignWithText } from '../controllerUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 8, 7, TileType.None, MapUsage.Public);
+	const map = createServerMap('stable3', world, MapType.Stable, 8, 7, TileType.None, MapUsage.Public);
 
 	//function addEntities(entities: ServerEntity[]) {
 		//return entities.map(add);

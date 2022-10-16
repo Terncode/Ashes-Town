@@ -62,7 +62,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: string, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
+	id: string, world: World, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -81,7 +81,7 @@ export function createServerMap(
 	const serverMap: ServerMap = {
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionOptChecks, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
-		dontUpdateTilesAndColliders: false, tilesLocked: false,
+		dontUpdateTilesAndColliders: false, tilesLocked: false, world,
 		editingLocked: false, clientCount: 0, editableWallLimits: 0, firearmUsage: 0,
 
 		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};

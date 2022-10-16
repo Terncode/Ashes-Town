@@ -115,7 +115,7 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 }
 
 export function createStableMap(world: World): ServerMap {
-	const map = createServerMap('stable', MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
+	const map = createServerMap('stable', world, MapType.Stable, 7, 7, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(24.25, 52.75, 2.15, 2);
 	map.tilesLocked = true;

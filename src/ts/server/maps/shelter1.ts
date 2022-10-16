@@ -17,7 +17,7 @@ import { createHoverVoid, createSignWithText } from '../controllerUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'shelter1.json'), 'utf8'));
 
 export function createShelter1(world: World): ServerMap {
-	const map = createServerMap('shelter1', MapType.Stable, 3, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('shelter1', world, MapType.Stable, 3, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(7.09375, 5, 1, 1);
 	map.tilesLocked = true;

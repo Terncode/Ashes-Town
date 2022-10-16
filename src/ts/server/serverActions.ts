@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, FiringMode
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
-import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR } from '../common/constants';
+import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -964,6 +964,9 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	@Method({ rateLimit: '1/s', binary: [] })
 	leave() {
+		if (this.client.dead) {
+			this.world.resetToSpawn(this.client);
+		}
 		this.client.leaveReason = 'leave';
 		this.client.left(LeaveReason.None);
 	}
@@ -1072,6 +1075,18 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
 		this.mapEditingStub();
+	}
+	@Method({serverRateLimit: '1/s', binary: [], promise: true})
+	respawn() {
+		if (this.client.dead && Date.now() - this.client.dead > RESPAWN_TIME) {
+			this.client.health.set(100);
+			this.world.resetToSpawn(this.client);
+
+			this.world.addEntity(this.client.pony, this.client.map);
+			this.client.dead = undefined;
+			return true;
+		}
+		return false;
 	}
 
 	private placeFireEntity(x: number, y: number, type: Entity['type']) {

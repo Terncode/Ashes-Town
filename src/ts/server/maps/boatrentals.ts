@@ -16,7 +16,7 @@ import * as entities from '../../common/entities';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.json'), 'utf8'));
 
 export function createBoatRentalsMap(world: World): ServerMap {
-	const map = createServerMap('boatrentals', MapType.Saloon, 2, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('boatrentals', world, MapType.Saloon, 2, 2, TileType.None, MapUsage.Public);
 
 	map.spawnArea = rect(5, 9.5, 2, 0.5);
 	map.tilesLocked = true;

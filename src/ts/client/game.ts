@@ -5,7 +5,8 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription, AdditionalHoldData
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris,
+	ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, TradeData, LeftToggleSubscription, AdditionalHoldData, DeathScreen
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -78,6 +79,7 @@ import { DrunkInput } from './input/drinkInput';
 import { getPonyHoldType } from './ponyUtils';
 import { WeaponHandler } from './weaponHandler';
 import { AudioEngine } from './Audio/audioEngine';
+import { vibrate } from './vibrate';
 
 interface Minimap {
 	width: number;
@@ -157,6 +159,7 @@ export function redrawActionButtons(force: boolean) {
 	}
 }
 
+
 @Injectable({ providedIn: 'root' })
 export class PonyTownGame implements Game {
 	readonly lang = lang;
@@ -215,6 +218,7 @@ export class PonyTownGame implements Game {
 	onFrame = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
 	onHealthUpdate = new Subject<number>();
+	onDeath = new Subject<DeathScreen | undefined>();
 	onTradeInterface = new Subject<TradeData | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
@@ -372,7 +376,6 @@ export class PonyTownGame implements Game {
 		if (DEVELOPMENT) {
 			attachDebugMethod('setScale', (x: number) => this.setScale(x));
 			attachDebugMethod('game', this);
-
 		}
 	}
 	get isConnected() {
@@ -1037,6 +1040,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	release() {
+		this.triggerDeadScreen();
 		this.settings.saving(() => false);
 		this.loaded = false;
 		this.fullyLoaded = false;
@@ -1354,6 +1358,7 @@ export class PonyTownGame implements Game {
 		centerCameraOn(this.camera, player);
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
+		this.triggerDeadScreen();
 	}
 	setupMap() {
 		this.bg = colorToFloatArray(getTileColor(this.map.defaultTile, this.season));
@@ -2104,5 +2109,29 @@ export class PonyTownGame implements Game {
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
+	}
+	triggerDeadScreen(reason?: string) {
+		if (this.player) {
+			if (reason) {
+				vibrate(this, SECOND);
+				this.onDeath.next({ message: reason });
+
+				this.player.dead = true;
+				this.frozen = true;
+				this.health = 0;
+				this.player.health = 0;
+				this.player.drunk = 0;
+				this.player.mintAls = 0;
+				this.player.vignette = 0;
+				this.onHealthUpdate.next(0);
+			} else {
+				this.player.dead = false;
+				this.onDeath.next(undefined);
+				this.frozen = false;
+				this.health = 100;
+				this.player.health = 100;
+			}
+			this.screenEffects.onOptionsUpdate(false);
+		}
 	}
 }

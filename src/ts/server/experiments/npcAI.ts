@@ -105,7 +105,7 @@ export function createExperimentalAINpc(x: number, y: number, name: string, info
 		updatePosition(npc, delta, serverMap);
 
 		if (!following) return;
-		if (following.offline || following.map !== serverMap) {
+		if (following.dead || following.offline || following.map !== serverMap) {
 			following = undefined;
 			respawn();
 			return;

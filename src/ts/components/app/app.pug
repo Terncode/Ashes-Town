@@ -14,6 +14,7 @@
 	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI")
 	all-bars#all-bars(*ngIf="showActionBar" [ngClass]="disabledUI ? 'hidden' : ''" [isHidden]="disabledUI" [blurred]="chatBox.isOpen")
 	chat-box#chat-box(#chatBox [disabled]="editingActions" [isHidden]="disabledUI")
+	death-screen
 	#game-announcer(#announcer style="display: none")
 		div(#announcerText aria-live="assertive")
 	#touch-origin

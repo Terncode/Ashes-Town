@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony, ShootType
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, EntityOrPonyOptions, AdditionalHoldData, Pony, ShootType
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
@@ -51,6 +51,48 @@ const notFeelingGood = DefinedLocalization.define({
 	default: 'I don\'t feel so good...',
 	ru: 'Что-то мне нехорошо...',
 });
+
+export const lDeathLandMine = DefinedLocalization.define({
+	default: 'You died from stepping on a landmine! Watch your step next time.',
+	//ru: '',
+});
+
+export const lDeathAlcoholOverdose = DefinedLocalization.define({
+	default: 'You died from drinking way more than necessary!',
+	//ru: '',
+});
+
+export const lDeathMintAlsOverdose = DefinedLocalization.define({
+	default: 'You died from a Mint-als overdose!',
+	//ru: '',
+});
+
+export const lDeathOutOfHealth = DefinedLocalization.define({
+	default: 'You ran out of health!',
+	//ru: '',
+});
+
+export const lDeathAnnounceLandMine = DefinedLocalization.define({
+	default: '%name died from stepping on a landmine!',
+	//ru: '',
+});
+
+export const lDeathAnnounceAlcoholOverdose = DefinedLocalization.define({
+	default: '%name died from drinking way more than necessary!',
+	//ru: '',
+});
+
+export const lDeathAnnounceMintAlsOverdose = DefinedLocalization.define({
+	default: '%name died from a Mint-als overdose!',
+	//ru: '',
+});
+
+export const lDeathAnnounceOutOfHealth = DefinedLocalization.define({
+	default: '%name ran out of health!!',
+	//ru: '',
+});
+
+
 
 
 export function isMutedOrShadowed(client: IClient) {
@@ -1427,7 +1469,7 @@ export function increaseDrunk(client: IClient, level?: number) {
 	if (drunkLevel >= MAX_DRUNK) {
 		drunkLevel = MAX_DRUNK;
 		if (client.drunkDeathIncoming) {
-			killPlayer(client, LeaveReason.AlcoholOverdose);
+			killPlayer(client, lDeathAlcoholOverdose, lDeathAnnounceAlcoholOverdose);
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
@@ -1569,7 +1611,7 @@ export function addMintAltEffect(client: IClient) {
 	mintAls++;
 	if (mintAls > MAX_MINT_ALS_LEVEL) {
 		if (client.mintAlsDeathIncoming) {
-			killPlayer(client, LeaveReason.MintAlsOverdose);
+			killPlayer(client, lDeathMintAlsOverdose, lDeathAnnounceMintAlsOverdose);
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
@@ -1906,31 +1948,26 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	return undefined;
 }
 
-export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false, leaveReasonString = 'killed') {
-	if (client.death) {
+export function killPlayer(client: IClient, localizationIndex: string | number, localMessage?: string | number) {
+	if (client.dead) {
 		return;
 	}
-	if (!instant) {
-		updateEntityOptions(client.pony, { dead : true });
-	}
+
+	client.dead = Date.now();
 	makeSober(client.pony);
 	removeMintAltEffect(client);
-
-
-	switch (leaveReason) {
-		case LeaveReason.LandMine:
-			leaveReasonString = 'Stepped on landmine';
-			break;
-		case LeaveReason.AlcoholOverdose:
-			leaveReasonString = 'Alcohol overdose';
-			break;
+	const id = client.pony.id;
+	if (client.pony.region) {
+		for (const c of client.pony.region!.clients) {
+			if (c === client) {
+				c.announceDeath(id,  typeof localizationIndex === 'string' ? localizationIndex : c.localization.get(localizationIndex));
+			} else {
+				const str = localMessage ? typeof localMessage === 'string' ? localMessage : c.localization.get(localMessage) : '';
+				c.announceDeath(id, str.replace('%name', client.pony.name || ''));
+			}
+		}
 	}
-
-	client.death = {
-		leaveReason,
-		reason: leaveReasonString,
-		time: instant ? 1 : 5,
-	};
+	client.map.world.removeEntity(client.pony, client.map);
 }
 
 interface AcceptLanguageHeaders {
@@ -2024,10 +2061,9 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 			ref.lastUpdate = now;
 
 			client.pony.options.health = clamp(value, 0, 100);
+			updateEntityOptions(client.pony, { health: client.pony.options.health });
 			if (client.pony.options.health <= 0) {
-				killPlayer(client, LeaveReason.Health, true);
-			} else {
-				updateEntityOptions(client.pony, { health: client.pony.options.health });
+				killPlayer(client, lDeathOutOfHealth, lDeathAnnounceOutOfHealth);
 			}
 			return client.pony.options.health;
 		},
