@@ -15,13 +15,13 @@ let maxMagAmmo = 0;
 let maxReloadTime = 0;
 
 weaponDefIterator((weaponDescription: WeaponDescription) => {
-
-	maxAccuracy = Math.max(maxAccuracy,	weaponDescription.specifications.accuracy);
-	maxDamage = Math.max(maxDamage,	weaponDescription.specifications.damage);
-	maxFireRate = Math.max(maxFireRate,	weaponDescription.specifications.fireRate);
-	maxForce = Math.max(maxForce,	weaponDescription.specifications.force);
-	maxMagAmmo = Math.max(maxMagAmmo,	weaponDescription.specifications.magAmmo);
-	maxReloadTime = Math.max(maxReloadTime,	weaponDescription.specifications.reloadTime);
+	const max = (...args: any[]) => Math.max(...args.filter(n => typeof n === 'number' && !isNaN(n)));
+	maxAccuracy = max(maxAccuracy,	weaponDescription.specifications.accuracy);
+	maxDamage = max(maxDamage,	weaponDescription.specifications.damage);
+	maxFireRate = max(maxFireRate,	weaponDescription.specifications.fireRate);
+	maxForce = max(maxForce,	weaponDescription.specifications.force);
+	maxMagAmmo = max(maxMagAmmo,	weaponDescription.specifications.magAmmo);
+	maxReloadTime = max(maxReloadTime,	weaponDescription.specifications.reloadTime);
 });
 
 interface SpecShow {
@@ -265,7 +265,7 @@ export class PlayerHud implements OnInit, OnDestroy {
 		return [];
 	}
 	getFill(spec: SpecShow) {
-		return `width: ${spec.percentage * 100}%`;
+		return `width: ${isNaN(spec.percentage) ? 0 : spec.percentage * 100}%`;
 	}
 }
 

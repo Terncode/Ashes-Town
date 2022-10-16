@@ -51,13 +51,13 @@ class WeaponSpecificatorBuilder {
 		return this.weaponCreator;
 	}
 
-	build() {
-		if (this.base.accuracy === undefined) throw new Error('"accuracy" is missing in specification');
+	build(melee: boolean) {
+		if (!melee && this.base.accuracy === undefined) throw new Error('"accuracy" is missing in specification');
 		if (this.base.damage === undefined) throw new Error('"damage" is missing in specification');
 		if (this.base.fireRate === undefined) throw new Error('"fireRate" is missing in specification');
-		if (this.base.force === undefined) throw new Error('"force" is missing in specification');
-		if (this.base.magAmmo === undefined) throw new Error('"magAmmo" is missing in specification');
-		if (this.base.reloadTime === undefined) throw new Error('"reloadTime" is missing in specification');
+		if (!melee && this.base.force === undefined) throw new Error('"force" is missing in specification');
+		if (!melee && this.base.magAmmo === undefined) throw new Error('"magAmmo" is missing in specification');
+		if (!melee && this.base.reloadTime === undefined) throw new Error('"reloadTime" is missing in specification');
 		return this.base as WeaponSpeciation;
 	}
 }
@@ -199,9 +199,13 @@ export class WeaponBuilder {
 	}
 
 	private build(): WeaponDescription {
-		this.base.specifications = this._specification.build();
+		this.base.specifications = this._specification.build(this.base.firingModes === FiringMode.Melee);
 		this.base.sounds = this._sounds.build();
-		const requiredProperties: (keyof WeaponDescription)[] = ['magazine', 'bullet', 'barrel', 'firingModes'];
+		const requiredProperties: (keyof WeaponDescription)[] = ['barrel', 'firingModes'];
+		if (this.base.firingModes !== FiringMode.Melee) {
+			requiredProperties.push('bullet');
+			requiredProperties.push('magazine');
+		}
 		requiredProperties.forEach(p => {
 			if (this.base[p] === undefined) {
 				throw new Error(`Property "${p}" was never set but it is required`);

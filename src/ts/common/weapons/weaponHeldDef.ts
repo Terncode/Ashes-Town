@@ -197,17 +197,12 @@ export function registerHeldWeapons() {
 		.registerAsHeldWeapon();
 
 	new WeaponBuilder(entities.fireaxe)
-		.setMagazine(invMagazine)
 		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
 		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
 		.setBarrel(0.71875, 0)
 		.setFireModeFlag(FiringMode.Melee)
-		.specification.setForce(0)
 		.specification.setDamage(20)
 		.specification.setFireRate(2000)
-		.specification.setReloadTime(0)
-		.specification.setAccuracy(80)
-		.specification.setMagAmmo(999)
 		.sounds.addFire('propsDane_generic_large_swing0')
 		.registerAsHeldWeapon();
 }

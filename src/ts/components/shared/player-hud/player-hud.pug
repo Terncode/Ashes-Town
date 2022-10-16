@@ -42,7 +42,7 @@
     div.m-2(*ngIf="showDetails")
         div(*ngFor="let spec of specs")
             span {{spec.name}} | 
-            span([tooltip]="'Current value'") {{spec.value}} / 
+            span([tooltip]="'Current value'") {{spec.value || 'null'}} / 
             span([tooltip]="'Max value (All guns calculated)'") {{spec.max}}
                 
             div.bar-weapon([tooltip]="spec * 100")
