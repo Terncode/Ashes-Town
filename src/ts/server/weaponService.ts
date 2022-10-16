@@ -530,9 +530,11 @@ export class WeaponService {
 			const clientLen = checkers[i].clientPonies.length;
 				for (let j = 0; j < clientLen; j++) {
 					let offset = random(0, clientLen);
-					const dist = distanceXY(checkers[i].clientPonies[j].pony.x , checkers[i].clientPonies[j].pony.y, x, y);
-					if (dist < minSwingDistance) {
 					const jj = (offset + j) % clientLen;
+					if (checkers[i].clientPonies[jj] === client)
+						continue;
+					const dist = distanceXY(checkers[i].clientPonies[jj].pony.x , checkers[i].clientPonies[jj].pony.y, x, y);
+					if (dist < minSwingDistance) {
 					const damage = this.world.bulletController.getRandomDamage(weaponDef.specifications.damage);
 					this.world.bulletController.damageClient(checkers[i].clientPonies[jj], damage);
 					const wear = this.wearOff(weaponDef, mouth, client, firingMode);
