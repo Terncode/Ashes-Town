@@ -146,6 +146,14 @@ $chat-pad: 5px;
 	z-index: 2;
 }
 
+#audio-box {
+	position: fixed;
+	top: 5px;
+	right: 126px;
+	z-index: 2;
+}
+
+
 #notifications {
 	position: fixed;
 	top: 100px;

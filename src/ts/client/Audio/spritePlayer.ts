@@ -195,6 +195,9 @@ export class SpritePlayer {
 			return false;
 		return this.howl.playing(trackId);
 	}
+	isPlayingAny() {
+        return !!(this._volume && this.playing.length);
+    }
 	update() {
 		if (!this.howl)
 			return;

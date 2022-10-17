@@ -19,9 +19,24 @@ export const lMasterVolume = definedLocalization.define({
 	// wru: 'Громкость ',
 });
 
+export const lMusicVolume = definedLocalization.define({
+	default: 'Music volume',
+	// wru: '',
+});
+
 export const lAmbientVolume = definedLocalization.define({
 	default: 'Ambient volume',
 	ru: 'Громкость окружения',
+});
+export const lEntitiesVolume = definedLocalization.define({
+	default: 'Entities volume',
+	//ru: 'Громкость окружения',
+});
+
+
+export const lVolumeSettingsTitle = definedLocalization.define({
+	default: 'Volume settings'
+	//ru: ''
 });
 
 export const lUnhidePlayersTemporary = definedLocalization.define({

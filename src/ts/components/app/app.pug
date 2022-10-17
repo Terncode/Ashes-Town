@@ -5,10 +5,11 @@
 	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)")
 	editor-box#editor(*hasFeature="'editor'; also playing && showEditor" [hidden]="disabledUI")
 	party-list#party-list([hidden]="disabledUI")
-	settings-box#settings-box
 	money-text#money-text([hidden]="disabledUI")
 	trade-box#trade-box([hidden]="disabledUI")
+	settings-box#settings-box
 	swap-box#swap-box([hidden]="disabledUI")
+	audio-box#audio-box([hidden]="disabledUI")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
 	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI")
 	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI")

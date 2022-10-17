@@ -8,7 +8,7 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { Dropdown } from '../directives/dropdown';
 import {
-	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faVolumeOff, faVolumeUp, faVolumeDown, faPlus, faMinus
+	emptyIcon, faCog, faSearch, faSignOutAlt, faPlus, faMinus
 } from '../../../client/icons';
 import * as lang from '../../../client/localizationStrings/langSettingsBox';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -25,7 +25,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	readonly cogIcon = faCog;
 	readonly searchIcon = faSearch;
 	readonly signOutIcon = faSignOutAlt;
-	readonly forwardIcon = faStepForward;
 	readonly emptyIcon = emptyIcon;
 	readonly plusIcon = faPlus;
 	readonly minusIcon = faMinus;
@@ -61,12 +60,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get settings() {
 		return this.model.account && this.model.account.settings || {};
 	}
-	get musicTrack() {
-		return this.game.audioEngine.audioMixer.musicPlayer.trackName;
-	}
-	get musicVolumeIcon() {
-		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
-	}
 	get mod() {
 		return this.model.mod;
 	}
@@ -92,14 +85,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	toggleMusicVolume() {
 		this.masterVolume = this.masterVolume === 0 ? 50 : 0;
 	}
-	musicVolumeStarted() {
-		//this.game.audioEngine.soundMixer.musicPlayer.forcePlay();
-	}
-
-	nextMusicTrack() {
-		this.game.audioEngine.audioMixer.musicPlayer.playNext();
-	}
-
 	leave() {
 		if (this.game.frozen)
 			return;

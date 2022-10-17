@@ -186,4 +186,7 @@ export class AudioPlayer {
 	private isSupportedWebAudio() {
 		return 'Audio' in window;
 	}
+	isPlaying() {
+		return !!(this.instance && this._volume);
+	}
 }

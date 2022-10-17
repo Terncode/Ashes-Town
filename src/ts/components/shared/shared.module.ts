@@ -93,6 +93,7 @@ import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
 import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
 import { DeathScreen } from './death-screen/death-screen';
+import { AudioBox } from './audio-box/audio-box';
 
 const declarations = [
 	ActionBar,
@@ -177,6 +178,7 @@ const declarations = [
 	SaveActiveTab,
 	SiteNamePipe,
 	MoneyText,
+	AudioBox,
 	PlayerHud
 ];
 
