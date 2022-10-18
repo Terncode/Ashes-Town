@@ -195,14 +195,100 @@ export function registerHeldWeapons() {
 		.sounds.addFire('laserRcw_wpnLaserrcwFire2D')
 		.sounds.addReload('laserRcw_wpnLaserrcwReload')
 		.registerAsHeldWeapon();
-
+//meleeeeeeeeeeeeeeeeeeeeeee
 	new WeaponBuilder(entities.fireaxe)
 		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
 		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
 		.setBarrel(0.71875, 0)
 		.setFireModeFlag(FiringMode.Melee)
-		.specification.setDamage(20)
+		.specification.setDamage(30)
 		.specification.setFireRate(2000)
 		.sounds.addFire('propsDane_generic_large_swing0')
 		.registerAsHeldWeapon();
+	new WeaponBuilder(entities.knife)
+		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
+		.setBarrel(0.71875, 0)
+		.setFireModeFlag(FiringMode.Melee)
+		.specification.setDamage(15)
+		.specification.setFireRate(750)
+		.sounds.addFire('propsDane_combatknife_slash2')
+		.registerAsHeldWeapon();
+	new WeaponBuilder(entities.razor)
+		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
+		.setBarrel(0.71875, 0)
+		.setFireModeFlag(FiringMode.Melee)
+		.specification.setDamage(10)
+		.specification.setFireRate(2000)
+		.sounds.addFire('propsDane_generic_small_swing0'/*, 'propsDane_generic_small_swing2', 'propsDane_generic_small_swing3'*/)
+		.registerAsHeldWeapon();
+	new WeaponBuilder(entities.golfclub)
+		.setBullet([entities.wpn_mouth_meleeSwingTest], 0, 0) // TODO: remove as it not needed for melee
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
+		.setBarrel(0.71875, 0)
+		.setFireModeFlag(FiringMode.Melee)
+		.specification.setDamage(10)
+		.specification.setFireRate(2000)
+		.sounds.addFire('propsDane_generic_medium_swing0')
+		.registerAsHeldWeapon();
 }
+
+//blades
+//small ========================================================================
+//knife - combat knife
+//knife2 - combat knife blood -  - shorter blade by 1 px; longer grip by 3 px
+//razor +
+//cleaver
+//kitchen knife +
+//sickle
+//medium ========================================================================
+//hatchet
+//hatchet2
+//machete
+//machete2
+//katana
+//huge ========================================================================
+//knife spear
+//spear
+//scythe - not on guns2
+//pickaxe??? - is in inv.ts but is it even available?
+//xmas knife spear
+//fireaxe +
+
+
+
+
+//blunt
+//small ========================================================================
+//wrench
+//pan
+//pan2
+//golf club +
+//xmas golf club
+//medium ========================================================================
+//board - normal
+//board2 - with nails
+//poolcue
+//bat - old, huge
+//bat2 - normal
+//bat3 - normal with nails
+//baton
+//hockey stick
+//xmas hockey stick
+//xmas baseball bat
+//xmas candy cane 1 and 2
+//huge ========================================================================
+//sledgehammer
+//nuka sign
+//sparkle sign
+//stop sign
+//xmas stop sign
+
+
+
+
+//other
+//ripper
+//blowtorch !custom
+//electroprod - not on guns2

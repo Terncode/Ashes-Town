@@ -470,7 +470,7 @@ export const invRazor = describeInventoryItem('razor', { default: 'Razor', ru: '
 		sprite: sprites.wepmel_razor,
 		offset: {	x: 2 }
 	}
-});
+}, InventoryAdditionalData.WeaponData);
 export const invCleaver = describeInventoryItem('cleaver', { default: 'Cleaver', ru: 'Тесак'}, {
 	holdableType: [entities.cleaver.type],
 	invAction: InvAction.Hold,
@@ -558,7 +558,7 @@ export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default:
 		sprite: sprites.wepmel_knife,
 		offset: {	x: 3 }
 	}
-});
+}, InventoryAdditionalData.WeaponData);
 export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet', ru: 'Топор'}, {
 	holdableType: [entities.hatchet1.type],
 	invAction: InvAction.Hold,
@@ -639,7 +639,7 @@ export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf c
 		sprite: sprites.wepmel2_golfclub,
 		offset: {	x: 8 }
 	}
-});
+}, InventoryAdditionalData.WeaponData);
 export const invHockeyStick = describeInventoryItem('hockey_stick', { default: 'Hockey stick', ru: 'Клюшка'}, {
 	holdableType: [entities.hockeystick.type],
 	invAction: InvAction.Hold,
