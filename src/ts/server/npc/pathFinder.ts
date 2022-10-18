@@ -1,0 +1,128 @@
+import { isEntityColliding } from '../../common/collision';
+import { REGION_SIZE } from '../../common/constants';
+import { Point } from '../../common/interfaces';
+import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../../common/utils';
+import { ServerMap } from '../serverInterfaces';
+
+export class PathFinder {
+	private readonly tolerance = 1;
+	private readonly step = 1 / (REGION_SIZE * 0.5);
+	private from: PathNode;
+	private to: PathNode;
+	private cache = new Map<string, PathNode>();
+
+	private closed: PathNode[] = [];
+	private open: PathNode[] = [];
+	private lastNode?: PathNode;
+
+	constructor(private map: ServerMap, from: Point, to: Point, private readonly airline = false) {
+		const toX = Math.round(to.x);
+		const toY = Math.round(to.y);
+
+		const fromX = Math.round(from.x);
+		const fromY = Math.round(from.y);
+		const dist = distanceXY(toX, toY, fromX, fromY);
+		this.from = new PathNode(fromX, fromY, true);
+		this.to = new PathNode(toX, toY, true);
+
+		this.from.fromDist = 0;
+		this.to.fromDist = dist;
+
+		this.from.toDist = dist;
+		this.to.toDist = 0;
+
+		this.from.calc = this.from.toDist + this.from.fromDist;
+		this.to.calc = this.to.toDist + this.to.fromDist;
+		// attachDebugMethod('pathFinder', this);
+	}
+
+	find() {
+		this.open.push(this.from);
+
+		while(this.open.length) {
+			const current = this.open.sort((a,b) => a.calc < b.calc ? -1 : 1)[0];
+			removeItem(this.open, current);
+			pushUniq(this.closed, current);
+			if (distance(current, this.to) < this.tolerance) {
+				this.lastNode = current;
+				return;
+			}
+			const neighbors = this.getNeighbors(current.x, current.y);
+			for (const neighbor of neighbors) {
+				if (includes(this.closed, neighbor) || !neighbor.walkable) {
+					continue;
+				}
+
+				const actualDistance = current.fromDist + distance(current, neighbor);
+				if (actualDistance < neighbor.fromDist || !includes(this.open, neighbor)) {
+					neighbor.fromDist = actualDistance;
+					neighbor.toDist = distance(neighbor, this.to);
+					neighbor.setParent(current);
+					if (!includes(this.open, neighbor)) {
+						pushUniq(this.open, neighbor);
+					}
+				}
+			}
+		}
+	}
+
+	trace() {
+		if(this.lastNode) {
+			const path: Point[] = [];
+			this.lastNode.buildPath(path);
+			return path;
+		} else {
+			return [];
+		}
+	}
+	private getNeighbors(x: number, y: number) {
+		const nodes: PathNode[] = [];
+		for (let xx = x - this.step; xx <= x + this.step; xx += this.step) {
+			for (let yy = y - this.step; yy <= y + this.step; yy += this.step) {
+				if (xx === x && yy ===y) {
+					continue;
+				}
+				const key = PathNode.getKey(xx, yy);
+				const node = this.cache.get(key);
+
+				if (node) {
+					nodes.push(node);
+				} else {
+					const collider = isEntityColliding(xx, yy, this.map, this.airline);
+					const node = new PathNode(xx, yy, !collider);
+					node.fromDist = distanceXY(this.from.x, this.from.y, xx, yy);
+					node.toDist = distanceXY(this.to.x, this.to.y, xx, yy);
+					node.calc = node.fromDist + node.toDist;
+					nodes.push(node);
+					this.cache.set(node.key, node);
+				}
+			}
+		}
+		return nodes;
+	}
+}
+
+class PathNode {
+	private parent: PathNode | undefined;
+	public fromDist = 0;
+	public toDist = 0;
+	public calc = 0;
+
+	public readonly key: string;
+	constructor(public readonly x: number, public readonly y: number, public readonly walkable: boolean) {
+		this.key = PathNode.getKey(x, y);
+	}
+	static getKey(x: number, y: number) {
+		return `${x.toFixed(2)}:${y.toFixed(2)}`;
+	}
+	setParent(node: PathNode) {
+		this.parent = node;
+	}
+	buildPath(points: Point[], ) {
+		if (!this.parent) {
+			return;
+		}
+		points.push(point(this.x, this.y));
+		this.parent.buildPath(points);
+	}
+}
