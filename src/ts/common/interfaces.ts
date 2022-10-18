@@ -2610,3 +2610,22 @@ export interface AnimatedRenderable {
 	shadow?: Sprite;
 	palette: Uint32Array;
 }
+
+
+export interface WeaponDescription {
+	type: number;
+	specifications: WeaponSpeciation;
+	barrel: Point;
+	weaponDamage?: WeaponDamage;
+}
+
+export interface WeaponSpeciation {
+	damage: number;
+	fireRate: number;
+	accuracy: number;
+}
+
+export interface WeaponDamage {
+	min?: number;
+	max: number;
+}
