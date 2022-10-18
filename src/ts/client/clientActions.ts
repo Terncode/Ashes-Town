@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface, EntityState
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -26,6 +26,7 @@ import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
+import { hasHeadTurned } from '../common/entityUtils';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -111,7 +112,6 @@ export class ClientActions implements SocketClient {
 		this.game.playerId = id;
 		this.game.playerName = name;
 		this.game.playerInfo = info;
-		this.game.playerCRC = crc;
 
 		const pony = findById(this.model.ponies, characterId);
 
@@ -313,6 +313,28 @@ export class ClientActions implements SocketClient {
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
+	@Method({ binary: [BinEntityId] })
+	attack(entityId: number) {
+		const entity = this.game[symGameMap].entitiesById.get(entityId);
+		if (entity && isPony(entity)) {
+			this.animateHead(entity);
+		}
+	}
+	private async animateHead(pony: Pony) {
+		const swingTime = 100;
+		const animateOnce = hasHeadTurned(pony);
+		if (animateOnce) {
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+			}, swingTime);
+		} else {
+			pony.state = pony.state ^ EntityState.HeadTurned;
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+			}, swingTime);
+		}
+	}
+
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);

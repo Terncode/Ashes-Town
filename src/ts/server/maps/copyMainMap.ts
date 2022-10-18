@@ -40,6 +40,7 @@ import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
+import { createDummyAI } from '../npc/dummyAI';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -2362,6 +2363,11 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.gunpone(105, 100));
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
+
+	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+
+	createDummyAI(50, 20, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+
 
 	return map;
 }

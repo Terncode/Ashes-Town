@@ -1,13 +1,13 @@
 import { getWriterBuffer } from 'ag-sockets';
 import { remove, compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect, WeaponDescription, EntityState
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod } from '../common/utils';
+import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, distanceXY } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic
@@ -62,6 +62,8 @@ import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lShrunkInventory } from './localization/langMisc';
+import { hasHeadTurned, isFacingRight } from '../common/entityUtils';
+import { random } from '../lodash';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -1038,6 +1040,37 @@ export class World {
 	saveClientStates() {
 		for (const client of this.clients) {
 			createAndUpdateCharacterState(client, this.server);
+		}
+	}
+	clientAttack(client: IClient, weapon: WeaponDescription) {
+		if(client.map.killable.length) {
+			const pony = client.pony;
+
+			const right = isFacingRight(pony);
+			const map = client.map;
+			const offset = 1;
+			const xOff = right ? -offset : offset;
+			const x = pony.x - xOff;
+			const y = pony.y;
+			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
+			const dist = distance(closest, client.pony);
+			if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
+
+				if (dist < KILL_DISTANCE) {
+					const health = closest.healthHandler.get();
+					const maxDamage = weapon.specifications.damage;
+					const damage =  random(maxDamage * 0.75, maxDamage || 1);
+					closest.healthHandler.set(Math.round(health - damage));
+				}
+			}
+		}
+		if (hasHeadTurned(client.pony)) {
+			client.pony.state ^ EntityState.HeadTurned;
+		}
+		if (client.pony.region) {
+			for (const c of client.pony.region.clients) {
+				c.attack(client.pony.id);
+			}
 		}
 	}
 }

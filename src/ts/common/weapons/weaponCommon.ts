@@ -29,8 +29,8 @@ class WeaponSpecificatorBuilder {
 		return this.weaponCreator;
 	}
 
-	build(melee: boolean) {
-		if (!melee && this.base.accuracy === undefined) throw new Error('"accuracy" is missing in specification');
+	build() {
+		//if (this.base.accuracy === undefined) throw new Error('"accuracy" is missing in specification');
 		if (this.base.damage === undefined) throw new Error('"damage" is missing in specification');
 		if (this.base.fireRate === undefined) throw new Error('"fireRate" is missing in specification');
 		return this.base as WeaponSpeciation;
@@ -69,6 +69,7 @@ export class WeaponBuilder {
 
 	private build(): WeaponDescription {
 		const requiredProperties: (keyof WeaponDescription)[] = ['barrel'];
+		this.base.specifications = this._specification.build();
 		requiredProperties.forEach(p => {
 			if (this.base[p] === undefined) {
 				throw new Error(`Property "${p}" was never set but it is required`);
@@ -78,5 +79,11 @@ export class WeaponBuilder {
 	}
 }
 
-registerHeldWeapons();
 
+type TypeWeaponDefIterator = (weaponDescription: WeaponDescription, type: number, battleSaddle: boolean, index: number) => void;
+export function weaponDefIterator(callback: TypeWeaponDefIterator) {
+	Array.from(holdWeapons).forEach(([type, weapon], i) => callback(weapon, type, false, i));
+	Array.from(holdWeapons).forEach(([type, weapon], i) => callback(weapon, type, true, i));
+}
+
+registerHeldWeapons();

@@ -171,6 +171,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
+	killable: KillableServerEntity[]
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -233,12 +234,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 		sync: () => void,
 		size: () => number;
 	};
-	health: {
-		get: () => number;
-		set: (value: number) => number;
-		lastUpdate: number;
-		lastTakenDamage: number;
-	};
+	health: HealthHandler;
 	money: {
 		get: () => number,
 		set: (value: number) => void,
@@ -315,7 +311,18 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mapUndo?: MapUndo;
 }
 
+export interface HealthHandler  {
+	get: () => number;
+	set: (value: number) => number;
+	lastUpdate: number;
+	lastTakenDamage: number;
+}
+
 export type Interact = (target: ServerEntity, client: IClient) => void;
+
+export interface KillableServerEntity extends ServerEntity {
+	healthHandler: HealthHandler;
+}
 
 export interface ServerEntity extends Entity {
 	// flags

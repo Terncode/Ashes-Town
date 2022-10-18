@@ -38,11 +38,11 @@ import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { shootableGuns } from '../common/gunsDefinitions';
 import { picableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
 import { lBanMessageText } from './localization/langServerActions';
+import { holdWeapons } from '../common/weapons/weaponCommon';
 
 interface AddedEntity {
 	name: string;
@@ -249,17 +249,11 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.hiding.requestUnhideAll(this.client);
 				break;
 			case Action.Shoot: {
-				if (!DEVELOPMENT) {
-					return;
-				}
-
 				const pony = this.client.pony;
-
-				if (pony.options && pony.options.hold && shootableGuns.has(pony.options.hold)) {
-					if (pony.region) {
-						for (const client of pony.region.clients) {
-							client.actionParam(pony.id, Action.Shoot, pony.options.hold);
-						}
+				if (pony.options && pony.options.hold) {
+					const weapon = holdWeapons.get(pony.options.hold);
+					if (weapon) {
+						this.world.clientAttack(this.client, weapon);
 					}
 				}
 				break;
