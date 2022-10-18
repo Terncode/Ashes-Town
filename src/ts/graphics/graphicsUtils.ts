@@ -13,7 +13,7 @@ import * as sprites from '../generated/sprites';
 import { fontPal, fontSmallPal } from '../client/fonts';
 import { getPonyChatHeight, isPony } from '../common/pony';
 import { worldToScreen } from '../common/camera';
-import { multiplyColor, colorToCSS } from '../common/color';
+import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
 import { mockPaletteManager } from '../common/ponyInfo';
@@ -30,6 +30,10 @@ const roundTaper = [
 	{ w: 2, y: 2 },
 	{ w: 4, y: 1 },
 ];
+const healthBarTaperOffset = { x: -14, y: 3, w: 50, h: 4 };
+const healthTransparency = 0.9;
+const healthBarsGradient = generateLinerGradient(0x00ff00ff, 0xff4000ff).map(c => makeTransparent(c, healthTransparency));
+const healthBackground = makeTransparent(0x000000a4, healthTransparency);
 
 export const commonPalettes = createCommonPalettes(mockPaletteManager);
 
@@ -423,7 +427,7 @@ function isPartyMember(entity: Entity, party: PartyInfo | undefined) {
 
 export function drawNames(
 	batch: PaletteSpriteBatch, entities: Entity[], player: Pony | undefined, party: PartyInfo | undefined,
-	camera: Camera, hover: Point, drawHidden: boolean, palettes: CommonPalettes
+	camera: Camera, hover: Point, drawHidden: boolean, palettes: CommonPalettes, drawingHeathBars: boolean,
 ) {
 	sortEntities(entities);
 
@@ -435,8 +439,9 @@ export function drawNames(
 
 			if (chatBounds !== undefined && bounds !== undefined && contains(e.x, e.y, bounds, hover)) {
 				const { x, y } = worldToScreen(camera, e);
-				const nameOffset = nameOffsetBase - getChatHeight(e);
 				const tag = (isHidden(e) && drawHidden) ? isHiddenByThem(e) ? 'hiddenThem' : 'hiddenYou' : isNpc(e as Pony) ? 'npc' : e.tag;
+				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
+				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
 				const flags = DrawNameFlags.None |
 					(isPartyMember(e, party) ? DrawNameFlags.Party : 0) |
 					(isFriend(e) ? DrawNameFlags.Friend : 0);
@@ -444,6 +449,80 @@ export function drawNames(
 			}
 		}
 	}
+}
+
+
+function easeInCirc(percent: number): number {
+	percent = clamp(percent, 0, 1);
+	return Math.sqrt(1 - Math.pow(percent - 1, 2));
+}
+export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], player: Pony | undefined, camera: Camera, common: CommonPalettes, drawHidden: boolean) {
+	sortEntities(entities);
+	const textOptions: TextOptions = {
+		palette: common.mainFont.white,
+	};
+	for (const e of entities) {
+		const self = e === player;
+		if ((!isHidden(e) || drawHidden) && e.name) {
+			const healthBar = e.healthBar!;
+			if (!healthBar.numbers.length && self) {
+				continue;
+			}
+			let { x, y} = getHealthBarXY(e, camera);
+			const ax = x + healthBarTaperOffset.x;
+			const ay = y + healthBarTaperOffset.y;
+			const bx = healthBarTaperOffset.w;
+			const by = healthBarTaperOffset.h;
+			const numbers = healthBar.numbers;
+
+
+			drawOutline(batch, 0x000000d9, ax, ay, bx, by);
+
+			const healthPercent = healthBar.health / 100;
+			const healthWidth = bx * healthPercent;
+			if (healthBar.diff) {
+				const transitionPercentage = clamp(easeInCirc(healthBar.time / 1), 0, 1) ;
+				if (healthBar.diff < 0) {
+					const damagePercent = Math.abs(healthBar.diff) / 100;
+					const damageWidth = bx * damagePercent;
+					const iBx = healthWidth + (damageWidth * (1 - transitionPercentage));
+					const dBx = damageWidth - (damageWidth * (1 - transitionPercentage));
+					const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+					const factor = healthBar.time <= 1 ? 1 : 1 - ((clamp(healthBar.time - 1, 0, 2)) / 2);
+					const color = makeTransparent(0xff0000ff, factor * healthTransparency * 0.5);
+					batch.drawRect(healthBackground, ax + iBx, ay, bx - iBx, by);
+					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
+					batch.drawRect(color, ax + iBx, ay, dBx, by);
+				} else {
+					const emptyPercent = healthBar.diff / 100;
+					const emptyWidth = bx * emptyPercent;
+					const iBx = healthWidth - (emptyWidth * (1 - transitionPercentage));
+					const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+					batch.drawRect(healthBackground, ax + iBx, ay, bx - iBx, by);
+					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
+				}
+
+			} else {
+				const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+				batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, healthWidth, by);
+				batch.drawRect(healthBackground, ax + healthWidth, ay, bx - healthWidth, by);
+			}
+
+			for (const number of numbers) {
+				const percentage = number.time / 50;
+				const color = makeTransparent(number.color, 1 - percentage);
+				const outline = makeTransparent(OUTLINE_COLOR, (1 - percentage) * 0.2);
+				drawOutlinedText(batch, number.value, fontPal, color, outline, ax + number.offset + Math.sin(number.time / 4) * 2, ay - number.time - by - 2, textOptions);
+			}
+		}
+	}
+}
+
+export function getHealthBarXY(e: Entity, camera: Camera): Point {
+	const point = getChatBallonXY(e, camera);
+	point.y += healthBarTaperOffset.y;
+	point.x += healthBarTaperOffset.x;
+	return point;
 }
 
 export function getChatBallonXY(e: Entity, camera: Camera): Point {

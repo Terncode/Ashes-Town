@@ -16,7 +16,9 @@ import {
 	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
 	doBoopPonyAction,
-	isPonyBug
+	isPonyBug,
+	updateHealthBar,
+	updateHealthBarPlayer
 } from '../common/pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -101,6 +103,9 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
+		}
+		if (!entity.npc) {
+			pushUniq(game[symGameMap].entitiesWithHealth, entity);
 		}
 	}
 	if (options.npc) {
@@ -987,10 +992,18 @@ function createEntityOrPony(
 }
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
+	if (game.player === entity) {
+		updateHealthBarPlayer(options, entity as Pony, game);
+	}
 	Object.assign(entity, options);
 
-	if (isPony(entity) && 'hold' in options) {
-		updatePonyHold(entity, game);
+	if (isPony(entity)) {
+		if ('hold' in options) {
+			updatePonyHold(entity, game);
+		}
+		if ('health' in options) {
+			updateHealthBar(entity, game);
+		}
 	}
 }
 

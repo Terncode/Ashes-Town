@@ -48,6 +48,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		entitiesDrawable: [],
 		entitiesWithNames: [],
 		entitiesWithChat: [],
+		entitiesWithHealth: [],
 		entitiesMoving: [],
 		entitiesTriggers: [],
 		entitiesLight: [],
@@ -449,6 +450,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	removeItemFast(map.entities, entity);
 	removeItem(map.entitiesWithChat, entity);
 	removeItem(map.entitiesWithNames, entity);
+	removeItem(map.entitiesWithHealth, entity);
 
 	if (isDrawable(entity)) {
 		removeItem(map.entitiesDrawable, entity);
@@ -487,6 +489,7 @@ function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 		map.entitiesDrawable = map.entitiesDrawable.filter(filter);
 		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
 		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
+		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
 		map.entitiesMoving = map.entitiesMoving.filter(filter);
 		map.poniesToDecode = map.poniesToDecode.filter(filter);
 		map.entitiesLight = map.entitiesLight.filter(filter);
@@ -568,6 +571,9 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 				for (const e of region.entities) {
 					if (e.name !== undefined && e !== player && pickAny(e, hover)) {
 						pushUniq(map.entitiesWithNames, e);
+						if (e.healthBar) {
+							pushUniq(map.entitiesWithHealth, e);
+						}
 					}
 				}
 			}
@@ -777,6 +783,22 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 		if (says.typingTime !== undefined) {
 			says.typingTime += delta * 2;
+		}
+	}
+
+	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
+		const entity = map.entitiesWithHealth[i];
+		const healthBar = entity.healthBar!;
+		healthBar.time += delta * 2;
+		if (healthBar.time > 10) {
+			entity.healthBar!.diff = 0;
+			map.entitiesWithHealth.splice(i, 1);
+		}
+		for (let j = healthBar.numbers.length - 1; j >= 0; j--) {
+			healthBar.numbers[j].time += delta * 25;
+			if (healthBar.numbers[j]!.time > 50) {
+				healthBar.numbers.splice(j, 1);
+			}
 		}
 	}
 

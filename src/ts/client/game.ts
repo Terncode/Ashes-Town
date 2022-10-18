@@ -26,7 +26,7 @@ import { getEntityTypeName, changeTileTool, placeEntitiesTool, colorEntitiesTool
 import { hasExtendedInfo, setHeadAnimation, createPony } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
-import { drawFullScreenMessage, drawNames, drawChat } from '../graphics/graphicsUtils';
+import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars } from '../graphics/graphicsUtils';
 import { Key } from './input/input';
 import { loadAndInitSpriteSheets } from './spriteUtils';
 import { version, isUsingTouch } from './data';
@@ -77,6 +77,7 @@ import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drinkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
+import { holdWeapons } from '../common/weapons/weaponCommon';
 
 interface Minimap {
 	width: number;
@@ -276,6 +277,7 @@ export class PonyTownGame implements Game {
 	[symGameSocket]?: ClientSocketService;
 	canvas?: HTMLCanvasElement;
 	hover = point(0, 0);
+	private drawHealthBars = true;
 	screenEffects = new ScreenEffects(this);
 	private statsText?: Text;
 	private timeSize = 0;
@@ -316,7 +318,8 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
-
+	health = 100;
+	onHealthUpdate = new Subject<number>();
 	private sprintActivator: SprintActivator = {
 		wasWaking: false,
 		presses: 0,
@@ -566,17 +569,19 @@ export class PonyTownGame implements Game {
 			});
 
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
-				const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
-				const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
-				if (holdingPlaceTool) {
-					this.mapEditing.changePlaceEntity(false);
-				} else if (holdingToggleWallsTool) {
-					this.mapEditing.changePlaceWall(false);
-				} else if (holdingTileChangeTool) {
-					this.mapEditing.changePlaceTile(false);
-				} else {
-					interact(this, this.input.isPressed(Key.SHIFT));
+				if (!this.attack()) {
+					const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
+					const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
+					const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
+					if (holdingPlaceTool) {
+						this.mapEditing.changePlaceEntity(false);
+					} else if (holdingToggleWallsTool) {
+						this.mapEditing.changePlaceWall(false);
+					} else if (holdingTileChangeTool) {
+						this.mapEditing.changePlaceTile(false);
+					} else {
+						interact(this, this.input.isPressed(Key.SHIFT));
+					}
 				}
 			});
 			this.input.onPressed([Key.KEY_X, Key.GAMEPAD_BUTTON_DOWN], () => downAction(this));
@@ -680,9 +685,6 @@ export class PonyTownGame implements Game {
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
-			});
-			DEVELOPMENT && this.input.onReleased(Key.KEY_E, () => {
-				this.send(s => s.action(Action.Shoot));
 			});
 			this.input.onReleased(Key.KEY_G, () => {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
@@ -1711,9 +1713,12 @@ export class PonyTownGame implements Game {
 		bindTexture(gl, 1, this.paletteManager.texture);
 		paletteBatch.begin();
 
+		if (this.drawHealthBars) {
+			drawHealthBars(paletteBatch, this[symGameMap].entitiesWithHealth, this.player, this.camera, palettes, !!this.mod);
+		}
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this[symGameMap].entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes);
+				paletteBatch, this[symGameMap].entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
 			drawChat(
 				paletteBatch, this[symGameMap].entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
@@ -2139,6 +2144,13 @@ export class PonyTownGame implements Game {
 		spriteBatch!.flushes = 0;
 		paletteBatch!.drawnTrisStats = 0;
 		paletteBatch!.flushes = 0;
+	}
+	attack(): boolean {
+		if (this.player && this.player.hold && holdWeapons.get(this.player.hold)) {
+			this.send(s => s.action(Action.Shoot));
+			return true;
+		}
+		return false;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

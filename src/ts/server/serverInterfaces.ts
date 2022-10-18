@@ -233,6 +233,12 @@ export interface IClient extends ClientActions, ClientExtensions {
 		sync: () => void,
 		size: () => number;
 	};
+	health: {
+		get: () => number;
+		set: (value: number) => number;
+		lastUpdate: number;
+		lastTakenDamage: number;
+	};
 	money: {
 		get: () => number,
 		set: (value: number) => void,

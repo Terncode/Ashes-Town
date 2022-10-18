@@ -674,7 +674,26 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+
+
+	healthBar?: HealthBar;
+	health?: number;
 }
+
+export interface HealthBar {
+	numbers: HealthBarFloatingNumber[];
+	health: number;
+	time: number;
+	diff: number;
+}
+
+export interface HealthBarFloatingNumber {
+	time: number;
+	color: number;
+	value: string;
+	offset: number;
+}
+
 
 export interface Entity extends EntityPart {
 	id: number;
@@ -1100,6 +1119,9 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+
+	health?: number;
+	healthDamageTaken?: number
 }
 
 export interface NPCOptions {
@@ -1145,7 +1167,7 @@ export const enum LeaveReason {
 	AlcoholOverdose,
 	MintAlsOverdose,
 	Outbounds,
-
+	OutOfHealth,
 	Custom,
 }
 
@@ -1387,6 +1409,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entitiesTriggers: Entity[];
 	entitiesLight: Entity[];
 	entitiesLightSprite: Entity[];
+	entitiesWithHealth: Entity[];
 	entitiesById: Map<number, Entity>;
 	poniesToDecode: Pony[];
 	width: number;

@@ -169,6 +169,7 @@ export const EDITOR_SELECTION_SENSITIVITY = 2;
 export const MAX_EDITOR_BRUSH_SIZE = 2;
 export const WATER_SURFACE_DEPTH = 2;
 export const MAX_MONEY_TRANSFER = 100;
+export const MAX_HEALTH = 100;
 
 export const TIMEOUTS = [
 	{ value: MINUTE * 10, label: '10 minutes' },

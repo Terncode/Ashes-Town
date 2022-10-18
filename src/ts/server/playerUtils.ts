@@ -14,7 +14,7 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -36,7 +36,7 @@ import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
 import { grapePurple, grapeGreen, tools /*, melee, misc, explosives, edibles*/ } from '../common/entities';
 import { saySystem, sayTo } from './chat';
-import { random } from '../lodash';
+import { clamp, random } from '../lodash';
 import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesHandler } from './inventoriesHandler';
@@ -131,6 +131,7 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
+	client.health = createHealthHandler(client);
 
 	client.notifications = [];
 	client.regions = [];
@@ -1926,6 +1927,35 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 			client.actionParam(-1, Action.MoneyUpdate, value);
 		},
 	};
+}
+
+export function createHealthHandler(client: IClient): IClient['health'] {
+	const getHealth = () => client.pony.options?.health || MAX_HEALTH;
+
+	const ref = {
+		get: getHealth,
+		set: (value: number) => {
+			if (!client.pony.options) {
+				client.pony.options = { health: MAX_HEALTH };
+			}
+			const now = Date.now();
+			if (client.pony.options.health! > value) {
+				ref.lastTakenDamage = now;
+				client.pony.options.healthDamageTaken = now;
+			}
+			ref.lastUpdate = now;
+
+			client.pony.options.health = clamp(value, 0, 100);
+			updateEntityOptions(client.pony, { health: client.pony.options.health });
+			if (client.pony.options.health <= 0) {
+				killPlayer(client, LeaveReason.OutOfHealth, false);
+			}
+			return client.pony.options.health;
+		},
+		lastTakenDamage: 0,
+		lastUpdate: 0,
+	};
+	return ref;
 }
 export function removeTheFence(client: IClient, refund = false) {
 	const fenceRefundPrice = 10;

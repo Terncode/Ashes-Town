@@ -3,10 +3,10 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, EntityOrPonyOptions,
 } from './interfaces';
-import { hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+import { hasFlag, pushUniq, setFlag } from './utils';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -14,7 +14,7 @@ import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
 } from './animationPlayer';
-import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR } from './colors';
+import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from './colors';
 import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
@@ -48,6 +48,7 @@ import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
+import { random } from '../lodash';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -128,6 +129,12 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
+		healthBar: {
+			numbers: [],
+			time: 0,
+			diff: 0,
+			health: MAX_HEALTH
+		}
 	};
 
 	pony.ponyState.drawFaceExtra = batch => drawFaceExtra(batch, pony);
@@ -769,4 +776,42 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	}
 
 	return SwimType.Normal;
+}
+
+export function updateHealthBar(entity: Entity, game: PonyTownGame) {
+	const healthBar: Partial<HealthBar> = entity.healthBar || {
+		numbers: [],
+	};
+	const newHealth = entity.health || MAX_HEALTH;
+	const oldHealth = healthBar.health || MAX_HEALTH;
+	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	if (healthBar.diff !== 0) {
+		healthBar.numbers!.push({
+			time: 0,
+			color: oldHealth > newHealth ? RED : GREEN,
+			value: oldHealth > newHealth ? healthBar.diff.toString() : `+${healthBar.diff}`,
+			offset: random(0, 45),
+		});
+	}
+	// if (oldHealth > newHealth) {
+	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
+	// }
+
+	healthBar.time = 0;
+	healthBar.health = entity.health;
+	entity.healthBar = healthBar as HealthBar;
+	pushUniq(game[symGameMap].entitiesWithHealth, entity);
+}
+
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+	if ('health' in optionsUpdate) {
+		const diff = optionsUpdate.health! - pony.healthBar!.health;
+		if (diff < 0) {
+			//vibrate(game, Math.abs(diff) * 2);
+		}
+		if (pony === game.player) {
+			game.health = optionsUpdate.health!;
+			game.onHealthUpdate.next(game.health);
+		}
+	}
 }
