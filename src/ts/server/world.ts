@@ -1043,33 +1043,34 @@ export class World {
 		}
 	}
 	clientAttack(client: IClient, weapon: WeaponDescription) {
-		if(client.map.killable.length) {
-			const pony = client.pony;
-
-			const right = isFacingRight(pony);
-			const map = client.map;
-			const offset = 1;
-			const xOff = right ? -offset : offset;
-			const x = pony.x - xOff;
-			const y = pony.y;
-			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
-			const dist = distance(closest, client.pony);
-			if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
-
-				if (dist < KILL_DISTANCE) {
-					const health = closest.healthHandler.get();
-					const maxDamage = weapon.specifications.damage;
-					const damage =  random(maxDamage * 0.75, maxDamage || 1);
-					closest.healthHandler.set(Math.round(health - damage));
+		if(Date.now() - client.lastShot > weapon.specifications.fireRate) {
+			if (client.map.killable.length) {
+				client.lastShot = Date.now();
+				const pony = client.pony;
+				const right = isFacingRight(pony);
+				const map = client.map;
+				const offset = 1;
+				const xOff = right ? -offset : offset;
+				const x = pony.x - xOff;
+				const y = pony.y;
+				const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
+				const dist = distance(closest, client.pony);
+				if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
+					if (dist < KILL_DISTANCE) {
+						const health = closest.healthHandler.get();
+						const maxDamage = weapon.specifications.damage;
+						const damage =  random(maxDamage * 0.75, maxDamage || 1);
+						closest.healthHandler.set(Math.round(health - damage));
+					}
 				}
 			}
-		}
-		if (hasHeadTurned(client.pony)) {
-			client.pony.state ^ EntityState.HeadTurned;
-		}
-		if (client.pony.region) {
-			for (const c of client.pony.region.clients) {
-				c.attack(client.pony.id);
+			if (hasHeadTurned(client.pony)) {
+				client.pony.state ^ EntityState.HeadTurned;
+			}
+			if (client.pony.region) {
+				for (const c of client.pony.region.clients) {
+					c.attack(client.pony.id);
+				}
 			}
 		}
 	}

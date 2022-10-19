@@ -309,6 +309,9 @@ export interface IClient extends ClientActions, ClientExtensions {
 	death?: {leaveReason: LeaveReason, reason: string, time: number };
 
 	mapUndo?: MapUndo;
+
+
+	lastShot: number;
 }
 
 export interface HealthHandler  {
