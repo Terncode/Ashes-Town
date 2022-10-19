@@ -318,7 +318,7 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
-	private lastSoot = 0;
+	private lastShoot = 0;
 	health = 100;
 	onHealthUpdate = new Subject<number>();
 	private sprintActivator: SprintActivator = {
@@ -2151,8 +2151,8 @@ export class PonyTownGame implements Game {
 			const weapon = holdWeapons.get(this.player.hold);
 			if (weapon) {
 				const now = Date.now();
-				if (now - this.lastSoot > weapon.specifications.fireRate) {
-					this.lastSoot = now;
+				if (now - this.lastShoot > weapon.specifications.fireRate) {
+					this.lastShoot = now;
 					this.send(s => s.action(Action.Shoot));
 					return true;
 				}
