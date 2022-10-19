@@ -1,6 +1,6 @@
 // NOTE: This is heavily striped logic from guns branch to make it work on master
 
-import { WeaponDescription, WeaponSpeciation } from '../interfaces';
+import { CreateMirrorEntity, Point, WeaponDescription, WeaponSpeciation } from '../interfaces';
 import { point } from '../utils';
 import { CreateEntityMethod } from '../interfaces';
 import { registerHeldWeapons } from './weaponHeldDef';
@@ -47,6 +47,13 @@ export class WeaponBuilder {
 
 	setBarrel(x: number, y: number) {
 		this.base.barrel = point(x, y);
+		return this;
+	}
+	setMuzzleFlash(entities: CreateMirrorEntity[], offset: Point) {
+		this.base.muzzleFlash = {
+			entities,
+			offset
+		};
 		return this;
 	}
 	setWeaponDamage(max: number, min: number) {

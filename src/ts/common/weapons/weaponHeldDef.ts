@@ -1,11 +1,12 @@
 import * as entities from '../entities';
+import { point } from '../utils';
 
 
 import { WeaponBuilder } from './weaponCommon';
 
 export function registerHeldWeapons() {
 	new WeaponBuilder(entities.combatKnife)
-		//.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_wood], point(15, 70))
 		.setBarrel(0.71875, 0)
 		.specification.setDamage(17)
 		.specification.setFireRate(1200)

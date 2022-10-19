@@ -1,6 +1,6 @@
 import {
 	SocialSite, SocialSiteInfo, Eye, Muzzle, Iris, ExpressionExtra, Expression, ServerInfo, ServerFeatureFlags,
-	AccountData, AccountDataFlags
+	AccountData, AccountDataFlags, Pony, MuzzleFlash, WeaponDescription
 } from '../common/interfaces';
 import {
 	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
@@ -10,9 +10,10 @@ import { oauthProviders, isUsingTouch } from './data';
 import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
-import { hasFlag } from '../common/utils';
+import { hasFlag, point, removeItem } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
+import { sample } from '../lodash';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -608,4 +609,24 @@ if (!DEVELOPMENT && !SERVER) {
 	try {
 		new Function(fnCode)();
 	} catch {}
+}
+
+export function createFlash(weapon: WeaponDescription, pony: Pony) {
+	const muzzleFlash = weapon.muzzleFlash;
+	if (muzzleFlash) {
+		const flashEntityRan = sample(muzzleFlash .entities)!;
+		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
+		flashEntity.pickableX = muzzleFlash.offset.x;
+		flashEntity.pickableY = muzzleFlash.offset.y;
+		const flashObject: MuzzleFlash = {
+			entity: flashEntity,
+			lastTime: performance.now(),
+		};
+		pony.ponyState.muzzleFlashesMouth.push(flashObject);
+		setTimeout(() => {
+			removeItem(pony.ponyState.muzzleFlashesMouth, flashObject);
+		}, (flashEntity.animationTime || SECOND));
+		return flashEntity;
+	}
+	return undefined;
 }

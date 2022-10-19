@@ -2,7 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth, MuzzleFlash,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -34,6 +34,12 @@ const holdingDrawOptions: DrawOptions = {
 	...defaultDrawOptions,
 	shadowColor: TRANSPARENT,
 };
+
+const flashDrawOptionsTemplate: DrawOptions = {
+	...defaultDrawOptions,
+	shadowColor: TRANSPARENT,
+};
+
 
 function checker(parts: number[]) {
 	const set = new Set(parts);
@@ -382,6 +388,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (swimming) {
 		batch.drawSprite(wake.behind.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		batch.crop(-40, -70, cropW, cropH);
+	}
+	if (state.muzzleFlashesMouth.length) {
+		drawMuzzleFlashes(batch, state.muzzleFlashesMouth, x, y, options);
 	}
 
 	// selection
@@ -970,7 +979,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraY = 1;
 	}
-
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
 	if (toy !== undefined) {
@@ -1062,6 +1070,7 @@ export function drawHead(
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
+
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
 			drawSet(batch, headSprites, info.head, x, y, WHITE);
@@ -1242,6 +1251,17 @@ function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity |
 
 		if (info.fangs && nose.fangs) {
 			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
+		}
+	}
+}
+
+function drawMuzzleFlashes(batch: Batch, muzzleFlashes: MuzzleFlash[], x: number, y: number, options: Options) {
+	for (const muzzleFlash of muzzleFlashes) {
+		if (muzzleFlash.entity.draw) {
+			muzzleFlash.entity.x = toWorldX(x + toInt(muzzleFlash.entity.pickableX));
+			muzzleFlash.entity.y = toWorldY(y + toInt(muzzleFlash.entity.pickableY));
+			flashDrawOptionsTemplate.gameTime = options.gameTime;
+			muzzleFlash.entity.draw(batch, flashDrawOptionsTemplate);
 		}
 	}
 }

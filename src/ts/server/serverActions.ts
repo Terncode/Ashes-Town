@@ -253,7 +253,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (pony.options && pony.options.hold) {
 					const weapon = holdWeapons.get(pony.options.hold);
 					if (weapon) {
-						this.world.clientAttack(this.client, weapon);
+						this.world.clientAttack(this.client, weapon, pony.options.hold);
 					}
 				}
 				break;

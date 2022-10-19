@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, EntityOrPonyOptions,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, EntityOrPonyOptions, PonyState, MuzzleFlash,
 } from './interfaces';
 import { hasFlag, pushUniq, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
@@ -96,6 +96,7 @@ export function createPony(
 		site: undefined,
 		modInfo: undefined,
 		hold: 0,
+		attackAnimation: 0,
 		[symPalettePonyInfo]: undefined,
 		[symPalettePonyInfo]: undefined,
 		headAnimation: undefined,
@@ -381,6 +382,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			pony.drunkEffect.dirty = false;
 			pony.magicEffect.dirty = false;
 			Object.assign(pony.lastState, ponyState);
+			pony.lastState.muzzleFlashesMouth = [...ponyState.muzzleFlashesMouth];
 		}
 	}
 }
@@ -609,7 +611,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			pony.lastRight !== right ||
 			pony.zzzEffect.dirty || pony.cryEffect.dirty || pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty ||
 			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
-			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
+			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra || state.muzzleFlashesMouth.length ||
 			options.toy !== pony.toy ||
 			!isStateEqual(pony.lastState, state)
 		) {
@@ -617,6 +619,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		}
 	}
 
+	updateFlashes(pony.ponyState, delta, gameTime);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -813,5 +816,18 @@ export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions
 			game.health = optionsUpdate.health!;
 			game.onHealthUpdate.next(game.health);
 		}
+	}
+}
+
+function updateFlashes(state: PonyState, delta: number, gameTime: number) {
+	if (!state.muzzleFlashesMouth.length)
+		return;
+	const updateFlash = (flash: MuzzleFlash) => {
+		if (flash.entity.update) {
+			flash.entity.update(delta, gameTime);
+		}
+	};
+	for (const flash of state.muzzleFlashesMouth) {
+		updateFlash(flash);
 	}
 }

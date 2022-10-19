@@ -751,6 +751,7 @@ export interface Pony extends Entity {
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
+	attackAnimation: number;
 	//palettePonyInfo: PalettePonyInfo | undefined;
 	[symPalettePonyInfo]: PalettePonyInfo | undefined
 	headAnimation: HeadAnimation | undefined;
@@ -2017,9 +2018,15 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	muzzleFlashesMouth: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;
+}
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
 }
 
 export const enum NoDraw {
@@ -2640,6 +2647,10 @@ export interface WeaponDescription {
 	type: number;
 	specifications: WeaponSpeciation;
 	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[],
+		offset: Point,
+	}
 	weaponDamage?: WeaponDamage;
 }
 

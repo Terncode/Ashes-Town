@@ -1042,7 +1042,7 @@ export class World {
 			createAndUpdateCharacterState(client, this.server);
 		}
 	}
-	clientAttack(client: IClient, weapon: WeaponDescription) {
+	clientAttack(client: IClient, weapon: WeaponDescription, weaponId: number) {
 		if(Date.now() - client.lastShot > weapon.specifications.fireRate) {
 			if (client.map.killable.length) {
 				client.lastShot = Date.now();
@@ -1069,7 +1069,7 @@ export class World {
 			}
 			if (client.pony.region) {
 				for (const c of client.pony.region.clients) {
-					c.attack(client.pony.id);
+					c.attack(client.pony.id, weaponId);
 				}
 			}
 		}
