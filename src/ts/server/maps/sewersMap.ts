@@ -3,7 +3,7 @@ import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { random } from 'lodash';
 import { rect } from '../../common/rect';
-import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, Season, MapFlags } from '../../common/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
@@ -66,7 +66,7 @@ function updateSewersMapSeason(world: World, map: ServerMap, season: Season, hol
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
 	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
-
+	map.flags |= MapFlags.EnableMelee;
 	// initialize tiles
 	map.tilesLocked = true;
 	deserializeMap(map, mapData);

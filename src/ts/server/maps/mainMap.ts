@@ -1438,7 +1438,7 @@ export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
 

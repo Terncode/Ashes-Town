@@ -1177,7 +1177,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	const mapSize = 25;
 	const map = createServerMap('secondmap', MapType.None, mapSize, 20, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
 
 	// spawns
 

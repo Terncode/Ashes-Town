@@ -277,7 +277,7 @@ export class PonyTownGame implements Game {
 	[symGameSocket]?: ClientSocketService;
 	canvas?: HTMLCanvasElement;
 	hover = point(0, 0);
-	private drawHealthBars = true;
+	drawHealthBars = true;
 	screenEffects = new ScreenEffects(this);
 	private statsText?: Text;
 	private timeSize = 0;
@@ -2147,14 +2147,16 @@ export class PonyTownGame implements Game {
 		paletteBatch!.flushes = 0;
 	}
 	attack(): boolean {
-		if (this.player && this.player.hold) {
-			const weapon = holdWeapons.get(this.player.hold);
-			if (weapon) {
-				const now = Date.now();
-				if (now - this.lastShoot > weapon.specifications.fireRate) {
-					this.lastShoot = now;
-					this.send(s => s.action(Action.Shoot));
-					return true;
+		if (hasFlag(this[symGameMap].flags, MapFlags.EnableMelee)) {
+			if (this.player && this.player.hold) {
+				const weapon = holdWeapons.get(this.player.hold);
+				if (weapon) {
+					const now = Date.now();
+					if (now - this.lastShoot > weapon.specifications.fireRate) {
+						this.lastShoot = now;
+						this.send(s => s.action(Action.Shoot));
+						return true;
+					}
 				}
 			}
 		}

@@ -56,6 +56,7 @@ export const enum MapFlags {
 	EditableTiles = 4,
 	EdibleGrass = 8,
 	EditableEntitiesFire = 16,
+	EnableMelee = 32,
 }
 
 export const enum NotificationFlags {
