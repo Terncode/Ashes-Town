@@ -259,10 +259,24 @@ export class EditorBox {
 			this.editor.selectedPoints.length = 0;
 		}
 	}
+	private wayPointMonitor?: NodeJS.Timeout;
 	toggleWapPoints() {
 		this.editingWayPoints = !this.editingWayPoints;
 		this.selectingEntities = false;
+		if (this.wayPointMonitor) {
+			clearInterval(this.wayPointMonitor);
+		}
 
+		if(this.editingWayPoints) {
+			this.wayPointMonitor = setInterval(() => {
+				this.game.send(async s => {
+					const path = await s.changeWayPoints();
+					if (path.length > 2) {
+						this.game.editor.wayPoints = path.filter(e => e.length > 2 );
+					}
+				});
+			}, 100);
+		}
 		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
 			this.game.send(async s => {
 				this.game.editor.wayPoints = await s.changeWayPoints();

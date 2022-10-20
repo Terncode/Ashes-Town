@@ -898,7 +898,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			}
 		}
 	}
-	@Method({ promise: true, rateLimit: '5/s', binary: [Bin.Obj] })
+	@Method({ promise: true, binary: [Bin.Obj] })
 	async changeWayPoints() {
 		if (!this.client.mod) {
 			this.client.reporter.danger('Client tried to obtain waypoints with lack of permissions');

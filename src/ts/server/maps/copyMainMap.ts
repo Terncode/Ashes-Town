@@ -42,6 +42,7 @@ import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { createDummyAI } from '../npc/dummyAI';
 import { PathFinder } from '../npc/pathFinder';
+import { createFollowNpc } from '../npc/followAI';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -2516,6 +2517,9 @@ export function createCopyMainMap(world: World): ServerMap {
 			add(entities.apple(x, y));
 		}
 	});
+
+	createFollowNpc(100, 116, 'Follower', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world);
+
 	add(fromEt);
 	add(toEt);
 	add(sign);

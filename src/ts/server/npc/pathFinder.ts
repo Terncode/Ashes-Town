@@ -5,6 +5,8 @@ import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../
 import { ServerMap } from '../serverInterfaces';
 
 export class PathFinder {
+	private readonly CACHE_LIMIT = 10000;
+	private readonly DISCOVERY_LIMIT = 1000;
 	private readonly tolerance = 1;
 	private readonly step = 1 / (REGION_SIZE * 0.5);
 	private from: PathNode;
@@ -14,6 +16,7 @@ export class PathFinder {
 	private closed: PathNode[] = [];
 	private open: PathNode[] = [];
 	private lastNode?: PathNode;
+	unsuccessful = false;
 
 	constructor(private map: ServerMap, from: Point, to: Point, private readonly airline = false) {
 		const toX = Math.round(to.x);
@@ -43,6 +46,11 @@ export class PathFinder {
 			const current = this.open.sort((a,b) => a.calc < b.calc ? -1 : 1)[0];
 			removeItem(this.open, current);
 			pushUniq(this.closed, current);
+			if (this.open.length > this.DISCOVERY_LIMIT || this.closed.length > this.DISCOVERY_LIMIT || this.cache.size > this.CACHE_LIMIT){
+				this.lastNode = current;
+				this.unsuccessful = true;
+				return;
+			}
 			if (distance(current, this.to) < this.tolerance) {
 				this.lastNode = current;
 				return;
