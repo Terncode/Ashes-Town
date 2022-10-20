@@ -1,12 +1,14 @@
-import { IClient, NPC, ServerMap, ServerRegion } from '../serverInterfaces';
+import { IClient, NPC, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import * as entities from '../../common/entities';
 import { EntityFlags, Point } from '../../common/interfaces';
 import { encryptInfo } from '../characterUtils';
-import { moveTowards, setEntityName } from '../entityUtils';
-import { distance, last, pushUniq } from '../../common/utils';
+import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
+import { attachDebugMethod, distance, distanceXY, last, point, pushUniq } from '../../common/utils';
 import { PathFinder } from './pathFinder';
 import { PONY_SPEED_SPRINT,  REGION_SIZE } from '../../common/constants';
+import { createRegionAround, stopMoving } from './AIUtils';
+import { isEntityColliding } from '../../common/collision';
 
 export function createFollowNpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World ) {
 	const entity = entities.pony(x, y) as NPC;
@@ -22,7 +24,13 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 	let findCloses = 0;
 	let waypoints: Point[] = [];
 	let following: IClient | undefined;
-	const t = 0.5;
+	const t = 1;
+
+	let lastX = x;
+	let lastY = y;
+	const STUCK_DETECTION = 0.1;
+	const UNSTUCK = 10;
+	let stuckCounter = 1;
 
 	entity.serverUpdate = (delta, now) => {
 		findCloses += delta;
@@ -49,20 +57,21 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 						following = undefined;
 						entity.wayPoints = undefined;
 						waypoints = [];
+						stopMoving(entity, now);
 					} else {
 						const path = pathFinder.trace();
 						entity.wayPoints = waypoints = path;
 						following = closest;
 					}
-					//world.addEntity(entities.spawnPole(path[0].x, path[0].y), serverMap);
 				} else {
+					stopMoving(entity, now);
 					following = undefined;
 					entity.wayPoints = undefined;
 				}
 			}
 		}
 		if (following && (following.offline || following.map !== serverMap) ) {
-			moveTowards(entity, entity.x, entity.y, 0, now);
+			stopMoving(entity, now);
 			following = undefined;
 			waypoints = [];
 		}
@@ -71,11 +80,10 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 				const waypoint = waypoints[i];
 				const dist = distance(entity, waypoint);
 				if (dist < t) {
-					//console.log(dist, i, waypoints.length - i);
 					waypoints.splice(i, waypoints.length - i);
 					if (waypoints.length === 0) {
 						delete entity.wayPoints;
-						moveTowards(entity, waypoint.x, waypoint.y, 0, now);
+						stopMoving(entity, now);
 					}
 					break;
 				}
@@ -83,30 +91,47 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 			if (waypoints.length) {
 				const waypoint = last(waypoints)!;
 				moveTowards(entity, waypoint.x, waypoint.y, PONY_SPEED_SPRINT, now);
+				if (distanceXY(lastX,lastY, entity.x,entity.y) < STUCK_DETECTION) {
+					stuckCounter++;
+				} else {
+					stuckCounter = 0;
+				}
+				if (stuckCounter > UNSTUCK) {
+					fixPosition(entity, serverMap, waypoint.x, waypoint.y, false); // 🤫
+					stuckCounter = 0;
+				}
+			}
+		} else if (following && distance(following.pony, entity) > 3) {
+			if (distanceXY(lastX,lastY, entity.x,entity.y) < STUCK_DETECTION) {
+				stuckCounter++;
+			} else {
+				stuckCounter = 0;
+			}
+			if (stuckCounter > UNSTUCK) {
+				const points: Point[] = [];
+				const a = 2;
+				for (let x = entity.x - a; x < entity.x + a; x += a) {
+					for (let y = entity.y - a; y < entity.y + a; y += a) {
+						if (x !== entity.x && y !== entity.y) {
+							points.push(point(x, y));
+						}
+					}
+				}
+				points.sort(() => Math.random() > 0.5 ? 1 : -1);
+				for (const {x , y} of points) {
+					if (!isEntityColliding(x,y,serverMap, false)){
+						fixPosition(entity, serverMap, x, y, false);
+						stuckCounter = 0;
+						return;
+					}
+				}
+				fixPosition(entity, serverMap, x, y, false);
 			}
 
 		}
+		lastX = entity.x;
+		lastY = entity.y;
 
 	};
 	world.addEntity(entity, serverMap);
-}
-
-export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) {
-	if (!region) {
-		return [];
-	}
-	const index = serverMap.regions.indexOf(region);
-	const topLeft =      serverMap.regions[index - serverMap.regionsX - 1];
-	const top =          serverMap.regions[index - serverMap.regionsX];
-	const topRight =     serverMap.regions[index - serverMap.regionsX + 1];
-
-	const left =         serverMap.regions[index - 1];
-	const middle =       serverMap.regions[index];
-	const right =        serverMap.regions[index + 1];
-
-	const bottomLeft =   serverMap.regions[index + serverMap.regionsX - 1];
-	const bottomMiddle = serverMap.regions[index + serverMap.regionsX  ];
-	const bottomRight =  serverMap.regions[index + serverMap.regionsX + 1];
-
-	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }

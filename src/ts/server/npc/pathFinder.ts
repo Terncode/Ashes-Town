@@ -4,9 +4,14 @@ import { Point } from '../../common/interfaces';
 import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../../common/utils';
 import { ServerMap } from '../serverInterfaces';
 
+
+// NOTE: This is not optimized and should not be used for future NPCs
+// better structure is needed as this one is creating a lot of memory garbage!
 export class PathFinder {
+	// Whatever you do. DO NOT REMOVE LIMIT
+	// These are keeping server from crashing "running out of memory"
 	private readonly CACHE_LIMIT = 10000;
-	private readonly DISCOVERY_LIMIT = 1000;
+	private readonly DISCOVERY_LIMIT = 3500;
 	private readonly tolerance = 1;
 	private readonly step = 1 / (REGION_SIZE * 0.5);
 	private from: PathNode;

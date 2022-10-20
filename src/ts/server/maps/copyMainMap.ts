@@ -2513,6 +2513,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(96.656, 107.625));
 	add(entities.barrel1blue(96.625, 107.958));
 
+	add(entities.fence1(84.813, 116.417));
+
 	const from = point(86, 113);
 	const to = point(77, 99);
 	const pathFinder = new PathFinder(map, from, to);
