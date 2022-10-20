@@ -1485,7 +1485,7 @@ export const melee = [
 const barrelCollider = mixColliderRounded(-16, -10, 30, 15, 5);
 const barrelColliderBuried2 = mixColliderRounded(-16, 6, 30, 17, 5);
 const barrelLight = 0x06ff0020;
-const mixBarrelLight = mixLight(barrelLight, -1, 17, 70, 100);
+const mixBarrelLight = mixLight(barrelLight, -1, 17, 110, 140);
 export const barrelLightLeak1 = registerMix(n('barrelLightLeak1'), mixLight(0x06ff0020, 0, 0, 50, 30));
 
 export const barrel = registerMix(n('barrel'),
@@ -1495,7 +1495,7 @@ export const barrel = registerMix(n('barrel'),
 export const barrelTall = registerMix(n('barrelTall'),
 	mixDrawShadowless(sprites.barrel_rad1, 13, 61, 0),
 	mixLightSprite(sprites.light_barrel, 0xffff00ff, 13, 61),
-	mixLight(barrelLight, -1, 39, 70, 99),
+	mixLight(barrelLight, -1, 39, 110, 139),
 	mixOrder(1), barrelCollider);
 
 export const barrelburied1 = registerMix(n('barrelburied1'),
@@ -4493,6 +4493,13 @@ export const manhole = registerMix(n('manhole'),
 		winter: { sprite: sprites.misc6_manhole, dx: 20, dy: 3, palette: 1 },
 	}), mixFlags(EntityFlags.StaticY));
 
+export const manholeClosed = doodad(n('manholeClosed'),
+	sprites.misc6_manholeClosed, 20, 3, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+export const manholeGlow = registerMix(n('manholeGlow'),
+	mixDraw(sprites.manholeGlow, -1, 18, 0),
+	mixLightSprite(sprites.light_manholeGlow, 0xffff00ff, -1, 18),
+	mixLight(barrelLight, 0, -12, 70, 32));
+
 export const manholeLight = registerMix(n('manholeLight'),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
 	mixFlags(EntityFlags.OnOff));
@@ -7063,6 +7070,8 @@ export const deadHanged1 = doodad(n('deadHanged1'), sprites.deadChar_hangedwinte
 //	}),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const deadHanged1Xmas = doodad(n('deadHanged1Xmas'), sprites.deadChar_hangedwinterxmas, -2, 184, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixLightSprite(sprites.hangedwinterxmas_light, WHITE, -2, 184));
+export const deadHangedEmpty = doodad(n('deadHangedEmpty'), sprites.deadChar_hangedEmpty, -2, 184, 0,
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const deadHanged2 = doodad(n('deadHanged2'), sprites.deadChar_hanged, -2, 184, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_hangedblood, -10, 125, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
@@ -7098,6 +7107,12 @@ export const bloodStatueDrip = registerMix(n('bloodStatueDrip'),
 export const bloodPoster = doodad(n('bloodPoster'), sprites.halloweenBlood_posterblood, 0, 62, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStableDoor = doodad(n('bloodStableDoor'), sprites.halloweenBlood_stabledoorblood, 0, 16, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodfloortriangle = doodad(n('bloodfloortriangle'), sprites.bloodfloor_triangle, 0, -6, 0);
+
+export const bloodfloorGrip1 = registerMix(n('bloodfloorGrip1'), mixDraw(sprites.bloodfloor_grip1, 0, -6, 0), mixLightSprite(sprites.light_grip1, 0x730c10ff, 0, -6));
+export const bloodfloorGrip2 = registerMix(n('bloodfloorGrip2'), mixDraw(sprites.bloodfloor_grip2, 0, -6, 0), mixLightSprite(sprites.light_grip2, 0x730c10ff, 0, -6));
+export const bloodfloorGrip3 = registerMix(n('bloodfloorGrip3'), mixDraw(sprites.bloodfloor_grip3, 0, -6, 0), mixLightSprite(sprites.light_grip3, 0x730c10ff, 0, -6));
+export const bloodfloorGrip4 = registerMix(n('bloodfloorGrip4'), mixDraw(sprites.bloodfloor_grip4, 0, -6, 0), mixLightSprite(sprites.light_grip4, 0x730c10ff, 0, -6));
+
 
 export const halloweenSan = doodad(n('halloweenSan'), sprites.halloween_san, 8, 63, 0, mixColliderRounded(-10, -5, 22, 8, 3, false));
 export const halloweenTrick = doodad(n('halloweenTrick'), sprites.halloween_trick, 4, 12, 0, mixOrder(1));
@@ -8370,6 +8385,15 @@ export const wpn_mouth_meleeSwing1_blue: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_blue'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_blue-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false, flipped: true}), mixOrder(1))
 );
+
+/*export const wpn_mouth_meleeSwing1_blue1: CreateMirrorEntity = createMirror(
+	registerMix(n('wpn_mouth_meleeSwing1_blue1'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: true, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
+	registerMix(n('wpn_mouth_meleeSwing1_blue1-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: true, flipped: true}), mixOrder(1))
+);
+export const wpn_mouth_meleeSwing1_blue2: CreateMirrorEntity = createMirror(
+	registerMix(n('wpn_mouth_meleeSwing1_blue2'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: true, lightSprite: sprites.light_melee_swing1_dimmed}), mixOrder(1)),
+	registerMix(n('wpn_mouth_meleeSwing1_blue2-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: true, flipped: true}), mixOrder(1))
+);*/
 
 export const cliffFix = registerMix(n('cliffFix'),
 	mixDrawSeasonal({

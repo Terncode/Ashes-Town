@@ -1143,19 +1143,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isHalloween) {
 		// caveeyes
-		spawnDeathGrip({
-			points: [
-				point(100, 47),
-				point(96, 47.5),
-				point(99, 42),
-				point(102, 44),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-		});
-		add(entities.bloodfloortriangle(98.5125, 45.625));
 
 		createAnimatedSkeleton(63.4375, 5.25, add);
 		createAnimatedSkeleton(59.25, 146.5, add);
@@ -1309,6 +1296,19 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
 		add(entities.rock2(50, 87));
 		add(entities.statuelunaFountain(96.46875, 118.584));
+		spawnDeathGrip({
+			points: [
+				point(100, 47),
+				point(96, 47.5),
+				point(99, 42),
+				point(102, 44),
+			],
+			map,
+			world,
+			presenceTime: () => SECOND * 1.75,
+			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+		});
+		add(entities.bloodfloortriangle(98.5125, 45.625));
 
 	}
 
@@ -1384,6 +1384,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.toysLightGreen(97.46875, 37.417));
 		add(entities.toysLightGreen(97.65625, 38.625));
 		add(entities.toysLightGreen(97.375, 40.584));
+	} else if (isHalloween) {
+		add(entities.deadHangedEmpty(97.09375, 45));
 	} else {
 		add(entities.deadHanged1(97.09375, 45));
 		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
@@ -2826,23 +2828,46 @@ export function createMainMap(world: World): ServerMap {
 	const tmX = 0.094;
 	const tmY = 0.292;
 
-	add(entities.manhole(40.75, 32));
-	add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
+	add(entities.triggerManhole(68.78125 + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	if (isHalloween) {
+		add(entities.manholeClosed(40.75, 32));
+		add(entities.manholeClosed(19.15625, 93));
+		add(entities.manholeClosed(31, 138));
+		add(entities.manholeClosed(120.5, 127));
+		add(entities.manholeClosed(127.8125, 46.75));
+		add(entities.manholeGlow(68.78125, 16));
+		add(entities.manhole(68.78125, 16));
+		addRadiationParticles(68.96875, 16.625);
+		addRadiationParticle(69.375, 16);
+		addRadiationParticle(68.25, 16.5);
+		addRadiationParticle(68.625, 17.5);
+		addRadiationParticle(69.6875, 17);
+		addRadiationParticle(69.21875, 17.375);
+		addRadiationParticle(82.5625, 21.25);
+		addRadiationParticle(90.34375, 28.75);
+		addRadiationParticle(96.75, 45.34);
+		add(entities.bloodfloorGrip4(69.844, 15.917));
+		add(entities.bloodfloorGrip3(79.531, 20.708));
+		add(entities.bloodfloorGrip2(91.875, 19.417));
+		add(entities.bloodfloorGrip1(94.3125, 38));
+	} else {
+		add(entities.manhole(40.75, 32));
+		add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
 
-	add(entities.manhole(68.78125, 16));
-	add(entities.triggerManhole(68.78125  + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+		add(entities.manhole(68.78125, 16));//top
 
-	add(entities.manhole(19.15625, 93));
-	add(entities.triggerManhole(19.15625 + tmX, 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
+		add(entities.manhole(19.15625, 93));
+		add(entities.triggerManhole(19.15625 + tmX, 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
 
-	add(entities.manhole(31, 138));
-	add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+		add(entities.manhole(31, 138));
+		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 
-	add(entities.manhole(120.5, 127));
-	add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+		add(entities.manhole(120.5, 127));
+		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
-	add(entities.manhole(127.8125, 46.75));
-	add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+		add(entities.manhole(127.8125, 46.75));
+		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');	
+	}
 
 
 	house3(118.59375, 35.75, 2, true, true, true, add);

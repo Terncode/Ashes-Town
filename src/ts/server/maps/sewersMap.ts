@@ -13,7 +13,7 @@ import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
-import { sewerBubbleAnim } from '../../common/entities';
+import { ParticleRadiationAnimation, sewerBubbleAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
@@ -45,13 +45,124 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
+	const addRadiationParticle = (x: number, y: number) => {
+		const entity = add(entities.particlesRadiation(x, y));
+
+		let delay = 5;
+
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.5) {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
+					delay = random(1, 3, true);
+				} else {
+					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2back);
+					delay = random(1, 3, true);
+				}
+			}
+		};
+	};
+
+	const addRadiationParticles = (x: number, y: number) => {
+		const rand = Math.random() * 0.2;
+
+		addRadiationParticle(x - 0.45, y - 1 + rand * 0.5);
+		addRadiationParticle(x + 0.094 - 0.45 + rand, y - 0.7 + 0.625 + rand);
+		addRadiationParticle(x + 0.2813 - 0.45 + rand, y - 0.7 + 0.875 + rand);
+		addRadiationParticle(x + 0.6563 - 0.45 + rand, y - 0.7 + 0.75 + rand);
+		addRadiationParticle(x + 0.813 - 0.45 + rand, y - 0.7 + 0.375 + rand);
+		addRadiationParticle(x + 0.938 - 0.45 + rand, y - 0.7 + rand);
+	};
 
 	if (isHalloween) {
+		
 		add(entities.jackoOn(39.625, 46.5));
 		add(entities.jackoOn(75.28125, 47.42));
 		add(entities.jackoOn(76.75, 81.25));
 		add(entities.jackoOn(39.625, 99.375));
+
+		add(entities.barrel(56.719, 28.000));
+		add(entities.barrel(34.531, 28.375));
+		add(entities.barrel(48.500, 46.542));
+		add(entities.barrelTall(49.125, 47.208));
+		add(entities.barrel2redleak1(49.156, 47.125));
+		add(entities.barrel(97.313, 42.500));
+		add(entities.barrel(96.625, 41.750));
+		add(entities.barrelTall(96.750, 41.875));
+		add(entities.barrel2redleak1(97.281, 83.917));
+		add(entities.barrel2redleak1(52.656, 99.833));
+		add(entities.barrel(22.719, 47.208));
+		add(entities.barrel(40.469, 73.750));
+		add(entities.barrelTall(40.563, 73.792));
+		add(entities.barrelTall(59.656, 92.458));
+		add(entities.barrel(60.844, 91.875));
+		add(entities.barrel(59.750, 93.583));
+		add(entities.barrel(72.063, 93.333));
+		add(entities.barrel(35.781, 102.167));
+		add(entities.barrel(36.156, 38.875));
+		add(entities.barrel(48.500, 85.625));
+		add(entities.barrel(49.469, 85.875));
+		add(entities.barrel(44.375, 85.833));
+		add(entities.barrelTall(48.500, 85.625));
+		add(entities.barrelTall(49.406, 85.958));
+		add(entities.barrel(47.000, 85.500));
+		add(entities.barrelTall(44.438, 85.875));
+		add(entities.barrel(45.250, 88.167));
+		add(entities.barrel(91.313, 81.667));
+		add(entities.barrel(88.500, 47.333));
+		add(entities.barrel(63.344, 44.500));
+		add(entities.barrelTall(63.375, 44.583));
+		addRadiationParticles(56.719, 28.000);
+		addRadiationParticles(34.531, 28.375);
+		addRadiationParticles(48.500, 46.542);
+		addRadiationParticles(49.156, 47.125);
+		addRadiationParticles(97.313, 42.500);
+		addRadiationParticles(96.625, 41.750);
+		addRadiationParticles(97.281, 83.917);
+		addRadiationParticles(52.656, 99.833);
+		addRadiationParticles(22.719, 47.208);
+		addRadiationParticles(40.469, 73.750);
+		addRadiationParticles(60.844, 91.875);
+		addRadiationParticles(59.750, 93.583);
+		addRadiationParticles(72.063, 93.333);
+		addRadiationParticles(35.781, 102.167);
+		addRadiationParticles(36.156, 38.875);
+		addRadiationParticles(48.500, 85.625);
+		addRadiationParticles(49.469, 85.875);
+		addRadiationParticles(44.375, 85.833);
+		addRadiationParticles(47.000, 85.500);
+		addRadiationParticles(45.250, 88.167);
+		addRadiationParticles(91.313, 81.667);
+		addRadiationParticles(88.500, 47.333);
+		addRadiationParticles(63.344, 44.500);
 	}
+
+	if(!isHalloween)  {
+		//Spawn bottomleft
+		add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
+		//Spawn bottomright
+		add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
+		//Spawn topright
+		add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
+		add(entities.lanternOn(63.15625, 41.25));
+		//Spawn upper
+		add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
+		//Spawn boat
+		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
+	}
+	//Spawn top
+	add(entities.sewersLadder(29, 60)); //boat
+	add(entities.sewersLadder(47.5, 27)); //upper
+	add(entities.sewersLadder(96.5, 41)); //topright
+	add(entities.sewersLadder(91, 81)); //bottomright
+	add(entities.sewersLadder(42, 99)); //bottom left
+
+	add(entities.sewersLadder(61.5, 7)); //top
+	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
 }
 
 function updateSewersMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -480,15 +591,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(createSignWithText(62.40625, 7, 'Hill', `Hill`, entities.sewerSign));
 	add(createSignWithText(46.5, 27, 'Tradepost', `Tradepost`, entities.sewerSign));
 
-	//Spawn upper
-	add(entities.sewersLadder(47.5, 27));
-	add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
-
-	//Spawn top
-	add(entities.sewersLadder(61.5, 7));
-	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
-
-
 	add(entities.graffitiA2(81, 41));
 
 	add(entities.graffitiPayne(75, 81));
@@ -652,31 +754,11 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewersRail2(92.59375, 44.8));
 	add(entities.sewersRail3(94.28125, 44.8));
-	//Spawn boat
-	add(entities.sewersLadder(29, 60));
-	add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
-
 
 	add(entities.sewersBridgeHorizontal(41, 57));
 	add(entities.sewersBridgeHorizontal(43, 57));
 	add(entities.sewersBridgeHorizontal(45, 57));
-
-
-	//Spawn bottomleft
-	add(entities.sewersLadder(42, 99));
-	add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
-
-
-	//Spawn bottomright
 	add(entities.graffitiA1(65, 41));
-
-	add(entities.sewersLadder(91, 81));
-	add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
-
-	//Spawn topright
-	add(entities.sewersLadder(96.5, 41));
-	add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
-	add(entities.lanternOn(63.15625, 41.25));
 
 	add(entities.neonRusty1off(45, 27));
 	add(entities.neonRusty1(51, 41));
@@ -1104,6 +1186,7 @@ export function createSewersMap(world: World): ServerMap {
 		point(34.47, 29.5),
 		point(45.72, 29.5),
 		point(49.02, 27.81),
+		point(56.63, 30.17),
 		point(60.55, 27.82),
 		point(62.22, 25.98),
 		point(61.97, 30.44),
@@ -1118,7 +1201,7 @@ export function createSewersMap(world: World): ServerMap {
 	]));
 	addEntities(createRadroach([
 		point(35.58, 46.77),
-		point(22.78, 46.54),
+		point(24, 46.54),
 		point(24.23, 53.65),
 		point(23.28, 62.29),
 		point(26.14, 60.67),
@@ -1140,12 +1223,12 @@ export function createSewersMap(world: World): ServerMap {
 		point(87.24, 44.16),
 		point(95.4, 43.67),
 		point(97.29, 46.65),
-		point(97, 42.01),
+		point(94.5, 42.01),
 		point(90.26, 41.45),
 		point(83.77, 44.06),
 		point(71.24, 42.5),
 		point(63.4, 42.56),
-		point(62.59, 44.04),
+		point(62, 44.04),
 		point(61.87, 39.84),
 		point(61.06, 42.15),
 		point(58.09, 42.5),
