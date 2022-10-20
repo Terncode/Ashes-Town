@@ -295,7 +295,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	//pier
 	pierBridge(37.34375, 31.209, false, true, add);
-	add(entities.triggerBoat(39.25, 38.9375)).interact = (_, client) => goToMap(world, client, '', 'harbor');
+	add(entities.triggerBoat(39.25, 38.9375)).interact = (_, client) => goToMap(world, client, 'main', 'harbor');
 	add(entities.lanternOn(40.09375, 38.75));
 	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));

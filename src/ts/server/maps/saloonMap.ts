@@ -529,7 +529,7 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.vodkaTall2(16.53125 + aa1, 4.25));
 	add(entities.sparkleCola1Tall2(17.09375 + aa1, 4.25));
 
-	add(entities.trigger3x1(29.5, 23.5)).trigger = (_, client) => goToMap(world, client, '', 'saloon');
+	add(entities.trigger3x1(29.5, 23.5)).trigger = (_, client) => goToMap(world, client, 'main', 'saloon');
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H

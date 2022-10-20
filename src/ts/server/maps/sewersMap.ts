@@ -482,11 +482,11 @@ export function createSewersMap(world: World): ServerMap {
 
 	//Spawn upper
 	add(entities.sewersLadder(47.5, 27));
-	add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole1');
+	add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
 
 	//Spawn top
 	add(entities.sewersLadder(61.5, 7));
-	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-top');
+	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
 
 
 	add(entities.graffitiA2(81, 41));
@@ -654,7 +654,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersRail3(94.28125, 44.8));
 	//Spawn boat
 	add(entities.sewersLadder(29, 60));
-	add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-boat');
+	add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
 
 
 	add(entities.sewersBridgeHorizontal(41, 57));
@@ -664,18 +664,18 @@ export function createSewersMap(world: World): ServerMap {
 
 	//Spawn bottomleft
 	add(entities.sewersLadder(42, 99));
-	add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-bottomleft');
+	add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
 
 
 	//Spawn bottomright
 	add(entities.graffitiA1(65, 41));
 
 	add(entities.sewersLadder(91, 81));
-	add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-bottomright');
+	add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
 
 	//Spawn topright
 	add(entities.sewersLadder(96.5, 41));
-	add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, '', 'manhole-topright');
+	add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
 	add(entities.lanternOn(63.15625, 41.25));
 
 	add(entities.neonRusty1off(45, 27));

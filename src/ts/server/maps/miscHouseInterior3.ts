@@ -174,7 +174,7 @@ export function createHouseInterior3(world: World): ServerMap {
 
 	wallController.lockOuterWalls = true;
 
-	add(entities.trigger3x1(5, 12.75)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior3exit');
+	add(entities.trigger3x1(5, 12.75)).trigger = (_, client) => goToMap(world, client, 'main', 'mischouseinterior3exit');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

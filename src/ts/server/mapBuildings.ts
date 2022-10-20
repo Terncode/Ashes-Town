@@ -412,7 +412,7 @@ export function caveElevator(x: number, y: number, ins: boolean, world: World, a
 		add(entities.caveEBar2 (x + 2.4375, y + 3.92));
 		add(entities.caveEFade1 (x - 0.09375, y + 4.25));
 		add(entities.caveEFade1 (x + 2.4375, y + 4.25));
-		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, 'main', 'cave');
 	} else {
 		add(entities.caveEDoors (x + 0.15625, y + 3.5));
 		add(entities.caveTopHor (x - 0.21875, y + 4.4));

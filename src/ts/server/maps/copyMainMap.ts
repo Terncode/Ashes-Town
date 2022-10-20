@@ -802,7 +802,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
 
 	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
-	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, '', 'test');
+	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
 
 
 	add(entities.chemlightBlue(53.75, 21));
@@ -2358,8 +2358,16 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.radiosetMicOnly(60, 18));
 	add(entities.radio2(61, 18));
 
-	add(entities.gunpone2(100, 100));
-	add(entities.gunpone(105, 100));
+	add(entities.wpn_mouth_meleeSwing1_blue(79.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_brown(80.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_gray(81.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_gray2(82.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_gray3(83.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_purple(84.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_red(85.000, 25.000));
+	add(entities.wpn_mouth_meleeSwing1_wood(86.000, 25.000));
+	//add(entities.wpn_mouth_meleeSwing1_blue1(87, 25.000));
+	//add(entities.wpn_mouth_meleeSwing1_blue2(88, 25.000));
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
 

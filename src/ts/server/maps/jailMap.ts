@@ -176,7 +176,7 @@ export function createJailMap(world: World): ServerMap {
 	//	killPlayer(client, LeaveReason.Outbounds, true);
 	//}
 
-	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, '', 'boats');
+	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'boats');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

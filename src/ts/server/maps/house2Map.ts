@@ -103,7 +103,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	wallController.lockWall(5, 15, 'yAxis');
 
 	add(entities.triggerDoor(5, map.height))
-		.trigger = (_, client) => goToMap(world, client, '', 'house');
+		.trigger = (_, client) => goToMap(world, client, 'main', 'house');
 
 	addEditable(entities.window1(2, windowY));
 	addEditable(entities.window1(5, windowY));
