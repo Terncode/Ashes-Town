@@ -4,7 +4,7 @@ import * as entities from '../../common/entities';
 import { EntityFlags, Point } from '../../common/interfaces';
 import { encryptInfo } from '../characterUtils';
 import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
-import { attachDebugMethod, distance, distanceXY, last, point, pushUniq } from '../../common/utils';
+import { distance, distanceXY, last, point, pushUniq } from '../../common/utils';
 import { PathFinder } from './pathFinder';
 import { PONY_SPEED_SPRINT,  REGION_SIZE } from '../../common/constants';
 import { createRegionAround, stopMoving } from './AIUtils';
