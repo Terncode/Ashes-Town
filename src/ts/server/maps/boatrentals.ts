@@ -54,7 +54,7 @@ export function createBoatRentalsMap(world: World): ServerMap {
 	add(entities.apple(7, 7));
 
 
-	add(entities.trigger3x1(6, 10.75)).trigger = (_, client) => goToMap(world, client, '', 'boats');
+	add(entities.trigger3x1(6, 10.75)).trigger = (_, client) => goToMap(world, client, 'main', 'boats');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

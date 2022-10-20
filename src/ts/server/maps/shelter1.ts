@@ -179,7 +179,7 @@ export function createShelter1(world: World): ServerMap {
 	hvoid(1.875, 5, 13, false);
 	hvoid(21.125, 5, 13, false);
 
-	add(entities.triggerLadder(7.59375, 4.125)).trigger = (_, client) => goToMap(world, client, '', 'shelter');
+	add(entities.triggerLadder(7.59375, 4.125)).trigger = (_, client) => goToMap(world, client, 'main', 'shelter');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

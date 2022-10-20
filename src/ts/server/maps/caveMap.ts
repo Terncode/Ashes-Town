@@ -872,7 +872,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(25, 12));
 	add(entities.caveFill(21, 27));
 
-	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'main', 'cave');
 	//add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	add(entities.lanternOn(15.5, 7.375));
