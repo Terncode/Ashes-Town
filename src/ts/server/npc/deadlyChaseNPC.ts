@@ -1,6 +1,6 @@
 import { last, random } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
-import { PONY_SPEED_SPRINT, REGION_SIZE, SECOND } from '../../common/constants';
+import { PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
 import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Point, Rect, WeaponDescription } from '../../common/interfaces';
@@ -29,6 +29,7 @@ export class DeadlyChaseNPC {
 	private readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly ATTACK_RANGE = 1;
 	private readonly MOVE_DISTANCE = 1;
+	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
 	private readonly PATH_FINDER_RATE = 0.25; // do not lower this number
 	private readonly WAYPOINT_DISTANCE = 1;
@@ -266,16 +267,30 @@ export class DeadlyChaseNPC {
 		return false;
 	}
 
+	private slowlyApproach(now: number) {
+		if (!this.entity || !this.target)
+			return;
+		const dist = distance(this.target.pony, this.entity);
+		if (dist < this.MOVE_DISTANCE) {
+			this.stuckCounter = 0;
+			if (dist > this.MOVE_DISTANCE_SLOW) {
+				moveTowards(this.entity, this.target.pony.x, this.target.pony.y, PONY_SPEED_WALK, now);
+				return true;
+			} else {
+				stopMoving(this.entity, now);
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private followWayPoints(now: number) {
 		if (!this.entity || !this.target)
 			return;
 
-		const dist = distance(this.target.pony, this.entity);
-		if (dist < this.MOVE_DISTANCE) {
-			this.stuckCounter = 0;
-			stopMoving(this.entity, now);
+		if (this.slowlyApproach(now))
 			return;
-		}
+
 		if (this.waypoints.length) {
 			for (let i = 0; i < this.waypoints.length; i++) {
 				const waypoint = this.waypoints[i];
@@ -283,7 +298,7 @@ export class DeadlyChaseNPC {
 				if (dist < this.WAYPOINT_DISTANCE) {
 					this.waypoints.splice(i, this.waypoints.length - i);
 					if (this.waypoints.length === 0) {
-						stopMoving(this.entity, now);
+						this.slowlyApproach(now);
 					}
 					break;
 				}
@@ -302,6 +317,7 @@ export class DeadlyChaseNPC {
 				}
 			}
 		} else {
+			const dist = distance(this.target.pony, this.entity);
 			if (dist > this.ATTACK_RANGE) {
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
@@ -319,7 +335,7 @@ export class DeadlyChaseNPC {
 						}
 					}
 					points.sort(() => Math.random() > 0.5 ? 1 : -1);
-					for (const {x , y} of points) {
+					for (const { x, y } of points) {
 						if (!isEntityColliding(x, y, this.serverMap, false)){
 							fixPosition(this.entity, this.serverMap, x, y, false);
 							this.stuckCounter = 0;
@@ -327,6 +343,8 @@ export class DeadlyChaseNPC {
 						}
 					}
 				}
+			} else {
+				this.slowlyApproach(now);
 			}
 		}
 	}
@@ -350,8 +368,6 @@ export class DeadlyChaseNPC {
 							this.entity.wayPoints = path;
 						}
 					}
-				} else {
-					stopMoving(this.entity, now);
 				}
 			}
 		}
