@@ -18,6 +18,9 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
+import { invMeatStickEmpty } from '../../common/inventory';
+import { holdWeapons } from '../../common/weapons/weaponCommon';
+import { ChaserBehavior, DeadlyChaseNPC } from '../npc/deadlyChaseNPC';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -1587,5 +1590,20 @@ export function createSewersMap(world: World): ServerMap {
 	updateSewersMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateSewersMapSeason;
 
+	const weapon = holdWeapons.get(entities.combatKnife.type);
+	if (!weapon) throw new Error('Missing weapon');
+
+	const behaviour: ChaserBehavior = {
+		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.landmineExplosion,
+		onSpawnEntity: 	entities.landmineExplosion,
+		weapon,
+		dropItem: invMeatStickEmpty, // optional
+		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
+		respawnTime: MINUTE,
+	};
+
+	const chaser = new DeadlyChaseNPC(rect(41, 99.3, 16, 2.33), 'ATTACKER', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world, behaviour);
+	chaser.start();
 	return map;
 }
