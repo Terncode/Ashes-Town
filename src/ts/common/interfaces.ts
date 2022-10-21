@@ -676,7 +676,7 @@ export interface EntityPart {
 	//animation duration
 	animationTime?: number;
 
-
+	maxHealth?: number;
 	healthBar?: HealthBar;
 	health?: number;
 }
@@ -1123,6 +1123,7 @@ export interface PonyOptions {
 	modInfo?: ModInfo;
 
 	health?: number;
+	maxHealth?: number;
 	healthDamageTaken?: number
 }
 

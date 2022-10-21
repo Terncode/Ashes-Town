@@ -67,6 +67,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (options.npcInteract) {
 			pony.npcInteract = options.npcInteract;
 		}
+		pony.maxHealth = options.maxHealth;
 		if (type !== PONY_TYPE) {
 			const anEntity = createAnEntity(type, id, x, y, options, game.paletteManager, game);
 			Object.assign(pony, anEntity);
@@ -89,6 +90,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	addEntityToMapRegion(game[symGameMap], region, entity);
 
 	if (isPony(entity)) {
+		console.log('adding horse', options);
 		if (id === game.playerId) {
 			game.apply(() => setupPlayer(game, entity as Pony));
 		}
@@ -107,6 +109,16 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!entity.npc) {
 			pushUniq(game[symGameMap].entitiesWithHealth, entity);
 		}
+		if (options.health) {
+			entity.health = options.health;
+			entity.healthBar = {
+				diff: 0,
+				health: options.health,
+				numbers: [],
+				time: 100,
+			};
+		}
+		entity.maxHealth = options.maxHealth;
 	}
 	if (options.npc) {
 		entity.npc = options.npc;

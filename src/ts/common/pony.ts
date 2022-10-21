@@ -130,6 +130,7 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
+		maxHealth: MAX_HEALTH,
 		healthBar: {
 			numbers: [],
 			time: 0,
@@ -785,8 +786,11 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	const healthBar: Partial<HealthBar> = entity.healthBar || {
 		numbers: [],
 	};
-	const newHealth = entity.health || MAX_HEALTH;
-	const oldHealth = healthBar.health || MAX_HEALTH;
+
+
+	const max = entity.maxHealth || MAX_HEALTH;
+	const newHealth = entity.health || max;
+	const oldHealth = healthBar.health || max;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
 	if (healthBar.diff !== 0) {
 		healthBar.numbers!.push({

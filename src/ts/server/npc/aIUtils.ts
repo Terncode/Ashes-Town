@@ -30,9 +30,23 @@ export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) 
 	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }
 
-export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void,  onKill?: () => void): KillableServerEntity {
+export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void,  onKill?: () => void, fixedHealth?: number): KillableServerEntity {
+	const maxHealth = fixedHealth ? fixedHealth : 100;
 	const killabled = entity as KillableServerEntity;
 	let health = 100;
+	if (fixedHealth) {
+		health = fixedHealth;
+		if (entity.options) {
+			entity.options.maxHealth = maxHealth;
+			entity.options.health = health;
+		} else {
+			entity.options = {
+				maxHealth,
+				health
+			};
+		}
+	}
+
 	//let healthDamageTaken: number | undefined = 0;
 	const getHealth = () => health || MAX_HEALTH;
 	killabled.healthHandler = {
@@ -42,10 +56,10 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void
 			//healthDamageTaken = now;
 			killabled.healthHandler.lastUpdate = now;
 			const lastHealth = health;
-			health = clamp(value, 0, 100);
+			health = clamp(value, 0, maxHealth);
 
 			if (health <= 0) {
-				updateEntityOptions(killabled, { health: 1});
+				updateEntityOptions(killabled, { health: 1 });
 				if (onKill) {
 					onKill();
 				}

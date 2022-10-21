@@ -5,7 +5,7 @@ import {
 } from '../common/interfaces';
 import { clamp, contains, intersect, toInt, hasFlag } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
-import { tileWidth, tileHeight, tileElevation, PONY_TYPE } from '../common/constants';
+import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH } from '../common/constants';
 import {
 	HAlign, VAlign, TextOptions, lineBreak, drawTextAligned, measureText, drawText, drawOutlinedText
 } from '../graphics/spriteFont';
@@ -464,6 +464,7 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 	for (const e of entities) {
 		const self = e === player;
 		if ((!isHidden(e) || drawHidden) && e.name) {
+			const max = e.maxHealth || MAX_HEALTH;
 			const healthBar = e.healthBar!;
 			if (!healthBar.numbers.length && self) {
 				continue;
@@ -478,12 +479,12 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 
 			drawOutline(batch, 0x000000d9, ax, ay, bx, by);
 
-			const healthPercent = healthBar.health / 100;
+			const healthPercent = healthBar.health / max;
 			const healthWidth = bx * healthPercent;
 			if (healthBar.diff) {
 				const transitionPercentage = clamp(easeInCirc(healthBar.time / 1), 0, 1) ;
 				if (healthBar.diff < 0) {
-					const damagePercent = Math.abs(healthBar.diff) / 100;
+					const damagePercent = Math.abs(healthBar.diff) / max;
 					const damageWidth = bx * damagePercent;
 					const iBx = healthWidth + (damageWidth * (1 - transitionPercentage));
 					const dBx = damageWidth - (damageWidth * (1 - transitionPercentage));

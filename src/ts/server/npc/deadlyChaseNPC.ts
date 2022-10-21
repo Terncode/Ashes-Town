@@ -1,6 +1,6 @@
 import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
-import { PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
+import { MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
 import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Point, Rect, WeaponDescription } from '../../common/interfaces';
@@ -32,6 +32,7 @@ export interface ChaserBehavior {
 	dropItem?: CreateInventoryItem;
 	weapon: WeaponDescription;
 	overrideDamage?: number;
+	overrideHealth?: number;
 	onSpawnEntity: CreateEntityMethod;
 	onDespawnEntity: CreateEntityMethod;
 	onKillEntity: CreateEntityMethod;
@@ -109,7 +110,7 @@ export class DeadlyChaseNPC {
 		this.stuckCounter = 0;
 		this.removeNPCfromMap();
 		npc.serverUpdate = this.tick;
-		const killable = createNpcHealthHandler(npc, undefined, this.onDeath);
+		const killable = createNpcHealthHandler(npc, undefined, this.onDeath, this.behavior.overrideHealth || MAX_HEALTH);
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);

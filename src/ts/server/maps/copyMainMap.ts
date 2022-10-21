@@ -2377,9 +2377,9 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
 
-	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add, 5000);
 
-	createDummyAI(50, 20, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(50, 12, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
 
 
 	// Sample obsticales
@@ -2556,13 +2556,13 @@ export function createCopyMainMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.landmineExplosion,
 		weapon,
 		dropItem: invMeatStickEmpty, // optional
+		overrideHealth: 250, // Override max health
 		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: MINUTE,
+		respawnTime: 1000,
 	};
 
 	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 	chaser.start();
-
 	return map;
 }
 
