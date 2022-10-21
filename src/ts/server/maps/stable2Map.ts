@@ -212,12 +212,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.gingerbreadhouseTall(-18.5, -25.5));
 		add(entities.table1metal(-18.5, -25.75));
-	} else {
-		add(entities.pizzaBoxPineapple(-18.5, -25.7));
-		add(entities.table1metal(-18.5, -25.75));
-	}
 
-	if (isChristmas || isNewYears) {
 		add(entities.stablexmastree2(-14.40625, -16.625));
 		//stableKittyxmas
 
@@ -226,24 +221,49 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.meshura2left(-28.28125, -7.579999999999998));
 		add(entities.meshura1(-23, -8));
 		add(entities.meshura2right(-21.96875, -7.579999999999998));
+	} else {
+		add(entities.pizzaBoxPineapple(-18.5, -25.7));
+		add(entities.table1metal(-18.5, -25.75));
+	}
+
+	if (isChristmas || isNewYears) {
+		addEntities(createstableKittyXmas(catWaypoints));
+	} else if (isHalloween) {
+		addEntities(createstableKittyHalloween(catWaypoints));
+	} else {
+		addEntities(createstableKitty(catWaypoints));
 	}
 
 	if (isHalloween) {
-		addEntities(createstableKittyHalloween(catWaypoints));
 
-		add(entities.bloodFan(-23.8125, -8));
-		add(entities.bloodStableDoor(-15.125, -30));
-		add(entities.jackoOn(-17.25, 1.75));
+		add(entities.halloweenBannerBloodwingsTall(37.500, 64.000));
+		add(entities.halloweenBannerJackosTall(62.500, 64.000));
+		add(entities.halloweenBannerBatsTall(47.500, 97.000));
+		add(entities.jackoOn(27.344, 90.167));
+		add(entities.jacko90(17.031, 72.000));
+		add(entities.jacko65(39.188, 40.625));
+		add(entities.jackoOn(35.094, 14.583));
+		add(entities.jacko90(41.688, 16.000));
+		add(entities.halloweenBannerBloodwingsTall(40.500, 22.000));
+		add(entities.halloweenBannerBatsTall(55.500, 29.000));
+		add(entities.halloweenBannerJackosTall(44.500, 29.000));
+		add(entities.jacko27(71.594, 30.292));
+		add(entities.jacko47(61.813, 69.458));
+		add(entities.jacko32(37.375, 70.5));
+		add(entities.jacko47(71.844, 91.500));
+		add(entities.jacko65(80.594, 95.583));
+		add(entities.jacko90(46.906, 91.833));
+		add(entities.jackoOn(45.375, 75.375));
 	}
 
-	if (!isChristmas && !isNewYears) {
+	/*if (!isChristmas && !isNewYears) {
 		addEntities(createstableKitty(catWaypoints));
 		// for (let i = 0; i < catWaypoints.length; i++) {
 		// 	const copyArray = [...catWaypoints];
 		// 	copyArray.splice(0, i).forEach(e => copyArray.push(e));
 		// 	addEntities(createstableKitty(catWaypoints));
 		// }
-	}
+	}*/
 
 	if (isNewYears) {
 		add(entities.newYearBanner(-5.65625, -17.958));

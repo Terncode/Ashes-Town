@@ -9,7 +9,7 @@ import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { setEntityName } from '../entityUtils';
-import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
+import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { holdItem } from '../playerUtils';
@@ -48,11 +48,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		add(entities.bloodwall2(29.3, 35.05));
-		add(entities.bloodfloor2(38.75, 38));
-		add(entities.bloodfloor3(29.4375, 28.2083));
-
-		add(entities.jackoOn(25.3125, 34.042));
+		add(createSignWithText(29.594, 35.000, 'Days without an accident', `"0"`, entities.halloweenNoteAccident));
+		add(entities.bloodfloor3(27.594, 34.500));
+		add(entities.bloodfloor2(27.938, 34.708));
+		add(entities.halloweenBannerJackosTall(29.531, 35.000));
+		add(entities.jacko75(20.156, 37.000));
+		add(entities.jacko47(45.469, 27.625));
+		add(entities.jacko27(24.188, 15.500));
+		add(entities.halloweenBannerBloodwingsTall(16.500, 26.000));
+		add(entities.halloweenBannerBatsTall(42.594, 26.000));
 	}
 
 	if (isChristmas || isNewYears) {
