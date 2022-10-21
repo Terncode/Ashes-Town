@@ -1,4 +1,4 @@
-import { last, random } from 'lodash';
+import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
 import { PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
 import * as entities from '../../common/entities';
@@ -15,9 +15,22 @@ import { World } from '../world';
 import { createNpcHealthHandler, stopMoving } from './aIUtils';
 import { PathFinder } from './pathFinder';
 
+export interface SpawnableEntity {
+	name: string,
+	info: string,
+}
+export interface Spawnable {
+	spawnables: SpawnableEntity[];
+	react: Rect;
+	spawnSafe: Point;
+	triggerSafe: Point;
+	speed: 'sprinter' | 'walker';
+}
+
+
 export interface ChaserBehavior {
 	dropItem?: CreateInventoryItem;
-	weapon: WeaponDescription,
+	weapon: WeaponDescription;
 	overrideDamage?: number;
 	onSpawnEntity: CreateEntityMethod;
 	onDespawnEntity: CreateEntityMethod;
@@ -26,15 +39,17 @@ export interface ChaserBehavior {
 }
 
 export class DeadlyChaseNPC {
+	private readonly ATTEMPTS = 250;
 	private readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly ATTACK_RANGE = 1;
 	private readonly MOVE_DISTANCE = 1;
 	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
-	private readonly PATH_FINDER_RATE = 0.25; // do not lower this number
 	private readonly WAYPOINT_DISTANCE = 1;
 	private readonly STUCK_DETECTION = 0.1;
 	private readonly UNSTUCK_AT = 10;
+	private readonly pathFinderRate: number;
+	private readonly speed: number;
 	private _active = false;
 	private _updateController?: UpdateController;
 	private triggers: ServerEntity[] = [];
@@ -48,19 +63,20 @@ export class DeadlyChaseNPC {
 	private lastX = 0;
 	private lastY = 0;
 	private stuckCounter = 0;
+	private area: Rect;
 
-	constructor(private area: Rect, private name: string, private info: string, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
+	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
+		this.area = spawnable.react;
+		this.pathFinderRate = this.spawnable.speed === 'sprinter' ? 0.25 : 1;
+		this.speed = this.spawnable.speed === 'sprinter' ? PONY_SPEED_SPRINT : PONY_SPEED_WALK;
+
 		if (DEVELOPMENT) {
 			[
-				world.addEntity(spawnPole(area.x, area.y), serverMap),
-				world.addEntity(spawnPole(area.x + area.w, area.y), serverMap),
-				world.addEntity(spawnPole(area.x, area.y + area.h), serverMap),
-				world.addEntity(spawnPole(area.x + area.w, area.y + area.h), serverMap),
-			].forEach(e => setEntityName(e, `${name} area`));
-
-			if (area.w < 5 || area.h < 5) {
-				console.warn(`Spawn area for ${name} is too small!`);
-			}
+				world.addEntity(spawnPole(this.area.x, this.area.y), serverMap),
+				world.addEntity(spawnPole(this.area.x + this.area.w, this.area.y), serverMap),
+				world.addEntity(spawnPole(this.area.x, this.area.y + this.area.h), serverMap),
+				world.addEntity(spawnPole(this.area.x + this.area.w, this.area.y + this.area.h), serverMap),
+			].forEach(e => setEntityName(e, `Entity area`));
 		}
 		//attachDebugMethod('chaser', this);
 	}
@@ -128,10 +144,16 @@ export class DeadlyChaseNPC {
 	private spawnTriggers() {
 		const m = 5;
 		const triggerCount = Math.ceil((this.area.h / m + this.area.h / m) | 1);
-
-		for (let i = 0; i < triggerCount; i++) {
+		for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
 			const { x, y } = randomPoint(this.area);
-			const trigger = this.add(trigger1x1(x,y));
+			if (!isEntityColliding(x + 0.5, y + 0.5, this.serverMap, false)) {
+				const trigger = this.add(trigger1x1(x,y));
+				trigger.trigger = this.trigger;
+				this.triggers.push(trigger);
+			}
+		}
+		if (this.triggers.length === 0) {
+			const trigger = this.add(trigger1x1(this.spawnable.triggerSafe.x, this.spawnable.triggerSafe.y));
 			trigger.trigger = this.trigger;
 			this.triggers.push(trigger);
 		}
@@ -150,15 +172,26 @@ export class DeadlyChaseNPC {
 
 	private trigger = (_target: ServerEntity, client: IClient) => {
 		this.removeTriggers();
-		const { x, y } = randomPoint(this.area);
+		let { x, y } = this.spawnable.spawnSafe;
+		for (let i = 0; i < this.ATTEMPTS ; i++) {
+			const s = randomPoint(this.area);
+			if(!isEntityColliding(s.x, s.y, this.serverMap, false)) {
+				x = s.x;
+				y = s.y;
+				break;
+			}
+
+		}
+
 		const START_TIME = SECOND;
+		const { name, info } = sample(this.spawnable.spawnables)!;
 
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
-		entity.encryptedInfoSafe = encryptInfo(this.info);
+		entity.encryptedInfoSafe = encryptInfo(info);
 		entity.options = { npc: true, hold: this.behavior.weapon.type};
-		setEntityName(entity, this.name);
+		setEntityName(entity, name);
 		holdItem(entity, this.behavior.weapon.type);
 		setTimeout(() => this.remove(spawnEntity), START_TIME);
 
@@ -305,7 +338,7 @@ export class DeadlyChaseNPC {
 			}
 			if (this.waypoints.length) {
 				const waypoint = last(this.waypoints)!;
-				moveTowards(this.entity, waypoint.x, waypoint.y, PONY_SPEED_SPRINT, now);
+				moveTowards(this.entity, waypoint.x, waypoint.y, this.speed, now);
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
@@ -351,8 +384,8 @@ export class DeadlyChaseNPC {
 
 	private walk(delta: number, now: number) {
 		this.nextPathTime += delta;
-		if (this.nextPathTime > this.PATH_FINDER_RATE) {
-			this.nextPathTime -= this.PATH_FINDER_RATE;
+		if (this.nextPathTime > this.pathFinderRate) {
+			this.nextPathTime -= this.pathFinderRate;
 			if (this.target && this.entity) {
 				const dist = distance(this.target.pony, this.entity);
 				if (dist > this.MOVE_DISTANCE) {
@@ -360,7 +393,7 @@ export class DeadlyChaseNPC {
 					pathFinder.find();
 					if (pathFinder.unsuccessful) {
 						this.waypoints = [];
-						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, PONY_SPEED_SPRINT, now);
+						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, this.speed, now);
 					} else {
 						const path = pathFinder.trace();
 						this.waypoints = path;

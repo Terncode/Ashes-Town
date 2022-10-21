@@ -43,7 +43,7 @@ import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { createDummyAI } from '../npc/dummyAI';
 import { PathFinder } from '../npc/pathFinder';
 import { createFollowNpc } from '../npc/followAI';
-import { DeadlyChaseNPC, ChaserBehavior } from '../npc/deadlyChaseNPC';
+import { DeadlyChaseNPC, ChaserBehavior, Spawnable } from '../npc/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { invMeatStickEmpty } from '../../common/inventory';
 
@@ -2539,6 +2539,17 @@ export function createCopyMainMap(world: World): ServerMap {
 	const weapon = holdWeapons.get(entities.combatKnife.type);
 	if (!weapon) throw new Error('Missing weapon');
 
+	const spawnable: Spawnable = {
+		spawnables: [
+			// add as many varianats as you want
+			{ name: 'ATTACKER', info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA' }
+		],
+		react: rect(140, 60, 10, 10),
+		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+		triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+		speed: 'sprinter' // declare speed "sprinter" or "walker"
+	};
+
 	const behaviour: ChaserBehavior = {
 		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.landmineExplosion,
@@ -2549,7 +2560,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		respawnTime: MINUTE,
 	};
 
-	const chaser = new DeadlyChaseNPC(rect(140, 60, 10, 10), 'ATTACKER', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world, behaviour);
+	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 	chaser.start();
 
 	return map;

@@ -20,7 +20,7 @@ import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { invMeatStickEmpty } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
-import { ChaserBehavior, DeadlyChaseNPC } from '../npc/deadlyChaseNPC';
+import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/deadlyChaseNPC';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -1593,6 +1593,23 @@ export function createSewersMap(world: World): ServerMap {
 	const weapon = holdWeapons.get(entities.combatKnife.type);
 	if (!weapon) throw new Error('Missing weapon');
 
+
+	const spawnable: Spawnable = {
+		spawnables: [
+			// add as many varianats as you want
+			{ name: 'Colorcurve bolt', info: 'IAub2/VCaoe8HXXsQUHvcTX69asQXoJfu04bmNFjLob///9/BJUIEABExIyIAJ/8AA4ABwgwCKrMB3d3lhYRE0Du7yQwFTDKB3d3QQDwF3YXd3YI0gCNIAjS' },
+			{ name: 'Dusk Glint',      info: 'IAjMk+CBTaDTpeYjMHFiGoTfJIv77PzYR41/hLIIGxAgAAAAMiACf/AAOAAc4MAiKyfhhYoyfMCxRl+CAcEA8uAA4BAAERAAEADgAOA=' },
+			{ name: 'Pearjosh',        info: 'DAn6sltUrkf99q7r1WTrQDnQqHP////wU0RuwFdPUEEAA0xArQBP/gAcADiQhp3lb1/2QqYJQBoAgFV/kIkACIAAAACJCJiAiA==' },
+			{ name: 'Flopcoy',         info: 'IAj/4oAktJrzrdDPlbLMkq+5i6LdlrgsspV/gJIE8xAiIAJ/8AA4ABySENOeQq8UhW0EA8uDgAQAA4ODgAQAA4OA' },
+			{ name: 'Limitary',        info: 'HAb///8Ta196Fr8yCjIaDC8A/9X2ASQAJkIeACfgAGAAZJCOUyFsoAzgDgAYADAYADDAAYA='},
+			{ name: 'Rosy Cake',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
+		],
+		react: rect(41, 99.3, 16, 2.33),
+		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+		speed: 'walker' // declare speed "sprinter" or "walker"
+	};
+
 	const behaviour: ChaserBehavior = {
 		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.landmineExplosion,
@@ -1603,7 +1620,7 @@ export function createSewersMap(world: World): ServerMap {
 		respawnTime: MINUTE,
 	};
 
-	const chaser = new DeadlyChaseNPC(rect(41, 99.3, 16, 2.33), 'ATTACKER', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world, behaviour);
+	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 	chaser.start();
 	return map;
 }
