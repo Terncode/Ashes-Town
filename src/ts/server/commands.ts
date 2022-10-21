@@ -530,7 +530,12 @@ export function createCommands(world: World): Command[] {
 			if (client.frozen) {
 				return saySystem(client, 'Command disabled');
 			}
+
 			const [id = '', instance] = message.split(' ');
+			if (id === '') {
+				saySystem(client, 'Usage of command "/goto" is deprecated.\nUse "/goto main" instead');
+				return;
+			}
 			const map = world.maps.find(map => map.id === id && map.instance === instance);
 
 			if (map) {
