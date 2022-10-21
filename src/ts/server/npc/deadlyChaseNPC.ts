@@ -1,0 +1,391 @@
+import { last, random } from 'lodash';
+import { isEntityColliding } from '../../common/collision';
+import { PONY_SPEED_SPRINT, REGION_SIZE, SECOND } from '../../common/constants';
+import * as entities from '../../common/entities';
+import { spawnPole, trigger1x1 } from '../../common/entities';
+import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Point, Rect, WeaponDescription } from '../../common/interfaces';
+import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem } from '../../common/utils';
+import { encryptInfo } from '../characterUtils';
+import { UpdateController } from '../controllers';
+import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
+import { dropInventoryItem } from '../inventoryServerUtils';
+import { holdItem } from '../playerUtils';
+import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap } from '../serverInterfaces';
+import { World } from '../world';
+import { createNpcHealthHandler, stopMoving } from './aIUtils';
+import { PathFinder } from './pathFinder';
+
+export interface ChaserBehavior {
+	dropItem?: CreateInventoryItem;
+	weapon: WeaponDescription,
+	overrideDamage?: number;
+	onSpawnEntity: CreateEntityMethod;
+	onDespawnEntity: CreateEntityMethod;
+	onKillEntity: CreateEntityMethod;
+	respawnTime: number;
+}
+
+export class DeadlyChaseNPC {
+	private readonly MAX_DISTANCE = REGION_SIZE * 3;
+	private readonly ATTACK_RANGE = 1;
+	private readonly MOVE_DISTANCE = 1;
+	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
+	private readonly PATH_FINDER_RATE = 0.25; // do not lower this number
+	private readonly WAYPOINT_DISTANCE = 1;
+	private readonly STUCK_DETECTION = 0.1;
+	private readonly UNSTUCK_AT = 10;
+	private _active = false;
+	private _updateController?: UpdateController;
+	private triggers: ServerEntity[] = [];
+	private timeout?: NodeJS.Timeout;
+	private entity?: KillableServerEntity;
+	private target?: IClient;
+	private lastAttack = 0;
+	private nextClientAttempt = 0;
+	private nextPathTime = 0;
+	private waypoints: Point[] = [];
+	private lastX = 0;
+	private lastY = 0;
+	private stuckCounter = 0;
+
+	constructor(private area: Rect, private name: string, private info: string, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
+		if (DEVELOPMENT) {
+			[
+				world.addEntity(spawnPole(area.x, area.y), serverMap),
+				world.addEntity(spawnPole(area.x + area.w, area.y), serverMap),
+				world.addEntity(spawnPole(area.x, area.y + area.h), serverMap),
+				world.addEntity(spawnPole(area.x + area.w, area.y + area.h), serverMap),
+			].forEach(e => setEntityName(e, `${name} area`));
+
+			if (area.w < 5 || area.h < 5) {
+				console.warn(`Spawn area for ${name} is too small!`);
+			}
+		}
+		//attachDebugMethod('chaser', this);
+	}
+
+	private get updateController() {
+		if (this._updateController) {
+			return this._updateController;
+		}
+		let ctrl = this.serverMap.controllers.find(c => c instanceof UpdateController) as UpdateController;
+		if (!ctrl) {
+			ctrl = new UpdateController(this.serverMap);
+			ctrl.initialize();
+			if (DEVELOPMENT) {
+				console.warn('Automatically added update controller');
+			}
+		}
+		this._updateController = ctrl;
+		return ctrl;
+	}
+
+	private add(entity: ServerEntity) {
+		return this.world.addEntity(entity, this.serverMap);
+	}
+
+	private remove(entity: ServerEntity) {
+		return this.world.removeEntity(entity, this.serverMap);
+	}
+
+	private addNPCtoMap(npc: ServerEntity) {
+		this.stuckCounter = 0;
+		this.removeNPCfromMap();
+		npc.serverUpdate = this.tick;
+		const killable = createNpcHealthHandler(npc, undefined, this.onDeath);
+		this.entity = killable;
+		pushUniq(this.serverMap.killable, killable);
+		this.add(killable);
+		this.updateController.addEntity(killable);
+	}
+
+	private onDeath = () => {
+		if (this.entity) {
+			const deSpawnEntity = this.add(this.behavior.onKillEntity(this.entity.x, this.entity.y));
+			setTimeout(() => {
+				this.remove(deSpawnEntity);
+			}, SECOND);
+			if (this.behavior.dropItem) {
+				dropInventoryItem(this.behavior.dropItem(1), this.entity.x, this.entity.y, this.world, this.serverMap);
+			}
+		}
+		this.reset();
+	}
+
+	private removeNPCfromMap() {
+		if (this.entity) {
+			this.entity.serverUpdate = () => {};
+			this.remove(this.entity);
+			removeItem(this.serverMap.killable, this.entity);
+			this.updateController.removeEntity(this.entity);
+			this.entity = undefined;
+		}
+		this.target = undefined;
+		this.waypoints = [];
+	}
+
+	private spawnTriggers() {
+		const m = 5;
+		const triggerCount = Math.ceil((this.area.h / m + this.area.h / m) | 1);
+
+		for (let i = 0; i < triggerCount; i++) {
+			const { x, y } = randomPoint(this.area);
+			const trigger = this.add(trigger1x1(x,y));
+			trigger.trigger = this.trigger;
+			this.triggers.push(trigger);
+		}
+	}
+
+	private clearTimeout = () => {
+		if (this.timeout) {
+			clearTimeout(this.timeout);
+		}
+	}
+
+	private setTimeout(fn: () => void, time: number) {
+		this.clearTimeout();
+		this.timeout = setTimeout(fn, time);
+	}
+
+	private trigger = (_target: ServerEntity, client: IClient) => {
+		this.removeTriggers();
+		const { x, y } = randomPoint(this.area);
+		const START_TIME = SECOND;
+
+		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
+		const entity = entities.pony(x, y) as NPC;
+		entity.flags |= EntityFlags.NPC;
+		entity.encryptedInfoSafe = encryptInfo(this.info);
+		entity.options = { npc: true, hold: this.behavior.weapon.type};
+		setEntityName(entity, this.name);
+		holdItem(entity, this.behavior.weapon.type);
+		setTimeout(() => this.remove(spawnEntity), START_TIME);
+
+		this.setTimeout(() => {
+			this.addNPCtoMap(entity);
+			this.lastX = entity.x;
+			this.lastY = entity.y;
+			this.target = client;
+		}, START_TIME * 0.5);
+	}
+
+	validateTarget(now: number) {
+		if (this.target && this.entity) {
+			if (this.target.offline || this.target.map !== this.serverMap) {
+				this.target = undefined;
+				this.waypoints = [];
+				stopMoving(this.entity, now);
+				return;
+			}
+			if (this.entity) {
+				const dist = distance(this.target.pony, this.entity);
+				if (dist > this.MAX_DISTANCE) {
+					this.target = undefined;
+					stopMoving(this.entity, now);
+					this.waypoints = [];
+				}
+			}
+		}
+	}
+
+	private hurtPlayer(client: IClient, damage: number) {
+		if (damage) {
+			const health = client.health.get();
+			client.health.set(Math.round(health - damage));
+		}
+	}
+
+	private attack(now: number) {
+		if (((now - this.lastAttack) * 1000) > this.behavior.weapon.specifications.fireRate && this.entity && this.entity.region) {
+			this.lastAttack = now;
+			const damage = this.behavior.overrideDamage || this.behavior.weapon.specifications.damage;
+			const actualDamage = random(damage * 0.75, damage || 1);
+			for (const c of this.entity.region.clients) {
+				const dist = distance(c.pony, this.entity);
+				if (dist < this.ATTACK_RANGE) {
+					const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
+					this.hurtPlayer(c, damage);
+				}
+				c.attack(this.entity.id, this.behavior.weapon.type);
+			}
+		}
+	}
+
+	private removeTriggers() {
+		while(this.triggers.length) {
+			const trigger = this.triggers.pop()!;
+			this.remove(trigger);
+		}
+	}
+
+	private hurtPlayerIfInRange(now: number) {
+		if(this.target && this.entity) {
+			const dist = distance(this.target.pony, this.entity);
+			if (dist < this.ATTACK_RANGE) {
+				this.attack(now);
+			}
+		}
+	}
+
+	private findNextIfNeeded() {
+		if (!this.target && this.entity && this.entity.region) {
+			const closest = [...this.entity.region.clients].sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)[0];
+			if (!closest) {
+				this.nextClientAttempt++;
+			} else {
+				this.target = closest;
+				this.nextClientAttempt = 0;
+			}
+		} else {
+			this.nextClientAttempt = 0;
+		}
+	}
+	reset() {
+		this.removeTriggers();
+		this.removeNPCfromMap();
+		this.target = undefined;
+		this.nextClientAttempt = 0;
+		this.stuckCounter = 0;
+		this.clearTimeout();
+		this.setTimeout(() => {
+			this.spawnTriggers();
+		}, this.behavior.respawnTime);
+	}
+
+	private despawnIfNeeded(): boolean {
+		if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT) {
+			if (this.entity) {
+				const deSpawnEntity = this.add(this.behavior.onDespawnEntity(this.entity.x, this.entity.y));
+				setTimeout(() => {
+					this.remove(deSpawnEntity);
+				}, SECOND);
+			}
+			this.reset();
+			return true;
+		}
+		return false;
+	}
+
+	private followWayPoints(now: number) {
+		if (!this.entity || !this.target)
+			return;
+
+		const dist = distance(this.target.pony, this.entity);
+		if (dist < this.MOVE_DISTANCE) {
+			this.stuckCounter = 0;
+			stopMoving(this.entity, now);
+			return;
+		}
+		if (this.waypoints.length) {
+			for (let i = 0; i < this.waypoints.length; i++) {
+				const waypoint = this.waypoints[i];
+				const dist = distance(this.entity, waypoint);
+				if (dist < this.WAYPOINT_DISTANCE) {
+					this.waypoints.splice(i, this.waypoints.length - i);
+					if (this.waypoints.length === 0) {
+						stopMoving(this.entity, now);
+					}
+					break;
+				}
+			}
+			if (this.waypoints.length) {
+				const waypoint = last(this.waypoints)!;
+				moveTowards(this.entity, waypoint.x, waypoint.y, PONY_SPEED_SPRINT, now);
+				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+					this.stuckCounter++;
+				} else {
+					this.stuckCounter = 0;
+				}
+				if (this.stuckCounter > this.UNSTUCK_AT) {
+					fixPosition(this.entity, this.serverMap, waypoint.x, waypoint.y, false); // 🤫 waypoint skip
+					this.stuckCounter = 0;
+				}
+			}
+		} else {
+			if (dist > this.ATTACK_RANGE) {
+				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+					this.stuckCounter++;
+				} else {
+					this.stuckCounter = 0;
+				}
+				if (this.stuckCounter > this.UNSTUCK_AT) {
+					const points: Point[] = [];
+					const a = random(1, 2, false);
+					for (let x = this.entity.x - a; x < this.entity.x + a; x += a) {
+						for (let y = this.entity.y - a; y < this.entity.y + a; y += a) {
+							if (x !== this.entity.x && y !== this.entity.y) {
+								points.push(point(x, y));
+							}
+						}
+					}
+					points.sort(() => Math.random() > 0.5 ? 1 : -1);
+					for (const {x , y} of points) {
+						if (!isEntityColliding(x, y, this.serverMap, false)){
+							fixPosition(this.entity, this.serverMap, x, y, false);
+							this.stuckCounter = 0;
+							return;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private walk(delta: number, now: number) {
+		this.nextPathTime += delta;
+		if (this.nextPathTime > this.PATH_FINDER_RATE) {
+			this.nextPathTime -= this.PATH_FINDER_RATE;
+			if (this.target && this.entity) {
+				const dist = distance(this.target.pony, this.entity);
+				if (dist > this.MOVE_DISTANCE) {
+					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony);
+					pathFinder.find();
+					if (pathFinder.unsuccessful) {
+						this.waypoints = [];
+						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, PONY_SPEED_SPRINT, now);
+					} else {
+						const path = pathFinder.trace();
+						this.waypoints = path;
+						if (DEVELOPMENT) {
+							this.entity.wayPoints = path;
+						}
+					}
+				} else {
+					stopMoving(this.entity, now);
+				}
+			}
+		}
+		this.followWayPoints(now);
+	}
+
+	private tick = (delta: number, now: number) => {
+		if (!this.entity || this.despawnIfNeeded())
+			return;
+
+		this.validateTarget(now);
+		this.findNextIfNeeded();
+		this.hurtPlayerIfInRange(now);
+		this.walk(delta, now);
+
+		this.lastX = this.entity.x;
+		this.lastY = this.entity.y;
+	}
+
+	start() {
+		this.stop();
+		this._active = true;
+		this.spawnTriggers();
+	}
+
+	stop() {
+		this.removeTriggers();
+		this.removeNPCfromMap();
+		this.clearTimeout();
+		this._active = false;
+	}
+
+	get active() {
+		return this._active;
+	}
+
+}

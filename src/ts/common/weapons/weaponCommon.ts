@@ -69,6 +69,7 @@ export class WeaponBuilder {
 	}
 
 	registerAsHeldWeapon() {
+		this.base.type = this.type;
 		if (holdWeapons.has(this.type))
 			throw new Error(`Weapon holdWeapons[${this.type}] is already registered!`);
 		holdWeapons.set(this.type, this.build());

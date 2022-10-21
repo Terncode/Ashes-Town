@@ -43,6 +43,9 @@ import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { createDummyAI } from '../npc/dummyAI';
 import { PathFinder } from '../npc/pathFinder';
 import { createFollowNpc } from '../npc/followAI';
+import { DeadlyChaseNPC, ChaserBehavior } from '../npc/deadlyChaseNPC';
+import { holdWeapons } from '../../common/weapons/weaponCommon';
+import { invMeatStickEmpty } from '../../common/inventory';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -2533,6 +2536,21 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(fromEt);
 	add(toEt);
 	add(sign);
+	const weapon = holdWeapons.get(entities.combatKnife.type);
+	if (!weapon) throw new Error('Missing weapon');
+
+	const behaviour: ChaserBehavior = {
+		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.landmineExplosion,
+		onSpawnEntity: 	entities.landmineExplosion,
+		weapon,
+		dropItem: invMeatStickEmpty, // optional
+		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
+		respawnTime: MINUTE,
+	};
+
+	const chaser = new DeadlyChaseNPC(rect(140, 60, 10, 10), 'ATTACKER', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world, behaviour);
+	chaser.start();
 
 	return map;
 }

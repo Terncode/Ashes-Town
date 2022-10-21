@@ -7,7 +7,7 @@ import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
 import { distance, distanceXY, last, point, pushUniq } from '../../common/utils';
 import { PathFinder } from './pathFinder';
 import { PONY_SPEED_SPRINT,  REGION_SIZE } from '../../common/constants';
-import { createRegionAround, stopMoving } from './AIUtils';
+import { createRegionAround, stopMoving } from './aIUtils';
 import { isEntityColliding } from '../../common/collision';
 
 export function createFollowNpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World ) {
