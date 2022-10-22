@@ -1944,7 +1944,7 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 				client.pony.options = { health: MAX_HEALTH };
 			}
 			const now = Date.now();
-			if (client.pony.options.health! > value) {
+			if (getHealth() > value) {
 				ref.lastTakenDamage = now;
 				client.pony.options.healthDamageTaken = now;
 			}
