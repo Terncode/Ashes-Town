@@ -30,7 +30,7 @@ const roundTaper = [
 	{ w: 2, y: 2 },
 	{ w: 4, y: 1 },
 ];
-const healthBarTaperOffset = { x: -14, y: 3, w: 50, h: 4 };
+const healthBarTaperOffset = { x: -13, y: 3, w: 51, h: 4 };
 const healthTransparency = 0.9;
 const healthBarsGradient = generateLinerGradient(0x00ff00ff, 0xff4000ff).map(c => makeTransparent(c, healthTransparency));
 const healthBackground = makeTransparent(0x000000a4, healthTransparency);
