@@ -1590,37 +1590,113 @@ export function createSewersMap(world: World): ServerMap {
 	updateSewersMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateSewersMapSeason;
 
-	const weapon = holdWeapons.get(entities.combatKnife.type);
-	if (!weapon) throw new Error('Missing weapon');
+	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
+	const weaponLow = ((holdWeapons.get(entities.board1.type)) || (holdWeapons.get(entities.poolcue.type)));
+	//low tier: wrench, board1-2, poolcue, kitchen knife 
+	//med tier: combat knife, combat knife2, sickle, bat with nails
+	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
+	//if (!weapon) throw new Error('Missing weapon');
 
 
-	const spawnable: Spawnable = {
+	const lowtier: Spawnable = {
 		spawnables: [
 			// add as many varianats as you want
-			{ name: 'Colorcurve bolt', info: 'IAub2/VCaoe8HXXsQUHvcTX69asQXoJfu04bmNFjLob///9/BJUIEABExIyIAJ/8AA4ABwgwCKrMB3d3lhYRE0Du7yQwFTDKB3d3QQDwF3YXd3YI0gCNIAjS' },
-			{ name: 'Dusk Glint',      info: 'IAjMk+CBTaDTpeYjMHFiGoTfJIv77PzYR41/hLIIGxAgAAAAMiACf/AAOAAc4MAiKyfhhYoyfMCxRl+CAcEA8uAA4BAAERAAEADgAOA=' },
-			{ name: 'Pearjosh',        info: 'DAn6sltUrkf99q7r1WTrQDnQqHP////wU0RuwFdPUEEAA0xArQBP/gAcADiQhp3lb1/2QqYJQBoAgFV/kIkACIAAAACJCJiAiA==' },
-			{ name: 'Flopcoy',         info: 'IAj/4oAktJrzrdDPlbLMkq+5i6LdlrgsspV/gJIE8xAiIAJ/8AA4ABySENOeQq8UhW0EA8uDgAQAA4ODgAQAA4OA' },
-			{ name: 'Limitary',        info: 'HAb///8Ta196Fr8yCjIaDC8A/9X2ASQAJkIeACfgAGAAZJCOUyFsoAzgDgAYADAYADDAAYA='},
-			{ name: 'Rosy Cake',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
+			{ name: 'NAME PLACEHOLDER Skirt+mask', info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' },
+			{ name: 'NAME PLACEHOLDER Red pilot',      info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' },
+			{ name: 'CHAR PLACEHOLDER',        info: 'DAn6sltUrkf99q7r1WTrQDnQqHP////wU0RuwFdPUEEAA0xArQBP/gAcADiQhp3lb1/2QqYJQBoAgFV/kIkACIAAAACJCJiAiA==' },
+			{ name: 'CHAR PLACEHOLDER',         info: 'IAj/4oAktJrzrdDPlbLMkq+5i6LdlrgsspV/gJIE8xAiIAJ/8AA4ABySENOeQq8UhW0EA8uDgAQAA4ODgAQAA4OA' },
+			{ name: 'CHAR PLACEHOLDER',        info: 'HAb///8Ta196Fr8yCjIaDC8A/9X2ASQAJkIeACfgAGAAZJCOUyFsoAzgDgAYADAYADDAAYA='},
+			{ name: 'CHAR PLACEHOLDER',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
 		],
+		//streaky, flies, cobra, echo, hariton
+		react: rect(43, 41, 2, 2),
+		spawnSafe: point(43, 42), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+		triggerSafe: point(43, 42), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+		speed: 'walker' // declare speed "sprinter" or "walker"
+	};
+	const medtier: Spawnable = {
+		spawnables: [
+			// add as many varianats as you want
+			{ name: 'NAME PLACEHOLDER Enclave', info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' },
+			{ name: 'NAME PLACEHOLDER Heavy armor',      info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' },
+			{ name: 'NAME PLACEHOLDER Helmet+Coat',        info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZNSkRZKipubUxYOztOKipRRy2GUE+YXVJ+RkVZMTFVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBCAACUIBAHJABPwAASaEhTQAAeOAcIBB+EghKVMAIpgBSMFBbFxQAhJEwa1KYYSNTAbAOfCECQAIwgnEAOAykGdKiSFja+EMAZzoANb1oANc3oAAc3oAAc3o' },
+			{ name: 'CHAR PLACEHOLDER',         info: 'IAj/4oAktJrzrdDPlbLMkq+5i6LdlrgsspV/gJIE8xAiIAJ/8AA4ABySENOeQq8UhW0EA8uDgAQAA4ODgAQAA4OA' },
+			{ name: 'CHAR PLACEHOLDER',        info: 'HAb///8Ta196Fr8yCjIaDC8A/9X2ASQAJkIeACfgAGAAZJCOUyFsoAzgDgAYADAYADDAAYA='},
+			{ name: 'CHAR PLACEHOLDER',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
+		],
+		//streaky, flies, cobra, echo, hariton
 		react: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'walker' // declare speed "sprinter" or "walker"
 	};
-
-	const behaviour: ChaserBehavior = {
-		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.landmineExplosion,
-		onSpawnEntity: 	entities.landmineExplosion,
-		weapon,
-		dropItem: invMeatStickEmpty, // optional
-		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: MINUTE,
+	const hightier: Spawnable = {
+		spawnables: [
+			// add as many varianats as you want
+			{ name: 'Cobra', info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
+			{ name: 'Echo', info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
+			{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
+		],
+		react: rect(41, 99.3, 16, 2.33),
+		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+		speed: 'sprinter' // declare speed "sprinter" or "walker"
+	};
+	const deathgrip: Spawnable = {
+		spawnables: [
+			{ name: 'Death Grip', info: 'ICtnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBViQBIHR2YZUOMWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQBgAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgRfEIAyAWgxqKRx/wA4DHJLHNP/BBCSimqAIAcBnnnjjr/gA' },
+		],
+		react: rect(41, 99.3, 16, 2.33),
+		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+		speed: 'sprinter' // declare speed "sprinter" or "walker"
 	};
 
-	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
-	chaser.start();
+	const behaviourLow: ChaserBehavior = {
+		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.deathgripDespawn,
+		onSpawnEntity: 	entities.deathgripSpawn,
+		weapon: weaponLow!,
+		//weapon: holdWeapons.get(entities.grippa.type)!,
+		respawnTime: MINUTE / 40,
+	};
+	const behaviourHigh: ChaserBehavior = {
+		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.deathgripDespawn,
+		onSpawnEntity: 	entities.deathgripSpawn,
+		weapon: weaponLow!,
+		//weapon: holdWeapons.get(entities.grippa.type)!,
+		overrideDamage: 40, // You can make it overpowered (still takes distance and randomnes into account);
+		respawnTime: MINUTE * 10,
+	};
+	const behaviourGrip: ChaserBehavior = {
+		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.deathgripDespawn,
+		onSpawnEntity: 	entities.deathgripSpawn,
+		weapon: weaponGrip!,
+		//weapon: holdWeapons.get(entities.grippa.type)!,
+		dropItem: invMeatStickEmpty, // optional
+		overrideDamage: 80, // You can make it overpowered (still takes distance and randomnes into account);
+		respawnTime: MINUTE * 20,
+	};
+
+	//H echo IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=
+	//H hariton IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=
+	//H cobra IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==
+	//M helmet+coat IBxcSFaLPj59YGBxOjl3NDRYKipYbpZNSkRZKipubUxYOztOKipRRy2GUE+YXVJ+RkVZMTFVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBCAACUIBAHJABPwAASaEhTQAAeOAcIBB+EghKVMAIpgBSMFBbFxQAhJEwa1KYYSNTAbAOfCECQAIwgnEAOAykGdKiSFja+EMAZzoANb1oANc3oAAc3oAAc3o
+	//M heavy armor IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q
+	//M enclave ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ
+	//L skirt hockeymask ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=
+	//L red pilothat IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=
+
+	const chaserLow = new DeadlyChaseNPC(lowtier, map, world, behaviourLow);
+	const chaserMed = new DeadlyChaseNPC(medtier, map, world, behaviourLow);
+	const chaserHigh = new DeadlyChaseNPC(hightier, map, world, behaviourHigh);
+	const chaserGrip = new DeadlyChaseNPC(deathgrip, map, world, behaviourGrip);
+	//ICtnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBViQBIHR2YZUOMWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQBgAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgRfEIAyAWgxqKRx/wA4DHJLHNP/BBCSimqAIAcBnnnjjr/gA
+	chaserLow.start();
+	chaserMed.start();
+	chaserHigh.start();
+	chaserGrip.start();
 	return map;
 }

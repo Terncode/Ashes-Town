@@ -219,7 +219,7 @@ export class DeadlyChaseNPC {
 		}
 		setEntityName(entity, name);
 		holdItem(entity, this.behavior.weapon.type);
-		setTimeout(() => this.remove(spawnEntity), START_TIME);
+		setTimeout(() => this.remove(spawnEntity), START_TIME * 0.5);
 
 		this.setTimeout(() => {
 			this.addNPCtoMap(entity);
