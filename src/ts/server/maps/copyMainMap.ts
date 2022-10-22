@@ -854,7 +854,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.towerladder (93.78125, 54.625));
 	//add(createLadder(65.15625, 35.5, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up')));
 	//add(createLadder(65.15625, 31.75, '', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
-	add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'copyMainMap', 'tower1down')));
+	add(createLadder(111, 111, 'waaaaaaaaaaa', (_, client) => goToMap(world, client, 'secondmap', 'tower1down')));
 
 	map.spawns.set('tower1up', rect(65.625, 30.625, 1, 1));
 	map.spawns.set('tower1down', rect(65.625, 36.5, 1, 1));

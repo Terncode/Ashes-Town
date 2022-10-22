@@ -278,7 +278,7 @@ export function createCommands(world: World): Command[] {
 				return saySystem(client, 'This command won\'t help you in this situation');
 
 			if (isPrivateMap(client.map)) {
-				goToMap(world, client, '');
+				goToMap(world, client, 'main');
 			} else {
 				world.resetToSpawn(client);
 				world.kick(client, '/unstuck');
