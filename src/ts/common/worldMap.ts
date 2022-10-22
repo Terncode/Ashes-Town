@@ -569,9 +569,11 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 
 			if (region !== undefined) {
 				for (const e of region.entities) {
-					if (e.name !== undefined && e !== player && pickAny(e, hover)) {
-						pushUniq(map.entitiesWithNames, e);
-						if (e.healthBar) {
+					if (e.name !== undefined && pickAny(e, hover)) {
+						if (e !== player) {
+							pushUniq(map.entitiesWithNames, e);
+						}
+						if (e.healthBar !== undefined) {
 							pushUniq(map.entitiesWithHealth, e);
 						}
 					}
