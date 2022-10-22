@@ -152,6 +152,7 @@ ng-template(#modal)
 								pony-box([pony]="selected")
 							.form-group.pt-3
 								.btn-group.btn-group-sm
+									button.btn([btnHighlight]="healthBar" (click)="toggleHealthBar()") healthbar
 									button.btn([btnHighlight]="isIgnored(selected)" (click)="toggleIgnored(selected)") ignore
 									button.btn([btnHighlight]="selected.modInfo.note" (click)="selected.modInfo.note = selected.modInfo.note ? '' : 'test'") note
 									button.btn([btnHighlight]="selected.modInfo.alert" (click)="toggleAlert()") alert

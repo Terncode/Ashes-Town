@@ -7,7 +7,7 @@ import {
 	partyLeaderIcon, faUserPlus, faUserTimes, faCheck, faMicrophoneSlash, faEyeSlash, faStar, faUserMinus,
 	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave
 } from '../../../client/icons';
-import { DAY, GIVE_ITEM_RANGE, MAX_MONEY_TRANSFER } from '../../../common/constants';
+import { DAY, GIVE_ITEM_RANGE, MAX_HEALTH, MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
@@ -177,6 +177,25 @@ export class PonyBox {
 	}
 	get transferMoneyText() {
 		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get renderHealthBar() {
+		return this.game.drawHealthBars && this.pony && this.pony.health !== undefined;
+	}
+	get healthBarStyle() {
+		return {
+			width: this.pony ? `${Math.round((this.pony.health || 0) / (this.pony.maxHealth || MAX_HEALTH) * 100)}%` : '100%'
+		};
+	}
+	get healthText() {
+		return this.pony ? `${this.pony.health} / ${this.pony.maxHealth	|| MAX_HEALTH}` : '';
+	}
+	get alignButtons() {
+		if(this.renderHealthBar) {
+			return {
+				top: '80px',
+			};
+		}
+		return {};
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

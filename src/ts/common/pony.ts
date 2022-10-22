@@ -131,6 +131,7 @@ export function createPony(
 		lastBoopSplash: 0,
 		magicColor: 0,
 		maxHealth: MAX_HEALTH,
+		health: MAX_HEALTH,
 		healthBar: {
 			numbers: [],
 			time: 0,
