@@ -1431,10 +1431,27 @@ export function isEatable(type: number|undefined) {
 	return type !== undefined && includes(eatableType, type);
 }
 
+const healthFood = new Map<number, number>();
+healthFood.set(entities.apple.type, 2);
+healthFood.set(entities.appleGreen.type, 2);
+if (DEVELOPMENT) {
+	// drugs are bad
+	healthFood.set(entities.cigar1.type, -1);
+	healthFood.set(entities.cigar2.type, -1);
+	healthFood.set(entities.cigar3.type, -1);
+}
+
 export function eatHeldItem(client: IClient) {
 	const options = client.pony.options || {};
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
+	}
+	if(hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
+		const n = healthFood.get(options.hold);
+		if (n) {
+			const current = client.health.get() + n;
+			client.health.set(current);
+		}
 	}
 
 	sendAction(client.pony, Action.HoldPoof);
@@ -1944,14 +1961,17 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 				client.pony.options = { health: MAX_HEALTH };
 			}
 			const now = Date.now();
-			if (getHealth() > value) {
+			const current = getHealth();
+			if (current > value) {
 				ref.lastTakenDamage = now;
 				client.pony.options.healthDamageTaken = now;
 			}
 			ref.lastUpdate = now;
 
-			client.pony.options.health = clamp(value, 0, 100);
-			updateEntityOptions(client.pony, { health: client.pony.options.health });
+			client.pony.options.health = clamp(value, 0, MAX_HEALTH);
+			if (current !== client.pony.options.health) {
+				updateEntityOptions(client.pony, { health: client.pony.options.health });
+			}
 			if (client.pony.options.health <= 0) {
 				killPlayer(client, LeaveReason.OutOfHealth, false);
 			}
