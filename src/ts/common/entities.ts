@@ -8414,6 +8414,7 @@ export const wpn_mouth_meleeSwing1_purpleLight: CreateMirrorEntity = createMirro
 	registerMix(n('wpn_mouth_meleeSwing1_purpleLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_purpleLight-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, lightSprite: sprites.light_melee_swing1, flipped: true}), mixOrder(1))
 );
+export const meter = doodad(n('meter'), sprites.meter, 0, 0, 0);
 
 export const cliffFix = registerMix(n('cliffFix'),
 	mixDrawSeasonal({
