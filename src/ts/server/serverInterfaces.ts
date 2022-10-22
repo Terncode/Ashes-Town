@@ -237,7 +237,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	health: HealthHandler;
 	money: {
 		get: () => number,
-		set: (value: number) => void,
+		set: (value: number, client?: IClient) => void,
 	};
 	reporter: Reporter;
 	notifications: ServerNotification[];

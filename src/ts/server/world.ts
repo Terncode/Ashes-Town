@@ -1064,7 +1064,7 @@ export class World {
 						const health = closest.healthHandler.get();
 						const maxDamage = weapon.specifications.damage;
 						const damage =  random(maxDamage * 0.75, maxDamage || 1);
-						closest.healthHandler.set(Math.round(health - damage));
+						closest.healthHandler.set(Math.round(health - damage), client);
 					}
 				}
 			}

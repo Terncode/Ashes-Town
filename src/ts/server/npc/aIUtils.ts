@@ -2,7 +2,7 @@
 import { clamp } from 'lodash';
 import { MAX_HEALTH } from '../../common/constants';
 import { updateEntityOptions, updateEntityVelocity } from '../entityUtils';
-import { KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
+import { IClient, KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
 
 export function stopMoving(npc: ServerEntity, now: number) {
 	if (npc.vx !== 0 &&	npc.vy !== 0) {
@@ -30,7 +30,7 @@ export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) 
 	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }
 
-export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void,  onKill?: () => void, fixedHealth?: number): KillableServerEntity {
+export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (client?: IClient) => void,  onKill?: (client?: IClient) => void, fixedHealth?: number): KillableServerEntity {
 	const maxHealth = fixedHealth ? fixedHealth : 100;
 	const killabled = entity as KillableServerEntity;
 	let health = 100;
@@ -51,7 +51,7 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void
 	const getHealth = () => health || MAX_HEALTH;
 	killabled.healthHandler = {
 		get: getHealth,
-		set: (value: number) => {
+		set: (value: number, client?: IClient) => {
 			const now = Date.now();
 			//healthDamageTaken = now;
 			killabled.healthHandler.lastUpdate = now;
@@ -61,12 +61,12 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: () => void
 			if (health <= 0) {
 				updateEntityOptions(killabled, { health: 1 });
 				if (onKill) {
-					onKill();
+					onKill(client);
 				}
 			} else {
 				if (health < lastHealth) {
-					if(onHurt) {
-						onHurt();
+					if (onHurt) {
+						onHurt(client);
 					}
 				}
 				updateEntityOptions(killabled, { health });
