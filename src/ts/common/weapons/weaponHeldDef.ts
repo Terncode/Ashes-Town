@@ -257,6 +257,13 @@ export function registerHeldWeapons() {
 		.specification.setDamage(25)
 		.specification.setFireRate(1800)
 		.registerAsHeldWeapon();
+
+	new WeaponBuilder(entities.stick1empty)
+		//.setMuzzleFlash([entities.wpn_mouth_meleeSwingTest], point(15, 70))
+		.setBarrel(0.71875, 0)
+		.specification.setDamage(2)
+		.specification.setFireRate(1800)
+		.registerAsHeldWeapon();
 }
 
 
