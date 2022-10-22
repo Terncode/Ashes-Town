@@ -59,7 +59,7 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (source?: 
 			health = clamp(value, 0, maxHealth);
 
 			if (health <= 0) {
-				updateEntityOptions(killabled, { health: 1 });
+				updateEntityOptions(killabled, { health: 0 });
 				if (onKill) {
 					onKill(client);
 				}
