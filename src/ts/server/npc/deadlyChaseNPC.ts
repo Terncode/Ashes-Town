@@ -420,7 +420,7 @@ export class DeadlyChaseNPC {
 					pathFinder.find();
 					if (pathFinder.unsuccessful) {
 						this.waypoints = [];
-						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE * 0.5 ? PONY_SPEED_WALK : this.speed, now);
+						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
 						this.target = undefined;
 						this.findNextIfNeeded(true);
 						return;

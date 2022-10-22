@@ -24,8 +24,28 @@ export class PathFinder {
 	unsuccessful = false;
 
 	constructor(private map: ServerMap, from: Point, to: Point, private readonly airline = false) {
-		const toX = Math.round(to.x);
-		const toY = Math.round(to.y);
+		let toX = Math.round(to.x);
+		let toY = Math.round(to.y);
+
+		if (isEntityColliding(toX, toY, map, false)) {
+			const points: Point[] = [];
+			const sc = 2;
+			for (let xx = toX - sc; xx <= toX + sc; xx++) {
+				for (let yy = toY - sc; yy <= toY + sc; yy++) {
+					if (!isEntityColliding(xx, yy, map, false)) {
+						points.push(point(xx, yy));
+					}
+				}
+			}
+			if (points.length) {
+				points.sort(_ => Math.random() > 0.5 ? 1 : -1);
+				const p = points[0];
+				toX = p.x;
+				toY = p.y;
+			} else {
+				this.unsuccessful = true;
+			}
+		}
 
 		const fromX = Math.round(from.x);
 		const fromY = Math.round(from.y);
@@ -45,6 +65,8 @@ export class PathFinder {
 	}
 
 	find() {
+		if(this.unsuccessful)
+			return;
 		this.open.push(this.from);
 
 		while(this.open.length) {
