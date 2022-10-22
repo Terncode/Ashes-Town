@@ -2375,6 +2375,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(96.656, 107.625));
 	add(entities.barrel1blue(96.625, 107.958));
 
+	add(entities.meter(86.1875, 20.125));
+
 	add(entities.fence1(84.813, 116.417));
 
 	const from = point(86, 113);
