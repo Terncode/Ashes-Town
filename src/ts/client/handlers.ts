@@ -90,7 +90,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	addEntityToMapRegion(game[symGameMap], region, entity);
 
 	if (isPony(entity)) {
-		console.log('adding horse', options);
 		if (id === game.playerId) {
 			game.apply(() => setupPlayer(game, entity as Pony));
 		}
