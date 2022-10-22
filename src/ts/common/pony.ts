@@ -788,10 +788,9 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 		numbers: [],
 	};
 
-
-	const max = entity.maxHealth || MAX_HEALTH;
-	const newHealth = entity.health || max;
-	const oldHealth = healthBar.health || max;
+	const max = entity.maxHealth ?? MAX_HEALTH;
+	const newHealth = entity.health ?? max;
+	const oldHealth = healthBar.health ?? max;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
 	if (healthBar.diff !== 0) {
 		healthBar.numbers!.push({
