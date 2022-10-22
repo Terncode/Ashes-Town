@@ -287,6 +287,10 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 		state.mintAls = options.mintAls;
 	}
 
+	if (options.health) {
+		state.health = options.health;
+	}
+
 	return state;
 }
 

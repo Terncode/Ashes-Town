@@ -49,8 +49,13 @@ export function getCharacterState(character: ICharacter, serverId: string, map: 
 	return character.state && character.state[serverId] || createDefaultCharacterState(map);
 }
 
+function removeHealthFromState(state: CharacterState) {
+	const cloneState = { ...state };
+	delete cloneState.health;
+	return cloneState;
+}
 export async function updateCharacterState(characterId: string, serverId: string, state: CharacterState) {
-	await Character.updateOne({ _id: characterId }, { [`state.${serverId}`]: state }).exec();
+	await Character.updateOne({ _id: characterId }, { [`state.${serverId}`]: removeHealthFromState(state) }).exec();
 }
 
 export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
@@ -109,6 +114,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 
 	if (state.mintAls) {
 		pony.options.mintAls = state.mintAls;
+	}
+
+	if (state.health) {
+		pony.options.health = state.health;
 	}
 
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
@@ -273,6 +282,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
+	const oldOptions = client.pony.options;
 	removeTheFence(client);
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map);
@@ -294,6 +304,9 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 
 	if (!options.mintAls) {
 		options.mintAls = undefined;
+	}
+	if (oldOptions && oldOptions.health !== undefined) {
+		options.health = oldOptions.health;
 	}
 	removeTheFence(client, true);
 	updateOffline(); //updating after swap
