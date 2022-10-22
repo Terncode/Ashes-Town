@@ -42,8 +42,9 @@ export interface ChaserBehavior {
 export class DeadlyChaseNPC {
 	private readonly ATTEMPTS = 250;
 	private readonly MAX_DISTANCE = REGION_SIZE * 3;
-	private readonly ATTACK_RANGE = 1;
-	private readonly MOVE_DISTANCE = 1;
+	private readonly UNSTUCK_RANGE = 4;
+	private readonly ATTACK_RANGE = 2;
+	private readonly MOVE_DISTANCE = 0.8;
 	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
 	private readonly WAYPOINT_DISTANCE = 1;
@@ -110,20 +111,35 @@ export class DeadlyChaseNPC {
 		this.stuckCounter = 0;
 		this.removeNPCfromMap();
 		npc.serverUpdate = this.tick;
-		const killable = createNpcHealthHandler(npc, undefined, this.onDeath, this.behavior.overrideHealth || MAX_HEALTH);
+		const killable = createNpcHealthHandler(npc, this.onHurt, this.onDeath, this.behavior.overrideHealth || MAX_HEALTH);
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
 		this.updateController.addEntity(killable);
 	}
 
-	private onDeath = () => {
+	private onHurt = (client?: IClient) => {
+		if (client && this.entity) {
+			if (!this.target) {
+				this.target = client;
+			} else if (this.target !== client) {
+				const isCloser = distance(this.entity, this.target.pony) > distance(this.entity, client.pony);
+				if (isCloser) {
+					this.target = client;
+				}
+			}
+
+		}
+	}
+
+	private onDeath = (client?: IClient) => {
 		if (this.entity) {
 			const deSpawnEntity = this.add(this.behavior.onKillEntity(this.entity.x, this.entity.y));
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
-			if (this.behavior.dropItem) {
+
+			if (client && this.behavior.dropItem) { // Will not drop if entity wasn't killed by player (ex landmine)
 				dropInventoryItem(this.behavior.dropItem(1), this.entity.x, this.entity.y, this.world, this.serverMap);
 			}
 		}
@@ -352,7 +368,7 @@ export class DeadlyChaseNPC {
 			}
 		} else {
 			const dist = distance(this.target.pony, this.entity);
-			if (dist > this.ATTACK_RANGE) {
+			if (dist > this.UNSTUCK_RANGE) {
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
@@ -394,7 +410,7 @@ export class DeadlyChaseNPC {
 					pathFinder.find();
 					if (pathFinder.unsuccessful) {
 						this.waypoints = [];
-						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, this.speed, now);
+						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE * 0.5 ? PONY_SPEED_WALK : this.speed, now);
 					} else {
 						const path = pathFinder.trace();
 						this.waypoints = path;
