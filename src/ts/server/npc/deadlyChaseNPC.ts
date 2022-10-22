@@ -4,6 +4,7 @@ import { MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } f
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
 import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Point, Rect, WeaponDescription } from '../../common/interfaces';
+import { rect } from '../../common/rect';
 import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { UpdateController } from '../controllers';
@@ -50,6 +51,7 @@ export class DeadlyChaseNPC {
 	private readonly WAYPOINT_DISTANCE = 1;
 	private readonly STUCK_DETECTION = 0.1;
 	private readonly UNSTUCK_AT = 10;
+	private readonly SPEEDUP_AT = 5;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
 	private _active = false;
@@ -190,8 +192,10 @@ export class DeadlyChaseNPC {
 	private trigger = (_target: ServerEntity, client: IClient) => {
 		this.removeTriggers();
 		let { x, y } = this.spawnable.spawnSafe;
+		const a = 5;
+		const area = rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2);
 		for (let i = 0; i < this.ATTEMPTS ; i++) {
-			const s = randomPoint(this.area);
+			const s = randomPoint(area);
 			if(!isEntityColliding(s.x, s.y, this.serverMap, false)) {
 				x = s.x;
 				y = s.y;
@@ -278,14 +282,15 @@ export class DeadlyChaseNPC {
 		}
 	}
 
-	private findNextIfNeeded() {
+	private findNextIfNeeded(random = false) {
 		if (!this.target && this.entity && this.entity.region) {
-			const closest = [...this.entity.region.clients].sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)[0];
-			if (!closest) {
-				this.nextClientAttempt++;
-			} else {
+			const inRange = [...this.entity.region.clients].sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1);
+			const closest = random ? sample(inRange) : inRange[0];
+			if (closest) {
 				this.target = closest;
 				this.nextClientAttempt = 0;
+			} else {
+				this.nextClientAttempt++;
 			}
 		} else {
 			this.nextClientAttempt = 0;
@@ -340,7 +345,7 @@ export class DeadlyChaseNPC {
 
 		if (this.slowlyApproach(now))
 			return;
-
+		const dist = distance(this.target.pony, this.entity);
 		if (this.waypoints.length) {
 			for (let i = 0; i < this.waypoints.length; i++) {
 				const waypoint = this.waypoints[i];
@@ -355,7 +360,8 @@ export class DeadlyChaseNPC {
 			}
 			if (this.waypoints.length) {
 				const waypoint = last(this.waypoints)!;
-				moveTowards(this.entity, waypoint.x, waypoint.y, this.speed, now);
+				const speed = dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
+				moveTowards(this.entity, waypoint.x, waypoint.y, speed, now);
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
@@ -367,7 +373,6 @@ export class DeadlyChaseNPC {
 				}
 			}
 		} else {
-			const dist = distance(this.target.pony, this.entity);
 			if (dist > this.UNSTUCK_RANGE) {
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
@@ -411,6 +416,9 @@ export class DeadlyChaseNPC {
 					if (pathFinder.unsuccessful) {
 						this.waypoints = [];
 						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE * 0.5 ? PONY_SPEED_WALK : this.speed, now);
+						this.target = undefined;
+						this.findNextIfNeeded(true);
+						return;
 					} else {
 						const path = pathFinder.trace();
 						this.waypoints = path;

@@ -316,7 +316,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 
 export interface HealthHandler  {
 	get: () => number;
-	set: (value: number) => number;
+	set: (value: number, client?: IClient) => number;
 	lastUpdate: number;
 	lastTakenDamage: number;
 }

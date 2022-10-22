@@ -39,6 +39,9 @@ import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { lGunsTraderMessage, lTraderMessage } from '../localization/langMaps';
+import { invMeatStickEmpty } from '../../common/inventory';
+import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/deadlyChaseNPC';
+import { holdWeapons } from '../../common/weapons/weaponCommon';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -2866,7 +2869,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
 		add(entities.manhole(127.8125, 46.75));
-		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');	
+		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 	}
 
 
@@ -5239,6 +5242,37 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.trigger4x4(9, 4));
 	add(entities.trigger4x3(9, 8));
+
+	if (DEVELOPMENT) {
+		const weapon = holdWeapons.get(entities.combatKnife.type);
+		if (!weapon) throw new Error('Missing weapon');
+
+		const spawnable: Spawnable = {
+			spawnables: [
+				// add as many varianats as you want
+				{ name: 'Undead mob', info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA' }
+			],
+			react: rect(38, 76, 30, 30),
+			spawnSafe: point(50, 89), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+			triggerSafe: point(53, 92), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+			speed: 'sprinter' // declare speed "sprinter" or "walker"
+		};
+
+		const behaviour: ChaserBehavior = {
+			onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.landmineExplosion,
+			onSpawnEntity: 	entities.landmineExplosion,
+			weapon,
+			dropItem: invMeatStickEmpty, // optional
+			overrideHealth: 250, // Override max health
+			// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
+			respawnTime: 1000,
+		};
+
+
+		const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
+		chaser.start();
+	}
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
