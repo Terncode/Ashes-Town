@@ -1,0 +1,31 @@
+@import '../../../../styles/partials/variables';
+
+:host {
+	user-select: none;
+	position: fixed;
+	display: flex;
+	text-shadow: 1px 1px 1px #000;
+	font-weight: bolder;
+	height: 50px;
+	top: calc(50% - 50px);
+	right: 1pt;
+	transition: opacity 0.25s;
+}
+
+.melee-handle {
+	cursor: pointer;
+}
+.cool-down {
+	margin: 10px;
+	position: absolute;
+	width: 50px;
+	height: 50px;
+	pointer-events: none;
+	touch-action: none;
+	border-radius: 2px;;
+}
+.cool-down-animator {
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 0, 0, 0.5);
+}

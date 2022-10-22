@@ -87,6 +87,7 @@ import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
+import { WeaponActivator } from './weapon-activator/weapon-activator';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
@@ -179,6 +180,7 @@ const declarations = [
 	SaveActiveTab,
 	SiteNamePipe,
 	MoneyText,
+	WeaponActivator,
 ];
 
 @NgModule({
