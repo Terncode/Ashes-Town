@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, TradeIntractableInterface } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, TradeIntractableInterface, ExpressionExtra, Eye, Iris, Muzzle } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -2401,7 +2401,18 @@ export function createCopyMainMap(world: World): ServerMap {
 	const spawnable: Spawnable = {
 		spawnables: [
 			// add as many varianats as you want
-			{ name: 'ATTACKER', info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA' }
+			{
+				name: 'ATTACKER',
+				info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA',
+				expression: {
+					left: Eye.Angry2,
+					right: Eye.Angry2,
+					leftIris: Iris.Forward,
+					rightIris: Iris.Forward,
+					muzzle: Muzzle.Frown,
+					extra: ExpressionExtra.None,
+				}
+			}
 		],
 		react: rect(140, 60, 10, 10),
 		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point

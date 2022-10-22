@@ -1,9 +1,10 @@
 import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
 import { MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
+import { encodeExpression } from '../../common/encoders/expressionEncoder';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
-import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Point, Rect, WeaponDescription } from '../../common/interfaces';
+import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, Point, Rect, WeaponDescription } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
@@ -17,8 +18,9 @@ import { createNpcHealthHandler, stopMoving } from './aIUtils';
 import { PathFinder } from './pathFinder';
 
 export interface SpawnableEntity {
-	name: string,
-	info: string,
+	name: string;
+	info: string;
+	expression?: Expression;
 }
 export interface Spawnable {
 	spawnables: SpawnableEntity[];
@@ -205,13 +207,16 @@ export class DeadlyChaseNPC {
 		}
 
 		const START_TIME = SECOND;
-		const { name, info } = sample(this.spawnable.spawnables)!;
+		const { name, info, expression } = sample(this.spawnable.spawnables)!;
 
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
 		entity.encryptedInfoSafe = encryptInfo(info);
 		entity.options = { npc: true, hold: this.behavior.weapon.type};
+		if (expression) {
+			entity.options.expr = encodeExpression(expression);
+		}
 		setEntityName(entity, name);
 		holdItem(entity, this.behavior.weapon.type);
 		setTimeout(() => this.remove(spawnEntity), START_TIME);
