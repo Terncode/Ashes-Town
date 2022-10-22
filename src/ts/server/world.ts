@@ -10,7 +10,7 @@ import {
 	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE
 } from '../common/constants';
 import {
-	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic
+	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
 } from './serverInterfaces';
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
@@ -748,7 +748,7 @@ export class World {
 		this.partyService.clientConnected(client);
 		this.hidingService.connected(client);
 
-		let map = findOrCreateMapForClient(this, client.characterState.map || '', client);
+		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
 			map = this.getMainMap();
 			const { x, y } = randomPoint(map.spawnArea);
@@ -1103,7 +1103,7 @@ export function refreshMap(world: World, client: IClient) {
 	}
 }
 
-export function goToMap(world: World, client: IClient, id: string, spawn?: string) {
+export function goToMap(world: World, client: IClient, id: MapId, spawn?: string) {
 	const map = findOrCreateMapForClient(world, id, client);
 
 	if (map) {
@@ -1119,7 +1119,7 @@ export function goToMapByCords(world: World, map: ServerMap, client: IClient, ar
 }
 
 
-function findOrCreateMapInstance(world: World, id: string, instance: string) {
+function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -1150,14 +1150,14 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'stable3':
 				map = createStableMap(world);
 				break;
-			case 'copyMainMap':
+			case 'secondmap':
 				map = createCopyMainMap(world);
 				break;
 			case 'saloon':
 				map = createSaloonMap(world);
 				break;
-			case 'saloonSpawn':
-				map = createSaloonMap(world);
+				// case 'saloonSpawn':
+				// 	map = createSaloonMap(world);
 				break;
 			case 'sewers':
 				map = createSewersMap(world);
@@ -1206,7 +1206,7 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 	return map;
 }
 
-function findOrCreateMapForClient(world: World, id: string, client: IClient) {
+function findOrCreateMapForClient(world: World, id: MapId, client: IClient) {
 	const map = world.maps.find(m => !m.instance && m.id === id);
 
 	if (map) {

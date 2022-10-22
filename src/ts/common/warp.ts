@@ -1,7 +1,7 @@
 import { CreateEntityMethod, Point, Rect, WarpData, WarpPoint } from './interfaces';
 import { LocaleIndex, useLocale } from './localization';
 import { goToMap, World } from '../server/world';
-import { IClient, ServerMap } from '../server/serverInterfaces';
+import { IClient, MapId, ServerMap } from '../server/serverInterfaces';
 import { randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
 
@@ -13,7 +13,7 @@ export interface Warp {
 export type WarpTo = (WarpCords | WarpLocation);
 
 interface WarpBase {
-    map: string;
+    map: MapId;
     name: string | LocaleIndex;
     ref?: WarpFrom;
 	disabled?: string | LocaleIndex;
@@ -73,7 +73,7 @@ export function createWarp(warp: WarpDefinition) {
 export function createWarpFromPoint(map: ServerMap, x: number, y:number, entity: CreateEntityMethod): WarpFrom {
 	return { map, x, y, trigger: entity };
 }
-export function createWarpToPoint(mapId: string, name: string | LocaleIndex, reactOrLocation: Rect | string): WarpTo {
+export function createWarpToPoint(mapId: MapId, name: string | LocaleIndex, reactOrLocation: Rect | string): WarpTo {
 	if (typeof reactOrLocation === 'string') {
 		return { name, spawn: reactOrLocation, map:mapId };
 	}
