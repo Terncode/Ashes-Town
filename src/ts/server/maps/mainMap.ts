@@ -3,12 +3,12 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, Action, EntityFlags, Point, UpdateFlags } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Action, EntityFlags, Point, UpdateFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, createLandmine } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -16,8 +16,8 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	ParticleRadiationAnimation, TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
+	ParticleRadiationAnimation, TraderAnimation, ravenAnimation } from '../../common/entities';
+import { holdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
@@ -5011,168 +5011,18 @@ export function createMainMap(world: World): ServerMap {
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-	const createLandmine = (x: number, y: number) => {
-		const DETONATION_TIME = 1.5;
-		const EXPLOSION_DURATION = 0.5;
-		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
-		const LIGHT_TIME = 0.21;
-		const PRESENCE_ASH = 20;
-		const getRespawnTime = () => random(34, 45);
-
-		let activated = false;
-		let detonating = false;
-		let detonationTime = 0;
-
-		let exploding = false;
-		let explodingTime = 0;
-
-		let respawning = false;
-		let respawningTime = 0;
-
-		let explosionEntity: ServerEntity | undefined;
-		let explosionEntityTime = 0;
-		let lightTime = 0;
-
-		let ash: ServerEntity | undefined;
-		let ashTime = 0;
-		const landmine = add(entities.landmineAnimated(x, y));
-		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
-		let triggerOnMap = false;
-		let explosionArea: ServerEntity | undefined;
-		let light: ServerEntity | undefined;
-
-		const addLight = () => {
-			lightTime = LIGHT_TIME;
-			if(light)
-				remove(light);
-			light = add(entities.landmineExplosionLight(x, y));
-		};
-		const removeLandMineTrigger = () => {
-			if (triggerOnMap) {
-				remove(trigger);
-				trigger.id = 0;
-				triggerOnMap = false;
-			}
-		};
-		const createLandMineTriggerZone = () => {
-			removeLandMineTrigger();
-			if (!triggerOnMap) {
-				add(trigger);
-				triggerOnMap = true;
-			}
-		};
-		const removeExplosionArea = () => {
-			if (explosionArea) {
-				remove(explosionArea);
-				explosionArea.id = 0;
-				explosionArea = undefined;
-			}
-		};
-		const addExplosionArea = () => {
-			removeExplosionArea();
-			explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
-			return explosionArea;
-		};
-
-		trigger.trigger = () => {
-			if (!activated) {
-				activated = true;
-				removeLandMineTrigger();
-			}
-		};
-		const explode = () => {
-			activated = false;
-			detonating = false;
-			detonationTime = 0;
-			exploding = true;
-			explodingTime = EXPLOSION_DURATION;
-			setEntityAnimation(landmine, landmineAnimation.landgone);
-			respawning = true;
-			addLight();
-			respawningTime = getRespawnTime();
-			if (!ash) {
-				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
-				ashTime = PRESENCE_ASH;
-			}
-			if (!explosionEntity) {
-				explosionEntity = add(entities.landmineExplosion(x, y));
-				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
-			}
-			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
-			};
-		};
-		landmine.serverUpdate = delta => {
-			if (activated) {
-				if (detonating) {
-					if (detonationTime > 0) {
-						detonationTime -= delta;
-					} else if (detonating && detonationTime < 0) {
-						explode();
-					}
-				} else {
-					detonating = true;
-					setEntityAnimation(landmine, landmineAnimation.landbeep);
-					detonationTime = DETONATION_TIME;
-				}
-			}
-			if(lightTime) {
-				lightTime -=delta;
-				if(lightTime < 0) {
-					if(light) {
-						remove(light);
-					}
-					lightTime = 0;
-				}
-			}
-			if (exploding) {
-				explodingTime -= delta;
-				if (explodingTime < 0) {
-					exploding = false;
-					explodingTime = 0;
-					removeExplosionArea();
-				}
-			}
-			if (respawning) {
-				respawningTime -= delta;
-				if (respawningTime < 0) {
-					respawning = false;
-					respawningTime = 0;
-					setEntityAnimation(landmine, landmineAnimation.landexists);
-					createLandMineTriggerZone();
-				}
-			}
-			if (explosionEntity) {
-				explosionEntityTime -= delta;
-				if (explosionEntityTime < 0) {
-					remove(explosionEntity);
-					explosionEntity = undefined;
-					explosionEntityTime = 0;
-				}
-			}
-			if (ash) {
-				ashTime -= delta;
-				if (ashTime < 0) {
-					remove(ash);
-					ash = undefined;
-					ashTime = 0;
-				}
-			}
-		};
-		createLandMineTriggerZone();
-	};
-	//createLandmine(49.125, 18.625);
-	createLandmine(151.688, 122.75);
-	createLandmine(156.906, 125.458);
-	createLandmine(148.469, 128.875);
-	createLandmine(139.813, 129.75);
-	createLandmine(120.719, 116.625);
-	createLandmine(145.25, 36.375);
-	createLandmine(139.25, 4.875);
-	createLandmine(7.75, 144.583);
-	createLandmine(16.844, 131.958);
-	createLandmine(121.5, 26.625);
-	createLandmine(5.71875, 149.625);
+	//createLandmine(49.125, 18.625, map, add, remove);
+	createLandmine(151.688, 122.75, map, add, remove);
+	createLandmine(156.906, 125.458, map, add, remove);
+	createLandmine(148.469, 128.875, map, add, remove);
+	createLandmine(139.813, 129.75, map, add, remove);
+	createLandmine(120.719, 116.625, map, add, remove);
+	createLandmine(145.25, 36.375, map, add, remove);
+	createLandmine(139.25, 4.875, map, add, remove);
+	createLandmine(7.75, 144.583, map, add, remove);
+	createLandmine(16.844, 131.958, map, add, remove);
+	createLandmine(121.5, 26.625, map, add, remove);
+	createLandmine(5.71875, 149.625, map, add, remove);
 
 
 	add(entities.landmineAsh (151.59375, 57.75));

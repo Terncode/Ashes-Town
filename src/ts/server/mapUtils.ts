@@ -1,18 +1,18 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, LeaveReason, MapFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
-import { /*getEntityType, */ AnimatedSkeletonAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
-import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE } from '../common/constants';
+import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
-import { includes, hasFlag } from '../common/utils';
-import { holdItem, teleportTo } from './playerUtils';
+import { includes, hasFlag, distanceXY } from '../common/utils';
+import { holdItem, killPlayer, teleportTo } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
@@ -27,6 +27,7 @@ import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { isEntityColliding } from '../common/collision';
 import { isInTheAir } from '../common/entityUtils';
+
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -968,4 +969,188 @@ export function upscaleTiles(oldWidth: number, newWith: number, tiles: number[],
 		}
 	}
 	return newTiles;
+}
+
+
+export function createLandmine(x: number, y: number, map: ServerMap, add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean) {
+	const DETONATION_TIME = 1.5;
+	const EXPLOSION_DURATION = 0.5;
+	const PRESENCE_OF_EXPLOSION_ENTITY = 1;
+	const LIGHT_TIME = 0.21;
+	const PRESENCE_ASH = 20;
+	const getRespawnTime = () => random(34, 45);
+
+	let activated = false;
+	let detonating = false;
+	let detonationTime = 0;
+
+	let exploding = false;
+	let explodingTime = 0;
+
+	let respawning = false;
+	let respawningTime = 0;
+
+	let explosionEntity: ServerEntity | undefined;
+	let explosionEntityTime = 0;
+	let lightTime = 0;
+
+	let ash: ServerEntity | undefined;
+	let ashTime = 0;
+	const landmine = add(entities.landmineAnimated(x, y));
+	const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
+	let triggerOnMap = false;
+	let explosionArea: ServerEntity | undefined;
+	let light: ServerEntity | undefined;
+
+	const addLight = () => {
+		lightTime = LIGHT_TIME;
+		if(light)
+			remove(light);
+		light = add(entities.landmineExplosionLight(x, y));
+	};
+	const removeLandMineTrigger = () => {
+		if (triggerOnMap) {
+			remove(trigger);
+			trigger.id = 0;
+			triggerOnMap = false;
+		}
+	};
+	const createLandMineTriggerZone = () => {
+		removeLandMineTrigger();
+		if (!triggerOnMap) {
+			add(trigger);
+			triggerOnMap = true;
+		}
+	};
+	const removeExplosionArea = () => {
+		if (explosionArea) {
+			remove(explosionArea);
+			explosionArea.id = 0;
+			explosionArea = undefined;
+		}
+	};
+	const addExplosionArea = () => {
+		removeExplosionArea();
+		explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
+		return explosionArea;
+	};
+
+	trigger.trigger = () => {
+		if (!activated) {
+			activated = true;
+			removeLandMineTrigger();
+		}
+	};
+	const explode = () => {
+		activated = false;
+		detonating = false;
+		detonationTime = 0;
+		exploding = true;
+		explodingTime = EXPLOSION_DURATION;
+		setEntityAnimation(landmine, landmineAnimation.landgone);
+		respawning = true;
+		addLight();
+		respawningTime = getRespawnTime();
+		if (!ash) {
+			ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
+			ashTime = PRESENCE_ASH;
+		}
+		if (!explosionEntity) {
+			explosionEntity = add(entities.landmineExplosion(x, y));
+			explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
+		}
+		// addExplosionArea().trigger = (_, client) => {
+		// 	killPlayer(client, LeaveReason.LandMine, true);
+		// };
+		if(hasFlag(map.flags, MapFlags.EnableMelee)) {
+			const max = 5;
+			if (ash.region && ash.region.clients) {
+				const clients = ash.region.clients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
+				for (const client of clients) {
+					const dist = distanceXY(client.pony.x, client.pony.y, x,y);
+					const h = client.health.get();
+					const a = 1 - (dist / max);
+					const sub = (a * MAX_HEALTH) * 1.25;
+					const newHealth = Math.round(h - sub);
+					if (newHealth <= 0) {
+						killPlayer(client, LeaveReason.LandMine, true);
+					} else {
+						client.health.set(Math.round(h - sub));
+					}
+				}
+			}
+			if (map.killable) {
+				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < max);
+				for (const killable of killableInRange) {
+					const dist = distanceXY(killable.x, killable.y, x,y);
+					const h = killable.healthHandler.get();
+					const a = 1 - (dist / max);
+					const sub = (a * MAX_HEALTH) * 1.25;
+					killable.healthHandler.set(Math.round(h - sub));
+				}
+			}
+		} else {
+			addExplosionArea().trigger = (_, client) => {
+				killPlayer(client, LeaveReason.LandMine, true);
+			};
+		}
+	};
+	landmine.serverUpdate = delta => {
+		if (activated) {
+			if (detonating) {
+				if (detonationTime > 0) {
+					detonationTime -= delta;
+				} else if (detonating && detonationTime < 0) {
+					explode();
+				}
+			} else {
+				detonating = true;
+				setEntityAnimation(landmine, landmineAnimation.landbeep);
+				detonationTime = DETONATION_TIME;
+			}
+		}
+		if(lightTime) {
+			lightTime -=delta;
+			if(lightTime < 0) {
+				if(light) {
+					remove(light);
+				}
+				lightTime = 0;
+			}
+		}
+		if (exploding) {
+			explodingTime -= delta;
+			if (explodingTime < 0) {
+				exploding = false;
+				explodingTime = 0;
+				removeExplosionArea();
+			}
+		}
+		if (respawning) {
+			respawningTime -= delta;
+			if (respawningTime < 0) {
+				respawning = false;
+				respawningTime = 0;
+				setEntityAnimation(landmine, landmineAnimation.landexists);
+				createLandMineTriggerZone();
+			}
+		}
+		if (explosionEntity) {
+			explosionEntityTime -= delta;
+			if (explosionEntityTime < 0) {
+				remove(explosionEntity);
+				explosionEntity = undefined;
+				explosionEntityTime = 0;
+			}
+		}
+		if (ash) {
+			ashTime -= delta;
+			if (ashTime < 0) {
+				remove(ash);
+				ash = undefined;
+				ashTime = 0;
+			}
+		}
+	};
+	createLandMineTriggerZone();
 }

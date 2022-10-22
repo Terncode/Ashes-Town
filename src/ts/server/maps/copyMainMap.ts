@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright,
+	pickCandy, pickCap, createDogBright, createLandmine,
 } from '../mapUtils';
 import {
 	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
@@ -19,8 +19,8 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, landmineAnimation, knife } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer, hasToyUnlocked, unlockToy, toys } from '../playerUtils';
+import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
+import { holdItem, getNextToyOrExtra, teleportTo, unlockToy, toys, hasToyUnlocked } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
@@ -163,162 +163,21 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaa
-	const createLandmine = (x: number, y: number) => {
-		const DETONATION_TIME = 1.5;
-		const EXPLOSION_DURATION = 0.5;
-		const PRESENCE_OF_EXPLOSION_ENTITY = 1.5;
-		const LIGHT_TIME = 0.21;
-		const PRESENCE_ASH = 1;
-		const getRespawnTime = () => random(3, 5);
 
-		let activated = false;
-		let detonating = false;
-		let detonationTime = 0;
-
-		let exploding = false;
-		let explodingTime = 0;
-
-		let respawning = false;
-		let respawningTime = 0;
-
-		let explosionEntity: ServerEntity | undefined;
-		let explosionEntityTime = 0;
-		let lightTime = 0;
-
-		let ash: ServerEntity | undefined;
-		let ashTime = 0;
-		const landmine = add(entities.landmineAnimated(x, y));
-		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
-		let triggerOnMap = false;
-		let explosionArea: ServerEntity | undefined;
-		let light: ServerEntity | undefined;
-
-		const addLight = () => {
-			lightTime = LIGHT_TIME;
-			if(light)
-				remove(light);
-			light = add(entities.landmineExplosionLight(x, y));
-		};
-		const removeLandMineTrigger = () => {
-			if (triggerOnMap) {
-				remove(trigger);
-				trigger.id = 0;
-				triggerOnMap = false;
-			}
-		};
-		const createLandMineTriggerZone = () => {
-			removeLandMineTrigger();
-			if (!triggerOnMap) {
-				add(trigger);
-				triggerOnMap = true;
-			}
-		};
-		const removeExplosionArea = () => {
-			if (explosionArea) {
-				remove(explosionArea);
-				explosionArea.id = 0;
-				explosionArea = undefined;
-			}
-		};
-		const addExplosionArea = () => {
-			removeExplosionArea();
-			explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
-			return explosionArea;
-		};
-
-		trigger.trigger = () => {
-			if (!activated) {
-				activated = true;
-				removeLandMineTrigger();
-			}
-		};
-		const explode = () => {
-			activated = false;
-			detonating = false;
-			detonationTime = 0;
-			exploding = true;
-			explodingTime = EXPLOSION_DURATION;
-			setEntityAnimation(landmine, landmineAnimation.landgone);
-			respawning = true;
-			addLight();
-			respawningTime = getRespawnTime();
-			if (!ash) {
-				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
-				ashTime = PRESENCE_ASH;
-			}
-			if (!explosionEntity) {
-				explosionEntity = add(entities.landmineExplosion(x, y));
-				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
-			}
-			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
-			};
-		};
-		landmine.serverUpdate = delta => {
-			if (activated) {
-				if (detonating) {
-					if (detonationTime > 0) {
-						detonationTime -= delta;
-					} else if (detonating && detonationTime < 0) {
-						explode();
-					}
-				} else {
-					detonating = true;
-					setEntityAnimation(landmine, landmineAnimation.landbeep);
-					detonationTime = DETONATION_TIME;
-				}
-			}
-			if(lightTime) {
-				lightTime -=delta;
-				if(lightTime < 0) {
-					if(light) {
-						remove(light);
-					}
-					lightTime = 0;
-				}
-			}
-			if (exploding) {
-				explodingTime -= delta;
-				if (explodingTime < 0) {
-					exploding = false;
-					explodingTime = 0;
-					removeExplosionArea();
-				}
-			}
-			if (respawning) {
-				respawningTime -= delta;
-				if (respawningTime < 0) {
-					respawning = false;
-					respawningTime = 0;
-					setEntityAnimation(landmine, landmineAnimation.landexists);
-					createLandMineTriggerZone();
-				}
-			}
-			if (explosionEntity) {
-				explosionEntityTime -= delta;
-				if (explosionEntityTime < 0) {
-					remove(explosionEntity);
-					explosionEntity = undefined;
-					explosionEntityTime = 0;
-				}
-			}
-			if (ash) {
-				ashTime -= delta;
-				if (ashTime < 0) {
-					remove(ash);
-					ash = undefined;
-					ashTime = 0;
-				}
-			}
-		};
-		createLandMineTriggerZone();
-	};
 	//createLandmine(49.125, 18.625);
 	//add(entities.landmineExplosion(155, 150));
-	createLandmine(155, 150);
-	createLandmine(160, 150);
-	createLandmine(165, 150);
-	createLandmine(40, 36);
+	createLandmine(155, 150, map, add, remove);
+	createLandmine(160, 150, map, add, remove);
+	createLandmine(165, 150, map, add, remove);
+	createLandmine(40, 36, map, add, remove);
+	createLandmine(120, 60, map, add, remove);
+
+	createDummyAI(120, 60, 'l test 1', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(121, 61, 'l test 2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(122, 62, 'l test 3', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(123, 63, 'l test 4', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(124, 64, 'l test 5', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
+	createDummyAI(125, 65, 'l test 6', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
 
 
 	const addInteract = (x: number, y: number) => {
