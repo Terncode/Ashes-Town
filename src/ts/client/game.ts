@@ -319,8 +319,7 @@ export class PonyTownGame implements Game {
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
 	lastShoot = 0;
-	health = 100;
-	onHealthUpdate = new Subject<number>();
+	onHealthUpdate = new Subject<number[]>();
 	private sprintActivator: SprintActivator = {
 		wasWaking: false,
 		presses: 0,

@@ -87,6 +87,7 @@ import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
+import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
@@ -181,6 +182,7 @@ const declarations = [
 	SiteNamePipe,
 	MoneyText,
 	WeaponActivator,
+	HealthBar,
 ];
 
 @NgModule({

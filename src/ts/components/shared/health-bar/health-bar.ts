@@ -1,0 +1,78 @@
+import { Component } from '@angular/core';
+import { PonyTownGame } from '../../../client/game';
+import { MAX_HEALTH } from '../../../common/constants';
+import { symGameSelected } from '../../../common/symbols';
+@Component({
+	selector: 'health-bar',
+	templateUrl: 'health-bar.pug',
+	styleUrls: ['health-bar.scss'],
+})
+export class HealthBar {
+	private timeout?: NodeJS.Timeout;
+	private shakeActive = false;
+
+	constructor(public game: PonyTownGame) {
+		game.onHealthUpdate.subscribe((health) => {
+			const [oldHealth, newHealth]= health;
+			if (oldHealth > newHealth) {
+				this.shakeActive = true;
+				this.clearTimeout();
+				setTimeout(() => {
+					this.shakeActive = false;
+				}, 500);
+			}
+		});
+
+	}
+	get shake() {
+		return (this.currentHealth < 10 || this.shakeActive) ? 'shake' : 'none';
+	}
+	private clearTimeout() {
+		if (this.timeout) {
+			clearTimeout(this.timeout);
+			this.timeout;
+		}
+	}
+
+	get render() {
+		return this.game.drawHealthBars;
+	}
+
+	get mainStyle() {
+		let marginTop = 0;
+		if (this.game.settings.browser.showStats) {
+			if (!(this.game[symGameSelected] && window.innerWidth < 800)) {
+				marginTop = 25;
+			}
+		}
+		if (marginTop) {
+			return { 'margin-top': `${marginTop}px`};
+		}
+		return {};
+	}
+	get percentageHealth() {
+		return this.currentHealth / this.maxHealth;
+	}
+	get barStyle() {
+		const r = Math.round(255 - this.percentageHealth * 255);
+		const g = Math.round(this.percentageHealth * 255);
+
+		const style: any =  {
+			width: `${this.percentageHealth * 100}%`,
+			background: `rgb(${r}, ${g}, 64)`,
+		};
+
+		if (this.currentHealth !== 100) {
+			style['border-right'] = `1px solid black`;
+		}
+
+		return style;
+	}
+	get currentHealth() {
+		return (this.game.player && this.game.player.healthBar && this.game.player.healthBar.health) ?? MAX_HEALTH;
+	}
+	get maxHealth() {
+		return (this.game.player && this.game.player.maxHealth) ?? MAX_HEALTH;
+	}
+
+}

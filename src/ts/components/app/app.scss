@@ -78,6 +78,12 @@ footer {
 	left: 10px;
 }
 
+#health-bar {
+	position: fixed;
+	z-index: 9999;
+	width: 100%;
+}
+
 $chat-pad: 5px;
 
 #chat-box {

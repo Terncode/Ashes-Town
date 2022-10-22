@@ -808,17 +808,16 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	healthBar.health = entity.health;
 	entity.healthBar = healthBar as HealthBar;
 	pushUniq(game[symGameMap].entitiesWithHealth, entity);
+	if (entity === game.player) {
+		game.onHealthUpdate.next([oldHealth, newHealth]);
+	}
 }
 
-export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, _game: PonyTownGame) {
 	if ('health' in optionsUpdate) {
 		const diff = optionsUpdate.health! - pony.healthBar!.health;
 		if (diff < 0) {
 			//vibrate(game, Math.abs(diff) * 2);
-		}
-		if (pony === game.player) {
-			game.health = optionsUpdate.health!;
-			game.onHealthUpdate.next(game.health);
 		}
 	}
 }
