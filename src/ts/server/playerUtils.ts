@@ -1221,6 +1221,14 @@ export function drinkBeverage(client: IClient) {
 	if (!isDrink(options.hold)) {
 		return saySystem(client, 'You cannot drink this item');
 	}
+	if (hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
+		const n = healthFood.get(options.hold);
+		if (n) {
+			const current = client.health.get() + n;
+			client.health.set(current);
+		}
+	}
+
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
 		case entities.evergrain1.type:
@@ -1502,7 +1510,7 @@ export function eatHeldItem(client: IClient) {
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
 	}
-	if(hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
+	if (hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
 			const current = client.health.get() + n;
