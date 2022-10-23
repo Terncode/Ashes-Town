@@ -1432,14 +1432,70 @@ export function isEatable(type: number|undefined) {
 }
 
 const healthFood = new Map<number, number>();
-healthFood.set(entities.apple.type, 2);
-healthFood.set(entities.appleGreen.type, 2);
-if (DEVELOPMENT) {
-	// drugs are bad
-	healthFood.set(entities.cigar1.type, -1);
-	healthFood.set(entities.cigar2.type, -1);
-	healthFood.set(entities.cigar3.type, -1);
-}
+healthFood.set(entities.pizzaHeld0.type, 5);
+healthFood.set(entities.pizzaHeld1.type, 5);
+healthFood.set(entities.pizzaHeld2.type, 5);
+healthFood.set(entities.carrotHeld.type, 2); //free, spawns
+healthFood.set(entities.apple.type, 2); //free, spawns
+healthFood.set(entities.apple2.type, 2); //free, spawns
+healthFood.set(entities.appleGreen.type, 2); //free, spawns
+healthFood.set(entities.appleGreen2.type, 2); //free, spawns
+healthFood.set(entities.lime.type, 2);
+healthFood.set(entities.lemon.type, 2);
+healthFood.set(entities.mango.type, 2);
+healthFood.set(entities.muffin1.type, 3);
+healthFood.set(entities.mre1.type, 5);
+healthFood.set(entities.orange.type, 2); //free, spawns
+healthFood.set(entities.orange2.type, 2); //free, spawns
+healthFood.set(entities.pear.type, 2); //free, spawns
+healthFood.set(entities.banana.type, 2); //free, spawns
+healthFood.set(entities.candyCane1.type, 2); //free, storeable
+healthFood.set(entities.candyCane2.type, 2); //free, storeable
+healthFood.set(entities.cookie.type, 1); //free, storeable
+healthFood.set(entities.cookiePony.type, 1); //free, storeable
+healthFood.set(entities.chicken1held.type, 2);
+healthFood.set(entities.chicken1held2.type, 2);
+healthFood.set(entities.chicken1held3.type, 2);
+healthFood.set(entities.stick1meat2.type, 2); //free, requires free stick, requires "cooking"
+healthFood.set(entities.stick2meat2.type, 2); //free, requires free stick, requires "cooking"
+healthFood.set(entities.grapeGreen.type, 1);
+healthFood.set(entities.grapePurple.type, 1);
+entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
+entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
+healthFood.set(entities.water1.type, 1);
+healthFood.set(entities.waterInv.type, 1);
+healthFood.set(entities.sparklecola1Inv.type, 1);
+healthFood.set(entities.drapis1Inv.type, 1);
+healthFood.set(entities.lemonade2Inv.type, 1);
+healthFood.set(entities.drinkpink1Inv.type, 1);
+healthFood.set(entities.lemonade2.type, 2);
+healthFood.set(entities.sparklecola1.type, 2);
+healthFood.set(entities.drinkpink1.type, 1);
+healthFood.set(entities.drapis1.type, 1);
+healthFood.set(entities.lemonade1held.type, 1);
+healthFood.set(entities.water2held.type, 1); //free, non-storeable
+
+// reduce health
+healthFood.set(entities.stick1meat1.type, -15); //raw meat, free, requires free stick
+healthFood.set(entities.stick2meat1.type, -15); //raw meat, free, requires free stick
+healthFood.set(entities.pizzaHeld3.type, -25); //spoiled pizza, free
+healthFood.set(entities.candy1.type, -5); //mintals
+healthFood.set(entities.cigar1.type, -1);
+healthFood.set(entities.cigar2.type, -1);
+healthFood.set(entities.cigar3.type, -1);
+healthFood.set(entities.bottle1.type, -1);
+healthFood.set(entities.bottle2.type, -1);
+healthFood.set(entities.vodka1.type, -5);
+healthFood.set(entities.evergrain1.type, -20);
+healthFood.set(entities.whiskey1.type, -5);
+healthFood.set(entities.bottle1Inv.type, -1);
+healthFood.set(entities.bottle2Inv.type, -1);
+healthFood.set(entities.vodka1Inv.type, -1);
+healthFood.set(entities.evergrain1Inv.type, -20);
+healthFood.set(entities.whiskey1Inv.type, -5);
+healthFood.set(entities.beermug3.type, -1);
+healthFood.set(entities.beermug2.type, -1);
+
 
 export function eatHeldItem(client: IClient) {
 	const options = client.pony.options || {};
