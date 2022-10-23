@@ -356,6 +356,7 @@ export class DeadlyChaseNPC {
 			const actualDamage = random(damage * 0.75, damage || 1);
 			for (const c of this.entity.region.clients) {
 				const dist = distance(c.pony, this.entity);
+				c.attack(this.entity.id, this.selectedWeapon.type);
 				if (dist < this.ATTACK_RANGE) {
 					const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
 					this.hurtPlayer(c, damage);
