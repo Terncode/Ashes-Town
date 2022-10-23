@@ -2397,8 +2397,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(fromEt);
 	add(toEt);
 	add(sign);
-	const weapon = holdWeapons.get(entities.combatKnife.type);
-	if (!weapon) throw new Error('Missing weapon');
+	const weapons = [holdWeapons.get(entities.combatKnife.type)!];
+	if (!weapons[0]) throw new Error('Missing weapon');
 
 	const spawnable: Spawnable = {
 		spawnables: [
@@ -2416,7 +2416,7 @@ export function createCopyMainMap(world: World): ServerMap {
 				}
 			}
 		],
-		react: rect(140, 60, 10, 10),
+		automaticArea: rect(140, 60, 10, 10),
 		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'sprinter' // declare speed "sprinter" or "walker"
@@ -2426,7 +2426,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.landmineExplosion,
 		onSpawnEntity: 	entities.landmineExplosion,
-		weapon,
+		weapons,
 		dropItem: invMeatStickEmpty, // optional
 		overrideHealth: 250, // Override max health
 		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);

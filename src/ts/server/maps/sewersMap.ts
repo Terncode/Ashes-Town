@@ -1609,7 +1609,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'CHAR PLACEHOLDER',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
 		],
 		//streaky, flies, cobra, echo, hariton
-		react: rect(43, 41, 2, 2),
+		automaticArea: rect(43, 41, 2, 2),
 		spawnSafe: point(43, 42), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(43, 42), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'walker' // declare speed "sprinter" or "walker"
@@ -1625,7 +1625,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'CHAR PLACEHOLDER',       info: 'IAX/ye0lltn/AIiEwf///L57AJIIEyENABPwADAANwAPEAa4BtAIJBJQKKKAKA==' },
 		],
 		//streaky, flies, cobra, echo, hariton
-		react: rect(41, 99.3, 16, 2.33),
+		automaticArea: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'walker' // declare speed "sprinter" or "walker"
@@ -1637,7 +1637,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'Echo', info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
 			{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
 		],
-		react: rect(41, 99.3, 16, 2.33),
+		automaticArea: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'sprinter' // declare speed "sprinter" or "walker"
@@ -1646,7 +1646,7 @@ export function createSewersMap(world: World): ServerMap {
 		spawnables: [
 			{ name: 'Death Grip', info: 'ICtnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBViQBIHR2YZUOMWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQBgAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgRfEIAyAWgxqKRx/wA4DHJLHNP/BBCSimqAIAcBnnnjjr/gA' },
 		],
-		react: rect(41, 99.3, 16, 2.33),
+		automaticArea: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'sprinter' // declare speed "sprinter" or "walker"
@@ -1656,7 +1656,7 @@ export function createSewersMap(world: World): ServerMap {
 		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
-		weapon: weaponLow!,
+		weapons: [weaponLow!],
 		//weapon: holdWeapons.get(entities.grippa.type)!,
 		respawnTime: MINUTE / 40,
 	};
@@ -1664,7 +1664,7 @@ export function createSewersMap(world: World): ServerMap {
 		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
-		weapon: weaponLow!,
+		weapons: [weaponLow!],
 		//weapon: holdWeapons.get(entities.grippa.type)!,
 		overrideDamage: 40, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: MINUTE * 10,
@@ -1673,7 +1673,7 @@ export function createSewersMap(world: World): ServerMap {
 		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
-		weapon: weaponGrip!,
+		weapons: [weaponGrip!],
 		//weapon: holdWeapons.get(entities.grippa.type)!,
 		dropItem: invMeatStickEmpty, // optional
 		overrideDamage: 80, // You can make it overpowered (still takes distance and randomnes into account);

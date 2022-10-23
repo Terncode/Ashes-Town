@@ -5244,31 +5244,39 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x3(9, 8));
 
 	if (DEVELOPMENT) {
-		const weapon = holdWeapons.get(entities.combatKnife.type);
-		if (!weapon) throw new Error('Missing weapon');
+		const weapons = [holdWeapons.get(entities.combatKnife.type)!];
+		if (!weapons[0]) throw new Error('Missing weapon');
 
 		const spawnable: Spawnable = {
 			spawnables: [
 				// add as many varianats as you want
 				{ name: 'Undead mob', info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA' }
 			],
-			react: rect(38, 76, 30, 30),
 			spawnSafe: point(50, 89), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 			triggerSafe: point(53, 92), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-			speed: 'sprinter' // declare speed "sprinter" or "walker"
+			speed: 'sprinter', // declare speed "sprinter" or "walker"
+			boundary: rect(38, 76, 30, 30), // Area where entity is aloswed to moved. If target corses this area it will atemt to find next target in the bounds
+			predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
+			predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
+			predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
 		};
 
 		const behaviour: ChaserBehavior = {
 			onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
 			onKillEntity: 	entities.landmineExplosion,
 			onSpawnEntity: 	entities.landmineExplosion,
-			weapon,
+			weapons,
 			dropItem: invMeatStickEmpty, // optional
 			overrideHealth: 250, // Override max health
 			// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
-			respawnTime: 1000,
+			respawnTime: MINUTE, // when entity is killed how many time it should take to respawn next
+			despawnRespawnTime: SECOND, // if entity gets depsawn how many times should pass till it can spawn again
 		};
 
+		for (let x = 55; x < 55 + 10; x++) {
+			// DEV helpers to get rid of the deamon quickly
+			createLandmine(x, 100, map, add, remove);
+		}
 
 		const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 		chaser.start();
