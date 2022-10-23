@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebu
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
@@ -497,12 +497,15 @@ export class World {
 				client.map = this.getMainMap();
 				this.resetToSpawn(client);
 				this.kick(client, client.death.reason, client.death.leaveReason);
+				if (client.pony.options) {
+					client.pony.options.health = MAX_HEALTH;
+				}
 			} else if (client.death !== undefined) {
 				client.death.time--;
 			}
 			const h = client.health.get();
 			if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
-				client.health.set(h + random(2, 6));
+				client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
 			}
 
 		}
