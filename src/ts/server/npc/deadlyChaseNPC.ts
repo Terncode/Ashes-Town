@@ -57,7 +57,7 @@ export class DeadlyChaseNPC {
 	private readonly MOVE_DISTANCE = 0.8;
 	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
-	private readonly WAYPOINT_DISTANCE = 1;
+	private readonly WAYPOINT_DISTANCE = 0.6;
 	private readonly STUCK_DETECTION = 0.1;
 	private readonly UNSTUCK_AT = 10;
 	private readonly SPEEDUP_AT = 5;

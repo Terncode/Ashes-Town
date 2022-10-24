@@ -29,9 +29,10 @@ export class PathFinder {
 
 		if (isEntityColliding(toX, toY, map, false)) {
 			const points: Point[] = [];
-			const sc = 2;
-			for (let xx = toX - sc; xx <= toX + sc; xx++) {
-				for (let yy = toY - sc; yy <= toY + sc; yy++) {
+			const sc = 1;
+			const step = 0.5;
+			for (let xx = toX - sc; xx <= toX + sc; xx += step) {
+				for (let yy = toY - sc; yy <= toY + sc; yy += step) {
 					if (!isEntityColliding(xx, yy, map, false)) {
 						points.push(point(xx, yy));
 					}
