@@ -277,6 +277,19 @@ export function registerHeldWeapons() {
 		.specification.setDamage(22)
 		.specification.setFireRate(1500)
 		.registerAsHeldWeapon();
+	new WeaponBuilder(entities.wpn_melee_npc_ghoulbite)
+		.setMuzzleFlash([entities.wpn_mouth_meleeGhoulBite], point(14, 70))
+		.setBarrel(0.71875, 0)
+		.specification.setDamage(15)
+		.specification.setFireRate(2500)
+		.registerAsHeldWeapon();
+
+	new WeaponBuilder(entities.banhammer)
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_redLight], point(14, 70))
+		.setBarrel(0.71875, 0)
+		.specification.setDamage(500)
+		.specification.setFireRate(1000)
+		.registerAsHeldWeapon();
 }
 
 

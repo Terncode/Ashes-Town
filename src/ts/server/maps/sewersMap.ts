@@ -1645,7 +1645,7 @@ export function createSewersMap(world: World): ServerMap {
 	};
 	const deathgrip: Spawnable = {
 		spawnables: [
-			{ name: 'Death Grip', info: 'ICtnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBViQBIHR2YZUOMWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQBgAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgRfEIAyAWgxqKRx/wA4DHJLHNP/BBCSimqAIAcBnnnjjr/gA' },
+			{ name: 'Death Grip', info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA' },
 		],
 		automaticArea: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
