@@ -384,15 +384,13 @@ export class DeadlyChaseNPC {
 	private findNextSuitableTarget(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true);
-
+			.filter(e => (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
 	}
 
 	private findNextIfNeeded(random = false) {
 		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !this.isInbounds(this.target.pony, this.spawnable.boundary)) {
 
 			const inRange = this.findNextSuitableTarget(this.entity.region);
-
 			const closest = random ? sample(inRange) : inRange[0];
 			if (closest) {
 				this.target = closest;
