@@ -13,6 +13,7 @@ import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
 import { dropInventoryItem } from '../inventoryServerUtils';
 import { holdItem } from '../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
+import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
 import { createNpcHealthHandler, stopMoving } from './aIUtils';
 import { PathFinder } from './pathFinder';
@@ -568,18 +569,22 @@ export class DeadlyChaseNPC {
 	}
 
 	private tick = (delta: number, now: number) => {
+		timingStart('DeadlyChaseNPC.tick()');
 		if (!this.entity || this.despawnIfNeeded())
 			return;
 
 		this.validateTarget(now);
-		if (this.checkBoundary(now))
+		if (this.checkBoundary(now)) {
+			timingEnd();
 			return;
+		}
 		this.findNextIfNeeded();
 		this.hurtPlayerIfInRange(now);
 		this.walk(delta, now);
 
 		this.lastX = this.entity.x;
 		this.lastY = this.entity.y;
+		timingEnd();
 	}
 
 	start() {
