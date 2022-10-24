@@ -103,6 +103,24 @@ interface SprintActivator {
 	sprintActivated: boolean;
 }
 
+interface PlayEffectOptions {
+	duration: number;
+	strongMagnitude: number;
+	weakMagnitude: number;
+}
+interface GamepadVibrate extends Gamepad {
+	vibrationActuator?: {
+		playEffect: (effect: 'dual-rumble', options: PlayEffectOptions) => Promise<void>;
+	};
+}
+
+const HEARTBEATS: {time: number, d: number}[] = [
+	{time: 0, d: 100},
+	{time: 0.2,  d: 0},
+	{time: 0, d: 50},
+	{time: 0.4, d: 0},
+];
+
 const LOG_POSITION = false;
 const CONNECTION_ISSUE_TIMEOUT = 10 * SECOND;
 const white = colorToFloatArray(WHITE);
@@ -318,6 +336,9 @@ export class PonyTownGame implements Game {
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
 	private showWallPlaceholder = false;
+	private heartBeatIndex = 0;
+	private nextHartBeat = 0;
+
 	lastShoot = 0;
 	onHealthUpdate = new Subject<number[]>();
 	private sprintActivator: SprintActivator = {
@@ -363,6 +384,12 @@ export class PonyTownGame implements Game {
 
 		if (settings.browser.talkManipulation === undefined) {
 			settings.browser.talkManipulation = true;
+		}
+		if (settings.browser.vibrate === undefined) {
+			settings.browser.vibrate = true;
+		}
+		if (settings.browser.vibrateIntensity === undefined) {
+			settings.browser.vibrateIntensity = 50;
 		}
 
 		this.scale = this.getScale();
@@ -567,7 +594,6 @@ export class PonyTownGame implements Game {
 					boopAction(this);
 				}
 			});
-
 			this.input.onPressed([Key.KEY_E, Key.GAMEPAD_BUTTON_A], () => {
 				if (!this.attack()) {
 					const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
@@ -1114,6 +1140,19 @@ export class PonyTownGame implements Game {
 	update(delta: number, now: number, last: number) {
 		TIMING && timeStart('update');
 		delta *= this.deltaMultiplier;
+
+		this.nextHartBeat += delta;
+		// emulate heart beat when player health is under 10
+		if (this.player && this.player.healthBar && this.player.healthBar.health < 10) {
+			if (this.nextHartBeat > HEARTBEATS[this.heartBeatIndex].time) {
+				const d = HEARTBEATS[this.heartBeatIndex].d;
+				if (d) {
+					this.vibrate(d);
+				}
+				this.nextHartBeat = 0;
+				this.heartBeatIndex = (this.heartBeatIndex + 1) % HEARTBEATS.length;
+			}
+		}
 
 		const shiftSpeed = delta * 10;
 
@@ -2161,6 +2200,38 @@ export class PonyTownGame implements Game {
 		}
 		return false;
 	}
+	vibrate(duration: number) {
+		if (!this.settings.browser.vibrate)
+			return;
+		const d  = duration * ((this.settings.browser.vibrateIntensity || 100) / 100);
+
+		if (DEVELOPMENT) {
+			console.log(`Vibrate ${d}`);
+		}
+		if (navigator.vibrate) {
+			navigator.vibrate(d);
+		}
+
+		for (const gamepad of navigator.getGamepads()) {
+			if (gamepad) {
+				this.playEffect(gamepad, d);
+			}
+		}
+	}
+	private async playEffect(gamepad: GamepadVibrate, duration: number) {
+		return new Promise<void>(resolve => {
+			if (!gamepad.vibrationActuator)
+				return;
+
+			gamepad.vibrationActuator.playEffect('dual-rumble', {
+				duration,
+				strongMagnitude: 1,
+				weakMagnitude: 1
+			}).catch((err: any) => console.log(err))
+				.finally(() => resolve());
+		});
+	}
+
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

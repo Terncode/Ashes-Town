@@ -344,3 +344,15 @@ export const lDisableDoubleTapToSprintHelp = definedLocalization.define({
 	default: 'Enables/Disables double press to sprint',
 	// ru: '',
 });
+
+
+export const lVibrate = definedLocalization.define({
+	default: 'Device vibrate',
+	// ru: '',
+});
+
+export const lVibrateHelp = definedLocalization.define({
+	default: 'Enables/Disables vibration actuators if your device supports it',
+	// ru: '',
+});
+

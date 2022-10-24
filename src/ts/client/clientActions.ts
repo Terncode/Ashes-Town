@@ -320,6 +320,9 @@ export class ClientActions implements SocketClient {
 		const entity = this.game[symGameMap].entitiesById.get(entityId);
 		if (entity && isPony(entity)) {
 			this.animateHead(entity);
+			if (entity === this.game.player) {
+				this.game.vibrate(100);
+			}
 			const weapon = holdWeapons.get(weaponId);
 			if (weapon) {
 				createFlash(weapon, entity);

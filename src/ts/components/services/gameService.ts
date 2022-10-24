@@ -199,12 +199,16 @@ export class GameService {
 			this.locked = true;
 		} else if (reason === LeaveReason.LandMine) {
 			this.leftMessage = 'You died from stepping on a landmine! Watch your step next time.';
+			this.game.vibrate(1000);
 		} else if (reason === LeaveReason.AlcoholOverdose) {
 			this.leftMessage = 'You died from drinking way more than necessary!';
+			this.game.vibrate(1000);
 		} else if (reason === LeaveReason.MintAlsOverdose) {
 			this.leftMessage = 'You died from a Mint-als overdose!';
+			this.game.vibrate(1000);
 		} else if (reason === LeaveReason.OutOfHealth) {
 			this.leftMessage = 'You ran out of health';
+			this.game.vibrate(1000);
 		} else if (reason === LeaveReason.Custom) {
 			// do nothing
 		} else if (reason === LeaveReason.Outbounds) {

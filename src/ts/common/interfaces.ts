@@ -913,6 +913,8 @@ export interface BrowserSettings {
 	disableDoublePressSprint?: boolean;
 	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+	vibrate?: boolean;
+	vibrateIntensity?: number;
 	timestamp?: '24' | '12';
 }
 

@@ -813,11 +813,11 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	}
 }
 
-export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, _game: PonyTownGame) {
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
 	if ('health' in optionsUpdate) {
 		const diff = optionsUpdate.health! - pony.healthBar!.health;
 		if (diff < 0) {
-			//vibrate(game, Math.abs(diff) * 2);
+			game.vibrate(Math.abs(diff) * 10);
 		}
 	}
 }
