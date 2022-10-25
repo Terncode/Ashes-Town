@@ -15,7 +15,7 @@ export const lCannotTransfer = DefinedLocalization.define({
 
 export const lTransferMoneyNotification = DefinedLocalization.define({
 	default: `<div class="text-item"><b>Transferring ${currencyName}</b></div><b>#NAME#</b> wants to transfer $AMOUNT ${currencyName}`,
-	ru: '<div class="text-item"><b>Передача ${currencyNameRu1}</b></div><b>#NAME#</b> хочет передать $AMOUNT ${currencyNameRu1}'
+	ru: `<div class="text-item"><b>Передача ${currencyNameRu1}</b></div><b>#NAME#</b> хочет передать $AMOUNT ${currencyNameRu1}`
 });
 
 
@@ -36,25 +36,25 @@ export const lTransferFailedPlayerOffline = DefinedLocalization.define({
 
 export const lTransferred = DefinedLocalization.define({
 	default: `Transferred $AMOUNT ${currencyName}`,
-	ru: 'Передано $AMOUNT ${currencyNameRu1}'
+	ru: `Передано $AMOUNT ${currencyNameRu1}`
 });
 
 export const lTransferredFailedYouDoNotHaveEnoughCaps = DefinedLocalization.define({
 	default: `Transferred failed. You do not have enough ${currencyName}!`,
-	ru: 'Передача неудалась. У вас нехватает ${currencyNameRu1}!'
+	ru: `Передача неудалась. У вас нехватает ${currencyNameRu1}!`
 });
 
 export const lTransferredFailedSenderNotEnoughCaps = DefinedLocalization.define({
 	default: `Transferred failed. Sender dose not have enough ${currencyName}!`,
-	ru: 'Передача неудалась. У переводящего нехватает ${currencyNameRu1}!'
+	ru: `Передача неудалась. У переводящего нехватает ${currencyNameRu1}!`
 });
 
 export const lTransferRejected = DefinedLocalization.define({
 	default: `$NAME rejected ${currencyName} transfer`,
-	ru: '$NAME отменил(а) запрос на передачу ${currencyNameRu1}'
+	ru: `$NAME отменил(а) запрос на передачу ${currencyNameRu1}`
 });
 
 export const lTransferRejectedBadName = DefinedLocalization.define({
 	default: `Transfer ${currencyName} request rejected`,
-	ru: 'Передача ${currencyNameRu1} отменена получателем' 
+	ru: `Передача ${currencyNameRu1} отменена получателем`,
 });
