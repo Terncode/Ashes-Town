@@ -45,7 +45,7 @@ import { PathFinder } from '../npc/pathFinder';
 import { createFollowNpc } from '../npc/followAI';
 import { DeadlyChaseNPC, ChaserBehavior, Spawnable } from '../npc/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
-import { invMeatStickEmpty } from '../../common/inventory';
+import { invApple, invGrape, invKnife, invMeatStickEmpty, invOrange } from '../../common/inventory';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -2427,7 +2427,9 @@ export function createCopyMainMap(world: World): ServerMap {
 		onKillEntity: 	entities.landmineExplosion,
 		onSpawnEntity: 	entities.landmineExplosion,
 		weapons,
-		dropItem: invMeatStickEmpty, // optional
+		dropItems: [
+			{ inv: invMeatStickEmpty, chance: 100 }
+		], // optional
 		overrideHealth: 250, // Override max health
 		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: 1000,
@@ -2435,6 +2437,31 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 	chaser.start();
+
+
+	const spawnable2: Spawnable = {
+		...spawnable,
+		speed: 'walker',
+		automaticArea: rect(130, 23, 5, 5),
+	};
+
+	const beahaviour2: ChaserBehavior = {
+		...behaviour,
+		dropItems: [
+			// All chance should have sum 100
+			{ inv: invApple, chance:  20 },
+			{ inv: invGrape, chance:  20 },
+			{ inv: invOrange, chance: 30 },
+			{ inv: invKnife, chance: 20, amount: 10 },
+			{ inv: invKnife, chance: 10, amount: 20 },
+		],
+		overrideDamage: 1,
+		overrideHealth: 1,
+	};
+
+	const chaser2 = new DeadlyChaseNPC(spawnable2, map, world, beahaviour2);
+	chaser2.start();
+
 	return map;
 }
 

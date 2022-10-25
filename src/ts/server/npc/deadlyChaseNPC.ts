@@ -4,9 +4,9 @@ import { MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SE
 import { encodeExpression } from '../../common/encoders/expressionEncoder';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
-import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, Point, Rect, WeaponDescription } from '../../common/interfaces';
+import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, InventoryItem, Point, Rect, WeaponDescription } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem } from '../../common/utils';
+import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { UpdateController } from '../controllers';
 import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
@@ -17,6 +17,13 @@ import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
 import { createNpcHealthHandler, stopMoving } from './aIUtils';
 import { PathFinder } from './pathFinder';
+
+
+export interface DropItem {
+	inv: CreateInventoryItem,
+	chance: number;
+	amount?: number;
+}
 
 export interface SpawnableEntity {
 	name: string;
@@ -37,7 +44,7 @@ export interface Spawnable {
 }
 
 export interface ChaserBehavior {
-	dropItem?: CreateInventoryItem;
+	dropItems?: DropItem[];
 	weapons: WeaponDescription[];
 	overrideDamage?: number;
 	additionalDamage?: number;
@@ -92,7 +99,7 @@ export class DeadlyChaseNPC {
 	private area?: Rect;
 	private selectedWeapon: WeaponDescription;
 	private automaticallyDespawn?: NodeJS.Timeout;
-
+	private generatedDropItems: (() => InventoryItem)[] = [];
 
 	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
 		this.area = spawnable.automaticArea;
@@ -115,6 +122,19 @@ export class DeadlyChaseNPC {
 		}
 		if (!this.spawnable.predefinedSpawns?.length && !spawnable.spawnSafe && !spawnable.automaticArea) {
 			throw new Error('Missing spawn safe, predefinedSpawns or automaticArea');
+		}
+		if (behavior.dropItems) {
+			if (behavior.dropItems.length === 0) {
+				const s = behavior.dropItems[0];
+				const fn = () => s.inv(s.amount || 1);
+				this.generatedDropItems.push(fn);
+			} else {
+				for (const { inv, amount, chance } of behavior.dropItems) {
+					const fn = () => inv(amount || 1);
+					times(chance, () => this.generatedDropItems.push(fn));
+				}
+				this.generatedDropItems.sort(() => Math.random() > 0.5 ? 1 : -1);
+			}
 		}
 
 		if (DEVELOPMENT) {
@@ -254,8 +274,11 @@ export class DeadlyChaseNPC {
 				this.remove(deSpawnEntity);
 			}, SECOND);
 
-			if (client && this.behavior.dropItem) { // Will not drop if entity wasn't killed by player (ex landmine)
-				dropInventoryItem(this.behavior.dropItem(1), this.entity.x, this.entity.y, this.world, this.serverMap);
+			if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
+				const dropItem = sample(this.generatedDropItems)!;
+				if (dropItem) {
+					dropInventoryItem(dropItem(), this.entity.x, this.entity.y, this.world, this.serverMap);
+				}
 			}
 		}
 		this.reset();

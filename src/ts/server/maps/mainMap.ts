@@ -5291,7 +5291,9 @@ export function createMainMap(world: World): ServerMap {
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
 		weapons,
-		dropItem: invMeatStickEmpty, // optional
+		dropItems: [
+			{ inv: invMeatStickEmpty, chance: 100 },
+		], // optional
 		overrideHealth: 250, // Override max health
 		overrideDamage: 25, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: MINUTE / 59, // when entity is killed how many time it should take to respawn next

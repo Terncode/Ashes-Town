@@ -1683,7 +1683,9 @@ export function createSewersMap(world: World): ServerMap {
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
 		weapons: [weaponGrip!],
-		dropItem: inv_wpn_melee_unique_krivbekhavi,
+		dropItems: [
+			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 100 }
+		],
 		overrideHealth: 250,
 		overrideDamage: 80,
 		respawnTime: MINUTE / 59,
