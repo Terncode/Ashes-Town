@@ -1672,7 +1672,7 @@ export function createSewersMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsHigh!,
 		overrideHealth: 170,
-		additionalDamage: 15, 
+		additionalDamage: 15,
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourGrip: ChaserBehavior = {
