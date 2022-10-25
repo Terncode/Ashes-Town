@@ -362,6 +362,11 @@ export class PonyTownGame implements Game {
 			settings.browser.talkManipulation = true;
 		}
 
+		if (settings.browser.disableDoublePressSprint === undefined) {
+			settings.browser.disableDoublePressSprint = false;
+		}
+
+
 		this.scale = this.getScale();
 		this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
 		this.audio.musicPlayer.setVolume(this.musicVolume);
