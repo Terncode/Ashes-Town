@@ -1590,9 +1590,10 @@ export function createSewersMap(world: World): ServerMap {
 
 	updateSewersMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateSewersMapSeason;
-
+	const weaponsLow = [holdWeapons.get(entities.board1.type)!, holdWeapons.get(entities.board2.type)!, holdWeapons.get(entities.wrench.type)!, holdWeapons.get(entities.knife.type)!, holdWeapons.get(entities.baton.type)!, holdWeapons.get(entities.cleaver.type)!];
+	const weaponsMed = [holdWeapons.get(entities.combatKnife.type)!, holdWeapons.get(entities.combatKnifeBlood.type)!, holdWeapons.get(entities.sickle.type)!, holdWeapons.get(entities.baseballbat2.type)!, holdWeapons.get(entities.combatKnife.type)!];
+	const weaponsHigh = [holdWeapons.get(entities.hatchet1.type)!, holdWeapons.get(entities.hatchet2.type)!, holdWeapons.get(entities.machetev1.type)!, holdWeapons.get(entities.machetev2.type)!, holdWeapons.get(entities.fireaxe.type)!, holdWeapons.get(entities.sledgehammer.type)!];
 	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
-	const weaponLow = ((holdWeapons.get(entities.board1.type)) || (holdWeapons.get(entities.poolcue.type)));
 	//low tier: wrench, board1-2, poolcue, kitchen knife
 	//med tier: combat knife, combat knife2, sickle, bat with nails
 	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
@@ -1610,8 +1611,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'Snatcher',        info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
 			{ name: 'Nuktorne',        info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
 		],
-		//streaky, flies, cobra, echo, hariton
-		automaticArea: rect(43, 41, 2, 2),
+		automaticArea: rect(38, 74, 2, 2),
 		spawnSafe: point(43, 42), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(43, 42), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 		speed: 'walker' // declare speed "sprinter" or "walker"
@@ -1626,11 +1626,10 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'Scourge',        info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
 			{ name: 'Glimmy',       info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
 		],
-		//streaky, flies, cobra, echo, hariton
 		automaticArea: rect(41, 99.3, 16, 2.33),
-		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'walker' // declare speed "sprinter" or "walker"
+		spawnSafe: point(42, 100),
+		triggerSafe: point(42, 100),
+		speed: 'walker'
 	};
 	const hightier: Spawnable = {
 		spawnables: [
@@ -1640,35 +1639,45 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
 		],
 		automaticArea: rect(41, 99.3, 16, 2.33),
-		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'sprinter' // declare speed "sprinter" or "walker"
+		spawnSafe: point(42, 100),
+		triggerSafe: point(42, 100),
+		speed: 'sprinter'
 	};
 	const deathgrip: Spawnable = {
 		spawnables: [
 			{ name: 'Death Grip', info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA' },
 		],
 		automaticArea: rect(41, 99.3, 16, 2.33),
-		spawnSafe: point(42, 100), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(42, 100), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'sprinter' // declare speed "sprinter" or "walker"
+		spawnSafe: point(42, 100),
+		triggerSafe: point(42, 100),
+		speed: 'sprinter'
 	};
 
 	const behaviourLow: ChaserBehavior = {
 		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
-		weapons: [weaponLow!],
+		weapons: weaponsLow!,
 		//weapon: holdWeapons.get(entities.grippa.type)!,
+		respawnTime: MINUTE / 59,
+	};
+	const behaviourMed: ChaserBehavior = {
+		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		weapons: weaponsMed!,
+		//weapon: holdWeapons.get(entities.grippa.type)!,
+		overrideHealth: 145,
+		overrideDamage: 20, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourHigh: ChaserBehavior = {
 		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
-		weapons: [weaponLow!],
+		weapons: weaponsHigh!,
 		//weapon: holdWeapons.get(entities.grippa.type)!,
-		overrideHealth: 150,
+		overrideHealth: 170,
 		overrideDamage: 40, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: MINUTE / 59,
 	};
@@ -1693,7 +1702,7 @@ export function createSewersMap(world: World): ServerMap {
 	//L red pilothat IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=
 
 	const chaserLow = new DeadlyChaseNPC(lowtier, map, world, behaviourLow);
-	const chaserMed = new DeadlyChaseNPC(medtier, map, world, behaviourLow);
+	const chaserMed = new DeadlyChaseNPC(medtier, map, world, behaviourMed);
 	const chaserHigh = new DeadlyChaseNPC(hightier, map, world, behaviourHigh);
 	const chaserGrip = new DeadlyChaseNPC(deathgrip, map, world, behaviourGrip);
 	//ICtnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBViQBIHR2YZUOMWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQBgAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgRfEIAyAWgxqKRx/wA4DHJLHNP/BBCSimqAIAcBnnnjjr/gA
