@@ -12,7 +12,7 @@ import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH } from '../co
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
 import { includes, hasFlag, distanceXY } from '../common/utils';
-import { holdItem, killPlayer, teleportTo } from './playerUtils';
+import { holdItem, killPlayer } from './playerUtils';
 import { random, sample, clamp } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
@@ -25,9 +25,7 @@ import * as inv from '../common/inventory';
 import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
-import { isEntityColliding } from '../common/collision';
-import { isInTheAir } from '../common/entityUtils';
-import { lDeathLandMine } from './localization/langMisc';
+import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
 
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
@@ -764,16 +762,17 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		if (on) {
 			collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
 			collider.trigger = (_, client) => {
-				const offset = 0.03;
-				if (client.pony.y < y + offset) {
-					teleportTo(client, client.pony.x, y - 0.2);
-				} else {
-					teleportTo(client, client.pony.x, y + 0.2);
-				}
-				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
-					world.resetToSpawn(client);
-					world.kick(client, 'Slammed by the stable door');
-				}
+				killPlayer(client, world, lDeathDoor);
+				// const offset = 0.03;
+				// if (client.pony.y < y + offset) {
+				// 	teleportTo(client, client.pony.x, y - 0.2);
+				// } else {
+				// 	teleportTo(client, client.pony.x, y + 0.2);
+				// }
+				// if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
+				// 	world.resetToSpawn(client);
+				// 	world.kick(client, 'Slammed by the stable door');
+				// }
 			};
 		}
 	};

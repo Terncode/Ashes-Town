@@ -97,3 +97,8 @@ export const lDeathDrowned = DefinedLocalization.define({
 	default: 'You drowned.',
 	//ru: '',
 });
+
+export const lDeathDoor = DefinedLocalization.define({
+	default: 'You got slammed by the door.',
+	//ru: '',
+});
