@@ -1339,6 +1339,7 @@ export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mix
 export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksTall_stellar1, 17, 67, 0, mixOrder(1));
 export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksTall_stellar2, 17, 70, 0, mixOrder(1));
 export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));
+export const wpn_melee_unique_krivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'), sprites.wepmel$sharp_grippa_looted, 9, 2, 0, mixPickable(27, 42),  mixLightSprite(sprites.light_grippa_looted, 0x3cfe43ff, 9, 2));
 
 export const wpn_melee_npc_grippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpn_melee_npc_ghoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
@@ -5903,6 +5904,7 @@ export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8,
 export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(5));
 export const graffitiToys = doodad(n('graffitiToys'), sprites.graffiti_toys, 5, 19, 0, mixOrder(5));
 export const graffitiPayne = doodad(n('graffitiPayne'), sprites.graffiti_payne, 5, 47, 0, mixOrder(5));
+export const graffitiGrippa = doodad(n('graffitiGrippa'), sprites.graffiti_deathgrip, 5, 34, 0, mixOrder(5));
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
@@ -7126,12 +7128,25 @@ export const halloweenWindow2 = registerMix(n('halloweenWindow2'), mixAnimation(
 export const halloweenNoteAccident = doodad(n('halloweenNoteAccident'), sprites.halloween2_note, 5, 30, 0, mixInteract(-8, -31, 16, 18, 1), mixOrder(2));
 export const deathgripGhost = registerMix(n('deathgripGhost'), mixAnimation(sprites.deathgripGhost, 10, 18, 48, { repeat: false, lightSprite: sprites.light_deathgripGhost }), mixOrder(1));
 const deathgripFramesSpawn = [ 0, 1, 2, 3, 4, 5, 6, 7, 8 ];
-const deathgripFramesDespawn = [ 8, 7, 6, 5, 4, 3, 2, 1, 0 ];
+const deathgripFramesDespawn = [ 8, 7, 6, 5, 4, 3, 2, 1, 0 ]; //despawn and death look the same, intended
+const enemyFramesSpawn = [ 0, 1, 2, 3, 4, 5, 6, 7 ];
+const enemyFramesDespawn = [ 7, 6, 5, 4, 3, 2, 1, 0 ];
 export const deathgripSpawn = registerMix(n('deathgripSpawn'),
 	mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesSpawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn }));
 export const deathgripDespawn = registerMix(n('deathgripDespawn'),
 	mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn }));
-export const gripa = doodad(n('gripa'), sprites.gripa, 22, 49, 0);
+//export const gripa = doodad(n('gripa'), sprites.gripa, 22, 49, 0);
+export const enemySpawn = registerMix(n('enemySpawn'),
+	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
+export const enemySewersGhoulsSpawn = registerMix(n('enemySewersGhoulsSpawn'),
+	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
+export const enemyDeath = registerMix(n('enemyDeath'),
+	mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false }));
+
+export const enemyDespawn = registerMix(n('enemyDespawn'),
+	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff }));
+export const enemySewersGhoulsDespawn = registerMix(n('enemySewersGhoulsDespawn'),
+	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));

@@ -5261,7 +5261,7 @@ export function createMainMap(world: World): ServerMap {
 			//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-			// defaultTrigger: entities.trigger5x4,
+			 defaultTrigger: entities.trigger5x4,
 		};
 
 		const spawnableFeralGhoul: Spawnable = {
@@ -5271,29 +5271,29 @@ export function createMainMap(world: World): ServerMap {
 			spawnSafe: point(9, 153), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 			triggerSafe: point(15.84375, 148.375), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 			speed: 'sprinter', // declare speed "sprinter" or "walker"
-			automaticArea: rect(0.015625, 148.375, 19.25, 11.625),
+			automaticArea: rect(0.015625, 151, 17, 9),
 			boundary: rect(0, 148.375, 19.75, 11.625), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
 			//predefinedDespawnTriggers: [point(55, 81), createTriggerPoint(55, 81, entities.trigger15x1)], // when target walks on depsawn trigger it will despawn entity
 			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-			// defaultTrigger: entities.trigger5x4,
+			 defaultTrigger: entities.trigger2x2,
 		};
 		const behaviourGhoul: ChaserBehavior = {
-			onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
-			onKillEntity: 	entities.landmineExplosion,
-			onSpawnEntity: 	entities.landmineExplosion,
+			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.enemyDeath,
+			onSpawnEntity: 	entities.enemySpawn,
 			weapons,
 			respawnTime: MINUTE / 59, // when entity is killed how many time it should take to respawn next
 			despawnRespawnTime: SECOND, // if entity gets depsawn how many times should pass till it can spawn again
 		};
 		const behaviourFeralGhoul: ChaserBehavior = {
-			onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
-			onKillEntity: 	entities.landmineExplosion,
-			onSpawnEntity: 	entities.landmineExplosion,
+			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.enemyDeath,
+			onSpawnEntity: 	entities.enemySpawn,
 			weapons,
 			dropItem: invMeatStickEmpty, // optional
 			overrideHealth: 250, // Override max health
-			 overrideDamage: 25, // You can make it overpowered (still takes distance and randomnes into account);
+			overrideDamage: 25, // You can make it overpowered (still takes distance and randomnes into account);
 			respawnTime: MINUTE / 59, // when entity is killed how many time it should take to respawn next
 			despawnRespawnTime: SECOND, // if entity gets depsawn how many times should pass till it can spawn again
 		};

@@ -18,7 +18,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
-import { invMeatStickEmpty } from '../../common/inventory';
+import { inv_wpn_melee_unique_krivbekhavi } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/deadlyChaseNPC';
 
@@ -82,7 +82,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	};
 
 	if (isHalloween) {
-		
 		add(entities.jackoOn(39.625, 46.5));
 		add(entities.jackoOn(75.28125, 47.42));
 		add(entities.jackoOn(76.75, 81.25));
@@ -142,6 +141,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addRadiationParticles(91.313, 81.667);
 		addRadiationParticles(88.500, 47.333);
 		addRadiationParticles(63.344, 44.500);
+
+		add(entities.graffitiGrippa(47.75, 99));
 	}
 
 	if(!isHalloween)  {
@@ -1604,7 +1605,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ name: 'Flies', info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
 			{ name: 'Bottom Gear',      info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
 			{ name: 'Zavarukha',        info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
-			{ name: 'NAME PLACEHOLDER Scientist',         info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
+			{ name: 'Minute Method',         info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
 			{ name: 'Cricket',        info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
 			{ name: 'Snatcher',        info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
 			{ name: 'Nuktorne',        info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
@@ -1654,31 +1655,32 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	const behaviourLow: ChaserBehavior = {
-		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.deathgripDespawn,
-		onSpawnEntity: 	entities.deathgripSpawn,
+		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: [weaponLow!],
 		//weapon: holdWeapons.get(entities.grippa.type)!,
-		respawnTime: MINUTE / 40,
+		respawnTime: MINUTE / 59,
 	};
 	const behaviourHigh: ChaserBehavior = {
-		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.deathgripDespawn,
-		onSpawnEntity: 	entities.deathgripSpawn,
+		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: [weaponLow!],
 		//weapon: holdWeapons.get(entities.grippa.type)!,
+		overrideHealth: 150,
 		overrideDamage: 40, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: MINUTE * 10,
+		respawnTime: MINUTE / 59,
 	};
 	const behaviourGrip: ChaserBehavior = {
 		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
 		weapons: [weaponGrip!],
-		//weapon: holdWeapons.get(entities.grippa.type)!,
-		dropItem: invMeatStickEmpty, // optional
+		dropItem: inv_wpn_melee_unique_krivbekhavi, // optional
+		overrideHealth: 250,
 		overrideDamage: 80, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: MINUTE * 20,
+		respawnTime: MINUTE / 59,
 	};
 
 	//H echo IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=

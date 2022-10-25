@@ -45,7 +45,7 @@ export function registerHeldWeapons() {
 	new WeaponBuilder(entities.katana)
 		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_white], point(12, 70))
 		.setBarrel(0.71875, 0)
-		.specification.setDamage(22)
+		.specification.setDamage(20)
 		.specification.setFireRate(1500)
 		.registerAsHeldWeapon();
 	new WeaponBuilder(entities.hatchet1)
@@ -271,10 +271,11 @@ export function registerHeldWeapons() {
 		.specification.setFireRate(1800)
 		.registerAsHeldWeapon();
 
+	//npc
 	new WeaponBuilder(entities.wpn_melee_npc_grippa)
 		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_greenLight], point(27, 70))
 		.setBarrel(0.71875, 0)
-		.specification.setDamage(22)
+		.specification.setDamage(25)
 		.specification.setFireRate(1500)
 		.registerAsHeldWeapon();
 	new WeaponBuilder(entities.wpn_melee_npc_ghoulbite)
@@ -284,11 +285,20 @@ export function registerHeldWeapons() {
 		.specification.setFireRate(2500)
 		.registerAsHeldWeapon();
 
+	//unique
+	new WeaponBuilder(entities.wpn_melee_unique_krivbekhavi)
+		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_greenLight], point(27, 70))
+		.setBarrel(0.71875, 0)
+		.specification.setDamage(25)
+		.specification.setFireRate(1500)
+		.registerAsHeldWeapon();
+
+	//other
 	new WeaponBuilder(entities.banhammer)
 		.setMuzzleFlash([entities.wpn_mouth_meleeSwing1_redLight], point(14, 70))
 		.setBarrel(0.71875, 0)
-		.specification.setDamage(500)
-		.specification.setFireRate(1000)
+		.specification.setDamage(150)
+		.specification.setFireRate(500)
 		.registerAsHeldWeapon();
 }
 

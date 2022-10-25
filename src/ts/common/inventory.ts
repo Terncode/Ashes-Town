@@ -1488,6 +1488,16 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 		offset: { x: 10 }
 	}
 });
+//unique loot
+export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
+	holdableType: [entities.wpn_melee_unique_krivbekhavi.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel$sharp_grippa_looted,
+		offset: { x: 2 }
+	}
+});
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
