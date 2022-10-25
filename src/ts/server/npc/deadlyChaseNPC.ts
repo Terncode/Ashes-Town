@@ -40,6 +40,7 @@ export interface ChaserBehavior {
 	dropItem?: CreateInventoryItem;
 	weapons: WeaponDescription[];
 	overrideDamage?: number;
+	additionalDamage?: number;
 	overrideHealth?: number;
 	onSpawnEntity: CreateEntityMethod;
 	onDespawnEntity: CreateEntityMethod;
@@ -375,7 +376,7 @@ export class DeadlyChaseNPC {
 	private attack(now: number) {
 		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.fireRate && this.entity && this.entity.region) {
 			this.lastAttack = now;
-			const damage = this.behavior.overrideDamage || this.selectedWeapon.specifications.damage;
+			const damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
 			const actualDamage = random(damage * 0.75, damage || 1);
 			for (const c of this.entity.region.clients) {
 				const dist = distance(c.pony, this.entity);

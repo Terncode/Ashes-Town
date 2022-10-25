@@ -1602,29 +1602,27 @@ export function createSewersMap(world: World): ServerMap {
 
 	const lowtier: Spawnable = {
 		spawnables: [
-			// add as many varianats as you want
 			{ name: 'Flies', info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
-			{ name: 'Bottom Gear',      info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
-			{ name: 'Zavarukha',        info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
-			{ name: 'Minute Method',         info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
-			{ name: 'Cricket',        info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
-			{ name: 'Snatcher',        info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
-			{ name: 'Nuktorne',        info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
+			{ name: 'Bottom Gear', info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
+			{ name: 'Zavarukha', info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
+			{ name: 'Minute Method', info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
+			{ name: 'Cricket', info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
+			{ name: 'Snatcher', info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
+			{ name: 'Nuktorne', info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
 		],
 		automaticArea: rect(38, 74, 2, 2),
-		spawnSafe: point(43, 42), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(43, 42), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'walker' // declare speed "sprinter" or "walker"
+		spawnSafe: point(43, 42),
+		triggerSafe: point(43, 42),
+		speed: 'walker'
 	};
 	const medtier: Spawnable = {
 		spawnables: [
-			// add as many varianats as you want
 			{ name: 'Granite', info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
-			{ name: 'Noise',      info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
-			{ name: 'Keipina',       info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
-			{ name: 'Zaschita',         info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
-			{ name: 'Scourge',        info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
-			{ name: 'Glimmy',       info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
+			{ name: 'Noise', info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
+			{ name: 'Keipina', info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
+			{ name: 'Zaschita', info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
+			{ name: 'Scourge', info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
+			{ name: 'Glimmy', info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
 		],
 		automaticArea: rect(41, 99.3, 16, 2.33),
 		spawnSafe: point(42, 100),
@@ -1633,7 +1631,6 @@ export function createSewersMap(world: World): ServerMap {
 	};
 	const hightier: Spawnable = {
 		spawnables: [
-			// add as many varianats as you want
 			{ name: 'Cobra', info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
 			{ name: 'Echo', info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
 			{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
@@ -1654,41 +1651,38 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	const behaviourLow: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onDespawnEntity: entities.enemySewersGhoulsDespawn, 
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsLow!,
-		//weapon: holdWeapons.get(entities.grippa.type)!,
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourMed: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsMed!,
-		//weapon: holdWeapons.get(entities.grippa.type)!,
 		overrideHealth: 145,
-		overrideDamage: 20, // You can make it overpowered (still takes distance and randomnes into account);
+		additionalDamage: 5,
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourHigh: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn, // in case if it gets stuck it will despawn
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsHigh!,
-		//weapon: holdWeapons.get(entities.grippa.type)!,
 		overrideHealth: 170,
-		overrideDamage: 40, // You can make it overpowered (still takes distance and randomnes into account);
+		additionalDamage: 15, 
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourGrip: ChaserBehavior = {
-		onDespawnEntity: entities.deathgripDespawn, // in case if it gets stuck it will despawn
+		onDespawnEntity: entities.deathgripDespawn,
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
 		weapons: [weaponGrip!],
-		dropItem: inv_wpn_melee_unique_krivbekhavi, // optional
+		dropItem: inv_wpn_melee_unique_krivbekhavi,
 		overrideHealth: 250,
-		overrideDamage: 80, // You can make it overpowered (still takes distance and randomnes into account);
+		overrideDamage: 80,
 		respawnTime: MINUTE / 59,
 	};
 
