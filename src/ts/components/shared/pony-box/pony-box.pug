@@ -80,7 +80,7 @@
 		.pony-box-health-bar(*ngIf="renderHealthBar")
 			.pony-box-health-bar-inner([ngStyle]="healthBarStyle")
 			.pony.box-health-text {{ healthText }}
-		.pony-box-buttons-box(*ngIf="!isNpc(pony)" [ngStyle]="alignButtons")
+		.pony-box-buttons-box(*ngIf="isNpc(pony)" [ngStyle]="alignButtons")
 			button.btn.btn-xs.btn-default( *ngIf="pony.npcInteract" [ngClass]="canShowShopIcon ? '' : 'pony-box-shop-icon-disabled'" (click)="interact()" tooltip="Interact with NPC")
 				fa-icon([icon]="shopIcon")
 
