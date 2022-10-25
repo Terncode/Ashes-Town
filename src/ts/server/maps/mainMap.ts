@@ -39,7 +39,7 @@ import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { lGunsTraderMessage, lTraderMessage } from '../localization/langMaps';
-import { invMeatStickEmpty } from '../../common/inventory';
+import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, inv_medicine_carex } from '../../common/inventory';
 import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 
@@ -5256,10 +5256,10 @@ export function createMainMap(world: World): ServerMap {
 			{ name: 'Ghoul', info: 'IC2QmWB/e3ejl2eKnGO4vGJtVSw7FhaBkVWApExRiyZxhW42R1Zwajs2QEhFQBk4SFVoT02BcEqbkFFem14VLRWBcjI2azAiORFxXyA/txGOgFF8fis41A+sxyBmagaWf1tmWkdmR0eHg01rWDKLfWOFdVeCcE5rXUN1ZESBcFB+aUNmWD14aEvWjOwOoCgAAVAgBBiAACjD3wAT/4ABxgoEEleAAC7CAYACKKgGAmmmmAHAnnnnQgkMNED4FmKKSfhCCwUVWX5hALU2Wm/4A4AFx15/8AcDA5DF8miQBjk4AQBMYnIfgDgYoIXPwglNED5yzTgAT0U1AV1UUgAWWzg=' },
 			{ name: 'Ghoul', info: 'IBuskpJeNjb/hYU9KCiefHyJXl6EYWF1T09XOjpwU2WrOjqRdnZxQUF8Xl6NX1+JZmamiIiKV1ehd0W5qTG1dl+XaVx8UkaeenqQekh+i0qgfUPTAIAGoAQAAMhAIAwAAS6ACfhAIU00SB0JABQARSwIDYBjXPgBANARlOk4AcAra97VxAExlnQACAJjOkoA4HUs7AA=' }
 		],
-		spawnSafe: point(16.359375, 147.8125), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(15.65625, 135.625), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'walker', // declare speed "sprinter" or "walker"
-		automaticArea: rect(0.015625, 134, 34, 26),
+		spawnSafe: point(16.359375, 147.8125),
+		triggerSafe: point(15.65625, 135.625),
+		speed: 'walker',
+		automaticArea: rect(0.015625, 134, 26, 26),
 		boundary: rect(0.015625, 134, 34, 26), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
@@ -5271,23 +5271,33 @@ export function createMainMap(world: World): ServerMap {
 		spawnables: [
 			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 		],
-		spawnSafe: point(9, 153), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(15.84375, 148.375), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'sprinter', // declare speed "sprinter" or "walker"
-		automaticArea: rect(0.015625, 151, 17, 9),
-		boundary: rect(0, 148.375, 19.75, 11.625), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
-		//predefinedDespawnTriggers: [point(55, 81), createTriggerPoint(55, 81, entities.trigger15x1)], // when target walks on depsawn trigger it will despawn entity
-		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
-		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-		 defaultTrigger: entities.trigger2x2,
+		spawnSafe: point(9, 153),
+		triggerSafe: point(15.84375, 148.375),
+		speed: 'sprinter',
+		automaticArea: rect(0.015625, 151, 16, 9),
+		boundary: rect(0, 148.375, 19.75, 11.625),
+		defaultTrigger: entities.trigger2x2,
 	};
 	const behaviourGhoul: ChaserBehavior = {
-		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
+		onDespawnEntity: entities.enemyDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
 		weapons,
-		respawnTime: MINUTE / 59, // when entity is killed how many time it should take to respawn next
-		despawnRespawnTime: SECOND, // if entity gets depsawn how many times should pass till it can spawn again
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: MINUTE / 59,
+		despawnRespawnTime: SECOND,
 	};
 	const behaviourFeralGhoul: ChaserBehavior = {
 		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
@@ -5295,12 +5305,13 @@ export function createMainMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySpawn,
 		weapons,
 		dropItems: [
-			{ inv: invMeatStickEmpty, chance: 100 },
-		], // optional
-		overrideHealth: 250, // Override max health
-		overrideDamage: 25, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: MINUTE / 59, // when entity is killed how many time it should take to respawn next
-		despawnRespawnTime: SECOND, // if entity gets depsawn how many times should pass till it can spawn again
+			{ inv: inv_medicine_carex, chance: 33 },
+			{ inv: invPizzaSpoiled, chance: 50 },
+		],
+		overrideHealth: 250,
+		overrideDamage: 25,
+		respawnTime: MINUTE / 59,
+		despawnRespawnTime: SECOND * 10,
 	};
 	const chaserGhoul = new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul);
 	const chaserGhoul2 = new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul);

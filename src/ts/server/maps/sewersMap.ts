@@ -18,7 +18,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
-import { inv_wpn_melee_unique_krivbekhavi } from '../../common/inventory';
+import { inv_wpn_melee_unique_krivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, inv_medicine_carex } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/deadlyChaseNPC';
 
@@ -1658,6 +1658,17 @@ export function createSewersMap(world: World): ServerMap {
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsLow!,
+		dropItems: [
+			{ inv: invBanana, chance: 15 },
+			{ inv: invApple, chance: 15 },
+			{ inv: invPear, chance: 15 },
+			{ inv: invMango, chance: 15 },
+			{ inv: invMuffin, chance: 15 },
+			{ inv: invLime, chance: 15 },
+			{ inv: invCarrot, chance: 15 },
+			{ inv: invLemon, chance: 15 },
+			{ inv: invMRE, chance: 3 },
+		],
 		respawnTime: MINUTE / 59,
 	};
 	const behaviourMed: ChaserBehavior = {
@@ -1665,6 +1676,18 @@ export function createSewersMap(world: World): ServerMap {
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsMed!,
+		dropItems: [
+			{ inv: invBanana, chance: 7 },
+			{ inv: invApple, chance: 7 },
+			{ inv: invPear, chance: 7 },
+			{ inv: invMango, chance: 7 },
+			{ inv: invMuffin, chance: 7 },
+			{ inv: invLime, chance: 7 },
+			{ inv: invCarrot, chance: 7 },
+			{ inv: invLemon, chance: 7 },
+			{ inv: invMRE, chance: 15 },
+			{ inv: inv_medicine_carex, chance: 22 }
+		],
 		overrideHealth: 145,
 		additionalDamage: 5,
 		respawnTime: MINUTE / 59,
@@ -1674,6 +1697,10 @@ export function createSewersMap(world: World): ServerMap {
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsHigh!,
+		dropItems: [
+			{ inv: invMRE, chance: 22 },
+			{ inv: inv_medicine_carex, chance: 44 }
+		],
 		overrideHealth: 170,
 		additionalDamage: 15,
 		respawnTime: MINUTE / 59,
@@ -1684,7 +1711,8 @@ export function createSewersMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.deathgripSpawn,
 		weapons: [weaponGrip!],
 		dropItems: [
-			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 100 }
+			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 99 },
+			{ inv: invRose, chance: 1 }
 		],
 		overrideHealth: 250,
 		overrideDamage: 80,
