@@ -22,7 +22,7 @@ import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityTo
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence, killPlayer
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -61,9 +61,10 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { lShrunkInventory } from './localization/langMisc';
-import { hasHeadTurned, isFacingRight } from '../common/entityUtils';
+import { lDeathDrowned, lShrunkInventory } from './localization/langMisc';
+import { hasHeadTurned, isFacingRight, isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
+import { isWalkable } from '../common/walkable';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -494,9 +495,19 @@ export class World {
 				client.mintAlsTimeout--;
 			}
 
-			const h = client.health.get();
-			if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
-				client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
+			if (!client.dead) {
+				const h = client.health.get();
+				if (client.map === this.publicMaps.sewers && !isFlying(client.pony) && getTile(client.map, client.pony.x, client.pony.y) === TileType.SewerWater && !isWalkable(client.pony.x, client.pony.y, client.map)) {
+					const newHealth = client.health.get() - 1;
+					if (newHealth === 0) {
+						killPlayer(client, this, lDeathDrowned);
+					} else {
+						client.health.set(client.health.get() - 1);
+					}
+				} if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+					client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
+				}
+
 			}
 		}
 		timingEnd();

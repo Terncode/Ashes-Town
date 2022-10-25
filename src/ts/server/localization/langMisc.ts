@@ -92,3 +92,8 @@ export const lDeathOutOfBounds = DefinedLocalization.define({
 	default: 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.',
 	//ru: '',
 });
+
+export const lDeathDrowned = DefinedLocalization.define({
+	default: 'You drowned.',
+	//ru: '',
+});
