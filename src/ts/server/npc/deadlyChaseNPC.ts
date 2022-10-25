@@ -62,8 +62,10 @@ export class DeadlyChaseNPC {
 	private readonly STUCK_DETECTION = 0.1;
 	private readonly UNSTUCK_AT = 10;
 	private readonly SPEEDUP_AT = 5;
+	private readonly UNSUCCEFULL_PATH_ATTEMPTS = 10;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
+	private pathFindFailed = 0;
 	private _active = false;
 	private _updateController?: UpdateController;
 	private triggers: ServerEntity[] = [];
@@ -415,7 +417,7 @@ export class DeadlyChaseNPC {
 	}
 
 	private despawnIfNeeded(): boolean {
-		if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT) {
+		if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT || this.pathFindFailed > this.UNSUCCEFULL_PATH_ATTEMPTS) {
 			this.despawn();
 			return true;
 		}
@@ -547,18 +549,22 @@ export class DeadlyChaseNPC {
 				if (dist > this.MOVE_DISTANCE) {
 					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony);
 					pathFinder.find();
-					if (pathFinder.unsuccessful) {
-						this.waypoints = [];
-						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
-						this.target = undefined;
-						this.findNextIfNeeded(true);
-						return;
-					} else {
+					const waypoints = pathFinder.unsuccessful ? [] : pathFinder.trace();
+
+					if (waypoints.length) {
+						this.pathFindFailed = 0;
 						const path = pathFinder.trace();
 						this.waypoints = path;
 						if (DEVELOPMENT) {
 							this.entity.wayPoints = path;
 						}
+					} else {
+						this.pathFindFailed++;
+						this.waypoints = [];
+						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
+						this.target = undefined;
+						this.findNextIfNeeded(true);
+						return;
 					}
 				}
 			}
