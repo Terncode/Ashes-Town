@@ -80,11 +80,6 @@
 						[(checked)]="browser.hideHud"
 						[help]="getLang(lang.lHideHudHelp)")
 						| {{getLang(lang.lHideHud)}}
-				.form-group(*ngIf="isUsingTouch") 
-					custom-checkbox(
-						[(checked)]="browser.disableAdvancedMobileHud"
-						[help]="getLang(lang.lTouchHudHelp)")
-						| {{getLang(lang.lTouchHud)}}	
 				div(*ngIf="gpu")
 					small.form-text.text-muted.mt-0 
 						div 
@@ -198,7 +193,17 @@
 						[(checked)]="account.disableInvItemPickups"
 						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
 						| {{getLang(lang.lDisableInvItemPickups)}}
-						.form-group(*ngIf="!account.disableInvItemRendering")
+				.form-group(*ngIf="!account.disableInvItemRendering")
+					custom-checkbox(
+						[(checked)]="account.disableInvItemPickups"
+						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
+						| {{getLang(lang.lDisableInvItemPickups)}}
+				.form-group(*ngIf="isUsingTouch") 
+					custom-checkbox(
+						[(checked)]="browser.disableAdvancedMobileHud"
+						[help]="getLang(lang.lTouchHudHelp)")
+						| {{getLang(lang.lTouchHud)}}	
+				.form-group
 					custom-checkbox(
 						[(checked)]="browser.vibrate"
 						[help]="getLang(lang. lVibrateHelp)")
