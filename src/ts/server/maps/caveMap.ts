@@ -24,7 +24,7 @@ import { toys, hasToyUnlocked, unlockToy, killPlayer, holdToy } from '../playerU
 import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
-import { lToyTraderMessage } from '../localization/langMaps';
+import { lToyTraderMessage, lToyTraderMessageHolidaySale } from '../localization/langMaps';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -530,7 +530,8 @@ export function createCaveMap(world: World): ServerMap {
 
 	const createToyTrader = (x: number, y: number) => {
 		const traderMethods = createTrade(x, y);
-		const msg = lToyTraderMessage;
+		//const msg = lToyTraderMessage;
+		const msg = lToyTraderMessageHolidaySale;
 		traderMethods.trader.message = msg;
 
 		const trades: Trade[] = traderMethods.trader.trades = [

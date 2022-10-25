@@ -184,7 +184,8 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 };
 export const pingPongDialogues: SpeechDialogueDesc = {
 	speech: [
-		/*[
+		// /*
+		[
 			{ message: 'Nightmare Night!', type: MessageType.NPC },
 			{ message: 'What a fright!', type: MessageType.NPC },
 			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
@@ -202,7 +203,8 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
-		],*/
+		],
+		// */
 		[
 			{ message: 'muny', type: MessageType.NPC, rare: 75 },
 		],
