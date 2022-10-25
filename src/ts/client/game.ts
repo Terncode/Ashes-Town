@@ -385,9 +385,15 @@ export class PonyTownGame implements Game {
 		if (settings.browser.talkManipulation === undefined) {
 			settings.browser.talkManipulation = true;
 		}
+
+		if (settings.browser.disableDoublePressSprint === undefined) {
+			settings.browser.disableDoublePressSprint = false;
+		}
+
 		if (settings.browser.vibrate === undefined) {
 			settings.browser.vibrate = true;
 		}
+
 		if (settings.browser.vibrateIntensity === undefined) {
 			settings.browser.vibrateIntensity = 50;
 		}
