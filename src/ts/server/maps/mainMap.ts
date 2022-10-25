@@ -5261,7 +5261,9 @@ export function createMainMap(world: World): ServerMap {
 			//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
+			// defaultTrigger: entities.trigger5x4,
 		};
+
 		const spawnableFeralGhoul: Spawnable = {
 			spawnables: [
 				{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
@@ -5271,9 +5273,10 @@ export function createMainMap(world: World): ServerMap {
 			speed: 'sprinter', // declare speed "sprinter" or "walker"
 			automaticArea: rect(0.015625, 148.375, 19.25, 11.625),
 			boundary: rect(0, 148.375, 19.75, 11.625), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
-			//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
+			//predefinedDespawnTriggers: [point(55, 81), createTriggerPoint(55, 81, entities.trigger15x1)], // when target walks on depsawn trigger it will despawn entity
 			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
+			// defaultTrigger: entities.trigger5x4,
 		};
 		const behaviourGhoul: ChaserBehavior = {
 			onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn

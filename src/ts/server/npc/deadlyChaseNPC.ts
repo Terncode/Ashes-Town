@@ -29,13 +29,12 @@ export interface Spawnable {
 	spawnSafe: Point;
 	triggerSafe: Point;
 	speed: 'sprinter' | 'walker';
-
-	predefinedTriggers?: Point[];
-	predefinedSpawns?: Point[];
-	predefinedDespawnTriggers?: Point[];
+	predefinedTriggers?: (PointWithTrigger)[];
+	predefinedSpawns?: (Point)[];
+	predefinedDespawnTriggers?: (PointWithTrigger)[];
 	boundary?: Rect;
+	defaultTrigger?: CreateEntityMethod;
 }
-
 
 export interface ChaserBehavior {
 	dropItem?: CreateInventoryItem;
@@ -47,6 +46,14 @@ export interface ChaserBehavior {
 	onKillEntity: CreateEntityMethod;
 	respawnTime: number;
 	despawnRespawnTime?: number;
+}
+
+export interface PointWithTrigger extends Point {
+	trigger?: CreateEntityMethod;
+}
+
+export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMethod) {
+	return { x, y, trigger };
 }
 
 export class DeadlyChaseNPC {
@@ -65,6 +72,7 @@ export class DeadlyChaseNPC {
 	private readonly UNSUCCEFULL_PATH_ATTEMPTS = 10;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
+	private readonly defaultTrigger = trigger1x1;
 	private pathFindFailed = 0;
 	private _active = false;
 	private _updateController?: UpdateController;
@@ -90,6 +98,9 @@ export class DeadlyChaseNPC {
 		this.selectedWeapon = sample(behavior.weapons)!;
 		this.pathFinderRate = this.spawnable.speed === 'sprinter' ? 0.25 : 1;
 		this.speed = this.spawnable.speed === 'sprinter' ? PONY_SPEED_SPRINT : PONY_SPEED_WALK;
+		if (spawnable.defaultTrigger) {
+			this.defaultTrigger = spawnable.defaultTrigger;
+		}
 
 		if (behavior.weapons.find((e => !e))) {
 			throw new Error('Missing weapon');
@@ -165,8 +176,9 @@ export class DeadlyChaseNPC {
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
 		if (this.spawnable.predefinedDespawnTriggers) {
-			for (const {x, y} of this.spawnable.predefinedDespawnTriggers) {
-				const despawnTrigger = this.add(trigger1x1(x, y));
+			for (const { x, y, trigger} of this.spawnable.predefinedDespawnTriggers) {
+				const triggerMethod = trigger || this.defaultTrigger;
+				const despawnTrigger = this.add(triggerMethod(x, y));
 				this.despawnTriggers.push(despawnTrigger);
 				despawnTrigger.trigger = this.despawnTrigger;
 			}
@@ -238,10 +250,11 @@ export class DeadlyChaseNPC {
 
 	private spawnTriggers() {
 		if (this.spawnable.predefinedTriggers && this.spawnable.predefinedTriggers.length) {
-			for (const { x, y } of this.spawnable.predefinedTriggers) {
-				const trigger = this.add(trigger1x1(x,y));
-				trigger.trigger = this.spawn;
-				this.triggers.push(trigger);
+			for (const { x, y, trigger } of this.spawnable.predefinedTriggers) {
+				const triggerMethod = trigger || this.defaultTrigger;
+				const serverEntity = this.add(triggerMethod(x,y));
+				serverEntity.trigger = this.spawn;
+				this.triggers.push(serverEntity);
 			}
 		} else {
 			const m = 5;
@@ -249,13 +262,13 @@ export class DeadlyChaseNPC {
 			for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
 				const { x, y } = randomPoint(this.area!);
 				if (!isEntityColliding(x + 0.5, y + 0.5, this.serverMap, false)) {
-					const trigger = this.add(trigger1x1(x,y));
+					const trigger = this.add(this.defaultTrigger(x,y));
 					trigger.trigger = this.spawn;
 					this.triggers.push(trigger);
 				}
 			}
 			if (this.triggers.length === 0) {
-				const trigger = this.add(trigger1x1(this.spawnable.triggerSafe.x, this.spawnable.triggerSafe.y));
+				const trigger = this.add(this.defaultTrigger(this.spawnable.triggerSafe.x, this.spawnable.triggerSafe.y));
 				trigger.trigger = this.spawn;
 				this.triggers.push(trigger);
 			}
