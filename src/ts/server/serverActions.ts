@@ -5,7 +5,7 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterface, IntractableParam, TradeDeal,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
-import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME } from '../common/constants';
+import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
@@ -128,6 +128,9 @@ export class ServerActions implements IServerActions, SocketServer {
 	async disconnected() {
 		if (this.client.dead) {
 			this.client.map = this.world.publicMaps.main;
+			if (this.client.pony.options) {
+				this.client.pony.options.health = MAX_HEALTH;
+			}
 			this.world.resetToSpawn(this.client);
 		}
 
