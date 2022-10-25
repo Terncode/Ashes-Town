@@ -601,7 +601,7 @@ export function handleRemoveEntity(game: PonyTownGame, id: number) {
 		log(`handleRemoveEntity: Removing player`);
 	}
 
-	if (entity && entity.type === PONY_TYPE) {
+	if (entity && entity.type === PONY_TYPE && !entity.npc) {
 		playEffect(game, entity, poof.type);
 	}
 
