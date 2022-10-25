@@ -321,7 +321,7 @@ export function registerHeldWeapons() {
 //knife spear
 //spear
 //scythe - not on guns2
-//pickaxe??? - is in inv.ts but is it even available?
+//pickaxe
 //xmas knife spear
 //fireaxe
 

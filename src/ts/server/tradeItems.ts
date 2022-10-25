@@ -87,7 +87,7 @@ export const miscItems: TradeDescription[] = [
 	// { id: inv.invRope.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invCrystal.id,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 3} },
 	// { id: inv.invCrystalLantern.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 3} },
-	{ id: inv.invPickaxe.id,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 3} },
+	{ id: inv.invPickaxe.id,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
 	// { id: inv.invMedkit.id,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
 	{ id: inv.invFlareOff.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
 	{ id: inv.invFlareOff2.id,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
