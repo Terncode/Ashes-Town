@@ -156,6 +156,11 @@ export const lGpu = definedLocalization.define({ // is this even translateable?
 	// ru: '',
 });
 
+export const lGpuNotice = definedLocalization.define({
+	default: 'Note that your browser might incorrectly report the model of your GPU',
+	// ru: '',
+});
+
 //Tab 3 - Chat
 
 export const lChat = definedLocalization.define({
