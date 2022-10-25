@@ -1727,6 +1727,21 @@ export function createSewersMap(world: World): ServerMap {
 			// trigers go here
 			createTriggerPoint(61.5, 34, entities.trigger3x2),
 			createTriggerPoint(61.5, 37, entities.trigger3x2)
+
+			/*
+			61.5, 16, entities.trigger3x2 => 59, 29 //first encounter tier1
+			61.5, 34, entities.trigger3x2 => 62, 43 //encounter2 right tier1
+			32.875, 38, entities.trigger4x1 => 39, 42 //encounter2 left tier1
+			45.5625, 46, entities.trigger2x1 => 43, 55 //lochness 1 tier1
+			90.03125, 47, entities.trigger2x1 => 81, 54 //lochness 2 tier1
+			51.5, 59, entities.trigger2x1 + 71.5, 57, entities.trigger3x3 + 69.5, 64, entities.trigger4x4 => 61, 62 //triplecage tier2
+			37.5, 73, entities.trigger4x4 + 65, 73, entities.trigger4x4 => 55, 75 //double horizontal tier2
+			50, 79.5, entities.trigger2x1 => 47, 86.75 //lochness3 tier1
+			34.5, 69, entities.trigger4x4 + 38, 73, entities.trigger1x4 + 36.5, 82, entitites.trigger3x1 => 36.5, 79 //preguard tier2
+			86, 81, entities.trigger3x3, + 96.5, 66, entitites.trigger3x3 => 96, 83 //double corner tier2
+			71.5, 84 , entities.trigger3x3 + 65, 91, entities.trigger3x3 => 70, 92.5 //double corner guard tier3
+			60.5, 94, entities.trigger3x3 + 36.5, 95, entities.trigger3x3 => 48, 101 //grip with guard tier3
+			36.5, 87, entities.trigger3x1 => 36.5, 99.5 //guard tier3*/
 		],
 		predefinedSpawns: [point(62, 43)], // with predefined spawn
 	};
