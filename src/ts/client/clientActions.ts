@@ -17,7 +17,7 @@ import { Model } from '../components/services/model';
 import { decodeUpdate } from '../common/encoders/updateDecoder';
 import {
 	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity, handleRemoveEntity, handleSays,
-	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
+	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends, playEffect
 } from './handlers';
 import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
@@ -28,6 +28,7 @@ import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
 import { hasHeadTurned } from '../common/entityUtils';
 import { holdWeapons } from '../common/weapons/weaponCommon';
+import { poof } from '../common/entities';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -363,6 +364,7 @@ export class ClientActions implements SocketClient {
 				entity.healthBar.health = 0;
 			}
 			entity.health = 0;
+			playEffect(this.game, entity, poof.type);
 			removeEntity(this.game[symGameMap], entity);
 		}
 	}
