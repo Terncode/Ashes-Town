@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { symGameMap } from '../../../common/symbols';
 import { holdWeapons } from '../../../common/weapons/weaponCommon';
@@ -10,11 +10,34 @@ import { MapFlags } from '../../../common/interfaces';
 	templateUrl: 'weapon-activator.pug',
 	styleUrls: ['weapon-activator.scss'],
 })
-export class WeaponActivator{
+export class WeaponActivator implements OnInit, OnDestroy {
 	private activatorColor = ['#00a200', '#b70016'];
 
 	constructor(public game: PonyTownGame) {}
 
+	// Using event on button click event cancels walking.
+	// This around adds listener to windows and manually checks cords of the click
+	ngOnInit(): void {
+		window.addEventListener('click', this.onPointerEvent, true);
+		window.addEventListener('touchstart', this.onTouchEvent, true);
+	}
+	ngOnDestroy(): void {
+		window.removeEventListener('click', this.onPointerEvent,);
+		window.removeEventListener('touchstart', this.onTouchEvent, true);
+	}
+	onPointerEvent = (event: MouseEvent | PointerEvent) => {
+		if (this.handleClick(event.clientX, event.clientY)) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
+	}
+	onTouchEvent = (event: TouchEvent) => {
+		const t = event.touches.item(event.touches.length - 1);
+		if (t && this.handleClick(t.clientX, t.clientY)) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
+	}
 	get weapon() {
 		return this.game.player && this.game.player.hold && hasFlag(this.game[symGameMap].flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.player.hold);
 	}
@@ -49,10 +72,22 @@ export class WeaponActivator{
 		}
 		return 0;
 	}
-	attack(){
+	attack() {
 		if (this.type) {
 			this.game.attack();
 		}
 	}
-
+	private handleClick(x: number, y: number): boolean {
+		const w = 100;
+		const h = 100;
+		if (window.innerWidth - w < x) {h;
+			const half = (h * 0.5);
+			const hs = (window.innerHeight * 0.5) - half;
+			const he = (window.innerHeight * 0.5) + half;
+			if (hs < y && he > y) {
+				this.attack();
+			}
+		}
+		return false;
+	}
 }

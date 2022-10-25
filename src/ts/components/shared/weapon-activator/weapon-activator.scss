@@ -2,6 +2,8 @@
 
 :host {
 	user-select: none;
+	touch-action: none;
+	pointer-events: none;
 	position: fixed;
 	display: flex;
 	text-shadow: 1px 1px 1px #000;
