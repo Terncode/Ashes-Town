@@ -18,7 +18,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
-import { inv_wpn_melee_unique_krivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, inv_medicine_carex } from '../../common/inventory';
+import { inv_wpn_melee_unique_krivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, inv_medicine_carex } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/deadlyChaseNPC';
 
