@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, LeaveReason, MapFlags } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, MapFlags } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -27,6 +27,7 @@ import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { isEntityColliding } from '../common/collision';
 import { isInTheAir } from '../common/entityUtils';
+import { lDeathLandMine } from './localization/langMisc';
 
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
@@ -972,7 +973,7 @@ export function upscaleTiles(oldWidth: number, newWith: number, tiles: number[],
 }
 
 
-export function createLandmine(x: number, y: number, map: ServerMap, add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean) {
+export function createLandmine(x: number, y: number, map: ServerMap, world: World, add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean) {
 	const DETONATION_TIME = 1.5;
 	const EXPLOSION_DURATION = 0.5;
 	const PRESENCE_OF_EXPLOSION_ENTITY = 1;
@@ -1073,7 +1074,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 					const sub = (a * MAX_HEALTH) * 1.25;
 					const newHealth = Math.round(h - sub);
 					if (newHealth <= 0) {
-						killPlayer(client, LeaveReason.LandMine, true);
+						killPlayer(client, world, lDeathLandMine);
 					} else {
 						client.health.set(Math.round(h - sub));
 					}
@@ -1091,7 +1092,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 			}
 		} else {
 			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
+				killPlayer(client, world, lDeathLandMine);
 			};
 		}
 	};

@@ -228,6 +228,9 @@ export class App implements OnInit, OnDestroy {
 	get disabledUI() {
 		return this.settingsService.browser.disableUI;
 	}
+	get dead() {
+		return this.game.player && this.game.player.dead;
+	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

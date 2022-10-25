@@ -381,7 +381,7 @@ export class DeadlyChaseNPC {
 
 	validateTarget(now: number) {
 		if (this.target && this.entity) {
-			if (this.target.offline || this.target.map !== this.serverMap) {
+			if (this.target.offline || this.target.map !== this.serverMap || this.target.isSwitchingMap || this.target.dead) {
 				this.target = undefined;
 				this.waypoints = [];
 				stopMoving(this.entity, now);
@@ -439,7 +439,7 @@ export class DeadlyChaseNPC {
 	private findNextSuitableTarget(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
 	}
 
 	private findNextIfNeeded(random = false) {

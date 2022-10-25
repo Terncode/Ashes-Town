@@ -166,11 +166,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	//createLandmine(49.125, 18.625);
 	//add(entities.landmineExplosion(155, 150));
-	createLandmine(155, 150, map, add, remove);
-	createLandmine(160, 150, map, add, remove);
-	createLandmine(165, 150, map, add, remove);
-	createLandmine(40, 36, map, add, remove);
-	createLandmine(120, 60, map, add, remove);
+	createLandmine(155, 150, map, world, add, remove);
+	createLandmine(160, 150, map, world, add, remove);
+	createLandmine(165, 150, map, world, add, remove);
+	createLandmine(40,  36,  map, world, add, remove);
+	createLandmine(120, 60,  map, world, add, remove);
 
 	createDummyAI(120, 60, 'l test 1', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
 	createDummyAI(121, 61, 'l test 2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);

@@ -42,8 +42,8 @@ export class WeaponActivator implements OnInit, OnDestroy {
 		return this.game.player && this.game.player.hold && hasFlag(this.game[symGameMap].flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.player.hold);
 	}
 	get type() {
-		if (this.weapon) {
-			return this.game.player!.hold;
+		if (this.game.player && !this.game.player.dead && this.weapon) {
+			return this.game.player.hold;
 		}
 		return undefined;
 	}

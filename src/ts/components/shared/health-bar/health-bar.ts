@@ -25,7 +25,7 @@ export class HealthBar {
 
 	}
 	get shake() {
-		return (this.currentHealth < 10 || this.shakeActive) ? 'shake' : 'none';
+		return (this.currentHealth < 10 && this.currentHealth > 0 || this.shakeActive) ? 'shake' : 'none';
 	}
 	private clearTimeout() {
 		if (this.timeout) {
@@ -73,6 +73,12 @@ export class HealthBar {
 	}
 	get maxHealth() {
 		return (this.game.player && this.game.player.maxHealth) ?? MAX_HEALTH;
+	}
+	get healthText() {
+		if(this.currentHealth === 0) {
+			return 'XcX';
+		}
+		return `${this.currentHealth} / ${this.maxHealth}`;
 	}
 
 }

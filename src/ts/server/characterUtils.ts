@@ -215,8 +215,9 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (client.isSwitchingMap)
 		return;
 
-	if (client.death)
+	if (client.dead) {
 		return;
+	}
 
 	if ((Date.now() - client.lastSwap) < SWAP_TIMEOUT) {
 		return;
@@ -323,7 +324,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 		setDrunkAndState(client, options.drunk || 0);
 	}
 	if (options.mintAls) {
-		addMintAltEffect(client);
+		addMintAltEffect(client, world);
 	}
 
 	pushUpdateEntity({

@@ -1,27 +1,28 @@
 #app-game.app-game([hidden]="!playing")
 	canvas#canvas.unselectable.pixelart
 	span#stats.d-inline(style="top: 0; width:100%; text-align:center; font-size: 15px;")
-	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)")
-	editor-box#editor(*hasFeature="'editor'; also playing && showEditor" [hidden]="disabledUI")
+	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)" [hidden]="dead")
+	editor-box#editor(*hasFeature="'editor'; also playing && showEditor" [hidden]="disabledUI || dead")
 	party-list#party-list([hidden]="disabledUI")
-	settings-box#settings-box
-	money-text#money-text([hidden]="disabledUI")
-	weapon-activator#weapon-activator([hidden]="disabledUI")
+	settings-box#settings-box([hidden]="dead")
+	money-text#money-text([hidden]="disabledUI || dead")
+	weapon-activator#weapon-activator([hidden]="disabledUI || dead")
 	health-bar#health-bar([hidden]="disabledUI")
-	interaction-manager#interaction-manager([hidden]="disabledUI")
-	swap-box#swap-box([hidden]="disabledUI")
+	interaction-manager#interaction-manager([hidden]="disabledUI || dead")
+	swap-box#swap-box([hidden]="disabledUI || dead")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
-	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI")
-	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI")
-	all-bars#all-bars(*ngIf="showActionBar" [ngClass]="disabledUI ? 'hidden' : ''" [isHidden]="disabledUI" [blurred]="chatBox.isOpen")
-	chat-box#chat-box(#chatBox [disabled]="editingActions" [isHidden]="disabledUI")
+	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI || dead")
+	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI || dead")
+	all-bars#all-bars(*ngIf="showActionBar" [ngClass]="disabledUI || dead ? 'hidden' : ''" [isHidden]="disabledUI || dead" [blurred]="chatBox.isOpen")
+	chat-box#chat-box(#chatBox [disabled]="editingActions" [isHidden]="disabledUI || dead" )
+	death-screen
 	#game-announcer(#announcer style="display: none")
 		div(#announcerText aria-live="assertive")
-	#touch-origin-walk.touch-control
-	#touch-origin-trot.touch-control
-	#touch-origin-sprint.touch-control
-	#touch-position
-	#range-indicator
+	#touch-origin-walk.touch-control([hidden]="dead")
+	#touch-origin-trot.touch-control([hidden]="dead")
+	#touch-origin-sprint.touch-control([hidden]="dead")
+	#touch-position([hidden]="dead")
+	#range-indicator([hidden]="dead")
 	div
 		dropdown-outlet
 

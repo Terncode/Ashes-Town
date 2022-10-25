@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces'
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createNpc } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason, TradeIntractableInterface } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, TradeIntractableInterface } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -25,6 +25,7 @@ import { createTrade } from '../trade';
 import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
 import { lToyTraderMessage, lToyTraderMessageHolidaySale } from '../localization/langMaps';
+import { lDeathOutOfBounds } from '../localization/langMisc';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -950,10 +951,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lightsourceToyTrader3(21.625, 13.375));
 
 	add(entities.trigger3x3(18.5, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
+		killPlayer(client, world, lDeathOutOfBounds);
 	};
 	add(entities.trigger3x3(21.40625, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
+		killPlayer(client, world, lDeathOutOfBounds);
 	};
 
 	add(entities.powergenerator1(22.15625, 14.125));

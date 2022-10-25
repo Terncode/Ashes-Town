@@ -5,7 +5,7 @@ import {
 	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions, PonyStateFlags,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface
+	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
 } from '../common/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, boundsIntersect, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, DebugArray
@@ -13,7 +13,7 @@ import {
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
 	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
-	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING
+	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
@@ -338,7 +338,7 @@ export class PonyTownGame implements Game {
 	private showWallPlaceholder = false;
 	private heartBeatIndex = 0;
 	private nextHartBeat = 0;
-
+	onDeath = new Subject<DeathScreen | undefined>();
 	lastShoot = 0;
 	onHealthUpdate = new Subject<number[]>();
 	private sprintActivator: SprintActivator = {
@@ -1097,6 +1097,7 @@ export class PonyTownGame implements Game {
 		this[symGameMap] = createWorldMap();
 		this.camera = createCamera();
 		this.frozen = false;
+		this.triggerDeadScreen();
 
 		if (this[symGameSocket]) {
 			this[symGameSocket]!.disconnect();
@@ -1149,7 +1150,7 @@ export class PonyTownGame implements Game {
 
 		this.nextHartBeat += delta;
 		// emulate heart beat when player health is under 10
-		if (this.player && this.player.healthBar && this.player.healthBar.health < 10) {
+		if (this.player && !this.player.dead && this.player.healthBar && this.player.healthBar.health < 10) {
 			if (this.nextHartBeat > HEARTBEATS[this.heartBeatIndex].time) {
 				const d = HEARTBEATS[this.heartBeatIndex].d;
 				if (d) {
@@ -1349,7 +1350,7 @@ export class PonyTownGame implements Game {
 			this.resizedCamera = false;
 		}
 
-		if (player) {
+		if (player && !player.dead) {
 			updateEntitiesCoverLifted(this[symGameMap], player, !!this.settings.account.seeThroughObjects, delta);
 			updateEntitiesWithNames(this[symGameMap], this.hover, player);
 			updateEntitiesTriggers(this[symGameMap], player, this);
@@ -1438,6 +1439,7 @@ export class PonyTownGame implements Game {
 		centerCameraOn(this.camera, player);
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
+		this.triggerDeadScreen();
 	}
 	setupMap() {
 		this.bg = colorToFloatArray(getTileColor(this[symGameMap].defaultTile, this.season));
@@ -2192,7 +2194,7 @@ export class PonyTownGame implements Game {
 	}
 	attack(): boolean {
 		if (hasFlag(this[symGameMap].flags, MapFlags.EnableMelee)) {
-			if (this.player && this.player.hold) {
+			if (this.player && !this.player.dead && this.player.hold) {
 				const weapon = holdWeapons.get(this.player.hold);
 				if (weapon) {
 					const now = Date.now();
@@ -2237,7 +2239,35 @@ export class PonyTownGame implements Game {
 				.finally(() => resolve());
 		});
 	}
+	triggerDeadScreen(reason?: string) {
+		if (this.player) {
+			if (reason) {
+				this.vibrate(SECOND);
+				this.onDeath.next({ message: reason });
+				this.onHealthUpdate.next([this.player.healthBar?.health || MAX_HEALTH, 0]);
+				this.player.health = 0;
+				this.player.drunk = 0;
+				this.player.mintAls = 0;
+				this.player.vignette = 0;
+				this.player.dead = true;
+				if (this.player.healthBar) {
+					this.player.healthBar.health = 0;
+				}
 
+			} else {
+				this.player.dead = false;
+				this.onDeath.next(undefined);
+				this.frozen = false;
+				this.player.health = MAX_HEALTH;
+				this.player.dead = false;
+				if (this.player.healthBar) {
+					this.player.healthBar.health = MAX_HEALTH;
+				}
+
+			}
+			this.screenEffects.onOptionsUpdate(false);
+		}
+	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

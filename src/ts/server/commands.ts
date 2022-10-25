@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, NotificationFlags, CreateInventoryItem
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -854,25 +854,25 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}, true),
-		command(['consume'], '/consume - consume held item', '', ({}, client) => {
+		command(['consume'], '/consume - consume held item', '', ({ world }, client) => {
 			const hold = client.pony.options!.hold || 0;
 			if (!hold) return saySystem(client, 'You aren\'t holding anything');
 
 			if (isDrink(hold)) {
-				drinkBeverage(client);
+				drinkBeverage(client, world);
 				return;
 			}
 			if (isEatable(hold)) {
-				eatHeldItem(client);
+				eatHeldItem(client, world);
 				return;
 			}
 			return saySystem(client, 'You cannot consume this item');
 		}),
-		command(['drink'], '/drink - drink held item', '', ({}, client) => {
-			drinkBeverage(client);
+		command(['drink'], '/drink - drink held item', '', ({ world }, client) => {
+			drinkBeverage(client, world);
 		}),
-		command(['eat'], '/eat - eat held item', '', ({}, client) => {
-			eatHeldItem(client);
+		command(['eat'], '/eat - eat held item', '', ({world}, client) => {
+			eatHeldItem(client, world);
 		}),
 
 		// superadmin
@@ -1080,12 +1080,8 @@ export function createCommands(world: World): Command[] {
 			inventoryStoreHoldableItem(client);
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {
-			if (message.includes('instant')) {
-				killPlayer(client, LeaveReason.None, true);
-			} else {
-				killPlayer(client, LeaveReason.None);
-			}
+		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({world}, client) => {
+			killPlayer(client,world, 'Killed by command');
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));

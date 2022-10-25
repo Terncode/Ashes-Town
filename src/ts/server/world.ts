@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebu
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
@@ -493,21 +493,11 @@ export class World {
 			} else if (client.mintAlsTimeout !== undefined) {
 				client.mintAlsTimeout--;
 			}
-			if (client.death !== undefined && client.death.time  <= 0) {
-				client.map = this.getMainMap();
-				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason);
-				if (client.pony.options) {
-					client.pony.options.health = MAX_HEALTH;
-				}
-			} else if (client.death !== undefined) {
-				client.death.time--;
-			}
+
 			const h = client.health.get();
 			if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
 				client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
 			}
-
 		}
 		timingEnd();
 
@@ -596,7 +586,11 @@ export class World {
 
 		timingStart('kick afk clients');
 		for (const client of this.clients) {
-			if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
+			if (client.dead && now - client.dead > AFK_DEAD_TIMEOUT) {
+				client.map = this.publicMaps.main;
+				this.resetToSpawn(client);
+				this.kick(client, 'afk on death screen');
+			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client) /*&& client.mod < RoleState.Op*/) {
 				this.kick(client, 'afk');
 			}
 		}
@@ -818,7 +812,7 @@ export class World {
 			setDrunkAndState(client, drunkLevel);
 		}
 		if (mintAls) {
-			addMintAltEffect(client);
+			addMintAltEffect(client, this);
 		}
 
 		this.addEntity(client.pony, client.map);

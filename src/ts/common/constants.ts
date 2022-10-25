@@ -90,6 +90,8 @@ export const SWAP_TIMEOUT = 1000;
 export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
+export const RESPAWN_TIME = SECOND * 5;
+export const AFK_DEAD_TIMEOUT = MINUTE;
 
 export const INVENTORY_ROW_SIZE = 12;
 export const SUPPORTED_INV_ROWS = {

@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
@@ -45,7 +45,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-import { lNotFeelingGood } from './localization/langMisc';
+import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -75,7 +75,7 @@ export function createClientAndPony(
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);
-	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.inventories as any);
+	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.inventories as any, world);
 	centerCameraOn(client.camera, pony);
 }
 
@@ -101,7 +101,7 @@ function isMobileUserAgent(userAgent?: string) {
 
 export function createClient(
 	client: IClient, account: IAccount, friends: string[], hides: string[], character: ICharacter, pony: ServerEntity,
-	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler
+	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler, world: World,
 ): IClient {
 	updateClientCharacter(client, character);
 
@@ -131,7 +131,7 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
-	client.health = createHealthHandler(client);
+	client.health = createHealthHandler(client, world);
 	client.lastShot = 0;
 
 	client.notifications = [];
@@ -712,7 +712,7 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 	}
 }
 
-export function useHeldItem(client: IClient) {
+export function useHeldItem(client: IClient, world: World) {
 	const hold = client.pony.options!.hold || 0;
 
 	// if (isGift(hold)) {
@@ -724,11 +724,11 @@ export function useHeldItem(client: IClient) {
 	}
 
 	if (isDrink(hold)) {
-		drinkBeverage(client);
+		drinkBeverage(client, world);
 	}
 
 	if (isEatable(hold)) {
-		eatHeldItem(client);
+		eatHeldItem(client, world);
 	}
 }
 
@@ -1216,7 +1216,7 @@ export function isDrink(type: number|undefined) {
 	return type !== undefined && includes(drinkType, type);
 }
 
-export function drinkBeverage(client: IClient) {
+export function drinkBeverage(client: IClient, world: World) {
 	const options = client.pony.options || {};
 	if (!isDrink(options.hold)) {
 		return saySystem(client, 'You cannot drink this item');
@@ -1233,7 +1233,7 @@ export function drinkBeverage(client: IClient) {
 	switch (options.hold) {
 		case entities.evergrain1.type:
 		case entities.evergrain1Inv.type: // "fake" inventory
-			increaseDrunk(client, 5);
+			increaseDrunk(client, world, 5);
 			return unholdItem(client.pony);
 		case entities.vodka1.type:
 		case entities.vodka1Inv.type: // "fake" inventory
@@ -1242,7 +1242,7 @@ export function drinkBeverage(client: IClient) {
 		case entities.whiskey1Inv.type: // "fake" inventory
 		case entities.whiskey1Tall2.type:
 		case entities.whiskey1Tall.type:
-			increaseDrunk(client, 3);
+			increaseDrunk(client, world, 3);
 			return unholdItem(client.pony);
 		case entities.bottle2Tall.type:
 		case entities.bottle2Tall2.type:
@@ -1250,7 +1250,7 @@ export function drinkBeverage(client: IClient) {
 		case entities.bottle2Inv.type:
 		case entities.bottle1.type:
 		case entities.bottle1Inv.type:
-			increaseDrunk(client, 1);
+			increaseDrunk(client, world, 1);
 			return unholdItem(client.pony);
 		case entities.water1.type:
 		case entities.waterInv.type: // "fake" inventory
@@ -1273,10 +1273,10 @@ export function drinkBeverage(client: IClient) {
 			decreasesDrunk(client, 1);
 			return unholdItem(client.pony);
 		case entities.beermug2.type:
-			increaseDrunk(client, 1);
+			increaseDrunk(client, world, 1);
 			return holdItem(client.pony, entities.beermug1.type);
 		case entities.beermug3.type:
-			increaseDrunk(client, 1);
+			increaseDrunk(client, world, 1);
 			return holdItem(client.pony, entities.beermug2.type);
 		default:
 			let drunkLevel = getDrunkenness(client);
@@ -1337,14 +1337,14 @@ export function decreasesDrunk(client: IClient, level = 1) {
 	drunkAnimation(client);
 }
 
-export function increaseDrunk(client: IClient, level?: number) {
+export function increaseDrunk(client: IClient, world: World, level?: number) {
 	if (level === undefined || level <= 0) return makeSober(client.pony);
 	let drunkLevel = getDrunkenness(client);
 	drunkLevel += level;
 	if (drunkLevel >= MAX_DRUNK) {
 		drunkLevel = MAX_DRUNK;
 		if (client.drunkDeathIncoming) {
-			killPlayer(client, LeaveReason.AlcoholOverdose);
+			killPlayer(client, world, lDeathAlcoholOverdose);
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
@@ -1505,7 +1505,7 @@ healthFood.set(entities.beermug3.type, -1);
 healthFood.set(entities.beermug2.type, -1);
 
 
-export function eatHeldItem(client: IClient) {
+export function eatHeldItem(client: IClient, world: World) {
 	const options = client.pony.options || {};
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
@@ -1539,7 +1539,7 @@ export function eatHeldItem(client: IClient) {
 			holdItem(client.pony, entities.stick2empty.type);
 			break;
 		case entities.candy1.type:
-			addMintAltEffect(client);
+			addMintAltEffect(client, world);
 			unholdItem(client.pony);
 			break;
 		case entities.flareOff1.type:
@@ -1573,13 +1573,13 @@ export function eatHeldItem(client: IClient) {
 	}
 }
 
-export function addMintAltEffect(client: IClient) {
+export function addMintAltEffect(client: IClient, world: World) {
 	const MAX_MINT_ALS_LEVEL = 3;
 	let mintAls = client.pony.options ? client.pony.options.mintAls || 0 : 0;
 	mintAls++;
 	if (mintAls > MAX_MINT_ALS_LEVEL) {
 		if (client.mintAlsDeathIncoming) {
-			killPlayer(client, LeaveReason.MintAlsOverdose);
+			killPlayer(client, world, lDeathMintAlsOverdose);
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
@@ -1914,32 +1914,28 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	return undefined;
 }
 
-export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false) {
-	if (client.death) {
+
+export function killPlayer(client: IClient, world: World, localizationIndex: string | number) {
+	if (client.dead) {
 		return;
 	}
-	if (!instant) {
-		updateEntityOptions(client.pony, { dead : true });
-	}
+
+	client.dead = Date.now();
 	makeSober(client.pony);
 	removeMintAltEffect(client);
-
-	let leaveReasonString = 'killed';
-	switch (leaveReason) {
-		case LeaveReason.LandMine:
-			leaveReasonString = 'Stepped on landmine';
-			break;
-		case LeaveReason.AlcoholOverdose:
-			leaveReasonString = 'Alcohol overdose';
-			break;
+	const id = client.pony.id;
+	if (client.pony.region) {
+		for (const c of client.pony.region!.clients) {
+			if (c === client) {
+				c.announceDeath(id,  typeof localizationIndex === 'string' ? localizationIndex : c.localization.get(localizationIndex));
+			} else {
+				c.announceDeath(id, undefined);
+			}
+		}
 	}
-
-	client.death = {
-		leaveReason,
-		reason: leaveReasonString,
-		time: instant ? 1 : 5,
-	};
+	world.removeEntity(client.pony, client.map);
 }
+
 
 interface AcceptLanguageHeaders {
 	headers: {
@@ -2015,12 +2011,15 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 	};
 }
 
-export function createHealthHandler(client: IClient): IClient['health'] {
+export function createHealthHandler(client: IClient, world: World): IClient['health'] {
 	const getHealth = () => client.pony.options?.health || MAX_HEALTH;
 
 	const ref = {
 		get: getHealth,
 		set: (value: number) => {
+			if (client.dead && value !== 100)
+				return 0;
+
 			if (!client.pony.options) {
 				client.pony.options = { health: MAX_HEALTH };
 			}
@@ -2037,7 +2036,7 @@ export function createHealthHandler(client: IClient): IClient['health'] {
 				updateEntityOptions(client.pony, { health: client.pony.options.health });
 			}
 			if (client.pony.options.health <= 0) {
-				killPlayer(client, LeaveReason.OutOfHealth, false);
+				killPlayer(client, world, lDeathOutOfHealth);
 			}
 			return client.pony.options.health;
 		},

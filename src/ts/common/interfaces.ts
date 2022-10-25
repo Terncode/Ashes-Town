@@ -1763,6 +1763,7 @@ export interface IServerActions {
 	leave(): void;
 	editorAction(action: EditorAction): void;
 	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
+	respawn(): Promise<boolean>;
 }
 
 // Pony
@@ -2666,4 +2667,8 @@ export interface WeaponSpeciation {
 export interface WeaponDamage {
 	min?: number;
 	max: number;
+}
+
+export interface DeathScreen {
+	message: string;
 }

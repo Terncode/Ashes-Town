@@ -6,7 +6,7 @@ import {
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, removeEntity, } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { createFlash, isAutomatedBrowser, isInIncognitoMode } from './clientUtils';
@@ -350,6 +350,21 @@ export class ClientActions implements SocketClient {
 		this.game.inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
+	}
+	@Method({binary: [BinEntityId, Bin.Str]})
+	announceDeath(id: number, message?: string) {
+		const self = this.game.player && this.game.player.id === id;
+		if (self) {
+			this.game.triggerDeadScreen(message);
+		}
+		const entity = this.game[symGameMap].entitiesById.get(id);
+		if (entity) {
+			if (entity.healthBar) {
+				entity.healthBar.health = 0;
+			}
+			entity.health = 0;
+			removeEntity(this.game[symGameMap], entity);
+		}
 	}
 	@Method({ binary: [Bin.Obj] })
 	testPositions(data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {

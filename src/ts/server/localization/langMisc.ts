@@ -67,3 +67,28 @@ export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
 	default: 'Target player is too far away',
 	ru: 'Выбранный игрок слишком далеко'
 });
+
+export const lDeathLandMine = DefinedLocalization.define({
+	default: 'You died from stepping on a landmine! Watch your step next time.',
+	//ru: '',
+});
+
+export const lDeathAlcoholOverdose = DefinedLocalization.define({
+	default: 'You died from drinking way more than necessary!',
+	//ru: '',
+});
+
+export const lDeathMintAlsOverdose = DefinedLocalization.define({
+	default: 'You died from a Mint-als overdose!',
+	//ru: '',
+});
+
+export const lDeathOutOfHealth = DefinedLocalization.define({
+	default: 'You ran out of health!',
+	//ru: '',
+});
+
+export const lDeathOutOfBounds = DefinedLocalization.define({
+	default: 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.',
+	//ru: '',
+});
