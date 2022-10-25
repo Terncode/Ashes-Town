@@ -55,7 +55,7 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invSparkleSign.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 	{ id: inv.invStopSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 
-	{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
+	//{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
 ];
 export const rangedWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invFlareGun.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
@@ -164,7 +164,7 @@ export const fixPriceTradeItems: TradeDescription[] = [
 	{ id: inv.invLantern.id,  sellPrice: { percentage: 0.3 }, buyPrice: { max: 3 } },
 ];
 
-export const fixPriceTradeItemsHoliday: TradeDescription[] = [
+export const fixPriceTradeItemsXmas: TradeDescription[] = [
 	//holiday items multiply prices by 2 or 3
 	{ id: inv.invXmasBaseballBat.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} }, //3-8
 	{ id: inv.invXmasHockeyStick.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //10-20
@@ -174,10 +174,14 @@ export const fixPriceTradeItemsHoliday: TradeDescription[] = [
 	{ id: inv.invXmasCandyCane1.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
 	{ id: inv.invXmasCandyCane2.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
 ];
+export const fixPriceTradeItemsHalloween: TradeDescription[] = [
+	{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
+];
 
 export const lanternTradeItem = fixPriceTradeItems[0];
 export const mintAltsTradeItem = drugTradeItems[0];
-export const holidayTradeItem = fixPriceTradeItemsHoliday[0];
+export const xmasTradeItem = fixPriceTradeItemsXmas[0];
+export const halloweenTradeItem = fixPriceTradeItemsHalloween[0];
 
 export const allTrades: TradeDescription[] = [
 	...meleeWeaponsTrade,

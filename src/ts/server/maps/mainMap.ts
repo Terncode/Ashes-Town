@@ -34,7 +34,7 @@ import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
 import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsHoliday } from '../tradeItems';
+import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsXmas, fixPriceTradeItemsHalloween } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
@@ -62,7 +62,7 @@ const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
 const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
 
 
-function updateTradesCopperCaps(season: Season) {
+function updateTradesCopperCaps(holiday: Holiday) {
 	const trades = traderCooperCapsRef.trader.trades;
 	const generated: TradeDescription[] = [];
 	const availableTrades: TradeDescription[] = miscItems
@@ -74,21 +74,24 @@ function updateTradesCopperCaps(season: Season) {
 		generated.push(availableTrades.pop()!);
 	}
 
-	let seasonTrades: TradeDescription[] = [];
-	if (season === Season.Winter) {
+	let holidayTrades: TradeDescription[] = [];
+	if (holiday === Holiday.Christmas) {
 		const maxWinterTrades = 3;
-		const gen = [...fixPriceTradeItemsHoliday]
+		const gen = [...fixPriceTradeItemsXmas]
 			.filter(e => !trades.find(t => t.id === e.id))
 			.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
 
 		const len = gen.length > maxWinterTrades ? maxWinterTrades : gen.length;
 		for (let i = 0; i < len; i++) {
-			seasonTrades.push(gen.pop()!);
+			holidayTrades.push(gen.pop()!);
 		}
+	} else if (holiday === Holiday.Halloween) {
+		const gen = [...fixPriceTradeItemsHalloween];
+		holidayTrades.push(gen.pop()!);
 	}
 
 
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...seasonTrades];
+	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...holidayTrades];
 	traderCooperCapsRef.updateTrades(newTrades, lTraderMessage, seededRandomizer);
 }
 
@@ -271,8 +274,8 @@ export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => Ser
 }
 
 
-function regenerateTrades(season: Season) {
-	updateTradesCopperCaps(season);
+function regenerateTrades(holiday: Holiday) {
+	updateTradesCopperCaps(holiday);
 	updateGunsTrades();
 }
 
@@ -1434,9 +1437,9 @@ let rollingTrades = false;
 export function createMainMap(world: World): ServerMap {
 	if (!rollingTrades) {
 		setInterval(() => {
-			regenerateTrades(world.season);
+			regenerateTrades(world.holiday);
 		}, DAY);
-		regenerateTrades(world.season);
+		regenerateTrades(world.holiday);
 		rollingTrades = true;
 	}
 
