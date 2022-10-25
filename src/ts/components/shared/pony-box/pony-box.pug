@@ -58,7 +58,7 @@
 								button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-10)") 10-
 						button.money-btn.money-btn-l(*ngIf="!sendingConfirmTransaction && sendingMoney" (click)="pay()") Transfer
 						div(*ngIf="sendingConfirmTransaction && sendingMoney")
-							| {{getLang(lang.lAreYouSureYouWantToTransfer)}} {{moneyCount}} {{getLang(lang.lCurrencyName)}}
+							| {{getLang(lang.lAreYouSureYouWantToTransfer)}} {{moneyCount}} {{getLang(lang.lMoneyCurrency)}}
 							.money
 								button.money-btn.money-btn-a((click)="pay()") {{getLang(lang.lYes)}}
 								button.money-btn.money-btn-a((click)="sendingConfirmTransaction = false") {{getLang(lang.lNo)}}

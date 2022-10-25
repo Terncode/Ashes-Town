@@ -1,5 +1,5 @@
 import { DefinedLocalization } from '../../common/localization';
-import { currencyName } from './langMoneyTransfer';
+import { currencyName, currencyNameRu1 } from './langMoneyTransfer';
 
 export const lUnauthorizedApp = DefinedLocalization.define({
 	default: [
@@ -50,20 +50,20 @@ export const lTooFarAway = DefinedLocalization.define({
 
 export const lPlayerIsOffline = DefinedLocalization.define({
 	default:  'Player is offline',
-	//ru: '',
+	ru: 'Игрок не в сети',
 });
 
 export const lYouDonNotHaveEnoughMoney = DefinedLocalization.define({
 	default: `You don't have enough ${currencyName}`,
-	//ru: `You don't have enough ${currencyNameRu}`,
+	ru: `У вас недостаточно ${currencyNameRu1}`,
 });
 
 export const lReachedRejectionLimit = DefinedLocalization.define({
 	default: `Reached rejection limit`,
-	//ru: ''
+	ru: 'Достигнут лимит отказов'
 });
 
 export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
 	default: 'Target player is too far away',
-	//ru: ''
+	ru: 'Выбранный игрок слишком далеко'
 });

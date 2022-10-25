@@ -14,7 +14,7 @@ export const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
 
 export const lOutOfOrder = DefinedLocalization.define({
 	default: 'Out of order',
-	// ru: ''
+	ru: 'РЕМОНТ'
 });
 
 export const lFoodTraderMessage = definedLocalization.define({
