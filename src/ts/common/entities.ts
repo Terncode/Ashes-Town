@@ -4056,6 +4056,7 @@ export const potiongreen = collectable(n('potion-green'), sprites.potions_green,
 export const potionpurple = collectable(n('potion-purple'), sprites.potions_purple, 0, mixPickable(29, 46));
 export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_magenta, 0, mixPickable(29, 46));
 export const potionorange = collectable(n('potion-orange'), sprites.potions_orange, 0, mixPickable(29, 46));
+export const medicine_carex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0, mixPickable(31, 43), mixLightSprite(sprites.light_carex, 0xc5003aff, 5, 2), mixFlags(EntityFlags.Usable));
 
 export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 50));
 

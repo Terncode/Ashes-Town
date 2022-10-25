@@ -1498,6 +1498,15 @@ export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee
 		offset: { x: 2 }
 	}
 });
+//new
+export const inv_medicine_carex = describeInventoryItem('medicine_carex', { default: '💉 CareX', ru: '💉 CareX'}, {
+	holdableType: [entities.medicine_carex.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.carex_icon,
+	}
+});
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
