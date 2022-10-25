@@ -111,6 +111,13 @@ export class DeadlyChaseNPC {
 		}
 
 		if (DEVELOPMENT) {
+			if (this.spawnable.predefinedSpawns) {
+				for (const { x, y } of this.spawnable.predefinedSpawns) {
+					const spawn = world.addEntity(spawnPole(x, y), serverMap);
+					setEntityName(spawn, `Predefined spawn`);
+				}
+			}
+
 			if (this.spawnable.boundary) {
 				const x =  this.spawnable.boundary.x;
 				const y =  this.spawnable.boundary.y;
