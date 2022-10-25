@@ -336,7 +336,7 @@ export const lDisableInvItemRenderingHelp = definedLocalization.define({
 });
 
 export const lDisableDoubleTapToSprint = definedLocalization.define({
-	default: 'Disable qucik sprint',
+	default: 'Disable quick sprint',
 	// ru: '',
 });
 
