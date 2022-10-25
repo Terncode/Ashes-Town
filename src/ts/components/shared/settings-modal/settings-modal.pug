@@ -84,6 +84,7 @@
 					small.form-text.text-muted.mt-0 
 						div 
 							b {{getLang(lang.lGpu)}}: 
+							fa-icon.text-muted([icon]="infoIcon" [fixedWidth]="true" [tooltip]="getLang(lang.lGpuNotice)" )
 						span {{gpu}}	 
 
 		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")

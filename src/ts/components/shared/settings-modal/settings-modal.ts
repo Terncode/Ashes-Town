@@ -9,7 +9,7 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
@@ -34,6 +34,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly controlsIcon = faGamepad;
 	readonly graphicsIcon = faImage;
 	readonly exportIcon = faDownload;
+	readonly infoIcon = faInfoCircle;
 	readonly importIcon = faUpload;
 	readonly languages = languages;
 	language: Lang = this.languages[0];
