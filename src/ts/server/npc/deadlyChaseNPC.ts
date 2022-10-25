@@ -30,6 +30,7 @@ export interface SpawnableEntity {
 	info: string;
 	expression?: Expression;
 }
+
 export interface Spawnable {
 	spawnables: SpawnableEntity[];
 	automaticArea?: Rect;
@@ -39,6 +40,7 @@ export interface Spawnable {
 	predefinedTriggers?: (PointWithTrigger)[];
 	predefinedSpawns?: (Point)[];
 	predefinedDespawnTriggers?: (PointWithTrigger)[];
+	predefinedTriggersWithSpawns?: predefinedTriggersWithSpawn[];
 	boundary?: Rect;
 	defaultTrigger?: CreateEntityMethod;
 }
@@ -59,6 +61,12 @@ export interface ChaserBehavior {
 export interface PointWithTrigger extends Point {
 	trigger?: CreateEntityMethod;
 }
+
+export interface predefinedTriggersWithSpawn  {
+	triggers: PointWithTrigger[];
+	spawns: Point[]
+}
+
 
 export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMethod) {
 	return { x, y, trigger };
@@ -114,15 +122,25 @@ export class DeadlyChaseNPC {
 			throw new Error('Missing weapon');
 		}
 
-		if (!this.spawnable.automaticArea && (!this.spawnable.predefinedTriggers?.length || !this.spawnable.predefinedSpawns?.length)) {
+		if (!spawnable.automaticArea && (!spawnable.predefinedTriggers?.length || !spawnable.predefinedSpawns?.length) && !spawnable.predefinedTriggersWithSpawns?.length) {
 			throw new Error('Missing entity area or predefined spawns');
 		}
-		if (!this.spawnable.predefinedTriggers?.length && !spawnable.triggerSafe) {
-			throw new Error('Missing triggerSafe or predefined triggers');
+
+		if (!spawnable.predefinedTriggers?.length && !spawnable.triggerSafe && !spawnable.predefinedTriggersWithSpawns) {
+			throw new Error('Missing triggerSafe, predefined or predefinedTriggersWithSpawn');
 		}
-		if (!this.spawnable.predefinedSpawns?.length && !spawnable.spawnSafe && !spawnable.automaticArea) {
-			throw new Error('Missing spawn safe, predefinedSpawns or automaticArea');
+
+		if (!spawnable.predefinedSpawns?.length && !spawnable.spawnSafe && !spawnable.automaticArea && !spawnable.predefinedTriggersWithSpawns) {
+			throw new Error('Missing spawn safe, predefinedSpawns, automaticArea or predefinedTriggersWithSpawn');
 		}
+		if (spawnable.predefinedTriggersWithSpawns) {
+			for (const c of spawnable.predefinedTriggersWithSpawns) {
+				if (!c.spawns.length && !c.triggers) {
+					throw new Error('predefinedTriggersWithSpawn invalid');
+				}
+			}
+		}
+
 		if (behavior.dropItems) {
 			if (behavior.dropItems.length === 0) {
 				const s = behavior.dropItems[0];
@@ -285,7 +303,20 @@ export class DeadlyChaseNPC {
 	}
 
 	private spawnTriggers() {
-		if (this.spawnable.predefinedTriggers && this.spawnable.predefinedTriggers.length) {
+		if (this.spawnable.predefinedTriggersWithSpawns && this.spawnable.predefinedTriggersWithSpawns.length) {
+			for (const { triggers, spawns } of this.spawnable.predefinedTriggersWithSpawns) {
+				for (const triggerObj of triggers) {
+					const triggerMethod = triggerObj?.trigger || this.defaultTrigger;
+					const serverEntity = this.add(triggerMethod(triggerObj.x, triggerObj.y));
+					serverEntity.trigger = (_, client) => {
+						const closest = spawns.sort((a, b) => distance(client.pony, a) > distance(client.pony, b) ? 1 : -1)[0];
+						this.removeTriggers();
+						this.actualSpawn(client, closest.x, closest.y);
+					};
+					this.triggers.push(serverEntity);
+				}
+			}
+		} else if (this.spawnable.predefinedTriggers && this.spawnable.predefinedTriggers.length) {
 			for (const { x, y, trigger } of this.spawnable.predefinedTriggers) {
 				const triggerMethod = trigger || this.defaultTrigger;
 				const serverEntity = this.add(triggerMethod(x,y));
@@ -355,7 +386,9 @@ export class DeadlyChaseNPC {
 				}
 			}
 		}
-
+		this.actualSpawn(client, x, y);
+	}
+	private actualSpawn(client: IClient, x: number, y: number) {
 		const START_TIME = SECOND;
 		const { name, info, expression } = sample(this.spawnable.spawnables)!;
 
@@ -379,7 +412,7 @@ export class DeadlyChaseNPC {
 		}, START_TIME * 0.5);
 	}
 
-	validateTarget(now: number) {
+	private validateTarget(now: number) {
 		if (this.target && this.entity) {
 			if (this.target.offline || this.target.map !== this.serverMap || this.target.isSwitchingMap || this.target.dead) {
 				this.target = undefined;

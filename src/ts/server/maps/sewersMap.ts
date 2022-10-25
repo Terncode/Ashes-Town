@@ -1654,7 +1654,7 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	const behaviourLow: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn, 
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsLow!,
@@ -1710,25 +1710,33 @@ export function createSewersMap(world: World): ServerMap {
 	chaserHigh.start();
 	chaserGrip.start();
 
-	const s1: Spawnable = {
+	const s: Spawnable = {
 		speed: 'walker',
 		spawnables: groupNpcType1,
-		predefinedTriggers: [
-			// trigers go here
-			createTriggerPoint(61.5, 16, entities.trigger3x2)
-		],
-		automaticArea: rect(59, 29, 4, 3) // with automatic area
-	};
+		predefinedTriggersWithSpawns: [
 
-	const s2: Spawnable = {
-		speed: 'walker',
-		spawnables: groupNpcType1,
-		predefinedTriggers: [
-			// trigers go here
-			createTriggerPoint(61.5, 34, entities.trigger3x2),
-			createTriggerPoint(61.5, 37, entities.trigger3x2)
+			// First trigger linked to spawns
+			{
+				triggers: [
+					createTriggerPoint(61.5, 16, entities.trigger3x2)
+				],
+				spawns: [
+					point(61, 30)
+				]
+			},
 
-			/*
+			// second trigger linked to spawns
+			{
+				triggers: [
+					createTriggerPoint(61.5, 34, entities.trigger3x2),
+					createTriggerPoint(61.5, 37, entities.trigger3x2)
+				],
+				spawns: [
+					point(62, 43)
+				]
+			},
+		]
+		/*
 			61.5, 16, entities.trigger3x2 => 59, 29 //first encounter tier1
 			61.5, 34, entities.trigger3x2 => 62, 43 //encounter2 right tier1
 			32.875, 38, entities.trigger4x1 => 39, 42 //encounter2 left tier1
@@ -1742,15 +1750,10 @@ export function createSewersMap(world: World): ServerMap {
 			71.5, 84 , entities.trigger3x3 + 65, 91, entities.trigger3x3 => 70, 92.5 //double corner guard tier3
 			60.5, 94, entities.trigger3x3 + 36.5, 95, entities.trigger3x3 => 48, 101 //grip with guard tier3
 			36.5, 87, entities.trigger3x1 => 36.5, 99.5 //guard tier3*/
-		],
-		predefinedSpawns: [point(62, 43)], // with predefined spawn
 	};
 
-
-	[
-		new DeadlyChaseNPC(s1, map, world, behaviourLow),
-		new DeadlyChaseNPC(s2, map, world, behaviourLow)
-	].forEach(e => e.start());
+	const area1 = new DeadlyChaseNPC(s, map, world, behaviourLow);
+	area1.start();
 
 
 	return map;
