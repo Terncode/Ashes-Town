@@ -20,7 +20,7 @@ import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { inv_wpn_melee_unique_krivbekhavi } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
-import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/deadlyChaseNPC';
+import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable } from '../npc/deadlyChaseNPC';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -1593,7 +1593,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
 	const weaponLow = ((holdWeapons.get(entities.board1.type)) || (holdWeapons.get(entities.poolcue.type)));
-	//low tier: wrench, board1-2, poolcue, kitchen knife 
+	//low tier: wrench, board1-2, poolcue, kitchen knife
 	//med tier: combat knife, combat knife2, sickle, bat with nails
 	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
 	//if (!weapon) throw new Error('Missing weapon');
@@ -1701,5 +1701,25 @@ export function createSewersMap(world: World): ServerMap {
 	chaserMed.start();
 	chaserHigh.start();
 	chaserGrip.start();
+
+	const s1: Spawnable = {
+		...lowtier, // copying lowtier object here
+		predefinedTriggers: [createTriggerPoint(61.5, 16, entities.trigger3x2)],
+		predefinedSpawns: [point(62, 29)],
+	};
+
+	const s2: Spawnable = {
+		...lowtier,
+		predefinedTriggers: [createTriggerPoint(61.5, 34, entities.trigger3x2), createTriggerPoint(61.5, 37, entities.trigger3x2)],
+		predefinedSpawns: [point(62, 43)],
+	};
+
+
+	[
+		new DeadlyChaseNPC(s1, map, world, behaviourLow),
+		new DeadlyChaseNPC(s2, map, world, behaviourLow)
+	].forEach(e => e.start());
+
+
 	return map;
 }
