@@ -26,8 +26,8 @@ export interface SpawnableEntity {
 export interface Spawnable {
 	spawnables: SpawnableEntity[];
 	automaticArea?: Rect;
-	spawnSafe: Point;
-	triggerSafe: Point;
+	spawnSafe?: Point;
+	triggerSafe?: Point;
 	speed: 'sprinter' | 'walker';
 	predefinedTriggers?: (PointWithTrigger)[];
 	predefinedSpawns?: (Point)[];
@@ -109,6 +109,12 @@ export class DeadlyChaseNPC {
 
 		if (!this.spawnable.automaticArea && (!this.spawnable.predefinedTriggers?.length || !this.spawnable.predefinedSpawns?.length)) {
 			throw new Error('Missing entity area or predefined spawns');
+		}
+		if (!this.spawnable.predefinedTriggers?.length && !spawnable.triggerSafe) {
+			throw new Error('Missing triggerSafe or predefined triggers');
+		}
+		if (!this.spawnable.predefinedSpawns?.length && !spawnable.spawnSafe && !spawnable.automaticArea) {
+			throw new Error('Missing spawn safe, predefinedSpawns or automaticArea');
 		}
 
 		if (DEVELOPMENT) {
@@ -238,7 +244,6 @@ export class DeadlyChaseNPC {
 					this.target = client;
 				}
 			}
-
 		}
 	}
 
@@ -276,7 +281,7 @@ export class DeadlyChaseNPC {
 				}
 			}
 			if (this.triggers.length === 0) {
-				const trigger = this.add(this.defaultTrigger(this.spawnable.triggerSafe.x, this.spawnable.triggerSafe.y));
+				const trigger = this.add(this.defaultTrigger(this.spawnable.triggerSafe!.x, this.spawnable.triggerSafe!.y));
 				trigger.trigger = this.spawn;
 				this.triggers.push(trigger);
 			}
@@ -297,7 +302,8 @@ export class DeadlyChaseNPC {
 	private spawn = (_target: ServerEntity, client: IClient) => {
 		this.removeTriggers();
 		this.selectedWeapon = sample(this.behavior.weapons)!;
-		let { x, y } = this.spawnable.spawnSafe;
+		let x: number;
+		let y: number;
 
 		if (this.spawnable.predefinedSpawns && this.spawnable.predefinedSpawns.length) {
 			this.spawnable.predefinedSpawns.sort((a, b) => distance(a, client.pony) > distance(b, client.pony) ? 1 : -1);
@@ -312,8 +318,11 @@ export class DeadlyChaseNPC {
 				y = first.y;
 			}
 		} else {
+			const s = this.spawnable.spawnSafe!;
+			x = s?.x || client.pony.x;
+			y = s?.y || client.pony.y;
 			const a = 5;
-			const area = rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2);
+			const area = this.area || rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2);
 			for (let i = 0; i < this.ATTEMPTS ; i++) {
 				const s = randomPoint(area);
 				if(!isEntityColliding(s.x, s.y, this.serverMap, false)) {
