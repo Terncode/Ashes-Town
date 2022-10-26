@@ -1601,13 +1601,13 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	const groupNpcType1: SpawnableEntity[] = [
-		{ name: 'Flies', info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
-		{ name: 'Bottom Gear', info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
-		{ name: 'Zavarukha', info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
+		{ name: 'Flies',         info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
+		{ name: 'Bottom Gear',   info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
+		{ name: 'Zavarukha',     info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
 		{ name: 'Minute Method', info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
-		{ name: 'Cricket', info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
-		{ name: 'Snatcher', info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
-		{ name: 'Nuktorne', info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
+		{ name: 'Cricket',       info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
+		{ name: 'Snatcher',      info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
+		{ name: 'Nuktorne',      info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
 	];
 	/*
 	const lowtier: Spawnable = {
@@ -1619,16 +1619,16 @@ export function createSewersMap(world: World): ServerMap {
 
 	};*/
 	const groupNpcType2: SpawnableEntity[] = [
-		{ name: 'Granite', info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
-		{ name: 'Noise', info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
-		{ name: 'Keipina', info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
+		{ name: 'Granite',  info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
+		{ name: 'Noise',    info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
+		{ name: 'Keipina',  info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
 		{ name: 'Zaschita', info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
-		{ name: 'Scourge', info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
-		{ name: 'Glimmy', info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
+		{ name: 'Scourge',  info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
+		{ name: 'Glimmy',   info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
 	];
 	const groupNpcType3: SpawnableEntity[] = [
-		{ name: 'Cobra', info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
-		{ name: 'Echo', info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
+		{ name: 'Cobra',   info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
+		{ name: 'Echo',    info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
 		{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
 	];
 	const deathgripNpcType: SpawnableEntity[] = [
@@ -1716,155 +1716,179 @@ export function createSewersMap(world: World): ServerMap {
 	chaserHigh.start();
 	chaserGrip.start();*/
 
-	const tier1: Spawnable = {
+	const tier1Common = {
 		speed: 'walker',
 		spawnables: groupNpcType1,
-		predefinedTriggersWithSpawns: [
-			{//first encounter tier1
-				triggers: [
-					createTriggerPoint(61.5, 16, entities.trigger3x2)
-				],
-				spawns: [
-					point(59, 29)
-				]
-			},
-			{//encounter2 right tier1
-				triggers: [
-					createTriggerPoint(61.5, 34, entities.trigger3x2),
-					createTriggerPoint(61.5, 37, entities.trigger3x2)
-				],
-				spawns: [
-					point(62, 43)
-				]
-			},
-			{//encounter2 left tier1
-				triggers: [
-					createTriggerPoint(32.875, 38, entities.trigger4x1)
-				],
-				spawns: [
-					point(39, 42)
-				]
-			}
+	} as Spawnable;
+
+	const tier1Encounter: Spawnable = { // first encounter tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(61.5, 16, entities.trigger3x2)
+		],
+		predefinedSpawns: [
+			point(59, 29)
 		]
 	};
-	const tier2: Spawnable = {
+
+	const tier1Right: Spawnable = { //  encounter2 right tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(61.5, 34, entities.trigger3x2),
+			createTriggerPoint(61.5, 37, entities.trigger3x2)
+		],
+		predefinedSpawns: [
+			point(62, 43)
+		]
+	};
+	const tier1Left: Spawnable = {//encounter2 left tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(32.875, 38, entities.trigger4x1)
+		],
+		predefinedSpawns: [
+			point(39, 42)
+		]
+	};
+
+	const tier2Common = {
 		speed: 'walker',
 		spawnables: groupNpcType2,
-		predefinedTriggersWithSpawns: [
-			{//lochness 2 tier1
-				triggers: [
-					createTriggerPoint(90.03125, 47, entities.trigger2x1)
-				],
-				spawns: [
-					point(81, 54)
-				]
-			},
-			{//triplecage tier2
-				triggers: [
-					createTriggerPoint(51.5, 59, entities.trigger2x1),
-					createTriggerPoint(71.5, 57, entities.trigger3x3),
-					createTriggerPoint(69.5, 64, entities.trigger4x4)
-				],
-				spawns: [
-					point(61, 62)
-				]
-			},
-			{//double horizontal tier2
-				triggers: [
-					createTriggerPoint(37.5, 73, entities.trigger4x4),
-					createTriggerPoint(65, 73, entities.trigger4x4)
-				],
-				spawns: [
-					point(55, 75)
-				]
-			},
-			{//preguard tier2
-				triggers: [
-					createTriggerPoint(34.5, 69, entities.trigger4x4),
-					createTriggerPoint(38, 73, entities.trigger1x4),
-					createTriggerPoint(36.5, 87, entities.trigger3x1)
-				],
-				spawns: [
-					point(36.5, 79)
-				]
-			},
-			{//double corner tier2
-				triggers: [
-					createTriggerPoint(86, 81, entities.trigger3x3),
-					createTriggerPoint(96.5, 66, entities.trigger3x3)
-				],
-				spawns: [
-					point(96, 83)
-				]
-			}
+	} as Spawnable;
+
+	const tier2lochness: Spawnable = { //lochness 2 tier1
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(90.03125, 47, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(81, 54)
 		]
 	};
-	const tier3: Spawnable = {
+
+	const tier2triplecage: Spawnable = { //triplecage tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(51.5, 59, entities.trigger2x1),
+			createTriggerPoint(71.5, 57, entities.trigger3x3),
+			createTriggerPoint(69.5, 64, entities.trigger4x4)
+		],
+		predefinedSpawns: [
+			point(61, 62)
+		]
+	};
+
+	const tier2doubleHorizontal: Spawnable = { //double horizontal tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(37.5, 73, entities.trigger4x4),
+			createTriggerPoint(65, 73, entities.trigger4x4)
+		],
+		predefinedSpawns: [
+			point(55, 75)
+		]
+	};
+
+	const tier2preguard: Spawnable = { //preguard tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(34.5, 69, entities.trigger4x4),
+			createTriggerPoint(38, 73, entities.trigger1x4),
+			createTriggerPoint(36.5, 87, entities.trigger3x1)
+		],
+		predefinedSpawns: [
+			point(36.5, 79)
+		]
+	};
+
+	const tier2doubleCorner: Spawnable = { //double corner tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(86, 81, entities.trigger3x3),
+			createTriggerPoint(96.5, 66, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(96, 83)
+		]
+	};
+
+	const tier3Common = {
 		speed: 'sprinter',
 		spawnables: groupNpcType3,
-		predefinedTriggersWithSpawns: [
-			{//double corner guard tier3
-				triggers: [
-					createTriggerPoint(71.5, 84 , entities.trigger3x3),
-					createTriggerPoint(65, 91, entities.trigger3x3)
-				],
-				spawns: [
-					point(70, 92.5)
-				]
-			},
-			{//grip with guard tier3
-				triggers: [
-					createTriggerPoint(60.5, 94, entities.trigger3x3),
-					createTriggerPoint(36.5, 95, entities.trigger3x3)
-				],
-				spawns: [
-					point(48, 101)
-				]
-			},
-			{//guard tier3
-				triggers: [
-					createTriggerPoint(36.5, 82, entities.trigger3x1)
-				],
-				spawns: [
-					point(36.5, 99.5)
-				]
-			},
+	} as Spawnable;
+
+
+	const tier3doubleCornerGuard: Spawnable = { //double corner guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(71.5, 84 , entities.trigger3x3),
+			createTriggerPoint(65, 91, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(70, 92.5)
 		]
 	};
-	const tierLochness: Spawnable = {
+
+	const tier3gripWithGuard: Spawnable = { //grip with guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(60.5, 94, entities.trigger3x3),
+			createTriggerPoint(36.5, 95, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(48, 101)
+		]
+	};
+
+	const tier3guard: Spawnable = { //guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(36.5, 82, entities.trigger3x1)
+		],
+		predefinedSpawns: [
+			point(36.5, 99.5)
+		]
+	};
+
+	const LochnessCommon = {
 		speed: 'sprinter',
 		spawnables: groupNpcType2,
-		predefinedTriggersWithSpawns: [
-			{//lochness 1 tier1
-				triggers: [
-					createTriggerPoint(45.5625, 46, entities.trigger2x1)
-				],
-				spawns: [
-					point(43, 55)
-				]
-			},
-			{//lochness 2 tier1
-				triggers: [
-					createTriggerPoint(90.03125, 47, entities.trigger2x1)
-				],
-				spawns: [
-					point(81, 54)
-				]
-			},
-			{//lochness3 tier1
-				triggers: [
-					createTriggerPoint(50, 79.5, entities.trigger2x1),
+	} as Spawnable;
 
-					createTriggerPoint(42.5, 79, entities.trigger4x1),
-					createTriggerPoint(46.5, 79, entities.trigger4x1),
-					createTriggerPoint(51.5, 79, entities.trigger2x1)
-				],
-				spawns: [
-					point(47, 86.75)
-				]
-			}
+	const lochness1: Spawnable = { //lochness 1 tier1
+		...LochnessCommon,
+		predefinedTriggers: [
+			createTriggerPoint(45.5625, 46, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(43, 55)
 		]
 	};
+
+	const lochness2: Spawnable = { //lochness 2 tier1
+		...LochnessCommon,
+		predefinedTriggers: [
+			createTriggerPoint(90.03125, 47, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(81, 54)
+		]
+	};
+
+	const lochness3: Spawnable = { //lochness3 tier1
+		...LochnessCommon,
+		predefinedTriggers: [
+			createTriggerPoint(50, 79.5, entities.trigger2x1),
+
+			createTriggerPoint(42.5, 79, entities.trigger4x1),
+			createTriggerPoint(46.5, 79, entities.trigger4x1),
+			createTriggerPoint(51.5, 79, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(47, 86.75)
+		]
+	};
+
 	const tierGrip: Spawnable = {
 		speed: 'sprinter',
 		spawnables: deathgripNpcType,
@@ -1895,17 +1919,31 @@ export function createSewersMap(world: World): ServerMap {
 			36.5, 87, entities.trigger3x1 => 36.5, 99.5 //guard tier3*/
 	};
 
-	const tier1spawns = new DeadlyChaseNPC(tier1, map, world, behaviourLow);
-	const tier2spawns = new DeadlyChaseNPC(tier2, map, world, behaviourMed);
-	const tier3spawns = new DeadlyChaseNPC(tier3, map, world, behaviourHigh);
-	const tierLochnessspawns = new DeadlyChaseNPC(tierLochness, map, world, behaviourMed);
-	const tierGripspawns = new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip);
-	tier1spawns.start();
-	tier2spawns.start();
-	tier3spawns.start();
-	tierLochnessspawns.start();
-	tierGripspawns.start();
+	[
+		// Tier 1
+		new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
+		new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
+		new DeadlyChaseNPC(tier1Left, map, world, behaviourLow),
 
+		// Tier 2
+		new DeadlyChaseNPC(tier2lochness, map, world, behaviourMed),
+		new DeadlyChaseNPC(tier2triplecage, map, world, behaviourMed),
+		new DeadlyChaseNPC(tier2doubleHorizontal, map, world, behaviourMed),
+		new DeadlyChaseNPC(tier2preguard, map, world, behaviourMed),
+		new DeadlyChaseNPC(tier2doubleCorner, map, world, behaviourMed),
+
+		// Tier 3
+		new DeadlyChaseNPC(tier3doubleCornerGuard, map, world, behaviourHigh),
+		new DeadlyChaseNPC(tier3gripWithGuard, map, world, behaviourHigh),
+		new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
+
+		// Lochness1
+		new DeadlyChaseNPC(lochness1, map, world, behaviourHigh),
+		new DeadlyChaseNPC(lochness2, map, world, behaviourHigh),
+		new DeadlyChaseNPC(lochness3, map, world, behaviourHigh),
+
+		new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
+	].forEach(e => e.start());
 
 	return map;
 }
