@@ -534,7 +534,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock8(10.719, 21.083));
 
 
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(19.97, 38.17),
 		point(21.31, 32.33),
 		point(28.63, 31.38),

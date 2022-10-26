@@ -105,18 +105,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
 		}
-		if (!entity.npc) {
-			pushUniq(game[symGameMap].entitiesWithHealth, entity);
-		}
-		if (options.health) {
-			entity.health = options.health;
-			entity.healthBar = {
-				diff: 0,
-				health: options.health,
-				numbers: [],
-				time: 100,
-			};
-		}
 		entity.maxHealth = options.maxHealth;
 	}
 	if (options.npc) {
@@ -124,6 +112,17 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (options.npcInteractBounds) {
 			entity.interactBounds = options.npcInteractBounds;
 		}
+	}
+	if (options.health) {
+		entity.health = options.health;
+		entity.healthBar = {
+			diff: 0,
+			health: options.health,
+			numbers: [],
+			time: 100,
+		};
+		entity.name = entity.name || ' ';
+		pushUniq(game[symGameMap].entitiesWithHealth, entity);
 	}
 
 	if (action !== undefined) {
@@ -1012,9 +1011,9 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 		if ('hold' in options) {
 			updatePonyHold(entity, game);
 		}
-		if ('health' in options) {
-			updateHealthBar(entity, game);
-		}
+	}
+	if ('health' in options) {
+		updateHealthBar(entity, game);
 	}
 }
 

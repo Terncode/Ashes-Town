@@ -8,12 +8,12 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, checkNotCollecting,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, createLandmine } from '../mapUtils';
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, KillableServerEntity } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, TraderAnimation, ravenAnimation } from '../../common/entities';
@@ -1527,7 +1527,7 @@ export function createMainMap(world: World): ServerMap {
 		return world.addEntity(entity, map);
 	}
 
-	function addEntities(entities: ServerEntity[]) {
+	function addEntities(entities: (ServerEntity | KillableServerEntity)[]) {
 		return entities.map(add);
 	}
 
@@ -4227,7 +4227,7 @@ export function createMainMap(world: World): ServerMap {
 	addTree(102.3125, 102, 3);
 
 	//above middle map lake
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(70.453125, 49.9375),
 		point(69, 49.3125),
 		point(75, 48),
@@ -4242,10 +4242,10 @@ export function createMainMap(world: World): ServerMap {
 		point(72.5, 56.75),
 		point(69, 55.25),
 		point(75.25, 54),
-	]));
+	]), map, world, 40));
 
 	//goes around huge lake on the right
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(111.84, 63.92),
 		point(114.81, 64.79),
 		point(115.94, 69.58),
@@ -4306,10 +4306,10 @@ export function createMainMap(world: World): ServerMap {
 		point(106.97, 62.38),
 		point(111.09, 60.42),
 		point(112.84, 62.63),
-	]));
+	]), map, world, 40));
 
 	//goes near the park and around the tents
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		//point(85, 88.54),
 		point(85.25, 90),
 		point(85.81, 95.04),
@@ -4394,10 +4394,10 @@ export function createMainMap(world: World): ServerMap {
 		point(86.19, 83.83),
 		point(89.47, 84.04),
 		point(86.28, 86.33),
-	]));
+	]), map, world, 40));
 
 	//goes around island above raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(44.47, 115.46),
 		point(50.94, 116.83),
 		point(61.63, 116.79),
@@ -4444,10 +4444,10 @@ export function createMainMap(world: World): ServerMap {
 		point(60.5, 116.71),
 		point(53, 116.83),
 		point(48.72, 120.54),
-	]));
+	]), map, world, 40));
 
 	//goes around raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(65.28, 127.13),
 		point(62.63, 129.54),
 		point(67.25, 130.13),
@@ -4483,11 +4483,11 @@ export function createMainMap(world: World): ServerMap {
 		point(56.31, 129),
 		point(56.22, 130.42),
 		point(59.56, 130.38),
-	]));
+	]), map, world, 40));
 
 
 	//goes to the right of the raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(62.75, 128.29),
 		point(66.16, 128.46),
 		point(67.94, 129.42),
@@ -4504,10 +4504,10 @@ export function createMainMap(world: World): ServerMap {
 		point(93, 145.5),
 		point(80.5, 147),
 		point(67.41, 134.38),
-	]));
+	]), map, world, 40));
 
 	//goes to the right around raidcamp too
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(66.56, 130.17),
 		point(67.41, 128.33),
 		point(66.25, 127.21),
@@ -4539,10 +4539,10 @@ export function createMainMap(world: World): ServerMap {
 		point(66.75, 138.88),
 		point(67.09, 135.96),
 		point(63.63, 133.46),
-	]));
+	]), map, world, 40));
 
 	//goes on the left side of the map, above the rad wastes
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(9.09, 102.54),
 		point(6.84, 104),
 		point(8.75, 105),
@@ -4584,10 +4584,10 @@ export function createMainMap(world: World): ServerMap {
 		point(11.47, 104.83),
 		point(11.63, 102.63),
 		point(10.34, 103.17),
-	]));
+	]), map, world, 40));
 
 	//goes around saloon
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(21.72, 63.5),
 		point(23.09, 65.46),
 		point(24.53, 63.54),
@@ -4613,10 +4613,10 @@ export function createMainMap(world: World): ServerMap {
 		point(22.88, 61.5),
 		point(23, 63.38),
 		point(25.78, 62.88),
-	]));
+	]), map, world, 40));
 
 	//goes all around top hills
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(19.13, 45.71),
 		point(12.31, 44.83),
 		point(15.47, 41.88),
@@ -4652,10 +4652,10 @@ export function createMainMap(world: World): ServerMap {
 		point(31.91, 58.75),
 		point(28.03, 54.71),
 		point(20.75, 54.83),
-	]));
+	]), map, world, 40));
 
 	//goes around village
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(133.75, 6.38),
 		point(131.81, 5.29),
 		point(128.88, 5.42),
@@ -4692,7 +4692,7 @@ export function createMainMap(world: World): ServerMap {
 		point(139.94, 19.17),
 		point(136.41, 17),
 		point(136.78, 14.25),
-	]));
+	]), map, world, 40));
 
 	//bottom right
 	woodenbridge(126.25, 126.375, add);
@@ -5315,9 +5315,9 @@ export function createMainMap(world: World): ServerMap {
 	};
 	[
 		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+	new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+	new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+	new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
 	].forEach(e => world.aiController?.add(e));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];

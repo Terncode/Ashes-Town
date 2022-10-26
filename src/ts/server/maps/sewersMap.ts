@@ -1178,13 +1178,13 @@ export function createSewersMap(world: World): ServerMap {
 		add(entities.noflyarea4x1(94, 6));
 	}
 
-	const addEntities = (entities: ServerEntity[]) => entities.map(add);
+	//const addEntities = (entities: ServerEntity[]) => entities.map(add);
 
 	add(entities.sewersLadder4(64.46875, 27));
 	add(entities.ladderInteractible(63.15625, 27)).trigger = (_, client) => teleportTo(client, 65.296875, 30.5625);
 	add(entities.ladderInteractible(64.21875, 29.25)).trigger = (_, client) => teleportTo(client, 62.828125, 28.1875);
 
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(36.4, 40.39),
 		point(34.55, 41.01),
 		point(34.47, 29.5),
@@ -1203,7 +1203,7 @@ export function createSewersMap(world: World): ServerMap {
 		point(34.47, 31.52),
 		point(34.47, 38.71),
 	]));
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(35.58, 46.77),
 		point(24, 46.54),
 		point(24.23, 53.65),
@@ -1529,7 +1529,7 @@ export function createSewersMap(world: World): ServerMap {
 	bubble(82.125, 12.417);
 	bubble(82.438, 17.833);
 
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(94.74, 11.89),
 		point(96.9, 10.38),
 		point(97.15, 13.33),
@@ -1540,7 +1540,7 @@ export function createSewersMap(world: World): ServerMap {
 		point(88.69, 13.64),
 		point(90.76, 12.04),
 	]));
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(96.43, 6.94),
 		point(97.44, 8.4),
 		point(96.92, 15.01),

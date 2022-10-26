@@ -8,12 +8,12 @@ import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './ser
 import * as entities from '../common/entities';
 import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
-import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH } from '../common/constants';
+import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
-import { includes, hasFlag, distanceXY } from '../common/utils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem } from '../common/utils';
 import { holdItem, killPlayer } from './playerUtils';
-import { random, sample, clamp } from 'lodash';
+import { random, sample, clamp, noop } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
@@ -26,7 +26,7 @@ import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
-
+import { createNpcHealthHandler, stopMoving } from './npc/aIUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -370,8 +370,8 @@ export function createBloatSprite(waypoints: Point[]) {
 
 export function createRadroach(waypoints: Point[]) {
 	if (!waypoints.length) {
-		console.error('bunny empty waypoints');
-		return [entities.bunny(0, 0) as ServerEntity];
+		console.error('radroach empty waypoints');
+		return entities.radroach(0, 0) as ServerEntity;
 	}
 
 	const createRadroachAt = function(waypoint: number) {
@@ -381,6 +381,13 @@ export function createRadroach(waypoints: Point[]) {
 		const roachSpeed = 2;
 
 		let sleepUntil = 0;
+
+		entity.reset = () => {
+			waypoint = waypoints.indexOf(sample(waypoints)!);
+			entity.x = waypoints[waypoint].x;
+			entity.y = waypoints[waypoint].y;
+			setEntityAnimation(entity, RadroachAnimation.HeadIdle);
+		};
 
 		entity.serverUpdate = (_delta, now) => {
 			if (sleepUntil > now)
@@ -422,9 +429,46 @@ export function createRadroach(waypoints: Point[]) {
 		return entity;
 	};
 
-	return [createRadroachAt(0)];
+	return createRadroachAt(0);
 }
 
+
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, respawTime = MINUTE * 10) {
+	const ref = entity.serverUpdate;
+
+	let timeout: NodeJS.Timeout | undefined;
+
+	const c = () => {
+		if (timeout) {
+			clearTimeout(timeout);
+			timeout = undefined;
+		}
+	};
+
+	const killable = createNpcHealthHandler(entity, () => {
+		c();
+		stopMoving(entity, Date.now());
+		timeout = setTimeout(() => {
+			entity.serverUpdate = ref;
+		}, SECOND * 5);
+	}, () => {
+		world.removeEntity(entity, serverMap);
+		entity.serverUpdate = noop;
+		stopMoving(entity, Date.now());
+		removeItem(serverMap.killable, entity);
+		timeout = setTimeout(() => {
+			if (entity.reset) {
+				entity.reset();
+			}
+			entity.options!.health = maxHealth,
+			entity.serverUpdate = ref;
+			world.addEntity(entity, serverMap);
+			pushUniq(serverMap.killable, entity);
+		}, respawTime);
+	}, maxHealth);
+	serverMap.killable.push(killable);
+	return killable;
+}
 
 //stableKitty
 export function createstableKitty(waypoints: Point[]) {

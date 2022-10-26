@@ -31,21 +31,20 @@ export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) 
 }
 
 export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (source?: IClient) => void,  onKill?: (source?: IClient) => void, fixedHealth?: number): KillableServerEntity {
-	const maxHealth = fixedHealth ? fixedHealth : 100;
+	const maxHealth = fixedHealth ? fixedHealth : MAX_HEALTH;
 	const killabled = entity as KillableServerEntity;
-	let health = 100;
-	if (fixedHealth) {
-		health = fixedHealth;
-		if (entity.options) {
-			entity.options.maxHealth = maxHealth;
-			entity.options.health = health;
-		} else {
-			entity.options = {
-				maxHealth,
-				health
-			};
-		}
+	let health = maxHealth;
+
+	if (entity.options) {
+		entity.options.maxHealth = maxHealth;
+		entity.options.health = health;
+	} else {
+		entity.options = {
+			maxHealth,
+			health
+		};
 	}
+
 
 	//let healthDamageTaken: number | undefined = 0;
 	const getHealth = () => health || MAX_HEALTH;

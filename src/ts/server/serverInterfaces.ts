@@ -370,6 +370,7 @@ export interface ServerEntity extends Entity {
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
+	reset?: () => void;
 }
 
 export type NPC = Omit<(ServerEntity & Pony), 'client'>;
