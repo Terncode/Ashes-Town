@@ -134,7 +134,7 @@ export function createPony(
 		health: MAX_HEALTH,
 		healthBar: {
 			numbers: [],
-			time: 0,
+			time: 100,
 			diff: 0,
 			health: MAX_HEALTH
 		}
