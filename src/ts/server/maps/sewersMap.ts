@@ -1782,7 +1782,7 @@ export function createSewersMap(world: World): ServerMap {
 				triggers: [
 					createTriggerPoint(34.5, 69, entities.trigger4x4),
 					createTriggerPoint(38, 73, entities.trigger1x4),
-					createTriggerPoint(36.5, 82, entities.trigger3x1)
+					createTriggerPoint(36.5, 87, entities.trigger3x1)
 				],
 				spawns: [
 					point(36.5, 79)
@@ -1823,7 +1823,7 @@ export function createSewersMap(world: World): ServerMap {
 			},
 			{//guard tier3
 				triggers: [
-					createTriggerPoint(36.5, 87, entities.trigger3x1)
+					createTriggerPoint(36.5, 82, entities.trigger3x1)
 				],
 				spawns: [
 					point(36.5, 99.5)
@@ -1875,7 +1875,7 @@ export function createSewersMap(world: World): ServerMap {
 					createTriggerPoint(36.5, 95, entities.trigger3x3)
 				],
 				spawns: [
-					point(48, 101)
+					point(48.25, 101)
 				]
 			}
 		]
