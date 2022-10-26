@@ -496,6 +496,7 @@ export class DeadlyChaseNPC {
 		this.target = undefined;
 		this.nextClientAttempt = 0;
 		this.stuckCounter = 0;
+		this.pathFindFailed = 0;
 		this.clearTimeout();
 		this.setTimeout(() => {
 			this.spawnTriggers();
