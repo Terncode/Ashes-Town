@@ -1943,7 +1943,7 @@ export function createSewersMap(world: World): ServerMap {
 		new DeadlyChaseNPC(lochness3, map, world, behaviourHigh),
 
 		new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
-	].forEach(e => e.start());
+	].forEach(e => world.aiController!.add(e));
 
 	return map;
 }

@@ -2435,8 +2435,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		respawnTime: 1000,
 	};
 
-	const chaser = new DeadlyChaseNPC(spawnable, map, world, behaviour);
-	chaser.start();
+	world.aiController!.add(new DeadlyChaseNPC(spawnable, map, world, behaviour));
 
 
 	const spawnable2: Spawnable = {
@@ -2459,8 +2458,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		overrideHealth: 1,
 	};
 
-	const chaser2 = new DeadlyChaseNPC(spawnable2, map, world, beahaviour2);
-	chaser2.start();
+	world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
 
 	return map;
 }

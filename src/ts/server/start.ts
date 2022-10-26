@@ -109,6 +109,7 @@ export function start(world: World, server: ServerConfig) {
 	}
 
 	world.controllers.push(new ctrl.WeatherController(world, world.getMainMap()));
+	world.controllers.push(world.aiController);
 	let last = Date.now();
 	let frames = 0;
 

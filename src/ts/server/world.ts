@@ -65,6 +65,7 @@ import { lDeathDrowned, lShrunkInventory } from './localization/langMisc';
 import { hasHeadTurned, isFacingRight, isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
 import { isWalkable } from '../common/walkable';
+import { AIcontroller } from './controllers/aiController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -106,6 +107,7 @@ export class World {
 	private maxId = 0 >>> 0;
 	offlineClients: IClient[] = []; // TODO: Optimize....
 	private baseTime = 0;
+	aiController = new AIcontroller();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
 	private reservedIdsByKey = new Map<string, ReservedID>();

@@ -5313,14 +5313,12 @@ export function createMainMap(world: World): ServerMap {
 		respawnTime: MINUTE / 59,
 		despawnRespawnTime: SECOND * 10,
 	};
-	const chaserGhoul = new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul);
-	const chaserGhoul2 = new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul);
-	const chaserGhoul3 = new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul);
-	const chaserFeralGhoul = new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul);
-	chaserGhoul.start();
-	chaserGhoul2.start();
-	chaserGhoul3.start();
-	chaserFeralGhoul.start();
+	[
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+	].forEach(e => world.aiController?.add(e));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];

@@ -8,7 +8,7 @@ import { CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, Inven
 import { rect } from '../../common/rect';
 import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
-import { UpdateController } from '../controllers';
+import { AI } from '../controllers/aiController';
 import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
 import { dropInventoryItem } from '../inventoryServerUtils';
 import { holdItem } from '../playerUtils';
@@ -72,7 +72,7 @@ export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMe
 	return { x, y, trigger };
 }
 
-export class DeadlyChaseNPC {
+export class DeadlyChaseNPC implements AI {
 	private readonly ATTEMPTS = 250;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
 	private readonly MAX_DISTANCE = REGION_SIZE * 3;
@@ -91,7 +91,7 @@ export class DeadlyChaseNPC {
 	private readonly defaultTrigger = trigger1x1;
 	private pathFindFailed = 0;
 	private _active = false;
-	private _updateController?: UpdateController;
+	private _running = false;
 	private triggers: ServerEntity[] = [];
 	private despawnTriggers: ServerEntity[] = [];
 	private timeout?: NodeJS.Timeout;
@@ -195,22 +195,6 @@ export class DeadlyChaseNPC {
 		//attachDebugMethod('chaser', this);
 	}
 
-	private get updateController() {
-		if (this._updateController) {
-			return this._updateController;
-		}
-		let ctrl = this.serverMap.controllers.find(c => c instanceof UpdateController) as UpdateController;
-		if (!ctrl) {
-			ctrl = new UpdateController(this.serverMap);
-			ctrl.initialize();
-			if (DEVELOPMENT) {
-				console.warn('Automatically added update controller');
-			}
-		}
-		this._updateController = ctrl;
-		return ctrl;
-	}
-
 	private add(entity: ServerEntity) {
 		return this.world.addEntity(entity, this.serverMap);
 	}
@@ -220,9 +204,11 @@ export class DeadlyChaseNPC {
 	}
 
 	private addNPCtoMap(npc: ServerEntity) {
-		this.stuckCounter = 0;
 		this.removeNPCfromMap();
-		npc.serverUpdate = this.tick;
+		this._running = true;
+		this.nextClientAttempt = 0;
+		this.stuckCounter = 0;
+		this.pathFindFailed = 0;
 		const killable = createNpcHealthHandler(npc, this.onHurt, this.onDeath, this.behavior.overrideHealth || MAX_HEALTH);
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
@@ -236,16 +222,14 @@ export class DeadlyChaseNPC {
 			}
 		}
 		this.automaticallyDespawn = setTimeout(this.despawn, this.MAX_LIFE_TIME);
-		this.updateController.addEntity(killable);
 	}
 
 	private removeNPCfromMap() {
+		this._running = false;
 		this.clearAutomaticallyDespawnTimeout();
 		if (this.entity) {
-			this.entity.serverUpdate = () => {};
 			this.remove(this.entity);
 			removeItem(this.serverMap.killable, this.entity);
-			this.updateController.removeEntity(this.entity);
 			this.entity = undefined;
 		}
 		for (const trigger of this.despawnTriggers) {
@@ -262,7 +246,6 @@ export class DeadlyChaseNPC {
 			clearTimeout(this.automaticallyDespawn);
 			this.automaticallyDespawn = undefined;
 		}
-
 	}
 
 	private despawnTrigger = (_target: ServerEntity, client: IClient) => {
@@ -659,7 +642,7 @@ export class DeadlyChaseNPC {
 		this.followWayPoints(now);
 	}
 
-	private tick = (delta: number, now: number) => {
+	tick(delta: number, now: number) {
 		timingStart('DeadlyChaseNPC.tick()');
 		if (!this.entity || this.despawnIfNeeded())
 			return;
@@ -678,13 +661,13 @@ export class DeadlyChaseNPC {
 		timingEnd();
 	}
 
-	start() {
-		this.stop();
+	activate() {
+		this.deactivate();
 		this._active = true;
 		this.spawnTriggers();
 	}
 
-	stop() {
+	deactivate() {
 		this.removeTriggers();
 		for (const trigger of this.despawnTriggers) {
 			this.remove(trigger);
@@ -693,6 +676,9 @@ export class DeadlyChaseNPC {
 		this.removeNPCfromMap();
 		this.clearTimeout();
 		this._active = false;
+	}
+	get running() {
+		return this._running;
 	}
 
 	get active() {
