@@ -462,7 +462,6 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				const yy = i === 0 ? y : y - 2;
 				batch.drawSprite(color, shadowColor, inventoryItems[i].palette, x + dx, yy + 1);
 				batch.drawSprite(color, WHITE, inventoryItems[i].palette, x + dx, y - dy);
-				console.log('a', i, x + dx, y - dy);
 			}
 			batch.globalAlpha = 1;
 		};
