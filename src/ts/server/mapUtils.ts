@@ -12,7 +12,7 @@ import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECO
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
 import { includes, hasFlag, distanceXY, pushUniq, removeItem } from '../common/utils';
-import { holdItem, killPlayer } from './playerUtils';
+import { holdItem, killPlayer, teleportTo } from './playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
@@ -27,6 +27,8 @@ import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
 import { createNpcHealthHandler, stopMoving } from './npc/aIUtils';
+import { isInTheAir } from '../common/entityUtils';
+import { isEntityColliding } from '../common/collision';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -804,6 +806,17 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			lightGreen = world.addEntity(entities.stableDoorLightGreen(x - 1.1875, y - 1.1), map);
 		}
 	};
+	const hurtPlayer = (client: IClient): boolean => {
+		const damage = 20;
+		const h = client.health.get();
+		const newH = h - damage;
+		if (0 >= newH) {
+			killPlayer(client, world, lDeathDoor);
+			return true;
+		}
+		client.health.set(newH);
+		return false;
+	};
 
 	const toggleCollider = (on: boolean) => {
 		if (collider) {
@@ -813,17 +826,19 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		if (on) {
 			collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
 			collider.trigger = (_, client) => {
-				killPlayer(client, world, lDeathDoor);
-				// const offset = 0.03;
-				// if (client.pony.y < y + offset) {
-				// 	teleportTo(client, client.pony.x, y - 0.2);
-				// } else {
-				// 	teleportTo(client, client.pony.x, y + 0.2);
-				// }
-				// if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
-				// 	world.resetToSpawn(client);
-				// 	world.kick(client, 'Slammed by the stable door');
-				// }
+				const offset = 0.03;
+				if (client.pony.y < y + offset) {
+					if (!hurtPlayer(client)) {
+						teleportTo(client, client.pony.x, y - 0.2);
+					}
+				} else {
+					if(!hurtPlayer(client)) {
+						teleportTo(client, client.pony.x, y + 0.2);
+					}
+				}
+				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
+					killPlayer(client, world, lDeathDoor);
+				}
 			};
 		}
 	};
