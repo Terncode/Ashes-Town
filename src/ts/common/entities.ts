@@ -7141,20 +7141,27 @@ const enemyFramesSpawn = [ 0, 1, 2, 3, 4, 5, 6, 7 ];
 const enemyFramesDespawn = [ 7, 6, 5, 4, 3, 2, 1, 0 ];
 export const deathgripSpawn = registerMix(n('deathgripSpawn'),
 	mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesSpawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn }));
-export const deathgripDespawn = registerMix(n('deathgripDespawn'),
-	mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn }));
+export const deathgripDespawn = createMirror(
+	registerMix(n('deathgripDespawn'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn })),
+	registerMix(n('deathgripDespawn-m'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn, flipped: true })),
+);
 //export const gripa = doodad(n('gripa'), sprites.gripa, 22, 49, 0);
 export const enemySpawn = registerMix(n('enemySpawn'),
 	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
 export const enemySewersGhoulsSpawn = registerMix(n('enemySewersGhoulsSpawn'),
 	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
-export const enemyDeath = registerMix(n('enemyDeath'),
-	mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false }));
-
-export const enemyDespawn = registerMix(n('enemyDespawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff }));
-export const enemySewersGhoulsDespawn = registerMix(n('enemySewersGhoulsDespawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
+export const enemyDeath = createMirror(
+	registerMix(n('enemyDeath'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false })),
+	registerMix(n('enemyDeath-m'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false, flipped: true }))
+);
+export const enemyDespawn = createMirror(
+	registerMix(n('enemyDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff })),
+	registerMix(n('enemyDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff, flipped: true }))
+);
+export const enemySewersGhoulsDespawn = createMirror(
+	registerMix(n('enemySewersGhoulsDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn })),
+	registerMix(n('enemySewersGhoulsDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn, flipped: true }))
+);
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));

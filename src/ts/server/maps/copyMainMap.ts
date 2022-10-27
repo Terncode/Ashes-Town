@@ -2423,8 +2423,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	};
 
 	const behaviour: ChaserBehavior = {
-		onDespawnEntity: entities.poof, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.landmineExplosion,
+		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.landmineExplosion,
 		weapons,
 		dropItems: [
