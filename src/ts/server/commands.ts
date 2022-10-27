@@ -1080,6 +1080,34 @@ export function createCommands(world: World): Command[] {
 			inventoryStoreHoldableItem(client);
 		}),
 
+		command(['dangerus-remove'], '', 'admin', ({ world, notifications }, client, message) => {
+			const int = parseInt(message, 10);
+			const entity = world.getEntityById(int);
+			if (entity) {
+				const name = entity.name;
+				const type = entity.type;
+				const id = notifications.addNotification(client, {
+					id: 0,
+					sender: client,
+					name: `Entity removal`,
+					entityId: entity.id,
+					message: `Are you sure you want to remove entity from map ${name ? name + ' ': ''}type ${type}.\nThis action is irreversable!`,
+					flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
+						(client.pony.nameBad ? NotificationFlags.NameBad : 0),
+					accept: () => {
+						world.removeEntityFromSomeMap(entity);
+						notifications.removeNotification(client, id);
+					},
+					reject: () => {
+						notifications.removeNotification(client, id);
+					},
+				});
+			} else {
+				saySystem(client, 'Entity under this name does not exist');
+				return;
+			}
+		}),
+
 		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({world}, client) => {
 			killPlayer(client,world, 'Killed by command');
 		}),
