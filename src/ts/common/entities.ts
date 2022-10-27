@@ -1325,6 +1325,7 @@ export const scytheProp = doodad(n('scytheProp'), sprites.wepmel$decorations_scy
 export const scytheProp2 = doodad(n('scytheProp2'), sprites.wepmel$decorations_scytheProp2, 22, 30, 0, mixOrder(2));
 //stable workshop
 export const deadSpritebotHeadTall = doodad(n('deadSpritebotHeadTall'), sprites.halloween2_spritebothead, 11, 67, 0, mixOrder(1));
+export const deadSpritebotHeadTall2 = doodad(n('deadSpritebotHeadTall2'), sprites.halloween2_spritebothead, 11, 40, 0, mixOrder(1));
 export const blowtorchTall2 = doodad(n('blowtorchTall2'), sprites.misc3_blowtorch, 14, 21, 0, mixOrder(1));
 export const crowbarTall = doodad(n('crowbarTall'), sprites.wepmel$blunt_crowbar, 9, 16, 0, mixOrder(1));
 export const board1Tall = doodad(n('board1Tall'), sprites.wepmel$blunt_board1, 10, 28, 0, mixOrder(3));
@@ -1332,7 +1333,7 @@ export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel$blunt_board1,
 export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel$blunt_board1, 6, 34, 0, mixOrder(1));
 export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sprites.gunsmith_rifleFlipped, 20, 26, 0, mixOrder(1));
 export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel$blunt_wrench, 0, 8, 0, mixOrder(1));
-export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel$blunt_wrench, 8, 15, 0, mixOrder(1));
+export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel$blunt_screwdriverFlipped, 8, 15, 0, mixOrder(1));
 export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel$blunt_baseballbat1, 12, 55, 0, mixOrder(1));
 //stable kitchen
 export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
@@ -6894,6 +6895,7 @@ export const retrochairleftB = doodad(n('retrochairleftB'), sprites.retro_chairl
 export const retrochairrightB = doodad(n('retrochairrightB'), sprites.retro_chairright, 23, 32, 1, mixColliderRect(4, 5, 22, 25));
 export const retrotvsquare = doodad(n('retrotvsquare'), sprites.retro_tv, 18, 38, 0, mixColliderRect(-26, -8, 52, 10));
 export const retrotvsquarenoise = registerMix(n('tvtestnoise'), mixAnimation(sprites.microtvnoise, 7, 12, 15), mixLight(0x5d534620, 4, 9, 60, 44), mixOrder(1));
+export const retrotvsquarenoiseTransparent = registerMix(n('tvtestnoiseTransparent'), mixAnimation(sprites.microtvnoiseTransparent, 7, 12, 15), mixLight(0x597d5d20, 4, 9, 60, 44), mixOrder(2));
 
 const tvShowFrames = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 58, 58,  58, 58, 59, 59, 59, 59, 59, 59, 59, 59, 59, 60, 60, 60, 60, 60, 60, 60, 60, 60, 61, 61, 61, 61, 61, 61, 61, 61, 61];
 export const tvShow = registerMix(n('tvShow'), mixAnimation(sprites.tvShow, 9, 12, 15, { animations: [tvShowFrames] }), mixOrder(1));
@@ -7066,6 +7068,8 @@ export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 20
 export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.halloween2_spritebothead, 11, 21, 0, mixColliderRect(-18, -10, 40, 11));
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween2_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween2_spritebot2, 0, -6, 0);
+export const deathgripTv = doodad(n('deathgripTv'), sprites.halloween2_deathgripTv, 12, 15, 0, mixOrder(1));
+export const deathgripTv2 = doodad(n('deathgripTv2'), sprites.halloween2_deathgripTv2, -6, 29, 0, mixOrder(1));
 
 export const deadHanged1 = doodad(n('deadHanged1'), sprites.deadChar_hangedwinter, -2, 184, 0,
 //	mixDrawSeasonal({

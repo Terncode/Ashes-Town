@@ -2856,6 +2856,12 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.bloodfloorGrip3(79.531, 20.708));
 		add(entities.bloodfloorGrip2(91.875, 19.417));
 		add(entities.bloodfloorGrip1(94.3125, 38));
+
+		add(entities.retrotvsquare(96.71875, 139.792));
+		add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
+		add(entities.deathgripTv(96.71875, 139.792));
+		add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
+		add(entities.deathgripTv2(96.71875, 139.792));
 	} else {
 		add(entities.manhole(40.75, 32));
 		add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
