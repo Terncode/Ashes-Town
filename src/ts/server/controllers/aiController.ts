@@ -1,6 +1,7 @@
 import { Controller } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { pushUniq, removeItem } from '../../common/utils';
+import { SECOND } from '../../common/constants';
 
 export interface AI {
 	tick: (delta: number, now: number) => void,
@@ -11,11 +12,22 @@ export interface AI {
 
 
 export class AIcontroller implements Controller {
+	private initialized = false;
 	private AIs: AI[] = [];
 
 	initialize() {
+		if (this.initialized) {
+			return;
+		}
+		setTimeout(() => {
+			for (const ai of this.AIs) {
+				ai.activate();
+			}
+			this.initialized = true;
+		}, SECOND * 5); // We have to wait for map colliders to get initialized
+
 		if (DEVELOPMENT) {
-			console.log(`Active ${this.AIs.length} entities`);
+			console.log(`Active ${this.AIs.length} AI entities`);
 		}
 	}
 	update(delta: number, now: number) {
@@ -30,7 +42,9 @@ export class AIcontroller implements Controller {
 	}
 	add(ai: AI) {
 		pushUniq(this.AIs, ai);
-		ai.activate();
+		if (this.initialized) {
+			ai.activate();
+		}
 	}
 	remove(ai: AI) {
 		ai.deactivate();
