@@ -1640,7 +1640,46 @@ export function createSewersMap(world: World): ServerMap {
 		triggerSafe: point(42, 100),
 		speed: 'sprinter'
 	};*/
-
+	const spawnableRandomArea1: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(29, 61.5),
+		triggerSafe: point(29, 61.5),
+		speed: 'walker',
+		automaticArea: rect(23, 60, 14, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea2: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(83, 43),
+		triggerSafe: point(83, 43),
+		speed: 'walker',
+		automaticArea: rect(70.25, 41.5, 25, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea3: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(79, 83),
+		triggerSafe: point(79, 83),
+		speed: 'walker',
+		automaticArea: rect(69, 68, 29, 15),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea4: Spawnable = {
+		spawnables: groupNpcType2,
+		spawnSafe: point(53.5, 100.5),
+		triggerSafe: point(53.5, 100.5),
+		speed: 'walker',
+		automaticArea: rect(35, 90, 35, 11),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea5: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(55.5, 61.5),
+		triggerSafe: point(55.5, 61.5),
+		speed: 'walker',
+		automaticArea: rect(50.5, 55, 21, 7),
+		defaultTrigger: entities.trigger1x1,
+	};
 	const behaviourLow: ChaserBehavior = {
 		onDespawnEntity: entities.enemySewersGhoulsDespawn,
 		onKillEntity: 	entities.enemyDeath,
@@ -1657,7 +1696,8 @@ export function createSewersMap(world: World): ServerMap {
 			{ inv: invLemon, chance: 15 },
 			{ inv: invMRE, chance: 3 },
 		],
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 5,
+		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourMed: ChaserBehavior = {
 		onDespawnEntity: entities.enemySewersGhoulsDespawn,
@@ -1678,7 +1718,8 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		overrideHealth: 145,
 		additionalDamage: 5,
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 7,
+		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourHigh: ChaserBehavior = {
 		onDespawnEntity: entities.enemySewersGhoulsDespawn,
@@ -1691,7 +1732,8 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		overrideHealth: 170,
 		additionalDamage: 15,
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 10,
+		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourGrip: ChaserBehavior = {
 		onDespawnEntity: entities.deathgripDespawn,
@@ -1704,9 +1746,10 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		overrideHealth: 250,
 		overrideDamage: 80,
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 20,
+		despawnRespawnTime: SECOND * 20,
 	};
-/*
+	/*
 	const chaserLow = new DeadlyChaseNPC(lowtier, map, world, behaviourLow);
 	const chaserMed = new DeadlyChaseNPC(medtier, map, world, behaviourMed);
 	const chaserHigh = new DeadlyChaseNPC(hightier, map, world, behaviourHigh);
@@ -1943,6 +1986,13 @@ export function createSewersMap(world: World): ServerMap {
 		new DeadlyChaseNPC(lochness3, map, world, behaviourHigh),
 
 		new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
+
+		//randomized triggers
+		new DeadlyChaseNPC(spawnableRandomArea1, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea2, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea3, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea4, map, world, behaviourMed),
+		new DeadlyChaseNPC(spawnableRandomArea5, map, world, behaviourLow),
 	].forEach(e => world.aiController!.add(e));
 
 	return map;

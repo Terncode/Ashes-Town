@@ -5296,7 +5296,7 @@ export function createMainMap(world: World): ServerMap {
 			{ inv: invWhiskey, chance: 5 },
 			{ inv: invVodka, chance: 5 },
 		],
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 1.5,
 		despawnRespawnTime: SECOND,
 	};
 	const behaviourFeralGhoul: ChaserBehavior = {
@@ -5310,14 +5310,14 @@ export function createMainMap(world: World): ServerMap {
 		],
 		overrideHealth: 250,
 		overrideDamage: 25,
-		respawnTime: MINUTE / 59,
+		respawnTime: MINUTE * 10,
 		despawnRespawnTime: SECOND * 10,
 	};
 	[
 		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-	new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-	new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-	new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
 	].forEach(e => world.aiController?.add(e));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
