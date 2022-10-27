@@ -600,7 +600,7 @@ export class DeadlyChaseNPC implements AI {
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
 					const points: Point[] = [];
-					const a = random(1, 2, false);
+					const a = 1;
 					for (let x = this.entity.x - a; x < this.entity.x + a; x += a) {
 						for (let y = this.entity.y - a; y < this.entity.y + a; y += a) {
 							if (x !== this.entity.x && y !== this.entity.y) {
