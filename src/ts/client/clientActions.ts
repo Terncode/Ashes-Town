@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface, MapFlags
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -79,7 +79,7 @@ export class ClientActions implements SocketClient {
 		this.game[symGameMap] = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
-		this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
+		//this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather(true);
 		this.game.mapEditing.setupMap();

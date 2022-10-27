@@ -1221,7 +1221,7 @@ export function drinkBeverage(client: IClient, world: World) {
 	if (!isDrink(options.hold)) {
 		return saySystem(client, 'You cannot drink this item');
 	}
-	if (hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
+	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) &&*/ options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
 			const current = client.health.get() + n;
@@ -1512,7 +1512,7 @@ export function eatHeldItem(client: IClient, world: World) {
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
 	}
-	if (hasFlag(client.map.flags, MapFlags.EnableMelee) && options.hold) {
+	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
 			const current = client.health.get() + n;
