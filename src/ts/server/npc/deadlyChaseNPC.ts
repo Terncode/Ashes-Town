@@ -292,6 +292,8 @@ export class DeadlyChaseNPC implements AI {
 					const triggerMethod = triggerObj?.trigger || this.defaultTrigger;
 					const serverEntity = this.add(triggerMethod(triggerObj.x, triggerObj.y));
 					serverEntity.trigger = (_, client) => {
+						if	(client.shadowed)
+							return;
 						const closest = spawns.sort((a, b) => distance(client.pony, a) > distance(client.pony, b) ? 1 : -1)[0];
 						this.removeTriggers();
 						this.actualSpawn(client, closest.x, closest.y);
@@ -337,6 +339,8 @@ export class DeadlyChaseNPC implements AI {
 	}
 
 	private spawn = (_target: ServerEntity, client: IClient) => {
+		if	(client.shadowed)
+			return;
 		this.removeTriggers();
 		this.selectedWeapon = sample(this.behavior.weapons)!;
 		let x: number;
@@ -430,8 +434,12 @@ export class DeadlyChaseNPC implements AI {
 				const dist = distance(c.pony, this.entity);
 				c.attack(this.entity.id, this.selectedWeapon.type);
 				if (dist < this.ATTACK_RANGE) {
-					const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
-					this.hurtPlayer(c, damage);
+					if (c.shadowed) { // Let's instantly kill shadow players
+						this.hurtPlayer(c, c.health.get());
+					} else {
+						const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
+						this.hurtPlayer(c, damage);
+					}
 				}
 			}
 		}
