@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface, EntityState, MapFlags
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface, MapFlags
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -26,7 +26,6 @@ import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
-import { hasHeadTurned } from '../common/entityUtils';
 import { holdWeapons } from '../common/weapons/weaponCommon';
 import { poof } from '../common/entities';
 
@@ -320,7 +319,7 @@ export class ClientActions implements SocketClient {
 	attack(entityId: number, weaponId: number) {
 		const entity = this.game[symGameMap].entitiesById.get(entityId);
 		if (entity && isPony(entity)) {
-			this.animateHead(entity);
+			this.game.animateSwingHead(entity);
 			if (entity === this.game.player) {
 				this.game.vibrate(100);
 			}
@@ -330,21 +329,6 @@ export class ClientActions implements SocketClient {
 			}
 		}
 	}
-	private async animateHead(pony: Pony) {
-		const swingTime = 100;
-		const animateOnce = hasHeadTurned(pony);
-		if (animateOnce) {
-			setTimeout(() => {
-				pony.state = pony.state ^ EntityState.HeadTurned;
-			}, swingTime);
-		} else {
-			pony.state = pony.state ^ EntityState.HeadTurned;
-			setTimeout(() => {
-				pony.state = pony.state ^ EntityState.HeadTurned;
-			}, swingTime);
-		}
-	}
-
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);

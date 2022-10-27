@@ -42,7 +42,7 @@ import { SettingsService } from '../components/services/settingsService';
 import {
 	isPonyLying, isPonySitting, setPonyState, getInteractBounds, isFacingRight,
 	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
-	isNpc, getSaysTime
+	isNpc, getSaysTime, hasHeadTurned
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
@@ -2199,6 +2199,7 @@ export class PonyTownGame implements Game {
 				if (weapon) {
 					const now = Date.now();
 					if (now - this.lastShoot > weapon.specifications.fireRate) {
+						this.animateSwingHead(this.player, true);
 						this.lastShoot = now;
 						this.send(s => s.action(Action.Shoot));
 						return true;
@@ -2238,6 +2239,24 @@ export class PonyTownGame implements Game {
 			}).catch((err: any) => console.log(err))
 				.finally(() => resolve());
 		});
+	}
+	animateSwingHead(pony: Pony, inner = false) {
+		if (!inner && pony === this.player)
+			return;
+		const swingTime = SECOND / 24;
+		const animateOnce = hasHeadTurned(pony);
+		if (animateOnce) {
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		} else {
+			pony.state = pony.state ^ EntityState.HeadTurned;
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		}
 	}
 	triggerDeadScreen(reason?: string) {
 		if (this.player) {
