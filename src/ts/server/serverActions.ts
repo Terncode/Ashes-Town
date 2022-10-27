@@ -6,7 +6,7 @@ import {
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow, delay } from '../common/utils';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
