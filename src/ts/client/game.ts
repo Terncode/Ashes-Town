@@ -13,7 +13,7 @@ import {
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
 	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
-	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH
+	REGION_SIZE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH, PING
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
@@ -338,6 +338,8 @@ export class PonyTownGame implements Game {
 	private showWallPlaceholder = false;
 	private heartBeatIndex = 0;
 	private nextHartBeat = 0;
+	private pingTimeout?: number;
+	private lastPing = 0;
 	onDeath = new Subject<DeathScreen | undefined>();
 	lastShoot = 0;
 	onHealthUpdate = new Subject<number[]>();
@@ -994,6 +996,7 @@ export class PonyTownGame implements Game {
 				this[symGameSocket]!.disconnect();
 			}
 		}
+		this.clearPingTimeout();
 	}
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {
@@ -1001,7 +1004,8 @@ export class PonyTownGame implements Game {
 			this.settings.browser.showTypingBubble = !isUsingTouch;
 			this.settings.saveBrowserSettings();
 		}
-
+		this.lastPing = 0;
+		this.ping();
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
 		this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
@@ -1090,7 +1094,6 @@ export class PonyTownGame implements Game {
 		this.player = undefined;
 		this[symGameSelected] = undefined;
 		this.party = undefined;
-		this.rightOverride = undefined;
 		this.headTurnedOverride = undefined;
 		this.stateOverride = undefined;
 		this.notifications = [];
@@ -2171,7 +2174,7 @@ export class PonyTownGame implements Game {
 					const palSize = ` pal ${this.paletteManager.textureSize}`;
 					const x = this.player && Math.round(this.player.x) || 0;
 					const y = this.player && Math.round(this.player.y) || 0;
-					value = `${extraStats}${engine} ${fps} fps ${sent}/${recv} kb/s ${ponies} ` +
+					value = `${extraStats}${engine} ${fps} fps ping ${this.lastPing} ms ${sent}/${recv} kb/s ${ponies} ` +
 						`ponies ${extra}${gl2}${low}${palSize}, cords: (x:${x} y:${y})`.trim();
 				}
 
@@ -2285,6 +2288,24 @@ export class PonyTownGame implements Game {
 
 			}
 			this.screenEffects.onOptionsUpdate(false);
+		}
+	}
+	ping = async () => {
+		if (this[symGameSocket]) {
+			this.clearPingTimeout();
+			if (this[symGameSocket]!.isConnected) {
+				const before = Date.now();
+				await this[symGameSocket]!.server.ping();
+				const after = Date.now();
+				this.lastPing = clamp(Math.round(after - before), 0, 999);
+				setTimeout(this.ping, PING);
+			}
+		}
+	}
+	private clearPingTimeout() {
+		if(this.pingTimeout) {
+			clearTimeout(this.pingTimeout);
+			this.pingTimeout = undefined;
 		}
 	}
 	getLang(index: number) {

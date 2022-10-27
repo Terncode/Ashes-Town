@@ -1728,6 +1728,7 @@ export const enum SelectFlags {
 }
 
 export interface IServerActions {
+	ping(): Promise<void>;
 	say(entityId: number, text: string, type: ChatType): void;
 	select(entityId: number, flags: SelectFlags): void;
 	interact(entityId: number, shift: boolean): void;
