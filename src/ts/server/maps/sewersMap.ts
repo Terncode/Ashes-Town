@@ -182,6 +182,7 @@ export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
 	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
 	map.flags |= MapFlags.EnableMelee;
+	map.flags |= MapFlags.NoFly;
 	// initialize tiles
 	map.tilesLocked = true;
 	deserializeMap(map, mapData);

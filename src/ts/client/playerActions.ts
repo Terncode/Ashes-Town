@@ -5,7 +5,7 @@ import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect } from '../common/interfaces';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
@@ -139,7 +139,7 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 export function flyAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyFlyUp(player, game[symGameMap]) && game.send(server => server.action(Action.Fly))) {
+	if (canPonyFlyUp(player, game[symGameMap]) && !hasFlag(game[symGameMap].flags, MapFlags.NoFly) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;
 		game.stateOverride = EntityState.PonyFlying;

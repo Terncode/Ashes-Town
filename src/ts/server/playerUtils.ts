@@ -885,7 +885,7 @@ export function lie(client: IClient) {
 }
 
 export function fly(client: IClient) {
-	if (canPerformAction(client) && !isDrunk(getDrunkenness(client)) && client.pony.canFly && !isPonyFlying(client.pony)) {
+	if (canPerformAction(client) && !isDrunk(getDrunkenness(client)) && !hasFlag(client.map.flags, MapFlags.NoFly) && client.pony.canFly && !isPonyFlying(client.pony)) {
 		cancelEntityExpression(client.pony);
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyFlying));
 		client.pony.inTheAirDelay = FLY_DELAY;
