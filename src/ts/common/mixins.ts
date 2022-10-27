@@ -52,7 +52,7 @@ export function fakePaletteManager<T>(action: () => T): T {
 	return result;
 }
 
-function getBounds(sprite: Sprite | undefined, ox: number, oy: number): Rect {
+export function getBounds(sprite: Sprite | undefined, ox: number, oy: number): Rect {
 	return sprite ? rect(sprite.ox + ox, sprite.oy + oy, sprite.w, sprite.h) : rect(0, 0, 0, 0);
 }
 

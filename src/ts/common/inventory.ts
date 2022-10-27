@@ -1032,6 +1032,7 @@ export const invLantern = describeInventoryItem('lantern', { default: 'Lantern',
 		sprite: sprites.inventoryAnimated_lantern,
 	}
 });
+
 export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal', ru: 'Кристалл'}, {
 	holdableType: [entities.crystalHeld.type],
 	invAction: InvAction.Hold,
@@ -1507,6 +1508,28 @@ export const inv_medicine_carex = describeInventoryItem('medicine_carex', { defa
 		sprite: sprites.carex_icon,
 	}
 });
+
+// export const lightTest = describeInventoryItem('__DEV_LIGHT_TEST__', { default: 'DEV_LIGHT_TEST' }, {
+// 	invAction: InvAction.None,
+// 	maxQuantity: 8,
+// 	icon: {
+// 		sprite: sprites.halloween_skeleon,
+// 		light: {
+// 			color: 0x80281eff,
+// 			dx: 0,
+// 			dy: 0,
+// 			h: 192,
+// 			w: 144
+// 		},
+// 		lightSprite: {
+// 			color: 0xff7373ff,
+// 			sprite: sprites.light_skeleon,
+// 			dx: 6,
+// 			dy: 10,
+// 		}
+// 	},
+// });
+
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...

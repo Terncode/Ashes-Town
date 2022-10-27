@@ -5,7 +5,7 @@ import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
-	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags
+	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
@@ -22,7 +22,7 @@ import {
 } from '../common/pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
-import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE } from '../common/constants';
+import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE } from '../common/constants';
 import { containsCyrillic } from './clientUtils';
 import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
@@ -40,9 +40,9 @@ import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
 import { getInventoryItemById } from '../common/inventory';
-import { createPalette } from '../common/mixins';
+import { createPalette, getBounds } from '../common/mixins';
 import * as sprites from '../generated/sprites';
-import { WHITE } from '../common/colors';
+import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
@@ -319,12 +319,38 @@ interface InventoryItemPalette extends CreateInventoryItem {
 	timeOffset?: number;
 }
 
+//const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * ( 2 * t - 2) * ( 2 * t - 2) + 1;
+//const easeInOutQuart = (t: number) => t < .5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t;
+//const easeInOutQuint = (t: number) => t < .5 ? 16 * t * t * t * t * t : 1 + 16 * (--t) * t * t * t * t;
+const easeOut = (t: number) => -1 + (4 - 2 * t) * t;
+const easeInOutQuad = (t: number) => t < .5 ? 2 * t * t : easeOut(t);
+
+function calculateThrow(percentage: number, start: number, end: number) {
+	if (percentage === 1)
+		return end;
+	percentage = easeOut(percentage);
+	if (start > end) {
+		return start - (percentage * (start - end));
+	} else {
+		return start + (percentage * (end - start));
+	}
+}
+
+function mergeRects(rects: Rect[]) {
+	const x = Math.min(...rects.map(e => e.x));
+	const y = Math.min(...rects.map(e => e.y));
+	const h = Math.max(...rects.map(e => e.h));
+	const w = Math.max(...rects.map(e => e.w));
+	return rect(x, y, h, w);
+}
+
 function createItemEntity(options: any, id: number, x: number, y: number): Entity {
 	const maxTime = 1500;
 	const halfTime = maxTime * 0.5;
 	const items = options.items as InventoryItem[];
 	const inventoryItems: InventoryItemPalette[] = [];
 	const maxItem = 3;
+	const maxY = 3;
 	const maxIteration = items.length < maxItem ? items.length : maxItem;
 	const fraction = (100 / maxItem);
 	const randomized = random(0, fraction * maxTime);
@@ -369,51 +395,52 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 		let actualTime: undefined | number;
 		let timeCalculated = 0;
 		const maxThrowTime = 350;
+		const xOffset = 4;
+
+		const getXY = (entity: Entity) => {
+			const currentX = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.x, flying.end.x) : entity.x;
+			const currentY = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.y, flying.end.y) : entity.y;
+			const x = toScreenX(currentX + (entity.ox || 0));
+			const y = toScreenYWithZ(currentY + (entity.oy || 0), entity.z + (entity.oz || 0));
+			return [x, y];
+		};
+
+		const getOffsetAndThings = (i: number, options: DrawOptions) => {
+			const currentTime = (options.gameTimeUnfrozen + inventoryItems[i].timeOffset!) % maxTime;
+			let dy = 0;
+			const fraction = currentTime % halfTime;
+			const eio = easeInOutQuad(fraction / halfTime);
+			dy = eio * maxY;
+			if (currentTime > halfTime) {
+				dy = maxY - dy;
+			}
+
+			let dx = 0;
+			if (i === 1) {
+				dx += xOffset;
+			} else if (i === 2) {
+				dx -= xOffset;
+			}
+			if (i !== 0) {
+				dy += 2;
+			}
+			return [dx, dy, currentTime, eio];
+		};
 
 		const flying: undefined | Flying = options.flying && options.flying;
 		entity.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
-			//const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * ( 2 * t - 2) * ( 2 * t - 2) + 1;
-			//const easeInOutQuart = (t: number) => t < .5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t;
-			//const easeInOutQuint = (t: number) => t < .5 ? 16 * t * t * t * t * t : 1 + 16 * (--t) * t * t * t * t;
-			const easeOut = (t: number) => -1 + (4 - 2 * t) * t;
-			const easeInOutQuad = (t: number) => t < .5 ? 2 * t * t : easeOut(t);
-			const maxY = 3;
-
 			if (actualTime && timeCalculated !== maxThrowTime) {
 				timeCalculated = clamp(timeCalculated + (options.gameTimeUnfrozen - actualTime), 0, maxThrowTime);
 			}
-
-			const calculateThrow = (percentage: number, start: number, end: number) => {
-				if (percentage === 1)
-					return end;
-				percentage = easeOut(percentage);
-				if (start > end) {
-					return start - (percentage * (start - end));
-				} else {
-					return start + (percentage * (end - start));
-				}
-			};
-
-			const currentX = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.x, flying.end.x) : this.x;
-			const currentY = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.y, flying.end.y)  : this.y;
-			const x = toScreenX(currentX + (this.ox || 0));
-			const y = toScreenYWithZ(currentY + (this.oy || 0), this.z + (this.oz || 0));
+			const [x, y] = getXY(this);
 
 			actualTime = options.gameTimeUnfrozen;
 
 			const opacity = 1 - 0.6 * (this.coverLifting || 0);
 			batch.globalAlpha = opacity;
 			for (let i = maxIteration - 1; i >= 0; i--) {
-				const currentTime = (options.gameTimeUnfrozen + inventoryItems[i].timeOffset!) % maxTime;
-				let dy = 0;
-				const fraction = currentTime % halfTime;
-				const eio = easeInOutQuad(fraction / halfTime);
-				dy = eio * maxY;
-				if (currentTime > halfTime) {
-					dy = maxY - dy;
-				}
+				const [dx, dy, currentTime, eio] = getOffsetAndThings(i, options);
 
-				const xOffset = 4;
 				let color = sprites.missing_texture.color;
 				const icon = inventoryItems[i].icon;
 				if (icon) {
@@ -422,16 +449,6 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 					} else if (icon.spriteAnimated && icon.spriteAnimated.frames[0]) {
 						color = icon.spriteAnimated!.frames[0];
 					}
-				}
-
-				let dx = 0;
-				if (i === 1) {
-					dx += xOffset;
-				} else if (i === 2) {
-					dx -= xOffset;
-				}
-				if (i !== 0) {
-					dy += 2;
 				}
 
 				const originalShadowColor = options.shadowColor * 0.75;
@@ -444,11 +461,65 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				shadowColor = clamp(options.shadowColor - shadowColor, 0, 100);
 				const yy = i === 0 ? y : y - 2;
 				batch.drawSprite(color, shadowColor, inventoryItems[i].palette, x + dx, yy + 1);
-
 				batch.drawSprite(color, WHITE, inventoryItems[i].palette, x + dx, y - dy);
+				console.log('a', i, x + dx, y - dy);
 			}
 			batch.globalAlpha = 1;
 		};
+
+		if (inventoryItems.some(e => e.icon && e.icon.light)) {
+			entity.lightOn = true;
+			entity.lightColor = 0xffffffff;
+			entity.lightScale = 1;
+			entity.lightTarget = 1;
+			entity.lightScaleAdjust = 1;
+			const adjustedScale = entity.lightScale * entity.lightScaleAdjust * LIGHT_VOLUME_SCALE;
+			const rects: Rect[] = [];
+			for (let i = maxIteration - 1; i >= 0; i--) {
+				if (inventoryItems[i].icon?.light) {
+					const { dx, w, dy, h } = inventoryItems[i].icon!.light!;
+					const r = rect(-(dx + w / 2), -(dy + h / 2), w * adjustedScale, h * adjustedScale);
+					rects.push(r);
+				}
+			}
+			entity.lightBounds = mergeRects(rects);
+			entity.drawLight = function (batch, options) {
+				const [x, y] = getXY(this);
+				for (let i = maxIteration - 1; i >= 0; i--) {
+					if (inventoryItems[i].icon?.light) {
+						const [dxx, dyy] = getOffsetAndThings(i, options);
+						const w = inventoryItems[i].icon!.light!.w;
+						const h = inventoryItems[i].icon!.light!.h;
+						const dy = inventoryItems[i].icon!.light!.dy;
+						const dx = inventoryItems[i].icon!.light!.dx;
+						const color = inventoryItems[i].icon!.light!.color;
+						const width = w * adjustedScale;
+						const height = h * adjustedScale;
+						const xx = x + dxx;
+						const yy = y - dyy;
+						batch.drawImage(color, -1, -1, 2, 2, xx - (dx + width / 2), yy - (dy + height / 2), width, height);
+					}
+				}
+			};
+		}
+
+		if (inventoryItems.some(e => e.icon && e.icon.lightSprite)) {
+			const lightEntities = inventoryItems.filter(e => e.icon && e.icon.lightSprite);
+			entity.lightSpriteOn = true;
+			entity.lightSpriteX = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dx));
+			entity.lightSpriteY = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dy));
+			entity.lightSpriteColor = 0xffffffff;
+			entity.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
+			entity.drawLightSprite = function(batch, options) {
+				const [x, y] = getXY(this);
+				for (let i = maxIteration - 1; i >= 0; i--) {
+					if (inventoryItems[i].icon?.lightSprite) {
+						const [dx, dy] = getOffsetAndThings(i, options);
+						batch.drawSprite(inventoryItems[i].icon!.lightSprite!.sprite, inventoryItems[i].icon!.lightSprite!.color || BLACK, x + dx, y - dy);
+					}
+				}
+			};
+		}
 	}
 	return entity;
 }

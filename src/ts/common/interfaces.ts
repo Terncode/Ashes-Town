@@ -1526,6 +1526,19 @@ export interface DrawableInstructions {
 		x?: number,
 		y?: number,
 	};
+	light?: {
+		color: number;
+		dx: number;
+		dy: number;
+		w: number;
+		h: number;
+	}
+	lightSprite?: {
+		sprite: Sprite;
+		color: number;
+		dx: number;
+		dy: number;
+	}
 }
 
 export interface InventoryItemServer extends InventoryItem {
