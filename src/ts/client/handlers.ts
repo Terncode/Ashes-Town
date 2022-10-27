@@ -105,7 +105,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
 		}
-		entity.maxHealth = options.maxHealth;
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
@@ -114,6 +113,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		}
 	}
 	if (options.health) {
+		entity.maxHealth = options.maxHealth;
 		entity.health = options.health;
 		entity.healthBar = {
 			diff: 0,
