@@ -9,7 +9,7 @@ import { createPony, isPony } from '../common/pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, removeEntity, } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
-import { createFlash, isAutomatedBrowser, isInIncognitoMode } from './clientUtils';
+import { isAutomatedBrowser, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
 import { updateParty } from './partyUtils';
 import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
@@ -26,7 +26,6 @@ import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
-import { holdWeapons } from '../common/weapons/weaponCommon';
 import { poof } from '../common/entities';
 
 const BinEntityId = Bin.U32;
@@ -317,17 +316,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [BinEntityId, Bin.I16] })
 	attack(entityId: number, weaponId: number) {
-		const entity = this.game[symGameMap].entitiesById.get(entityId);
-		if (entity && isPony(entity)) {
-			this.game.animateSwingHead(entity);
-			if (entity === this.game.player) {
-				this.game.vibrate(100);
-			}
-			const weapon = holdWeapons.get(weaponId);
-			if (weapon) {
-				createFlash(weapon, entity);
-			}
-		}
+		this.game.animateSwing(entityId, weaponId);
 	}
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
