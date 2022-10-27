@@ -433,7 +433,7 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawTime = MINUTE * 10) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 10) {
 	const ref = entity.serverUpdate;
 
 	let timeout: NodeJS.Timeout | undefined;
@@ -471,7 +471,7 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 			entity.serverUpdate = ref;
 			world.addEntity(entity, serverMap);
 			pushUniq(serverMap.killable, entity);
-		}, respawTime);
+		}, respawnTime);
 	}, maxHealth);
 	serverMap.killable.push(killable);
 	return killable;

@@ -3224,7 +3224,7 @@ export const radroach = registerMix(n('radroach'),
 	}),
 	mixFlags(EntityFlags.Movable | EntityFlags.StaticY));
 export const radroachDeath = registerMix(n('radroachDeath'),
-	mixAnimation(sprites.radroach_death, 14, 13-1, 11-6),
+	mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}),
 	mixFlags(EntityFlags.StaticY));
 
 //stablekitty
