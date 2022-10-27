@@ -4248,7 +4248,7 @@ export function createMainMap(world: World): ServerMap {
 		point(72.5, 56.75),
 		point(69, 55.25),
 		point(75.25, 54),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around huge lake on the right
 	add(convertToKillable(createRadroach([
@@ -4312,7 +4312,7 @@ export function createMainMap(world: World): ServerMap {
 		point(106.97, 62.38),
 		point(111.09, 60.42),
 		point(112.84, 62.63),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes near the park and around the tents
 	add(convertToKillable(createRadroach([
@@ -4400,7 +4400,7 @@ export function createMainMap(world: World): ServerMap {
 		point(86.19, 83.83),
 		point(89.47, 84.04),
 		point(86.28, 86.33),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around island above raidcamp
 	add(convertToKillable(createRadroach([
@@ -4450,7 +4450,7 @@ export function createMainMap(world: World): ServerMap {
 		point(60.5, 116.71),
 		point(53, 116.83),
 		point(48.72, 120.54),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around raidcamp
 	add(convertToKillable(createRadroach([
@@ -4489,7 +4489,7 @@ export function createMainMap(world: World): ServerMap {
 		point(56.31, 129),
 		point(56.22, 130.42),
 		point(59.56, 130.38),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 
 	//goes to the right of the raidcamp
@@ -4510,7 +4510,7 @@ export function createMainMap(world: World): ServerMap {
 		point(93, 145.5),
 		point(80.5, 147),
 		point(67.41, 134.38),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes to the right around raidcamp too
 	add(convertToKillable(createRadroach([
@@ -4545,7 +4545,7 @@ export function createMainMap(world: World): ServerMap {
 		point(66.75, 138.88),
 		point(67.09, 135.96),
 		point(63.63, 133.46),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes on the left side of the map, above the rad wastes
 	add(convertToKillable(createRadroach([
@@ -4590,7 +4590,7 @@ export function createMainMap(world: World): ServerMap {
 		point(11.47, 104.83),
 		point(11.63, 102.63),
 		point(10.34, 103.17),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around saloon
 	add(convertToKillable(createRadroach([
@@ -4619,7 +4619,7 @@ export function createMainMap(world: World): ServerMap {
 		point(22.88, 61.5),
 		point(23, 63.38),
 		point(25.78, 62.88),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes all around top hills
 	add(convertToKillable(createRadroach([
@@ -4658,7 +4658,7 @@ export function createMainMap(world: World): ServerMap {
 		point(31.91, 58.75),
 		point(28.03, 54.71),
 		point(20.75, 54.83),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around village
 	add(convertToKillable(createRadroach([
@@ -4698,7 +4698,7 @@ export function createMainMap(world: World): ServerMap {
 		point(139.94, 19.17),
 		point(136.41, 17),
 		point(136.78, 14.25),
-	]), map, world, 40));
+	]), map, world, 40, entities.radroachDeath));
 
 	//bottom right
 	woodenbridge(126.25, 126.375, add);
