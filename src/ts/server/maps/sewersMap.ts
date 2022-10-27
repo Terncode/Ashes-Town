@@ -8,7 +8,7 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, createRadroach, pickCandy, /*createNpcCrazy*/ } from '../mapUtils';
+import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from '../mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
@@ -1185,7 +1185,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.ladderInteractible(63.15625, 27)).trigger = (_, client) => teleportTo(client, 65.296875, 30.5625);
 	add(entities.ladderInteractible(64.21875, 29.25)).trigger = (_, client) => teleportTo(client, 62.828125, 28.1875);
 
-	add(createRadroach([
+
+	add(convertToKillable(createRadroach([
 		point(36.4, 40.39),
 		point(34.55, 41.01),
 		point(34.47, 29.5),
@@ -1203,8 +1204,8 @@ export function createSewersMap(world: World): ServerMap {
 		point(35.98, 32.07),
 		point(34.47, 31.52),
 		point(34.47, 38.71),
-	]));
-	add(createRadroach([
+	]), map, world, 40, entities.radroachDeath));
+	add(convertToKillable(createRadroach([
 		point(35.58, 46.77),
 		point(24, 46.54),
 		point(24.23, 53.65),
@@ -1243,7 +1244,7 @@ export function createSewersMap(world: World): ServerMap {
 		point(52.36, 41.81),
 		point(37.49, 41.7),
 		point(34.25, 42.64),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	spawnGhoul({
 		points: [
