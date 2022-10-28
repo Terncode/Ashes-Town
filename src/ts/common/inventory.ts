@@ -1496,7 +1496,20 @@ export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_grippa_looted,
-		offset: { x: 2 }
+		offset: { x: 2 },
+		light: {
+ 			color: 0x3cfe43ff,
+ 			dx: -8,
+ 			dy: -3,
+ 			h: 20,
+ 			w: 40
+ 		},
+ 		lightSprite: {
+ 			color: 0x3cfe43ff,
+ 			sprite: sprites.light_grippa_looted,
+ 			dx: 9,
+ 			dy: 2,
+		}
 	}
 });
 //new
@@ -1506,29 +1519,42 @@ export const inv_medicine_carex = describeInventoryItem('medicine_carex', { defa
 	maxQuantity: 8,
 	icon: {
 		sprite: sprites.carex_icon,
+		light: {
+ 			color: 0xc5003aff,
+ 			dx: -6,
+ 			dy: -5,
+ 			h: 54,
+ 			w: 50
+ 		},
+ 		lightSprite: {
+ 			color: 0xc5003aff,
+ 			sprite: sprites.light_carex_icon,
+ 			dx: 5,
+ 			dy: 2,
+		}
 	}
 });
-
-// export const lightTest = describeInventoryItem('__DEV_LIGHT_TEST__', { default: 'DEV_LIGHT_TEST' }, {
-// 	invAction: InvAction.None,
-// 	maxQuantity: 8,
-// 	icon: {
-// 		sprite: sprites.halloween_skeleon,
-// 		light: {
-// 			color: 0x80281eff,
-// 			dx: 0,
-// 			dy: 0,
-// 			h: 192,
-// 			w: 144
-// 		},
-// 		lightSprite: {
-// 			color: 0xff7373ff,
-// 			sprite: sprites.light_skeleon,
-// 			dx: 6,
-// 			dy: 10,
-// 		}
-// 	},
-// });
+//nuka_sign, sparkle_sign, plasma_pistol, cigar2, lantern, crystal, crystal_lantern, flare, flare2, chem_red, chem_green, chem_yellow, chem_blue, xmasweapons
+/*export const lightTest = describeInventoryItem('__DEV_LIGHT_TEST__', { default: 'DEV_LIGHT_TEST' }, {
+ 	invAction: InvAction.None,
+ 	maxQuantity: 8,
+ 	icon: {
+ 		sprite: sprites.halloween_skeleon,
+ 		light: {
+ 			color: 0x80281eff,
+ 			dx: 0,
+ 			dy: 0,
+ 			h: 192,
+ 			w: 144
+ 		},
+ 		lightSprite: {
+ 			color: 0xff7373ff,
+ 			sprite: sprites.light_skeleon,
+ 			dx: 6,
+ 			dy: 10,
+ 		}
+ 	},
+ });*/
 
 
 if (DEVELOPMENT) {
