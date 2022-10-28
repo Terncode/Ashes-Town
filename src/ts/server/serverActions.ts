@@ -174,7 +174,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(chatType, 'chatType');
 		this.updateLastAction();
 
-		if (this.client.isSwitchingMap)
+		if (this.client.isSwitchingMap || this.client.dead)
 			return;
 
 		const target = entityId ? this.world.getEntityById(entityId) : undefined;

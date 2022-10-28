@@ -2288,6 +2288,7 @@ export class PonyTownGame implements Game {
 				this.player.vignette = 0;
 				this.player.dead = true;
 				this.screenEffects.onOptionsUpdate(true);
+				this.onToggleChat.next(false);
 				if (this.player.healthBar) {
 					this.player.healthBar.health = 0;
 				}
