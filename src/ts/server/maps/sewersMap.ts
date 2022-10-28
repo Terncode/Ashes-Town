@@ -12,7 +12,7 @@ import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, 
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
-import { setEntityAnimation } from '../entityUtils';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { ParticleRadiationAnimation, sewerBubbleAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
@@ -82,6 +82,13 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	};
 
 	if (isHalloween) {
+		const sewersLadder1 = add(entities.sewersLadder(29, 60)); //boat
+		const sewersLadder2 = add(entities.sewersLadder(47.5, 27)); //upper
+		const sewersLadder5 = add(entities.sewersLadder(42, 99)); //bottom left
+		setEntityName(sewersLadder1, "A mysterious force is keeping you in");
+		setEntityName(sewersLadder2, "A mysterious force is keeping you in");
+		setEntityName(sewersLadder5, "A mysterious force is keeping you in");
+
 		add(entities.jackoOn(39.625, 46.5));
 		add(entities.jackoOn(75.28125, 47.42));
 		add(entities.jackoOn(76.75, 81.25));
@@ -143,31 +150,34 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addRadiationParticles(63.344, 44.500);
 
 		add(entities.graffitiGrippa(47.75, 99));
-	}
+	} else {
+		//Spawn top
+		add(entities.sewersLadder(29, 60)); //boat
+		add(entities.sewersLadder(47.5, 27)); //upper
+		add(entities.sewersLadder(42, 99)); //bottom left
+		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
 
-	if(!isHalloween)  {
 		//Spawn bottomleft
 		add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
+
 		//Spawn bottomright
 		add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
+
 		//Spawn topright
 		add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
 		add(entities.lanternOn(63.15625, 41.25));
+
 		//Spawn upper
 		add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
+		
 		//Spawn boat
 		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
 	}
-	//Spawn top
-	add(entities.sewersLadder(29, 60)); //boat
-	add(entities.sewersLadder(47.5, 27)); //upper
-	add(entities.sewersLadder(96.5, 41)); //topright
-	add(entities.sewersLadder(91, 81)); //bottomright
-	add(entities.sewersLadder(42, 99)); //bottom left
 
 	add(entities.sewersLadder(61.5, 7)); //top
-	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
-}
+	add(entities.sewersLadder(96.5, 41)); //topright
+	add(entities.sewersLadder(91, 81)); //bottomright
+} 
 
 function updateSewersMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);

@@ -2836,11 +2836,16 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.triggerManhole(68.78125 + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
 	if (isHalloween) {
-		add(entities.manholeClosed(40.75, 32));
-		add(entities.manholeClosed(19.15625, 93));
-		add(entities.manholeClosed(31, 138));
-		add(entities.manholeClosed(120.5, 127));
-		add(entities.manholeClosed(127.8125, 46.75));
+		const manholeClosed1 = add(entities.manholeClosed(40.75, 32));
+		const manholeClosed2 = add(entities.manholeClosed(19.15625, 93));
+		const manholeClosed3 = add(entities.manholeClosed(31, 138));
+		const manholeClosed4 = add(entities.manholeClosed(120.5, 127));
+		const manholeClosed5 = add(entities.manholeClosed(127.8125, 46.75));
+		setEntityName(manholeClosed1, "Maybe there's another way in");
+		setEntityName(manholeClosed2, "Maybe there's another way in");
+		setEntityName(manholeClosed3, "Maybe there's another way in");
+		setEntityName(manholeClosed4, "Maybe there's another way in");
+		setEntityName(manholeClosed5, "Maybe there's another way in");
 		add(entities.manholeGlow(68.78125, 16));
 		add(entities.manhole(68.78125, 16));
 		addRadiationParticles(68.96875, 16.625);
