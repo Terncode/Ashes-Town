@@ -7145,7 +7145,7 @@ export const deathgripDespawn = createMirror(
 	registerMix(n('deathgripDespawn'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn })),
 	registerMix(n('deathgripDespawn-m'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn, flipped: true })),
 );
-//export const gripa = doodad(n('gripa'), sprites.gripa, 22, 49, 0);
+
 export const enemySpawn = registerMix(n('enemySpawn'),
 	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
 export const enemySewersGhoulsSpawn = registerMix(n('enemySewersGhoulsSpawn'),
