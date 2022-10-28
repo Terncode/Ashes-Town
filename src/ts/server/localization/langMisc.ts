@@ -98,6 +98,11 @@ export const lDeathDrowned = DefinedLocalization.define({
 	//ru: '',
 });
 
+export const lDeathRadioActive = DefinedLocalization.define({
+	default: 'You died from radiation.',
+	//ru: '',
+});
+
 export const lDeathDoor = DefinedLocalization.define({
 	default: 'You got slammed by the door.',
 	//ru: '',

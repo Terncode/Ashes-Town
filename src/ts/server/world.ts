@@ -7,7 +7,7 @@ import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebu
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, KILL_DISTANCE, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
@@ -61,7 +61,7 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { lDeathDrowned, lShrunkInventory } from './localization/langMisc';
+import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
 import { hasHeadTurned, isFacingRight, isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
 import { isWalkable } from '../common/walkable';
@@ -499,21 +499,22 @@ export class World {
 
 			if (!client.dead) {
 				const h = client.health.get();
-				if (client.map === this.publicMaps.sewers && !isFlying(client.pony) && getTile(client.map, client.pony.x, client.pony.y) === TileType.SewerWater && !isWalkable(client.pony.x, client.pony.y, client.map)) {
-					const newHealth = client.health.get() - 1;
-					if (newHealth <= 0) {
-						killPlayer(client, this, lDeathDrowned);
-					} else {
-						client.health.set(newHealth);
+				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers )&& client.lastWaterDamage < now) {
+					const tile = getTile(client.map, client.pony.x, client.pony.y);
+					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
+					const inRadioActive = tile === TileType.SwampWater;
+					const inWalkable = isWalkable(client.pony.x, client.pony.y, client.map);
+					if (inWater && !inWalkable && !isFlying(client.pony)) {
+						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
+						const newHealth = h - 1;
+						if (newHealth <= 0) {
+							killPlayer(client, this, inRadioActive ? lDeathRadioActive : lDeathDrowned);
+						} else {
+							client.health.set(newHealth);
+						}
 					}
-				} if (client.map === this.publicMaps.cave && !isFlying(client.pony) && getTile(client.map, client.pony.x, client.pony.y) === TileType.SwampWater && !isWalkable(client.pony.x, client.pony.y, client.map)) {
-					const newHealth = client.health.get() - random(8, 12);
-					if (newHealth <= 0) {
-						killPlayer(client, this, lDeathDrowned);
-					} else {
-						client.health.set(newHealth);
-					}
-				} else if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+				}
+				if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
 					client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
 				}
 

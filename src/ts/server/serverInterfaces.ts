@@ -306,6 +306,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mintAlsTimeout?: number;
 	mintAlsDeathIncoming?: boolean;
 
+	lastWaterDamage: number;
 	dead?: number;
 	mapUndo?: MapUndo;
 
