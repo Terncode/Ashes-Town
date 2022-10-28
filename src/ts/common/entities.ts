@@ -8458,8 +8458,6 @@ export const cliffFix = registerMix(n('cliffFix'),
 	}),
 	cliffSCollider);
 
-export const gunpone = doodad(n('gunpone'), sprites.gunpone, 25, 47, 0);
-export const gunpone2 = doodad(n('gunpone2'), sprites.gunpone2, 26, 47, 0);
 
 const gunshotBigLight = mixLight(0xf28a29ff, 7, 30, 130, 70);
 const gunshotMediumLight = mixLight(0xf28a29ff, 6, 30, 85, 50);
