@@ -70,40 +70,40 @@ export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
 
 export const lDeathLandMine = DefinedLocalization.define({
 	default: 'You died from stepping on a landmine! Watch your step next time.',
-	//ru: '',
+	ru: 'Вы умерли от взрыва мины! В следующий раз смотрите себе под ноги.',
 });
 
 export const lDeathAlcoholOverdose = DefinedLocalization.define({
 	default: 'You died from drinking way more than necessary!',
-	//ru: '',
+	ru: 'Вы умерли от перебора алкоголя!',
 });
 
 export const lDeathMintAlsOverdose = DefinedLocalization.define({
 	default: 'You died from a Mint-als overdose!',
-	//ru: '',
+	ru: 'Вы умерли от передозировки Минт-алками!',
 });
 
 export const lDeathOutOfHealth = DefinedLocalization.define({
 	default: 'You ran out of health!',
-	//ru: '',
+	ru: 'У вас закончилось здоровье!',
 });
 
 export const lDeathOutOfBounds = DefinedLocalization.define({
 	default: 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.',
-	//ru: '',
+	ru: 'Вы провалились в третье измерение и призрак Death Grip сожрал вашу душу.',
 });
 
 export const lDeathDrowned = DefinedLocalization.define({
 	default: 'You drowned.',
-	//ru: '',
+	ru: 'Вы утонули.',
 });
 
 export const lDeathRadioActive = DefinedLocalization.define({
 	default: 'You died from radiation.',
-	//ru: '',
+	ru: 'Вы умерли от радиации.',
 });
 
 export const lDeathDoor = DefinedLocalization.define({
 	default: 'You got slammed by the door.',
-	//ru: '',
+	ru: 'Вас раздавила дверь.',
 });
