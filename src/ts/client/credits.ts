@@ -138,16 +138,16 @@ export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' },
 	{ name: 'Starfire' },
+	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
+	{ name: 'PinkChalk ' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
 	{ name: 'Polterghost' },
-	{ name: 'Luna' },
 	{ name: 'ube' },
 	{ name: 'pistolparty' },
-	{ name: 'PinkChalk ' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
