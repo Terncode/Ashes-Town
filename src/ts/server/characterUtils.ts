@@ -9,7 +9,7 @@ import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } fro
 import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
-import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, TokenData } from './serverInterfaces';
 import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
 import { PONY_INFO_KEY, SECOND, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
@@ -313,6 +313,9 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 
+	const td = client.tokenData as TokenData;
+	td.character = client.character;
+	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
 
