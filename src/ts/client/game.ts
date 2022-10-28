@@ -2287,11 +2287,13 @@ export class PonyTownGame implements Game {
 				this.player.mintAls = 0;
 				this.player.vignette = 0;
 				this.player.dead = true;
+				this.screenEffects.onOptionsUpdate(true);
 				if (this.player.healthBar) {
 					this.player.healthBar.health = 0;
 				}
 
 			} else {
+				this.screenEffects.onOptionsUpdate(true);
 				this.player.dead = false;
 				this.onDeath.next(undefined);
 				this.frozen = false;

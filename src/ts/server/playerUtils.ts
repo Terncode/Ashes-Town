@@ -1927,6 +1927,7 @@ export function killPlayer(client: IClient, world: World, localizationIndex: str
 	client.dead = Date.now();
 	makeSober(client.pony);
 	removeMintAltEffect(client);
+	clearEffects(client);
 	const id = client.pony.id;
 	if (client.pony.region) {
 		for (const c of client.pony.region!.clients) {
