@@ -389,7 +389,7 @@ export class PonyTownGame implements Game {
 		}
 
 		if (settings.browser.disableDoublePressSprint === undefined) {
-			settings.browser.disableDoublePressSprint = false;
+			settings.browser.disableDoublePressSprint = true;
 		}
 
 		if (settings.browser.vibrate === undefined) {
