@@ -1,3 +1,40 @@
+#### v1.23.0 10-28-2022
+- <b>Nightmare Night!</b>
+- Autumn!
+- Suspicious activity near military base
+- Suspicious activity near radioactive waste dump
+- Radroaches now have life!
+- Food/drinks now affect your health
+- Killing enemies has a random chance to drop loot
+- Ping-Pong's toys on sale for the event!
+- Double-tap to sprint is now disabled by default
+- Contaminated can now damage you
+- Added ability to cause violence
+- Added more russian localization
+- Added health system
+- Added death screen
+- Added haptic vibration feedback
+- Added settings: <br>— Vibration <br>— Disable advanced joystick for mobile devices <br>— Disable double press to sprint
+- Added interactable drinking fountains to Stable
+- Added being able to store partly-consumed branches of grapes
+- Added CareX healing item (obtainable via loot)
+- Added ping info to statistics
+- Adjusted prices for some items
+- Improved inventory items rendering
+- Improved UI
+- Updated branches of grapes to be consumed by one instead of whole
+- Updated landmine behavior
+- Updated Help page
+- Updated Team page
+- Updated character import function
+- Removed mechanical safety checks of Stable doors
+- Fixed some sprite issues
+- Fixed map errors
+- Fixed being able to friend a hidden player in some cases
+- Fixed layering issues when combining front leg armor and pipbucks
+- Fixed inventory blocking interactions in some cases
+- Optimized game performance
+
 #### v1.22.2 06-14-2022
 - <b>It's now Summer!</b>
 - Added double press to sprint

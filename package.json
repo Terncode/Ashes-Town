@@ -1,6 +1,6 @@
 {
   "name": "ashes-town",
-  "version": "1.22.2-alpha",
+  "version": "1.23.0-alpha",
   "description": "A custom Pony Town server set in a post apocalyptic world!",
   "main": "pony-town.js",
   "scripts": {
