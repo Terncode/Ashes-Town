@@ -126,8 +126,6 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invBanana.id,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 5} },
 	{ id: inv.invPear.id,          sellPrice: { percentage: 0.3 }, buyPrice: { max: 5} },
 	{ id: inv.invMango.id,         sellPrice: { percentage: 0.3 }, buyPrice: { max: 5} },
-	{ id: inv.invGrape.id,         sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
-	{ id: inv.invGrape2.id,        sellPrice: { percentage: 0 }, buyPrice: { max: 1} },
 	{ id: inv.invGrapes.id,         sellPrice: { percentage: 0.3 }, buyPrice: { max: 8} },
 	{ id: inv.invGrapes2.id,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 8} },
 	{ id: inv.invMuffin.id,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 3} },
