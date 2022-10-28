@@ -1513,7 +1513,7 @@ export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee
 	}
 });
 //new
-export const inv_medicine_carex = describeInventoryItem('medicine_carex', { default: '💉 CareX', ru: '💉 CareX'}, {
+export const inv_medicine_carex = describeInventoryItem('medicine_carex', { default: '⚕ CareX', ru: '⚕ CareX'}, {
 	holdableType: [entities.medicine_carex.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
