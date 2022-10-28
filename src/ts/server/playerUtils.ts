@@ -1470,7 +1470,7 @@ healthFood.set(entities.stick2meat2.type, 2); //free, requires free stick, requi
 healthFood.set(entities.grapeGreen.type, 1);
 healthFood.set(entities.grapePurple.type, 1);
 entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
-entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
+entities.grapesPurple.forEach(g => healthFood.set(g.type, 1));
 healthFood.set(entities.water1.type, 1);
 healthFood.set(entities.waterInv.type, 1);
 healthFood.set(entities.sparklecola1Inv.type, 1);
@@ -1512,6 +1512,7 @@ export function eatHeldItem(client: IClient, world: World) {
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
 	}
+
 	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
