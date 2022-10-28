@@ -1237,7 +1237,7 @@ export class PonyTownGame implements Game {
 				this.sprintActivator.sprintActivated = false;
 			}
 
-			const canWalk = this.frozen ? false : !this.input.isDisableWalking;
+			const canWalk = this.frozen || this.player?.dead ? false : !this.input.isDisableWalking;
 			const space = input.isPressed(Key.KEY_R) || input.isPressed(Key.SPACE);
 			const shift = input.isPressed(Key.SHIFT);
 			this.drunkInput.run();
