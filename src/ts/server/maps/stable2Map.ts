@@ -248,7 +248,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.halloweenBannerBatsTall(55.500, 29.000));
 		add(entities.halloweenBannerJackosTall(44.500, 29.000));
 		add(entities.jacko27(71.594, 30.292));
-		add(entities.jacko47(61.813, 69.458));
+		add(entities.jacko47(61.813, 69.459));
 		add(entities.jacko32(37.375, 70.5));
 		add(entities.jacko47(71.844, 91.500));
 		add(entities.jacko65(80.594, 95.583));
@@ -533,8 +533,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(kuler(63.5, 68.70833333333333));
 
 	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
-		let fountainType = entities.stableWallDoor;
-		let water = entities.landmineExplosion(x, y);
+		let fountainType = entities.dummy;
+		let water = entities.dummy(x, y);
 		let delay = 5;
 
 		switch(type) {

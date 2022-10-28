@@ -8,13 +8,14 @@ import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/in
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem } from '../playerUtils';
+import { holdItem, decreasesDrunk } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
+import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -104,6 +105,45 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
+		let fountainType = entities.dummy;
+		let water = entities.dummy(x, y);
+		let delay = 5;
+
+		switch(type) {
+			case 'right':
+				fountainType = entities.stableFurnitureDrinkFountainRight;
+				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
+				break;
+			case 'left':
+				fountainType = entities.stableFurnitureDrinkFountainLeft;
+				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
+				break;
+		}
+		add(water);
+		const fountain = world.addEntity(fountainType(x, y), map);
+
+		fountain.serverUpdate = delta => {
+			delay -= delta;
+			fountain.interact = (_, client ) => {
+				if (delay < 0) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
+					delay = 5;
+					decreasesDrunk(client, 1);
+					const options = client.pony.options;
+					if (options && (options.hold === entities.emptyglassHeld.type)) {
+						holdItem(client.pony, entities.water2held.type);
+					}
+				} else if (delay < 1) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
+				}
+			};
+		};
+		//setEntityName(fountain, 'Drinking fountain');
+		return fountain;
+	};
+	drinkingFountain(11.3125, 30.5, 'right');
+	drinkingFountain(45.53125, 30.5, 'left');
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));
@@ -416,7 +456,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(11.5, 31));
 	add(entities.neonStable2(11.09375, 29));
 	add(entities.neonStable2(11.09375, 33));
-	add(entities.stableFurnitureDrinkFountainRight(11.3125, 30.5));
 	add(entities.benchMetal2(14, 35));
 	add(entities.benchMetal2(17, 35));
 	add(entities.stableWallLong(19, 35));
@@ -479,7 +518,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 31));
 	add(entities.neonStable3(45.875, 29));
 	add(entities.neonStable3(45.875, 33));
-	add(entities.stableFurnitureDrinkFountainLeft(45.53125, 30.5));
 	add(entities.benchMetal2(43, 35));
 	add(entities.stableWallTopMiddleSideRight(23, 44));
 	add(entities.stableWallHalfRight1(22, 44));
