@@ -1,7 +1,7 @@
 .death-screen(*ngIf="render")
 	.content
-		h1 YOU DIED!
+		h1 {{getLang(lang.lYouDied)}}
 		div {{ deathMessage }}
 		div 
-			button.btn.btn-secondary.m-2((click)="respawn()" [disabled]="!canRespawn") Respawn{{respawnTime}}
-			button.btn.btn-secondary.m-2((click)="quit()") Quit{{quitTimer}}
+			button.btn.btn-secondary.m-2((click)="respawn()" [disabled]="!canRespawn") {{getLang(lang.lRespawn)}}{{respawnTime}}
+			button.btn.btn-secondary.m-2((click)="quit()") {{getLang(lang.lQuit)}}{{quitTimer}}

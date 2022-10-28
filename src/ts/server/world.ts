@@ -499,7 +499,7 @@ export class World {
 
 			if (!client.dead) {
 				const h = client.health.get();
-				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers )&& client.lastWaterDamage < now) {
+				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers) && client.lastWaterDamage < now) {
 					const tile = getTile(client.map, client.pony.x, client.pony.y);
 					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
 					const inRadioActive = tile === TileType.SwampWater;

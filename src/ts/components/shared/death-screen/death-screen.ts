@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langCommon';
 import { AFK_DEAD_TIMEOUT, RESPAWN_TIME } from '../../../common/constants';
 import { DeathScreen as IDeathScreen } from '../../../common/interfaces';
-AFK_DEAD_TIMEOUT;
 
 @Component({
 	selector: 'death-screen',
@@ -15,6 +16,7 @@ export class DeathScreen implements OnInit, OnDestroy {
 	private deathSubscription?: Subscription;
 	private kickTimeout = 0;
 	private buttonEnable = 0;
+	lang = lang;
 	constructor(private game: PonyTownGame) {}
 	ngOnInit(): void {
 		this.deathSubscription = this.game.onDeath.subscribe((details) => {
@@ -58,5 +60,8 @@ export class DeathScreen implements OnInit, OnDestroy {
 	}
 	quit() {
 		return this.game.send(server => server.leave());
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

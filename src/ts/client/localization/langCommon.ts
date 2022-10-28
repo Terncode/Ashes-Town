@@ -70,3 +70,18 @@ export const lNo = definedLocalization.define({
 	default: 'No',
 	ru: 'Нет',
 });
+
+export const lYouDied = definedLocalization.define({
+	default: 'YOU DIED!',
+	//ru: '',
+});
+
+export const lQuit = definedLocalization.define({
+	default: 'Quit',
+	//ru: '',
+});
+
+export const lRespawn = definedLocalization.define({
+	default: 'Respawn',
+	//ru: '',
+});
