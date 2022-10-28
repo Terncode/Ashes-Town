@@ -73,15 +73,15 @@ export const lNo = definedLocalization.define({
 
 export const lYouDied = definedLocalization.define({
 	default: 'YOU DIED!',
-	//ru: '',
+	ru: 'ВЫ УМЕРЛИ!',
 });
 
 export const lQuit = definedLocalization.define({
 	default: 'Quit',
-	//ru: '',
+	ru: 'Выход',
 });
 
 export const lRespawn = definedLocalization.define({
 	default: 'Respawn',
-	//ru: '',
+	ru: 'Возрождение',
 });

@@ -358,6 +358,6 @@ export const lVibrate = definedLocalization.define({
 
 export const lVibrateHelp = definedLocalization.define({
 	default: 'Enables/Disables vibration actuators if your device supports it',
-	ru: 'Включает/выключает вибрацию если ваш девайс это поддерживает',
+	ru: 'Включает/выключает вибрацию если ваше устройство это поддерживает',
 });
 
