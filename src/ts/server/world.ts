@@ -501,12 +501,19 @@ export class World {
 				const h = client.health.get();
 				if (client.map === this.publicMaps.sewers && !isFlying(client.pony) && getTile(client.map, client.pony.x, client.pony.y) === TileType.SewerWater && !isWalkable(client.pony.x, client.pony.y, client.map)) {
 					const newHealth = client.health.get() - 1;
-					if (newHealth === 0) {
+					if (newHealth <= 0) {
 						killPlayer(client, this, lDeathDrowned);
 					} else {
-						client.health.set(client.health.get() - 1);
+						client.health.set(newHealth);
 					}
-				} if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+				} if (client.map === this.publicMaps.cave && !isFlying(client.pony) && getTile(client.map, client.pony.x, client.pony.y) === TileType.SwampWater && !isWalkable(client.pony.x, client.pony.y, client.map)) {
+					const newHealth = client.health.get() - random(8, 12);
+					if (newHealth <= 0) {
+						killPlayer(client, this, lDeathDrowned);
+					} else {
+						client.health.set(newHealth);
+					}
+				} else if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
 					client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
 				}
 
