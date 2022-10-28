@@ -85,9 +85,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		const sewersLadder1 = add(entities.sewersLadder(29, 60)); //boat
 		const sewersLadder2 = add(entities.sewersLadder(47.5, 27)); //upper
 		const sewersLadder5 = add(entities.sewersLadder(42, 99)); //bottom left
-		setEntityName(sewersLadder1, "A mysterious force is keeping you in");
-		setEntityName(sewersLadder2, "A mysterious force is keeping you in");
-		setEntityName(sewersLadder5, "A mysterious force is keeping you in");
+		setEntityName(sewersLadder1, 'A mysterious force is keeping you in');
+		setEntityName(sewersLadder2, 'A mysterious force is keeping you in');
+		setEntityName(sewersLadder5, 'A mysterious force is keeping you in');
 
 		add(entities.jackoOn(39.625, 46.5));
 		add(entities.jackoOn(75.28125, 47.42));
@@ -169,7 +169,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 		//Spawn upper
 		add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
-		
+
 		//Spawn boat
 		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
 	}
@@ -177,7 +177,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	add(entities.sewersLadder(61.5, 7)); //top
 	add(entities.sewersLadder(96.5, 41)); //topright
 	add(entities.sewersLadder(91, 81)); //bottomright
-} 
+}
 
 function updateSewersMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
