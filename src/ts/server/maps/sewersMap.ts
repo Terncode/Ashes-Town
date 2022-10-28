@@ -150,6 +150,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addRadiationParticles(63.344, 44.500);
 
 		add(entities.graffitiGrippa(47.75, 99));
+		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
 	} else {
 		//Spawn top
 		add(entities.sewersLadder(29, 60)); //boat
