@@ -2223,7 +2223,8 @@ export class PonyTownGame implements Game {
 		if (navigator.vibrate) {
 			navigator.vibrate(d);
 		}
-
+		if (this.settings.browser.disableGamepad)
+			return;
 		for (const gamepad of navigator.getGamepads()) {
 			if (gamepad) {
 				this.playEffect(gamepad, d);
