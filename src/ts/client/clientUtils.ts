@@ -442,7 +442,10 @@ export function isStandalone() {
 export function isAutomatedBrowser() {
 	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
 	if (!(webdriver in navigator) || Object.getOwnPropertyDescriptor(navigator, webdriver) || navigator[webdriver]) {
-		return true;
+		const ua = navigator.userAgent.toLowerCase();
+		if (!ua.includes('mobile safari') && !ua.includes('cros') && !ua.includes('mac')) {
+			return true;
+		}
 	}
 	return false;
 }

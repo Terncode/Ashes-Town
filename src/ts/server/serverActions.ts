@@ -415,7 +415,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.client.supportsWasm = hasFlag(param, InfoFlags.SupportsWASM);
 				this.client.automatedBrowser = hasFlag(param, InfoFlags.AutomatedBrowser);
 				if (this.client.automatedBrowser) {
-					this.client.reporter.mod.other('Automated browser detected', this.client.userAgent);
+					//this.client.reporter.mod.other('Automated browser detected', this.client.userAgent);
 				}
 
 				break;
