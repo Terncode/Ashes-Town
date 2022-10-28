@@ -2244,7 +2244,7 @@ export class PonyTownGame implements Game {
 		});
 	}
 	animateSwingHead(pony: Pony) {
-		const swingTime = SECOND / 24;
+		const swingTime = SECOND / 24 * 3;
 		const animateOnce = hasHeadTurned(pony);
 		pony.discardBatch = true;
 		if (animateOnce) {
