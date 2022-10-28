@@ -770,7 +770,7 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//objectlimits
-		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
+		command(['time', 'tiem'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');
 			}
