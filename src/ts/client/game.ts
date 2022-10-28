@@ -2098,6 +2098,8 @@ export class PonyTownGame implements Game {
 	private announce(announcement: string) {
 		this.announcements.next(announcement);
 	}
+		if (this.player?.dead)
+			return;
 	saveDebug() {
 		this.storage.setJSON('debug', this.debug);
 	}
