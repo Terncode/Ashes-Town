@@ -147,7 +147,7 @@ export const lTouchHud = definedLocalization.define({
 });
 
 export const lTouchHudHelp = definedLocalization.define({
-	default: 'Enables/Disables advacned touch joystick HUD',
+	default: 'Enables/Disables advanced touch joystick HUD',
 	ru: 'Включает/выключает продвинутое управление джойстиком', //ru: need to see in action
 });
 
