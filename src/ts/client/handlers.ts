@@ -396,6 +396,8 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 		let timeCalculated = 0;
 		const maxThrowTime = 350;
 		const xOffset = 4;
+		let cx = x;
+		let cy = y;
 
 		const getXY = (entity: Entity) => {
 			const currentX = flying ? calculateThrow(timeCalculated / maxThrowTime, flying.start.x, flying.end.x) : entity.x;
@@ -433,6 +435,8 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				timeCalculated = clamp(timeCalculated + (options.gameTimeUnfrozen - actualTime), 0, maxThrowTime);
 			}
 			const [x, y] = getXY(this);
+			cx = x;
+			cy = y;
 
 			actualTime = options.gameTimeUnfrozen;
 
@@ -483,7 +487,9 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			}
 			entity.lightBounds = mergeRects(rects);
 			entity.drawLight = function (batch, options) {
-				const [x, y] = getXY(this);
+				//const [x, y] = getXY(this);
+				const x = cx;
+				const y = cy;
 				for (let i = maxIteration - 1; i >= 0; i--) {
 					if (inventoryItems[i].icon?.light) {
 						const [dxx, dyy] = getOffsetAndThings(i, options);
@@ -510,7 +516,8 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			entity.lightSpriteColor = 0xffffffff;
 			entity.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
 			entity.drawLightSprite = function(batch, options) {
-				const [x, y] = getXY(this);
+				const x = cx;
+				const y = cy;
 				for (let i = maxIteration - 1; i >= 0; i--) {
 					if (inventoryItems[i].icon?.lightSprite) {
 						const [dx, dy] = getOffsetAndThings(i, options);

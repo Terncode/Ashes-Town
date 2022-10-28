@@ -389,7 +389,7 @@ export class PonyTownGame implements Game {
 		}
 
 		if (settings.browser.disableDoublePressSprint === undefined) {
-			settings.browser.disableDoublePressSprint = false;
+			settings.browser.disableDoublePressSprint = true;
 		}
 
 		if (settings.browser.vibrate === undefined) {
@@ -2244,7 +2244,7 @@ export class PonyTownGame implements Game {
 		});
 	}
 	animateSwingHead(pony: Pony) {
-		const swingTime = SECOND / 24;
+		const swingTime = SECOND / 24 * 3;
 		const animateOnce = hasHeadTurned(pony);
 		pony.discardBatch = true;
 		if (animateOnce) {
