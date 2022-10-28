@@ -49,15 +49,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		add(createSignWithText(29.594, 35.000, 'Days without an accident', `"0"`, entities.halloweenNoteAccident));
-		add(entities.bloodfloor3(27.594, 34.500));
+		add(createSignWithText(29.594, 35, 'Days without an accident', `"0"`, entities.halloweenNoteAccident));
+		add(entities.bloodfloor3(27.594, 34.5));
 		add(entities.bloodfloor2(27.938, 34.708));
-		add(entities.halloweenBannerJackosTall(29.531, 35.000));
-		add(entities.jacko75(20.156, 37.000));
+		add(entities.halloweenBannerJackosTall(29.531, 35));
+		add(entities.jacko75(20.156, 37));
 		add(entities.jacko47(45.469, 27.625));
-		add(entities.jacko27(24.188, 15.500));
-		add(entities.halloweenBannerBloodwingsTall(16.500, 26.000));
-		add(entities.halloweenBannerBatsTall(42.594, 26.000));
+		add(entities.jacko27(24.188, 15.5));
+		add(entities.halloweenBannerBloodwingsTall(16.5, 26));
+		add(entities.halloweenBannerBatsTall(42.46875, 26));
 	}
 
 	if (isChristmas || isNewYears) {

@@ -236,21 +236,21 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 
-		add(entities.halloweenBannerBloodwingsTall(37.500, 64.000));
-		add(entities.halloweenBannerJackosTall(62.500, 64.000));
-		add(entities.halloweenBannerBatsTall(47.500, 97.000));
+		add(entities.halloweenBannerBloodwingsTall(62.5, 64));
+		add(entities.halloweenBannerJackosTall(37.40625, 64));
+		add(entities.halloweenBannerBatsTall(47.5, 97));
 		add(entities.jackoOn(27.344, 90.167));
-		add(entities.jacko90(17.031, 72.000));
+		add(entities.jacko90(17.031, 72));
 		add(entities.jacko65(39.188, 40.625));
 		add(entities.jackoOn(35.094, 14.583));
-		add(entities.jacko90(41.688, 16.000));
-		add(entities.halloweenBannerBloodwingsTall(40.500, 22.000));
-		add(entities.halloweenBannerBatsTall(55.500, 29.000));
-		add(entities.halloweenBannerJackosTall(44.500, 29.000));
+		add(entities.jacko90(41.688, 16));
+		add(entities.halloweenBannerBloodwingsTall(40.5, 22));
+		add(entities.halloweenBannerBatsTall(44.5, 29));
+		add(entities.halloweenBannerJackosTall(55.5625, 29));
 		add(entities.jacko27(71.594, 30.292));
 		add(entities.jacko47(61.813, 69.459));
 		add(entities.jacko32(37.375, 70.5));
-		add(entities.jacko47(71.844, 91.500));
+		add(entities.jacko47(71.844, 91.5));
 		add(entities.jacko65(80.594, 95.583));
 		add(entities.jacko90(46.906, 91.833));
 		add(entities.jackoOn(45.375, 75.375));
