@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, MapFlags } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal } from '../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -27,7 +27,7 @@ import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
 import { createNpcHealthHandler, stopMoving } from './npc/aIUtils';
-import { isInTheAir } from '../common/entityUtils';
+import { isFacingRight, isInTheAir } from '../common/entityUtils';
 import { isEntityColliding } from '../common/collision';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
@@ -435,7 +435,7 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 10) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 10) {
 	const ref = entity.serverUpdate;
 
 	let timeout: NodeJS.Timeout | undefined;
@@ -453,10 +453,11 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 		timeout = setTimeout(() => {
 			entity.serverUpdate = ref;
 		}, SECOND * 5);
-	}, () => {
+	}, (client) => {
 		world.removeEntity(entity, serverMap);
 		if (deadEntity) {
-			const ohNo = deadEntity(entity.x, entity.y);
+			const right = isFacingRight(client?.pony || entity);
+			const ohNo = right ? deadEntity(entity.x, entity.y) : deadEntity.mirrored(entity.x, entity.y);
 			world.addEntity(ohNo, serverMap);
 			setTimeout(() => {
 				world.removeEntity(ohNo, serverMap);

@@ -3223,9 +3223,10 @@ export const radroach = registerMix(n('radroach'),
 		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
 	}),
 	mixFlags(EntityFlags.Movable | EntityFlags.StaticY));
-export const radroachDeath = registerMix(n('radroachDeath'),
-	mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}),
-	mixFlags(EntityFlags.StaticY));
+export const radroachDeath = createMirror(
+	registerMix(n('radroachDeath'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}), mixFlags(EntityFlags.StaticY)),
+	registerMix(n('radroachDeath-m'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false, flipped: true}), mixFlags(EntityFlags.StaticY)),
+)
 
 //stablekitty
 export const enum StableKittyAnimation {
