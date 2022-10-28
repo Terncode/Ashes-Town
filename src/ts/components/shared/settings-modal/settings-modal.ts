@@ -216,6 +216,18 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.hideHud === undefined) {
 			this.browser.hideHud = isUsingTouch ? true : false;
 		}
+
+		if (this.browser.disableDoublePressSprint === undefined) {
+			this.browser.disableDoublePressSprint = true;
+		}
+
+		if (this.browser.vibrate === undefined) {
+			this.browser.vibrate = true;
+		}
+
+		if (this.browser.vibrateIntensity === undefined) {
+			this.browser.vibrateIntensity = 50;
+		}
 	}
 	export() {
 		const account = { ...this.account, actions: undefined };
