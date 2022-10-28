@@ -190,9 +190,9 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'What a fright!', type: MessageType.NPC },
 			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
 		],
-		[
+		/*[
 			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
-		],
+		],*/
 		[
 			{ message: 'Nightmare Night toys discounts!', type: MessageType.NPCRed },
 		],
@@ -200,10 +200,10 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Nightmare Night!', type: MessageType.NPC },
 		],
-		[
+		/*[
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
-		],
+		],*/
 		// */
 		[
 			{ message: 'muny', type: MessageType.NPC, rare: 75 },
