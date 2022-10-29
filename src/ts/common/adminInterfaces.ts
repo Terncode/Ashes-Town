@@ -505,7 +505,7 @@ export interface AccountStatus {
 	server?: string;
 	map?: string;
 	incognito?: boolean;
-	automatedBrowser?: boolean;
+	supportsLetAndConst?: boolean;
 	character?: string;
 	x?: number;
 	y?: number;

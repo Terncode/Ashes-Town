@@ -260,15 +260,6 @@ export const isBrowserOutdated = (() => {
 })();
 
 /* istanbul ignore next */
-function supportsLetAndConst() {
-	try {
-		return (new Function('let x = true; return x;'))();
-	} catch {
-		return false;
-	}
-}
-
-/* istanbul ignore next */
 export function getLocale() {
 	return (navigator.languages ? navigator.languages[0] : navigator.language) || 'en-US';
 }
@@ -439,16 +430,23 @@ export function isStandalone() {
 }
 
 /* istanbul ignore next */
-export function isAutomatedBrowser() {
-	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
-	if (!(webdriver in navigator) || Object.getOwnPropertyDescriptor(navigator, webdriver) || navigator[webdriver]) {
-		const ua = navigator.userAgent.toLowerCase();
-		if (!ua.includes('mobile safari') && !ua.includes('cros') && !ua.includes('mac')) {
-			return true;
-		}
+export function supportsLetAndConst() {
+	try {
+		return (new Function('let x = true; return x;'))();
+	} catch {
+		return false;
 	}
-	return false;
 }
+// export function isAutomatedBrowser() {
+// 	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
+// 	if (!(webdriver in navigator) || Object.getOwnPropertyDescriptor(navigator, webdriver) || navigator[webdriver]) {
+// 		const ua = navigator.userAgent.toLowerCase();
+// 		if (!ua.includes('mobile safari') && !ua.includes('cros') && !ua.includes('mac')) {
+// 			return true;
+// 		}
+// 	}
+// 	return false;
+// }
 
 /* istanbul ignore next */
 export function registerServiceWorker(url: string, onUpdate: () => void) {

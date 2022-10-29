@@ -413,10 +413,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				validateNumber(param, 'param');
 				this.client.incognito = hasFlag(param, InfoFlags.Incognito);
 				this.client.supportsWasm = hasFlag(param, InfoFlags.SupportsWASM);
-				this.client.automatedBrowser = hasFlag(param, InfoFlags.AutomatedBrowser);
-				if (this.client.automatedBrowser) {
-					//this.client.reporter.mod.other('Automated browser detected', this.client.userAgent);
-				}
+				this.client.supportsLetAndConst = hasFlag(param, InfoFlags.SupportsLetAndConst);
 
 				break;
 			case Action.RequestEntityInfo: {
