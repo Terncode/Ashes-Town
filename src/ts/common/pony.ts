@@ -203,7 +203,7 @@ export function getPonyChatHeight(pony: Pony) {
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
 
-	if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
+	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettePonyInfo(pony);
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
@@ -227,7 +227,7 @@ export function isPonyBug(pony: Pony) {
 }
 
 export function ensurePonyInfoDecoded(pony: Pony) {
-	if (pony.info && (pony[symPalettePonyInfo] === undefined || pony[symPalettePonyInfo] === undefined)) {
+	if (pony.info && (pony[symPalettePonyInfo] === undefined)) {
 		const palettePonyInfo = pony[symPalettePonyInfo] = decodePonyInfo(pony.info, pony.paletteManager);
 		pony.info = null; // we don't need this after we decode info
 		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
@@ -749,9 +749,7 @@ function transformBatch(batch: SpriteBatch | PaletteSpriteBatch, entity: Entity)
 function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettes(pony[symPalettePonyInfo]!);
-		if (!pony.selected) {
-			pony[symPalettePonyInfo] = undefined;
-		}
+		pony[symPalettePonyInfo] = undefined;
 	}
 }
 

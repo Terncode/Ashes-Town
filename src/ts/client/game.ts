@@ -531,7 +531,6 @@ export class PonyTownGame implements Game {
 			} else {
 				this.sendSelected();
 			}
-			this.sendSelected;
 			if (this[symGameSelected]) {
 				this[symGameSelected]!.selected = true;
 			}

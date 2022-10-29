@@ -681,7 +681,6 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 
 export function handleRemoveEntity(game: PonyTownGame, id: number) {
 	const entity = findEntityById(game[symGameMap], id);
-	console.log(id);
 	if (entity) {
 		removeEntity(game[symGameMap], entity);
 	} else {
