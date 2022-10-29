@@ -5275,7 +5275,7 @@ export function createMainMap(world: World): ServerMap {
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-		 defaultTrigger: entities.trigger5x4,
+		 defaultTrigger: entities.trigger1x1,
 	};
 
 	const spawnableFeralGhoul: Spawnable = {

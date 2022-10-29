@@ -1658,18 +1658,26 @@ export function createSewersMap(world: World): ServerMap {
 		spawnSafe: point(29, 61.5),
 		triggerSafe: point(29, 61.5),
 		speed: 'walker',
-		automaticArea: rect(23, 60, 14, 3),
+		automaticArea: rect(23, 60, 14, 2),
 		defaultTrigger: entities.trigger1x1,
 	};
 	const spawnableRandomArea2: Spawnable = {
 		spawnables: groupNpcType1,
-		spawnSafe: point(83, 43),
-		triggerSafe: point(83, 43),
-		speed: 'walker',
-		automaticArea: rect(70.25, 41.5, 25, 3),
+		spawnSafe: point(82, 42),
+		triggerSafe: point(82, 42),
+		speed: 'trotter',
+		automaticArea: rect(70.25, 41.5, 25, 2),
 		defaultTrigger: entities.trigger1x1,
 	};
 	const spawnableRandomArea3: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(83, 43),
+		triggerSafe: point(83, 43),
+		speed: 'trotter',
+		automaticArea: rect(70.25, 41.5, 25, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea4: Spawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(79, 83),
 		triggerSafe: point(79, 83),
@@ -1677,21 +1685,57 @@ export function createSewersMap(world: World): ServerMap {
 		automaticArea: rect(69, 68, 29, 15),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea4: Spawnable = {
+	const spawnableRandomArea5: Spawnable = {
 		spawnables: groupNpcType2,
 		spawnSafe: point(53.5, 100.5),
 		triggerSafe: point(53.5, 100.5),
-		speed: 'walker',
+		speed: 'trotter',
 		automaticArea: rect(35, 90, 35, 11),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea5: Spawnable = {
+	const spawnableRandomArea6: Spawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(55.5, 61.5),
 		triggerSafe: point(55.5, 61.5),
 		speed: 'walker',
 		automaticArea: rect(50.5, 55, 21, 7),
 		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea7: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(29, 61.5),
+		triggerSafe: point(29, 61.5),
+		speed: 'walker',
+		automaticArea: rect(36, 41, 16, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea8: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(52, 75),
+		triggerSafe: point(52, 75),
+		speed: 'walker',
+		automaticArea: rect(47.5, 73.5, 13, 16),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea9: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(52, 75),
+		triggerSafe: point(52, 75),
+		speed: 'walker',
+		automaticArea: rect(42, 28, 15, 2),
+		defaultTrigger: entities.trigger1x1,
+	};
+
+	const spawnableRandomAreaLochness1: Spawnable = {
+		spawnables: groupNpcType2,
+		spawnSafe: point(44, 55),
+		triggerSafe: point(45, 47),
+		speed: 'sprinter',
+		automaticArea: rect(36, 46, 13, 3),
+		defaultTrigger: entities.trigger1x1,
+		predefinedSpawns: [
+			point(44, 55)
+		]
 	};
 	const spawnableRandomAreaLochness2: Spawnable = {
 		spawnables: groupNpcType2,
@@ -1827,7 +1871,7 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	const tier2Common = {
-		speed: 'walker',
+		speed: 'trotter',
 		spawnables: groupNpcType2,
 	} as Spawnable;
 
@@ -2025,7 +2069,12 @@ export function createSewersMap(world: World): ServerMap {
 		new DeadlyChaseNPC(spawnableRandomArea3, map, world, behaviourLow),
 		new DeadlyChaseNPC(spawnableRandomArea4, map, world, behaviourMed),
 		new DeadlyChaseNPC(spawnableRandomArea5, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea6, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea7, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea8, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomArea9, map, world, behaviourLow),
+		new DeadlyChaseNPC(spawnableRandomAreaLochness1, map, world, behaviourMed),
+		new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourMed),
 	].forEach(e => world.aiController!.add(e));
 
 	return map;
