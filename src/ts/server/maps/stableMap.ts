@@ -53,7 +53,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.bloodfloor3(27.594, 34.5));
 		add(entities.bloodfloor2(27.938, 34.708));
 		add(entities.halloweenBannerJackosTall(29.531, 35));
-		add(entities.jacko75(20.156, 37));
+		add(entities.jacko75(20.156, 36.959));
 		add(entities.jacko47(45.469, 27.625));
 		add(entities.jacko27(24.188, 15.5));
 		add(entities.halloweenBannerBloodwingsTall(16.5, 26));
@@ -477,7 +477,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erTech1(23.28125, 36.959));
 	add(entities.erTech4(22.09375, 36.75));
 	add(entities.cardboardbox(19.875, 36.75));
-	add(entities.mreboxTall2(19.84375, 36.959));
+	add(entities.mreboxTall2(19.84375, 36.917));
 	add(entities.stableWallTopMiddleTop(33.75, 35));
 	add(entities.stableWall(33, 35));
 	// Added: 230 / 337
