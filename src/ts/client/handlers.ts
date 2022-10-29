@@ -211,7 +211,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			if (entity.fake) {
 				(entity as Pony)[symPalettePonyInfo] = decodePonyInfo(ponyInfo, mockPaletteManager);
 			} else {
-				console.log('info exist updating');
 				updatePonyInfoWithPoof(game, entity, ponyInfo, crc);
 			}
 		}
