@@ -468,7 +468,7 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			}
 			batch.globalAlpha = 1;
 		};
-
+		const lightOffset = maxY - 2;
 		if (inventoryItems.some(e => e.icon && e.icon.light)) {
 			entity.lightOn = true;
 			entity.lightColor = 0xffffffff;
@@ -485,7 +485,6 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				}
 			}
 			entity.lightBounds = mergeRects(rects);
-			const lightOffset = maxY - 2;
 			entity.lightBounds.y -= lightOffset;
 			entity.lightBounds.h += lightOffset;
 			entity.drawLight = function (batch, options) {
@@ -517,6 +516,8 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			entity.lightSpriteY = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dy));
 			entity.lightSpriteColor = 0xffffffff;
 			entity.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
+			entity.lightSpriteBounds.y -= lightOffset;
+			entity.lightSpriteBounds.h += lightOffset;
 			entity.drawLightSprite = function(batch, options) {
 				const x = cx;
 				const y = cy;
