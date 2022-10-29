@@ -128,13 +128,11 @@ export class ServerActions implements IServerActions, SocketServer {
 	async disconnected() {
 		if (this.client.dead) {
 			this.client.map = this.world.publicMaps.main;
-			if (this.client.pony.options) {
-				this.client.pony.options.health = MAX_HEALTH;
-			}
+			this.client.health.set(MAX_HEALTH);
 			this.world.resetToSpawn(this.client);
 		}
 
-		const state = createCharacterState(this.pony, this.client.map);
+		const state = createCharacterState(this.pony, this.client.map, this.client.health.current);
 
 		const duration = Date.now() - this.client.connectedTime;
 		const leaveReason = this.client.leaveReason || 'disconnected';

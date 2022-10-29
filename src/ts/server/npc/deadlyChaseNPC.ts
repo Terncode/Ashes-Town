@@ -436,7 +436,7 @@ export class DeadlyChaseNPC implements AI {
 
 	private hurtPlayer(client: IClient, damage: number) {
 		if (damage) {
-			const health = client.health.get();
+			const health = client.health.current;
 			client.health.set(Math.round(health - damage));
 		}
 	}
@@ -456,7 +456,7 @@ export class DeadlyChaseNPC implements AI {
 				c.attack(this.entity.id, this.selectedWeapon.type);
 				if (dist < this.ATTACK_RANGE) {
 					if (c.shadowed) { // Let's instantly kill shadow players
-						this.hurtPlayer(c, c.health.get());
+						this.hurtPlayer(c, c.health.current);
 					} else {
 						const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
 						this.hurtPlayer(c, damage);

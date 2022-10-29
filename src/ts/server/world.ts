@@ -498,7 +498,7 @@ export class World {
 			}
 
 			if (!client.dead) {
-				const h = client.health.get();
+				const h = client.health.current;
 				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers) && client.lastWaterDamage < now) {
 					const tile = getTile(client.map, client.pony.x, client.pony.y);
 					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
@@ -1079,7 +1079,7 @@ export class World {
 				const dist = distance(closest, client.pony);
 				if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
 					if (dist < KILL_DISTANCE) {
-						const health = closest.healthHandler.get();
+						const health = closest.healthHandler.current;
 						const maxDamage = weapon.specifications.damage;
 						const damage =  random(maxDamage * 0.75, maxDamage || 1);
 						closest.healthHandler.set(Math.round(health - damage), client);

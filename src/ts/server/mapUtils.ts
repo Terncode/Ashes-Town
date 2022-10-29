@@ -437,7 +437,6 @@ export function createRadroach(waypoints: Point[]) {
 
 export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 10) {
 	const ref = entity.serverUpdate;
-
 	let timeout: NodeJS.Timeout | undefined;
 
 	const c = () => {
@@ -470,7 +469,7 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 			if (entity.reset) {
 				entity.reset();
 			}
-			entity.options!.health = maxHealth,
+			killable.healthHandler.set(maxHealth);
 			entity.serverUpdate = ref;
 			world.addEntity(entity, serverMap);
 			pushUniq(serverMap.killable, entity);
@@ -809,7 +808,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	};
 	const hurtPlayer = (client: IClient): boolean => {
 		const damage = 20;
-		const h = client.health.get();
+		const h = client.health.current;
 		const newH = h - damage;
 		if (0 >= newH) {
 			killPlayer(client, lDeathDoor);
@@ -1135,7 +1134,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				const clients = ash.region.clients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
 				for (const client of clients) {
 					const dist = distanceXY(client.pony.x, client.pony.y, x,y);
-					const h = client.health.get();
+					const h = client.health.current;
 					const a = 1 - (dist / max);
 					const sub = (a * MAX_HEALTH) * 1.25;
 					const newHealth = Math.round(h - sub);
@@ -1150,7 +1149,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < max);
 				for (const killable of killableInRange) {
 					const dist = distanceXY(killable.x, killable.y, x,y);
-					const h = killable.healthHandler.get();
+					const h = killable.healthHandler.current;
 					const a = 1 - (dist / max);
 					const sub = (a * MAX_HEALTH) * 1.25;
 					killable.healthHandler.set(Math.round(h - sub));

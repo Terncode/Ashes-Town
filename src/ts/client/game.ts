@@ -2283,8 +2283,6 @@ export class PonyTownGame implements Game {
 			if (reason) {
 				this.vibrate(SECOND);
 				this.onDeath.next({ message: reason });
-				this.onHealthUpdate.next([this.player.healthBar?.health || MAX_HEALTH, 0]);
-				this.player.health = 0;
 				this.player.drunk = 0;
 				this.player.mintAls = 0;
 				this.player.vignette = 0;
@@ -2294,13 +2292,13 @@ export class PonyTownGame implements Game {
 				if (this.player.healthBar) {
 					this.player.healthBar.health = 0;
 				}
+				this.onHealthUpdate.next([this.player.healthBar?.health || MAX_HEALTH, 0]);
 
 			} else {
 				this.screenEffects.onOptionsUpdate(true);
 				this.player.dead = false;
 				this.onDeath.next(undefined);
 				this.frozen = false;
-				this.player.health = MAX_HEALTH;
 				this.player.dead = false;
 				if (this.player.healthBar) {
 					this.player.healthBar.health = MAX_HEALTH;

@@ -679,7 +679,6 @@ export interface EntityPart {
 
 	maxHealth?: number;
 	healthBar?: HealthBar;
-	health?: number;
 }
 
 export interface HealthBar {
@@ -1124,10 +1123,7 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
-
-	health?: number;
 	maxHealth?: number;
-	healthDamageTaken?: number
 }
 
 export interface NPCOptions {
@@ -1211,6 +1207,7 @@ export interface DecodedUpdate {
 	action: Action | undefined;
 	switchRegion: boolean;
 	playerState: EntityPlayerState | undefined;
+	health: number;
 }
 
 export interface DecodedRegionUpdate {
@@ -2557,8 +2554,9 @@ export const enum UpdateFlags {
 	Action = 128,
 	Name = 256,
 	NameBad = 512,
-	PlayerState = 1024,
-	SwitchRegion = 2048,
+	Health = 1024,
+	PlayerState = 2048,
+	SwitchRegion = 4096,
 	// max 32768
 }
 
