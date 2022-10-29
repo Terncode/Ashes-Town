@@ -6,7 +6,7 @@ import {
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash,
 } from './interfaces';
 import { hasFlag, pushUniq, setFlag } from './utils';
-import { blinkFps, MAX_HEALTH, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -452,13 +452,13 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 }
 
 function getWalkType(speed: number) {
-	switch (speed) {
-		case PONY_SPEED_WALK:
-			return walking;
-		case PONY_SPEED_SPRINT:
-			return trotting;
-	}
-	return trotting;
+	// switch (speed) {
+	// 	case PONY_SPEED_WALK:
+	// 		return walking;
+	// 	case PONY_SPEED_SPRINT:
+	// 		return trotting;
+	// }
+	return PONY_SPEED_TROT <= speed ? trotting : walking;
 }
 
 export function flagsToState(state: EntityState, movingSpeed: number, isSwimming: boolean): AnimatorState<BodyAnimation> {
