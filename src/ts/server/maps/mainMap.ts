@@ -5320,11 +5320,16 @@ export function createMainMap(world: World): ServerMap {
 			{ inv: invPizzaSpoiled, chance: 50 },
 		],
 		overrideHealth: 250,
-		overrideDamage: 25,
-		respawnTime: MINUTE * 10,
+		overrideDamage: 45,
+		respawnTime: MINUTE * 7,
 		despawnRespawnTime: SECOND * 10,
 	};
 	[
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),

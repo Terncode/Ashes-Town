@@ -1709,7 +1709,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ inv: invLemon, chance: 15 },
 			{ inv: invMRE, chance: 3 },
 		],
-		respawnTime: MINUTE * 5,
+		respawnTime: MINUTE * 3,
 		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourMed: ChaserBehavior = {
@@ -1731,7 +1731,7 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		overrideHealth: 145,
 		additionalDamage: 5,
-		respawnTime: MINUTE * 7,
+		respawnTime: MINUTE * 5,
 		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourHigh: ChaserBehavior = {
@@ -1745,7 +1745,7 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		overrideHealth: 170,
 		additionalDamage: 15,
-		respawnTime: MINUTE * 10,
+		respawnTime: MINUTE * 7,
 		despawnRespawnTime: SECOND * 5,
 	};
 	const behaviourGrip: ChaserBehavior = {
