@@ -1,12 +1,14 @@
-import { Controller } from '../serverInterfaces';
+import { Controller, IClient, ServerMap } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { pushUniq, removeItem } from '../../common/utils';
-import { SECOND } from '../../common/constants';
+import { MINUTE, SECOND } from '../../common/constants';
+
+const updatePlayerCountRate = MINUTE;
 
 export interface AI {
 	tick: (delta: number, now: number) => void,
 	running: boolean;
-	activate: () => void;
+	activate: (clientCount: (serverMap: ServerMap) => number) => void;
 	deactivate: () => void;
 }
 
@@ -14,6 +16,7 @@ export interface AI {
 export class AIcontroller implements Controller {
 	private initialized = false;
 	private AIs: AI[] = [];
+	private cache = new Map<ServerMap, number>()
 
 	initialize() {
 		if (this.initialized) {
@@ -21,7 +24,7 @@ export class AIcontroller implements Controller {
 		}
 		setTimeout(() => {
 			for (const ai of this.AIs) {
-				ai.activate();
+				ai.activate(this.getPlayerCountMap);
 			}
 			this.initialized = true;
 		}, SECOND * 5); // We have to wait for map colliders to get initialized
@@ -30,9 +33,28 @@ export class AIcontroller implements Controller {
 			console.log(`Active ${this.AIs.length} AI entities`);
 		}
 	}
+	private getActualPlayerCount(map: ServerMap) {
+		const clients = new Set<IClient>();
+		for (const region of map.regions) {
+			for (const client of region.clients) {
+				clients.add(client);
+			}
+		}
+		return clients.size;
+	}
+	private getPlayerCountMap = (map: ServerMap) => { // Caching client count due to map.clientCount still being broken
+		let count = this.cache.get(map);
+		if (count === undefined) {
+			count = this.getActualPlayerCount(map);
+			this.cache.set(map, count);
+			setTimeout(() => {
+				this.cache.delete(map);
+			}, updatePlayerCountRate);
+		}
+		return count;
+	}
 	update(delta: number, now: number) {
 		timingStart('AIcontroller.update()');
-
 		for (let i = 0; i < this.AIs.length; i++) {
 			if (this.AIs[i].running) {
 				this.AIs[i].tick(delta, now);
@@ -43,7 +65,7 @@ export class AIcontroller implements Controller {
 	add(ai: AI) {
 		pushUniq(this.AIs, ai);
 		if (this.initialized) {
-			ai.activate();
+			ai.activate(this.getPlayerCountMap);
 		}
 	}
 	remove(ai: AI) {

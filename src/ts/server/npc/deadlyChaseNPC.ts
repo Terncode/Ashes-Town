@@ -7,7 +7,7 @@ import { spawnPole, trigger1x1 } from '../../common/entities';
 import { isFacingRight } from '../../common/entityUtils';
 import { CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, Rect, WeaponDescription } from '../../common/interfaces';
 import { rect } from '../../common/rect';
-import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { AI } from '../controllers/aiController';
 import { fixPosition, moveTowards, setEntityName, stopMoving } from '../entityUtils';
@@ -50,6 +50,8 @@ export interface ChaserBehavior {
 	dropItems?: DropItem[];
 	weapons: WeaponDescription[];
 	overrideDamage?: number;
+	damageScaleFactor?: number;
+	healthScaleFactor?: number;
 	additionalDamage?: number;
 	overrideHealth?: number;
 	onSpawnEntity: CreateEntityMethod;
@@ -75,6 +77,8 @@ export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMe
 
 export class DeadlyChaseNPC implements AI {
 	private readonly ATTEMPTS = 250;
+	private readonly MAX_DAMAGE = 90;
+	private readonly MAX_HEALTH = 1000;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
 	private readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly UNSTUCK_RANGE = 4;
@@ -109,6 +113,7 @@ export class DeadlyChaseNPC implements AI {
 	private selectedWeapon: WeaponDescription;
 	private automaticallyDespawn?: NodeJS.Timeout;
 	private generatedDropItems: (() => InventoryItem)[] = [];
+	private getPlayerCount: () => number = () => 0;
 
 	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
 		this.area = spawnable.automaticArea;
@@ -210,7 +215,15 @@ export class DeadlyChaseNPC implements AI {
 		this.nextClientAttempt = 0;
 		this.stuckCounter = 0;
 		this.pathFindFailed = 0;
-		const killable = createNpcHealthHandler(npc, this.onHurt, this.onDeath, this.behavior.overrideHealth || MAX_HEALTH);
+		let maxHealth = this.behavior.overrideHealth || MAX_HEALTH;
+		if (this.behavior.healthScaleFactor) {
+			const clientsOnMap = this.getPlayerCount();
+			console.log('clientsOnMap', clientsOnMap);
+			const newMaxHealth = Math.floor(clientsOnMap * this.behavior.healthScaleFactor + maxHealth);
+			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
+		}
+
+		const killable = createNpcHealthHandler(npc, this.onHurt, this.onDeath, maxHealth);
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
@@ -431,7 +444,12 @@ export class DeadlyChaseNPC implements AI {
 	private attack(now: number) {
 		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.fireRate && this.entity && this.entity.region) {
 			this.lastAttack = now;
-			const damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
+			let damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
+			if (this.behavior.damageScaleFactor) {
+				const clientsOnMap = this.getPlayerCount();
+				const newDamage = Math.floor(clientsOnMap * this.behavior.damageScaleFactor + damage);
+				damage = clamp(Math.round(newDamage), 0, this.MAX_DAMAGE);
+			}
 			const actualDamage = random(damage * 0.75, damage || 1);
 			for (const c of this.entity.region.clients) {
 				const dist = distance(c.pony, this.entity);
@@ -674,7 +692,8 @@ export class DeadlyChaseNPC implements AI {
 		timingEnd();
 	}
 
-	activate() {
+	activate(getPlayerCount: (serverMap: ServerMap) => number) {
+		this.getPlayerCount = () => getPlayerCount(this.serverMap);
 		this.deactivate();
 		this._active = true;
 		this.spawnTriggers();

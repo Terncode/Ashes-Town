@@ -2431,11 +2431,22 @@ export function createCopyMainMap(world: World): ServerMap {
 			{ inv: invMeatStickEmpty, chance: 100 }
 		], // optional
 		overrideHealth: 250, // Override max health
+		overrideDamage: 1,
+		damageScaleFactor: 0.5, // damage = (TOTAL_PLAYER_ON_MAP * DAMAGE_FACTOR) + OVERRIDE_DAMAGE or WEAPON DAMAGE; MAX 90
+		healthScaleFactor: 0.5, // maxHealth = (TOTAL_PLAYER_ON_MAP * HEALTH_FACTOR) + OVERRIDE_HEALH or DEFAULT_MAX_HEALTH; MAX 1000
 		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: 1000,
 	};
+	const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 
-	world.aiController!.add(new DeadlyChaseNPC(spawnable, map, world, behaviour));
+	// Ignore this function this is for faking player count in dev
+	const copy = dc.activate;
+	dc.activate = () => {
+		const fakePlayerCount = 50;
+		copy.apply(dc, [() => fakePlayerCount]); // Mocking player count function
+	};
+
+	world.aiController!.add(dc);
 
 
 	const spawnable2: Spawnable = {
