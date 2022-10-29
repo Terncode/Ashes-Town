@@ -10,13 +10,13 @@ import { rect } from '../../common/rect';
 import { /*attachDebugMethod,*/ distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { AI } from '../controllers/aiController';
-import { fixPosition, moveTowards, setEntityName } from '../entityUtils';
+import { fixPosition, moveTowards, setEntityName, stopMoving } from '../entityUtils';
 import { dropInventoryItem } from '../inventoryServerUtils';
 import { holdItem } from '../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { World } from '../world';
-import { createNpcHealthHandler, stopMoving } from './aIUtils';
+import { createNpcHealthHandler } from './aIUtils';
 import { PathFinder } from './pathFinder';
 
 

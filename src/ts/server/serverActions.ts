@@ -1115,11 +1115,14 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.dead && Date.now() - this.client.dead > RESPAWN_TIME) {
 			this.client.health.set(100);
 			this.client.dead = undefined;
+			this.client.reporter.systemLog(`Respawned`);
 			if (this.client.map !== this.world.publicMaps.main) {
 				goToMap(this.world, this.client, 'main');
 			} else {
 				this.world.resetToSpawn(this.client);
 				this.world.addEntity(this.client.pony, this.client.map);
+				this.client.lastX = this.client.pony.x;
+				this.client.lastY = this.client.pony.y;
 			}
 
 			return true;

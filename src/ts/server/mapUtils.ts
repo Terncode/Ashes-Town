@@ -10,7 +10,7 @@ import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../common/constants';
 import { sayTo, saySystem } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation } from './entityUtils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from './entityUtils';
 import { includes, hasFlag, distanceXY, pushUniq, removeItem } from '../common/utils';
 import { holdItem, killPlayer, teleportTo } from './playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
@@ -26,7 +26,7 @@ import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
-import { createNpcHealthHandler, stopMoving } from './npc/aIUtils';
+import { createNpcHealthHandler } from './npc/aIUtils';
 import { isFacingRight, isInTheAir } from '../common/entityUtils';
 import { isEntityColliding } from '../common/collision';
 

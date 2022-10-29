@@ -125,6 +125,13 @@ export function updateEntityVelocity(entity: ServerEntity, vx: number, vy: numbe
 	}
 }
 
+
+export function stopMoving(serverEntity: ServerEntity, now: number) {
+	if (serverEntity.vx !== 0 && serverEntity.vy !== 0) {
+		updateEntityVelocity(serverEntity, 0, 0, now);
+	}
+}
+
 export function updateEntity(entity: ServerEntity, switchRegion: boolean) {
 	const flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
 	const { x, y, vx, vy } = entity;

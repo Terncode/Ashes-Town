@@ -24,7 +24,7 @@ import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
 	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving
 } from './entityUtils';
 import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
@@ -1929,6 +1929,8 @@ export function killPlayer(client: IClient, world: World, localizationIndex: str
 	removeMintAltEffect(client);
 	clearEffects(client);
 	const id = client.pony.id;
+	stopMoving(client.pony, Date.now());
+	client.reporter.systemLog(`Killed`);
 	if (client.pony.region) {
 		for (const c of client.pony.region!.clients) {
 			if (c === client) {

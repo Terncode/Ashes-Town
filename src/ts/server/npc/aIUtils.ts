@@ -1,14 +1,8 @@
 
 import { clamp } from 'lodash';
 import { MAX_HEALTH } from '../../common/constants';
-import { updateEntityOptions, updateEntityVelocity } from '../entityUtils';
+import { updateEntityOptions } from '../entityUtils';
 import { IClient, KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
-
-export function stopMoving(npc: ServerEntity, now: number) {
-	if (npc.vx !== 0 &&	npc.vy !== 0) {
-		updateEntityVelocity(npc, 0, 0, now);
-	}
-}
 
 export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) {
 	if (!region) {
