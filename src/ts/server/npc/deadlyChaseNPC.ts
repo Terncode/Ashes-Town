@@ -118,8 +118,23 @@ export class DeadlyChaseNPC implements AI {
 	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
 		this.area = spawnable.automaticArea;
 		this.selectedWeapon = sample(behavior.weapons)!;
-		this.pathFinderRate = this.spawnable.speed === 'trotter' ? 0.5 : ('sprinter' ? 0.25 : 1);
-		this.speed = this.spawnable.speed === 'trotter' ? PONY_SPEED_TROT + 1 : ('sprinter' ? PONY_SPEED_SPRINT + 1: PONY_SPEED_WALK);
+		switch(this.spawnable.speed) {
+			case 'sprinter': {
+				this.pathFinderRate = 0.25;
+				this.speed = PONY_SPEED_SPRINT + 1;
+				break;
+			}
+			case 'trotter': {
+				this.pathFinderRate = 0.5;
+				this.speed = PONY_SPEED_TROT + 1;
+				break;
+			}
+			case 'walker': {
+				this.pathFinderRate = 1;
+				this.speed = PONY_SPEED_WALK;
+				break;
+			}
+		}
 		if (spawnable.defaultTrigger) {
 			this.defaultTrigger = spawnable.defaultTrigger;
 		}
@@ -218,7 +233,6 @@ export class DeadlyChaseNPC implements AI {
 		let maxHealth = this.behavior.overrideHealth || MAX_HEALTH;
 		if (this.behavior.healthScaleFactor) {
 			const clientsOnMap = this.getPlayerCount();
-			console.log('clientsOnMap', clientsOnMap);
 			const newMaxHealth = Math.floor(clientsOnMap * this.behavior.healthScaleFactor + maxHealth);
 			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
 		}
