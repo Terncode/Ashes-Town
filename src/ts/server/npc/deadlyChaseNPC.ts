@@ -339,7 +339,7 @@ export class DeadlyChaseNPC implements AI {
 				this.triggers.push(serverEntity);
 			}
 		} else {
-			const m = 5;
+			const m = 3;
 			const triggerCount = Math.ceil((this.area!.h / m + this.area!.h / m) || 1);
 			for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
 				const { x, y } = randomPoint(this.area!);
