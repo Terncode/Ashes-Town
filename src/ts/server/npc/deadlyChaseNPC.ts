@@ -218,7 +218,6 @@ export class DeadlyChaseNPC implements AI {
 		let maxHealth = this.behavior.overrideHealth || MAX_HEALTH;
 		if (this.behavior.healthScaleFactor) {
 			const clientsOnMap = this.getPlayerCount();
-			console.log('clientsOnMap', clientsOnMap);
 			const newMaxHealth = Math.floor(clientsOnMap * this.behavior.healthScaleFactor + maxHealth);
 			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
 		}
