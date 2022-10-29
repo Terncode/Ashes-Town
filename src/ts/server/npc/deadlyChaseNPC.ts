@@ -1,6 +1,6 @@
 import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../common/collision';
-import { MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
+import { MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../common/constants';
 import { encodeExpression } from '../../common/encoders/expressionEncoder';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
@@ -37,7 +37,7 @@ export interface Spawnable {
 	automaticArea?: Rect;
 	spawnSafe?: Point;
 	triggerSafe?: Point;
-	speed: 'sprinter' | 'walker';
+	speed: 'trotter' | 'sprinter' | 'walker';
 	predefinedTriggers?: (PointWithTrigger)[];
 	predefinedSpawns?: (Point)[];
 	predefinedDespawnTriggers?: (PointWithTrigger)[];
@@ -118,8 +118,8 @@ export class DeadlyChaseNPC implements AI {
 	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
 		this.area = spawnable.automaticArea;
 		this.selectedWeapon = sample(behavior.weapons)!;
-		this.pathFinderRate = this.spawnable.speed === 'sprinter' ? 0.25 : 1;
-		this.speed = this.spawnable.speed === 'sprinter' ? PONY_SPEED_SPRINT : PONY_SPEED_WALK;
+		this.pathFinderRate = this.spawnable.speed === 'trotter' ? 0.5 : ('sprinter' ? 0.25 : 1);
+		this.speed = this.spawnable.speed === 'trotter' ? PONY_SPEED_TROT + 1 : ('sprinter' ? PONY_SPEED_SPRINT + 1: PONY_SPEED_WALK);
 		if (spawnable.defaultTrigger) {
 			this.defaultTrigger = spawnable.defaultTrigger;
 		}
@@ -218,6 +218,7 @@ export class DeadlyChaseNPC implements AI {
 		let maxHealth = this.behavior.overrideHealth || MAX_HEALTH;
 		if (this.behavior.healthScaleFactor) {
 			const clientsOnMap = this.getPlayerCount();
+			console.log('clientsOnMap', clientsOnMap);
 			const newMaxHealth = Math.floor(clientsOnMap * this.behavior.healthScaleFactor + maxHealth);
 			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
 		}
