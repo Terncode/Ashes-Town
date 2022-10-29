@@ -485,6 +485,9 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 				}
 			}
 			entity.lightBounds = mergeRects(rects);
+			const lightOffset = maxY - 2;
+			entity.lightBounds.y -= lightOffset;
+			entity.lightBounds.h += lightOffset;
 			entity.drawLight = function (batch, options) {
 				//const [x, y] = getXY(this);
 				const x = cx;
