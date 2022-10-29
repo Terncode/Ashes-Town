@@ -425,7 +425,7 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 			if (i !== 0) {
 				dy += 2;
 			}
-			return [dx, dy, currentTime, eio];
+			return [Math.round(dx), Math.round(dy), currentTime, eio];
 		};
 
 		const flying: undefined | Flying = options.flying && options.flying;
