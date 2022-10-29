@@ -1117,6 +1117,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	async respawn() {
 		if (this.client.dead && Date.now() - this.client.dead > RESPAWN_TIME) {
 			this.client.health.set(100);
+			this.client.dead = undefined;
 			if (this.client.map !== this.world.publicMaps.main) {
 				goToMap(this.world, this.client, 'main');
 			} else {
@@ -1124,7 +1125,6 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.world.addEntity(this.client.pony, this.client.map);
 			}
 
-			this.client.dead = undefined;
 			return true;
 		}
 		return false;
