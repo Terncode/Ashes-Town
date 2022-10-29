@@ -338,7 +338,7 @@ export class PonyTownGame implements Game {
 	private showWallPlaceholder = false;
 	private heartBeatIndex = 0;
 	private nextHartBeat = 0;
-	private pingTimeout?: number;
+	private pingTimeout?: NodeJS.Timeout;
 	private lastPing = 0;
 	onDeath = new Subject<DeathScreen | undefined>();
 	lastShoot = 0;
@@ -2315,7 +2315,7 @@ export class PonyTownGame implements Game {
 				await this[symGameSocket]!.server.ping();
 				const after = Date.now();
 				this.lastPing = clamp(Math.round(after - before), 0, 999);
-				setTimeout(this.ping, PING);
+				this.pingTimeout = setTimeout(this.ping, PING);
 			}
 		}
 	}
