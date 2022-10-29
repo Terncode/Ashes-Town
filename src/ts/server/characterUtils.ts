@@ -327,7 +327,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 		setDrunkAndState(client, options.drunk || 0);
 	}
 	if (options.mintAls) {
-		addMintAltEffect(client, world);
+		addMintAltEffect(client);
 	}
 
 	pushUpdateEntity({

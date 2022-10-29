@@ -5029,17 +5029,17 @@ export function createMainMap(world: World): ServerMap {
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	//createLandmine(49.125, 18.625, map, add, remove);
-	createLandmine(151.688, 122.75,  map, world, add, remove);
-	createLandmine(156.906, 125.458, map, world, add, remove);
-	createLandmine(148.469, 128.875, map, world, add, remove);
-	createLandmine(139.813, 129.75,  map, world, add, remove);
-	createLandmine(120.719, 116.625, map, world, add, remove);
-	createLandmine(145.25,  36.375,  map, world, add, remove);
-	createLandmine(139.25,  4.875,   map, world, add, remove);
-	createLandmine(7.75,    144.583, map, world, add, remove);
-	createLandmine(16.844,  131.958, map, world, add, remove);
-	createLandmine(121.5,   26.625,  map, world, add, remove);
-	createLandmine(5.71875, 149.625, map, world, add, remove);
+	createLandmine(151.688, 122.75,  map, add, remove);
+	createLandmine(156.906, 125.458, map, add, remove);
+	createLandmine(148.469, 128.875, map, add, remove);
+	createLandmine(139.813, 129.75,  map, add, remove);
+	createLandmine(120.719, 116.625, map, add, remove);
+	createLandmine(145.25,  36.375,  map, add, remove);
+	createLandmine(139.25,  4.875,   map, add, remove);
+	createLandmine(7.75,    144.583, map, add, remove);
+	createLandmine(16.844,  131.958, map, add, remove);
+	createLandmine(121.5,   26.625,  map, add, remove);
+	createLandmine(5.71875, 149.625, map, add, remove);
 
 
 	add(entities.landmineAsh (151.59375, 57.75));

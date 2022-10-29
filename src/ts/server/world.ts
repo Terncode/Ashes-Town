@@ -508,7 +508,7 @@ export class World {
 						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
 						const newHealth = h - 1;
 						if (newHealth <= 0) {
-							killPlayer(client, this, inRadioActive ? lDeathRadioActive : lDeathDrowned);
+							killPlayer(client, inRadioActive ? lDeathRadioActive : lDeathDrowned);
 						} else {
 							client.health.set(newHealth);
 						}
@@ -833,7 +833,7 @@ export class World {
 			setDrunkAndState(client, drunkLevel);
 		}
 		if (mintAls) {
-			addMintAltEffect(client, this);
+			addMintAltEffect(client);
 		}
 
 		this.addEntity(client.pony, client.map);

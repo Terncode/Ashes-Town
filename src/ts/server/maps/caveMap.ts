@@ -951,10 +951,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lightsourceToyTrader3(21.625, 13.375));
 
 	add(entities.trigger3x3(18.5, 10.125)).trigger = (_, client) => {
-		killPlayer(client, world, lDeathOutOfBounds);
+		killPlayer(client, lDeathOutOfBounds);
 	};
 	add(entities.trigger3x3(21.40625, 10.125)).trigger = (_, client) => {
-		killPlayer(client, world, lDeathOutOfBounds);
+		killPlayer(client, lDeathOutOfBounds);
 	};
 
 	add(entities.powergenerator1(22.15625, 14.125));

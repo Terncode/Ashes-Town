@@ -812,7 +812,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		const h = client.health.get();
 		const newH = h - damage;
 		if (0 >= newH) {
-			killPlayer(client, world, lDeathDoor);
+			killPlayer(client, lDeathDoor);
 			return true;
 		}
 		client.health.set(newH);
@@ -838,7 +838,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 					}
 				}
 				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
-					killPlayer(client, world, lDeathDoor);
+					killPlayer(client, lDeathDoor);
 				}
 			};
 		}
@@ -1039,7 +1039,7 @@ export function upscaleTiles(oldWidth: number, newWith: number, tiles: number[],
 }
 
 
-export function createLandmine(x: number, y: number, map: ServerMap, world: World, add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean) {
+export function createLandmine(x: number, y: number, map: ServerMap, add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean) {
 	const DETONATION_TIME = 1.5;
 	const EXPLOSION_DURATION = 0.5;
 	const PRESENCE_OF_EXPLOSION_ENTITY = 1;
@@ -1140,7 +1140,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, world: Worl
 					const sub = (a * MAX_HEALTH) * 1.25;
 					const newHealth = Math.round(h - sub);
 					if (newHealth <= 0) {
-						killPlayer(client, world, lDeathLandMine);
+						killPlayer(client, lDeathLandMine);
 					} else {
 						client.health.set(Math.round(h - sub));
 					}
@@ -1158,7 +1158,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, world: Worl
 			}
 		} else {
 			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, world, lDeathLandMine);
+				killPlayer(client, lDeathLandMine);
 			};
 		}
 	};

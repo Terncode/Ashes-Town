@@ -324,6 +324,11 @@ function sayWhisper(
 	if (target === undefined || target.shadowed || isHiddenBy(client, target)) {
 		saySystem(client, `Couldn't find this player`);
 	} else {
+		if (target.dead) {
+			saySystem(client, `Player is dead`);
+			return;
+		}
+
 		const friend = isFriend(client, target);
 
 		if (!friend && client.accountSettings.ignoreNonFriendWhispers) {

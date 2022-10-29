@@ -854,25 +854,25 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}, true),
-		command(['consume'], '/consume - consume held item', '', ({ world }, client) => {
+		command(['consume'], '/consume - consume held item', '', ({ }, client) => {
 			const hold = client.pony.options!.hold || 0;
 			if (!hold) return saySystem(client, 'You aren\'t holding anything');
 
 			if (isDrink(hold)) {
-				drinkBeverage(client, world);
+				drinkBeverage(client);
 				return;
 			}
 			if (isEatable(hold)) {
-				eatHeldItem(client, world);
+				eatHeldItem(client);
 				return;
 			}
 			return saySystem(client, 'You cannot consume this item');
 		}),
-		command(['drink'], '/drink - drink held item', '', ({ world }, client) => {
-			drinkBeverage(client, world);
+		command(['drink'], '/drink - drink held item', '', ({ }, client) => {
+			drinkBeverage(client);
 		}),
-		command(['eat'], '/eat - eat held item', '', ({world}, client) => {
-			eatHeldItem(client, world);
+		command(['eat'], '/eat - eat held item', '', ({}, client) => {
+			eatHeldItem(client);
 		}),
 
 		// superadmin
@@ -1108,8 +1108,8 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({world}, client) => {
-			killPlayer(client,world, 'Killed by command');
+		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
+			killPlayer(client, 'Killed by command');
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));
