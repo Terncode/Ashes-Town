@@ -202,8 +202,7 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
-
-				if (mod <= RoleState.Op && isHiddenBy(this.client, entity.client)) {
+				if (!mod && isHiddenBy(this.client, entity.client)) {
 					pushRemoveEntityToClient(this.client, entity);
 					this.client.updateSelection(entityId, 0);
 					return;
