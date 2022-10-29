@@ -237,18 +237,18 @@ export class World {
 
 		return this.maxId;
 	}
-	addEntity(entity: ServerEntity, map: ServerMap) {
+	addEntity(entity: ServerEntity, map: ServerMap, deadClient = false) {
 		if (DEVELOPMENT) {
 			if (entity.update) {
 				console.error('Entity update() method is only for client-side use');
 			}
 
-			if (entity.id && this.entityById.has(entity.id)) {
+			if (entity.id && this.entityById.has(entity.id) && !deadClient) {
 				console.error(`Entity already added to the world ${getEntityTypeName(entity.type)} [${entity.id}]`);
 			}
 		}
 		if (entity.client) {
-			map.clientCount++;
+			//map.clientCount++;
 		}
 
 
@@ -273,7 +273,7 @@ export class World {
 			entity.despawnTimeout = undefined;
 		}
 		if (entity.client && removed) {
-			map.clientCount--;
+			//map.clientCount--;
 		}
 
 		this.entityById.delete(entity.id);
@@ -331,7 +331,7 @@ export class World {
 		unsubscribeFromAllRegions(client, false);
 
 		if (client.pony.region) {
-			client.map.clientCount--;
+			//client.map.clientCount--;
 			removeFromRegion(client.pony, client.pony.region, client.map);
 		}
 
@@ -357,7 +357,7 @@ export class World {
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
-		map.clientCount++;
+		//map.clientCount++;
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);

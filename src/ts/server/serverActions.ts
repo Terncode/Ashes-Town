@@ -244,7 +244,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.isSwitchingMap)
 			return;
 
-		useHeldItem(this.client, this.world);
+		useHeldItem(this.client);
 	}
 	@Method({ rateLimit: '3/s', serverRateLimit: '8/s', binary: [Bin.U8] })
 	action(action: Action) {
@@ -1120,7 +1120,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				goToMap(this.world, this.client, 'main');
 			} else {
 				this.world.resetToSpawn(this.client);
-				this.world.addEntity(this.client.pony, this.client.map);
+				this.world.addEntity(this.client.pony, this.client.map, true);
 				this.client.lastX = this.client.pony.x;
 				this.client.lastY = this.client.pony.y;
 			}
