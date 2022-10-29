@@ -5,7 +5,7 @@ import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
-	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect
+	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
@@ -343,7 +343,8 @@ function mergeRects(rects: Rect[]) {
 	return rect(x, y, h, w);
 }
 
-function createItemEntity(options: any, id: number, x: number, y: number): Entity {
+const defaultPalette = createPalette(sprites.defaultPalette);
+function createItemEntity(options: any, id: number, x: number, y: number, paletteManager: PaletteManager): Entity {
 	const maxTime = 1500;
 	const halfTime = maxTime * 0.5;
 	const items = options.items as InventoryItem[];
@@ -374,23 +375,27 @@ function createItemEntity(options: any, id: number, x: number, y: number): Entit
 	entity.id = id;
 	entity.bounds = rect(-7, -7, 21, 21);
 	if (!SERVER || TESTS) {
-		const defaultPalette = createPalette(sprites.defaultPalette);
 		for (const item of inventoryItems) {
 			let sprite = item.icon && item.icon.sprite;
 			const spriteAnimated = item.icon && item.icon.spriteAnimated;
+			if (!entity.palettes) {
+				entity.palettes = [];
+			}
 			if (spriteAnimated) {
-				const palette = createPalette(spriteAnimated.palette);
+				const palette = paletteManager.addArray(spriteAnimated.palette);
 				item.palette = palette;
+				palette && entity.palettes.push(palette);
 			} else {
 				sprite = sprite || sprites.missing_texture;
-				const palette = createPalette(att(sprite.palettes, (item.icon && item.icon.palletIndex) || 0));
-				entity.palettes = [];
-				defaultPalette && entity.palettes.push(defaultPalette);
-				palette && entity.palettes.push(palette);
-				item.palette = palette;
+				const spritePalette = att(sprite.palettes, (item.icon && item.icon.palletIndex) || 0);
+				if(spritePalette) {
+					const palette = paletteManager.addArray(spritePalette);
+					defaultPalette && entity.palettes.push(defaultPalette);
+					palette && entity.palettes.push(palette);
+					item.palette = palette;
+				}
 			}
 		}
-
 		let actualTime: undefined | number;
 		let timeCalculated = 0;
 		const maxThrowTime = 350;
@@ -1063,7 +1068,7 @@ function createEntityOrPony(
 
 		return entity;
 	} else if (type === item.type) {
-		const item = createItemEntity(options, id, x, y);
+		const item = createItemEntity(options, id, x, y, game.paletteManager);
 		return item;
 	} else {
 		const entity = createAnEntity(type, id, x, y, options, game.paletteManager, game);
