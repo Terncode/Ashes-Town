@@ -108,7 +108,7 @@ export const lDeathDoor = DefinedLocalization.define({
 	ru: 'Вас раздавила дверь.',
 });
 
-export const lGiveItemFailedInvHold = DefinedLocalization.define({
-	default: 'Unable to give item because you are holding an inventory item',
-	// ru: ''
+export const lReceiveItemFailedInvHold = DefinedLocalization.define({
+	default: 'Unable to receive item because you are holding an inventory item',
+	ru: 'Невозможно принять предмет потому что вы держите инвентарный предмет'
 });
