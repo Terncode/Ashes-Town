@@ -435,7 +435,7 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 10) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 7) {
 	const ref = entity.serverUpdate;
 	let timeout: NodeJS.Timeout | undefined;
 
