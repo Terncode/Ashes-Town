@@ -1686,6 +1686,7 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 					} else {
 						const result = handleItemDrop(client, inv(1), world);
 						if (result) {
+							client.reporter.systemLog(`Dropped item from mouth ${inv.id} ${client.pony.x} ${client.pony.y}`);
 							unholdItem(client.pony);
 						}
 					}
@@ -2055,4 +2056,10 @@ export function removeTheFence(client: IClient, refund = false) {
 			client.money.set(caps + fenceRefundPrice);
 		}
 	}
+}
+
+
+export function getHoldItemName(serverEntity: ServerEntity) {
+	const n = serverEntity.options?.hold;
+	return n ? entities.getEntityTypeName(n) : 'none';
 }

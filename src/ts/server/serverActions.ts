@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy, getHoldItemName } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient } from './entityUtils';
@@ -117,7 +117,8 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.loading = true;
 		this.client.placedEntities = [];
 
-		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" [${this.client.ip}]`);
+		const state = getHoldItemName(this.client.pony);
+		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" (h:${state}) [${this.client.ip}]`);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
 			setTimeout(() => this.world.joinClientToQueue(this.client), 5000);
@@ -150,7 +151,9 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
 		this.client.characterState = state;
-		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) (${formatDuration(duration)})`);
+		const name = this.client.characterName;
+		const heldItem = getHoldItemName(this.client.pony);
+		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) "${name}" (h:${heldItem}) cid: ${this.client.characterId}  (${formatDuration(duration)})`);
 		this.world.leaveClient(this.client);
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);

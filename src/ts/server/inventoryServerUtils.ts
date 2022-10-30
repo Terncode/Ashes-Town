@@ -299,7 +299,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	}
 	const result = handleItemDrop(client, invItem, world, amount);
 	if (result) {
-		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''} ${client.pony.x} ${client.pony.y}`);
+		client.reporter.systemLog(`Dropped item from inv ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''} ${client.pony.x} ${client.pony.y}`);
 		removeNegativeItem(inventoryItems, invItem);
 		removeExtraSlots(inventoryItems, client.inventory.size());
 		client.inventory.save(inventoryItems);
@@ -400,7 +400,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					}
 				}
 			}
-			clientInteract.reporter.systemLog(`picked up ${JSON.stringify(itemsAdded)} ${serverEntity.x} ${serverEntity.y}`);
+			clientInteract.reporter.systemLog(`Picked up ${JSON.stringify(itemsAdded)} ${serverEntity.x} ${serverEntity.y}`);
 			if (entity.despawnTimeout) {
 				clearTimeout(entity.despawnTimeout);
 				entity.despawnTimeout = undefined;

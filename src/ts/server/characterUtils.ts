@@ -19,7 +19,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -330,7 +330,8 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 
 	cleanupPonyOptions(client.pony);
 	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
-	client.reporter.systemLog(`Swapped to "${client.characterName}"`);
+	const holdItem = getHoldItemName(client.pony);
+	client.reporter.systemLog(`Swapped to "${client.characterName}" (h:${holdItem}) cid: ${client.characterId}`);
 	client.lastSwap = Date.now();
 }
 function getSimilarityScore(obj: any, obj2: any): number {
