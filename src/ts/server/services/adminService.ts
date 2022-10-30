@@ -219,10 +219,10 @@ export class AdminService {
 		});
 
 		this.ponies = new LiveList<Character>(db.Character, {
-			fields: ['_id', 'createdAt', 'updatedAt', 'lastUsed', 'account', 'name', 'flags'],
+			fields: ['_id', 'createdAt', 'updatedAt', 'lastUsed', 'account', 'name', 'flags', 'state'],
 			noStore: true,
-			clean: ({ _id, createdAt, updatedAt, account, name, flags, lastUsed }) =>
-				({ _id, createdAt, updatedAt, account, name, flags, lastUsed }),
+			clean: ({ _id, createdAt, updatedAt, account, name, flags, lastUsed, state }) =>
+				({ _id, createdAt, updatedAt, account, name, flags, lastUsed, state }),
 			fix: pony => {
 				if (pony.account) {
 					pony.account = accountId(pony.account.toString());
