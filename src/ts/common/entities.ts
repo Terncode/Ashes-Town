@@ -7107,7 +7107,7 @@ export const satana6 = doodad(n('satana6'), sprites.halloweenBlood_satana6, 0, -
 export const satana7 = doodad(n('satana7'), sprites.halloweenBlood_satana7, 0, -6, 0);
 
 export const bloodFan = doodad(n('bloodFan'), sprites.halloweenBlood_fanblood, 0, 59, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const bloodSink = doodad(n('bloodSink'), sprites.halloweenBlood_sinkblood, 1, 20, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const bloodSink = doodad(n('bloodSink'), sprites.halloweenBlood_sinkblood, 1, 18, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatue = doodad(n('bloodStatue'), sprites.halloweenBlood_lunablood, 13, 90, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatue2 = doodad(n('bloodStatue2'), sprites.halloweenBlood_luna2blood, 10, 45, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatuelunaFountain = doodad(n('bloodStatuelunaFountain'), sprites.statueluna_circle, 61, 18, 1);
