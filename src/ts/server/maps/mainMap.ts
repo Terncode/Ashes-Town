@@ -7,7 +7,7 @@ import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags,
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity, checkNotCollecting,
+	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
@@ -287,7 +287,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
-	const isEaster = holiday === Holiday.Easter;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -1351,24 +1350,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.cruxi1(54.78125, 133.25));
 	add(entities.cruxi2(93.625, 95.5));
 	add(entities.deadPony(103.3, 150));
-
-	if (isEaster) {
-		const giveBasket = createCoolDownGive(entities.basket.type);
-
-		// spot 1
-		add(entities.basketBin(73, 74)).interact = giveBasket;
-		add(entities.eggBasket2(73.53, 74.88));
-		add(entities.eggBasket3(74.41, 73.92));
-		add(entities.eggBasket4(74.16, 74.17));
-		add(createSign(74, 73.80, 'Egg baskets', giveBasket, entities.signQuest));
-
-		// spot 2
-		add(entities.basketBin(33 + 70, 34 + 53)).interact = giveBasket;
-		add(entities.eggBasket2(33.53 + 70, 34.88 + 53));
-		add(entities.eggBasket3(34.41 + 70, 33.92 + 53));
-		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
-		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
-	}
 
 	if (isChristmas || isNewYears) {
 		add(entities.lightsourceCopperCaps(37.25, 41.625));
@@ -5348,10 +5329,10 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.UpdateController(map));
 	ctrls.push(new ctrl.LightController(world, map));
 	ctrls.push(new ctrl.CloudController(world, map, 5));
-	ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity, checkNotCollecting));
+	ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
 
 	//ctrls.push(new ctrl.CollectableController(
 	//	world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
@@ -5366,11 +5347,11 @@ export function createMainMap(world: World): ServerMap {
 	// 	() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, undefined, undefined, 0.08));
+		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capPurse], 0.8, pickCapPurse, checkNotCollecting, 1, undefined, undefined, 0.02));
+		world, map, [entities.capPurse], 0.8, pickCapPurse, undefined, 1, undefined, undefined, 0.02));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capMedkit], 0.05, pickCapMedkit, checkNotCollecting, 1, undefined, undefined, 0.009));
+		world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(136, 29.25, 4.5, 0.75),

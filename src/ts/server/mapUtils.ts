@@ -180,7 +180,7 @@ const patchTypes = [
 	entities.cloverPatch3, entities.cloverPatch4, entities.cloverPatch5, entities.cloverPatch6, entities.cloverPatch7
 ].map(x => x.type);
 
-const eggBasketTypes = entities.eggBaskets.map(b => b.type);
+//const eggBasketTypes = entities.eggBaskets.map(b => b.type);
 
 export function pickUpEntity(client: IClient, entity: number) {
 	const hold = client.pony.options && client.pony.options.hold;
@@ -275,7 +275,7 @@ export function checkLantern(client: IClient) {
 	return canPick;
 }
 
-export function checkBasket(client: IClient) {
+/*export function checkBasket(client: IClient) {
 	const options = client.pony.options as PonyOptions;
 	const canPick = includes(eggBasketTypes, options.hold);
 
@@ -284,15 +284,15 @@ export function checkBasket(client: IClient) {
 	}
 
 	return canPick;
-}
+}*/
 
-export function checkNotCollecting(client: IClient) {
+/*export function checkNotCollecting(client: IClient) {
 	const options = client.pony.options as PonyOptions;
 	const canPick = includes(eggBasketTypes, options.hold) ||
 		options.hold === entities.jackoLanternOn.type ||
 		options.hold === entities.jackoLanternOff.type;
 	return !canPick;
-}
+}*/
 
 export function positionCap(map: ServerMap) {
 	const patch = sample(findEntities(map, e => includes(patchTypes, e.type)));

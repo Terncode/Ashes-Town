@@ -525,7 +525,6 @@ function filterTradeItems(type: number, name: string ) {
 const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
 const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
 const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
-//const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
 
 function createFreeItemGive() {
 	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);

@@ -7,7 +7,7 @@ import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags,
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDirectionSign, pickEntity, checkNotCollecting, pickGift, checkLantern,
+	addSpawnPointIndicators, createDirectionSign, pickEntity, /*checkNotCollecting,*/ pickGift, checkLantern,
 	pickCandy, pickCap, createDogBright, createLandmine,
 } from '../mapUtils';
 import {
@@ -120,7 +120,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
-	const isEaster = holiday === Holiday.Easter;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -756,24 +755,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.woodenfencediagonal1 (46, 13));
 	add(entities.woodenfencediagonal2 (48, 13));
 
-	add(entities.mrebox (93, 58)).interact = giveMethod(entities.mre1.type);
-
-
-	add(entities.mrebox (94.5, 58)).interact = giveMethod(entities.mre1.type);
-	add(entities.mreboxTall (94.5, 58)).interact = giveMethod(entities.mre1.type);
-
-	add(entities.mrebox (96, 58)).interact = giveMethod(entities.mre1.type);
-	add(entities.mreboxTall (96, 58)).interact = giveMethod(entities.mre1.type);
-	add(entities.mreboxTall2 (96, 58)).interact = giveMethod(entities.mre1.type);
-
-	add(entities.ammobox1556white (96.125, 61));
-	add(entities.ammobox1556whiteTall2 (96.125, 61));
-	add(entities.ammobox1greenTall2 (96.125, 61));
-	add(entities.ammobox1greenTall (96.125, 61));
-	add(entities.ammobox1green (93.25, 61));
-	add(entities.ammobox1brown (94.6875, 61));
-	add(entities.ammobox1green (96.125, 61));
-
 	add(entities.barrelburied2 (96.125, 67));
 
 	if (DEVELOPMENT) {
@@ -978,29 +959,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(createCookieTable(32.7 + xmasTreeX, 26.5 + xmasTreeY));
 	}
 
-	if (isEaster) {
-		const giveBasket = giveMethod(entities.basket.type);
-
-		// spot 1
-		add(entities.basketBin(73.00, 74.00)).interact = giveBasket;
-		add(entities.eggBasket2(73.53, 74.88));
-		add(entities.eggBasket3(74.41, 73.92));
-		add(entities.eggBasket4(74.16, 74.17));
-		add(createSign(74.00, 73.80, 'Egg baskets', giveBasket, entities.signQuest));
-
-		// spot 2
-		add(entities.basketBin(33 + 70, 34 + 53)).interact = giveBasket;
-		add(entities.eggBasket2(33.53 + 70, 34.88 + 53));
-		add(entities.eggBasket3(34.41 + 70, 33.92 + 53));
-		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
-		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
-
-		// donation spot
-		//add(createSign(62.00, 78.00, 'Donate eggs', donateEgg, entities.signDonate));
-		//add(entities.barrel(62.15, 78.87)).interact = donateEgg;
-	}
+	// donation spot
+	//add(createSign(62.00, 78.00, 'Donate eggs', donateEgg, entities.signDonate));
+	//add(entities.barrel(62.15, 78.87)).interact = donateEgg;
 }
-
 function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
 	addSeasonalObjects(world, map, season, holiday);
@@ -1719,8 +1681,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.UpdateController(map));
 	ctrls.push(new ctrl.LightController(world, map));
 	ctrls.push(new ctrl.CloudController(world, map, 5));
-	ctrls.push(new ctrl.CollectableController(world, map, apples, 8, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 3, pickEntity, checkNotCollecting));
+	ctrls.push(new ctrl.CollectableController(world, map, apples, 8, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 3, pickEntity));
 	//ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity, checkNotCollecting));
 
 	ctrls.push(new ctrl.CollectableController(
@@ -2397,7 +2359,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(fromEt);
 	add(toEt);
 	add(sign);
-	const weapons = [holdWeapons.get(entities.combatKnife.type)!];
+	const weapons = [holdWeapons.get(entities.wpn_melee_npc_grippa.type)!];
 	if (!weapons[0]) throw new Error('Missing weapon');
 
 	const spawnable: Spawnable = {
@@ -2419,7 +2381,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		automaticArea: rect(140, 60, 10, 10),
 		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'sprinter' // declare speed "sprinter" or "walker"
+		speed: 'walker' // declare speed "sprinter" or "walker" 
 	};
 
 	const behaviour: ChaserBehavior = {
@@ -2430,19 +2392,20 @@ export function createCopyMainMap(world: World): ServerMap {
 		dropItems: [
 			{ inv: invMeatStickEmpty, chance: 100 }
 		], // optional
-		overrideHealth: 250, // Override max health
-		overrideDamage: 1,
-		damageScaleFactor: 0.5, // damage = (TOTAL_PLAYER_ON_MAP * DAMAGE_FACTOR) + OVERRIDE_DAMAGE or WEAPON DAMAGE; MAX 90
-		healthScaleFactor: 0.5, // maxHealth = (TOTAL_PLAYER_ON_MAP * HEALTH_FACTOR) + OVERRIDE_HEALH or DEFAULT_MAX_HEALTH; MAX 1000
+		//overrideHealth: 250, // Override max health
+		//overrideDamage: 1,
+		damageScaleFactor: 0.4, // damage = (TOTAL_PLAYER_ON_MAP * DAMAGE_FACTOR) + OVERRIDE_DAMAGE or WEAPON DAMAGE; MAX 90
+		healthScaleFactor: 0.7, // maxHealth = (TOTAL_PLAYER_ON_MAP * HEALTH_FACTOR) + OVERRIDE_HEALH or DEFAULT_MAX_HEALTH; MAX 1000
 		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
 		respawnTime: 1000,
+		overrideHealth: 250,
 	};
 	const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
 
 	// Ignore this function this is for faking player count in dev
 	const copy = dc.activate;
 	dc.activate = () => {
-		const fakePlayerCount = 50;
+		const fakePlayerCount = 60;
 		copy.apply(dc, [() => fakePlayerCount]); // Mocking player count function
 	};
 
@@ -2453,6 +2416,12 @@ export function createCopyMainMap(world: World): ServerMap {
 		...spawnable,
 		speed: 'walker',
 		automaticArea: rect(130, 23, 5, 5),
+	};
+
+	const spawnable3: Spawnable = {
+		...spawnable,
+		speed: 'walker',
+		automaticArea: rect(164, 41, 15, 15),
 	};
 
 	const beahaviour2: ChaserBehavior = {
@@ -2470,6 +2439,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	};
 
 	world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
+	world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
 
 	return map;
 }
