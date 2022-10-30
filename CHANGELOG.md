@@ -1,3 +1,22 @@
+#### v1.23.1 10-30-2022
+- Sewers enemy NPCs health and damage increases depending on player count on the map
+- Increased amount of enemy NPCs
+- Increased speed of enemy NPCs
+- Increased visual varity of main map enemy NPCs
+- Improved inventory items rendering
+- Improved some sprites
+- Slightly decreased enemy NPCs and radroaches respawn time
+- Fixed sometiems being teleported back to initial joining position in a case of a reconnect
+- Fixed being unable to send/receive whispers in some cases
+- Fixed being unable to move after respawning in some cases
+- Fixed party member character portraits disappearing if members are not visible on the screen (needs rephrasing?)
+- Fix profile box not being updated if player is selected
+- Fixed walking enemy NPCs having trotting animation
+- Fixed poof animation appearing when selecting offline party member
+- Fixed being able to receive items when holding an inventory item
+- Fixed map errors
+- Optimized game performance
+
 #### v1.23.0 10-28-2022
 - <b>Nightmare Night!</b>
 - Autumn!
@@ -8,7 +27,7 @@
 - Killing enemies has a random chance to drop loot
 - Ping-Pong's toys on sale for the event!
 - Double-tap to sprint is now disabled by default
-- Contaminated can now damage you
+- Contaminated water can now damage you
 - Added ability to cause violence
 - Added more russian localization
 - Added health system
