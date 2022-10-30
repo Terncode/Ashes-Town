@@ -673,8 +673,12 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 		if (isHidden(entity)) {
 			update(entity);
 		} else {
-			playEffect(game, entity, poof2.type);
-			setTimeout(() => update(entity), 100);
+			if (findEntityById(game[symGameMap], entity.id)) {
+				playEffect(game, entity, poof2.type);
+				setTimeout(() => update(entity), 100);
+			} else {
+				update(entity)
+			}
 		}
 	}
 }
