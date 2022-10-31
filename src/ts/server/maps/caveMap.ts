@@ -62,7 +62,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodwall4(21.844, 10.34));
 		add(entities.posterPinkieTall(20.6875, 10.17));
 		add(entities.bloodPoster(20.25, 10.17));
-		add(entities.jacko65(38.40625, 25.5));
+		add(entities.jacko90(38.46875, 26));
 	} else {
 		add(entities.posterPinkie(22, 19.5));
 	}

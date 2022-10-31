@@ -1271,7 +1271,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jacko90(48.84375, 5.25));
 
 		add(entities.jackoOn(15.1875, 83.792));
-		add(entities.jacko32(8.59375, 74.792));
+		add(entities.jacko32(9.6875, 74.792));
 		add(entities.jacko90(9.75, 68.042));
 		add(entities.jacko65(54.03125, 134.917));
 		add(entities.jacko65(47.8125, 142.92));
