@@ -9,7 +9,7 @@
 - Fixed sometiems being teleported back to initial joining position in a case of a reconnect
 - Fixed being unable to send/receive whispers in some cases
 - Fixed being unable to move after respawning in some cases
-- Fixed party member character portraits disappearing if members are not visible on the screen (needs rephrasing?)
+- Fixed party member character portraits disappearing if members are not visible on screen
 - Fix profile box not being updated if player is selected
 - Fixed walking enemy NPCs having trotting animation
 - Fixed poof animation appearing when selecting offline party member
