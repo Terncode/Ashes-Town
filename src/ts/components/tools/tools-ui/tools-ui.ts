@@ -273,10 +273,10 @@ export class ToolsUI implements OnInit, OnDestroy {
 		this.healthBar = !this.healthBar;
 		if (this.healthBar) {
 			this.selected.maxHealth = MAX_HEALTH;
-			this.selected.health = 25;
+			//this.selected.health = 25;
 		} else {
 			this.selected.maxHealth = undefined;
-			this.selected.health = undefined;
+			//this.selected.health = undefined;
 		}
 	}
 	toggleAlert() {

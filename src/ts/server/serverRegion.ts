@@ -188,7 +188,7 @@ export function pushUpdateEntityToRegion(region: ServerRegion, update: EntityUpd
 	const index = findUpdate(region, update.entity);
 
 	if (index === -1) {
-		region.entityUpdates.push({ x: 0, y: 0, vx: 0, vy: 0, action: 0, playerState: 0, options: undefined, ...update });
+		region.entityUpdates.push({ x: 0, y: 0, vx: 0, vy: 0, action: 0, playerState: 0, health: 0, options: undefined, ...update });
 	} else {
 		region.reusedUpdates++;
 		const existing = region.entityUpdates[index];
