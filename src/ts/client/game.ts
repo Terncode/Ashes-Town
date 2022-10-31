@@ -401,7 +401,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.scale = this.getScale();
-		this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+		//this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
 		this.audio.musicPlayer.setVolume(this.musicVolume);
 		this.audio.ambientPlayer.setVolume(this.ambientVolume);
 		this.debug = storage.getJSON('debug', {});
@@ -1007,8 +1007,8 @@ export class PonyTownGame implements Game {
 		this.ping();
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
-		this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
-		this.audio.playOrSwitchToRandomTrackAll();
+		//this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+		//this.audio.playOrSwitchToRandomTrackAll();
 		clearItemCache();
 	}
 	togglePixelRatio() {

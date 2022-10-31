@@ -245,6 +245,7 @@ export class TrackPlayer {
 	private stopped: Instance[] = [];
 	private instance?: Instance;
 	private preparing = false;
+	private initialized = false;
 	get trackName() {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
@@ -259,6 +260,7 @@ export class TrackPlayer {
 		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
 		this.stopInstance(this.instance);
 		this.instance = undefined;
+		this.initialized = true;
 		if (this.tracks.length === 0) {
 			this.playing = false;
 		}
@@ -274,6 +276,7 @@ export class TrackPlayer {
 		}
 	}
 	play() {
+		if (!this.initialized) return;
 		if (!this.tracks.length) return;
 		try {
 			if (!this.playing) {
@@ -292,6 +295,7 @@ export class TrackPlayer {
 		}
 	}
 	playOrSwitchToRandomTrack() {
+		if (!this.initialized) return;
 		if (FADE_TRACKS) {
 			if (this.playing && this.volume) {
 				this.playRandomTrack();
@@ -309,6 +313,7 @@ export class TrackPlayer {
 		}
 	}
 	forcePlay() {
+		if (!this.initialized) return;
 		if (!this.instance || !this.instance.track.howl!.playing(this.instance.id)) {
 			this.playRandomTrack();
 		}
@@ -321,12 +326,16 @@ export class TrackPlayer {
 		if (this.instance && this.instance.track === track) {
 			return false;
 		} else {
-			this.stopInstance(this.instance);
+			if (this.instance) {
+				fadeOut(this.instance.track, this.instance.id, 0);
+				this.instance = undefined;
+			}
 			this.instance = await this.playTrack(track);
 			return true;
 		}
 	}
 	playNextIfNotSame() {
+		if (!this.initialized) return;
 		if (!this.tracks.length) return;
 		if (!this.volume) {
 			this.prepareNext();
@@ -343,6 +352,7 @@ export class TrackPlayer {
 		this.playing = true;
 	}
 	playRandomTrack() {
+		if (!this.initialized) return;
 		if (!this.tracks.length) return;
 		if (this.preparing) return;
 		if (!this.volume) {
@@ -350,7 +360,7 @@ export class TrackPlayer {
 			return;
 		}
 		if (this.tracks.length > 1) {
-			while (!this.switchToTrack(sample(this.tracks)!))
+			while (!this.switchToTrack(sample(this.tracks.filter(e => e.name !== this.instance?.track.name))!))
 				;
 		}
 	}
@@ -409,7 +419,11 @@ export class TrackPlayer {
 				html5: true,
 			});
 
-			track.howl.on('end', () => this.onEnd());
+			track.howl.on('end', () => {
+				if (this.instance?.track.howl === track.howl) {
+					this.onEnd();
+				}
+			});
 		}
 	}
 
