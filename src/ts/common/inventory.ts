@@ -752,12 +752,12 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	icon: {
 		sprite: sprites.wepmel$icons_nukasignSmall,
 		offset: {x: 11 },
-		/*lightSprite: {
+		lightSprite: {
 			color: 0xff401dff,
 			sprite: sprites.light_inv_nukaSign,
 			dx: 0,
 			dy: 0,
-	   }*/
+	   }
 	}
 });
 export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: 'Sparkle sign', ru: 'Спаркл-дробилка'}, {
@@ -767,12 +767,12 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	icon: {
 		sprite: sprites.wepmel$icons_sparklesignSmall,
 		offset: { x: 11 },
-		/*lightSprite: {
+		lightSprite: {
 			color: 0x8d2fadff,
 			sprite: sprites.light_inv_sparkleSign,
 			dx: 0,
 			dy: 0,
-	   }*/
+	   }
 	}
 });
 export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop sign', ru: 'Знак стоп'}, {
