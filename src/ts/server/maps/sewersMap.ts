@@ -1714,7 +1714,7 @@ export function createSewersMap(world: World): ServerMap {
 		spawnSafe: point(52, 75),
 		triggerSafe: point(52, 75),
 		speed: 'walker',
-		automaticArea: rect(47.5, 73.5, 13, 16),
+		automaticArea: rect(47.5, 73.5, 13, 3),
 		defaultTrigger: entities.trigger1x1,
 	};
 	const spawnableRandomArea9: Spawnable = {
