@@ -697,7 +697,7 @@ export function handleRemoveEntity(game: PonyTownGame, id: number) {
 
 	if (entity && entity.type === PONY_TYPE && !entity.npc) {
 		if (entity.healthBar) {
-			entity.healthBar = undefined;
+			entity.healthBar.health = 0;
 		}
 		playEffect(game, entity, poof.type);
 	} else if (entity && entity.npc && entity.healthBar) {
