@@ -2,7 +2,7 @@
 import { clamp } from 'lodash';
 import { MAX_HEALTH } from '../../common/constants';
 import { updateEntityHealth } from '../entityUtils';
-import { IClient, KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
+import { HealthHandler, IClient, KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
 
 export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) {
 	if (!region) {
@@ -39,14 +39,18 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (source?: 
 
 
 	//let healthDamageTaken: number | undefined = 0;
-	const ref = killabled.healthHandler = {
+	const ref: HealthHandler = killabled.healthHandler = {
 		current: health || MAX_HEALTH,
 		set: (value: number, client?: IClient) => {
 			const now = Date.now();
 			//healthDamageTaken = now;
 			killabled.healthHandler.lastUpdate = now;
 			const lastHealth = health;
-			ref.current = clamp(value, 0, maxHealth);
+			const newHealth = clamp(value, 0, maxHealth);
+			if (newHealth === ref.current) {
+			 	return newHealth;
+			}
+			ref.current = newHealth;
 
 			if (ref.current <= 0) {
 				if (onKill) {
@@ -60,7 +64,7 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (source?: 
 				}
 				updateEntityHealth(killabled, ref.current);
 			}
-			return health;
+			return ref.current;
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

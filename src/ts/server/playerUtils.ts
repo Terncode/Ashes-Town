@@ -2025,12 +2025,17 @@ export function createHealthHandler(client: IClient, currentHealth: number): Hea
 			}
 			ref.lastUpdate = now;
 
-			ref.current = clamp(value, 0, MAX_HEALTH);
+			const newHealth = clamp(value, 0, MAX_HEALTH);
+			if (newHealth === ref.current) {
+				return ref.current;
+			}
+
+			ref.current = newHealth;
 			if (ref.current <= 0) {
 				killPlayer(client, lDeathOutOfHealth);
 				return 0;
 			} else {
-				updateEntityHealth(client.pony, value);
+				updateEntityHealth(client.pony, ref.current);
 			}
 			return ref.current;
 		},

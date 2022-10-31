@@ -677,7 +677,7 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 				playEffect(game, entity, poof2.type);
 				setTimeout(() => update(entity), 100);
 			} else {
-				update(entity)
+				update(entity);
 			}
 		}
 	}
@@ -696,6 +696,9 @@ export function handleRemoveEntity(game: PonyTownGame, id: number) {
 	}
 
 	if (entity && entity.type === PONY_TYPE && !entity.npc) {
+		if (entity.healthBar) {
+			entity.healthBar = undefined;
+		}
 		playEffect(game, entity, poof.type);
 	} else if (entity && entity.npc && entity.healthBar) {
 		entity.healthBar.health = 0;
