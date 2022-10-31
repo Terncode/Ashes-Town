@@ -1762,7 +1762,7 @@ export function createSewersMap(world: World): ServerMap {
 			{ inv: invLime, chance: 15 },
 			{ inv: invCarrot, chance: 15 },
 			{ inv: invLemon, chance: 15 },
-			{ inv: invMRE, chance: 3 },
+			{ inv: invMRE, chance: 10 },
 		],
 		respawnTime: MINUTE * 3,
 		despawnRespawnTime: SECOND * 5,
@@ -1775,16 +1775,16 @@ export function createSewersMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsMed!,
 		dropItems: [
-			{ inv: invBanana, chance: 7 },
-			{ inv: invApple, chance: 7 },
-			{ inv: invPear, chance: 7 },
-			{ inv: invMango, chance: 7 },
-			{ inv: invMuffin, chance: 7 },
-			{ inv: invLime, chance: 7 },
-			{ inv: invCarrot, chance: 7 },
-			{ inv: invLemon, chance: 7 },
-			{ inv: invMRE, chance: 15 },
-			{ inv: inv_medicine_carex, chance: 22 }
+			{ inv: invBanana, chance: 6 },
+			{ inv: invApple, chance: 6 },
+			{ inv: invPear, chance: 6 },
+			{ inv: invMango, chance: 6 },
+			{ inv: invMuffin, chance: 6 },
+			{ inv: invLime, chance: 6 },
+			{ inv: invCarrot, chance: 6 },
+			{ inv: invLemon, chance: 6 },
+			{ inv: invMRE, chance: 22 },
+			{ inv: inv_medicine_carex, chance: 30 }
 		],
 		overrideHealth: 145,
 		additionalDamage: 5,
@@ -1799,8 +1799,8 @@ export function createSewersMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsHigh!,
 		dropItems: [
-			{ inv: invMRE, chance: 22 },
-			{ inv: inv_medicine_carex, chance: 44 }
+			{ inv: invMRE, chance: 34 },
+			{ inv: inv_medicine_carex, chance: 66 }
 		],
 		overrideHealth: 170,
 		additionalDamage: 15,
