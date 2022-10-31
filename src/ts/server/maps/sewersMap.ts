@@ -1799,8 +1799,8 @@ export function createSewersMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
 		weapons: weaponsHigh!,
 		dropItems: [
-			{ inv: invMRE, chance: 34 },
-			{ inv: inv_medicine_carex, chance: 66 }
+			{ inv: invMRE, chance: 22 },
+			{ inv: inv_medicine_carex, chance: 78 }
 		],
 		overrideHealth: 170,
 		additionalDamage: 15,
