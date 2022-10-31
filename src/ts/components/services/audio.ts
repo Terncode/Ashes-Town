@@ -1,8 +1,14 @@
 import { Injectable } from '@angular/core';
-import { Howl } from 'howler';
-import { sample } from 'lodash';
+import { Howl, Howler } from 'howler';
+import { last, sample } from 'lodash';
 import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
+
+interface TrackDefinition {
+	name: string;
+	src: string;
+	ex: string;
+}
 
 interface Track {
 	name: string;
@@ -237,6 +243,7 @@ export class TrackPlayer {
 	private playing = false;
 	private stopped: Instance[] = [];
 	private instance?: Instance;
+	private preparing = false;
 	get trackName() {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
@@ -249,15 +256,14 @@ export class TrackPlayer {
 		// tracks.push(...duplicateTracks);
 		// tracks.push(...duplicateTracks);
 		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
+		this.stopInstance(this.instance);
+		this.instance = undefined;
 		if (this.tracks.length === 0) {
-			this.stopInstance(this.instance);
-			this.instance = undefined;
 			this.playing = false;
 		}
 	}
 	setVolume(volume: number) {
 		this.volume = volume / 100;
-
 		if (this.playing) {
 			if (this.instance) {
 				this.setInstanceVolume(this.instance, this.volume);
@@ -310,12 +316,12 @@ export class TrackPlayer {
 		this.stopInstances();
 		this.setInstanceVolume(this.instance, this.volume);
 	}
-	private switchToTrack(track: Track) {
+	private async switchToTrack(track: Track) {
 		if (this.instance && this.instance.track === track) {
 			return false;
 		} else {
 			this.stopInstance(this.instance);
-			this.instance = this.playTrack(track);
+			this.instance = await this.playTrack(track);
 			return true;
 		}
 	}
@@ -337,6 +343,7 @@ export class TrackPlayer {
 	}
 	playRandomTrack() {
 		if (!this.tracks.length) return;
+		if (this.preparing) return;
 		if (!this.volume) {
 			this.prepareNext();
 			return;
@@ -347,12 +354,16 @@ export class TrackPlayer {
 		}
 	}
 	private prepareNext() {
-		this.stopInstance(this.instance);
-		const track = sample(this.tracks)!;
-		this.prepareTrack(track);
+		if (this.preparing) {
+			this.stopInstance(this.instance);
+			const track = sample(this.tracks)!;
+			this.prepareTrack(track);
+		}
 	}
-	private playTrack(track: Track): Instance {
-		this.prepareTrack(track);
+	private async playTrack(track: Track): Promise<Instance | undefined> {
+		if (this.preparing)
+			return;
+		await this.prepareTrack(track);
 		const id = track.howl!.play();
 		fadeIn(track, id, this.volume);
 		return { id, track };
@@ -384,10 +395,14 @@ export class TrackPlayer {
 			}
 		}
 	}
-	private prepareTrack(track: Track) {
+	private async prepareTrack(track: Track) {
 		if (!track.howl) {
+			this.preparing = true;
+			const src = await fetchTrack(track) || track.src;
+			this.preparing = false;
+
 			track.howl = new Howl({
-				src: track.src,
+				src,
 				loop: false,
 				volume: this.volume,
 				html5: true,
@@ -396,6 +411,7 @@ export class TrackPlayer {
 			track.howl.on('end', () => this.onEnd());
 		}
 	}
+
 	private onEnd() {
 		if (this.volume && this.playing) {
 			this.playRandomTrack();
@@ -407,4 +423,33 @@ export class TrackPlayer {
 
 function areTracksEqual(track: Track, compare: Track) {
 	return track.name === compare.name && track.src.includes(compare.src[0]);
+}
+
+async function fetchTrack(track: Track) {
+	const tracks = convertTrack(track);
+	for (const track of tracks) {
+		if (Howler.codecs(track.ex)) {
+			return loadWithForcedCached(track);
+		}
+	}
+	return undefined;
+}
+
+async function loadWithForcedCached(track: TrackDefinition) {
+	const res = await fetch(track.src, {
+		cache: 'force-cache'
+	});
+	const blob = await res.blob();
+	return URL.createObjectURL(blob);
+}
+
+function convertTrack(track: Track): TrackDefinition[] {
+	return track.src.map(src => {
+		const t: TrackDefinition = {
+			name: track.name,
+			ex: last(src.split('.'))!,
+			src
+		};
+		return t;
+	});
 }
