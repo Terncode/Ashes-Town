@@ -7,7 +7,7 @@ export function createTestHealthNPC(x: number, y: number, name: string,  info: s
 	const killableNPC = createNpcHealthHandler(npc, undefined, undefined, 100);
 
 	killableNPC.serverUpdate = () => {
-		let newHealth = killableNPC.healthHandler.get() - 1;
+		let newHealth = killableNPC.healthHandler.current - 1;
 		if (newHealth === 0) {
 			newHealth = 100;
 		}

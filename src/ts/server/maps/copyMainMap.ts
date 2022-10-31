@@ -29,7 +29,6 @@ import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntitySta
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
-import { isNightTime } from '../../common/timeUtils';
 import { getCapsCounterClient, setCapsCounterClient, spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
@@ -2451,6 +2450,10 @@ export function createCopyMainMap(world: World): ServerMap {
 			createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
 		}
 	}
+
+	add(entities.trigger4x4(146, 140)).trigger = (_, client) => {
+		client.health.set(1);
+	};
 
 
 	return map;
