@@ -1929,15 +1929,8 @@ export function killPlayer(client: IClient, localizationIndex: string | number) 
 	const id = client.pony.id;
 	stopMoving(client.pony, Date.now());
 	client.reporter.systemLog(`Killed`);
-	if (client.pony.region) {
-		for (const c of client.pony.region!.clients) {
-			if (c === client) {
-				c.announceDeath(id,  typeof localizationIndex === 'string' ? localizationIndex : c.localization.get(localizationIndex));
-			} else {
-				c.announceDeath(id, undefined);
-			}
-		}
-	}
+	client.announceDeath(id,  typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex));
+
 	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
 
