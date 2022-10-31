@@ -46,6 +46,7 @@ import { createFollowNpc } from '../npc/followAI';
 import { DeadlyChaseNPC, ChaserBehavior, Spawnable } from '../npc/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { invApple, invGrape, invKnife, invMeatStickEmpty, invOrange } from '../../common/inventory';
+import { createTestHealthNPC } from '../npc/healthTestAi';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -1717,14 +1718,14 @@ export function createCopyMainMap(world: World): ServerMap {
 	updateCopyMainMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateCopyMainMapSeason;
 
-	if (!DEVELOPMENT || DEVELOPMENT) {
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
-		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
-	}
+	// if (!DEVELOPMENT || DEVELOPMENT) {
+	// 	ctrls.push(new ctrl.FlyingCritterController(
+	// 		world, map, entities.bat, 2, 20, () => isNightTime(world.time)));
+	// 	ctrls.push(new ctrl.FlyingCritterController(
+	// 		world, map, entities.firefly, 1, 40, () => world.season !== Season.Winter && isNightTime(world.time)));
+	// 	ctrls.push(new ctrl.FlyingCritterController(
+	// 		world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
+	// }
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));
@@ -2381,7 +2382,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		automaticArea: rect(140, 60, 10, 10),
 		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
 		triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'walker' // declare speed "sprinter" or "walker" 
+		speed: 'walker' // declare speed "sprinter" or "walker"
 	};
 
 	const behaviour: ChaserBehavior = {
@@ -2440,6 +2441,17 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
 	world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
+
+	const xx = 57;
+	const yy = 140;
+	const max= 10;
+	const step = 0.5;
+	for (let x = xx; x < xx + max; x += step) {
+		for (let y = yy; y < yy + max; y += step) {
+			createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
+		}
+	}
+
 
 	return map;
 }
