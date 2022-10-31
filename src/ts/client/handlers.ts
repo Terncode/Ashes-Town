@@ -18,6 +18,7 @@ import {
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
+	updateHealthBarPlayer
 } from '../common/pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -56,7 +57,7 @@ function log(message: string) {
 function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpdate, initial: boolean) {
 	const {
 		id, type = 0, x = 0, y = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
-		name, filterName, info, crc = 0, action, health // , expression,
+		name, filterName, info, crc = 0, action // , expression
 	} = update;
 	let entity: Entity | Pony;
 	const filteredName = filterEntityName(game, name, filterName);
@@ -111,11 +112,12 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 			entity.interactBounds = options.npcInteractBounds;
 		}
 	}
-	if (health) {
+	if (options.health) {
 		entity.maxHealth = options.maxHealth;
+		entity.health = options.health;
 		entity.healthBar = {
 			diff: 0,
-			health,
+			health: options.health,
 			numbers: [],
 			time: 100,
 		};
@@ -131,7 +133,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 	const {
 		id, x, y, vx, vy, state, playerState, expression, options, switchRegion,
-		name, filterName, info, crc = 0, action, type, health
+		name, filterName, info, crc = 0, action, type
 	} = update;
 	const filteredName = filterEntityName(game, name, filterName);
 	const entity = findEntityByIdInGame(game, id);
@@ -193,15 +195,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 		if (options != null) {
 			updateEntityOptionsInternal(entity, options, game);
-		}
-		if (health) {
-			if (game.player === entity) {
-				const diff = health! - entity.healthBar!.health;
-				if (diff < 0) {
-					game.vibrate(Math.abs(diff) * 10);
-				}
-			}
-			updateHealthBar(entity, game, health);
 		}
 
 		if (filteredName !== undefined && !isPlayer) {
@@ -677,7 +670,7 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 				playEffect(game, entity, poof2.type);
 				setTimeout(() => update(entity), 100);
 			} else {
-				update(entity)
+				update(entity);
 			}
 		}
 	}
@@ -685,6 +678,7 @@ export function updatePonyInfoWithPoof(game: PonyTownGame, entity: Entity, info:
 
 export function handleRemoveEntity(game: PonyTownGame, id: number) {
 	const entity = findEntityById(game[symGameMap], id);
+
 	if (entity) {
 		removeEntity(game[symGameMap], entity);
 	} else {
@@ -697,8 +691,6 @@ export function handleRemoveEntity(game: PonyTownGame, id: number) {
 
 	if (entity && entity.type === PONY_TYPE && !entity.npc) {
 		playEffect(game, entity, poof.type);
-	} else if (entity && entity.npc && entity.healthBar) {
-		entity.healthBar.health = 0;
 	}
 
 	if (isSelected(game, id)) {
@@ -1099,12 +1091,18 @@ function createEntityOrPony(
 }
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
+	if (game.player === entity) {
+		updateHealthBarPlayer(options, entity as Pony, game);
+	}
 	Object.assign(entity, options);
 
 	if (isPony(entity)) {
 		if ('hold' in options) {
 			updatePonyHold(entity, game);
 		}
+	}
+	if ('health' in options) {
+		updateHealthBar(entity, game);
 	}
 }
 

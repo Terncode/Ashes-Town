@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, EntityOrPonyOptions, PonyState, MuzzleFlash,
 } from './interfaces';
 import { hasFlag, pushUniq, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE } from './constants';
@@ -131,6 +131,7 @@ export function createPony(
 		lastBoopSplash: 0,
 		magicColor: 0,
 		maxHealth: MAX_HEALTH,
+		health: MAX_HEALTH,
 		healthBar: {
 			numbers: [],
 			time: 100,
@@ -780,13 +781,13 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	return SwimType.Normal;
 }
 
-export function updateHealthBar(entity: Entity, game: PonyTownGame, health: number) {
+export function updateHealthBar(entity: Entity, game: PonyTownGame) {
 	const healthBar: Partial<HealthBar> = entity.healthBar || {
 		numbers: [],
 	};
 
 	const max = entity.maxHealth ?? MAX_HEALTH;
-	const newHealth = health;
+	const newHealth = entity.health ?? max;
 	const oldHealth = healthBar.health ?? max;
 	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
 	if (healthBar.diff !== 0) {
@@ -800,12 +801,22 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame, health: numb
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }
+
 	healthBar.time = 0;
-	healthBar.health = health;
+	healthBar.health = entity.health;
 	entity.healthBar = healthBar as HealthBar;
 	pushUniq(game[symGameMap].entitiesWithHealth, entity);
 	if (entity === game.player) {
 		game.onHealthUpdate.next([oldHealth, newHealth]);
+	}
+}
+
+export function updateHealthBarPlayer(optionsUpdate: Partial<EntityOrPonyOptions>, pony: Pony, game: PonyTownGame) {
+	if ('health' in optionsUpdate) {
+		const diff = optionsUpdate.health! - pony.healthBar!.health;
+		if (diff < 0) {
+			game.vibrate(Math.abs(diff) * 10);
+		}
 	}
 }
 

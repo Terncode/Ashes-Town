@@ -52,7 +52,6 @@ export function emptyUpdate(id: number): DecodedUpdate {
 		action: undefined,
 		switchRegion: false,
 		playerState: undefined,
-		health: 0,
 	};
 }
 
@@ -143,10 +142,6 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 	if ((flags & UpdateFlags.Name) !== 0) {
 		update.name = decodeString(readUint8Array(reader)) || undefined;
 		update.filterName = (flags & UpdateFlags.NameBad) !== 0;
-	}
-
-	if ((flags & UpdateFlags.Health) !== 0) {
-		update.health = readUint16(reader);
 	}
 
 	if ((flags & UpdateFlags.PlayerState) !== 0) {

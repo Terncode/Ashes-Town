@@ -1,6 +1,6 @@
 import { sample } from 'lodash';
 import { createBinaryWriter, resetWriter } from 'ag-sockets';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
@@ -24,7 +24,7 @@ import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
 	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving
 } from './entityUtils';
 import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
@@ -132,7 +132,7 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
-	client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
+	client.health = createHealthHandler(client);
 	client.lastWaterDamage = 0;
 	client.lastShot = 0;
 
@@ -258,7 +258,7 @@ export function resetClientUpdates(client: IClient) {
 	client.subscribes.length = 0;
 }
 
-export function createCharacterState(entity: ServerEntity, map: ServerMap, health: number): CharacterState {
+export function createCharacterState(entity: ServerEntity, map: ServerMap): CharacterState {
 	const options = entity.options as PonyOptions;
 	const flags: CharacterStateFlags =
 		(hasFlag(entity.state, EntityState.FacingRight) ? CharacterStateFlags.Right : 0) |
@@ -288,13 +288,16 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap, healt
 	if (options.mintAls) {
 		state.mintAls = options.mintAls;
 	}
-	state.health = health;
+
+	if (options.health) {
+		state.health = options.health;
+	}
 
 	return state;
 }
 
 export async function createAndUpdateCharacterState(client: IClient, server: ServerConfig) {
-	const state = createCharacterState(client.pony, client.map, client.health.current);
+	const state = createCharacterState(client.pony, client.map);
 	await updateCharacterState(client.characterId, server.id, state);
 }
 
@@ -1222,7 +1225,7 @@ export function drinkBeverage(client: IClient) {
 	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) &&*/ options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
-			const current = client.health.current + n;
+			const current = client.health.get() + n;
 			client.health.set(current);
 		}
 	}
@@ -1514,7 +1517,7 @@ export function eatHeldItem(client: IClient) {
 	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) {
 		const n = healthFood.get(options.hold);
 		if (n) {
-			const current = client.health.current + n;
+			const current = client.health.get() + n;
 			client.health.set(current);
 		}
 	}
@@ -2016,30 +2019,34 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 	};
 }
 
-export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
-	const ref: HealthHandler = {
-		current: currentHealth,
+export function createHealthHandler(client: IClient): IClient['health'] {
+	const getHealth = () => client.pony.options?.health || MAX_HEALTH;
+
+	const ref = {
+		get: getHealth,
 		set: (value: number) => {
 			if (client.dead && value !== 100)
 				return 0;
 
-			if (ref.current === value)
-				return ref.current;
-
+			if (!client.pony.options) {
+				client.pony.options = { health: MAX_HEALTH };
+			}
 			const now = Date.now();
-			if (ref.current > value) {
+			const current = getHealth();
+			if (current > value) {
 				ref.lastTakenDamage = now;
+				client.pony.options.healthDamageTaken = now;
 			}
 			ref.lastUpdate = now;
 
-			ref.current = clamp(value, 0, MAX_HEALTH);
-			if (ref.current <= 0) {
-				killPlayer(client, lDeathOutOfHealth);
-				return 0;
-			} else {
-				updateEntityHealth(client.pony, value);
+			client.pony.options.health = clamp(value, 0, MAX_HEALTH);
+			if (current !== client.pony.options.health) {
+				updateEntityOptions(client.pony, { health: client.pony.options.health });
 			}
-			return ref.current;
+			if (client.pony.options.health <= 0) {
+				killPlayer(client, lDeathOutOfHealth);
+			}
+			return client.pony.options.health;
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

@@ -179,15 +179,15 @@ export class PonyBox {
 		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
 	}
 	get renderHealthBar() {
-		return this.game.drawHealthBars && this.pony && this.pony.healthBar !== undefined;
+		return this.game.drawHealthBars && this.pony && this.pony.health !== undefined;
 	}
 	get healthBarStyle() {
 		return {
-			width: this.pony ? `${Math.round((this.pony.healthBar?.health || 0) / (this.pony.maxHealth || MAX_HEALTH) * 100)}%` : '100%'
+			width: this.pony ? `${Math.round((this.pony.health || 0) / (this.pony.maxHealth || MAX_HEALTH) * 100)}%` : '100%'
 		};
 	}
 	get healthText() {
-		return this.pony ? `${this.pony.healthBar?.health} / ${this.pony.maxHealth	|| MAX_HEALTH}` : '';
+		return this.pony ? `${this.pony.health} / ${this.pony.maxHealth	|| MAX_HEALTH}` : '';
 	}
 	get alignButtons() {
 		if(this.renderHealthBar) {

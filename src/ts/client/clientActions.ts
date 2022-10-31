@@ -6,7 +6,7 @@ import {
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, removeEntity, } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
@@ -17,7 +17,7 @@ import { Model } from '../components/services/model';
 import { decodeUpdate } from '../common/encoders/updateDecoder';
 import {
 	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity, handleRemoveEntity, handleSays,
-	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
+	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends, playEffect
 } from './handlers';
 import { nameToHTML } from './emoji';
 import { createLightData } from '../common/timeUtils';
@@ -26,6 +26,7 @@ import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeInventory } from '../common/encoders/inventoryEncoder';
+import { poof } from '../common/entities';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -335,8 +336,9 @@ export class ClientActions implements SocketClient {
 			if (entity.healthBar) {
 				entity.healthBar.health = 0;
 			}
-			//playEffect(this.game, entity, poof.type);
-			//removeEntity(this.game[symGameMap], entity);
+			entity.health = 0;
+			playEffect(this.game, entity, poof.type);
+			removeEntity(this.game[symGameMap], entity);
 		}
 	}
 	@Method({ binary: [Bin.Obj] })

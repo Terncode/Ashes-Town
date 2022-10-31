@@ -1,7 +1,7 @@
 
 import { clamp } from 'lodash';
 import { MAX_HEALTH } from '../../common/constants';
-import { updateEntityHealth } from '../entityUtils';
+import { updateEntityOptions } from '../entityUtils';
 import { IClient, KillableServerEntity, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
 
 export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) {
@@ -31,34 +31,38 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (source?: 
 
 	if (entity.options) {
 		entity.options.maxHealth = maxHealth;
+		entity.options.health = health;
 	} else {
 		entity.options = {
 			maxHealth,
+			health
 		};
 	}
 
 
 	//let healthDamageTaken: number | undefined = 0;
-	const ref = killabled.healthHandler = {
-		current: health || MAX_HEALTH,
+	const getHealth = () => health || MAX_HEALTH;
+	killabled.healthHandler = {
+		get: getHealth,
 		set: (value: number, client?: IClient) => {
 			const now = Date.now();
 			//healthDamageTaken = now;
 			killabled.healthHandler.lastUpdate = now;
 			const lastHealth = health;
-			ref.current = clamp(value, 0, maxHealth);
+			health = clamp(value, 0, maxHealth);
 
-			if (ref.current <= 0) {
+			if (health <= 0) {
+				updateEntityOptions(killabled, { health: 0 });
 				if (onKill) {
 					onKill(client);
 				}
 			} else {
-				if (ref.current < lastHealth) {
+				if (health < lastHealth) {
 					if (onHurt) {
 						onHurt(client);
 					}
 				}
-				updateEntityHealth(killabled, ref.current);
+				updateEntityOptions(killabled, { health });
 			}
 			return health;
 		},

@@ -35,7 +35,7 @@ export class HealthBar {
 	}
 
 	get render() {
-		return this.game.drawHealthBars && this.game.player;
+		return this.game.drawHealthBars;
 	}
 
 	get mainStyle() {

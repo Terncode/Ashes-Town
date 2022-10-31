@@ -116,6 +116,10 @@ export function updatePonyFromState(pony: ServerEntity, state: CharacterState) {
 		pony.options.mintAls = state.mintAls;
 	}
 
+	if (state.health) {
+		pony.options.health = state.health;
+	}
+
 	pony.options.extra = hasFlag(state.flags, CharacterStateFlags.Extra);
 }
 
@@ -279,9 +283,10 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
+	const oldOptions = client.pony.options;
 	removeTheFence(client);
 	updateOffline(); //updating before swap
-	const state = createCharacterState(client.pony, client.map, client.health.current);
+	const state = createCharacterState(client.pony, client.map);
 	updateCharacterState(client.characterId, server.id, state)
 		.catch(logger.error);
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
@@ -301,7 +306,9 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (!options.mintAls) {
 		options.mintAls = undefined;
 	}
-
+	if (oldOptions && oldOptions.health !== undefined) {
+		options.health = oldOptions.health;
+	}
 	removeTheFence(client, true);
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);

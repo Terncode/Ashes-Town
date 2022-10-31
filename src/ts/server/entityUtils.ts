@@ -148,11 +148,6 @@ export function updateEntityOptions(entity: ServerEntity, options: Partial<Entit
 	pushUpdateEntity({ entity, flags: UpdateFlags.Options, options });
 }
 
-
-export function updateEntityHealth(entity: ServerEntity, health: number, ) {
-	pushUpdateEntity({ entity, flags: UpdateFlags.Health, health });
-}
-
 export function updateEntityNameInfo(entity: ServerEntity) {
 	pushUpdateEntity({ entity, flags: UpdateFlags.Name | UpdateFlags.Info });
 }
@@ -209,12 +204,12 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
 	const offset = writer.offset;
-	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0 } = update;
 
 	while (true) {
 		try {
 			writeUint8(writer, UpdateType.UpdateEntity);
-			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
+			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState);
 			break;
 		} catch (e) {
 			resizePreserveWriter(e, writer, offset);

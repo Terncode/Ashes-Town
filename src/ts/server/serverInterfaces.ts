@@ -26,7 +26,6 @@ export interface EntityUpdate {
 	action: Action;
 	playerState: EntityPlayerState;
 	options: EntityOrPonyOptions | undefined;
-	health: number;
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
@@ -316,8 +315,8 @@ export interface IClient extends ClientActions, ClientExtensions {
 }
 
 export interface HealthHandler  {
+	get: () => number;
 	set: (value: number, client?: IClient) => number;
-	current: number;
 	lastUpdate: number;
 	lastTakenDamage: number;
 }
