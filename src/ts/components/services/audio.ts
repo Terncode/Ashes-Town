@@ -4,6 +4,7 @@ import { last, sample } from 'lodash';
 import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
 
+const cache = new Map<string, string>();
 interface TrackDefinition {
 	name: string;
 	src: string;
@@ -435,12 +436,19 @@ async function fetchTrack(track: Track) {
 	return undefined;
 }
 
+
 async function loadWithForcedCached(track: TrackDefinition) {
+	const existing = cache.get(track.src);
+	if (existing) {
+		return existing;
+	}
 	const res = await fetch(track.src, {
 		cache: 'force-cache'
 	});
 	const blob = await res.blob();
-	return URL.createObjectURL(blob);
+	const url = URL.createObjectURL(blob);
+	cache.set(track.src, url);
+	return url;
 }
 
 function convertTrack(track: Track): TrackDefinition[] {
