@@ -213,6 +213,10 @@ export function pushUpdateEntityToRegion(region: ServerRegion, update: EntityUpd
 		if (hasFlag(update.flags, UpdateFlags.Action)) {
 			existing.action = update.action!;
 		}
+
+		if (hasFlag(update.flags, UpdateFlags.Health)) {
+			existing.health = update.health!;
+		}
 	}
 }
 
