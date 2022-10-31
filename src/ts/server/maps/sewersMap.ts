@@ -1730,7 +1730,7 @@ export function createSewersMap(world: World): ServerMap {
 		spawnables: groupNpcType2,
 		spawnSafe: point(44, 55),
 		triggerSafe: point(45, 47),
-		speed: 'sprinter',
+		speed: 'trotter',
 		automaticArea: rect(36, 46, 13, 3),
 		defaultTrigger: entities.trigger1x1,
 		predefinedSpawns: [
@@ -1741,7 +1741,7 @@ export function createSewersMap(world: World): ServerMap {
 		spawnables: groupNpcType2,
 		spawnSafe: point(82, 54),
 		triggerSafe: point(88, 49),
-		speed: 'sprinter',
+		speed: 'trotter',
 		automaticArea: rect(85.5, 48, 8, 2),
 		defaultTrigger: entities.trigger1x1,
 		predefinedSpawns: [
@@ -1970,7 +1970,7 @@ export function createSewersMap(world: World): ServerMap {
 	};
 
 	const LochnessCommon = {
-		speed: 'sprinter',
+		speed: 'trotter',
 		spawnables: groupNpcType2,
 	} as Spawnable;
 
@@ -1981,16 +1981,6 @@ export function createSewersMap(world: World): ServerMap {
 		],
 		predefinedSpawns: [
 			point(43, 55)
-		]
-	};
-
-	const lochness2: Spawnable = { //lochness 2 tier1
-		...LochnessCommon,
-		predefinedTriggers: [
-			createTriggerPoint(90.03125, 47, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(80, 54)
 		]
 	};
 
@@ -2057,9 +2047,8 @@ export function createSewersMap(world: World): ServerMap {
 		new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
 
 		// Lochness1
-		new DeadlyChaseNPC(lochness1, map, world, behaviourHigh),
-		new DeadlyChaseNPC(lochness2, map, world, behaviourHigh),
-		new DeadlyChaseNPC(lochness3, map, world, behaviourHigh),
+		new DeadlyChaseNPC(lochness1, map, world, behaviourMed),
+		new DeadlyChaseNPC(lochness3, map, world, behaviourMed),
 
 		new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
 
