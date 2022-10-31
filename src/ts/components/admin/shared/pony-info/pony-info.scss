@@ -5,4 +5,8 @@
 .state {
 	color: black;
 	text-align: start;
+	overflow: auto;
+	position: absolute;
+	background-color: white;
+	border-radius: 5px;
 }
