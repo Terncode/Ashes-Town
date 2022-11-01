@@ -48,6 +48,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		entitiesDrawable: [],
 		entitiesWithNames: [],
 		entitiesWithChat: [],
+		entitiesWithAlwaysVisibleTags: [],
 		entitiesWithHealth: [],
 		entitiesMoving: [],
 		entitiesTriggers: [],
@@ -443,6 +444,9 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 	if (entity.triggerBounds !== undefined) {
 		pushUniq(map.entitiesTriggers, entity);
 	}
+	if (entity.npc) {
+		pushUniq(map.entitiesWithAlwaysVisibleTags, entity);
+	}
 }
 
 function removeEntityFromEntities(map: WorldMap, entity: Entity) {
@@ -479,6 +483,10 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 
 	if (entity.triggerBounds !== undefined) {
 		removeItemFast(map.entitiesTriggers, entity);
+	}
+
+	if (entity.npc) {
+		removeItemFast(map.entitiesWithAlwaysVisibleTags, entity);
 	}
 }
 

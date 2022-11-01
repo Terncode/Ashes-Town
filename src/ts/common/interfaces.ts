@@ -1407,6 +1407,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entities: Entity[];
 	entitiesDrawable: Entity[];
 	entitiesWithNames: Entity[];
+	entitiesWithAlwaysVisibleTags: Entity[];
 	entitiesWithChat: Entity[];
 	entitiesMoving: Entity[];
 	entitiesTriggers: Entity[];

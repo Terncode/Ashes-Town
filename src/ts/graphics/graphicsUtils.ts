@@ -3,7 +3,7 @@ import {
 	PaletteSpriteBatch, Palette, isPartyMessage, PartyInfo, Camera, CommonPalettes, FontPalettes, PaletteManager,
 	isWhisperTo, isWhisper, isThinking, isPublicMessage, isTypingMessage
 } from '../common/interfaces';
-import { clamp, contains, intersect, toInt, hasFlag } from '../common/utils';
+import { clamp, contains, intersect, toInt, hasFlag, includes } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
 import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH } from '../common/constants';
 import {
@@ -513,6 +513,43 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 				const outline = makeTransparent(OUTLINE_COLOR, (1 - percentage) * 0.2);
 				drawOutlinedText(batch, number.value, fontPal, color, outline, ax + number.offset + Math.sin(number.time / 4) * 2, ay - number.time - by - 2, textOptions);
 			}
+		}
+	}
+}
+
+export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healthBarEntities: Entity[], camera: Camera, common: CommonPalettes, hover: Point, drawingHeathBars: boolean) {
+	if (!entities.length) return;
+
+	sortEntities(entities);
+	//const nameOffsetBase = 12;
+	for (const e of entities) {
+		const tagId = isNpc(e as Pony) ? 'npc' : e.tag;
+		const tag = getTag(tagId);
+
+		if (tag) {
+			const bounds = e.interactBounds || e.bounds;
+			const chatBounds = e.chatBounds || bounds;
+
+			if (chatBounds && bounds && !contains(e.x, e.y, bounds, hover)) {
+
+				const { x, y } = worldToScreen(camera, e);
+				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
+				const nameOffset = getChatHeight(e) + healthBarOffset;
+				const ax = x;
+				let ay = y + chatBounds.y - nameOffset;
+				if (includes(healthBarEntities, e)) {
+					ay -= healthBarTaperOffset.h + 6;
+				}
+
+				const yy = ay - (tag ? 3 : 0);
+				if (tag) {
+					const tagSize = measureText(tag.label, fontSmallPal);
+					const textX = ax - Math.round(tagSize.w / 2);
+					const palette = getTagPalette(tag, common.smallFont);
+					drawOutlinedText(batch, tag.label, fontSmallPal, tag.color, OUTLINE_COLOR, textX, yy + 11, { palette });
+				}
+			}
+
 		}
 	}
 }
