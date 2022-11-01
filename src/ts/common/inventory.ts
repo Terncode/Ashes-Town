@@ -464,6 +464,14 @@ export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5
 		sprite: sprites.grapes_6,
 	}
 });
+export const invGrapesPurpleEaten6 = describeInventoryItem('grapes_purple_eaten6', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[6].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_7,
+	}
+});
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held.type],
 	invAction: InvAction.Hold,
