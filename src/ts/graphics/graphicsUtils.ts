@@ -517,11 +517,12 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 	}
 }
 
+
 export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healthBarEntities: Entity[], camera: Camera, common: CommonPalettes, hover: Point, drawingHeathBars: boolean) {
 	if (!entities.length) return;
 
 	sortEntities(entities);
-	//const nameOffsetBase = 12;
+	const nameOffsetBase = -1;
 	for (const e of entities) {
 		const tagId = isNpc(e as Pony) ? 'npc' : e.tag;
 		const tag = getTag(tagId);
@@ -531,20 +532,18 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 			const chatBounds = e.chatBounds || bounds;
 
 			if (chatBounds && bounds && !contains(e.x, e.y, bounds, hover)) {
-
 				const { x, y } = worldToScreen(camera, e);
 				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
-				const nameOffset = getChatHeight(e) + healthBarOffset;
-				const ax = x;
-				let ay = y + chatBounds.y - nameOffset;
+				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
+				const xa = x;
+				let ya = y + chatBounds.y - nameOffset;
 				if (includes(healthBarEntities, e)) {
-					ay -= healthBarTaperOffset.h + 6;
+					ya -= healthBarTaperOffset.h + 9;
 				}
-
-				const yy = ay - (tag ? 3 : 0);
+				const yy = ya - fontPal.letterHeight + 6 - (tag ? 3 : 0);
 				if (tag) {
 					const tagSize = measureText(tag.label, fontSmallPal);
-					const textX = ax - Math.round(tagSize.w / 2);
+					const textX = xa - Math.round(tagSize.w / 2);
 					const palette = getTagPalette(tag, common.smallFont);
 					drawOutlinedText(batch, tag.label, fontSmallPal, tag.color, OUTLINE_COLOR, textX, yy + 11, { palette });
 				}
