@@ -2443,19 +2443,22 @@ export function createCopyMainMap(world: World): ServerMap {
 		world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
 		world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
 
-		const xx = 57;
-		const yy = 140;
-		const max= 10;
-		const step = 0.5;
-		for (let x = xx; x < xx + max; x += step) {
-			for (let y = yy; y < yy + max; y += step) {
-				createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-			}
-		}
 
-		add(entities.trigger4x4(146, 140)).trigger = (_, client) => {
-			client.health.set(1);
-		};
+		if (DEVELOPMENT) {
+			const xx = 57;
+			const yy = 140;
+			const max= 10;
+			const step = 0.5;
+			for (let x = xx; x < xx + max; x += step) {
+				for (let y = yy; y < yy + max; y += step) {
+					createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
+				}
+			}
+
+			add(entities.trigger4x4(146, 140)).trigger = (_, client) => {
+				client.health.set(1);
+			};
+		}
 	}
 
 	return map;
